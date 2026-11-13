@@ -51,6 +51,9 @@ export const cloaked: BaseProject = {
     },
     badges: [],
   },
+  upgradesAndGovernance: {
+    content: readProjectMarkdown('cloaked', 'upgradesAndGovernance'),
+  },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -127,9 +130,6 @@ export const cloaked: BaseProject = {
     ],
     adversaries: cloakedAdversaries,
     riskSummary: cloakedRiskSummary,
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('cloaked', 'upgradesAndGovernance'),
-    },
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

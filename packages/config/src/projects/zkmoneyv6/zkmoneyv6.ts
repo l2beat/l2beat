@@ -524,6 +524,13 @@ export const zkmoneyv6: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  upgradesAndGovernance: {
+    content: readProjectMarkdown(
+      'zkmoneyv6',
+      'upgradesAndGovernance',
+      governanceValues,
+    ),
+  },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -600,13 +607,6 @@ export const zkmoneyv6: BaseProject = {
     ],
     adversaries: zkMoneyV6Adversaries,
     riskSummary: zkMoneyV6RiskSummary,
-    upgradesAndGovernance: {
-      content: readProjectMarkdown(
-        'zkmoneyv6',
-        'upgradesAndGovernance',
-        governanceValues,
-      ),
-    },
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
