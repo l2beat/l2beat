@@ -18,7 +18,6 @@ import {
   type ContractUtils,
   getContractUtils,
 } from '~/utils/project/contracts-and-permissions/getContractUtils'
-import {
 import { getSingleParticipantWarnings } from '~/utils/project/getSingleParticipantTrustedSetupWarnings'
 import {
   getTrustedSetupsWithVerifiersAndAttesters,
