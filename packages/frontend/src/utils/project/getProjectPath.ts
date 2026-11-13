@@ -21,11 +21,17 @@ export const OLD_PROJECT_PATH_PREFIXES = {
 // The old protocol slug belongs to the network at /projects/avalanche.
 export function getLegacyProjectSlug(path: string, slug: string) {
   return slug === 'avalanche' &&
-    path.startsWith(`${OLD_PROJECT_PATH_PREFIXES.interop}/`)
+    (path.startsWith(`${OLD_PROJECT_PATH_PREFIXES.interop}/`) ||
+      path.startsWith('/meta-images/interop/projects/'))
     ? 'avalanche-bridge'
     : slug
 }
 
 export function getProjectTvsBreakdownPath(slug: string) {
   return `${getProjectPath(slug)}/tvs-breakdown` as const
+}
+
+/** The social preview image of a project's page, made by `pnpm og-images`. */
+export function getProjectOgImagePath(slug: string) {
+  return `/meta-images/projects/${slug}/opengraph-image.png`
 }
