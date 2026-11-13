@@ -277,7 +277,6 @@ export const payy: ScalingProject = {
     // backend (extractPrivacyFlow) plus the extractor union in types.ts, and a
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
-    zkCatalogId: ProjectId('barretenberg'),
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
@@ -314,11 +313,6 @@ export const payy: ScalingProject = {
     ],
     adversaries: payyAdversaries,
     riskSummary: payyRiskSummary,
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('payy', 'upgradesAndGovernance', {
-        multisigStats: discovery.getMultisigStats('PayyMultisig'),
-      }),
-    },
   },
   contracts: {
     addresses: {

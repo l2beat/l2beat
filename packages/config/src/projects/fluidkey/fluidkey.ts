@@ -82,6 +82,9 @@ export const fluidkey: BaseProject = {
       type: 'general',
     },
   ],
+  upgradesAndGovernance: {
+    content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance'),
+  },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -150,9 +153,6 @@ export const fluidkey: BaseProject = {
       },
     ],
     riskSummary: fluidkeyRiskSummary,
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance'),
-    },
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

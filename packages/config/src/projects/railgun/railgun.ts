@@ -123,8 +123,6 @@ const railStaked = Number(
     .getContractValue<string>('Staking', 'RAILStaked')
     .replaceAll(',', ''),
 )
-const RAILGUN_SINCE_TIMESTAMP = UnixTime(railgunCore.sinceTimestamp ?? 0)
-
 const privacyTokens: ProjectPrivacyToken[] = TRACKED_TOKENS.map((token) => {
   const resolved = getTokenByAddress(token.address)
   const minimumAmounts = PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS[resolved.symbol]
@@ -225,17 +223,10 @@ export const railgun: BaseProject = {
     techStack: {
       zkVM: [ZK_CATALOG_TAGS.curve.BN254, ZK_CATALOG_TAGS.Groth16.Snarkjs],
     },
-    proofSystemInfo: '',
     trustedSetups: [
       {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Snarkjs,
         ...TRUSTED_SETUPS.Railgun,
-      },
-    ],
-    projectsForTvs: [
-      {
-        projectId: ProjectId('railgun'),
-        sinceTimestamp: RAILGUN_SINCE_TIMESTAMP,
       },
     ],
     verifierHashes: [
@@ -247,10 +238,7 @@ export const railgun: BaseProject = {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Snarkjs,
         knownDeployments: [
           {
-            address: ChainSpecificAddress.fromLong(
-              'ethereum',
-              '0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9',
-            ),
+            address: discovery.getContract('RailgunSmartWallet').address,
           },
         ],
         verificationStatus: 'successful',
@@ -261,6 +249,51 @@ export const railgun: BaseProject = {
         ),
       },
     ],
+  },
+  upgradesAndGovernance: {
+    content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
+    governanceInfo: {
+      upgrades: {
+        'Normal upgrade path': {
+          steps: [
+            {
+              description:
+                'Create a proposal with an IPFS link and onchain calldata in the [Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC)',
+            },
+            {
+              description: `Collect **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** sponsorship within ${formatSeconds(sponsorWindow)}`,
+            },
+            {
+              description: `Wait ${formatSeconds(votingStartOffset)}`,
+              isWait: true,
+            },
+            {
+              description: `Cast Yay votes within ${formatSeconds(votingYayEndOffset)} and Nay votes within ${formatSeconds(votingNayEndOffset)}`,
+            },
+            {
+              description: `Pass with a simple majority and **${formatNumber(Number(quorum / 10n ** 18n))} RAIL** quorum`,
+            },
+            {
+              description: `Wait until ${formatSeconds(executionStartOffset)} after the vote was called`,
+              isWait: true,
+            },
+            {
+              description: `Permissionless execution through the Delegator within ${formatSeconds(executionEndOffset)}`,
+            },
+          ],
+        },
+        'Exit window': `**${formatSeconds(executionStartOffset)}** — counted from the vote call to the earliest execution, giving users time to unshield funds.`,
+      },
+      tokenGovernance: {
+        'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, staked for voting: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
+        'Stake lock': `Unstaking has **${formatSeconds(stakeLocktime)}** delay.`,
+        'Voting venue':
+          '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum, used through the community-run [stakerail.fi](https://stakerail.fi/) or [railstaker.io](https://railstaker.io/) portals. Proposal text is distributed over IPFS, its CID is available as a parameter of `createPropsal()` call on the voting contract.',
+        'Proposal threshold': `**No threshold to create a proposal.** A proposal must receive sponsorship from **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** stake within ${formatSeconds(sponsorWindow)}.`,
+        Quorum: `**${formatNumber(Number(quorum / 10n ** 18n))} RAIL**, with a simple majority required for acceptance.`,
+        'Execution model': `**Onchain calldata · Permissionless execution through the Delegator.** Anyone can execute a passed proposal through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) between ${formatSeconds(executionStartOffset)} and ${formatSeconds(executionEndOffset)} after the vote is called.`,
+      },
+    },
   },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
@@ -390,56 +423,10 @@ export const railgun: BaseProject = {
     riskSummary: railgunRiskSummary({
       executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
     }),
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
-      governanceInfo: {
-        upgrades: {
-          'Normal upgrade path': {
-            steps: [
-              {
-                description:
-                  'Create a proposal with an IPFS link and onchain calldata in the [Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC)',
-              },
-              {
-                description: `Collect **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** sponsorship within ${formatSeconds(sponsorWindow)}`,
-              },
-              {
-                description: `Wait ${formatSeconds(votingStartOffset)}`,
-                isWait: true,
-              },
-              {
-                description: `Cast Yay votes within ${formatSeconds(votingYayEndOffset)} and Nay votes within ${formatSeconds(votingNayEndOffset)}`,
-              },
-              {
-                description: `Pass with a simple majority and **${formatNumber(Number(quorum / 10n ** 18n))} RAIL** quorum`,
-              },
-              {
-                description: `Wait until ${formatSeconds(executionStartOffset)} after the vote was called`,
-                isWait: true,
-              },
-              {
-                description: `Permissionless execution through the Delegator within ${formatSeconds(executionEndOffset)}`,
-              },
-            ],
-          },
-          'Exit window': `**${formatSeconds(executionStartOffset)}** — counted from the vote call to the earliest execution, giving users time to unshield funds.`,
-        },
-        tokenGovernance: {
-          'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, staked for voting: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
-          'Stake lock': `Unstaking has **${formatSeconds(stakeLocktime)}** delay.`,
-          'Voting venue':
-            '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum, used through the community-run [stakerail.fi](https://stakerail.fi/) or [railstaker.io](https://railstaker.io/) portals. Proposal text is distributed over IPFS, its CID is available as a parameter of `createPropsal()` call on the voting contract.',
-          'Proposal threshold': `**No threshold to create a proposal.** A proposal must receive sponsorship from **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** stake within ${formatSeconds(sponsorWindow)}.`,
-          Quorum: `**${formatNumber(Number(quorum / 10n ** 18n))} RAIL**, with a simple majority required for acceptance.`,
-          'Execution model': `**Onchain calldata · Permissionless execution through the Delegator.** Anyone can execute a passed proposal through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) between ${formatSeconds(executionStartOffset)} and ${formatSeconds(executionEndOffset)} after the vote is called.`,
-        },
-      },
-    },
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
     addresses: generateDiscoveryDrivenContracts([discovery]),
     risks: [],
-    zkVerifiers: [discovery.getContract('RailgunSmartWallet').address],
   },
 }
