@@ -19,6 +19,7 @@ import { useOnClickOutside } from '~/hooks/useOnClickOutside'
 import { usePathname } from '~/hooks/usePathname'
 import { useTracking } from '~/hooks/useTracking'
 import type { SearchBarProject } from '~/server/features/search-bar/types'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { Skeleton } from '../core/Skeleton'
 import { linkVariants } from '../link/CustomLink'
 import {
@@ -485,7 +486,9 @@ function entryToValue(entry: AnySearchBarEntry) {
 function entryToLabel(entry: AnySearchBarEntry) {
   if (entry.type === 'page') return 'Page'
   if (entry.type === 'token') return 'Token'
-  return [entry.kind, ...(entry.otherKinds ?? [])].map(kindToLabel).join(' · ')
+  return [entry.kind, ...(entry.otherKinds ?? [])]
+    .map(kindToLabel)
+    .join(DOT_SEPARATOR)
 }
 
 function kindToLabel(kind: SearchIndexProjectKind) {
