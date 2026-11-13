@@ -21,6 +21,7 @@ import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjec
 import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import { manifest } from '~/utils/Manifest'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { getUnderReviewStatus } from '~/utils/project/underReview'
 
 /** A reviewed project with every affected contract, for the markdown page. */
@@ -187,10 +188,10 @@ function getPlacement(
   project: PlacedProject,
 ): Pick<PostQuantumProject, 'category' | 'href'> | undefined {
   if (project.scalingInfo) {
-    return { category: 'layer2s', href: `/layer2s/projects/${project.slug}` }
+    return { category: 'layer2s', href: getProjectPath(project.slug) }
   }
   if (project.privacyInfo) {
-    return { category: 'privacy', href: `/privacy/projects/${project.slug}` }
+    return { category: 'privacy', href: getProjectPath(project.slug) }
   }
   if (project.interopConfig) {
     return { category: 'interop', href: `/interop/protocols/${project.slug}` }
@@ -199,7 +200,7 @@ function getPlacement(
     return {
       category: 'defi',
       ...(hasDefiProjectPage(project) && {
-        href: `/defi/projects/${project.slug}` as const,
+        href: getProjectPath(project.slug),
       }),
     }
   }

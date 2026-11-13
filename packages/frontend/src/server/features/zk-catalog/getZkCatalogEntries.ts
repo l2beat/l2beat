@@ -18,6 +18,7 @@ import {
   type ContractUtils,
   getContractUtils,
 } from '~/utils/project/contracts-and-permissions/getContractUtils'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { getSingleParticipantWarnings } from '~/utils/project/getSingleParticipantTrustedSetupWarnings'
 import {
   getTrustedSetupsWithVerifiersAndAttesters,
@@ -90,7 +91,7 @@ function getZkCatalogEntry(
     slug: project.slug,
     backgroundColor: getRowBackgroundColor({ redWarning }),
     statuses: { ...project.statuses, redWarning },
-    href: `/zk-catalog/${project.slug}`,
+    href: getProjectPath(project.slug),
     name: project.name,
     description: project.display.description,
     icon: manifest.getUrl(`/icons/${project.slug}.png`),
