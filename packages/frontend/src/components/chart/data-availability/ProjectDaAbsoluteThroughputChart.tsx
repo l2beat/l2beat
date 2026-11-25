@@ -1,5 +1,6 @@
 import type { Milestone } from '@l2beat/config'
 import { formatBytes, type ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { scaleLog } from 'd3-scale'
 import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type {
@@ -19,7 +20,10 @@ import {
 } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
+import type { BlobFeeChartPoint } from '~/server/features/data-availability/throughput/getBlobFeeChart'
 import { formatRange } from '~/utils/dates'
+import { formatGwei } from '~/utils/formatFee'
+import { decadesOf, logScaleOf } from '~/utils/logScale'
 import type { ChartResolution } from '~/utils/range/range'
 import { getDaDataParams } from './getDaDataParams'
 
@@ -42,10 +46,26 @@ interface Props {
   hideProjectLogo?: boolean
   /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
   disableLegendOnboarding?: boolean
+  /**
+   * The blob base fee over the same buckets, on an axis of its own, hidden
+   * until picked in the legend. Given before its data has loaded, so the
+   * legend lists it from the first paint and does not shift later
+   */
+  blobFee?: { data: BlobFeeChartPoint[] | undefined }
 }
 
-type SeriesKey = 'project' | 'projectTarget'
-type ChartRow = { timestamp: number } & Record<SeriesKey, number | null>
+const BLOB_FEE_META = {
+  label: 'Blob base fee',
+  color: 'var(--chart-orange)',
+  indicatorType: { shape: 'line' },
+} satisfies ChartMeta[string]
+const HIDDEN_ON_LOAD: SeriesKey[] = ['blobFee']
+
+type SeriesKey = 'project' | 'projectTarget' | 'blobFee'
+type ChartRow = { timestamp: number; blobFeeMax: number | null } & Record<
+  SeriesKey,
+  number | null
+>
 
 export function ProjectDaAbsoluteThroughputChart({
   dataWithConfiguredThroughputs,
@@ -57,13 +77,21 @@ export function ProjectDaAbsoluteThroughputChart({
   resolution,
   hideProjectLogo,
   disableLegendOnboarding,
+  blobFee,
 }: Props) {
+  const withBlobFee = blobFee !== undefined
   const projectChartMeta = useMemo(
-    () => getProjectChartMeta(project.id),
-    [project.id],
+    () => ({
+      ...getProjectChartMeta(project.id),
+      ...(withBlobFee && { blobFee: BLOB_FEE_META }),
+    }),
+    [project.id, withBlobFee],
   )
 
-  const { dataKeys, toggleDataKey } = useChartDataKeys(projectChartMeta)
+  const { dataKeys, toggleDataKey } = useChartDataKeys(
+    projectChartMeta,
+    HIDDEN_ON_LOAD,
+  )
   const max = useMemo(() => {
     return dataWithConfiguredThroughputs
       ? Math.max(
@@ -75,15 +103,30 @@ export function ProjectDaAbsoluteThroughputChart({
   }, [dataWithConfiguredThroughputs])
   const { denominator, unit } = getDaDataParams(max)
 
+  // The fee runs from thousandths of a gwei to tens within a month: on a
+  // linear axis a spike flattens the rest into the baseline
+  const feeScale = useMemo(
+    () => logScaleOf(blobFee?.data?.flatMap(([, avg]) => avg ?? []) ?? []),
+    [blobFee?.data],
+  )
+
   const chartData = useMemo(() => {
-    return dataWithConfiguredThroughputs?.map(([timestamp, value, target]) => {
-      return {
-        timestamp,
-        project: value !== null ? value / denominator : null,
-        projectTarget: target !== null ? target / denominator : null,
-      }
-    })
-  }, [dataWithConfiguredThroughputs, denominator])
+    const feeByTimestamp = new Map(
+      blobFee?.data?.map(([timestamp, avg, max]) => [timestamp, { avg, max }]),
+    )
+    return dataWithConfiguredThroughputs?.map(
+      ([timestamp, value, target]): ChartRow => {
+        const fee = feeByTimestamp.get(timestamp)
+        return {
+          timestamp,
+          project: value !== null ? value / denominator : null,
+          projectTarget: target !== null ? target / denominator : null,
+          blobFee: fee?.avg ?? null,
+          blobFeeMax: fee?.max ?? null,
+        }
+      },
+    )
+  }, [dataWithConfiguredThroughputs, denominator, blobFee?.data])
 
   const series: ChartSeries<SeriesKey, ChartRow>[] = [
     {
@@ -97,6 +140,16 @@ export function ProjectDaAbsoluteThroughputChart({
         projectChartMeta.projectTarget?.indicatorType.strokeDasharray,
       curve: 'stepAfter',
     },
+    // a series without a legend item is always drawn, and would open an empty right axis
+    ...(withBlobFee
+      ? [
+          {
+            key: 'blobFee' as const,
+            stroke: BLOB_FEE_META.color,
+            axis: 'right' as const,
+          },
+        ]
+      : []),
   ]
 
   return (
@@ -120,6 +173,13 @@ export function ProjectDaAbsoluteThroughputChart({
         ariaLabel="Data throughput"
         syncedUntil={syncedUntil}
         yAxis={{ unit: ` ${unit}`, tickCount: 4 }}
+        rightAxis={{
+          scale: scaleLog,
+          domain: [10 ** feeScale.min, 10 ** feeScale.max],
+          ticks: decadesOf(feeScale),
+          format: formatGwei,
+          unit: ' gwei',
+        }}
         renderTooltip={(row, keys) => (
           <ProjectDaThroughputCustomTooltip
             row={row}
@@ -162,11 +222,7 @@ function ProjectDaThroughputCustomTooltip({
               wrapLabel={false}
             >
               <span className="font-medium text-label-value-15 text-primary tabular-nums">
-                {entry.value !== null
-                  ? formatBytes(entry.value * denominator)
-                  : entry.name === 'project'
-                    ? 'No data'
-                    : formatBytes(0)}
+                {formatEntry(entry.name, entry.value, row, denominator)}
               </span>
             </ChartTooltipRow>
           )
@@ -174,6 +230,29 @@ function ProjectDaThroughputCustomTooltip({
       </div>
     </ChartTooltipWrapper>
   )
+}
+
+function formatEntry(
+  key: SeriesKey,
+  value: number | null,
+  row: ChartRow,
+  denominator: number,
+) {
+  switch (key) {
+    case 'project':
+      return value === null ? 'No data' : formatBytes(value * denominator)
+    case 'projectTarget':
+      return formatBytes((value ?? 0) * denominator)
+    case 'blobFee':
+      return formatBlobFee(value, row.blobFeeMax)
+  }
+}
+
+/** The average, and the peak when it stands out from it: a spike lasts minutes and an average hides it */
+function formatBlobFee(avg: number | null, max: number | null) {
+  if (avg === null) return 'No data'
+  const peak = max !== null && max > avg * 2 ? ` (peak ${formatGwei(max)})` : ''
+  return `${formatGwei(avg)} gwei${peak}`
 }
 
 export function getProjectChartMeta(projectId: ProjectId) {
