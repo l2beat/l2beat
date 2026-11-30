@@ -151,7 +151,7 @@ export async function getInteropTokenData(
   const data: InteropTokenDashboardData = {
     token,
     flows: flows.slice(0, TOKEN_DASHBOARD_TOP_FLOWS_LIMIT),
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     topProtocol: topProtocols.toSorted(
       (a, b) => b.volume.value - a.volume.value,
     )[0],
@@ -214,11 +214,11 @@ function getTokenDataSelection(params: InteropTokenParams): InteropTokenParams {
   }
 }
 
-function getMockInteropTokenData({
+async function getMockInteropTokenData({
   tokenId,
   from,
   to,
-}: InteropTokenParams): InteropTokenDashboardData {
+}: InteropTokenParams): Promise<InteropTokenDashboardData> {
   const srcChain = from[0] ?? 'ethereum'
   const dstChain = to.find((chain) => chain !== srcChain) ?? 'optimism'
   const token: TokenData = {
@@ -244,10 +244,12 @@ function getMockInteropTokenData({
     flows: [],
   }
 
+  const flows = [{ srcChain, dstChain, volume: 10_000_000 }]
+
   return {
     token,
-    flows: [{ srcChain, dstChain, volume: 10_000_000 }],
-    topPath: { chainA: srcChain, chainB: dstChain, volume: 10_000_000 },
+    flows,
+    topPath: await getTopPath(flows),
     topProtocol: undefined,
     topProtocols: [],
     entries: [],
