@@ -13,10 +13,7 @@ import {
 import type { PrivacyAdversariesSummary } from '~/server/features/privacy/types'
 import type { PrivacyTrustedSetupSummary } from '~/server/features/privacy/utils/getPrivacyTrustedSetup'
 import { cn } from '~/utils/cn'
-import {
-  PrivacyExitWindowLabel,
-  PrivacyExitWindowTooltipContent,
-} from '../../PrivacyExitWindow'
+import { PrivacyExitWindowTooltipContent } from '../../PrivacyExitWindow'
 import { PrivacyWalkawayTestIcon } from '../../PrivacyWalkawayTestIcon'
 import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
 import { PRIVACY_COLUMN_DESCRIPTIONS } from '../../privacySummaryColumns'
@@ -93,7 +90,7 @@ export function PrivacyProjectRiskProfile({
   )
 }
 
-/** The exit window as in the summary table: "None · APP", then the walkaway icon. */
+/** The exit window as in the summary table, with the walkaway icon. */
 function ExitWindowValue({ exitWindow }: { exitWindow: PrivacyExitWindow }) {
   return (
     <Tooltip>
@@ -106,9 +103,7 @@ function ExitWindowValue({ exitWindow }: { exitWindow: PrivacyExitWindow }) {
           size={null}
           className="size-4 shrink-0 md:size-6"
         />
-        <span>
-          <PrivacyExitWindowLabel exitWindow={exitWindow} />
-        </span>
+        <span>{exitWindow.value}</span>
         <PrivacyWalkawayTestIcon
           passed={exitWindow.walkawayTest.passed}
           className="max-md:size-4"

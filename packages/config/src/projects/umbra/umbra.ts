@@ -187,7 +187,7 @@ export const umbra: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         CROP_NOTES.passesWalkawayTest(
           'nobody can stop a recipient from claiming a payment already sent to them, and withdrawals can always be self-relayed.',
         ),

@@ -138,7 +138,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('names the channel that sets the exit window', () => {
+  it('lists each channel of the exit window', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({
         ...ENTRY,
@@ -146,7 +146,6 @@ describe(renderPrivacyProjectMarkdown.name, () => {
           ...ENTRY.exitWindow,
           value: 'None',
           sentiment: 'bad',
-          channel: 'app',
           channels: {
             ...ENTRY.exitWindow.channels,
             app: {
@@ -161,7 +160,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(summary).toInclude(
-      '- Exit window: None · App (sentiment: bad). Onchain: Infinite (sentiment: good). The pools are immutable. App: None (sentiment: bad). The operator serves the app anew at each visit.',
+      '- Exit window: None (sentiment: bad). Onchain: Infinite (sentiment: good). The pools are immutable. App: None (sentiment: bad). The operator serves the app anew at each visit.',
     )
   })
 

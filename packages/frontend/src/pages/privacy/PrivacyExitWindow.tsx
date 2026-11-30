@@ -1,44 +1,16 @@
-import type { PrivacyExitChannel, PrivacyExitWindow } from '@l2beat/config'
+import type { PrivacyExitWindow } from '@l2beat/config'
 import { PRIVACY_EXIT_CHANNELS } from '@l2beat/config/build/common/privacySummaryValues'
 import { cn } from '~/utils/cn'
-import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { sentimentToTextColor } from '~/utils/sentiment'
 import { PrivacySentimentDot } from './PrivacySentimentDot'
 import { PrivacyWalkawayTestTooltipContent } from './PrivacyWalkawayTestIcon'
 import { PRIVACY_EXIT_CHANNEL_UI } from './privacySummaryColumns'
 
-/** The channel that sets the window, a short tag in caps. */
-function PrivacyExitChannelTag({ channel }: { channel: PrivacyExitChannel }) {
-  return (
-    <span className="uppercase tracking-wide">
-      {PRIVACY_EXIT_CHANNEL_UI[channel].label}
-    </span>
-  )
-}
-
-/** "None · APP": the value, then the channel that sets it, if one does. */
-export function PrivacyExitWindowLabel({
-  exitWindow,
-}: {
-  exitWindow: PrivacyExitWindow
-}) {
-  return (
-    <>
-      {exitWindow.value}
-      {exitWindow.channel && (
-        <>
-          {DOT_SEPARATOR}
-          <PrivacyExitChannelTag channel={exitWindow.channel} />
-        </>
-      )}
-    </>
-  )
-}
-
 /**
- * The value with its channel, then one line per channel with its own delay
- * and the power behind it, then the walkaway test. The window's description
- * is its weakest channel's line, so it is not repeated above the list.
+ * The value, then one line per channel with its own delay and the power
+ * behind it, the deepest first, then the walkaway test. The window's
+ * description is its weakest channel's line, so it is not repeated above the
+ * list.
  */
 export function PrivacyExitWindowTooltipContent({
   exitWindow,
@@ -53,7 +25,7 @@ export function PrivacyExitWindowTooltipContent({
           sentimentToTextColor(exitWindow.sentiment ?? 'neutral'),
         )}
       >
-        <PrivacyExitWindowLabel exitWindow={exitWindow} />
+        {exitWindow.value}
       </span>
       <ul className="flex flex-col gap-1.5">
         {PRIVACY_EXIT_CHANNELS.map((channel) => {

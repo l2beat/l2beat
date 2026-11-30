@@ -4,15 +4,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
-import {
-  PrivacyExitWindowLabel,
-  PrivacyExitWindowTooltipContent,
-} from '../../PrivacyExitWindow'
+import { PrivacyExitWindowTooltipContent } from '../../PrivacyExitWindow'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import { PrivacyWalkawayTestIcon } from '../../PrivacyWalkawayTestIcon'
 import { DotWithLabel } from './DotWithLabel'
 
-/** The exit window's dot with the walkaway icon beside it, over "None · APP". */
+/** The exit window's dot with the walkaway icon beside it, over its value. */
 export function PrivacyExitWindowCell({
   exitWindow,
 }: {
@@ -31,7 +28,7 @@ export function PrivacyExitWindowCell({
               />
             </div>
           }
-          label={<PrivacyExitWindowLabel exitWindow={exitWindow} />}
+          label={exitWindow.value}
         />
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">

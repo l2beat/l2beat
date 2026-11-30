@@ -188,15 +188,10 @@ function explainedRisk(
 }
 
 /**
- * The value with the channel that sets it, then each channel's line, then
- * the walkaway test. The description is the weakest channel's line, so the
+ * The value, then each channel's line, then the walkaway test. The description is the weakest channel's line, so the
  * list carries it.
  */
 function exitWindowRisk(exitWindow: PrivacyExitWindow): RosetteValue {
-  const value = exitWindow.channel
-    ? // biome-ignore lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-      `${exitWindow.value} · ${PRIVACY_EXIT_CHANNEL_UI[exitWindow.channel].label}`
-    : exitWindow.value
   const lines = PRIVACY_EXIT_CHANNELS.map((name) => {
     const line = exitWindow.channels[name]
     return `${PRIVACY_EXIT_CHANNEL_UI[name].label}: ${withSentiment(line.value, line.sentiment)}. ${line.text}`
@@ -204,7 +199,7 @@ function exitWindowRisk(exitWindow: PrivacyExitWindow): RosetteValue {
   return {
     name: 'Exit window',
     value: [
-      `${withSentiment(value, exitWindow.sentiment)}.`,
+      `${withSentiment(exitWindow.value, exitWindow.sentiment)}.`,
       ...lines,
       describeWalkawayTest(exitWindow.walkawayTest),
     ].join(' '),

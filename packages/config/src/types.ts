@@ -1462,14 +1462,13 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
 /**
  * The time a user has before anyone else can move their funds or block their
  * exit, over three channels. Author with definePrivacyExitWindow, which takes
- * the value from the channel with the shortest delay.
+ * the value from the channel with the shortest delay. The cell shows only that
+ * value, the tooltip each channel.
  */
 export interface PrivacyExitWindow extends ExitWindowRisk {
   /** The text of the channel that sets the value. */
   description: string
   walkawayTest: PrivacyWalkawayTest
-  /** The channel that sets the value. Absent when every channel is infinite. */
-  channel?: PrivacyExitChannel
   channels: Record<PrivacyExitChannel, PrivacyExitChannelValue>
 }
 

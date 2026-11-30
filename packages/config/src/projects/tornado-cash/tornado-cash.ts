@@ -449,7 +449,7 @@ export const tornadoCash: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'CR based on Ethereum L1 inclusion.',
         CROP_NOTES.passesWalkawayTest(),
         'Multiple active relayers; users can self-relay withdrawals.',

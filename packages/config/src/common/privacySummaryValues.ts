@@ -15,7 +15,7 @@ type ExitDelay = Pick<
 /** A delay is green from the first and red under the second. The methodology prints both. */
 export const PRIVACY_EXIT_WINDOW_DAYS = { green: 30, yellow: 7 } as const
 
-/** The channels in the order the tooltip lists them. On a tie, the first one sets the value. */
+/** The channels in the order the tooltip lists them, the deepest first. On a tie, the first one sets the value. */
 export const PRIVACY_EXIT_CHANNELS = [
   'onchain',
   'app',
@@ -78,7 +78,6 @@ export function definePrivacyExitWindow(window: {
     description: limited
       ? weakest.text
       : "No one else can move the user's funds or block their exit.",
-    ...(limited && { channel }),
     ...window,
   }
 }

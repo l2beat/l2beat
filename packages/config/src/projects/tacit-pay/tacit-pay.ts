@@ -282,7 +282,7 @@ export const tacitPay: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'Anyone can deposit, transfer and withdraw. Any account can submit a proof, and the proof fixes its recipient, amount and fee.',
         CROP_NOTES.passesWalkawayTest(
           'the app lives on Ethereum, the proving files in the public repository, and users can send their own spends.',
