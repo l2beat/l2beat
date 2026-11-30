@@ -9,7 +9,7 @@ import { ActivityProjectFilterType } from '~/server/features/layer2s/activity/ut
 import { TvsProjectFilterType } from '~/server/features/layer2s/tvs/utils/projectFilterUtils'
 import { optionToRange } from '~/utils/range/range'
 import { validateRoute } from '~/utils/validateRoute'
-import { BrownoutMiddleware } from './brownouts'
+import { SunsetMiddleware } from './brownouts'
 import { DeprecationHeadersMiddleware } from './deprecationHeaders'
 import { getL2ActivityApiData } from './getL2ActivityApiData'
 import { getL2ActivityProjectApiData } from './getL2ActivityProjectApiData'
@@ -27,8 +27,8 @@ export function createPublicApiRouter() {
   router.use(
     OLD_PUBLIC_API_PATH,
     DeprecationHeadersMiddleware(),
-    BrownoutMiddleware({
-      enabled: env.OLD_PUBLIC_API_BROWNOUTS,
+    SunsetMiddleware({
+      brownouts: env.OLD_PUBLIC_API_BROWNOUTS,
       sunsetAt: OLD_PUBLIC_API_SUNSET_AT,
     }),
   )
