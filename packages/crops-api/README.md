@@ -34,6 +34,9 @@ already depends on:
   the Worker, so they apply to `/v1/crops/` unless they exclude it.
 - Moving the public API to another hostname, zone or provider has to bring
   the route along.
+- With `/v1/crops/` out of the rate limit, a request that reaches
+  `public-api` because the route is lost is not rate limited either. It only
+  costs that server a redirect.
 
 ## Local development
 
@@ -97,21 +100,26 @@ a person has to do this once:
 7. After the first production deploy from `main`, repeat step 5 for the
    `crops-api` Worker with `crops.ethbeat.org`.
 8. Put the API under the public API's host. Do it in this order: a 404 from
-   these URLs means "not reviewed" to an integrator, so the route must never
-   point at files that are not there yet.
-   1. Wait for the production deploy, then check the Worker has the files:
-      `curl -si https://crops.ethbeat.org/v1/crops/projects.json` answers 200.
-   2. Take `/v1/crops/` out of the rate limit. The zone's rule `rate limit
-      API` (Security → WAF → Rate limiting rules) matches every `/v1/` path
-      of `api.ethbeat.org` at 60 requests a minute per IP, and it runs before
-      the Worker. In its last clause, change
-      `starts_with(http.request.uri.path, "/v1/")` to
+   these URLs means "not reviewed" to an integrator, and the docs promise no
+   rate limit, so neither may be published before it is true.
+   1. Before merging the change that publishes the URLs, take `/v1/crops/`
+      out of the rate limit. The zone's rule `rate limit API` (Security → WAF
+      → Rate limiting rules) matches every `/v1/` path of `api.ethbeat.org`
+      at 60 requests a minute per IP, and it runs before the Worker. In its
+      last clause, change `starts_with(http.request.uri.path, "/v1/")` to
       `starts_with(http.request.uri.path, "/v1/") and not starts_with(http.request.uri.path, "/v1/crops/")`.
-      The API promises no rate limit.
-   3. Add the route: `ethbeat.org` zone → Workers Routes → Add route, enter
+   2. Also before merging, set the repository variable
+      `DEPLOY_FRONTEND_PROD_ENABLED` to `false`. The integrate page shows the
+      new URLs as soon as the frontend deploys, and that can be minutes
+      before anything answers them.
+   3. Merge, wait for the production deploys of `crops-api` and
+      `public-api`, then check the Worker has the files:
+      `curl -si https://crops.ethbeat.org/v1/crops/projects.json` answers 200.
+   4. Add the route: `ethbeat.org` zone → Workers Routes → Add route, enter
       `api.ethbeat.org/v1/crops/*` and pick the `crops-api` Worker.
-   4. Run the verification below with `HOST=https://api.ethbeat.org`, then
-      send 100 requests in a row from one machine and check none answers 429.
+   5. Run "Verification of the production route" below.
+   6. Set `DEPLOY_FRONTEND_PROD_ENABLED` back to `true` and run the
+      `deploy-frontend` workflow.
 
 ### Verification after a deploy
 
@@ -132,7 +140,22 @@ curl -si $HOST/v1/crops.json | head -20
 Every response, including the 404, must carry `access-control-allow-origin: *`
 and `cache-control: public, max-age=60` from `static/_headers`.
 
-Once the production route is in place, repeat the `/v1/crops/` checks with
-`HOST=https://api.ethbeat.org`. A `200` with `cache-control: public,
-max-age=60` came from the Worker. A `307` came from `public-api`, which means
-the route is not matching.
+### Verification of the production route
+
+Only `/v1/crops/` is routed to the Worker on this host, so these are the only
+paths to check there:
+
+```sh
+HOST=https://api.ethbeat.org
+curl -si $HOST/v1/crops/projects.json | head -20
+curl -si $HOST/v1/crops/project/uniswapv3.json | head -20
+curl -si $HOST/v1/crops/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json | head -20
+curl -si $HOST/v1/crops/address/1/0x0000000000000000000000000000000000000000.json
+# 100 requests within a minute: every one must be a direct 200
+for i in $(seq 100); do curl -s -o /dev/null -w '%{http_code}\n' $HOST/v1/crops/projects.json; done | sort | uniq -c
+```
+
+A `200` with `cache-control: public, max-age=60` came from the Worker. A
+`307` came from `public-api`, which means the route is not matching. A `429`
+means the rate limit still covers `/v1/crops/`. The missing address must
+answer an empty 404 with the same headers.
