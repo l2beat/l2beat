@@ -31,6 +31,14 @@ export const PRIVACY_EXIT_WINDOW = {
     sentiment: 'warning',
     orderHint: PRIVACY_EXIT_WINDOW_DAYS.yellow * UnixTime.DAY - 1,
   },
+  /**
+   * A power that reaches only the funds of an action the user starts does not
+   * limit the window when it waits 7 days or more: the user can stop acting.
+   */
+  delayOnAction: (seconds: number): ExitWindowValue =>
+    seconds >= PRIVACY_EXIT_WINDOW_DAYS.yellow * UnixTime.DAY
+      ? PRIVACY_EXIT_WINDOW.infinite
+      : PRIVACY_EXIT_WINDOW.noneOnAction,
   delay: (seconds: number): ExitWindowValue => ({
     value: formatSeconds(seconds),
     sentiment:

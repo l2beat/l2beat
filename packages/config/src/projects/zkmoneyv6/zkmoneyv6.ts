@@ -457,8 +457,8 @@ export const zkmoneyv6: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          text: 'Aztec v6 sequencers can leave a withdrawal out, and the escape hatch needs a bond nobody has posted.',
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          text: "Aztec Labs' deployer EOA can bless new code for future deposit addresses at once, which reaches only deposits made after it.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,

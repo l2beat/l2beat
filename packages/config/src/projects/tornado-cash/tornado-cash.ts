@@ -369,12 +369,12 @@ export const tornadoCash: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_WINDOW.delay(governanceDelay),
-          text: `TORN governance can pin another app or upgrade the router's pool registry, which can pull approved tokens, after ${upgradeDelay}.`,
+          ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
+          text: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.delay(governanceDelay),
-          text: `TORN governance can pin another app in ENS after ${upgradeDelay}, and the pinned app rebuilds from public source.`,
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          text: 'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,

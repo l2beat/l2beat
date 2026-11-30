@@ -96,6 +96,13 @@ const executionStartOffset = discovery.getContractValue<number>(
   'Voting',
   'EXECUTION_START_OFFSET',
 )
+// A key setter in WAITING (1) can stage no keys until a vote moves it on, so a
+// vote's keys are fixed when it starts. In SETTING (0) its owner can change
+// them until the vote executes, since stateToCommitting accepts any state.
+const keySettersLocked = [
+  'VerificationKeySetter_64DA',
+  'VerificationKeySetter_9086',
+].every((name) => discovery.getContractValue<number>(name, 'state') === 1)
 const executionEndOffset = discovery.getContractValue<number>(
   'Voting',
   'EXECUTION_END_OFFSET',
@@ -342,10 +349,15 @@ export const railgun: BaseProject = {
     },
     exitWindow: definePrivacyExitWindow({
       channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          text: `Votes take ${formatSeconds(executionStartOffset, { fullUnit: true })}, but two key setters can change the verification keys a passed vote commits until it executes.`,
-        },
+        onchain: keySettersLocked
+          ? {
+              ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
+              text: `Votes take ${formatSeconds(executionStartOffset, { fullUnit: true })}, and both key setters are locked, so a vote's verification keys are fixed when it starts.`,
+            }
+          : {
+              ...PRIVACY_EXIT_WINDOW.none,
+              text: `Votes take ${formatSeconds(executionStartOffset, { fullUnit: true })}, but two unlocked key setters can change the verification keys a passed vote commits until it executes.`,
+            },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'RailOxide rebuilds from public source, and masking its updates in Flatpak keeps the reviewed release.',

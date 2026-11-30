@@ -180,9 +180,9 @@ export const zcashNearIntents: BaseProject = {
       },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        "The Verifier, the bridge token, the Zcash bridge and Vizor are open source. Vizor's Linux release rebuilds from its tag. The NEAR contracts name their source commit and build image, and remain unreproduced.",
+        "The Verifier, the Zcash bridge, its light client, the ZEC token, the ETH, USDC and USDT bridge tokens and Vizor's Linux release rebuild from public source and match what runs.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
