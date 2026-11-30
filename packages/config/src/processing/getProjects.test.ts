@@ -497,6 +497,21 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    it('every reproducible project has a verified build', () => {
+      // Reproducible needs every artifact on the user's path, the reference
+      // app included, which reproduces only as a pinned, rebuilt release.
+      const problems = privacyProjects
+        .filter(({ privacyInfo }) => {
+          const delivery = privacyInfo.referenceApp?.delivery
+          return (
+            privacyInfo.reproducibility.value === 'Reproducible' &&
+            !(delivery?.type === 'pinned' && delivery.rebuild)
+          )
+        })
+        .map(({ project }) => `${project.id}: reproducible without one`)
+      expect(problems).toEqual([])
+    })
+
     it('every project has at most one zk catalog trusted setup entry', () => {
       const invalid = privacyProjects
         .filter(({ project }) => {

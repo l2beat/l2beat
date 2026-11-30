@@ -151,7 +151,7 @@ export function getPrivacyMethodologySections() {
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
         `**Trusted setup**: ${COLUMNS.trustedSetup} Risks follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
         `**Walkaway test**: ${COLUMNS.walkawayTest}`,
-        `**Reproducibility**: ${COLUMNS.reproducibility}`,
+        `**Reproducibility**: ${COLUMNS.reproducibility} Reproducible needs all of them, with the reference app as a ${lowerFirst(VERIFIED_BUILD.label)}. Services an operator runs count under the walkaway test.`,
       ]),
       heading(3, 'Exit window'),
       'The exit window is the time a user has before anyone else can move their funds or block their exit. It counts three channels:',

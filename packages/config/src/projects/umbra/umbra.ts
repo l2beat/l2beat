@@ -164,9 +164,9 @@ export const umbra: BaseProject = {
       walkawayTest: { passed: true },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
+      ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The contracts, the umbra-js library and the frontend are open source and build locally. The indexer and the relayer API behind the hosted app are closed.',
+        'The contracts, the umbra-js library and the frontend are open source and build locally. The hosted app is not a pinned build, so a user cannot check the code it serves.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.anyAmount,

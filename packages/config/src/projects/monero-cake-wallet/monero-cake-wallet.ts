@@ -152,7 +152,7 @@ export const moneroCakeWallet: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source. The swap services run closed systems.',
+        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,

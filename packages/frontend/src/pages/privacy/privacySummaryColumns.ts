@@ -7,5 +7,5 @@ export const PRIVACY_COLUMN_DESCRIPTIONS = {
   walkawayTest:
     'The walkaway test says whether users can still fully use the protocol if every centralized participant disappears.',
   reproducibility:
-    'Whether all source code needed to audit the protocol and participate in it is published and can be used locally.',
+    'Whether the deployed contracts, verifiers, enclave images and the reference app rebuild from public source and match what runs.',
 } as const

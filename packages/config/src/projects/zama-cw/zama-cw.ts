@@ -438,7 +438,7 @@ export const zamaCw: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The contracts, the SDK and the coprocessor source are public. The source of the KMS nodes and of Zama's app is not.",
+        "The contracts, the SDK and the coprocessor source are public. Zama's app is closed source.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,

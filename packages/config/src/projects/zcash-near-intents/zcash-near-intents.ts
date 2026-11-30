@@ -182,7 +182,7 @@ export const zcashNearIntents: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The Verifier, the bridge token, the Zcash bridge and Vizor are open source. Vizor's Linux release rebuilds from its tag. The bridge backend, the 1Click API and the solver relay that every Ethereum leg needs are closed.",
+        "The Verifier, the bridge token, the Zcash bridge and Vizor are open source. Vizor's Linux release rebuilds from its tag. The NEAR contracts name their source commit and build image, and remain unreproduced.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,

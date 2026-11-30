@@ -133,7 +133,7 @@ export const fluidkey: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey. The API, ENS gateway, indexer and relayer are closed.',
+        'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey.',
     },
     adversaries: fluidkeyAdversaries(
       discovery.getContractValue<number>('FluidkeyScore', 'holders'),

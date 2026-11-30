@@ -267,9 +267,9 @@ export const privacyPools: BaseProject = {
       },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
+      ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The contracts, circuits, SDK, relayer and website are open source and build locally. The ASP service is closed.',
+        'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     adversaries: privacyPoolsAdversaries,

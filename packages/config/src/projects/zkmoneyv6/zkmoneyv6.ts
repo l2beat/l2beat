@@ -476,9 +476,9 @@ export const zkmoneyv6: BaseProject = {
       },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them. The resolver and account services are unpublished. The hosted wallet runs a build absent from the public source.',
+        'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
