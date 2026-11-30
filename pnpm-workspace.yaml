@@ -75,3 +75,4 @@ allowBuilds:
   cbor-extract: true
   esbuild: true
   prisma: true
+  vue-demi: false

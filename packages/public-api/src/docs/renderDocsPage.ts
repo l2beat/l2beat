@@ -1,11 +1,6 @@
-// Loaded from a CDN, not npm: the standalone bundle is self-contained, while
-// the npm package would add Vue and about 30 Scalar packages to the
-// production image just to serve this one file. The version is pinned and
-// the hash stops a changed file from running.
-const SCALAR_VERSION = '1.78.1'
-const SCALAR_SRC = `https://cdn.jsdelivr.net/npm/@scalar/api-reference@${SCALAR_VERSION}/dist/browser/standalone.js`
-const SCALAR_INTEGRITY =
-  'sha384-HVpqul+lojb2wwVK554SYr5rD2XqgJZqkYKGl4MyZarBSg+rHR9F0x1LVgzgj7JZ'
+// Scalar's standalone bundle, copied into build/ by the build script and
+// served from our own origin, so the docs do not depend on a CDN
+export const SCALAR_SCRIPT_PATH = '/docs/scalar.js'
 
 export interface DocsPageOptions {
   analyticsClientId?: string
@@ -31,7 +26,7 @@ export function renderDocsPage(options: DocsPageOptions): string {
   </head>
   <body>
     <div id="app"></div>
-    <script src="${SCALAR_SRC}" integrity="${SCALAR_INTEGRITY}" crossorigin="anonymous"></script>
+    <script src="${SCALAR_SCRIPT_PATH}"></script>
     <script>
       Scalar.createApiReference('#app', {
         url: '/openapi',

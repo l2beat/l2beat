@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && pnpm copy:scalar",
     "build:dependencies": "cd ../.. && pnpm build:dependencies:public-api",
     "clean": "rm -rf build *.tsbuildinfo",
     "format": "biome format .",
@@ -11,7 +11,8 @@
     "lint": "biome check --formatter-enabled=false .",
     "lint:fix": "biome check --formatter-enabled=false --write .",
     "start": "node build/index.js",
-    "dev": "tsx watch src/index.ts",
+    "dev": "pnpm copy:scalar && tsx watch src/index.ts",
+    "copy:scalar": "mkdir -p build/static && cp node_modules/@scalar/api-reference/dist/browser/standalone.js build/static/scalar.js",
     "test": "mocha",
     "typecheck": "tsc --noEmit"
   },
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@l2beat/typescript-config": "workspace:*",
+    "@scalar/api-reference": "1.78.1",
     "@types/express": "^5.0.0",
     "@types/lodash": "^4.17.4",
     "tsx": "^4.23.0"

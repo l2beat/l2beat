@@ -1,10 +1,11 @@
+import path from 'node:path'
 import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import { createDatabase } from '@l2beat/database'
 import { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
 import { getConfig } from './config'
-import { renderDocsPage } from './docs/renderDocsPage'
+import { renderDocsPage, SCALAR_SCRIPT_PATH } from './docs/renderDocsPage'
 import { corsMiddleware } from './middleware/corsMiddleware'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler'
 import { loggerMiddleware } from './middleware/loggerMiddleware'
@@ -19,6 +20,9 @@ import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
 import { createLogger } from './utils/logger/createLogger'
+
+// src/ in dev and build/ in production are both one level below the package
+const STATIC_DIR = path.resolve(__dirname, '../build/static')
 
 function main() {
   const env = getEnv()
@@ -96,6 +100,9 @@ function main() {
   })
   app.get('/docs', (_, res) => {
     res.type('html').send(docsPage)
+  })
+  app.get(SCALAR_SCRIPT_PATH, (_, res) => {
+    res.sendFile('scalar.js', { root: STATIC_DIR, maxAge: '1h' })
   })
 
   // Registered after docs and health, so those are not logged
