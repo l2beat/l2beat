@@ -30,14 +30,15 @@ export function CropBadge({
     // The tooltip holds links, so the pointer must be able to move into it.
     <Tooltip disableHoverableContent={false}>
       <TooltipTrigger asChild>
-        <span className="hover:-translate-y-0.5 transition-transform duration-200">
+        {/* The tooltip anchors to the trigger, so only the plant inside lifts. */}
+        <span className="group block">
           <CropPlant
             status={status}
             sentiment={sentiment}
             delay={delay}
             jitterKey={jitterKey}
             label={label}
-            className="h-14 w-14 justify-center"
+            className="group-hover:-translate-y-0.5 h-14 w-14 justify-center transition-transform duration-200"
           />
         </span>
       </TooltipTrigger>
