@@ -1,8 +1,10 @@
 import { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
-import type { HttpClient } from '@l2beat/shared'
+import { HttpClient } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import { createServer } from 'http'
+import type { AddressInfo } from 'net'
 import { CropsApiProbe } from './CropsApiProbe'
 
 // The probe's fields are what the Kibana alerts threshold on, so each test
@@ -54,16 +56,51 @@ describe(CropsApiProbe.name, () => {
     )
   })
 
-  it('reports an answer that came through the public API server', async () => {
-    const answer = new Response(JSON.stringify(live('0x01')), { status: 200 })
-    Object.defineProperty(answer, 'redirected', { value: true })
-    const http = mockObject<HttpClient>({
-      fetchRaw: mockFn().resolvesTo(answer),
+  // The real client against a real server: a mocked response would carry
+  // redirect details that the client's own response wrapper drops.
+  describe('through the real HTTP client', () => {
+    let baseUrl: string
+    let close: () => void
+
+    beforeEach(async () => {
+      const server = createServer((req, res) => {
+        if (req.url === '/published') {
+          res.writeHead(307, { location: '/files' }).end()
+          return
+        }
+        res
+          .writeHead(200, { 'content-type': 'application/json' })
+          .end(JSON.stringify(live('0x01')))
+      })
+      server.listen(0)
+      await new Promise((resolve) => server.once('listening', resolve))
+      baseUrl = `http://localhost:${(server.address() as AddressInfo).port}`
+      close = () => server.close()
     })
 
-    const result = await createProbe(http, '0x01').probe()
+    afterEach(() => close())
 
-    expect(result).toEqual(expect.subset({ ok: true, redirected: true }))
+    it('reports an answer that came through a redirect', async () => {
+      const probe = createProbe(
+        new HttpClient(),
+        '0x01',
+        `${baseUrl}/published`,
+      )
+
+      const result = await probe.probe()
+
+      expect(result).toEqual(
+        expect.subset({ ok: true, redirected: true, inSync: true }),
+      )
+    })
+
+    it('reports a direct answer as not redirected', async () => {
+      const probe = createProbe(new HttpClient(), '0x01', `${baseUrl}/files`)
+
+      const result = await probe.probe()
+
+      expect(result).toEqual(expect.subset({ ok: true, redirected: false }))
+    })
   })
 
   it('fails on an error status', async () => {
@@ -120,7 +157,11 @@ function answers(status: number, body: unknown) {
 }
 
 /** A probe whose database holds `storedUid` as the chain's attestation. */
-function createProbe(http: HttpClient, storedUid: string | undefined) {
+function createProbe(
+  http: HttpClient,
+  storedUid: string | undefined,
+  url = 'https://crops.test/projects.json',
+) {
   const db = mockObject<Database>({
     cropAttestation: mockObject<Database['cropAttestation']>({
       find: mockFn().resolvesTo(
@@ -128,5 +169,5 @@ function createProbe(http: HttpClient, storedUid: string | undefined) {
       ),
     }),
   })
-  return new CropsApiProbe(db, http, 1000, Logger.SILENT)
+  return new CropsApiProbe(db, http, url, 1000, Logger.SILENT)
 }

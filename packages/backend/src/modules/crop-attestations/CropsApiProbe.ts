@@ -6,7 +6,8 @@ import { v } from '@l2beat/validate'
 import { TimeLoop } from '../../tools/TimeLoop'
 
 /** The URL integrators are told to use. */
-const PUBLISHED_CROPS_URL = 'https://api.ethbeat.org/v1/crops/projects.json'
+export const PUBLISHED_CROPS_URL =
+  'https://api.ethbeat.org/v1/crops/projects.json'
 
 /** Kibana alerts and dashboards filter on this text, so it must not change. */
 export const PROBED_MESSAGE = 'CROPS API probed'
@@ -57,6 +58,7 @@ export class CropsApiProbe extends TimeLoop {
   constructor(
     private readonly db: Database,
     private readonly http: HttpClient,
+    private readonly url: string,
     intervalMs: number,
     logger: Logger,
   ) {
@@ -77,13 +79,13 @@ export class CropsApiProbe extends TimeLoop {
     const expectedUid = (await this.db.cropAttestation.find())?.uid ?? null
     const start = Date.now()
     try {
-      const res = await this.http.fetchRaw(PUBLISHED_CROPS_URL, {})
+      const { res, redirected } = await this.fetchFollowingOneRedirect()
       if (!res.ok) {
         await res.body?.cancel()
         return {
           ok: false,
           status: res.status,
-          redirected: res.redirected,
+          redirected,
           durationMs: Date.now() - start,
           expectedUid,
           inSync: false,
@@ -95,7 +97,7 @@ export class CropsApiProbe extends TimeLoop {
       return {
         ok: true,
         status: res.status,
-        redirected: res.redirected,
+        redirected,
         durationMs: Date.now() - start,
         ageSeconds: UnixTime.now() - body.generatedAt,
         commit: body.commit,
@@ -113,5 +115,20 @@ export class CropsApiProbe extends TimeLoop {
         error: error instanceof Error ? error.message : String(error),
       }
     }
+  }
+
+  /**
+   * Follows the redirect by hand, because `HttpClient` rebuilds every
+   * response and `Response.redirected` does not survive that.
+   */
+  private async fetchFollowingOneRedirect() {
+    const first = await this.http.fetchRaw(this.url, { redirect: 'manual' })
+    const location = first.headers.get('location')
+    if (first.status < 300 || first.status >= 400 || !location) {
+      return { res: first, redirected: false }
+    }
+    await first.body?.cancel()
+    const res = await this.http.fetchRaw(new URL(location, this.url).href, {})
+    return { res, redirected: true }
   }
 }

@@ -3,7 +3,7 @@ import { HttpClient, readCurrentCropAttestation } from '@l2beat/shared'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { CropAttestationSync } from './CropAttestationSync'
 import { CropsApiDeployer } from './CropsApiDeployer'
-import { CropsApiProbe } from './CropsApiProbe'
+import { CropsApiProbe, PUBLISHED_CROPS_URL } from './CropsApiProbe'
 
 const INTERVAL_MS = 5 * 60 * 1000
 
@@ -58,7 +58,13 @@ export function createCropAttestationsModule({
   )
 
   // Its own loop, so a failing RPC read in the sync does not stop the probe
-  const probe = new CropsApiProbe(db, http, INTERVAL_MS, logger)
+  const probe = new CropsApiProbe(
+    db,
+    http,
+    PUBLISHED_CROPS_URL,
+    INTERVAL_MS,
+    logger,
+  )
 
   return {
     start: () => {
