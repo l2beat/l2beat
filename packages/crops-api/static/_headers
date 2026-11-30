@@ -1,3 +1,8 @@
 /*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=60
+
+# The file name carries Scalar's version, so a new version is a new URL
+/scalar-*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

@@ -74,7 +74,7 @@ HOST=https://crops-staging.l2beat.com
 curl -si $HOST/v1/crops.json | head -20
 curl -si $HOST/v1/project/uniswapv3.json | head -20
 curl -si $HOST/v1/openapi.json | head -20
-curl -si $HOST/ | head -20                     # Swagger UI
+curl -si $HOST/ | head -20                     # API reference (Scalar)
 # any reviewed contract address is a hit
 curl -si $HOST/v1/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json | head -20
 # a missing address is an empty 404
@@ -82,4 +82,13 @@ curl -si $HOST/v1/address/1/0x0000000000000000000000000000000000000000.json
 ```
 
 Every response, including the 404, must carry `access-control-allow-origin: *`
-and `cache-control: public, max-age=60` from `static/_headers`.
+and `cache-control: public, max-age=60` from `static/_headers`. The one
+exception is the docs page's Scalar bundle, `/scalar-<version>.js`, cached for
+a year because its URL changes with the version.
+
+## API reference
+
+`/` renders `v1/openapi.json` with [Scalar](https://github.com/scalar/scalar).
+Its standalone bundle is kept in `vendor/`, byte for byte the file npm publishes,
+and copied into `./out` by `pnpm generate`. To upgrade it, follow the comment
+in `src/scalar.ts`.

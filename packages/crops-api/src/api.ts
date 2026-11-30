@@ -173,7 +173,7 @@ export const CROPS_API_ROUTES: CropsApiRoute[] = [
   {
     key: 'address',
     path: '/v1/address/{chainId}/{address}.json',
-    summary: 'Which protocol is this address?',
+    summary: "Find an address's protocols",
     description:
       'The reviewed protocols a contract, proxy implementation or permission holder belongs to, with a rating per property. A shared contract lists every protocol that claims it, each once, with the name that protocol gives it.',
     params: [
@@ -194,7 +194,7 @@ export const CROPS_API_ROUTES: CropsApiRoute[] = [
   {
     key: 'project',
     path: '/v1/project/{id}.json',
-    summary: 'Everything about one protocol',
+    summary: 'Get a protocol',
     description:
       'The CROPS evaluations of one protocol, with the reasoning behind each rating.',
     params: [
@@ -210,7 +210,7 @@ export const CROPS_API_ROUTES: CropsApiRoute[] = [
   {
     key: 'crops',
     path: '/v1/crops.json',
-    summary: 'All reviewed protocols',
+    summary: 'List reviewed protocols',
     description:
       'Every reviewed protocol in one response, with the full CROPS evaluations and the attestation that names them.',
     params: [],

@@ -20,12 +20,10 @@
     "@l2beat/config": "workspace:*",
     "@l2beat/shared": "workspace:*",
     "@l2beat/shared-pure": "workspace:*",
-    "@l2beat/validate": "workspace:*",
-    "swagger-ui-dist": "^5.29.1"
+    "@l2beat/validate": "workspace:*"
   },
   "devDependencies": {
     "@l2beat/typescript-config": "workspace:*",
-    "@types/swagger-ui-dist": "^3.30.6",
     "tsx": "^4.23.0"
   }
 }
