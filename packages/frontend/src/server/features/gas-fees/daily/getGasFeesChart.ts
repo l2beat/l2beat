@@ -1,10 +1,7 @@
-import {
-  GAS_FEES_CHAIN_IDS,
-  gasFeesTokenOf,
-  UnixTime,
-} from '@l2beat/shared-pure'
+import { gasFeesTokenOf, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { ChartRange } from '~/utils/range/range'
+import { GAS_FEES_CHART_KEYS } from '../chains'
 import { eachDay, toDayRange } from '../days'
 import { sum } from '../math'
 import { hasPriorityFees } from './feeRules'
@@ -23,7 +20,7 @@ export const GasFeesChartParams = v.object({
 })
 export type GasFeesChartParams = v.infer<typeof GasFeesChartParams>
 
-/** A timestamp, then a value per chain in GAS_FEES_CHAIN_IDS order, then the L2s combined */
+/** A timestamp, then a value per key of GAS_FEES_CHART_KEYS, in its order */
 type GasFeesChartRow = [number, ...(number | null)[]]
 
 export interface GasFeesChartData {
@@ -65,12 +62,11 @@ export function toChartData(
       ]),
     }
   }
-  const columnCount = GAS_FEES_CHAIN_IDS.length + 1
   const rows = dates.flatMap((ts, i): GasFeesChartRow[] => {
     const weekEnd = (dates.length - 1 - i) % WEEK === 0
     if (!weekEnd && !isFirstOfMonth(ts)) return []
     const week = daily.slice(Math.max(0, i - WEEK + 1), i + 1)
-    const averages = Array.from({ length: columnCount }, (_, column) =>
+    const averages = GAS_FEES_CHART_KEYS.map((_, column) =>
       weekAverage(week.flatMap((d) => d[column] ?? [])),
     )
     return [[ts, ...averages.map(round)]]
@@ -105,13 +101,14 @@ function dayColumns(days: GasFeesDay[], metric: GasFeesMetric): DayColumn[] {
   // A week's average fee is its fees over its transactions, not the mean of its days'
   const weightOf = (chainDays: GasFeesDay[]) =>
     metric === 'avgFee' ? sum(chainDays.map((d) => d.txCount)) : 1
-  return [
-    ...GAS_FEES_CHAIN_IDS.map((chain) => ({
-      value: values.get(chain) ?? null,
-      weight: weightOf(days.filter((d) => d.chain === chain)),
-    })),
-    { value: combineL2s(l2Days, metric, values), weight: weightOf(l2Days) },
-  ]
+  return GAS_FEES_CHART_KEYS.map((key) =>
+    key === 'l2s'
+      ? { value: combineL2s(l2Days, metric, values), weight: weightOf(l2Days) }
+      : {
+          value: values.get(key) ?? null,
+          weight: weightOf(days.filter((d) => d.chain === key)),
+        },
+  )
 }
 
 function combineL2s(

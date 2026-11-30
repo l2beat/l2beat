@@ -5,11 +5,16 @@ import {
   ChartTooltipTitle,
   ChartTooltipWrapper,
 } from '~/components/core/chart/ChartTooltip'
-import { TooltipHeader } from '~/components/core/tooltip/TooltipParts'
+import {
+  TooltipHeader,
+  TooltipRow,
+} from '~/components/core/tooltip/TooltipParts'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatTimestamp } from '~/utils/dates'
 import { formatShare } from './liquidStakingTvlFormat'
 import { type TvlLayer, type TvlScope, VIEWS } from './liquidStakingTvlLayers'
+
+const MAX_PROTOCOL_ROWS = 10
 
 export function LiquidStakingTvlTooltip({
   row,
@@ -32,6 +37,8 @@ export function LiquidStakingTvlTooltip({
   const protocols = drawn
     .filter(({ role }) => role === 'protocol')
     .sort((a, b) => b.value - a.value)
+  const shown = protocols.slice(0, MAX_PROTOCOL_ROWS)
+  const hidden = protocols.slice(MAX_PROTOCOL_ROWS)
   const others = drawn.find(({ role }) => role === 'others')
   const notStaked = drawn.find(({ role }) => role === 'notStaked')
 
@@ -51,9 +58,21 @@ export function LiquidStakingTvlTooltip({
           />
         )}
         <div className="mt-2 flex flex-col gap-2">
-          {protocols.map(({ key, value }) => (
+          {shown.map(({ key, value }) => (
             <Row key={key} name={key} value={value} total={total} unit={unit} />
           ))}
+          {hidden.length > 0 && (
+            <TooltipRow
+              label={`+${hidden.length} more`}
+              labelClassName="text-secondary"
+            >
+              <Value
+                value={hidden.reduce((sum, { value }) => sum + value, 0)}
+                total={total}
+                unit={unit}
+              />
+            </TooltipRow>
+          )}
           {others && (
             <div className="border-divider border-t pt-2">
               <Row
@@ -86,31 +105,33 @@ export function LiquidStakingTvlTooltip({
   )
 }
 
-function Row({
-  name,
-  value,
-  total,
-  unit,
-}: {
-  name: string
+interface RowValue {
   value: number
   /** What the value is a share of. */
   total: number | null
   unit: ChartUnit
-}) {
-  const share = formatShare(value, total)
+}
+
+function Row({ name, ...value }: RowValue & { name: string }) {
   return (
     <ChartTooltipRow name={name} gap="gap-x-3" wrapLabel={false}>
-      <span className="flex items-baseline gap-1 whitespace-nowrap">
-        <span className="font-medium text-label-value-15 text-primary tabular-nums">
-          {formatCurrency(value, unit)}
-        </span>
-        {share !== undefined && (
-          <span className="font-medium text-label-value-13 text-secondary tabular-nums">
-            {share}
-          </span>
-        )}
-      </span>
+      <Value {...value} />
     </ChartTooltipRow>
+  )
+}
+
+function Value({ value, total, unit }: RowValue) {
+  const share = formatShare(value, total)
+  return (
+    <span className="flex items-baseline gap-1 whitespace-nowrap">
+      <span className="font-medium text-label-value-15 text-primary tabular-nums">
+        {formatCurrency(value, unit)}
+      </span>
+      {share !== undefined && (
+        <span className="font-medium text-label-value-13 text-secondary tabular-nums">
+          {share}
+        </span>
+      )}
+    </span>
   )
 }
