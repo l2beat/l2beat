@@ -19,7 +19,7 @@ Researchers, builders and the projects we assess reuse and scrutinize our work, 
 
 ## Rules for working in this repo
 
-- Do not split `eth_getLogs` requests by block range in calling code. `RpcClientCompat` halves a range itself when the RPC reports a limit, and a fixed step multiplies requests on RPCs that have no block-range limit.
+- Do not split `eth_getLogs` requests by block range in calling code. `RpcClient` halves a range itself when the RPC reports a limit, and a fixed step multiplies requests on RPCs that have no block-range limit.
 - Gate e2e perf ratchets on counts of the work (layouts, restyled elements, boxes, layers), and log times without a ceiling. Why: GitHub's runners come with different CPUs, so the same commit times up to 2.5× apart, in CPU time as much as wall time. More in `packages/frontend/e2e/README.md`.
 - Before building, changing or reviewing frontend UI, read `packages/frontend/DESIGN.md`: the design owner's fixed rules, which override reviewer and design-council suggestions.
 - When the same correction comes up twice, make it a lint rule and not another line here: a check is enforced, prose is not. See `lint/README.md`.

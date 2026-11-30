@@ -1,5 +1,5 @@
 import { Logger } from '@l2beat/backend-tools'
-import { HttpClient, RpcClientCompat } from '@l2beat/shared'
+import { HttpClient, RpcClient } from '@l2beat/shared'
 import { providers } from 'ethers'
 import { type EthereumDaTracking, matchDaTracking } from './daTracking'
 
@@ -145,7 +145,7 @@ async function getTrackedTopicsByTx(
   if (topics.length === 0) {
     return { topicsByTx, topicsChecked: true }
   }
-  const rpc = RpcClientCompat.create({
+  const rpc = RpcClient.create({
     url: rpcUrl,
     chain: 'ethereum',
     http: new HttpClient(),

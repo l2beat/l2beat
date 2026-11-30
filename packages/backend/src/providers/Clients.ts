@@ -14,7 +14,7 @@ import {
   type LogsClient,
   MulticallV3Client,
   type RetryHandlerVariant,
-  RpcClientCompat,
+  RpcClient,
   RpcMetricsAggregator,
   StarkexClient,
   StarknetClient,
@@ -63,7 +63,7 @@ export function initClients(config: Config, logger: Logger): Clients {
     timeout?: number
     maxBatchSize?: number
   }): IRpcClient {
-    return RpcClientCompat.create({
+    return RpcClient.create({
       ...options,
       http,
       stepDownOnThrottle: config.rpcStepDownOnThrottle,

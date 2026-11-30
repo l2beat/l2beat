@@ -1,11 +1,11 @@
 import { MetricsAggregator } from '@l2beat/backend-tools'
 import { assert, Bytes, type EthereumAddress } from '@l2beat/shared-pure'
-import type { ClientCoreDependencies } from '../../clients/ClientCore'
+import type { ClientCoreDependencies } from '../clients/ClientCore'
 import type {
   MulticallV3Client,
   MulticallV3Response,
-} from '../../clients/rpc/multicall/MulticallV3Client'
-import type { RpcMetricsAggregator } from '../../clients/rpc/RpcMetricsAggregator'
+} from '../clients/rpc/multicall/MulticallV3Client'
+import type { RpcMetricsAggregator } from '../clients/rpc/RpcMetricsAggregator'
 import type {
   CallParameters,
   EVMBlock,
@@ -13,14 +13,14 @@ import type {
   EVMFeeHistory,
   EVMLog,
   EVMTransaction,
-} from '../../clients/rpc/types'
+} from '../clients/rpc/types'
 import type {
   BlockClient,
   BlockHeader,
   LogsClient,
   LogsTopicFilter,
-} from '../../clients/types'
-import { RetryHandler } from '../../tools'
+} from '../clients/types'
+import { RetryHandler } from '../tools'
 import {
   EthRpcClient,
   hasErrorStatus,
@@ -30,8 +30,8 @@ import {
   type RpcLog,
   type RpcReceipt,
   type RpcTransaction,
-} from '../EthRpcClient'
-import { Http } from '../Http'
+} from './EthRpcClient'
+import { Http } from './Http'
 
 /**
  * The RPC answered `null`: it has not got the block or transaction. A node
@@ -118,7 +118,7 @@ export interface IRpcClient extends BlockClient, LogsClient {
   ): Promise<MulticallV3Response[]>
 }
 
-export class RpcClientCompat implements IRpcClient {
+export class RpcClient implements IRpcClient {
   constructor(
     private ethRpcClient: EthRpcClient,
     readonly chain: string,
@@ -127,7 +127,7 @@ export class RpcClientCompat implements IRpcClient {
 
   static create(deps: Dependencies) {
     const logger = deps.logger
-      .for(RpcClientCompat.name)
+      .for(RpcClient.name)
       .tag({ source: deps.chain, chain: deps.chain })
     const http = new Http({
       logger,
@@ -142,12 +142,12 @@ export class RpcClientCompat implements IRpcClient {
       deps.timeout,
       deps.rpcMetricsAggregator?.createRecorder({
         rpcChain: deps.chain,
-        rpcClient: RpcClientCompat.name,
+        rpcClient: RpcClient.name,
       }),
       { maxBatchSize: deps.maxBatchSize, logger },
       RetryHandler.create(deps.retryStrategy, logger.tag({ tag: deps.chain })),
     )
-    return new RpcClientCompat(client, deps.chain, deps.multicallClient)
+    return new RpcClient(client, deps.chain, deps.multicallClient)
   }
 
   async getLatestBlockNumber(): Promise<number> {
@@ -336,7 +336,7 @@ export class RpcClientCompat implements IRpcClient {
       blockNumber === 'latest' ? 'latest' : BigInt(blockNumber),
     )
     if (result.reverted) {
-      // The node's own words, which callers read as RpcClient gave them
+      // The node's own words, which callers read as the old client gave them
       throw new Error(result.reason, {
         cause: { to: callParams.to, blockNumber },
       })
@@ -367,7 +367,7 @@ export class RpcClientCompat implements IRpcClient {
 
 /**
  * The RPC answered that the range holds too many logs. Sent with an HTTP
- * error status it is a refusal like any other, which RpcClient retried.
+ * error status it is a refusal like any other, which the old client retried.
  */
 function isLimitAnswer(error: unknown): boolean {
   return (
@@ -380,7 +380,7 @@ function isLimitAnswer(error: unknown): boolean {
 }
 
 /**
- * Lowercase, as the RPC sends it and as RpcClient passed it on: callers of
+ * Lowercase, as the RPC sends it and as the old client passed it on: callers of
  * IRpcClient compare and store these strings as they are
  */
 function rpcAddress(address: EthereumAddress): string {
