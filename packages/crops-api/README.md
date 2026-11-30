@@ -63,10 +63,14 @@ live API serves the current attestation, which changes without a commit. Run it
 manually with the `environment` input to deploy `staging` or `production`, and
 `force` to skip the change check.
 
-| Environment | Worker              | Hostname                   | Route                        | Wrangler command                   |
-| ----------- | ------------------- | -------------------------- | ---------------------------- | ---------------------------------- |
-| production  | `crops-api`         | `crops.ethbeat.org`        | `api.ethbeat.org/v1/crops/*` | `wrangler deploy --env production` |
-| staging     | `crops-api-staging` | `crops-staging.l2beat.com` | none                         | `wrangler deploy --env staging`    |
+| Environment | Worker                 | Hostname                   | Route                        | Wrangler command                   |
+| ----------- | ---------------------- | -------------------------- | ---------------------------- | ---------------------------------- |
+| production  | `crops-api-production` | `crops.ethbeat.org`        | `api.ethbeat.org/v1/crops/*` | `wrangler deploy --env production` |
+| staging     | `crops-api-staging`    | `crops-staging.l2beat.com` | none                         | `wrangler deploy --env staging`    |
+
+The production Worker is not called `crops-api`: wrangler names an
+environment's Worker after the environment, so `--env production` deploys
+`crops-api-production`. That is the name to pick in the dashboard.
 
 The hostnames are custom domains and the route is a Workers route. Both are
 attached to the Workers once by hand, not declared in `wrangler.jsonc`.
@@ -101,7 +105,7 @@ a person has to do this once:
    certificate is pending. The hostname must not already have a DNS record.
 6. Run the verification below against staging.
 7. After the first production deploy from `main`, repeat step 5 for the
-   `crops-api` Worker with `crops.ethbeat.org`.
+   `crops-api-production` Worker with `crops.ethbeat.org`.
 8. Put the API under the public API's host. Do it in this order: a 404 from
    these URLs means "not reviewed" to an integrator, and the docs promise no
    rate limit, so neither may be published before it is true.
@@ -119,7 +123,8 @@ a person has to do this once:
       `public-api`, then check the Worker has the files:
       `curl -si https://crops.ethbeat.org/v1/crops/projects.json` answers 200.
    4. Add the route: `ethbeat.org` zone → Workers Routes → Add route, enter
-      `api.ethbeat.org/v1/crops/*` and pick the `crops-api` Worker.
+      `api.ethbeat.org/v1/crops/*` and pick the `crops-api-production`
+      Worker.
    5. Run "Verification of the production route" below.
    6. Set `DEPLOY_FRONTEND_PROD_ENABLED` back to `true` and run the
       `deploy-frontend` workflow.
