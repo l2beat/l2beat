@@ -22,6 +22,9 @@ export function renderApiMigrationGuideMarkdown(
       .map((fact) => `- ${fact.label}: ${fact.value}. ${fact.detail}.`)
       .join('\n'),
     ...guide.migration.intro,
+    `## ${guide.agentPrompt.title}`,
+    guide.agentPrompt.text,
+    `\`\`\`text\n${guide.agentPrompt.prompt}\n\`\`\``,
     '## Old and new endpoints',
     table(
       ['Old endpoint', 'New endpoint'],
