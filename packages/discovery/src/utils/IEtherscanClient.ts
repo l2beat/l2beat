@@ -66,6 +66,8 @@ export interface ContractSource {
   files: Record<string, string>
   remappings: string[]
   libraries: Record<string, EthereumAddress>
+  // The configured explorer that returned a verified source.
+  explorer?: string
   compilerSettings?: {
     optimizer?: { enabled?: boolean; runs?: number }
     evmVersion?: string
@@ -100,6 +102,6 @@ export function getExplorerClient(
   httpClient: HttpClient,
   configs: ExplorerConfig[],
   logger: Logger = Logger.SILENT,
-): IEtherscanClient {
+): CombiningEtherscanClient {
   return new CombiningEtherscanClient(httpClient, configs, logger)
 }
