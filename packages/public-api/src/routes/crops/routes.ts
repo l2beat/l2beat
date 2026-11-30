@@ -7,9 +7,6 @@ import {
 import type { Application } from 'express'
 import { CACHE_CONTROL_ERROR, type OpenApi } from '../../OpenApi'
 
-/** The host that serves the CROPS files on every path, with no route needed. */
-const CROPS_FILES_ORIGIN = 'https://crops.ethbeat.org'
-
 export const CROPS_TAG_DESCRIPTION =
   'Endpoints for CROPS reviews of protocols. Static files: no rate limit, and a 404 has an empty body'
 
@@ -28,9 +25,10 @@ export function addCropsRoutes(openapi: OpenApi, app: Application) {
   // rather than answered 404, so a lost route costs a hop, not the API.
   app.get('/v1/crops/*path', (req, res) => {
     res.setHeader('Cache-Control', CACHE_CONTROL_ERROR)
-    // The slash after the host is written here, not taken from the request,
-    // so nothing in the path can become part of the host
-    res.redirect(307, `${CROPS_FILES_ORIGIN}/${req.path.slice(1)}`)
+    // crops.ethbeat.org serves the files on every path, with no route needed.
+    // The host and the slash after it are written here, not taken from the
+    // request, so nothing in the path can become part of the host.
+    res.redirect(307, `https://crops.ethbeat.org/${req.path.slice(1)}`)
   })
 }
 
