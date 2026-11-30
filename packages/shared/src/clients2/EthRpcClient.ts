@@ -7,7 +7,6 @@ import {
   RpcBatcher,
   type RpcBatcherOptions,
 } from '../clients/rpc/RpcBatcher'
-import { isLimitExceededError } from '../clients/rpc/RpcClient'
 import type { RpcMetricsRecorder } from '../clients/rpc/RpcMetricsAggregator'
 import type { RetryHandler } from '../tools/RetryHandler'
 import type { Http, HttpResponse } from './Http'
@@ -794,5 +793,14 @@ function isRevert(e: unknown): e is Error {
       e.message.includes('revert') ||
       e.message.includes('reverted') ||
       e.message.includes('gas required exceeds allowance'))
+  )
+}
+
+export function isLimitExceededError({ message }: { message: string }) {
+  return (
+    message.includes('Log response size exceeded') ||
+    message.includes('query exceeds max block range 100000') ||
+    message.includes('eth_getLogs is limited to a 10,000 range') ||
+    message.includes('returned more than 10000')
   )
 }

@@ -5,10 +5,6 @@ import type {
   MulticallV3Client,
   MulticallV3Response,
 } from '../../clients/rpc/multicall/MulticallV3Client'
-import {
-  isLimitExceededError,
-  NotFoundOnRpcError,
-} from '../../clients/rpc/RpcClient'
 import type { RpcMetricsAggregator } from '../../clients/rpc/RpcMetricsAggregator'
 import type {
   CallParameters,
@@ -28,6 +24,7 @@ import { RetryHandler } from '../../tools'
 import {
   EthRpcClient,
   hasErrorStatus,
+  isLimitExceededError,
   type RpcBlock,
   type RpcBlockWithTransactions,
   type RpcLog,
@@ -35,6 +32,15 @@ import {
   type RpcTransaction,
 } from '../EthRpcClient'
 import { Http } from '../Http'
+
+/**
+ * The RPC answered `null`: it has not got the block or transaction. A node
+ * behind a load balancer can trail the chain by a block, so a caller at the
+ * head may wait for it, where any other parsing failure is a real one
+ */
+export class NotFoundOnRpcError extends Error {
+  override name = 'NotFoundOnRpcError'
+}
 
 export interface Receipt {
   blockHash?: string
