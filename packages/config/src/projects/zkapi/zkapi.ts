@@ -11,7 +11,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
@@ -247,15 +247,15 @@ export const zkapi: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The app signs only the one vault call each button authorizes.',
         },
       },

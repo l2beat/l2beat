@@ -10,7 +10,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -385,15 +385,15 @@ export const privacyBoost: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
         },
       },

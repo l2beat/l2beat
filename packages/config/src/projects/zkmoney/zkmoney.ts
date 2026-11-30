@@ -13,7 +13,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -406,15 +406,15 @@ export const zkmoney: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The Desktop release has no updater, so its code changes only when the user installs another.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The reviewed release builds no refund and takes no transaction from a server.',
         },
       },

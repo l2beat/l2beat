@@ -676,19 +676,6 @@ const ENTRY: ProjectPrivacyEntry = {
     value: 'Infinite',
     sentiment: 'good',
     description: 'The pools are immutable.',
-    channels: {
-      onchain: {
-        value: 'Infinite',
-        sentiment: 'good',
-        text: 'The pools are immutable.',
-      },
-      app: { value: 'Infinite', sentiment: 'good', text: 'The app is pinned.' },
-      servers: {
-        value: 'Infinite',
-        sentiment: 'good',
-        text: 'The proof binds the recipient.',
-      },
-    },
     walkawayTest: { passed: true },
   },
   trustedSetup: {

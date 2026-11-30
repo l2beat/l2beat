@@ -11,7 +11,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -248,15 +248,15 @@ export const privacyPools: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: 'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'Relayers cannot change recipient or fee, which the proof binds.',
         },
       },

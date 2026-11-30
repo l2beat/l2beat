@@ -3,7 +3,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -112,15 +112,15 @@ export const fluidkey: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: "Fluidkey's server builds every send, and the app shows the server's own account of it before signing.",
         },
       },

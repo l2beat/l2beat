@@ -4,7 +4,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
@@ -212,15 +212,15 @@ export const strk20: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
         },
       },

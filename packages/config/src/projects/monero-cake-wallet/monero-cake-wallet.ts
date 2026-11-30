@@ -3,7 +3,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import type { BaseProject } from '../../types'
@@ -131,15 +131,15 @@ export const moneroCakeWallet: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The reviewed APK, checked by its hash, changes only when the user installs another release.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: 'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
         },
       },

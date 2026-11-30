@@ -1459,30 +1459,9 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
   sinceTimestamp: UnixTime
 }
 
-/**
- * The time a user has before anyone else can move their funds or block their
- * exit, over three channels. Author with definePrivacyExitWindow, which takes
- * the value from the channel with the shortest delay. The cell shows only that
- * value, the tooltip each channel.
- */
 export interface PrivacyExitWindow extends ExitWindowRisk {
-  /** The text of the channel that sets the value. */
   description: string
   walkawayTest: PrivacyWalkawayTest
-  channels: Record<PrivacyExitChannel, PrivacyExitChannelValue>
-}
-
-/**
- * `onchain`: the deployed code and everyone it gives a power to. `app`: the
- * code of the app that holds the user's keys, and anyone holding a share of
- * them. `servers`: what the app signs or pays on a server's word, and whoever
- * holds funds in transit.
- */
-export type PrivacyExitChannel = 'onchain' | 'app' | 'servers'
-
-export interface PrivacyExitChannelValue extends TableReadyValue {
-  /** The power behind the value, or why the channel holds none. One sentence. */
-  text: string
 }
 
 export type PrivacyWalkawayTest =

@@ -13,7 +13,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -77,10 +77,9 @@ const tornStaked = discovery.getContractValueBigInt(
   'TORNStaked',
 )
 
-const upgradeDelay = formatSeconds(
-  votingDelay + votingPeriod + executionDelay,
-  { fullUnit: true },
-)
+// From proposal to execution, the shortest time any governance change takes.
+const governanceDelay = votingDelay + votingPeriod + executionDelay
+const upgradeDelay = formatSeconds(governanceDelay, { fullUnit: true })
 
 const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
@@ -370,19 +369,15 @@ export const tornadoCash: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.delay(
-            votingDelay + votingPeriod + executionDelay,
-          ),
+          ...PRIVACY_EXIT_WINDOW.delay(governanceDelay),
           text: `TORN governance can pin another app or upgrade the router's pool registry, which can pull approved tokens, after ${upgradeDelay}.`,
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.delay(
-            votingDelay + votingPeriod + executionDelay,
-          ),
+          ...PRIVACY_EXIT_WINDOW.delay(governanceDelay),
           text: `TORN governance can pin another app in ENS after ${upgradeDelay}, and the pinned app rebuilds from public source.`,
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
         },
       },

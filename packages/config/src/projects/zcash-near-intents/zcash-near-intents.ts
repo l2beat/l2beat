@@ -3,7 +3,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import type { BaseProject } from '../../types'
@@ -161,15 +161,15 @@ export const zcashNearIntents: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'NEAR multisigs can instantly upgrade the intents and Zcash bridge contracts, and single keys can pause them or lock accounts.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The Linux app only links to new releases, so its code changes when the user installs one.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Intents Technology holds every bridged Ethereum deposit in its own accounts, and the app pays the deposit address Vizor's server returns.",
         },
       },

@@ -13,7 +13,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -457,15 +457,15 @@ export const zkmoneyv6: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: 'Aztec v6 sequencers can leave a withdrawal out, and the escape hatch needs a bond nobody has posted.',
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: 'The Desktop release has no updater, so its code changes only when the user installs another.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: 'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
         },
       },

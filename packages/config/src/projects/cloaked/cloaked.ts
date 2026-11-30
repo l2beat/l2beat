@@ -3,7 +3,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -103,15 +103,15 @@ export const cloaked: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.infinite,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           text: "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
         },
       },

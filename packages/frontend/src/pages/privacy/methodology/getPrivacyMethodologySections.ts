@@ -2,10 +2,7 @@ import {
   PRIVACY_ADVERSARIES,
   PRIVACY_ADVERSARY_ORDER,
 } from '@l2beat/config/build/common/privacyAdversaries'
-import {
-  PRIVACY_EXIT_CHANNELS,
-  PRIVACY_EXIT_WINDOW_DAYS,
-} from '@l2beat/config/build/common/privacySummaryValues'
+import { PRIVACY_EXIT_WINDOW_DAYS } from '@l2beat/config/build/common/privacySummaryValues'
 import {
   PRIVACY_TOOLS,
   type PrivacyTool,
@@ -22,10 +19,7 @@ import {
 } from '~/server/markdown/markdown'
 import { TRUSTED_SETUP_FRAMEWORK_LINK } from '~/server/markdown/zkSectionBodies'
 import { PRIVACY_ADVERSARY_VERDICT as VERDICT } from '../adversaries/privacyAdversaryUi'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS as COLUMNS,
-  PRIVACY_EXIT_CHANNEL_UI as EXIT_CHANNELS,
-} from '../privacySummaryColumns'
+import { PRIVACY_COLUMN_DESCRIPTIONS as COLUMNS } from '../privacySummaryColumns'
 import { DELIVERY, VERIFIED_BUILD } from '../referenceAppUi'
 import {
   PRIVACY_ADVICE_ANCHOR,
@@ -161,12 +155,11 @@ export function getPrivacyMethodologySections() {
       ]),
       heading(3, 'Exit window'),
       'The exit window is the time a user has before anyone else can move their funds or block their exit. It counts three channels:',
-      bulletList(
-        PRIVACY_EXIT_CHANNELS.map(
-          (channel) =>
-            `**${EXIT_CHANNELS[channel].label}**: ${EXIT_CHANNELS[channel].description}`,
-        ),
-      ),
+      bulletList([
+        '**Onchain**: the deployed code and everyone it gives a power to, such as multisigs, signers, sequencers and provers.',
+        "**App**: the code of the app that holds the user's keys, and anyone who holds a share of them.",
+        "**Servers**: what the app signs or pays on a server's word, like a transaction, an address or a quote, and whoever holds funds in transit.",
+      ]),
       'A confirmation protects only when the app decodes what it signs on the device, so the user can check it against their request.',
       'The window is the shortest delay over the three channels. A delay counts from the moment its content is fixed and public. A change to the app counts as delayed only for a build anyone can rebuild and compare, loaded through software that checks its hash.',
       "Moving funds is rated on the app the user runs every day. Blocking exit is rated on every path the contracts allow, with emergency effort: another tool, the user's own transactions or an AI agent's help.",

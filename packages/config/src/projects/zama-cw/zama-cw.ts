@@ -9,7 +9,7 @@ import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
   definePrivacyExitWindow,
-  PRIVACY_EXIT_DELAY,
+  PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -418,15 +418,15 @@ export const zamaCw: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_DELAY.none,
+          ...PRIVACY_EXIT_WINDOW.none,
           text: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
         },
         app: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: 'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
         },
         servers: {
-          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
           text: "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
         },
       },
