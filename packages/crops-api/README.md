@@ -1,10 +1,27 @@
 # @l2beat/crops-api
 
-Static site generator for the CROPS API served from
-[crops.ethbeat.org](https://crops.ethbeat.org). Every JSON file is generated at
-build time from `@l2beat/config` and the attester's current attestation, read
-from EAS on Ethereum, and served as-is from Cloudflare Workers static assets, so
-there is no server code and no runtime dependency.
+Static site generator for the CROPS API, published under
+[api.ethbeat.org/v1/crops](https://api.ethbeat.org/docs). Every JSON file is
+generated at build time from `@l2beat/config` and the attester's current
+attestation, read from EAS on Ethereum, and served as-is from Cloudflare
+Workers static assets, so there is no server code and no runtime dependency.
+
+## One host with the public API
+
+Outsiders see one API: `api.ethbeat.org`. That host's origin is
+`packages/public-api`, a server with a database. A Cloudflare Workers route,
+`api.ethbeat.org/v1/crops/*`, hands that one prefix to this Worker instead, so
+the CROPS files are answered at the edge and stay up when the server is down.
+
+- `public-api` lists these routes in its `/docs` and `/openapi`, built from
+  `src/openapi.ts` here, which it imports as `@l2beat/crops-api/openapi`.
+- If the route is missing, a request reaches `public-api`, which redirects it
+  to `crops.ethbeat.org`. The API keeps answering but now depends on that
+  server. The backend's probe logs `redirected: true` when this happens.
+- `crops.ethbeat.org` is the Worker's own host. It serves every file at its
+  current path and at the path it had before the move (`/v1/crops.json`,
+  `/v1/project/{id}.json`, `/v1/address/{chainId}/{address}.json`), so URLs
+  integrators already have keep answering. See `toLegacyPath`.
 
 ## Local development
 
@@ -28,15 +45,16 @@ live API serves the current attestation, which changes without a commit. Run it
 manually with the `environment` input to deploy `staging` or `production`, and
 `force` to skip the change check.
 
-| Environment | Worker              | Hostname                   | Wrangler command                   |
-| ----------- | ------------------- | -------------------------- | ---------------------------------- |
-| production  | `crops-api`         | `crops.ethbeat.org`        | `wrangler deploy --env production` |
-| staging     | `crops-api-staging` | `crops-staging.l2beat.com` | `wrangler deploy --env staging`    |
+| Environment | Worker              | Hostname                   | Route                        | Wrangler command                   |
+| ----------- | ------------------- | -------------------------- | ---------------------------- | ---------------------------------- |
+| production  | `crops-api`         | `crops.ethbeat.org`        | `api.ethbeat.org/v1/crops/*` | `wrangler deploy --env production` |
+| staging     | `crops-api-staging` | `crops-staging.l2beat.com` | none                         | `wrangler deploy --env staging`    |
 
-The hostnames are custom domains attached to the Workers once by hand, not
-declared in `wrangler.jsonc`. Declaring them would make wrangler list the
-zone's routes on every deploy, and the deploy token deliberately has no zone
-rights. A custom domain survives every later deploy of the same Worker.
+The hostnames are custom domains and the route is a Workers route. Both are
+attached to the Workers once by hand, not declared in `wrangler.jsonc`.
+Declaring them would make wrangler list the zone's routes on every deploy, and
+the deploy token deliberately has no zone rights. Both survive every later
+deploy of the same Worker.
 
 GitHub only offers manual dispatch for workflows that already exist on `main`.
 Until then, deploy staging from a laptop with the two variables below and
@@ -66,20 +84,32 @@ a person has to do this once:
 6. Run the verification below against staging.
 7. After the first production deploy from `main`, repeat step 5 for the
    `crops-api` Worker with `crops.ethbeat.org`.
+8. Put the API under the public API's host. In the dashboard open the
+   `ethbeat.org` zone → Workers Routes → Add route, enter
+   `api.ethbeat.org/v1/crops/*` and pick the `crops-api` Worker. Then check
+   that no rate limiting or cache rule on `api.ethbeat.org` applies to
+   `/v1/crops/`: the API promises no rate limit.
 
 ### Verification after a deploy
 
 ```sh
 HOST=https://crops-staging.l2beat.com
-curl -si $HOST/v1/crops.json | head -20
-curl -si $HOST/v1/project/uniswapv3.json | head -20
-curl -si $HOST/v1/openapi.json | head -20
+curl -si $HOST/v1/crops/projects.json | head -20
+curl -si $HOST/v1/crops/project/uniswapv3.json | head -20
+curl -si $HOST/v1/crops/openapi.json | head -20
 curl -si $HOST/ | head -20                     # Swagger UI
 # any reviewed contract address is a hit
-curl -si $HOST/v1/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json | head -20
+curl -si $HOST/v1/crops/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json | head -20
 # a missing address is an empty 404
-curl -si $HOST/v1/address/1/0x0000000000000000000000000000000000000000.json
+curl -si $HOST/v1/crops/address/1/0x0000000000000000000000000000000000000000.json
+# the paths from before the move still answer
+curl -si $HOST/v1/crops.json | head -20
 ```
 
 Every response, including the 404, must carry `access-control-allow-origin: *`
 and `cache-control: public, max-age=60` from `static/_headers`.
+
+Once the production route is in place, repeat the `/v1/crops/` checks with
+`HOST=https://api.ethbeat.org`. An answer with `server: cloudflare` and no
+`location` header came from the Worker; a `307` came from `public-api`, which
+means the route is not matching.

@@ -1,5 +1,3 @@
-import type { Project, ProjectGarden, ResolvedCrops } from '@l2beat/config'
-import { measureOssificationBand } from '@l2beat/shared'
 import { type Validator, v } from '@l2beat/validate'
 import {
   CropSentimentSchema,
@@ -13,6 +11,8 @@ import {
 // generated file is parsed with them in tests. Objects are strict so a field
 // config adds but the spec does not know fails the test instead of leaking.
 // `meta({ description })` reaches the OpenAPI document.
+// Nothing here may import @l2beat/shared: the public API loads this file to
+// document the routes, and must not load the RPC clients with it.
 
 /** API responses link to production whatever host served them. */
 export const SITE_ORIGIN = 'https://ethbeat.org'
@@ -139,26 +139,38 @@ export const AddressResponseSchema = v.strictObject({
 })
 export type AddressResponse = v.infer<typeof AddressResponseSchema>
 
-/** Everything published under OpenAPI components.schemas, by the name a $ref uses. */
+/**
+ * Everything published under OpenAPI components.schemas, by the name a $ref
+ * uses. Every name says CROPS, because the public API lists these beside its
+ * own schemas and has a `Project` already.
+ */
 export const CROPS_API_SCHEMAS = {
-  AttestationsMeta: CropsAttestationsMetaSchema,
+  CropsAttestationsMeta: CropsAttestationsMetaSchema,
   CropEvaluation: ResolvedCropEvaluationSchema,
   Crops: ResolvedCropsSchema,
   CropsSummary: CropsSummarySchema,
-  Attestation: CropsApiAttestationSchema,
-  Project: CropsApiProjectSchema,
-  CropsResponse: CropsResponseSchema,
-  ProjectResponse: ProjectResponseSchema,
-  AddressMatch: AddressMatchSchema,
-  AddressResponse: AddressResponseSchema,
+  CropsAttestation: CropsApiAttestationSchema,
+  CropsProject: CropsApiProjectSchema,
+  CropsProjectsResponse: CropsResponseSchema,
+  CropsProjectResponse: ProjectResponseSchema,
+  CropsAddressMatch: AddressMatchSchema,
+  CropsAddressResponse: AddressResponseSchema,
 } satisfies Record<string, Validator<unknown>>
 export type CropsApiSchemaName = keyof typeof CROPS_API_SCHEMAS
 
 export type CropsApiRouteKey = 'address' | 'project' | 'crops'
 
+/**
+ * Every route lives under this path of the public API's host, so one
+ * Cloudflare route can hand the whole prefix to the static files.
+ */
+export const CROPS_API_BASE_PATH = '/v1/crops'
+
 export interface CropsApiRoute {
   key: CropsApiRouteKey
-  /** OpenAPI template, e.g. `/v1/project/{id}.json`. */
+  /** Names the operation in generated clients, so it must stay unique and stable. */
+  operationId: string
+  /** OpenAPI template, e.g. `/v1/crops/project/{id}.json`. */
   path: string
   summary: string
   description: string
@@ -172,7 +184,8 @@ export interface CropsApiRoute {
 export const CROPS_API_ROUTES: CropsApiRoute[] = [
   {
     key: 'address',
-    path: '/v1/address/{chainId}/{address}.json',
+    operationId: 'getCropsByAddress',
+    path: `${CROPS_API_BASE_PATH}/address/{chainId}/{address}.json`,
     summary: 'Which protocol is this address?',
     description:
       'The reviewed protocols a contract, proxy implementation or permission holder belongs to, with a rating per property. A shared contract lists every protocol that claims it, each once, with the name that protocol gives it.',
@@ -188,12 +201,13 @@ export const CROPS_API_ROUTES: CropsApiRoute[] = [
         description: 'Lowercase 0x-prefixed address.',
       },
     ],
-    result: 'AddressResponse',
+    result: 'CropsAddressResponse',
     notFound: 'The address is not part of any reviewed protocol.',
   },
   {
     key: 'project',
-    path: '/v1/project/{id}.json',
+    operationId: 'getCropsByProject',
+    path: `${CROPS_API_BASE_PATH}/project/{id}.json`,
     summary: 'Everything about one protocol',
     description:
       'The CROPS evaluations of one protocol, with the reasoning behind each rating.',
@@ -204,69 +218,17 @@ export const CROPS_API_ROUTES: CropsApiRoute[] = [
         description: 'The project id or its slug.',
       },
     ],
-    result: 'ProjectResponse',
+    result: 'CropsProjectResponse',
     notFound: 'ETHBEAT has not reviewed this project.',
   },
   {
     key: 'crops',
-    path: '/v1/crops.json',
+    operationId: 'listCropsProjects',
+    path: `${CROPS_API_BASE_PATH}/projects.json`,
     summary: 'All reviewed protocols',
     description:
       'Every reviewed protocol in one response, with the full CROPS evaluations and the attestation that names them.',
     params: [],
-    result: 'CropsResponse',
+    result: 'CropsProjectsResponse',
   },
 ]
-
-/** Only the fields the API needs, so tests can supply plain fixtures. */
-export interface CropsSourceProject {
-  id: string
-  slug: string
-  name: string
-  garden: ProjectGarden
-  ossificationHistory?:
-    | Project<'ossificationHistory'>['ossificationHistory']
-    | undefined
-}
-
-/** Resolved as of `generatedAt`, so a file and its timestamp agree. */
-export function resolveCropsProject(
-  project: CropsSourceProject,
-  meta: CropsAttestationsMeta,
-  generatedAt: number,
-): CropsApiProject {
-  const { path, verdicts } = project.garden
-  const { crops, listing } =
-    verdicts[measureOssificationBand(project.ossificationHistory, generatedAt)]
-  const attested = meta.current?.projectIds.includes(project.id)
-  return {
-    id: project.id,
-    slug: project.slug,
-    name: project.name,
-    href: path ? `${SITE_ORIGIN}${path}` : null,
-    crops,
-    inGarden: listing === 'listed',
-    attestation:
-      meta.current && attested
-        ? {
-            uid: meta.current.uid,
-            revision: meta.current.revision,
-            reviewedAt: meta.current.reviewedAt,
-            explorerUrl: meta.current.explorerUrl,
-          }
-        : null,
-  }
-}
-
-export function toCropsSummary(crops: ResolvedCrops): CropsApiSummary {
-  const summarise = (key: keyof ResolvedCrops) => ({
-    sentiment: crops[key].sentiment,
-    status: crops[key].status,
-  })
-  return {
-    censorshipResistance: summarise('censorshipResistance'),
-    openSource: summarise('openSource'),
-    privacy: summarise('privacy'),
-    security: summarise('security'),
-  }
-}

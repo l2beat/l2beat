@@ -1,13 +1,18 @@
-// The API is static files on its own host; the website only documents it.
-export const CROPS_API_URL = 'https://crops.ethbeat.org'
-export const CROPS_API_DOCS_URL = `${CROPS_API_URL}/`
-export const CROPS_API_SPEC_URL = `${CROPS_API_URL}/v1/openapi.json`
+import { PUBLIC_API_DOCS_URL, PUBLIC_API_URL } from '~/consts/publicApi'
+
+// The API is static files served under the public API's host, so there is one
+// API to find; the website only documents it.
+export const CROPS_API_URL = PUBLIC_API_URL
+export const CROPS_API_BASE_PATH = '/v1/crops'
+export const CROPS_API_DOCS_URL = PUBLIC_API_DOCS_URL
+/** The static copy, which answers even when the public API's server is down. */
+export const CROPS_API_SPEC_URL = `${CROPS_API_URL}${CROPS_API_BASE_PATH}/openapi.json`
 
 export type CropsApiEndpointKey = 'address' | 'project' | 'crops'
 
 export interface CropsApiEndpoint {
   key: CropsApiEndpointKey
-  /** OpenAPI template, e.g. `/v1/project/{id}.json`. */
+  /** OpenAPI template, e.g. `/v1/crops/project/{id}.json`. */
   path: string
   summary: string
   description: string
@@ -20,7 +25,7 @@ export interface CropsApiEndpoint {
 export const CROPS_API_ENDPOINTS: CropsApiEndpoint[] = [
   {
     key: 'address',
-    path: '/v1/address/{chainId}/{address}.json',
+    path: `${CROPS_API_BASE_PATH}/address/{chainId}/{address}.json`,
     summary: 'Which protocol is this address?',
     description:
       'The reviewed protocols a contract, proxy implementation or permission holder belongs to, with a rating per property. A shared contract lists every protocol that claims it, each once, with the name that protocol gives it.',
@@ -35,7 +40,7 @@ export const CROPS_API_ENDPOINTS: CropsApiEndpoint[] = [
   },
   {
     key: 'project',
-    path: '/v1/project/{id}.json',
+    path: `${CROPS_API_BASE_PATH}/project/{id}.json`,
     summary: 'Everything about one protocol',
     description:
       'The CROPS evaluations of one protocol, with the reasoning behind each rating.',
@@ -44,7 +49,7 @@ export const CROPS_API_ENDPOINTS: CropsApiEndpoint[] = [
   },
   {
     key: 'crops',
-    path: '/v1/crops.json',
+    path: `${CROPS_API_BASE_PATH}/projects.json`,
     summary: 'All reviewed protocols',
     description:
       'Every reviewed protocol in one response, with the full CROPS evaluations and the attestation that names them.',

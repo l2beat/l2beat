@@ -24,7 +24,7 @@ describe('OpenAPI document', () => {
   })
 
   it('carries field descriptions into the component schemas, checked on a stamp field', () => {
-    const response = document.components.schemas.ProjectResponse as {
+    const response = document.components.schemas.CropsProjectResponse as {
       properties: Record<string, { description?: string }>
     }
     expect(response.properties.generatedAt?.description).toEqual(
@@ -38,6 +38,18 @@ describe('OpenAPI document', () => {
         document.paths[route.path]?.get.responses[404]?.description,
       ).toEqual(route.notFound)
     }
+  })
+
+  it('puts every route under the one prefix the CDN route hands to the static files', () => {
+    for (const path of Object.keys(document.paths)) {
+      expect(path.startsWith('/v1/crops/')).toEqual(true)
+    }
+  })
+
+  it('names every operation, so a generated client gets a method per route', () => {
+    const ids = Object.values(document.paths).map((x) => x.get.operationId)
+
+    expect(new Set(ids).size).toEqual(CROPS_API_ROUTES.length)
   })
 
   it('is OpenAPI 3.1', () => {

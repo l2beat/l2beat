@@ -1111,6 +1111,9 @@ importers:
       '@l2beat/config':
         specifier: workspace:*
         version: link:../config
+      '@l2beat/crops-api':
+        specifier: workspace:*
+        version: link:../crops-api
       '@l2beat/database':
         specifier: workspace:*
         version: link:../database

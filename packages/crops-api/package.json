@@ -2,9 +2,16 @@
   "name": "@l2beat/crops-api",
   "version": "0.1.0",
   "private": true,
+  "exports": {
+    "./openapi": {
+      "types": "./build/openapi.d.ts",
+      "default": "./build/openapi.js"
+    }
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "build:dependencies": "cd ../.. && pnpm build:dependencies:crops-api",
-    "clean": "rm -rf out",
+    "clean": "rm -rf out build *.tsbuildinfo",
     "format": "biome format .",
     "format:fix": "biome format --write .",
     "lint": "biome check --formatter-enabled=false .",

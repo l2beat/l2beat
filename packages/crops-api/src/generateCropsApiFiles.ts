@@ -1,20 +1,22 @@
-import {
-  type AddressMatch,
-  type AddressResponse,
-  type CropsApiProject,
-  type CropsApiRouteKey,
-  type CropsApiStamp,
-  type CropsAttestationsMeta,
-  type CropsResponse,
-  type CropsSourceProject,
-  type ProjectResponse,
-  resolveCropsProject,
-  toCropsSummary,
+import type {
+  AddressMatch,
+  AddressResponse,
+  CropsApiProject,
+  CropsApiRouteKey,
+  CropsApiStamp,
+  CropsAttestationsMeta,
+  CropsResponse,
+  ProjectResponse,
 } from './api'
 import {
   buildCropsAddressIndex,
   type IndexedProject,
 } from './buildCropsAddressIndex'
+import {
+  type CropsSourceProject,
+  resolveCropsProject,
+  toCropsSummary,
+} from './resolveCropsProject'
 
 /** A project with crops plus whatever the address index and page path need. */
 export interface CropsApiInputProject
@@ -65,7 +67,7 @@ export function generateCropsApiFiles(input: CropsApiInput): CropsApiFile[] {
   const files: CropsApiFile[] = [
     {
       route: 'crops',
-      path: 'v1/crops.json',
+      path: 'v1/crops/projects.json',
       body: { ...stamp, projects: projects.map((x) => x.api) },
     },
     ...projectFiles(
@@ -77,6 +79,18 @@ export function generateCropsApiFiles(input: CropsApiInput): CropsApiFile[] {
   return files.sort((a, b) => a.path.localeCompare(b.path))
 }
 
+/**
+ * The path crops.ethbeat.org first published a file at, outside `/v1/crops`.
+ * Each file is written there too: those URLs are documented and must keep
+ * answering.
+ */
+export function toLegacyPath(path: string): string {
+  if (path === 'v1/crops/projects.json') {
+    return 'v1/crops.json'
+  }
+  return path.replace(/^v1\/crops\//, 'v1/')
+}
+
 function projectFiles(
   projects: CropsApiProject[],
   stamp: CropsApiStamp,
@@ -84,7 +98,7 @@ function projectFiles(
   return projects.flatMap((project) =>
     [...new Set([project.id, project.slug])].map((key) => ({
       route: 'project' as const,
-      path: `v1/project/${key}.json`,
+      path: `v1/crops/project/${key}.json`,
       body: { ...stamp, ...project },
     })),
   )
@@ -105,7 +119,7 @@ function addressFiles(
     const address = entry.address.toLowerCase()
     return {
       route: 'address',
-      path: `v1/address/${chainId}/${address}.json`,
+      path: `v1/crops/address/${chainId}/${address}.json`,
       body: {
         ...stamp,
         chainId,

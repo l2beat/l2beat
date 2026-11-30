@@ -99,14 +99,16 @@ describe(buildIntegrateExamples.name, () => {
   // addressed at the static host and cut short where agreed.
   const examples = buildIntegrateExamples(SAMPLE, META, 1787200000)
 
-  it('points every request at the static host, with the address lowercased', () => {
+  it('points every request under /v1/crops of the public API host, with the address lowercased', () => {
     expect(examples.address.request).toEqual(
-      `${CROPS_API_URL}/v1/address/1/${FACTORY.toLowerCase()}.json`,
+      `${CROPS_API_URL}/v1/crops/address/1/${FACTORY.toLowerCase()}.json`,
     )
     expect(examples.project.request).toEqual(
-      `${CROPS_API_URL}/v1/project/uniswap-v3.json`,
+      `${CROPS_API_URL}/v1/crops/project/uniswap-v3.json`,
     )
-    expect(examples.crops.request).toEqual(`${CROPS_API_URL}/v1/crops.json`)
+    expect(examples.crops.request).toEqual(
+      `${CROPS_API_URL}/v1/crops/projects.json`,
+    )
   })
 
   it('shows the address match as crops-api writes it', () => {
