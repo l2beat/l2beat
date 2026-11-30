@@ -140,8 +140,9 @@ curl -si $HOST/v1/crops/address/1/0x0000000000000000000000000000000000000000.jso
 curl -si $HOST/v1/crops.json | head -20
 ```
 
-Every response, including the 404, must carry `access-control-allow-origin: *`
-and `cache-control: public, max-age=60` from `static/_headers`.
+Every JSON response and the 404 must carry `access-control-allow-origin: *`
+and `cache-control: public, max-age=60` from `static/_headers`. The two
+redirects do not: Cloudflare applies `_redirects` before `_headers`.
 
 ### Verification of the production route
 
