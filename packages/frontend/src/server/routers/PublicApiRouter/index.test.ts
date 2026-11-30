@@ -1,46 +1,53 @@
-import { UnixTime } from '@l2beat/shared-pure'
-import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
 import express from 'express'
-import { OLD_PUBLIC_API_SUNSET_AT } from '~/consts/publicApi'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
 import { createPublicApiRouter } from '.'
 
-// Why: this router sits in front of every page, the tRPC API and the other
-// /api routes, and after the sunset it answers 410 to whatever it catches.
-// Only the old API may be caught, or the shutdown takes the website with it.
-// Method: freeze the clock after the sunset, put a stub behind the real
-// router and see which paths reach the stub.
+// Why: scripts still call the old API after its shutdown. The answer has to
+// say it is gone for good and where the new API is, for every old path. And
+// this router sits in front of every page, the tRPC API and the other /api
+// routes, so it may catch nothing but the old API.
+// Method: request paths over HTTP from the real router, with a stub behind
+// it, and read the status, headers and body.
 describe(createPublicApiRouter.name, () => {
-  let clock: InstalledClock
+  const OLD_PATHS = [
+    '/api/scaling',
+    '/api/scaling/summary',
+    '/api/scaling/tvs',
+    '/api/scaling/tvs/arbitrum?range=max',
+    '/api/scaling/tvs/arbitrum/breakdown',
+    '/api/scaling/activity',
+    '/api/scaling/activity/arbitrum',
+  ]
 
-  beforeEach(() => {
-    // Only Date, so the HTTP server's own timers keep running
-    clock = install({
-      now: UnixTime.toDate(OLD_PUBLIC_API_SUNSET_AT + UnixTime.DAY),
-      toFake: ['Date'],
-    })
-  })
-
-  afterEach(() => {
-    clock.uninstall()
-  })
-
-  it('answers 410 on the old API paths', async () => {
-    for (const path of [
-      '/api/scaling',
-      '/api/scaling/summary',
-      '/api/scaling/tvs/arbitrum?range=max',
-      '/api/scaling/activity/arbitrum',
-      '/api/scaling/unknown',
-    ]) {
+  it('answers 410 with a pointer to the new API on every old path', async () => {
+    for (const path of OLD_PATHS) {
       const response = await fetchPastRouter(path)
 
       expect([path, response.status]).toEqual([path, 410])
+      expect(await response.json()).toEqual({
+        success: false,
+        error:
+          'This API was shut down on 2026-12-15T00:00:00.000Z. Use https://api.ethbeat.org instead: see https://ethbeat.org/api-migration',
+        sunset: '2026-12-15T00:00:00.000Z',
+        migrationGuide: 'https://ethbeat.org/api-migration',
+        newApi: 'https://api.ethbeat.org',
+      })
     }
   })
 
-  it('lets everything else through, without the deprecation headers', async () => {
+  it('lets the edge cache the answer and links the guide and the new API', async () => {
+    const response = await fetchPastRouter('/api/scaling/summary')
+
+    expect(response.headers.get('cache-control')).toEqual(
+      'public, max-age=3600, s-maxage=86400',
+    )
+    expect(response.headers.get('link')).toEqual(
+      '<https://ethbeat.org/api-migration>; rel="sunset"; type="text/html", <https://api.ethbeat.org>; rel="successor-version"',
+    )
+  })
+
+  it('lets everything else through untouched', async () => {
     for (const path of [
       '/',
       '/scaling/summary',
@@ -54,7 +61,7 @@ describe(createPublicApiRouter.name, () => {
       const response = await fetchPastRouter(path)
 
       expect([path, response.status]).toEqual([path, 200])
-      expect([path, response.headers.get('deprecation')]).toEqual([path, null])
+      expect([path, response.headers.get('link')]).toEqual([path, null])
     }
   })
 })
