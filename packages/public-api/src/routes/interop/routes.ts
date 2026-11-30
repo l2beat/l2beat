@@ -18,7 +18,7 @@ export function addInteropRoutes(
     '/v1/interop/protocols',
     {
       operationId: 'listInteropProtocols',
-      summary: 'List interop data per protocol.',
+      summary: 'List interop data per protocol',
       description: INTEROP_DESCRIPTION,
       tags: ['interop'],
       result: InteropProtocolsResultSchema,
@@ -41,7 +41,7 @@ export function addInteropRoutes(
     '/v1/interop/chains',
     {
       operationId: 'listInteropChains',
-      summary: 'List interop data per chain.',
+      summary: 'List interop data per chain',
       description: INTEROP_DESCRIPTION,
       tags: ['interop'],
       result: InteropChainsResultSchema,

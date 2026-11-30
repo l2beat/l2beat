@@ -37,8 +37,7 @@ export function addTvsRoutes(
     '/v1/tvs',
     {
       operationId: 'getTvsChart',
-      summary:
-        'Total Value Secured by scaling projects (layer 2s and layer 3s) with ability to control the time range',
+      summary: 'Get total TVS of scaling projects',
       description: [TVS_SUM_DESCRIPTION, TVS_CHART_DESCRIPTION].join('\n\n'),
       tags: ['tvs'],
       query: TvsSumQuerySchema,
@@ -82,8 +81,7 @@ export function addTvsRoutes(
     '/v1/tvs/:projectId',
     {
       operationId: 'getProjectTvsChart',
-      summary:
-        'Total Value Secured for a specific project with ability to control the time range.',
+      summary: "Get a project's TVS",
       description: TVS_CHART_DESCRIPTION,
       tags: ['tvs'],
       params: v.object({
@@ -133,8 +131,7 @@ export function addTvsRoutes(
     '/v1/tvs/token/:tokenId',
     {
       operationId: 'getTokenTvsChart',
-      summary:
-        'Total Value Secured for a specific token with ability to control the time range.',
+      summary: "Get a token's TVS",
       description: 'This endpoint may be affected by changes in the future.',
       tags: ['tvs'],
       params: v.object({
