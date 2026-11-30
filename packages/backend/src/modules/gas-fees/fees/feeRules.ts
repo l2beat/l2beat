@@ -13,7 +13,8 @@ export { BLOB_UPDATE_FRACTIONS }
  * Dune's own gas.fees is not used: it is wrong on Taiko, ZKsync Era, Abstract
  * and Mantle. Every rule here was checked against the chain's receipts and its
  * senders' balance changes, on a day of each month from November 2025 to
- * November 2026. Days before FEE_RULES_CHECKED_FROM are not covered.
+ * November 2026. Days before FEE_RULES_CHECKED_FROM are not covered, except
+ * Ethereum's from London on: see FEE_RULES.ethereum.
  */
 export interface FeeRules {
   /** The token the fees are paid in */
@@ -34,6 +35,7 @@ export const GAS_TOKENS = {
   MNT: '0x3c3a81e81dc49a522a592e7622a7e711c06bf354',
 } as const
 
+/** Every chain's days are stored from this one on. Ethereum's also before, from London */
 export const FEE_RULES_CHECKED_FROM = '2025-11-01'
 
 const GAS = 'cast(t.gas_used as double)'
@@ -61,6 +63,9 @@ const eth = (rules: Omit<FeeRules, 'token'>): FeeRules => ({
 })
 
 export const FEE_RULES = {
+  // Holds from London (5 Aug 2021) on, the days its history is read from:
+  // gas_price is the effective price, the base fee included, and the blob
+  // update fractions cover every fork since Cancun
   ethereum: eth({ fee: `${GAS} * ${PRICE} + ${BLOB_FEE}`, blobFee: BLOB_FEE }),
   // gas_price is the bid here; effective_gas_price is what was charged, tips included.
   // The gas already holds the gas charged for posting data to Ethereum

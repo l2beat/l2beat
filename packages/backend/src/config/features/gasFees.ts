@@ -4,6 +4,8 @@ import { FEE_RULES_CHECKED_FROM } from '../../modules/gas-fees/fees/feeRules'
 import type { GasFeesConfig } from '../../modules/gas-fees/types'
 
 const FIRST_HISTORY_DAY = '2021-08-08'
+/** London, which brought in the burned base fee, on 5 Aug 2021 */
+const LONDON_DAY = '2021-08-05'
 
 export function getGasFeesConfig(env: Env): GasFeesConfig {
   const daysPerQuery = env.integer('GAS_FEES_FEES_DAYS_PER_QUERY', 10)
@@ -42,11 +44,28 @@ export function getGasFeesConfig(env: Env): GasFeesConfig {
       firstDay: feesFirstDay,
       // About 3.5 Dune credits a query, under the 10-credit cap
       daysPerQuery,
+      ethereumHistory:
+        env.boolean('GAS_FEES_ETHEREUM_HISTORY', true) &&
+        getEthereumHistory(env),
     },
     // A rolling year for the page, with a margin
     historyFirstDay,
     walletServices: env.boolean('GAS_FEES_WALLET_SERVICES', false),
   }
+}
+
+function getEthereumHistory(env: Env) {
+  const firstDay = toDay(
+    env.string('GAS_FEES_ETHEREUM_HISTORY_FIRST_DAY', LONDON_DAY),
+  )
+  const endDay = toDay(FEE_RULES_CHECKED_FROM)
+  // For the burn, which starts at London. The other chains' days start at the end
+  if (firstDay < toDay(LONDON_DAY) || firstDay >= endDay) {
+    throw new Error('Gas fees Ethereum history outside London to fee rules', {
+      cause: { firstDay, endDay },
+    })
+  }
+  return { firstDay, endDay }
 }
 
 function toDay(date: string): UnixTime {

@@ -4,9 +4,13 @@ import { Clock } from '../../tools/Clock'
 import { DailyIndexer } from '../../tools/DailyIndexer'
 import { HourlyIndexer } from '../../tools/HourlyIndexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
+import { INDEXER_NAMES } from '../../tools/uif/indexerIdentity'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { GAS_FEES_CHAINS } from './fees/chains'
-import { GasFeesDailyIndexer } from './fees/GasFeesDailyIndexer'
+import {
+  GasFeesDailyIndexer,
+  type GasFeesDailyIndexerDeps,
+} from './fees/GasFeesDailyIndexer'
 import { readFeesDays } from './fees/readFeesDays'
 import { fetchText } from './fetchText'
 import { GasFeesMempoolIndexer } from './mempool/GasFeesMempoolIndexer'
@@ -70,19 +74,41 @@ export function createGasFeesModule({
   const tipPayersDays = dailyIndexer(TIP_PAYERS_DELAY_SECONDS)
   const hours = new HourlyIndexer(logger, clock)
 
+  const readFees: GasFeesDailyIndexerDeps['readFeesDays'] = (
+    chains,
+    fromDay,
+    toDay,
+  ) => readFeesDays(dune, chains, fromDay, toDay)
   const feesIndexer = new GasFeesDailyIndexer(
     {
       parents: [feesDays],
       indexerService,
+      name: INDEXER_NAMES.GAS_FEES_DAILY,
       firstDay: fees.firstDay,
       daysPerQuery: fees.daysPerQuery,
       chains: GAS_FEES_CHAINS,
       db,
-      readFeesDays: (chains, fromDay, toDay) =>
-        readFeesDays(dune, chains, fromDay, toDay),
+      readFeesDays: readFees,
     },
     logger,
   )
+  // Apart from the indexer above, which a new first day would make read every chain again
+  const ethereumHistoryIndexer =
+    fees.ethereumHistory &&
+    new GasFeesDailyIndexer(
+      {
+        parents: [feesDays],
+        indexerService,
+        name: INDEXER_NAMES.GAS_FEES_DAILY_ETHEREUM_HISTORY,
+        firstDay: fees.ethereumHistory.firstDay,
+        endDay: fees.ethereumHistory.endDay,
+        daysPerQuery: fees.daysPerQuery,
+        chains: GAS_FEES_CHAINS.filter((chain) => chain.id === 'ethereum'),
+        db,
+        readFeesDays: readFees,
+      },
+      logger.tag({ tag: 'ethereum-history' }),
+    )
   const tipIndexer = new GasFeesTipIndexer(
     {
       parents: [hours],
@@ -127,6 +153,7 @@ export function createGasFeesModule({
 
   logger.info('Gas fees config loaded', {
     feesFirstDay: fees.firstDay,
+    ethereumHistory: fees.ethereumHistory,
     historyFirstDay,
     walletServices,
   })
@@ -139,6 +166,7 @@ export function createGasFeesModule({
         tipPayersDays,
         hours,
         feesIndexer,
+        ...(ethereumHistoryIndexer ? [ethereumHistoryIndexer] : []),
         tipIndexer,
         mempoolIndexer,
         tipPayersIndexer,

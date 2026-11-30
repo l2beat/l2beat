@@ -226,12 +226,37 @@ describe(GasFeesDailyIndexer.name, () => {
     expect(daily.deleteAfter).toHaveBeenOnlyCalledWith(day(2))
   })
 
+  it('reads from its first day to the day before its end, then moves on without reading', async () => {
+    const { indexer, readFeesDays } = createIndexer(
+      [feesDay(day(0)), feesDay(day(1))],
+      { endDay: day(2) },
+    )
+
+    // A height below its first: a parent can start lower
+    expect(await indexer.update(day(-5), day(9))).toEqual(day(2))
+    expect(readFeesDays).toHaveBeenOnlyCalledWith(CHAINS, day(0), day(1))
+
+    expect(await indexer.update(day(2) + 1, day(9))).toEqual(day(9))
+    expect(readFeesDays).toHaveBeenCalledTimes(1)
+  })
+
+  it("removes only its chains' days before its end", async () => {
+    const { indexer, daily } = createIndexer([], { endDay: day(5) })
+
+    await indexer.invalidate(day(3))
+    expect(daily.deleteAfter).toHaveBeenOnlyCalledWith(day(2), {
+      chains: ['ethereum', 'abstract'],
+      before: day(5),
+    })
+  })
+
   function createIndexer(
     days: FeesDay[],
     options: {
       stored?: GasFeesDailyRecord[]
       now?: () => UnixTime
       chains?: GasFeesChain[]
+      endDay?: UnixTime
     } = {},
   ) {
     const daily = mockObject<Database['gasFeesDaily']>({
@@ -255,7 +280,9 @@ describe(GasFeesDailyIndexer.name, () => {
       {
         parents: [],
         indexerService: mockObject<IndexerService>(),
+        name: 'gas_fees_daily_test',
         firstDay,
+        endDay: options.endDay,
         daysPerQuery: 3,
         chains: options.chains ?? CHAINS,
         db: mockDatabase({ gasFeesDaily: daily }),

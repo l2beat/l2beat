@@ -1,7 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { Database, GasFeesDailyRecord } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
-import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import {
   ManagedChildIndexer,
   type ManagedChildIndexerOptions,
@@ -19,7 +18,10 @@ import {
 } from './lateDays'
 import type { FeesDay } from './readFeesDays'
 
-/** Bump it when a fix changes what past days store: every day is read again, about 0.35 Dune credits each */
+/**
+ * Bump it when a fix changes what past days store: every day is read again,
+ * about 0.35 Dune credits each, and Ethereum's history, 150 to 300 credits more
+ */
 const STORED_DATA_VERSION = '1'
 /**
  * Every read is billed, so late chains are read at most this often. Once synced
@@ -27,9 +29,15 @@ const STORED_DATA_VERSION = '1'
  */
 const LATE_READ_MIN_GAP_SECONDS = 6 * UnixTime.HOUR
 
-interface GasFeesDailyIndexerDeps
-  extends Omit<ManagedChildIndexerOptions, 'name' | 'minHeight'> {
+export interface GasFeesDailyIndexerDeps
+  extends Omit<ManagedChildIndexerOptions, 'minHeight'> {
   firstDay: UnixTime
+  /**
+   * The first day not stored, for an indexer that fills in the days before
+   * another one's. It shares the table, so it removes only its chains' days
+   * before this one. None: every day from the first on
+   */
+  endDay?: UnixTime
   daysPerQuery: number
   chains: GasFeesChain[]
   db: Database
@@ -60,10 +68,12 @@ export class GasFeesDailyIndexer extends ManagedChildIndexer {
     super(
       {
         ...$,
-        name: INDEXER_NAMES.GAS_FEES_DAILY,
         minHeight: $.firstDay + UnixTime.DAY,
-        // A new first day reads every day again
-        configHash: `${STORED_DATA_VERSION}:${$.firstDay}`,
+        // A new first day, or end, reads every day again
+        configHash:
+          $.endDay === undefined
+            ? `${STORED_DATA_VERSION}:${$.firstDay}`
+            : `${STORED_DATA_VERSION}:${$.firstDay}:${$.endDay}`,
         updateRetryStrategy: waits.retryStrategy,
       },
       logger,
@@ -72,9 +82,16 @@ export class GasFeesDailyIndexer extends ManagedChildIndexer {
   }
 
   override async update(from: number, to: number): Promise<number> {
-    const days = nextDays(this.$.firstDay, from, to, this.$.daysPerQuery)
+    const { endDay } = this.$
+    const days = nextDays(
+      this.$.firstDay,
+      from,
+      endDay === undefined ? to : Math.min(to, endDay),
+      this.$.daysPerQuery,
+    )
     const first = days[0]
     const last = days.at(-1)
+    // Past the end too: there is nothing more to read
     if (first === undefined || last === undefined) return to
     const now = this.$.now?.() ?? UnixTime.now()
 
@@ -188,9 +205,16 @@ export class GasFeesDailyIndexer extends ManagedChildIndexer {
   }
 
   override async invalidate(targetHeight: number): Promise<number> {
-    await this.$.db.gasFeesDaily.deleteAfter(
-      UnixTime(targetHeight - UnixTime.DAY),
-    )
+    const from = UnixTime(targetHeight - UnixTime.DAY)
+    const { endDay, chains } = this.$
+    if (endDay === undefined) {
+      await this.$.db.gasFeesDaily.deleteAfter(from)
+    } else {
+      await this.$.db.gasFeesDaily.deleteAfter(from, {
+        chains: chains.map((chain) => chain.id),
+        before: endDay,
+      })
+    }
     return targetHeight
   }
 }
