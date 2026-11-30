@@ -1,22 +1,18 @@
 import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { HttpClient } from '../../clients/http/HttpClient'
-import { MulticallV3Client } from '../../clients/rpc/multicall/MulticallV3Client'
-import type { CallParameters } from '../../clients/rpc/types'
-import { withServer } from '../../test/withServer'
-import type { RetryHandlerVariant } from '../../tools'
-import {
-  type IRpcClient,
-  NotFoundOnRpcError,
-  RpcClientCompat,
-} from './RpcClientCompat'
+import { HttpClient } from '../clients/http/HttpClient'
+import { MulticallV3Client } from '../clients/rpc/multicall/MulticallV3Client'
+import type { CallParameters } from '../clients/rpc/types'
+import { withServer } from '../test/withServer'
+import type { RetryHandlerVariant } from '../tools'
+import { type IRpcClient, NotFoundOnRpcError, RpcClient } from './RpcClient'
 import oldAnswers from './RpcClientParity.fixture.json'
 
-// The backend replaced RpcClient with RpcClientCompat. The fixture holds what
-// RpcClient sent and returned for each case against this fake RPC, recorded
-// before it was deleted, so each case shows that the callers still get the
-// same.
+// RpcClient replaced an older client of the same name (ETH-14917). The
+// fixture holds what the old client sent and returned for each case against
+// this fake RPC, recorded before it was deleted, so each case shows that the
+// callers still get the same.
 
 type Answer =
   | { result: unknown }
@@ -50,10 +46,10 @@ interface Case {
   /** Gives the client a multicall deployed at block 1000 */
   multicall?: true
   /**
-   * RpcClient failed to parse the null, RpcClientCompat names it with
+   * The old client failed to parse the null, RpcClient names it with
    * NotFoundOnRpcError. Neither retries it.
    */
-  onlyCompatNotFound?: true
+  newlyNotFound?: true
 }
 
 const ADDRESS_A = '0x' + 'a1'.repeat(20)
@@ -274,14 +270,14 @@ const CASES: Case[] = [
     answer: () => ({ result: null }),
     run: (c) => c.getTransaction(HASH_A),
     fails: true,
-    onlyCompatNotFound: true,
+    newlyNotFound: true,
   },
   {
     name: 'a receipt the RPC has not got',
     answer: () => ({ result: null }),
     run: (c) => c.getTransactionReceipt(HASH_A),
     fails: true,
-    onlyCompatNotFound: true,
+    newlyNotFound: true,
   },
   {
     name: 'logs of a single block over the RPC limit',
@@ -508,7 +504,7 @@ interface OldAnswer {
 
 const OLD_ANSWERS = oldAnswers as Record<string, OldAnswer>
 
-describe('RpcClientCompat answers as RpcClient did', () => {
+describe('RpcClient answers as the old client did', () => {
   it('has a recorded answer for every case and a case for every answer', () => {
     expect(Object.keys(OLD_ANSWERS).sort()).toEqual(
       CASES.map((c) => c.name).sort(),
@@ -519,25 +515,25 @@ describe('RpcClientCompat answers as RpcClient did', () => {
     it(testCase.name, async () => {
       const old = OLD_ANSWERS[testCase.name]
       if (!old) throw new Error(`No recorded answer for ${testCase.name}`)
-      const compat = await runOn(testCase)
+      const current = await runOn(testCase)
 
       // A split range is asked for in parallel, in no set order
       if (testCase.refusesAnyOf) {
-        expect(new Set(compat.calls)).toEqual(new Set(old.calls))
-        expect(compat.calls.length).toEqual(old.calls.length)
+        expect(new Set(current.calls)).toEqual(new Set(old.calls))
+        expect(current.calls.length).toEqual(old.calls.length)
       } else {
-        expect(compat.calls).toEqualUnsorted(old.calls)
+        expect(current.calls).toEqualUnsorted(old.calls)
       }
-      expect(compat.requests).toEqual(old.requests)
+      expect(current.requests).toEqual(old.requests)
       if (testCase.fails) {
         expect(old.fails).toEqual(true)
-        expect(compat.error).not.toEqual(undefined)
-        expect(compat.error instanceof NotFoundOnRpcError).toEqual(
-          testCase.onlyCompatNotFound || old.notFound === true,
+        expect(current.error).not.toEqual(undefined)
+        expect(current.error instanceof NotFoundOnRpcError).toEqual(
+          testCase.newlyNotFound || old.notFound === true,
         )
       } else {
-        expect(compat.error).toEqual(undefined)
-        expect(compat.value).toEqual(revive(old.value))
+        expect(current.error).toEqual(undefined)
+        expect(current.value).toEqual(revive(old.value))
       }
     })
   }
@@ -580,7 +576,7 @@ describe('RpcClientCompat answers as RpcClient did', () => {
     })
   }
 
-  // As RpcClient gave them to callWithOptionalMulticall
+  // As the old client gave them to callWithOptionalMulticall
   for (const [message, revert] of [
     ['execution reverted', true],
     ['Execution Reverted', true],
@@ -601,12 +597,12 @@ describe('RpcClientCompat answers as RpcClient did', () => {
   }
 })
 
-function createCompat(
+function createClient(
   url: string,
   retryStrategy: RetryHandlerVariant,
   multicallClient?: MulticallV3Client,
 ): IRpcClient {
-  return RpcClientCompat.create({
+  return RpcClient.create({
     url,
     chain: 'chain',
     http: new HttpClient(),
@@ -722,7 +718,7 @@ async function runOn(testCase: Case) {
     (url) =>
       testCase
         .run(
-          createCompat(
+          createClient(
             url,
             testCase.retryStrategy ?? 'TEST',
             testCase.multicall ? new StubMulticall() : undefined,
@@ -735,9 +731,9 @@ async function runOn(testCase: Case) {
 }
 
 /**
- * Differences in the request that nodes read the same way. RpcClient sent
+ * Differences in the request that nodes read the same way. The old client sent
  * `address: []` and `topics: []` for a filter it was not given, where
- * RpcClientCompat leaves them out. RpcClientCompat sends eth_call's calldata
+ * RpcClient leaves them out. RpcClient sends eth_call's calldata
  * as `data` too, for nodes that read no `input` (pre-Bedrock Optimism).
  */
 function sameMeaning(call: string) {
