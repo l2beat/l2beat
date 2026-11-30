@@ -17,6 +17,7 @@ import {
 import { getTokenTvsData } from './getTokenTvsData'
 import { getTvsData } from './getTvsData'
 import {
+  parseTvsCategory,
   type TokenExclusions,
   TokenTvsResultSchema,
   type TvsCategory,
@@ -43,13 +44,14 @@ export function addTvsRoutes(
       query: TvsSumQuerySchema,
       queryDescriptions: {
         category:
-          'Which projects the sum covers. Only `scaling`, the default: layer 2 and layer 3 projects. DeFi and privacy projects are not in it; read theirs from `/v1/tvs/{projectId}`.',
+          "Which projects the sum covers. Only `layer2s`, the default: layer 2 and layer 3 projects, like the website's Layer 2s section. `scaling` is its old name and returns the same. DeFi and privacy projects are not in it; read theirs from `/v1/tvs/{projectId}`.",
         ...TVS_QUERY_DESCRIPTIONS,
       },
       result: TvsResultSchema,
     },
     async (req, res) => {
-      const { range = '30d', category = 'scaling' } = req.query
+      const { range = '30d' } = req.query
+      const category = parseTvsCategory(req.query.category)
       const exclusions = parseTokenExclusions(req.query)
 
       const data = await cache.get(
@@ -181,10 +183,10 @@ async function getTvsProjects(
   category: TvsCategory,
 ): Promise<ProjectId[]> {
   switch (category) {
-    // Like the website's scaling TVS and like /v1/activity. DeFi and privacy
+    // Like the website's Layer 2s TVS and like /v1/activity. DeFi and privacy
     // projects have TVS configs too, and their value is not secured by a
     // scaling project.
-    case 'scaling': {
+    case 'layer2s': {
       const projects = await ps.getProjects({
         select: ['tvsConfig'],
         where: ['scalingInfo'],

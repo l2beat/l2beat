@@ -83,7 +83,7 @@ describe('/v1/tvs', () => {
   })
 
   for (const [path, keyPrefix] of [
-    ['/v1/tvs', ['tvs', 'sum', 'scaling', '30d']],
+    ['/v1/tvs', ['tvs', 'sum', 'layer2s', '30d']],
     ['/v1/tvs/alpha', ['tvs', 'alpha', '30d']],
   ] as const) {
     it(`counts tokens like the website by default: ${path}`, async () => {
@@ -163,13 +163,28 @@ describe('/v1/tvs', () => {
   })
 
   it('takes the category it sums by default, and refuses one it does not sum', async () => {
-    const named = await get('/v1/tvs?category=scaling')
+    const named = await get('/v1/tvs?category=layer2s')
     const other = await get<{ path: string }>('/v1/tvs?category=defi')
 
     expect(named.status).toEqual(200)
     expect(other.status).toEqual(400)
     expect(other.body).toEqual(expect.subset({ path: '.query.category' }))
     expect(getSummed).toHaveBeenCalledTimes(1)
+  })
+
+  it('reads the old category name scaling as layer2s, from the same cache entry', async () => {
+    const named = await get('/v1/tvs?category=layer2s')
+    const old = await get('/v1/tvs?category=scaling')
+    const omitted = await get('/v1/tvs')
+
+    expect(old.status).toEqual(200)
+    expect(old.body).toEqual(named.body)
+    expect(omitted.body).toEqual(named.body)
+    const [namedKey, oldKey, omittedKey] = cache.get.calls.map(
+      (call) => call.args[0].key,
+    )
+    expect(oldKey).toEqual(namedKey)
+    expect(omittedKey).toEqual(namedKey)
   })
 
   it('answers 400 for a query parameter the endpoint does not take', async () => {
