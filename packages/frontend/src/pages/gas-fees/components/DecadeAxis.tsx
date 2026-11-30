@@ -10,7 +10,7 @@ export function DecadeAxis({
 }: {
   scale: LogScale
   format: (decade: number) => string
-  /** Hides every other label: by default on phones, or below a width of the axis with an `@max-[…]:hidden` */
+  /** The class hiding every other label: on phones by default, or a container query on the axis's own width */
   sparse?: string
   className?: string
 }) {
