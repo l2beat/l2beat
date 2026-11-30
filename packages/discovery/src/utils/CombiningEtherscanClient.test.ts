@@ -1,6 +1,5 @@
 import type { HttpClient } from '@l2beat/shared'
 import { EthereumAddress } from '@l2beat/shared-pure'
-import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { CombiningEtherscanClient } from './CombiningEtherscanClient'
 
@@ -71,28 +70,19 @@ describe(CombiningEtherscanClient.name, () => {
         }
       })
 
-      describe('with a preferred explorer that does not answer', () => {
-        let time: InstalledClock
-
-        beforeEach(() => {
-          time = install()
+      it('asks a preferred explorer once, without retrying', async () => {
+        const { client, httpClient } = setup({
+          [PRIMARY]: 429,
+          [FALLBACK]: 'Fallback',
         })
 
-        afterEach(() => {
-          time.uninstall()
-        })
+        const source = await client.getContractSourceRankedAbove(
+          ADDRESS,
+          `sourcify:${FALLBACK}`,
+        )
 
-        it('stops waiting for it', async () => {
-          const { client } = setup({ [FALLBACK]: 'Fallback' })
-
-          const result = client.getContractSourceRankedAbove(
-            ADDRESS,
-            `sourcify:${FALLBACK}`,
-          )
-          await time.tickAsync(10_000)
-
-          expect(await result).toEqual(undefined)
-        })
+        expect(source).toEqual(undefined)
+        expect(httpClient.fetchRaw).toHaveBeenCalledTimes(1)
       })
 
       it('returns nothing when the preferred explorers fail or lack a verified source', async () => {
@@ -114,17 +104,13 @@ describe(CombiningEtherscanClient.name, () => {
   )
 })
 
-// Each explorer answers with the name of a verified contract or an HTTP
-// status. An explorer missing from the answers never responds.
+// Each explorer answers with the name of a verified contract or an HTTP status.
 function setup(answers: Record<string, string | number>) {
   const httpClient = mockObject<HttpClient>({
     fetchRaw: mockFn().executes(async (url: string) => {
-      const answer = Object.entries(answers).find(([prefix]) =>
+      const [, answer] = Object.entries(answers).find(([prefix]) =>
         url.startsWith(prefix),
-      )?.[1]
-      if (answer === undefined) {
-        return new Promise(() => {})
-      }
+      ) ?? [url, 404]
       if (typeof answer === 'number') {
         return { status: answer, ok: false, json: async () => ({}) }
       }

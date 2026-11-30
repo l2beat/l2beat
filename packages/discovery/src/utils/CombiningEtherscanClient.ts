@@ -10,16 +10,13 @@ import { BlockscoutClient } from './BlockscoutClient'
 import { EtherscanClient } from './EtherscanClient'
 import type {
   ContractSource,
+  ContractSourceOptions,
   ExplorerConfig,
   IEtherscanClient,
   Transaction,
 } from './IEtherscanClient'
 import { RoutescanClient } from './RoutescanClient'
 import { SourcifyClient } from './SourcifyClient'
-
-// The caller holds a usable source, so a preferred explorer that is down must
-// not keep it waiting through the clients' retries, which take minutes.
-const REFRESH_DEADLINE_MS = 10_000
 
 interface RankedClient {
   explorer: string
@@ -94,13 +91,10 @@ export class CombiningEtherscanClient implements IEtherscanClient {
       0,
       rank === -1 ? this.clients.length - 1 : rank,
     )
-    if (preferred.length === 0) {
-      return undefined
-    }
-    const refresh = findSource(preferred, address).then((source) =>
-      source?.isVerified ? source : undefined,
-    )
-    return await withDeadline(refresh, REFRESH_DEADLINE_MS)
+    // The caller already holds a source, so an explorer that is down gets one
+    // try instead of minutes of retries, and the next run asks again.
+    const source = await findSource(preferred, address, { maxAttempts: 1 })
+    return source?.isVerified ? source : undefined
   }
 
   getContractDeploymentTx(
@@ -128,11 +122,12 @@ export class CombiningEtherscanClient implements IEtherscanClient {
 async function findSource(
   rankedClients: RankedClient[],
   address: EthereumAddress,
+  options?: ContractSourceOptions,
 ): Promise<ContractSource | undefined> {
   let lastUnverified: ContractSource | undefined
   for (const { explorer, client } of rankedClients) {
     try {
-      const source = await client.getContractSource(address)
+      const source = await client.getContractSource(address, options)
       if (source.isVerified) {
         return { ...source, explorer }
       }
@@ -140,17 +135,6 @@ async function findSource(
     } catch {}
   }
   return lastUnverified
-}
-
-function withDeadline<T>(
-  promise: Promise<T | undefined>,
-  ms: number,
-): Promise<T | undefined> {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const deadline = new Promise<undefined>((resolve) => {
-    timer = setTimeout(() => resolve(undefined), ms)
-  })
-  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer))
 }
 
 function getExplorerId(config: ExplorerConfig): string {

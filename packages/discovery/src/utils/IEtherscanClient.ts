@@ -84,9 +84,16 @@ export interface ContractSource {
   }
 }
 
+export interface ContractSourceOptions {
+  maxAttempts?: number
+}
+
 export interface IEtherscanClient {
   getBlockNumberAtOrBefore(timestamp: UnixTime): Promise<number>
-  getContractSource(address: EthereumAddress): Promise<ContractSource>
+  getContractSource(
+    address: EthereumAddress,
+    options?: ContractSourceOptions,
+  ): Promise<ContractSource>
   getContractDeploymentTx(
     address: EthereumAddress,
   ): Promise<Hash256 | undefined>
