@@ -93,12 +93,24 @@ export class GasFeesDailyRepository extends BaseRepository {
     }))
   }
 
-  /** Removes the days after `from`, for an indexer invalidating its height. */
-  async deleteAfter(from: UnixTime): Promise<number> {
-    const result = await this.db
+  /**
+   * Removes the days after `from`, for an indexer invalidating its height.
+   * With `only`, just those chains' days before `only.before`, for an indexer
+   * that stores some chains' earlier days next to another one.
+   */
+  async deleteAfter(
+    from: UnixTime,
+    only?: { chains: string[]; before: UnixTime },
+  ): Promise<number> {
+    let query = this.db
       .deleteFrom('GasFeesDaily')
       .where('timestamp', '>', UnixTime.toDate(from))
-      .executeTakeFirst()
+    if (only) {
+      query = query
+        .where('chain', 'in', only.chains)
+        .where('timestamp', '<', UnixTime.toDate(only.before))
+    }
+    const result = await query.executeTakeFirst()
     return Number(result.numDeletedRows)
   }
 

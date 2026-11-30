@@ -11,6 +11,7 @@ export const INDEXER_NAMES = {
   ETHEREUM_STAKING: 'ethereum_staking_indexer',
   ETHEREUM_SUPPLY: 'ethereum_supply_indexer',
   GAS_FEES_DAILY: 'gas_fees_daily_indexer',
+  GAS_FEES_DAILY_ETHEREUM_HISTORY: 'gas_fees_daily_ethereum_history_indexer',
   GAS_FEES_TIPS: 'gas_fees_tip_indexer',
   GAS_FEES_MEMPOOL: 'gas_fees_mempool_indexer',
   GAS_FEES_TIP_PAYERS: 'gas_fees_tip_payers_indexer',

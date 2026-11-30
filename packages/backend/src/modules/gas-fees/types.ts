@@ -7,6 +7,18 @@ export interface GasFeesConfig {
     firstDay: UnixTime
     /** Contiguous days read per Dune query, as its cost is mostly per query */
     daysPerQuery: number
+    /**
+     * Ethereum's days before the other chains', for its burn since London.
+     * Read once: an Ethereum day costs 0.1 to 0.2 Dune credits, so about
+     * 150 to 300 credits from London on. False when off
+     */
+    ethereumHistory:
+      | {
+          firstDay: UnixTime
+          /** The first day not stored: the fee rules' first checked day */
+          endDay: UnixTime
+        }
+      | false
   }
   /**
    * The first day of the daily statistics graded against our hourly tips. The
