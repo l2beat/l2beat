@@ -1,6 +1,6 @@
 {
   "name": "adi",
-  "timestamp": 1795691804,
+  "timestamp": 1796026834,
   "configHash": "0xfaaf4d86af7375f80e688fd9b504ba28743d6f68669fa085937afe688431f0c0",
   "entries": [
     {
@@ -266,7 +266,7 @@
           "eth:0xFB630a206E6D7485cB9DFa929859E1a977F0a211",
           4
         ],
-        "getFirstUnprocessedPriorityTx": 532,
+        "getFirstUnprocessedPriorityTx": 536,
         "getL2BootloaderBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2DefaultAccountBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2EvmEmulatorBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
@@ -275,7 +275,7 @@
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getPriorityQueueSize": 0,
-        "getPriorityTreeRoot": "0xca19266937466e51f0b19df6ccedae7c6bc4ae68f4b03a8e5d1ad93a7e4d47a0",
+        "getPriorityTreeRoot": "0xad7414932e168dcf4b2c66f2dd2cd1ccad69fc75cb34141cf655cb4493d17109",
         "getPriorityTreeStartIndex": 0,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 128849018882,
@@ -283,13 +283,13 @@
         "getRollupDAManager": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
         "getSemverProtocolVersion": [0, 30, 2],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 16951,
-        "getTotalBatchesExecuted": 16951,
-        "getTotalBatchesVerified": 16951,
-        "getTotalBlocksCommitted": 16951,
-        "getTotalBlocksExecuted": 16951,
-        "getTotalBlocksVerified": 16951,
-        "getTotalPriorityTxs": 532,
+        "getTotalBatchesCommitted": 17061,
+        "getTotalBatchesExecuted": 17061,
+        "getTotalBatchesVerified": 17061,
+        "getTotalBlocksCommitted": 17061,
+        "getTotalBlocksExecuted": 17061,
+        "getTotalBlocksVerified": 17061,
+        "getTotalPriorityTxs": 536,
         "getTransactionFilterer": "eth:0x0000000000000000000000000000000000000000",
         "getVerifier": "eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39",
         "getVerifierParams": {
@@ -469,9 +469,9 @@
         "bridgedTokenBeacon": "eth:0x3963EdB40EA5a0753e506767b20e02CF55666f93",
         "L1_CHAIN_ID": 1,
         "L1_NULLIFIER": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
-        "owner": "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
-        "pendingOwner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "WETH_TOKEN": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
       },
       "fieldMeta": {
@@ -520,11 +520,6 @@
         "eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8": "ChainAdminOwnable"
       },
       "category": { "name": "Governance", "priority": 3 }
-    },
-    {
-      "address": "eth:0x17D2e02019e4f52C14E1cA55b612596A1FB39C3b",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "address": "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9",
@@ -619,11 +614,6 @@
       }
     },
     {
-      "address": "eth:0x3ABcFe4D76c76DcFbc5c8B369829d061C82A6C14",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x48D3eb3A4F0C25f2C37F23B5aeb63ea3F88B265F",
       "type": "EOA",
       "proxyType": "EOA"
@@ -702,9 +692,9 @@
         "l1AssetRouter": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
         "l1NativeTokenVault": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
         "legacyBridge": "eth:0x0000000000000000000000000000000000000000",
-        "owner": "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
-        "pendingOwner": "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -879,7 +869,7 @@
       "sinceBlock": 23874720,
       "values": {
         "$immutable": true,
-        "executedCount": 15,
+        "executedCount": 18,
         "minDelay": 259200,
         "owner": "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -905,11 +895,6 @@
       }
     },
     {
-      "address": "eth:0x85A1b4acceD2B34F0735C31FB26dcfc1c9f18ebf",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "L1ChainAssetHandler",
       "address": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
       "type": "Contract",
@@ -932,12 +917,22 @@
             "2025-11-25T08:46:47.000Z",
             "0x1d89af101c273be6c173849a3f16c585fd26e85eb0e03e10ad2ac72012c9a66d",
             ["eth:0x0C06695f21B118a9A10101D303f00575A566D1A0"]
+          ],
+          [
+            "2026-11-29T16:15:59.000Z",
+            "0xc66ace02504f1776f7a9f581fff14cec55f4a25614cdfefbb96bfa08de9b3128",
+            ["eth:0xd711F122C5230F17949fe368752E5f44CFC6e1e0"]
+          ],
+          [
+            "2026-11-29T16:15:59.000Z",
+            "0xc66ace02504f1776f7a9f581fff14cec55f4a25614cdfefbb96bfa08de9b3128",
+            ["eth:0x0C06695f21B118a9A10101D303f00575A566D1A0"]
           ]
         ],
-        "$upgradeCount": 1,
-        "migrationPaused": false,
+        "$upgradeCount": 3,
+        "migrationPaused": true,
         "migrations": [],
-        "owner": "eth:0x0000000000000000000000000000000000000000",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
       },
@@ -993,17 +988,7 @@
       }
     },
     {
-      "address": "eth:0x97B09eE71e99CeE29C28f92dc1dfD05F695d0Bc8",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0xA1B9199081E5B849b998b1148a1d4921adb2A1b1",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0xA2D803c88D87b0C20c676E7C060f830449B43795",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -1071,7 +1056,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 20,
+        "nonce": 24,
         "VERSION": "1.4.1"
       },
       "fieldMeta": {
@@ -1159,10 +1144,10 @@
       "name": "ServerNotifier",
       "address": "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C",
       "type": "Contract",
-      "template": "adi/ServerNotifier",
+      "template": "shared-zk-stack/ServerNotifier",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x05ff1f6094010b8ca53bf653e606cf9e45019a387e59b17023b10f5ccf531b09"
+        "0x3c0e5bd80bc25d2e6f4be57d2f37d84edafd89559cf83a704ad8545a8d5a05c8"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.",
@@ -1171,15 +1156,20 @@
       "sinceBlock": 23874833,
       "values": {
         "$admin": "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C",
-        "$implementation": "eth:0xDc64B98F394A8bf980F777631352029C9114e2e6",
+        "$implementation": "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5",
         "$pastUpgrades": [
           [
             "2025-11-25T09:08:59.000Z",
             "0x72192c4f02430295786d5865c815e8e9499e896f37cb49635478d0096cc8b2cc",
             ["eth:0xDc64B98F394A8bf980F777631352029C9114e2e6"]
+          ],
+          [
+            "2026-11-29T17:05:47.000Z",
+            "0xa802d4374b9e2835f4ae1c18d36b10f035f81446a8dfa1fa4a5ba93ea4ef02bd",
+            ["eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "chainTypeManager": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
         "owner": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -1194,49 +1184,12 @@
       "fieldMeta": {
         "upgradeTimestamps": {
           "severity": "HIGH",
-          "description": "Scheduled upgrade timestamps for specific protocol versions."
+          "description": "Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."
         }
       },
       "implementationNames": {
         "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C": "TransparentUpgradeableProxy",
-        "eth:0xDc64B98F394A8bf980F777631352029C9114e2e6": "ServerNotifier"
-      }
-    },
-    {
-      "name": "Safe",
-      "address": "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711",
-      "type": "Contract",
-      "template": "GnosisSafe",
-      "sourceHashes": [
-        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
-        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
-      ],
-      "proxyType": "gnosis safe",
-      "ignoreInWatchMode": ["nonce"],
-      "deployerAddress": "eth:0xA2D803c88D87b0C20c676E7C060f830449B43795",
-      "sinceTimestamp": 1780044431,
-      "sinceBlock": 25199921,
-      "values": {
-        "$immutable": false,
-        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
-        "$members": [
-          "eth:0x97B09eE71e99CeE29C28f92dc1dfD05F695d0Bc8",
-          "eth:0x85A1b4acceD2B34F0735C31FB26dcfc1c9f18ebf",
-          "eth:0x17D2e02019e4f52C14E1cA55b612596A1FB39C3b",
-          "eth:0x3ABcFe4D76c76DcFbc5c8B369829d061C82A6C14",
-          "eth:0xA2D803c88D87b0C20c676E7C060f830449B43795"
-        ],
-        "$threshold": 3,
-        "domainSeparator": "0x2daffa908264f906e8dc6ee53fc6ee3ffc6e1e797f7b8a0f85395fdf50b99a6b",
-        "getChainId": 1,
-        "GnosisSafe_modules": [],
-        "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 5,
-        "VERSION": "1.4.1"
-      },
-      "implementationNames": {
-        "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711": "SafeProxy",
-        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+        "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5": "ServerNotifier"
       }
     },
     {
@@ -1283,8 +1236,8 @@
         "OPTIONAL_PRECOMMITTER_ADMIN_ROLE": "0x03e138bd3674247b3c2730aba459026fc3de55a6c40e11b30be5d7afdb726d7d",
         "OPTIONAL_PROVER_ADMIN_ROLE": "0xd596cfca9f98786bbbcc61c1506316fd2ff44c96f6a4771a1e13e2cf7df55318",
         "OPTIONAL_REVERTER_ADMIN_ROLE": "0x5db23a41c9125bb814d45889d5f3f62adb67c27242e6ad726210a337aa8d65b7",
-        "owner": "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754",
-        "pendingOwner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "PRECOMMITTER_ROLE": "0x3353dfbbf9a3ed2a5be49cd3bd3a51ee03c3751d409cccac7723c4907332afee",
         "precommitterVTL": ["eth:0x76e8D4618fc6a05368CcDAAf7357E1F20e493053"],
         "PROVER_ROLE": "0x60044782a422109ac08a415e44260ad5d3bad63d96ebe1fac0363399642ee3f2",
@@ -2068,6 +2021,33 @@
       "function transferTokenToNTV(address _token)",
       "function unpause()"
     ],
+    "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5": [
+      "constructor()",
+      "error ChainNotReadyForMigration(uint256 chainId)",
+      "error CutDataForProtocolVersionNotAvailable(uint256 oldProtocolVersion)",
+      "error SlotOccupied()",
+      "error Unauthorized(address caller)",
+      "error ZeroAddress()",
+      "error ZeroUpgradeTimestamp()",
+      "event Initialized(uint8 version)",
+      "event MigrateFromGateway(uint256 indexed chainId, uint256 migrationNumber)",
+      "event MigrateToGateway(uint256 indexed chainId, uint256 migrationNumber)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event UpgradeTimestampUpdated(uint256 indexed chainId, uint256 indexed protocolVersion, uint256 upgradeTimestamp)",
+      "function acceptOwnership()",
+      "function chainTypeManager() view returns (address)",
+      "function initialize(address _initialOwner)",
+      "function migrateFromGateway(uint256 _chainId)",
+      "function migrateToGateway(uint256 _chainId)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function protocolVersionToUpgradeTimestamp(uint256 chainId, uint256 oldProtocolVersion) view returns (uint256 upgradeTimestamp)",
+      "function renounceOwnership()",
+      "function setChainTypeManager(address _chainTypeManager)",
+      "function setUpgradeTimestamp(uint256 _chainId, uint256 _upgradeTimestamp)",
+      "function transferOwnership(address newOwner)"
+    ],
     "eth:0x6CB28384f21B18924FA312AA2E10D4E813e66263": [
       "constructor(address _bridgehubAddr)",
       "error DefaultAdminTransferNotAllowed()",
@@ -2507,34 +2487,6 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0xDc64B98F394A8bf980F777631352029C9114e2e6": [
-      "constructor()",
-      "error InvalidProtocolVersion()",
-      "error SlotOccupied()",
-      "error Unauthorized(address caller)",
-      "error ZeroAddress()",
-      "event Initialized(uint8 version)",
-      "event MigrateFromGateway(uint256 indexed chainId)",
-      "event MigrateToGateway(uint256 indexed chainId)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event UpgradeTimestampUpdated(uint256 indexed chainId, uint256 indexed protocolVersion, uint256 upgradeTimestamp)",
-      "function acceptOwnership()",
-      "function chainTypeManager() view returns (address)",
-      "function initialize(address _initialOwner)",
-      "function migrateFromGateway(uint256 _chainId)",
-      "function migrateToGateway(uint256 _chainId)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function protocolVersionToUpgradeTimestamp(uint256 chainId, uint256 protocolVersion) view returns (uint256 upgradeTimestamp)",
-      "function renounceOwnership()",
-      "function setChainTypeManager(address _chainTypeManager)",
-      "function setUpgradeTimestamp(uint256 _chainId, uint256 _protocolVersion, uint256 _upgradeTimestamp)",
-      "function transferOwnership(address newOwner)"
-    ],
-    "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711": [
-      "constructor(address _singleton)"
-    ],
     "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -2735,7 +2687,6 @@
   "usedTemplates": {
     "adi/Governance": "0x46af5a5c4f79ce9ea6efb5ec445c6bb975a26e603abb09e50fe8a0e16f4e2e32",
     "adi/RollupDAManager": "0xf2275524272d21fe66f4b8c5eb42b74741a62235cc5e1db16e4ebaae56a9bcbb",
-    "adi/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
     "adi/ZKsyncOSDualVerifier_post_v30": "0xc77d6991c4e25294f78b0fcaba0665e29792b16cb287db3eb22449a356e35033",
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
@@ -2752,10 +2703,11 @@
     "shared-zk-stack/L1Nullifier": "0x614d522d7f6aed93c6d04fda3957344b9cc6c94fd8060c2c5b760b2d49e0a84a",
     "shared-zk-stack/L1VerifierFflonk": "0xa5872f4279977d125fbe7de800bcc56565d1b14b2acb9736ec9ef0be291ccc24",
     "shared-zk-stack/MessageRoot": "0xbff1ea54952301b3b5c9dd16fcb265471a173687870eb62ec88bb5ad5eb68d0a",
+    "shared-zk-stack/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
     "shared-zk-stack/ValidatorTimelock_post29": "0xe85d88e60922135d7ddda6e3c8d3105129f43fe9e3cc4c4d689a891bfeb14c8e"
   },
-  "usedBlockNumbers": { "ethereum": 26499016 },
-  "permissionsConfigHash": "0xafd6dc2fe5b310b75a7c895f78e4eada3861723bf8b93eb53b5b7deb847c9708",
+  "usedBlockNumbers": { "ethereum": 26526855 },
+  "permissionsConfigHash": "0x77de070242aed84f954d5ca8d51a1bcddea9aa0f3f2d4cfec00a2aa827444190",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [
@@ -2902,14 +2854,32 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+          "description": "pause / unpause the bridge.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
           "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
           "role": ".owner"
         },
         {
           "permission": "interact",
+          "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "description": "pause, unpause and set critical escrow address references.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
           "description": "set critical contract addresses for the shared cluster, register settlement layers, pause and unpause migrations and the bridge and manage zk chain registration.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+          "description": "pause, resume chain migrations.",
           "role": ".owner"
         },
         {
@@ -3057,22 +3027,6 @@
         {
           "permission": "act",
           "from": "eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8",
-          "role": ".owner"
-        }
-      ]
-    },
-    "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
-          "description": "pause / unpause the bridge.",
-          "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
-          "description": "pause, unpause and set critical escrow address references.",
           "role": ".owner"
         }
       ]

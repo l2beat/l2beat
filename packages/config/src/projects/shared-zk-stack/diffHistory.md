@@ -1,3 +1,69 @@
+Generated with discovered.json: 0x6041b64b76c139b207c0dad759543b520a330e0a
+
+# Diff at Mon, 30 Nov 2026 09:27:03 GMT:
+
+- id: 01684825
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1795177406
+- current timestamp: 1796026858
+
+## Description
+
+Proposed v34 ZK Stack upgrade that introduces double-proving with airbender and boojum: https://cactushq.xyz/gov/zksync/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f.
+
+Changed ServerNotifier config to monitor announced upcoming upgrades.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.27:
++        {"chainId":325,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.
+      values.proposalCreatedCount:
+-        20
++        21
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177406 (main branch discovery), not current.
+
+```diff
+    contract ZKsyncOSServerNotifier (eth:0xBfaa733261500101996A10A231794263567d52ab) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        []
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        [{"chainId":324,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":320,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":543210,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018881,"upgradeTimestamp":1}]
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
 Generated with discovered.json: 0xb2df7a2e3c5d07ccb1af182dcef95491c71fbbe0
 
 # Diff at Fri, 20 Nov 2026 12:39:08 GMT:

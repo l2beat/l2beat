@@ -1,3 +1,137 @@
+Generated with discovered.json: 0x057889cad926db3723fa9e2313602ed10ce14cfa
+
+# Diff at Mon, 30 Nov 2026 09:27:00 GMT:
+
+- id: d6906ae2
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1795691804
+- current timestamp: 1796026834
+
+## Description
+
+Ownership of several contracts moved to the governance: L1NativeTokenVault, L1Nullifier, L1ChainAssetHandler, ValidatorTimelock. ServerNotifier (that announces upcoming upgrades) upgraded to the standard ZK Stack version. Looks like a preparation to a bigger upgrade.
+
+## Watched changes
+
+```diff
+    contract L1NativeTokenVault (eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065) [shared-zk-stack/L1NativeTokenVault] {
+    +++ description: Canonical central asset escrow for all ZK stack chains.
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711"
++        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+      values.pendingOwner:
+-        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits. Does not escrow funds.
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711"
++        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+      values.pendingOwner:
+-        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract Governance (eth:0x8253F33026c49A430963FE3991441c02175bda95) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
++++ description: Number of executed proposals
+      values.executedCount:
+-        15
++        18
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065","description":"pause / unpause the bridge.","role":".owner"}
+      receivedPermissions.3:
++        {"permission":"interact","from":"eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea","description":"pause, unpause and set critical escrow address references.","role":".owner"}
+      receivedPermissions.5:
++        {"permission":"interact","from":"eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1","description":"pause, resume chain migrations.","role":".owner"}
+    }
+```
+
+```diff
+    contract L1ChainAssetHandler (eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1) [shared-zk-stack/ChainAssetHandler] {
+    +++ description: Specialized contract for managing chain assets, i.e. chain migrations.
+      values.$pastUpgrades.1:
++        ["2026-11-29T16:15:59.000Z","0xc66ace02504f1776f7a9f581fff14cec55f4a25614cdfefbb96bfa08de9b3128",["eth:0xd711F122C5230F17949fe368752E5f44CFC6e1e0"]]
+      values.$pastUpgrades.2:
++        ["2026-11-29T16:15:59.000Z","0xc66ace02504f1776f7a9f581fff14cec55f4a25614cdfefbb96bfa08de9b3128",["eth:0x0C06695f21B118a9A10101D303f00575A566D1A0"]]
+      values.$upgradeCount:
+-        1
++        3
++++ severity: MEDIUM
+      values.migrationPaused:
+-        false
++        true
++++ severity: MEDIUM
+      values.owner:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
+      template:
+-        "adi/ServerNotifier"
++        "shared-zk-stack/ServerNotifier"
+      sourceHashes.1:
+-        "0x05ff1f6094010b8ca53bf653e606cf9e45019a387e59b17023b10f5ccf531b09"
++        "0x3c0e5bd80bc25d2e6f4be57d2f37d84edafd89559cf83a704ad8545a8d5a05c8"
+      values.$implementation:
+-        "eth:0xDc64B98F394A8bf980F777631352029C9114e2e6"
++        "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5"
+      values.$pastUpgrades.1:
++        ["2026-11-29T17:05:47.000Z","0xa802d4374b9e2835f4ae1c18d36b10f035f81446a8dfa1fa4a5ba93ea4ef02bd",["eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5"]]
+      values.$upgradeCount:
+-        1
++        2
+      fieldMeta.upgradeTimestamps.description:
+-        "Scheduled upgrade timestamps for specific protocol versions."
++        "Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."
+      implementationNames.eth:0xDc64B98F394A8bf980F777631352029C9114e2e6:
+-        "ServerNotifier"
+      implementationNames.eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5:
++        "ServerNotifier"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract Safe (eth:0xdE4781a08Cc75D4E1b07fb3909840AE685960711) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+    contract ValidatorTimelock (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/ValidatorTimelock_post29] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by 0s.
+      values.owner:
+-        "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754"
++        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
+      values.pendingOwner:
+-        "eth:0x8253F33026c49A430963FE3991441c02175bda95"
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+## Source code changes
+
+```diff
+.../Safe}/Safe.sol                                 |    0
+ .../Safe}/SafeProxy.p.sol                          |    0
+ .../Safe.sol => /dev/null                          | 1216 --------------------
+ .../SafeProxy.p.sol => /dev/null                   |   42 -
+ .../ServerNotifier/ServerNotifier.sol              |  711 +++++++++++-
+ 5 files changed, 672 insertions(+), 1297 deletions(-)
+```
+
 Generated with discovered.json: 0x2985f9057f196e479e4c7257d8e97d6391e89e52
 
 # Diff at Thu, 26 Nov 2026 11:17:48 GMT:
