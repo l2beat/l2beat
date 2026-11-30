@@ -27,6 +27,34 @@ describeDatabase(GasFeesDailyRepository.name, (db) => {
     ).toEqual([record('base', 1), updated, record('ethereum', 2)])
   })
 
+  it("reads one chain's base and blob fees in a range", async () => {
+    await repository.upsertMany([
+      record('ethereum', 1),
+      { ...record('ethereum', 2), baseFeeNative: null },
+      record('ethereum', 3),
+      record('base', 2),
+    ])
+
+    expect(
+      await repository.getBurnedFeesInRange(
+        'ethereum',
+        UnixTime(UnixTime.DAY),
+        UnixTime(2 * UnixTime.DAY),
+      ),
+    ).toEqual([
+      {
+        timestamp: UnixTime(UnixTime.DAY),
+        baseFeeNative: 24.7,
+        blobFeeNative: 0.2,
+      },
+      {
+        timestamp: UnixTime(2 * UnixTime.DAY),
+        baseFeeNative: null,
+        blobFeeNative: 0.2,
+      },
+    ])
+  })
+
   it('deletes the days after a timestamp', async () => {
     await repository.upsertMany([record('ethereum', 1), record('ethereum', 2)])
 

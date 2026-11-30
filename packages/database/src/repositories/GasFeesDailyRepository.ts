@@ -71,6 +71,28 @@ export class GasFeesDailyRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /** One chain's base and blob fees, oldest first. */
+  async getBurnedFeesInRange(
+    chain: string,
+    fromInclusive: UnixTime,
+    toInclusive: UnixTime,
+  ): Promise<
+    Pick<GasFeesDailyRecord, 'timestamp' | 'baseFeeNative' | 'blobFeeNative'>[]
+  > {
+    const rows = await this.db
+      .selectFrom('GasFeesDaily')
+      .select(['timestamp', 'baseFeeNative', 'blobFeeNative'])
+      .where('chain', '=', chain)
+      .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
+      .where('timestamp', '<=', UnixTime.toDate(toInclusive))
+      .orderBy('timestamp', 'asc')
+      .execute()
+    return rows.map((row) => ({
+      ...row,
+      timestamp: UnixTime.fromDate(row.timestamp),
+    }))
+  }
+
   /** Removes the days after `from`, for an indexer invalidating its height. */
   async deleteAfter(from: UnixTime): Promise<number> {
     const result = await this.db
