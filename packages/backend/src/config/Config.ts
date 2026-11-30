@@ -63,7 +63,6 @@ export interface Config {
   readonly anomalies: AnomaliesConfig | false
   readonly interop: InteropFeatureConfig | false
   readonly privacy: PrivacyConfig | false
-  readonly newClientsEnabled: boolean
   /**
    * The share of its rate an RPC or Fuel client gives up when the provider
    * refuses calls for it, logging the rate it settles at. Unset, the rate

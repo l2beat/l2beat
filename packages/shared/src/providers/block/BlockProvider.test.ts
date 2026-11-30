@@ -1,12 +1,13 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type { BlockClient, RpcClient } from '../../clients'
+import type { BlockClient } from '../../clients'
+import type { IRpcClient } from '../../clients2'
 import { BlockProvider } from './BlockProvider'
 
 describe(BlockProvider.name, () => {
   describe(BlockProvider.prototype.getBlockWithTransactions.name, () => {
     it('returns block', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getBlockWithTransactions: async () => block(1),
       })
       const provider = new BlockProvider('chain', [rpc])
@@ -18,13 +19,13 @@ describe(BlockProvider.name, () => {
     })
 
     it('calls other client when there are errors', async () => {
-      const rpc_one = mockObject<RpcClient>({
+      const rpc_one = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
       })
-      const rpc_two = mockObject<RpcClient>({
+      const rpc_two = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
       })
-      const rpc_three = mockObject<RpcClient>({
+      const rpc_three = mockObject<IRpcClient>({
         getBlockWithTransactions: async () => block(1),
       })
 
@@ -40,13 +41,13 @@ describe(BlockProvider.name, () => {
     })
 
     it('throws when ran out of fallbacks', async () => {
-      const rpc_one = mockObject<RpcClient>({
+      const rpc_one = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
       })
-      const rpc_two = mockObject<RpcClient>({
+      const rpc_two = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
       })
-      const rpc_three = mockObject<RpcClient>({
+      const rpc_three = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error('ERROR')),
       })
 
@@ -64,7 +65,7 @@ describe(BlockProvider.name, () => {
 
   describe(BlockProvider.prototype.getBlockHeader.name, () => {
     it('reads the header without transaction bodies', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getBlockHeader: async () => block(7),
         getBlockWithTransactions: async () => block(7),
       })
@@ -78,13 +79,13 @@ describe(BlockProvider.name, () => {
     })
 
     it('calls other client on errors and wrong block numbers', async () => {
-      const failing = mockObject<RpcClient>({
+      const failing = mockObject<IRpcClient>({
         getBlockHeader: mockFn().rejectsWith(new Error()),
       })
-      const wrong = mockObject<RpcClient>({
+      const wrong = mockObject<IRpcClient>({
         getBlockHeader: async () => block(6),
       })
-      const working = mockObject<RpcClient>({
+      const working = mockObject<IRpcClient>({
         getBlockHeader: async () => block(7),
       })
       const provider = new BlockProvider('chain', [failing, wrong, working])
@@ -95,7 +96,7 @@ describe(BlockProvider.name, () => {
     })
 
     it('throws when ran out of fallbacks', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getBlockHeader: async () => block(6),
       })
       const provider = new BlockProvider('chain', [rpc])
@@ -110,7 +111,7 @@ describe(BlockProvider.name, () => {
     const receipt = { blockHash: '0xb', logs: [] }
 
     it('returns the receipt', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getTransactionReceipt: async () => receipt,
       })
       const provider = new BlockProvider('chain', [rpc])
@@ -125,10 +126,10 @@ describe(BlockProvider.name, () => {
       const unsupported = mockObject<BlockClient>({
         getTransactionReceipt: undefined,
       })
-      const failing = mockObject<RpcClient>({
+      const failing = mockObject<IRpcClient>({
         getTransactionReceipt: mockFn().rejectsWith(new Error()),
       })
-      const working = mockObject<RpcClient>({
+      const working = mockObject<IRpcClient>({
         getTransactionReceipt: async () => receipt,
       })
       const provider = new BlockProvider('chain', [
@@ -143,7 +144,7 @@ describe(BlockProvider.name, () => {
     })
 
     it('throws when ran out of fallbacks', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getTransactionReceipt: mockFn().rejectsWith(new Error('ERROR')),
       })
       const provider = new BlockProvider('chain', [rpc])
