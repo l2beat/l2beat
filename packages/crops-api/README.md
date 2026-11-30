@@ -13,8 +13,11 @@ Outsiders see one API: `api.ethbeat.org`. That host's origin is
 `api.ethbeat.org/v1/crops/*`, hands that one prefix to this Worker instead, so
 the CROPS files are answered at the edge and stay up when the server is down.
 
-- `public-api` lists these routes in its `/docs` and `/openapi`, built from
-  `src/openapi.ts` here, which it imports as `@l2beat/crops-api/openapi`.
+- There is one set of docs. `public-api` lists these routes in its `/docs`
+  and `/openapi`, built from `src/openapi.ts` here, which it imports as
+  `@l2beat/crops-api/openapi`. This package publishes no Swagger page and no
+  spec of its own; `crops.ethbeat.org/` and `/v1/openapi.json`, where it used
+  to, redirect there (`static/_redirects`).
 - If the route is missing, a request reaches `public-api`, which redirects it
   to the same file on `crops.ethbeat.org`, at its legacy path, which every
   version of the files has. The API keeps answering but now depends on that
@@ -127,8 +130,8 @@ a person has to do this once:
 HOST=https://crops-staging.l2beat.com
 curl -si $HOST/v1/crops/projects.json | head -20
 curl -si $HOST/v1/crops/project/uniswapv3.json | head -20
-curl -si $HOST/v1/crops/openapi.json | head -20
-curl -si $HOST/ | head -20                     # Swagger UI
+curl -si $HOST/ | head -5                      # 302 to api.ethbeat.org/docs
+curl -si $HOST/v1/openapi.json | head -5       # 302 to api.ethbeat.org/openapi
 # any reviewed contract address is a hit
 curl -si $HOST/v1/crops/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json | head -20
 # a missing address is an empty 404

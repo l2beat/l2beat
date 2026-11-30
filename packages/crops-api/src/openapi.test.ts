@@ -1,11 +1,15 @@
 import { expect } from 'earl'
 import { CROPS_API_ROUTES } from './api'
-import { buildOpenApiDocument, describeApi } from './openapi'
+import { buildOpenApiPaths, buildOpenApiSchemas, describeApi } from './openapi'
 import { ATTESTATIONS } from './test/fixtures'
 
-describe('OpenAPI document', () => {
-  const meta = ATTESTATIONS
-  const document = buildOpenApiDocument(meta)
+// The public API lists these in its own document, so they are checked here
+// as the parts they are: paths and component schemas.
+describe('OpenAPI paths and schemas', () => {
+  const document = {
+    paths: buildOpenApiPaths(),
+    components: { schemas: buildOpenApiSchemas() },
+  }
 
   it('lists every published route under paths, checked route by route', () => {
     expect(Object.keys(document.paths).sort()).toEqual(
@@ -52,11 +56,9 @@ describe('OpenAPI document', () => {
     expect(new Set(ids).size).toEqual(CROPS_API_ROUTES.length)
   })
 
-  it('is OpenAPI 3.1', () => {
-    expect(document.openapi).toEqual('3.1.0')
-  })
-
   it('names the attestation network', () => {
-    expect(describeApi(meta)).toInclude('lives on ethereum (chain id 1)')
+    expect(describeApi(ATTESTATIONS)).toInclude(
+      'lives on ethereum (chain id 1)',
+    )
   })
 })

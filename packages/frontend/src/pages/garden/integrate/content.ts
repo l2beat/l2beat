@@ -5,8 +5,7 @@ import { PUBLIC_API_DOCS_URL, PUBLIC_API_URL } from '~/consts/publicApi'
 export const CROPS_API_URL = PUBLIC_API_URL
 export const CROPS_API_BASE_PATH = '/v1/crops'
 export const CROPS_API_DOCS_URL = PUBLIC_API_DOCS_URL
-/** The static copy, which answers even when the public API's server is down. */
-export const CROPS_API_SPEC_URL = `${CROPS_API_URL}${CROPS_API_BASE_PATH}/openapi.json`
+export const CROPS_API_SPEC_URL = `${PUBLIC_API_URL}/openapi`
 
 export type CropsApiEndpointKey = 'address' | 'project' | 'crops'
 

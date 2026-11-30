@@ -189,7 +189,6 @@ describe(toLegacyPath.name, () => {
     expect(toLegacyPath(addressPath(FACTORY))).toEqual(
       `v1/address/1/${lowerAddress(FACTORY)}.json`,
     )
-    expect(toLegacyPath('v1/crops/openapi.json')).toEqual('v1/openapi.json')
   })
 
   it('gives every generated file a legacy path of its own', () => {

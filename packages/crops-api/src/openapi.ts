@@ -45,27 +45,11 @@ export interface OpenApiOperation {
   }
 }
 
-/**
- * The document served beside the files. It names no server, so it describes
- * whichever host served it: the paths exist on all of them.
- */
-export function buildOpenApiDocument(attestations: AttestationNetwork) {
-  return {
-    openapi: '3.1.0',
-    info: {
-      title: 'ETHBEAT CROPS API',
-      version: '1.0.0',
-      description: describeApi(attestations),
-    },
-    paths: buildOpenApiPaths(),
-    components: { schemas: buildOpenApiSchemas() },
-  }
-}
+// The API has no document of its own. The public API serves both from one
+// host, so its OpenAPI document lists these routes, schemas and description
+// beside its own, without answering the routes itself.
 
-/**
- * The routes alone. The public API lists them in its own document, since
- * both are served from one host, without answering them itself.
- */
+/** The routes, keyed by OpenAPI path. */
 export function buildOpenApiPaths() {
   return Object.fromEntries(
     CROPS_API_ROUTES.map((route) => [route.path, { get: toOperation(route) }]),
