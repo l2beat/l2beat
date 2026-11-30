@@ -31,14 +31,14 @@ export function CropBadge({
     <Tooltip disableHoverableContent={false}>
       <TooltipTrigger asChild>
         {/* The tooltip anchors to the trigger, so only the plant inside lifts. */}
-        <span className="group block">
+        <span className="group/crop block">
           <CropPlant
             status={status}
             sentiment={sentiment}
             delay={delay}
             jitterKey={jitterKey}
             label={label}
-            className="group-hover:-translate-y-0.5 h-14 w-14 justify-center transition-transform duration-200"
+            className="group-hover/crop:-translate-y-0.5 h-14 w-14 justify-center transition-transform duration-200"
           />
         </span>
       </TooltipTrigger>
