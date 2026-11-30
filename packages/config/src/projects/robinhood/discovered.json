@@ -2836,7 +2836,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26479534, "robinhood": 121609237 },
-  "permissionsConfigHash": "0x57ef33540bdccbdd0bab5dcf910bed7152e261aff7d19f42a98fa3ca278a43c7",
+  "permissionsConfigHash": "0xb67e04ecb47ec28fcb7a06a5b62ba64989bc0bfe486fc39134d8937e4199ed6e",
   "permissions": {
     "eth:0x1232813BDd40aa9d53066A880dE78a4Be70B90FD": {
       "directlyReceivedPermissions": [
@@ -3459,92 +3459,8 @@
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09",
-          "description": "Can add or remove transaction filterers and change ArbOS configuration on the L2.",
-          "role": ".chainOwners",
-          "via": [
-            {
-              "address": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"
-            },
-            {
-              "address": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-              "delay": 604800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
           "description": "execute transactions that are ready.",
-          "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"
-            },
-            {
-              "address": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-              "delay": 604800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-              "delay": 604800
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09",
-          "role": "admin",
-          "via": [
-            {
-              "address": "robinhood:0xa3Acd31AFb851B4eB9DAD00F5204c01D924267dF"
-            },
-            {
-              "address": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"
-            },
-            {
-              "address": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-              "delay": 604800
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-          "role": "admin",
-          "via": [
-            {
-              "address": "robinhood:0x672Da8B43058D1bC78956d71d9A208E168E2a3EF"
-            },
-            {
-              "address": "robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"
-            },
-            {
-              "address": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-              "delay": 604800
-            }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173",
-          "delay": 604800,
           "role": ".Executor"
         }
       ]

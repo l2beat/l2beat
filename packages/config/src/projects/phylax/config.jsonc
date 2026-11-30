@@ -28,21 +28,6 @@
     "eth:0x90792771aeA614983f1AD851De764276D0D9D279": {
       "description": "Admin verifier that approves every request, so any account allowed to register can claim any adopter without a manager."
     },
-    // The CredibleRegistry is the only proposer, canceller and executor of this
-    // timelock and schedules only builder and delay changes, so it gets an
-    // interact permission instead of the global template's act.
-    "eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757": {
-      "fields": {
-        "Executor": {
-          "permissions": [
-            {
-              "type": "interact",
-              "description": "execute transactions that are ready."
-            }
-          ]
-        }
-      }
-    },
     // Unverified, created by the StateOracle proxy's constructor. Its runtime
     // code appears verbatim in the proxy's deployment transaction, so the
     // proxy's verified source (which contains ProxyAdmin) is linked and owner

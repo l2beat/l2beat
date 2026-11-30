@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x9e93834c788ddea11181b0328e086d3393048aaf
+
+# Diff at Mon, 30 Nov 2026 15:50:14 GMT:
+
+- id: 0db957a8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@124060cdb915997fe093fd13ccdeb1da50132753 block: 1793703220
+- current timestamp: 1793703220
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. Morph Multisig 1 only executes, but it holds the admin role and can grant itself the proposer role, so its permissions are unchanged (now attributed to its admin role). Morph Multisig 2 proposes but cannot execute alone.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703220 (main branch discovery), not current.
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".defaultAdminAC"
+    }
+```
+
 Generated with discovered.json: 0x794989a55c66b35d494062149d27b8c3679e9afa
 
 # Diff at Thu, 05 Nov 2026 08:58:39 GMT:

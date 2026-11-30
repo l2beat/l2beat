@@ -1,3 +1,40 @@
+Generated with discovered.json: 0x7536c924eeafd6929dc43e7d205c18bef0e7b308
+
+# Diff at Mon, 30 Nov 2026 15:49:37 GMT:
+
+- id: efdd3b6c
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@124060cdb915997fe093fd13ccdeb1da50132753 block: 1795457402
+- current timestamp: 1795457402
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The EOA that executes for the L2 TimelockController no longer inherits its permissions (L2UpgradeExecutor and timelock upgrades, chain owner actions): it can only execute what Robinhood L2 Multisig 2 proposed. The L1 timelock lets anyone execute, so Robinhood Multisig 2 keeps acting through it.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795457402 (main branch discovery), not current.
+
+```diff
+    EOA (robinhood:0x0000000000000000000000000000000000000000) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09","description":"Can add or remove transaction filterers and change ArbOS configuration on the L2.","role":".chainOwners","via":[{"address":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"},{"address":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800}]}
+      receivedPermissions.2:
+-        {"permission":"interact","from":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"},{"address":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800}]}
+      receivedPermissions.3:
+-        {"permission":"interact","from":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800}]}
+      receivedPermissions.4:
+-        {"permission":"upgrade","from":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09","role":"admin","via":[{"address":"robinhood:0xa3Acd31AFb851B4eB9DAD00F5204c01D924267dF"},{"address":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"},{"address":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800}]}
+      receivedPermissions.5:
+-        {"permission":"upgrade","from":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","role":"admin","via":[{"address":"robinhood:0x672Da8B43058D1bC78956d71d9A208E168E2a3EF"},{"address":"robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09"},{"address":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800}]}
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173","delay":604800,"role":".Executor"}]
+    }
+```
+
 Generated with discovered.json: 0x4846a395f7da279b9dcb102863db92ae3b75fec3
 
 # Diff at Tue, 24 Nov 2026 08:54:38 GMT:

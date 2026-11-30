@@ -33,14 +33,6 @@
             { "type": "interact", "description": "propose transactions." },
             { "type": "act", "delay": "{{getMinDelay}}" }
           ]
-        },
-        "Executor": {
-          "permissions": [
-            {
-              "type": "interact",
-              "description": "execute transactions that are ready."
-            }
-          ]
         }
       }
     }

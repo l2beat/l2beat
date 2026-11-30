@@ -71,10 +71,6 @@
         {
           "type": "interact",
           "description": "execute transactions that are ready."
-        },
-        {
-          "type": "act",
-          "delay": "{{getMinDelay}}"
         }
       ]
     }

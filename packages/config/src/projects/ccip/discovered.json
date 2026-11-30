@@ -64344,7 +64344,7 @@
     "optimism": 160226089,
     "polygonpos": 98230315
   },
-  "permissionsConfigHash": "0x5572c70b022f7abf080183df1aeecfebc45eb40bcb6efc9b5ff2a00aa0d4bb7f",
+  "permissionsConfigHash": "0xbce335876b31cf6c7b07ff2c34fff61dbad8a5580a96a929fdd54aa924d7ecf5",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -70373,62 +70373,6 @@
           "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "description": "execute transactions that are ready.",
           "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
-          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
-          "role": ".administrators",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
-          "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
-          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-          "delay": 172800,
-          "role": ".Executor"
         }
       ]
     },
@@ -71023,62 +70967,6 @@
           "permission": "interact",
           "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "description": "execute transactions that are ready.",
-          "role": ".Executor"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-          "description": "manage all access control roles.",
-          "role": ".defaultAdminAC",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
-          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
-          "role": ".administrators",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
-          "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
-          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-              "delay": 172800
-            }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
-          "delay": 172800,
           "role": ".Executor"
         }
       ]
@@ -73633,7 +73521,7 @@
           "permission": "act",
           "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "delay": 172800,
-          "role": ".Executor"
+          "role": ".Proposer"
         }
       ]
     },
