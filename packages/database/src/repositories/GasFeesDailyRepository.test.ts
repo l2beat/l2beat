@@ -32,6 +32,25 @@ describeDatabase(GasFeesDailyRepository.name, (db) => {
 
     expect(await repository.deleteAfter(UnixTime(UnixTime.DAY))).toEqual(1)
   })
+
+  it('deletes only the given chains, before a day', async () => {
+    await repository.upsertMany([
+      record('ethereum', 1),
+      record('ethereum', 2),
+      record('ethereum', 3),
+      record('base', 2),
+    ])
+
+    expect(
+      await repository.deleteAfter(UnixTime(UnixTime.DAY), {
+        chains: ['ethereum'],
+        before: UnixTime(3 * UnixTime.DAY),
+      }),
+    ).toEqual(1)
+    expect(
+      await repository.getInRange(UnixTime(0), UnixTime(10 * UnixTime.DAY)),
+    ).toEqual([record('ethereum', 1), record('base', 2), record('ethereum', 3)])
+  })
 })
 
 function record(chain: string, day: number): GasFeesDailyRecord {
