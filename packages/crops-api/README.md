@@ -15,7 +15,7 @@ the CROPS files are answered at the edge and stay up when the server is down.
 
 - There is one set of docs. `public-api` lists these routes in its `/docs`
   and `/openapi`, built from `src/openapi.ts` here, which it imports as
-  `@l2beat/crops-api/openapi`. This package publishes no Swagger page and no
+  `@l2beat/crops-api/openapi`. This package publishes no docs page and no
   spec of its own; `crops.ethbeat.org/` and `/v1/openapi.json`, where it used
   to, redirect there (`static/_redirects`).
 - If the route is missing, a request reaches `public-api`, which redirects it
