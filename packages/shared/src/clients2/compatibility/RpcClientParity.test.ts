@@ -509,6 +509,12 @@ interface OldAnswer {
 const OLD_ANSWERS = oldAnswers as Record<string, OldAnswer>
 
 describe('RpcClientCompat answers as RpcClient did', () => {
+  it('has a recorded answer for every case and a case for every answer', () => {
+    expect(Object.keys(OLD_ANSWERS).sort()).toEqual(
+      CASES.map((c) => c.name).sort(),
+    )
+  })
+
   for (const testCase of CASES) {
     it(testCase.name, async () => {
       const old = OLD_ANSWERS[testCase.name]
