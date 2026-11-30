@@ -6,6 +6,7 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
+import { CodeSnippet } from '~/pages/garden/integrate/components/CodeSnippet'
 import { cn } from '~/utils/cn'
 import type {
   ApiMigrationGuide,
@@ -27,6 +28,7 @@ export function ApiMigrationPage({ guide, ...props }: Props) {
         <main className="flex flex-col max-md:divide-y max-md:divide-divider md:gap-4">
           <Overview guide={guide} />
           <Migration migration={guide.migration} />
+          <AgentPrompt agentPrompt={guide.agentPrompt} />
           {guide.brownouts && <Brownouts brownouts={guide.brownouts} />}
           <EndpointMap endpoints={guide.endpoints} />
           <div className="grid max-md:divide-y max-md:divide-divider md:gap-4 xl:grid-cols-2">
@@ -108,6 +110,28 @@ function Migration({
           <Text key={paragraph}>{paragraph}</Text>
         ))}
       </div>
+    </PrimaryCard>
+  )
+}
+
+function AgentPrompt({
+  agentPrompt,
+}: {
+  agentPrompt: ApiMigrationGuide['agentPrompt']
+}) {
+  return (
+    <PrimaryCard>
+      <h2 className={HEADING}>{agentPrompt.title}</h2>
+      <Text>{agentPrompt.text}</Text>
+      <CodeSnippet
+        label="Prompt"
+        copy={agentPrompt.prompt}
+        copyText="Copy prompt"
+        wrap
+        className="mt-4"
+      >
+        {agentPrompt.prompt}
+      </CodeSnippet>
     </PrimaryCard>
   )
 }
