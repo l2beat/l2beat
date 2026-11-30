@@ -1,7 +1,8 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'fs'
 import { dirname, join, resolve } from 'path'
 import { absolutePath as swaggerUiPath } from 'swagger-ui-dist'
-import { generateCropsApiFiles, toLegacyPath } from './generateCropsApiFiles'
+import { toLegacyPath } from './api'
+import { generateCropsApiFiles } from './generateCropsApiFiles'
 import { loadGeneratorInput } from './loadGeneratorInput'
 import { buildOpenApiDocument } from './openapi'
 

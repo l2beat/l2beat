@@ -11,6 +11,8 @@ import {
   type CropsAttestationsMeta,
 } from './api'
 
+export { toLegacyPath } from './api'
+
 const COMPONENT_SCHEMAS_REF = '#/components/schemas/'
 
 /** The tag the routes carry, so a document that lists other APIs groups them. */

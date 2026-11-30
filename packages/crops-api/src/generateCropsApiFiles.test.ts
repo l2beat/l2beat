@@ -3,11 +3,11 @@ import {
   CROPS_API_ROUTES,
   CROPS_API_SCHEMAS,
   type CropsApiRouteKey,
+  toLegacyPath,
 } from './api'
 import {
   type CropsApiFile,
   generateCropsApiFiles,
-  toLegacyPath,
 } from './generateCropsApiFiles'
 import {
   ARBITRUM_CONTRACT,

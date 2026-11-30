@@ -16,12 +16,24 @@ the CROPS files are answered at the edge and stay up when the server is down.
 - `public-api` lists these routes in its `/docs` and `/openapi`, built from
   `src/openapi.ts` here, which it imports as `@l2beat/crops-api/openapi`.
 - If the route is missing, a request reaches `public-api`, which redirects it
-  to `crops.ethbeat.org`. The API keeps answering but now depends on that
-  server. The backend's probe logs `redirected: true` when this happens.
+  to the same file on `crops.ethbeat.org`, at its legacy path, which every
+  version of the files has. The API keeps answering but now depends on that
+  server. The backend's probe logs `redirected: true`, as a warning, when
+  this happens.
 - `crops.ethbeat.org` is the Worker's own host. It serves every file at its
   current path and at the path it had before the move (`/v1/crops.json`,
   `/v1/project/{id}.json`, `/v1/address/{chainId}/{address}.json`), so URLs
   integrators already have keep answering. See `toLegacyPath`.
+
+What being on that host ties the API to, beyond what `crops.ethbeat.org`
+already depends on:
+
+- The DNS record of `api.ethbeat.org` must exist and stay proxied through
+  Cloudflare. A Workers route only applies to proxied traffic.
+- Rate limiting and firewall rules written for `api.ethbeat.org` run before
+  the Worker, so they apply to `/v1/crops/` unless they exclude it.
+- Moving the public API to another hostname, zone or provider has to bring
+  the route along.
 
 ## Local development
 
@@ -84,11 +96,22 @@ a person has to do this once:
 6. Run the verification below against staging.
 7. After the first production deploy from `main`, repeat step 5 for the
    `crops-api` Worker with `crops.ethbeat.org`.
-8. Put the API under the public API's host. In the dashboard open the
-   `ethbeat.org` zone → Workers Routes → Add route, enter
-   `api.ethbeat.org/v1/crops/*` and pick the `crops-api` Worker. Then check
-   that no rate limiting or cache rule on `api.ethbeat.org` applies to
-   `/v1/crops/`: the API promises no rate limit.
+8. Put the API under the public API's host. Do it in this order: a 404 from
+   these URLs means "not reviewed" to an integrator, so the route must never
+   point at files that are not there yet.
+   1. Wait for the production deploy, then check the Worker has the files:
+      `curl -si https://crops.ethbeat.org/v1/crops/projects.json` answers 200.
+   2. Take `/v1/crops/` out of the rate limit. The zone's rule `rate limit
+      API` (Security → WAF → Rate limiting rules) matches every `/v1/` path
+      of `api.ethbeat.org` at 60 requests a minute per IP, and it runs before
+      the Worker. In its last clause, change
+      `starts_with(http.request.uri.path, "/v1/")` to
+      `starts_with(http.request.uri.path, "/v1/") and not starts_with(http.request.uri.path, "/v1/crops/")`.
+      The API promises no rate limit.
+   3. Add the route: `ethbeat.org` zone → Workers Routes → Add route, enter
+      `api.ethbeat.org/v1/crops/*` and pick the `crops-api` Worker.
+   4. Run the verification below with `HOST=https://api.ethbeat.org`, then
+      send 100 requests in a row from one machine and check none answers 429.
 
 ### Verification after a deploy
 
@@ -110,6 +133,6 @@ Every response, including the 404, must carry `access-control-allow-origin: *`
 and `cache-control: public, max-age=60` from `static/_headers`.
 
 Once the production route is in place, repeat the `/v1/crops/` checks with
-`HOST=https://api.ethbeat.org`. An answer with `server: cloudflare` and no
-`location` header came from the Worker; a `307` came from `public-api`, which
-means the route is not matching.
+`HOST=https://api.ethbeat.org`. A `200` with `cache-control: public,
+max-age=60` came from the Worker. A `307` came from `public-api`, which means
+the route is not matching.

@@ -79,18 +79,6 @@ export function generateCropsApiFiles(input: CropsApiInput): CropsApiFile[] {
   return files.sort((a, b) => a.path.localeCompare(b.path))
 }
 
-/**
- * The path crops.ethbeat.org first published a file at, outside `/v1/crops`.
- * Each file is written there too: those URLs are documented and must keep
- * answering.
- */
-export function toLegacyPath(path: string): string {
-  if (path === 'v1/crops/projects.json') {
-    return 'v1/crops.json'
-  }
-  return path.replace(/^v1\/crops\//, 'v1/')
-}
-
 function projectFiles(
   projects: CropsApiProject[],
   stamp: CropsApiStamp,

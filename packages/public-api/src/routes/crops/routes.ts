@@ -3,6 +3,7 @@ import {
   buildOpenApiPaths,
   buildOpenApiSchemas,
   describeApi,
+  toLegacyPath,
 } from '@l2beat/crops-api/openapi'
 import type { Application } from 'express'
 import { CACHE_CONTROL_ERROR, type OpenApi } from '../../OpenApi'
@@ -25,10 +26,13 @@ export function addCropsRoutes(openapi: OpenApi, app: Application) {
   // rather than answered 404, so a lost route costs a hop, not the API.
   app.get('/v1/crops/*path', (req, res) => {
     res.setHeader('Cache-Control', CACHE_CONTROL_ERROR)
-    // crops.ethbeat.org serves the files on every path, with no route needed.
+    // crops.ethbeat.org serves the files with no route needed. The redirect
+    // lands on the path that host first published, which every version of
+    // the files has, so it works before the files under /v1/crops deploy.
     // The host and the slash after it are written here, not taken from the
     // request, so nothing in the path can become part of the host.
-    res.redirect(307, `https://crops.ethbeat.org/${req.path.slice(1)}`)
+    const path = toLegacyPath(req.path.slice(1))
+    res.redirect(307, `https://crops.ethbeat.org/${path}`)
   })
 }
 

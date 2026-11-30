@@ -57,17 +57,28 @@ describe('CROPS routes', () => {
     }).toThrow('is documented twice')
   })
 
-  it('sends a request that reached this server on to the files, path unchanged', async () => {
-    const path =
-      '/v1/crops/address/1/0x000000000022d473030f116ddee9f6b43ac78ba3.json'
+  it('sends a request that reached this server on to the files, at the path every version of them has', async () => {
+    const address = '1/0x000000000022d473030f116ddee9f6b43ac78ba3.json'
 
-    const res = await fetch(`${baseUrl}${path}`, { redirect: 'manual' })
+    const res = await fetch(`${baseUrl}/v1/crops/address/${address}`, {
+      redirect: 'manual',
+    })
 
     expect(res.status).toEqual(307)
     expect(res.headers.get('location')).toEqual(
-      `https://crops.ethbeat.org${path}`,
+      `https://crops.ethbeat.org/v1/address/${address}`,
     )
     expect(res.headers.get('cache-control')).toEqual('no-store')
+  })
+
+  it('sends the list on to the file the list was first published as', async () => {
+    const res = await fetch(`${baseUrl}/v1/crops/projects.json`, {
+      redirect: 'manual',
+    })
+
+    expect(res.headers.get('location')).toEqual(
+      'https://crops.ethbeat.org/v1/crops.json',
+    )
   })
 
   it('cannot be made to redirect to another host', async () => {
@@ -76,7 +87,7 @@ describe('CROPS routes', () => {
     })
 
     expect(res.headers.get('location')).toEqual(
-      'https://crops.ethbeat.org/v1/crops//evil.example/x',
+      'https://crops.ethbeat.org/v1//evil.example/x',
     )
   })
 })

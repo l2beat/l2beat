@@ -166,6 +166,18 @@ export type CropsApiRouteKey = 'address' | 'project' | 'crops'
  */
 export const CROPS_API_BASE_PATH = '/v1/crops'
 
+/**
+ * The path crops.ethbeat.org first published a file at, outside `/v1/crops`.
+ * Each file is written there too: those URLs are documented and must keep
+ * answering.
+ */
+export function toLegacyPath(path: string): string {
+  if (path === 'v1/crops/projects.json') {
+    return 'v1/crops.json'
+  }
+  return path.replace(/^v1\/crops\//, 'v1/')
+}
+
 export interface CropsApiRoute {
   key: CropsApiRouteKey
   /** Names the operation in generated clients, so it must stay unique and stable. */

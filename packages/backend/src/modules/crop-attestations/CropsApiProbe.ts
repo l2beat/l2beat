@@ -45,7 +45,11 @@ export interface CropsApiProbeResult {
    * database could not be read; the API is probed all the same.
    */
   expectedUid?: string | null
-  /** The API serves the attestation the chain holds. Unset when that is unknown. */
+  /**
+   * The API serves the attestation this backend last read from the chain.
+   * Unset when there is nothing to compare: the API gave no usable answer,
+   * or the database could not be read.
+   */
   inSync?: boolean
   error?: string
 }
@@ -73,7 +77,9 @@ export class CropsApiProbe extends TimeLoop {
 
   async run() {
     const result = await this.probe()
-    if (result.ok) {
+    // A redirected answer is a warning too: the API works, but only through
+    // the public API's server
+    if (result.ok && !result.redirected) {
       this.logger.info(PROBED_MESSAGE, result)
     } else {
       this.logger.warn(PROBED_MESSAGE, result)
@@ -101,7 +107,6 @@ export class CropsApiProbe extends TimeLoop {
           redirected,
           durationMs: Date.now() - start,
           expectedUid,
-          inSync: false,
           error: `HTTP ${res.status}`,
         }
       }
@@ -125,7 +130,6 @@ export class CropsApiProbe extends TimeLoop {
         redirected,
         durationMs: Date.now() - start,
         expectedUid,
-        inSync: false,
         error: error instanceof Error ? error.message : String(error),
       }
     }

@@ -151,10 +151,11 @@ describe(CropsApiProbe.name, () => {
       expect.subset({
         ok: false,
         status: 503,
-        inSync: false,
         error: 'HTTP 503',
       }),
     )
+    // Nothing was served, so there is nothing to compare
+    expect(result.inSync).toEqual(undefined)
   })
 
   it('fails on a body that is not the published shape', async () => {
