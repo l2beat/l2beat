@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { expect } from 'earl'
-import { renderDocsPage } from './renderDocsPage'
+import { renderDocsPage, SCALAR_SCRIPT_FILE } from './renderDocsPage'
 
 // Why: the analytics snippet must reach the page only where a client id is
 // configured, must queue init before op1.js loads, and the client id comes
@@ -51,3 +53,19 @@ function runInitScript(script: string): { clientId: string } {
   const init = calls.find(([name]) => name === 'init')
   return init?.[1] as { clientId: string }
 }
+
+// Why: the Scalar bundle is a copy kept in the repo, so a change to it would
+// otherwise go unnoticed in review.
+// How: compare its hash with the one of dist/browser/standalone.js in the
+// npm tarball of the same version.
+describe('the vendored Scalar bundle', () => {
+  it('is the file npm publishes for its version', () => {
+    const hash = createHash('sha384')
+      .update(readFileSync(SCALAR_SCRIPT_FILE))
+      .digest('base64')
+
+    expect(hash).toEqual(
+      'HVpqul+lojb2wwVK554SYr5rD2XqgJZqkYKGl4MyZarBSg+rHR9F0x1LVgzgj7JZ',
+    )
+  })
+})

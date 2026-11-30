@@ -1,6 +1,18 @@
-// Scalar's standalone bundle, copied into build/ by the build script and
-// served from our own origin, so the docs do not depend on a CDN
-export const SCALAR_SCRIPT_PATH = '/docs/scalar.js'
+import path from 'node:path'
+
+// Scalar's standalone bundle, the same file npm and jsDelivr publish for
+// this version, kept in the repo and served from our own origin, so the
+// docs do not depend on a CDN being up or serving the right file.
+// To upgrade, replace the file and update the version and the hash in
+// renderDocsPage.test.ts.
+const SCALAR_VERSION = '1.78.1'
+// The URL names the version, so browsers and Cloudflare may cache it forever
+export const SCALAR_SCRIPT_PATH = `/docs/scalar-${SCALAR_VERSION}.js`
+// src/docs in dev and build/docs in production are two levels below the package
+export const SCALAR_SCRIPT_FILE = path.resolve(
+  __dirname,
+  `../../vendor/scalar-api-reference-${SCALAR_VERSION}.js`,
+)
 
 export interface DocsPageOptions {
   analyticsClientId?: string

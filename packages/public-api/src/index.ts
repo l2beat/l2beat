@@ -1,12 +1,15 @@
 import { readFileSync } from 'node:fs'
-import path from 'node:path'
 import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import { createDatabase } from '@l2beat/database'
 import { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
 import { getConfig } from './config'
-import { renderDocsPage, SCALAR_SCRIPT_PATH } from './docs/renderDocsPage'
+import {
+  renderDocsPage,
+  SCALAR_SCRIPT_FILE,
+  SCALAR_SCRIPT_PATH,
+} from './docs/renderDocsPage'
 import { corsMiddleware } from './middleware/corsMiddleware'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler'
 import { loggerMiddleware } from './middleware/loggerMiddleware'
@@ -21,9 +24,6 @@ import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
 import { createLogger } from './utils/logger/createLogger'
-
-// src/ in dev and build/ in production are both one level below the package
-const SCALAR_SCRIPT_FILE = path.resolve(__dirname, '../build/static/scalar.js')
 
 function main() {
   const env = getEnv()
@@ -107,7 +107,7 @@ function main() {
   app.get(SCALAR_SCRIPT_PATH, (_, res) => {
     res
       .type('js')
-      .set('Cache-Control', 'public, max-age=3600')
+      .set('Cache-Control', 'public, max-age=31536000, immutable')
       .send(scalarScript)
   })
 
