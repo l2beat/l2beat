@@ -80,17 +80,18 @@ export class CombiningEtherscanClient implements IEtherscanClient {
   }
 
   // A source cached from a fallback explorer goes stale once a preferred
-  // explorer verifies the contract. An explorer that is not configured, or not
-  // recorded, ranks last.
+  // explorer verifies the contract. A source cached before explorers were
+  // recorded ranks last, and one from an explorer no longer configured ranks
+  // below every configured explorer.
   async getContractSourceRankedAbove(
     address: EthereumAddress,
     explorer: string | undefined,
   ): Promise<ContractSource | undefined> {
-    const rank = this.clients.findIndex((c) => c.explorer === explorer)
-    const preferred = this.clients.slice(
-      0,
-      rank === -1 ? this.clients.length - 1 : rank,
-    )
+    const rank =
+      explorer === undefined
+        ? this.clients.length - 1
+        : this.clients.findIndex((c) => c.explorer === explorer)
+    const preferred = rank === -1 ? this.clients : this.clients.slice(0, rank)
     // The caller already holds a source, so an explorer that is down gets one
     // try instead of minutes of retries, and the next run asks again.
     const source = await findSource(preferred, address, { maxAttempts: 1 })

@@ -53,21 +53,31 @@ describe(CombiningEtherscanClient.name, () => {
         expect(httpClient.fetchRaw).not.toHaveBeenCalled()
       })
 
-      it('ranks an unrecorded or unknown explorer last', async () => {
-        for (const explorer of [undefined, 'blockscout:https://gone']) {
-          const { client, httpClient } = setup({
-            [PRIMARY]: 'Primary',
-            [FALLBACK]: 'Fallback',
-          })
+      it('ranks an unrecorded explorer last', async () => {
+        const { client, httpClient } = setup({
+          [PRIMARY]: 404,
+          [FALLBACK]: 'Fallback',
+        })
 
-          const source = await client.getContractSourceRankedAbove(
-            ADDRESS,
-            explorer,
-          )
+        const source = await client.getContractSourceRankedAbove(
+          ADDRESS,
+          undefined,
+        )
 
-          expect(source?.name).toEqual('Primary')
-          expect(httpClient.fetchRaw).toHaveBeenCalledTimes(1)
-        }
+        expect(source).toEqual(undefined)
+        expect(httpClient.fetchRaw).toHaveBeenCalledTimes(1)
+      })
+
+      it('ranks an explorer no longer configured below every configured one', async () => {
+        const { client } = setup({ [PRIMARY]: 404, [FALLBACK]: 'Fallback' })
+
+        const source = await client.getContractSourceRankedAbove(
+          ADDRESS,
+          'blockscout:https://removed.example',
+        )
+
+        expect(source?.name).toEqual('Fallback')
+        expect(source?.explorer).toEqual(`sourcify:${FALLBACK}`)
       })
 
       it('asks a preferred explorer once, without retrying', async () => {
