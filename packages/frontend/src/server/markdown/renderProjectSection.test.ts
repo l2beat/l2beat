@@ -539,6 +539,61 @@ describe(renderProjectSection.name, () => {
     )
   })
 
+  it('lists the economics figures with their days and data starts', () => {
+    const day = (i: number) =>
+      UnixTime.fromDate(new Date('2026-11-01')) + i * UnixTime.DAY
+    const markdown = render({
+      type: 'EconomicsSection',
+      props: {
+        id: 'economics',
+        title: 'Economics',
+        liquidStaking: undefined,
+        ethSupply: {
+          days: [0, 1].map((i) => ({
+            timestamp: day(i),
+            totalSupply: 122_000_000 + i * 1_000,
+            issuance: 2_000,
+            burn: 1_000,
+            ethPriceUsd: null,
+          })),
+          isStale: true,
+          anchor: {
+            timestamp: day(0),
+            totalSupply: 122_000_000,
+            block: 26_000_000,
+            source: { name: 'ethsupply.fyi', url: 'https://ethsupply.fyi' },
+          },
+          records: {
+            mostBurned: {
+              timestamp: day(-1000),
+              value: 17_000,
+              since: UnixTime.fromDate(new Date('2021-08-05')),
+            },
+            mostIssued: undefined,
+          },
+          staking: {
+            timestamp: day(1),
+            ethStaked: 36_000_000,
+            networkYield: 0.03,
+            stakedShareHistory: [{ timestamp: day(1), share: 0.295 }],
+          },
+        },
+      },
+    })
+
+    expect(markdown).toInclude(
+      '- Daily data through: 2 Nov 2026 UTC (delayed)',
+      '- Total supply: 122,001,000 ETH (end of 2 Nov 2026 UTC)',
+      '- Past 2 days: 4,000 ETH issued, 2,000 ETH burned, net +2,000 ETH',
+      '- Burn offset, past 2 days: 50.0% of issuance burned',
+      '- Most burned day since Aug 2021: 17,000 ETH on 5 Feb 2024',
+      '- Share of supply staked: 29.5% (2 Nov 2026)',
+      '- Network yield: 3.00% per year',
+      '- Supply anchor: 122,000,000 ETH at the end of 1 Nov 2026 UTC (block 26,000,000), from [ethsupply.fyi](https://ethsupply.fyi)',
+    )
+    expect(markdown).not.toInclude('Most issued')
+  })
+
   it('names the DA layers a project posts to, or posted to once it stopped, linking those with a page', () => {
     const dataPosted = (currentDaLayers: (typeof ETHEREUM)[]) =>
       render({
