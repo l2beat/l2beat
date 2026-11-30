@@ -24,7 +24,7 @@ import { getBrownoutWindows } from '~/server/routers/PublicApiRouter/brownouts'
 export function getApiMigrationGuide(): ApiMigrationGuide {
   return {
     title: 'Upgrade to the ETHBEAT API',
-    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with Swagger docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`.`,
+    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with interactive docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`.`,
     links: [
       { label: 'Open the API docs', url: PUBLIC_API_DOCS_URL },
       { label: 'OpenAPI schema', url: `${NEW}/openapi` },
@@ -34,7 +34,7 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
       notes: [
         {
           title: 'Documented end to end',
-          text: 'Swagger docs list every endpoint, parameter and response field. Try a request without writing code.',
+          text: 'The interactive docs list every endpoint, parameter and response field. Try a request without writing code.',
         },
         {
           title: 'An OpenAPI 3.1 schema',

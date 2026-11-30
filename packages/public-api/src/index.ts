@@ -3,8 +3,8 @@ import { ProjectService } from '@l2beat/config'
 import { createDatabase } from '@l2beat/database'
 import { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
-import swaggerUi from 'swagger-ui-express'
 import { getConfig } from './config'
+import { renderDocsPage } from './docs/renderDocsPage'
 import { corsMiddleware } from './middleware/corsMiddleware'
 import { errorHandler, notFoundHandler } from './middleware/errorHandler'
 import { loggerMiddleware } from './middleware/loggerMiddleware'
@@ -91,38 +91,12 @@ function main() {
     res.json(openapi.getOpenApiSchema())
   })
 
-  app.use(
-    '/docs',
-    swaggerUi.serve,
-    swaggerUi.setup(undefined, {
-      customSiteTitle: 'ETHBEAT - Swagger UI',
-      // customJsStr is supported by swagger-ui-express at runtime but missing from its types.
-      // op1.js is loaded dynamically (not via customJs) because swagger-ui-express renders
-      // customJs before customJsStr without defer/async — that order would run op1.js
-      // before the proxy stub exists, so queued init() calls would be lost.
-      ...(config.analytics &&
-        config.analytics.clientId && {
-          customJsStr: `
-          window.op = window.op || function () { var n = []; return new Proxy(function () { arguments.length && n.push([].slice.call(arguments)) }, { get: function (t, r) { return "q" === r ? n : function () { n.push([r].concat([].slice.call(arguments))) } }, has: function (t, r) { return "q" === r } }) }();
-          window.op('init', {
-            clientId: '${config.analytics.clientId}',
-            trackScreenViews: true,
-            trackOutgoingLinks: true,
-            trackAttributes: true,
-            apiUrl: 'https://opapi.ethbeat.org',
-          });
-          var s = document.createElement('script');
-          s.src = 'https://analytics.ethbeat.org/op1.js';
-          s.defer = true;
-          s.async = true;
-          document.head.appendChild(s);
-        `,
-        }),
-      swaggerOptions: {
-        url: '/openapi',
-      },
-    } as swaggerUi.SwaggerUiOptions),
-  )
+  const docsPage = renderDocsPage({
+    analyticsClientId: config.analytics ? config.analytics.clientId : undefined,
+  })
+  app.get('/docs', (_, res) => {
+    res.type('html').send(docsPage)
+  })
 
   // Registered after docs and health, so those are not logged
   app.use(corsMiddleware())
