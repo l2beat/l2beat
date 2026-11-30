@@ -17,6 +17,10 @@ import type {
 import { RoutescanClient } from './RoutescanClient'
 import { SourcifyClient } from './SourcifyClient'
 
+// The caller holds a usable source, so a preferred explorer that is down must
+// not keep it waiting through the clients' retries, which take minutes.
+const REFRESH_DEADLINE_MS = 10_000
+
 interface RankedClient {
   explorer: string
   client: IEtherscanClient
@@ -90,8 +94,13 @@ export class CombiningEtherscanClient implements IEtherscanClient {
       0,
       rank === -1 ? this.clients.length - 1 : rank,
     )
-    const source = await findSource(preferred, address)
-    return source?.isVerified ? source : undefined
+    if (preferred.length === 0) {
+      return undefined
+    }
+    const refresh = findSource(preferred, address).then((source) =>
+      source?.isVerified ? source : undefined,
+    )
+    return await withDeadline(refresh, REFRESH_DEADLINE_MS)
   }
 
   getContractDeploymentTx(
@@ -131,6 +140,17 @@ async function findSource(
     } catch {}
   }
   return lastUnverified
+}
+
+function withDeadline<T>(
+  promise: Promise<T | undefined>,
+  ms: number,
+): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<undefined>((resolve) => {
+    timer = setTimeout(() => resolve(undefined), ms)
+  })
+  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer))
 }
 
 function getExplorerId(config: ExplorerConfig): string {

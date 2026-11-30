@@ -1,5 +1,6 @@
 import type { HttpClient } from '@l2beat/shared'
 import { EthereumAddress } from '@l2beat/shared-pure'
+import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { CombiningEtherscanClient } from './CombiningEtherscanClient'
 
@@ -70,6 +71,30 @@ describe(CombiningEtherscanClient.name, () => {
         }
       })
 
+      describe('with a preferred explorer that does not answer', () => {
+        let time: InstalledClock
+
+        beforeEach(() => {
+          time = install()
+        })
+
+        afterEach(() => {
+          time.uninstall()
+        })
+
+        it('stops waiting for it', async () => {
+          const { client } = setup({ [FALLBACK]: 'Fallback' })
+
+          const result = client.getContractSourceRankedAbove(
+            ADDRESS,
+            `sourcify:${FALLBACK}`,
+          )
+          await time.tickAsync(10_000)
+
+          expect(await result).toEqual(undefined)
+        })
+      })
+
       it('returns nothing when the preferred explorers fail or lack a verified source', async () => {
         for (const primary of [404, 400]) {
           const { client } = setup({
@@ -89,13 +114,17 @@ describe(CombiningEtherscanClient.name, () => {
   )
 })
 
-// Each explorer answers with the name of a verified contract or an HTTP status.
+// Each explorer answers with the name of a verified contract or an HTTP
+// status. An explorer missing from the answers never responds.
 function setup(answers: Record<string, string | number>) {
   const httpClient = mockObject<HttpClient>({
     fetchRaw: mockFn().executes(async (url: string) => {
       const answer = Object.entries(answers).find(([prefix]) =>
         url.startsWith(prefix),
       )?.[1]
+      if (answer === undefined) {
+        return new Promise(() => {})
+      }
       if (typeof answer === 'number') {
         return { status: answer, ok: false, json: async () => ({}) }
       }
@@ -109,7 +138,7 @@ function setup(answers: Record<string, string | number>) {
   return { client, httpClient }
 }
 
-function sourcify(name: string | undefined) {
+function sourcify(name: string) {
   return {
     abi: [],
     compilation: {

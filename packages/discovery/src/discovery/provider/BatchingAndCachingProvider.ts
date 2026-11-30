@@ -807,6 +807,8 @@ export class BatchingAndCachingProvider {
     )
     const cached = entry.read()
     if (cached !== undefined) {
+      duration += performance.now()
+      this.stats.mark(ProviderMeasurement.GET_SOURCE, duration)
       const source: ContractSource = parseCacheEntry(cached)
       const preferred = await this.provider.getSourceRankedAbove(
         address,
@@ -816,8 +818,6 @@ export class BatchingAndCachingProvider {
         entry.write(JSON.stringify(preferred))
         return preferred
       }
-      duration += performance.now()
-      this.stats.mark(ProviderMeasurement.GET_SOURCE, duration)
       return source
     }
     const source = await this.provider.getSource(address)
