@@ -541,16 +541,10 @@ importers:
       '@l2beat/validate':
         specifier: workspace:*
         version: link:../validate
-      swagger-ui-dist:
-        specifier: ^5.29.1
-        version: 5.29.1
     devDependencies:
       '@l2beat/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
-      '@types/swagger-ui-dist':
-        specifier: ^3.30.6
-        version: 3.30.6
       tsx:
         specifier: ^4.23.0
         version: 4.23.15
@@ -1111,6 +1105,9 @@ importers:
       '@l2beat/config':
         specifier: workspace:*
         version: link:../config
+      '@l2beat/crops-api':
+        specifier: workspace:*
+        version: link:../crops-api
       '@l2beat/database':
         specifier: workspace:*
         version: link:../database
@@ -3224,9 +3221,6 @@ packages:
 
   '@types/stream-json@1.7.7':
     resolution: {integrity: sha512-hHG7cLQ09H/m9i0jzL6UJAeLLxIWej90ECn0svO4T8J0nGcl89xZDQ2ujT4WKlvg0GWkcxJbjIDzW/v7BYUM6Q==}
-
-  '@types/swagger-ui-dist@3.30.6':
-    resolution: {integrity: sha512-FVxN7wjLYRtJsZBscOcOcf8oR++m38vbUFjT33Mr9HBuasX9bRDrJsp7iwixcOtKSHEEa2B7o2+4wEiXqC+Ebw==}
 
   '@types/swagger-ui-express@4.1.8':
     resolution: {integrity: sha512-AhZV8/EIreHFmBV5wAs0gzJUNq9JbbSXgJLQubCC0jtIo6prnI9MIRRxnU4MZX9RB9yXxF1V4R7jtLl/Wcj31g==}
@@ -8591,8 +8585,6 @@ snapshots:
     dependencies:
       '@types/node': 22.20.2
       '@types/stream-chain': 2.1.0
-
-  '@types/swagger-ui-dist@3.30.6': {}
 
   '@types/swagger-ui-express@4.1.8':
     dependencies:

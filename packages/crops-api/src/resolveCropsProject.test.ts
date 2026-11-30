@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { resolveCropsProject } from './api'
+import { resolveCropsProject } from './resolveCropsProject'
 import { ATTESTATIONS, FIXTURE_INPUT, gardenOf, UNISWAP } from './test/fixtures'
 
 describe(resolveCropsProject.name, () => {

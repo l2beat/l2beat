@@ -3,6 +3,7 @@ import {
   CROPS_API_ROUTES,
   CROPS_API_SCHEMAS,
   type CropsApiRouteKey,
+  toLegacyPath,
 } from './api'
 import {
   type CropsApiFile,
@@ -21,7 +22,7 @@ import {
 } from './test/fixtures'
 
 const addressPath = (address: typeof FACTORY, chainId = 1) =>
-  `v1/address/${chainId}/${lowerAddress(address)}.json`
+  `v1/crops/address/${chainId}/${lowerAddress(address)}.json`
 
 describe(generateCropsApiFiles.name, () => {
   const files = generateCropsApiFiles(FIXTURE_INPUT)
@@ -41,10 +42,10 @@ describe(generateCropsApiFiles.name, () => {
   it('writes the whole file set, checked by listing every path', () => {
     expect(paths).toEqual(
       [
-        'v1/crops.json',
-        'v1/project/uniswapv3.json',
-        'v1/project/uniswap-v3.json',
-        'v1/project/other.json',
+        'v1/crops/projects.json',
+        'v1/crops/project/uniswapv3.json',
+        'v1/crops/project/uniswap-v3.json',
+        'v1/crops/project/other.json',
         addressPath(FACTORY),
         addressPath(PROXY),
         addressPath(IMPLEMENTATION),
@@ -77,13 +78,13 @@ describe(generateCropsApiFiles.name, () => {
 
   it('writes a project once when its id equals its slug, checked by counting its files', () => {
     expect(paths.filter((x) => x.includes('/project/other'))).toEqual([
-      'v1/project/other.json',
+      'v1/crops/project/other.json',
     ])
   })
 
   it('writes the same project body under id and slug, checked by deep equality', () => {
-    const byId = read('project', 'v1/project/uniswapv3.json')
-    expect(byId).toEqual(read('project', 'v1/project/uniswap-v3.json'))
+    const byId = read('project', 'v1/crops/project/uniswapv3.json')
+    expect(byId).toEqual(read('project', 'v1/crops/project/uniswap-v3.json'))
     expect(byId).toHaveSubset({
       id: 'uniswapv3',
       slug: 'uniswap-v3',
@@ -140,7 +141,7 @@ describe(generateCropsApiFiles.name, () => {
   })
 
   it('marks a red-cropped, unattested project without a page, checked in crops.json', () => {
-    const { projects } = read('crops', 'v1/crops.json')
+    const { projects } = read('crops', 'v1/crops/projects.json')
     expect(projects.map((x) => x.id)).toEqual(['other', 'uniswapv3'])
     expect(projects[0]).toEqual(
       expect.subset({
@@ -173,5 +174,28 @@ describe(generateCropsApiFiles.name, () => {
     expect(again.map((x: CropsApiFile) => x.path)).toEqual(
       files.map((x) => x.path),
     )
+  })
+})
+
+// Why: crops.ethbeat.org published these URLs before the API moved under
+// /v1/crops, and they are documented, so they must keep answering.
+// How: the legacy path of one file per route, against the URL as it was.
+describe(toLegacyPath.name, () => {
+  it('maps every route to the path crops.ethbeat.org first published', () => {
+    expect(toLegacyPath('v1/crops/projects.json')).toEqual('v1/crops.json')
+    expect(toLegacyPath('v1/crops/project/uniswap-v3.json')).toEqual(
+      'v1/project/uniswap-v3.json',
+    )
+    expect(toLegacyPath(addressPath(FACTORY))).toEqual(
+      `v1/address/1/${lowerAddress(FACTORY)}.json`,
+    )
+  })
+
+  it('gives every generated file a legacy path of its own', () => {
+    const files = generateCropsApiFiles(FIXTURE_INPUT)
+    const legacy = files.map((x) => toLegacyPath(x.path))
+
+    expect(new Set(legacy).size).toEqual(files.length)
+    expect(legacy.filter((x) => x.startsWith('v1/crops/'))).toEqual([])
   })
 })

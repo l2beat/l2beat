@@ -10,6 +10,11 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler'
 import { loggerMiddleware } from './middleware/loggerMiddleware'
 import { OpenApi } from './OpenApi'
 import { addActivityRoutes } from './routes/activity/routes'
+import {
+  addCropsRoutes,
+  CROPS_TAG_DESCRIPTION,
+  describeCropsApi,
+} from './routes/crops/routes'
 import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
@@ -54,6 +59,7 @@ function main() {
           name: 'interop',
           description: 'Endpoints for retrieving interoperability data',
         },
+        { name: 'crops', description: CROPS_TAG_DESCRIPTION },
       ],
       externalDocs: {
         description: 'Changelog',
@@ -126,6 +132,7 @@ function main() {
   addTvsRoutes(openapi, ps, db, cache)
   addActivityRoutes(openapi, ps, db, cache)
   addInteropRoutes(openapi, ps, db, cache)
+  addCropsRoutes(openapi, app)
 
   app.use(notFoundHandler())
   app.use(errorHandler(logger))
@@ -139,7 +146,11 @@ function getApiDescription() {
   return [
     'Open to everyone, no API key needed. A key sent by an older integration is ignored.',
     '',
-    'Requests are rate limited. Over the limit, the answer is HTTP 429.',
+    'Requests are rate limited. Over the limit, the answer is HTTP 429. The `/v1/crops` endpoints are the exception: they are static files, described below.',
+    '',
+    '# CROPS',
+    '',
+    describeCropsApi(),
   ].join('\n')
 }
 
