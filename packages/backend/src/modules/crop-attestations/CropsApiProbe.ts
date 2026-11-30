@@ -40,10 +40,13 @@ export interface CropsApiProbeResult {
   projects?: number
   /** Null when the API names no attestation. */
   liveUid?: string | null
-  /** The attestation this backend last read from the chain. */
-  expectedUid: string | null
-  /** The API serves the attestation the chain holds. */
-  inSync: boolean
+  /**
+   * The attestation this backend last read from the chain. Unset when the
+   * database could not be read; the API is probed all the same.
+   */
+  expectedUid?: string | null
+  /** The API serves the attestation the chain holds. Unset when that is unknown. */
+  inSync?: boolean
   error?: string
 }
 
@@ -78,7 +81,7 @@ export class CropsApiProbe extends TimeLoop {
   }
 
   async probe(): Promise<CropsApiProbeResult> {
-    const expectedUid = (await this.db.cropAttestation.find())?.uid ?? null
+    const expectedUid = await this.readExpectedUid()
     const start = Date.now()
     // Known once the first answer arrives, and kept if what follows fails
     let redirected: boolean | undefined
@@ -114,7 +117,7 @@ export class CropsApiProbe extends TimeLoop {
         projects: body.projects.length,
         liveUid,
         expectedUid,
-        inSync: liveUid === expectedUid,
+        inSync: expectedUid === undefined ? undefined : liveUid === expectedUid,
       }
     } catch (error) {
       return {
@@ -125,6 +128,15 @@ export class CropsApiProbe extends TimeLoop {
         inSync: false,
         error: error instanceof Error ? error.message : String(error),
       }
+    }
+  }
+
+  private async readExpectedUid(): Promise<string | null | undefined> {
+    try {
+      return (await this.db.cropAttestation.find())?.uid ?? null
+    } catch (error) {
+      this.logger.warn('Cannot read the stored attestation', { error })
+      return undefined
     }
   }
 }

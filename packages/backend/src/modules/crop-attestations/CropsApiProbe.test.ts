@@ -120,6 +120,28 @@ describe(CropsApiProbe.name, () => {
     })
   })
 
+  it('still probes the API when the database cannot be read', async () => {
+    const db = mockObject<Database>({
+      cropAttestation: mockObject<Database['cropAttestation']>({
+        find: mockFn().rejectsWith(new Error('connection refused')),
+      }),
+    })
+    const http = answers(200, live('0x01'))
+    const probe = new CropsApiProbe(
+      db,
+      http,
+      'https://crops.test',
+      1000,
+      Logger.SILENT,
+    )
+
+    const result = await probe.probe()
+
+    expect(result).toEqual(expect.subset({ ok: true, liveUid: '0x01' }))
+    expect(result.expectedUid).toEqual(undefined)
+    expect(result.inSync).toEqual(undefined)
+  })
+
   it('fails on an error status', async () => {
     const probe = createProbe(answers(503, 'unavailable'), '0x01')
 

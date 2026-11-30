@@ -28,7 +28,9 @@ export function addCropsRoutes(openapi: OpenApi, app: Application) {
   // rather than answered 404, so a lost route costs a hop, not the API.
   app.get('/v1/crops/*path', (req, res) => {
     res.setHeader('Cache-Control', CACHE_CONTROL_ERROR)
-    res.redirect(307, `${CROPS_FILES_ORIGIN}${req.path}`)
+    // The slash after the host is written here, not taken from the request,
+    // so nothing in the path can become part of the host
+    res.redirect(307, `${CROPS_FILES_ORIGIN}/${req.path.slice(1)}`)
   })
 }
 
