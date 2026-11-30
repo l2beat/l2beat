@@ -111,18 +111,26 @@ export function CostsTable({
 
   return (
     <div
-      className={cn('flex flex-col gap-3', isPlaceholderData && 'opacity-60')}
+      className={cn(
+        '@container flex flex-col gap-3',
+        isPlaceholderData && 'opacity-60',
+      )}
     >
       <Table
         header={
           <TableHeader>
             <TableHeaderRow>
               <TableHead>Chain</TableHead>
-              <TableHead align="right">{sortHead('cost', 'Cost')}</TableHead>
-              <TableHead className="w-[380px] min-w-[260px] pl-4">
+              <TableHead align="right" className="pl-4">
+                {sortHead('cost', 'Cost')}
+              </TableHead>
+              <TableHead className="w-[380px] min-w-[220px] pl-4">
                 <AxisHead scale={axis} ethereum={ethereumCost} />
               </TableHead>
-              <TableHead align="right">
+              <TableHead
+                align="right"
+                tooltip="Against Ethereum’s cost over the days the chain has one."
+              >
                 {sortHead('cheaper', 'Cheaper')}
               </TableHead>
               <TableHead align="right">
@@ -159,7 +167,7 @@ export function CostsTable({
                   </span>
                 </a>
               </TableCell>
-              <TableCell align="right" className="font-bold tabular-nums">
+              <TableCell align="right" className="pl-4 font-bold tabular-nums">
                 {row.cost === null ? '–' : formatUsd(row.cost)}
               </TableCell>
               <TableCell>
@@ -171,7 +179,7 @@ export function CostsTable({
               <TableCell align="right">
                 <span className="flex items-center justify-end gap-2 tabular-nums">
                   {row.summary.hasData ? formatUsd(row.summary.feesUsd) : '–'}
-                  <span className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-tertiary">
+                  <span className="h-1.5 @[960px]:w-20 w-12 overflow-hidden rounded-full bg-surface-tertiary">
                     {row.summary.feesUsd > 0 && (
                       <span
                         className="block h-full bg-secondary"

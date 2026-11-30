@@ -53,7 +53,8 @@ export function FlowBars({ stats }: { stats: GasFeesStats }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)] gap-x-1.5">
+      {/* On small phones the ribbon gives its room to the bars, or their labels would not fit */}
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)] gap-x-1.5 max-[479px]:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)_minmax(0,1fr)]">
         <SideHeader side={txs} />
         <div />
         <SideHeader side={fees} />
@@ -97,11 +98,17 @@ export function FlowBars({ stats }: { stats: GasFeesStats }) {
 
 function SideHeader({ side }: { side: Side }) {
   return (
-    <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2">
-      <Eyebrow info={side.info} infoLabel={`About ${side.title.toLowerCase()}`}>
-        {side.title}
-      </Eyebrow>
-      <span className="font-bold text-sm tabular-nums">{side.total}</span>
+    // Both headers are as wide, so both stack or neither does
+    <div className="@container mb-2">
+      <div className="flex @[180px]:flex-row flex-col @[180px]:items-baseline @[180px]:justify-between gap-x-2">
+        <Eyebrow
+          info={side.info}
+          infoLabel={`About ${side.title.toLowerCase()}`}
+        >
+          {side.title}
+        </Eyebrow>
+        <span className="font-bold text-sm tabular-nums">{side.total}</span>
+      </div>
     </div>
   )
 }
@@ -171,14 +178,14 @@ function Segment({
   return (
     <div
       className={cn(
-        'relative px-3 text-white',
+        '@container relative px-3 text-white max-[479px]:px-2',
         position === 'top' ? 'rounded-t-lg' : 'rounded-b-lg',
       )}
       style={{ height, backgroundColor: color }}
     >
       {size === 'large' && (
         <div className="flex flex-col pt-2">
-          <span className="font-bold text-4xl leading-tight">
+          <span className="font-bold @[100px]:text-4xl text-3xl leading-tight">
             {formatShare(share)}
           </span>
           <span className="font-bold text-sm">{name}</span>
@@ -187,14 +194,14 @@ function Segment({
       )}
       {size === 'medium' && (
         <div className="flex flex-col pt-1.5">
-          <span className="font-bold text-sm">
+          <span className="whitespace-nowrap font-bold @[100px]:text-sm text-xs">
             {name} {formatShare(share)}
           </span>
           <span className="text-2xs opacity-80">{amount}</span>
         </div>
       )}
       {size === 'small' && (
-        <span className="flex h-full items-center font-bold text-xs">
+        <span className="flex h-full items-center whitespace-nowrap font-bold text-xs">
           {name} {formatShare(share)}
         </span>
       )}

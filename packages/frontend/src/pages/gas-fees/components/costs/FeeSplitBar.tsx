@@ -5,18 +5,31 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import type { FeeSplit } from '~/server/features/gas-fees/daily/feeRules'
 import type { FeeNotes } from '~/server/features/gas-fees/feeNotes'
+import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { formatShare, formatUsd } from '../../utils/format'
 import { KeySwatch, ShareBar } from '../ShareBar'
 
+// White can't be read on the pink or the yellow, in either theme
 export const FEE_PARTS = [
-  { key: 'base', label: 'Base fee', color: 'var(--chart-stacked-blue)' },
+  {
+    key: 'base',
+    label: 'Base fee',
+    color: 'var(--chart-stacked-blue)',
+    text: 'text-white',
+  },
   {
     key: 'priority',
     label: 'Priority fee',
     color: 'var(--chart-stacked-pink)',
+    text: 'text-black',
   },
-  { key: 'l1Data', label: 'L1 data', color: 'var(--chart-stacked-yellow)' },
+  {
+    key: 'l1Data',
+    label: 'L1 data',
+    color: 'var(--chart-stacked-yellow)',
+    text: 'text-black',
+  },
 ] as const
 
 export function FeeSplitBar({
@@ -33,7 +46,7 @@ export function FeeSplitBar({
   return (
     <Tooltip>
       <TooltipTrigger
-        className="block w-36"
+        className="block @[960px]:w-36 w-28"
         aria-label={FEE_PARTS.map(
           (part) => `${part.label} ${shareOf(split[part.key])}`,
         ).join(', ')}
@@ -44,9 +57,9 @@ export function FeeSplitBar({
             key: part.key,
             value: split[part.key] ?? 0,
             color: part.color,
-            textClassName: 'text-[9px]',
+            textClassName: cn('text-[10px]', part.text),
           }))}
-          minLabelledShare={0.15}
+          minLabelledShare={0.25}
         />
       </TooltipTrigger>
       <TooltipContent className="flex max-w-80 flex-col gap-2">
