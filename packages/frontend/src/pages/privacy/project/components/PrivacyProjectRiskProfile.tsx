@@ -1,4 +1,8 @@
-import type { PrivacyExitWindow, PrivacySummaryValue } from '@l2beat/config'
+import type {
+  PrivacyExitWindow,
+  PrivacySummaryValue,
+  PrivacyWalkawayTest,
+} from '@l2beat/config'
 import {
   Tooltip,
   TooltipContent,
@@ -13,8 +17,10 @@ import {
 import type { PrivacyAdversariesSummary } from '~/server/features/privacy/types'
 import type { PrivacyTrustedSetupSummary } from '~/server/features/privacy/utils/getPrivacyTrustedSetup'
 import { cn } from '~/utils/cn'
-import { PrivacyExitWindowTooltipContent } from '../../PrivacyExitWindow'
-import { PrivacyWalkawayTestIcon } from '../../PrivacyWalkawayTestIcon'
+import {
+  PrivacyWalkawayTestIcon,
+  PrivacyWalkawayTestTooltipContent,
+} from '../../PrivacyWalkawayTestIcon'
 import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
 import { PRIVACY_COLUMN_DESCRIPTIONS } from '../../privacySummaryColumns'
 import { PrivacyProjectRosette } from '../../rosette/PrivacyProjectRosette'
@@ -74,7 +80,13 @@ export function PrivacyProjectRiskProfile({
       <ProjectSummaryStat
         title="Exit window"
         tooltip={PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}
-        value={<ExitWindowValue exitWindow={exitWindow} />}
+        value={
+          <RiskValue
+            value={exitWindow}
+            risk={sentimentToRiskDot(exitWindow.sentiment)}
+            walkawayTest={exitWindow.walkawayTest}
+          />
+        }
       />
       <ProjectSummaryStat
         title="Reproducibility"
@@ -90,39 +102,15 @@ export function PrivacyProjectRiskProfile({
   )
 }
 
-/** The exit window as in the summary table, with the walkaway icon. */
-function ExitWindowValue({ exitWindow }: { exitWindow: PrivacyExitWindow }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        className="flex items-center gap-2 text-left"
-        aria-label={exitWindow.value}
-      >
-        <TrustedSetupRiskDot
-          risk={sentimentToRiskDot(exitWindow.sentiment)}
-          size={null}
-          className="size-4 shrink-0 md:size-6"
-        />
-        <span>{exitWindow.value}</span>
-        <PrivacyWalkawayTestIcon
-          passed={exitWindow.walkawayTest.passed}
-          className="max-md:size-4"
-        />
-      </TooltipTrigger>
-      <TooltipContent className="max-w-[320px]">
-        <PrivacyExitWindowTooltipContent exitWindow={exitWindow} />
-      </TooltipContent>
-    </Tooltip>
-  )
-}
-
 function RiskValue({
   value,
   risk,
+  walkawayTest,
   dotOnly,
 }: {
-  value: PrivacySummaryValue
+  value: PrivacyExitWindow | PrivacySummaryValue
   risk: TrustedSetupRisk
+  walkawayTest?: PrivacyWalkawayTest
   /** Leaves the value to the tooltip. */
   dotOnly?: boolean
 }) {
@@ -144,9 +132,18 @@ function RiskValue({
           className="size-4 shrink-0 md:size-6"
         />
         {!dotOnly && <span>{value.value}</span>}
+        {walkawayTest && (
+          <PrivacyWalkawayTestIcon
+            passed={walkawayTest.passed}
+            className="max-md:size-4"
+          />
+        )}
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
         <ProjectRiskTooltipContent risk={value} variant="table" />
+        {walkawayTest && (
+          <PrivacyWalkawayTestTooltipContent walkawayTest={walkawayTest} />
+        )}
       </TooltipContent>
     </Tooltip>
   )

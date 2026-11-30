@@ -373,7 +373,7 @@ export const tornadoCash: BaseProject = {
           ...PRIVACY_EXIT_DELAY.delay(
             votingDelay + votingPeriod + executionDelay,
           ),
-          text: `TORN governance can upgrade the router's pool registry, which can pull tokens the app approved, after ${upgradeDelay}.`,
+          text: `TORN governance can pin another app or upgrade the router's pool registry, which can pull approved tokens, after ${upgradeDelay}.`,
         },
         app: {
           ...PRIVACY_EXIT_DELAY.delay(
