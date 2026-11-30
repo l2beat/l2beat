@@ -1,10 +1,11 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import {
+  getReferenceAppDelivery,
+  getReferenceAppNotes,
   isVerifiedBuild,
-  type PrivacyReferenceApp,
-} from '~/server/features/privacy/utils/getPrivacyReferenceApp'
-import { getReferenceAppDelivery, getReferenceAppNotes } from './referenceAppUi'
+} from './referenceAppUi'
 
 const SOURCE = {
   repository: 'https://github.com/example/app',

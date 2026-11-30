@@ -1,9 +1,9 @@
+import type { ProjectPrivacyReferenceApp } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import lowerFirst from 'lodash/lowerFirst'
-import {
-  isVerifiedBuild,
-  type PrivacyCheckedApp,
-  type PrivacyReferenceApp,
+import type {
+  PrivacyCheckedApp,
+  PrivacyReferenceApp,
 } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import {
   PRIVACY_METHODOLOGY_PATH,
@@ -85,6 +85,13 @@ export const VERIFIED_BUILD = {
 
 /** For the summary table, where no reference app is in sight. */
 export const VERIFIED_BUILD_TOOLTIP = `The reference app is a ${lowerFirst(VERIFIED_BUILD.label)}. ${VERIFIED_BUILD.description}`
+
+/** A pinned build that a rebuild of the public source reproduces. */
+export function isVerifiedBuild({
+  delivery,
+}: Pick<ProjectPrivacyReferenceApp, 'delivery'>) {
+  return delivery.type === 'pinned' && !!delivery.rebuild
+}
 
 /** The app's name with the release the review covers. */
 export function getReferenceAppLabel(app: PrivacyReferenceApp) {

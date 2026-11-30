@@ -13,6 +13,7 @@ import {
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
 import { getPrivacyAdversariesTableValue } from '~/pages/privacy/adversaries/privacyAdversaryUi'
+import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
 import { getDb } from '~/server/database'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../layer2s/tvs/get7dTvsBreakdown'
@@ -21,7 +22,6 @@ import {
   type PrivacyAnonymitySetSummary,
 } from './anonymity-set/getPrivacyAnonymitySetSummaries'
 import type { PrivacyAdversariesSummary, PrivacyProject } from './types'
-import { isVerifiedBuild } from './utils/getPrivacyReferenceApp'
 import {
   getPrivacyTrustedSetup,
   type PrivacyTrustedSetup,
