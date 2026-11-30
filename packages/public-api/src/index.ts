@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
@@ -22,7 +23,7 @@ import { addTvsRoutes } from './routes/tvs/routes'
 import { createLogger } from './utils/logger/createLogger'
 
 // src/ in dev and build/ in production are both one level below the package
-const STATIC_DIR = path.resolve(__dirname, '../build/static')
+const SCALAR_SCRIPT_FILE = path.resolve(__dirname, '../build/static/scalar.js')
 
 function main() {
   const env = getEnv()
@@ -101,8 +102,13 @@ function main() {
   app.get('/docs', (_, res) => {
     res.type('html').send(docsPage)
   })
+  // Read once, so serving it never touches the disk
+  const scalarScript = readFileSync(SCALAR_SCRIPT_FILE)
   app.get(SCALAR_SCRIPT_PATH, (_, res) => {
-    res.sendFile('scalar.js', { root: STATIC_DIR, maxAge: '1h' })
+    res
+      .type('js')
+      .set('Cache-Control', 'public, max-age=3600')
+      .send(scalarScript)
   })
 
   // Registered after docs and health, so those are not logged
