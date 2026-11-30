@@ -68,6 +68,14 @@ describe(CropsApiProbe.name, () => {
           res.writeHead(307, { location: '/files' }).end()
           return
         }
+        if (req.url === '/published-broken') {
+          res.writeHead(307, { location: '/broken' }).end()
+          return
+        }
+        if (req.url === '/broken') {
+          res.writeHead(200).end('not json')
+          return
+        }
         res
           .writeHead(200, { 'content-type': 'application/json' })
           .end(JSON.stringify(live('0x01')))
@@ -92,6 +100,15 @@ describe(CropsApiProbe.name, () => {
       expect(result).toEqual(
         expect.subset({ ok: true, redirected: true, inSync: true }),
       )
+    })
+
+    it('keeps the redirect in the report when the files then fail', async () => {
+      const url = `${baseUrl}/published-broken`
+      const probe = createProbe(new HttpClient(), '0x01', url)
+
+      const result = await probe.probe()
+
+      expect(result).toEqual(expect.subset({ ok: false, redirected: true }))
     })
 
     it('reports a direct answer as not redirected', async () => {

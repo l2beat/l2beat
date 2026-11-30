@@ -28,7 +28,9 @@ export interface CropsApiProbeResult {
   /**
    * The public API's server answered and sent the request on to the files.
    * Cloudflare should answer first, so this means its route is missing and
-   * the API now depends on that server.
+   * the API now depends on that server. Unset when nothing answered. The
+   * probe follows the redirect by hand, because `HttpClient` rebuilds every
+   * response and `Response.redirected` does not survive that.
    */
   redirected?: boolean
   durationMs: number
@@ -78,8 +80,16 @@ export class CropsApiProbe extends TimeLoop {
   async probe(): Promise<CropsApiProbeResult> {
     const expectedUid = (await this.db.cropAttestation.find())?.uid ?? null
     const start = Date.now()
+    // Known once the first answer arrives, and kept if what follows fails
+    let redirected: boolean | undefined
     try {
-      const { res, redirected } = await this.fetchFollowingOneRedirect()
+      let res = await this.http.fetchRaw(this.url, { redirect: 'manual' })
+      const location = res.headers.get('location')
+      redirected = res.status >= 300 && res.status < 400 && location !== null
+      if (redirected && location) {
+        await res.body?.cancel()
+        res = await this.http.fetchRaw(new URL(location, this.url).href, {})
+      }
       if (!res.ok) {
         await res.body?.cancel()
         return {
@@ -109,26 +119,12 @@ export class CropsApiProbe extends TimeLoop {
     } catch (error) {
       return {
         ok: false,
+        redirected,
         durationMs: Date.now() - start,
         expectedUid,
         inSync: false,
         error: error instanceof Error ? error.message : String(error),
       }
     }
-  }
-
-  /**
-   * Follows the redirect by hand, because `HttpClient` rebuilds every
-   * response and `Response.redirected` does not survive that.
-   */
-  private async fetchFollowingOneRedirect() {
-    const first = await this.http.fetchRaw(this.url, { redirect: 'manual' })
-    const location = first.headers.get('location')
-    if (first.status < 300 || first.status >= 400 || !location) {
-      return { res: first, redirected: false }
-    }
-    await first.body?.cancel()
-    const res = await this.http.fetchRaw(new URL(location, this.url).href, {})
-    return { res, redirected: true }
   }
 }
