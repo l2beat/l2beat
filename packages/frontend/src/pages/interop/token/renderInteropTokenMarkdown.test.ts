@@ -32,7 +32,7 @@ describe(renderInteropTokenMarkdown.name, () => {
       '- Last 24h transfer count: 4.32 K',
       '- Last 24h avg. transfer time: 1m 30s',
       '- Last 24h avg. transfer value: $2.89 K',
-      '- Last 24h top path: Hyperliquid ↔ Polygon PoS ($5.00 M)',
+      '- Last 24h top path: Hyperliquid ↔ [Polygon PoS](https://ethbeat.org/layer2s/projects/polygon-pos) ($5.00 M)',
       '- Top protocol (based on 24h volume): [CCTP](https://ethbeat.org/interop/protocols/cctp) (volume $8.00 M, 1.20 K transfers)',
       '- Protocols used: CCTP, Across',
       '- Deployments: 4',
@@ -344,7 +344,21 @@ const TOKEN_DATA: InteropTokenDashboardData = {
     { srcChain: 'hyperliquid', dstChain: 'arbitrum', volume: 3_000_000 },
     { srcChain: 'polygonpos', dstChain: 'ethereum', volume: 2_000_000 },
   ],
-  topPath: { chainA: 'hyperliquid', chainB: 'polygonpos', volume: 5_000_000 },
+  topPath: {
+    chainA: {
+      id: 'hyperliquid',
+      name: 'Hyperliquid',
+      iconUrl: '/icons/hyperliquid.png',
+      href: undefined,
+    },
+    chainB: {
+      id: 'polygonpos',
+      name: 'Polygon PoS',
+      iconUrl: '/icons/polygonpos.png',
+      href: '/layer2s/projects/polygon-pos',
+    },
+    volume: 5_000_000,
+  },
   topProtocol: {
     name: 'CCTP',
     slug: 'cctp',
