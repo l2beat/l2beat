@@ -46,6 +46,7 @@ function privacyLink(project: {
     path: `/privacy/projects/${project.slug}`,
     description: withFacts(firstSentence(project.display?.description ?? ''), [
       project.privacyInfo.category.label,
+      // biome-ignore lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
       `exit window: ${project.privacyInfo.exitWindow.value}${project.privacyInfo.exitWindow.channel ? ` · ${PRIVACY_EXIT_CHANNEL_UI[project.privacyInfo.exitWindow.channel].label}` : ''}`,
     ]),
   }

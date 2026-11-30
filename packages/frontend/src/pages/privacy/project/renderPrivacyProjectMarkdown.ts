@@ -194,7 +194,8 @@ function explainedRisk(
  */
 function exitWindowRisk(exitWindow: PrivacyExitWindow): RosetteValue {
   const value = exitWindow.channel
-    ? `${exitWindow.value} · ${PRIVACY_EXIT_CHANNEL_UI[exitWindow.channel].label}`
+    ? // biome-ignore lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
+      `${exitWindow.value} · ${PRIVACY_EXIT_CHANNEL_UI[exitWindow.channel].label}`
     : exitWindow.value
   const lines = PRIVACY_EXIT_CHANNELS.map((name) => {
     const line = exitWindow.channels[name]
