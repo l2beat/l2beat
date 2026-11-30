@@ -125,8 +125,6 @@ function main() {
 
 function getApiDescription() {
   return [
-    'Open to everyone, no API key needed. A key sent by an older integration is ignored.',
-    '',
     'Requests are rate limited. Over the limit, the answer is HTTP 429. The `/v1/crops` endpoints are the exception: they are static files, described below.',
     '',
     '# CROPS',
