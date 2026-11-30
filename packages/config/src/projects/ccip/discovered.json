@@ -1,6 +1,6 @@
 {
   "name": "ccip",
-  "timestamp": 1794986308,
+  "timestamp": 1796050955,
   "configHash": "0x39210235cbb676c5e225b4b5ee2689cc883c739d1dffd52604f1cbf03f68835e",
   "entries": [
     {
@@ -1580,6 +1580,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x02bEf4D9069f079D8Fcb07dE16ab039d42014591",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "HybridLockReleaseUSDCTokenPool",
       "address": "eth:0x03D19033AdA17750D5BC2d8E325337D0748F9FEF",
       "type": "Contract",
@@ -1975,6 +1980,10 @@
             "config": { "usdCentsFee": 0, "enabled": true }
           },
           {
+            "destChainSelector": "solana",
+            "config": { "usdCentsFee": 0, "enabled": true }
+          },
+          {
             "destChainSelector": "soneium",
             "config": { "usdCentsFee": 0, "enabled": true }
           },
@@ -2209,7 +2218,7 @@
         "getAllowListEnabled": false,
         "getBridgeLimit": "200000000000000000000000000",
         "getBridgeLimitAdmin": "eth:0xC5BcC58BE6172769ca1a78B8A45752E3C5059c39",
-        "getCurrentBridgedAmount": "62695974985949670204187274",
+        "getCurrentBridgedAmount": "65912576883095761935373848",
         "getRateLimitAdmin": "eth:0xC5BcC58BE6172769ca1a78B8A45752E3C5059c39",
         "getRebalancer": "eth:0x0000000000000000000000000000000000000000",
         "getRmnProxy": "eth:0x411dE17f12D1A34ecC7F45f49844626267c75e81",
@@ -2260,11 +2269,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x06e5891D9b2Ee77740355A309BAF49caaB672f98",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x06F0Af205787aeD73Bf4ec85166d749251590b1E",
       "type": "EOA",
       "proxyType": "EOA"
@@ -2276,6 +2280,11 @@
     },
     {
       "address": "eth:0x078Bb71a6ad43883ECE9A4dB3d5EDcAF789A7EC8",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x07e5faC51aD770e23F5399d51070647E16e75F4F",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -2328,7 +2337,7 @@
         "getNumEnabledAttesters": 2,
         "localDomain": 0,
         "maxMessageBodySize": 8192,
-        "nextAvailableNonce": 514255,
+        "nextAvailableNonce": 515680,
         "owner": "eth:0x4aA5bF962852DcC59695F600d346D3F751B0D920",
         "paused": false,
         "pauser": "eth:0xc809b0216B149cc301Cb203EDD84FCdB8F15C4ed",
@@ -2565,6 +2574,11 @@
         }
       ],
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "CommitStore",
@@ -3115,6 +3129,33 @@
       "implementationNames": {
         "eth:0x10D5611D4E1fBB0Eb614C25f14ED6AfD6C945c75": "CommitStore"
       }
+    },
+    {
+      "name": "RMNCallProxy",
+      "address": "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c",
+      "type": "Contract",
+      "template": "transporter/CallProxyWithTargetSet",
+      "sourceHashes": [
+        "0x0fce9e2f61da00588761ff8bbfbd4f481b2e61cd0950745e8b841bf06e465e31"
+      ],
+      "proxyType": "immutable",
+      "description": "Anyone can call this contract to execute scheduled transactions that have passed the delay.",
+      "deployerAddress": "eth:0x062f05CD6c835677B05a8658A351969476861316",
+      "sinceTimestamp": 1795031651,
+      "sinceBlock": 26444173,
+      "values": {
+        "$immutable": true,
+        "target": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A"
+      },
+      "fieldMeta": {
+        "target": {
+          "description": "Immutable target contract that every call to this proxy is forwarded to. Extracted from the TargetSet event emitted on deployment."
+        }
+      },
+      "implementationNames": {
+        "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c": "CallProxy"
+      },
+      "category": { "name": "Governance", "priority": 3 }
     },
     {
       "name": "ARM_Multisig4",
@@ -3810,33 +3851,6 @@
       }
     },
     {
-      "name": "RMN_CurseCallProxy",
-      "address": "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B",
-      "type": "Contract",
-      "template": "transporter/CallProxyWithTargetSet",
-      "sourceHashes": [
-        "0x8167542a48273d3ad36291b1445d3c0d62682a63ff6a5ea38974c19147782c9a"
-      ],
-      "proxyType": "immutable",
-      "description": "Anyone can call this contract to execute scheduled transactions that have passed the delay.",
-      "deployerAddress": "eth:0x062f05CD6c835677B05a8658A351969476861316",
-      "sinceTimestamp": 1785761291,
-      "sinceBlock": 25674467,
-      "values": {
-        "$immutable": true,
-        "target": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795"
-      },
-      "fieldMeta": {
-        "target": {
-          "description": "Immutable target contract that every call to this proxy is forwarded to. Extracted from the TargetSet event emitted on deployment."
-        }
-      },
-      "implementationNames": {
-        "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B": "CallProxy"
-      },
-      "category": { "name": "Governance", "priority": 3 }
-    },
-    {
       "address": "eth:0x1971773285A553C2100C97a3A3Ad04519F4e2186",
       "type": "EOA",
       "proxyType": "EOA"
@@ -4403,11 +4417,6 @@
       }
     },
     {
-      "address": "eth:0x1c6460cfe32916196f6977b5442b0F98A826D880",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x1E2cDb5Fe0461C3688E090B879fd1156ed32a887",
       "type": "EOA",
       "proxyType": "EOA"
@@ -4419,6 +4428,11 @@
     },
     {
       "address": "eth:0x1E989fEa0e0d306b07155A8cb103882219D4e70C",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x1ea94DdBDa98AAf348469685c47fE1cE80055727",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -5176,16 +5190,15 @@
           "eth:0x078Bb71a6ad43883ECE9A4dB3d5EDcAF789A7EC8",
           "eth:0x414699Db2ce81f27213E0F40B708bbF805FbE09e",
           "eth:0x8fD789CFF2012326C6105792483Fe507f2f860B3",
-          "eth:0xD4b4c569f2C89a84F5b6552c9AcF87704BDc349b",
           "eth:0xC81962aA3B3C400B6Db904c0cb8bd646f69B8550",
           "eth:0x3b57Bf5E4418407B4adCC60039Ac8346D78861bE"
         ],
-        "$threshold": 4,
+        "$threshold": 3,
         "domainSeparator": "0x9c6da8c065076f5ca88a1ec3e4efc7dcc16c6e0ec115257e40827c41a0455df5",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 73,
+        "multisigThreshold": "3 of 5 (60%)",
+        "nonce": 74,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -5665,6 +5678,10 @@
           },
           {
             "destChainSelector": "shibarium",
+            "verifier": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F"
+          },
+          {
+            "destChainSelector": "solana",
             "verifier": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F"
           },
           {
@@ -6180,6 +6197,10 @@
           {
             "sourceChainSelector": "4215185756725900654",
             "offRamp": "eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3"
+          },
+          {
+            "sourceChainSelector": "124615329519749607",
+            "offRamp": "eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3"
           }
         ],
         "getWrappedNative": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
@@ -6188,7 +6209,7 @@
           "bsc": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
           "base": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
           "arbitrum": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
-          "solana": "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa",
+          "solana": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
           "mantle": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
           "ink": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
           "plume": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
@@ -6367,11 +6388,6 @@
       ]
     },
     {
-      "address": "eth:0x326377a6B92eC69AcbbFe2De1eB1d7c9008E4C89",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "USDCTokenPoolCCTPV2",
       "address": "eth:0x34a786a4D88c438f71be45D0FaB6240Dc9F74574",
       "type": "Contract",
@@ -6526,6 +6542,11 @@
           }
         }
       ]
+    },
+    {
+      "address": "eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x355fa241a4848dec8dCf453a5cCb16ec9207bcad",
@@ -6767,16 +6788,16 @@
             }
           }
         },
-        "getOpCount": 1,
+        "getOpCount": 5,
         "getRoot": {
-          "root": "0x50d3f997aabe237fa1aab0c97e95b89b9279cd24bf55c4d85a6bb27168d3a25c",
-          "validUntil": 1787945589
+          "root": "0xa486950a26f19ab196769486078f70dd09b9e34d32d8cbfc6cfbcfbba68a25be",
+          "validUntil": 1795962698
         },
         "getRootMetadata": {
           "chainId": 1,
           "multiSig": "eth:0x3d54fF2Fd088bFB8aad30cC408273Ed641ABDA91",
-          "preOpCount": 0,
-          "postOpCount": 1,
+          "preOpCount": 4,
+          "postOpCount": 5,
           "overridePreviousRoot": false
         },
         "memberCount": 4,
@@ -7596,6 +7617,15 @@
             ],
             "defaultCCVs": ["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],
             "laneMandatedCCVs": []
+          },
+          "solana": {
+            "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E",
+            "isEnabled": true,
+            "onRamps": [
+              "0xac972977e1bab5fff6c686291f994ff52f34abed1bc7df88f76f43f926592c8f"
+            ],
+            "defaultCCVs": ["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],
+            "laneMandatedCCVs": []
           }
         },
         "staticConfig": {
@@ -7968,7 +7998,6 @@
             "adminRole": "ADMIN_ROLE",
             "members": [
               "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F",
-              "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
               "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e"
             ]
           },
@@ -7981,7 +8010,6 @@
             "members": [
               "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F",
               "eth:0xAD97C0270a243270136E40278155C12ce7C7F87B",
-              "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
               "eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc",
               "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e"
             ]
@@ -8001,7 +8029,6 @@
         "cancellerRoleMembers": [
           "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F",
           "eth:0xAD97C0270a243270136E40278155C12ce7C7F87B",
-          "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
           "eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc",
           "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e"
         ],
@@ -8016,7 +8043,6 @@
         "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
         "proposerRoleMembers": [
           "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F",
-          "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
           "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e"
         ]
       },
@@ -8207,31 +8233,9 @@
       "proxyType": "EOA"
     },
     {
-      "name": "RMNCallProxy",
-      "address": "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610",
-      "type": "Contract",
-      "template": "transporter/CallProxyWithTargetSet",
-      "sourceHashes": [
-        "0x8167542a48273d3ad36291b1445d3c0d62682a63ff6a5ea38974c19147782c9a"
-      ],
-      "proxyType": "immutable",
-      "description": "Anyone can call this contract to execute scheduled transactions that have passed the delay.",
-      "deployerAddress": "eth:0x062f05CD6c835677B05a8658A351969476861316",
-      "sinceTimestamp": 1765317515,
-      "sinceBlock": 23978035,
-      "values": {
-        "$immutable": true,
-        "target": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A"
-      },
-      "fieldMeta": {
-        "target": {
-          "description": "Immutable target contract that every call to this proxy is forwarded to. Extracted from the TargetSet event emitted on deployment."
-        }
-      },
-      "implementationNames": {
-        "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610": "CallProxy"
-      },
-      "category": { "name": "Governance", "priority": 3 }
+      "address": "eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x4aA5bF962852DcC59695F600d346D3F751B0D920",
@@ -8344,6 +8348,11 @@
       }
     },
     {
+      "address": "eth:0x4bFeA59B948A1A0fAC3C8C40BFd86E0E740738f3",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x4c29a3a0ECe46F27417953b925fA9cC01BF99253",
       "type": "EOA",
       "proxyType": "EOA"
@@ -8391,6 +8400,11 @@
       "implementationNames": {
         "eth:0x514910771AF9Ca656af840dff83E8264EcF986CA": "LinkToken"
       }
+    },
+    {
+      "address": "eth:0x51dd3792cd08658Ccfa921BbBD14e755CE2E7f79",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "CommitStore",
@@ -8529,11 +8543,6 @@
     },
     {
       "address": "eth:0x568DCF31bEE597CbcA90F6063123f48dF502532b",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x56B167deCD5fC4E3Bbc07B3B4e1F30e74534F9dd",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -8778,6 +8787,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x5C33Bf560f29e04dF8A666493aAD8E47eEa9B1c8",
       "type": "EOA",
       "proxyType": "EOA"
@@ -9013,6 +9027,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x629674e24ac87E3CD36C60FD4C2C026f146188a8",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x63015E0Ab081680eC85E9b6E62Df5584BD48cEb7",
       "type": "EOA",
       "proxyType": "EOA"
@@ -9088,7 +9107,7 @@
           },
           "EXECUTOR_ROLE": {
             "adminRole": "ADMIN_ROLE",
-            "members": ["eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"]
+            "members": ["eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"]
           },
           "CANCELLER_ROLE": {
             "adminRole": "ADMIN_ROLE",
@@ -9112,7 +9131,7 @@
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
         "executorRoleMembers": [
-          "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"
+          "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"
         ],
         "getBlockedFunctionSelectorAt": [],
         "getBlockedFunctionSelectorCount": 0,
@@ -9406,6 +9425,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x691eCa40cC2D393B0Aa7538cFE8aEB40Eb91149b",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x6924E54339C7f28730dBB4B842a7FE86ED01Ecf7",
       "type": "EOA",
       "proxyType": "EOA"
@@ -9414,6 +9438,107 @@
       "address": "eth:0x69A0720c66a1f9c8893B9982ba1578DdF6137546",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "TimelockController",
+      "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+      "type": "Contract",
+      "template": "global/TimelockController",
+      "sourceHashes": [
+        "0xdd8ec07f87f722860fc7bc13d58cdf22e5a4c9f819dde1856586684b8e0ea9d5"
+      ],
+      "proxyType": "immutable",
+      "description": "A timelock with access control. The current minimum delay is 2d.",
+      "deployerAddress": "eth:0x6C15B25E9750Dccb698C1a4023f34015bFe57649",
+      "sinceTimestamp": 1771862351,
+      "sinceBlock": 24520636,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93"]
+          },
+          "PROPOSER_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD"]
+          },
+          "CANCELLER_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": [
+              "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+              "eth:0x07e5faC51aD770e23F5399d51070647E16e75F4F"
+            ]
+          },
+          "EXECUTOR_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": [
+              "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+              "eth:0x4bFeA59B948A1A0fAC3C8C40BFd86E0E740738f3",
+              "eth:0x629674e24ac87E3CD36C60FD4C2C026f146188a8"
+            ]
+          }
+        },
+        "Canceller": [
+          "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+          "eth:0x07e5faC51aD770e23F5399d51070647E16e75F4F"
+        ],
+        "CANCELLER_ROLE": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultAdminAC": ["eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93"],
+        "Executor": [
+          "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+          "eth:0x4bFeA59B948A1A0fAC3C8C40BFd86E0E740738f3",
+          "eth:0x629674e24ac87E3CD36C60FD4C2C026f146188a8"
+        ],
+        "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+        "getMinDelay": 172800,
+        "getMinDelayFormatted": "2d",
+        "Proposer": ["eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD"],
+        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
+      },
+      "fieldMeta": {
+        "getMinDelay": { "severity": "HIGH" },
+        "defaultAdminAC": { "severity": "MEDIUM" },
+        "getMinDelayFormatted": { "severity": "HIGH" },
+        "accessControl": { "severity": "MEDIUM" },
+        "Proposer": { "severity": "MEDIUM" },
+        "Canceller": { "severity": "MEDIUM" },
+        "Executor": {
+          "severity": "MEDIUM",
+          "description": "Executing proposals is only open to all addresses if this resolves to the 0x0 address"
+        }
+      },
+      "implementationNames": {
+        "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93": "TimelockController"
+      }
+    },
+    {
+      "name": "RMN_CurseCallProxy",
+      "address": "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b",
+      "type": "Contract",
+      "template": "transporter/CallProxyWithTargetSet",
+      "sourceHashes": [
+        "0x0fce9e2f61da00588761ff8bbfbd4f481b2e61cd0950745e8b841bf06e465e31"
+      ],
+      "proxyType": "immutable",
+      "description": "Anyone can call this contract to execute scheduled transactions that have passed the delay.",
+      "deployerAddress": "eth:0x062f05CD6c835677B05a8658A351969476861316",
+      "sinceTimestamp": 1795469915,
+      "sinceBlock": 26480575,
+      "values": {
+        "$immutable": true,
+        "target": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795"
+      },
+      "fieldMeta": {
+        "target": {
+          "description": "Immutable target contract that every call to this proxy is forwarded to. Extracted from the TargetSet event emitted on deployment."
+        }
+      },
+      "implementationNames": {
+        "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b": "CallProxy"
+      },
+      "category": { "name": "Governance", "priority": 3 }
     },
     {
       "address": "eth:0x6A985273Db73f21D6a74Ee9f76725112819BD950",
@@ -9930,11 +10055,6 @@
       }
     },
     {
-      "address": "eth:0x7052cB84079905400ea52B635cAb6a275fDA8823",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "CommitStore",
       "address": "eth:0x70Ac0F926a64D82f0cC69A3E505f0eE57E27006a",
       "type": "Contract",
@@ -10066,11 +10186,6 @@
     },
     {
       "address": "eth:0x740F494cD63f87547FEc1591646720e5cC285846",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x745B9329ccF53556e3C5f1fD1E4e9D0E91Ad2514",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -34850,6 +34965,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x791e1BcE0a62dC4764cA6cAC5805C34b19040e45",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x796DBe6593e339D76ad5d59ad584595156071849",
       "type": "EOA",
       "proxyType": "EOA"
@@ -35253,7 +35373,18 @@
       "sinceBlock": 25225129,
       "values": {
         "$immutable": true,
-        "allowedSenders": {},
+        "allowedSenders": {
+          "solana": [
+            "eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6",
+            "eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8",
+            "eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35",
+            "eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2",
+            "eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b",
+            "eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206",
+            "eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F",
+            "eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"
+          ]
+        },
         "allowlistAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getAllowedFinalityConfig": {
           "raw": "0x00000001",
@@ -35883,6 +36014,26 @@
           {
             "remoteChainConfig": {
               "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E",
+              "remoteChainSelector": "solana",
+              "allowlistEnabled": true,
+              "feeUSDCents": 0,
+              "gasForVerification": 500000,
+              "payloadSizeBytes": 390
+            },
+            "allowedSendersList": [
+              "eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6",
+              "eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8",
+              "eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35",
+              "eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2",
+              "eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b",
+              "eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206",
+              "eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F",
+              "eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"
+            ]
+          },
+          {
+            "remoteChainConfig": {
+              "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E",
               "remoteChainSelector": "soneium",
               "allowlistEnabled": false,
               "feeUSDCents": 0,
@@ -36104,7 +36255,8 @@
           "5936861837188149645",
           "9813823125703490621",
           "2988178761202034333",
-          "4215185756725900654"
+          "4215185756725900654",
+          "124615329519749607"
         ],
         "routeRouters": [
           {
@@ -36325,6 +36477,10 @@
           },
           {
             "remoteChainSelector": "shibarium",
+            "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
+          },
+          {
+            "remoteChainSelector": "solana",
             "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
           },
           {
@@ -37772,6 +37928,26 @@
               "eth:0xc9824E38E6407F45C5C0606413D11cf43F6986BD",
               "eth:0xf1e017B4bEaFc26dd4A4A45488157b3d312Bd473"
             ]
+          },
+          "solana": {
+            "threshold": 9,
+            "signers": [
+              "eth:0x02bEf4D9069f079D8Fcb07dE16ab039d42014591",
+              "eth:0x1ea94DdBDa98AAf348469685c47fE1cE80055727",
+              "eth:0x51dd3792cd08658Ccfa921BbBD14e755CE2E7f79",
+              "eth:0x691eCa40cC2D393B0Aa7538cFE8aEB40Eb91149b",
+              "eth:0x791e1BcE0a62dC4764cA6cAC5805C34b19040e45",
+              "eth:0x934a17D2d99C8E4CFA094918768A53cBFd520135",
+              "eth:0xA0f8482A05Cee500d30A847c2C2ab5e550CD907F",
+              "eth:0xB541c851D37864eeD9181D8a28748C1e2f076E7B",
+              "eth:0xB5ad6dd3fBB366C211b7790037F77607a2EB327f",
+              "eth:0xCdB3098EB2970DC10f03f566BbE94b7D36111b20",
+              "eth:0xD5b2A78dc724A0F7B5A07fc6C805557575168C6f",
+              "eth:0xD94DB9A8EE76Fc728fd08E67A0E65DEEd41820fd",
+              "eth:0xf397D888bDD6DB193165Bf8e8fBB8b649A1944B8",
+              "eth:0xf4cd23c94E9C44A24082E3D82484a04c540041F6",
+              "eth:0xfEe7BfB0c36B5FF2995e377FA99197fa08865078"
+            ]
           }
         },
         "typeAndVersion": "CommitteeVerifier 2.0.0",
@@ -39072,6 +39248,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "CommitStore",
       "address": "eth:0x8705F734b7ac1FC0bb2d16F60c6eFac5Ed646159",
       "type": "Contract",
@@ -39866,7 +40047,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 86,
+        "nonce": 88,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -40431,6 +40612,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0x934a17D2d99C8E4CFA094918768A53cBFd520135",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "FeeQuoter",
       "address": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
       "type": "Contract",
@@ -40500,12 +40686,12 @@
           },
           "solana": {
             "isEnabled": true,
-            "maxDataBytes": 1280,
-            "maxPerMsgGasLimit": 400000,
+            "maxDataBytes": 5000,
+            "maxPerMsgGasLimit": 1400000,
             "destGasOverhead": 300000,
             "destGasPerPayloadByteBase": 0,
             "chainFamilySelector": "SVM",
-            "defaultTokenFeeUSDCents": 60,
+            "defaultTokenFeeUSDCents": 0,
             "defaultTokenDestGasOverhead": 150000,
             "defaultTxGasLimit": 1,
             "networkFeeUSDCents": 50,
@@ -47374,7 +47560,7 @@
         "RECEIVE_WITH_AUTHORIZATION_TYPEHASH": "0xd099cc98ef71107a616c4f0f941f04c322d8e254fe26b3c6668db87aae413de8",
         "rescuer": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "USDC",
-        "totalSupply": "44465755949980557",
+        "totalSupply": "44998611835186619",
         "TRANSFER_WITH_AUTHORIZATION_TYPEHASH": "0x7c7c6cdb67a18743f49ec6fa9b35f50d52ed05cbed4cc592e13b44501c1a2267",
         "version": "2"
       },
@@ -47388,6 +47574,11 @@
         "eth:0x43506849D7C04F9138D1A2050bbF3A0c054402dd": "FiatTokenV2_2"
       },
       "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
+      "address": "eth:0xA0f8482A05Cee500d30A847c2C2ab5e550CD907F",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0xa1EF798A09CeA66625a1b0B0ed28FB2732743609",
@@ -48060,6 +48251,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xa761C71063CBDD6bce3d83b6da19BbAc10aa23f7",
       "type": "EOA",
       "proxyType": "EOA"
@@ -48207,7 +48403,7 @@
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
         "getExpectedNextSequenceNumber": 7625,
-        "getLatestPriceEpochAndRound": 62160642,
+        "getLatestPriceEpochAndRound": 63213315,
         "getStaticConfig": {
           "chainSelector": "5009297550715157269",
           "sourceChainSelector": "6433500567565415381",
@@ -48721,11 +48917,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xAe735fd5e74887064DFf99C637f291caE5485A75",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0xAF60Becd8f8042C1FcDE81D0FEcFC720099d24dF",
       "type": "EOA",
       "proxyType": "EOA"
@@ -48781,7 +48972,7 @@
           "eth:0x514910771AF9Ca656af840dff83E8264EcF986CA": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "eth:0x2624Bd0094f474713AC9c634b37A5ebef4e0b1FE": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "eth:0x66cC3FD40612F9c591F977ce026Ef1C79520C472": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-          "eth:0x5F64Ab1544D28732F0A24F4713c2C8ec0dA089f0": "eth:0xE159a665B1301F8168F40D448bFE24fe35a9b37A",
+          "eth:0x5F64Ab1544D28732F0A24F4713c2C8ec0dA089f0": "eth:0x5cdEEd57bb3c0e3089914D9C59cB92b5CF7482A6",
           "eth:0x325DC9EBceC31940C658aCACa45f8293418d811E": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "eth:0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f": "eth:0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
           "eth:0x8C0D76C9B18779665475F3E212D9Ca1Ed6A1A0e6": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
@@ -49261,7 +49452,7 @@
           "eth:0xd55159FE5633e24510D5317d224324413407C5B8": "eth:0xB1dD2Fdb023cB54b7cc2a0f5D9e8d47a9F7723ce",
           "eth:0xFDFfB411C4A70AA7C95D5C981a6Fb4Da867e1111": "eth:0x6601ee913f8b431F300120Dc0FFDee670Ba4e109",
           "eth:0x214A4B5349dF4301bf2F65c415eb22DfE2f6392c": "eth:0x04E2c634Bcc14287a22b0Db5aBb1F47CdC2BF317",
-          "eth:0x5086bf358635B81D8C47C66d1C8b9E567Db70c72": "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+          "eth:0x5086bf358635B81D8C47C66d1C8b9E567Db70c72": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "eth:0xf326C8c9A691319f6330e27aa4A39F2d22C88dC5": "eth:0x4DdAE1D1Bb8DAcd4C8fa56792FDe60f446755D0F",
           "eth:0x169E36F327cAA83d004f5c2668AC25A1424C940d": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "eth:0x6C474583D9acB8c7e6140F86aA2F8e9aBaB1c43E": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
@@ -49295,7 +49486,7 @@
           "eth:0x66661c7229901F568F16BD1551b3bA826F83cE49": "eth:0xBb1daa3e13d4E3501B3Dec1c7f3192Fba81C120B",
           "eth:0x7Cf9a80db3B29eE8efE3710AadB7b95270572d47": "eth:0x9D8030A2A6dcC0f4c3dc65538da8cd3187770742",
           "eth:0x224e90591A2d63fb66E677D0561Ea4A6Ad1F098D": "eth:0x4eA00dC0c2b3933B9b41C6Cc372832fE844a89Ae",
-          "eth:0xdDC0f880ff6e4e22E4B74632fBb43Ce4DF6cCC5a": "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+          "eth:0xdDC0f880ff6e4e22E4B74632fBb43Ce4DF6cCC5a": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "eth:0xA39986F96B80d04e8d7AeAaF47175F47C23FD0f4": "eth:0xf25c404c101D40d88b5dCD64B82583dBC918Dd25",
           "eth:0x5904eBd0519028ca1550FBE96466B4b226f0C328": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "eth:0xCEa3dC21f79aa147b528F2D5AF02b4AC15261F32": "eth:0x2848118879c23cA97901BB9A5Ff7d9d483B238bf",
@@ -49319,7 +49510,7 @@
           "eth:0x4f9fA7eC4bB1E456E595E0B7661B390Ebb98590f": "eth:0x1f6aE4a4508089512A5FF24E076DDa135098ab26",
           "eth:0xd0580192E98eA6CEB9c7b6191Ed2E27560911697": "eth:0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316",
           "eth:0x280839980a7eD0D7717F64125fE241012E5F5815": "eth:0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316",
-          "eth:0x526526528F35AC738177003b8773B402B8Df8143": "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+          "eth:0x526526528F35AC738177003b8773B402B8Df8143": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
           "eth:0x73E0C0d45E048D25Fc26Fa3159b0aA04BfA4Db98": "eth:0x05846731c556D70CAd998bcc86Fc9A1Ca354025a",
           "eth:0x513a43Ef85f544C8239A7DC50ddB1fbd4d08E27d": "eth:0x5d22818F64F8B9dC69F6594dAF5bd5b2FBBCaa18",
           "eth:0x2499cB56849427ee3cDA4c79bc125178403B31C5": "eth:0x1d0c5d915DbDD35B8ABD4506d1503762B8687be0",
@@ -49354,8 +49545,18 @@
           "eth:0xA8ca21698c14a892b0Bf7f499aDeF72EC6994c59": "eth:0x6aB49d3E885BB804cED3F92Ed7119B8CEFB10F15",
           "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904": "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
           "eth:0x6C44dB6A977703Ec3141DC0d2408C530E0fd687a": "eth:0x326450e2d0C033A55958215deac97C09F25874be",
-          "eth:0x061eCc2D04daFa9aEd21d143086A3169c6225482": "eth:0x10663338859fB17E3a608384F338a97a2F2D5370",
-          "eth:0xD687759f35bb747A29246a4b9495C8f52C49E00C": "eth:0xC9d8603BcF23d148a56980e6A7e3e0d375ea3e28"
+          "eth:0x061eCc2D04daFa9aEd21d143086A3169c6225482": "eth:0xDb0794A79e57559547Cc8eb8a51ed041656dae23",
+          "eth:0xD687759f35bb747A29246a4b9495C8f52C49E00C": "eth:0xC9d8603BcF23d148a56980e6A7e3e0d375ea3e28",
+          "eth:0x7bA9030858f7d2CB70CE403aA939967E0A6a03A8": "eth:0x2519892273DCDED24e7397FE5FDF91a47bCbAF26",
+          "eth:0x0EeBbCDcf755BE7302e9e83Fd79A2C0269F762Ca": "eth:0x2519892273DCDED24e7397FE5FDF91a47bCbAF26",
+          "eth:0x72934CD27C70F69C55371EE5C744b27A758882E2": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+          "eth:0xf091867EC603A6628eD83D274E835539D82e9cc8": "eth:0xeaB1bE815b637aD1001e292923bcd3BA0BCcADe7",
+          "eth:0x70e8dE73cE538DA2bEEd35d14187F6959a8ecA96": "eth:0x4704692dEbCaf253Bff62013A2bFe00e50eAB072",
+          "eth:0xC08e7E23C235073C6807C2EFE7021304cb7c2815": "eth:0x4704692dEbCaf253Bff62013A2bFe00e50eAB072",
+          "eth:0x682c6964ebe95Dcd9F5D71aD4701C4a04921A765": "eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2",
+          "eth:0xa1fA7777974312f7d801A8880714a218F76233f8": "eth:0xdeB538917b1C1AE6B81550a6C42A66d818cc6d6D",
+          "eth:0xEB892628D1E58BC475A6dCB7F5dBC4F591632AA4": "eth:0xdeB538917b1C1AE6B81550a6C42A66d818cc6d6D",
+          "eth:0xdBdb4d16EdA451D0503b854CF79D55697F90c8DF": "eth:0x9e2b6378ee8ad2A4A95Fe481d63CAba8FB0EBBF9"
         },
         "owner": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
         "poolsMap": {
@@ -49575,7 +49776,7 @@
           "eth:0x904f36d74bED2Ef2729Eaa1c7A5B70dEA2966a02": "eth:0x8628AB5A69b69742Ff0AD828Fa6d26f6aaD050B9",
           "eth:0x5e53AeBE377eFC92213514eC07f8EF3Af426DD1d": "eth:0x934635de453A1161D02Ce395F2F59E775597fE13",
           "eth:0x243c9be13fAbA09F945ccc565547293337Da0Ad7": "eth:0x7134dc364FB6B9585A1320a4D7B4215Ca52fF0b1",
-          "eth:0x2091d83592D79B4De5fD2ce3D98679c32A9555e6": "eth:0x553636e52059B0339592f545D25a4C0A86E3a1Bc",
+          "eth:0x2091d83592D79B4De5fD2ce3D98679c32A9555e6": "eth:0x157A7BD1513da5D2b466E5aAA016f80f73d5eCd2",
           "eth:0x8624b87F9b766d82CdaDDE8Cf4192df76682F946": "eth:0x789428528A842053b52cd0D77692125829406712",
           "eth:0xdA5e1988097297dCdc1f90D4dFE7909e847CBeF6": "eth:0xc785D05961B3C537cAC11f1D496876a255F6D650",
           "eth:0x9BC2F611fa2196E097496B722f1CBCDfE2303855": "eth:0x4C4BD271b55f2114B9e2423409aaB1CC4D28C6B8",
@@ -49930,7 +50131,16 @@
           "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904": "eth:0x52832A573c0031Ab47C02e8C1b96483FDB2AA812",
           "eth:0x6C44dB6A977703Ec3141DC0d2408C530E0fd687a": "eth:0x129472D3Af8D48E2952E2F00306626560721248d",
           "eth:0x061eCc2D04daFa9aEd21d143086A3169c6225482": "eth:0xd126E97c7a696b3A4976e1838eD53cD8C3c27087",
-          "eth:0xD687759f35bb747A29246a4b9495C8f52C49E00C": "eth:0xBB3Cbf248152753444C135E9ee41A98031BB4F08"
+          "eth:0xD687759f35bb747A29246a4b9495C8f52C49E00C": "eth:0xBB3Cbf248152753444C135E9ee41A98031BB4F08",
+          "eth:0x72934CD27C70F69C55371EE5C744b27A758882E2": "eth:0xe7713679326c8A4693490B71b8aE382Cb1428798",
+          "eth:0x7bA9030858f7d2CB70CE403aA939967E0A6a03A8": "eth:0x2362dFB465485B6f0d50caC01696C98ddE23E73B",
+          "eth:0x0EeBbCDcf755BE7302e9e83Fd79A2C0269F762Ca": "eth:0x03B8ed10BcAdf920Ae52569Bb99762D23b03DA40",
+          "eth:0xf091867EC603A6628eD83D274E835539D82e9cc8": "eth:0x3476bcB56dB2d0F39452FC09d85F47E40A64f64d",
+          "eth:0x70e8dE73cE538DA2bEEd35d14187F6959a8ecA96": "eth:0xF545802E523c0cAA3AAAF8449870a0aeB13B6A69",
+          "eth:0xC08e7E23C235073C6807C2EFE7021304cb7c2815": "eth:0xBf9661C40b9462400f81b0D8FDE5941e2137be28",
+          "eth:0x682c6964ebe95Dcd9F5D71aD4701C4a04921A765": "eth:0x73A10AAcec508e83C4011bf07D1e9C22736126DC",
+          "eth:0xa1fA7777974312f7d801A8880714a218F76233f8": "eth:0x36179b3478A74bab95aF394a43092C8819008D2b",
+          "eth:0xEB892628D1E58BC475A6dCB7F5dBC4F591632AA4": "eth:0x803F1185cd40A7aa8Ea6988307C72552cCE0ef8F"
         },
         "registryModules": [
           "eth:0x13022e3e6C77524308BD56AEd716E88311b2E533",
@@ -49970,6 +50180,16 @@
     },
     {
       "address": "eth:0xb4a378C2a17f4B8D4767616b4469807223f27a26",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xB541c851D37864eeD9181D8a28748C1e2f076E7B",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xB5ad6dd3fBB366C211b7790037F77607a2EB327f",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -51435,6 +51655,18 @@
             "laneMandatedCCVs": [],
             "defaultExecutor": "eth:0x6608d995bBDE874De5292bFD289643c88D176ED3",
             "offRamp": "eth:0x27Da8AB83eC4d72fd744748b273F6bf9B5BDB121"
+          },
+          "solana": {
+            "router": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E",
+            "addressBytesLength": 32,
+            "tokenReceiverAllowed": true,
+            "messageNetworkFeeUSDCents": 10,
+            "tokenNetworkFeeUSDCents": 25,
+            "baseExecutionGasCost": 150000,
+            "defaultCCVs": ["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],
+            "laneMandatedCCVs": [],
+            "defaultExecutor": "eth:0x6608d995bBDE874De5292bFD289643c88D176ED3",
+            "offRamp": "0x0bf46d00424eee0d78b648893d35a583552d5ba902893d2d6a45fbb698705a7c"
           }
         },
         "getDynamicConfig": {
@@ -51512,7 +51744,8 @@
           "tac": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
           "kaia": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
           "gravity": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-          "mova": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+          "mova": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
+          "solana": "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
         },
         "staticConfig": {
           "chainSelector": "ethereum",
@@ -52006,6 +52239,11 @@
       }
     },
     {
+      "address": "eth:0xCdB3098EB2970DC10f03f566BbE94b7D36111b20",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xCE4DddbfbE2c338B679c4F186d5F60B60FAa43Bd",
       "type": "EOA",
       "proxyType": "EOA"
@@ -52321,53 +52559,9 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xD4b4c569f2C89a84F5b6552c9AcF87704BDc349b",
+      "address": "eth:0xD5b2A78dc724A0F7B5A07fc6C805557575168C6f",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "ARM_GnosisSafe",
-      "address": "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
-      "type": "Contract",
-      "template": "GnosisSafe",
-      "sourceHashes": [
-        "0x81a7349eebb98ac33b0bc6842e3cb258034a8f2a4ba004570bb8e2e25947f9ff",
-        "0xac89801b8b4d85dcda1313c954a25adb42d9946d4f1e330fcd24a4ef85f4d61f"
-      ],
-      "proxyType": "gnosis safe",
-      "ignoreInWatchMode": ["nonce"],
-      "deployerAddress": "eth:0x61E5E1ea8fF9Dc840e0A549c752FA7BDe9224e99",
-      "sinceTimestamp": 1689260771,
-      "sinceBlock": 17685354,
-      "values": {
-        "$immutable": false,
-        "$implementation": "eth:0x2ED1A552C03f843a2Db7DE10AD390d24bb66CEE0",
-        "$members": [
-          "eth:0x326377a6B92eC69AcbbFe2De1eB1d7c9008E4C89",
-          "eth:0x7052cB84079905400ea52B635cAb6a275fDA8823",
-          "eth:0xE062e7D123AC8dF480C56147f911144F55C10f88",
-          "eth:0x41eAdbc688797a02bfaBE48472995833489ce69D",
-          "eth:0x1c6460cfe32916196f6977b5442b0F98A826D880",
-          "eth:0x745B9329ccF53556e3C5f1fD1E4e9D0E91Ad2514",
-          "eth:0xAe735fd5e74887064DFf99C637f291caE5485A75",
-          "eth:0x14a8f3B302Bbfa7F2f2AC2F4515548370bc7bAdC",
-          "eth:0x6bfBf6BC4bc5CD20768dAA6F58f0743bAFf2e5f4",
-          "eth:0x56B167deCD5fC4E3Bbc07B3B4e1F30e74534F9dd",
-          "eth:0x06e5891D9b2Ee77740355A309BAF49caaB672f98",
-          "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
-        ],
-        "$threshold": 6,
-        "domainSeparator": "0x4b48316c8545b9cd2ebf3323a3bb90dbc01a898080a791d95fd4f02d8b0660c5",
-        "getChainId": 1,
-        "GnosisSafe_modules": [],
-        "multisigThreshold": "6 of 12 (50%)",
-        "nonce": 0,
-        "VERSION": "1.3.0"
-      },
-      "implementationNames": {
-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf": "GnosisSafeProxy",
-        "eth:0x2ED1A552C03f843a2Db7DE10AD390d24bb66CEE0": "GnosisSafe"
-      }
     },
     {
       "address": "eth:0xd7956c40e387ea45a0b28DF568353436e869b4A7",
@@ -52496,6 +52690,11 @@
     },
     {
       "address": "eth:0xD924A8A91c1406afaF55Be2Ad3Ee24Cc09D8814C",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xD94DB9A8EE76Fc728fd08E67A0E65DEEd41820fd",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -52680,17 +52879,17 @@
             }
           }
         },
-        "getOpCount": 2352,
+        "getOpCount": 2377,
         "getRoot": {
-          "root": "0x9080b0259f369a64a1e1aa4a5fe90f9e83fe93dcea73859cba7ff3e7651eca39",
-          "validUntil": 1795152142
+          "root": "0x03bb3576879c6eb9790df0dad4a1dd93841d72ce56368cf8e76492683772bede",
+          "validUntil": 1796396286
         },
         "getRootMetadata": {
           "chainId": 1,
           "multiSig": "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e",
-          "preOpCount": 2350,
-          "postOpCount": 2352,
-          "overridePreviousRoot": true
+          "preOpCount": 2376,
+          "postOpCount": 2377,
+          "overridePreviousRoot": false
         },
         "memberCount": 41,
         "minSigs": 4,
@@ -52775,7 +52974,7 @@
           },
           "EXECUTOR_ROLE": {
             "adminRole": "ADMIN_ROLE",
-            "members": ["eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"]
+            "members": ["eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"]
           },
           "CANCELLER_ROLE": {
             "adminRole": "ADMIN_ROLE",
@@ -52799,7 +52998,7 @@
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
         "executorRoleMembers": [
-          "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"
+          "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"
         ],
         "getBlockedFunctionSelectorAt": [],
         "getBlockedFunctionSelectorCount": 0,
@@ -53261,6 +53460,11 @@
     },
     {
       "address": "eth:0xDe5983C50E3b06D6473d3E7C179b85b30bf32444",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -54178,7 +54382,7 @@
         "getTokenDecimals": 18,
         "inboundRequiredCCVsFromInk": [],
         "outboundRequiredCCVsToInk": [],
-        "owner": "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
+        "owner": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
         "rateLimitAdmin": "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD",
         "router": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
         "typeAndVersion": "BurnWithFromMintTokenPool 2.0.0"
@@ -54593,12 +54797,17 @@
       ]
     },
     {
+      "address": "eth:0xf397D888bDD6DB193165Bf8e8fBB8b649A1944B8",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0xF3C4A0C49234c6f08ACf889522812d0647A8481b",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
-      "name": "CallProxy",
+      "name": "ARMCallProxy",
       "address": "eth:0xF3E54a1FDA3d4351C8BD5065678c0F5DDD0D7BCB",
       "type": "Contract",
       "template": "transporter/CallProxyWithTargetSet",
@@ -54626,6 +54835,11 @@
     },
     {
       "address": "eth:0xf4972D42e09B32856CFf21E95031396A62CC55EC",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xf4cd23c94E9C44A24082E3D82484a04c540041F6",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -55434,6 +55648,11 @@
     },
     {
       "address": "eth:0xFE8c6a384fD37BCc4E4f8c837A570e09EDd6bCEa",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xfEe7BfB0c36B5FF2995e377FA99197fa08865078",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -57093,6 +57312,10 @@
       "function unpause()",
       "function verify(bytes32[] hashedLeaves, bytes32[] proofs, uint256 proofFlagBits) view returns (uint256 timestamp)"
     ],
+    "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c": [
+      "constructor(address target)",
+      "event TargetSet(address target)"
+    ],
     "eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc": [
       "error CallReverted(bytes error)",
       "error GroupTreeNotWellFormed()",
@@ -57211,10 +57434,6 @@
       "function typeAndVersion() view returns (string)",
       "function unpause()",
       "function verify(bytes32[] hashedLeaves, bytes32[] proofs, uint256 proofFlagBits) view returns (uint256 timestamp)"
-    ],
-    "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B": [
-      "constructor(address target)",
-      "event TargetSet(address target)"
     ],
     "eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af": [
       "constructor(address tokenMessenger, address messageTransmitterProxy, address usdcToken, tuple(address feeAggregator, address allowlistAdmin, uint16 fastFinalityBps) dynamicConfig, tuple(string[] storageLocations, address rmn, bytes4 versionTag) baseVerifierArgs)",
@@ -57804,55 +58023,6 @@
       "function transferOwnership(address to)",
       "function typeAndVersion() view returns (string)",
       "function withdrawLiquidity(uint256 amount)"
-    ],
-    "eth:0x2ED1A552C03f843a2Db7DE10AD390d24bb66CEE0": [
-      "constructor()",
-      "event AddedOwner(address owner)",
-      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
-      "event ChangedFallbackHandler(address handler)",
-      "event ChangedGuard(address guard)",
-      "event ChangedThreshold(uint256 threshold)",
-      "event DisabledModule(address module)",
-      "event EnabledModule(address module)",
-      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
-      "event ExecutionFromModuleFailure(address indexed module)",
-      "event ExecutionFromModuleSuccess(address indexed module)",
-      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
-      "event RemovedOwner(address owner)",
-      "event SafeReceived(address indexed sender, uint256 value)",
-      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
-      "event SignMsg(bytes32 indexed msgHash)",
-      "function VERSION() view returns (string)",
-      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
-      "function approveHash(bytes32 hashToApprove)",
-      "function approvedHashes(address, bytes32) view returns (uint256)",
-      "function changeThreshold(uint256 _threshold)",
-      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
-      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
-      "function disableModule(address prevModule, address module)",
-      "function domainSeparator() view returns (bytes32)",
-      "function enableModule(address module)",
-      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
-      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
-      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
-      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
-      "function getChainId() view returns (uint256)",
-      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
-      "function getOwners() view returns (address[])",
-      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
-      "function getThreshold() view returns (uint256)",
-      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
-      "function isModuleEnabled(address module) view returns (bool)",
-      "function isOwner(address owner) view returns (bool)",
-      "function nonce() view returns (uint256)",
-      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
-      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
-      "function setFallbackHandler(address handler)",
-      "function setGuard(address guard)",
-      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
-      "function signedMessages(bytes32) view returns (uint256)",
-      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
-      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
     "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E": [
       "constructor(address wrappedNative, address armProxy)",
@@ -58533,10 +58703,6 @@
       "function registerAdminViaGetCCIPAdmin(address token)",
       "function registerAdminViaOwner(address token)",
       "function typeAndVersion() view returns (string)"
-    ],
-    "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610": [
-      "constructor(address target)",
-      "event TargetSet(address target)"
     ],
     "eth:0x4B50Cd4637a8EA94729811201A699f4800ee3282": [
       "constructor(tuple(uint64 chainSelector, uint64 sourceChainSelector, address onRamp, address rmnProxy) staticConfig)",
@@ -59261,6 +59427,57 @@
       "function typeAndVersion() view returns (string)",
       "function unpause()",
       "function verify(bytes32[] hashedLeaves, bytes32[] proofs, uint256 proofFlagBits) view returns (uint256 timestamp)"
+    ],
+    "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93": [
+      "constructor(uint256 minDelay, address[] proposers, address[] executors, address admin)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error FailedCall()",
+      "error TimelockInsufficientDelay(uint256 delay, uint256 minDelay)",
+      "error TimelockInvalidOperationLength(uint256 targets, uint256 payloads, uint256 values)",
+      "error TimelockUnauthorizedCaller(address caller)",
+      "error TimelockUnexecutedPredecessor(bytes32 predecessorId)",
+      "error TimelockUnexpectedOperationState(bytes32 operationId, bytes32 expectedStates)",
+      "event CallExecuted(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data)",
+      "event CallSalt(bytes32 indexed id, bytes32 salt)",
+      "event CallScheduled(bytes32 indexed id, uint256 indexed index, address target, uint256 value, bytes data, bytes32 predecessor, uint256 delay)",
+      "event Cancelled(bytes32 indexed id)",
+      "event MinDelayChange(uint256 oldDuration, uint256 newDuration)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function CANCELLER_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function EXECUTOR_ROLE() view returns (bytes32)",
+      "function PROPOSER_ROLE() view returns (bytes32)",
+      "function cancel(bytes32 id)",
+      "function execute(address target, uint256 value, bytes payload, bytes32 predecessor, bytes32 salt) payable",
+      "function executeBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) payable",
+      "function getMinDelay() view returns (uint256)",
+      "function getOperationState(bytes32 id) view returns (uint8)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getTimestamp(bytes32 id) view returns (uint256)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function hashOperation(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt) pure returns (bytes32)",
+      "function hashOperationBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) pure returns (bytes32)",
+      "function isOperation(bytes32 id) view returns (bool)",
+      "function isOperationDone(bytes32 id) view returns (bool)",
+      "function isOperationPending(bytes32 id) view returns (bool)",
+      "function isOperationReady(bytes32 id) view returns (bool)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) returns (bytes4)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeRole(bytes32 role, address account)",
+      "function schedule(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function scheduleBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt, uint256 delay)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function updateDelay(uint256 newDelay)"
+    ],
+    "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b": [
+      "constructor(address target)",
+      "event TargetSet(address target)"
     ],
     "eth:0x6C8b9672B4482A876168b9415bF8bBEA574bF4B9": [
       "constructor(tuple(uint64 chainSelector, uint64 sourceChainSelector, address onRamp, address rmnProxy) staticConfig)",
@@ -62357,9 +62574,6 @@
       "function unpause()",
       "function verify(bytes32[] hashedLeaves, bytes32[] proofs, uint256 proofFlagBits) view returns (uint256 timestamp)"
     ],
-    "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf": [
-      "constructor(address _singleton)"
-    ],
     "eth:0xd8F93Aff87dC2AEEe0D0b0dF347baDA861BFf802": [
       "constructor(tuple(uint64 chainSelector, uint64 sourceChainSelector, address onRamp, address rmnProxy) staticConfig)",
       "error ConfigDigestMismatch(bytes32 expected, bytes32 actual)",
@@ -64097,6 +64311,7 @@
     "ccip/USDCTokenPool": "0xadf96e0d63d9b8f8a0580bd1df7522d0eba80bbc4b6821d5d171d34f6744d38e",
     "ccip/USDCTokenPoolProxy": "0xf973ab8f8a3be0d0b363113f2331a6146b1b48fca14580e09bea01505f3080bb",
     "ccip/VersionedVerifierResolver": "0x8d67e6b775e1c5bac5db1e3adab99ec1dd21ee85df0e12f6276e53eb817fd814",
+    "global/TimelockController": "0xf7b496cbc7bea640fbf8eb44125f62bb1be686e7172cfd296168d642c8cea881",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "shared-circle/MasterMinter": "0x91a64d1293b56f633c1927202c7d89fc3f8ee6d58cea3385603a61bca7da90c8",
     "tokens/circle/GatewayMinter": "0x3db25d7fc84be554debfe33d427fd0526e49528932a9dadaf23a024ff11d3d5e",
@@ -64122,14 +64337,14 @@
     "transporter/TokenPool": "0xd3e2593c0a667658845c680a3433d8a2252fb4839d2e1d16674d97e3081d856d"
   },
   "usedBlockNumbers": {
-    "arbitrum": 525259170,
-    "base": 58979666,
-    "bsc": 134270143,
-    "ethereum": 26440396,
-    "optimism": 159693765,
-    "polygonpos": 97520559
+    "arbitrum": 528877235,
+    "base": 64302901,
+    "bsc": 136634813,
+    "ethereum": 26528863,
+    "optimism": 160226089,
+    "polygonpos": 98230315
   },
-  "permissionsConfigHash": "0x315b315c4b06c6019533f406e6277142d932c8d66f0fbd1f8504fb8bcc5017a6",
+  "permissionsConfigHash": "0x5572c70b022f7abf080183df1aeecfebc45eb40bcb6efc9b5ff2a00aa0d4bb7f",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -64174,6 +64389,16 @@
           "from": "eth:0xc4922d64a24675E16e1586e3e3Aa56C06fABe907",
           "description": "set the local TokenMessenger, token controller, pauser, rescuer, and transfer ownership.",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x02bEf4D9069f079D8Fcb07dE16ab039d42014591": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -64248,6 +64473,16 @@
           "from": "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
           "description": "transfer any ERC-20 tokens out of the contract.",
           "role": ".rescuer"
+        }
+      ]
+    },
+    "eth:0x07e5faC51aD770e23F5399d51070647E16e75F4F": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
         }
       ]
     },
@@ -64758,6 +64993,16 @@
         }
       ]
     },
+    "eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
+        }
+      ]
+    },
     "eth:0x0d26BaE784c8986502E072F4e73B6168e2052045": {
       "directlyReceivedPermissions": [
         {
@@ -64870,6 +65115,16 @@
           "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
+        }
+      ]
+    },
+    "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A",
+          "description": "execute scheduled operations after the configured timelock delay has elapsed.",
+          "role": ".executorRoleMembers"
         }
       ]
     },
@@ -66391,16 +66646,6 @@
         }
       ]
     },
-    "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795",
-          "description": "execute scheduled operations after the configured timelock delay has elapsed.",
-          "role": ".executorRoleMembers"
-        }
-      ]
-    },
     "eth:0x1971773285A553C2100C97a3A3Ad04519F4e2186": {
       "receivedPermissions": [
         {
@@ -66531,6 +66776,16 @@
           "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
+        }
+      ]
+    },
+    "eth:0x1ea94DdBDa98AAf348469685c47fE1cE80055727": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -67601,6 +67856,28 @@
           "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
           "description": "select the OnRamp and OffRamp addresses authorized to invoke this verifier for each configured remote chain.",
           "role": ".routeRouters"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
+          "description": "invoke forwardFromRouter and submit messages to this OnRamp for the configured destination route.",
+          "role": ".routeRouters"
+        }
+      ]
+    },
+    "eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
+          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
+          "role": ".administrators"
         }
       ]
     },
@@ -70043,16 +70320,6 @@
         }
       ]
     },
-    "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A",
-          "description": "execute scheduled operations after the configured timelock delay has elapsed.",
-          "role": ".executorRoleMembers"
-        }
-      ]
-    },
     "eth:0x4B50Cd4637a8EA94729811201A699f4800ee3282": {
       "directlyReceivedPermissions": [
         {
@@ -70079,6 +70346,16 @@
         }
       ]
     },
+    "eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
+        }
+      ]
+    },
     "eth:0x4aA5bF962852DcC59695F600d346D3F751B0D920": {
       "receivedPermissions": [
         {
@@ -70086,6 +70363,82 @@
           "from": "eth:0x0a992d191DEeC32aFe36203Ad87D7d289a738F81",
           "description": "set the attester manager, pauser, rescuer, maximum message body size, and transfer ownership.",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x4bFeA59B948A1A0fAC3C8C40BFd86E0E740738f3": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
+          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
+          "role": ".administrators",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "delay": 172800,
+          "role": ".Executor"
+        }
+      ]
+    },
+    "eth:0x51dd3792cd08658Ccfa921BbBD14e755CE2E7f79": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -70135,6 +70488,16 @@
           "from": "eth:0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
           "description": "transfer any ERC-20 tokens out of the contract.",
           "role": ".rescuer"
+        }
+      ]
+    },
+    "eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
         }
       ]
     },
@@ -70628,6 +70991,16 @@
         }
       ]
     },
+    "eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
+        }
+      ]
+    },
     "eth:0x607c0979C55628680167260Ca68e0EF22e8f128C": {
       "directlyReceivedPermissions": [
         {
@@ -70641,6 +71014,72 @@
           "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
+        }
+      ]
+    },
+    "eth:0x629674e24ac87E3CD36C60FD4C2C026f146188a8": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
+          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
+          "role": ".administrators",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "delay": 172800,
+          "role": ".Executor"
         }
       ]
     },
@@ -70816,6 +71255,16 @@
         }
       ]
     },
+    "eth:0x691eCa40cC2D393B0Aa7538cFE8aEB40Eb91149b": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
     "eth:0x69A0720c66a1f9c8893B9982ba1578DdF6137546": {
       "receivedPermissions": [
         {
@@ -70829,6 +71278,34 @@
           "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
           "description": "execute already-committed CCIP messages on this OffRamp.",
           "role": ".ocrExecutionTransmitters"
+        }
+      ]
+    },
+    "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
+          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
+          "role": ".administrators"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
+          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
+          "role": ".owner"
         }
       ]
     },
@@ -71266,6 +71743,16 @@
         }
       ]
     },
+    "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795",
+          "description": "execute scheduled operations after the configured timelock delay has elapsed.",
+          "role": ".executorRoleMembers"
+        }
+      ]
+    },
     "eth:0x6b0b72E63764101Fc4d5BD914B107987041578C4": {
       "receivedPermissions": [
         {
@@ -71619,6 +72106,16 @@
           "from": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
           "description": "mint the token in the bounds of a preset minting allowance",
           "role": ".minters"
+        }
+      ]
+    },
+    "eth:0x791e1BcE0a62dC4764cA6cAC5805C34b19040e45": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -72394,6 +72891,16 @@
         }
       ]
     },
+    "eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
+        }
+      ]
+    },
     "eth:0x8705F734b7ac1FC0bb2d16F60c6eFac5Ed646159": {
       "directlyReceivedPermissions": [
         {
@@ -73050,9 +73557,45 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "cancel queued transactions.",
+          "role": ".Canceller"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "execute transactions that are ready.",
+          "role": ".Executor"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "manage all access control roles.",
+          "role": ".defaultAdminAC",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "description": "propose transactions.",
+          "role": ".Proposer"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
           "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
-          "role": ".administrators"
+          "role": ".administrators",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
         },
         {
           "permission": "interact",
@@ -73064,13 +73607,33 @@
           "permission": "interact",
           "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
           "description": "configure remote chains and pools, the Router and administrators, accepted finality, rate limits, transfer fees, and advanced hooks.",
-          "role": ".owner"
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
         },
         {
           "permission": "interact",
           "from": "eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465",
           "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
-          "role": ".owner"
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+              "delay": 172800
+            }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93",
+          "delay": 172800,
+          "role": ".Executor"
         }
       ]
     },
@@ -73919,6 +74482,16 @@
           "permission": "act",
           "from": "eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17",
           "role": ".controllers"
+        }
+      ]
+    },
+    "eth:0x934a17D2d99C8E4CFA094918768A53cBFd520135": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -74851,6 +75424,16 @@
           "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
+        }
+      ]
+    },
+    "eth:0xA0f8482A05Cee500d30A847c2C2ab5e550CD907F": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -76142,6 +76725,26 @@
         }
       ]
     },
+    "eth:0xB541c851D37864eeD9181D8a28748C1e2f076E7B": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
+    "eth:0xB5ad6dd3fBB366C211b7790037F77607a2EB327f": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
     "eth:0xB72F2Bb8AD7aDB4e40e3ACD8F34160B4991e7ADe": {
       "receivedPermissions": [
         {
@@ -77014,6 +77617,16 @@
         }
       ]
     },
+    "eth:0xCdB3098EB2970DC10f03f566BbE94b7D36111b20": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
     "eth:0xD05850359114bfE0b37A0Af048E1E8F9f7ce8275": {
       "receivedPermissions": [
         {
@@ -77485,1779 +78098,23 @@
         }
       ]
     },
-    "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83",
-          "description": "add or deprecate capabilities and select each capability's optional configuration contract when the capability is added.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83",
-          "description": "add or remove node operators and update any operator's admin address or name.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83",
-          "description": "add, update, or remove nodes for any node operator, subject to the configured DON-membership and capability constraints.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83",
-          "description": "create, reconfigure, or remove DONs, controlling their node membership, capability payloads, fault tolerance, public access, and, at creation, whether they accept workflows. Configuring a DON can invoke its capability configuration contracts.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83",
-          "description": "update their node operator record and add, update, or remove nodes assigned to it, subject to DON-membership and capability constraints.",
-          "role": ".getNodeOperators",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x01346721418045A6c07b71052e452eF8615e9084",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x0428dF02c581E605AABF83005b427b1561b587De",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x05CEB5F0d52316B48a84fECA8230c90492a4B75b",
-          "description": "add, remove, enable, or disable destination chains and set the flat executor fee charged for each one.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x05CEB5F0d52316B48a84fECA8230c90492a4B75b",
-          "description": "change the accepted finality policy and fee aggregator, add or remove CCVs from the allowlist, and enable or disable allowlist enforcement for execution quotes.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x0d26BaE784c8986502E072F4e73B6168e2052045",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x0F254ECcC89219CEC945BCeA48A4681eb5a380d7",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x0f5552d17505dC8f70D6cd65BEADFE20f42bBE75",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x0f89C7c0586536B618e0469402e1c8234bc52959",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x10D5611D4E1fBB0Eb614C25f14ED6AfD6C945c75",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1807769Abe5133c9B41cA6746044b6a1d83F5633",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af",
-          "description": "change accepted finality, storage locations, the fee aggregator, fast-finality fee basis points, and the sender-allowlist administrator.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af",
-          "description": "configure CCTP domains and remote-chain Router, fee, verification-gas, payload-size, and sender-allowlist parameters, and directly update sender allowlists.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1A3D582d1aB9CF630b44B91C54CBD16Ca7e35a8d",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1bddbA5DC2cd6ED3343A8E94D02023cC720533B9",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1F128F883bb9f8FAcfEeE04674a35Fa96Fa3af52",
-          "description": "set or override the previous OnRamp and OffRamp used as the starting nonce source during a ramp migration.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1F128F883bb9f8FAcfEeE04674a35Fa96Fa3af52",
-          "description": "update the list of authorized callers that can update the nonces.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
-          "description": "can add, disable, or reconfigure source-chain routes, including each route's Router, source OnRamp address, and whether commits call the configured RMN verifier.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
-          "description": "can replace the OCR commit and execution configurations, including their digests, fault thresholds, signers, and transmitters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
-          "description": "can set a message-interceptor contract that gates execution based on message content.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
-          "description": "can update the fee quoter contract, where signers save new prices used for fee estimation.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5",
-          "description": "can update the time before permissionless execution of messages, currently set to 1h.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x27A4E7ff4a6E28056Ac3e39445639876Ee9926FB",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x2baFBBC2c96Bf2e76ab253899Fb51F9522b8Ef3D",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b",
-          "description": "add, replace, or remove inbound verifier implementations for version tags and outbound verifier implementations for destination chains.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b",
-          "description": "change the fee aggregator that receives fee-token balances withdrawn from this resolver.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x34a786a4D88c438f71be45D0FaB6240Dc9F74574",
-          "description": "configure supported chains, remote pools, CCTP domains, rate limits, the Router, and the caller allowlist for this USDC pool.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x35cce3F115A25e7a90101E02906a57b9f8e4C2c6",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x35cce3F115A25e7a90101E02906a57b9f8e4C2c6",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x38A806580D93c5B3e295F5181723C11f15c43271",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x3f1c3541B7035dEd84E4502E41D5C919da4C4527",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3",
-          "description": "add, disable, or reconfigure source routes, including their local Router, accepted source OnRamps, default CCVs, and lane-mandated CCVs.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x411dE17f12D1A34ecC7F45f49844626267c75e81",
-          "description": "replace the active ARM/RMN implementation, changing the semantics of curse checks, legacy root-blessing checks and any other forwarded interface calls.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x42e83F35E8f32056884311C07CB195547785Efa9",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-          "description": "cancel scheduled operations before they are executed.",
-          "role": ".cancellerRoleMembers"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-          "description": "grant or revoke roles on this timelock.",
-          "role": ".adminRoleMembers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-          "description": "schedule operations that can be executed after the configured timelock delay.",
-          "role": ".proposerRoleMembers"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x459154447d3BD41392Ea3f49738a887dD3f1e5d0",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x4B50Cd4637a8EA94729811201A699f4800ee3282",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x52275dC17f9eD92230C8C4d57fD36d128701f694",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x57b548C9c213EA2bcf60193E3D7fd2d2b53Fb9b3",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x57d6cD9CD44770C807b2763Dbe4CFDA0113dd114",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x5Fd81cF5734498467634Ed9432aad298022e15Ff",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x607c0979C55628680167260Ca68e0EF22e8f128C",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A",
-          "description": "grant or revoke roles on this timelock.",
-          "role": ".adminRoleMembers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6608d995bBDE874De5292bFD289643c88D176ED3",
-          "description": "change the fee aggregator that receives fee tokens withdrawn from this endpoint.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6608d995bBDE874De5292bFD289643c88D176ED3",
-          "description": "replace the Executor target that handles forwarded calls, changing the fee, finality, and CCV policy exposed by this endpoint.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x67b972054152E6F4B7434D84439EE225e5a00b90",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6818278a6e4DA0aD588ef4dd04b59bC4E6703248",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6C8b9672B4482A876168b9415bF8bBEA574bF4B9",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6DbdADFe07db919cC6CC34f976FaB102c855D054",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6f4AbCe0B22343e66C856F28e2d07074c5c5BF75",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6fe6F73F7Cd11E34b6908cdC080683690229d0A4",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x700b6adcCfAa4c66638b1AD36BDeFE2038794E02",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x70Ac0F926a64D82f0cC69A3E505f0eE57E27006a",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x76a443768A5e3B8d1AED0105FC250877841Deb40",
-          "description": "add, replace, or remove per-chain reader sets, fault-tolerance thresholds, and opaque chain-family configuration.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7a07a474D8c33E25327b4BEb659B9be65012e852",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
-          "description": "add or reconfigure remote-chain verification parameters, including the Router, fees, verification gas, payload size, and sender-allowlist state.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
-          "description": "change the allowed finality policy, fee aggregator, and sender-allowlist administrator, and directly update sender allowlists.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
-          "description": "replace each source chain's committee signers and signature threshold.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-          "description": "add, remove, or replace OnRamps and OffRamps used by the Router.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-          "description": "change the wrapped native token used for native-fee payments.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x806489226179d519D7bf5814BA8ea0F7D850aCf2",
-          "description": "configure remote chains and pools, Router and administrators, accepted finality, rate limits, transfer fees, CCV hooks, and authorized callers.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x806489226179d519D7bf5814BA8ea0F7D850aCf2",
-          "description": "withdraw fee-token balances held by this pool to an arbitrary recipient.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x807dd69Bc9BC4e9411490f7b79Ff30c91E799A04",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x83F3DA5aa2C7534d694B0acde7624573c830250D",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8705F734b7ac1FC0bb2d16F60c6eFac5Ed646159",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8A1680fBbDb3Da1e0E7cA9078435631bEaf8a2cF",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad",
-          "description": "add or remove fee tokens accepted by CCIP pricing.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad",
-          "description": "add or remove price updater accounts.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad",
-          "description": "change the staleness threshold for token and gas prices.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8D846b1E9032827546B62160c32aDe293f77B1AB",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8d8Aab1Ef7047C1bBc6D17202CB39EcA43263CFC",
-          "description": "add or remove addresses allowed to submit CCTP messages and attestations through this proxy.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8FC54E798eAC51353E160C9113682714F5e9E262",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa",
-          "description": "can add, disable, or reconfigure destination-chain routes and directly manage each route's sender allowlist.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa",
-          "description": "can set a 'message interceptor' contract to gate messages based on content.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa",
-          "description": "can set the permissioned actor who can manage the sender whitelist.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa",
-          "description": "can update the FeeQuoter used for fee estimation and the fee aggregator that receives withdrawn fee tokens.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x913A2AC13907F29EF2346E21368214B9b3dDc04B",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
-          "description": "add destination chains and update per-chain fee config (size and gas limits, gas overheads, network fee, LINK fee multiplier).",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
-          "description": "add or remove addresses in the authorized whitelist that can update prices.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
-          "description": "remove accepted fee tokens and delete their stored prices (tokens are added implicitly when authorized callers price them).",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
-          "description": "set or delete per-(destChain, token) transfer fee overrides.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
-          "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x95176427A9555fCa942828F3d22b665bE36b718B",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x95deB0c4bB9168202d50E874865f9A1842b82D64",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x966A3BE75103C680b6A4248689630c788659d2A5",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x966A3BE75103C680b6A4248689630c788659d2A5",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x98d0f843AE9BA7c55F6e3941E6660a5947a67Ed9",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x9B9Ec8E26955c034828bBD78E22ab258d983dCdb",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x9D93D536Ced80871Bf3DA5Bb47bAedE62c794f8A",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x9f592c28590595F3F78a8881E8Dbb9984ed705cD",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA4755Cd68CA2092447c8c842659a2931f9110320",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA48269e5c9A234daBfEBE98b82390Be705536d1c",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xa58818D1acD8D62ab077a1F79606fCb5CE3741b9",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA7E77BD47e2fDeE61df271E8b9206F3F1E804427",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA9f9bF2b643348c0884f2eBA4F712E833DA9a2b8",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xAD97C0270a243270136E40278155C12ce7C7F87B",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
-          "description": "add or remove registry modules that can propose administrators for unregistered tokens.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
-          "description": "can register arbitrary tokens with an arbitrary administrator.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb22764f98dD05c789929716D677382Df22C05Cb6",
-          "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
-          "role": ".administrators",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xb86C91861A7043fffC26C7740C3678eE09599234",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xbAf669bBe01882082C83F8B2d146057202fc4cB7",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xBfD2109d3ff5b6f09281BDb52ca6b56D7Bb1ff12",
-          "description": "add, replace, or remove inbound verifier implementations for version tags and outbound verifier implementations for destination chains.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xBfD2109d3ff5b6f09281BDb52ca6b56D7Bb1ff12",
-          "description": "change the fee aggregator that receives fee-token balances withdrawn from this resolver.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
-          "description": "add, pause, or reconfigure destination routes, including their Router, network fees, address format, default and mandatory verifiers, default executor, and destination OffRamp.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7",
-          "description": "change the FeeQuoter used to price messages and the fee aggregator that receives accumulated network fees.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC373cB40513af4A9a128E6350F2b127F5D413E88",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC373cB40513af4A9a128E6350F2b127F5D413E88",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc46890D248a389A40725dbd9fa5e13548B56Ad8d",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc5164AF94Be6737fE21085eDDa4E43BcBf224F9f",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xcd8ba189347Fc5e968778BBFFDB656ea94a7737D",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xcd8ba189347Fc5e968778BBFFDB656ea94a7737D",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD061610Ea164ddFdCe7162fd543951A82E6D446b",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD061610Ea164ddFdCe7162fd543951A82E6D446b",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xd079265E929C845707e816E3855721D055d40235",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xd2428F8C62fBfEA4b44a703CF11e02D7B0a6Cd99",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xd8F93Aff87dC2AEEe0D0b0dF347baDA861BFf802",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795",
-          "description": "grant or revoke roles on this timelock.",
-          "role": ".adminRoleMembers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD9d3d90D729F50794741Da7a2d54d8B12dC3Da72",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xDaC3A82Cc5e7C137bF28e6EF4F68f29D66205ffe",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xDb156E875Ef17dDe70c90a1529023fFf376e627c",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xdCF6F209d36d93A26B251D2CFE994bEF02954110",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE16982d9262dC0483Bd3dAdE2C020fFcB402E459",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE16982d9262dC0483Bd3dAdE2C020fFcB402E459",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE41677500B425999cB4133950ca3aB79eA7470a6",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F",
-          "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE5E7C0a97877Cc6b3aDb735Fa725BCD60B3E9FB4",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE5E7C0a97877Cc6b3aDb735Fa725BCD60B3E9FB4",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE77aD12b305cD90eEe6b769Ac6490a42c0039d67",
-          "description": "add or remove addresses allowed to deposit and withdraw the configured token from this lockbox.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE77aD12b305cD90eEe6b769Ac6490a42c0039d67",
-          "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
-          "role": ".getAllAuthorizedCallers",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xed37ecDcc2bb79ab310457702713626d5C07FC2D",
-          "description": "configure remote chains, their distinct USDC lockboxes and pools, Router and administrators, accepted finality, rate limits, transfer fees, CCV hooks, and authorized callers.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xed37ecDcc2bb79ab310457702713626d5C07FC2D",
-          "description": "stage or cancel a lane's CCTP migration, set its burn accounting and Circle migrator, and withdraw fee-token balances to an arbitrary recipient.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xF191733ea5be14E4a5f381a3c375A4F3F8fd4793",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xf38c74E599Ad1243D47b50D30b5C873B813ED7C1",
-          "description": "configure supported chains, remote pools, CCTP domains, rate limits, the Router, and the caller allowlist for this USDC pool.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xf70B4B6ec7AdB8822b23119c844729E9b1B1683D",
-          "description": "change the fee aggregator that receives fee-token balances withdrawn from this proxy.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xf70B4B6ec7AdB8822b23119c844729E9b1B1683D",
-          "description": "replace any of the four USDC child pools and select the lock-or-burn mechanism used for each remote chain.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xf7B343A17445F175f2Dd9f5CB29BAf0a8dE75ed3",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xf7D68CcC92B836316C40B24ea77F6805DcBb8F02",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFa94e57b12b6C45A3aD3CBb9451ba99a997eb210",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xfacFe88fdf03Ab7D30d6CA45A070Df7C54551fd6",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFE73BccC5b88D22969099EBb4E2eb5e19eFb0165",
-          "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-              "delay": 10800
-            }
-          ]
-        }
-      ],
+    "eth:0xD5b2A78dc724A0F7B5A07fc6C805557575168C6f": {
       "directlyReceivedPermissions": [
         {
           "permission": "act",
-          "from": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-          "delay": 10800,
-          "role": ".proposerRoleMembers"
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
+    "eth:0xD94DB9A8EE76Fc728fd08E67A0E65DEEd41820fd": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
@@ -81112,6 +79969,16 @@
           "permission": "act",
           "from": "eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17",
           "role": ".controllers"
+        }
+      ]
+    },
+    "eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
         }
       ]
     },
@@ -84309,6 +83176,16 @@
           "from": "eth:0xFE73BccC5b88D22969099EBb4E2eb5e19eFb0165",
           "description": "sign commit reports with at least f+1 sigs and transmit them through one of the transmitter addresses.",
           "role": ".ocrConfig"
+        }
+      ]
+    },
+    "eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "send messages through this verifier on routes where its sender allowlist is enabled.",
+          "role": ".allowedSenders"
         }
       ]
     },
@@ -87978,7 +86855,27 @@
         }
       ]
     },
+    "eth:0xf397D888bDD6DB193165Bf8e8fBB8b649A1944B8": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
     "eth:0xf4972D42e09B32856CFf21E95031396A62CC55EC": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
+        }
+      ]
+    },
+    "eth:0xf4cd23c94E9C44A24082E3D82484a04c540041F6": {
       "directlyReceivedPermissions": [
         {
           "permission": "act",
@@ -88441,6 +87338,16 @@
           "permission": "act",
           "from": "eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17",
           "role": ".controllers"
+        }
+      ]
+    },
+    "eth:0xfEe7BfB0c36B5FF2995e377FA99197fa08865078": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F",
+          "description": "sign CCIP 2.0 message hashes for the source-chain committees in which they are configured; the displayed per-chain threshold is required.",
+          "role": ".signatureConfigs"
         }
       ]
     },
