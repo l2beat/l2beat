@@ -15,13 +15,24 @@ export function pastYear(now = UnixTime.now()): [UnixTime, UnixTime] {
   return [UnixTime(to - 364 * UnixTime.DAY), to]
 }
 
+/** A preset range ends this long before now at most: an hour and a quarter, then down to the hour */
+const PRESET_TRAILS = 2 * UnixTime.HOUR + 15 * UnixTime.MINUTE
+
 /** The whole days of a range, clamped to the days stored */
-export function toDayRange(range: ChartRange): [UnixTime, UnixTime] {
-  const from = UnixTime.toStartOf(range[0] ?? GAS_FEES_FIRST_DAY, 'day')
-  return [
-    UnixTime(Math.max(from, GAS_FEES_FIRST_DAY)),
-    UnixTime.toStartOf(range[1], 'day'),
-  ]
+export function toDayRange(
+  range: ChartRange,
+  now = UnixTime.now(),
+): [UnixTime, UnixTime] {
+  const to = UnixTime.toStartOf(range[1], 'day')
+  // A preset means the days up to today. Just after midnight its end is still on yesterday, and taken as is it would hold a day more
+  const trails = now - range[1]
+  const behind =
+    trails >= 0 && trails <= PRESET_TRAILS
+      ? UnixTime.toStartOf(now, 'day') - to
+      : 0
+  const from =
+    UnixTime.toStartOf(range[0] ?? GAS_FEES_FIRST_DAY, 'day') + behind
+  return [UnixTime(Math.max(from, GAS_FEES_FIRST_DAY)), UnixTime(to + behind)]
 }
 
 export function eachDay(from: UnixTime, to: UnixTime): UnixTime[] {
