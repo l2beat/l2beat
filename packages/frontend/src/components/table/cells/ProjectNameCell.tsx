@@ -4,6 +4,7 @@ import type {
   ProjectScalingPurpose,
 } from '@l2beat/config'
 import type React from 'react'
+import { Fragment } from 'react'
 import {
   Tooltip,
   TooltipContent,
@@ -16,6 +17,7 @@ import { Markdown } from '~/components/markdown/Markdown'
 import { useBadges } from '~/components/projects/BadgeLookup'
 import {
   ProjectTooltipContent,
+  type ProjectTooltipNote,
   type ProjectTooltipSectionData,
 } from '~/components/projects/ProjectTooltipContent'
 import {
@@ -52,6 +54,49 @@ interface ProjectCellProps {
   className?: string
   withInfoTooltip?: boolean
   ignoreUnderReviewIcon?: boolean
+}
+
+/** A fact the name carries as an icon: the tooltip explains it. */
+interface ProjectMark extends ProjectTooltipNote {
+  /** Names the icon where it stands alone, on touch screens. */
+  label: string
+}
+
+const SUPERCHAIN_NOTE =
+  'The project is officially part of the Superchain - it contributes revenue to the Optimism Collective and uses the SuperchainConfig to manage chain configuration values.'
+
+function getProjectMarks(project: ProjectCellProject): ProjectMark[] {
+  const marks: ProjectMark[] = []
+  if (project.ecosystemInfo?.isPartOfSuperchain) {
+    marks.push({
+      id: 'superchain',
+      label: 'Part of the Superchain',
+      icon: <SuperchainIcon />,
+      text: SUPERCHAIN_NOTE,
+    })
+  }
+  if (project.quantumResistance) {
+    marks.push({
+      id: 'quantum-resistance',
+      label: 'Quantum resistance',
+      icon: <QuantumResistanceIcon className="size-4" />,
+      text: QUANTUM_RESISTANCE_TOOLTIPS[project.quantumResistance],
+    })
+  }
+  if (project.verifiedBuild) {
+    marks.push({
+      id: 'verified-build',
+      label: project.verifiedBuild.label,
+      icon: (
+        <VerifiedIcon
+          className="size-4"
+          aria-label={project.verifiedBuild.label}
+        />
+      ),
+      text: project.verifiedBuild.tooltip,
+    })
+  }
+  return marks
 }
 
 function redWarningDetailHref(project: ProjectCellProject): string | undefined {
@@ -97,16 +142,9 @@ function DesktopStatusIcons({
   return (
     <div className={cn('flex items-center gap-1.5', className)}>
       {project.isLayer3 && <Layer3Icon className="size-4" />}
-      {project.ecosystemInfo?.isPartOfSuperchain && <SuperchainIcon />}
-      {project.quantumResistance && (
-        <QuantumResistanceIcon className="size-4" />
-      )}
-      {project.verifiedBuild && (
-        <VerifiedIcon
-          className="size-4"
-          aria-label={project.verifiedBuild.label}
-        />
-      )}
+      {getProjectMarks(project).map((mark) => (
+        <Fragment key={mark.id}>{mark.icon}</Fragment>
+      ))}
       {project.statuses?.verificationWarnings &&
         Object.values(project.statuses.verificationWarnings).some(
           (value) => value !== undefined,
@@ -146,32 +184,15 @@ export function ProjectNameMobileStatusIcons({
           {project.nameSecondLine}
         </MobileProjectIconTooltip>
       )}
-      {project.ecosystemInfo?.isPartOfSuperchain && (
+      {getProjectMarks(project).map((mark) => (
         <MobileProjectIconTooltip
-          label="Part of the Superchain"
-          icon={<SuperchainIcon />}
+          key={mark.id}
+          label={mark.label}
+          icon={mark.icon}
         >
-          The project is officially part of the Superchain - it contributes
-          revenue to the Optimism Collective and uses the SuperchainConfig to
-          manage chain configuration values.
+          {mark.text}
         </MobileProjectIconTooltip>
-      )}
-      {project.quantumResistance && (
-        <MobileProjectIconTooltip
-          label="Quantum resistance"
-          icon={<QuantumResistanceIcon className="size-4" />}
-        >
-          {QUANTUM_RESISTANCE_TOOLTIPS[project.quantumResistance]}
-        </MobileProjectIconTooltip>
-      )}
-      {project.verifiedBuild && (
-        <MobileProjectIconTooltip
-          label={project.verifiedBuild.label}
-          icon={<VerifiedIcon className="size-4" />}
-        >
-          {project.verifiedBuild.tooltip}
-        </MobileProjectIconTooltip>
-      )}
+      ))}
       {project.statuses?.verificationWarnings &&
         Object.values(project.statuses.verificationWarnings).some(
           (value) => value !== undefined,
@@ -398,12 +419,13 @@ export function ProjectNameInfoTooltip({
 }) {
   const projectName = project.shortName ?? project.name
   const sections = getTooltipSections(project)
+  const marks = getProjectMarks(project)
   const badges = useBadges(project.badges)
   const hasTooltipContent =
     !!project.description ||
-    !!project.quantumResistance ||
     badges.length > 0 ||
-    sections.length > 0
+    sections.length > 0 ||
+    marks.length > 0
 
   if (!hasTooltipContent) {
     return children
@@ -420,6 +442,7 @@ export function ProjectNameInfoTooltip({
             projectName={projectName}
             description={project.description}
             sections={sections}
+            notes={marks}
             badges={badges}
             sectionsFirst
           />
@@ -431,34 +454,6 @@ export function ProjectNameInfoTooltip({
 
 function getTooltipSections(project: ProjectCellProject) {
   const sections: ProjectTooltipSectionData[] = []
-
-  if (project.quantumResistance) {
-    sections.push({
-      id: 'quantum-resistance',
-      text: QUANTUM_RESISTANCE_TOOLTIPS[project.quantumResistance],
-      variant: 'muted',
-      icon: <QuantumResistanceIcon className="size-4" />,
-    })
-  }
-
-  if (project.verifiedBuild) {
-    sections.push({
-      id: 'verified-build',
-      text: project.verifiedBuild.tooltip,
-      variant: 'muted',
-      icon: <VerifiedIcon className="size-4" />,
-      afterDescription: true,
-    })
-  }
-
-  if (project.ecosystemInfo?.isPartOfSuperchain) {
-    sections.push({
-      id: 'superchain',
-      text: 'The project is officially part of the Superchain - it contributes revenue to the Optimism Collective and uses the SuperchainConfig to manage chain configuration values.',
-      variant: 'muted',
-      icon: <SuperchainIcon />,
-    })
-  }
 
   if (project.statuses?.verificationWarnings?.contracts) {
     sections.push({

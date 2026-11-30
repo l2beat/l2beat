@@ -10,14 +10,13 @@ import { GlobeIcon } from '~/icons/Globe'
 import { PinIcon } from '~/icons/Pin'
 import { RefreshIcon } from '~/icons/Refresh'
 import { VerifiedIcon } from '~/icons/Verified'
-import { getReferenceAppDelivery } from '~/pages/privacy/referenceAppUi'
+import {
+  type DeliveryPart,
+  getReferenceAppDelivery,
+} from '~/pages/privacy/referenceAppUi'
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import { cn } from '~/utils/cn'
 import { sentimentToTextColor } from '~/utils/sentiment'
-
-/** How the code arrives, how the app relates to public source, or both merged. */
-export type DeliveryPart = Delivery['parts'][number]
-type Delivery = ReturnType<typeof getReferenceAppDelivery>
 
 /**
  * The delivery in the summary: each part's symbol and word, on a line of its
@@ -72,7 +71,7 @@ export function DeliveryIcon({
   return (
     <Icon
       // The word beside the symbol names it.
-      aria-label={undefined}
+      aria-hidden
       className={cn(
         'shrink-0',
         sentimentToTextColor(part.sentiment, { vibrant: true }),

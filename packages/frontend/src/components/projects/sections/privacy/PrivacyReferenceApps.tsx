@@ -6,6 +6,7 @@ import {
   PRIVACY_EXPOSURE_CHIP_CLASS_NAME,
 } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import {
+  type DeliveryPart,
   getCheckedAppSourceLabel,
   getReferenceAppDelivery,
   getReferenceAppSince,
@@ -16,7 +17,7 @@ import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPri
 import { cn } from '~/utils/cn'
 import { formatDate } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import { DeliveryIcon, type DeliveryPart } from './PrivacyDelivery'
+import { DeliveryIcon } from './PrivacyDelivery'
 
 const CHIPS = {
   // Blue-grey, since green would read as a privacy verdict the app may not earn.
@@ -76,14 +77,10 @@ export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
             {delivery.parts.map((part) => (
               <DeliveryLine key={part.id} part={part}>
                 {part.description}
-                {/* The recipe goes with the last part: reproducible, or the verified build. */}
-                {delivery.rebuild && part === delivery.parts.at(-1) && (
+                {part.href && (
                   <>
                     {' '}
-                    <CustomLink
-                      href={delivery.rebuild}
-                      className="whitespace-nowrap"
-                    >
+                    <CustomLink href={part.href} className="whitespace-nowrap">
                       {REFERENCE_APP.rebuildLink}
                     </CustomLink>
                   </>

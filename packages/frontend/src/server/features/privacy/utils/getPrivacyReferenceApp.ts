@@ -31,6 +31,13 @@ export function getPrivacyReferenceApp(
   }
 }
 
+/** A pinned build that a rebuild of the public source reproduces. */
+export function isVerifiedBuild({
+  delivery,
+}: Pick<ProjectPrivacyReferenceApp, 'delivery'>) {
+  return delivery.type === 'pinned' && !!delivery.rebuild
+}
+
 function getIconUrl(icon: string) {
   return manifest.getUrl(`/icons/${icon}.png`)
 }

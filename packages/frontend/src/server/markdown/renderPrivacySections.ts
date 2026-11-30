@@ -97,8 +97,10 @@ function renderReferenceApps(app: PrivacyReferenceApp) {
       ? `${delivery.check.label}: ${delivery.check.value}`
       : delivery.check.label)
   const deliveryMeta = [
-    ...delivery.parts.map((part) => `${part.label}: ${part.description}`),
-    delivery.rebuild && link(REFERENCE_APP.rebuildLink, delivery.rebuild),
+    ...delivery.parts.flatMap((part) => [
+      `${part.label}: ${part.description}`,
+      part.href && link(REFERENCE_APP.rebuildLink, part.href),
+    ]),
     check,
   ]
   return joinBlocks([

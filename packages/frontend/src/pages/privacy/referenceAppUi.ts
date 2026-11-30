@@ -1,9 +1,9 @@
-import type { ProjectPrivacyReferenceApp } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import lowerFirst from 'lodash/lowerFirst'
-import type {
-  PrivacyCheckedApp,
-  PrivacyReferenceApp,
+import {
+  isVerifiedBuild,
+  type PrivacyCheckedApp,
+  type PrivacyReferenceApp,
 } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import {
   PRIVACY_METHODOLOGY_PATH,
@@ -86,12 +86,6 @@ export const VERIFIED_BUILD = {
 /** For the summary table, where no reference app is in sight. */
 export const VERIFIED_BUILD_TOOLTIP = `The reference app is a ${lowerFirst(VERIFIED_BUILD.label)}. ${VERIFIED_BUILD.description}`
 
-export function isVerifiedBuild({
-  delivery,
-}: Pick<ProjectPrivacyReferenceApp, 'delivery'>) {
-  return delivery.type === 'pinned' && !!delivery.rebuild
-}
-
 /** The app's name with the release the review covers. */
 export function getReferenceAppLabel(app: PrivacyReferenceApp) {
   return app.version ? `${app.name} v${app.version}` : app.name
@@ -150,30 +144,37 @@ export function getReferenceAppSource(
 }
 
 /**
- * The delivery: how the code arrives (`kind`) and how the app relates to
- * public source (`source`), the `parts` to show, which are both or the
- * verified build that merges them, their label like "Pinned, open", and the
- * pin or store version to check the app against.
+ * The delivery parts to show: how the code arrives and how the app relates to
+ * public source, or the verified build that merges them. The part that says
+ * the app reproduces links its build recipe. Also a label of the parts like
+ * "Pinned, open", and the pin or store version to check the app against.
  */
 export function getReferenceAppDelivery(app: PrivacyReferenceApp) {
   const delivery = app.delivery
   const rebuild = delivery.type === 'hosted' ? undefined : delivery.rebuild
-  const kind = { id: delivery.type, ...DELIVERY.kinds[delivery.type] }
   const sourceId = rebuild ? 'reproducible' : app.source ? 'open' : 'closed'
-  const source = { id: sourceId, ...DELIVERY.sources[sourceId] } as const
-  const verified = { id: 'verified', ...VERIFIED_BUILD } as const
-  const parts: (typeof kind | typeof source | typeof verified)[] =
-    isVerifiedBuild(app) ? [verified] : [kind, source]
+  const parts: DeliveryPart[] = isVerifiedBuild(app)
+    ? [{ id: 'verified', ...VERIFIED_BUILD, href: rebuild }]
+    : [
+        { id: delivery.type, ...DELIVERY.kinds[delivery.type] },
+        { id: sourceId, ...DELIVERY.sources[sourceId], href: rebuild },
+      ]
   return {
-    kind,
-    source,
     parts,
     label: parts
       .map((part, i) => (i === 0 ? part.label : lowerFirst(part.label)))
       .join(', '),
     check: getDeliveryCheck(app),
-    rebuild,
   }
+}
+
+/** One thing the delivery says, with the build recipe when it reproduces. */
+export interface DeliveryPart {
+  id: keyof typeof DELIVERY.kinds | keyof typeof DELIVERY.sources | 'verified'
+  label: string
+  sentiment: 'good' | 'warning' | 'bad'
+  description: string
+  href?: string
 }
 
 /** What the user compares: a label, and the pinned value when there is one. */

@@ -21,35 +21,42 @@ export interface ProjectTooltipSectionData {
   href?: string
   variant: 'negative' | 'warning' | 'muted'
   icon: React.ReactNode
-  /** A note, not a warning: it stays below the description when sections come first. */
-  afterDescription?: boolean
+}
+
+/** A fact about the project, not a warning: it always follows the description. */
+export interface ProjectTooltipNote {
+  id: string
+  text: string
+  icon: React.ReactNode
 }
 
 export function ProjectTooltipContent({
   projectName,
   description,
   sections = [],
+  notes = [],
   badges,
   sectionsFirst = false,
 }: {
   projectName: string
   description?: string
   sections?: ProjectTooltipSectionData[]
+  notes?: ProjectTooltipNote[]
   badges?: BadgeWithParams[]
+  /** Warnings lead, above the description. */
   sectionsFirst?: boolean
 }) {
-  const renderSections = (list: ProjectTooltipSectionData[]) =>
-    list.map((section) => (
-      <TooltipSection
-        key={section.id}
-        href={section.href}
-        textDetail={section.textDetail}
-        variant={section.variant}
-        icon={section.icon}
-      >
-        {section.text}
-      </TooltipSection>
-    ))
+  const sectionList = sections.map((section) => (
+    <TooltipSection
+      key={section.id}
+      href={section.href}
+      textDetail={section.textDetail}
+      variant={section.variant}
+      icon={section.icon}
+    >
+      {section.text}
+    </TooltipSection>
+  ))
 
   const badgeList =
     badges && badges.length > 0 ? (
@@ -65,23 +72,17 @@ export function ProjectTooltipContent({
       </div>
     ) : null
 
-  if (sectionsFirst) {
-    return (
-      <>
-        <span className="text-heading-16">What is {projectName}?</span>
-        {renderSections(sections.filter((s) => !s.afterDescription))}
-        {description && <p>{description}</p>}
-        {renderSections(sections.filter((s) => s.afterDescription))}
-        {badgeList}
-      </>
-    )
-  }
-
   return (
     <>
       <span className="text-heading-16">What is {projectName}?</span>
+      {sectionsFirst && sectionList}
       {description && <p>{description}</p>}
-      {renderSections(sections)}
+      {!sectionsFirst && sectionList}
+      {notes.map((note) => (
+        <TooltipSection key={note.id} variant="muted" icon={note.icon}>
+          {note.text}
+        </TooltipSection>
+      ))}
       {badgeList}
     </>
   )
