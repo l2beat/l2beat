@@ -16,8 +16,8 @@ const GAP = 4
 
 /**
  * Chips centred on their dots, in two lanes: each goes above when it fits
- * there, else below, else where it covers least. In the given order, so the
- * first wins
+ * there, else below, else where it covers least, in the given order. Chips
+ * that still meet in a lane are moved apart, so each can be read
  */
 export function placeChips(
   chips: ChipInput[],
@@ -27,7 +27,7 @@ export function placeChips(
     above: [],
     below: [],
   }
-  return chips.map((chip) => {
+  const placed = chips.map((chip) => {
     const left = Math.min(
       Math.max(0, chip.x - chip.width / 2),
       Math.max(0, trackWidth - chip.width),
@@ -40,8 +40,32 @@ export function placeChips(
           sum + Math.max(0, Math.min(b, span[1]) - Math.max(a, span[0])),
         0,
       )
-    const lane = overlap('above') <= overlap('below') ? 'above' : 'below'
+    const lane: PlacedChip['lane'] =
+      overlap('above') <= overlap('below') ? 'above' : 'below'
     taken[lane].push(span)
-    return { key: chip.key, lane, left }
+    return { key: chip.key, lane, left, width: chip.width }
   })
+  for (const lane of ['above', 'below'] as const) {
+    spread(
+      placed.filter((c) => c.lane === lane).sort((a, b) => a.left - b.left),
+      trackWidth,
+    )
+  }
+  return placed.map(({ key, lane, left }) => ({ key, lane, left }))
+}
+
+/** Moves chips that overlap to the right, then back to the left from the track's end */
+function spread(chips: { left: number; width: number }[], trackWidth: number) {
+  chips.forEach((chip, i) => {
+    const before = chips[i - 1]
+    if (before)
+      chip.left = Math.max(chip.left, before.left + before.width + GAP)
+  })
+  for (let i = chips.length - 1; i >= 0; i--) {
+    const chip = chips[i]
+    const after = chips[i + 1]
+    if (!chip) continue
+    const end = after ? after.left - GAP : trackWidth
+    chip.left = Math.max(0, Math.min(chip.left, end - chip.width))
+  }
 }

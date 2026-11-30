@@ -60,7 +60,7 @@ export function TipTiers({
             <span className="h-1.5 w-5 rounded-full bg-linear-to-r from-brand/20 to-brand" />
             Above our estimate
           </span>
-          <MethodologyDialog className="lg:ml-auto" />
+          <MethodologyDialog />
         </div>
         <Eyebrow className="max-lg:hidden lg:justify-self-end">
           Wallets suggest
@@ -132,7 +132,12 @@ function TrackAxis({ scale }: { scale: LogScale }) {
       className={`${ROW_GRID} flex items-start pt-1 text-2xs text-secondary`}
     >
       <span className="max-lg:hidden">gwei, log scale</span>
-      <DecadeAxis scale={scale} format={formatDecade} />
+      {/* Eight decades of labels as long as "0.000001" need this much room */}
+      <DecadeAxis
+        scale={scale}
+        format={formatDecade}
+        sparse="@max-[560px]:hidden"
+      />
     </div>
   )
 }

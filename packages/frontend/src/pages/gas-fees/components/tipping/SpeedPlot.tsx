@@ -175,8 +175,9 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
           {roundTips.map((tip, i) => {
             const anchor =
               i === 0 ? 'start' : i === roundTips.length - 1 ? 'end' : 'middle'
+            // The first starts right of its dot: the line drops steeply into it from the left
             const labelX =
-              x(tip.usd) + (anchor === 'start' ? -8 : anchor === 'end' ? 8 : 0)
+              x(tip.usd) + (anchor === 'start' ? 2 : anchor === 'end' ? 8 : 0)
             const band = tipBandOf(tip.gwei)
             return (
               <g key={tip.gwei}>

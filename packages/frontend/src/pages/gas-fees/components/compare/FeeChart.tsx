@@ -34,7 +34,7 @@ import {
 import { GAS_FEES_RANGES } from '../../utils/ranges'
 import { useChainHighlight } from '../ChainHighlight'
 import { FeeChartTooltip } from './FeeChartTooltip'
-import { type PlotRect, UpgradeOverlay } from './UpgradeOverlay'
+import { FLAGS_HEIGHT, type PlotRect, UpgradeOverlay } from './UpgradeOverlay'
 import { UpgradeStrip } from './UpgradeStrip'
 import { useUpgradeSelection } from './useUpgradeSelection'
 
@@ -54,11 +54,9 @@ const RANGE_OPTIONS = GAS_FEES_RANGES.map(({ value, label }) => ({
   value,
   label,
 }))
-/** Room above the plot for two lanes of upgrade flags */
-const FLAGS_HEIGHT = 52
-/** Taller than a regular chart: it is the card's main content */
+/** Taller than a regular chart: it is the card's main content, and the flags take the top of it */
 const CHART_HEIGHT =
-  'h-[260px] min-h-[260px] md:h-[400px] md:min-h-[400px] 2xl:h-[400px] 2xl:min-h-[400px]'
+  'h-[290px] min-h-[290px] md:h-[400px] md:min-h-[400px] 2xl:h-[400px] 2xl:min-h-[400px]'
 
 export function FeeChart({
   chains,

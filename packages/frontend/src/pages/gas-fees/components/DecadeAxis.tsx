@@ -1,21 +1,27 @@
 import { cn } from '~/utils/cn'
 import { decadesOf, type LogScale, logPercent } from '../utils/logScale'
 
-/** A label at each decade; on phones every other one from the first, and the last */
+/** A label at each decade; where room is short, every other one from the first, and the last */
 export function DecadeAxis({
   scale,
   format,
+  sparse = 'max-md:hidden',
   className,
 }: {
   scale: LogScale
   format: (decade: number) => string
+  /** Hides every other label: by default on phones, or below a width of the axis with an `@max-[…]:hidden` */
+  sparse?: string
   className?: string
 }) {
   const decades = decadesOf(scale)
   const lastIndex = decades.length - 1
   return (
     <div
-      className={cn('relative h-4 w-full text-2xs text-secondary', className)}
+      className={cn(
+        '@container relative h-4 w-full text-2xs text-secondary',
+        className,
+      )}
     >
       {decades.map((decade, i) => (
         <span
@@ -27,7 +33,7 @@ export function DecadeAxis({
               : i === lastIndex
                 ? '-translate-x-full'
                 : '-translate-x-1/2',
-            i % 2 === 1 && i !== lastIndex && 'max-md:hidden',
+            i % 2 === 1 && i !== lastIndex && sparse,
           )}
           style={{ left: logPercent(scale, decade) }}
         >

@@ -1,4 +1,5 @@
 import { cn } from '~/utils/cn'
+import { placeFlags } from './placeFlags'
 import type { UpgradeSelection } from './useUpgradeSelection'
 
 export interface PlotRect {
@@ -8,13 +9,19 @@ export interface PlotRect {
   height: number
 }
 
+const LANES = 3
 const LANE_HEIGHT = 18
+/** Between the plot and the lanes: the top price label sits there */
+const LANES_ABOVE_PLOT = 20
+/** The room the flags need above the plot */
+export const FLAGS_HEIGHT = LANES_ABOVE_PLOT + LANES * LANE_HEIGHT + 4
 /** Room for a flag's dot and each character, px */
 const flagWidth = (title: string) => 16 + title.length * 6.5
 
 /**
  * Over the plot: a line at every upgrade in the range and a flag per
- * upgrade above, in up to two lanes
+ * upgrade above. A flag without room for its name is a dot, and the strip
+ * names it
  */
 export function UpgradeOverlay({
   selection,
@@ -31,20 +38,14 @@ export function UpgradeOverlay({
     to > from
       ? selection.past.filter((u) => u.timestamp >= from && u.timestamp <= to)
       : []
-  const lanes: [number, number][][] = [[], []]
-  const flags = inRange.map((upgrade) => {
-    const x = xOf(upgrade.timestamp)
-    if (upgrade.kind === 'gasLimit')
-      return { upgrade, x, lane: 0, named: false }
-    const span: [number, number] = [x - 5, x - 5 + flagWidth(upgrade.title)]
-    const lane = lanes.findIndex((taken) =>
-      taken.every(([a, b]) => span[1] < a || span[0] > b),
-    )
-    // With no room in either lane, the flag keeps its dot and the strip names it
-    if (lane === -1) return { upgrade, x, lane: 0, named: false }
-    lanes[lane]?.push(span)
-    return { upgrade, x, lane, named: true }
-  })
+  const flags = placeFlags(
+    inRange.map((upgrade) => ({
+      upgrade,
+      x: xOf(upgrade.timestamp),
+      width: upgrade.kind === 'gasLimit' ? undefined : flagWidth(upgrade.title),
+    })),
+    LANES,
+  )
 
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -52,7 +53,11 @@ export function UpgradeOverlay({
         const active =
           selection.hoveredId === upgrade.id ||
           selection.selected?.id === upgrade.id
-        const top = plot.y - 8 - (lane + 1) * LANE_HEIGHT
+        // Without a lane, the dot sits on the plot's top edge
+        const top =
+          lane === undefined
+            ? plot.y - LANE_HEIGHT / 2 - 4
+            : plot.y - LANES_ABOVE_PLOT - (lane + 1) * LANE_HEIGHT
         return (
           <div key={upgrade.id}>
             <div
