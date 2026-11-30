@@ -16,6 +16,8 @@ export type LiveTips =
       status: 'live'
       estimate: NonNullable<GasFeesLiveTips['estimate']>
       wallets: GasFeesLiveTips['wallets']
+      /** Seconds the server's clock was ahead of the device's at the read */
+      serverAhead: number
     }
 
 /** Polls only while the card is on screen; turns stale on a timer, poll or not */
@@ -43,7 +45,12 @@ export function useLiveTips(ref: RefObject<Element | null>): LiveTips {
   if (now > staleAtMs) {
     return { status: 'stale', updatedAt: estimate.updatedAt }
   }
-  return { status: 'live', estimate, wallets }
+  return {
+    status: 'live',
+    estimate,
+    wallets,
+    serverAhead: data.readAt - dataUpdatedAt / 1000,
+  }
 }
 
 /**
