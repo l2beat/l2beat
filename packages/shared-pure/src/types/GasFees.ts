@@ -15,7 +15,8 @@ export const GAS_FEES_CHAIN_IDS = [
 ] as const
 export type GasFeesChainId = (typeof GAS_FEES_CHAIN_IDS)[number]
 
-export type GasFeesToken = 'ETH' | 'MNT'
+export const GAS_FEES_TOKENS = ['ETH', 'MNT'] as const
+export type GasFeesToken = (typeof GAS_FEES_TOKENS)[number]
 
 /** The token a chain's fees are paid in */
 export function gasFeesTokenOf(chain: GasFeesChainId): GasFeesToken {
@@ -54,3 +55,7 @@ export const GAS_FEES_TIP_BANDS = {
   high: [1, 2.5],
 } as const
 export type GasFeesTipBand = keyof typeof GAS_FEES_TIP_BANDS
+/** Lowest first */
+export const GAS_FEES_TIP_BAND_NAMES = Object.keys(
+  GAS_FEES_TIP_BANDS,
+) as GasFeesTipBand[]

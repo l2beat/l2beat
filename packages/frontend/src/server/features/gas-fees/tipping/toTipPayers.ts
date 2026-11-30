@@ -1,10 +1,10 @@
 import type { GasFeesTipPayersDailyRecord } from '@l2beat/database'
-import { GAS_FEES_TIP_BANDS, type GasFeesTipBand } from '@l2beat/shared-pure'
+import {
+  GAS_FEES_TIP_BAND_NAMES,
+  type GasFeesTipBand,
+} from '@l2beat/shared-pure'
 import { type DayPeriod, toDayPeriod } from '../days'
 import { sum } from '../math'
-
-/** Ordinary tips' bands, lowest first */
-export const TIP_BANDS = Object.keys(GAS_FEES_TIP_BANDS) as GasFeesTipBand[]
 
 export interface TipPayers {
   period: DayPeriod
@@ -28,8 +28,8 @@ export function toTipPayers(
     sum(days.map((d) => d[band].tipEth * d.ethUsd))
   const bandTxs = (band: GasFeesTipBand) =>
     sum(days.map((d) => d[band].txCount))
-  const ordinaryUsd = sum(TIP_BANDS.map(bandUsd))
-  const ordinaryTxs = sum(TIP_BANDS.map(bandTxs))
+  const ordinaryUsd = sum(GAS_FEES_TIP_BAND_NAMES.map(bandUsd))
+  const ordinaryTxs = sum(GAS_FEES_TIP_BAND_NAMES.map(bandTxs))
   const share = (part: number, whole: number) => (whole > 0 ? part / whole : 0)
   const atFastTipUsd = sum(days.map((d) => d.atFastTipEth * d.ethUsd))
   return {
@@ -38,7 +38,7 @@ export function toTipPayers(
     atFastTipUsd,
     aboveFastTipUsd: ordinaryUsd - atFastTipUsd,
     bands: Object.fromEntries(
-      TIP_BANDS.map((band) => [
+      GAS_FEES_TIP_BAND_NAMES.map((band) => [
         band,
         {
           txShare: share(bandTxs(band), ordinaryTxs),

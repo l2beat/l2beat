@@ -1,5 +1,8 @@
-import { GAS_FEES_TIP_BANDS, type GasFeesTipBand } from '@l2beat/shared-pure'
-import { TIP_BANDS } from '~/server/features/gas-fees/tipping/toTipPayers'
+import {
+  GAS_FEES_TIP_BAND_NAMES,
+  GAS_FEES_TIP_BANDS,
+  type GasFeesTipBand,
+} from '@l2beat/shared-pure'
 
 const COLORS: Record<GasFeesTipBand, string> = {
   low: 'var(--chart-stacked-blue)',
@@ -9,7 +12,7 @@ const COLORS: Record<GasFeesTipBand, string> = {
 
 /** Ordinary tips' bands, as the tip payers' table splits them */
 export const TIP_BAND_STYLE = Object.fromEntries(
-  TIP_BANDS.map((band) => {
+  GAS_FEES_TIP_BAND_NAMES.map((band) => {
     const [fromGwei, toGwei] = GAS_FEES_TIP_BANDS[band]
     const label =
       fromGwei === 0 ? `Under ${toGwei} gwei` : `${fromGwei} to ${toGwei} gwei`
@@ -22,7 +25,7 @@ export const TIP_BAND_STYLE = Object.fromEntries(
 
 /** The band a tip falls in: each band starts at its lower bound */
 export function tipBandOf(gwei: number): GasFeesTipBand | undefined {
-  return TIP_BANDS.find(
+  return GAS_FEES_TIP_BAND_NAMES.find(
     (band) =>
       gwei >= TIP_BAND_STYLE[band].fromGwei &&
       gwei < TIP_BAND_STYLE[band].toGwei,

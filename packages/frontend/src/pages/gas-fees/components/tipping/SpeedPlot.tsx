@@ -1,3 +1,4 @@
+import { GAS_FEES_TIP_BAND_NAMES } from '@l2beat/shared-pure'
 import { useRef, useState } from 'react'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
 import {
@@ -6,7 +7,6 @@ import {
   type SpeedPoint,
   valueOnLine,
 } from '~/server/features/gas-fees/tipping/toPriceOfSpeed'
-import { TIP_BANDS } from '~/server/features/gas-fees/tipping/toTipPayers'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   formatCount,
@@ -137,7 +137,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
               </text>
             </g>
           ))}
-          {TIP_BANDS.map((band) => {
+          {GAS_FEES_TIP_BAND_NAMES.map((band) => {
             const { fromGwei, toGwei, color } = TIP_BAND_STYLE[band]
             const from = x(Math.min(fromGwei * speed.usdPerGwei, maxUsd))
             const to = x(Math.min(toGwei * speed.usdPerGwei, maxUsd))

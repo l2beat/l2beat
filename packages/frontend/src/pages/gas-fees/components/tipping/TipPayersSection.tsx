@@ -1,11 +1,15 @@
-import { GAS_FEES_TIP_BANDS } from '@l2beat/shared-pure'
+import {
+  GAS_FEES_TIP_BAND_NAMES,
+  GAS_FEES_TIP_BANDS,
+} from '@l2beat/shared-pure'
 import type { TipPayers } from '~/server/features/gas-fees/tipping/toTipPayers'
 import { formatPeriod, formatShare, formatUsd } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { KeySwatch, ShareBar } from '../ShareBar'
 import { TIP_BAND_STYLE } from './tipBands'
 
-const KEY_ORDER = ['high', 'middle', 'low'] as const
+/** Highest band first */
+const KEY_ORDER = [...GAS_FEES_TIP_BAND_NAMES].reverse()
 const INK = 'var(--primary)'
 const PINK = 'var(--brand)'
 
@@ -133,7 +137,7 @@ function BandBar({
         {title}
       </span>
       <ShareBar
-        parts={(['low', 'middle', 'high'] as const).map((band) => ({
+        parts={GAS_FEES_TIP_BAND_NAMES.map((band) => ({
           key: band,
           value: payers.bands[band][share],
           color: TIP_BAND_STYLE[band].color,
