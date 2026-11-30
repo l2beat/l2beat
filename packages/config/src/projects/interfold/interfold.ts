@@ -8,7 +8,8 @@ import {
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -191,16 +192,27 @@ export const interfold: BaseProject = {
       description:
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The Interfold multisigs can instantly upgrade VotingEscrow and BondingRegistry, which hold locked and bonded FOLD.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'The Interfold multisigs can instantly upgrade VotingEscrow, which holds the locked FOLD, and raise the exit fee to 100%.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: 'Interfold serves the app at each visit, and it can ask the wallet to approve or lock FOLD for another spender.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: "A ballot carries no value, so the CRISP server's attestation moves no funds.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Every ballot needs a signature from Interfold's CRISP server, whose address is fixed in CRISPProgram.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

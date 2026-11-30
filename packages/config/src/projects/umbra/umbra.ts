@@ -4,7 +4,8 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -145,12 +146,23 @@ export const umbra: BaseProject = {
       event: STEALTH_KEY_CHANGED_EVENT,
       extractor: 'umbraStealthKeyChanged',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The contracts are immutable. The toll applies only to new payments, so recipients can always withdraw what they received.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'The contracts are immutable, and the owner sets only the toll on new payments.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'The relayer cannot change recipient, token or fee, which the stealth key signs.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:

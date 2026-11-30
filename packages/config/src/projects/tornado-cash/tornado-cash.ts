@@ -12,7 +12,8 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -366,12 +367,27 @@ export const tornadoCash: BaseProject = {
         extractor: 'tornadoCashWithdrawal',
       })),
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The core Tornado Cash contracts are immutable, so users can always withdraw with a valid note and proof.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.delay(
+            votingDelay + votingPeriod + executionDelay,
+          ),
+          text: `TORN governance can upgrade the router's pool registry, which can pull tokens the app approved, after ${upgradeDelay}.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.delay(
+            votingDelay + votingPeriod + executionDelay,
+          ),
+          text: `TORN governance can pin another app in ENS after ${upgradeDelay}, and the pinned app rebuilds from public source.`,
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:

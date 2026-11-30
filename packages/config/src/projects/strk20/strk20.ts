@@ -3,7 +3,8 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
@@ -208,16 +209,27 @@ export const strk20: BaseProject = {
     trackedOn: ['starknet'],
     tokens: getPrivacyTokens(),
     zkCatalogId: ProjectId('stwo'),
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The pool and the anonymizer that owns every shadow account are immediately upgradeable, so users have no delay to withdraw before a malicious upgrade can take effect.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "The prover and discovery service are open and self-hostable. StarkWare's permissioned sequencer alone checks client proofs and includes pool transactions, so users cannot exit without it.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

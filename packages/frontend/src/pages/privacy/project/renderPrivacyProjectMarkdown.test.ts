@@ -115,7 +115,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude(
       '- Privacy: Link privacy. Public observer: Link private (sentiment: good); Chain analyst: Link at risk (sentiment: warning); Network observer: Link private (sentiment: good); Privileged insider: Link private (sentiment: good); Future adversary: Link exposed (sentiment: bad).',
       '- Trusted setup: 1,114 participants (sentiment: good). Groth16 ceremony: A multi-party ceremony.',
-      '- Exit window: Infinite (sentiment: good). The pools are immutable. This protocol passes the walkaway test: users can still fully use it if every centralized participant disappears.',
+      '- Exit window: Infinite (sentiment: good). Onchain: Infinite (sentiment: good). The pools are immutable. App: Infinite (sentiment: good). The app is pinned. Servers: Infinite (sentiment: good). The proof binds the recipient. This protocol passes the walkaway test: users can still fully use it if every centralized participant disappears.',
       '- Reproducibility: Reproducible (sentiment: good). The client can be built locally.',
     )
   })
@@ -135,6 +135,33 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(summary).toInclude(
       '- Reproducibility: Reproducible (sentiment: good). The client can be built locally.\n\n  The prover keys are not published.',
+    )
+  })
+
+  it('names the channel that sets the exit window', () => {
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        exitWindow: {
+          ...ENTRY.exitWindow,
+          value: 'None',
+          sentiment: 'bad',
+          channel: 'app',
+          channels: {
+            ...ENTRY.exitWindow.channels,
+            app: {
+              value: 'None',
+              sentiment: 'bad',
+              text: 'The operator serves the app anew at each visit.',
+            },
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      '- Exit window: None · App (sentiment: bad). Onchain: Infinite (sentiment: good). The pools are immutable. App: None (sentiment: bad). The operator serves the app anew at each visit.',
     )
   })
 
@@ -675,7 +702,20 @@ const ENTRY: ProjectPrivacyEntry = {
   exitWindow: {
     value: 'Infinite',
     sentiment: 'good',
-    description: 'The pools are immutable.',
+    description: "No one else can move the user's funds or block their exit.",
+    channels: {
+      onchain: {
+        value: 'Infinite',
+        sentiment: 'good',
+        text: 'The pools are immutable.',
+      },
+      app: { value: 'Infinite', sentiment: 'good', text: 'The app is pinned.' },
+      servers: {
+        value: 'Infinite',
+        sentiment: 'good',
+        text: 'The proof binds the recipient.',
+      },
+    },
     walkawayTest: { passed: true },
   },
   trustedSetup: {

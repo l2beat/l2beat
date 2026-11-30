@@ -2,7 +2,8 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -99,16 +100,27 @@ export const cloaked: BaseProject = {
       description:
         'Cloaked sends funds to one-time stealth addresses instead of mixing deposits in a shared pool.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        "Balances sit in addresses the user's keys control, and the open recovery tool exports their keys from the wallet and PIN or from the backup file saved at setup. Cloaked can spend them only with the user's key material.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'New payment-address generation, ENS resolution, address indexing, transaction construction, and relaying depend on the hosted Cloaked service.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

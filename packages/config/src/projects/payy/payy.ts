@@ -19,7 +19,8 @@ import { BADGES } from '../../common/badges'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -277,16 +278,27 @@ export const payy: ScalingProject = {
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The PayyMultisig can instantly upgrade the RollupV1 contract, replace ZK verifiers and directly overwrite the state root, so users have no time to exit before a malicious change takes effect.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "The PayyMultisig can instantly upgrade the rollup, and no withdrawal settles without Payy's sole prover.",
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'Payy ships store updates of a closed app that holds the spending key.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: 'Payy holds the key to every payment link and ramp note it creates.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Withdrawals must be included in a proven state update by the permissioned Payy operators. There is no mechanism for users to exit on Ethereum if the operators halt.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

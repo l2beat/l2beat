@@ -12,7 +12,8 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -248,16 +249,27 @@ export const privacyPoolsV2: BaseProject = {
       type: 'onchainEvents',
       sources: [relayerSource(POOL_VAULT, 'privacyPoolsV2Withdrawal')],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The upgrader role can replace the PoolVault that escrows deposits without delay, so a malicious upgrade takes the funds before anyone can leave. Ragequit works while the vault is paused, but the same role can stop it at once without an upgrade.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'The release bundle loads by its hash and rebuilds from public source.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:

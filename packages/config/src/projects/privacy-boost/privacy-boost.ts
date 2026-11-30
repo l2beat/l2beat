@@ -9,7 +9,8 @@ import {
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -381,16 +382,27 @@ export const privacyBoost: BaseProject = {
     // Pools the hosted wallet serves (docs.privacyboost.io contract addresses).
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The admin multisig upgrades the pool and both registries instantly through their ProxyAdmins.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Without the TEE operator, deposits and private transfers stop and only forced withdrawals remain.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

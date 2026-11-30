@@ -11,7 +11,7 @@ export function DotWithLabel({
   className,
 }: {
   dot: ReactNode
-  label?: string
+  label?: ReactNode
   className?: string
 }) {
   return (

@@ -1,3 +1,5 @@
+import type { PrivacyExitChannel } from '@l2beat/config'
+import { PRIVACY_EXIT_CHANNEL_UI } from '~/pages/privacy/privacySummaryColumns'
 import { ps } from '~/server/projects'
 import {
   firstSentence,
@@ -35,7 +37,7 @@ function privacyLink(project: {
   slug: string
   privacyInfo: {
     category: { label: string }
-    exitWindow: { value: string }
+    exitWindow: { value: string; channel?: PrivacyExitChannel }
   }
   display?: { description: string }
 }): MarkdownLink {
@@ -44,7 +46,7 @@ function privacyLink(project: {
     path: `/privacy/projects/${project.slug}`,
     description: withFacts(firstSentence(project.display?.description ?? ''), [
       project.privacyInfo.category.label,
-      `exit window: ${project.privacyInfo.exitWindow.value}`,
+      `exit window: ${project.privacyInfo.exitWindow.value}${project.privacyInfo.exitWindow.channel ? ` · ${PRIVACY_EXIT_CHANNEL_UI[project.privacyInfo.exitWindow.channel].label}` : ''}`,
     ]),
   }
 }

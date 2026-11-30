@@ -11,7 +11,8 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -339,11 +340,23 @@ export const railgun: BaseProject = {
       // to backfill before the first deployment of the sampler.
       sinceTimestamp: UnixTime(1788134400), // 2026-08-31T00:00:00Z
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
-      description: `DAO-approved upgrades wait ${formatSeconds(executionStartOffset)} before execution, so users can unshield before a change they reject.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: `Votes take ${formatSeconds(executionStartOffset, { fullUnit: true })}, but two key setters can change the verification keys a passed vote commits until it executes.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'RailOxide rebuilds from public source, and masking its updates in Flatpak keeps the reviewed release.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: 'A swap through NEAR Intents pays the deposit address its quote returns, which the app does not verify.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:

@@ -2,7 +2,8 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -108,16 +109,27 @@ export const fluidkey: BaseProject = {
       description:
         'Fluidkey sends funds to individual stealth Safes instead of mixing deposits in a shared pool.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        "The user's funds sit in Safes controlled only by their keys. The open recovery app finds them and Eternal Safe withdraws them, both without Fluidkey. Money in auto-earn vaults follows the vaults' withdrawal rules.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: "Fluidkey's server builds every send, and the app shows the server's own account of it before signing.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Name lookups, new addresses in the app, finding the user's Safes and submitting sends all run on Fluidkey's servers.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

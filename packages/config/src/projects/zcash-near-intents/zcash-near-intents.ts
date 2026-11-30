@@ -2,7 +2,8 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import type { BaseProject } from '../../types'
@@ -157,16 +158,27 @@ export const zcashNearIntents: BaseProject = {
       description:
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts are public at the pool edge, so an exit hides among the pool entries that could match it in amount and time.",
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The NEAR Intents multisig upgrades the Verifier and the Rainbow Bridge multisig the Zcash bridge, both instantly. The Ethereum funds sit in an EOA the operator controls.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'NEAR multisigs can instantly upgrade the intents and Zcash bridge contracts, and single keys can pause them or lock accounts.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'The Linux app only links to new releases, so its code changes when the user installs one.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "Intents Technology holds every bridged Ethereum deposit in its own accounts, and the app pays the deposit address Vizor's server returns.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'The custodial bridge operator executes every Ethereum deposit and withdrawal offchain. For the Zcash light client on NEAR, anyone staking 1,000 NEAR can relay after seven days, unless the Rainbow Bridge multisig rejects them.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

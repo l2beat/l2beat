@@ -2,7 +2,10 @@ import {
   PRIVACY_ADVERSARIES,
   PRIVACY_ADVERSARY_ORDER,
 } from '@l2beat/config/build/common/privacyAdversaries'
-import { PRIVACY_EXIT_WINDOW_DAYS } from '@l2beat/config/build/common/privacySummaryValues'
+import {
+  PRIVACY_EXIT_CHANNELS,
+  PRIVACY_EXIT_WINDOW_DAYS,
+} from '@l2beat/config/build/common/privacySummaryValues'
 import {
   PRIVACY_TOOLS,
   type PrivacyTool,
@@ -19,7 +22,10 @@ import {
 } from '~/server/markdown/markdown'
 import { TRUSTED_SETUP_FRAMEWORK_LINK } from '~/server/markdown/zkSectionBodies'
 import { PRIVACY_ADVERSARY_VERDICT as VERDICT } from '../adversaries/privacyAdversaryUi'
-import { PRIVACY_COLUMN_DESCRIPTIONS as COLUMNS } from '../privacySummaryColumns'
+import {
+  PRIVACY_COLUMN_DESCRIPTIONS as COLUMNS,
+  PRIVACY_EXIT_CHANNEL_UI as EXIT_CHANNELS,
+} from '../privacySummaryColumns'
 import { DELIVERY, VERIFIED_BUILD } from '../referenceAppUi'
 import {
   PRIVACY_ADVICE_ANCHOR,
@@ -70,7 +76,7 @@ export function getPrivacyMethodologySections() {
       'A third party ties requests to one user by content, session or timing. Content is what a request names, like an account or a hash. Session is what requests share, like an IP, a Tor circuit, a fingerprint or a login. Timing narrows the candidates to users active at the same moment. The network observer is green only when no third party ties both sides of the promised field by content or session. Timing must leave many candidates.',
       "Vendors behind an operator's backend are third parties. Each one the backend needs or the operator declares, such as an RPC provider, is presumed to receive what its job needs, grouped by user. Open backend code or a specific public statement from the operator rebuts this.",
       `Bulk downloads and a local node keep content out of requests. An [IP-hiding route](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}) keeps the IP out. An app that routes its own traffic can also give each step its own session. A mixnet's cover traffic hides when the user is online, but only the app can hide when they act.`,
-      'For the privileged insider, a key that reads the promised field, or custody of the funds, is red. An enclave whose attestation the app checks is yellow. A power to change what the insider learns is green behind a delay of 7 days or more, yellow below it.',
+      'For the privileged insider, a key that reads the promised field is red. An enclave whose attestation the app checks is yellow. A power to change what the insider learns is green behind a delay of 7 days or more, yellow below it.',
       'Counterparties (e.g. private transfer recipients) also learn what the protocol hands them, such as a received note. We report this under the chain analyst and rate it only when it reaches parties the user never dealt with voluntarily.',
       'The public observer, chain analyst and future adversary see the same public data with increasing ability, so none is rated greener than the one before.',
     ]),
@@ -150,10 +156,22 @@ export function getPrivacyMethodologySections() {
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
         `**Trusted setup**: ${COLUMNS.trustedSetup} Risks follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
-        `**Exit window**: ${COLUMNS.exitWindow} A delay is green from ${PRIVACY_EXIT_WINDOW_DAYS.green} days and red under ${PRIVACY_EXIT_WINDOW_DAYS.yellow}.`,
         `**Walkaway test**: ${COLUMNS.walkawayTest}`,
         `**Reproducibility**: ${COLUMNS.reproducibility}`,
       ]),
+      heading(3, 'Exit window'),
+      'The exit window is the time a user has before anyone else can move their funds or block their exit. It counts three channels:',
+      bulletList(
+        PRIVACY_EXIT_CHANNELS.map(
+          (channel) =>
+            `**${EXIT_CHANNELS[channel].label}**: ${EXIT_CHANNELS[channel].description}`,
+        ),
+      ),
+      'A confirmation protects only when the app decodes what it signs on the device, so the user can check it against their request.',
+      'The window is the shortest delay over the three channels, and the page names that channel. A delay counts from the moment its content is fixed and public. A change to the app counts as delayed only for a build anyone can rebuild and compare, loaded through software that checks its hash.',
+      "Moving funds is rated on the app the user runs every day. Blocking exit is rated on every path the contracts allow, with emergency effort: another tool, the user's own transactions or an AI agent's help.",
+      `A delay is green from ${PRIVACY_EXIT_WINDOW_DAYS.green} days and yellow from ${PRIVACY_EXIT_WINDOW_DAYS.yellow}. Without a delay the window is None. It is red when the power reaches funds the user holds, and yellow when it reaches only the funds of an action the user starts.`,
+      "Bugs and broken cryptography are outside the exit window. So are a token issuer's powers over its own token, which the project page names. The user's platform stays outside too: the operating system, the browser and shared app runtimes.",
       `Feedback on the framework is welcome in the ${link('Privacy adversaries framework', externalLinks.articles.privacyAdversariesFramework)} thread on the ETHBEAT forum.`,
     ]),
   }

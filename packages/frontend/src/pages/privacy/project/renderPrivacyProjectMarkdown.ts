@@ -1,4 +1,9 @@
-import type { PrivacySummaryValue, PrivacyWalkawayTest } from '@l2beat/config'
+import type {
+  PrivacyExitWindow,
+  PrivacySummaryValue,
+  PrivacyWalkawayTest,
+} from '@l2beat/config'
+import { PRIVACY_EXIT_CHANNELS } from '@l2beat/config/build/common/privacySummaryValues'
 import compact from 'lodash/compact'
 import type { RosetteValue } from '~/components/rosette/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -17,6 +22,7 @@ import {
   renderProjectMarkdown,
 } from '~/server/markdown/renderProjectMarkdown'
 import { PRIVACY_ASSESSMENT } from '../privacyAssessment'
+import { PRIVACY_EXIT_CHANNEL_UI } from '../privacySummaryColumns'
 import { PRIVACY_WALKAWAY_TEST_TOOLTIPS } from '../privacyWalkawayTest'
 import {
   getReferenceAppDelivery,
@@ -159,11 +165,7 @@ function getRiskProfile(entry: ProjectPrivacyEntry): RosetteValue[] {
   return [
     privacyRisk(getPrivacyAdversariesSummary(entry.sections)),
     explainedRisk('Trusted setup', entry.trustedSetup),
-    explainedRisk(
-      'Exit window',
-      entry.exitWindow,
-      describeWalkawayTest(entry.exitWindow.walkawayTest),
-    ),
+    exitWindowRisk(entry.exitWindow),
     explainedRisk('Reproducibility', entry.reproducibility),
   ]
 }
@@ -182,6 +184,29 @@ function explainedRisk(
     ]
       .filter((part) => part !== '')
       .join(' '),
+  }
+}
+
+/**
+ * The value with the channel that sets it, then each channel's line, then
+ * the walkaway test. The description is the weakest channel's line, so the
+ * list carries it.
+ */
+function exitWindowRisk(exitWindow: PrivacyExitWindow): RosetteValue {
+  const value = exitWindow.channel
+    ? `${exitWindow.value} · ${PRIVACY_EXIT_CHANNEL_UI[exitWindow.channel].label}`
+    : exitWindow.value
+  const lines = PRIVACY_EXIT_CHANNELS.map((name) => {
+    const line = exitWindow.channels[name]
+    return `${PRIVACY_EXIT_CHANNEL_UI[name].label}: ${withSentiment(line.value, line.sentiment)}. ${line.text}`
+  })
+  return {
+    name: 'Exit window',
+    value: [
+      `${withSentiment(value, exitWindow.sentiment)}.`,
+      ...lines,
+      describeWalkawayTest(exitWindow.walkawayTest),
+    ].join(' '),
   }
 }
 

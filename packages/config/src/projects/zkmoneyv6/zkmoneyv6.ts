@@ -12,7 +12,8 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -453,15 +454,27 @@ export const zkmoneyv6: BaseProject = {
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description: 'The escrow and the approved enclave image are immutable.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: 'Aztec v6 sequencers can leave a withdrawal out, and the escape hatch needs a bond nobody has posted.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'The Desktop release has no updater, so its code changes only when the user installs another.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: 'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. With Aztec Labs gone, a user has to host and register one themselves.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

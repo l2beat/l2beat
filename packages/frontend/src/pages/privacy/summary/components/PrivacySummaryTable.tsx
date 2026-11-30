@@ -34,6 +34,7 @@ import {
 } from '../privacySummaryGroups'
 import { AnonymitySetCell } from './AnonymitySetCell'
 import { PrivacyAssessmentCell } from './PrivacyAssessmentCell'
+import { PrivacyExitWindowCell } from './PrivacyExitWindowCell'
 import { PrivacyTrustedSetupCell } from './PrivacyTrustedSetupCell'
 
 const columnHelper = createColumnHelper<PrivacySummaryEntry>()
@@ -229,10 +230,7 @@ function getColumns(anonymitySetTooltip: string | undefined) {
           id: 'exitWindow',
           header: 'Exit',
           cell: (ctx) => (
-            <PrivacyAssessmentCell
-              value={ctx.row.original.exitWindow}
-              walkawayTest={ctx.row.original.exitWindow.walkawayTest}
-            />
+            <PrivacyExitWindowCell exitWindow={ctx.row.original.exitWindow} />
           ),
           sortDescFirst: true,
           sortUndefined: 'last',

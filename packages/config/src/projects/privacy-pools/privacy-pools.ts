@@ -10,7 +10,8 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
-  PRIVACY_EXIT_WINDOW,
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_DELAY,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
@@ -244,16 +245,27 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The depositing address can always ragequit its funds from the immutable pools, without the Entrypoint or the ASP. A ragequit is public.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_DELAY.noneOnAction,
+          text: 'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal.',
+        },
+        app: {
+          ...PRIVACY_EXIT_DELAY.none,
+          text: "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_DELAY.infinite,
+          text: 'Relayers cannot change recipient or fee, which the proof binds.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
