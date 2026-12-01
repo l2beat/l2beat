@@ -276,4 +276,70 @@ describe(MulticallClient.name, () => {
     )
     expect(sent).toEqual([10, 3, 3, 3, 1, 1, 1, 1])
   })
+
+  // Method: a batch with two calls to BURNER runs out of gas; a batch with
+  // one completes, but fails every HEAVY call after the burner, as a heavy
+  // getter starved of gas would. Called by itself, HEAVY answers. The batch
+  // of 8 splits into parts of 2, each a burner followed by a heavy getter.
+  it('calls by itself a request that failed in a part of a split batch', async () => {
+    const BURNER = EthereumAddress('0x' + 'e'.repeat(40))
+    const HEAVY = EthereumAddress('0x' + 'd'.repeat(40))
+    const outOfGas = new Error('bad') as any
+    outOfGas['error'] = { error: { code: 123, message: 'out of gas' } }
+    const sent: number[] = []
+
+    const discoveryProvider = mockObject<CallProvider>({
+      async call(address, data) {
+        if (address !== ADDRESS_3) {
+          sent.push(1)
+          if (address === BURNER) {
+            throw new Error('execution reverted')
+          }
+          return data
+        }
+        const [, calls] = multicallInterface.decodeFunctionData(
+          'tryAggregate',
+          data.toString(),
+        ) as unknown as [boolean, [string, string][]]
+        sent.push(calls.length)
+        const targets = calls.map(([target]) => EthereumAddress(target))
+        if (targets.filter((target) => target === BURNER).length > 1) {
+          throw outOfGas
+        }
+        let burnt = false
+        return Bytes.fromHex(
+          multicallInterface.encodeFunctionResult('tryAggregate', [
+            calls.map(([, callData], i) => {
+              burnt ||= targets[i] === BURNER
+              const fails =
+                targets[i] === BURNER || (burnt && targets[i] === HEAVY)
+              return [!fails, fails ? '0x' : callData]
+            }),
+          ]),
+        )
+      },
+    })
+    const multicallClient = new MulticallClient(discoveryProvider, {
+      ...TEST_MULTICALL_CONFIG,
+      batchSize: 150,
+    })
+    const requests = Array.from({ length: 8 }, (_, i) => ({
+      address: i % 4 === 0 ? BURNER : i % 4 === 1 ? HEAVY : ADDRESS_A,
+      data: Bytes.fromNumber(i + 1),
+    }))
+
+    const result = await multicallClient.multicall(
+      requests,
+      MULTICALL3_BLOCK + 1,
+    )
+
+    expect(result).toEqual(
+      requests.map((request) =>
+        request.address === BURNER
+          ? { success: false, data: Bytes.EMPTY }
+          : { success: true, data: request.data },
+      ),
+    )
+    expect(sent).toEqual([8, 2, 2, 2, 2, 1, 1, 1, 1])
+  })
 })

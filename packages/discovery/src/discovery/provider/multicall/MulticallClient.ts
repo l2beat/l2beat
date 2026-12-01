@@ -113,7 +113,12 @@ export class MulticallClient {
     let ranges: RequestRange[] = [
       { start: 0, end: requests.length, individually: false },
     ]
-    while (ranges.length > 0) {
+    // A part that holds a call burning all its gas still completes, but
+    // leaves the calls after it 1/64 of the gas, so a heavy getter among
+    // them fails. A failure from a part is trusted only from a call of its
+    // own, as before the split.
+    const failedInPart: number[] = []
+    for (let split = false; ranges.length > 0; split = true) {
       const outOfGas = await Promise.all(
         ranges.map(async (range) => {
           const part = requests.slice(range.start, range.end)
@@ -125,11 +130,23 @@ export class MulticallClient {
           }
           assert(partResponses.length === part.length, 'Response count')
           responses.splice(range.start, part.length, ...partResponses)
+          if (split && !range.individually) {
+            partResponses.forEach((response, i) => {
+              if (!response.success) failedInPart.push(range.start + i)
+            })
+          }
           return false
         }),
       )
       ranges = ranges.filter((_, i) => outOfGas[i]).flatMap(splitRange)
     }
+    const retried = await this.executeIndividual(
+      failedInPart.map((i) => requests[i] as MulticallRequest),
+      blockNumber,
+    )
+    failedInPart.forEach((index, i) => {
+      responses[index] = retried[i]
+    })
     return responses.map((response) => {
       assert(response !== undefined, 'Request left without a response')
       return response
