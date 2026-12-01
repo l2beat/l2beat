@@ -153,6 +153,25 @@ describe(checkTvsConfigs.name, () => {
       expect(violation.message).toInclude('Set untilTimestamp to 500')
     })
 
+    it('reports an aggregate leg once, at its earliest escrow cutoff', () => {
+      const both: AmountFormula = {
+        type: 'balanceOfEscrows',
+        chain: 'chain',
+        address: TOKEN,
+        escrowAddresses: [ESCROW_A, ESCROW_B],
+        decimals: 18,
+        sinceTimestamp: UnixTime(100),
+      }
+      const project = {
+        ...withTokens([token('X', both)]),
+        escrows: [projectEscrow(ESCROW_A, 700), projectEscrow(ESCROW_B, 500)],
+      }
+
+      const [violation] = only(checkTvsConfigs([project], []))
+
+      expect(violation.message).toInclude('Set untilTimestamp to 500')
+    })
+
     it('allows a leg that ends with the escrow', () => {
       const project = {
         ...withTokens([token('X', escrow({ since: 100, until: 500 }))]),

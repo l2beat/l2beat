@@ -276,17 +276,25 @@ function checkLegEnd(
     }
   }
 
+  // One violation per leg, at its earliest-ending escrow: the fix is one field.
+  let ending: { escrow: string; cutoff: UnixTime } | undefined
   for (const escrow of getEscrowAddresses(formula)) {
     const cutoff = ownEscrows.get(tokenKey(formula.chain, escrow))
-    if (cutoff !== undefined && !endsBy(formula, cutoff)) {
-      violations.push(
-        violation(
-          'outlivesEscrow',
-          location,
-          `${leg.path}.untilTimestamp is ${optionalTime(formula.untilTimestamp)}, but escrow ${formula.chain}:${escrow} stops at ${time(cutoff)} (untilTimestamp in the project's escrows). Set untilTimestamp to ${cutoff} or earlier, or run pnpm tvs:generate ${location.projectId} in packages/backend.`,
-        ),
-      )
+    if (
+      cutoff !== undefined &&
+      (ending === undefined || cutoff < ending.cutoff)
+    ) {
+      ending = { escrow, cutoff }
     }
+  }
+  if (ending !== undefined && !endsBy(formula, ending.cutoff)) {
+    violations.push(
+      violation(
+        'outlivesEscrow',
+        location,
+        `${leg.path}.untilTimestamp is ${optionalTime(formula.untilTimestamp)}, but escrow ${formula.chain}:${ending.escrow} stops at ${time(ending.cutoff)} (untilTimestamp in the project's escrows). Set untilTimestamp to ${ending.cutoff} or earlier, or run pnpm tvs:generate ${location.projectId} in packages/backend.`,
+      ),
+    )
   }
   return violations
 }
