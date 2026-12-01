@@ -176,7 +176,7 @@ function HeatmapPlot({
         ? (plotWidth * ((fitting[1] ?? 0) - (fitting[0] ?? 0))) /
           (domain[1] - domain[0])
         : Number.POSITIVE_INFINITY
-    const step = Math.ceil((widest + TICK_GAP) / spacing)
+    const step = Math.max(1, Math.ceil((widest + TICK_GAP) / spacing))
     return fitting
       .filter((_, i) => i % step === 0)
       .map((value) => ({
