@@ -78,6 +78,14 @@ export function assertProjectCanUpdateDiffHistory(
 export interface PreviousDiscovery {
   timestamp: UnixTime
   structure: Promise<DiscoveryOutput>
+  /** Main's discovery as read when this one started, read only once. */
+  mainBranch: MainBranchDiscovery
+}
+
+interface MainBranchDiscovery {
+  discoveryFolder: string
+  discoveryFromMainBranch: DiscoveryOutput | undefined
+  mainBranchHash: string
 }
 
 /**
@@ -93,11 +101,12 @@ export function startPreviousDiscovery(
   logger: Logger,
   sharedProviders: AllProviders,
 ): PreviousDiscovery | undefined {
-  const { discoveryFromMainBranch } = readDiscoveryFromMainBranch(
+  const mainBranch = readDiscoveryFromMainBranch(
     configReader,
     projectName,
     logger,
   )
+  const { discoveryFromMainBranch } = mainBranch
   if (discoveryFromMainBranch === undefined) {
     return undefined
   }
@@ -116,7 +125,7 @@ export function startPreviousDiscovery(
   // A failure surfaces where `updateDiffHistory` awaits it. Until then it
   // must not end the process as an unhandled rejection.
   structure.catch(() => undefined)
-  return { timestamp, structure }
+  return { timestamp, structure, mainBranch }
 }
 
 export async function updateDiffHistory(
@@ -142,11 +151,7 @@ function readDiscoveryFromMainBranch(
   configReader: ConfigReader,
   projectName: string,
   logger: Logger,
-): {
-  discoveryFolder: string
-  discoveryFromMainBranch: DiscoveryOutput | undefined
-  mainBranchHash: string
-} {
+): MainBranchDiscovery {
   const discoveryFolder =
     '.' +
     path.sep +
@@ -177,6 +182,7 @@ export async function updateDiffHistoryForChain(
   logger.info(`Updating diffHistory for: ${projectName}`)
   const curDiscovery = configReader.readDiscovery(projectName)
   const { discoveryFolder, discoveryFromMainBranch, mainBranchHash } =
+    previousDiscovery?.mainBranch ??
     readDiscoveryFromMainBranch(configReader, projectName, logger)
 
   const saveSources = saveSourcesRequested()
