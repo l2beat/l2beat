@@ -111,8 +111,9 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
 
 /**
  * `small` draws the secondary sections, under "And more", a size down: no
- * icon, smaller text and tighter rows; in the mobile menu the rows keep
- * enough height to tap.
+ * icon, smaller text and tighter rows. In the mobile menu they are 28px, like
+ * the other text-only rows: at the 32px of the rows with icons, lines of
+ * plain text look further apart.
  */
 function NavGroupItem({
   group,
@@ -140,7 +141,7 @@ function NavGroupItem({
           <div
             className={cn(
               'flex h-8 items-center gap-2 p-1.5 text-base text-secondary [&>svg]:shrink-0 [&>svg]:stroke-secondary',
-              small && 'h-6 py-1 text-sm max-lg:h-8',
+              small && 'h-6 py-1 text-sm max-lg:h-7',
             )}
           >
             {!small && group.icon}
@@ -155,7 +156,7 @@ function NavGroupItem({
             href={group.href}
             isActive={isLinkActive({ href: group.href, pathname })}
             onClick={closeMobileSidebar}
-            className={cn(small && 'h-6 py-1 text-sm max-lg:h-8')}
+            className={cn(small && 'h-6 py-1 text-sm max-lg:h-7')}
           >
             {!small && group.icon}
             <span>{group.title}</span>
@@ -199,7 +200,7 @@ function NavCollapsibleItem({
       <div
         className={cn(
           'group flex h-8 items-center gap-0.5 p-1.5 max-lg:relative',
-          small && 'h-6 py-1 max-lg:h-8',
+          small && 'h-6 py-1 max-lg:h-7',
         )}
         data-active={isGroupActive}
         data-state={open ? 'open' : 'closed'}

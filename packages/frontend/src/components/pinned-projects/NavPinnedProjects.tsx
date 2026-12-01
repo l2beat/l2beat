@@ -171,8 +171,7 @@ function ProjectRow({
 }) {
   return (
     <li
-      // In the mobile menu, as tall as the rows under "And more", for tapping.
-      className="group/row flex h-7 items-center gap-1 max-lg:h-8"
+      className="group/row flex h-7 items-center gap-1"
       data-pin-row={project.href}
     >
       <a
@@ -211,7 +210,7 @@ function ProjectRow({
         aria-label={`${pinned ? 'Unpin' : 'Pin'} ${project.name}`}
         title={pinned ? 'Unpin' : 'Pin'}
         className={cn(
-          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary max-lg:h-8',
+          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary max-lg:h-7',
           // Recent rows show it on hover, on screens that have one: a
           // landscape tablet is wide enough for the desktop nav.
           !pinned &&
