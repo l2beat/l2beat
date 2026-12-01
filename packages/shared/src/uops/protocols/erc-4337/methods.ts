@@ -219,6 +219,13 @@ export const ERC4337_methods: Method[] = [
     'SmartAccount',
   ),
   defineMethod(
+    'function execute(address target, uint256 value, bytes data, uint256 maxFee)',
+    ([target, , data]) => {
+      return [{ type: 'recursive', calldata: data, to: target }]
+    },
+    'SmartAccount',
+  ),
+  defineMethod(
     'function execTransactionFromEntrypoint(address to, uint256 value, bytes data)',
     ([to, , data]) => {
       return [

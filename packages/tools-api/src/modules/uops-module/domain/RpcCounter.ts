@@ -5,6 +5,7 @@ import {
   ENTRY_POINT_ADDRESS_0_6_0,
   ENTRY_POINT_ADDRESS_0_7_0,
   ENTRY_POINT_ADDRESS_0_8_0,
+  ENTRY_POINT_ADDRESS_0_9_0,
   ERC20ROUTER_methods,
   ERC20ROUTER_TRANSACTION_SELECTOR,
   ERC4337_methods,
@@ -261,6 +262,8 @@ export class RpcCounter implements Counter {
         return 'ERC-4337 Entry Point 0.7.0'
       case ENTRY_POINT_ADDRESS_0_8_0:
         return 'ERC-4337 Entry Point 0.8.0'
+      case ENTRY_POINT_ADDRESS_0_9_0:
+        return 'ERC-4337 Entry Point 0.9.0'
       case SAFE_MULTI_SEND_CALL_ONLY_1_3_0:
         return 'Safe: Multi Send Call Only 1.3.0'
       case SAFE_EXEC_TRANSACTION_SELECTOR:
