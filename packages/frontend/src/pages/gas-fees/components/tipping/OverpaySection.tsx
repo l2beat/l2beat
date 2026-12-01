@@ -57,7 +57,9 @@ export function OverpaySection() {
   const checked = isAddressInput(addressParam) ? addressParam : undefined
   const tier = toTier(tierParam)
   const [draft, setDraft] = useState(addressParam)
-  const invalid = draft.trim() !== '' && !isAddressInput(draft.trim())
+  // Checked on the first press of Check, then as the reader types
+  const [submitted, setSubmitted] = useState(false)
+  const invalid = submitted && !isAddressInput(draft.trim())
   const checkKey = checked?.toLowerCase()
   const [progress, setProgress] = useState<{
     key: string
@@ -111,6 +113,7 @@ export function OverpaySection() {
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
+          setSubmitted(true)
           if (isAddressInput(value)) setAddressParam(value)
         }}
       >
@@ -129,7 +132,7 @@ export function OverpaySection() {
         />
         <button
           type="submit"
-          disabled={!isAddressInput(draft.trim()) || isFetching}
+          disabled={isFetching}
           className="h-10 rounded-lg bg-brand px-5 font-bold text-sm text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isFetching ? 'Checking…' : 'Check'}
