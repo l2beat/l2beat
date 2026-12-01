@@ -136,7 +136,7 @@ function Sidebar({
               render={keepRendered}
             >
               <Drawer.Title className="sr-only">Menu</Drawer.Title>
-              <div className="flex size-full flex-col gap-6">{children}</div>
+              <div className="flex size-full flex-col gap-4">{children}</div>
             </Drawer.Popup>
           </Drawer.Viewport>
         </Drawer.Portal>
@@ -195,7 +195,12 @@ function SidebarSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof HorizontalSeparator>) {
-  return <HorizontalSeparator className={cn('my-1', className)} {...props} />
+  return (
+    <HorizontalSeparator
+      className={cn('my-1 max-lg:my-0.5', className)}
+      {...props}
+    />
+  )
 }
 
 function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
@@ -212,10 +217,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <ScrollWithGradient
       ref={ref}
-      className={cn(
-        'flex min-h-0 flex-1 flex-col gap-1 overflow-auto',
-        className,
-      )}
+      className={cn('flex min-h-0 flex-1 flex-col overflow-auto', className)}
       {...props}
     />
   )
@@ -326,7 +328,7 @@ function SidebarGroupSubButton({
     <Comp
       data-active={isActive}
       className={cn(
-        '-translate-x-px flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded px-2.5 py-1.5 text-primary outline-none ring-brand hover:bg-surface-tertiary hover:text-primary focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:shrink-0 [&>svg]:text-primary',
+        '-translate-x-px flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded px-2.5 py-1.5 text-primary outline-none ring-brand hover:bg-surface-tertiary hover:text-primary focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 max-lg:h-8 [&>span:last-child]:truncate [&>svg]:shrink-0 [&>svg]:text-primary',
         'data-[active=true]:bg-brand data-[active=true]:text-primary-invert',
         className,
       )}
@@ -346,7 +348,7 @@ function SidebarGroupSubLink({
     <a
       data-active={isActive}
       className={cn(
-        'font-medium text-label-value-14',
+        'font-medium text-label-value-14 max-lg:flex max-lg:h-8 max-lg:items-center',
         'data-[active=true]:text-nav-active',
         className,
       )}

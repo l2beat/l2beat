@@ -144,7 +144,7 @@ function PinnedProjectsGroup({
   children: ReactNode
 }) {
   return (
-    <SidebarGroup className="mt-5" data-nav-group={label}>
+    <SidebarGroup className="mt-5 max-lg:mt-4" data-nav-group={label}>
       <SidebarGroupLabel data-pin-label={label}>{label}</SidebarGroupLabel>
       <ul className="flex flex-col">{children}</ul>
       {withPinningHint && (
@@ -181,7 +181,7 @@ function ProjectRow({
         data-active={isActive}
         // Lines the name up with the section names above, whose icons are
         // wider.
-        className="flex min-w-0 flex-1 items-center gap-3 pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
+        className="flex min-w-0 flex-1 items-center gap-3 self-stretch pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
       >
         <img
           src={project.iconUrl}
@@ -211,7 +211,7 @@ function ProjectRow({
         aria-label={`${pinned ? 'Unpin' : 'Pin'} ${project.name}`}
         title={pinned ? 'Unpin' : 'Pin'}
         className={cn(
-          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary',
+          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary max-lg:h-8',
           // Recent rows show it on hover, on screens that have one: a
           // landscape tablet is wide enough for the desktop nav.
           !pinned &&

@@ -74,14 +74,12 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
               closeMobileSidebar={closeMobileSidebar}
             />
           ))}
-        {/* From lg its rows are 4px shorter than the projects under "Recently
-            viewed": the margin keeps both lists' names as far below their
-            labels. */}
-        <SidebarGroup className="mt-5 lg:mb-0.5">
+        {/* Its rows sit as far below it as the projects under "Recently
+            viewed" do below theirs, whose rows are 4px taller from lg. */}
+        <SidebarGroup className="mt-5 mb-1 max-lg:mt-4 lg:mb-1.5">
           <SidebarGroupLabel>And more</SidebarGroupLabel>
         </SidebarGroup>
-        {/* One block, so the content's gap between groups does not apply.
-            From lg its rows are tighter: the margin keeps the next section
+        {/* From lg its rows are tighter: the margin keeps the next section
             as far below their text as below the rows above. */}
         <div className="flex flex-col lg:mb-1">
           {groups
@@ -97,11 +95,7 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
         </div>
         <NavPinnedProjects onNavigate={closeMobileSidebar} />
         {/* In the mobile menu, the end of the list. */}
-        <NavWhatsNew
-          onNavigate={closeMobileSidebar}
-          className="lg:hidden"
-          compact
-        />
+        <NavWhatsNew onNavigate={closeMobileSidebar} className="lg:hidden" />
       </SidebarContent>
       {/* From lg, pinned under the list, so it is always in full view and
           only the list scrolls. */}
@@ -268,7 +262,7 @@ function NavCollapsibleItem({
                     </SidebarGroupSubButton>
                   )}
                   {item.subLinks && item.subLinks.length > 0 && (
-                    <SidebarGroupSub className="mt-1 mb-1.5 gap-2">
+                    <SidebarGroupSub className="mt-1 mb-1.5 gap-2 max-lg:my-0 max-lg:gap-0">
                       {item.subLinks.map((subItem) => (
                         <SidebarGroupSubLink
                           key={subItem.title}
