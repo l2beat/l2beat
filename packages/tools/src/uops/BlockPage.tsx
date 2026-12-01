@@ -1,137 +1,138 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router'
 import * as API from './api'
 import {
-  buttonClass,
-  ChainSelect,
+  ChainStatus,
   ExplorerLink,
   Field,
   FieldList,
-  INPUT_CLASS,
-  UopsPage,
+  formatExcluded,
+  formatNumber,
+  formatRatio,
+  formatTime,
+  GoTo,
+  LINK_CLASS,
+  UopsLayout,
   useChains,
 } from './common'
 import { TransactionList } from './TransactionList'
 
-const DEFAULT_CHAIN_ID = 'ethereum'
-
 export function BlockPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const chainParam = searchParams.get('chain') ?? DEFAULT_CHAIN_ID
-  const blockParam = searchParams.get('block') ?? ''
-
-  const [chainId, setChainId] = useState(chainParam)
-  const [blockNumber, setBlockNumber] = useState(blockParam)
-  useEffect(() => {
-    setChainId(chainParam)
-    setBlockNumber(blockParam)
-  }, [chainParam, blockParam])
-
+  const { chainId = '', blockNumber = '' } = useParams()
   const chains = useChains()
-  const latest = useMutation({
-    mutationFn: API.getLatestBlockNumber,
-    onSuccess: (latestBlockNumber) => setBlockNumber(String(latestBlockNumber)),
+  const chain = chains.data?.find((c) => c.id === chainId)
+
+  return (
+    <UopsLayout
+      chainId={chainId}
+      crumbs={
+        <>
+          <span className="text-zinc-600">/</span>
+          <span className="font-mono text-sm">block {blockNumber}</span>
+        </>
+      }
+    >
+      {!chain ? (
+        <ChainStatus chainId={chainId} chains={chains} />
+      ) : blockNumber === 'latest' ? (
+        <LatestBlock chainId={chain.id} />
+      ) : isBlockNumber(blockNumber) ? (
+        <BlockView chain={chain} number={Number(blockNumber)} />
+      ) : (
+        <div className="text-red-500 text-sm">
+          "{blockNumber}" is not a block number.
+        </div>
+      )}
+    </UopsLayout>
+  )
+}
+
+function LatestBlock(props: { chainId: string }) {
+  const latest = useQuery({
+    queryKey: ['uops-latest', props.chainId],
+    queryFn: () => API.getLatestBlockNumber(props.chainId),
+    gcTime: 0,
   })
+  if (latest.data !== undefined) {
+    return (
+      <Navigate replace to={`/uops/${props.chainId}/block/${latest.data}`} />
+    )
+  }
+  if (latest.isError) {
+    return <div className="text-red-500 text-sm">{latest.error.message}</div>
+  }
+  return (
+    <div className="text-sm text-zinc-500">Finding the latest block...</div>
+  )
+}
+
+function BlockView(props: { chain: API.UopsChainInfo; number: number }) {
+  const { chain, number } = props
+  const [searchParams] = useSearchParams()
+  const highlight = searchParams.get('tx') ?? undefined
   const block = useQuery({
-    queryKey: ['uops-block', chainParam, blockParam],
-    queryFn: () => API.getBlock(chainParam, Number(blockParam)),
-    enabled: blockParam !== '',
+    queryKey: ['uops-block', chain.id, number],
+    queryFn: () => API.getBlock(chain.id, number),
     retry: false,
     staleTime: Number.POSITIVE_INFINITY,
   })
-
-  const isBlockNumberValid = isBlockNumber(blockNumber)
-  const chain = chains.data?.find((c) => c.id === chainParam)
+  const path = (n: number | string) => `/uops/${chain.id}/block/${n}`
 
   return (
-    <UopsPage description="Pick a chain and a block number to compare the number of transactions to the number of user operations in that block.">
-      <form
-        className="max-w-[900px]"
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (chainId === chainParam && blockNumber === blockParam) {
-            void block.refetch()
-          } else {
-            setSearchParams({ chain: chainId, block: blockNumber })
-          }
-        }}
-      >
-        {chains.data && (
-          <ChainSelect
-            chains={chains.data}
-            value={chainId}
-            disabled={latest.isPending}
-            onChange={(id) => {
-              setChainId(id)
-              setBlockNumber('')
-            }}
-          />
+    <>
+      <nav className="mb-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+        {number > 0 && (
+          <Link className={LINK_CLASS} to={path(number - 1)}>
+            ← {number - 1}
+          </Link>
         )}
-        {chains.isPending && (
-          <div className="mb-4 text-sm text-zinc-500">Loading chains...</div>
-        )}
-        {chains.isError && (
-          <div className="mb-4 text-red-500 text-sm">
-            {chains.error.message}
-          </div>
-        )}
-        <div className="mb-4">
-          <label className="mb-1 block text-sm" htmlFor="uops-block">
-            Block number
-          </label>
-          <div className="flex items-center gap-2">
-            <input
-              className={INPUT_CLASS}
-              id="uops-block"
-              placeholder="12345678"
-              value={blockNumber}
-              onChange={(e) => setBlockNumber(e.target.value.trim())}
-            />
-            <button
-              type="button"
-              className="shrink-0 font-mono text-sm text-zinc-500 hover:text-zinc-300"
-              disabled={latest.isPending}
-              onClick={() => latest.mutate(chainId)}
-            >
-              {latest.isPending ? '[...]' : '[latest]'}
-            </button>
-          </div>
-          {latest.isError && (
-            <div className="text-red-500 text-sm">{latest.error.message}</div>
-          )}
-        </div>
-        <button
-          type="submit"
-          disabled={!isBlockNumberValid || block.isFetching}
-          className={buttonClass(!isBlockNumberValid || block.isFetching)}
-        >
-          {block.isFetching ? 'Counting...' : 'Count'}
-        </button>
-      </form>
-
-      <div className="mt-8">
-        {block.isFetching && <div className="text-zinc-500">Loading...</div>}
-        {block.isError && (
-          <div className="text-red-500">{block.error.message}</div>
-        )}
-        {block.data && !block.isFetching && (
-          <BlockDetails block={block.data} chain={chain} />
-        )}
+        <Link className={LINK_CLASS} to={path(number + 1)}>
+          {number + 1} →
+        </Link>
+        <Link className={LINK_CLASS} to={path('latest')}>
+          latest
+        </Link>
+      </nav>
+      <div className="mb-8">
+        <GoTo chainId={chain.id} />
       </div>
-    </UopsPage>
+      {block.isPending && <div className="text-zinc-500">Counting...</div>}
+      {block.isError && (
+        <div className="text-red-500">{block.error.message}</div>
+      )}
+      {block.data && (
+        <BlockDetails
+          key={highlight}
+          block={block.data}
+          chain={chain}
+          highlight={highlight}
+        />
+      )}
+    </>
   )
 }
 
 function BlockDetails(props: {
   block: API.CountedBlock
-  chain: API.UopsChainInfo | undefined
+  chain: API.UopsChainInfo
+  highlight: string | undefined
 }) {
-  const { block, chain } = props
-  const operationsCount = block.transactions.reduce(
+  const { block, chain, highlight } = props
+  const [showAll, setShowAll] = useState(false)
+  const counted = block.transactions.filter((tx) => !tx.excluded)
+  const excludedCount = block.transactions.length - counted.length
+  const operationsCount = counted.reduce(
     (sum, tx) => sum + tx.operationsCount,
     0,
   )
+  const visible = showAll
+    ? block.transactions
+    : block.transactions.filter((tx) => !isPlain(tx) || tx.hash === highlight)
+  const hidden = block.transactions.length - visible.length
+  const highlightMissing =
+    highlight !== undefined &&
+    !block.transactions.some((tx) => tx.hash === highlight)
 
   return (
     <>
@@ -142,21 +143,55 @@ function BlockDetails(props: {
           </ExplorerLink>
         </Field>
         <Field label="Hash">{block.hash}</Field>
-        <Field label="Timestamp">
-          {new Date(block.timestamp * 1000).toLocaleString()}
-        </Field>
-        {block.status && <Field label="Status">{block.status}</Field>}
-        <Field label="Transactions">{block.transactions.length}</Field>
+        <Field label="Time">{formatTime(block.timestamp)}</Field>
+        <Field label="Transactions">{formatNumber(counted.length)}</Field>
         <Field label="User operations">
-          <span className="text-orange-400">{operationsCount}</span>
+          <span className="text-orange-400">
+            {formatNumber(operationsCount)}
+          </span>{' '}
+          <span className="text-zinc-500">
+            ({formatRatio(operationsCount, counted.length)})
+          </span>
         </Field>
+        {excludedCount > 0 && (
+          <Field label="Excluded">{formatExcluded(excludedCount)}</Field>
+        )}
       </FieldList>
-      <TransactionList transactions={block.transactions} chain={chain} />
+      {highlightMissing && (
+        <div className="mb-4 text-red-500 text-sm">
+          Transaction {highlight} is not in this block.
+        </div>
+      )}
+      {(hidden > 0 || showAll) && (
+        <div className="mb-2 text-sm text-zinc-500">
+          {showAll
+            ? `Showing all ${formatNumber(block.transactions.length)} transactions. `
+            : `${formatNumber(hidden)} plain transactions hidden: one user operation each, nothing to decode. `}
+          <button
+            type="button"
+            className={LINK_CLASS}
+            onClick={() => setShowAll(!showAll)}
+          >
+            {showAll ? 'Hide plain transactions' : 'Show them'}
+          </button>
+        </div>
+      )}
+      {visible.length > 0 && (
+        <TransactionList
+          transactions={visible}
+          chain={chain}
+          highlight={highlight}
+        />
+      )}
     </>
   )
 }
 
+function isPlain(tx: API.CountedTransaction): boolean {
+  return !tx.details && !tx.excluded && tx.operationsCount === 1
+}
+
 function isBlockNumber(value: string): boolean {
   const parsed = Number(value)
-  return value !== '' && Number.isSafeInteger(parsed) && parsed >= 0
+  return /^\d+$/.test(value) && Number.isSafeInteger(parsed)
 }

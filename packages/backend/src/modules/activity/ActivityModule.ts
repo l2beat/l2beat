@@ -18,6 +18,8 @@ import { StoredBlockSource } from './live/StoredBlockSource'
 import { BlockTxsCountService } from './services/txs/BlockTxsCountService'
 import { DayTxsCountService } from './services/txs/DayTxsCountService'
 import { SlotTxsCountService } from './services/txs/SlotTxsCountService'
+import { createActivityTrpcRouter } from './trpc/router'
+import { UndecodedUopsWriter } from './UndecodedUopsWriter'
 import { assessCount } from './utils/assessCount'
 
 export function initActivityModule({
@@ -221,8 +223,19 @@ export function initActivityModule({
 
   // also with no follower, so blocks stored before it was turned off go too
   const cleaner = new LiveActivityCleaner(database, logger)
+  const undecodedUopsWriter = new UndecodedUopsWriter(
+    providers.undecodedUops,
+    database,
+    logger,
+  )
 
   return {
+    trpc: {
+      namespace: 'activity',
+      trpcRouter: createActivityTrpcRouter({
+        projects: config.activity.projects,
+      }),
+    },
     start: async () => {
       await Promise.all(headFollowers.map((follower) => follower.initialize()))
       await Promise.all(
@@ -231,6 +244,7 @@ export function initActivityModule({
         }),
       )
       cleaner.start()
+      undecodedUopsWriter.start()
       for (const follower of headFollowers) {
         follower.start()
       }

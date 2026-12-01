@@ -5,7 +5,6 @@ import {
   EIP712_TX_TYPE,
   EIP7821_methods,
   ENTRY_POINT_ADDRESS_0_6_0,
-  ENTRY_POINT_ADDRESS_0_7_0,
   ERC20ROUTER_methods,
   ERC20ROUTER_TRANSACTION_SELECTOR,
   ERC4337_methods,
@@ -16,11 +15,7 @@ import {
 } from '@l2beat/shared/uops'
 import { type Block, EthereumAddress, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type {
-  CountedBlock,
-  CountedOperation,
-  CountedTransaction,
-} from '../types'
+import type { CountedBlock, CountedOperation } from '../types'
 import { RpcCounter } from './RpcCounter'
 
 describe(RpcCounter.name, () => {
@@ -32,7 +27,6 @@ describe(RpcCounter.name, () => {
         number: mockBlock.number,
         timestamp: mockBlock.timestamp,
         hash: mockBlock.hash,
-        status: '<unknown>',
         transactions: [
           {
             hash: 'tx1.hash',
@@ -80,80 +74,23 @@ describe(RpcCounter.name, () => {
 
       expect(result.type).toEqual('Legacy')
     })
-  })
 
-  describe(RpcCounter.prototype.countForBlocks.name, () => {
-    it('should return correct stats', () => {
-      const end = UnixTime.now()
-      const start = end - 1 * UnixTime.HOUR
-
-      const mockBlocks: Block[] = [
-        createBlock(1, start),
-        createBlock(2),
-        createBlock(3, end),
-      ]
-
+    // Why: the block view flags a smart account it cannot decode as
+    // "unknown", so transaction types must never read "unknown" too.
+    it('names system transaction types and prints others in hex', () => {
       const counter = new RpcCounter()
+      const typeOf = (type: string) =>
+        counter.mapTransaction({
+          from: 'f',
+          to: 't',
+          hash: 'h',
+          data: '0x',
+          type,
+        }).type
 
-      const mockSmartAccountUsageForBlock1 = new Map([
-        ['execute(address,uint256,bytes)', 2],
-      ])
-
-      const mockSmartAccountUsageForBlock2 = new Map([
-        ['execute(address,uint256,bytes)', 1],
-        ['executeBatch(address[],bytes[])', 1],
-      ])
-
-      const mockSmartAccountUsageForBlock3 = new Map([
-        ['execute(address,uint256,bytes)', 1],
-        ['unknown', 1],
-      ])
-
-      counter.generateSmartAccountUsageForBlock = mockFn()
-        .returnsOnce(mockSmartAccountUsageForBlock1)
-        .returnsOnce(mockSmartAccountUsageForBlock2)
-        .returnsOnce(mockSmartAccountUsageForBlock3)
-
-      counter.mapTransaction = mockFn()
-        .returnsOnce(createCountedTransaction(2, false))
-        .returnsOnce(createCountedTransaction(1, false))
-        .returnsOnce(createCountedTransaction(3, true))
-        .returnsOnce(createCountedTransaction(3, false))
-        .returnsOnce(createCountedTransaction(1, true))
-        .returnsOnce(createCountedTransaction(1, false))
-
-      const result = counter.countForBlocks(mockBlocks)
-      expect(result).toEqual({
-        dateStart: UnixTime.toDate(start),
-        dateEnd: UnixTime.toDate(end),
-        numberOfTransactions: 6,
-        numberOfOperations: 11,
-        topBlocks: [
-          {
-            number: 3,
-            ratio: 1,
-            includesBatch: true,
-            includesUnknown: true,
-          },
-          {
-            number: 2,
-            ratio: 3,
-            includesBatch: true,
-            includesUnknown: false,
-          },
-          {
-            number: 1,
-            ratio: 1.5,
-            includesBatch: false,
-            includesUnknown: false,
-          },
-        ],
-        smartAccountUsage: [
-          { signature: 'execute(address,uint256,bytes)', count: 4 },
-          { signature: 'executeBatch(address[],bytes[])', count: 1 },
-          { signature: 'unknown', count: 1 },
-        ],
-      })
+      expect(typeOf('126')).toEqual('OP stack deposit')
+      expect(typeOf('106')).toEqual('Arbitrum internal')
+      expect(typeOf('119')).toEqual('Type 0x77')
     })
   })
 
@@ -1284,64 +1221,6 @@ describe(RpcCounter.name, () => {
       })
     })
   })
-
-  describe(RpcCounter.prototype.generateSmartAccountUsageForBlock.name, () => {
-    it('should generate usage for block', () => {
-      const mockCountedBlock = mockObject<CountedBlock>({
-        transactions: [
-          mockObject<CountedTransaction>({
-            details: mockObject<CountedOperation>({
-              contractAddress: ENTRY_POINT_ADDRESS_0_6_0,
-              children: [
-                mockObject<CountedOperation>({
-                  contractAddress: 'address',
-                  methodName: 'execute',
-                  methodSignature: 'execute(address,uint256,bytes)',
-                  children: [],
-                }),
-              ],
-            }),
-          }),
-          mockObject<CountedTransaction>({
-            details: mockObject<CountedOperation>({
-              contractAddress: ENTRY_POINT_ADDRESS_0_7_0,
-              children: [
-                mockObject<CountedOperation>({
-                  contractAddress: 'address',
-                  methodName: 'execute',
-                  methodSignature: 'execute(address,uint256,bytes)',
-                  children: [],
-                }),
-              ],
-            }),
-          }),
-          mockObject<CountedTransaction>({
-            details: mockObject<CountedOperation>({
-              contractAddress: ENTRY_POINT_ADDRESS_0_6_0,
-              children: [
-                mockObject<CountedOperation>({
-                  contractAddress: 'address',
-                  methodName: 'execute',
-                  methodSignature: 'unknown',
-                  children: [],
-                }),
-              ],
-            }),
-          }),
-        ],
-      })
-
-      const counter = new RpcCounter()
-
-      const result = counter.generateSmartAccountUsageForBlock(mockCountedBlock)
-      expect(result).toEqual(
-        new Map([
-          ['execute(address,uint256,bytes)', 2],
-          ['unknown', 1],
-        ]),
-      )
-    })
-  })
 })
 
 function createBlock(number: number, timestamp?: UnixTime): Block {
@@ -1366,18 +1245,5 @@ function createBlock(number: number, timestamp?: UnixTime): Block {
         type: '2',
       },
     ],
-  }
-}
-
-function createCountedTransaction(
-  operationsCount: number,
-  includesBatch = false,
-): CountedTransaction {
-  return {
-    hash: 'tx.hash',
-    operationsCount,
-    type: 'ERC-4337 Entry Point 0.6.0',
-    includesBatch,
-    from: 'tx.from',
   }
 }

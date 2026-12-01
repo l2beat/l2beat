@@ -18,6 +18,16 @@ describe(compareTransactions.name, () => {
     expect(compareTransactions(entryPoint07, entryPoint08)).toEqual(-1)
     expect(compareTransactions(entryPoint08, entryPoint07)).toEqual(1)
   })
+
+  // Why: system transactions count for nothing, so they must not sit among
+  // the counted ones that make up the totals.
+  it('orders excluded system transactions after counted ones', () => {
+    const counted = { ...transaction('EIP-1559'), details: undefined }
+    const excluded = { ...transaction('OP stack deposit'), excluded: true }
+
+    expect(compareTransactions(excluded, counted)).toEqual(1)
+    expect(compareTransactions(counted, excluded)).toEqual(-1)
+  })
 })
 
 function transaction(type: string): CountedTransaction {

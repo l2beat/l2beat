@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react'
+import clsx from 'clsx'
+import { Fragment, useEffect, useState } from 'react'
 import type * as API from './api'
 import { ExplorerLink, Flags } from './common'
 import { compareTransactions } from './compareTransactions'
@@ -6,9 +7,25 @@ import { compareTransactions } from './compareTransactions'
 export function TransactionList(props: {
   transactions: API.CountedTransaction[]
   chain: API.UopsChainInfo | undefined
+  /** Shown expanded, marked and scrolled to */
+  highlight?: string
+  /** Shown expanded */
+  expand?: string
 }) {
-  const [expanded, setExpanded] = useState<Set<string>>(new Set())
+  const [expanded, setExpanded] = useState<Set<string>>(
+    new Set(
+      [props.highlight, props.expand].filter((hash) => hash !== undefined),
+    ),
+  )
   const transactions = [...props.transactions].sort(compareTransactions)
+
+  useEffect(() => {
+    if (props.highlight) {
+      document
+        .getElementById(rowId(props.highlight))
+        ?.scrollIntoView({ block: 'center' })
+    }
+  }, [props.highlight])
 
   function toggle(hash: string) {
     setExpanded((previous) => {
@@ -35,7 +52,14 @@ export function TransactionList(props: {
         <tbody>
           {transactions.map((tx) => (
             <Fragment key={tx.hash}>
-              <tr className="border-zinc-900 border-b align-top">
+              <tr
+                id={rowId(tx.hash)}
+                className={clsx(
+                  'border-zinc-900 border-b align-top',
+                  tx.excluded && 'text-zinc-500',
+                  tx.hash === props.highlight && 'bg-orange-950/40',
+                )}
+              >
                 <td className="py-1 pr-6">
                   <ExplorerLink chain={props.chain} path={`tx/${tx.hash}`}>
                     {tx.hash}
@@ -43,6 +67,14 @@ export function TransactionList(props: {
                 </td>
                 <td className="whitespace-nowrap py-1 pr-6">
                   {tx.type}
+                  {tx.excluded && (
+                    <span
+                      className="ml-2"
+                      title="A system transaction. ETHBEAT's activity counts leave it out."
+                    >
+                      [excluded]
+                    </span>
+                  )}
                   <Flags
                     subject="Transaction"
                     includesBatch={tx.includesBatch}
@@ -50,7 +82,7 @@ export function TransactionList(props: {
                   />
                 </td>
                 <td className="whitespace-nowrap py-1">
-                  {tx.operationsCount}
+                  {tx.excluded ? '-' : tx.operationsCount}
                   {tx.details && (
                     <button
                       type="button"
@@ -114,4 +146,8 @@ function flattenOperations(root: API.CountedOperation): API.CountedOperation[] {
     stack.push(...[...operation.children].reverse())
   }
   return result
+}
+
+function rowId(hash: string): string {
+  return `tx-${hash}`
 }

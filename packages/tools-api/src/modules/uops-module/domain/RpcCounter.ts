@@ -27,14 +27,12 @@ import {
 import { assert, type Block, type Transaction } from '@l2beat/shared-pure'
 import { randomUUID } from 'crypto'
 import type {
-  BlockRatio,
   CountedBlock,
   CountedOperation,
   CountedTransaction,
-  StatResults,
 } from '../types'
-import { type Counter, getOperationsRatio } from './Counter'
-import { rankBlocks } from './rankBlocks'
+import type { Counter } from './Counter'
+import { isEntryPoint } from './isEntryPoint'
 import { traverseOperationTree } from './traverseOperationTree'
 
 // Nodes that predate EIP-2718, such as Metis, leave `type` out of legacy
@@ -47,63 +45,8 @@ export class RpcCounter implements Counter {
       number: block.number,
       timestamp: block.timestamp,
       hash: block.hash,
-      status: '<unknown>',
       transactions: block.transactions.map((tx: Transaction) =>
         this.mapTransaction(tx),
-      ),
-    }
-  }
-
-  countForBlocks(blocks: Block[]): StatResults {
-    let dateStart = new Date()
-    let dateEnd = new Date()
-    let numberOfTransactions = 0
-    let numberOfOperations = 0
-    const topBlocks: BlockRatio[] = []
-
-    const smartAccountUsage = new Map<string, number>()
-
-    for (const [i, block] of blocks.entries()) {
-      const current = this.countForBlock(block)
-
-      dateStart = i === 0 ? new Date(current.timestamp * 1000) : dateStart
-      dateEnd = new Date(current.timestamp * 1000)
-      numberOfTransactions += current.transactions.length
-
-      const currentUserOperations = current.transactions.reduce(
-        (acc, tx) => acc + tx.operationsCount,
-        0,
-      )
-
-      const currentSmartAccountUsage =
-        this.generateSmartAccountUsageForBlock(current)
-
-      for (const [signature, count] of currentSmartAccountUsage) {
-        const currentCount = smartAccountUsage.get(signature) ?? 0
-        smartAccountUsage.set(signature, currentCount + count)
-      }
-
-      numberOfOperations += currentUserOperations
-      topBlocks.push({
-        number: current.number,
-        ratio: getOperationsRatio(
-          currentUserOperations,
-          current.transactions.length,
-        ),
-        includesBatch: current.transactions.some((tx) => tx.includesBatch),
-        includesUnknown: currentSmartAccountUsage.has('unknown'),
-      })
-    }
-
-    return {
-      dateStart,
-      dateEnd,
-      numberOfTransactions,
-      numberOfOperations,
-      topBlocks: topBlocks.sort(rankBlocks).slice(0, 10),
-      smartAccountUsage: Array.from(
-        smartAccountUsage,
-        ([signature, count]) => ({ signature, count }),
       ),
     }
   }
@@ -200,7 +143,10 @@ export class RpcCounter implements Counter {
       }
 
       const selector = operation.calldata.slice(0, 10)
-      const method = methods.find((m) => m.selector === selector)
+      // Accounts format the same method differently, so the first rule that
+      // reads the calldata counts it
+      const rules = methods.filter((m) => m.selector === selector)
+      const method = rules[0]
 
       if (!method) {
         return {
@@ -213,10 +159,8 @@ export class RpcCounter implements Counter {
         }
       }
 
-      let operations = []
-      try {
-        operations = method.count(operation.calldata)
-      } catch {
+      const read = readOperations(rules, operation.calldata)
+      if (!read) {
         return {
           id: generateId(),
           level,
@@ -232,7 +176,7 @@ export class RpcCounter implements Counter {
 
       let count = 0
       const children: CountedOperation[] = []
-      for (const operation of operations) {
+      for (const operation of read.operations) {
         const result = countOperationsRecursive(operation, level + 1, methods)
         count += result.count
         children.push(result)
@@ -241,11 +185,11 @@ export class RpcCounter implements Counter {
       return {
         id: generateId(),
         level,
-        methodSelector: method.selector,
-        methodSignature: method.signature,
-        methodName: method.name,
+        methodSelector: read.method.selector,
+        methodSignature: read.method.signature,
+        methodName: read.method.name,
         contractAddress: operation.to,
-        contractName: method.contractName,
+        contractName: read.method.contractName,
         count,
         children,
       }
@@ -282,13 +226,7 @@ export class RpcCounter implements Counter {
           batchOperations.push(operation.id)
         }
 
-        if (
-          operation.contractAddress?.toLowerCase() !==
-            ENTRY_POINT_ADDRESS_0_6_0 &&
-          operation.contractAddress?.toLowerCase() !==
-            ENTRY_POINT_ADDRESS_0_7_0 &&
-          operation.contractAddress?.toLowerCase() !== ENTRY_POINT_ADDRESS_0_8_0
-        ) {
+        if (!isEntryPoint(operation.contractAddress)) {
           return
         }
 
@@ -351,56 +289,39 @@ export class RpcCounter implements Counter {
         return 'EIP-2930'
       case '2':
         return 'EIP-1559'
+      case '3':
+        return 'EIP-4844'
       case '4':
         return 'EIP-7702'
+      case '100':
+        return 'Arbitrum deposit'
+      case '104':
+        return 'Arbitrum retry'
+      case '105':
+        return 'Arbitrum submit retryable'
+      case '106':
+        return 'Arbitrum internal'
       case '113':
         return 'EIP-712'
+      case '126':
+        return 'OP stack deposit'
     }
 
-    return 'unknown'
+    // "unknown" is the flag for a smart account we cannot decode, so a type
+    // without a name shows its number as explorers print it
+    return `Type 0x${Number(type).toString(16)}`
   }
+}
 
-  generateSmartAccountUsageForBlock(block: CountedBlock): Map<string, number> {
-    const smartAccountUsage = new Map<string, number>()
-
-    for (const tx of block.transactions) {
-      if (!tx.details) {
-        continue
-      }
-
-      traverseOperationTree(
-        tx.details,
-        smartAccountUsage,
-        (operation, smartAccountUsage) => {
-          // for now we assume that only ERC-4337 Entry Points can call smart accounts
-          if (
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_6_0 &&
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_7_0 &&
-            operation.contractAddress?.toLowerCase() !==
-              ENTRY_POINT_ADDRESS_0_8_0
-          ) {
-            return
-          }
-
-          for (const child of operation.children) {
-            if (child.methodName === 'contract_deployment') {
-              continue
-            }
-
-            if (child.methodSignature) {
-              const count = smartAccountUsage.get(child.methodSignature) ?? 0
-              smartAccountUsage.set(child.methodSignature, count + 1)
-            } else {
-              const count = smartAccountUsage.get('unknown') ?? 0
-              smartAccountUsage.set('unknown', count + 1)
-            }
-          }
-        },
-      )
+function readOperations(
+  rules: Method[],
+  calldata: string,
+): { method: Method; operations: Operation[] } | undefined {
+  for (const method of rules) {
+    try {
+      return { method, operations: method.count(calldata) }
+    } catch {
+      // The next rule for the selector may read it
     }
-
-    return smartAccountUsage
   }
 }

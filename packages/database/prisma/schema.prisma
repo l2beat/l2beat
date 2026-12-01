@@ -62,6 +62,25 @@ model LiveActivityBlock {
   @@index([projectId, timestamp])
 }
 
+/// User operations the UOPS counter could not decode: an ERC-4337 EntryPoint
+/// sent them to a smart account method it does not know, so each counted as
+/// one. Summed per chain, day and method selector while activity counts
+/// blocks, so a block counted again (after a reorg or a resync) adds again
+model UndecodedUops {
+  chain              String   @db.VarChar(255)
+  timestamp          DateTime @db.Timestamp(6)
+  selector           String   @db.VarChar(10)
+  count              Int
+  exampleTxHash      String   @db.VarChar(66)
+  exampleBlockNumber Int
+  /// The smart account the example user operation called
+  exampleAccount     String?  @db.VarChar(66)
+  /// The example user operation's calldata, unless it is too long to keep
+  exampleCalldata    String?
+
+  @@id([chain, timestamp, selector])
+}
+
 model AggregatedL2Cost {
   timestamp      DateTime @db.Timestamp(6)
   projectId      String   @db.VarChar(255)
