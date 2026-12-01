@@ -3,14 +3,16 @@
   "project": "aztecnetwork",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "650d02b956d5b489c7b2cdb0c019724ea0addd29"
+    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
   },
   "discoveredAt": 1794568254,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
-    "safe": { "name": "Safe", "kind": "project" }
+    "base": { "name": "Base Chain", "kind": "project" },
+    "safe": { "name": "Safe", "kind": "project" },
+    "zksync2": { "name": "ZKsync Era", "kind": "project" }
   },
   "reports": {
     "ackee-safe-1-4-0": {
@@ -69,6 +71,20 @@
       "date": "2025-11-12",
       "document": "aztecnetwork/reports/Cantina - Governance.pdf"
     },
+    "cantina-nitro-validator-2024-12": {
+      "collections": ["base"],
+      "title": "Nitro Validator Security Review",
+      "auditor": "Cantina",
+      "date": "2025-01-29",
+      "document": "base/reports/2024_12-Nitro_Validator-Cantina.pdf"
+    },
+    "cantina-nitro-validator-2026-07": {
+      "collections": ["base"],
+      "title": "nitro-validator [05294ec0] Security Review",
+      "auditor": "Cantina",
+      "date": "2026-08-03",
+      "document": "base/reports/2026_07-Nitro_Validator-Cantina.pdf"
+    },
     "cantina-payload-2026-03-05": {
       "collections": ["aztecnetwork"],
       "title": "Aztec PR 20865 Security Review (Alpha Upgrade Payload)",
@@ -83,6 +99,13 @@
       "date": "2025-11-12",
       "document": "aztecnetwork/reports/Cantina - Rollup Contracts.pdf"
     },
+    "cantina-staker-implementation-tge-payload-2026-01-22": {
+      "collections": ["aztecnetwork"],
+      "title": "Staker Implementation and TGE Payload Security Review",
+      "auditor": "Cantina",
+      "date": "2026-01-22",
+      "document": "aztecnetwork/reports/cantina-aztec-staker-implementation-and-tge-payload-2026-01.pdf"
+    },
     "certora-safe-1-5-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.5.0 Formal Verification and Audit",
@@ -96,6 +119,20 @@
       "auditor": "Certora",
       "date": "2024-08-23",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Library_Contracts_Audit_Report_1_4_1.pdf"
+    },
+    "codehawks-zksync-era-2024-10": {
+      "collections": ["zksync2"],
+      "title": "ZKsync Era CodeHawks Competitive Audit Report",
+      "auditor": "CodeHawks",
+      "date": "2024-12-02",
+      "document": "zksync2/reports/2024_10-codehawks-zksync-era.html"
+    },
+    "come-du-crest-zodiac-roles-v3-2026-08": {
+      "collections": ["_libs/safe"],
+      "title": "Zodiac V3 Audit",
+      "auditor": "Côme du Crest",
+      "date": "2026-08-06",
+      "document": "_libs/safe/reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.pdf"
     },
     "consensys-diligence-aztec-protocol-2019-04-08": {
       "collections": ["aztecnetwork"],
@@ -287,23 +324,17 @@
       "path": "l1-contracts/src/core/interfaces/ISlasher.sol",
       "blob": "00f60464b7d34116925fc30c7dbaeccc95323e49"
     },
-    "02de22859973": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/interfaces/IERC1363.sol",
-      "blob": "02de22859973a398a699ba415a57054c659ec78a"
-    },
-    "042c33a76a57": {
+    "051bf9bc7761": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/messagebridge/FeeJuicePortal.sol",
-      "blob": "042c33a76a572bd9b9d17909ed3cd7fa842629b9"
+      "path": "l1-contracts/src/governance/libraries/ProposalLib.sol",
+      "blob": "051bf9bc77615baa873a27192d5cdbbf304cd20b"
     },
-    "093bc17accb5": {
+    "0a4480af7813": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/governance/GSE.sol",
-      "blob": "093bc17accb5fe24a7a67b9b9134d708bcc93ab5"
+      "path": "l1-contracts/src/governance/libraries/AddressSnapshotLib.sol",
+      "blob": "0a4480af7813e58624ae8c154752c59e3a1fba34"
     },
     "0a76bbd52e26": {
       "repository": "AztecProtocol/aztec-packages",
@@ -317,12 +348,6 @@
       "path": "l1-contracts/src/periphery/SlashPayloadCloneable.sol",
       "blob": "0c139d518cdb77818ec5d839e4b41487406108fa"
     },
-    "0db7f4bd0326": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/RewardLib.sol",
-      "blob": "0db7f4bd03260c2ea02d1a584b7dd0bd25a43835"
-    },
     "0de878b7fb96": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
@@ -335,11 +360,29 @@
       "path": "contracts/utils/ReentrancyGuardTransient.sol",
       "blob": "0dfb2c31eb2ae20adc7687227ef978263482c799"
     },
-    "0efdf1eb88d4": {
+    "119b96c1c7fd": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/messagebridge/Outbox.sol",
-      "blob": "0efdf1eb88d40fd5d13048967325649c7e69ad52"
+      "path": "l1-contracts/src/alpha/AlphaVerifier.sol",
+      "blob": "119b96c1c7fd7ff3534322db83ef5f3c22528376"
+    },
+    "12b2d2ac69f5": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/interfaces/IRollup.sol",
+      "blob": "12b2d2ac69f5faca0259ce12007277a15c33a011"
+    },
+    "12c7c9a4360d": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/interfaces/IFeeJuicePortal.sol",
+      "blob": "12c7c9a4360d1d662f00d5a6d8e73aff8464f7dd"
+    },
+    "140a89e9953e": {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
+      "path": "contracts/interfaces/IERC1363.sol",
+      "blob": "140a89e9953ee9635c9c1924effdd2a3fb029b7e"
     },
     "1648f27f3de1": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -359,6 +402,18 @@
       "path": "l1-contracts/src/governance/libraries/DepositDelegationLib.sol",
       "blob": "178c0f0f95ce4bbb62fce7e128952b1de6e4516e"
     },
+    "193e5aa2911a": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/compressed-data/CheckpointLog.sol",
+      "blob": "193e5aa2911a3a91261d0141bfefdb0709d8af88"
+    },
+    "1a13aabeccbf": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/shared/libraries/BN254Lib.sol",
+      "blob": "1a13aabeccbf10e298cc74dc8f3385a3dd15bce6"
+    },
     "1d3a83dd0f27": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "5fd1781b1454fd1ef8e722282f86f9293cacf256",
@@ -371,11 +426,23 @@
       "path": "l1-contracts/src/core/libraries/crypto/MerkleLib.sol",
       "blob": "2503904a6615fec0dc9e32fc841caf3d0cb17c87"
     },
-    "2a6c93829734": {
+    "2567fce475a9": {
+      "repository": "Cyfrin/2024-10-zksync",
+      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
+      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/utils/structs/BitMaps.sol",
+      "blob": "2567fce475a93d9edc078a6ee3d0b279956d1095"
+    },
+    "27a4bd993097": {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
+      "path": "contracts/utils/math/Math.sol",
+      "blob": "27a4bd993097ccaa984f73e11cf9d1af28eccd46"
+    },
+    "28cd56e69a35": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/interfaces/IVerifier.sol",
-      "blob": "2a6c93829734ee76fe45f527c1d2d9c2ca7ed59d"
+      "path": "l1-contracts/src/core/libraries/rollup/ValidatorSelectionLib.sol",
+      "blob": "28cd56e69a359a730aaaaf8942db319de49b8ce1"
     },
     "2ba13dfc1b38": {
       "repository": "AztecProtocol/aztec-packages",
@@ -401,11 +468,23 @@
       "path": "l1-contracts/src/governance/proposer/GovernanceProposer.sol",
       "blob": "32ddd787a0765fd42af5c376bbdeef7ae23ed699"
     },
+    "374a01ce2d86": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/RollupOperationsExtLib.sol",
+      "blob": "374a01ce2d863b04d07030ccabb6657e3879702e"
+    },
     "398853ee11f0": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/core/libraries/rollup/ProposedHeaderLib.sol",
       "blob": "398853ee11f04f77ba2e851e4f7403d233e6e537"
+    },
+    "3c9e571ada28": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "70f004dc2ad19d1c0b80f8a481424dd23542f191",
+      "path": "l1-contracts/src/core/libraries/rollup/RewardLib.sol",
+      "blob": "3c9e571ada283d3f9c7f29c354bcc6fe902b6f72"
     },
     "40564d6a5cad": {
       "repository": "AztecProtocol/aztec-packages",
@@ -431,22 +510,22 @@
       "path": "contracts/utils/Errors.sol",
       "blob": "442fc18920f87e8d8923e8e86c4b3de6b529d01c"
     },
+    "45652489b2cb": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "b2742ee480de17eb6683413811251123c54c1d43",
+      "path": "l1-contracts/src/core/slashing/TallySlashingProposer.sol",
+      "blob": "45652489b2cbdf864bfa7bc20615da62198f3fff"
+    },
     "45b9993e244d": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/governance/interfaces/IGovernance.sol",
       "blob": "45b9993e244d841030de851072acbc48c60c7640"
     },
-    "467b04df1bbf": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/STFLib.sol",
-      "blob": "467b04df1bbf69e6a1fab2cc9454ebb5152af702"
-    },
     "47a9fd588556": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/interfaces/IERC5267.sol",
+      "repository": "Cyfrin/2024-10-zksync",
+      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
+      "path": "era-contracts/lib/murky/lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol",
       "blob": "47a9fd5885563f1d65a77f0847bdd91bfed9d17a"
     },
     "48105c55dcce": {
@@ -473,11 +552,11 @@
       "path": "contracts/utils/Context.sol",
       "blob": "4e535fe03c243f864568b8f4430c17c25dbadb47"
     },
-    "4e870eaf7b06": {
+    "51aa9b5178b5": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/governance/libraries/compressed-data/Proposal.sol",
-      "blob": "4e870eaf7b064cd67338fb08e401e55fb58e1253"
+      "path": "l1-contracts/src/core/libraries/rollup/ValidatorOperationsExtLib.sol",
+      "blob": "51aa9b5178b5e90ed8a27a83a0df4bef486b7a33"
     },
     "539d576ee794": {
       "repository": "AztecProtocol/aztec-packages",
@@ -485,29 +564,23 @@
       "path": "l1-contracts/src/core/interfaces/IEscapeHatch.sol",
       "blob": "539d576ee794dd210d6a5e9b956839f5cb7ea5e3"
     },
+    "5490b549914e": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/Rollup.sol",
+      "blob": "5490b549914e74295663b072754a2f68f51bc51b"
+    },
+    "55578e2f86eb": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/InvalidateLib.sol",
+      "blob": "55578e2f86ebdec617d5d1b40b00d51bca50f1f2"
+    },
     "581cc32880ef": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/core/interfaces/IValidatorSelection.sol",
       "blob": "581cc32880ef0231fa4391fbd1d2a683f5c9debf"
-    },
-    "58b1c7b687fb": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/governance/proposer/EmpireBase.sol",
-      "blob": "58b1c7b687fb601e247ff5326b370f7dfbf65197"
-    },
-    "5b62d2f077c0": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
-      "path": "contracts/utils/structs/BitMaps.sol",
-      "blob": "5b62d2f077c04f9748c489395c32c8a01c093247"
-    },
-    "5cfcd9c596bc": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/StakingLib.sol",
-      "blob": "5cfcd9c596bcbbaa4679f413cc8cd9cb586b9f4f"
     },
     "5d41be5fa7f3": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -527,23 +600,11 @@
       "path": "contracts/utils/structs/Checkpoints.sol",
       "blob": "5dbfabc2ad178e01780f6a6c7368e584313cf36c"
     },
-    "5dd03d5b11ed": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/ProposeLib.sol",
-      "blob": "5dd03d5b11ed1c5a811ba5c5dd69a545508c4289"
-    },
     "5f0c9eecd0f4": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/governance/GSEPayload.sol",
       "blob": "5f0c9eecd0f4a6ba39223523c06bd725c9f75449"
-    },
-    "5f30940dd61c": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/interfaces/IFeeJuicePortal.sol",
-      "blob": "5f30940dd61c6d1a03787a91660946ef1a2225e4"
     },
     "62f2fb18750b": {
       "repository": "AztecProtocol/aztec-packages",
@@ -563,23 +624,35 @@
       "path": "l1-contracts/src/mock/libraries/BlobLib.sol",
       "blob": "641a77f3cbd109a38edbef344577329c9a222243"
     },
-    "653ff4c18123": {
+    "65d8b236d3b8": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/FeeLib.sol",
-      "blob": "653ff4c18123f8d0bbf1dc40094682cae9d87595"
+      "path": "l1-contracts/src/core/RollupCore.sol",
+      "blob": "65d8b236d3b8fd85a4f962c1887f40f2589f6a44"
     },
-    "728892e5b245": {
+    "65e8f71c4067": {
       "repository": "AztecProtocol/aztec-packages",
-      "commit": "44e3f64839b6f60aa4f3443f60fb45fcf744e586",
-      "path": "l1-contracts/src/core/libraries/rollup/RewardLib.sol",
-      "blob": "728892e5b245adf71a0fe0d02b1804dac707ca39"
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/governance/proposer/EmpireBase.sol",
+      "blob": "65e8f71c40676c414bb4596eae9fd102a06ad8ec"
     },
-    "732cc02b109a": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/interfaces/IERC165.sol",
-      "blob": "732cc02b109aec16f55b6851bbdc1aaea463a5f5"
+    "67bce4ae00ab": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/ProposeLib.sol",
+      "blob": "67bce4ae00abaade47556dae85411c781ac0089c"
+    },
+    "6b6d4db4ad21": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/messagebridge/FeeJuicePortal.sol",
+      "blob": "6b6d4db4ad21880f023b73ef4e42e2e839d84ca5"
+    },
+    "6e1e461e3b48": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/EpochProofLib.sol",
+      "blob": "6e1e461e3b4868954e2e57dffd279c7b9b1e068c"
     },
     "74071d09b64e": {
       "repository": "AztecProtocol/aztec-packages",
@@ -587,11 +660,17 @@
       "path": "l1-contracts/src/core/libraries/HatchMath.sol",
       "blob": "74071d09b64ea24d457ea461735d37cb7275aaef"
     },
-    "7654772edad0": {
+    "74fb5538b08a": {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
+      "path": "contracts/utils/cryptography/MessageHashUtils.sol",
+      "blob": "74fb5538b08a1ace4fe789d07722c0dcf58711e8"
+    },
+    "7aa6554de409": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/messagebridge/Inbox.sol",
-      "blob": "7654772edad02dd188ad653bb824f1219abf8fc2"
+      "path": "l1-contracts/src/core/messagebridge/Outbox.sol",
+      "blob": "7aa6554de4092d43c5b7513308dbee23eac98114"
     },
     "7c97aa4c22da": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -611,11 +690,11 @@
       "path": "contracts/token/ERC20/IERC20.sol",
       "blob": "7d1019563f5af1dfe72a771bc4d5fac1ffc8afd9"
     },
-    "7ed828535483": {
+    "7f9f0e105623": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/ValidatorSelectionLib.sol",
-      "blob": "7ed8285354834e23f999a9c52bfbba8068e6fbe5"
+      "path": "l1-contracts/src/core/reward-boost/RewardBooster.sol",
+      "blob": "7f9f0e105623bb8b7b98961d1d6ee1253b8951c9"
     },
     "80196d8b3d81": {
       "repository": "AztecProtocol/aztec-packages",
@@ -629,11 +708,17 @@
       "path": "contracts/utils/ShortStrings.sol",
       "blob": "81d713d4bed045f5f83f431ef60dfb1c51012f40"
     },
-    "85a420b1a7b2": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/utils/math/Math.sol",
-      "blob": "85a420b1a7b262af6555743fc0a0b2d485f2bde7"
+    "844be6ba9468": {
+      "repository": "base/nitro-validator",
+      "commit": "7dd8c275b743783546a003a36a452ab65495b1fd",
+      "path": "src/ICertManager.sol",
+      "blob": "844be6ba9468ef5de589d21fcbf0b57ad5aff7df"
+    },
+    "89f4ed6e706d": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/messagebridge/Inbox.sol",
+      "blob": "89f4ed6e706d508920f413fba6c0febf1f6d65ae"
     },
     "8cfc6f04e45b": {
       "repository": "AztecProtocol/aztec-packages",
@@ -653,6 +738,12 @@
       "path": "contracts/proxy/Clones.sol",
       "blob": "91332ab9f7657e9dfd374e1ee5c4676e1facaf47"
     },
+    "9bfabe18436c": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/governance/libraries/compressed-data/Proposal.sol",
+      "blob": "9bfabe18436c533b264b34ff50c486495ab374b4"
+    },
     "9c803c445b8c": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
@@ -665,17 +756,17 @@
       "path": "l1-contracts/src/core/interfaces/IStaking.sol",
       "blob": "a0897d0d80517bf4f5c662548db634eaad4ddea5"
     },
-    "a0a58660049b": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/reward-boost/RewardBooster.sol",
-      "blob": "a0a58660049b3b372a2268871bd99903b1295e27"
-    },
     "a13ef2adff77": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/core/libraries/StakingQueue.sol",
       "blob": "a13ef2adff770d7145044c4c59bc8249c55a9b66"
+    },
+    "a1861fcfb7f5": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/STFLib.sol",
+      "blob": "a1861fcfb7f58b7c85f341d7c9ff9d2098a00bcd"
     },
     "a2c10f081f48": {
       "repository": "AztecProtocol/aztec-packages",
@@ -689,17 +780,17 @@
       "path": "l1-contracts/src/governance/libraries/CheckpointedUintLib.sol",
       "blob": "abaf7a34e29cd5afc3bc1e240b7fbeb1b0ef6062"
     },
+    "ae1f8277d3f1": {
+      "repository": "base/nitro-validator",
+      "commit": "05294ec098f7f38ef33b2d2470cfbbd08186b943",
+      "path": "src/CborDecode.sol",
+      "blob": "ae1f8277d3f1ea9e40e23939a73b83383006104b"
+    },
     "aebb10524a2c": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "f6fea85717b1a09300c7a783554696a0d6f3df12",
       "path": "contracts/utils/StorageSlot.sol",
       "blob": "aebb10524a2c82aa78ceb8394e5f3c1b0e5abeea"
-    },
-    "b06d085951ff": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/RollupCore.sol",
-      "blob": "b06d085951ff338e69d16d760746e0a883f00fce"
     },
     "b6404ae0d889": {
       "repository": "AztecProtocol/aztec-packages",
@@ -707,11 +798,11 @@
       "path": "l1-contracts/src/core/libraries/crypto/FrontierLib.sol",
       "blob": "b6404ae0d889d4b97a66fda4c2a742849831bb7a"
     },
-    "bb92716ec513": {
+    "bccd70c780ad": {
       "repository": "AztecProtocol/aztec-packages",
-      "commit": "b2742ee480de17eb6683413811251123c54c1d43",
-      "path": "l1-contracts/src/core/slashing/TallySlashingProposer.sol",
-      "blob": "bb92716ec513abf09432d40bbff55f6084ee9e5b"
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/RewardLib.sol",
+      "blob": "bccd70c780ad75cc0380450a76bfcf1224412e5a"
     },
     "bd96f6661dcb": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -719,17 +810,17 @@
       "path": "contracts/access/Ownable.sol",
       "blob": "bd96f6661dcbf7b2d4948823ac0e7bfb4ba31fb1"
     },
+    "bf22356d7748": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/governance/GSE.sol",
+      "blob": "bf22356d77485939225d80f11d17c94b68a7faf3"
+    },
     "c2e987200675": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/core/libraries/compressed-data/Tips.sol",
       "blob": "c2e987200675d330635c9ad8a2ed12eee50334bf"
-    },
-    "c31178b86de1": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/ValidatorOperationsExtLib.sol",
-      "blob": "c31178b86de1e78ba35461011656327f9e19ff62"
     },
     "ccb979f61c95": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -743,35 +834,23 @@
       "path": "l1-contracts/src/governance/interfaces/IEmpire.sol",
       "blob": "d45bf5daf7a3f45adf587694d82d67130d8c15da"
     },
+    "d4edfad284d8": {
+      "repository": "gnosisguild/zodiac-core",
+      "commit": "adeb727ced3479913056fb21f113163e0344e800",
+      "path": "contracts/interfaces/IERC165.sol",
+      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
+    },
     "d67377fb0412": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/shared/libraries/SignatureLib.sol",
       "blob": "d67377fb041235da12c5abb72ecee9670c77a04a"
     },
-    "d6df278c23b7": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/shared/libraries/BN254Lib.sol",
-      "blob": "d6df278c23b7c16df7046a284426a3e2dbe6705d"
-    },
-    "d8a4624825b8": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/governance/libraries/ProposalLib.sol",
-      "blob": "d8a4624825b82ba9a831c7add66d4d826db156b4"
-    },
     "d8c056c72974": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "474754f58e7ce6a6e0350306f4c144d0a9ee8d14",
       "path": "l1-contracts/src/core/interfaces/IValidatorSelection.sol",
       "blob": "d8c056c72974dca1d32d91c81f88d6d512b09e7c"
-    },
-    "dd164aeb8cf5": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/interfaces/IRollup.sol",
-      "blob": "dd164aeb8cf5f39a249142839db7aefca1a79ab2"
     },
     "df0339b42dd3": {
       "repository": "AztecProtocol/aztec-packages",
@@ -785,12 +864,6 @@
       "path": "l1-contracts/src/governance/interfaces/IProposerPayload.sol",
       "blob": "df3ecc28fd41dd08244235591399ebab56b6165d"
     },
-    "dfe71d68ce5c": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/Rollup.sol",
-      "blob": "dfe71d68ce5cbc0f2102f4d839b4f6bed2fcdefe"
-    },
     "e07ff65394a6": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
@@ -803,23 +876,23 @@
       "path": "contracts/utils/Panic.sol",
       "blob": "e168824d34b3f0ba0be33317fb34b9e74fc148b6"
     },
-    "e1cbccb65ecc": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/utils/cryptography/MessageHashUtils.sol",
-      "blob": "e1cbccb65ecc7b8870462651e7f0878ee4d1fc5c"
-    },
     "e2e5fa99ba44": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/governance/libraries/Errors.sol",
       "blob": "e2e5fa99ba449d12cd24141f017a02d50d79d66c"
     },
-    "f0dd0f262385": {
+    "ea116b51c1bf": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/InvalidateLib.sol",
-      "blob": "f0dd0f262385317212a3a21d646a02a5e3ea22c7"
+      "path": "l1-contracts/src/core/libraries/rollup/FeeLib.sol",
+      "blob": "ea116b51c1bf4352be0eda07d9bd5e75eeb84076"
+    },
+    "ef8c043c9499": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/BlobLib.sol",
+      "blob": "ef8c043c949943433619d58aa2e5864ea9ab4bd8"
     },
     "f0f9137bc8d5": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -839,12 +912,6 @@
       "path": "l1-contracts/src/core/libraries/crypto/SampleLib.sol",
       "blob": "f21f006a33dee2ed7303ebdd03e573e4728e0846"
     },
-    "f6fd3e4ae100": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/governance/libraries/AddressSnapshotLib.sol",
-      "blob": "f6fd3e4ae1001ecdf21fa3239b56f6a88fd56afd"
-    },
     "f87c7b201902": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
@@ -857,35 +924,17 @@
       "path": "l1-contracts/src/governance/libraries/compressed-data/Ballot.sol",
       "blob": "f8f992c1d5ae3e55a7f3cafbcc4a98b53ff4cb1e"
     },
+    "f9e6fa005379": {
+      "repository": "AztecProtocol/aztec-packages",
+      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
+      "path": "l1-contracts/src/core/libraries/rollup/StakingLib.sol",
+      "blob": "f9e6fa005379a86e689106fd741520dd5a3b3197"
+    },
     "faf1299a90e6": {
       "repository": "AztecProtocol/aztec-packages",
       "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
       "path": "l1-contracts/src/core/libraries/rollup/RewardExtLib.sol",
       "blob": "faf1299a90e65f82845ac509e90b36c7b10e5b67"
-    },
-    "fb5d1e926ca2": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/EpochProofLib.sol",
-      "blob": "fb5d1e926ca21ba35c7f4df5d9e498865f13a1d9"
-    },
-    "fbafe8cf31f3": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/RollupOperationsExtLib.sol",
-      "blob": "fbafe8cf31f3f00ecc649ba1dd702f94ecbf12d3"
-    },
-    "fc84444885ee": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/compressed-data/CheckpointLog.sol",
-      "blob": "fc84444885ee3590279b958edeca98cf961b0537"
-    },
-    "fdb8a87fe0f7": {
-      "repository": "AztecProtocol/aztec-packages",
-      "commit": "ed3f61d61745bcd895056ee49e4c6a849928d19e",
-      "path": "l1-contracts/src/core/libraries/rollup/BlobLib.sol",
-      "blob": "fdb8a87fe0f77e90f30360f3247ffd1fca1f7dae"
     },
     "ffd39d9a46c3": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -900,7 +949,7 @@
       "kind": "interface",
       "lines": 3,
       "status": "identical",
-      "audited": { "object": "2a6c93829734", "lines": [5, 7] },
+      "audited": { "object": "119b96c1c7fd", "lines": [136, 138] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -918,7 +967,7 @@
       "kind": "interface",
       "lines": 4,
       "status": "identical",
-      "audited": { "object": "a0a58660049b", "lines": [30, 33] },
+      "audited": { "object": "7f9f0e105623", "lines": [30, 33] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -1042,7 +1091,7 @@
       "kind": "interface",
       "lines": 4,
       "status": "identical",
-      "audited": { "object": "a0a58660049b", "lines": [35, 38] },
+      "audited": { "object": "7f9f0e105623", "lines": [35, 38] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -1502,10 +1551,10 @@
       "kind": "library",
       "lines": 678,
       "status": "differs",
-      "audited": { "object": "85a420b1a7b2", "lines": [12, 685] },
+      "audited": { "object": "27a4bd993097", "lines": [12, 707] },
       "reports": ["contracts__audits__2024-12-v5.2"],
       "added": [[528, 536], [538, 566]],
-      "removed": [[528, 528, 562]],
+      "removed": [[528, 550, 584]],
       "covered": 668
     },
     "5801f970036e": {
@@ -1513,7 +1562,7 @@
       "kind": "contract",
       "lines": 98,
       "status": "differs",
-      "audited": { "object": "a0a58660049b", "lines": [45, 133] },
+      "audited": { "object": "7f9f0e105623", "lines": [45, 133] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -1539,7 +1588,10 @@
       "lines": 169,
       "status": "identical",
       "audited": { "object": "175db7358095", "lines": [12, 180] },
-      "reports": ["contracts__audits__2025-07-v5.4"]
+      "reports": [
+        "contracts__audits__2024-12-v5.2",
+        "contracts__audits__2025-07-v5.4"
+      ]
     },
     "b7e470aa4499": {
       "name": "SignatureLib",
@@ -1598,7 +1650,7 @@
       "kind": "library",
       "lines": 34,
       "status": "identical",
-      "audited": { "object": "fc84444885ee", "lines": [50, 87] },
+      "audited": { "object": "193e5aa2911a", "lines": [50, 83] },
       "reports": ["cantina-payload-2026-03-05"]
     },
     "e730ab060eed": {
@@ -1620,7 +1672,8 @@
       "audited": { "object": "62f2fb18750b", "lines": [10, 71] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
-        "cantina-payload-2026-03-05"
+        "cantina-payload-2026-03-05",
+        "cantina-rollup-contracts-2025-11-12"
       ]
     },
     "bfa0b41d1854": {
@@ -1666,7 +1719,7 @@
       "kind": "interface",
       "lines": 51,
       "status": "differs",
-      "audited": { "object": "dd164aeb8cf5", "lines": [108, 160] },
+      "audited": { "object": "12b2d2ac69f5", "lines": [106, 158] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -1710,7 +1763,7 @@
       "kind": "interface",
       "lines": 3,
       "status": "identical",
-      "audited": { "object": "2a6c93829734", "lines": [5, 7] },
+      "audited": { "object": "119b96c1c7fd", "lines": [136, 138] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -1722,7 +1775,7 @@
       "kind": "interface",
       "lines": 86,
       "status": "differs",
-      "audited": { "object": "dd164aeb8cf5", "lines": [162, 248] },
+      "audited": { "object": "12b2d2ac69f5", "lines": [160, 246] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[31, 31], [78, 81]],
       "removed": [[31, 31, 31], [85, 84, 85]],
@@ -1733,7 +1786,7 @@
       "kind": "interface",
       "lines": 18,
       "status": "identical",
-      "audited": { "object": "5f30940dd61c", "lines": [9, 28] },
+      "audited": { "object": "12c7c9a4360d", "lines": [9, 26] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -1762,7 +1815,7 @@
       "kind": "library",
       "lines": 321,
       "status": "differs",
-      "audited": { "object": "467b04df1bbf", "lines": [81, 402] },
+      "audited": { "object": "a1861fcfb7f5", "lines": [79, 396] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[30, 33]],
       "removed": [[30, 30, 30]],
@@ -1773,20 +1826,15 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "732cc02b109a", "lines": [5, 15] },
-      "reports": [
-        "ackee-safe-1-4-0",
-        "ackee-safe-1-5-0",
-        "certora-safe-1-5-0",
-        "certora-safe-library-contracts-1-4-1"
-      ]
+      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
     },
     "ba18d750e681": {
       "name": "IERC1363",
       "kind": "interface",
       "lines": 71,
       "status": "identical",
-      "audited": { "object": "02de22859973", "lines": [16, 86] },
+      "audited": { "object": "140a89e9953e", "lines": [16, 86] },
       "reports": [
         "contracts__audits__2024-10-v5.1",
         "contracts__audits__2024-12-v5.2"
@@ -1805,8 +1853,11 @@
       "kind": "library",
       "lines": 43,
       "status": "differs",
-      "audited": { "object": "5b62d2f077c0", "lines": [18, 60] },
-      "reports": ["contracts__audits__2023-10-v5.0"],
+      "audited": { "object": "2567fce475a9", "lines": [9, 51] },
+      "reports": [
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0"
+      ],
       "added": [[2, 2]],
       "removed": [[2, 2, 2]],
       "covered": 42
@@ -1816,7 +1867,7 @@
       "kind": "library",
       "lines": 5,
       "status": "identical",
-      "audited": { "object": "0db7f4bd0326", "lines": [24, 28] },
+      "audited": { "object": "bccd70c780ad", "lines": [22, 26] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -1828,7 +1879,7 @@
       "kind": "library",
       "lines": 231,
       "status": "differs",
-      "audited": { "object": "728892e5b245", "lines": [65, 282] },
+      "audited": { "object": "3c9e571ada28", "lines": [64, 281] },
       "reports": ["cantina-rollup-contracts-2025-11-12"],
       "added": [
         [14, 34],
@@ -1920,6 +1971,7 @@
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
         "cantina-rollup-contracts-2025-11-12",
+        "cantina-staker-implementation-tge-payload-2026-01-22",
         "veridise-governance-2025-10-13"
       ]
     },
@@ -1928,7 +1980,7 @@
       "kind": "library",
       "lines": 110,
       "status": "identical",
-      "audited": { "object": "4e870eaf7b06", "lines": [44, 153] },
+      "audited": { "object": "9bfabe18436c", "lines": [44, 153] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -1939,7 +1991,7 @@
       "kind": "library",
       "lines": 102,
       "status": "identical",
-      "audited": { "object": "d8a4624825b8", "lines": [91, 192] },
+      "audited": { "object": "051bf9bc7761", "lines": [91, 192] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -2014,7 +2066,7 @@
       "kind": "interface",
       "lines": 27,
       "status": "identical",
-      "audited": { "object": "093bc17accb5", "lines": [38, 64] },
+      "audited": { "object": "bf22356d7748", "lines": [39, 65] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2025,7 +2077,7 @@
       "kind": "interface",
       "lines": 26,
       "status": "identical",
-      "audited": { "object": "093bc17accb5", "lines": [66, 91] },
+      "audited": { "object": "bf22356d7748", "lines": [67, 92] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -2039,6 +2091,7 @@
       "status": "identical",
       "audited": { "object": "4e535fe03c24", "lines": [16, 28] },
       "reports": [
+        "codehawks-zksync-era-2024-10",
         "contracts__audits__2024-10-v5.1",
         "contracts__audits__2024-12-v5.2",
         "contracts__audits__2025-04-v5.3"
@@ -2071,7 +2124,7 @@
       "kind": "library",
       "lines": 272,
       "status": "identical",
-      "audited": { "object": "d6df278c23b7", "lines": [29, 311] },
+      "audited": { "object": "1a13aabeccbf", "lines": [29, 304] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2093,7 +2146,7 @@
       "kind": "library",
       "lines": 213,
       "status": "identical",
-      "audited": { "object": "f6fd3e4ae100", "lines": [44, 260] },
+      "audited": { "object": "0a4480af7813", "lines": [44, 256] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -2121,7 +2174,7 @@
       "kind": "contract",
       "lines": 538,
       "status": "differs",
-      "audited": { "object": "093bc17accb5", "lines": [121, 659] },
+      "audited": { "object": "bf22356d7748", "lines": [122, 660] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2169,7 +2222,7 @@
       "kind": "contract",
       "lines": 210,
       "status": "differs",
-      "audited": { "object": "093bc17accb5", "lines": [661, 870] },
+      "audited": { "object": "bf22356d7748", "lines": [662, 871] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2241,7 +2294,10 @@
       "lines": 23,
       "status": "identical",
       "audited": { "object": "47a9fd588556", "lines": [6, 28] },
-      "reports": ["contracts__audits__2024-12-v5.2"]
+      "reports": [
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2024-12-v5.2"
+      ]
     },
     "ed25952f120e": {
       "name": "StorageSlot",
@@ -2286,7 +2342,7 @@
       "kind": "library",
       "lines": 70,
       "status": "identical",
-      "audited": { "object": "e1cbccb65ecc", "lines": [15, 84] },
+      "audited": { "object": "74fb5538b08a", "lines": [15, 84] },
       "reports": ["contracts__audits__2024-12-v5.2"]
     },
     "84e56c4762be": {
@@ -2305,7 +2361,7 @@
       "kind": "abstract",
       "lines": 212,
       "status": "differs",
-      "audited": { "object": "58b1c7b687fb", "lines": [109, 325] },
+      "audited": { "object": "65e8f71c4067", "lines": [107, 323] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2400,7 +2456,7 @@
       "kind": "library",
       "lines": 636,
       "status": "differs",
-      "audited": { "object": "5cfcd9c596bc", "lines": [96, 642] },
+      "audited": { "object": "f9e6fa005379", "lines": [92, 638] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2444,7 +2500,7 @@
       "kind": "library",
       "lines": 634,
       "status": "differs",
-      "audited": { "object": "7ed828535483", "lines": [100, 727] },
+      "audited": { "object": "28cd56e69a35", "lines": [95, 722] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2489,7 +2545,7 @@
       "kind": "library",
       "lines": 175,
       "status": "identical",
-      "audited": { "object": "fdb8a87fe0f7", "lines": [37, 212] },
+      "audited": { "object": "ef8c043c9499", "lines": [36, 211] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2515,7 +2571,7 @@
       "kind": "library",
       "lines": 420,
       "status": "differs",
-      "audited": { "object": "fb5d1e926ca2", "lines": [62, 453] },
+      "audited": { "object": "6e1e461e3b48", "lines": [59, 450] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [71, 75],
@@ -2578,7 +2634,7 @@
       "kind": "library",
       "lines": 370,
       "status": "differs",
-      "audited": { "object": "653ff4c18123", "lines": [90, 452] },
+      "audited": { "object": "ea116b51c1bf", "lines": [90, 449] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2594,13 +2650,13 @@
         [250, 250]
       ],
       "removed": [
-        [62, 47, 47],
-        [122, 89, 89],
-        [139, 106, 107],
-        [141, 110, 110],
-        [163, 132, 135],
-        [217, 194, 198],
-        [232, 214, 216]
+        [62, 48, 48],
+        [122, 90, 90],
+        [139, 107, 108],
+        [141, 111, 111],
+        [163, 133, 136],
+        [217, 195, 199],
+        [232, 215, 217]
       ],
       "covered": 342
     },
@@ -2609,7 +2665,7 @@
       "kind": "library",
       "lines": 291,
       "status": "differs",
-      "audited": { "object": "5dd03d5b11ed", "lines": [109, 411] },
+      "audited": { "object": "67bce4ae00ab", "lines": [108, 410] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [70, 71],
@@ -2637,7 +2693,7 @@
       "kind": "library",
       "lines": 66,
       "status": "differs",
-      "audited": { "object": "fbafe8cf31f3", "lines": [36, 101] },
+      "audited": { "object": "374a01ce2d86", "lines": [36, 101] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[48, 48], [51, 51], [59, 59], [63, 63]],
       "removed": [[48, 48, 48], [51, 51, 51], [59, 59, 59], [63, 63, 63]],
@@ -2661,7 +2717,10 @@
       "lines": 76,
       "status": "identical",
       "audited": { "object": "ffd39d9a46c3", "lines": [17, 92] },
-      "reports": ["contracts__audits__2024-12-v5.2"]
+      "reports": [
+        "contracts__audits__2024-10-v5.1",
+        "contracts__audits__2024-12-v5.2"
+      ]
     },
     "eaafae4a5d71": {
       "name": "Clones",
@@ -2695,7 +2754,7 @@
       "kind": "contract",
       "lines": 163,
       "status": "differs",
-      "audited": { "object": "0efdf1eb88d4", "lines": [28, 148] },
+      "audited": { "object": "7aa6554de409", "lines": [27, 147] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [3, 16],
@@ -2736,7 +2795,7 @@
       "kind": "contract",
       "lines": 64,
       "status": "identical",
-      "audited": { "object": "042c33a76a57", "lines": [16, 79] },
+      "audited": { "object": "6b6d4db4ad21", "lines": [15, 78] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -2760,13 +2819,13 @@
       "kind": "contract",
       "lines": 160,
       "status": "differs",
-      "audited": { "object": "7654772edad0", "lines": [22, 201] },
+      "audited": { "object": "89f4ed6e706d", "lines": [21, 198] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
       ],
       "added": [],
-      "removed": [[63, 65, 65], [139, 144, 158]],
+      "removed": [[63, 65, 65], [139, 142, 156]],
       "covered": 160
     },
     "abbd7aac31d7": {
@@ -2823,8 +2882,8 @@
       "lines": 1118,
       "status": "differs",
       "audited": {
-        "object": "bb92716ec513",
-        "lines": [87, 1251],
+        "object": "45652489b2cb",
+        "lines": [87, 1247],
         "name": "TallySlashingProposer"
       },
       "reports": ["cantina-payload-2026-03-05"],
@@ -2878,8 +2937,8 @@
         [547, 567, 568],
         [624, 645, 645],
         [693, 714, 714],
-        [983, 1013, 1015],
-        [1029, 1061, 1061]
+        [983, 1009, 1011],
+        [1029, 1057, 1057]
       ],
       "covered": 1086
     },
@@ -2928,7 +2987,7 @@
       "kind": "contract",
       "lines": 538,
       "status": "identical",
-      "audited": { "object": "093bc17accb5", "lines": [121, 659] },
+      "audited": { "object": "bf22356d7748", "lines": [122, 660] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2939,7 +2998,7 @@
       "kind": "contract",
       "lines": 210,
       "status": "identical",
-      "audited": { "object": "093bc17accb5", "lines": [661, 870] },
+      "audited": { "object": "bf22356d7748", "lines": [662, 871] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -2990,7 +3049,7 @@
       "kind": "contract",
       "lines": 64,
       "status": "differs",
-      "audited": { "object": "042c33a76a57", "lines": [16, 79] },
+      "audited": { "object": "6b6d4db4ad21", "lines": [15, 78] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05",
@@ -3005,7 +3064,7 @@
       "kind": "contract",
       "lines": 160,
       "status": "differs",
-      "audited": { "object": "7654772edad0", "lines": [22, 201] },
+      "audited": { "object": "89f4ed6e706d", "lines": [21, 198] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3013,9 +3072,9 @@
       "added": [[59, 62], [121, 121], [124, 124]],
       "removed": [
         [59, 61, 65],
-        [121, 127, 127],
-        [124, 130, 130],
-        [139, 144, 158]
+        [121, 125, 125],
+        [124, 128, 128],
+        [139, 142, 156]
       ],
       "covered": 154
     },
@@ -3038,7 +3097,7 @@
       "kind": "contract",
       "lines": 163,
       "status": "differs",
-      "audited": { "object": "0efdf1eb88d4", "lines": [28, 148] },
+      "audited": { "object": "7aa6554de409", "lines": [27, 147] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [3, 16],
@@ -3112,7 +3171,7 @@
       "kind": "abstract",
       "lines": 212,
       "status": "identical",
-      "audited": { "object": "58b1c7b687fb", "lines": [109, 325] },
+      "audited": { "object": "65e8f71c4067", "lines": [107, 323] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3136,7 +3195,7 @@
       "kind": "library",
       "lines": 636,
       "status": "differs",
-      "audited": { "object": "5cfcd9c596bc", "lines": [96, 642] },
+      "audited": { "object": "f9e6fa005379", "lines": [92, 638] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3231,10 +3290,10 @@
       "kind": "library",
       "lines": 321,
       "status": "differs",
-      "audited": { "object": "467b04df1bbf", "lines": [81, 402] },
+      "audited": { "object": "a1861fcfb7f5", "lines": [79, 396] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[30, 33], [168, 168], [256, 256]],
-      "removed": [[30, 30, 30], [168, 169, 169], [256, 257, 257]],
+      "removed": [[30, 30, 30], [168, 165, 165], [256, 253, 253]],
       "covered": 318
     },
     "1fba7fd40ecc": {
@@ -3257,7 +3316,7 @@
       "kind": "library",
       "lines": 634,
       "status": "differs",
-      "audited": { "object": "7ed828535483", "lines": [100, 727] },
+      "audited": { "object": "28cd56e69a35", "lines": [95, 722] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3307,7 +3366,7 @@
       "kind": "library",
       "lines": 213,
       "status": "differs",
-      "audited": { "object": "f0dd0f262385", "lines": [56, 270] },
+      "audited": { "object": "55578e2f86eb", "lines": [54, 268] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [40, 40],
@@ -3339,7 +3398,7 @@
       "kind": "library",
       "lines": 178,
       "status": "differs",
-      "audited": { "object": "c31178b86de1", "lines": [33, 206] },
+      "audited": { "object": "51aa9b5178b5", "lines": [32, 205] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[2, 13], [65, 68]],
       "removed": [[2, 2, 9], [65, 61, 64]],
@@ -3350,7 +3409,7 @@
       "kind": "library",
       "lines": 175,
       "status": "differs",
-      "audited": { "object": "fdb8a87fe0f7", "lines": [37, 212] },
+      "audited": { "object": "ef8c043c9499", "lines": [36, 211] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3364,7 +3423,7 @@
       "kind": "library",
       "lines": 370,
       "status": "differs",
-      "audited": { "object": "653ff4c18123", "lines": [90, 452] },
+      "audited": { "object": "ea116b51c1bf", "lines": [90, 449] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3384,15 +3443,15 @@
       ],
       "removed": [
         [51, 36, 36],
-        [62, 47, 47],
-        [122, 89, 89],
-        [136, 103, 103],
-        [139, 106, 107],
-        [141, 110, 110],
-        [163, 132, 135],
-        [217, 194, 198],
-        [232, 214, 216],
-        [254, 238, 238]
+        [62, 48, 48],
+        [122, 90, 90],
+        [136, 104, 104],
+        [139, 107, 108],
+        [141, 111, 111],
+        [163, 133, 136],
+        [217, 195, 199],
+        [232, 215, 217],
+        [254, 239, 239]
       ],
       "covered": 339
     },
@@ -3401,7 +3460,7 @@
       "kind": "contract",
       "lines": 98,
       "status": "differs",
-      "audited": { "object": "a0a58660049b", "lines": [45, 133] },
+      "audited": { "object": "7f9f0e105623", "lines": [45, 133] },
       "reports": [
         "cantina-escape-hatch-2026-02-24",
         "cantina-payload-2026-03-05"
@@ -3415,7 +3474,7 @@
       "kind": "library",
       "lines": 231,
       "status": "differs",
-      "audited": { "object": "728892e5b245", "lines": [65, 282] },
+      "audited": { "object": "3c9e571ada28", "lines": [64, 281] },
       "reports": ["cantina-rollup-contracts-2025-11-12"],
       "added": [
         [14, 34],
@@ -3446,7 +3505,7 @@
       "kind": "library",
       "lines": 291,
       "status": "differs",
-      "audited": { "object": "5dd03d5b11ed", "lines": [109, 411] },
+      "audited": { "object": "67bce4ae00ab", "lines": [108, 410] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [70, 71],
@@ -3504,7 +3563,7 @@
       "kind": "library",
       "lines": 420,
       "status": "differs",
-      "audited": { "object": "fb5d1e926ca2", "lines": [62, 453] },
+      "audited": { "object": "6e1e461e3b48", "lines": [59, 450] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [57, 57],
@@ -3557,7 +3616,7 @@
       "kind": "library",
       "lines": 66,
       "status": "differs",
-      "audited": { "object": "fbafe8cf31f3", "lines": [36, 101] },
+      "audited": { "object": "374a01ce2d86", "lines": [36, 101] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[40, 40], [48, 48], [51, 51], [59, 59], [63, 63]],
       "removed": [
@@ -3591,7 +3650,10 @@
       "lines": 76,
       "status": "differs",
       "audited": { "object": "ffd39d9a46c3", "lines": [17, 92] },
-      "reports": ["contracts__audits__2024-12-v5.2"],
+      "reports": [
+        "contracts__audits__2024-10-v5.1",
+        "contracts__audits__2024-12-v5.2"
+      ],
       "added": [[22, 22], [37, 37]],
       "removed": [[22, 22, 22], [37, 37, 37]],
       "covered": 74
@@ -3625,7 +3687,7 @@
       "kind": "contract",
       "lines": 454,
       "status": "differs",
-      "audited": { "object": "b06d085951ff", "lines": [184, 657] },
+      "audited": { "object": "65d8b236d3b8", "lines": [181, 654] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [
         [46, 46],
@@ -3659,10 +3721,10 @@
       "kind": "contract",
       "lines": 681,
       "status": "differs",
-      "audited": { "object": "dfe71d68ce5c", "lines": [60, 727] },
+      "audited": { "object": "5490b549914e", "lines": [60, 723] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[152, 161], [240, 240], [243, 243], [501, 512], [545, 552]],
-      "removed": [[240, 239, 239], [243, 242, 242], [533, 520, 527]],
+      "removed": [[240, 235, 235], [243, 238, 238], [533, 516, 523]],
       "covered": 656
     },
     "67aa18e10ea9": {
@@ -3716,13 +3778,23 @@
       "name": "ICertManager",
       "kind": "interface",
       "lines": 13,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "844be6ba9468", "lines": [4, 20] },
+      "reports": ["cantina-nitro-validator-2024-12"],
+      "added": [[8, 11]],
+      "removed": [[8, 8, 15]],
+      "covered": 11
     },
     "fe4101bce7a3": {
       "name": "LibCborElement",
       "kind": "library",
       "lines": 42,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "ae1f8277d3f1", "lines": [8, 49] },
+      "reports": [
+        "cantina-nitro-validator-2024-12",
+        "cantina-nitro-validator-2026-07"
+      ]
     },
     "774dca79c899": {
       "name": "INitroValidator",
@@ -3759,7 +3831,7 @@
       "kind": "library",
       "lines": 213,
       "status": "differs",
-      "audited": { "object": "f0dd0f262385", "lines": [56, 270] },
+      "audited": { "object": "55578e2f86eb", "lines": [54, 268] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[183, 183]],
       "removed": [[6, 6, 6], [183, 185, 185]],
@@ -3770,7 +3842,7 @@
       "kind": "library",
       "lines": 178,
       "status": "differs",
-      "audited": { "object": "c31178b86de1", "lines": [33, 206] },
+      "audited": { "object": "51aa9b5178b5", "lines": [32, 205] },
       "reports": ["cantina-payload-2026-03-05"],
       "added": [[2, 13], [65, 68], [150, 150]],
       "removed": [[2, 2, 9], [65, 61, 64], [150, 146, 146]],
@@ -5032,8 +5104,8 @@
         "timestamp": 1782803327,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 321, "differs": 45, "none": 6 },
-        "lines": { "total": 29316, "covered": 28092 },
+        "units": { "identical": 321, "differs": 48, "none": 6 },
+        "lines": { "total": 29445, "covered": 28218 },
         "reports": [
           "ackee-safe-1-4-0",
           "ackee-safe-1-5-0",
@@ -5042,8 +5114,10 @@
           "cantina-governance-2025-11-12",
           "cantina-payload-2026-03-05",
           "cantina-rollup-contracts-2025-11-12",
+          "cantina-staker-implementation-tge-payload-2026-01-22",
           "certora-safe-1-5-0",
           "certora-safe-library-contracts-1-4-1",
+          "codehawks-zksync-era-2024-10",
           "contracts__audits__2023-10-v5.0",
           "contracts__audits__2024-10-v5.1",
           "contracts__audits__2024-12-v5.2",
@@ -5055,11 +5129,19 @@
         ]
       },
       {
+        "timestamp": 1785974400,
+        "contracts": 7,
+        "withoutSource": 0,
+        "units": { "identical": 321, "differs": 48, "none": 6 },
+        "lines": { "total": 29445, "covered": 28218 },
+        "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      },
+      {
         "timestamp": 1790298635,
         "contracts": 8,
         "withoutSource": 0,
-        "units": { "identical": 365, "differs": 48, "none": 14 },
-        "lines": { "total": 32728, "covered": 30199 },
+        "units": { "identical": 366, "differs": 51, "none": 13 },
+        "lines": { "total": 32857, "covered": 30367 },
         "changes": [
           {
             "address": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
@@ -5072,8 +5154,8 @@
         "timestamp": 1791316739,
         "contracts": 9,
         "withoutSource": 0,
-        "units": { "identical": 409, "differs": 51, "none": 22 },
-        "lines": { "total": 36141, "covered": 32306 },
+        "units": { "identical": 411, "differs": 54, "none": 20 },
+        "lines": { "total": 36270, "covered": 32516 },
         "changes": [
           {
             "address": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
@@ -5086,8 +5168,8 @@
         "timestamp": 1794568254,
         "contracts": 9,
         "withoutSource": 0,
-        "units": { "identical": 409, "differs": 51, "none": 22 },
-        "lines": { "total": 36141, "covered": 32306 }
+        "units": { "identical": 411, "differs": 54, "none": 20 },
+        "lines": { "total": 36270, "covered": 32516 }
       }
     ],
     "undatedReports": []

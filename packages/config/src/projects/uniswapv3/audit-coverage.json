@@ -3,21 +3,66 @@
   "project": "uniswapv3",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "650d02b956d5b489c7b2cdb0c019724ea0addd29"
+    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
   },
   "discoveredAt": 1786913047,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "_libs/solmate": { "name": "Solmate", "kind": "library" },
+    "arbitrum": { "name": "Arbitrum One", "kind": "project" },
     "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
+    "celo": { "name": "Celo", "kind": "project" },
     "compound": { "name": "Compound", "kind": "project" },
     "roninnetwork": { "name": "Ronin", "kind": "project" },
     "safe": { "name": "Safe", "kind": "project" },
-    "uniswapv2": { "name": "Uniswap V2", "kind": "project" },
-    "uniswapv3": { "name": "Uniswap V3", "kind": "project" }
+    "starknet": { "name": "Starknet", "kind": "project" },
+    "uniswapv3": { "name": "Uniswap V3", "kind": "project" },
+    "zksync2": { "name": "ZKsync Era", "kind": "project" }
   },
   "reports": {
+    "abdk-uniswap-permit2-2022-11": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap Permit2 Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2022-11-16",
+      "document": "uniswapv3/reports/abdk-uniswap-permit2-2022-11.pdf"
+    },
+    "abdk-uniswap-token-launcher-2025-11": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap Token Launcher Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2025-11-14",
+      "document": "uniswapv3/reports/abdk-uniswap-token-launcher-2025-11.pdf"
+    },
+    "abdk-uniswap-twap-auction-2025-11": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap TWAP Auction Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2025-11-14",
+      "document": "uniswapv3/reports/abdk-uniswap-twap-auction-2025-11.pdf"
+    },
+    "abdk-uniswap-uniswapx-2023-07": {
+      "collections": ["uniswapv3"],
+      "title": "UniswapX Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2023-07-17",
+      "document": "uniswapv3/reports/abdk-uniswap-uniswapx-2023-07.pdf"
+    },
+    "abdk-uniswap-uniswapx-v1.1-2023-07": {
+      "collections": ["uniswapv3"],
+      "title": "UniswapX v.1.1 Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2023-07-27",
+      "document": "uniswapv3/reports/abdk-uniswap-uniswapx-v1.1-2023-07.pdf"
+    },
+    "abdk-uniswap-universal-router-2022-11": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap Universal Router Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2022-11-17",
+      "document": "uniswapv3/reports/abdk-uniswap-universal-router-2022-11.pdf"
+    },
     "abdk-uniswap-v3-core-2021-03": {
       "collections": ["uniswapv3"],
       "title": "ABDK Consulting Smart Contract Audit: Uniswap V3",
@@ -31,6 +76,20 @@
       "auditor": "ABDK Consulting",
       "date": "2021-05-04",
       "document": "uniswapv3/reports/audit-3.pdf"
+    },
+    "abdk-uniswap-v4-core-2024-09": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap v4-core Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2024-09-05",
+      "document": "uniswapv3/reports/abdk-uniswap-v4-core-2024-09.pdf"
+    },
+    "abdk-uniswap-v4-periphery-universal-router-2024-09": {
+      "collections": ["uniswapv3"],
+      "title": "Uniswap v4-periphery and Universal Router Audit",
+      "auditor": "ABDK Consulting",
+      "date": "2024-09-05",
+      "document": "uniswapv3/reports/abdk-uniswap-v4-periphery-universal-router-2024-09.pdf"
     },
     "ackee-safe-1-4-0": {
       "collections": ["_libs/safe", "safe"],
@@ -66,6 +125,48 @@
       "auditor": "Code4rena",
       "date": "2024-11-25",
       "document": "roninnetwork/reports/Code4rena - Ronin Katana v3.html"
+    },
+    "code4rena-zksync-era-2023-10": {
+      "collections": ["zksync2"],
+      "title": "zkSync Era Findings & Analysis Report",
+      "auditor": "Code4rena",
+      "date": "2024-02-29",
+      "document": "zksync2/reports/2023_10-code4rena-zksync-era.html"
+    },
+    "code4rena-zksync-era-2024-03": {
+      "collections": ["zksync2"],
+      "title": "zkSync Era Findings & Analysis Report",
+      "auditor": "Code4rena",
+      "date": "2024-05-29",
+      "document": "zksync2/reports/2024_03-code4rena-zksync-era.html"
+    },
+    "code4rena-zksync-era-system-contracts-2023-03": {
+      "collections": ["zksync2"],
+      "title": "zkSync Era System Contracts contest Findings & Analysis Report",
+      "auditor": "Code4rena",
+      "date": "2023-06-14",
+      "document": "zksync2/reports/2023_03-code4rena-zksync-era-system-contracts.html"
+    },
+    "codehawks-zksync-era-2024-10": {
+      "collections": ["zksync2"],
+      "title": "ZKsync Era CodeHawks Competitive Audit Report",
+      "auditor": "CodeHawks",
+      "date": "2024-12-02",
+      "document": "zksync2/reports/2024_10-codehawks-zksync-era.html"
+    },
+    "come-du-crest-zodiac-roles-v3-2026-08": {
+      "collections": ["_libs/safe"],
+      "title": "Zodiac V3 Audit",
+      "auditor": "Côme du Crest",
+      "date": "2026-08-06",
+      "document": "_libs/safe/reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.pdf"
+    },
+    "consensys-arbitrum-core-token-bridge-2021-11": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Smart Contracts (November 2021)",
+      "auditor": "ConsenSys Diligence",
+      "date": "2021-11-05",
+      "document": "arbitrum/reports/2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.pdf"
     },
     "contracts__audits__2018-10": {
       "collections": ["_libs/openzeppelin"],
@@ -116,13 +217,6 @@
       "date": "2026-02-27",
       "document": "_libs/openzeppelin/reports/contracts__audits__2026-02-v5.6.pdf"
     },
-    "dapp-org-uniswap-v2-2020-05": {
-      "collections": ["uniswapv2"],
-      "title": "Uniswap V2 Audit Report",
-      "auditor": "dapp.org",
-      "date": "2020-04-30",
-      "document": "uniswapv2/reports/dapp.org - Uniswap V2 Audit Report.html"
-    },
     "g0-safe-1-3-0-final": {
       "collections": ["_libs/safe", "safe"],
       "title": "Security Review of Gnosis Safe 1.3.0 (Final)",
@@ -151,12 +245,68 @@
       "date": "2021-02-12",
       "document": "compound/reports/OpenZeppelin - Compound Governor Bravo Audit.html"
     },
+    "openzeppelin-compound-mcd-dsr-integration-2020-02": {
+      "collections": ["compound"],
+      "title": "Compound Finance (MCD and DSR Integration Audit)",
+      "auditor": "OpenZeppelin",
+      "date": "2020-02-09",
+      "document": "compound/reports/openzeppelin-compound-mcd-dsr-integration-2020-02.html"
+    },
     "openzeppelin-compound-timelock-2019-10": {
       "collections": ["compound"],
       "title": "Compound Finance - Timelock Audit",
       "auditor": "OpenZeppelin",
       "date": "2019-10-23",
       "document": "compound/reports/OpenZeppelin - Compound Timelock Audit.html"
+    },
+    "openzeppelin-zksync-fee-model-token-bridge-2023-03": {
+      "collections": ["zksync2"],
+      "title": "zkSync Fee Model and Token Bridge Audit",
+      "auditor": "OpenZeppelin",
+      "date": "2023-03-09",
+      "document": "zksync2/reports/2023_03-openzeppelin-zksync-fee-model-token-bridge-audit.html"
+    },
+    "openzeppelin-zksync-v29-release-2025-06": {
+      "collections": ["zksync2"],
+      "title": "ZKsync V29 Release Audit",
+      "auditor": "OpenZeppelin",
+      "date": "2025-06-26",
+      "document": "zksync2/reports/2025_06-openzeppelin-zksync-v29-release-audit.html"
+    },
+    "peckshield-starkex-v1-0-2020-02": {
+      "collections": ["starknet"],
+      "title": "PeckShield StarkEx v1.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2020-02-26",
+      "document": "starknet/reports/2020_02-peckshield-starkex-v1.0-audit.pdf"
+    },
+    "peckshield-starkex-v2-0-2020-10": {
+      "collections": ["starknet"],
+      "title": "PeckShield StarkEx V2 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2020-10-26",
+      "document": "starknet/reports/2020_10-peckshield-starkex-v2.0-audit.pdf"
+    },
+    "peckshield-starkex-v3-0-2021-07": {
+      "collections": ["starknet"],
+      "title": "StarkEx v3.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2021-07-02",
+      "document": "starknet/reports/peckshield-starkware-starkex-v3.0-2021-07.pdf"
+    },
+    "peckshield-starkex-v4-0-2021-11": {
+      "collections": ["starknet"],
+      "title": "StarkEx v4.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2021-11-08",
+      "document": "starknet/reports/peckshield-starkware-starkex-v4.0-2021-11.pdf"
+    },
+    "peckshield-starkex-v4-5-2022-05": {
+      "collections": ["starknet"],
+      "title": "StarkEx v4.5 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2022-05-15",
+      "document": "starknet/reports/peckshield-starkware-starkex-v4.5-2022-05.pdf"
     },
     "solidified-aztec-aave-bridge-2022-05-18": {
       "collections": ["aztecnetwork"],
@@ -200,6 +350,13 @@
       "date": "2021-12-31",
       "document": "_libs/solmate/reports/solmate-v6__audits__v6-Fixed-Point-Solutions.pdf"
     },
+    "trail-of-bits-celo-l2-2024-12-19": {
+      "collections": ["celo"],
+      "title": "cLabs Celo L2 Security Assessment",
+      "auditor": "Trail of Bits",
+      "date": "2024-12-19",
+      "document": "celo/reports/Trail of Bits - Celo L2.pdf"
+    },
     "trailofbits-compound-governance-2020-02": {
       "collections": ["compound"],
       "title": "Compound Governance Security Assessment",
@@ -207,12 +364,26 @@
       "date": "2020-02-28",
       "document": "compound/reports/Trail of Bits - Compound Governance.pdf"
     },
+    "trailofbits-governance-token-bridge-2023-06": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Governance Security Assessment (governance and token bridge, 2022)",
+      "auditor": "Trail of Bits",
+      "date": "2023-01-06",
+      "document": "arbitrum/reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.pdf"
+    },
     "trailofbits-uniswap-v3-core-2021-03": {
       "collections": ["uniswapv3"],
       "title": "Uniswap V3 Core Security Assessment",
       "auditor": "Trail of Bits",
       "date": "2021-03-12",
       "document": "uniswapv3/reports/audit.pdf"
+    },
+    "trust-security-zksync-era-contracts-2024-10": {
+      "collections": ["zksync2"],
+      "title": "Trust Security ZKsync Era Contracts Audit",
+      "auditor": "Trust Security",
+      "date": "2024-10-13",
+      "document": "zksync2/reports/2024_10-trust-security-zksync-era-contracts-audit.pdf"
     }
   },
   "auditedFiles": {
@@ -222,17 +393,53 @@
       "path": "src/interfaces/uniswapv3/ISwapRouter.sol",
       "blob": "002c382d5cd81788084d6c990125be869e725511"
     },
+    "01485a789233": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/interfaces/IAllowanceTransfer.sol",
+      "blob": "01485a789233bc15337f7592f0e3ee79175c6efd"
+    },
     "029c06a7e748": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/libraries/PoolAddress.sol",
       "blob": "029c06a7e748917b8ecc539c28e18e3401fc2196"
     },
+    "02b3eb9773e5": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/interfaces/IERC721Permit_v4.sol",
+      "blob": "02b3eb9773e588dd55e0d1327bf9c2cfb6caab20"
+    },
     "034ee911fe4b": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "6d415c508be94ef8391ed6525df365452466da76",
       "path": "contracts/introspection/ERC165.sol",
       "blob": "034ee911fe4bac97038477f602c6a95a240772d6"
+    },
+    "042816053164": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/libraries/BipsLibrary.sol",
+      "blob": "042816053164461497d73ddf3c71d9bd55dc2343"
+    },
+    "081145dab512": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/libraries/CalldataDecoder.sol",
+      "blob": "081145dab51294462de41688324e684472b895bc"
+    },
+    "0a055e50ec39": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/libraries/PermitHash.sol",
+      "blob": "0a055e50ec3922125a8b5b813572250c404834df"
+    },
+    "0c0cd7135b8b": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/libraries/NonZeroDeltaCount.sol",
+      "blob": "0c0cd7135b8b12928e2f7c7e0feda6da6662bc84"
     },
     "0cbda5ddce00": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -246,17 +453,29 @@
       "path": "src/core/libraries/FullMath.sol",
       "blob": "0d6adb3febaf2b7808beeda5915add268b0df2b9"
     },
-    "101ca93d6e03": {
-      "repository": "AztecProtocol/aztec-connect-bridges",
-      "commit": "46af4186f21cd1925d41fd0275883be18755d212",
-      "path": "src/interfaces/uniswapv3/pool/IUniswapV3PoolActions.sol",
-      "blob": "101ca93d6e03fc63a340933729344ca50f0832f4"
+    "117624a96115": {
+      "repository": "Arr00-Blurr/compound-protocol",
+      "commit": "a3f69611180ee008cffd4048ce9137271bfe1a83",
+      "path": "contracts/Governance/GovernorBravoDelegator.sol",
+      "blob": "117624a961151fe8b943fa5d7ee59d284789117a"
     },
-    "1217f8ff9f70": {
+    "11f51d3ccc14": {
+      "repository": "Uniswap/universal-router",
+      "commit": "53a4ebb19e69e923cf40b3d0fd7be97112f0cbfb",
+      "path": "contracts/modules/uniswap/v2/UniswapV2Library.sol",
+      "blob": "11f51d3ccc14342c354e704bb447061a9b7912ec"
+    },
+    "180be9d470e4": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/Permit2.sol",
+      "blob": "180be9d470e404ad47a5bdca6533a854694f4974"
+    },
+    "19cd4d1202bc": {
       "repository": "compound-finance/compound-protocol",
-      "commit": "f244c2270f905287cb731d8fd3693ac77f8404f9",
-      "path": "contracts/SafeMath.sol",
-      "blob": "1217f8ff9f704f2aadee78d763ea962c354a7bb7"
+      "commit": "55729b31b85220ab42e26d7b6db0ff6c0eb0dd23",
+      "path": "contracts/Timelock.sol",
+      "blob": "19cd4d1202bc00faef6ce775a635aae4d9ed2e49"
     },
     "1a59de42c5d0": {
       "repository": "Uniswap/v3-core",
@@ -264,17 +483,11 @@
       "path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
       "blob": "1a59de42c5d0983d397019c658cfc6bc55c538ad"
     },
-    "1aefb612aefb": {
-      "repository": "compound-finance/compound-protocol",
-      "commit": "55729b31b85220ab42e26d7b6db0ff6c0eb0dd23",
-      "path": "contracts/Timelock.sol",
-      "blob": "1aefb612aefb837c0e25d4b6198e66d00a7d1bd4"
-    },
-    "1b88538ae1c5": {
-      "repository": "Uniswap/v3-core",
-      "commit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
-      "path": "contracts/UniswapV3Pool.sol",
-      "blob": "1b88538ae1c5406630046390843b92f38d046ad1"
+    "1daf7db760e0": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/base/DeltaResolver.sol",
+      "blob": "1daf7db760e0987a0b00e0f9f0ad317c4787e57b"
     },
     "1ea39c692f5b": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -288,11 +501,23 @@
       "path": "contracts/token/ERC721/IERC721.sol",
       "blob": "1eb423f63bd30a984c44bfba460c587c32c47a0d"
     },
+    "1f419229f028": {
+      "repository": "celo-org/celo-monorepo",
+      "commit": "89591e1274adbdabc2c0acc6fd584e0d8c839957",
+      "path": "packages/protocol/contracts/uniswap/interfaces/IUniswapV2Pair.sol",
+      "blob": "1f419229f028733e0b921efee4438ce67f265008"
+    },
     "20c17044f667": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/interfaces/IPeripheryImmutableState.sol",
       "blob": "20c17044f667326f19fa61375374007950fedf42"
+    },
+    "26bc6c8052f7": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/base/SafeCallback.sol",
+      "blob": "26bc6c8052f79647d63685f32bece0130f27a57f"
     },
     "272851b2f81b": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -300,11 +525,11 @@
       "path": "contracts/utils/structs/EnumerableSet.sol",
       "blob": "272851b2f81b2c71dcf5115a063892668f38275f"
     },
-    "282a00e88986": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/periphery/interfaces/IERC721Permit.sol",
-      "blob": "282a00e889867f64a404b8078596acfc85231b4d"
+    "287b6047a3ae": {
+      "repository": "ronin-chain/katana-operation-contracts",
+      "commit": "ab399b12ede7d28cd0cb5765f7d75929746ff563",
+      "path": "src/aggregate-router/modules/Payments.sol",
+      "blob": "287b6047a3ae4286d9cac9c4a134d96030e2085c"
     },
     "2bba6afbc97f": {
       "repository": "ronin-chain/katana-operation-contracts",
@@ -342,23 +567,17 @@
       "path": "src/periphery/base/PoolInitializer.sol",
       "blob": "3101c4f1a7b348a4db5f42a68bcec59ffcf12ce4"
     },
-    "31981a3d62f9": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/periphery/interfaces/ISelfPermit.sol",
-      "blob": "31981a3d62f97d3013b7f11d783676a967f6804c"
-    },
     "3603b3af79b9": {
       "repository": "ronin-chain/katana-operation-contracts",
       "commit": "ab399b12ede7d28cd0cb5765f7d75929746ff563",
       "path": "src/aggregate-router/libraries/Constants.sol",
       "blob": "3603b3af79b9943ceaccc6b3efa78e66574e8cbe"
     },
-    "3b77ba02ba7b": {
-      "repository": "Arr00-Blurr/compound-protocol",
-      "commit": "a3f69611180ee008cffd4048ce9137271bfe1a83",
-      "path": "contracts/Governance/GovernorBravoDelegator.sol",
-      "blob": "3b77ba02ba7ba9dd38d830d37cddb7fe448a2b74"
+    "37495182f207": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/callback/IUnlockCallback.sol",
+      "blob": "37495182f2079403aa7812cac6afd71e6f2e0ec5"
     },
     "3d2846231b4f": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -366,17 +585,17 @@
       "path": "contracts/token/ERC721/extensions/IERC721Metadata.sol",
       "blob": "3d2846231b4ff25e2a6b2c687113e0241d970b2e"
     },
-    "4180878e9cc1": {
-      "repository": "Arr00-Blurr/compound-protocol",
-      "commit": "413fce0c4e3b97f80465000354ef8f4091c2de81",
-      "path": "contracts/Governance/GovernorBravoInterfaces.sol",
-      "blob": "4180878e9cc17f4954183cdf441a59d28221ad8d"
-    },
     "421b1f357d10": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/libraries/TransferHelper.sol",
       "blob": "421b1f357d10f6850f3c5e175eddc73e295fd775"
+    },
+    "46d60eb7f057": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/libraries/Lock.sol",
+      "blob": "46d60eb7f05739d54903d1a406825ff717ac6bd5"
     },
     "48a5beba6436": {
       "repository": "Uniswap/v3-core",
@@ -384,29 +603,47 @@
       "path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
       "blob": "48a5beba643694a4d10612a3a1d6809fbb4a7fe8"
     },
+    "499fb8b2bb78": {
+      "repository": "Uniswap/continuous-clearing-auction",
+      "commit": "ed8854612c583dcbd21803b6b2b8cb790018ede3",
+      "path": "src/libraries/CurrencyLibrary.sol",
+      "blob": "499fb8b2bb781d396eb4fded6cfcfc05f74e3123"
+    },
     "4a7e05197625": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/libraries/BytesLib.sol",
       "blob": "4a7e051976251fb8605ac96a17e827031b31659b"
     },
-    "545b136a90f1": {
+    "4bf87ff2059c": {
       "repository": "Arr00-Blurr/compound-protocol",
       "commit": "149849ddc9528b5675ab5937a2abd4f0b8995e68",
       "path": "contracts/Governance/GovernorBravoDelegate.sol",
-      "blob": "545b136a90f166189b797a93283d1efbbe6f4915"
+      "blob": "4bf87ff2059c536627cc7eb0e007b43ab21f1d81"
     },
-    "557352983901": {
-      "repository": "Uniswap/v3-periphery",
-      "commit": "2353765fe799b987ac5236971398fcb0be2bc5c0",
-      "path": "contracts/SwapRouter.sol",
-      "blob": "5573529839010ab090e88c3141540a1bd118b9f7"
+    "4c71edb90291": {
+      "repository": "Uniswap/continuous-clearing-auction",
+      "commit": "93c0c780ed33d07191c07fe0752db1c29bbcb8f7",
+      "path": "src/libraries/FixedPoint96.sol",
+      "blob": "4c71edb90291f5782f09c7b917a6e36f6c52ca62"
     },
-    "57d21d705c50": {
+    "4f820bbd887e": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/core/libraries/TickBitmap.sol",
-      "blob": "57d21d705c50c5a33c4fb7f2db3a600d3bc2b660"
+      "path": "src/periphery/interfaces/ISelfPermit.sol",
+      "blob": "4f820bbd887ec184d5cf49db748363adfd06d6ab"
+    },
+    "504d9052c988": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/libraries/ActionConstants.sol",
+      "blob": "504d9052c98824dbb355a6240ed4682a604dc266"
+    },
+    "5374faf519f0": {
+      "repository": "compound-finance/compound-protocol",
+      "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
+      "path": "contracts/SafeMath.sol",
+      "blob": "5374faf519f0c9a29c270399d70407dac97ad9e9"
     },
     "5e58e8f4303d": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -414,11 +651,29 @@
       "path": "src/periphery/libraries/Path.sol",
       "blob": "5e58e8f4303da527393a219f6b4e618e67f30c3e"
     },
+    "5ec44c721fc1": {
+      "repository": "Cyfrin/2024-10-zksync",
+      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
+      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+      "blob": "5ec44c721fc163739a1e1e2fef27a21a13e4e424"
+    },
     "5ff67fd4d7ae": {
       "repository": "ronin-chain/katana-operation-contracts",
       "commit": "27f9d28e00958bf3494fa405a8a5acdcd5ecdc5d",
       "path": "src/aggregate-router/libraries/Commands.sol",
       "blob": "5ff67fd4d7aeb2949120266d47df1733d80a6f57"
+    },
+    "611576b8e86b": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/base/BaseActionsRouter.sol",
+      "blob": "611576b8e86b2809ad133a48ad6cc22a083aef18"
+    },
+    "622f7c0683a5": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/interfaces/IEIP712_v4.sol",
+      "blob": "622f7c0683a59fb03c90ce19f42da5855070fc6f"
     },
     "6325a39731a7": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -426,35 +681,41 @@
       "path": "src/periphery/interfaces/INonfungiblePositionManager.sol",
       "blob": "6325a39731a7025340d8ec06e1bda9b0267ff34d"
     },
-    "63b42c294e82": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/core/libraries/FixedPoint96.sol",
-      "blob": "63b42c294e821eb038793b7f1afb9ae0427f0691"
-    },
-    "6459515e840a": {
-      "repository": "Uniswap/v2-core",
-      "commit": "816075049f811f1b061bca81d5d040b96f4c07eb",
-      "path": "contracts/interfaces/IUniswapV2Pair.sol",
-      "blob": "6459515e840a682966196fa870ca4dabff3b2944"
-    },
     "661e95a7b80c": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/core/libraries/BitMath.sol",
       "blob": "661e95a7b80c2bb205667837366e11996012a5d2"
     },
-    "6d6948b10600": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/core/libraries/FixedPoint128.sol",
-      "blob": "6d6948b106003cf35f8f877b7913cbc933133ed9"
+    "681d68dda7ac": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/interfaces/ISignatureTransfer.sol",
+      "blob": "681d68dda7ac244ebc4f16c8cb1d025b5f792bcd"
+    },
+    "6a7eb00eaec2": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/types/PoolId.sol",
+      "blob": "6a7eb00eaec222689ab1842170716200d5527eba"
     },
     "6d7d8b4872c0": {
       "repository": "ronin-chain/katana-operation-contracts",
       "commit": "ab399b12ede7d28cd0cb5765f7d75929746ff563",
       "path": "src/aggregate-router/interfaces/external/IWETH9.sol",
       "blob": "6d7d8b4872c0da30409858b36d8984e28b8350f8"
+    },
+    "6df0ef4aed31": {
+      "repository": "Uniswap/v3-core",
+      "commit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
+      "path": "contracts/UniswapV3Pool.sol",
+      "blob": "6df0ef4aed31b2edcba7bc3801503d2eb22f8b89"
+    },
+    "6df578d6b35d": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/modules/MigratorImmutables.sol",
+      "blob": "6df578d6b35dca71e0c365035fa057fcf9a9174b"
     },
     "6f87f3a18132": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -468,11 +729,17 @@
       "path": "src/periphery/libraries/ChainId.sol",
       "blob": "72cb8b7ce36b8c2e2800dc0d28b250536108b71d"
     },
-    "732cc02b109a": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/interfaces/IERC165.sol",
-      "blob": "732cc02b109aec16f55b6851bbdc1aaea463a5f5"
+    "734e9671c9c7": {
+      "repository": "Uniswap/universal-router",
+      "commit": "5a953d5d2f61ece2e7879c2c35c1617c8c09df15",
+      "path": "contracts/interfaces/IRouter.sol",
+      "blob": "734e9671c9c71e63e19dcaa40fcdd824175a9e89"
+    },
+    "743c5b726a99": {
+      "repository": "ronin-chain/katana-v3-contracts",
+      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
+      "path": "src/periphery/interfaces/IERC721Permit.sol",
+      "blob": "743c5b726a9955dcee77a4c5bff4c9170039881e"
     },
     "752bb196d4b9": {
       "repository": "Uniswap/v3-core",
@@ -480,17 +747,35 @@
       "path": "contracts/UniswapV3PoolDeployer.sol",
       "blob": "752bb196d4b9a64fdb843385dbba330197d550a7"
     },
-    "7597bb3d8bc3": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "14f98dbb581a5365ce3f0c50bd850e499c554f72",
-      "path": "contracts/utils/Address.sol",
-      "blob": "7597bb3d8bc392c0fc3777e26c501c95bc92280e"
-    },
     "75b04581f7a2": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
       "path": "contracts/token/ERC721/extensions/IERC721Enumerable.sol",
       "blob": "75b04581f7a2e0338a4534c8446c48f42c8bdad7"
+    },
+    "779076b7a048": {
+      "repository": "ronin-chain/katana-v3-contracts",
+      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
+      "path": "src/core/libraries/Oracle.sol",
+      "blob": "779076b7a0483cfc9b36cc7315d688db756c27d6"
+    },
+    "77cbd6bb75df": {
+      "repository": "Uniswap/v3-periphery",
+      "commit": "2353765fe799b987ac5236971398fcb0be2bc5c0",
+      "path": "contracts/SwapRouter.sol",
+      "blob": "77cbd6bb75dfabda71d11fa8f4334dc6ee64cfd7"
+    },
+    "7c0cad739654": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/libraries/PathKey.sol",
+      "blob": "7c0cad7396542385a64757ff34539094fc9294d7"
+    },
+    "7c5d49caa46b": {
+      "repository": "AztecProtocol/aztec-connect-bridges",
+      "commit": "46af4186f21cd1925d41fd0275883be18755d212",
+      "path": "src/interfaces/uniswapv3/pool/IUniswapV3PoolActions.sol",
+      "blob": "7c5d49caa46bbed08674cde41cbe57e750772e1b"
     },
     "7d1019563f5a": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -504,11 +789,23 @@
       "path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
       "blob": "7deb70c13c499d801f30626f109f63bb2fbc9f7a"
     },
+    "7f1445cd7896": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/libraries/SafeCast.sol",
+      "blob": "7f1445cd789697d29296a6f309db5c9be86d77c8"
+    },
     "809ab4950a4b": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/interfaces/IPeripheryPayments.sol",
       "blob": "809ab4950a4b34226adecc288bdd02a8601ea219"
+    },
+    "809b58dafbe3": {
+      "repository": "Uniswap/universal-router",
+      "commit": "53a4ebb19e69e923cf40b3d0fd7be97112f0cbfb",
+      "path": "contracts/modules/uniswap/v3/V3SwapRouter.sol",
+      "blob": "809b58dafbe30b4de715595056beb274c9a5753b"
     },
     "823225c5dea3": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -522,29 +819,17 @@
       "path": "contracts/interfaces/IUniswapV3PoolDeployer.sol",
       "blob": "8776a081aa2394ed25e8b7549341159ad2f87c3f"
     },
-    "8a5e6d6166ae": {
-      "repository": "ronin-chain/katana-operation-contracts",
-      "commit": "27f9d28e00958bf3494fa405a8a5acdcd5ecdc5d",
-      "path": "src/aggregate-router/modules/katana/v3/V3SwapRouter.sol",
-      "blob": "8a5e6d6166ae2dde6025adf12bc225974a1338d8"
-    },
     "8aeb935ed283": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/core/libraries/LiquidityMath.sol",
       "blob": "8aeb935ed283f93c952ec10f3ff59ea6d2f6ce8f"
     },
-    "8b39faaee4a3": {
-      "repository": "ronin-chain/katana-operation-contracts",
-      "commit": "27f9d28e00958bf3494fa405a8a5acdcd5ecdc5d",
-      "path": "src/aggregate-router/modules/katana/v2/V2SwapRouter.sol",
-      "blob": "8b39faaee4a30c1fc900a28be4c8443f0e561b05"
-    },
-    "8c239942ac89": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/interfaces/IERC1271.sol",
-      "blob": "8c239942ac894b2ebb9b192646b5b0e455cd968f"
+    "8c15bc7467eb": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/modules/uniswap/v4/V4SwapRouter.sol",
+      "blob": "8c15bc7467ebd3e89404c58a68a9c74d3c5a00ba"
     },
     "8c953638d384": {
       "repository": "Uniswap/v3-core",
@@ -552,17 +837,35 @@
       "path": "contracts/interfaces/IUniswapV3Factory.sol",
       "blob": "8c953638d3844cf9c8470f007e74fed5c8d8392d"
     },
+    "8d755fd4924b": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/IHooks.sol",
+      "blob": "8d755fd4924bd6a297d983f3d6d451555dfb8986"
+    },
     "90304d2a610c": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/base/SelfPermit.sol",
       "blob": "90304d2a610cdb9cd81c4f43dfafda59809a7461"
     },
+    "9054f247d0ca": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/SignatureTransfer.sol",
+      "blob": "9054f247d0ca8ff33abf4f85dab17eec42b8e02f"
+    },
     "96895f5b71cb": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/core/libraries/TransferHelper.sol",
       "blob": "96895f5b71cbcc7a7d75bb35ec1232ffdb47d6fe"
+    },
+    "96e804005eff": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/types/Currency.sol",
+      "blob": "96e804005effc63840f35160360fc91ada92a18c"
     },
     "979554d4061c": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -576,11 +879,29 @@
       "path": "src/interfaces/uniswapv3/callback/IUniswapV3SwapCallback.sol",
       "blob": "9886e4a829f921171c97af46c5b1b78780b01713"
     },
-    "a19535a30046": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "99a4cfca17279b77ae945b30cf9f7e87b21bf6f8",
-      "path": "contracts/token/ERC20/IERC20.sol",
-      "blob": "a19535a30046f312e5208ab5b2ff7eb351a0f72d"
+    "98f58a0c67e4": {
+      "repository": "Uniswap/permit2",
+      "commit": "748ea1439c74c85f98e19b89f4f194567f1b26b5",
+      "path": "src/EIP712.sol",
+      "blob": "98f58a0c67e428bc8c7f72cc41466999c616c36b"
+    },
+    "9917934762ab": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/IProtocolFees.sol",
+      "blob": "9917934762abd478f5be8e4b126e94a54e16a1f8"
+    },
+    "9fb44081ad7b": {
+      "repository": "starkware-libs/starkex-contracts",
+      "commit": "0efa9ce324b04226de5dcd7a0139b109bca8f074",
+      "path": "scalable-dex/contracts/src/tokens/ERC20/IERC20.sol",
+      "blob": "9fb44081ad7b48d042a7087dbcc27c6b646e4043"
+    },
+    "a0bc976eab52": {
+      "repository": "Uniswap/v3-periphery",
+      "commit": "987842552ede76d428e60116672fb0ff67fe551e",
+      "path": "contracts/NonfungiblePositionManager.sol",
+      "blob": "a0bc976eab52b127eb51009213441e399e7c2a3a"
     },
     "a416559a9f40": {
       "repository": "Uniswap/v3-core",
@@ -594,23 +915,29 @@
       "path": "src/periphery/base/Multicall.sol",
       "blob": "a46f0ac83facf2162ab89bdf6efbd27dc9dc74c6"
     },
-    "a5101c92d37b": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/periphery/base/ERC721Permit.sol",
-      "blob": "a5101c92d37b704d562fed4b00ee219ef174c2d2"
-    },
     "a69fae52071a": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/base/PeripheryPayments.sol",
       "blob": "a69fae52071a2f09dcfba443072883f12bb19b33"
     },
+    "a7934b68b809": {
+      "repository": "ronin-chain/katana-v3-contracts",
+      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
+      "path": "src/core/libraries/TickBitmap.sol",
+      "blob": "a7934b68b8092920dd25be5a0dde8dbc23beb89d"
+    },
     "a817e1cffd3f": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/interfaces/external/IERC20PermitAllowed.sol",
       "blob": "a817e1cffd3fdf2ddc63436f0a9656edd64fa37e"
+    },
+    "aa506545ac3b": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/libraries/Locker.sol",
+      "blob": "aa506545ac3b76c08abfec151869679e29c56fea"
     },
     "aadec0e1605e": {
       "repository": "Uniswap/v3-core",
@@ -630,17 +957,35 @@
       "path": "src/core/libraries/TickMath.sol",
       "blob": "acd27fd3c628d2e3149ab0d670540270a75a9e55"
     },
+    "ad23bec9d385": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/interfaces/IPositionManager.sol",
+      "blob": "ad23bec9d3850af7c343601cb46a0126ee9790a6"
+    },
+    "ae5b6bb4d450": {
+      "repository": "Arr00-Blurr/compound-protocol",
+      "commit": "413fce0c4e3b97f80465000354ef8f4091c2de81",
+      "path": "contracts/Governance/GovernorBravoInterfaces.sol",
+      "blob": "ae5b6bb4d45075084e5a3820d3dec7f565495ded"
+    },
+    "afb00a747a82": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/UniversalRouter.sol",
+      "blob": "afb00a747a8277c265812b69b6f6063d95e5ac01"
+    },
     "afc86bbe5db2": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/base/PeripheryImmutableState.sol",
       "blob": "afc86bbe5db24f35d0fe2262ceffe4d00f7feced"
     },
-    "b0ce45181edd": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/core/libraries/SqrtPriceMath.sol",
-      "blob": "b0ce45181eddd61aff97c350b155cb17605e667c"
+    "b5ba6701ef17": {
+      "repository": "Uniswap/continuous-clearing-auction",
+      "commit": "93c0c780ed33d07191c07fe0752db1c29bbcb8f7",
+      "path": "src/interfaces/IPermitSingleForwarder.sol",
+      "blob": "b5ba6701ef17b6922d9f8d4d1f0667476c4bd44c"
     },
     "bcc4ea938409": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -653,6 +998,12 @@
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/periphery/base/PeripheryValidation.sol",
       "blob": "bd293a81056d13c12c80f13be058054cbfc09bd0"
+    },
+    "c11e75dba4b3": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/IExtsload.sol",
+      "blob": "c11e75dba4b3b0fe68a6c52de4dba2703cf34579"
     },
     "c2146992de16": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -672,11 +1023,23 @@
       "path": "contracts/UniswapV3Factory.sol",
       "blob": "c4258e6e4fa273438296923d72b9dd25ac6d3f28"
     },
+    "c7bef7c39c1d": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/types/BalanceDelta.sol",
+      "blob": "c7bef7c39c1dcb6319a9091ed8e7541ad5ff892d"
+    },
     "ca081bf69912": {
       "repository": "ronin-chain/katana-v3-contracts",
       "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
       "path": "src/core/libraries/SafeCast.sol",
       "blob": "ca081bf6991292d39bf0dc76cede136b45d9f76e"
+    },
+    "cdb05cdecb16": {
+      "repository": "ronin-chain/katana-v3-contracts",
+      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
+      "path": "src/core/libraries/SqrtPriceMath.sol",
+      "blob": "cdb05cdecb1698666df2e982b78a152163dc56db"
     },
     "d02161994783": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -684,11 +1047,17 @@
       "path": "src/periphery/libraries/PositionKey.sol",
       "blob": "d021619947833b09af8687ae1b053147a1d649bd"
     },
-    "d15e0dd08582": {
-      "repository": "ronin-chain/katana-operation-contracts",
-      "commit": "ab399b12ede7d28cd0cb5765f7d75929746ff563",
-      "path": "src/aggregate-router/modules/Payments.sol",
-      "blob": "d15e0dd085825f4f939e8639269cf26aa45b76a3"
+    "d05e4db4a5d3": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/external/IERC6909Claims.sol",
+      "blob": "d05e4db4a5d3f3a86468fb52eea6e239aa9e5ff5"
+    },
+    "d1628ebc0d6e": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/base/Dispatcher.sol",
+      "blob": "d1628ebc0d6ee5bcae1e59d111506c55fa345f51"
     },
     "d42f81ce8b27": {
       "repository": "compound-finance/compound-protocol",
@@ -696,11 +1065,11 @@
       "path": "contracts/SafeMath.sol",
       "blob": "d42f81ce8b2717646a6acd88cc5f9f8185cadb7a"
     },
-    "d472eec338a0": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "98d28f926121b2d7cfa4b375fd859b44c8d9a6d5",
-      "path": "contracts/token/ERC721/IERC721Receiver.sol",
-      "blob": "d472eec338a00e435611b5f4ec95c9ab8f6d415a"
+    "d4edfad284d8": {
+      "repository": "gnosisguild/zodiac-core",
+      "commit": "adeb727ced3479913056fb21f113163e0344e800",
+      "path": "contracts/interfaces/IERC165.sol",
+      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
     },
     "d84e2b059f2e": {
       "repository": "Uniswap/v3-core",
@@ -708,11 +1077,23 @@
       "path": "contracts/libraries/SafeCast.sol",
       "blob": "d84e2b059f2e2d3936c4b07fb5db35de85eb1181"
     },
+    "d9af79baa807": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/libraries/TickMath.sol",
+      "blob": "d9af79baa807f69e9a042330aef6070e12a61f0e"
+    },
     "daac1671a4c7": {
       "repository": "Uniswap/v3-core",
       "commit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
       "path": "contracts/NoDelegateCall.sol",
       "blob": "daac1671a4c72a826ae7acda2acb0e879eb27be1"
+    },
+    "dab1563cce80": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/base/ImmutableState.sol",
+      "blob": "dab1563cce808f289e381b74d694fd44724f341b"
     },
     "dbc817c2ec80": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -726,11 +1107,47 @@
       "path": "src/core/libraries/Position.sol",
       "blob": "dd49f3fbfe0c3082526488a4b3256a76441a86a0"
     },
+    "dec27cf70a7d": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/IPoolManager.sol",
+      "blob": "dec27cf70a7de61946402357d48bdc3d158da56f"
+    },
+    "dfda4cdff3bb": {
+      "repository": "Cyfrin/2024-10-zksync",
+      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
+      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+      "blob": "dfda4cdff3bbc2d52955a3582445eb28f017773d"
+    },
     "dff6307ef81f": {
       "repository": "Uniswap/v3-core",
       "commit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
       "path": "contracts/interfaces/IUniswapV3Pool.sol",
       "blob": "dff6307ef81f086e44f8fd8e31411ae1a773d97c"
+    },
+    "e19f30cbd2cc": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/libraries/Allowance.sol",
+      "blob": "e19f30cbd2cc58786aad981242d68581dadffee1"
+    },
+    "e1a0761503ab": {
+      "repository": "ronin-chain/katana-v3-contracts",
+      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
+      "path": "src/periphery/base/ERC721Permit.sol",
+      "blob": "e1a0761503abec7a48a2ab7529b649f4a8dec26f"
+    },
+    "e3b969ec8d44": {
+      "repository": "Uniswap/universal-router",
+      "commit": "4ce107d6387558b97816293fe2c0d4d7c4cadef4",
+      "path": "contracts/base/Lock.sol",
+      "blob": "e3b969ec8d44634e6dae5212bbe831a48a009ebc"
+    },
+    "e46665336854": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/AllowanceTransfer.sol",
+      "blob": "e46665336854f1ecc3d23ff2c12232ad63bbf4d0"
     },
     "e5ab5428ce9d": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -738,11 +1155,35 @@
       "path": "src/periphery/libraries/CallbackValidation.sol",
       "blob": "e5ab5428ce9d6343bdfec3b17cf634add03aab8a"
     },
-    "f486ba94eacc": {
-      "repository": "Uniswap/v3-periphery",
-      "commit": "987842552ede76d428e60116672fb0ff67fe551e",
-      "path": "contracts/NonfungiblePositionManager.sol",
-      "blob": "f486ba94eacc78e71a65227999e5f3080de4f230"
+    "e8daf3807df5": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/interfaces/IV4Router.sol",
+      "blob": "e8daf3807df56b59cf0165b72be7a2f634752f1d"
+    },
+    "ef69ae80e691": {
+      "repository": "Uniswap/continuous-clearing-auction",
+      "commit": "93c0c780ed33d07191c07fe0752db1c29bbcb8f7",
+      "path": "src/libraries/FixedPoint128.sol",
+      "blob": "ef69ae80e691fd9d3245d0ed711a6270b9aeb916"
+    },
+    "f03031919d2e": {
+      "repository": "ronin-chain/katana-operation-contracts",
+      "commit": "27f9d28e00958bf3494fa405a8a5acdcd5ecdc5d",
+      "path": "src/aggregate-router/modules/katana/v2/V2SwapRouter.sol",
+      "blob": "f03031919d2eb5fad88a7ff57df562b74fc76b1f"
+    },
+    "f1629f129687": {
+      "repository": "Uniswap/v4-periphery",
+      "commit": "df47aa9ba521fc15ffd339dc773d32f5fc4c91fc",
+      "path": "src/interfaces/IMulticall_v4.sol",
+      "blob": "f1629f1296871bc778631bc2131a4daf66375ff7"
+    },
+    "f17a61a88f42": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/libraries/CustomRevert.sol",
+      "blob": "f17a61a88f427b5ce84fda8d733b208171dca97c"
     },
     "f62f84676fa3": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -768,11 +1209,23 @@
       "path": "src/aggregate-router/modules/katana/v3/BytesLib.sol",
       "blob": "fab5d38cdb90bbb8b249ec68669d33dae6e8e557"
     },
-    "fec4d017a23e": {
-      "repository": "ronin-chain/katana-v3-contracts",
-      "commit": "03c80179e04f40d96f06c451ea494bb18f2a58fc",
-      "path": "src/core/libraries/Oracle.sol",
-      "blob": "fec4d017a23eee4c025c01f1c814fe5841fc3585"
+    "fb489d21d18e": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "3092fc0a0898af7da45c4c183db70801aa8f005a",
+      "path": "system-contracts/contracts/openzeppelin/utils/Address.sol",
+      "blob": "fb489d21d18ecbcf679197febc4b2c76c7a8812f"
+    },
+    "fe2f14c1a494": {
+      "repository": "Uniswap/permit2",
+      "commit": "16958a2e1a87d18bf88a49e88727e9ccb0c4b295",
+      "path": "src/libraries/SignatureVerification.sol",
+      "blob": "fe2f14c1a49499ad04a90ec3eac081fd07aed23d"
+    },
+    "ff01c27b9fde": {
+      "repository": "Uniswap/v4-core",
+      "commit": "4caac19fcecbe99e830c93d4022c5acbc22ecea2",
+      "path": "src/interfaces/IExttload.sol",
+      "blob": "ff01c27b9fde76829579876e5d7ef2a295f1c230"
     },
     "ffc92b9620fd": {
       "repository": "ronin-chain/katana-v3-contracts",
@@ -786,27 +1239,46 @@
       "name": "ISignatureTransfer",
       "kind": "interface",
       "lines": 126,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "681d68dda7ac", "lines": [7, 133] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[4, 6], [66, 66], [83, 83], [98, 98], [114, 114]],
+      "removed": [
+        [4, 3, 3],
+        [68, 65, 66],
+        [85, 84, 85],
+        [97, 98, 98],
+        [113, 114, 114]
+      ],
+      "covered": 122
     },
     "02f5dab37117": {
       "name": "EIP712",
       "kind": "contract",
       "lines": 33,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "98f58a0c67e4", "lines": [7, 40] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "findings": { "abdk-uniswap-permit2-2022-11": ["CVF-21"] }
     },
     "bc141126526e": {
       "name": "IERC1271",
       "kind": "interface",
       "lines": 7,
       "status": "identical",
-      "audited": { "object": "8c239942ac89", "lines": [10, 17] },
-      "reports": ["contracts__audits__2024-12-v5.2"]
+      "audited": { "object": "5ec44c721fc1", "lines": [12, 19] },
+      "reports": [
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2024-12-v5.2"
+      ]
     },
     "8ba5ffb53834": {
       "name": "SignatureVerification",
       "kind": "library",
       "lines": 42,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "fe2f14c1a494", "lines": [6, 46] },
+      "reports": ["abdk-uniswap-permit2-2022-11"]
     },
     "bf1755ad67f4": {
       "name": "ERC20",
@@ -871,37 +1343,97 @@
       "name": "IAllowanceTransfer",
       "kind": "interface",
       "lines": 154,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "01485a789233", "lines": [7, 147] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[21, 30]],
+      "removed": [],
+      "covered": 146
     },
     "d4f1bd62acde": {
       "name": "PermitHash",
       "kind": "library",
       "lines": 128,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "0a055e50ec39", "lines": [7, 135] },
+      "reports": ["abdk-uniswap-permit2-2022-11"]
     },
     "7e6c70ae6d21": {
       "name": "SignatureTransfer",
       "kind": "contract",
       "lines": 148,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "9054f247d0ca", "lines": [12, 172] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [
+        [12, 12],
+        [16, 16],
+        [22, 22],
+        [29, 29],
+        [41, 44],
+        [46, 48],
+        [56, 56],
+        [63, 63],
+        [66, 66],
+        [73, 73],
+        [79, 79],
+        [91, 91],
+        [93, 93],
+        [95, 95]
+      ],
+      "removed": [
+        [14, 13, 14],
+        [16, 17, 17],
+        [24, 24, 25],
+        [29, 31, 31],
+        [41, 44, 48],
+        [46, 50, 50],
+        [56, 61, 61],
+        [62, 67, 67],
+        [66, 71, 71],
+        [72, 77, 77],
+        [79, 84, 84],
+        [91, 96, 96],
+        [93, 98, 98],
+        [95, 100, 100]
+      ],
+      "covered": 130
     },
     "808062d40b2a": {
       "name": "Allowance",
       "kind": "library",
       "lines": 43,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "e19f30cbd2cc", "lines": [6, 45] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[1, 3], [18, 18]],
+      "removed": [[18, 15, 15]],
+      "covered": 41
     },
     "da4a539f3d95": {
       "name": "AllowanceTransfer",
       "kind": "contract",
       "lines": 131,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "e46665336854", "lines": [13, 155] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[47, 47], [56, 56], [63, 63], [100, 100], [128, 128]],
+      "removed": [
+        [47, 51, 51],
+        [56, 60, 60],
+        [63, 67, 67],
+        [100, 106, 106],
+        [128, 140, 140]
+      ],
+      "covered": 126
     },
     "5013355428bd": {
       "name": "Permit2",
       "kind": "contract",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "180be9d470e4", "lines": [9, 12] },
+      "reports": ["abdk-uniswap-permit2-2022-11"]
     },
     "05cbf499d954": {
       "name": "ERC20",
@@ -925,31 +1457,58 @@
       "name": "greaterThan",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "96e804005eff", "lines": [15, 17] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "38890f868cc8": {
       "name": "lessThan",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "96e804005eff", "lines": [19, 21] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "b7db2c7e9a9c": {
       "name": "greaterThanOrEqualTo",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "96e804005eff", "lines": [23, 25] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "6385a366db1d": {
       "name": "equals",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "96e804005eff", "lines": [11, 13] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "ae9aec7381bc": {
       "name": "CustomRevert",
       "kind": "library",
       "lines": 112,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "f17a61a88f42", "lines": [9, 64] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [
+        [1, 3],
+        [16, 16],
+        [25, 25],
+        [34, 34],
+        [42, 46],
+        [53, 57],
+        [60, 110]
+      ],
+      "removed": [
+        [16, 13, 13],
+        [25, 22, 22],
+        [34, 31, 31],
+        [43, 39, 42],
+        [54, 49, 52]
+      ],
+      "covered": 62
     },
     "1620362836e5": {
       "name": "IERC20Minimal",
@@ -959,6 +1518,7 @@
       "audited": { "object": "6f87f3a18132", "lines": [6, 48] },
       "reports": [
         "abdk-uniswap-v3-core-2021-03",
+        "abdk-uniswap-v4-core-2024-09",
         "code4rena-ronin-katana-v3-2024-10",
         "trailofbits-uniswap-v3-core-2021-03"
       ]
@@ -967,7 +1527,12 @@
       "name": "CurrencyLibrary",
       "kind": "library",
       "lines": 90,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "499fb8b2bb78", "lines": [13, 81] },
+      "reports": ["abdk-uniswap-twap-auction-2025-11"],
+      "added": [[22, 22], [53, 55], [59, 66], [79, 88]],
+      "removed": [[22, 22, 22], [55, 52, 52]],
+      "covered": 73
     },
     "0c300b137a11": {
       "name": "ITokenJar",
@@ -1076,12 +1641,15 @@
       "name": "Timelock",
       "kind": "contract",
       "lines": 107,
-      "status": "identical",
-      "audited": { "object": "1aefb612aefb", "lines": [5, 128] },
+      "status": "differs",
+      "audited": { "object": "19cd4d1202bc", "lines": [5, 128] },
       "reports": [
         "openzeppelin-compound-timelock-2019-10",
         "trailofbits-compound-governance-2020-02"
-      ]
+      ],
+      "added": [[29, 29]],
+      "removed": [[29, 34, 34]],
+      "covered": 106
     },
     "855689973a11": {
       "name": "Uni",
@@ -1149,7 +1717,7 @@
       "kind": "interface",
       "lines": 98,
       "status": "identical",
-      "audited": { "object": "101ca93d6e03", "lines": [6, 92] },
+      "audited": { "object": "7c5d49caa46b", "lines": [6, 90] },
       "reports": [
         "abdk-uniswap-v3-core-2021-03",
         "solidified-aztec-liquity-trove-bridge-ii-2022-11-21"
@@ -1259,7 +1827,7 @@
       "kind": "library",
       "lines": 70,
       "status": "identical",
-      "audited": { "object": "57d21d705c50", "lines": [9, 76] },
+      "audited": { "object": "a7934b68b809", "lines": [9, 76] },
       "reports": [
         "abdk-uniswap-v3-core-2021-03",
         "code4rena-ronin-katana-v3-2024-10",
@@ -1282,9 +1850,11 @@
       "kind": "library",
       "lines": 3,
       "status": "identical",
-      "audited": { "object": "6d6948b10600", "lines": [6, 8] },
+      "audited": { "object": "ef69ae80e691", "lines": [6, 8] },
       "reports": [
+        "abdk-uniswap-twap-auction-2025-11",
         "abdk-uniswap-v3-core-2021-03",
+        "abdk-uniswap-v4-core-2024-09",
         "code4rena-ronin-katana-v3-2024-10",
         "trailofbits-uniswap-v3-core-2021-03"
       ]
@@ -1302,7 +1872,7 @@
       "kind": "library",
       "lines": 315,
       "status": "identical",
-      "audited": { "object": "fec4d017a23e", "lines": [11, 324] },
+      "audited": { "object": "779076b7a048", "lines": [11, 321] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"]
     },
     "4afb833fe729": {
@@ -1313,6 +1883,7 @@
       "audited": { "object": "6f87f3a18132", "lines": [6, 48] },
       "reports": [
         "abdk-uniswap-v3-core-2021-03",
+        "abdk-uniswap-v4-core-2024-09",
         "code4rena-ronin-katana-v3-2024-10",
         "trailofbits-uniswap-v3-core-2021-03"
       ]
@@ -1322,9 +1893,11 @@
       "kind": "library",
       "lines": 4,
       "status": "identical",
-      "audited": { "object": "63b42c294e82", "lines": [7, 10] },
+      "audited": { "object": "4c71edb90291", "lines": [7, 10] },
       "reports": [
+        "abdk-uniswap-twap-auction-2025-11",
         "abdk-uniswap-v3-core-2021-03",
+        "abdk-uniswap-v4-core-2024-09",
         "code4rena-ronin-katana-v3-2024-10"
       ]
     },
@@ -1341,7 +1914,7 @@
       "kind": "library",
       "lines": 215,
       "status": "identical",
-      "audited": { "object": "b0ce45181edd", "lines": [13, 217] },
+      "audited": { "object": "cdb05cdecb16", "lines": [13, 215] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"]
     },
     "ce6036b55095": {
@@ -1397,7 +1970,7 @@
       "kind": "contract",
       "lines": 840,
       "status": "differs",
-      "audited": { "object": "1b88538ae1c5", "lines": [34, 754] },
+      "audited": { "object": "6df0ef4aed31", "lines": [31, 746] },
       "reports": ["trailofbits-uniswap-v3-core-2021-03"],
       "added": [
         [111, 114],
@@ -1416,21 +1989,21 @@
       ],
       "removed": [
         [7, 7, 7],
-        [66, 69, 70],
-        [114, 114, 114],
-        [124, 119, 119],
-        [126, 121, 127],
-        [211, 135, 135],
-        [366, 267, 267],
-        [403, 284, 284],
-        [406, 288, 288],
-        [418, 301, 301],
-        [421, 305, 305],
-        [591, 473, 473],
-        [609, 487, 566],
-        [712, 570, 577],
-        [719, 579, 579],
-        [756, 623, 623]
+        [66, 67, 68],
+        [114, 112, 112],
+        [124, 117, 117],
+        [126, 119, 125],
+        [211, 133, 133],
+        [366, 265, 265],
+        [403, 282, 282],
+        [406, 286, 286],
+        [418, 299, 299],
+        [421, 303, 303],
+        [591, 468, 468],
+        [609, 482, 561],
+        [712, 565, 572],
+        [719, 574, 574],
+        [756, 618, 618]
       ],
       "covered": 652
     },
@@ -1461,7 +2034,7 @@
       "kind": "contract",
       "lines": 10,
       "status": "identical",
-      "audited": { "object": "4180878e9cc1", "lines": [54, 63] },
+      "audited": { "object": "ae5b6bb4d450", "lines": [54, 63] },
       "reports": ["openzeppelin-compound-governor-bravo-2021-02"]
     },
     "1a7a08a41f9f": {
@@ -1469,7 +2042,7 @@
       "kind": "contract",
       "lines": 39,
       "status": "identical",
-      "audited": { "object": "4180878e9cc1", "lines": [4, 52] },
+      "audited": { "object": "ae5b6bb4d450", "lines": [4, 52] },
       "reports": ["openzeppelin-compound-governor-bravo-2021-02"]
     },
     "0f2a047e34f1": {
@@ -1477,18 +2050,18 @@
       "kind": "contract",
       "lines": 74,
       "status": "differs",
-      "audited": { "object": "3b77ba02ba7b", "lines": [6, 80] },
+      "audited": { "object": "117624a96115", "lines": [6, 73] },
       "reports": ["openzeppelin-compound-governor-bravo-2021-02"],
-      "added": [[3, 3], [15, 15], [32, 32]],
-      "removed": [[3, 3, 3], [15, 18, 18]],
-      "covered": 71
+      "added": [[3, 3], [15, 15], [32, 32], [60, 72]],
+      "removed": [[3, 3, 3], [15, 18, 18], [60, 63, 66]],
+      "covered": 61
     },
     "87c8ad0dab2a": {
       "name": "TimelockInterface",
       "kind": "interface",
       "lines": 9,
       "status": "identical",
-      "audited": { "object": "4180878e9cc1", "lines": [155, 181] },
+      "audited": { "object": "ae5b6bb4d450", "lines": [171, 197] },
       "reports": [
         "openzeppelin-compound-alpha-governance-2020-02",
         "openzeppelin-compound-governor-bravo-2021-02",
@@ -1507,7 +2080,7 @@
       "kind": "contract",
       "lines": 101,
       "status": "differs",
-      "audited": { "object": "4180878e9cc1", "lines": [71, 153] },
+      "audited": { "object": "ae5b6bb4d450", "lines": [71, 169] },
       "reports": ["openzeppelin-compound-governor-bravo-2021-02"],
       "added": [[19, 21]],
       "removed": [[19, 18, 20]],
@@ -1518,7 +2091,7 @@
       "kind": "contract",
       "lines": 382,
       "status": "differs",
-      "audited": { "object": "545b136a90f1", "lines": [6, 389] },
+      "audited": { "object": "4bf87ff2059c", "lines": [6, 389] },
       "reports": ["openzeppelin-compound-governor-bravo-2021-02"],
       "added": [
         [3, 3],
@@ -1544,13 +2117,13 @@
         [43, 20, 26],
         [53, 29, 29],
         [71, 44, 47],
-        [153, 147, 151],
-        [255, 251, 251],
-        [303, 297, 297],
-        [305, 299, 302],
-        [307, 304, 304],
-        [317, 314, 314],
-        [320, 317, 317]
+        [153, 149, 153],
+        [255, 253, 253],
+        [303, 299, 299],
+        [305, 301, 304],
+        [307, 306, 306],
+        [317, 316, 316],
+        [320, 319, 319]
       ],
       "covered": 357
     },
@@ -1558,7 +2131,16 @@
       "name": "IUniversalRouter",
       "kind": "interface",
       "lines": 22,
-      "status": "none"
+      "status": "differs",
+      "audited": {
+        "object": "734e9671c9c7",
+        "lines": [8, 31],
+        "name": "IRouter"
+      },
+      "reports": ["abdk-uniswap-universal-router-2022-11"],
+      "added": [[0, 0], [12, 14]],
+      "removed": [[0, 0, 0], [21, 18, 22]],
+      "covered": 20
     },
     "e730ab060eed": {
       "name": "IERC20",
@@ -1577,7 +2159,10 @@
       "lines": 7,
       "status": "identical",
       "audited": { "object": "6d7d8b4872c0", "lines": [7, 13] },
-      "reports": ["code4rena-ronin-katana-v3-2024-10"]
+      "reports": [
+        "abdk-uniswap-universal-router-2022-11",
+        "code4rena-ronin-katana-v3-2024-10"
+      ]
     },
     "ef0267624314": {
       "name": "IEIP712",
@@ -1589,13 +2174,30 @@
       "name": "ISignatureTransfer",
       "kind": "interface",
       "lines": 126,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "681d68dda7ac", "lines": [7, 133] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[0, 0], [4, 6], [66, 66], [83, 83], [98, 98], [114, 114]],
+      "removed": [
+        [0, 0, 0],
+        [4, 3, 3],
+        [68, 65, 66],
+        [85, 84, 85],
+        [97, 98, 98],
+        [113, 114, 114]
+      ],
+      "covered": 121
     },
     "1808a305639e": {
       "name": "IAllowanceTransfer",
       "kind": "interface",
       "lines": 157,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "01485a789233", "lines": [7, 147] },
+      "reports": ["abdk-uniswap-permit2-2022-11"],
+      "added": [[0, 0], [21, 30], [102, 102], [105, 105]],
+      "removed": [[0, 0, 0], [102, 89, 89]],
+      "covered": 146
     },
     "082aef68ad3f": {
       "name": "IPermit2",
@@ -1624,7 +2226,9 @@
       "name": "BipsLibrary",
       "kind": "library",
       "lines": 13,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "042816053164", "lines": [6, 20] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "6cdf180828d9": {
       "name": "Constants",
@@ -1641,14 +2245,16 @@
       "name": "ActionConstants",
       "kind": "library",
       "lines": 14,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "504d9052c988", "lines": [4, 14] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "6c5b39353cbf": {
       "name": "Payments",
       "kind": "abstract",
       "lines": 90,
       "status": "differs",
-      "audited": { "object": "d15e0dd08582", "lines": [12, 115] },
+      "audited": { "object": "287b6047a3ae", "lines": [11, 114] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"],
       "added": [[3, 3], [16, 16], [31, 31], [35, 35], [61, 61]],
       "removed": [
@@ -1689,21 +2295,26 @@
       "kind": "interface",
       "lines": 50,
       "status": "identical",
-      "audited": { "object": "6459515e840a", "lines": [3, 53] },
-      "reports": ["dapp-org-uniswap-v2-2020-05"]
+      "audited": { "object": "1f419229f028", "lines": [3, 55] },
+      "reports": ["trail-of-bits-celo-l2-2024-12-19"]
     },
     "171dfeda963d": {
       "name": "UniswapV2Library",
       "kind": "library",
       "lines": 142,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "11f51d3ccc14", "lines": [6, 110] },
+      "reports": ["abdk-uniswap-universal-router-2022-11"],
+      "added": [[117, 117]],
+      "removed": [[117, 83, 83]],
+      "covered": 141
     },
     "a3f9a421d7eb": {
       "name": "V2SwapRouter",
       "kind": "abstract",
       "lines": 85,
       "status": "differs",
-      "audited": { "object": "8b39faaee4a3", "lines": [15, 109] },
+      "audited": { "object": "f03031919d2e", "lines": [14, 109] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"],
       "added": [
         [0, 0],
@@ -1713,7 +2324,7 @@
         [24, 25],
         [28, 28],
         [47, 48],
-        [78, 78]
+        [77, 78]
       ],
       "removed": [
         [0, 0, 0],
@@ -1725,93 +2336,220 @@
         [24, 31, 32],
         [28, 35, 35],
         [47, 54, 54],
-        [78, 86, 86]
+        [77, 85, 87]
       ],
-      "covered": 75
+      "covered": 74
     },
     "d9779b26ea7d": {
       "name": "PoolIdLibrary",
       "kind": "library",
       "lines": 9,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "6a7eb00eaec2", "lines": [9, 16] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[5, 5]],
+      "removed": [[5, 4, 4]],
+      "covered": 8
     },
     "f8d7c3cdea7f": {
       "name": "IProtocolFees",
       "kind": "interface",
       "lines": 44,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "9917934762ab", "lines": [9, 35] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [
+        [1, 2],
+        [6, 8],
+        [10, 11],
+        [19, 19],
+        [24, 24],
+        [28, 28],
+        [36, 36],
+        [38, 38],
+        [42, 42]
+      ],
+      "removed": [
+        [1, 1, 4],
+        [11, 9, 9],
+        [19, 14, 14],
+        [24, 17, 17],
+        [28, 20, 20],
+        [36, 23, 23],
+        [42, 25, 25]
+      ],
+      "covered": 35
     },
     "f3da1b39a64b": {
       "name": "IERC6909Claims",
       "kind": "interface",
       "lines": 62,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "d05e4db4a5d3", "lines": [4, 47] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[1, 14], [60, 60]],
+      "removed": [[60, 42, 42]],
+      "covered": 56
     },
     "32868b9d1646": {
       "name": "IExtsload",
       "kind": "interface",
       "lines": 17,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "c11e75dba4b3", "lines": [4, 20] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[10, 10]],
+      "removed": [[10, 10, 10]],
+      "covered": 16
     },
     "6880a34d96c3": {
       "name": "IExttload",
       "kind": "interface",
       "lines": 11,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "ff01c27b9fde", "lines": [4, 14] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "e08d1c1a2eed": {
       "name": "SafeCast",
       "kind": "library",
       "lines": 53,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "7f1445cd7896", "lines": [6, 69] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [
+        [1, 2],
+        [8, 10],
+        [16, 18],
+        [20, 27],
+        [32, 34],
+        [40, 42],
+        [49, 49]
+      ],
+      "removed": [
+        [4, 2, 10],
+        [8, 15, 19],
+        [16, 25, 29],
+        [32, 35, 41],
+        [40, 47, 51],
+        [49, 58, 59]
+      ],
+      "covered": 35
     },
     "3653bab5b572": {
       "name": "sub",
       "kind": "function",
       "lines": 13,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "c7bef7c39c1d", "lines": [34, 46] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[3, 3]],
+      "removed": [[3, 3, 3]],
+      "covered": 12
     },
     "3ff805bb4450": {
       "name": "toBalanceDelta",
       "kind": "function",
       "lines": 5,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "c7bef7c39c1d", "lines": [14, 18] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[1, 1]],
+      "removed": [[1, 1, 1]],
+      "covered": 4
     },
     "3e6f203efb69": {
       "name": "add",
       "kind": "function",
       "lines": 13,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "c7bef7c39c1d", "lines": [20, 32] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[3, 3]],
+      "removed": [[3, 3, 3]],
+      "covered": 12
     },
     "c1f0dd571ba0": {
       "name": "eq",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "c7bef7c39c1d", "lines": [48, 50] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "3976db5a24b9": {
       "name": "neq",
       "kind": "function",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "c7bef7c39c1d", "lines": [52, 54] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "87ab0f8757e3": {
       "name": "BalanceDeltaLibrary",
       "kind": "library",
       "lines": 16,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "c7bef7c39c1d", "lines": [56, 70] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[5, 5], [11, 11]],
+      "removed": [[5, 4, 4], [11, 10, 10]],
+      "covered": 14
     },
     "20d1f7902155": {
       "name": "IPoolManager",
       "kind": "interface",
       "lines": 221,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "dec27cf70a7d", "lines": [16, 165] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [
+        [14, 14],
+        [17, 17],
+        [20, 20],
+        [28, 33],
+        [42, 43],
+        [45, 52],
+        [63, 63],
+        [77, 77],
+        [85, 91],
+        [93, 94],
+        [105, 105],
+        [129, 129],
+        [148, 148],
+        [150, 150],
+        [170, 172],
+        [174, 174],
+        [186, 197],
+        [200, 204]
+      ],
+      "removed": [
+        [14, 14, 14],
+        [17, 17, 17],
+        [20, 20, 20],
+        [28, 28, 30],
+        [45, 40, 40],
+        [63, 50, 50],
+        [77, 64, 64],
+        [85, 72, 77],
+        [105, 85, 85],
+        [129, 111, 111],
+        [148, 127, 127],
+        [174, 82, 82],
+        [186, 145, 145]
+      ],
+      "covered": 197
     },
     "2838410a2c2d": {
       "name": "IHooks",
       "kind": "interface",
       "lines": 141,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "8d755fd4924b", "lines": [13, 155] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[6, 6], [45, 45], [76, 76]],
+      "removed": [[6, 7, 7], [6, 9, 9], [15, 23, 23]],
+      "covered": 138
     },
     "bf71df1a681b": {
       "name": "IImmutableState",
@@ -1823,19 +2561,86 @@
       "name": "PathKeyLibrary",
       "kind": "library",
       "lines": 19,
-      "status": "none"
+      "status": "identical",
+      "audited": {
+        "object": "7c0cad739654",
+        "lines": [16, 29],
+        "name": "PathKeyLib"
+      },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "f9d502f7c84e": {
       "name": "IV4Router",
       "kind": "interface",
       "lines": 40,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "e8daf3807df5", "lines": [10, 51] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[0, 0], [2, 2], [4, 4]],
+      "removed": [[0, 0, 0], [2, 2, 2], [4, 4, 4], [12, 12, 12], [29, 30, 30]],
+      "covered": 37
     },
     "f9bcb55705ab": {
       "name": "CalldataDecoder",
       "kind": "library",
       "lines": 383,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "081145dab512", "lines": [9, 272] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [
+        [4, 10],
+        [13, 13],
+        [22, 34],
+        [36, 39],
+        [43, 44],
+        [46, 55],
+        [57, 57],
+        [59, 59],
+        [73, 75],
+        [78, 78],
+        [80, 95],
+        [102, 104],
+        [114, 116],
+        [124, 150],
+        [161, 162],
+        [165, 165],
+        [176, 181],
+        [194, 199],
+        [212, 217],
+        [230, 235],
+        [243, 246],
+        [254, 257],
+        [270, 273],
+        [287, 290],
+        [303, 306],
+        [320, 323],
+        [328, 338],
+        [347, 350],
+        [361, 361],
+        [363, 371],
+        [374, 379]
+      ],
+      "removed": [
+        [13, 6, 6],
+        [22, 15, 15],
+        [36, 17, 18],
+        [38, 21, 22],
+        [43, 25, 26],
+        [46, 29, 29],
+        [57, 31, 31],
+        [59, 33, 33],
+        [69, 44, 44],
+        [73, 53, 56],
+        [78, 58, 58],
+        [104, 66, 66],
+        [116, 75, 75],
+        [157, 90, 90],
+        [161, 98, 100],
+        [165, 102, 102],
+        [356, 226, 251],
+        [361, 257, 257]
+      ],
+      "covered": 250
     },
     "6b6e8555eaca": {
       "name": "BytesLib",
@@ -1882,57 +2687,88 @@
       "kind": "abstract",
       "lines": 156,
       "status": "differs",
-      "audited": { "object": "8a5e6d6166ae", "lines": [20, 208] },
-      "reports": ["code4rena-ronin-katana-v3-2024-10"],
+      "audited": { "object": "809b58dafbe3", "lines": [11, 176] },
+      "reports": ["abdk-uniswap-universal-router-2022-11"],
       "added": [
         [0, 0],
-        [3, 4],
-        [17, 46],
+        [2, 4],
+        [20, 21],
+        [24, 24],
+        [38, 38],
+        [41, 41],
+        [58, 58],
         [62, 62],
+        [64, 64],
+        [85, 85],
+        [105, 105],
         [108, 108],
         [116, 116],
-        [129, 129],
-        [146, 146],
-        [148, 148]
+        [121, 121],
+        [125, 125],
+        [145, 148]
       ],
       "removed": [
         [0, 0, 0],
-        [3, 3, 3],
-        [11, 10, 17],
-        [17, 24, 59],
-        [62, 75, 75],
-        [108, 123, 123],
-        [116, 133, 133],
-        [118, 135, 148],
-        [129, 160, 160],
-        [146, 179, 179],
-        [148, 181, 181]
+        [2, 2, 2],
+        [11, 9, 18],
+        [17, 25, 29],
+        [21, 35, 35],
+        [24, 38, 38],
+        [38, 54, 54],
+        [41, 57, 57],
+        [58, 70, 70],
+        [62, 74, 74],
+        [64, 76, 76],
+        [85, 97, 97],
+        [105, 113, 113],
+        [108, 116, 116],
+        [116, 126, 126],
+        [121, 131, 131],
+        [125, 135, 135],
+        [145, 158, 158]
       ],
-      "covered": 127
+      "covered": 134
     },
     "d65413113711": {
       "name": "ImmutableState",
       "kind": "contract",
       "lines": 8,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "dab1563cce80", "lines": [6, 12] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[0, 0]],
+      "removed": [[0, 0, 0]],
+      "covered": 7
     },
     "e9845d254956": {
       "name": "IUnlockCallback",
       "kind": "interface",
       "lines": 6,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "37495182f207", "lines": [4, 9] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"]
     },
     "ec680b890986": {
       "name": "SafeCallback",
       "kind": "abstract",
       "lines": 21,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "26bc6c8052f7", "lines": [8, 26] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[5, 10], [12, 12], [14, 14]],
+      "removed": [[5, 4, 10], [14, 13, 13]],
+      "covered": 16
     },
     "a402a28fc346": {
       "name": "BaseActionsRouter",
       "kind": "abstract",
       "lines": 64,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "611576b8e86b", "lines": [12, 77] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[32, 32]],
+      "removed": [[32, 34, 34]],
+      "covered": 63
     },
     "f35e7b53d478": {
       "name": "CurrencyReserves",
@@ -1944,13 +2780,28 @@
       "name": "NonzeroDeltaCount",
       "kind": "library",
       "lines": 29,
-      "status": "none"
+      "status": "differs",
+      "audited": {
+        "object": "0c0cd7135b8b",
+        "lines": [9, 36],
+        "name": "NonZeroDeltaCount"
+      },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "findings": { "abdk-uniswap-v4-core-2024-09": ["CVF-10"] },
+      "added": [[2, 3], [6, 6], [12, 12], [22, 22]],
+      "removed": [[2, 2, 2], [6, 5, 5], [12, 11, 11], [22, 21, 21]],
+      "covered": 24
     },
     "0d61da2b0589": {
       "name": "Lock",
       "kind": "library",
       "lines": 23,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "46d60eb7f057", "lines": [8, 30] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "added": [[2, 2], [5, 5], [12, 12], [18, 18]],
+      "removed": [[2, 2, 2], [5, 5, 5], [12, 12, 12], [18, 18, 18]],
+      "covered": 19
     },
     "9fbc0d4be25f": {
       "name": "TransientStateLibrary",
@@ -1962,7 +2813,27 @@
       "name": "DeltaResolver",
       "kind": "abstract",
       "lines": 112,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "1daf7db760e0", "lines": [13, 107] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [
+        [7, 8],
+        [14, 14],
+        [16, 16],
+        [27, 30],
+        [68, 74],
+        [79, 83],
+        [85, 110]
+      ],
+      "removed": [
+        [2, 2, 2],
+        [30, 23, 23],
+        [33, 26, 26],
+        [68, 65, 70],
+        [79, 75, 78],
+        [85, 80, 93]
+      ],
+      "covered": 80
     },
     "07c990bd2f42": {
       "name": "Actions",
@@ -1980,7 +2851,60 @@
       "name": "TickMath",
       "kind": "library",
       "lines": 229,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "d9af79baa807", "lines": [7, 313] },
+      "reports": ["abdk-uniswap-v4-core-2024-09"],
+      "findings": { "abdk-uniswap-v4-core-2024-09": ["CVF-3"] },
+      "added": [
+        [1, 2],
+        [4, 4],
+        [6, 6],
+        [50, 51],
+        [60, 63],
+        [69, 69],
+        [92, 92],
+        [117, 119],
+        [124, 124],
+        [131, 131],
+        [137, 137],
+        [143, 143],
+        [149, 149],
+        [155, 155],
+        [161, 161],
+        [167, 167],
+        [173, 173],
+        [179, 179],
+        [185, 185],
+        [191, 191],
+        [197, 197],
+        [203, 203],
+        [209, 209]
+      ],
+      "removed": [
+        [4, 2, 2],
+        [6, 4, 4],
+        [50, 46, 46],
+        [60, 55, 61],
+        [69, 67, 67],
+        [92, 128, 128],
+        [117, 151, 159],
+        [124, 164, 204],
+        [131, 214, 214],
+        [137, 220, 220],
+        [143, 226, 226],
+        [149, 232, 232],
+        [155, 238, 238],
+        [161, 244, 244],
+        [167, 250, 250],
+        [173, 256, 256],
+        [179, 262, 262],
+        [185, 268, 268],
+        [191, 274, 274],
+        [197, 280, 280],
+        [203, 286, 286],
+        [209, 292, 292]
+      ],
+      "covered": 203
     },
     "65a282ac4b54": {
       "name": "V4Router",
@@ -1992,7 +2916,9 @@
       "name": "V4SwapRouter",
       "kind": "abstract",
       "lines": 7,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "8c15bc7467eb", "lines": [11, 17] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "beaa3f82e068": {
       "name": "IPoolInitializer",
@@ -2026,13 +2952,8 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "732cc02b109a", "lines": [5, 15] },
-      "reports": [
-        "ackee-safe-1-4-0",
-        "ackee-safe-1-5-0",
-        "certora-safe-1-5-0",
-        "certora-safe-library-contracts-1-4-1"
-      ]
+      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
     },
     "6052ff08685e": {
       "name": "IERC721",
@@ -2066,7 +2987,7 @@
       "kind": "interface",
       "lines": 25,
       "status": "identical",
-      "audited": { "object": "282a00e88986", "lines": [8, 27] },
+      "audited": { "object": "743c5b726a99", "lines": [8, 25] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"]
     },
     "cd23b102fb09": {
@@ -2102,19 +3023,25 @@
       "name": "IERC721Permit_v4",
       "kind": "interface",
       "lines": 33,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "02b3eb9773e5", "lines": [6, 36] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "728213b4631e": {
       "name": "IEIP712_v4",
       "kind": "interface",
       "lines": 5,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "622f7c0683a5", "lines": [4, 6] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "0213f0b7e63d": {
       "name": "IMulticall_v4",
       "kind": "interface",
       "lines": 8,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "f1629f129687", "lines": [6, 12] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "b2fe25f717a3": {
       "name": "IPoolInitializer_v4",
@@ -2132,19 +3059,42 @@
       "name": "IPermit2Forwarder",
       "kind": "interface",
       "lines": 23,
-      "status": "none"
+      "status": "differs",
+      "audited": {
+        "object": "b5ba6701ef17",
+        "lines": [8, 19],
+        "name": "IPermitSingleForwarder"
+      },
+      "reports": ["abdk-uniswap-twap-auction-2025-11"],
+      "added": [[11, 21]],
+      "removed": [],
+      "covered": 19
     },
     "e32bc09ce39e": {
       "name": "IPositionManager",
       "kind": "interface",
       "lines": 51,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "ad23bec9d385", "lines": [10, 44] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[2, 8], [13, 16], [22, 22], [34, 34], [38, 49]],
+      "removed": [
+        [13, 2, 3],
+        [22, 9, 9],
+        [33, 20, 24],
+        [33, 27, 27],
+        [38, 30, 30],
+        [38, 33, 33]
+      ],
+      "covered": 38
     },
     "e643ceec65cf": {
       "name": "MigratorImmutables",
       "kind": "contract",
       "lines": 11,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "6df578d6b35d", "lines": [12, 22] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"]
     },
     "f54a78682038": {
       "name": "V3ToV4Migrator",
@@ -2156,13 +3106,23 @@
       "name": "Locker",
       "kind": "library",
       "lines": 21,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "aa506545ac3b", "lines": [7, 27] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "findings": {
+        "abdk-uniswap-v4-periphery-universal-router-2024-09": ["CVF-2"]
+      }
     },
     "f7f74608f292": {
       "name": "Lock_1",
       "kind": "contract",
       "lines": 24,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "e3b969ec8d44", "lines": [6, 29], "name": "Lock" },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "findings": {
+        "abdk-uniswap-v4-periphery-universal-router-2024-09": ["CVF-3"]
+      }
     },
     "1384be80bdf1": {
       "name": "Commands",
@@ -2179,13 +3139,57 @@
       "name": "Dispatcher",
       "kind": "abstract",
       "lines": 279,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "d1628ebc0d6e", "lines": [21, 305] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "findings": {
+        "abdk-uniswap-v4-periphery-universal-router-2024-09": ["CVF-4"]
+      },
+      "added": [
+        [0, 0],
+        [2, 2],
+        [31, 31],
+        [33, 33],
+        [35, 35],
+        [87, 94],
+        [173, 180],
+        [184, 184],
+        [187, 187],
+        [189, 189],
+        [231, 231],
+        [234, 234],
+        [236, 252],
+        [257, 258]
+      ],
+      "removed": [
+        [0, 0, 0],
+        [6, 5, 6],
+        [31, 20, 20],
+        [33, 22, 22],
+        [35, 24, 24],
+        [94, 76, 76],
+        [180, 155, 155],
+        [184, 159, 159],
+        [187, 162, 162],
+        [189, 164, 164],
+        [231, 208, 215],
+        [234, 218, 236],
+        [236, 238, 242],
+        [245, 244, 244],
+        [257, 249, 252]
+      ],
+      "covered": 236
     },
     "ea3ce8b03b3d": {
       "name": "UniversalRouter",
       "kind": "contract",
       "lines": 54,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "afb00a747a82", "lines": [14, 77] },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[17, 17], [37, 37]],
+      "removed": [[17, 59, 59], [37, 36, 36], [47, 46, 49]],
+      "covered": 52
     },
     "9e776d7c8a79": {
       "name": "IV2SwapRouter",
@@ -2224,7 +3228,7 @@
       "kind": "interface",
       "lines": 71,
       "status": "identical",
-      "audited": { "object": "31981a3d62f9", "lines": [6, 56] },
+      "audited": { "object": "4f820bbd887e", "lines": [6, 54] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"]
     },
     "62aeef498c71": {
@@ -2278,15 +3282,14 @@
       "name": "IERC20",
       "kind": "interface",
       "lines": 70,
-      "status": "differs",
-      "audited": { "object": "a19535a30046", "lines": [9, 78] },
+      "status": "identical",
+      "audited": { "object": "9fb44081ad7b", "lines": [8, 24] },
       "reports": [
-        "contracts__audits__2022-10-ERC4626",
-        "contracts__audits__2023-10-v5.0"
-      ],
-      "added": [[18, 18], [54, 54]],
-      "removed": [[18, 32, 32], [54, 68, 68]],
-      "covered": 68
+        "peckshield-starkex-v1-0-2020-02",
+        "peckshield-starkex-v2-0-2020-10",
+        "peckshield-starkex-v3-0-2021-07",
+        "peckshield-starkex-v4-0-2021-11"
+      ]
     },
     "87f8d353251c": {
       "name": "TransferHelper",
@@ -2332,7 +3335,16 @@
       "name": "Constants",
       "kind": "library",
       "lines": 10,
-      "status": "none"
+      "status": "differs",
+      "audited": {
+        "object": "504d9052c988",
+        "lines": [4, 14],
+        "name": "ActionConstants"
+      },
+      "reports": ["abdk-uniswap-v4-periphery-universal-router-2024-09"],
+      "added": [[2, 2]],
+      "removed": [[1, 1, 3], [2, 5, 5]],
+      "covered": 9
     },
     "71d1cc0b672c": {
       "name": "V2SwapRouter",
@@ -2410,8 +3422,8 @@
       "lines": 219,
       "status": "differs",
       "audited": {
-        "object": "557352983901",
-        "lines": [24, 226],
+        "object": "77cbd6bb75df",
+        "lines": [22, 226],
         "name": "SwapRouter"
       },
       "reports": ["abdk-uniswap-v3-periphery-part1-2021-04"],
@@ -2430,13 +3442,13 @@
         [0, 0, 6],
         [10, 17, 18],
         [51, 47, 48],
-        [86, 78, 78],
-        [87, 82, 82],
-        [103, 89, 89],
-        [113, 99, 99],
-        [121, 102, 102],
-        [187, 168, 168],
-        [207, 189, 189]
+        [86, 79, 79],
+        [87, 83, 83],
+        [103, 90, 90],
+        [113, 100, 100],
+        [121, 103, 103],
+        [187, 170, 170],
+        [207, 191, 191]
       ],
       "covered": 195
     },
@@ -2575,8 +3587,11 @@
       "kind": "library",
       "lines": 197,
       "status": "differs",
-      "audited": { "object": "1217f8ff9f70", "lines": [19, 161] },
-      "reports": ["openzeppelin-compound-timelock-2019-10"],
+      "audited": { "object": "5374faf519f0", "lines": [19, 161] },
+      "reports": [
+        "openzeppelin-compound-mcd-dsr-integration-2020-02",
+        "openzeppelin-compound-timelock-2019-10"
+      ],
       "added": [
         [1, 56],
         [64, 64],
@@ -2602,8 +3617,17 @@
       "kind": "library",
       "lines": 182,
       "status": "differs",
-      "audited": { "object": "7597bb3d8bc3", "lines": [9, 236] },
-      "reports": ["contracts__audits__2022-10-ERC4626"],
+      "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
+      "reports": [
+        "code4rena-zksync-era-2023-10",
+        "code4rena-zksync-era-2024-03",
+        "code4rena-zksync-era-system-contracts-2023-03",
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2022-10-ERC4626",
+        "openzeppelin-zksync-fee-model-token-bridge-2023-03",
+        "openzeppelin-zksync-v29-release-2025-06",
+        "trust-security-zksync-era-contracts-2024-10"
+      ],
       "added": [
         [19, 26],
         [72, 72],
@@ -2659,10 +3683,10 @@
       "kind": "interface",
       "lines": 12,
       "status": "identical",
-      "audited": { "object": "d472eec338a0", "lines": [11, 28] },
+      "audited": { "object": "dfda4cdff3bb", "lines": [11, 24] },
       "reports": [
-        "contracts__audits__2024-10-v5.1",
-        "contracts__audits__2024-12-v5.2"
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0"
       ]
     },
     "d1212597348d": {
@@ -2684,15 +3708,18 @@
       "kind": "interface",
       "lines": 10,
       "status": "identical",
-      "audited": { "object": "8c239942ac89", "lines": [10, 17] },
-      "reports": ["contracts__audits__2024-12-v5.2"]
+      "audited": { "object": "5ec44c721fc1", "lines": [12, 19] },
+      "reports": [
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2024-12-v5.2"
+      ]
     },
     "aaba7035c139": {
       "name": "ERC721Permit",
       "kind": "abstract",
       "lines": 73,
       "status": "identical",
-      "audited": { "object": "a5101c92d37b", "lines": [15, 78] },
+      "audited": { "object": "e1a0761503ab", "lines": [14, 77] },
       "reports": ["code4rena-ronin-katana-v3-2024-10"]
     },
     "e8895f6d2b4b": {
@@ -2772,7 +3799,7 @@
       "kind": "contract",
       "lines": 378,
       "status": "differs",
-      "audited": { "object": "f486ba94eacc", "lines": [23, 384] },
+      "audited": { "object": "a0bc976eab52", "lines": [22, 383] },
       "reports": ["abdk-uniswap-v3-periphery-part1-2021-04"],
       "findings": { "abdk-uniswap-v3-periphery-part1-2021-04": ["CVF-24"] },
       "added": [[5, 5], [294, 296], [338, 344], [350, 350]],
@@ -2809,7 +3836,7 @@
       "kind": "contract",
       "lines": 223,
       "status": "differs",
-      "audited": { "object": "557352983901", "lines": [24, 226] },
+      "audited": { "object": "77cbd6bb75df", "lines": [22, 226] },
       "reports": ["abdk-uniswap-v3-periphery-part1-2021-04"],
       "added": [[4, 4], [40, 40], [71, 73], [153, 155]],
       "removed": [[4, 4, 4]],
@@ -3329,7 +4356,10 @@
           "contracts__audits__2018-10",
           "g0-safe-1-3-0-final",
           "g0-safe-1-3-0-initial",
+          "openzeppelin-compound-mcd-dsr-integration-2020-02",
           "openzeppelin-compound-timelock-2019-10",
+          "peckshield-starkex-v1-0-2020-02",
+          "peckshield-starkex-v2-0-2020-10",
           "trailofbits-uniswap-v3-core-2021-03"
         ]
       },
@@ -3348,12 +4378,36 @@
         ]
       },
       {
+        "timestamp": 1625184000,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 17, "none": 21 },
+        "lines": { "total": 9731, "covered": 7168 },
+        "reports": ["peckshield-starkex-v3-0-2021-07"]
+      },
+      {
+        "timestamp": 1636070400,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 17, "none": 21 },
+        "lines": { "total": 9731, "covered": 7168 },
+        "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+      },
+      {
         "timestamp": 1649721600,
         "contracts": 4,
         "withoutSource": 0,
         "units": { "identical": 45, "differs": 17, "none": 21 },
         "lines": { "total": 9731, "covered": 7168 },
         "reports": ["solidified-aztec-lido-bridge-2022-04-12"]
+      },
+      {
+        "timestamp": 1652572800,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 17, "none": 21 },
+        "lines": { "total": 9731, "covered": 7168 },
+        "reports": ["peckshield-starkex-v4-5-2022-05"]
       },
       {
         "timestamp": 1652832000,
@@ -3372,6 +4426,22 @@
         "reports": ["contracts__audits__2022-10-ERC4626"]
       },
       {
+        "timestamp": 1668556800,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 17, "none": 19 },
+        "lines": { "total": 9539, "covered": 7168 },
+        "reports": ["abdk-uniswap-permit2-2022-11"]
+      },
+      {
+        "timestamp": 1668643200,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 17, "none": 19 },
+        "lines": { "total": 9539, "covered": 7168 },
+        "reports": ["abdk-uniswap-universal-router-2022-11"]
+      },
+      {
         "timestamp": 1668988800,
         "contracts": 4,
         "withoutSource": 0,
@@ -3380,91 +4450,155 @@
         "reports": ["solidified-aztec-liquity-trove-bridge-ii-2022-11-21"]
       },
       {
-        "timestamp": 1679961600,
+        "timestamp": 1672963200,
         "contracts": 4,
         "withoutSource": 0,
         "units": { "identical": 45, "differs": 17, "none": 19 },
         "lines": { "total": 9539, "covered": 7168 },
+        "reports": ["trailofbits-governance-token-bridge-2023-06"]
+      },
+      {
+        "timestamp": 1678320000,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 18, "none": 19 },
+        "lines": { "total": 9721, "covered": 7326 },
+        "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
+      },
+      {
+        "timestamp": 1679961600,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 18, "none": 19 },
+        "lines": { "total": 9721, "covered": 7326 },
         "reports": ["ackee-safe-1-4-0"]
       },
       {
         "timestamp": 1696291200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 18 },
-        "lines": { "total": 9270, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
         "reports": ["contracts__audits__2023-10-v5.0"]
+      },
+      {
+        "timestamp": 1716940800,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
+        "reports": ["code4rena-zksync-era-2024-03"]
       },
       {
         "timestamp": 1724371200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 18 },
-        "lines": { "total": 9270, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
+      },
+      {
+        "timestamp": 1725494400,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
+        "reports": ["abdk-uniswap-v4-core-2024-09"]
       },
       {
         "timestamp": 1727913600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 18 },
-        "lines": { "total": 9270, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
         "reports": ["contracts__audits__2024-10-v5.1"]
+      },
+      {
+        "timestamp": 1728777600,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 45, "differs": 18, "none": 18 },
+        "lines": { "total": 9452, "covered": 7326 },
+        "reports": ["trust-security-zksync-era-contracts-2024-10"]
       },
       {
         "timestamp": 1732492800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["code4rena-ronin-katana-v3-2024-10"]
+      },
+      {
+        "timestamp": 1733097600,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
+        "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1733270400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["contracts__audits__2024-12-v5.2"]
       },
       {
         "timestamp": 1736812800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["certora-safe-1-5-0"]
       },
       {
         "timestamp": 1743638400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["contracts__audits__2025-04-v5.3"]
       },
       {
         "timestamp": 1748390400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["ackee-safe-1-5-0"]
+      },
+      {
+        "timestamp": 1763078400,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
+        "reports": ["abdk-uniswap-twap-auction-2025-11"]
       },
       {
         "timestamp": 1772150400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 },
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
         "reports": ["contracts__audits__2026-02-v5.6"]
+      },
+      {
+        "timestamp": 1785974400,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 },
+        "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1786913047,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 65, "differs": 12, "none": 3 },
-        "lines": { "total": 9270, "covered": 7907 }
+        "units": { "identical": 65, "differs": 13, "none": 3 },
+        "lines": { "total": 9452, "covered": 8065 }
       }
     ],
     "undatedReports": []

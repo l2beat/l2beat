@@ -3,13 +3,15 @@
   "project": "safe",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "650d02b956d5b489c7b2cdb0c019724ea0addd29"
+    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
   },
   "discoveredAt": 1793093365,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
-    "safe": { "name": "Safe", "kind": "project" }
+    "arbitrum": { "name": "Arbitrum One", "kind": "project" },
+    "safe": { "name": "Safe", "kind": "project" },
+    "zksync2": { "name": "ZKsync Era", "kind": "project" }
   },
   "reports": {
     "ackee-safe-1-4-0": {
@@ -66,19 +68,26 @@
       "date": "2024-08-23",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Library_Contracts_Audit_Report_1_4_1.pdf"
     },
+    "codehawks-zksync-era-2024-10": {
+      "collections": ["zksync2"],
+      "title": "ZKsync Era CodeHawks Competitive Audit Report",
+      "auditor": "CodeHawks",
+      "date": "2024-12-02",
+      "document": "zksync2/reports/2024_10-codehawks-zksync-era.html"
+    },
+    "come-du-crest-zodiac-roles-v3-2026-08": {
+      "collections": ["_libs/safe"],
+      "title": "Zodiac V3 Audit",
+      "auditor": "Côme du Crest",
+      "date": "2026-08-06",
+      "document": "_libs/safe/reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.pdf"
+    },
     "contracts__audits__2023-10-v5.0": {
       "collections": ["_libs/openzeppelin"],
       "title": "Contracts 5.0 Release",
       "auditor": "OpenZeppelin",
       "date": "2023-10-03",
       "document": "_libs/openzeppelin/reports/contracts__audits__2023-10-v5.0.pdf"
-    },
-    "contracts__audits__2024-12-v5.2": {
-      "collections": ["_libs/openzeppelin"],
-      "title": "OpenZeppelin Contracts Release v5.2 Audit",
-      "auditor": "OpenZeppelin",
-      "date": "2024-12-04",
-      "document": "_libs/openzeppelin/reports/contracts__audits__2024-12-v5.2.pdf"
     },
     "g0-safe-1-1-0": {
       "collections": ["_libs/safe", "safe"],
@@ -135,20 +144,40 @@
       "auditor": "Runtime Verification",
       "date": "2019-02-27",
       "document": "_libs/safe/reports/safe-verification__docs__Gnosis_Safe_Formal_Verification_Report_1_0_0.pdf"
+    },
+    "runtime-verification-safe-gnosissafe-security-audit-2019-02": {
+      "collections": ["safe"],
+      "title": "Security Audit Report: GnosisSafe Contract",
+      "auditor": "Runtime Verification",
+      "date": "2019-02-27",
+      "document": "safe/reports/runtime-verification-safe-gnosissafe-security-audit-2019-02.pdf"
+    },
+    "trailofbits-governance-token-bridge-2023-06": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Governance Security Assessment (governance and token bridge, 2022)",
+      "auditor": "Trail of Bits",
+      "date": "2023-01-06",
+      "document": "arbitrum/reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.pdf"
     }
   },
   "auditedFiles": {
-    "0045b2bbd612": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/GnosisSafe.sol",
-      "blob": "0045b2bbd61230dbb61abbddfefb0bef6f366d84"
-    },
-    "03f5296c43bc": {
+    "017fbbf0c760": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/base/ModuleManager.sol",
-      "blob": "03f5296c43bc11e29fad1408042e7cc7b10839a6"
+      "blob": "017fbbf0c7603c3eecf973e6e838fc208394d522"
+    },
+    "01d039367ecb": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/libraries/MultiSendCallOnly.sol",
+      "blob": "01d039367ecb7ef4ce0d77e3a1063c10d3190cf2"
+    },
+    "02f45d590fd2": {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+      "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+      "blob": "02f45d590fd231fd5b2f15d5ff096238485f44c3"
     },
     "0681f1239d0c": {
       "repository": "safe-fndn/safe-smart-account",
@@ -156,11 +185,23 @@
       "path": "contracts/interfaces/ISafe.sol",
       "blob": "0681f1239d0c0f6a3f2c427703acd67b93819448"
     },
+    "07e345e05502": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "07e345e055023047ce9e9a94347c389960aae68f"
+    },
     "0acd2cf2ad54": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/libraries/Enum.sol",
       "blob": "0acd2cf2ad54cec14966747cd4a9261819b010ec"
+    },
+    "0b275caef2fb": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "0b275caef2fb6dd0b2a4b86d95e929c018af1b26"
     },
     "0b651b3b4051": {
       "repository": "safe-fndn/safe-smart-account",
@@ -174,17 +215,29 @@
       "path": "contracts/common/StorageAccessible.sol",
       "blob": "0b72714bacc7c6ebe6d72585672b2230e3024852"
     },
-    "0b8ab296c0f9": {
+    "0e9ee7b96ddf": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/base/Executor.sol",
-      "blob": "0b8ab296c0f951e04b18400891a007fb78620462"
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/proxies/SafeProxyFactory.sol",
+      "blob": "0e9ee7b96ddfbbb022615a7e0e2be8ac1646e5cd"
+    },
+    "0f2161f80303": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/handler/DefaultCallbackHandler.sol",
+      "blob": "0f2161f8030397e14aec6ab2f12e924f8589355d"
     },
     "0ff76ac782ee": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
       "blob": "0ff76ac782ee039b702be8ecfe385331e09bd236"
+    },
+    "127b12e7ee3b": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "127b12e7ee3b714edb81ccb5c16add917574f96f"
     },
     "12c1224836b6": {
       "repository": "safe-fndn/safe-smart-account",
@@ -198,23 +251,11 @@
       "path": "contracts/proxies/SafeProxyFactory.sol",
       "blob": "14619c204d8f21ebdd0d1e70893754098bb6c102"
     },
-    "152717774164": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/base/FallbackManager.sol",
-      "blob": "1527177741648a1932d8ac4e37bb9d786ee7367d"
-    },
     "16bc91daa4f9": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
       "blob": "16bc91daa4f98ffe6e4c35d7bbad1979dfa7a4b1"
-    },
-    "1a56eb43bd1e": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/base/ModuleManager.sol",
-      "blob": "1a56eb43bd1e25dff33868bade27b3a8e8f7fc4e"
     },
     "1ba2faa6c37e": {
       "repository": "safe-fndn/safe-smart-account",
@@ -222,17 +263,17 @@
       "path": "contracts/GnosisSafeL2.sol",
       "blob": "1ba2faa6c37efb5dd674932a890f28eeab84dbae"
     },
-    "1e67fa067d1d": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
-      "path": "contracts/proxies/SafeProxy.sol",
-      "blob": "1e67fa067d1d24febb335bb0fe37eb6fe390f9ea"
-    },
-    "216eea02fb9b": {
+    "2106e59e51b9": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
-      "blob": "216eea02fb9bcf53ca73ef87c5a32d025e93ce2b"
+      "path": "contracts/proxies/GnosisSafeProxy.sol",
+      "blob": "2106e59e51b9bf09c0285647e094486b4f10059a"
+    },
+    "22ee6cd4e05c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/proxies/IProxyCreationCallback.sol",
+      "blob": "22ee6cd4e05cdba6aabaf58df1aae80634b3ca6c"
     },
     "2361cac32a6c": {
       "repository": "safe-fndn/safe-smart-account",
@@ -240,35 +281,35 @@
       "path": "contracts/interfaces/IStorageAccessible.sol",
       "blob": "2361cac32a6cbc08e4ca2e31944b1c640609071c"
     },
-    "24349400e7fd": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/base/ModuleManager.sol",
-      "blob": "24349400e7fd271c27fb6c89946ac1b8e0bbc753"
-    },
-    "24fd7138040c": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
-      "blob": "24fd7138040ce8fc873a55637151b54cc1b0df7b"
-    },
     "26358c83bb22": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/libraries/ErrorMessage.sol",
       "blob": "26358c83bb22fe1309a1e32b181b2cdce7896373"
     },
-    "3139bb5b79ae": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
-      "path": "contracts/handler/TokenCallbackHandler.sol",
-      "blob": "3139bb5b79ae4701bda522912671f375b3a7aa91"
-    },
-    "3e495e23a818": {
+    "3770b97d752e": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/base/GuardManager.sol",
-      "blob": "3e495e23a8180919ac81f85395c71f783ed469c0"
+      "path": "contracts/handler/TokenCallbackHandler.sol",
+      "blob": "3770b97d752ebbc9e59be2d132bfc4fac6903447"
+    },
+    "382bcb0596fa": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/SecuredTokenTransfer.sol",
+      "blob": "382bcb0596fa278ea3182fd04928a6afac8c9e44"
+    },
+    "39b227901f8a": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "39b227901f8ac76624080ad0cad0ba39c12aab57"
+    },
+    "3e893c4cbf62": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/MultiSendCallOnly.sol",
+      "blob": "3e893c4cbf6230ba45cb24ca279ff78f5e75a7e2"
     },
     "45e317597828": {
       "repository": "safe-fndn/safe-smart-account",
@@ -276,17 +317,11 @@
       "path": "contracts/libraries/CreateCall.sol",
       "blob": "45e3175978285a768ab80b4ae57348b01377a1cf"
     },
-    "4caf3d1a2055": {
+    "47a6f37dd194": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/proxies/SafeProxy.sol",
-      "blob": "4caf3d1a20553596a28cc19d4d9081d488970688"
-    },
-    "4d47b26ef41d": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/libraries/MultiSend.sol",
-      "blob": "4d47b26ef41dcadad45c4302e46cc7eff5f80860"
+      "path": "contracts/interfaces/IModuleManager.sol",
+      "blob": "47a6f37dd1946a3861ee6adad5748a6c559fcbeb"
     },
     "4e60bb9d6ba0": {
       "repository": "safe-fndn/safe-smart-account",
@@ -312,17 +347,23 @@
       "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
       "blob": "5903ba1d7b2604d83e023273a135acf87fa78caa"
     },
+    "5cf7289bbb4d": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/Safe.sol",
+      "blob": "5cf7289bbb4d4223724a171be776df8de006bd84"
+    },
     "6061c64f3dd9": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/libraries/SignMessageLib.sol",
       "blob": "6061c64f3dd9dacd5af494c9a77415aefb361823"
     },
-    "62a4ee973483": {
+    "6274dc1099b6": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
-      "path": "contracts/base/FallbackManager.sol",
-      "blob": "62a4ee97348305cd83c45d8d489f35e8d97e5484"
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "6274dc1099b6cc2b93e94cab263949c976660cc2"
     },
     "64912b8890ef": {
       "repository": "safe-fndn/safe-smart-account",
@@ -330,17 +371,17 @@
       "path": "contracts/interfaces/INativeCurrencyPaymentFallback.sol",
       "blob": "64912b8890efba36034c5bc366aceafd7573cd0b"
     },
-    "676100587e8e": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/handler/TokenCallbackHandler.sol",
-      "blob": "676100587e8e43dc6232ee86e2e9b2bf2eb96fd2"
-    },
     "6cde97105d80": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/interfaces/IFallbackManager.sol",
       "blob": "6cde97105d80fef046dc681e2bfb2325cfacb3f5"
+    },
+    "71ef3c1337a0": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/SafeL2.sol",
+      "blob": "71ef3c1337a02e686c4acc8e1fbbc9162417c998"
     },
     "72437bc34ce4": {
       "repository": "safe-fndn/safe-modules",
@@ -348,17 +389,11 @@
       "path": "modules/allowances/contracts/SignatureDecoder.sol",
       "blob": "72437bc34ce4e1463c4105a513d6edca451e147c"
     },
-    "732cc02b109a": {
+    "72f02c636215": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/interfaces/IERC165.sol",
-      "blob": "732cc02b109aec16f55b6851bbdc1aaea463a5f5"
-    },
-    "752a7ce57466": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/base/OwnerManager.sol",
-      "blob": "752a7ce57466a20537ffa7d0d89796b70ab5dd06"
+      "path": "contracts/proxies/SafeProxy.sol",
+      "blob": "72f02c6362154a2b220e27a9678915b081950caa"
     },
     "763455f04af3": {
       "repository": "safe-fndn/safe-smart-account",
@@ -366,23 +401,11 @@
       "path": "contracts/external/GnosisSafeMath.sol",
       "blob": "763455f04af3b886884a3d9ee56f325ea9ffa2b1"
     },
-    "7709dc6776ef": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/proxies/IProxyCreationCallback.sol",
-      "blob": "7709dc6776ef99ac2c88b755ad2f317a34027777"
-    },
     "7737e794dd8d": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/interfaces/IOwnerManager.sol",
       "blob": "7737e794dd8d32253d6a75b6e3c20d097ce2f38e"
-    },
-    "7822b07bd7a0": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
-      "blob": "7822b07bd7a0f243a6ebe7dabd63aa5cd2bde28e"
     },
     "7ef02c80d744": {
       "repository": "safe-fndn/safe-smart-account",
@@ -390,11 +413,11 @@
       "path": "contracts/common/SignatureDecoder.sol",
       "blob": "7ef02c80d744e602713c90e4f44891d15fc0d6c4"
     },
-    "82fa53b0cf17": {
+    "8397eadbcf4c": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
-      "path": "contracts/base/OwnerManager.sol",
-      "blob": "82fa53b0cf17d10cfb3f05dd59626a66ed97e7ab"
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/GnosisSafe.sol",
+      "blob": "8397eadbcf4c15a7a018586ac1f0ddbeca121899"
     },
     "83f881fefd0d": {
       "repository": "safe-fndn/safe-smart-account",
@@ -408,11 +431,17 @@
       "path": "contracts/common/EtherPaymentFallback.sol",
       "blob": "8699afc9d67a512502ebf5beae4a812a28957627"
     },
-    "86f95fc68dd9": {
+    "87f7792a7597": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
-      "path": "contracts/proxies/IProxyCreationCallback.sol",
-      "blob": "86f95fc68dd98562824f6869c6f24b39fd83e97a"
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "87f7792a759791fbff1f80027b6b868d653862ea"
+    },
+    "88fd33a4d57c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+      "blob": "88fd33a4d57c7c277c513973329cc46033efada2"
     },
     "8a630a6d1025": {
       "repository": "safe-fndn/safe-smart-account",
@@ -420,11 +449,23 @@
       "path": "contracts/interfaces/ERC721TokenReceiver.sol",
       "blob": "8a630a6d102543f36f4dc8a38658565e08686949"
     },
+    "8d4859bc2c54": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "8d4859bc2c54be381b5ddbadfab58a9fee3ffb61"
+    },
     "8e8d0ea1aff5": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
       "path": "contracts/libraries/SignMessageLib.sol",
       "blob": "8e8d0ea1aff50a02dc6c3f596bd10f7c994382a4"
+    },
+    "916a4f81303b": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/Executor.sol",
+      "blob": "916a4f81303b756e50e200cf8a7cb76d8b62a323"
     },
     "92e7cf993927": {
       "repository": "safe-fndn/safe-smart-account",
@@ -432,17 +473,17 @@
       "path": "contracts/libraries/CreateCall.sol",
       "blob": "92e7cf99392791e2ac764e1d1862cf3ae29a252e"
     },
+    "949a25eea38f": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/Safe.sol",
+      "blob": "949a25eea38fc4b0f275f24d1bdee69e92cb4545"
+    },
     "971498409cb7": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
       "path": "contracts/accessors/SimulateTxAccessor.sol",
       "blob": "971498409cb7532807bb4a0f4878c9a47dbcf8e3"
-    },
-    "9cd1b0920675": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
-      "path": "contracts/Safe.sol",
-      "blob": "9cd1b0920675ca0b4c6f4db5760bb84870cbbc7d"
     },
     "9fafeba8c058": {
       "repository": "safe-fndn/safe-smart-account",
@@ -450,17 +491,11 @@
       "path": "contracts/common/Singleton.sol",
       "blob": "9fafeba8c0589b764fe558a913411217e9420a9a"
     },
-    "a03b5c68f6ab": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
-      "path": "contracts/base/OwnerManager.sol",
-      "blob": "a03b5c68f6ab858adc50da74746e74dca7b9b6a7"
-    },
-    "a90b143934dc": {
+    "a0559a47f027": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/interfaces/IModuleManager.sol",
-      "blob": "a90b143934dc894f67c24e120b430d32f9eaba63"
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "a0559a47f027078d8e41e1a709bcc13b65d15458"
     },
     "ac790c9f8d20": {
       "repository": "safe-fndn/safe-smart-account",
@@ -468,23 +503,23 @@
       "path": "contracts/interfaces/ERC777TokensRecipient.sol",
       "blob": "ac790c9f8d20d3d433c3fb9a0dab38502f1d0509"
     },
-    "b1666eea7477": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/libraries/SafeStorage.sol",
-      "blob": "b1666eea7477e397b5827616280095c5f5a074fb"
+    "aed0104fc4ee": {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+      "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+      "blob": "aed0104fc4ee31a083861ea21a7e4d2f02725c29"
     },
-    "b234bbf123b8": {
+    "b18987f27e52": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
-      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
-      "blob": "b234bbf123b891e5be1829cb9345f4c11baf51bb"
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "b18987f27e52c0c4281cf18bf8cfc42296ad8f59"
     },
-    "b622c052c0f7": {
+    "b247086e7699": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/libraries/MultiSendCallOnly.sol",
-      "blob": "b622c052c0f7497ca4516af1ef8d1b1246bb6136"
+      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+      "path": "contracts/proxies/IProxyCreationCallback.sol",
+      "blob": "b247086e7699f09820e0b2245386a10e163e77f3"
     },
     "b918471dce21": {
       "repository": "safe-fndn/safe-smart-account",
@@ -492,11 +527,17 @@
       "path": "contracts/handler/HandlerContext.sol",
       "blob": "b918471dce21b396d608b400a80ccdb687de06e9"
     },
-    "bde03a4749a8": {
+    "bb72243a9557": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
-      "path": "contracts/proxies/SafeProxyFactory.sol",
-      "blob": "bde03a4749a89493dd3ea5cdc2f7ca5c3dc8b491"
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "bb72243a9557fd68fed48628491b911beed298e0"
+    },
+    "bfaeee29b0b3": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "bfaeee29b0b3e1e4fa51e0908c5afaa13e0ee1c8"
     },
     "c4ca0b59c0d3": {
       "repository": "safe-fndn/safe-smart-account",
@@ -510,23 +551,17 @@
       "path": "contracts/accessors/SimulateTxAccessor.sol",
       "blob": "c66dc10ef367345efa6b0700ebe9a4ae50599744"
     },
-    "c7272dcae560": {
+    "ca992d7ddbf9": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/base/FallbackManager.sol",
-      "blob": "c7272dcae5607debf788d5059e833734435e024d"
+      "blob": "ca992d7ddbf9c38e30faf8b454d5c0fa9049ec3e"
     },
-    "c8f243d15377": {
+    "cdb471303d6c": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/common/SecuredTokenTransfer.sol",
-      "blob": "c8f243d15377b3066c7857e8c9e3459ec8405881"
-    },
-    "c9ed9c0487ff": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/base/GuardManager.sol",
-      "blob": "c9ed9c0487ffad8099f10a986c677a69ffa1f6f8"
+      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+      "path": "contracts/handler/TokenCallbackHandler.sol",
+      "blob": "cdb471303d6cfe39a86ecb0673d9ebb1df3b099d"
     },
     "d0d036bf8dba": {
       "repository": "safe-fndn/safe-smart-account",
@@ -540,11 +575,11 @@
       "path": "contracts/interfaces/ISignatureValidator.sol",
       "blob": "d2cd2e5fed06065c7792f9de07d9e1c7d1fbfb17"
     },
-    "d7877ddb3d4c": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
-      "path": "contracts/libraries/MultiSendCallOnly.sol",
-      "blob": "d7877ddb3d4c03c41581775fc5104570d43db890"
+    "d4edfad284d8": {
+      "repository": "gnosisguild/zodiac-core",
+      "commit": "adeb727ced3479913056fb21f113163e0344e800",
+      "path": "contracts/interfaces/IERC165.sol",
+      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
     },
     "dc1b664d41ac": {
       "repository": "safe-fndn/safe-smart-account",
@@ -552,41 +587,29 @@
       "path": "contracts/libraries/CreateCall.sol",
       "blob": "dc1b664d41ac2b4a2ec8a189364c4652e3957761"
     },
-    "dfe0c7df02b1": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/handler/DefaultCallbackHandler.sol",
-      "blob": "dfe0c7df02b15105c7ce20d66b12b276ae38834a"
-    },
-    "e0b6d24c7b5c": {
+    "ea123851e8a7": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/SafeL2.sol",
-      "blob": "e0b6d24c7b5c972f27a71dc818e809182f4b1167"
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "ea123851e8a73ecc4222002714a43947a3ab951f"
     },
-    "e30e198e2983": {
+    "eb21260363a1": {
       "repository": "safe-fndn/safe-smart-account",
-      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
-      "path": "contracts/Safe.sol",
-      "blob": "e30e198e2983054d5f544993f3ea735426c6db33"
-    },
-    "e60171eac28a": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/proxies/GnosisSafeProxy.sol",
-      "blob": "e60171eac28ab42852376215e7b78ec351b2e400"
-    },
-    "ecfd00b77f72": {
-      "repository": "safe-fndn/safe-smart-account",
-      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
-      "path": "contracts/libraries/MultiSend.sol",
-      "blob": "ecfd00b77f728bf5260d85308e44409d6ddaaada"
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/proxies/SafeProxy.sol",
+      "blob": "eb21260363a19f1a35ef34e323761e63cf5600e3"
     },
     "f3b8944f25b1": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/external/SafeMath.sol",
       "blob": "f3b8944f25b1f8efcf9bf3451dc023602f223206"
+    },
+    "f46fb0194314": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/MultiSend.sol",
+      "blob": "f46fb0194314868443cb00150b91e04f5067a95f"
     },
     "f5f12542408f": {
       "repository": "safe-fndn/safe-smart-account",
@@ -609,7 +632,7 @@
       "kind": "abstract",
       "lines": 36,
       "status": "identical",
-      "audited": { "object": "0b8ab296c0f9", "lines": [10, 42] },
+      "audited": { "object": "916a4f81303b", "lines": [9, 41] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "dfaea07a9471": {
@@ -625,7 +648,7 @@
       "kind": "contract",
       "lines": 55,
       "status": "identical",
-      "audited": { "object": "4caf3d1a2055", "lines": [18, 70] },
+      "audited": { "object": "72f02c636215", "lines": [18, 72] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "063760d21f9b": {
@@ -641,7 +664,7 @@
       "kind": "contract",
       "lines": 66,
       "status": "identical",
-      "audited": { "object": "4d47b26ef41d", "lines": [11, 72] },
+      "audited": { "object": "f46fb0194314", "lines": [11, 76] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "150878a81f46": {
@@ -689,7 +712,7 @@
       "kind": "abstract",
       "lines": 32,
       "status": "identical",
-      "audited": { "object": "0b8ab296c0f9", "lines": [10, 42] },
+      "audited": { "object": "916a4f81303b", "lines": [9, 41] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "af0af37b8cfc": {
@@ -697,7 +720,7 @@
       "kind": "abstract",
       "lines": 176,
       "status": "identical",
-      "audited": { "object": "03f5296c43bc", "lines": [17, 196] },
+      "audited": { "object": "017fbbf0c760", "lines": [16, 195] },
       "reports": ["certora-safe-library-contracts-1-4-1"]
     },
     "f1b466f7c6f6": {
@@ -705,7 +728,7 @@
       "kind": "abstract",
       "lines": 150,
       "status": "identical",
-      "audited": { "object": "82fa53b0cf17", "lines": [13, 169] },
+      "audited": { "object": "b18987f27e52", "lines": [12, 168] },
       "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"]
     },
     "13e5d12afa8b": {
@@ -724,7 +747,7 @@
       "kind": "abstract",
       "lines": 31,
       "status": "identical",
-      "audited": { "object": "c8f243d15377", "lines": [8, 34] },
+      "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "de59e343d914": {
@@ -750,7 +773,7 @@
       "kind": "abstract",
       "lines": 73,
       "status": "identical",
-      "audited": { "object": "62a4ee973483", "lines": [10, 79] },
+      "audited": { "object": "ca992d7ddbf9", "lines": [10, 83] },
       "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"]
     },
     "e213c56fc229": {
@@ -766,13 +789,8 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "732cc02b109a", "lines": [5, 15] },
-      "reports": [
-        "ackee-safe-1-4-0",
-        "ackee-safe-1-5-0",
-        "certora-safe-1-5-0",
-        "certora-safe-library-contracts-1-4-1"
-      ]
+      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
     },
     "051f4e0bd8fb": {
       "name": "Guard",
@@ -811,7 +829,7 @@
       "kind": "contract",
       "lines": 409,
       "status": "identical",
-      "audited": { "object": "9cd1b0920675", "lines": [36, 467] },
+      "audited": { "object": "949a25eea38f", "lines": [33, 465] },
       "reports": ["certora-safe-library-contracts-1-4-1"]
     },
     "88d4a08d8eb5": {
@@ -835,9 +853,10 @@
       "kind": "contract",
       "lines": 60,
       "status": "identical",
-      "audited": { "object": "ecfd00b77f72", "lines": [9, 60] },
+      "audited": { "object": "02f45d590fd2", "lines": [7, 64] },
       "reports": [
         "certora-safe-1-3-0",
+        "come-du-crest-zodiac-roles-v3-2026-08",
         "g0-safe-1-3-0-final",
         "g0-safe-1-3-0-initial",
         "nethermind-safe-1-3-0"
@@ -895,7 +914,7 @@
       "kind": "contract",
       "lines": 21,
       "status": "identical",
-      "audited": { "object": "0b8ab296c0f9", "lines": [10, 42] },
+      "audited": { "object": "916a4f81303b", "lines": [9, 41] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "1d5fc2d9e00d": {
@@ -903,7 +922,7 @@
       "kind": "contract",
       "lines": 124,
       "status": "identical",
-      "audited": { "object": "1a56eb43bd1e", "lines": [11, 139] },
+      "audited": { "object": "127b12e7ee3b", "lines": [10, 140] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -916,7 +935,7 @@
       "kind": "contract",
       "lines": 142,
       "status": "identical",
-      "audited": { "object": "a03b5c68f6ab", "lines": [13, 169] },
+      "audited": { "object": "07e345e05502", "lines": [12, 168] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "2ec005ea16b3": {
@@ -935,7 +954,7 @@
       "kind": "contract",
       "lines": 30,
       "status": "identical",
-      "audited": { "object": "c8f243d15377", "lines": [8, 34] },
+      "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "37dc539ed622": {
@@ -943,7 +962,7 @@
       "kind": "contract",
       "lines": 46,
       "status": "identical",
-      "audited": { "object": "c7272dcae560", "lines": [10, 63] },
+      "audited": { "object": "0b275caef2fb", "lines": [10, 67] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "bc18eb3148bc": {
@@ -959,7 +978,7 @@
       "kind": "contract",
       "lines": 24,
       "status": "identical",
-      "audited": { "object": "c9ed9c0487ff", "lines": [27, 51] },
+      "audited": { "object": "bfaeee29b0b3", "lines": [27, 50] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -984,7 +1003,7 @@
       "kind": "interface",
       "lines": 17,
       "status": "identical",
-      "audited": { "object": "c9ed9c0487ff", "lines": [7, 23] },
+      "audited": { "object": "bfaeee29b0b3", "lines": [7, 23] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1004,7 +1023,7 @@
       "kind": "contract",
       "lines": 404,
       "status": "identical",
-      "audited": { "object": "0045b2bbd612", "lines": [22, 434] },
+      "audited": { "object": "8397eadbcf4c", "lines": [19, 432] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1037,7 +1056,7 @@
       "kind": "interface",
       "lines": 81,
       "status": "identical",
-      "audited": { "object": "a90b143934dc", "lines": [14, 91] },
+      "audited": { "object": "47a6f37dd194", "lines": [13, 90] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "3923d837db2f": {
@@ -1117,7 +1136,7 @@
       "kind": "contract",
       "lines": 54,
       "status": "identical",
-      "audited": { "object": "676100587e8e", "lines": [18, 91] },
+      "audited": { "object": "3770b97d752e", "lines": [18, 87] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "db51d55e8c36": {
@@ -1141,7 +1160,7 @@
       "kind": "contract",
       "lines": 214,
       "status": "identical",
-      "audited": { "object": "7822b07bd7a0", "lines": [16, 229] },
+      "audited": { "object": "6274dc1099b6", "lines": [16, 230] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "717fef25018b": {
@@ -1149,7 +1168,7 @@
       "kind": "contract",
       "lines": 54,
       "status": "identical",
-      "audited": { "object": "d7877ddb3d4c", "lines": [10, 59] },
+      "audited": { "object": "01d039367ecb", "lines": [10, 65] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "477fadda0baa": {
@@ -1157,7 +1176,7 @@
       "kind": "contract",
       "lines": 34,
       "status": "identical",
-      "audited": { "object": "1e67fa067d1d", "lines": [17, 48] },
+      "audited": { "object": "eb21260363a1", "lines": [17, 50] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "9ca46a4af290": {
@@ -1165,7 +1184,7 @@
       "kind": "interface",
       "lines": 10,
       "status": "identical",
-      "audited": { "object": "86f95fc68dd9", "lines": [10, 20] },
+      "audited": { "object": "b247086e7699", "lines": [9, 18] },
       "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "ef34d9038e86": {
@@ -1173,7 +1192,7 @@
       "kind": "contract",
       "lines": 115,
       "status": "identical",
-      "audited": { "object": "bde03a4749a8", "lines": [11, 130] },
+      "audited": { "object": "0e9ee7b96ddf", "lines": [11, 132] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "44f82569da3f": {
@@ -1181,8 +1200,14 @@
       "kind": "abstract",
       "lines": 16,
       "status": "identical",
-      "audited": { "object": "b1666eea7477", "lines": [9, 24] },
-      "reports": ["ackee-safe-1-5-0"]
+      "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+      "reports": [
+        "ackee-safe-1-4-0",
+        "ackee-safe-1-5-0",
+        "certora-safe-1-5-0",
+        "certora-safe-library-contracts-1-4-1",
+        "come-du-crest-zodiac-roles-v3-2026-08"
+      ]
     },
     "b03fe692345c": {
       "name": "SignMessageLib",
@@ -1226,7 +1251,7 @@
       "kind": "contract",
       "lines": 56,
       "status": "identical",
-      "audited": { "object": "d7877ddb3d4c", "lines": [10, 59] },
+      "audited": { "object": "01d039367ecb", "lines": [10, 65] },
       "reports": ["ackee-safe-1-4-0"]
     },
     "b98481e6f710": {
@@ -1242,9 +1267,10 @@
       "kind": "contract",
       "lines": 58,
       "status": "identical",
-      "audited": { "object": "ecfd00b77f72", "lines": [9, 60] },
+      "audited": { "object": "02f45d590fd2", "lines": [7, 64] },
       "reports": [
         "certora-safe-1-3-0",
+        "come-du-crest-zodiac-roles-v3-2026-08",
         "g0-safe-1-3-0-final",
         "g0-safe-1-3-0-initial",
         "nethermind-safe-1-3-0"
@@ -1275,7 +1301,7 @@
       "kind": "contract",
       "lines": 32,
       "status": "identical",
-      "audited": { "object": "e60171eac28a", "lines": [13, 42] },
+      "audited": { "object": "2106e59e51b9", "lines": [13, 44] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1288,7 +1314,7 @@
       "kind": "interface",
       "lines": 8,
       "status": "identical",
-      "audited": { "object": "7709dc6776ef", "lines": [6, 9] },
+      "audited": { "object": "22ee6cd4e05c", "lines": [5, 8] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1301,7 +1327,7 @@
       "kind": "contract",
       "lines": 99,
       "status": "identical",
-      "audited": { "object": "216eea02fb9b", "lines": [9, 104] },
+      "audited": { "object": "88fd33a4d57c", "lines": [9, 112] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1313,7 +1339,7 @@
       "kind": "contract",
       "lines": 62,
       "status": "identical",
-      "audited": { "object": "b622c052c0f7", "lines": [10, 67] },
+      "audited": { "object": "3e893c4cbf62", "lines": [10, 71] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "5747fa20dd07": {
@@ -1321,8 +1347,14 @@
       "kind": "contract",
       "lines": 16,
       "status": "identical",
-      "audited": { "object": "b1666eea7477", "lines": [9, 24] },
-      "reports": ["ackee-safe-1-5-0"]
+      "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+      "reports": [
+        "ackee-safe-1-4-0",
+        "ackee-safe-1-5-0",
+        "certora-safe-1-5-0",
+        "certora-safe-library-contracts-1-4-1",
+        "come-du-crest-zodiac-roles-v3-2026-08"
+      ]
     },
     "24baca27b90d": {
       "name": "SignMessageLib",
@@ -1361,7 +1393,7 @@
       "kind": "interface",
       "lines": 27,
       "status": "identical",
-      "audited": { "object": "24349400e7fd", "lines": [14, 40] },
+      "audited": { "object": "87f7792a7597", "lines": [13, 39] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "0fa1eda5856b": {
@@ -1369,7 +1401,7 @@
       "kind": "abstract",
       "lines": 237,
       "status": "identical",
-      "audited": { "object": "24349400e7fd", "lines": [58, 323] },
+      "audited": { "object": "87f7792a7597", "lines": [57, 321] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "e4fbd24c875f": {
@@ -1377,7 +1409,7 @@
       "kind": "interface",
       "lines": 38,
       "status": "identical",
-      "audited": { "object": "3e495e23a818", "lines": [13, 50] },
+      "audited": { "object": "a0559a47f027", "lines": [13, 50] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "71304f17d427": {
@@ -1385,7 +1417,7 @@
       "kind": "abstract",
       "lines": 35,
       "status": "identical",
-      "audited": { "object": "3e495e23a818", "lines": [63, 98] },
+      "audited": { "object": "a0559a47f027", "lines": [64, 99] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "19c431d1f721": {
@@ -1393,7 +1425,7 @@
       "kind": "abstract",
       "lines": 135,
       "status": "identical",
-      "audited": { "object": "752a7ce57466", "lines": [14, 183] },
+      "audited": { "object": "ea123851e8a7", "lines": [13, 182] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "5bb260935b68": {
@@ -1409,7 +1441,7 @@
       "kind": "abstract",
       "lines": 33,
       "status": "identical",
-      "audited": { "object": "c8f243d15377", "lines": [8, 34] },
+      "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "86d41acd18cb": {
@@ -1417,7 +1449,7 @@
       "kind": "abstract",
       "lines": 78,
       "status": "identical",
-      "audited": { "object": "152717774164", "lines": [11, 87] },
+      "audited": { "object": "8d4859bc2c54", "lines": [11, 91] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "d1637da5a367": {
@@ -1441,7 +1473,7 @@
       "kind": "contract",
       "lines": 458,
       "status": "identical",
-      "audited": { "object": "e30e198e2983", "lines": [37, 533] },
+      "audited": { "object": "5cf7289bbb4d", "lines": [37, 534] },
       "reports": ["ackee-safe-1-5-0"]
     },
     "a9b9f3a41785": {
@@ -1449,7 +1481,7 @@
       "kind": "contract",
       "lines": 60,
       "status": "identical",
-      "audited": { "object": "e0b6d24c7b5c", "lines": [16, 78] },
+      "audited": { "object": "71ef3c1337a0", "lines": [15, 77] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "65771ae4dd32": {
@@ -1481,20 +1513,15 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "732cc02b109a", "lines": [5, 15] },
-      "reports": [
-        "ackee-safe-1-4-0",
-        "ackee-safe-1-5-0",
-        "certora-safe-1-5-0",
-        "certora-safe-library-contracts-1-4-1"
-      ]
+      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
     },
     "2b55700404cc": {
       "name": "DefaultCallbackHandler",
       "kind": "contract",
       "lines": 51,
       "status": "identical",
-      "audited": { "object": "dfe0c7df02b1", "lines": [11, 49] },
+      "audited": { "object": "0f2161f80303", "lines": [11, 45] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1507,7 +1534,7 @@
       "kind": "contract",
       "lines": 135,
       "status": "identical",
-      "audited": { "object": "24fd7138040c", "lines": [10, 145] },
+      "audited": { "object": "39b227901f8a", "lines": [10, 144] },
       "reports": [
         "certora-safe-1-3-0",
         "g0-safe-1-3-0-final",
@@ -1519,7 +1546,7 @@
       "kind": "contract",
       "lines": 51,
       "status": "identical",
-      "audited": { "object": "3139bb5b79ae", "lines": [13, 72] },
+      "audited": { "object": "cdb471303d6c", "lines": [13, 68] },
       "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
     },
     "1723ad13aef2": {
@@ -1527,7 +1554,7 @@
       "kind": "contract",
       "lines": 159,
       "status": "identical",
-      "audited": { "object": "b234bbf123b8", "lines": [12, 171] },
+      "audited": { "object": "bb72243a9557", "lines": [12, 170] },
       "reports": ["ackee-safe-1-4-0"]
     }
   },
@@ -1992,6 +2019,14 @@
         ]
       },
       {
+        "timestamp": 1672963200,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 50, "differs": 0, "none": 0 },
+        "lines": { "total": 3242, "covered": 3242 },
+        "reports": ["trailofbits-governance-token-bridge-2023-06"]
+      },
+      {
         "timestamp": 1679961600,
         "contracts": 4,
         "withoutSource": 0,
@@ -2054,12 +2089,12 @@
         "reports": ["certora-safe-library-contracts-1-4-1"]
       },
       {
-        "timestamp": 1733270400,
+        "timestamp": 1733097600,
         "contracts": 8,
         "withoutSource": 0,
         "units": { "identical": 99, "differs": 1, "none": 0 },
         "lines": { "total": 6916, "covered": 6916 },
-        "reports": ["contracts__audits__2024-12-v5.2"]
+        "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1736812800,
@@ -2122,6 +2157,14 @@
         "units": { "identical": 143, "differs": 0, "none": 0 },
         "lines": { "total": 9910, "covered": 9910 },
         "reports": ["certora-safe-allowance-v1-0-0"]
+      },
+      {
+        "timestamp": 1785974400,
+        "contracts": 12,
+        "withoutSource": 0,
+        "units": { "identical": 143, "differs": 0, "none": 0 },
+        "lines": { "total": 9910, "covered": 9910 },
+        "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1793093365,
