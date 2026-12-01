@@ -1,12 +1,15 @@
+import { EthereumAddress, TokenId } from '@l2beat/shared-pure'
+import { expect, mockObject } from 'earl'
 import type {
   AmountFormula,
   CalculationFormula,
   Formula,
   TvsToken,
-} from '@l2beat/config'
-import { EthereumAddress, TokenId } from '@l2beat/shared-pure'
-import { expect, mockObject } from 'earl'
-import { extractAddressesFromTokenConfig } from './extractAddressesFromTokenConfig'
+} from '../types'
+import {
+  extractAddressesFromTokenConfig,
+  getTvsTokenAddresses,
+} from './extractAddressesFromTokenConfig'
 
 describe(extractAddressesFromTokenConfig.name, () => {
   it('should handle calculation', () => {
@@ -128,6 +131,28 @@ describe(extractAddressesFromTokenConfig.name, () => {
     expect(result).toEqual([{ address: tokenAddress, chain: 'arbitrum' }])
   })
 
+  // The same address can hold different contracts on different chains, and
+  // each one is a contract the amount is read from.
+  it('keeps one address read on two chains', () => {
+    const address = EthereumAddress.random()
+
+    const result = extractAddressesFromTokenConfig(
+      mockToken({
+        type: 'calculation',
+        operator: 'sum',
+        arguments: [
+          mockAmountFormula({ type: 'totalSupply', address, chain: '1' }),
+          mockAmountFormula({ type: 'totalSupply', address, chain: '2' }),
+        ],
+      }),
+    )
+
+    expect(result).toEqualUnsorted([
+      { address, chain: '1' },
+      { address, chain: '2' },
+    ])
+  })
+
   it('should return empty array for types with no addresses', () => {
     const token = mockToken({
       type: 'calculation',
@@ -142,6 +167,33 @@ describe(extractAddressesFromTokenConfig.name, () => {
     })
     const result = extractAddressesFromTokenConfig(token)
     expect(result).toEqual([])
+  })
+})
+
+// Why: the public API reads token addresses from this map and no longer from
+// the formulas, and it reports a token without an entry as reading no
+// contract. How: one token that reads a contract and one with a fixed amount.
+describe(getTvsTokenAddresses.name, () => {
+  it('maps each token id to its addresses and leaves out tokens without any', () => {
+    const address = EthereumAddress.random()
+    const withContract = {
+      ...mockToken(
+        mockAmountFormula({ type: 'totalSupply', address, chain: 'base' }),
+      ),
+      id: TokenId('with-contract'),
+    }
+    const fixed = {
+      ...mockToken(mockAmountFormula({ type: 'const' })),
+      id: TokenId('fixed'),
+    }
+
+    expect(getTvsTokenAddresses([withContract, fixed])).toEqual({
+      'with-contract': [{ address, chain: 'base' }],
+    })
+  })
+
+  it('is undefined for a project without a TVS config', () => {
+    expect(getTvsTokenAddresses(undefined)).toEqual(undefined)
   })
 })
 

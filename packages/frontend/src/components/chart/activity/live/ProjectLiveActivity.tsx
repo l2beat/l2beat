@@ -9,6 +9,8 @@ import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { ActivityMetricControls } from '~/pages/layer2s/activity/components/ActivityMetricControls'
 import { formatTimestamp, parseTimestamp } from '~/utils/dates'
 import {
+  formatLiveLength,
+  getLiveTick,
   LIVE_BUFFER_RANGE,
   LIVE_RANGE_KEYS,
   LIVE_RANGES,
@@ -18,7 +20,13 @@ import { LiveOverview } from './LiveOverview'
 import { LiveState } from './LiveState'
 import { LiveStats } from './LiveStats'
 import { hasHistory, type LiveMetric } from './liveMetrics'
-import { getUsualRate, getWindowStats, toBuckets } from './liveSteps'
+import {
+  getUsualRate,
+  getWindowStats,
+  toBuckets,
+  withWhole,
+  withWholeUsual,
+} from './liveSteps'
 import { useLiveWindow } from './useLiveWindow'
 
 /**
@@ -45,10 +53,20 @@ export function ProjectLiveActivity({
     projectId: project.id,
     onGlide: (seconds) => chart.current?.glide(seconds),
   })
-  const { data, domain, range, selection } = live
-  const buckets = useMemo(
-    () => data && toBuckets(data.window, data.buckets, metric, data.oldest),
-    [data, metric],
+  const { data, whole, seam, domain, range, selection } = live
+  const buckets = useMemo(() => {
+    const read =
+      data && toBuckets(data.window, data.buckets, metric, data.oldest)
+    if (!read || !whole || seam === undefined) return read
+    return withWhole(
+      read,
+      toBuckets(whole.window, whole.buckets, metric, whole.oldest),
+      seam,
+    )
+  }, [data, whole, seam, metric])
+  const usual = useMemo(
+    () => withWholeUsual(data?.usual ?? [], whole?.usual ?? []),
+    [data, whole],
   )
   const state =
     stateSlot &&
@@ -68,23 +86,31 @@ export function ProjectLiveActivity({
     )
   }
 
-  const bucket = data?.window.bucket ?? 1
-  const stats = buckets && domain && getWindowStats(buckets, bucket, domain)
+  // of the window on the overview, as their label names it, so none while
+  // the charts show another
+  const stats =
+    buckets && selection && live.covered
+      ? getWindowStats(buckets, selection)
+      : undefined
 
   return (
     <div className="flex flex-col">
       {state}
       <ChartControlsWrapper>
         <ProjectChartTimeRange
-          timeRange={domain}
-          isPlaceholderData={live.isPlaceholderData}
+          // where the charts are going, not each frame on the way
+          timeRange={selection}
+          isPlaceholderData={live.stale}
         />
         <RadioGroup
           name="liveActivityRange"
-          value={range}
+          onPointerEnter={live.reach}
+          onFocus={live.reach}
+          // none of the presets for another length
+          value={range ?? ''}
           onValueChange={(value) => {
             const next = LIVE_RANGE_KEYS.find((key) => key === value)
-            if (next) live.setRange(next)
+            if (next) live.setLength(LIVE_RANGES[next])
           }}
         >
           {LIVE_RANGE_KEYS.map((value) => (
@@ -100,24 +126,24 @@ export function ProjectLiveActivity({
         category={category}
         metric={metric}
         buckets={buckets}
-        bucket={bucket}
-        usual={data?.usual ?? []}
+        usual={usual}
         domain={domain}
         lookahead={live.lookahead}
-        tick={LIVE_RANGES[live.shown].tick}
+        tick={getLiveTick(domain ? domain[1] - domain[0] : live.length)}
         head={live.scrolling && !live.stale}
         isLoading={live.isLoading}
         isPlaceholderData={live.stale}
         onHover={live.setHovered}
       />
       {data && selection && (
-        <div className="mb-4">
+        <div className="mb-4" onPointerEnter={live.reach} onFocus={live.reach}>
           <LiveOverview
             overview={data.overview}
             buffer={data.buffer}
             selection={selection}
             selectionText={live.selectionText}
-            length={LIVE_RANGES[range].seconds}
+            length={live.seconds}
+            following={!live.lookingBack}
             metric={metric}
             onSeek={live.seek}
             onMove={live.moveTo}
@@ -126,7 +152,7 @@ export function ProjectLiveActivity({
             <span className="whitespace-nowrap">
               {data.buffer.filling
                 ? formatTimestamp(data.buffer.from, { mode: 'time' })
-                : `${LIVE_RANGES[LIVE_BUFFER_RANGE].label} ago`}
+                : `${formatLiveLength(LIVE_RANGES[LIVE_BUFFER_RANGE])} ago`}
             </span>
             {live.lookingBack ? (
               <span className="text-center">
@@ -140,7 +166,8 @@ export function ProjectLiveActivity({
               </span>
             ) : (
               <span className="min-w-0 truncate text-center max-md:hidden">
-                A bar a minute. Press or drag to look back
+                A bar a minute. Press or drag to look back, drag an edge to
+                resize
               </span>
             )}
             {live.following ? (
@@ -170,12 +197,12 @@ export function ProjectLiveActivity({
         usual={
           hasHistory(metric) && data && stats
             ? // over the buckets the rate is
-              getUsualRate(data.usual, metric, [stats.from, stats.to])
+              getUsualRate(usual, metric, [stats.from, stats.to])
             : undefined
         }
         metric={metric}
         stats={stats}
-        span={live.following ? live.shown : domain}
+        span={live.lookingBack ? selection : live.length}
         isLoading={live.isLoading}
       />
     </div>

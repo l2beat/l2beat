@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xc8a63c574a8f211f7e03755c0f49a96d5ed7d567
+
+# Diff at Mon, 30 Nov 2026 08:21:50 GMT:
+
+- id: 0e654465
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1794568059
+- current timestamp: 1796026846
+
+## Description
+
+Lens validator received upgrader role, now can call `upgradeChainFromVersion()`.
+
+## Watched changes
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.upgraderVTL.UPGRADER_ROLE:
++        {"adminRole":"DEFAULT_ADMIN_ROLE","members":["eth:0x9971903268BAED330DA9DD533D97924c725AB593"]}
+    }
+```
+
+```diff
+    EOA (eth:0x9971903268BAED330DA9DD533D97924c725AB593) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776","description":"Permissioned to call `upgradeChainFromVersion()` through the ValidatorTimelock, executing the protocol upgrade (diamond cut) of the main Diamond contract that is pre-approved for its current protocol version in the ChainTypeManager.","role":".upgraderVTL"}
+    }
+```
+
 Generated with discovered.json: 0x41a142a80746e123d7472cf52cea5eed458bd48b
 
 # Diff at Fri, 20 Nov 2026 13:08:54 GMT:
