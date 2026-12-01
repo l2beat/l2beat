@@ -86,9 +86,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
   return (
     <div ref={ref} className="relative w-full" style={{ height: HEIGHT }}>
       <span className="absolute top-0 left-0 text-2xs text-secondary">
-        {hovered
-          ? describeDot(hovered, speed.openWaitFromSeconds)
-          : `${sure} sure you’re in within`}
+        {hovered ? describeDot(hovered) : `${sure} sure you’re in within`}
       </span>
       {width > 0 && maxUsd > 0 && (
         <svg
@@ -153,11 +151,11 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
             )
           })}
           {dots.map((dot) =>
-            dot.seconds === undefined || dot.seconds > yMax ? null : (
+            !('seconds' in dot.wait) || dot.wait.seconds > yMax ? null : (
               <circle
                 key={dot.fromGwei}
                 cx={x(dot.usd)}
-                cy={y(dot.seconds)}
+                cy={y(dot.wait.seconds)}
                 r={hovered === dot ? 4 : 2.5}
                 className="fill-secondary/60"
               />
@@ -263,13 +261,11 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
   )
 }
 
-function describeDot(dot: SpeedDot, openWaitFromSeconds: number | undefined) {
+function describeDot(dot: SpeedDot) {
   const wait =
-    dot.seconds !== undefined
-      ? formatSeconds(dot.seconds)
-      : openWaitFromSeconds !== undefined
-        ? `over ${Math.round(openWaitFromSeconds / 60)} min`
-        : 'no wait known'
+    'seconds' in dot.wait
+      ? formatSeconds(dot.wait.seconds)
+      : `over ${Math.round(dot.wait.overSeconds / 60)} min`
   return [
     `${formatGwei(dot.fromGwei)}–${formatGwei(dot.toGwei)} gwei`,
     `${formatCount(dot.txCount)} txs`,

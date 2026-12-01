@@ -1,5 +1,5 @@
-import type { GasFeesTier, GasFeesWallet } from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
+import type { GasFeesWallet } from '@l2beat/database'
+import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'

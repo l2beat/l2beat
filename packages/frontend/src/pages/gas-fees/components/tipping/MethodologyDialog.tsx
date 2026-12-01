@@ -15,7 +15,7 @@ const REPLAY = [
   ['Medium', 'Within 2 blocks', '96.6%', '90.7%'],
   ['Fast', 'In the next block', '95.3%', '92.3%'],
 ]
-/** The estimator's own rules, so this table can't describe older ones */
+/** The estimator's own rules. The text around this table names them by hand */
 const RULES = GAS_FEES_TIERS.map((tier) => {
   const { blockPercentile, blocks, share } = GAS_FEES_TIER_RULES[tier]
   return [

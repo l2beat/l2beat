@@ -1,12 +1,11 @@
 import type {
-  GasFeesTier,
   GasFeesTierWaitTotal,
   GasFeesTipHourlyRecord,
   GasFeesTipLevelWaitTotal,
   GasFeesTipPayersDailyRecord,
   GasFeesWallet,
 } from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
+import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
 import { tipToUsd } from '../chains'
 import { eachDay } from '../days'
 import type { GasFeesLiveTips } from '../tipping/getGasFeesLiveTips'

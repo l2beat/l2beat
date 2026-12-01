@@ -1,5 +1,5 @@
-import type { GasFeesTier, GasFeesWallet } from '@l2beat/database'
-import { GAS_FEES_TIERS } from '@l2beat/shared-pure'
+import type { GasFeesWallet } from '@l2beat/database'
+import { GAS_FEES_TIERS, type GasFeesTier } from '@l2beat/shared-pure'
 import { Logo } from '~/components/Logo'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { formatRatio, formatUsd } from '../../utils/format'

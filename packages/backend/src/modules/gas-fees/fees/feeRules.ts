@@ -66,6 +66,7 @@ export const FEE_RULES = {
     fee: unlessDeposit(`${GAS} * ${PRICE} + ${L1_FEE}`),
     l1Fee: L1_FEE,
   },
+  // An amount of MNT, the token gasFeesTokenOf gives for mantle
   mantle: { fee: MANTLE_FEE, l1Fee: L1_FEE },
   // gas_price is the bid here too: a transaction is charged the block's base fee,
   // except one sent from Ethereum (Priority), which pays its own price

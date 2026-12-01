@@ -15,7 +15,10 @@ const SURE_SHARE = 0.99
 const MIN_LEVEL_TXS = 1_000
 const ROUND_TIPS_GWEI = [0.1, 1, 2] as const
 /** The round tip the fast tip is compared with */
-const COMPARISON_TIP_GWEI = 2
+const COMPARISON_TIP_GWEI = 2 satisfies (typeof ROUND_TIPS_GWEI)[number]
+
+/** Known, or only known to be over where the open-ended last wait starts */
+export type Wait = { seconds: number } | { overSeconds: number }
 
 /** One tip level: x is what its average tip adds to an ERC-20 transfer */
 export interface SpeedDot {
@@ -23,8 +26,7 @@ export interface SpeedDot {
   toGwei: number
   txCount: number
   usd: number
-  /** undefined when the 99th percentile falls in the open-ended last wait */
-  seconds: number | undefined
+  wait: Wait
 }
 
 export interface SpeedPoint {
@@ -46,8 +48,6 @@ export interface PriceOfSpeed {
   comparisonTip: RoundTip | undefined
   /** The share of a level's transactions that landed within its wait */
   sureShare: number
-  /** Where the open-ended last wait starts: a wait past it is only known to be longer */
-  openWaitFromSeconds: number | undefined
   /** Our estimated fast tip's cost; its wait is undefined without one */
   fastTip: { usd: number; seconds: number | undefined } | undefined
 }
@@ -75,13 +75,14 @@ export function toPriceOfSpeed(
   const dots = toDots(input.levelWaits, usdPerGwei)
   const line = fitNonRising(
     dots.flatMap((d) =>
-      d.seconds === undefined
-        ? []
-        : [{ usd: d.usd, seconds: d.seconds, weight: d.txCount }],
+      'seconds' in d.wait
+        ? [{ usd: d.usd, seconds: d.wait.seconds, weight: d.txCount }]
+        : [],
     ),
   )
   const roundTips = toRoundTips(line, usdPerGwei)
   const fastTipUsd = mean(hours.map((h) => tipToUsd(h.fastTipGwei, h.ethUsd)))
+  const fastWait = waitWithin(input.tierWaits.filter((w) => w.tier === 'fast'))
   return {
     period,
     usdPerGwei,
@@ -90,22 +91,15 @@ export function toPriceOfSpeed(
     roundTips,
     comparisonTip: roundTips.find((t) => t.gwei === COMPARISON_TIP_GWEI),
     sureShare: SURE_SHARE,
-    openWaitFromSeconds: openWaitFrom(input.levelWaits),
     fastTip:
       fastTipUsd === null
         ? undefined
         : {
             usd: fastTipUsd,
-            seconds: secondsWithin(
-              input.tierWaits.filter((w) => w.tier === 'fast'),
-            ),
+            seconds:
+              fastWait && 'seconds' in fastWait ? fastWait.seconds : undefined,
           },
   }
-}
-
-function openWaitFrom(waits: GasFeesWaitBucket[]): number | undefined {
-  const open = waits.find((w) => w.waitToMs === null)
-  return open && open.waitFromMs / 1000
 }
 
 function toRoundTips(line: SpeedPoint[], usdPerGwei: number): RoundTip[] {
@@ -127,7 +121,8 @@ function toDots(
   return [...levels.values()].flatMap((buckets) => {
     const first = buckets[0]
     const txCount = sum(buckets.map((b) => b.txCount))
-    if (!first || txCount < MIN_LEVEL_TXS) return []
+    const wait = waitWithin(buckets)
+    if (!first || !wait || txCount < MIN_LEVEL_TXS) return []
     const avgTipGwei = sum(buckets.map((b) => b.tipSumGwei)) / txCount
     return [
       {
@@ -135,26 +130,28 @@ function toDots(
         toGwei: first.tipToWei / 1e9,
         txCount,
         usd: avgTipGwei * usdPerGwei,
-        seconds: secondsWithin(buckets),
+        wait,
       },
     ]
   })
 }
 
-/** The wait SURE_SHARE of the transactions landed within, interpolated inside its bucket */
-export function secondsWithin(
+/** The wait SURE_SHARE of the transactions landed within, interpolated inside its bucket. None without transactions */
+export function waitWithin(
   buckets: (GasFeesWaitBucket & { txCount: number })[],
-): number | undefined {
+): Wait | undefined {
   const sorted = [...buckets].sort((a, b) => a.waitFromMs - b.waitFromMs)
   const target = sum(sorted.map((b) => b.txCount)) * SURE_SHARE
   let before = 0
   for (const bucket of sorted) {
     if (bucket.txCount > 0 && before + bucket.txCount >= target) {
-      if (bucket.waitToMs === null) return undefined
+      if (bucket.waitToMs === null) {
+        return { overSeconds: bucket.waitFromMs / 1000 }
+      }
       const into = (target - before) / bucket.txCount
       const ms =
         bucket.waitFromMs + (bucket.waitToMs - bucket.waitFromMs) * into
-      return Math.round(ms / 100) / 10
+      return { seconds: Math.round(ms / 100) / 10 }
     }
     before += bucket.txCount
   }
