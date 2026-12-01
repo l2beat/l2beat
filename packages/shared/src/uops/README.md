@@ -13,6 +13,7 @@ curl -s -H "Authorization: $BACKOFFICE_AUTH_TOKEN" \
 
 To fix a row:
 
+- Fix a row whose `share` is above 1% of the chain's UOPS (`share` is a fraction, so above 0.01). Below that, only add a rule the backend generated: a hand-written rule is not worth its complexity for less.
 - When `analysis.rule` is set, the backend found a signature that encodes the example back to the same bytes, in a standard shape. Add the rule to `ERC4337_methods` and `analysis.testEntry` to `EXAMPLES` in `protocols/erc-4337/methods.test.ts`.
 - Otherwise read the account's code (its implementation if it is a proxy, its factory when the account is not verified) and write the rule. When the code is not verified anywhere, a call trace of the example stands in: the rule reads only the format the trace shows, returns the calls the trace shows, and the trace goes in the PR.
 - Count the calls the account makes for the user, including calls to itself, but not a fee the method pays on its own.
