@@ -56,7 +56,7 @@ export type TvsCheckProject = Pick<
 export type TvsCheckName =
   | 'startsBeforePrice'
   | 'startsBeforeMarketCap'
-  | 'startsBeforeTotalSupply'
+  | 'startsBeforeDeployment'
   | 'outlivesToken'
   | 'outlivesEscrow'
   | 'outlivesOnchainLegs'
@@ -68,6 +68,8 @@ export interface TvsViolation {
   projectId: string
   /** Undefined when the fix is on the project config, not on a token. */
   tokenId: string | undefined
+  /** The field to fix, e.g. `amount.arguments[1].untilTimestamp`. */
+  field: string
   message: string
 }
 
@@ -225,19 +227,22 @@ function checkLegStart(location: LegLocation, index: CheckIndex) {
     }
   }
 
-  // Only a supply read can revert before it is readable: balanceOf of a
-  // token not yet deployed reads as 0 (BalanceProvider), which is correct.
+  // deploymentTimestamp is when the token's data first exists: its creation,
+  // the first readable totalSupply(), or an override in tokens.jsonc (Base
+  // LAPTOP). balanceOf of a token not yet deployed reads as 0
+  // (BalanceProvider), which is correct, so balance reads are exempt.
   if (
     formula.type === 'totalSupply' ||
-    formula.type === 'starknetTotalSupply'
+    formula.type === 'starknetTotalSupply' ||
+    formula.type === 'circulatingSupply'
   ) {
     const token = index.tokens.get(tokenKey(formula.chain, formula.address))
     if (token !== undefined && since < token.deploymentTimestamp) {
       violations.push(
         violation(
-          'startsBeforeTotalSupply',
+          'startsBeforeDeployment',
           location,
-          `${leg.path}.sinceTimestamp is ${time(since)}, before ${formula.chain}:${formula.address} answers totalSupply() at ${time(token.deploymentTimestamp)} (deploymentTimestamp in tokens/generated.json). Set sinceTimestamp to ${token.deploymentTimestamp} or later.`,
+          `${leg.path}.sinceTimestamp is ${time(since)}, before ${formula.chain}:${formula.address} has data at ${time(token.deploymentTimestamp)} (deploymentTimestamp in tokens/generated.json). Set sinceTimestamp to ${token.deploymentTimestamp} or later.`,
         ),
       )
     }
@@ -369,6 +374,7 @@ function countedTwice(
     check: 'countedTwice',
     projectId,
     tokenId: second.tokenId,
+    field: second.leg.path,
     message: `${projectId} ${second.tokenId}: ${second.leg.path} counts ${source}, which ${first.tokenId} ${first.leg.path} already counts in an overlapping time range. Remove the duplicate, or end one range before the other starts.`,
   }
 }
@@ -410,6 +416,7 @@ function checkArchivedChainsHaveCutoff(
         check: 'archivedChainWithoutCutoff',
         projectId: project.id,
         tokenId: undefined,
+        field: 'chainConfig.untilTimestamp',
         message: `${project.id} is archived at ${time(project.archivedAt)}, but chainConfig.untilTimestamp is unset, so TVS keeps reading chain ${chain?.name} in ${[...new Set(readers)].join(', ')}. Set chainConfig.untilTimestamp (usually to archivedAt), then run pnpm tvs:generate ${project.id} in packages/backend.`,
       })
     }
@@ -464,10 +471,13 @@ function violation(
   location: LegLocation,
   detail: string,
 ): TvsViolation {
+  const field = detail.slice(0, detail.indexOf(' '))
+  assert(field.startsWith(location.leg.path), `Detail must open with ${field}`)
   return {
     check,
     projectId: location.projectId,
     tokenId: location.tokenId,
+    field,
     message: `${location.projectId} ${location.tokenId}: ${detail}`,
   }
 }

@@ -82,27 +82,34 @@ describe(checkTvsConfigs.name, () => {
     })
   })
 
-  it('reports circulating supply before its market cap (Base LAPTOP, 2559c34266)', () => {
-    const laptop: AmountFormula = {
-      type: 'circulatingSupply',
-      apiId: 'price',
-      decimals: 18,
-      sinceTimestamp: UnixTime(1788912000),
-      address: TOKEN,
-      chain: 'chain',
-    }
-    const project = withTokens([token('LAPTOP', laptop)])
-    const tokens = [
-      generated({ listing: 1788962400, supply: 'circulatingSupply' }),
-    ]
+  it('reports circulating supply before its first market cap', () => {
+    const project = withTokens([token('X', circulating(100))])
+    const tokens = [generated({ listing: 500, supply: 'circulatingSupply' })]
 
     const [violation] = only(checkTvsConfigs([project], tokens))
 
     expect(violation.check).toEqual('startsBeforeMarketCap')
-    expect(violation.message).toInclude('Set sinceTimestamp to 1788962400')
+    expect(violation.message).toInclude('Set sinceTimestamp to 500 or later.')
   })
 
-  describe('startsBeforeTotalSupply', () => {
+  describe('startsBeforeDeployment', () => {
+    it('reports circulating supply before the token starts (Base LAPTOP, 2559c34266)', () => {
+      const project = withTokens([token('LAPTOP', circulating(1788912000))])
+      const tokens = [
+        generated({
+          listing: 1788912000,
+          deployment: 1788962400,
+          supply: 'circulatingSupply',
+        }),
+      ]
+
+      const [violation] = only(checkTvsConfigs([project], tokens))
+
+      expect(violation.check).toEqual('startsBeforeDeployment')
+      expect(violation.field).toEqual('amount.sinceTimestamp')
+      expect(violation.message).toInclude('Set sinceTimestamp to 1788962400')
+    })
+
     it('reports a supply read before it answers (Optimism alETH, ddfcb669c7)', () => {
       const project = withTokens([
         token('alETH', supply({ since: 1653955741 })),
@@ -111,7 +118,7 @@ describe(checkTvsConfigs.name, () => {
 
       const [violation] = only(checkTvsConfigs([project], tokens))
 
-      expect(violation.check).toEqual('startsBeforeTotalSupply')
+      expect(violation.check).toEqual('startsBeforeDeployment')
       expect(violation.message).toInclude('Set sinceTimestamp to 1663113600')
     })
 
@@ -347,6 +354,17 @@ function supply(range: { since: number; until?: number }): AmountFormula {
     sinceTimestamp: UnixTime(range.since),
     untilTimestamp:
       range.until === undefined ? undefined : UnixTime(range.until),
+  }
+}
+
+function circulating(since: number): AmountFormula {
+  return {
+    type: 'circulatingSupply',
+    apiId: 'price',
+    decimals: 18,
+    sinceTimestamp: UnixTime(since),
+    address: TOKEN,
+    chain: 'chain',
   }
 }
 
