@@ -128,7 +128,6 @@ export const ERC4337_methods: Method[] = [
     },
     'SmartAccount',
   ),
-  executeUserOpWithCallList(),
   defineMethod(
     'function executeBatch(address[] targets, uint256[] values, bytes[] inputs)',
     ([targets, , inputs]) => {
@@ -343,39 +342,6 @@ export const ERC4337_methods: Method[] = [
     },
   ),
 ]
-
-const CALL_LIST = ['tuple(address target, uint256 value, bytes data)[]']
-
-/**
- * With `executeUserOp` (EntryPoint v0.7), the account gets the whole user
- * operation and reads the bytes after the selector in its own format, so no
- * signature decodes them. This rule reads `abi.encode(Call[])` and throws on
- * bytes that do not encode back the same, such as a list followed by more
- * values, so another format stays reported.
- */
-function executeUserOpWithCallList(): Method {
-  const fragment = ethers.utils.FunctionFragment.from(
-    'executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash)',
-  )
-  return {
-    name: fragment.name,
-    contractName: 'SmartAccount',
-    selector: ethers.utils.Interface.getSighash(fragment),
-    signature: fragment.format(),
-    count(calldata) {
-      const encoded = `0x${calldata.slice(10).toLowerCase()}`
-      const [calls] = ethers.utils.defaultAbiCoder.decode(CALL_LIST, encoded)
-      if (ethers.utils.defaultAbiCoder.encode(CALL_LIST, [calls]) !== encoded) {
-        throw new Error('executeUserOp calldata is not a list of calls')
-      }
-      return calls.map((call: TargetCall) => ({
-        type: 'recursive',
-        calldata: call.data,
-        to: call.target,
-      }))
-    },
-  }
-}
 
 function decodeCalldata(
   execMode: string,
