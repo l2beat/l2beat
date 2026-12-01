@@ -727,6 +727,20 @@ export const ethereum: BaseProject = {
           },
         ],
       },
+      {
+        // OP Stack, chainId 201400007 (SystemConfig.l2ChainId): VeVe's Collect chain, run by
+        // OP Labs (OP Enterprise; SystemConfig owner is the OpFoundationUpgradeSafe)
+        projectId: ProjectId('collect'),
+        name: 'Collect',
+        daTrackingConfig: [
+          {
+            type: 'ethereum',
+            inbox: '0x00d27164eb870d53abaa10681fa3676e2b524361',
+            sequencers: ['0x8eafabaa4d09ed4fe2f55ea242e2defc2dbe5355'],
+            sinceBlock: 26449851,
+          },
+        ],
+      },
     ],
   },
   daBridge: {
