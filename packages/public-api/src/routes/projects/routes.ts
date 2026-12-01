@@ -33,7 +33,7 @@ export function addProjectsRoutes(
     '/v1/projects',
     {
       operationId: 'listProjects',
-      summary: 'List all projects',
+      summary: 'List projects',
       description: PROJECT_DESCRIPTION,
       tags: ['projects'],
       query: v.object({
@@ -60,7 +60,7 @@ export function addProjectsRoutes(
     '/v1/project/:projectId',
     {
       operationId: 'getProject',
-      summary: 'Get a project by ID',
+      summary: 'Get a project',
       description: PROJECT_DESCRIPTION,
       tags: ['projects'],
       params: v.object({
@@ -92,7 +92,7 @@ export function addProjectsRoutes(
     '/v1/project/:projectId/contracts',
     {
       operationId: 'listProjectContracts',
-      summary: 'List of contracts associated with the project and the chains',
+      summary: "List a project's contracts",
       tags: ['projects'],
       params: v.object({
         projectId: v.string(),
@@ -142,7 +142,7 @@ export function addProjectsRoutes(
     '/v1/project/:projectId/tokens',
     {
       operationId: 'listProjectTokens',
-      summary: 'List of tokens associated with the project',
+      summary: "List a project's tokens",
       description: 'This endpoint may be affected by changes in the future.',
       tags: ['projects'],
       params: v.object({

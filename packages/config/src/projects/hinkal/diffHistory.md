@@ -1,3 +1,61 @@
+Generated with discovered.json: 0x89bb4e896772a9e65eaec0d7ac50c78b2d8543e7
+
+# Diff at Mon, 30 Nov 2026 10:43:22 GMT:
+
+- id: 3ad2c48b
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1795605838
+- current timestamp: 1796035337
+
+## Description
+
+ReceiveVaultFactory upgrade: adds `recoverWithFee`. A whitelisted relayer submits an owner-signed recovery and receives the fee the owner signed. `recover` is unchanged. The new implementation was deployed unverified; its source was rebuilt to match the bytecode and verified on Etherscan and Sourcify.
+
+## Watched changes
+
+```diff
+    contract ReceiveVaultFactory (eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd) [hinkal/ReceiveVaultFactory] {
+    +++ description: Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed.
+      sourceHashes.1:
+-        "0x72364d089d75776bedd65151d196dfdc9efb6883f1611537a4b115fe523cdbd3"
++        "0x00cbff76dc6686a22cdf5d4ae05462bb30f3bfa88b49304fa89faa47c29cca89"
+      values.$implementation:
+-        "eth:0xA8934082A0174ff8C44EE638a35B2c49475af148"
++        "eth:0x056603249c6dBb72BCF0946cf5A192aEAC1bf321"
+      values.$pastUpgrades.2:
++        ["2026-11-28T05:05:59.000Z","0x55f6f1098b3a52ffe1743b507af825febc52712c1eafe68222fa26fc782810b9",["eth:0x056603249c6dBb72BCF0946cf5A192aEAC1bf321"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0xA8934082A0174ff8C44EE638a35B2c49475af148:
+-        "ReceiveVaultFactory"
+      implementationNames.eth:0x056603249c6dBb72BCF0946cf5A192aEAC1bf321:
++        "ReceiveVaultFactory"
+    }
+```
+
+## Source code changes
+
+```diff
+.../ReceiveVaultFactory/ReceiveVaultFactory.sol    | 77 +++++++++++++++++++++-
+ 1 file changed, 74 insertions(+), 3 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795605838 (main branch discovery), not current.
+
+```diff
+    contract ReceiveVaultFactory (eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd) [hinkal/ReceiveVaultFactory] {
+    +++ description: Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed.
+      description:
+-        "Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address."
++        "Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed."
+    }
+```
+
 Generated with discovered.json: 0xc2f9b5e77375df2759b2394fcb019d164f9a7200
 
 # Diff at Fri, 27 Nov 2026 15:21:45 GMT:

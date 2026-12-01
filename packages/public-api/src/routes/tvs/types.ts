@@ -54,8 +54,16 @@ const tvsQueryFields = {
 
 export const TvsQuerySchema = v.object(tvsQueryFields)
 
-const TvsCategorySchema = v.enum(['scaling'])
-export type TvsCategory = v.infer<typeof TvsCategorySchema>
+// `scaling` is the old name of `layer2s`, kept so existing calls keep working.
+// Like the website's Layer 2s section, the set holds layer 3s too.
+const TvsCategorySchema = v.enum(['layer2s', 'scaling'])
+export type TvsCategory = 'layer2s'
+
+export function parseTvsCategory(
+  category: v.infer<typeof TvsCategorySchema> | undefined,
+): TvsCategory {
+  return category === 'scaling' || category === undefined ? 'layer2s' : category
+}
 
 /** For the sum of many projects, which also says which projects it sums. */
 export const TvsSumQuerySchema = v.object({

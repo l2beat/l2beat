@@ -22,8 +22,7 @@ export function addActivityRoutes(
     '/v1/activity',
     {
       operationId: 'getActivityChart',
-      summary:
-        'Activity of scaling projects (layer 2s and layer 3s) with ability to control the time range.',
+      summary: 'Get total activity of scaling projects',
       description: ACTIVITY_CHART_DESCRIPTION,
       tags: ['activity'],
       query: v.object({
@@ -54,8 +53,7 @@ export function addActivityRoutes(
     '/v1/activity/:projectId',
     {
       operationId: 'getProjectActivityChart',
-      summary:
-        'Activity data for a specific project with ability to control the time range.',
+      summary: "Get a project's activity",
       description: ACTIVITY_CHART_DESCRIPTION,
       tags: ['activity'],
       params: v.object({
