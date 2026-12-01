@@ -44,7 +44,11 @@ type Detector = (
 // detectors. A common detector that matches wins over every rare one. Both
 // groups start together: the reads of one address in one tick go out as one
 // batched storage read and one multicall, so starting the rare ones a round
-// trip later only added requests.
+// trip later only added requests. A rare detector fetches logs, blocks or
+// transactions only once its own first read matches, which a proxy of
+// another kind rarely does: EIP-2535 asks the address for
+// `facetAddresses()`, so only a proxy whose implementation has it pays for
+// the DiamondCut logs.
 //
 // Command uses to generate these statistics:
 //
