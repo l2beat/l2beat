@@ -89,6 +89,23 @@ interface MainBranchDiscovery {
 }
 
 /**
+ * Runs `work`, and when it fails, waits for the previous discovery before
+ * rethrowing. Nothing else owns it, and it would otherwise keep using the
+ * RPC and writing into the project's folder while what comes next runs.
+ */
+export async function settlePreviousDiscoveryOnFailure<T>(
+  previousDiscovery: PreviousDiscovery | undefined,
+  work: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await work()
+  } catch (error) {
+    await previousDiscovery?.structure.catch(() => undefined)
+    throw error
+  }
+}
+
+/**
  * Starts the previous discovery that `updateDiffHistory` will need after a
  * discovery at `currentTimestamp`, or returns undefined when it will need
  * none.

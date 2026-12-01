@@ -13,6 +13,7 @@ import {
 } from '@l2beat/discovery'
 import {
   assertProjectCanUpdateDiffHistory,
+  settlePreviousDiscoveryOnFailure,
   startPreviousDiscovery,
   updateDiffHistory,
 } from './updateDiffHistory'
@@ -58,37 +59,39 @@ export async function discoverAndUpdateDiffHistory(
         sharedProviders,
       )
     : undefined
-  await discover(timedConfig, chainConfigs, options.logger, sharedProviders)
-  await modelPermissionsCommand(
-    config.project,
-    options.configReader,
-    options.templateService,
-    options.paths,
-    options.debug,
-    options.logger,
-  )
-  if (config.maxDepth !== undefined) {
-    options.logger.info(
-      'discovered.json is partial (--max-depth), so diffHistory.md and entrypoints are left as they are; run without --max-depth before committing',
+  await settlePreviousDiscoveryOnFailure(previousDiscovery, async () => {
+    await discover(timedConfig, chainConfigs, options.logger, sharedProviders)
+    await modelPermissionsCommand(
+      config.project,
+      options.configReader,
+      options.templateService,
+      options.paths,
+      options.debug,
+      options.logger,
     )
-    return
-  }
-  await updateDiffHistory(
-    config.project,
-    options.description,
-    config.overwriteCache,
-    options.logger,
-    previousDiscovery,
-  )
-  await generateEntrypointsCommand(
-    options.configReader,
-    config.project,
-    options.logger,
-    {
-      updateOnly: true,
-      keepLegacy: true,
-    },
-  )
+    if (config.maxDepth !== undefined) {
+      options.logger.info(
+        'discovered.json is partial (--max-depth), so diffHistory.md and entrypoints are left as they are; run without --max-depth before committing',
+      )
+      return
+    }
+    await updateDiffHistory(
+      config.project,
+      options.description,
+      config.overwriteCache,
+      options.logger,
+      previousDiscovery,
+    )
+    await generateEntrypointsCommand(
+      options.configReader,
+      config.project,
+      options.logger,
+      {
+        updateOnly: true,
+        keepLegacy: true,
+      },
+    )
+  })
 }
 
 /**
