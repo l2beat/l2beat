@@ -119,8 +119,12 @@ function Sidebar({
             className="fixed inset-0 z-998 bg-black/40 opacity-[calc(1-var(--drawer-swipe-progress,0))] transition-[opacity,visibility] duration-450 ease-drawer data-closed:invisible data-closed:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*300ms)] data-swiping:duration-0 max-sm:bg-background/99 max-sm:transition-none"
             render={keepRendered}
           />
+          {/* Hidden once the sheet has slid away: iPhone Duo Safari keeps
+              tinting its side status bar and bottom toolbar grey from a sheet
+              that is only off-screen. Hidden here, not on the sheet, because
+              Safari re-tints only when a fixed element shows or hides. */}
           <Drawer.Viewport
-            className="fixed inset-0 z-999 flex justify-end data-closed:pointer-events-none"
+            className="fixed inset-0 z-999 flex justify-end transition-[visibility] duration-450 data-closed:pointer-events-none data-closed:invisible max-sm:transition-none"
             render={keepRendered}
           >
             {/* From the right, next to the menu button that opens it: the
@@ -129,8 +133,7 @@ function Sidebar({
             <Drawer.Popup
               id={MOBILE_SIDEBAR_ID}
               // Off-screen while closed, and out of reach from the moment it
-              // starts closing. Not `visibility: hidden`: Base UI finds nothing
-              // to focus in a hidden popup when it opens, and traps no focus.
+              // starts closing.
               inert={!openMobile}
               className="h-full w-full bg-background/99 text-primary shadow-lg outline-none transition-transform duration-450 ease-drawer [transform:translateX(var(--drawer-swipe-movement-x))] data-ending-style:duration-[calc(var(--drawer-swipe-strength,1)*300ms)] data-swiping:duration-0 max-sm:transition-none sm:max-w-sm md:max-w-60 data-closed:[transform:translateX(100%)] data-ending-style:[transform:translateX(100%)]"
               render={keepRendered}
