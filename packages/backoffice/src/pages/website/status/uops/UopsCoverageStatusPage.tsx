@@ -29,7 +29,7 @@ export function UopsCoverageStatusPage() {
   return (
     <TablePageLayout
       title="UOPS coverage"
-      description="User operations that an ERC-4337 EntryPoint sent in the last 7 days to a smart account method the UOPS counter does not decode, so each counted as one and any batch inside it was missed. An agent fixes them from packages/shared/src/uops/AGENTS.md and opens a PR for review."
+      description="User operations that an ERC-4337 EntryPoint sent in the last 7 days to a smart account method the UOPS counter does not decode, so each counted as one and any batch inside it was missed. How to fix them: packages/shared/src/uops/README.md."
       actions={
         <Button
           variant="outline"

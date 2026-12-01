@@ -4,7 +4,7 @@ import { ERC4337_methods } from './methods'
 /**
  * User operations seen onchain, with the number of calls their smart account
  * method makes. The UOPS coverage data suggests an entry for each rule it
- * writes, see ../../AGENTS.md.
+ * writes, see ../../README.md.
  */
 const EXAMPLES: { calldata: string; count: number }[] = [
   {
