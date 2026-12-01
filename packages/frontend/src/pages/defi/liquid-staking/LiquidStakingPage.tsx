@@ -9,6 +9,7 @@ import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { LiquidStakingEthStaked } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { ChartRange } from '~/utils/range/range'
 import { LiquidStakingCharts } from './components/LiquidStakingCharts'
 import { LiquidStakingTable } from './components/LiquidStakingTable'
@@ -18,6 +19,7 @@ interface Props extends AppLayoutProps {
   entries: LiquidStakingEntry[]
   /** Missing when the latest stake is too old to show. */
   ethStaked: LiquidStakingEthStaked | undefined
+  stakingCompanies: StakingCompanies | undefined
   defaultChartRange: ChartRange
   queryState: DehydratedState
 }
@@ -25,6 +27,7 @@ interface Props extends AppLayoutProps {
 export function LiquidStakingPage({
   entries,
   ethStaked,
+  stakingCompanies,
   defaultChartRange,
   queryState,
   ...props
@@ -37,7 +40,11 @@ export function LiquidStakingPage({
             Liquid staking
           </MainPageHeader>
           {ethStaked && (
-            <StakedEthBreakdown entries={entries} ethStaked={ethStaked} />
+            <StakedEthBreakdown
+              entries={entries}
+              ethStaked={ethStaked}
+              companies={stakingCompanies}
+            />
           )}
           <LiquidStakingCharts
             projects={entries}

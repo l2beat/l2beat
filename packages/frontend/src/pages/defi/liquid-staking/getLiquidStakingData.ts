@@ -3,6 +3,7 @@ import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { LIQUID_STAKING_DESCRIPTION } from '~/consts/summaryPageDescriptions'
 import { loadLiquidStakingEntries } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import { getLatestEthStaked } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import { getStakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import { getItemListStructuredData } from '~/ssr/head/structured-data/getItemListStructuredData'
 import type { RenderData } from '~/ssr/types'
@@ -15,15 +16,21 @@ export async function getLiquidStakingData(
   url: string,
   cache: InMemoryCache,
 ): Promise<RenderData> {
-  const { appLayoutProps, entries, ethStaked, defaultChartRange, queryState } =
-    await cache.get(
-      {
-        key: ['defi', 'liquid-staking', 'data'],
-        ttl: 5 * 60,
-        staleWhileRevalidate: 25 * 60,
-      },
-      getCachedData,
-    )
+  const {
+    appLayoutProps,
+    entries,
+    ethStaked,
+    stakingCompanies,
+    defaultChartRange,
+    queryState,
+  } = await cache.get(
+    {
+      key: ['defi', 'liquid-staking', 'data'],
+      ttl: 5 * 60,
+      staleWhileRevalidate: 25 * 60,
+    },
+    getCachedData,
+  )
 
   return {
     head: {
@@ -53,6 +60,7 @@ export async function getLiquidStakingData(
         ...appLayoutProps,
         entries,
         ethStaked,
+        stakingCompanies,
         defaultChartRange,
         queryState,
       },
@@ -89,6 +97,7 @@ async function getCachedData() {
     appLayoutProps,
     entries,
     ethStaked: getLatestEthStaked(charts.yield),
+    stakingCompanies: getStakingCompanies(entries),
     defaultChartRange,
     queryState: helpers.dehydrate(),
   }

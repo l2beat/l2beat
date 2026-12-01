@@ -9,6 +9,11 @@ import {
   LIQUID_STAKING_METRICS,
 } from '~/pages/defi/liquid-staking/liquidStakingMetrics'
 import {
+  formatOperatorUnit,
+  getLargestOperator,
+  operatorUnitName,
+} from '../features/defi/liquid-staking/getLiquidStakingOperators'
+import {
   formatUsd,
   joinBlocks,
   link,
@@ -22,7 +27,11 @@ import { formatUtcDateOrDay, formatUtcDateTime } from './renderSectionParts'
 export function renderLiquidStakingSection({
   entries,
   ethStaked,
-}: Pick<LiquidStakingSectionProps, 'entries' | 'ethStaked'>) {
+  stakingCompanies,
+}: Pick<
+  LiquidStakingSectionProps,
+  'entries' | 'ethStaked' | 'stakingCompanies'
+>) {
   return joinBlocks([
     ethStaked
       ? `${ETH_STAKED_TITLE}: ${withRegularSpaces(formatEthStakedWithUsd(ethStaked.value, ethStaked.valueUsd))} (as of ${formatUtcDateTime(ethStaked.timestamp)})`
@@ -36,6 +45,8 @@ export function renderLiquidStakingSection({
           ),
         ].join('\n')
       : '',
+    renderOperators(entries),
+    renderCompanies(stakingCompanies),
     table(
       [
         'Name',
@@ -63,4 +74,36 @@ export function renderLiquidStakingSection({
     ),
     `${link('Compare the risks of liquid staking protocols', '/defi/liquid-staking')}.`,
   ])
+}
+
+/** Who runs each protocol's validators, for the protocols we can trace. */
+function renderOperators(
+  entries: LiquidStakingSectionProps['entries'],
+): string {
+  const traced = entries.flatMap((entry) =>
+    entry.operators ? [{ entry, operators: entry.operators }] : [],
+  )
+  const first = traced[0]
+  if (!first) return ''
+  return [
+    `Who runs the validators, from the beacon chain at ${formatUtcDateTime(first.operators.timestamp)}:`,
+    ...traced.map(({ entry, operators }) => {
+      const largest = getLargestOperator(operators.operators)
+      return `- ${entry.name}: ${formatStakedEthShare(operators.stakedEthShare)} in its validators, ${formatOperatorUnit(operators.unit, operators.operatorCount)}${largest ? `; the largest ${operatorUnitName(operators.unit)}, ${largest.name}, runs ${formatStakedEthShare(largest.stakedEthShare)}` : ''}`
+    }),
+  ].join('\n')
+}
+
+/** The largest stakers outside the protocols, as the bar shows them. */
+function renderCompanies(
+  stakingCompanies: LiquidStakingSectionProps['stakingCompanies'],
+): string {
+  if (!stakingCompanies || stakingCompanies.companies.length === 0) return ''
+  return [
+    `The largest companies that stake, from ${link('Stakalytics', 'https://pintail.xyz/staking/treemap/')} (CC BY 4.0) at ${formatUtcDateTime(stakingCompanies.timestamp)}, counting only stake tied to them by contracts or recorded evidence:`,
+    ...stakingCompanies.companies.map(
+      (company) =>
+        `- ${company.name} (${company.kind}): ${formatStakedEthShare(company.stakedEthShare)}${company.withoutToken ? `, without the ETH behind ${company.withoutToken}` : ''}`,
+    ),
+  ].join('\n')
 }
