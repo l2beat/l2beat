@@ -1,0 +1,49 @@
+import { expect } from 'earl'
+import { compareTips, type HourlyTip, type SentTx } from './compareTips'
+
+const HOUR = 3600
+const hourly: HourlyTip[] = [
+  { timestamp: 10 * HOUR, fastTipGwei: 0.1, ethUsd: 2000 },
+  { timestamp: 11 * HOUR, fastTipGwei: 0.3, ethUsd: 3000 },
+]
+
+function tx(overrides: Partial<SentTx>): SentTx {
+  return {
+    hash: '0x1',
+    blockNumber: 1,
+    timestamp: 10 * HOUR + 600,
+    to: '0x0000000000000000000000000000000000000001',
+    tipGwei: 1,
+    gasUsed: 1_000_000,
+    ...overrides,
+  }
+}
+
+describe(compareTips.name, () => {
+  it('holds a tip to the higher of the two readings around it, priced at the earlier', () => {
+    const result = compareTips([tx({ tipGwei: 1 })], hourly)
+    // 0.7 gwei above 0.3, on a million gas: 0.0007 ETH at $2,000
+    expect(result.txs[0]?.fastTipGwei).toEqual(0.3)
+    expect(result.aboveUsd).toBeCloseTo(1.4, 1e-9)
+    expect(result.tipUsd).toBeCloseTo(2, 1e-9)
+  })
+
+  it('counts nothing above when the tip is at or below our fast tip', () => {
+    const result = compareTips([tx({ tipGwei: 0.2 })], hourly)
+    expect(result.aboveUsd).toEqual(0)
+    expect(result.txs).toHaveLength(1)
+  })
+
+  it('leaves out what the yearly figure leaves out, and hours without an estimate', () => {
+    const result = compareTips(
+      [
+        tx({ tipGwei: 2.5 }),
+        tx({ to: '0xFeeeeee44046C3F61a8cC081e0918eF0de0A7fFc' }),
+        tx({ timestamp: 3 * HOUR }),
+      ],
+      hourly,
+    )
+    expect(result.txs).toHaveLength(0)
+    expect(result.skipped).toEqual({ highTip: 1, forwarder: 1, noEstimate: 1 })
+  })
+})

@@ -12,6 +12,7 @@ import {
 } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { LiveStatus } from './LiveStatus'
+import { OverpaySection } from './OverpaySection'
 import { PriceOfSpeedSection } from './PriceOfSpeedSection'
 import { TipPayersSection } from './TipPayersSection'
 import { TipTiers } from './TipTiers'
@@ -79,6 +80,11 @@ export function TippingCard({
           </div>
           <TipPayersSection payers={payers} />
         </div>
+        <OverpaySection
+          fastTipGwei={
+            live.status === 'live' ? live.estimate.tips.fast : undefined
+          }
+        />
       </div>
     </PrimaryCard>
   )
