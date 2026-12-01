@@ -218,4 +218,62 @@ describe(MulticallClient.name, () => {
       ])
     })
   }
+
+  // Method: the node runs out of gas on every batch that holds the request
+  // to BAD and answers every other request with its own calldata. The batch
+  // of ten splits into four parts; only the part with BAD splits again, into
+  // requests sent one by one.
+  it('splits a batch that runs out of gas, down to the request that burns it', async () => {
+    const BAD = EthereumAddress('0x' + 'f'.repeat(40))
+    const outOfGas = new Error('bad') as any
+    outOfGas['error'] = { error: { code: 123, message: 'out of gas' } }
+    const sent: number[] = []
+
+    const discoveryProvider = mockObject<CallProvider>({
+      async call(address, data) {
+        if (address !== ADDRESS_3) {
+          sent.push(1)
+          if (address === BAD) {
+            throw new Error('execution reverted')
+          }
+          return data
+        }
+        const [, calls] = multicallInterface.decodeFunctionData(
+          'tryAggregate',
+          data.toString(),
+        ) as unknown as [boolean, [string, string][]]
+        sent.push(calls.length)
+        if (calls.some(([target]) => EthereumAddress(target) === BAD)) {
+          throw outOfGas
+        }
+        return Bytes.fromHex(
+          multicallInterface.encodeFunctionResult('tryAggregate', [
+            calls.map(([, callData]) => [true, callData]),
+          ]),
+        )
+      },
+    })
+    const multicallClient = new MulticallClient(discoveryProvider, {
+      ...TEST_MULTICALL_CONFIG,
+      batchSize: 150,
+    })
+    const requests = Array.from({ length: 10 }, (_, i) => ({
+      address: i === 3 ? BAD : ADDRESS_A,
+      data: Bytes.fromNumber(i + 1),
+    }))
+
+    const result = await multicallClient.multicall(
+      requests,
+      MULTICALL3_BLOCK + 1,
+    )
+
+    expect(result).toEqual(
+      requests.map((request, i) =>
+        i === 3
+          ? { success: false, data: Bytes.EMPTY }
+          : { success: true, data: request.data },
+      ),
+    )
+    expect(sent).toEqual([10, 3, 3, 3, 1, 1, 1, 1])
+  })
 })
