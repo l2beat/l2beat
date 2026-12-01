@@ -98,6 +98,77 @@ describe(DiscoveryEngine.name, () => {
     ])
   })
 
+  // Method: B's analysis finishes only once C, a relative of A one level
+  // deeper, has been asked for. A level-by-level engine would wait for B
+  // before asking for C, and never finish.
+  it('analyzes relatives before the level of their referrer is done', async () => {
+    const config = generateFakeConfig([A, B], {})
+    let askedForC: () => void = () => {}
+    const cAsked = new Promise<void>((resolve) => {
+      askedForC = resolve
+    })
+    const contract = (
+      address: ChainSpecificAddress,
+      relatives: ChainSpecificAddress[],
+    ): Analysis => ({
+      ...base,
+      address,
+      type: 'Contract',
+      name: address.toString(),
+      relatives: Object.fromEntries(relatives.map((r) => [r, new Set()])),
+    })
+    const addressAnalyzer = mockObject<AddressAnalyzer>({
+      analyze: async (_provider, address) => {
+        if (address === A) return contract(A, [C])
+        if (address === B) {
+          await cAsked
+          return contract(B, [])
+        }
+        askedForC()
+        return contract(C, [])
+      },
+    })
+
+    const engine = new DiscoveryEngine(addressAnalyzer, Logger.SILENT)
+    const { analyses } = await engine.discover(provider, config.structure, 1234)
+
+    expect(analyses.map((analysis) => analysis.address).sort()).toEqual(
+      [A, B, C].sort(),
+    )
+    expect(addressAnalyzer.analyze).toHaveBeenCalledTimes(3)
+  })
+
+  // Method: A and B both point to C, each suggesting its own template. A
+  // comes first in the level but finishes last. C must be analyzed with A's
+  // template first, as the order of the level says, whatever finishes first.
+  it('merges suggested templates in the order of the level, not of the analyses finishing', async () => {
+    const config = generateFakeConfig([A, B], {})
+    let bFinished: () => void = () => {}
+    const bDone = new Promise<void>((resolve) => {
+      bFinished = resolve
+    })
+    const templatesOfC: string[][] = []
+    const addressAnalyzer = mockObject<AddressAnalyzer>({
+      analyze: async (_provider, address, _config, templates) => {
+        if (address === A) {
+          await bDone
+          return { ...base, address: A, relatives: { [strC]: new Set(['tA']) } }
+        }
+        if (address === B) {
+          bFinished()
+          return { ...base, address: B, relatives: { [strC]: new Set(['tB']) } }
+        }
+        templatesOfC.push([...(templates ?? [])])
+        return { ...base, address: C, relatives: {} }
+      },
+    })
+
+    const engine = new DiscoveryEngine(addressAnalyzer, Logger.SILENT)
+    await engine.discover(provider, config.structure, 1234)
+
+    expect(templatesOfC.at(-1)).toEqual(['tA', 'tB'])
+  })
+
   it('lists the addresses it did not analyze because they are beyond maxDepth', async () => {
     const config = new ConfigRegistry({
       name: 'test',
