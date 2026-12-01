@@ -145,7 +145,9 @@ export function LiquidStakingTvlChart({
       strokeWidth: layer.stroke ? 1 : undefined,
       strokeDasharray: layer.strokeDasharray,
       stack: true,
-      activeDot: true,
+      // The cursor line marks the day; dots on every layer hide the thin
+      // layers under them.
+      activeDot: false,
     }),
   )
 
@@ -238,13 +240,15 @@ export function LiquidStakingTvlChart({
               and the rail's protocol list scrolls in what that leaves;
               absolute so the chart's measured size can't hold the column
               taller. */}
-          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0">
+          {/* Beside the rail, the rail is the legend. */}
+          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0 lg:[&_.chart-legend]:hidden">
             <ChartContainer
               data={chartData}
               meta={chartMeta}
               isLoading={isLoading}
               isPlaceholderData={isPlaceholderData}
-              className="h-[220px] min-h-[220px] md:h-[268px] md:min-h-[268px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              legend
               interactiveLegend={{
                 dataKeys: visibleKeys,
                 onItemClick: onLegendClick,

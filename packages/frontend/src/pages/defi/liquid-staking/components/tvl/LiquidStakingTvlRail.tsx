@@ -2,6 +2,7 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
+import { CheckIcon } from '~/icons/Check'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { cn } from '~/utils/cn'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
@@ -45,15 +46,11 @@ export function LiquidStakingTvlRail({
       active={visibleKeys.includes(layer.key)}
       onClick={() => onToggleLayer(layer)}
       swatch={
-        <Swatch
-          className={cn(
-            layer.stroke && 'border',
-            layer.strokeDasharray && 'border-dashed',
-          )}
-          style={{
-            backgroundColor: layer.fill,
-            borderColor: layer.stroke,
-          }}
+        <CheckSwatch
+          checked={visibleKeys.includes(layer.key)}
+          fill={layer.fill}
+          stroke={layer.stroke}
+          dashed={!!layer.strokeDasharray}
         />
       }
       label={layer.label}
@@ -230,6 +227,44 @@ function Swatch({
   )
 }
 
+/**
+ * A swatch that reads as a checkbox, so the rows show that they toggle
+ * layers: filled and ticked when the layer is drawn, an empty outline when
+ * it is hidden.
+ */
+function CheckSwatch({
+  checked,
+  fill,
+  stroke,
+  dashed,
+}: {
+  checked: boolean
+  fill: string
+  /** Set for the translucent layers, whose tick takes the text colour. */
+  stroke: string | undefined
+  dashed: boolean
+}) {
+  const edge = stroke ?? fill
+  return (
+    <span
+      className={cn(
+        'flex size-3.5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px]',
+        dashed && 'border-dashed',
+      )}
+      style={{
+        borderColor: edge,
+        backgroundColor: checked ? fill : 'transparent',
+        // White on dark fills, black on light ones.
+        color: stroke
+          ? 'var(--primary)'
+          : `oklch(from ${fill} clamp(0, (0.68 - l) * 1000, 1) 0 0)`,
+      }}
+    >
+      {checked && <CheckIcon className="size-3" strokeWidth={2.5} />}
+    </span>
+  )
+}
+
 function ShareRow({
   swatch,
   label,
@@ -247,15 +282,27 @@ function ShareRow({
   active?: boolean
   onClick?: () => void
 }) {
+  // The box stays at full strength, so an unticked one stays visible.
+  const dimmed = !active && 'opacity-50'
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-1.5">
         {swatch}
-        <span className="truncate font-medium text-label-value-13 text-primary">
+        <span
+          className={cn(
+            'truncate font-medium text-label-value-13 text-primary',
+            dimmed,
+          )}
+        >
           {label}
         </span>
       </span>
-      <span className="flex shrink-0 items-baseline gap-2 whitespace-nowrap tabular-nums">
+      <span
+        className={cn(
+          'flex shrink-0 items-baseline gap-2 whitespace-nowrap tabular-nums',
+          dimmed,
+        )}
+      >
         {value != null ? (
           <span className="font-semibold text-label-value-13 text-primary">
             {formatCurrency(value, unit)}
@@ -283,10 +330,7 @@ function ShareRow({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={cn(
-        '-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-surface-secondary',
-        !active && 'opacity-40',
-      )}
+      className="-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-surface-secondary"
     >
       {content}
     </button>
