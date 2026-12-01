@@ -8,11 +8,22 @@ import { readBlockTips } from './readBlockTips'
 import {
   AMBIRE_BLOCKS,
   AMBIRE_PERCENTILES,
+  BRAVE_BLOCKS,
+  BRAVE_PERCENTILES,
   computeAmbire,
+  computeBrave,
+  computeEnkrypt,
+  computeTaho,
+  ENKRYPT_BLOCKS,
+  ENKRYPT_PERCENTILES,
+  LEDGER_FEES,
   METAMASK_FEES,
+  parseLedger,
   parseMetaMask,
   parseRabby,
+  parseRainbow,
   RABBY_FEES,
+  RAINBOW_FEES,
   type WalletTip,
 } from './wallets'
 
@@ -22,6 +33,10 @@ export const WALLET_INTERVAL_MS = 5 * 60_000
 const WALLET_KEEP_SECONDS = 30 * 60
 /** A fee service that answers 429 is not asked again for this long */
 const WALLET_BACKOFF_SECONDS = 30 * 60
+/** Reads for the scorecard are kept this long: it ranks wallets over 30 days, and history beyond shows drift */
+const SCORECARD_KEEP_SECONDS = 90 * UnixTime.DAY
+/** A read is compared with our tip only if ours is this fresh: a few blocks, not a different market */
+const OUR_TIP_MAX_AGE_SECONDS = 60
 
 export type WalletRpc = Pick<
   IRpcClient,
@@ -42,7 +57,7 @@ export class WalletTipsLoop extends TimeLoop {
     private readonly $: {
       db: Database
       rpc: WalletRpc
-      /** Whether to poll MetaMask's and Rabby's fee services */
+      /** Whether to poll MetaMask's, Rabby's, Rainbow's and Ledger's fee services */
       walletServices: boolean
       fetchText?: FetchText
     },
@@ -61,9 +76,20 @@ export class WalletTipsLoop extends TimeLoop {
               wallet: 'Rabby' as const,
               read: () => this.readService(RABBY_FEES, parseRabby),
             },
+            {
+              wallet: 'Rainbow' as const,
+              read: () => this.readService(RAINBOW_FEES, parseRainbow),
+            },
+            {
+              wallet: 'Ledger Live' as const,
+              read: () => this.readService(LEDGER_FEES, parseLedger),
+            },
           ]
         : []),
       { wallet: 'Ambire', read: () => this.computeAmbire() },
+      { wallet: 'Brave', read: () => this.computeBrave() },
+      { wallet: 'Enkrypt', read: () => this.computeEnkrypt() },
+      { wallet: 'Taho', read: async () => computeTaho() },
     ]
   }
 
@@ -72,11 +98,36 @@ export class WalletTipsLoop extends TimeLoop {
     const reads = await Promise.all(
       this.sources.map((source) => this.readWallet(source, now)),
     )
+    const tips = reads.flat()
     await this.$.db.gasFeesWalletTip.upsertMany(
-      reads.flat().map((tip) => ({ ...tip, readAt: now })),
+      tips.map((tip) => ({ ...tip, readAt: now })),
     )
     await this.$.db.gasFeesWalletTip.deleteReadBefore(
       UnixTime(now - WALLET_KEEP_SECONDS),
+    )
+    await this.keepForScorecard(tips, now)
+  }
+
+  /** Each read beside our tip for its tier at the same moment, so the scorecard ranks wallets over weeks */
+  private async keepForScorecard(tips: WalletTip[], now: UnixTime) {
+    const ours = await this.$.db.gasFeesLiveTips.find()
+    if (ours && now - ours.updatedAt <= OUR_TIP_MAX_AGE_SECONDS) {
+      const ourTips = {
+        slow: ours.slowTipGwei,
+        medium: ours.mediumTipGwei,
+        fast: ours.fastTipGwei,
+      }
+      await this.$.db.gasFeesWalletTipRead.insertMany(
+        tips.map((tip) => ({
+          ...tip,
+          readAt: now,
+          ourTipGwei: ourTips[tip.tier],
+          blockNumber: ours.blockNumber,
+        })),
+      )
+    }
+    await this.$.db.gasFeesWalletTipRead.deleteReadBefore(
+      UnixTime(now - SCORECARD_KEEP_SECONDS),
     )
   }
 
@@ -128,6 +179,37 @@ export class WalletTipsLoop extends TimeLoop {
       this.$.rpc.getMaxPriorityFeePerGas(),
     ])
     return computeAmbire(rewards, Number(nodeTip) / 1e9)
+  }
+
+  private async computeBrave(): Promise<WalletTip[]> {
+    const head = await this.$.rpc.getLatestBlockNumber()
+    const rewards = await readBlockTips(
+      this.$.rpc,
+      head - BRAVE_BLOCKS + 1,
+      head,
+      BRAVE_PERCENTILES,
+    )
+    return computeBrave(rewards)
+  }
+
+  /** Enkrypt skips blocks that used no gas, so this needs eth_feeHistory's gas ratios too */
+  private async computeEnkrypt(): Promise<WalletTip[]> {
+    const head = await this.$.rpc.getLatestBlockNumber()
+    const history = await this.$.rpc.getFeeHistory(
+      ENKRYPT_BLOCKS,
+      head,
+      ENKRYPT_PERCENTILES,
+    )
+    const rewards = (history.reward ?? []).map((row) =>
+      row.map((wei) => Number(wei) / 1e9),
+    )
+    if (
+      rewards.length !== ENKRYPT_BLOCKS ||
+      rewards.some((row) => row.length !== ENKRYPT_PERCENTILES.length)
+    ) {
+      throw new Error('Fee history malformed', { cause: { head } })
+    }
+    return computeEnkrypt(rewards, history.gasUsedRatio)
   }
 }
 

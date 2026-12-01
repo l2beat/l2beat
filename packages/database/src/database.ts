@@ -26,6 +26,7 @@ import { GasFeesLiveTipsRepository } from './repositories/GasFeesLiveTipsReposit
 import { GasFeesMempoolRepository } from './repositories/GasFeesMempoolRepository'
 import { GasFeesTipHourlyRepository } from './repositories/GasFeesTipHourlyRepository'
 import { GasFeesTipPayersDailyRepository } from './repositories/GasFeesTipPayersDailyRepository'
+import { GasFeesWalletTipReadRepository } from './repositories/GasFeesWalletTipReadRepository'
 import { GasFeesWalletTipRepository } from './repositories/GasFeesWalletTipRepository'
 import { HourlyActivityRepository } from './repositories/HourlyActivityRepository'
 import { IndexerConfigurationRepository } from './repositories/IndexerConfigurationRepository'
@@ -135,6 +136,7 @@ export function createDatabase(
     gasFeesTipHourly: new GasFeesTipHourlyRepository(db),
     gasFeesLiveTips: new GasFeesLiveTipsRepository(db),
     gasFeesWalletTip: new GasFeesWalletTipRepository(db),
+    gasFeesWalletTipRead: new GasFeesWalletTipReadRepository(db),
     gasFeesMempool: new GasFeesMempoolRepository(db),
     gasFeesTipPayersDaily: new GasFeesTipPayersDailyRepository(db),
     // #endregion

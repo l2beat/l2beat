@@ -1040,7 +1040,7 @@ model GasFeesLiveTips {
 /// The tips wallets suggest now, read from their fee services or computed from
 /// their public code. A wallet with no good read for 30 minutes is deleted.
 model GasFeesWalletTip {
-  /// MetaMask, Rabby or Ambire.
+  /// MetaMask, Rabby, Rainbow, Ledger Live (fee services), Ambire, Brave, Enkrypt, Taho (open source rules).
   wallet  String   @db.VarChar(32)
   /// The wallet's own name for this option.
   option  String   @db.VarChar(32)
@@ -1050,6 +1050,26 @@ model GasFeesWalletTip {
   readAt  DateTime @db.Timestamp(6)
 
   @@id([wallet, option])
+}
+
+/// Every wallet read beside our estimator's tip for the same tier at that moment,
+/// for the wallet scorecard: how far above or below our estimate each wallet
+/// suggests, over weeks rather than one read. Kept for 90 days.
+model GasFeesWalletTipRead {
+  /// As in GasFeesWalletTip.
+  wallet      String   @db.VarChar(32)
+  /// The wallet's own name for this option.
+  option      String   @db.VarChar(32)
+  /// slow, medium or fast: the tier it is shown beside.
+  tier        String   @db.VarChar(16)
+  readAt      DateTime @db.Timestamp(6)
+  tipGwei     Float
+  /// Our estimator's tip for the tier at blockNumber (GasFeesLiveTips when the wallet was read).
+  ourTipGwei  Float
+  blockNumber Int
+
+  @@id([wallet, option, readAt])
+  @@index([readAt])
 }
 
 /// One UTC day of Flashbots mempool data on Dune, by the block a transaction

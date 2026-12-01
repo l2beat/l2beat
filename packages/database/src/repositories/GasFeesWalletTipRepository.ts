@@ -4,7 +4,15 @@ import { BaseRepository } from '../BaseRepository'
 import type { GasFeesWalletTip } from '../kysely/generated/types'
 import type { GasFeesTier } from './GasFeesTipHourlyRepository'
 
-export type GasFeesWallet = 'MetaMask' | 'Rabby' | 'Ambire'
+export type GasFeesWallet =
+  | 'MetaMask'
+  | 'Rabby'
+  | 'Ambire'
+  | 'Rainbow'
+  | 'Ledger Live'
+  | 'Brave'
+  | 'Enkrypt'
+  | 'Taho'
 
 export interface GasFeesWalletTipRecord {
   wallet: GasFeesWallet

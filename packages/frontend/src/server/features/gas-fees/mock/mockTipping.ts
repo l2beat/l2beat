@@ -14,7 +14,7 @@ import type { TippingInputs } from '../tipping/getGasFeesTipping'
 import { mockEthUsd } from './mockDays'
 import { jitter, seededNoise } from './seededNoise'
 
-const TIERS: Record<GasFeesTier, number> = {
+export const MOCK_TIERS: Record<GasFeesTier, number> = {
   slow: 0.0000047,
   medium: 0.01,
   fast: 0.03,
@@ -44,7 +44,7 @@ export function getMockTippingInputs(
       keptCount: 700_000,
     })),
     levelWaits: mockLevelWaits(),
-    tierWaits: (Object.keys(TIERS) as GasFeesTier[]).flatMap((tier) =>
+    tierWaits: (Object.keys(MOCK_TIERS) as GasFeesTier[]).flatMap((tier) =>
       waitBuckets(TIER_WAIT_SECONDS[tier], 5_000_000).map((b) => ({
         ...b,
         tier,
@@ -56,8 +56,8 @@ export function getMockTippingInputs(
         return {
           timestamp,
           blockNumber: 23_000_000 + (timestamp - from) / 12,
-          slowTipGwei: jitter(TIERS.slow, 0.5, 'slow', timestamp),
-          mediumTipGwei: jitter(TIERS.medium, 0.5, 'medium', timestamp),
+          slowTipGwei: jitter(MOCK_TIERS.slow, 0.5, 'slow', timestamp),
+          mediumTipGwei: jitter(MOCK_TIERS.medium, 0.5, 'medium', timestamp),
           fastTipGwei: jitter(HOURLY_FAST, 0.5, 'fast', timestamp),
           ethUsd: mockEthUsd(timestamp),
         }
@@ -138,10 +138,19 @@ function waitBuckets(seconds: number, txCount: number) {
   ]
 }
 
-const WALLETS: Record<GasFeesWallet, Record<GasFeesTier, number>> = {
+/** Shaped on reads of 1 Dec 2026; Brave's and Enkrypt's are made up */
+export const MOCK_WALLETS: Record<
+  GasFeesWallet,
+  Record<GasFeesTier, number>
+> = {
   Ambire: { slow: 0.0011, medium: 0.05, fast: 0.18 },
   MetaMask: { slow: 0.0001, medium: 2, fast: 2 },
   Rabby: { slow: 0.15, medium: 0.6, fast: 1.5 },
+  Rainbow: { slow: 0.0000027, medium: 0.00081, fast: 0.037 },
+  'Ledger Live': { slow: 0.002, medium: 0.016, fast: 0.9 },
+  Brave: { slow: 0.002, medium: 0.03, fast: 0.4 },
+  Enkrypt: { slow: 0.01, medium: 0.05, fast: 0.3 },
+  Taho: { slow: 1.1, medium: 1.5, fast: 2.5 },
 }
 
 export function getMockLiveTips(): GasFeesLiveTips {
@@ -151,14 +160,14 @@ export function getMockLiveTips(): GasFeesLiveTips {
     estimate: {
       blockNumber: 24_000_000 + Math.floor(now / 12),
       tips: {
-        slow: TIERS.slow,
-        medium: jitter(TIERS.medium, 0.3, 'live', Math.floor(now / 12)),
-        fast: jitter(TIERS.fast, 0.3, 'live-fast', Math.floor(now / 12)),
+        slow: MOCK_TIERS.slow,
+        medium: jitter(MOCK_TIERS.medium, 0.3, 'live', Math.floor(now / 12)),
+        fast: jitter(MOCK_TIERS.fast, 0.3, 'live-fast', Math.floor(now / 12)),
       },
       usdPerGwei: tipToUsd(1, 3100),
       updatedAt: now - 2,
     },
-    wallets: Object.entries(WALLETS).flatMap(([wallet, tiers]) =>
+    wallets: Object.entries(MOCK_WALLETS).flatMap(([wallet, tiers]) =>
       (Object.entries(tiers) as [GasFeesTier, number][]).map(
         ([tier, tipGwei]) => ({
           wallet: wallet as GasFeesWallet,

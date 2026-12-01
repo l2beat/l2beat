@@ -4,6 +4,7 @@ import { getGasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStat
 import { getGasFeesChains } from '~/server/features/gas-fees/getGasFeesChains'
 import { getGasFeesUpgrades } from '~/server/features/gas-fees/getGasFeesUpgrades'
 import { getGasFeesTipping } from '~/server/features/gas-fees/tipping/getGasFeesTipping'
+import { getGasFeesWalletScores } from '~/server/features/gas-fees/tipping/getGasFeesWalletScores'
 import { ps } from '~/server/projects'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
@@ -21,22 +22,24 @@ export async function getGasFeesData(
   // Picked here, so the first render on the client starts from the same ranges
   const chartRange = optionToRange(DEFAULT_CHART_RANGE)
   const tableRange = optionToRange(DEFAULT_TABLE_RANGE)
-  const [appLayoutProps, chains, ethereum, tipping, stats] = await Promise.all([
-    getAppLayoutProps(),
-    getGasFeesChains(),
-    ps.getProject({ id: ProjectId.ETHEREUM, optional: ['milestones'] }),
-    getGasFeesTipping(),
-    getGasFeesStats(),
-    helpers.queryClient.prefetchQuery(
-      helpers.trpc.gasFees.chart.queryOptions({
-        range: chartRange,
-        metric: DEFAULT_METRIC,
-      }),
-    ),
-    helpers.queryClient.prefetchQuery(
-      helpers.trpc.gasFees.summary.queryOptions({ range: tableRange }),
-    ),
-  ])
+  const [appLayoutProps, chains, ethereum, tipping, stats, walletScores] =
+    await Promise.all([
+      getAppLayoutProps(),
+      getGasFeesChains(),
+      ps.getProject({ id: ProjectId.ETHEREUM, optional: ['milestones'] }),
+      getGasFeesTipping(),
+      getGasFeesStats(),
+      getGasFeesWalletScores(),
+      helpers.queryClient.prefetchQuery(
+        helpers.trpc.gasFees.chart.queryOptions({
+          range: chartRange,
+          metric: DEFAULT_METRIC,
+        }),
+      ),
+      helpers.queryClient.prefetchQuery(
+        helpers.trpc.gasFees.summary.queryOptions({ range: tableRange }),
+      ),
+    ])
 
   return {
     head: {
@@ -57,10 +60,16 @@ export async function getGasFeesData(
         upgrades: getGasFeesUpgrades(ethereum?.milestones ?? []),
         tipping,
         stats,
+        walletScores,
         walletIcons: {
           Ambire: manifest.getUrl('/icons/ambire.png'),
           MetaMask: manifest.getUrl('/icons/metamask.png'),
           Rabby: manifest.getUrl('/icons/rabby.png'),
+          Rainbow: manifest.getUrl('/icons/rainbow.png'),
+          'Ledger Live': manifest.getUrl('/icons/ledger-live.png'),
+          Brave: manifest.getUrl('/icons/brave.png'),
+          Enkrypt: manifest.getUrl('/icons/enkrypt.png'),
+          Taho: manifest.getUrl('/icons/taho.png'),
         },
         chartRange,
         tableRange,

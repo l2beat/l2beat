@@ -8,10 +8,12 @@ import type { GasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesSt
 import type { GasFeesChain } from '~/server/features/gas-fees/getGasFeesChains'
 import type { GasFeesUpgrades } from '~/server/features/gas-fees/getGasFeesUpgrades'
 import type { GasFeesTipping } from '~/server/features/gas-fees/tipping/getGasFeesTipping'
+import type { GasFeesWalletScores } from '~/server/features/gas-fees/tipping/getGasFeesWalletScores'
 import type { ChartRange } from '~/utils/range/range'
 import { ChainHighlightProvider } from './components/ChainHighlight'
 import { CompareCard } from './components/compare/CompareCard'
 import { CostsCard } from './components/costs/CostsCard'
+import { WalletScorecardCard } from './components/scorecard/WalletScorecardCard'
 import { TippingCard } from './components/tipping/TippingCard'
 
 interface Props extends AppLayoutProps {
@@ -19,6 +21,7 @@ interface Props extends AppLayoutProps {
   upgrades: GasFeesUpgrades
   tipping: GasFeesTipping
   stats: GasFeesStats
+  walletScores: GasFeesWalletScores | undefined
   walletIcons: Record<GasFeesWallet, string>
   chartRange: ChartRange
   tableRange: ChartRange
@@ -30,6 +33,7 @@ export function GasFeesPage({
   upgrades,
   tipping,
   stats,
+  walletScores,
   walletIcons,
   chartRange,
   tableRange,
@@ -44,6 +48,12 @@ export function GasFeesPage({
           {/* On phones the cards run edge to edge, split by a line */}
           <div className="flex flex-col md:gap-4 [&_.primary-card]:max-md:border-divider [&_.primary-card]:max-md:border-b">
             <TippingCard tipping={tipping} walletIcons={walletIcons} />
+            {walletScores && (
+              <WalletScorecardCard
+                scores={walletScores}
+                walletIcons={walletIcons}
+              />
+            )}
             <ChainHighlightProvider>
               <CompareCard
                 chains={chains}

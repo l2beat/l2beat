@@ -89,6 +89,10 @@ export type {
   GasFeesTipPayersStats,
 } from './repositories/GasFeesTipPayersDailyRepository'
 export type {
+  GasFeesWalletScore,
+  GasFeesWalletTipReadRecord,
+} from './repositories/GasFeesWalletTipReadRepository'
+export type {
   GasFeesWallet,
   GasFeesWalletTipRecord,
 } from './repositories/GasFeesWalletTipRepository'

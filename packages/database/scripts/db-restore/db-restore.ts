@@ -48,6 +48,7 @@ const FEATURES: Record<string, string[]> = {
     'GasFeesTipHourly',
     'GasFeesLiveTips',
     'GasFeesWalletTip',
+    'GasFeesWalletTipRead',
     'GasFeesMempoolDay',
     'GasFeesTipLevelWait',
     'GasFeesTierWait',

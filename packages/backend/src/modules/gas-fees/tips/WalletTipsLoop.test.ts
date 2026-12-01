@@ -14,7 +14,11 @@ describe(WalletTipsLoop.name, () => {
     await loop.run()
 
     const stored = walletTips.upsertMany.calls[0]?.args[0] ?? []
-    expect(stored.map((t) => t.wallet)).toEqual(['Ambire', 'Ambire', 'Ambire'])
+    // The fee services failed, and the mocked node has too few blocks for Brave's and Enkrypt's rules
+    expect([...new Set(stored.map((t) => t.wallet))]).toEqual([
+      'Ambire',
+      'Taho',
+    ])
     const cutoff = walletTips.deleteReadBefore.calls[0]?.args[0] ?? 0
     // The loop reads the clock itself, a moment before this line does
     expect(UnixTime.now() - cutoff).toBeGreaterThanOrEqual(30 * 60)
@@ -28,7 +32,32 @@ describe(WalletTipsLoop.name, () => {
     await loop.run()
     await loop.run()
 
-    expect(fetchText).toHaveBeenCalledTimes(2)
+    // Once per fee service: MetaMask, Rabby, Rainbow, Ledger
+    expect(fetchText).toHaveBeenCalledTimes(4)
+  })
+
+  it('keeps each read beside our tip for its tier, when ours is fresh', async () => {
+    const { loop, walletTipReads } = createLoop(false, UnixTime.now() - 10)
+
+    await loop.run()
+
+    const kept = (walletTipReads.insertMany.calls[0]?.args[0] ?? []).filter(
+      (r) => r.wallet === 'Ambire',
+    )
+    expect(kept.map((r) => [r.tier, r.ourTipGwei, r.blockNumber])).toEqual([
+      ['slow', 0.001, 99],
+      ['medium', 0.01, 99],
+      ['fast', 0.1, 99],
+    ])
+  })
+
+  it('keeps no read for the scorecard beside a stale tip of ours', async () => {
+    const { loop, walletTipReads } = createLoop(false, UnixTime.now() - 600)
+
+    await loop.run()
+
+    expect(walletTipReads.insertMany).not.toHaveBeenCalled()
+    expect(walletTipReads.deleteReadBefore).toHaveBeenCalled()
   })
 
   it('polls no fee service when they are switched off', async () => {
@@ -40,10 +69,28 @@ describe(WalletTipsLoop.name, () => {
   })
 })
 
-function createLoop(walletServices: boolean) {
+function createLoop(walletServices: boolean, ourTipsAt?: UnixTime) {
   const walletTips = mockObject<Database['gasFeesWalletTip']>({
     upsertMany: mockFn().resolvesTo(0),
     deleteReadBefore: mockFn().resolvesTo(0),
+  })
+  const walletTipReads = mockObject<Database['gasFeesWalletTipRead']>({
+    insertMany: mockFn().resolvesTo(0),
+    deleteReadBefore: mockFn().resolvesTo(0),
+  })
+  const liveTips = mockObject<Database['gasFeesLiveTips']>({
+    find: mockFn().resolvesTo(
+      ourTipsAt === undefined
+        ? undefined
+        : {
+            blockNumber: 99,
+            slowTipGwei: 0.001,
+            mediumTipGwei: 0.01,
+            fastTipGwei: 0.1,
+            ethUsd: 3000,
+            updatedAt: ourTipsAt,
+          },
+    ),
   })
   const fetchText = mockFn<FetchText>().resolvesTo({ status: 200, text: '{}' })
   const rpc = {
@@ -64,12 +111,16 @@ function createLoop(walletServices: boolean) {
   }
   const loop = new WalletTipsLoop(
     {
-      db: mockDatabase({ gasFeesWalletTip: walletTips }),
+      db: mockDatabase({
+        gasFeesWalletTip: walletTips,
+        gasFeesWalletTipRead: walletTipReads,
+        gasFeesLiveTips: liveTips,
+      }),
       rpc,
       walletServices,
       fetchText,
     },
     Logger.SILENT,
   )
-  return { loop, walletTips, fetchText }
+  return { loop, walletTips, walletTipReads, fetchText }
 }
