@@ -172,6 +172,18 @@ describe(checkTvsConfigs.name, () => {
       expect(violation.message).toInclude('Set untilTimestamp to 500')
     })
 
+    it('allows an escrow address that another entry keeps open', () => {
+      const project = {
+        ...withTokens([token('X', escrow({ since: 100 }))]),
+        escrows: [
+          projectEscrow(ESCROW_A, 500),
+          { ...projectEscrow(ESCROW_A, 500), untilTimestamp: undefined },
+        ],
+      }
+
+      expect(checkTvsConfigs([project], [])).toEqual([])
+    })
+
     it('allows a leg that ends with the escrow', () => {
       const project = {
         ...withTokens([token('X', escrow({ since: 100, until: 500 }))]),
@@ -294,6 +306,16 @@ describe(checkTvsConfigs.name, () => {
         token('summary', escrow({ since: 100, escrowAddress: ESCROW_B }), {
           valueForSummary: value(supply({ since: 100 }), 'price'),
         }),
+      ])
+
+      expect(checkTvsConfigs([project], [])).toEqual([])
+    })
+
+    it('allows a preminted token capped in two escrows', () => {
+      const premint = (escrowAddress: EthereumAddress) =>
+        min(circulating(100), escrow({ since: 100, escrowAddress }))
+      const project = withTokens([
+        token('X', sum(premint(ESCROW_A), premint(ESCROW_B))),
       ])
 
       expect(checkTvsConfigs([project], [])).toEqual([])
@@ -445,6 +467,10 @@ function value(amount: AmountFormula, priceId: string): ValueFormula {
 
 function sum(...args: Formula[]): CalculationFormula {
   return { type: 'calculation', operator: 'sum', arguments: args }
+}
+
+function min(...args: Formula[]): CalculationFormula {
+  return { type: 'calculation', operator: 'min', arguments: args }
 }
 
 function diff(...args: Formula[]): CalculationFormula {

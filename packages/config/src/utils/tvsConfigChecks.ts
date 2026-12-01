@@ -79,8 +79,9 @@ export interface TokenLeg {
   path: string
   formula: AmountFormula
   priceId: string
-  /** Whether the project total counts it: not a diff subtrahend, and not
-   * an amount replaced by valueForProject or a valueForSummary leg. */
+  /** Whether it adds to the project total: not a diff subtrahend, not a
+   * min/max argument (a cap or floor), and not an amount replaced by
+   * valueForProject or a valueForSummary leg. */
   isCounted: boolean
 }
 
@@ -140,12 +141,15 @@ export function getTokenLegs(token: TvsToken): TokenLeg[] {
     } else if (formula.type === 'calculation') {
       assert(formula.arguments.length > 0, `Empty calculation at ${path}`)
       for (let i = formula.arguments.length - 1; i >= 0; i--) {
-        const isSubtrahend = formula.operator === 'diff' && i > 0
+        // tvs:generate sums a preminted token's min(circulatingSupply,
+        // escrow) per escrow, so a min argument repeats without adding.
+        const isAdded =
+          formula.operator === 'sum' || (formula.operator === 'diff' && i === 0)
         stack.push({
           formula: formula.arguments[i],
           path: `${path}.arguments[${i}]`,
           priceId: entry.priceId,
-          isCounted: entry.isCounted && !isSubtrahend,
+          isCounted: entry.isCounted && isAdded,
         })
       }
     } else {
@@ -452,14 +456,31 @@ function getAmountSources(formula: AmountFormula): string[] {
   }
 }
 
+/**
+ * An escrow address can have several entries, e.g. one per token list. It
+ * stops only when every entry has, at the latest of their cutoffs.
+ */
 function getEscrowCutoffs(project: TvsCheckProject): Map<string, UnixTime> {
-  const cutoffs = new Map<string, UnixTime>()
+  const cutoffs = new Map<string, UnixTime | undefined>()
   for (const escrow of project.escrows ?? []) {
-    if (escrow.untilTimestamp !== undefined) {
-      cutoffs.set(tokenKey(escrow.chain, escrow.address), escrow.untilTimestamp)
+    const key = tokenKey(escrow.chain, escrow.address)
+    const until = escrow.untilTimestamp
+    if (!cutoffs.has(key)) {
+      cutoffs.set(key, until)
+    } else {
+      const known = cutoffs.get(key)
+      const isOpen = known === undefined || until === undefined
+      cutoffs.set(key, isOpen ? undefined : UnixTime(Math.max(known, until)))
     }
   }
-  return cutoffs
+
+  const ended = new Map<string, UnixTime>()
+  for (const [key, cutoff] of cutoffs) {
+    if (cutoff !== undefined) {
+      ended.set(key, cutoff)
+    }
+  }
+  return ended
 }
 
 function endsBy(formula: AmountFormula, cutoff: UnixTime): boolean {
