@@ -40,6 +40,9 @@ export function checkTvsConfigs(
           countedLegs.push({ tokenId: token.id, leg })
         }
       }
+      violations.push(
+        ...checkPricesFromTokenStart(project.id, token, legs, index),
+      )
       violations.push(...checkConstantsOutliveChains(project.id, token, legs))
     }
     violations.push(...checkCountedTwice(project.id, countedLegs))
@@ -209,27 +212,69 @@ function keepEarliest(starts: Map<string, UnixTime>, token: GeneratedToken) {
   }
 }
 
+/**
+ * ValueService prices the token's amount with its priceId, and every value
+ * formula with its own, at each timestamp from the token's earliest leg on
+ * (getTokenSyncRange), asserting the price exists. So every price id a token
+ * uses needs a price from the token's start, not only from its own leg's.
+ */
+function checkPricesFromTokenStart(
+  projectId: string,
+  token: TvsToken,
+  legs: TokenLeg[],
+  index: CheckIndex,
+): TvsViolation[] {
+  assert(legs.length > 0, `Token ${token.id} has no amount`)
+  let first = legs[0]
+  for (const leg of legs) {
+    if (leg.formula.sinceTimestamp < first.formula.sinceTimestamp) {
+      first = leg
+    }
+  }
+  const start = first.formula.sinceTimestamp
+  const priceIds = new Set([token.priceId, ...legs.map((leg) => leg.priceId)])
+
+  const violations: TvsViolation[] = []
+  for (const priceId of priceIds) {
+    const firstPrice = index.firstPrice.get(priceId)
+    if (firstPrice === undefined || start >= firstPrice) {
+      continue
+    }
+    if (isReportedAsMarketCap(first, priceId, index)) {
+      continue
+    }
+    violations.push(
+      violation(
+        'startsBeforePrice',
+        { projectId, tokenId: token.id, leg: first },
+        `${first.path}.sinceTimestamp is ${time(start)}, the token's first timestamp, before the first CoinGecko price of "${priceId}" at ${time(firstPrice)} (coingeckoListingTimestamp in tokens/generated.json). Without a price TVS spikes or its indexer stalls. Set sinceTimestamp to ${firstPrice} or later.`,
+      ),
+    )
+  }
+  return violations
+}
+
+/** A circulatingSupply leg of the price id it reads answers to the
+ * market-cap check, so one early start gives one message. */
+function isReportedAsMarketCap(
+  leg: TokenLeg,
+  priceId: string,
+  index: CheckIndex,
+): boolean {
+  const formula = leg.formula
+  if (formula.type !== 'circulatingSupply' || formula.apiId !== priceId) {
+    return false
+  }
+  const firstMarketCap = index.firstMarketCap.get(priceId)
+  return firstMarketCap !== undefined && formula.sinceTimestamp < firstMarketCap
+}
+
 function checkLegStart(location: LegLocation, index: CheckIndex) {
   const violations: TvsViolation[] = []
   const { leg } = location
   const since = leg.formula.sinceTimestamp
 
   const formula = leg.formula
-  // A circulatingSupply leg of its own price id answers to the market-cap
-  // check below, so one early start gives one message.
-  const isOwnMarketCap =
-    formula.type === 'circulatingSupply' && formula.apiId === leg.priceId
-  const firstPrice = index.firstPrice.get(leg.priceId)
-  if (!isOwnMarketCap && firstPrice !== undefined && since < firstPrice) {
-    violations.push(
-      violation(
-        'startsBeforePrice',
-        location,
-        `${leg.path}.sinceTimestamp is ${time(since)}, before the first CoinGecko price of "${leg.priceId}" at ${time(firstPrice)} (coingeckoListingTimestamp in tokens/generated.json). Without a price TVS spikes or its indexer stalls. Set sinceTimestamp to ${firstPrice} or later.`,
-      ),
-    )
-  }
-
   if (formula.type === 'circulatingSupply') {
     const firstMarketCap = index.firstMarketCap.get(formula.apiId)
     if (firstMarketCap !== undefined && since < firstMarketCap) {

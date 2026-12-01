@@ -82,6 +82,33 @@ describe(checkTvsConfigs.name, () => {
     })
   })
 
+  it('needs each price from the token start, not its own leg start', () => {
+    const project = withTokens([
+      token('X', supply({ since: 500 }), {
+        valueForProject: value(escrow({ since: 100 }), 'other-price'),
+      }),
+    ])
+    const tokens = [
+      generated({ listing: 300 }),
+      generated({ listing: 1, coingeckoId: 'other-price', chainId: 2 }),
+    ]
+
+    const [violation] = only(checkTvsConfigs([project], tokens))
+
+    expect(violation.check).toEqual('startsBeforePrice')
+    expect(violation.field).toEqual('valueForProject.amount.sinceTimestamp')
+    expect(violation.message).toInclude('"price" at 300')
+  })
+
+  it('checks the price of a circulating supply id with no market cap entry', () => {
+    const project = withTokens([token('X', circulating(100))])
+    const tokens = [generated({ listing: 500 })]
+
+    const [violation] = only(checkTvsConfigs([project], tokens))
+
+    expect(violation.check).toEqual('startsBeforePrice')
+  })
+
   it('bounds a price id listed only by a circulating supply token', () => {
     const project = withTokens([token('X', escrow({ since: 100 }))])
     const tokens = [generated({ listing: 500, supply: 'circulatingSupply' })]
