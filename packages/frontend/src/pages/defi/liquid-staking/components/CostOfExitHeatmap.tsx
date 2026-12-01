@@ -1,5 +1,11 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type PointerEvent,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
 import { ChartLoader } from '~/components/core/chart/ChartLoader'
 import { ChartNoDataState } from '~/components/core/chart/ChartNoDataState'
@@ -14,7 +20,6 @@ import {
   useChartTooltip,
 } from '~/components/core/chart/useChartTooltip'
 import {
-  estimateLabelWidth,
   fitXTicks,
   getTimeTicks,
 } from '~/components/core/chart/utils/xAxisTicks'
@@ -25,17 +30,18 @@ import type { LiquidStakingCostOfExitPoint } from '~/server/features/defi/liquid
 import { cn } from '~/utils/cn'
 import {
   COST_OF_EXIT_BANDS,
+  EXIT_NOT_TRACKED,
   getCostOfExitBand,
-  getHeatmapRows,
+  getHeatmap,
+  type Heatmap,
   type HeatmapRow,
+  type HeatmapSeries,
   NO_PRICED_EXIT,
 } from '../costOfExitHeatmap'
 import { formatDays } from '../formatLiquidStaking'
 import { COST_OF_EXIT_METRIC, formatMetricDate } from '../liquidStakingMetrics'
-import type { LiquidStakingChartSeries } from './LiquidStakingLineChart'
 
 const ROW_GAP = 3
-const EXIT_NOT_TRACKED = 'Exit not tracked'
 /** Between the labels and the rows. */
 const LABEL_GAP = 8
 /**
@@ -55,43 +61,29 @@ const TICK_GAP = 8
  * parent's height.
  */
 export function CostOfExitHeatmap({
-  projectSeries,
-  untrackedExitKeys,
+  series,
   data,
   isLoading,
   isPlaceholderData,
+  className,
 }: {
-  projectSeries: LiquidStakingChartSeries[]
-  /** Protocols none of whose exit routes are read, so never priced. */
-  untrackedExitKeys: string[]
+  /** Every protocol, reviewed or not: the rows scroll, so all fit. */
+  series: HeatmapSeries<ReactNode>[]
   data: LiquidStakingCostOfExitPoint[] | undefined
   isLoading: boolean
   isPlaceholderData: boolean
+  className?: string
 }) {
-  // Every protocol, reviewed or not: the rows scroll, so showing them all
-  // costs no room.
-  const rows = useMemo(
-    () =>
-      data
-        ? getHeatmapRows(
-            data,
-            projectSeries.map((series) => series.key),
-          )
-        : [],
-    [data, projectSeries],
+  const heatmap = useMemo(
+    () => (data ? getHeatmap(data, series) : undefined),
+    [data, series],
   )
-  const hasData = rows.some((row) => row.median !== null)
+  const hasData = heatmap?.rows.some((row) => row.median !== null)
 
   return (
-    <div className="flex flex-col">
-      {data && hasData ? (
-        <HeatmapPlot
-          rows={rows}
-          days={data.map((point) => point.timestamp)}
-          labels={projectSeries}
-          untrackedExit={new Set(untrackedExitKeys)}
-          isPlaceholderData={isPlaceholderData}
-        />
+    <div className={cn('flex flex-col', className)}>
+      {heatmap && hasData ? (
+        <HeatmapPlot heatmap={heatmap} isPlaceholderData={isPlaceholderData} />
       ) : (
         <div className="relative min-h-0 flex-1">
           {isLoading ? (
@@ -122,17 +114,10 @@ export function CostOfExitHeatmap({
 }
 
 function HeatmapPlot({
-  rows,
-  days,
-  labels,
-  untrackedExit,
+  heatmap: { days, rows },
   isPlaceholderData,
 }: {
-  rows: HeatmapRow[]
-  /** The start of each day, one per cell. */
-  days: number[]
-  labels: LiquidStakingChartSeries[]
-  untrackedExit: Set<string>
+  heatmap: Heatmap<ReactNode>
   isPlaceholderData: boolean
 }) {
   const labelsRef = useRef<HTMLDivElement>(null)
@@ -143,7 +128,7 @@ function HeatmapPlot({
   const plotWidth = useResizeObserver({ ref: plotRef }).width ?? 0
   const plotLeft = labelsWidth + LABEL_GAP
   const cellWidth = days.length > 0 ? plotWidth / days.length : 0
-  const [hoveredRow, setHoveredRow] = useState<number | null>(null)
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null)
 
   // The tooltip hangs from the whole plot, outside the scrolling rows, so
   // they can't clip it.
@@ -155,13 +140,13 @@ function HeatmapPlot({
     }),
     place: placeBeside({ x: plotLeft, width: plotWidth }),
     fitHeight: true,
+    // However it closes, a later keyboard selection must not show the row
+    // last pointed at.
+    onSelect: (index) => {
+      if (index === null) setHoveredKey(null)
+    },
   })
   const { active } = tooltip
-  // However the tooltip closes (pointer leaving, Escape, a tap elsewhere), a
-  // later keyboard selection must not outline the row last pointed at.
-  useEffect(() => {
-    if (!active) setHoveredRow(null)
-  }, [active])
   const activeDay = active ? days[active.index] : undefined
 
   const ticks = useMemo(() => {
@@ -170,28 +155,15 @@ function HeatmapPlot({
     if (first === undefined || last === undefined) return []
     const domain = [first, last + UnixTime.DAY] as const
     const { values, format } = getTimeTicks(days)
-    const fitting = fitXTicks(values, format, domain, plotWidth, TICK_FONT_SIZE)
     // The plot is narrower than a full chart's, beside the labels, so on
-    // phones every other tick or fewer keeps the labels apart.
-    const widest = Math.max(
-      0,
-      ...fitting.map((value) =>
-        estimateLabelWidth(format(value), TICK_FONT_SIZE),
-      ),
-    )
-    const spacing =
-      fitting.length > 1
-        ? (plotWidth * ((fitting[1] ?? 0) - (fitting[0] ?? 0))) /
-          (domain[1] - domain[0])
-        : Number.POSITIVE_INFINITY
-    const step = Math.max(1, Math.ceil((widest + TICK_GAP) / spacing))
-    return fitting
-      .filter((_, i) => i % step === 0)
-      .map((value) => ({
-        value,
-        label: format(value),
-        left: ((value - domain[0]) / (domain[1] - domain[0])) * 100,
-      }))
+    // phones the labels need thinning to stay apart.
+    return fitXTicks(values, format, domain, plotWidth, TICK_FONT_SIZE, {
+      minGap: TICK_GAP,
+    }).map((value) => ({
+      value,
+      label: format(value),
+      left: ((value - domain[0]) / (domain[1] - domain[0])) * 100,
+    }))
   }, [days, plotWidth])
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -204,7 +176,7 @@ function HeatmapPlot({
     }
     const index = Math.min(days.length - 1, Math.floor(x / cellWidth))
     const row = Math.floor((y / (rect.height + ROW_GAP)) * rows.length)
-    setHoveredRow(row >= 0 && row < rows.length ? row : null)
+    setHoveredKey(rows[row]?.key ?? null)
     const rootTop = tooltip.rootRef.current?.getBoundingClientRect().top ?? 0
     tooltip.select(index, {
       x: plotLeft + (index + 0.5) * cellWidth,
@@ -237,7 +209,7 @@ function HeatmapPlot({
                 className="flex flex-1 basis-0 items-center truncate whitespace-nowrap font-medium text-label-value-14 text-primary leading-none"
                 style={rowStyle}
               >
-                {labels.find((label) => label.key === row.key)?.label}
+                {row.label}
               </div>
             ))}
           </div>
@@ -254,13 +226,13 @@ function HeatmapPlot({
               {rows.map((row) =>
                 // Grey all along like a row without a priced exit, but named:
                 // nothing was measured, which says nothing about the exit.
-                untrackedExit.has(row.key) ? (
+                row.untracked ? (
                   <div
                     key={row.key}
                     className="flex flex-1 basis-0 items-center justify-center rounded bg-surface-secondary font-medium text-2xs text-secondary leading-none"
                     style={rowStyle}
                   >
-                    {EXIT_NOT_TRACKED}
+                    {EXIT_NOT_TRACKED.label}
                   </div>
                 ) : (
                   <svg
@@ -318,9 +290,7 @@ function HeatmapPlot({
             rows={rows}
             index={active.index}
             day={activeDay}
-            hoveredKey={hoveredRow !== null ? rows[hoveredRow]?.key : undefined}
-            labels={labels}
-            untrackedExit={untrackedExit}
+            hoveredKey={hoveredKey}
           />
         )}
       </div>
@@ -333,23 +303,22 @@ function HeatmapTooltip({
   index,
   day,
   hoveredKey,
-  labels,
-  untrackedExit,
 }: {
-  rows: HeatmapRow[]
+  rows: HeatmapRow<ReactNode>[]
   index: number
   day: number
-  hoveredKey: string | undefined
-  labels: LiquidStakingChartSeries[]
-  untrackedExit: Set<string>
+  hoveredKey: string | null
 }) {
   const entries = rows
-    .map((row) => ({
-      key: row.key,
-      value: row.values[index] ?? null,
-      estimated: row.estimated.has(index),
-      untracked: untrackedExit.has(row.key),
-    }))
+    .map((row) => {
+      const value = row.values[index] ?? null
+      return {
+        ...row,
+        value,
+        estimated: row.estimated.has(index),
+        band: row.untracked ? EXIT_NOT_TRACKED : getCostOfExitBand(value),
+      }
+    })
     .sort(
       (a, b) =>
         (a.value ?? Number.POSITIVE_INFINITY) -
@@ -375,18 +344,16 @@ function HeatmapTooltip({
               indicator={
                 <ChartDataIndicator
                   type={{ shape: 'square' }}
-                  backgroundColor={getCostOfExitBand(entry.value).color}
+                  backgroundColor={entry.band.color}
                 />
               }
-              label={labels.find((label) => label.key === entry.key)?.label}
+              label={entry.label}
             >
               <span className="whitespace-nowrap font-medium text-label-value-15 text-primary tabular-nums">
-                {entry.untracked
-                  ? EXIT_NOT_TRACKED
-                  : entry.value === null
-                    ? NO_PRICED_EXIT.label
-                    : // ~ marks a value that counts requests still queued.
-                      `${entry.estimated ? '~' : ''}${formatDays(entry.value)}`}
+                {entry.value === null
+                  ? entry.band.label
+                  : // ~ marks a value that counts requests still queued.
+                    `${entry.estimated ? '~' : ''}${formatDays(entry.value)}`}
               </span>
             </TooltipRow>
           ))}

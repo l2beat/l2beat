@@ -79,6 +79,7 @@ describe(getCostOfExitDescription.name, () => {
 
 describe(hasTrackedExit.name, () => {
   it('is false without its own exit read or a quote', () => {
+    expect(hasTrackedExit(undefined)).toEqual(false)
     const rate = {
       type: 'rate' as const,
       token: ADDRESS,

@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { getCostOfExitBand, getHeatmapRows } from './costOfExitHeatmap'
+import { getCostOfExitBand, getHeatmap } from './costOfExitHeatmap'
 
 describe(getCostOfExitBand.name, () => {
   it('puts a bound in the band above it', () => {
@@ -10,26 +10,34 @@ describe(getCostOfExitBand.name, () => {
   })
 })
 
-describe(getHeatmapRows.name, () => {
+describe(getHeatmap.name, () => {
   const day = (
+    timestamp: number,
     projects: Record<string, number | null>,
     estimated: string[] = [],
-  ) => ({ timestamp: 0, projects, estimated })
+  ) => ({ timestamp, projects, estimated })
+  const series = (key: string, untracked = false) => ({
+    key,
+    label: key.toUpperCase(),
+    untracked,
+  })
 
   it('joins days in one band and ranks rows by median, empty rows last', () => {
-    const rows = getHeatmapRows(
+    const { days, rows } = getHeatmap(
       [
-        day({ a: 40, b: 0.5, c: null }, ['a']),
-        day({ a: 50, b: 0.2, c: null }),
-        day({ a: 2, b: null }),
+        day(1, { a: 40, b: 0.5, c: null, d: 3 }, ['a', 'd']),
+        day(2, { a: 50, b: 0.2, c: null, d: 3 }),
+        day(3, { a: 2, b: null, d: 3 }),
       ],
-      ['c', 'a', 'b'],
+      [series('d', true), series('c'), series('a'), series('b')],
     )
 
-    expect(rows.map((row) => [row.key, row.median])).toEqual([
-      ['b', 0.35],
-      ['a', 40],
-      ['c', null],
+    expect(days).toEqual([1, 2, 3])
+    expect(rows.map((row) => [row.label, row.median])).toEqual([
+      ['B', 0.35],
+      ['A', 40],
+      ['C', null],
+      ['D', null],
     ])
     expect(
       rows[1]?.segments.map((s) => [s.start, s.length, s.band.label]),
@@ -40,6 +48,19 @@ describe(getHeatmapRows.name, () => {
     expect([...(rows[1]?.estimated ?? [])]).toEqual([0])
     expect(rows[2]?.segments.map((s) => [s.length, s.band.label])).toEqual([
       [3, 'No priced exit'],
+    ])
+  })
+
+  it('ignores any value for a protocol whose exit is not tracked', () => {
+    const { rows } = getHeatmap(
+      [day(1, { a: 3 }, ['a']), day(2, { a: 3 })],
+      [series('a', true)],
+    )
+
+    expect(rows[0]?.values).toEqual([null, null])
+    expect(rows[0]?.estimated.size).toEqual(0)
+    expect(rows[0]?.segments.map((s) => [s.length, s.band.label])).toEqual([
+      [2, 'Exit not tracked'],
     ])
   })
 })

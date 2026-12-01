@@ -72,6 +72,9 @@ export function getTimeTicks(xs: number[]) {
  * The ticks whose labels, centred on them, stay within a plot `plotWidth`
  * pixels wide that spans `domain`. If none would fit, all of them are kept:
  * a label past the edge is better than an axis with no labels at all.
+ *
+ * With `minGap`, every other tick or fewer is kept, so no two labels come
+ * closer than that many pixels, for plots too narrow for the range's ticks.
  */
 export function fitXTicks(
   values: readonly number[],
@@ -79,16 +82,27 @@ export function fitXTicks(
   domain: readonly [number, number],
   plotWidth: number,
   fontSize: number,
+  { minGap }: { minGap?: number } = {},
 ) {
   const [from, to] = domain
   const span = to - from
   if (span <= 0 || plotWidth <= 0) return []
+  const toX = (value: number) => ((value - from) / span) * plotWidth
   const fitting = values.filter((value) => {
-    const x = ((value - from) / span) * plotWidth
     const half = estimateLabelWidth(format(value), fontSize) / 2
-    return x - half >= 0 && x + half <= plotWidth
+    return toX(value) - half >= 0 && toX(value) + half <= plotWidth
   })
-  return fitting.length > 0 ? fitting : [...values]
+  const kept = fitting.length > 0 ? fitting : [...values]
+  if (minGap === undefined || kept.length < 2) return kept
+  const widest = Math.max(
+    ...kept.map((value) => estimateLabelWidth(format(value), fontSize)),
+  )
+  // The tightest pair sets the step: months differ in length.
+  const tightest = Math.min(
+    ...kept.slice(1).map((value, i) => toX(value) - toX(kept[i] ?? value)),
+  )
+  const step = Math.max(1, Math.ceil((widest + minGap) / tightest))
+  return kept.filter((_, i) => i % step === 0)
 }
 
 /**

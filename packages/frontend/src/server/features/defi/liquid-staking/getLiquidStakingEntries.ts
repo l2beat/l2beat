@@ -102,9 +102,7 @@ function getEntries(
         description: project.display?.description,
         isUnderReview: !!project.statuses?.reviewStatus,
         isTracked: synced.has(project.id),
-        hasTrackedExit:
-          project.liquidStaking.tracking !== undefined &&
-          hasTrackedExit(project.liquidStaking.tracking),
+        hasTrackedExit: hasTrackedExit(project.liquidStaking.tracking),
         tokens: (project.defiInfo.tokens ?? []).map((token) => {
           const abstractToken = findAbstractToken(token)
           return {
