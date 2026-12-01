@@ -34,7 +34,7 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
               <span
                 key={`slot-${slot}`}
                 className={cn(
-                  'h-[3px] min-w-0 flex-1 rounded-full bg-divider motion-safe:animate-tip-slot-wait',
+                  'h-[3px] min-w-0 flex-1 rounded-full bg-brand/40 motion-safe:animate-tip-slot-wait',
                   phoneHidden,
                 )}
                 // A wave running right to left, the way the strip fills
@@ -46,7 +46,7 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
             <span
               key={`bar-${slot}`}
               className={cn(
-                'min-w-0 flex-1 origin-bottom rounded-t-[1px] bg-primary motion-safe:animate-tip-bar-grow',
+                'min-w-0 flex-1 origin-bottom rounded-t-[1px] bg-brand motion-safe:animate-tip-bar-grow',
                 phoneHidden,
               )}
               style={{
@@ -74,7 +74,9 @@ function ProgressText({ progress }: { progress: OverpayProgress }) {
       return (
         <>
           Reading transactions from Blockscout:{' '}
-          <span className="font-bold tabular-nums">{progress.txs.length}</span>{' '}
+          <span className="font-bold text-brand-deep tabular-nums">
+            {progress.txs.length}
+          </span>{' '}
           so far…
         </>
       )
@@ -82,7 +84,9 @@ function ProgressText({ progress }: { progress: OverpayProgress }) {
       return (
         <>
           Comparing{' '}
-          <span className="font-bold tabular-nums">{progress.txs.length}</span>{' '}
+          <span className="font-bold text-brand-deep tabular-nums">
+            {progress.txs.length}
+          </span>{' '}
           tips with ours at the time…
         </>
       )
