@@ -1,7 +1,7 @@
 {
   "name": "phylax",
   "timestamp": 1795615246,
-  "configHash": "0x6c2830260bc1e2ab12e530316cf4d03ebe36a224b8eec750c39e94f1c824d53e",
+  "configHash": "0x417bd3c90aff61c9bce22febe99dde2d379a34fd99f77ec89cef1aec7d336a85",
   "entries": [
     {
       "name": "ProxyAdmin",
@@ -2205,7 +2205,7 @@
     "phylax/StateOracle_singleDAVerifier": "0xc2880dacf692aac8cb84761ab851f88c15ae036fb9d4b0c79af0a93d3f42d969"
   },
   "usedBlockNumbers": { "ethereum": 26492655 },
-  "permissionsConfigHash": "0xeec68eb30029a85444350c698daf36bb73c8ab50c0a50ebd711e365876d34c45",
+  "permissionsConfigHash": "0xe727ebee17b552f9ee4ee6613682d4d443a57d2965c0c1bdc2b9c0caa63ec9ed",
   "permissions": {
     "eth:0x003C71246D92fae09ae3F3CAeFF234c8B8242F2E": {
       "directlyReceivedPermissions": [

@@ -1,7 +1,7 @@
 {
   "name": "derivev3",
   "timestamp": 1794850814,
-  "configHash": "0x993852e23cac6bc68424f957003b985b217afe4ac83ab038e2b735a18c6d1e54",
+  "configHash": "0x365e887ae5ac569ec052a9cf8a9f3838d7c4abc0f080bd251f9a57875aac7c71",
   "entries": [
     {
       "address": "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E",
@@ -1414,7 +1414,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26429143 },
-  "permissionsConfigHash": "0xbb62609efb6774af2a6565cf14a6669a8e1062908be5bb22586ecd618316ccae",
+  "permissionsConfigHash": "0x05f1055efb0993f057b5cb125c0d1fc5eef28f36d037c29138d8d5cf0b474a12",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },

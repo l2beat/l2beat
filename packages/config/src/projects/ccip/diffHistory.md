@@ -1,3 +1,291 @@
+Generated with discovered.json: 0xab54ba8c95f67661cf9810bef7a0f702cacd1c25
+
+# Diff at Mon, 30 Nov 2026 15:50:04 GMT:
+
+- id: c63b3815
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@124060cdb915997fe093fd13ccdeb1da50132753 block: 1794986308
+- current timestamp: 1796050955
+
+## Description
+
+- New Solana lane on the v2.0 OnRamp, OffRamp, CommitteeVerifier (9 of 15 signers) and Executor, wired to the DeprecatedRouter like previous lanes before their cutover. The MainRouter still sends Solana messages through EthereumOnRamp_v1_6. It is the only v2 lane with the CommitteeVerifier sender allowlist on: 8 EOAs can send through it. The FeeQuoter raised the Solana limits to 5000 data bytes and 1.4M gas and cut its default token fee from $0.60 to $0.
+- ARM_GnosisSafe (6 of 12) lost its proposer and canceller roles on the ARMTimelock, so ARM_Multisig1 and ARM_Multisig2 are the only proposers left. It controls nothing else in the project and left discovery.
+- The RMNTimelock and RMN_CurseTimelock replaced their executor proxies with new deployments of the same permissionless CallProxy. The ARMCallProxy name now points to the ARMTimelock's current executor proxy (it pointed to a stale address).
+- ReUSDTokenPool ownership moved from its 3 of 5 Safe to a self-administered TimelockController with a 2d delay. The Safe is its only proposer and can also cancel and execute, together with one canceller EOA and two executor EOAs.
+- The GnosisSafe that is an authorized caller of BitlayerUSDCERC20LockBox, so it can withdraw the lane's USDC backing, removed a signer and went from 4 of 6 to 3 of 5.
+
+## Watched changes
+
+```diff
+    contract Executor (eth:0x05CEB5F0d52316B48a84fECA8230c90492a4B75b) [ccip/Executor] {
+    +++ description: Fee-policy implementation used by a CCIP 2.0 executor endpoint. It quotes a flat fee for supported destination chains and refuses to quote messages whose requested finality or verifier list falls outside its configured policy. It does not deliver destination messages itself.
++++ description: Destination chains for which this implementation will quote an executor fee, including each route's fee in USD cents and enabled flag.
+      values.getDestChains.54:
++        {"destChainSelector":"solana","config":{"usdCentsFee":0,"enabled":true}}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CallProxy (eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
+    contract GnosisSafe (eth:0x2728df4D22253004C017675bd609962cD641D797) [GnosisSafe] {
+    +++ description: None
+      values.$members.3:
+-        "eth:0xD4b4c569f2C89a84F5b6552c9AcF87704BDc349b"
+      values.$threshold:
+-        4
++        3
+      values.multisigThreshold:
+-        "4 of 6 (67%)"
++        "3 of 5 (60%)"
+    }
+```
+
+```diff
+    contract VersionedVerifierResolver (eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b) [ccip/VersionedVerifierResolver] {
+    +++ description: CCIP 2.0 verifier resolver. On source chains it selects a verifier implementation by destination chain; on destination chains it selects an implementation from the version tag prefixed to verifier results. This lets a stable CCV address route messages across verifier versions and remote chains.
++++ description: Verifier implementation selected for outbound messages to each destination chain.
+      values.getAllOutboundImplementations.55:
++        {"destChainSelector":"solana","verifier":"eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F"}
+    }
+```
+
+```diff
+    contract DeprecatedRouter (eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      values.getOffRamps.73:
++        {"sourceChainSelector":"124615329519749607","offRamp":"eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3"}
+      values.onRamps.solana:
+-        "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa"
++        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7","description":"invoke forwardFromRouter and submit messages to this OnRamp for the configured destination route.","role":".routeRouters"}
+    }
+```
+
+```diff
+    contract EthereumOffRamp_v2_0 (eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3) [ccip/OffRampV2_0] {
+    +++ description: CCIP 2.0 OffRamp used to receive messages on its local chain. Anyone can submit a packed message for execution, but the contract checks its source route, RMN curse status, destination and OnRamp addresses, and the verifier quorum required by the lane, receiver, and token pool before releasing or minting a token and calling the receiver.
+      values.sourceChainConfigs.solana:
++        {"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","isEnabled":true,"onRamps":["0xac972977e1bab5fff6c686291f994ff52f34abed1bc7df88f76f43f926592c8f"],"defaultCCVs":["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],"laneMandatedCCVs":[]}
+    }
+```
+
+```diff
+    contract ARMTimelock (eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.PROPOSER_ROLE.members.1:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+      values.accessControl.CANCELLER_ROLE.members.2:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
++++ description: Current accounts granted permission to cancel scheduled operations.
+      values.cancellerRoleMembers.2:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
++++ description: Current accounts granted permission to schedule operations.
+      values.proposerRoleMembers.1:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CallProxy (eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
+    EOA (eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F","description":"send messages through this verifier on routes where its sender allowlist is enabled.","role":".allowedSenders"}]
+    }
+```
+
+```diff
+    contract RMNTimelock (eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"
++        "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"
++++ description: Current accounts granted permission to execute scheduled operations.
+      values.executorRoleMembers.0:
+-        "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"
++        "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"
+    }
+```
+
+```diff
+    contract CommitteeVerifier (eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F) [ccip/CommitteeVerifier] {
+    +++ description: Committee-based cross-chain verifier used by CCIP 2.0. On the source chain it accepts messages only from the Router-selected OnRamp, applies RMN and optional sender-allowlist checks, and returns its version tag. On the destination chain it applies RMN checks and requires the configured per-source-chain signature quorum over the version and message hash.
+      values.allowedSenders.solana:
++        ["eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6","eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8","eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35","eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2","eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b","eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206","eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F","eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"]
++++ description: Current verifier configuration for every remote chain observed in RemoteChainConfigSet events: Router, allowlist state, fee in USD cents, destination gas reserved for verification, verifier-result payload size, and allowed senders.
+      values.remoteChainConfigs.55:
++        {"remoteChainConfig":{"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","remoteChainSelector":"solana","allowlistEnabled":true,"feeUSDCents":0,"gasForVerification":500000,"payloadSizeBytes":390},"allowedSendersList":["eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6","eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8","eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35","eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2","eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b","eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206","eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F","eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"]}
++++ description: Remote chain selectors with verifier configuration, reconstructed from RemoteChainConfigSet events and used to read the complete current configuration for each chain.
+      values.remoteChainSelectors.69:
++        "124615329519749607"
++++ description: Router configured for each remote chain. Its ramp registrations determine which OnRamp can invoke outbound verification and which OffRamp can invoke inbound verification.
+      values.routeRouters.55:
++        {"remoteChainSelector":"solana","router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"}
+      values.signatureConfigs.solana:
++        {"threshold":9,"signers":["eth:0x02bEf4D9069f079D8Fcb07dE16ab039d42014591","eth:0x1ea94DdBDa98AAf348469685c47fE1cE80055727","eth:0x51dd3792cd08658Ccfa921BbBD14e755CE2E7f79","eth:0x691eCa40cC2D393B0Aa7538cFE8aEB40Eb91149b","eth:0x791e1BcE0a62dC4764cA6cAC5805C34b19040e45","eth:0x934a17D2d99C8E4CFA094918768A53cBFd520135","eth:0xA0f8482A05Cee500d30A847c2C2ab5e550CD907F","eth:0xB541c851D37864eeD9181D8a28748C1e2f076E7B","eth:0xB5ad6dd3fBB366C211b7790037F77607a2EB327f","eth:0xCdB3098EB2970DC10f03f566BbE94b7D36111b20","eth:0xD5b2A78dc724A0F7B5A07fc6C805557575168C6f","eth:0xD94DB9A8EE76Fc728fd08E67A0E65DEEd41820fd","eth:0xf397D888bDD6DB193165Bf8e8fBB8b649A1944B8","eth:0xf4cd23c94E9C44A24082E3D82484a04c540041F6","eth:0xfEe7BfB0c36B5FF2995e377FA99197fa08865078"]}
+    }
+```
+
+```diff
+    contract Safe (eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"cancel queued transactions.","role":".Canceller"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"execute transactions that are ready.","role":".Executor"}
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]}
+      receivedPermissions.3:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"propose transactions.","role":".Proposer"}
+      receivedPermissions.0.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      receivedPermissions.2.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      receivedPermissions.3.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800,"role":".Proposer"}]
+    }
+```
+
+```diff
+    contract FeeQuoter (eth:0x93669Cf8EabE869687544De34B453063fb23Bb69) [transporter/FeeQuoterV2] {
+    +++ description: Fee oracle and price registry for CCIP. Holds the per-destination-chain fee config (size and gas limits, gas overheads, flat per-byte gas rate, flat network fee, LINK fee multiplier percent, chain-family selector), the per-(destChain, token) flat transfer fee overrides, and the USD price tables for tokens and destination gas pushed by authorized callers through updatePrices(). Prices are not staleness-checked: quoting only requires that a price was set at least once. Exposes both the CCIP 2.0 quoting interface (quoteGasForExec, getTokenTransferFee, resolveLegacyArgs) and the legacy 1.6 one (getValidatedFee, processMessageArgs), so both ramp generations can use it.
+      values.destChainConfigs.solana.maxDataBytes:
+-        1280
++        5000
+      values.destChainConfigs.solana.maxPerMsgGasLimit:
+-        400000
++        1400000
+      values.destChainConfigs.solana.defaultTokenFeeUSDCents:
+-        60
++        0
+    }
+```
+
+```diff
+    contract EthereumOnRamp_v2_0 (eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7) [ccip/OnRampV2_0] {
+    +++ description: CCIP 2.0 OnRamp used to send messages from its local chain. It accepts messages from the Router configured for each destination, locks or burns at most one token, selects the required cross-chain verifiers and executor, charges their fees, and emits the packed message that is verified and executed on the destination chain.
+      values.destChainConfigs.solana:
++        {"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","addressBytesLength":32,"tokenReceiverAllowed":true,"messageNetworkFeeUSDCents":10,"tokenNetworkFeeUSDCents":25,"baseExecutionGasCost":150000,"defaultCCVs":["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],"laneMandatedCCVs":[],"defaultExecutor":"eth:0x6608d995bBDE874De5292bFD289643c88D176ED3","offRamp":"0x0bf46d00424eee0d78b648893d35a583552d5ba902893d2d6a45fbb698705a7c"}
+      values.routeRouters.solana:
++        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+    contract RMN_CurseTimelock (eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"
++        "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"
++++ description: Current accounts granted permission to execute scheduled operations.
+      values.executorRoleMembers.0:
+-        "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"
++        "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"
+    }
+```
+
+```diff
+    contract ReUSDTokenPool (eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465) [ccip/BurnWithFromMintTokenPool] {
+    +++ description: CCIP 2.0 burn/mint pool for tokens whose issuer supports burning from the pool and minting to recipients. It enforces configured routes, RMN status, finality, rate limits, and fees, and can use AdvancedPoolHooks for additional checks or verifier requirements.
+      values.owner:
+-        "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD"
++        "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract RMNCallProxy (eth:0x11712cC52C6112B19265315A7253B0fbf431E92c) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
++   Status: CREATED
+    contract TimelockController (eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93) [global/TimelockController]
+    +++ description: A timelock with access control. The current minimum delay is 2d.
+```
+
+```diff
++   Status: CREATED
+    contract RMN_CurseCallProxy (eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+## Source code changes
+
+```diff
+.../GnosisSafe}/GnosisSafe.sol                     |    0
+ .../GnosisSafe}/GnosisSafeProxy.p.sol              |    0
+ .../GnosisSafe.sol => /dev/null                    | 1042 ------------------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../RMNCallProxy.sol}                              |    9 +
+ .../RMN_CurseCallProxy.sol}                        |    9 +
+ .../src/projects/ccip/.flat/TimelockController.sol | 1121 ++++++++++++++++++++
+ 7 files changed, 1139 insertions(+), 1080 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986308 (main branch discovery), not current.
+
+```diff
+    contract CallProxy (eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "RMN_CurseCallProxy"
++        "CallProxy"
+    }
+```
+
+```diff
+    contract CallProxy (eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "RMNCallProxy"
++        "CallProxy"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf) [GnosisSafe] {
+    +++ description: None
+      name:
+-        "ARM_GnosisSafe"
++        "GnosisSafe"
+    }
+```
+
+```diff
+    contract ARMCallProxy (eth:0xF3E54a1FDA3d4351C8BD5065678c0F5DDD0D7BCB) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "CallProxy"
++        "ARMCallProxy"
+    }
+```
+
 Generated with discovered.json: 0x28eed21c939e8eb936606251b5b4c5050372d62a
 
 # Diff at Wed, 18 Nov 2026 08:06:28 GMT:
