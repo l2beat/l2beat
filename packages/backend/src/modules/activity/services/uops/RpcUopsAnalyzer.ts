@@ -4,6 +4,7 @@ import {
   ENTRY_POINT_ADDRESS_0_6_0,
   ENTRY_POINT_ADDRESS_0_7_0,
   ENTRY_POINT_ADDRESS_0_8_0,
+  ENTRY_POINT_ADDRESS_0_9_0,
   ERC20ROUTER_methods,
   ERC4337_methods,
   isEip712,
@@ -26,6 +27,7 @@ const ENTRY_POINTS = new Set([
   ENTRY_POINT_ADDRESS_0_6_0,
   ENTRY_POINT_ADDRESS_0_7_0,
   ENTRY_POINT_ADDRESS_0_8_0,
+  ENTRY_POINT_ADDRESS_0_9_0,
 ])
 
 /** A user operation sent to a smart account method the counter does not know */
