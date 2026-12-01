@@ -112,7 +112,16 @@ export function LiquidStakingTvlChart({
   const protocolMeta = useMemo(() => toMeta(protocolLayers), [protocolLayers])
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(protocolMeta)
-  const chartMeta = useMemo(() => toMeta(layers), [layers])
+  // Other stakers stays in the legend in every view, as in the rail, so the
+  // button that switched the view can switch it back.
+  const legendLayers = useMemo(
+    () => [
+      ...stakedLayers,
+      ...layers.filter((layer) => !stakedLayers.includes(layer)),
+    ],
+    [stakedLayers, layers],
+  )
+  const chartMeta = useMemo(() => toMeta(legendLayers), [legendLayers])
   const visibleKeys = useMemo(
     () =>
       layers
@@ -132,7 +141,7 @@ export function LiquidStakingTvlChart({
     else toggleDataKey(layer.key)
   }
   const onLegendClick = (key: string) => {
-    const layer = layers.find((layer) => layer.key === key)
+    const layer = legendLayers.find((layer) => layer.key === key)
     if (layer) onToggleLayer(layer)
   }
 
