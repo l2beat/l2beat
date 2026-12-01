@@ -1,6 +1,6 @@
 Railgun lets the user shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Sender, recipient, token and amount stay hidden inside the pool, including which shield funds which unshield. Shields and unshields are public.
 
-No operator holds a key into the pool. RAIL stakers govern the core contract through a DAO, whose upgrades wait {{executionDelay}}, and two key setters stage the verification keys its votes commit. Leaving is permissionless: the user can submit their own unshield at any time.
+No operator holds a key into the pool. RAIL stakers govern the core contract through a DAO, whose upgrades wait {{executionDelay}}, and two key setters stage the verification keys its votes authorize. Leaving is permissionless: the user can submit their own unshield at any time.
 
 ### Architecture
 

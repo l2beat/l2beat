@@ -104,15 +104,18 @@ export const cloaked: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
+          description:
+            "Balances sit in the user's own addresses, delegated to an account contract nobody can upgrade.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
+          description:
+            "Cloaked serves the vault that derives the user's keys anew at each visit, also inside its extension.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
+          description:
+            "For a typed ENS name, Cloaked's server picks the address, and the vault checks only the name.",
         },
       },
       walkawayTest: {

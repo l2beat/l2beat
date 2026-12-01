@@ -370,15 +370,17 @@ export const tornadoCash: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
-          text: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
+          description: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
+          description:
+            'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+          description:
+            'Relayers cannot change recipient, relayer or fee, which the proof binds.',
         },
       },
       walkawayTest: { passed: true },

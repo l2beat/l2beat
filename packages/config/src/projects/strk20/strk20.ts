@@ -213,15 +213,18 @@ export const strk20: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
+          description:
+            'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
+          description:
+            "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
+          description:
+            "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
         },
       },
       walkawayTest: {

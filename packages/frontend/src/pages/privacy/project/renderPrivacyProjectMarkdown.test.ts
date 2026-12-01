@@ -2,6 +2,7 @@
 import type {
   PrivacyAdversaryCell,
   PrivacyAdversaryId,
+  PrivacyExitWindow,
   PrivacyExposureMap,
   PrivacyField,
   ProjectPrivacyAdversaries,
@@ -195,6 +196,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Flows',
       '## Assets Breakdown',
       '## Risk summary',
+      '## Exit window',
     ])
   })
 
@@ -320,6 +322,18 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         '**Sources**\n\n- [1 ETH pool](https://ethbeat.org/privacy/projects/tornado-cash#Pool_1_ETH)\n- [Withdrawal circuit](https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom)',
       )
     })
+  })
+
+  it('lists the window of each exit channel with its sentence', () => {
+    expect(
+      getSection(renderPrivacyProjectMarkdown(ENTRY), 'Exit window'),
+    ).toInclude(
+      [
+        '- **Onchain:** Infinite (sentiment: good). The pools are immutable.',
+        '- **App:** Infinite (sentiment: good). The release loads by its hash.',
+        '- **Servers:** Infinite (sentiment: good). Relayers cannot change the recipient.',
+      ].join('\n'),
+    )
   })
 
   it('tabulates assets with every bucket expanded and a total row', () => {
@@ -589,6 +603,30 @@ const REFERENCE_APP: PrivacyReferenceApp = {
   ],
 }
 
+const EXIT_WINDOW: PrivacyExitWindow = {
+  value: 'Infinite',
+  sentiment: 'good',
+  description: 'The pools are immutable.',
+  channels: {
+    onchain: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'The pools are immutable.',
+    },
+    app: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'The release loads by its hash.',
+    },
+    servers: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'Relayers cannot change the recipient.',
+    },
+  },
+  walkawayTest: { passed: true },
+}
+
 const SECTIONS: ProjectDetailsSection[] = [
   {
     type: 'PrivacyAdversariesSection',
@@ -641,6 +679,10 @@ const SECTIONS: ProjectDetailsSection[] = [
       content: 'Users can lose privacy if they reuse addresses.',
     },
   },
+  {
+    type: 'PrivacyExitWindowSection',
+    props: { id: 'exit-window', title: 'Exit window', exitWindow: EXIT_WINDOW },
+  },
 ]
 
 const ENTRY: ProjectPrivacyEntry = {
@@ -672,12 +714,7 @@ const ENTRY: ProjectPrivacyEntry = {
     { id: 'bsc', name: 'BNB Smart Chain', iconUrl: '/icons/bsc.png' },
   ],
   scalingProjects: [],
-  exitWindow: {
-    value: 'Infinite',
-    sentiment: 'good',
-    description: 'The pools are immutable.',
-    walkawayTest: { passed: true },
-  },
+  exitWindow: EXIT_WINDOW,
   trustedSetup: {
     value: '1,114 participants',
     sentiment: 'good',

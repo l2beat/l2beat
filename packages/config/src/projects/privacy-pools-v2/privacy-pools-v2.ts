@@ -253,15 +253,18 @@ export const privacyPoolsV2: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
+          description:
+            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The release bundle loads by its hash and rebuilds from public source.',
+          description:
+            'The release bundle loads by its hash and rebuilds from public source.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
+          description:
+            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
         },
       },
       walkawayTest: {

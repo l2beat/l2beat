@@ -196,15 +196,18 @@ export const interfold: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'The Interfold multisigs can instantly upgrade VotingEscrow, which holds the locked FOLD, and raise the exit fee to 100%.',
+          description:
+            'The Interfold multisigs can instantly upgrade VotingEscrow, which holds the locked FOLD, and raise the exit fee to 100%.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'Interfold serves the app at each visit, and it can ask the wallet to approve or lock FOLD for another spender.',
+          description:
+            'Interfold serves the app at each visit, and it can ask the wallet to approve or lock FOLD for another spender.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "A ballot carries no value, so the CRISP server's attestation moves no funds.",
+          description:
+            "A ballot carries no value, so the CRISP server's attestation moves no funds.",
         },
       },
       walkawayTest: {

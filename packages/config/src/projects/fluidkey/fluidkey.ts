@@ -113,15 +113,18 @@ export const fluidkey: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
+          description:
+            "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
+          description:
+            "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "Fluidkey's server builds every send, and the app shows the server's own account of it before signing.",
+          description:
+            "Fluidkey's server builds every send, and the app shows the server's own account of it before signing.",
         },
       },
       walkawayTest: {

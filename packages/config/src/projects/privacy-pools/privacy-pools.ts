@@ -249,15 +249,18 @@ export const privacyPools: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal.',
+          description:
+            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
+          description:
+            "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'Relayers cannot change recipient or fee, which the proof binds.',
+          description:
+            'Relayers cannot change recipient or fee, which the proof binds.',
         },
       },
       walkawayTest: {

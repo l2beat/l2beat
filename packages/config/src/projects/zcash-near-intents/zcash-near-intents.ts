@@ -161,16 +161,19 @@ export const zcashNearIntents: BaseProject = {
     exitWindow: definePrivacyExitWindow({
       channels: {
         onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          text: 'NEAR multisigs can instantly upgrade the intents and Zcash bridge contracts, and single keys can pause them or lock accounts.',
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "ZEC in the shielded pool sits under the user's seed, while NEAR multisigs can instantly upgrade the bridge contracts each swap crosses.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The Linux app only links to new releases, so its code changes when the user installs one.',
+          description:
+            'The Linux app only links to new releases, so its code changes when the user installs one.',
         },
         servers: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          text: "Intents Technology holds every bridged Ethereum deposit in its own accounts, and the app pays the deposit address Vizor's server returns.",
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "During a swap Intents Technology holds the funds in its own accounts, and the app pays the deposit address Vizor's server returns.",
         },
       },
       walkawayTest: {

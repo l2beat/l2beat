@@ -419,15 +419,17 @@ export const zamaCw: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
+          description: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
+          description:
+            'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
+          description:
+            "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
         },
       },
       walkawayTest: {

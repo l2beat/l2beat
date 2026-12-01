@@ -248,15 +248,18 @@ export const zkapi: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
+          description:
+            'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
+          description:
+            'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The app signs only the one vault call each button authorizes.',
+          description:
+            'The app signs only the one vault call each button authorizes.',
         },
       },
       walkawayTest: {

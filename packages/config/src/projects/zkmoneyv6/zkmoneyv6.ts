@@ -458,15 +458,18 @@ export const zkmoneyv6: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "Aztec Labs' deployer EOA can bless new code for future deposit addresses at once, which reaches only deposits made after it.",
+          description:
+            "Aztec Labs' deployer EOA can bless new code for future deposit addresses at once, which reaches only deposits made after it.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The Desktop release has no updater, so its code changes only when the user installs another.',
+          description:
+            'The Desktop release has no updater, so its code changes only when the user installs another.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
+          description:
+            'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
         },
       },
       walkawayTest: {

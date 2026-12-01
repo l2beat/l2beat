@@ -282,15 +282,18 @@ export const payy: ScalingProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "The PayyMultisig can instantly upgrade the rollup, and no withdrawal settles without Payy's sole prover.",
+          description:
+            "The PayyMultisig can instantly upgrade the rollup, and no withdrawal settles without Payy's sole prover.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'Payy ships store updates of a closed app that holds the spending key.',
+          description:
+            'Payy ships store updates of a closed app that holds the spending key.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'Payy holds the key to every payment link and ramp note it creates.',
+          description:
+            'Payy holds the key to every payment link and ramp note it creates.',
         },
       },
       walkawayTest: {

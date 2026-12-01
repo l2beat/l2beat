@@ -249,15 +249,18 @@ export const tacitPay: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The pool, its router and verifier are immutable and cannot be paused, and anyone can submit a proof.',
+          description:
+            'The pool, its router and verifier are immutable and cannot be paused, and anyone can submit a proof.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The page in the pinned contract cannot change, while the anon.wei name can point elsewhere after a 1-day vote.',
+          description:
+            'The page in the pinned contract cannot change, while the anon.wei name can point elsewhere after a 1-day vote.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "The relay cannot change recipient, amount or fee, which the user's spend signature binds.",
+          description:
+            "The relay cannot change recipient, amount or fee, which the user's spend signature binds.",
         },
       },
       walkawayTest: { passed: true },

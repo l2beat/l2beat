@@ -1,9 +1,5 @@
 import { formatSeconds, UnixTime } from '@l2beat/shared-pure'
-import type {
-  PrivacyExitWindow,
-  PrivacySummaryValue,
-  PrivacyWalkawayTest,
-} from '../types'
+import type { PrivacyExitWindow, PrivacySummaryValue } from '../types'
 
 type ExitWindowValue = Pick<
   PrivacyExitWindow,
@@ -14,10 +10,10 @@ type ExitWindowValue = Pick<
 export const PRIVACY_EXIT_WINDOW_DAYS = { green: 30, yellow: 7 } as const
 
 /**
- * The delay one channel gives the user. Without a delay, a power over funds
- * the user holds is red (`none`), and one that reaches only the funds of an
- * action the user starts is yellow (`noneOnAction`), which sorts with the
- * yellow delays.
+ * The window one channel gives over funds the user holds. A power that reaches
+ * only the funds of an action the user starts never shortens it: the user can
+ * stop acting. Without a delay of 7 days it turns the channel yellow
+ * (`noneOnAction`), with one it changes nothing (`delayOnAction`).
  */
 export const PRIVACY_EXIT_WINDOW = {
   infinite: {
@@ -27,14 +23,11 @@ export const PRIVACY_EXIT_WINDOW = {
   },
   none: { value: 'None', sentiment: 'bad', orderHint: 0 },
   noneOnAction: {
-    value: 'None',
+    value: 'Infinite',
     sentiment: 'warning',
-    orderHint: PRIVACY_EXIT_WINDOW_DAYS.yellow * UnixTime.DAY - 1,
+    // Below a green infinite window, above every delay.
+    orderHint: Number.MAX_SAFE_INTEGER - 1,
   },
-  /**
-   * A power that reaches only the funds of an action the user starts does not
-   * limit the window when it waits 7 days or more: the user can stop acting.
-   */
   delayOnAction: (seconds: number): ExitWindowValue =>
     seconds >= PRIVACY_EXIT_WINDOW_DAYS.yellow * UnixTime.DAY
       ? PRIVACY_EXIT_WINDOW.infinite
@@ -54,32 +47,34 @@ export const PRIVACY_EXIT_WINDOW = {
   ExitWindowValue | ((seconds: number) => ExitWindowValue)
 >
 
-/** A channel's delay, and the power behind it or why it holds none, in one sentence. */
-type ExitChannel = ExitWindowValue & { text: string }
-
 /**
  * The exit window column: the time a user has before anyone else can move
  * their funds or block their exit. A project states the three channels the
- * methodology defines. The one with the shortest delay sets the value and its
- * colour, and its text is the description the tooltip shows. On a tie the
- * earlier channel wins, onchain first.
+ * methodology defines, each with the power behind it, or why it holds none,
+ * in one sentence. The shortest window sets the value. Its channel also sets
+ * the colour and the description, unless it is green and an action-only power
+ * turns another channel yellow, which then sets both. On a tie the earlier
+ * channel wins, onchain first.
  */
 export function definePrivacyExitWindow({
   channels,
   walkawayTest,
-}: {
-  channels: { onchain: ExitChannel; app: ExitChannel; servers: ExitChannel }
-  walkawayTest: PrivacyWalkawayTest
-}): PrivacyExitWindow {
-  const weakest = [channels.onchain, channels.app, channels.servers].reduce(
-    (weakest, next) =>
-      (next.orderHint ?? 0) < (weakest.orderHint ?? 0) ? next : weakest,
+}: Pick<PrivacyExitWindow, 'channels' | 'walkawayTest'>): PrivacyExitWindow {
+  const all = [channels.onchain, channels.app, channels.servers]
+  const shortest = all.reduce((shortest, next) =>
+    (next.orderHint ?? 0) < (shortest.orderHint ?? 0) ? next : shortest,
   )
+  // An action-only power cannot shorten a green window, only turn it yellow.
+  const deciding =
+    shortest.sentiment === 'good'
+      ? (all.find((channel) => channel.sentiment !== 'good') ?? shortest)
+      : shortest
   return {
-    value: weakest.value,
-    sentiment: weakest.sentiment,
-    orderHint: weakest.orderHint,
-    description: weakest.text,
+    value: shortest.value,
+    orderHint: shortest.orderHint,
+    sentiment: deciding.sentiment,
+    description: deciding.description,
+    channels,
     walkawayTest,
   }
 }

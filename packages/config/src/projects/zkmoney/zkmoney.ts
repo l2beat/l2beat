@@ -407,15 +407,18 @@ export const zkmoney: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
+          description:
+            "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The Desktop release has no updater, so its code changes only when the user installs another.',
+          description:
+            'The Desktop release has no updater, so its code changes only when the user installs another.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The reviewed release builds no refund and takes no transaction from a server.',
+          description:
+            'The reviewed release builds no refund and takes no transaction from a server.',
         },
       },
       walkawayTest: {

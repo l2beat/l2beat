@@ -132,15 +132,18 @@ export const moneroCakeWallet: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
+          description:
+            "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The reviewed APK, checked by its hash, changes only when the user installs another release.',
+          description:
+            'The reviewed APK, checked by its hash, changes only when the user installs another release.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: 'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
+          description:
+            'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
         },
       },
       walkawayTest: {

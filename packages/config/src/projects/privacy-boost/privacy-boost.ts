@@ -386,15 +386,18 @@ export const privacyBoost: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
+          description:
+            'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
+          description:
+            "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
+          description:
+            "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
         },
       },
       walkawayTest: {

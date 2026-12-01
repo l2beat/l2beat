@@ -150,15 +150,18 @@ export const umbra: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The contracts are immutable, and the owner sets only the toll on new payments.',
+          description:
+            'The contracts are immutable, and the owner sets only the toll on new payments.',
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: 'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
+          description:
+            'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,
-          text: 'The relayer cannot change recipient, token or fee, which the stealth key signs.',
+          description:
+            'The relayer cannot change recipient, token or fee, which the stealth key signs.',
         },
       },
       walkawayTest: { passed: true },

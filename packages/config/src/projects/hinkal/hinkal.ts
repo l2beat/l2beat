@@ -255,15 +255,17 @@ export const hinkal: BaseProject = {
       channels: {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: `One EOA can upgrade the deposit-address factory and spend leftover approvals with no delay, while verifier changes wait ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+          description: `One EOA can upgrade the deposit-address factory and spend leftover approvals with no delay, while verifier changes wait ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.none,
-          text: "Chrome installs Hinkal's extension updates by itself, and new code gets the recovery phrase at the next unlock.",
+          description:
+            "Chrome installs Hinkal's extension updates by itself, and new code gets the recovery phrase at the next unlock.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          text: "A bridge through NEAR Intents pays the deposit address Hinkal's quote route returns, which the app does not verify.",
+          description:
+            "A bridge through NEAR Intents pays the deposit address Hinkal's quote route returns, which the app does not verify.",
         },
       },
       walkawayTest: {

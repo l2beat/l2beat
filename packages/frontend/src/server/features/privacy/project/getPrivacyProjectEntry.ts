@@ -12,6 +12,8 @@ import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { ADVICE } from '~/pages/privacy/adviceUi'
+import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
+import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
@@ -259,6 +261,15 @@ export async function getPrivacyProjectEntry(
     })
   }
 
+  sections.push({
+    type: 'PrivacyExitWindowSection',
+    props: {
+      id: EXIT_WINDOW.sectionId,
+      title: EXIT_WINDOW.title,
+      exitWindow: details.exitWindow,
+    },
+  })
+
   if (details.upgradesAndGovernance) {
     sections.push({
       type: 'UpgradesAndGovernanceSection',
@@ -275,7 +286,7 @@ export async function getPrivacyProjectEntry(
     sections.push({
       type: 'TrustedSetupSection',
       props: {
-        id: 'trusted-setups',
+        id: PRIVACY_COLUMN_SECTION_IDS.trustedSetup,
         title: 'Trusted setup',
         ...getTrustedSetupsSectionFromTrustedSetups(details.trustedSetups),
       },

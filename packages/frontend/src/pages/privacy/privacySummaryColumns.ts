@@ -9,3 +9,9 @@ export const PRIVACY_COLUMN_DESCRIPTIONS = {
   reproducibility:
     'Whether the deployed contracts, verifiers, enclave images and the reference app rebuild from public source and match what runs.',
 } as const
+
+/** The project page sections behind a value, which its table cell and the page's stat link to. */
+export const PRIVACY_COLUMN_SECTION_IDS = {
+  trustedSetup: 'trusted-setups',
+  exitWindow: 'exit-window',
+} as const

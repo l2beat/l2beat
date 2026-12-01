@@ -13,7 +13,7 @@ export function railgunRiskSummary({
       R.proofSystem('spends or withdrawals'),
       R.trustedSetup,
       `the DAO passes a malicious [upgrade](#upgrades-and-governance) and users stay in the pool past its ${executionDelay} execution delay.`,
-      'two unlocked key setters stage malicious verification keys before a passed vote commits them, too late for users to leave.',
+      'the DAO authorizes an unlocked key setter and its owner installs malicious verification keys, which users could not inspect during the vote.',
     ],
     lost: ['a user loses the keys of their private balance.'],
     privacy: [
