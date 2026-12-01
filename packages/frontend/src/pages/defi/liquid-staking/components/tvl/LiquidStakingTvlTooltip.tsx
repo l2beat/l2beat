@@ -45,7 +45,7 @@ export function LiquidStakingTvlTooltip({
   const base = VIEWS[scope].protocolShareOf
   const total = base.value(row)
   // Against the supply, the supply leads and splits into staked and not.
-  const supply = notStaked ? row.supply : null
+  const supply = scope === 'supply' ? row.supply : null
   return (
     <ChartTooltipWrapper>
       <div className="flex w-[220px] flex-col [@media(min-width:600px)]:w-64">
