@@ -80,9 +80,7 @@ export function TippingCard({
           </div>
           <TipPayersSection payers={payers} />
         </div>
-        <OverpaySection
-          liveTips={live.status === 'live' ? live.estimate.tips : undefined}
-        />
+        <OverpaySection />
       </div>
     </PrimaryCard>
   )

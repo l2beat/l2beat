@@ -42,16 +42,9 @@ const ENS_NAME = /^[^\s.]+(\.[^\s.]+)+$/
 const LOOKBACK_SECONDS = 365 * UnixTime.DAY
 const STALE_MS = 5 * 60_000
 const ROWS_SHOWN = 8
-const METAMASK_GUIDE =
-  'https://support.metamask.com/transactions-and-gas/gas-fees/how-to-customize-gas-settings/'
 
 /** One address's past year of tips against our tip for a tier at the time */
-export function OverpaySection({
-  liveTips,
-}: {
-  /** Our tips now, when the live read has them */
-  liveTips: Record<GasFeesTier, number> | undefined
-}) {
+export function OverpaySection() {
   const trpc = useTRPC()
   // In the URL, so a check can be shared
   const [addressParam, setAddressParam] = useQueryParam('address', '', {
@@ -154,7 +147,6 @@ export function OverpaySection({
           isLoading={!result && isFetching}
           isError={txsQuery.isError || hourlyQuery.isError}
           result={result}
-          liveTipGwei={liveTips?.[tier]}
         />
       )}
     </section>
@@ -166,13 +158,11 @@ function OverpayResult({
   isLoading,
   isError,
   result,
-  liveTipGwei,
 }: {
   tier: GasFeesTier
   isLoading: boolean
   isError: boolean
   result: AddressOverpay | undefined
-  liveTipGwei: number | undefined
 }) {
   if (isLoading) {
     return (
@@ -212,17 +202,15 @@ function OverpayResult({
       </p>
     )
   }
-  return <Checked tier={tier} result={result} liveTipGwei={liveTipGwei} />
+  return <Checked tier={tier} result={result} />
 }
 
 function Checked({
   tier,
   result,
-  liveTipGwei,
 }: {
   tier: GasFeesTier
   result: Extract<AddressOverpay, { status: 'checked' }>
-  liveTipGwei: number | undefined
 }) {
   const tierName = TIER_LABELS[tier].name.toLowerCase()
   const ourTip = `our ${tierName} tip`
@@ -316,35 +304,11 @@ function Checked({
           {showAll ? 'Show fewer' : `Show all ${result.txs.length}`}
         </button>
       )}
-      <LowerTip tierName={tierName} liveTipGwei={liveTipGwei} />
       <p className="text-secondary text-xs">
         Your browser reads the transactions from{' '}
         <CustomLink href="https://eth.blockscout.com">Blockscout</CustomLink>,
         which sees the address you check. Tips are what each paid above its
         block’s base fee.
-      </p>
-    </div>
-  )
-}
-
-function LowerTip({
-  tierName,
-  liveTipGwei,
-}: {
-  tierName: string
-  liveTipGwei: number | undefined
-}) {
-  return (
-    <div className="flex flex-col gap-1 rounded-lg bg-surface-secondary p-4 text-sm">
-      <span className="font-bold">Setting a lower tip</span>
-      <p>
-        {liveTipGwei !== undefined
-          ? `Our ${tierName} tip right now is ${formatGwei(liveTipGwei)} gwei. `
-          : ''}
-        In your wallet’s advanced or custom fee settings, set the priority fee
-        to it before you confirm. In MetaMask, that’s{' '}
-        <CustomLink href={METAMASK_GUIDE}>custom gas settings</CustomLink>.
-        Other wallets name it differently.
       </p>
     </div>
   )
