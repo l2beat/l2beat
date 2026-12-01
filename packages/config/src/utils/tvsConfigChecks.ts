@@ -70,6 +70,8 @@ export interface TvsViolation {
   tokenId: string | undefined
   /** The field to fix, e.g. `amount.arguments[1].untilTimestamp`. */
   field: string
+  /** The field's current value, undefined when unset or not a timestamp. */
+  value: number | undefined
   message: string
 }
 
@@ -178,17 +180,11 @@ function buildIndex(
     tokens: new Map(),
   }
   for (const token of generatedTokens) {
-    // For a circulatingSupply token the listing is the first market cap,
-    // which can be later than its first price.
-    const starts =
-      token.supply === 'circulatingSupply'
-        ? index.firstMarketCap
-        : index.firstPrice
-    // Entries of one id generated in different years can disagree. The
-    // earliest is the claim with the fewest false alarms.
-    const known = starts.get(token.coingeckoId)
-    if (known === undefined || token.coingeckoListingTimestamp < known) {
-      starts.set(token.coingeckoId, token.coingeckoListingTimestamp)
+    // A circulatingSupply token's listing is its first market cap, which no
+    // price precedes either, so it bounds both.
+    keepEarliest(index.firstPrice, token)
+    if (token.supply === 'circulatingSupply') {
+      keepEarliest(index.firstMarketCap, token)
     }
 
     const chain = chainNames.get(token.chainId)
@@ -201,13 +197,27 @@ function buildIndex(
   return index
 }
 
+/** Entries of one id generated in different years can disagree. The
+ * earliest is the claim with the fewest false alarms. */
+function keepEarliest(starts: Map<string, UnixTime>, token: GeneratedToken) {
+  const known = starts.get(token.coingeckoId)
+  if (known === undefined || token.coingeckoListingTimestamp < known) {
+    starts.set(token.coingeckoId, token.coingeckoListingTimestamp)
+  }
+}
+
 function checkLegStart(location: LegLocation, index: CheckIndex) {
   const violations: TvsViolation[] = []
   const { leg } = location
   const since = leg.formula.sinceTimestamp
 
+  const formula = leg.formula
+  // A circulatingSupply leg of its own price id answers to its first market
+  // cap below, which no price precedes.
+  const isOwnMarketCap =
+    formula.type === 'circulatingSupply' && formula.apiId === leg.priceId
   const firstPrice = index.firstPrice.get(leg.priceId)
-  if (firstPrice !== undefined && since < firstPrice) {
+  if (!isOwnMarketCap && firstPrice !== undefined && since < firstPrice) {
     violations.push(
       violation(
         'startsBeforePrice',
@@ -217,7 +227,6 @@ function checkLegStart(location: LegLocation, index: CheckIndex) {
     )
   }
 
-  const formula = leg.formula
   if (formula.type === 'circulatingSupply') {
     const firstMarketCap = index.firstMarketCap.get(formula.apiId)
     if (firstMarketCap !== undefined && since < firstMarketCap) {
@@ -305,41 +314,57 @@ function checkLegEnd(
 
 /**
  * A const or circulatingSupply leg reads no chain, so a chain cutoff does not
- * end it. Once every onchain leg of its token has ended, it alone keeps
- * counting: Forknet's const minuend counted 2^128 ETH after archival.
+ * end it. Once every onchain leg of its formula has ended, it alone keeps
+ * counting: Forknet's const minuend counted 2^128 ETH after archival. Each of
+ * amount, valueForProject and valueForSummary is judged on its own; one with
+ * no onchain leg follows the amount's.
  */
 function checkConstantsOutliveChains(
   projectId: string,
   token: TvsToken,
   legs: TokenLeg[],
 ): TvsViolation[] {
-  const onchainEnds: UnixTime[] = []
-  for (const leg of legs) {
-    if (isOnchainAmountFormula(leg.formula)) {
-      if (leg.formula.untilTimestamp === undefined) {
-        return []
-      }
-      onchainEnds.push(leg.formula.untilTimestamp)
-    }
-  }
-  if (onchainEnds.length === 0) {
-    return []
-  }
-
-  const lastEnd = UnixTime(Math.max(...onchainEnds))
+  const amountEnd = getOnchainEnd(legs.filter((leg) => isInRoot(leg, 'amount')))
   const violations: TvsViolation[] = []
-  for (const leg of legs) {
-    if (!isOnchainAmountFormula(leg.formula) && !endsBy(leg.formula, lastEnd)) {
-      violations.push(
-        violation(
-          'outlivesOnchainLegs',
-          { projectId, tokenId: token.id, leg },
-          `${leg.path}.untilTimestamp is ${optionalTime(leg.formula.untilTimestamp)}, but every onchain leg of the token ends by ${time(lastEnd)}. Set untilTimestamp to ${lastEnd} or earlier.`,
-        ),
-      )
+  for (const root of ['amount', 'valueForProject', 'valueForSummary']) {
+    const rootLegs = legs.filter((leg) => isInRoot(leg, root))
+    const end = getOnchainEnd(rootLegs) ?? amountEnd
+    if (end === undefined || end === 'open') {
+      continue
+    }
+    for (const leg of rootLegs) {
+      if (!isOnchainAmountFormula(leg.formula) && !endsBy(leg.formula, end)) {
+        violations.push(
+          violation(
+            'outlivesOnchainLegs',
+            { projectId, tokenId: token.id, leg },
+            `${leg.path}.untilTimestamp is ${optionalTime(leg.formula.untilTimestamp)}, but every onchain leg it is counted with ends by ${time(end)}. Set untilTimestamp to ${end} or earlier.`,
+          ),
+        )
+      }
     }
   }
   return violations
+}
+
+/** The last end of the onchain legs, 'open' if one has none, undefined if
+ * there are no onchain legs. */
+function getOnchainEnd(legs: TokenLeg[]): UnixTime | 'open' | undefined {
+  let end: UnixTime | undefined
+  for (const leg of legs) {
+    if (isOnchainAmountFormula(leg.formula)) {
+      const until = leg.formula.untilTimestamp
+      if (until === undefined) {
+        return 'open'
+      }
+      end = end === undefined ? until : UnixTime(Math.max(end, until))
+    }
+  }
+  return end
+}
+
+function isInRoot(leg: TokenLeg, root: string): boolean {
+  return leg.path === root || leg.path.startsWith(`${root}.`)
 }
 
 /**
@@ -387,6 +412,7 @@ function countedTwice(
     projectId,
     tokenId: second.tokenId,
     field: second.leg.path,
+    value: undefined,
     message: `${projectId} ${second.tokenId}: ${second.leg.path} counts ${source}, which ${first.tokenId} ${first.leg.path} already counts in an overlapping time range. Remove the duplicate, or end one range before the other starts.`,
   }
 }
@@ -429,6 +455,7 @@ function checkArchivedChainsHaveCutoff(
         projectId: project.id,
         tokenId: undefined,
         field: 'chainConfig.untilTimestamp',
+        value: undefined,
         message: `${project.id} is archived at ${time(project.archivedAt)}, but chainConfig.untilTimestamp is unset, so TVS keeps reading chain ${chain?.name} in ${[...new Set(readers)].join(', ')}. Set chainConfig.untilTimestamp (usually to archivedAt), then run pnpm tvs:generate ${project.id} in packages/backend.`,
       })
     }
@@ -502,11 +529,16 @@ function violation(
 ): TvsViolation {
   const field = detail.slice(0, detail.indexOf(' '))
   assert(field.startsWith(location.leg.path), `Detail must open with ${field}`)
+  const formula = location.leg.formula
+  assert(field.endsWith('Timestamp'), 'Leg violations name a timestamp')
   return {
     check,
     projectId: location.projectId,
     tokenId: location.tokenId,
     field,
+    value: field.endsWith('.sinceTimestamp')
+      ? formula.sinceTimestamp
+      : formula.untilTimestamp,
     message: `${location.projectId} ${location.tokenId}: ${detail}`,
   }
 }

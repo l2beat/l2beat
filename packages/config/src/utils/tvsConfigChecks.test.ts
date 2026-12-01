@@ -52,7 +52,7 @@ describe(checkTvsConfigs.name, () => {
       )
     })
 
-    it('takes the earliest listing of a price id and skips market caps', () => {
+    it('takes the earliest listing of a price id', () => {
       const project = withTokens([token('X', supply({ since: 200 }))])
       const tokens = [
         generated({ listing: 300 }),
@@ -80,6 +80,15 @@ describe(checkTvsConfigs.name, () => {
         'valueForProject.amount.sinceTimestamp',
       )
     })
+  })
+
+  it('bounds a price id listed only by a circulating supply token', () => {
+    const project = withTokens([token('X', escrow({ since: 100 }))])
+    const tokens = [generated({ listing: 500, supply: 'circulatingSupply' })]
+
+    const [violation] = only(checkTvsConfigs([project], tokens))
+
+    expect(violation.check).toEqual('startsBeforePrice')
   })
 
   it('reports circulating supply before its first market cap', () => {
@@ -211,6 +220,27 @@ describe(checkTvsConfigs.name, () => {
       expect(violation.message).toInclude(
         'amount.arguments[0].untilTimestamp is unset',
         'Set untilTimestamp to 1791590400 or earlier.',
+      )
+    })
+
+    it('judges valueForProject by its own onchain legs', () => {
+      const max: AmountFormula = {
+        type: 'const',
+        value: '1000',
+        decimals: 18,
+        sinceTimestamp: UnixTime(100),
+      }
+      const ending = escrow({ since: 100, until: 500 })
+      const project = withTokens([
+        token('X', supply({ since: 100 }), {
+          valueForProject: diff(value(max, 'price'), value(ending, 'price')),
+        }),
+      ])
+
+      const [violation] = only(checkTvsConfigs([project], []))
+
+      expect(violation.field).toEqual(
+        'valueForProject.arguments[0].amount.untilTimestamp',
       )
     })
 

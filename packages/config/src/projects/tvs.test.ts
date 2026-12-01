@@ -223,38 +223,38 @@ describe('tvs', () => {
 const PENDING_DATA_FIXES: Record<string, string> = {
   // Same pattern as cbETH (16ef2fedff) and eETH (fbbee67f00): the token
   // starts at its deployment, not at its first CoinGecko price.
-  'startsBeforePrice lido lido-stETH amount.sinceTimestamp':
+  'startsBeforePrice lido lido-stETH amount.sinceTimestamp=1608242396':
     '4 days before staked-ether is priced',
-  'startsBeforePrice rocketpool rocketpool-rETH amount.sinceTimestamp':
+  'startsBeforePrice rocketpool rocketpool-rETH amount.sinceTimestamp=1632980684':
     '54 days before rocket-pool-eth is priced',
-  'startsBeforePrice starknet starknet-mRe7BTC amount.sinceTimestamp':
+  'startsBeforePrice starknet starknet-mRe7BTC amount.sinceTimestamp=1758799398':
     '40 days before midas-mre7btc-2 is priced',
   // The escrow got untilTimestamp in f16e1f98ae, tvs.json was not regenerated.
-  'outlivesEscrow zkfair zkfair-DAI amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-DAI amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-ETH amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-ETH amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-USDC amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-USDC amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-USDT amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-USDT amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-WBTC amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-WBTC amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-ZKS amount.arguments[1].untilTimestamp':
+  'outlivesEscrow zkfair zkfair-ZKS amount.arguments[1].untilTimestamp=unset':
     'swept escrow still counted',
   // The Blast leg ends, its valueForSummary const 0 does not. No value is
   // miscounted, but the pair is out of step with what tvs:generate writes.
-  'outlivesOnchainLegs zklinknova zklinknova-ezETH-3 valueForSummary.amount.untilTimestamp':
+  'outlivesOnchainLegs zklinknova zklinknova-ezETH-3 valueForSummary.amount.untilTimestamp=unset':
     'const leg has no end',
   // Archived, but the chain has no untilTimestamp, so its own tokens keep
   // reading it. The cutoff date is for a person to pick, not to infer.
-  'archivedChainWithoutCutoff kinto - chainConfig.untilTimestamp':
+  'archivedChainWithoutCutoff kinto - chainConfig.untilTimestamp=unset':
     'kinto-K reads the chain',
-  'archivedChainWithoutCutoff kroma - chainConfig.untilTimestamp':
+  'archivedChainWithoutCutoff kroma - chainConfig.untilTimestamp=unset':
     'KRO, M-BTC, WEMIX.e read the chain',
-  'archivedChainWithoutCutoff real - chainConfig.untilTimestamp':
+  'archivedChainWithoutCutoff real - chainConfig.untilTimestamp=unset':
     'real-USDC-1 reads the chain',
-  'archivedChainWithoutCutoff treasure - chainConfig.untilTimestamp':
+  'archivedChainWithoutCutoff treasure - chainConfig.untilTimestamp=unset':
     'ETH and MAGIC read the chain',
 }
 
@@ -281,7 +281,7 @@ describe('tvs incident checks on current config', () => {
 })
 
 function pendingKey(violation: TvsViolation): string {
-  return `${violation.check} ${violation.projectId} ${violation.tokenId ?? '-'} ${violation.field}`
+  return `${violation.check} ${violation.projectId} ${violation.tokenId ?? '-'} ${violation.field}=${violation.value ?? 'unset'}`
 }
 
 function testRecursive(
