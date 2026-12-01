@@ -400,6 +400,12 @@ model EthereumSupplyDaily {
   timestamp DateTime @id @db.Timestamp(6)
   /// In ETH; a known supply on the first day, plus issuance and less burn since.
   supply    Float
+  /// In ETH; the issuance of the day before this row's day, i.e. the flows that
+  /// took the supply from the previous row to this one. Null on the anchor row.
+  issuance  Float?
+  /// In ETH; the burn of the day before this row's day, i.e. the flows that
+  /// took the supply from the previous row to this one. Null on the anchor row.
+  burn      Float?
 }
 
 model TokenMetadata {
