@@ -267,6 +267,8 @@ export const railgun: BaseProject = {
           file: 'RailOxide-v0.3.0-rc.2-x86_64.flatpak',
           hash: 'c174d43b0aca21e46ca505b48715fd9e58796acee89af0ac5dd6fd4e6a49a4bb',
         },
+        rebuild:
+          'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/.github/workflows/flatpak-release.yml',
       },
       version: '0.3.0-rc.2',
       source: {
@@ -311,6 +313,15 @@ export const railgun: BaseProject = {
           source: 'https://facelessprivacy.eth.limo',
           checked: '2026-10-30',
         },
+        {
+          name: 'kohaku-cli',
+          icon: 'kohaku-cli',
+          finding:
+            'Unshields only through its own paymaster contract, which marks each unshield onchain as made with this app, among few others.',
+          fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
+          source:
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L341-L357',
+        },
       ],
     },
     trackedOn: ['ethereum'],
@@ -336,7 +347,7 @@ export const railgun: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally.',
+        "The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally. RailOxide's release rebuilds from its tag.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

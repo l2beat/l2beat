@@ -1,6 +1,6 @@
 {
   "name": "shared-zk-stack",
-  "timestamp": 1795177406,
+  "timestamp": 1796026858,
   "configHash": "0xb1f4f2d37d1f0c62c6e724c4c5d0af3a528f8f48b7eea51c1f0c8d773591c97f",
   "entries": [
     {
@@ -1396,7 +1396,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 5 (40%)",
-        "nonce": 13,
+        "nonce": 17,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1645,7 +1645,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 9 (11%)",
-        "nonce": 19,
+        "nonce": 20,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1745,7 +1745,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 3 (33%)",
-        "nonce": 17,
+        "nonce": 18,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1908,7 +1908,14 @@
         "$upgradeCount": 3,
         "chainTypeManager": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
         "owner": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172",
-        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "upgradeTimestamps": []
+      },
+      "fieldMeta": {
+        "upgradeTimestamps": {
+          "severity": "HIGH",
+          "description": "Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."
+        }
       },
       "implementationNames": {
         "eth:0xBfaa733261500101996A10A231794263567d52ab": "TransparentUpgradeableProxy",
@@ -2160,7 +2167,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
-        "nonce": 24,
+        "nonce": 26,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -2674,7 +2681,155 @@
         "$upgradeCount": 3,
         "chainTypeManager": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
         "owner": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063",
-        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "upgradeTimestamps": [
+          {
+            "chainId": 324,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 2741,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 50104,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 388,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 324,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 2741,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 320,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 232,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 232,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 388,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 543210,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 325,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 50104,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 325,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 324,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 2741,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 232,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 50104,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 325,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 388,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 1345,
+            "protocolVersion": 124554051588,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 1345,
+            "protocolVersion": 124554051589,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 1345,
+            "protocolVersion": 128849018880,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 324,
+            "protocolVersion": 128849018881,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 50104,
+            "protocolVersion": 128849018881,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 232,
+            "protocolVersion": 128849018881,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 2741,
+            "protocolVersion": 128849018881,
+            "upgradeTimestamp": 1
+          },
+          {
+            "chainId": 325,
+            "protocolVersion": 128849018881,
+            "upgradeTimestamp": 1
+          }
+        ]
+      },
+      "fieldMeta": {
+        "upgradeTimestamps": {
+          "severity": "HIGH",
+          "description": "Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."
+        }
       },
       "implementationNames": {
         "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31": "TransparentUpgradeableProxy",
@@ -2794,7 +2949,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1795177403,
+        "clock": 1796026840,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -2944,7 +3099,7 @@
         },
         "BURNER_ADMIN_ROLE": "0xc8d1ad9d415224b751d781cc8214ccfe7c47716e13229475443f04f1ebddadc6",
         "BURNER_ROLE": "0x3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a848",
-        "clock": 1795177403,
+        "clock": 1796026840,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -2966,7 +3121,7 @@
         "MinterAdmin": ["zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d"],
         "name": "ZKsync",
         "symbol": "ZK",
-        "totalSupply": "15503229712666494279374824454"
+        "totalSupply": "15503438046666494279374824454"
       },
       "implementationNames": {
         "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": "TransparentUpgradeableProxy",
@@ -3007,7 +3162,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1795177403,
+        "clock": 1796026840,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -3024,7 +3179,7 @@
         "EXTENDED_BALLOT_TYPEHASH": "0xb3b3f3b703cd84ce352197dcff232b1b5d3cfb2025ce47cf04742d0651f1af88",
         "lateQuorumVoteExtension": 259200,
         "name": "ZkProtocolGovernor",
-        "proposalCreatedCount": 20,
+        "proposalCreatedCount": 21,
         "proposalQueuedCount": 19,
         "proposalThreshold": "21000000000000000000000000",
         "proposalThreshold_MTokens": "21",
@@ -3078,7 +3233,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1795177403,
+        "clock": 1796026840,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -5402,13 +5557,13 @@
     "shared-zk-stack/RollupDAManager_v31": "0x54e4d8b93f6d81a6184d79cb1ffb518d5feff1939a60d82b8b92c0bfa2421beb",
     "shared-zk-stack/RollupL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "shared-zk-stack/SecurityCouncil": "0x0b8804832bc8dce16a070579f3ae7bd8a88ec36c613ed48e2ffc2d8fae340180",
-    "shared-zk-stack/ServerNotifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "shared-zk-stack/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
     "shared-zk-stack/TimelockController": "0x9a466d2cc7edb27614635131d89d13bec970b1edf3178b0bc7bc30c0cffa37f3",
     "shared-zk-stack/ZkGovernor": "0x51ba866a9d12efeb61d756c8ef90321681698f04c843151d998c525df97bbd6e",
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5",
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
-  "usedBlockNumbers": { "ethereum": 26456281, "zksync2": 73033984 },
+  "usedBlockNumbers": { "ethereum": 26526857, "zksync2": 73157087 },
   "permissionsConfigHash": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {

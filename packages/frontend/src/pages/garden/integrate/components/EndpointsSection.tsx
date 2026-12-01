@@ -6,6 +6,7 @@ import { SproutIcon } from '../../components/SproutIcon'
 import type { CropsApiEndpoint } from '../content'
 import {
   API_NOTES,
+  CROPS_API_BASE_PATH,
   CROPS_API_DOCS_URL,
   CROPS_API_SPEC_URL,
   CROPS_API_URL,
@@ -30,7 +31,7 @@ export function EndpointsSection({
       <SectionHeading
         title="Endpoints"
         size="md"
-        description={`Static JSON files on ${CROPS_API_URL}, regenerated on every change to the reviews.`}
+        description={`Static JSON files under ${CROPS_API_URL}${CROPS_API_BASE_PATH}, regenerated on every change to the reviews.`}
       />
       <ApiNotes />
       <div className="mt-4 flex flex-col gap-4 md:mt-6 md:gap-6">

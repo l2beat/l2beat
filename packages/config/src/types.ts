@@ -269,6 +269,12 @@ export interface BaseProject {
   // feature configs
   tvsInfo?: ProjectTvsInfo
   tvsConfig?: TvsToken[]
+  /**
+   * Built from `tvsConfig` when config builds: the token contracts each
+   * token's amount is read from, by token id. A token that reads no contract
+   * (a native balance or a fixed amount) has no entry.
+   */
+  tvsTokenAddresses?: Record<string, TvsTokenAddress[]>
   activityConfig?: ProjectActivityConfig
   livenessInfo?: ProjectLivenessInfo
   livenessConfig?: ProjectLivenessConfig
@@ -2206,6 +2212,32 @@ export type ProjectLiquidStakingMarketQuote =
       /** Whether the token sold is the pool's token0. */
       swap0to1: boolean
     }
+  | {
+      /**
+       * Two steps, for a token whose only deep market pays another token:
+       * a Curve pool sells it for `token`, then `token` sells for WETH. The
+       * second step is quoted for one `token` and scaled to what the first
+       * step paid.
+       */
+      type: 'via'
+      /** The token the first step pays. */
+      token: ChainSpecificAddress
+      /** `j` is `token`'s index in the pool. */
+      first: {
+        type: 'curve' | 'curveCrypto'
+        pool: ChainSpecificAddress
+        i: number
+        j: number
+      }
+      /**
+       * Ways to sell `token` for WETH; the best one counts. Not Balancer: its
+       * `untilBlock` and quote version apply only to top-level quotes.
+       */
+      then: Extract<
+        ProjectLiquidStakingMarketQuote,
+        { type: 'curve' | 'curveCrypto' | 'uniswapV3' | 'pancakeV3' | 'fluid' }
+      >[]
+    }
 
 export interface ProjectLivenessInfo {
   explanation?: string
@@ -2735,6 +2767,12 @@ export function isOnchainAmountFormula(
 
 // token deployed to single chain
 export type TvsToken = v.infer<typeof TvsTokenSchema>
+
+export interface TvsTokenAddress {
+  address: string
+  /** Name of the chain the contract is on, e.g. "arbitrum". */
+  chain: string
+}
 export const TvsTokenSchema = v.object({
   mode: v.enum(['auto', 'custom']),
   id: v.string().transform(TokenId),

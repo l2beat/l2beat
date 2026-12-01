@@ -4,5 +4,11 @@
     "address": "eth:0xA8934082A0174ff8C44EE638a35B2c49475af148",
     "chain": "ethereum",
     "blockNumber": 26491875
+  },
+  "ReceiveVaultFactory_v2.sol": {
+    "hash": "0x00cbff76dc6686a22cdf5d4ae05462bb30f3bfa88b49304fa89faa47c29cca89",
+    "address": "eth:0x056603249c6dBb72BCF0946cf5A192aEAC1bf321",
+    "chain": "ethereum",
+    "blockNumber": 26511519
   }
 }
