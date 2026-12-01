@@ -20,6 +20,8 @@ export const DEFAULT_BUFFER_ALERT_BYTES = 128 * 1024 * 1024 // 128 MiB
 
 export class ElasticSearchTransport implements LoggerTransport {
   private readonly buffer: string[]
+  private flushChain: Promise<void> = Promise.resolve()
+  private flushNotStarted: Promise<void> | undefined
   private readonly bufferAlertBytes: number
 
   constructor(
@@ -44,8 +46,8 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   private start(): void {
-    const interval = setInterval(async () => {
-      await this.flushLogs()
+    const interval = setInterval(() => {
+      void this.flush()
     }, this.options.flushInterval ?? 10000)
 
     // object will not require the Node.js event loop to remain active
@@ -54,11 +56,25 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   /**
-   * Manually flush all buffered logs to Elastic Search.
-   * This should be called before the process exits to ensure all logs are sent.
+   * Resolves once everything buffered at the call has been sent. Flushes run
+   * one at a time, so a running flush can't take a line and still be sending
+   * it when a caller's flush resolves and the process exits. A call during a
+   * running flush queues one more after it; callers arriving before that one
+   * starts share it, as it will pick up their logs too.
    */
-  public async flush(): Promise<void> {
-    await this.flushLogs()
+  public flush(): Promise<void> {
+    if (this.flushNotStarted !== undefined) {
+      return this.flushNotStarted
+    }
+    const next = this.flushChain.then(() => {
+      this.flushNotStarted = undefined
+      return this.flushLogs()
+    })
+    this.flushNotStarted = next
+    this.flushChain = next.catch((error: unknown) => {
+      console.log(error)
+    })
+    return this.flushChain
   }
 
   private async flushLogs(): Promise<void> {

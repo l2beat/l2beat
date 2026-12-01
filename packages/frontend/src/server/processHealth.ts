@@ -16,13 +16,23 @@ export function logCrashesBeforeExit(logger: Logger) {
       return
     }
     exiting = true
-    logger.critical('Process crashed', {
-      error,
-      origin,
-      uptimeSeconds: Math.round(process.uptime()),
-      ...readMemoryMb(),
-    })
-    void flushLogs(FLUSH_BEFORE_EXIT_TIMEOUT_MS).finally(() => process.exit(1))
+    try {
+      logger.critical('Process crashed', {
+        error,
+        origin,
+        uptimeSeconds: Math.round(process.uptime()),
+        ...readMemoryMb(),
+      })
+    } catch {
+      // A throw here would come back as an uncaught exception that `exiting`
+      // ignores, leaving a crashed process running. A plain string, as
+      // inspecting `error` is what may have thrown.
+      process.stderr.write(`Process crashed (${origin}); logging it failed\n`)
+    } finally {
+      void flushLogs(FLUSH_BEFORE_EXIT_TIMEOUT_MS).finally(() =>
+        process.exit(1),
+      )
+    }
   }
 
   process.on('uncaughtException', (error, origin) => crash(error, origin))

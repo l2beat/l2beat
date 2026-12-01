@@ -199,6 +199,58 @@ describe(ElasticSearchTransport.name, () => {
     expect(ecs.message).toMatchRegex(/not valid JSON|Unexpected token/i)
   })
 
+  // The crash case: the timer's flush has not yet taken the buffer when the
+  // crash line is logged, so it takes that line too and is still sending it
+  // when the exit path's flush runs. That flush must not resolve, letting
+  // the process exit, before the line is in Elastic Search.
+  it('flush() waits for a running flush that took its logs', async () => {
+    const pendingIndexLookups: (() => void)[] = []
+    let holdIndexLookups = true
+    const releaseFirstBulk = deferred()
+    const shipped: unknown[] = []
+    let bulkCalls = 0
+    const clientMock = mockObject<ElasticSearchClient>({
+      indexExist: mockFn(async (): Promise<boolean> => {
+        if (holdIndexLookups) {
+          await new Promise<void>((r) => pendingIndexLookups.push(r))
+        }
+        return true
+      }),
+      indexCreate: mockFn(async (): Promise<void> => {}),
+      bulk: mockFn(async (documents: object[]) => {
+        bulkCalls++
+        if (bulkCalls === 1) {
+          await releaseFirstBulk.promise
+        }
+        shipped.push(...documents.map((document) => ({ ...document })))
+        return { isSuccess: true as const }
+      }),
+    })
+    const transportMock = createTransportMock(clientMock)
+    transportMock.push(ecsSerializedLog(1))
+    await clock.tickAsync(flushInterval)
+
+    transportMock.push(ecsSerializedLog(2))
+    let flushed = false
+    const flush = transportMock.flush().then(() => {
+      flushed = true
+    })
+    holdIndexLookups = false
+    for (const release of pendingIndexLookups.splice(0)) {
+      release()
+    }
+    await clock.tickAsync(0)
+    expect(flushed).toEqual(false)
+
+    releaseFirstBulk.resolve()
+    await flush
+
+    expect(shipped).toEqual([
+      { id, ...JSON.parse(ecsSerializedLog(1)) },
+      { id, ...JSON.parse(ecsSerializedLog(2)) },
+    ])
+  })
+
   it('swallows errors from recovery bulk after primary bulk failure', async () => {
     let bulkCalls = 0
     const clientMock = mockObject<ElasticSearchClient>({
@@ -297,4 +349,12 @@ function createTransportMock(
   }
 
   return new ElasticSearchTransport(options, clientMock, uuidProviderMock)
+}
+
+function deferred() {
+  let resolve: () => void = () => {}
+  const promise = new Promise<void>((r) => {
+    resolve = r
+  })
+  return { promise, resolve }
 }
