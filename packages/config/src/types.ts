@@ -1325,7 +1325,11 @@ export type ProjectPrivacyRelayerTracking =
       type: 'onchainEvents'
       sources: ProjectPrivacyOnchainRelayerSource[]
     }
-  | ProjectPrivacyRailgunWakuRelayerSource
+  | {
+      type: 'railgunWaku'
+      /** One per chain: a Waku broadcaster serves one chain id. */
+      sources: ProjectPrivacyRailgunWakuRelayerSource[]
+    }
 
 /** Relayer addresses identified from onchain withdrawals. */
 export type ProjectPrivacyOnchainRelayerSource = {
@@ -1395,7 +1399,6 @@ export type ZkMoneyWithdrawalRelayerParams = {
 
 /** Relayers counted from daily observations of fee advertisements on the Railgun Waku network. */
 export type ProjectPrivacyRailgunWakuRelayerSource = {
-  type: 'railgunWaku'
   chainId: number
   sinceTimestamp: UnixTime
 }

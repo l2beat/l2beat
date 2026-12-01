@@ -96,11 +96,16 @@ export async function getPrivacySummaryEntries(
   const currentDay = UnixTime.toStartOf(UnixTime.now(), 'day')
   const pages =
     entryPer === 'page'
-      ? projects.flatMap(getPrivacyProjectPages)
+      ? // The table ranks deployments by their assessment, which a
+        // metrics-only one doesn't have. Its page is linked from the project's.
+        projects
+          .flatMap(getPrivacyProjectPages)
+          .filter((page) => !page.metricsOnly)
       : projects.map(
           (project): PrivacyProjectPage<PrivacyProject> => ({
             project,
             path: getPrivacyProjectPath(project.slug),
+            metricsOnly: false,
           }),
         )
   const pageProjects = pages.map((page) => page.project)

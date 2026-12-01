@@ -24,6 +24,14 @@ const env = new Env({})
 const POOL = EthereumAddress('0x1111111111111111111111111111111111111111')
 const TOKEN = EthereumAddress('0x2222222222222222222222222222222222222222')
 
+/** Ethereum and the other chains Railgun's Waku relayers are sampled on. */
+const CHAIN_CONFIGS = [
+  { name: 'ethereum', chainId: 1 },
+  { name: 'arbitrum', chainId: 42161 },
+  { name: 'bsc', chainId: 56 },
+  { name: 'polygonpos', chainId: 137 },
+].map((chain) => ({ ...chain, apis: [] }) as ChainConfig)
+
 describe(getPrivacyConfig.name, () => {
   it('indexes additional withdrawals of a bucket next to its single deposit', async () => {
     const configs = await getFlowConfigs({
@@ -183,7 +191,7 @@ describe(getPrivacyConfig.name, () => {
       ps,
       env,
       new FeatureFlags('privacy'),
-      [{ name: 'ethereum', chainId: 1, apis: [] } as ChainConfig],
+      CHAIN_CONFIGS,
     )
 
     if (!config) throw new Error('Privacy config not created')
@@ -218,28 +226,30 @@ describe(getPrivacyConfig.name, () => {
       projectService,
       env,
       new FeatureFlags('privacy'),
-      [{ name: 'ethereum', chainId: 1, apis: [] } as ChainConfig],
+      CHAIN_CONFIGS,
     )
 
     if (!config) throw new Error('Privacy config not created')
-    const source = wakuOnlyProject.privacyInfo.relayerTracking
-    if (source?.type !== 'railgunWaku') {
+    const tracking = wakuOnlyProject.privacyInfo.relayerTracking
+    if (tracking?.type !== 'railgunWaku') {
       throw new Error('Railgun should declare railgunWaku relayer tracking')
     }
-    expect(config.relayerSampleConfigs).toEqual([
-      {
-        id: PrivacyRelayerSampler.idToConfigurationId({
+    // One sampler config per chain the Waku broadcasters serve.
+    expect(config.relayerSampleConfigs).toEqual(
+      tracking.sources.map((source) => {
+        const chain = CHAIN_CONFIGS.find(
+          (c) => c.chainId === source.chainId,
+        )?.name
+        if (!chain) throw new Error('Unknown Railgun Waku chain')
+        const base = {
           projectId: 'railgun',
-          chain: 'ethereum',
+          chain,
           chainId: source.chainId,
           sinceTimestamp: source.sinceTimestamp,
-        }),
-        projectId: 'railgun',
-        chain: 'ethereum',
-        chainId: source.chainId,
-        sinceTimestamp: source.sinceTimestamp,
-      },
-    ])
+        }
+        return { id: PrivacyRelayerSampler.idToConfigurationId(base), ...base }
+      }),
+    )
     expect(config.relayerConfigs).toHaveLength(0)
     expect(config.blockTimestampConfigs).toHaveLength(0)
     expect(config.chains).toHaveLength(0)
@@ -343,7 +353,7 @@ describe(getPrivacyConfig.name, () => {
       ps,
       new Env({ PRIVACY_MIN_TIMESTAMP: minTimestamp.toString() }),
       new FeatureFlags('privacy'),
-      [{ name: 'ethereum', chainId: 1, apis: [] } as ChainConfig],
+      CHAIN_CONFIGS,
     )
 
     if (config === false) throw new Error('Privacy config should be enabled')

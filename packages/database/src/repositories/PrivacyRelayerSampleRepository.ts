@@ -78,8 +78,9 @@ export class PrivacyRelayerSampleRepository extends BaseRepository {
     projectId: string,
     fromInclusive: UnixTime,
     toExclusive: UnixTime,
+    chain?: string,
   ): Promise<{ average: number; observedDays: number } | undefined> {
-    const row = await this.db
+    let query = this.db
       .selectFrom('PrivacyRelayerSample')
       .select([
         sql<number | null>`AVG("relayerCount")`.as('averageCount'),
@@ -88,7 +89,10 @@ export class PrivacyRelayerSampleRepository extends BaseRepository {
       .where('projectId', '=', projectId)
       .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
       .where('timestamp', '<', UnixTime.toDate(toExclusive))
-      .executeTakeFirst()
+    if (chain !== undefined) {
+      query = query.where('chain', '=', chain)
+    }
+    const row = await query.executeTakeFirst()
 
     if (row?.averageCount === undefined || row.averageCount === null) {
       return undefined

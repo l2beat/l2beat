@@ -11,6 +11,12 @@ export interface PrivacyProjectPage<T> {
   /** The page's chain, for a project with a page per chain. */
   chain?: string
   path: `/${string}`
+  /**
+   * The page of a chain whose deployment we have not assessed: a chain other
+   * than the first, without an assessment of its own. It shows the metrics
+   * we track there and nothing we would have to review that deployment for.
+   */
+  metricsOnly: boolean
 }
 
 /**
@@ -25,12 +31,14 @@ export function getPrivacyProjectPages<
   const path = getPrivacyProjectPath(project.slug)
   const chains = getPageChains(project.privacyInfo)
   if (chains.length < 2) {
-    return [{ project, path }]
+    return [{ project, path, metricsOnly: false }]
   }
+  const assessed = project.privacyInfo.chainAssessments ?? {}
   return chains.map((chain, i) => ({
     project: getPrivacyProjectOnChain(project, chain),
     chain,
     path: i === 0 ? path : `${path}/${chain}`,
+    metricsOnly: i > 0 && assessed[chain] === undefined,
   }))
 }
 
@@ -69,8 +77,9 @@ function getPageChains(
 /**
  * The project as it is tracked and rated on one tracked chain: only the
  * buckets there, and that chain's assessment. A chain's own assessment
- * replaces the project's as a whole. A chain without one shares the
- * project's, except a key registry, which counts for its own chain only.
+ * replaces the project's as a whole. A chain without one carries the
+ * project's, except a key registry, which counts for its own chain only, but
+ * its page is metrics-only and shows none of it (see `metricsOnly`).
  */
 export function getPrivacyProjectOnChain<
   T extends { privacyInfo: ProjectPrivacyInfo },

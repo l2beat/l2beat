@@ -1,4 +1,5 @@
 import {
+  assert,
   ChainSpecificAddress,
   EthereumAddress,
   formatNumber,
@@ -31,129 +32,235 @@ const RAILGUN_DEPOSIT_EVENT =
 const RAILGUN_WITHDRAWAL_EVENT =
   '0xd93cf895c7d5b2cd7dc7a098b678b3089f37d91f48d9b83a0800a91cbdf05284'
 
-interface TrackedToken {
-  address: string
-  symbol: string
+interface RailgunDeployment {
+  chain: string
+  chainId: number
+  /**
+   * Token addresses on the chain, for the assets the pool holds in
+   * meaningful amounts (pool balances checked 2026-12-01).
+   */
+  tokens: string[]
 }
 
-const TRACKED_TOKENS: TrackedToken[] = [
-  { address: '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', symbol: 'WETH' },
-  { address: '0xdAC17F958D2ee523a2206206994597C13D831ec7', symbol: 'USDT' },
-  { address: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', symbol: 'USDC' },
-  { address: '0x6B175474E89094C44Da98b954EedeAC495271d0F', symbol: 'DAI' },
-  { address: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', symbol: 'WBTC' },
-  { address: '0x85F17Cf997934a597031b2E18a9aB6ebD4B9f6a4', symbol: 'NEAR' },
-  { address: '0x6f40d4A6237C257fff2dB00FA0510DeEECd303eb', symbol: 'FLUID' },
-  { address: '0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D', symbol: 'RAIL' },
+// Ethereum is the primary chain: the assessment describes its deployment
+// alone. The other deployments are tracked for their metrics only.
+const DEPLOYMENTS: RailgunDeployment[] = [
+  {
+    chain: 'ethereum',
+    chainId: 1,
+    tokens: [
+      '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', // WETH
+      '0xdAC17F958D2ee523a2206206994597C13D831ec7', // USDT
+      '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', // USDC
+      '0x6B175474E89094C44Da98b954EedeAC495271d0F', // DAI
+      '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599', // WBTC
+      '0x85F17Cf997934a597031b2E18a9aB6ebD4B9f6a4', // NEAR (Rainbow bridge)
+      '0x6f40d4A6237C257fff2dB00FA0510DeEECd303eb', // FLUID
+      '0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D', // RAIL
+    ],
+  },
+  {
+    chain: 'arbitrum',
+    chainId: 42161,
+    tokens: [
+      '0x82aF49447D8a07e3bd95BD0d56f35241523fBab1', // WETH
+      '0xaf88d065e77c8cC2239327C5EDb3A432268e5831', // USDC
+      '0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8', // USDC.e
+      '0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9', // USDT
+      '0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f', // wBTC
+      '0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1', // DAI
+      '0x912CE59144191C1204E64559FE8253a0e49E6548', // ARB
+    ],
+  },
+  {
+    chain: 'bsc',
+    chainId: 56,
+    tokens: [
+      '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c', // WBNB
+      '0x55d398326f99059fF775485246999027B3197955', // USDT
+      '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d', // USDC
+      '0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56', // BUSD
+    ],
+  },
+  {
+    chain: 'polygonpos',
+    chainId: 137,
+    // Native USDC only. The pool's bridged USDC.e (about $20k) shares the
+    // USDC symbol on this chain, so one escrow can't value them apart.
+    tokens: [
+      '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', // USDC
+      '0xc2132D05D31c914a87C6611C10748AEb04B58e8F', // USDT0
+      '0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270', // WPOL
+      '0xdF7837DE1F2Fa4631D716CF2502f8b230F1dcc32', // TEL
+      '0x8f3Cf7ad23Cd3CaDbD9735AFf958023239c6A063', // DAI
+      '0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619', // WETH
+    ],
+  },
 ]
+
+/**
+ * Tokens that take the anonymity set thresholds of another symbol: the same
+ * dollar amounts, so tiers stay comparable across chains.
+ */
+const THRESHOLD_SYMBOLS: Record<string, string> = {
+  'USDC.e': 'USDC',
+  USDT0: 'USDT',
+}
 
 const RAIL_TOKEN = getTokenBySymbol('RAIL')
 
-const railgunCore = discovery.getContract('RailgunSmartWallet')
+/** The pool of each chain. Contract names repeat across chains. */
+const pools = new Map(
+  DEPLOYMENTS.map((deployment) => [
+    deployment.chain,
+    discovery.getContract('RailgunSmartWallet', deployment.chain),
+  ]),
+)
+const getPool = (chain: string) => {
+  const pool = pools.get(chain)
+  assert(pool, 'Railgun pool not discovered', { chain })
+  return pool
+}
+const ethereumContract = (name: string) =>
+  discovery.getContract(name, 'ethereum').address
+
+// Fees, delays and governance parameters describe the Ethereum deployment.
+const railgunCore = getPool('ethereum')
+const ethereumStaking = ethereumContract('Staking')
+const ethereumVoting = ethereumContract('Voting')
 const shieldFee = discovery.getContractValue<number>(
-  'RailgunSmartWallet',
+  railgunCore.address,
   'shieldFee',
 )
 const unshieldFee = discovery.getContractValue<number>(
-  'RailgunSmartWallet',
+  railgunCore.address,
   'unshieldFee',
 )
-const nftFee = discovery.getContractValue<number>(
-  'RailgunSmartWallet',
-  'nftFee',
-)
+const nftFee = discovery.getContractValue<number>(railgunCore.address, 'nftFee')
 const stakeLocktime = discovery.getContractValue<number>(
-  'Staking',
+  ethereumStaking,
   'STAKE_LOCKTIME',
 )
 const proposalSponsorThreshold = discovery.getContractValueBigInt(
-  'Voting',
+  ethereumVoting,
   'PROPOSAL_SPONSOR_THRESHOLD',
 )
 const sponsorWindow = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'SPONSOR_WINDOW',
 )
 const votingStartOffset = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'VOTING_START_OFFSET',
 )
 const votingYayEndOffset = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'VOTING_YAY_END_OFFSET',
 )
 const votingNayEndOffset = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'VOTING_NAY_END_OFFSET',
 )
 const executionStartOffset = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'EXECUTION_START_OFFSET',
 )
 const executionEndOffset = discovery.getContractValue<number>(
-  'Voting',
+  ethereumVoting,
   'EXECUTION_END_OFFSET',
 )
-const quorum = discovery.getContractValueBigInt('Voting', 'QUORUM')
+const quorum = discovery.getContractValueBigInt(ethereumVoting, 'QUORUM')
 const railTotalSupply = discovery.getContractValueBigInt(
   'Rail Token',
   'totalSupply',
 )
 const railTreasuryBalance = Number(
   discovery
-    .getContractValue<string>('Treasury', 'RAILBalance')
+    .getContractValue<string>(ethereumContract('Treasury'), 'RAILBalance')
     .replaceAll(',', ''),
 )
 const railStaked = Number(
   discovery
-    .getContractValue<string>('Staking', 'RAILStaked')
+    .getContractValue<string>(ethereumStaking, 'RAILStaked')
     .replaceAll(',', ''),
 )
 const RAILGUN_SINCE_TIMESTAMP = UnixTime(railgunCore.sinceTimestamp ?? 0)
 
-const privacyTokens: ProjectPrivacyToken[] = TRACKED_TOKENS.map((token) => {
-  const resolved = getTokenByAddress(token.address)
-  const minimumAmounts = PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS[resolved.symbol]
+/**
+ * The shared thresholds are in base units of the Ethereum token of that
+ * symbol. The same token elsewhere can have more decimals (USDT and USDC on
+ * BSC have 18), so the thresholds are rescaled to the chain's token.
+ */
+function getMinimumAmounts(
+  symbol: string,
+  decimals: number,
+): string[] | undefined {
+  const thresholdSymbol = THRESHOLD_SYMBOLS[symbol] ?? symbol
+  const amounts = PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS[thresholdSymbol]
+  if (amounts === undefined) return undefined
+  const shift = decimals - getTokenBySymbol(thresholdSymbol).decimals
+  assert(shift >= 0, 'Railgun token has fewer decimals than on Ethereum', {
+    symbol,
+  })
+  return amounts.map((amount) => `${amount}${'0'.repeat(shift)}`)
+}
 
-  return {
-    token: {
-      address: EthereumAddress(token.address),
-      iconUrl: resolved.iconUrl,
-      symbol: resolved.symbol,
-      decimals: resolved.decimals,
-      priceId: resolved.coingeckoId,
-      sinceTimestamp: resolved.coingeckoListingTimestamp,
-    },
-    buckets: [
-      {
-        id: `railgun-${resolved.symbol}`,
-        type: 'pool',
-        label: resolved.symbol,
-        address: railgunCore.address,
-        sinceTimestamp: Math.max(
-          railgunCore.sinceTimestamp ?? 0,
-          resolved.coingeckoListingTimestamp,
-        ),
-        anonymitySet:
-          minimumAmounts === undefined ? undefined : { minimumAmounts },
-        deposit: {
-          event: RAILGUN_DEPOSIT_EVENT,
-          extractor: 'railgunShield',
-          params: {
-            tokenAddress: EthereumAddress(token.address),
-          },
+const privacyTokens: ProjectPrivacyToken[] = DEPLOYMENTS.flatMap(
+  (deployment) => {
+    const pool = getPool(deployment.chain)
+    return deployment.tokens.map((tokenAddress): ProjectPrivacyToken => {
+      const resolved = getTokenByAddress(tokenAddress, deployment.chainId)
+      const minimumAmounts = getMinimumAmounts(
+        resolved.symbol,
+        resolved.decimals,
+      )
+      // Ethereum ids predate the other chains and stay, so its data keeps.
+      const bucketId =
+        deployment.chain === 'ethereum'
+          ? `railgun-${resolved.symbol}`
+          : `railgun-${deployment.chain}-${resolved.symbol}`
+
+      return {
+        token: {
+          address: EthereumAddress(tokenAddress),
+          iconUrl: resolved.iconUrl,
+          symbol: resolved.symbol,
+          decimals: resolved.decimals,
+          priceId: resolved.coingeckoId,
+          sinceTimestamp: resolved.coingeckoListingTimestamp,
         },
-        withdrawal: {
-          event: RAILGUN_WITHDRAWAL_EVENT,
-          extractor: 'railgunUnshield',
-          params: {
-            tokenAddress: EthereumAddress(token.address),
+        buckets: [
+          {
+            id: bucketId,
+            type: 'pool',
+            label: resolved.symbol,
+            address: pool.address,
+            sinceTimestamp: Math.max(
+              pool.sinceTimestamp ?? 0,
+              resolved.coingeckoListingTimestamp,
+            ),
+            anonymitySet:
+              minimumAmounts === undefined ? undefined : { minimumAmounts },
+            deposit: {
+              event: RAILGUN_DEPOSIT_EVENT,
+              extractor: 'railgunShield',
+              params: {
+                tokenAddress: EthereumAddress(tokenAddress),
+              },
+            },
+            withdrawal: {
+              event: RAILGUN_WITHDRAWAL_EVENT,
+              extractor: 'railgunUnshield',
+              params: {
+                tokenAddress: EthereumAddress(tokenAddress),
+              },
+            },
           },
-        },
-      },
-    ],
-  }
-})
+        ],
+      }
+    })
+  },
+)
 
 export const railgun: BaseProject = {
   id: ProjectId('railgun'),
@@ -196,12 +303,16 @@ export const railgun: BaseProject = {
       type: 'general',
     },
   ],
-  escrows: TRACKED_TOKENS.map((token) => ({
-    address: ChainSpecificAddress.address(railgunCore.address),
-    chain: ChainSpecificAddress.longChain(railgunCore.address),
-    sinceTimestamp: railgunCore.sinceTimestamp ?? 0,
-    tokens: [token.symbol],
-  })),
+  // One escrow per pool and token, so each bucket's value can be read apart.
+  escrows: DEPLOYMENTS.flatMap((deployment) => {
+    const pool = getPool(deployment.chain)
+    return deployment.tokens.map((tokenAddress) => ({
+      address: ChainSpecificAddress.address(pool.address),
+      chain: deployment.chain,
+      sinceTimestamp: pool.sinceTimestamp ?? 0,
+      tokens: [getTokenByAddress(tokenAddress, deployment.chainId).symbol],
+    }))
+  }),
   tvsInfo: {
     associatedTokens: [{ symbol: RAIL_TOKEN.symbol, icon: RAIL_TOKEN.iconUrl }],
     warnings: [],
@@ -300,20 +411,22 @@ export const railgun: BaseProject = {
         },
       ],
     },
-    trackedOn: ['ethereum'],
-    // Chains RailOxide v0.2.0-beta.10 serves (railgun-rust crates/core/src/deployment.rs).
-    runsOn: [
-      ProjectId('arbitrum'),
-      ProjectId('base'),
-      ProjectId('polygon-pos'),
-    ],
+    trackedOn: DEPLOYMENTS.map((deployment) => deployment.chain),
+    // Chains RailOxide v0.2.0-beta.10 serves (railgun-rust crates/core/src/deployment.rs)
+    // that are not tracked. Arbitrum and Polygon PoS come from trackedOn.
+    runsOn: [ProjectId('base')],
     tokens: privacyTokens,
     relayerTracking: {
       type: 'railgunWaku',
-      chainId: 1,
-      // Sampling observes the current network state, so there is no history
-      // to backfill before the first deployment of the sampler.
-      sinceTimestamp: UnixTime(1788134400), // 2026-08-31T00:00:00Z
+      // A Waku broadcaster serves one chain id. Sampling observes the current
+      // network state, so there is no history to backfill before each
+      // sampler's first deployment.
+      sources: [
+        { chainId: 1, sinceTimestamp: UnixTime(1788134400) }, // 2026-08-31
+        { chainId: 42161, sinceTimestamp: UnixTime(1796083200) }, // 2026-12-01
+        { chainId: 56, sinceTimestamp: UnixTime(1796083200) }, // 2026-12-01
+        { chainId: 137, sinceTimestamp: UnixTime(1796083200) }, // 2026-12-01
+      ],
     },
     exitWindow: {
       value: formatSeconds(executionStartOffset),
@@ -390,6 +503,6 @@ export const railgun: BaseProject = {
   contracts: {
     addresses: generateDiscoveryDrivenContracts([discovery]),
     risks: [],
-    zkVerifiers: [discovery.getContract('RailgunSmartWallet').address],
+    zkVerifiers: [railgunCore.address],
   },
 }

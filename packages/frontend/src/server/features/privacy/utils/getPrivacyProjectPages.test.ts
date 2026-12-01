@@ -61,6 +61,37 @@ describe(getPrivacyProjectPages.name, () => {
     expect(base?.project.privacyInfo.tokens).toEqual([token('base')])
     expect(optimism?.project.privacyInfo.tokens).toEqual([token('optimism')])
   })
+
+  it('shows only metrics for a later chain without its own assessment', () => {
+    const pages = getPrivacyProjectPages({
+      slug: 'project',
+      privacyInfo: {
+        trackedOn: ['ethereum', 'base', 'optimism'],
+        tokens: [token('ethereum'), token('base'), token('optimism')],
+        chainAssessments: { optimism: {} as ProjectPrivacyInfo },
+      } as unknown as ProjectPrivacyInfo,
+    })
+
+    expect(
+      pages.map(({ chain, metricsOnly }) => ({ chain, metricsOnly })),
+    ).toEqual([
+      { chain: 'ethereum', metricsOnly: false },
+      { chain: 'base', metricsOnly: true },
+      { chain: 'optimism', metricsOnly: false },
+    ])
+  })
+
+  it('never shows only metrics for a single page', () => {
+    expect(
+      getPrivacyProjectPages({
+        slug: 'project',
+        privacyInfo: {
+          trackedOn: ['ethereum', 'base'],
+          tokens: [token('base')],
+        } as ProjectPrivacyInfo,
+      }).map((page) => page.metricsOnly),
+    ).toEqual([false])
+  })
 })
 
 describe(getPrivacyProjectOnChain.name, () => {
