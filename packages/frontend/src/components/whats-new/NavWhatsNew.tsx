@@ -7,13 +7,22 @@ import { cn } from '~/utils/cn'
 import { SidebarGroup, SidebarGroupLabel } from '../core/Sidebar'
 import { useWhatsNewItem } from './WhatsNewItemContext'
 
-/** The latest announcement at the bottom of the nav, on every page. */
+/**
+ * The latest announcement at the bottom of the nav, on every page.
+ *
+ * `compact` draws it as a row with a thumbnail below md, for the end of the
+ * mobile menu's list. There a full-width image gets cut to a faded strip on
+ * most phones, which reads as a rendering bug, not as more to scroll to.
+ * From md the menu is as narrow as the desktop nav and keeps the card.
+ */
 export function NavWhatsNew({
   onNavigate,
   className,
+  compact,
 }: {
   onNavigate: () => void
   className?: string
+  compact?: boolean
 }) {
   const item = useWhatsNewItem()
   const isClient = useIsClient()
@@ -55,7 +64,10 @@ export function NavWhatsNew({
           setSeen(true)
           onNavigate()
         }}
-        className="group/whats-new @container mt-1 flex flex-col gap-2 px-1.5"
+        className={cn(
+          'group/whats-new @container mt-1 flex flex-col gap-2 px-1.5',
+          compact && 'max-md:flex-row max-md:items-start max-md:gap-3',
+        )}
       >
         {/* 16:9, its height rounded down to a whole pixel so the text under
             it stays on the pixel grid (plain 16:9 without CSS round()). */}
@@ -63,14 +75,22 @@ export function NavWhatsNew({
           src={item.imageSrc}
           alt={item.imageAlt}
           loading="lazy"
-          className="aspect-video h-[round(down,56.25cqw,1px)] w-full rounded-md object-cover object-top-left"
+          className={cn(
+            'aspect-video h-[round(down,56.25cqw,1px)] w-full rounded-md object-cover object-top-left',
+            compact && 'max-md:h-[54px] max-md:w-24 max-md:shrink-0',
+          )}
         />
         <span className="flex flex-col gap-0.5">
           <span className="font-medium text-sm underline-offset-2 group-hover/whats-new:underline">
             {item.title}
           </span>
           {item.description && (
-            <span className="line-clamp-3 text-secondary text-xs leading-normal">
+            <span
+              className={cn(
+                'line-clamp-3 text-secondary text-xs leading-normal',
+                compact && 'max-md:line-clamp-2',
+              )}
+            >
               {item.description}
             </span>
           )}

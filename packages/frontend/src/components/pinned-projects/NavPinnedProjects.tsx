@@ -148,7 +148,9 @@ function PinnedProjectsGroup({
       <SidebarGroupLabel data-pin-label={label}>{label}</SidebarGroupLabel>
       <ul className="flex flex-col">{children}</ul>
       {withPinningHint && (
-        <p className="mt-1 pl-1.5 text-2xs text-secondary leading-snug">
+        // Rows pad their text and this line doesn't: the margin keeps the
+        // next section as far below it as below a row.
+        <p className="mt-1 mb-1 pl-1.5 text-2xs text-secondary leading-snug">
           Pin a project to keep it here. Saved only in this browser.
         </p>
       )}
@@ -169,14 +171,17 @@ function ProjectRow({
 }) {
   return (
     <li
-      className="group/row flex h-7 items-center gap-1"
+      // In the mobile menu, as tall as the rows under "And more", for tapping.
+      className="group/row flex h-7 items-center gap-1 max-lg:h-8"
       data-pin-row={project.href}
     >
       <a
         href={project.href}
         onClick={onNavigate}
         data-active={isActive}
-        className="flex min-w-0 flex-1 items-center gap-2 pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
+        // Lines the name up with the section names above, whose icons are
+        // wider.
+        className="flex min-w-0 flex-1 items-center gap-3 pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
       >
         <img
           src={project.iconUrl}

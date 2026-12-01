@@ -74,11 +74,16 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
               closeMobileSidebar={closeMobileSidebar}
             />
           ))}
-        <SidebarGroup className="mt-5 mb-1">
+        {/* From lg its rows are 4px shorter than the projects under "Recently
+            viewed": the margin keeps both lists' names as far below their
+            labels. */}
+        <SidebarGroup className="mt-5 lg:mb-0.5">
           <SidebarGroupLabel>And more</SidebarGroupLabel>
         </SidebarGroup>
-        {/* One block, so the content's gap between groups does not apply. */}
-        <div className="flex flex-col">
+        {/* One block, so the content's gap between groups does not apply.
+            From lg its rows are tighter: the margin keeps the next section
+            as far below their text as below the rows above. */}
+        <div className="flex flex-col lg:mb-1">
           {groups
             .filter((group) => group.section === 'more')
             .map((group) => (
@@ -92,7 +97,11 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
         </div>
         <NavPinnedProjects onNavigate={closeMobileSidebar} />
         {/* In the mobile menu, the end of the list. */}
-        <NavWhatsNew onNavigate={closeMobileSidebar} className="lg:hidden" />
+        <NavWhatsNew
+          onNavigate={closeMobileSidebar}
+          className="lg:hidden"
+          compact
+        />
       </SidebarContent>
       {/* From lg, pinned under the list, so it is always in full view and
           only the list scrolls. */}
@@ -195,7 +204,7 @@ function NavCollapsibleItem({
           covers the whole row. */}
       <div
         className={cn(
-          'group flex items-center gap-0.5 p-1.5 max-lg:relative',
+          'group flex h-8 items-center gap-0.5 p-1.5 max-lg:relative',
           small && 'h-6 py-1 max-lg:h-8',
         )}
         data-active={isGroupActive}
