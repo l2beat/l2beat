@@ -11,9 +11,12 @@ export function getMockOverpayInputs(since: number): {
   const now = UnixTime.toStartOf(UnixTime.now(), 'hour')
   const hourly: HourlyTip[] = []
   for (let hour = now; hour >= since - UnixTime.HOUR; hour -= UnixTime.HOUR) {
+    const fastTipGwei = 0.02 + random() * 0.2
     hourly.push({
       timestamp: hour,
-      fastTipGwei: 0.02 + random() * 0.2,
+      slowTipGwei: fastTipGwei / 10,
+      mediumTipGwei: fastTipGwei / 2,
+      fastTipGwei,
       ethUsd: 2_800 + random() * 900,
     })
   }

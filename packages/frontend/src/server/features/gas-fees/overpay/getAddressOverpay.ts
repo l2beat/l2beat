@@ -1,4 +1,4 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { GAS_FEES_TIERS, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
@@ -14,6 +14,7 @@ import { readSentTxs, type SentTxs } from './readSentTxs'
 
 export const AddressOverpayParams = v.object({
   address: v.string().check((a) => /^0x[0-9a-fA-F]{40}$/.test(a)),
+  tier: v.enum(GAS_FEES_TIERS),
 })
 export type AddressOverpayParams = v.infer<typeof AddressOverpayParams>
 
@@ -36,38 +37,32 @@ const CACHE_SECONDS = 5 * 60
 
 const cache = new FrontendInMemoryCache('getAddressOverpay')
 
-export function getAddressOverpay({
+export async function getAddressOverpay({
   address,
+  tier,
 }: AddressOverpayParams): Promise<AddressOverpay> {
-  return cache.get(
+  // Cached without the tier, so switching it reads nothing again
+  const { since, sent, hourly } = await cache.get(
     { key: ['gas-fees-overpay', address.toLowerCase()], ttl: CACHE_SECONDS },
-    () => readAddressOverpay(address.toLowerCase()),
+    () => readOverpayInputs(address.toLowerCase()),
   )
-}
-
-async function readAddressOverpay(address: string): Promise<AddressOverpay> {
-  const since = UnixTime.now() - LOOKBACK_SECONDS
-  if (env.MOCK) {
-    const mock = getMockOverpayInputs(since)
-    return toOverpay(since, mock.sent, mock.hourly)
-  }
-  const sent = await readSentTxs(address, since)
-  return toOverpay(since, sent, await readHourlyTips(sent.txs))
-}
-
-function toOverpay(
-  since: number,
-  sent: SentTxs,
-  hourly: HourlyTip[],
-): AddressOverpay {
   if (sent.isBlockProducer) return { status: 'blockProducer' }
   return {
     status: 'checked',
     since,
     sentCount: sent.txs.length,
     more: sent.more,
-    ...compareTips(sent.txs, hourly),
+    ...compareTips(sent.txs, hourly, tier),
   }
+}
+
+async function readOverpayInputs(
+  address: string,
+): Promise<{ since: number; sent: SentTxs; hourly: HourlyTip[] }> {
+  const since = UnixTime.now() - LOOKBACK_SECONDS
+  if (env.MOCK) return { since, ...getMockOverpayInputs(since) }
+  const sent = await readSentTxs(address, since)
+  return { since, sent, hourly: await readHourlyTips(sent.txs) }
 }
 
 /** Our hours from the oldest transaction's to the one after the newest's */

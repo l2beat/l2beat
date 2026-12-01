@@ -1,4 +1,4 @@
-import { GAS_FEES_TIP_BANDS } from '@l2beat/shared-pure'
+import { GAS_FEES_TIP_BANDS, type GasFeesTier } from '@l2beat/shared-pure'
 
 /** A transaction the address sent, as the indexer reports it */
 export interface SentTx {
@@ -16,6 +16,8 @@ export interface SentTx {
 export interface HourlyTip {
   /** Start of the hour, unix seconds */
   timestamp: number
+  slowTipGwei: number
+  mediumTipGwei: number
   fastTipGwei: number
   ethUsd: number
 }
@@ -24,10 +26,10 @@ export interface ComparedTx {
   hash: string
   timestamp: number
   tipGwei: number
-  /** Our fast tip the transaction is compared with: the higher of the hour's two readings */
-  fastTipGwei: number
+  /** Our tip for the tier the transaction is compared with: the higher of the hour's two readings */
+  ourTipGwei: number
   tipUsd: number
-  /** What the tip cost above our fast tip, zero when at or below it */
+  /** What the tip cost above our tip, zero when at or below it */
   aboveUsd: number
 }
 
@@ -52,7 +54,7 @@ const FORWARDER = '0xfeeeeee44046c3f61a8cc081e0918ef0de0a7ffc'
 const HOUR = 3600
 
 /**
- * Each ordinary transaction's tip against our fast tip at the time. A reading
+ * Each ordinary transaction's tip against our tip for `tier` at the time. A reading
  * is taken at the start of each hour, so a transaction is held to the higher
  * of the readings before and after it: when the estimate moved within the
  * hour, the transaction gets the benefit of the doubt.
@@ -60,7 +62,9 @@ const HOUR = 3600
 export function compareTips(
   sent: readonly SentTx[],
   hourly: readonly HourlyTip[],
+  tier: GasFeesTier,
 ): TipComparison {
+  const key = `${tier}TipGwei` as const
   const byHour = new Map(hourly.map((h) => [h.timestamp, h]))
   const skipped = { highTip: 0, forwarder: 0, noEstimate: 0 }
   const txs: ComparedTx[] = []
@@ -80,18 +84,15 @@ export function compareTips(
       continue
     }
     const after = byHour.get(hourStart + HOUR)
-    const fastTipGwei = Math.max(
-      before.fastTipGwei,
-      after?.fastTipGwei ?? before.fastTipGwei,
-    )
+    const ourTipGwei = Math.max(before[key], after?.[key] ?? before[key])
     const usdPerGwei = tx.gasUsed * 1e-9 * before.ethUsd
     txs.push({
       hash: tx.hash,
       timestamp: tx.timestamp,
       tipGwei: tx.tipGwei,
-      fastTipGwei,
+      ourTipGwei,
       tipUsd: tx.tipGwei * usdPerGwei,
-      aboveUsd: Math.max(0, tx.tipGwei - fastTipGwei) * usdPerGwei,
+      aboveUsd: Math.max(0, tx.tipGwei - ourTipGwei) * usdPerGwei,
     })
   }
   return {
