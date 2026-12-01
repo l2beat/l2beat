@@ -28,6 +28,7 @@ import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
@@ -39,6 +40,7 @@ import {
   formatMetricDate,
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
+import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
   type LiquidStakingChartData,
@@ -125,13 +127,7 @@ export function LiquidStakingCharts({
           range={range}
           frame={ChartCard}
         />
-        <CostOfExitChart
-          projectSeries={projectSeries}
-          hiddenKeys={unreviewedKeys}
-          range={range}
-          description={ALL_ROUTES_COST_OF_EXIT.chart}
-          frame={ChartCard}
-        />
+        <CostOfExitHeatmapCard projectSeries={projectSeries} range={range} />
       </div>
     </div>
   )
@@ -349,15 +345,54 @@ function withProjectValues(
   return hasValue ? data : []
 }
 
+function CostOfExitHeatmapCard({
+  projectSeries,
+  range,
+}: {
+  projectSeries: LiquidStakingChartSeries[]
+  range: ChartRange
+}) {
+  const trpc = useTRPC()
+  const { data, isLoading, isPlaceholderData } = useChartQuery(
+    trpc.defi.liquidStakingCostOfExitChart,
+    { range },
+  )
+  return (
+    <ChartCard
+      title="Cost of exit"
+      description={ALL_ROUTES_COST_OF_EXIT.chart}
+      className="flex flex-col"
+      // As tall as the yield chart beside it, however many protocols: the
+      // rows scroll inside instead of growing the card.
+      bodyClassName="relative min-h-[228px] flex-1 2xl:min-h-[258px] [&>div]:absolute [&>div]:inset-0"
+      // A cell is a day, so the range runs to the end of the last one.
+      timeRange={getChartTimeRangeFromData(data, { bucket: 'day' })}
+      isPlaceholderData={isPlaceholderData}
+    >
+      <CostOfExitHeatmap
+        projectSeries={projectSeries}
+        data={data}
+        isLoading={isLoading}
+        isPlaceholderData={isPlaceholderData}
+      />
+    </ChartCard>
+  )
+}
+
 function ChartCard({
   title,
   description,
   timeRange,
   isPlaceholderData,
   children,
-}: LiquidStakingChartFrameProps) {
+  className,
+  bodyClassName,
+}: LiquidStakingChartFrameProps & {
+  className?: string
+  bodyClassName?: string
+}) {
   return (
-    <PrimaryCard>
+    <PrimaryCard className={className}>
       <ChartCardHeader
         title={title}
         subtitle={
@@ -375,7 +410,7 @@ function ChartCard({
           />
         }
       />
-      <div className="mt-4">{children}</div>
+      <div className={cn('mt-4', bodyClassName)}>{children}</div>
     </PrimaryCard>
   )
 }

@@ -142,6 +142,14 @@
   --chart-stacked-yellow: #ffc300;
   --chart-stacked-purple: #9576d1;
   --chart-stacked-blue: #3385ff;
+
+  /* Cost of exit bands, cheapest first: the rosette's good, warning and bad
+     fills (green-300, yellow-200, orange-600) with a step between each. */
+  --chart-exit-1: #4eab58;
+  --chart-exit-2: color-mix(in oklch, var(--chart-exit-1), var(--chart-exit-3));
+  --chart-exit-3: #ffc107;
+  --chart-exit-4: #ff8b36;
+  --chart-exit-5: #f94a24;
 }
 
 .dark {
@@ -193,6 +201,8 @@
   --chart-stacked-yellow: #ffc300;
   --chart-stacked-purple: #9576d1;
   --chart-stacked-blue: #3385ff;
+
+  --chart-exit-1: #50e35f;
 }
 
 /* The home page's theme: the colours of the social post designs. Ink text,
