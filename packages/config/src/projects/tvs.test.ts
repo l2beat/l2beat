@@ -1,6 +1,8 @@
 import { assert, ProjectId, TokenId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { getProjects } from '../processing/getProjects'
+import generated from '../tokens/generated.json'
+import { GeneratedToken } from '../tokens/types'
 import {
   type AmountFormula,
   BalanceOfEscrowsAmountFormulaSchema,
@@ -9,6 +11,7 @@ import {
   isOnchainAmountFormula,
   ProjectTvsConfigSchema,
 } from '../types'
+import { checkTvsConfigs, type TvsViolation } from '../utils/tvsConfigChecks'
 
 type FormulaTest = (formula: Formula) => void
 
@@ -109,19 +112,14 @@ describe('tvs', () => {
           }
         }
 
-        // CalculationFormula have at least two arguments (diff has max two)
+        // CalculationFormula have at least two arguments. A diff may have
+        // more: ValueService subtracts every argument after the first.
         const hasCorrectNumberOfArguments: FormulaTest = (formula) => {
           if (formula.type === 'calculation') {
             assert(
               formula.arguments.length > 1,
               `Wrong number of arguments for token ${token.id}`,
             )
-            if (formula.operator === 'diff') {
-              assert(
-                (formula.arguments.length = 2),
-                `Wrong number of arguments for token ${token.id}`,
-              )
-            }
           }
         }
 
@@ -168,9 +166,14 @@ describe('tvs', () => {
 
         // chain.untilTimestamp (set when a project is archived) is not applied
         // at runtime, so an onchain leg without its own cutoff keeps polling
-        // the stopped chain's RPC forever. Regenerate tvs.json after archiving.
+        // the stopped chain's RPC forever, and a circulatingSupply leg keeps
+        // counting the token on a chain that no longer exists. Regenerate
+        // tvs.json after archiving.
         const untilBeforeChainCutoff: FormulaTest = (formula) => {
-          if (isOnchainAmountFormula(formula)) {
+          if (
+            isOnchainAmountFormula(formula) ||
+            formula.type === 'circulatingSupply'
+          ) {
             const chainUntil = chainUntilTimestamps.get(formula.chain)
             if (chainUntil !== undefined) {
               assert(
@@ -213,6 +216,61 @@ describe('tvs', () => {
     })
   }
 })
+
+// Suspected data bugs that the checks found when they were added on
+// 2026-12-01. Each fix is a data decision, so it waits for a person. When you
+// fix one, delete its line. The test fails while a listed line no longer fires.
+const PENDING_DATA_FIXES: Record<string, string> = {
+  // Same pattern as cbETH (16ef2fedff) and eETH (fbbee67f00): the token
+  // starts at its deployment, not at its first CoinGecko price.
+  'startsBeforePrice lido lido-stETH': '4 days before staked-ether is priced',
+  'startsBeforePrice rocketpool rocketpool-rETH':
+    '54 days before rocket-pool-eth is priced',
+  'startsBeforePrice starknet starknet-mRe7BTC':
+    '40 days before midas-mre7btc-2 is priced',
+  // The escrow got untilTimestamp in f16e1f98ae, tvs.json was not regenerated.
+  'outlivesEscrow zkfair zkfair-DAI': 'swept escrow still counted',
+  'outlivesEscrow zkfair zkfair-ETH': 'swept escrow still counted',
+  'outlivesEscrow zkfair zkfair-USDC': 'swept escrow still counted',
+  'outlivesEscrow zkfair zkfair-USDT': 'swept escrow still counted',
+  'outlivesEscrow zkfair zkfair-WBTC': 'swept escrow still counted',
+  'outlivesEscrow zkfair zkfair-ZKS': 'swept escrow still counted',
+  // The Blast leg ends, its valueForSummary const 0 does not. No value is
+  // miscounted, but the pair is out of step with what tvs:generate writes.
+  'outlivesOnchainLegs zklinknova zklinknova-ezETH-3': 'const leg has no end',
+  // Archived, but the chain has no untilTimestamp, so its own tokens keep
+  // reading it. The cutoff date is for a person to pick, not to infer.
+  'archivedChainWithoutCutoff kinto -': 'kinto-K reads the chain',
+  'archivedChainWithoutCutoff kroma -': 'KRO, M-BTC, WEMIX.e read the chain',
+  'archivedChainWithoutCutoff real -': 'real-USDC-1 reads the chain',
+  'archivedChainWithoutCutoff treasure -': 'ETH and MAGIC read the chain',
+}
+
+describe('tvs incident checks on current config', () => {
+  const violations = checkTvsConfigs(
+    getProjects(),
+    generated.tokens.map((token) => GeneratedToken.parse(token)),
+  )
+
+  it('finds no TVS data incident in current config', () => {
+    const unexpected = violations.filter(
+      (violation) => !(pendingKey(violation) in PENDING_DATA_FIXES),
+    )
+    expect(unexpected.map((violation) => violation.message)).toEqual([])
+  })
+
+  it('lists only pending fixes that still fail', () => {
+    const firing = new Set(violations.map(pendingKey))
+    const fixed = Object.keys(PENDING_DATA_FIXES).filter(
+      (key) => !firing.has(key),
+    )
+    expect(fixed).toEqual([])
+  })
+})
+
+function pendingKey(violation: TvsViolation): string {
+  return `${violation.check} ${violation.projectId} ${violation.tokenId ?? '-'}`
+}
 
 function testRecursive(
   formula: Formula | undefined,
