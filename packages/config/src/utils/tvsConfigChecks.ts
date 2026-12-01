@@ -180,8 +180,11 @@ function buildIndex(
     tokens: new Map(),
   }
   for (const token of generatedTokens) {
-    // A circulatingSupply token's listing is its first market cap, which no
-    // price precedes either, so it bounds both.
+    // A circulatingSupply token's listing is its first market cap. Its price
+    // can start earlier, but generated.json records no earlier time, so for
+    // an id listed only that way the market cap stands in for the first
+    // price. That can flag a leg that does have a price: start it at the
+    // market cap, or record the price start when the token is generated.
     keepEarliest(index.firstPrice, token)
     if (token.supply === 'circulatingSupply') {
       keepEarliest(index.firstMarketCap, token)
@@ -212,8 +215,8 @@ function checkLegStart(location: LegLocation, index: CheckIndex) {
   const since = leg.formula.sinceTimestamp
 
   const formula = leg.formula
-  // A circulatingSupply leg of its own price id answers to its first market
-  // cap below, which no price precedes.
+  // A circulatingSupply leg of its own price id answers to the market-cap
+  // check below, so one early start gives one message.
   const isOwnMarketCap =
     formula.type === 'circulatingSupply' && formula.apiId === leg.priceId
   const firstPrice = index.firstPrice.get(leg.priceId)
