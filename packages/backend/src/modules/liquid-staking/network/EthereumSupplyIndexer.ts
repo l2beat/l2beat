@@ -21,15 +21,18 @@ const MAX_DAYS = 60
  * ETH in existence at the start of 1 January 2024, from ultrasound.money's
  * supply series (https://ultrasound.money/api/v2/fees/supply-over-time,
  * `since_merge`): the balances of every execution account and validator, less
- * the ETH sent to the deposit contract.
+ * the deposits credited on the beacon chain. ethsupply.fyi, reconciled against
+ * a full-state count, puts the supply about 230 ETH higher through 2026.
  */
 export const SUPPLY_ANCHOR: EthereumSupplyDailyRecord = {
   timestamp: UnixTime.fromDate(new Date('2024-01-01T00:00:00Z')),
   supply: 120_181_893.908,
+  issuance: null,
+  burn: null,
 }
 
 /** Bump it when a fix changes what past days store. */
-const STORED_DATA_VERSION = '2'
+const STORED_DATA_VERSION = '3'
 
 interface EthereumSupplyIndexerDeps
   extends Omit<ManagedChildIndexerOptions, 'name' | 'minHeight'> {
@@ -44,9 +47,12 @@ interface EthereumSupplyIndexerDeps
 
 /**
  * ETH's supply as each UTC day starts: SUPPLY_ANCHOR, plus what validators
- * earned and less what blocks burned since. Since the Merge nothing else
- * creates or destroys ETH. A child of the staking indexer, as a day's
- * issuance is read from its rows: a height is the end of the last stored day.
+ * earned and less what blocks burned since. Since the Merge the only other
+ * change is a SELFDESTRUCT that burns a contract's own ETH, a few ETH since
+ * 2024, which this leaves out. Each row after the anchor also keeps the day
+ * before's issuance and burn, so it is written once, complete. A child of the
+ * staking indexer, as a day's issuance is read from its rows: a height is the
+ * end of the last stored day.
  */
 export class EthereumSupplyIndexer extends ManagedChildIndexer {
   constructor(
@@ -108,10 +114,13 @@ export class EthereumSupplyIndexer extends ManagedChildIndexer {
           cause: { day, start, end, burn },
         })
       }
-      change += getIssuance(start, end) - burn.burn
+      const issuance = getIssuance(start, end)
+      change += issuance - burn.burn
       records.push({
         timestamp: UnixTime(day + DAY),
-        supply: previous.supply + Number(change) / 1e18,
+        supply: previous.supply + toEth(change),
+        issuance: toEth(issuance),
+        burn: toEth(burn.burn),
       })
     }
     return records
@@ -133,6 +142,10 @@ export class EthereumSupplyIndexer extends ManagedChildIndexer {
     )
     return targetHeight
   }
+}
+
+function toEth(wei: bigint): number {
+  return Number(wei) / 1e18
 }
 
 /**
