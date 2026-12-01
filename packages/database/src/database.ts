@@ -1,6 +1,4 @@
-import type { LogConfig } from 'kysely'
-import type { PoolConfig } from 'pg'
-import { DatabaseClient } from './kysely'
+import { DatabaseClient, type DatabaseConfig } from './kysely'
 import { ActivityRepository } from './repositories/ActivityRepository'
 import { AggregatedInteropDeployedTokenRepository } from './repositories/AggregatedInteropDeployedTokenRepository'
 import { AggregatedInteropTokenRepository } from './repositories/AggregatedInteropTokenRepository'
@@ -71,7 +69,7 @@ import { getDatabaseStats } from './utils/getDatabaseStats'
 
 export type Database = ReturnType<typeof createDatabase>
 export function createDatabase(
-  config: PoolConfig & { log?: LogConfig; connectionString: string },
+  config: DatabaseConfig & { connectionString: string },
 ) {
   const db = new DatabaseClient({ ...config })
 

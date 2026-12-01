@@ -30,6 +30,7 @@ import { MetricsMiddleware } from './middlewares/MetricsMiddleware'
 import { RequestIdMiddleware } from './middlewares/RequestIdMiddleware'
 import { SafeSendHandler } from './middlewares/SafeSendHandler'
 import { loadPagePreloads } from './PagePreloads'
+import { flushLogsBeforeExit } from './processHealth'
 import { createApiRouter } from './routers/ApiRouter'
 import { createLegacyPathsRouter } from './routers/LegacyPathsRouter'
 import { createLlmsTxtRouter } from './routers/LlmsTxtRouter'
@@ -182,7 +183,10 @@ function stopOnShutdownSignal(server: Server, logger: Logger) {
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.once(signal, () => {
       logger.info(`Received ${signal}, shutting down`)
-      server.close(() => process.exit(0))
+      // Flushed so a deploy's restart is told apart from a crash in the logs
+      server.close(
+        () => void flushLogsBeforeExit().finally(() => process.exit(0)),
+      )
       setTimeout(() => process.exit(0), forceExitAfterMs).unref()
     })
   }
