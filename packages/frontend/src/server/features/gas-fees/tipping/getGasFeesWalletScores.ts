@@ -2,6 +2,7 @@ import type { GasFeesTier, GasFeesWallet } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getLogger } from '~/server/utils/logger'
 import { getMockWalletScores } from '../mock/mockWalletScores'
 
 /** The scorecard ranks over this long, so one busy hour or one odd read doesn't decide it */
@@ -32,9 +33,18 @@ export async function getGasFeesWalletScores(
   now = UnixTime.now(),
 ): Promise<GasFeesWalletScores | undefined> {
   if (env.MOCK) return getMockWalletScores(now)
-  const scores = await getDb().gasFeesWalletTipRead.getScores(
-    UnixTime(now - SCORECARD_DAYS * UnixTime.DAY),
-  )
+  const scores = await getDb()
+    .gasFeesWalletTipRead.getScores(
+      UnixTime(now - SCORECARD_DAYS * UnixTime.DAY),
+    )
+    .catch((error: unknown) => {
+      // A frontend deployed before the backend's migration (as PR previews on the production database are) has no table yet
+      if (!isUndefinedTable(error)) throw error
+      getLogger()
+        .for('getGasFeesWalletScores')
+        .warn('No wallet tip reads table, so no scorecard')
+      return []
+    })
   const kept = scores.filter((s) => s.reads >= MIN_READS)
   if (kept.length === 0) return undefined
   const byWallet = new Map<GasFeesWallet, GasFeesWalletScores['wallets'][0]>()
@@ -55,4 +65,14 @@ export async function getGasFeesWalletScores(
     to: Math.max(...kept.map((s) => s.lastReadAt)),
     wallets: [...byWallet.values()],
   }
+}
+
+/** Postgres's undefined_table: the table this query reads hasn't been created */
+function isUndefinedTable(error: unknown) {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'code' in error &&
+    error.code === '42P01'
+  )
 }
