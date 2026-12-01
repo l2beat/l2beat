@@ -34,6 +34,7 @@ import {
   type SentTxs,
 } from '../../utils/overpay/readSentTxs'
 import { Eyebrow } from '../Eyebrow'
+import { OverpayLoader, type OverpayProgress } from './OverpayLoader'
 import { TIER_LABELS } from './tiers'
 
 /** An ENS name: labels and dots, ending in a top-level name */
@@ -57,9 +58,17 @@ export function OverpaySection() {
   const tier = toTier(tierParam)
   const [draft, setDraft] = useState(addressParam)
   const invalid = draft.trim() !== '' && !isAddressInput(draft.trim())
+  const checkKey = checked?.toLowerCase()
+  const [progress, setProgress] = useState<{
+    key: string
+    progress: OverpayProgress
+  }>()
   const txsQuery = useQuery({
-    queryKey: ['gas-fees-overpay-txs', checked?.toLowerCase()],
-    queryFn: () => readOverpayTxs(checked ?? ''),
+    queryKey: ['gas-fees-overpay-txs', checkKey],
+    queryFn: () =>
+      readOverpayTxs(checked ?? '', (p) =>
+        setProgress({ key: checkKey ?? '', progress: p }),
+      ),
     enabled: checked !== undefined,
     staleTime: STALE_MS,
     retry: false,
@@ -80,6 +89,13 @@ export function OverpaySection() {
     [read, hours.length, hourlyQuery.data, tier],
   )
   const isFetching = txsQuery.isFetching || hourlyQuery.isFetching
+  const isError = txsQuery.isError || hourlyQuery.isError
+  const shownProgress: OverpayProgress =
+    read?.status === 'read'
+      ? { stage: 'comparing', txs: read.sent.txs }
+      : progress?.key === checkKey && progress
+        ? progress.progress
+        : { stage: 'reading', txs: [] }
 
   return (
     <section className="flex flex-col gap-4 border-divider border-t pt-6">
@@ -121,7 +137,8 @@ export function OverpaySection() {
       </form>
       {invalid && (
         <p className="text-negative text-sm">
-          An address is 0x and 40 hex characters; a name is like vitalik.eth.
+          An address is 0x and 40 hex characters, and an ENS name looks like
+          name.eth.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -144,8 +161,10 @@ export function OverpaySection() {
       {checked !== undefined && (
         <OverpayResult
           tier={tier}
-          isLoading={!result && isFetching}
-          isError={txsQuery.isError || hourlyQuery.isError}
+          // Also before the first fetch, as on the server render of a shared link
+          isLoading={!result && !isError}
+          progress={shownProgress}
+          isError={isError}
           result={result}
         />
       )}
@@ -156,22 +175,17 @@ export function OverpaySection() {
 function OverpayResult({
   tier,
   isLoading,
+  progress,
   isError,
   result,
 }: {
   tier: GasFeesTier
   isLoading: boolean
+  progress: OverpayProgress
   isError: boolean
   result: AddressOverpay | undefined
 }) {
-  if (isLoading) {
-    return (
-      <div
-        aria-hidden
-        className="h-[320px] animate-pulse rounded-lg bg-surface-secondary"
-      />
-    )
-  }
+  if (isLoading) return <OverpayLoader progress={progress} />
   if (isError || !result) {
     return (
       <p className="text-sm">
@@ -332,11 +346,19 @@ type OverpayTxs =
   | { status: 'read'; since: number; sent: SentTxs }
   | { status: 'notFound' }
 
-async function readOverpayTxs(input: string): Promise<OverpayTxs> {
+async function readOverpayTxs(
+  input: string,
+  onProgress: (progress: OverpayProgress) => void,
+): Promise<OverpayTxs> {
+  if (!ADDRESS.test(input)) onProgress({ stage: 'resolving', name: input })
   const address = await resolveAddress(input)
   if (!address) return { status: 'notFound' }
+  onProgress({ stage: 'reading', txs: [] })
   const since = UnixTime.now() - LOOKBACK_SECONDS
-  return { status: 'read', since, sent: await readSentTxs(address, since) }
+  const sent = await readSentTxs(address, since, (txs) =>
+    onProgress({ stage: 'reading', txs }),
+  )
+  return { status: 'read', since, sent }
 }
 
 function toOverpay(

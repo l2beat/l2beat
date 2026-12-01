@@ -579,6 +579,27 @@
   --animate-row-highlight: row-highlight 2.5s ease-in-out;
   --animate-row-highlight-no-opacity: row-highlight-no-opacity 2.5s ease-in-out;
   --animate-badge-dialog-loading: badge-dialog-loading 1.2s linear infinite;
+  --animate-tip-bar-grow: tip-bar-grow 0.5s var(--ease-out-quint) both;
+  --animate-tip-slot-wait: tip-slot-wait 1.6s ease-in-out infinite;
+
+  @keyframes tip-bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes tip-slot-wait {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
 
   @keyframes badge-dialog-loading {
     0% {

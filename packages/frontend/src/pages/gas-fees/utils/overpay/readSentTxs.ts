@@ -10,8 +10,9 @@ import type { SentTx } from './compareTips'
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2'
 /** Blockscout's name service: ENS names on chain 1 */
 const BENS = 'https://bens.services.blockscout.com/api/v1/1/domains'
-/** 50 transactions a page; 4 pages keep a lookup to a few seconds */
+/** 50 transactions a page; 4 pages keep a check to a few seconds */
 const MAX_PAGES = 4
+export const MAX_TXS = MAX_PAGES * 50
 const TIMEOUT_MS = 10_000
 
 export const ADDRESS = /^0x[0-9a-fA-F]{40}$/
@@ -66,6 +67,8 @@ export async function resolveAddress(
 export async function readSentTxs(
   address: string,
   since: number,
+  /** Called with every transaction read so far, after each page */
+  onPage?: (txs: SentTx[]) => void,
 ): Promise<SentTxs> {
   const infoJson = await getJson(`${BLOCKSCOUT}/addresses/${address}`)
   // An address that never sent or received anything
@@ -90,6 +93,7 @@ export async function readSentTxs(
       if (tx) txs.push(tx)
     }
     reachedSince = (txs.at(-1)?.timestamp ?? Number.POSITIVE_INFINITY) < since
+    onPage?.(txs.filter((t) => t.timestamp >= since))
   }
   return {
     txs: txs.filter((t) => t.timestamp >= since),
