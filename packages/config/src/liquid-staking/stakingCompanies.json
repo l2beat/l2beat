@@ -1,0 +1,192 @@
+{
+  "source": "Stakalytics (pintail.xyz/staking)",
+  "licence": "CC-BY-4.0",
+  "epoch": 492750,
+  "timestamp": 1796040023,
+  "totalEth": 44392198,
+  "validators": 755525,
+  "companies": [
+    {
+      "id": "bitmine",
+      "name": "BitMine",
+      "kind": "treasury_company",
+      "eth": 5385709,
+      "validators": 2895
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "kind": "exchange",
+      "eth": 3893424,
+      "validators": 115455
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "kind": "exchange",
+      "eth": 3321258,
+      "validators": 67491
+    },
+    {
+      "id": "okx",
+      "name": "OKX",
+      "kind": "exchange",
+      "eth": 808050,
+      "validators": 5937
+    },
+    {
+      "id": "everstake",
+      "name": "Everstake",
+      "kind": "staking_provider",
+      "eth": 541664,
+      "validators": 16927
+    },
+    {
+      "id": "bitcoin-suisse",
+      "name": "Bitcoin Suisse",
+      "kind": "broker",
+      "eth": 478592,
+      "validators": 14956
+    },
+    {
+      "id": "figment",
+      "name": "Figment",
+      "kind": "staking_provider",
+      "eth": 439745,
+      "validators": 1772
+    },
+    {
+      "id": "liquid-collective",
+      "name": "Liquid Collective",
+      "kind": "liquid_staking_protocol",
+      "eth": 276576,
+      "validators": 8643
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kind": "exchange",
+      "eth": 235182,
+      "validators": 3202
+    },
+    {
+      "id": "mantle",
+      "name": "Mantle",
+      "kind": "liquid_staking_protocol",
+      "eth": 194560,
+      "validators": 6080
+    },
+    {
+      "id": "kiln",
+      "name": "Kiln",
+      "kind": "staking_provider",
+      "eth": 188864,
+      "validators": 5902
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "kind": "exchange",
+      "eth": 182912,
+      "validators": 5716
+    },
+    {
+      "id": "kelp",
+      "name": "Kelp DAO",
+      "kind": "liquid_restaking_protocol",
+      "eth": 143328,
+      "validators": 4479
+    },
+    {
+      "id": "coinspot",
+      "name": "CoinSpot",
+      "kind": "exchange",
+      "eth": 137696,
+      "validators": 4303
+    },
+    {
+      "id": "galaxy",
+      "name": "Galaxy",
+      "kind": "node_operator",
+      "eth": 121693,
+      "validators": 98
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "kind": "exchange",
+      "eth": 121280,
+      "validators": 3790
+    },
+    {
+      "id": "golem-foundation",
+      "name": "Golem Foundation",
+      "kind": "foundation",
+      "eth": 100354,
+      "validators": 2711
+    },
+    {
+      "id": "attestant",
+      "name": "Attestant",
+      "kind": "staking_provider",
+      "eth": 99348,
+      "validators": 66
+    },
+    {
+      "id": "bitbank",
+      "name": "bitbank",
+      "kind": "exchange",
+      "eth": 81429,
+      "validators": 80
+    },
+    {
+      "id": "etoro",
+      "name": "eToro",
+      "kind": "broker",
+      "eth": 74944,
+      "validators": 2342
+    },
+    {
+      "id": "ethereum-foundation",
+      "name": "Ethereum Foundation",
+      "kind": "foundation",
+      "eth": 69632,
+      "validators": 34
+    },
+    {
+      "id": "dappnode",
+      "name": "Dappnode",
+      "kind": "provider",
+      "eth": 69024,
+      "validators": 34
+    },
+    {
+      "id": "bitvavo",
+      "name": "Bitvavo",
+      "kind": "exchange",
+      "eth": 63784,
+      "validators": 522
+    },
+    {
+      "id": "bitfinex",
+      "name": "Bitfinex",
+      "kind": "exchange",
+      "eth": 52096,
+      "validators": 1628
+    },
+    {
+      "id": "bitstamp",
+      "name": "Bitstamp",
+      "kind": "exchange",
+      "eth": 50144,
+      "validators": 1567
+    },
+    {
+      "id": "frax",
+      "name": "Frax Finance",
+      "kind": "liquid_staking_protocol",
+      "eth": 45056,
+      "validators": 1408
+    }
+  ]
+}

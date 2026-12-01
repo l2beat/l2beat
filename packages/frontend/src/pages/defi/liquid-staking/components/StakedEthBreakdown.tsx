@@ -3,6 +3,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingStatsEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
@@ -15,6 +16,10 @@ import {
   operatorUnitName,
 } from '~/server/features/defi/liquid-staking/getLiquidStakingOperators'
 import type { LiquidStakingEthStaked } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+import type {
+  StakingCompanies,
+  StakingCompanyShare,
+} from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
@@ -30,6 +35,9 @@ import {
 } from '../liquidStakingMetrics'
 
 const OTHER_STAKERS_LABEL = 'Other stakers'
+/** One neutral colour for every company: the protocols keep the colours. */
+const COMPANY_COLOR = 'var(--secondary)'
+const STAKALYTICS_URL = 'https://pintail.xyz/staking/treemap/'
 const LIDO_ID = 'lido'
 /** The block under the pointer keeps its colour while the rest of the bar fades. */
 const HIGHLIGHT_ON_HOVER =
@@ -46,6 +54,11 @@ interface Segment {
   operators?: LiquidStakingOperators
 }
 
+/** A company's block, as wide as the room the protocols leave allows. */
+interface CompanyBlock extends StakingCompanyShare {
+  share: number
+}
+
 type StakedEthBarEntry = Pick<
   LiquidStakingStatsEntry,
   'id' | 'name' | 'shortName' | 'stakedEthShare' | 'operators'
@@ -55,9 +68,11 @@ type StakedEthBarEntry = Pick<
 export function StakedEthBreakdown({
   entries,
   ethStaked,
+  companies,
 }: {
   entries: StakedEthBarEntry[]
   ethStaked: LiquidStakingEthStaked
+  companies?: StakingCompanies
 }) {
   return (
     <PrimaryCard className="max-md:border-divider max-md:border-b md:mt-4">
@@ -73,7 +88,7 @@ export function StakedEthBreakdown({
             <TooltipContent className="max-w-80">
               <p>
                 {ETH_STAKED_TOOLTIP} The bar splits it between the liquid
-                staking protocols below.
+                staking protocols below and the largest companies that stake.
               </p>
               <p className="mt-2">{STAKED_ETH_BAR_SOURCE}</p>
               <p className="mt-2">{STAKED_ETH_BAR_NOTE}</p>
@@ -87,7 +102,11 @@ export function StakedEthBreakdown({
           as of {formatTimestamp(ethStaked.timestamp, { mode: 'date' })}
         </p>
       </div>
-      <StakedEthBar entries={entries} ethStaked={ethStaked} />
+      <StakedEthBar
+        entries={entries}
+        ethStaked={ethStaked}
+        companies={companies}
+      />
     </PrimaryCard>
   )
 }
@@ -99,12 +118,15 @@ export function StakedEthBreakdown({
 export function StakedEthBar({
   entries,
   ethStaked,
+  companies,
   className,
 }: {
   className?: string
   /** In the order of the page's charts, so each colour matches its line. */
   entries: StakedEthBarEntry[]
   ethStaked: LiquidStakingEthStaked
+  /** The largest stakers outside the protocols, after them on the bar. */
+  companies?: StakingCompanies
 }) {
   // Colours by position in the full list, as the charts pick them.
   const colors = generateAccessibleColors(entries.length)
@@ -133,11 +155,24 @@ export function StakedEthBar({
     segments.reduce((sum, segment) => sum + segment.share, 0),
     1,
   )
-  const otherShare = 1 - trackedShare
+  const companyBlocks = fitCompanies(
+    companies?.companies ?? [],
+    1 - trackedShare,
+  )
+  const otherShare = Math.max(
+    0,
+    1 -
+      trackedShare -
+      companyBlocks.reduce((sum, company) => sum + company.share, 0),
+  )
 
   return (
     <div className={className}>
-      <StakeBar segments={segments} otherShare={otherShare} />
+      <StakeBar
+        segments={segments}
+        companies={companyBlocks}
+        otherShare={otherShare}
+      />
 
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-label-value-13">
         {segments.map((segment) => (
@@ -156,6 +191,15 @@ export function StakedEthBar({
             }
           />
         ))}
+        {companyBlocks.map((company) => (
+          <LegendItem
+            key={company.id}
+            color={COMPANY_COLOR}
+            name={company.name}
+            share={company.share}
+            detail={company.kind}
+          />
+        ))}
         <LegendItem
           color="var(--surface-tertiary)"
           name={OTHER_STAKERS_LABEL}
@@ -165,6 +209,9 @@ export function StakedEthBar({
       </ul>
 
       <OperatorsNote segments={segments} />
+      {companies && companyBlocks.length > 0 && (
+        <CompaniesNote timestamp={companies.timestamp} />
+      )}
 
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 border-divider border-t pt-3 text-label-value-13">
         {CONSENSUS_THRESHOLDS.map((threshold) => (
@@ -193,14 +240,19 @@ export function StakedEthBar({
 
 function StakeBar({
   segments,
+  companies,
   otherShare,
 }: {
   segments: Segment[]
+  companies: CompanyBlock[]
   otherShare: number
 }) {
   const label = [
     ...segments.map(
       (segment) => `${segment.name} ${formatPercent(segment.share)}`,
+    ),
+    ...companies.map(
+      (company) => `${company.name} ${formatPercent(company.share)}`,
     ),
     `${OTHER_STAKERS_LABEL} ${formatPercent(otherShare)}`,
   ].join(', ')
@@ -251,6 +303,9 @@ function StakeBar({
             </Tooltip>
           ),
         )}
+        {companies.map((company) => (
+          <CompanySegment key={company.id} company={company} />
+        ))}
         {otherShare > 0 && (
           <Tooltip>
             <TooltipTrigger
@@ -263,8 +318,9 @@ function StakeBar({
             </TooltipTrigger>
             <TooltipContent className="max-w-72">
               {OTHER_STAKERS_LABEL}: {formatPercent(otherShare)} of staked ETH.
-              Everyone who stakes outside the protocols listed here, such as
-              solo stakers, exchanges and other staking services.
+              {companies.length > 0
+                ? ' Everyone else, such as solo stakers, smaller companies and stake no source ties to a company with confidence.'
+                : ' Everyone who stakes outside the protocols listed here, such as solo stakers, exchanges and other staking services.'}
             </TooltipContent>
           </Tooltip>
         )}
@@ -425,6 +481,70 @@ function OperatorsNote({ segments }: { segments: Segment[] }) {
       largest named operator across them, {largest.name} (
       {largest.protocols.join(', ')}), runs{' '}
       {formatPercent(largest.stakedEthShare)} of staked ETH.
+    </p>
+  )
+}
+
+/** The largest first, each cut to the room still left on the bar. */
+function fitCompanies(
+  companies: StakingCompanyShare[],
+  room: number,
+): CompanyBlock[] {
+  const blocks: CompanyBlock[] = []
+  let left = room
+  for (const company of companies) {
+    if (left <= 0) break
+    const share = Math.min(company.stakedEthShare, left)
+    blocks.push({ ...company, share })
+    left -= share
+  }
+  return blocks
+}
+
+function CompanySegment({ company }: { company: CompanyBlock }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        asChild
+        disabledOnTouch
+        aria-label={`${company.name}: ${formatPercent(company.share)}`}
+      >
+        <div
+          className={cn(
+            'h-full border-surface-primary border-r',
+            HIGHLIGHT_ON_HOVER,
+          )}
+          style={{
+            width: `${company.share * 100}%`,
+            backgroundColor: COMPANY_COLOR,
+          }}
+        />
+      </TooltipTrigger>
+      <TooltipContent className="max-w-72">
+        <p className="font-medium">{company.name}</p>
+        <p className="text-secondary first-letter:uppercase">{company.kind}</p>
+        <p className="mt-1">
+          {formatEthStaked(company.eth)}: {formatPercent(company.share)} of
+          staked ETH
+        </p>
+        {company.withoutToken && (
+          <p className="text-secondary">
+            Without the ETH behind {company.withoutToken}, shown on its own.
+          </p>
+        )}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** Where the companies come from, credited as the data's licence asks. */
+function CompaniesNote({ timestamp }: { timestamp: number }) {
+  return (
+    <p className="mt-1 text-label-value-13 text-secondary leading-5">
+      Companies from <CustomLink href={STAKALYTICS_URL}>Stakalytics</CustomLink>{' '}
+      (CC BY 4.0) on {formatTimestamp(timestamp, { mode: 'date' })}, counting
+      only stake tied to them by contracts or recorded evidence, so each is a
+      floor.
     </p>
   )
 }

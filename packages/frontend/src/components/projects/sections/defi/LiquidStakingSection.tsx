@@ -99,6 +99,7 @@ const initialSorting: SortingState = [{ id: TVL_COLUMN_ID, desc: true }]
 export function LiquidStakingSection({
   entries,
   ethStaked,
+  stakingCompanies,
   ...sectionProps
 }: LiquidStakingSectionProps) {
   const [sorting, setSorting] = useState<SortingState>(initialSorting)
@@ -150,7 +151,8 @@ export function LiquidStakingSection({
                 <p>
                   {ETH_STAKED_TOOLTIP} Latest value from{' '}
                   {formatTimestamp(ethStaked.timestamp, { mode: 'date' })}. The
-                  bar splits it between the liquid staking protocols below.
+                  bar splits it between the liquid staking protocols below and
+                  the largest companies that stake.
                 </p>
                 <p className="mt-2">{STAKED_ETH_BAR_SOURCE}</p>
                 <p className="mt-2">{STAKED_ETH_BAR_NOTE}</p>
@@ -163,6 +165,7 @@ export function LiquidStakingSection({
         <StakedEthBar
           entries={entries}
           ethStaked={ethStaked}
+          companies={stakingCompanies}
           className="mb-6"
         />
       )}
