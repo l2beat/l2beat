@@ -24,6 +24,17 @@ export const ALL_ROUTES_COST_OF_EXIT: CostOfExitDescription = {
   chart: ALL_ROUTES_TOOLTIP,
 }
 
+/**
+ * Whether any exit route of the protocol is read: its own exit or a market
+ * quote. Without one, its cost of exit is never priced.
+ */
+export function hasTrackedExit(tracking: ProjectLiquidStakingTracking) {
+  return (
+    getProtocolRoutes(tracking.contracts.type).routes.length > 0 ||
+    tracking.marketQuotes.length > 0
+  )
+}
+
 /** The cost of exit of one protocol, naming only the routes it has. */
 export function getCostOfExitDescription(
   tracking: ProjectLiquidStakingTracking,

@@ -35,6 +35,7 @@ import { COST_OF_EXIT_METRIC, formatMetricDate } from '../liquidStakingMetrics'
 import type { LiquidStakingChartSeries } from './LiquidStakingLineChart'
 
 const ROW_GAP = 3
+const EXIT_NOT_TRACKED = 'Exit not tracked'
 /** Between the labels and the rows. */
 const LABEL_GAP = 8
 /**
@@ -55,11 +56,14 @@ const TICK_GAP = 8
  */
 export function CostOfExitHeatmap({
   projectSeries,
+  untrackedExitKeys,
   data,
   isLoading,
   isPlaceholderData,
 }: {
   projectSeries: LiquidStakingChartSeries[]
+  /** Protocols none of whose exit routes are read, so never priced. */
+  untrackedExitKeys: string[]
   data: LiquidStakingCostOfExitPoint[] | undefined
   isLoading: boolean
   isPlaceholderData: boolean
@@ -85,6 +89,7 @@ export function CostOfExitHeatmap({
           rows={rows}
           days={data.map((point) => point.timestamp)}
           labels={projectSeries}
+          untrackedExit={new Set(untrackedExitKeys)}
           isPlaceholderData={isPlaceholderData}
         />
       ) : (
@@ -120,12 +125,14 @@ function HeatmapPlot({
   rows,
   days,
   labels,
+  untrackedExit,
   isPlaceholderData,
 }: {
   rows: HeatmapRow[]
   /** The start of each day, one per cell. */
   days: number[]
   labels: LiquidStakingChartSeries[]
+  untrackedExit: Set<string>
   isPlaceholderData: boolean
 }) {
   const labelsRef = useRef<HTMLDivElement>(null)
@@ -243,29 +250,42 @@ function HeatmapPlot({
               onPointerMove={onPointerMove}
               onPointerDown={onPointerMove}
             >
-              {rows.map((row) => (
-                <svg
-                  key={row.key}
-                  className="block w-full flex-1 basis-0 overflow-hidden rounded"
-                  style={rowStyle}
-                  viewBox={`0 0 ${days.length} 1`}
-                  preserveAspectRatio="none"
-                  aria-hidden
-                >
-                  {row.segments.map((segment, i) => (
-                    <rect
-                      key={segment.start}
-                      x={segment.start}
-                      // Each run reaches under the next, so no seam shows.
-                      width={
-                        segment.length + (i < row.segments.length - 1 ? 0.5 : 0)
-                      }
-                      height={1}
-                      fill={segment.band.color}
-                    />
-                  ))}
-                </svg>
-              ))}
+              {rows.map((row) =>
+                // Grey all along like a row without a priced exit, but named:
+                // nothing was measured, which says nothing about the exit.
+                untrackedExit.has(row.key) ? (
+                  <div
+                    key={row.key}
+                    className="flex flex-1 basis-0 items-center justify-center rounded bg-surface-secondary font-medium text-2xs text-secondary leading-none"
+                    style={rowStyle}
+                  >
+                    {EXIT_NOT_TRACKED}
+                  </div>
+                ) : (
+                  <svg
+                    key={row.key}
+                    className="block w-full flex-1 basis-0 overflow-hidden rounded"
+                    style={rowStyle}
+                    viewBox={`0 0 ${days.length} 1`}
+                    preserveAspectRatio="none"
+                    aria-hidden
+                  >
+                    {row.segments.map((segment, i) => (
+                      <rect
+                        key={segment.start}
+                        x={segment.start}
+                        // Each run reaches under the next, so no seam shows.
+                        width={
+                          segment.length +
+                          (i < row.segments.length - 1 ? 0.5 : 0)
+                        }
+                        height={1}
+                        fill={segment.band.color}
+                      />
+                    ))}
+                  </svg>
+                ),
+              )}
             </div>
             {active && (
               <div
@@ -299,6 +319,7 @@ function HeatmapPlot({
             day={activeDay}
             hoveredKey={hoveredRow !== null ? rows[hoveredRow]?.key : undefined}
             labels={labels}
+            untrackedExit={untrackedExit}
           />
         )}
       </div>
@@ -312,23 +333,27 @@ function HeatmapTooltip({
   day,
   hoveredKey,
   labels,
+  untrackedExit,
 }: {
   rows: HeatmapRow[]
   index: number
   day: number
   hoveredKey: string | undefined
   labels: LiquidStakingChartSeries[]
+  untrackedExit: Set<string>
 }) {
   const entries = rows
     .map((row) => ({
       key: row.key,
       value: row.values[index] ?? null,
       estimated: row.estimated.has(index),
+      untracked: untrackedExit.has(row.key),
     }))
     .sort(
       (a, b) =>
         (a.value ?? Number.POSITIVE_INFINITY) -
-        (b.value ?? Number.POSITIVE_INFINITY),
+          (b.value ?? Number.POSITIVE_INFINITY) ||
+        Number(a.untracked) - Number(b.untracked),
     )
 
   return (
@@ -354,10 +379,12 @@ function HeatmapTooltip({
               label={labels.find((label) => label.key === entry.key)?.label}
             >
               <span className="whitespace-nowrap font-medium text-label-value-15 text-primary tabular-nums">
-                {entry.value === null
-                  ? NO_PRICED_EXIT.label
-                  : // ~ marks a value that counts requests still queued.
-                    `${entry.estimated ? '~' : ''}${formatDays(entry.value)}`}
+                {entry.untracked
+                  ? EXIT_NOT_TRACKED
+                  : entry.value === null
+                    ? NO_PRICED_EXIT.label
+                    : // ~ marks a value that counts requests still queued.
+                      `${entry.estimated ? '~' : ''}${formatDays(entry.value)}`}
               </span>
             </TooltipRow>
           ))}

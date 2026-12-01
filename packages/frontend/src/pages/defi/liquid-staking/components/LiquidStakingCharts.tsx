@@ -79,7 +79,8 @@ export function LiquidStakingCharts({
   tvlLatest,
   defaultRange,
 }: {
-  projects: (LiquidStakingChartProject & Pick<LiquidStakingEntry, 'risks'>)[]
+  projects: (LiquidStakingChartProject &
+    Pick<LiquidStakingEntry, 'risks' | 'hasTrackedExit'>)[]
   tvlLatest: CompleteTvlBreakdown | undefined
   defaultRange: ChartRange
 }) {
@@ -90,6 +91,13 @@ export function LiquidStakingCharts({
     () =>
       projects
         .filter((project) => project.risks === undefined)
+        .map((project) => project.id),
+    [projects],
+  )
+  const untrackedExitKeys = useMemo(
+    () =>
+      projects
+        .filter((project) => !project.hasTrackedExit)
         .map((project) => project.id),
     [projects],
   )
@@ -127,7 +135,11 @@ export function LiquidStakingCharts({
           range={range}
           frame={ChartCard}
         />
-        <CostOfExitHeatmapCard projectSeries={projectSeries} range={range} />
+        <CostOfExitHeatmapCard
+          projectSeries={projectSeries}
+          untrackedExitKeys={untrackedExitKeys}
+          range={range}
+        />
       </div>
     </div>
   )
@@ -347,9 +359,11 @@ function withProjectValues(
 
 function CostOfExitHeatmapCard({
   projectSeries,
+  untrackedExitKeys,
   range,
 }: {
   projectSeries: LiquidStakingChartSeries[]
+  untrackedExitKeys: string[]
   range: ChartRange
 }) {
   const trpc = useTRPC()
@@ -371,6 +385,7 @@ function CostOfExitHeatmapCard({
     >
       <CostOfExitHeatmap
         projectSeries={projectSeries}
+        untrackedExitKeys={untrackedExitKeys}
         data={data}
         isLoading={isLoading}
         isPlaceholderData={isPlaceholderData}

@@ -4,6 +4,7 @@ import { expect } from 'earl'
 import {
   ALL_ROUTES_COST_OF_EXIT,
   getCostOfExitDescription,
+  hasTrackedExit,
 } from './costOfExitDescription'
 
 describe(getCostOfExitDescription.name, () => {
@@ -73,6 +74,34 @@ describe(getCostOfExitDescription.name, () => {
     })
 
     expect(tooltip).not.toInclude('~')
+  })
+})
+
+describe(hasTrackedExit.name, () => {
+  it('is false without its own exit read or a quote', () => {
+    const rate = {
+      type: 'rate' as const,
+      token: ADDRESS,
+      symbol: 'xETH',
+      rate: {
+        address: ADDRESS,
+        method: 'function getRate() view returns (uint256)',
+      },
+    }
+    expect(hasTrackedExit({ contracts: rate, marketQuotes: [] })).toEqual(false)
+    expect(hasTrackedExit({ contracts: rate, marketQuotes: [POOL] })).toEqual(
+      true,
+    )
+    expect(
+      hasTrackedExit({
+        contracts: {
+          type: 'lido',
+          stETH: ADDRESS,
+          withdrawalQueue: ADDRESS,
+        },
+        marketQuotes: [],
+      }),
+    ).toEqual(true)
   })
 })
 
