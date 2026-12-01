@@ -101,6 +101,61 @@ describe(AnalysisLookahead.name, () => {
     expect(graph.asked).toEqual([`${A} `, `${B} `, `${C} `])
   })
 
+  it('does not analyze twice what the engine asks for while it goes ahead to it', async () => {
+    const graph = fakeAnalyzer({ [A]: [B], [B]: [] })
+    const lookahead = new AnalysisLookahead(config(), graph.analyze)
+
+    const engines = lookahead.analysisOf(B, new Set())
+    lookahead.followAhead(
+      { ...EMPTY_ANALYZED_CONTRACT, address: A, relatives: { [B]: new Set() } },
+      1,
+    )
+    await engines
+    await graph.settled()
+
+    expect(graph.asked).toEqual([`${B} `])
+  })
+
+  it('settles once every analysis made ahead, and every one those start, is done', async () => {
+    const graph = fakeAnalyzer({ [A]: [B], [B]: [C], [C]: [] })
+    const lookahead = new AnalysisLookahead(config(), graph.analyze)
+
+    lookahead.followAhead(await lookahead.analysisOf(A, new Set()), 1)
+    await lookahead.settled()
+
+    expect(graph.finished).toEqual([A, B, C])
+  })
+
+  // Method: B made ahead fails at once; the engine then analyzes B itself,
+  // slowly. That replaces B's entry rather than adding one, and settled()
+  // must still wait for it.
+  it('settles only once the engine analyzed again what failed ahead', async () => {
+    let attempts = 0
+    let retryDone = false
+    const analyze = async (address: ChainSpecificAddress) => {
+      if (address === B && attempts++ === 0) {
+        throw new Error('B failed ahead')
+      }
+      if (address === B) {
+        await new Promise((resolve) => setTimeout(resolve, 20))
+        retryDone = true
+      }
+      return { ...EMPTY_ANALYZED_CONTRACT, address, relatives: {} }
+    }
+    const lookahead = new AnalysisLookahead(config(), analyze)
+
+    lookahead.followAhead(
+      { ...EMPTY_ANALYZED_CONTRACT, address: A, relatives: { [B]: new Set() } },
+      1,
+    )
+    await new Promise((resolve) => setImmediate(resolve))
+    const engines = lookahead.analysisOf(B, new Set())
+    await lookahead.settled()
+
+    expect(retryDone).toEqual(true)
+    await engines
+  })
+
   it('does not go ahead from an EOA', async () => {
     const graph = fakeAnalyzer({})
     const lookahead = new AnalysisLookahead(config(), graph.analyze)
@@ -122,6 +177,7 @@ function fakeAnalyzer(
   failing = new Set<ChainSpecificAddress>(),
 ) {
   const asked: string[] = []
+  const finished: ChainSpecificAddress[] = []
   const running: Promise<unknown>[] = []
   const analyze = (
     address: ChainSpecificAddress,
@@ -132,6 +188,7 @@ function fakeAnalyzer(
       if (failing.has(address)) {
         throw new Error(`${address} failed`)
       }
+      finished.push(address)
       return {
         ...EMPTY_ANALYZED_CONTRACT,
         address,
@@ -151,5 +208,5 @@ function fakeAnalyzer(
       await new Promise((resolve) => setImmediate(resolve))
     }
   }
-  return { asked, analyze, settled }
+  return { asked, finished, analyze, settled }
 }

@@ -30,6 +30,9 @@ export type AnalyzeAddress = (
 export class AnalysisLookahead {
   private readonly started = new Map<string, Promise<Analysis | undefined>>()
   private readonly addressesAhead = new Set<string>()
+  // Every analysis ever started. `started` replaces a failed analysis made
+  // ahead with the engine's own, which `settled` must wait for too.
+  private readonly everStarted: Promise<unknown>[] = []
 
   constructor(
     private readonly config: StructureConfig,
@@ -42,14 +45,35 @@ export class AnalysisLookahead {
     templates: Set<string>,
   ): Promise<Analysis> {
     const key = analysisKey(address, templates)
-    const ahead = await this.started.get(key)
-    if (ahead !== undefined) {
-      assert(ahead.address === address, 'Analysis of another address')
-      return ahead
+    const pending = this.started.get(key)
+    if (pending !== undefined) {
+      const ahead = await pending
+      if (ahead !== undefined) {
+        assert(ahead.address === address, 'Analysis of another address')
+        return ahead
+      }
     }
+    // Registered before any await, so that a followAhead meanwhile does
+    // not start the same analysis again.
     const analysis = this.analyze(address, templates)
-    this.started.set(key, forgetFailure(analysis))
+    this.track(key, forgetFailure(analysis))
     return analysis
+  }
+
+  /**
+   * Waits for every analysis started, ahead or not, including those their
+   * results start ahead in turn.
+   */
+  async settled(): Promise<void> {
+    for (let count = -1; count !== this.everStarted.length; ) {
+      count = this.everStarted.length
+      await Promise.all(this.everStarted)
+    }
+  }
+
+  private track(key: string, analysis: Promise<Analysis | undefined>): void {
+    this.started.set(key, analysis)
+    this.everStarted.push(analysis)
   }
 
   /**
@@ -77,7 +101,7 @@ export class AnalysisLookahead {
       }
       this.addressesAhead.add(relative)
       const ahead = forgetFailure(this.analyze(address, templates))
-      this.started.set(key, ahead)
+      this.track(key, ahead)
       void ahead.then((result) => {
         if (result !== undefined) {
           this.followAhead(result, depth + 1)

@@ -52,18 +52,6 @@ export class DiscoveryEngine {
     counter: DiscoveryCounter = new SimpleDiscoveryCounter(),
     betweenLevels?: BetweenLevels,
   ): Promise<{ analyses: Analysis[]; stats: AddressStats }> {
-    const resolved: Record<string, Analysis> = {}
-    // The templates each address was analyzed with, to analyze it again alike.
-    const suggested: Record<string, Set<string>> = {}
-    let toAnalyze: AddressesWithTemplates = {}
-    let depth = 0
-    let skipped = 0
-    const beyondMaxDepth: ChainSpecificAddress[] = []
-
-    config.initialAddresses.forEach((address) => {
-      toAnalyze[address.toString()] = new Set()
-    })
-
     // Templates written between levels change what an analysis made ahead
     // would have been.
     const lookahead =
@@ -78,6 +66,41 @@ export class DiscoveryEngine {
             ),
           )
         : undefined
+    try {
+      return await this.discoverLevels(
+        allProviders,
+        config,
+        timestamp,
+        counter,
+        betweenLevels,
+        lookahead,
+      )
+    } finally {
+      // An analysis made ahead that the engine never asked for must not
+      // outlive the discovery: the next one would share its requests.
+      await lookahead?.settled()
+    }
+  }
+
+  private async discoverLevels(
+    allProviders: AllProviders,
+    config: StructureConfig,
+    timestamp: UnixTime,
+    counter: DiscoveryCounter,
+    betweenLevels: BetweenLevels | undefined,
+    lookahead: AnalysisLookahead | undefined,
+  ): Promise<{ analyses: Analysis[]; stats: AddressStats }> {
+    const resolved: Record<string, Analysis> = {}
+    // The templates each address was analyzed with, to analyze it again alike.
+    const suggested: Record<string, Set<string>> = {}
+    let toAnalyze: AddressesWithTemplates = {}
+    let depth = 0
+    let skipped = 0
+    const beyondMaxDepth: ChainSpecificAddress[] = []
+
+    config.initialAddresses.forEach((address) => {
+      toAnalyze[address.toString()] = new Set()
+    })
 
     while (Object.keys(toAnalyze).length > 0) {
       removeAlreadyAnalyzed(toAnalyze, Object.values(resolved))
@@ -108,7 +131,7 @@ export class DiscoveryEngine {
       const total = counter.getCount() + leftToAnalyze.length
       const analyzedNow = new Set<ChainSpecificAddress>()
 
-      await Promise.all(
+      await allOrFirstError(
         leftToAnalyze.map(async ({ address, templates }) => {
           if (config.entrypoints?.[address] !== undefined) {
             const entrypoint = config.entrypoints[address]
@@ -414,6 +437,25 @@ function pruneUnreachable(
     }
   }
   return reachable
+}
+
+/**
+ * Rejects with the first failure, like Promise.all, but only once every
+ * task finished: one still running after its level failed would go on to
+ * start analyses ahead after the discovery waited for them.
+ */
+async function allOrFirstError(tasks: Promise<void>[]): Promise<void> {
+  let failure: { error: unknown } | undefined
+  await Promise.all(
+    tasks.map((task) =>
+      task.catch((error: unknown) => {
+        failure ??= { error }
+      }),
+    ),
+  )
+  if (failure !== undefined) {
+    throw failure.error
+  }
 }
 
 function sameTemplates(

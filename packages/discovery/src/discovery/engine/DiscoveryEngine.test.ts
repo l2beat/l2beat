@@ -169,6 +169,69 @@ describe(DiscoveryEngine.name, () => {
     expect(templatesOfC.at(-1)).toEqual(['tA', 'tB'])
   })
 
+  // Method: B finishes first and C is analyzed ahead with B's template
+  // alone. The engine then asks for C with both templates, so the analysis
+  // made ahead is never used, and it finishes only later. discover must
+  // still wait for it.
+  it('returns only once the analyses made ahead are done, used or not', async () => {
+    const config = generateFakeConfig([A, B], {})
+    let bFinished: () => void = () => {}
+    const bDone = new Promise<void>((resolve) => {
+      bFinished = resolve
+    })
+    let unusedAheadDone = false
+    const addressAnalyzer = mockObject<AddressAnalyzer>({
+      analyze: async (_provider, address, _config, templates) => {
+        if (address === A) {
+          await bDone
+          return { ...base, address: A, relatives: { [strC]: new Set(['tA']) } }
+        }
+        if (address === B) {
+          bFinished()
+          return { ...base, address: B, relatives: { [strC]: new Set(['tB']) } }
+        }
+        if (templates?.size === 1) {
+          await new Promise((resolve) => setTimeout(resolve, 20))
+          unusedAheadDone = true
+        }
+        return { ...base, address: C, relatives: {} }
+      },
+    })
+
+    const engine = new DiscoveryEngine(addressAnalyzer, Logger.SILENT)
+    await engine.discover(provider, config.structure, 1234)
+
+    expect(unusedAheadDone).toEqual(true)
+  })
+
+  // Method: A fails at once; B, in the same level, finishes later and leads
+  // to C, which is analyzed ahead and finishes later still. The failure
+  // must come out only once nothing B started is running.
+  it('fails a level only once its other analyses, and what they started ahead, are done', async () => {
+    const config = generateFakeConfig([A, B], {})
+    let cDone = false
+    const addressAnalyzer = mockObject<AddressAnalyzer>({
+      analyze: async (_provider, address) => {
+        if (address === A) {
+          throw new Error('A failed')
+        }
+        await new Promise((resolve) => setTimeout(resolve, 10))
+        if (address === B) {
+          return { ...base, address: B, relatives: { [strC]: new Set() } }
+        }
+        cDone = true
+        return { ...base, address: C, relatives: {} }
+      },
+    })
+
+    const engine = new DiscoveryEngine(addressAnalyzer, Logger.SILENT)
+    await expect(
+      engine.discover(provider, config.structure, 1234),
+    ).toBeRejectedWith('A failed')
+
+    expect(cDone).toEqual(true)
+  })
+
   it('lists the addresses it did not analyze because they are beyond maxDepth', async () => {
     const config = new ConfigRegistry({
       name: 'test',
