@@ -17,15 +17,34 @@ export function EthereumAddress(value: string): EthereumAddress {
 
 // For callers that ask "is this an address?" about values that are usually not
 // one. Throwing that answer makes the common path pay for a stack capture.
+const VALIDATED_ADDRESS_CACHE_LIMIT = 100_000
+const validatedAddressCache = new Map<string, EthereumAddress>()
+
 EthereumAddress.tryParse = function tryParse(
   value: string,
 ): EthereumAddress | undefined {
+  if (typeof value !== 'string') {
+    return undefined
+  }
+  const len = value.length
+  if (len !== 42 && len !== 40) {
+    return undefined
+  }
+  const cached = validatedAddressCache.get(value)
+  if (cached !== undefined) {
+    return cached
+  }
   const result = validateAddress(value)
   if (!result.valid) {
     return undefined
   }
 
-  return result.address as unknown as EthereumAddress
+  const parsed = result.address as unknown as EthereumAddress
+  if (validatedAddressCache.size >= VALIDATED_ADDRESS_CACHE_LIMIT) {
+    validatedAddressCache.clear()
+  }
+  validatedAddressCache.set(value, parsed)
+  return parsed
 }
 
 EthereumAddress.check = function check(value: string) {
