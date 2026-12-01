@@ -31,6 +31,7 @@ import { useTRPC } from '~/trpc/React'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
+import type { HeatmapSeries } from '../costOfExitHeatmap'
 import { formatDays, formatYield } from '../formatLiquidStaking'
 import {
   COST_OF_EXIT_METRIC,
@@ -39,6 +40,7 @@ import {
   formatMetricDate,
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
+import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
   type LiquidStakingChartData,
@@ -77,7 +79,8 @@ export function LiquidStakingCharts({
   tvlLatest,
   defaultRange,
 }: {
-  projects: (LiquidStakingChartProject & Pick<LiquidStakingEntry, 'risks'>)[]
+  projects: (LiquidStakingChartProject &
+    Pick<LiquidStakingEntry, 'risks' | 'hasTrackedExit'>)[]
   tvlLatest: CompleteTvlBreakdown | undefined
   defaultRange: ChartRange
 }) {
@@ -89,6 +92,17 @@ export function LiquidStakingCharts({
       projects
         .filter((project) => project.risks === undefined)
         .map((project) => project.id),
+    [projects],
+  )
+  const heatmapSeries = useMemo(
+    () =>
+      projects.map(
+        (project): HeatmapSeries<ReactNode> => ({
+          key: project.id,
+          label: <ProjectLabel project={project} />,
+          untracked: !project.hasTrackedExit,
+        }),
+      ),
     [projects],
   )
   const rangePreset = useMemo(
@@ -125,13 +139,7 @@ export function LiquidStakingCharts({
           range={range}
           frame={ChartCard}
         />
-        <CostOfExitChart
-          projectSeries={projectSeries}
-          hiddenKeys={unreviewedKeys}
-          range={range}
-          description={ALL_ROUTES_COST_OF_EXIT.chart}
-          frame={ChartCard}
-        />
+        <CostOfExitHeatmapCard series={heatmapSeries} range={range} />
       </div>
     </div>
   )
@@ -349,6 +357,41 @@ function withProjectValues(
   return hasValue ? data : []
 }
 
+function CostOfExitHeatmapCard({
+  series,
+  range,
+}: {
+  series: HeatmapSeries<ReactNode>[]
+  range: ChartRange
+}) {
+  const trpc = useTRPC()
+  const { data, isLoading, isPlaceholderData } = useChartQuery(
+    trpc.defi.liquidStakingCostOfExitChart,
+    { range },
+  )
+  return (
+    <ChartCard
+      title="Cost of exit"
+      description={ALL_ROUTES_COST_OF_EXIT.chart}
+      // A cell is a day, so the range runs to the end of the last one.
+      timeRange={getChartTimeRangeFromData(data, { bucket: 'day' })}
+      isPlaceholderData={isPlaceholderData}
+    >
+      {/* As tall as the yield chart beside it, however many protocols: the
+          rows scroll inside instead of growing the card. */}
+      <div className="relative min-h-[228px] flex-1 2xl:min-h-[258px]">
+        <CostOfExitHeatmap
+          className="absolute inset-0"
+          series={series}
+          data={data}
+          isLoading={isLoading}
+          isPlaceholderData={isPlaceholderData}
+        />
+      </div>
+    </ChartCard>
+  )
+}
+
 function ChartCard({
   title,
   description,
@@ -357,7 +400,8 @@ function ChartCard({
   children,
 }: LiquidStakingChartFrameProps) {
   return (
-    <PrimaryCard>
+    // A column, so a body that fills the card's height can.
+    <PrimaryCard className="flex flex-col">
       <ChartCardHeader
         title={title}
         subtitle={
@@ -375,7 +419,7 @@ function ChartCard({
           />
         }
       />
-      <div className="mt-4">{children}</div>
+      <div className="mt-4 flex flex-1 flex-col">{children}</div>
     </PrimaryCard>
   )
 }
