@@ -115,6 +115,11 @@ export interface PrivacyProjectDetails {
    * the assessment, the contracts and the permissions are then that chain's.
    */
   chainView?: PrivacyChainView
+  /**
+   * The shown chain's deployment is not assessed: the page shows the metrics
+   * tracked there and leaves out everything that would need its review.
+   */
+  metricsOnly: boolean
 }
 
 export interface PrivacyStatsSummary {
@@ -361,6 +366,7 @@ export async function getPrivacyProjectDetails(
       relayerStat,
     },
     chainView,
+    metricsOnly: page.metricsOnly,
   }
 }
 
@@ -537,10 +543,15 @@ function getRelayerChains(
           ChainSpecificAddress.longChain(source.address),
         ),
       )
-    case 'railgunWaku':
+    case 'railgunWaku': {
+      const chainIds = new Set(tracking.sources.map((s) => s.chainId))
       return chainProjects.flatMap((p) =>
-        p.chainConfig.chainId === tracking.chainId ? [p.chainConfig.name] : [],
+        p.chainConfig.chainId !== undefined &&
+        chainIds.has(p.chainConfig.chainId)
+          ? [p.chainConfig.name]
+          : [],
       )
+    }
     default:
       assertUnreachable(tracking)
   }
@@ -631,6 +642,7 @@ async function getRelayerStat(
         project.id,
         from,
         to,
+        chain?.id,
       )
       if (
         result === undefined ||

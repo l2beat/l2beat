@@ -32,6 +32,7 @@ import {
 } from '../../layer2s/tvs/get7dTvsBreakdown'
 import { EMPTY_PROJECTS_CHANGE_REPORT } from '../../projects-change-report/getProjectsChangeReport'
 import type {
+  PrivacyChainTab,
   PrivacyChainView,
   PrivacyProjectDetails,
 } from '../getPrivacyProjectDetails'
@@ -55,7 +56,8 @@ export interface ProjectPrivacyEntry {
   name: string
   shortName?: string
   icon: string
-  description: string
+  /** Unset on a metrics-only page: it describes the assessed deployment. */
+  description?: string
   badges: BadgeWithParams[]
   projectLinks: ProjectLink[]
   discoveryHref?: string
@@ -72,9 +74,12 @@ export interface ProjectPrivacyEntry {
   attributes: PrivacyAttribute[]
   trackedOn: ProjectIconListItem[]
   scalingProjects: ProjectIconListItem[]
-  exitWindow: PrivacyExitWindow
-  trustedSetup: PrivacyTrustedSetupSummary
-  reproducibility: PrivacySummaryValue
+  /** Unset on a metrics-only page, which rates nothing. */
+  riskProfile?: {
+    exitWindow: PrivacyExitWindow
+    trustedSetup: PrivacyTrustedSetupSummary
+    reproducibility: PrivacySummaryValue
+  }
   referenceApp?: PrivacyReferenceApp
   summary: {
     totalValueLockedUsd: number | undefined
@@ -95,6 +100,13 @@ export interface ProjectPrivacyEntry {
     PrivacyChainView,
     'chains' | 'selected' | 'allChainsValueLockedUsd'
   >
+  /**
+   * Set on the page of a chain whose deployment is not assessed. It shows the
+   * metrics tracked there, and points to the page of the assessed deployment.
+   */
+  metricsOnly?: {
+    assessedChain: PrivacyChainTab
+  }
   archivedAt?: UnixTime
   isUnderReview: boolean
   recentUpdatesCount: number
@@ -160,16 +172,17 @@ export async function getPrivacyProjectEntry(
   const discoveryUpdates = details.discoveryUpdates ?? []
 
   const sections: ProjectDetailsSection[] = []
+  // A metrics-only page shows the tracked metrics alone: every other section
+  // describes or rates the assessed deployment, not the one on this chain.
+  const assessed = !details.metricsOnly
 
-  const gardenCropsSection = await getGardenCropsSection(
-    details,
-    details.ossification,
-  )
+  const gardenCropsSection =
+    assessed && (await getGardenCropsSection(details, details.ossification))
   if (gardenCropsSection) {
     sections.push(gardenCropsSection)
   }
 
-  if (details.detailedDescription) {
+  if (assessed && details.detailedDescription) {
     sections.push({
       type: 'DetailedDescriptionSection',
       props: {
@@ -261,7 +274,7 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.milestones.length > 0) {
+  if (assessed && details.milestones.length > 0) {
     sections.push({
       type: 'MilestonesAndIncidentsSection',
       props: {
@@ -272,7 +285,7 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.riskSummary) {
+  if (assessed && details.riskSummary) {
     sections.push({
       type: 'MarkdownSection',
       sideNavTitle: 'Risk summary',
@@ -287,7 +300,7 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.upgradesAndGovernance) {
+  if (assessed && details.upgradesAndGovernance) {
     sections.push({
       type: 'UpgradesAndGovernanceSection',
       props: {
@@ -300,7 +313,7 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (details.trustedSetups.length > 0) {
+  if (assessed && details.trustedSetups.length > 0) {
     sections.push({
       type: 'TrustedSetupSection',
       props: {
@@ -312,6 +325,7 @@ export async function getPrivacyProjectEntry(
   }
 
   if (
+    assessed &&
     details.zkCatalogInfo?.verifierHashes &&
     details.zkCatalogInfo.verifierHashes.length > 0
   ) {
@@ -333,17 +347,19 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  const updatesSection = await getUpdatesSection(
-    helpers,
-    details.id,
-    discoveryUpdates,
-    details.ossification,
-  )
+  const updatesSection =
+    assessed &&
+    (await getUpdatesSection(
+      helpers,
+      details.id,
+      discoveryUpdates,
+      details.ossification,
+    ))
   if (updatesSection) {
     sections.push(updatesSection)
   }
 
-  if (permissionsSection) {
+  if (assessed && permissionsSection) {
     sections.push({
       type: 'PermissionsSection',
       props: {
@@ -356,7 +372,7 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  if (contractsSection) {
+  if (assessed && contractsSection) {
     sections.push({
       type: 'ContractsSection',
       props: {
@@ -369,17 +385,21 @@ export async function getPrivacyProjectEntry(
     })
   }
 
-  sections.splice(adversariesSectionIndex, 0, {
-    type: 'PrivacyAdversariesSection',
-    props: {
-      id: PRIVACY_ADVERSARIES_SECTION_ID,
-      title: 'Privacy',
-      chain,
-      isUnderReview: !!details.statuses.reviewStatus,
-      adversaries: resolvePrivacySources(details.adversaries, sections),
-      referenceApp,
-    },
-  })
+  if (assessed) {
+    sections.splice(adversariesSectionIndex, 0, {
+      type: 'PrivacyAdversariesSection',
+      props: {
+        id: PRIVACY_ADVERSARIES_SECTION_ID,
+        title: 'Privacy',
+        chain,
+        isUnderReview: !!details.statuses.reviewStatus,
+        adversaries: resolvePrivacySources(details.adversaries, sections),
+        referenceApp,
+      },
+    })
+  }
+
+  const assessedChain = details.chainView?.chains[0]
 
   // A chain's value comes from its own history, the project's from its TVS.
   const value = details.chainView
@@ -399,7 +419,7 @@ export async function getPrivacyProjectEntry(
     name: details.name,
     shortName: details.shortName,
     icon,
-    description: details.display.description,
+    description: assessed ? details.display.description : undefined,
     badges: details.display.badges.flatMap((badge) => {
       const badgeWithParams = getBadgeWithParams(badge)
       return badgeWithParams ? [badgeWithParams] : []
@@ -410,15 +430,19 @@ export async function getPrivacyProjectEntry(
     bucketCount: details.summary.bucketCount,
     assetsCount: details.assets.length,
     hasTvl: details.hasTvl,
-    attributes: details.attributes,
+    attributes: assessed ? details.attributes : [],
     trackedOn: details.trackedOn,
-    scalingProjects: details.scalingProjects,
-    exitWindow: details.exitWindow,
-    trustedSetup: toTrustedSetupSummaryValue(
-      getPrivacyTrustedSetup(details.trustedSetups),
-    ),
-    reproducibility: details.reproducibility,
-    referenceApp,
+    scalingProjects: assessed ? details.scalingProjects : [],
+    riskProfile: assessed
+      ? {
+          exitWindow: details.exitWindow,
+          trustedSetup: toTrustedSetupSummaryValue(
+            getPrivacyTrustedSetup(details.trustedSetups),
+          ),
+          reproducibility: details.reproducibility,
+        }
+      : undefined,
+    referenceApp: assessed ? referenceApp : undefined,
     summary: {
       totalValueLockedUsd: details.hasTvl ? value.usd : undefined,
       totalValueLockedChange7d: details.hasTvl ? value.change7d : undefined,
@@ -432,9 +456,14 @@ export async function getPrivacyProjectEntry(
         ? details.chainView.allChainsValueLockedUsd
         : undefined,
     },
+    metricsOnly:
+      details.metricsOnly && assessedChain ? { assessedChain } : undefined,
     archivedAt: details.archivedAt,
     isUnderReview: !!details.statuses.reviewStatus,
-    recentUpdatesCount: countRecentDiscoveryUpdates(discoveryUpdates),
+    // The badge links to the updates section, which a metrics-only page leaves out.
+    recentUpdatesCount: assessed
+      ? countRecentDiscoveryUpdates(discoveryUpdates)
+      : 0,
     warnings: {
       yellow: details.statuses.yellowWarning,
       red: details.statuses.redWarning,

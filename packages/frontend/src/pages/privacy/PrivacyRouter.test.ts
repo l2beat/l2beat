@@ -80,9 +80,11 @@ const ENTRY: ProjectPrivacyEntry = {
   attributes: [],
   trackedOn: [],
   scalingProjects: [],
-  exitWindow: { ...RISK, walkawayTest: { passed: true } },
-  trustedSetup: { ...RISK, risk: 'green', label: RISK.value },
-  reproducibility: RISK,
+  riskProfile: {
+    exitWindow: { ...RISK, walkawayTest: { passed: true } },
+    trustedSetup: { ...RISK, risk: 'green', label: RISK.value },
+    reproducibility: RISK,
+  },
   summary: {
     totalValueLockedUsd: undefined,
     totalValueLockedChange7d: undefined,

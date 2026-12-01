@@ -76,6 +76,22 @@ describeDatabase(PrivacyRelayerSampleRepository.name, (db) => {
         ).toEqual({ average: 20, observedDays: 3 })
       })
 
+      it('averages only the samples on the requested chain', async () => {
+        await repository.upsertMany([
+          sample(0, 10),
+          { ...sample(0, 40, 'project', 'b'.repeat(12)), chain: 'arbitrum' },
+        ])
+
+        expect(
+          await repository.getAverageRelayerCount(
+            'project',
+            START,
+            day(1),
+            'arbitrum',
+          ),
+        ).toEqual({ average: 40, observedDays: 1 })
+      })
+
       it('returns undefined when there are no samples', async () => {
         expect(
           await repository.getAverageRelayerCount('project', START, day(1)),

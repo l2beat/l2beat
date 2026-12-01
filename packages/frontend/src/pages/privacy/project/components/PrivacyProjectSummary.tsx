@@ -1,5 +1,6 @@
 import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
+import { Callout } from '~/components/Callout'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { VerticalSeparator } from '~/components/core/VerticalSeparator'
 import { PrivacyAttributeTag } from '~/components/PrivacyAttributeTag'
@@ -9,6 +10,7 @@ import { ProjectSummaryStat } from '~/components/projects/ProjectSummaryStat'
 import { AboutSection } from '~/components/projects/sections/AboutSection'
 import { BadgesSection } from '~/components/projects/sections/BadgesSection'
 import { BigPizzaRosette } from '~/components/rosette/pizza/BigPizzaRosette'
+import { InfoIcon } from '~/icons/Info'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
 import { cn } from '~/utils/cn'
@@ -73,22 +75,25 @@ export function PrivacyProjectSummary({ entry }: Props) {
 
   return (
     <>
-      <PrimaryCard className={CARD_CLASS_NAME}>
-        <div className="max-w-[80ch]">
-          <About entry={entry} />
-        </div>
-        <HorizontalSeparator className="my-4 max-md:hidden" />
-        <ul
-          className={cn(
-            'flex flex-col md:flex-row md:gap-12',
-            MOBILE_SUMMARY_ROWS,
-          )}
-        >
-          <AttributesStat entry={entry} />
-          <ReferenceAppStat entry={entry} />
-          <RunsOnStat entry={entry} />
-        </ul>
-      </PrimaryCard>
+      {/* A metrics-only page has nothing of the project's to show here. */}
+      {!entry.metricsOnly && (
+        <PrimaryCard className={CARD_CLASS_NAME}>
+          <div className="max-w-[80ch]">
+            <About entry={entry} />
+          </div>
+          <HorizontalSeparator className="my-4 max-md:hidden" />
+          <ul
+            className={cn(
+              'flex flex-col md:flex-row md:gap-12',
+              MOBILE_SUMMARY_ROWS,
+            )}
+          >
+            <AttributesStat entry={entry} />
+            <ReferenceAppStat entry={entry} />
+            <RunsOnStat entry={entry} />
+          </ul>
+        </PrimaryCard>
+      )}
       {/* On phones the label and the total sit above the tabs. From md up the
           row is one line, and the tabs start past the card's rounded corner. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-md:pt-3 md:mt-4 md:flex-nowrap md:items-end md:px-4">
@@ -117,35 +122,89 @@ export function PrivacyProjectSummary({ entry }: Props) {
         data-role="nav-section"
         className={CARD_CLASS_NAME}
       >
+        {entry.metricsOnly && (
+          <MetricsOnlyNotice
+            name={entry.name}
+            chainName={chainView.selected.name}
+            assessedChain={entry.metricsOnly.assessedChain}
+          />
+        )}
         <StatsAndRisks entry={entry} />
       </PrimaryCard>
     </>
   )
 }
 
-/** The stats and the risk profile, with the rosette beside them on wide screens. */
+/** Why a chain's page has its metrics and nothing else. */
+function MetricsOnlyNotice({
+  name,
+  chainName,
+  assessedChain,
+}: {
+  name: string
+  chainName: string
+  assessedChain: { name: string; href: string }
+}) {
+  return (
+    <Callout
+      color="gray"
+      small
+      className="mb-4 px-3 py-2 max-md:mx-4 max-md:mt-3"
+      icon={<InfoIcon className="size-4" />}
+      body={
+        <p className="text-primary">
+          Only the metrics we track for {name} on {chainName}. We have not
+          reviewed this deployment, so this page shows no assessment, risks or
+          contracts. See{' '}
+          <a href={assessedChain.href} className="text-link underline">
+            {name} on {assessedChain.name}
+          </a>{' '}
+          for the assessed deployment.
+        </p>
+      }
+    />
+  )
+}
+
+/**
+ * The stats and the risk profile, with the rosette beside them on wide
+ * screens. A metrics-only page has the stats alone.
+ */
 function StatsAndRisks({ entry, children }: Props & { children?: ReactNode }) {
+  const stats = (
+    <PrivacyProjectStats
+      totalValueLockedUsd={entry.summary.totalValueLockedUsd}
+      totalValueLockedChange7d={entry.summary.totalValueLockedChange7d}
+      hasTvl={entry.hasTvl}
+      assetsCount={entry.assetsCount}
+      bucketsCount={entry.bucketCount}
+      deposits={entry.summary.deposits}
+      relayerStat={entry.summary.relayerStat}
+    />
+  )
+  const { riskProfile } = entry
+  if (!riskProfile) {
+    return (
+      <div className="w-full min-w-0">
+        {stats}
+        {children}
+      </div>
+    )
+  }
+
   const adversaries = getPrivacyAdversariesSummary(entry.sections)
   return (
     <div className="flex">
       <div className="w-full min-w-0">
-        <PrivacyProjectStats
-          totalValueLockedUsd={entry.summary.totalValueLockedUsd}
-          totalValueLockedChange7d={entry.summary.totalValueLockedChange7d}
-          hasTvl={entry.hasTvl}
-          assetsCount={entry.assetsCount}
-          bucketsCount={entry.bucketCount}
-          deposits={entry.summary.deposits}
-          relayerStat={entry.summary.relayerStat}
-        />
+        {stats}
         <HorizontalSeparator className="max-md:my-2 md:mt-4" />
         <PrivacyProjectRiskProfile
-          trustedSetup={entry.trustedSetup}
-          exitWindow={entry.exitWindow}
+          trustedSetup={riskProfile.trustedSetup}
+          exitWindow={riskProfile.exitWindow}
           adversaries={adversaries}
           href={entry.href}
           isUnderReview={entry.isUnderReview}
-          reproducibility={entry.reproducibility}
+          reproducibility={riskProfile.reproducibility}
           className="md:mt-4"
         />
         {children}

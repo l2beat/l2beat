@@ -122,18 +122,26 @@ async function loadPrivacyProjectPage(
       ? `${details.name} on ${projectEntry.chainView.selected.name}`
       : details.name
 
+  // A metrics-only page reviews nothing, so it isn't called a review.
+  const metricsOnly = projectEntry.metricsOnly
+  const kind = metricsOnly ? 'metrics' : 'privacy review'
+
   return {
     head: {
       manifest,
       metadata: getMetadata(manifest, {
         name,
-        title: `${name} Privacy Review & Risks - ETHBEAT`,
-        description: getPrivacyMetadataDescription({
-          name: details.name,
-          category: details.category.label,
-          description: details.display.description,
-          promise: details.adversaries.promise.text,
-        }),
+        title: metricsOnly
+          ? `${name} Privacy Metrics - ETHBEAT`
+          : `${name} Privacy Review & Risks - ETHBEAT`,
+        description: metricsOnly
+          ? `Value locked, deposits and anonymity sets of ${name}. ETHBEAT has not assessed this deployment: the assessment covers ${details.name} on ${metricsOnly.assessedChain.name}.`
+          : getPrivacyMetadataDescription({
+              name: details.name,
+              category: details.category.label,
+              description: details.display.description,
+              promise: details.adversaries.promise.text,
+            }),
         // Derived from the entry, not the request URL: the cache entry is
         // shared by every request for the page, including the .md one.
         url: projectEntry.href,
@@ -142,7 +150,7 @@ async function loadPrivacyProjectPage(
         },
         structuredData: (page) => [
           getWebPageStructuredData(page, {
-            name: `${name} privacy review`,
+            name: `${name} ${kind}`,
             about: details.name,
           }),
         ],

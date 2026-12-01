@@ -121,10 +121,19 @@ function getFacts(entry: ProjectPrivacyEntry) {
 }
 
 /** For a project with a page per chain: which one this is, and where the others are. */
-function getChainFacts({ chainView, hasTvl }: ProjectPrivacyEntry) {
+function getChainFacts({
+  name,
+  chainView,
+  hasTvl,
+  metricsOnly,
+}: ProjectPrivacyEntry) {
   if (!chainView) return []
   return compact([
     { label: 'Chain on this page', value: chainView.selected.name },
+    metricsOnly && {
+      label: 'Assessment',
+      value: `Not assessed: only the metrics we track for ${name} on ${chainView.selected.name}. The assessment covers [${name} on ${metricsOnly.assessedChain.name}](${PRODUCTION_ORIGIN}${metricsOnly.assessedChain.href}.md).`,
+    },
     hasTvl &&
       chainView.allChainsValueLockedUsd !== undefined && {
         label: `Value locked on ${chainView.chains.length} chains`,
@@ -171,15 +180,18 @@ function notTrackedFact(copy: { title: string; description: string }) {
  * summary has no other place for it.
  */
 function getRiskProfile(entry: ProjectPrivacyEntry): RosetteValue[] {
+  const { riskProfile } = entry
+  // A metrics-only page rates nothing.
+  if (!riskProfile) return []
   return [
     privacyRisk(getPrivacyAdversariesSummary(entry.sections)),
-    explainedRisk('Trusted setup', entry.trustedSetup),
+    explainedRisk('Trusted setup', riskProfile.trustedSetup),
     explainedRisk(
       'Exit window',
-      entry.exitWindow,
-      describeWalkawayTest(entry.exitWindow.walkawayTest),
+      riskProfile.exitWindow,
+      describeWalkawayTest(riskProfile.exitWindow.walkawayTest),
     ),
-    explainedRisk('Reproducibility', entry.reproducibility),
+    explainedRisk('Reproducibility', riskProfile.reproducibility),
   ]
 }
 

@@ -79,6 +79,44 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
+  it('rates nothing on a metrics-only page and points to the assessed one', () => {
+    const ethereum = {
+      id: 'ethereum',
+      name: 'Ethereum',
+      iconUrl: '/icons/ethereum.png',
+      href: '/privacy/projects/tornado-cash',
+    }
+    const bsc = {
+      id: 'bsc',
+      name: 'BNB Smart Chain',
+      iconUrl: '/icons/bsc.png',
+      href: '/privacy/projects/tornado-cash/bsc',
+    }
+    const markdown = renderPrivacyProjectMarkdown({
+      ...ENTRY,
+      href: bsc.href,
+      description: undefined,
+      attributes: [],
+      referenceApp: undefined,
+      riskProfile: undefined,
+      sections: [],
+      chainView: {
+        chains: [ethereum, bsc],
+        selected: bsc,
+        allChainsValueLockedUsd: 500_000_000,
+      },
+      metricsOnly: { assessedChain: ethereum },
+    })
+    const summary = getSection(markdown, 'Summary')
+
+    expect(summary).toInclude(
+      '- Chain on this page: BNB Smart Chain',
+      '- Assessment: Not assessed: only the metrics we track for Tornado Cash on BNB Smart Chain. The assessment covers [Tornado Cash on Ethereum](https://ethbeat.org/privacy/projects/tornado-cash.md).',
+    )
+    expect(markdown).not.toInclude('Exit window')
+    expect(markdown).not.toInclude('Privacy:')
+  })
+
   it('names the scaling projects the protocol runs on', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({
@@ -160,10 +198,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({
         ...ENTRY,
-        reproducibility: {
-          ...ENTRY.reproducibility,
-          description:
-            'The client can be built locally.\n\nThe prover keys are not published.',
+        riskProfile: {
+          ...RISK_PROFILE,
+          reproducibility: {
+            ...RISK_PROFILE.reproducibility,
+            description:
+              'The client can be built locally.\n\nThe prover keys are not published.',
+          },
         },
       }),
       'Summary',
@@ -178,11 +219,14 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({
         ...ENTRY,
-        exitWindow: {
-          ...ENTRY.exitWindow,
-          walkawayTest: {
-            passed: false,
-            reason: 'Withdrawals need a relayer.',
+        riskProfile: {
+          ...RISK_PROFILE,
+          exitWindow: {
+            ...RISK_PROFILE.exitWindow,
+            walkawayTest: {
+              passed: false,
+              reason: 'Withdrawals need a relayer.',
+            },
           },
         },
       }),
@@ -623,6 +667,27 @@ const SECTIONS: ProjectDetailsSection[] = [
   },
 ]
 
+const RISK_PROFILE: NonNullable<ProjectPrivacyEntry['riskProfile']> = {
+  exitWindow: {
+    value: 'Infinite',
+    sentiment: 'good',
+    description: 'The pools are immutable.',
+    walkawayTest: { passed: true },
+  },
+  trustedSetup: {
+    value: '1,114 participants',
+    sentiment: 'good',
+    description: 'Groth16 ceremony: A multi-party ceremony.',
+    risk: 'green',
+    label: '1,114 participants',
+  },
+  reproducibility: {
+    value: 'Reproducible',
+    sentiment: 'good',
+    description: 'The client can be built locally.',
+  },
+}
+
 const ENTRY: ProjectPrivacyEntry = {
   id: ProjectId('tornado-cash'),
   slug: 'tornado-cash',
@@ -652,24 +717,7 @@ const ENTRY: ProjectPrivacyEntry = {
     { id: 'bsc', name: 'BNB Smart Chain', iconUrl: '/icons/bsc.png' },
   ],
   scalingProjects: [],
-  exitWindow: {
-    value: 'Infinite',
-    sentiment: 'good',
-    description: 'The pools are immutable.',
-    walkawayTest: { passed: true },
-  },
-  trustedSetup: {
-    value: '1,114 participants',
-    sentiment: 'good',
-    description: 'Groth16 ceremony: A multi-party ceremony.',
-    risk: 'green',
-    label: '1,114 participants',
-  },
-  reproducibility: {
-    value: 'Reproducible',
-    sentiment: 'good',
-    description: 'The client can be built locally.',
-  },
+  riskProfile: RISK_PROFILE,
   referenceApp: REFERENCE_APP,
   summary: {
     totalValueLockedUsd: 412_000_000,
