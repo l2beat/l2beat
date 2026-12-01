@@ -1,6 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
+import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getDb } from '~/server/database'
 import { ChartRange } from '~/utils/range/range'
 import { generateTimestamps } from '../../utils/generateTimestamps'
@@ -183,14 +184,24 @@ async function getTvlSince(
 export async function getLiquidStakingCostOfExitChart(
   params: LiquidStakingChartsParams,
 ): Promise<LiquidStakingCostOfExitPoint[]> {
-  const projectIds = (await getProjects(params)).map((project) => project.id)
+  const projects = await getProjects(params)
+  const projectIds = projects.map((project) => project.id)
   if (env.MOCK) {
     const days = getDays(params, 'ended').days
-    const costOfExit = projectIds.map(() => randomWalk(days.length, 3, 1))
+    // As in real data, a protocol with no exit route read is never priced.
+    const priced = projects.filter(
+      ({ liquidStaking: { tracking } }) =>
+        tracking !== undefined && hasTrackedExit(tracking),
+    )
+    const pricedIds = priced.map((project) => project.id)
+    const costOfExit = priced.map(() => randomWalk(days.length, 3, 1))
     return days.map((timestamp, i) => ({
       timestamp,
-      projects: byProject(projectIds, costOfExit, i),
-      estimated: i === days.length - 1 ? projectIds : [],
+      projects: {
+        ...byProject(projectIds, [], i),
+        ...byProject(pricedIds, costOfExit, i),
+      },
+      estimated: i === days.length - 1 ? pricedIds : [],
     }))
   }
   const { days, lookback } = getDays(params, 'ended')

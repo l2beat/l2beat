@@ -368,8 +368,9 @@ function HeatmapTooltip({
             <TooltipRow
               key={entry.key}
               className={cn(
+                // A flat block, as the design rules ask for emphasis.
                 entry.key === hoveredKey &&
-                  'rounded-sm outline outline-divider outline-offset-2',
+                  '-mx-1.5 -my-0.5 w-[calc(100%+12px)] rounded-sm bg-surface-secondary px-1.5 py-0.5',
               )}
               indicator={
                 <ChartDataIndicator
