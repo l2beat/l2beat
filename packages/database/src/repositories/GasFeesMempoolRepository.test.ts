@@ -57,6 +57,24 @@ describeDatabase(GasFeesMempoolRepository.name, (db) => {
     ])
   })
 
+  it('counts each complete day per tip level by how soon it landed', async () => {
+    // Buckets 0–500 ms and 500 ms open-ended: only the first is known to be within 24 s
+    await repository.replaceDay(dayData(1, 2, 'complete'))
+    await repository.replaceDay(dayData(2, 2, 'partial'))
+
+    const all = [UnixTime(0), UnixTime(10 * UnixTime.DAY)] as const
+    expect(await repository.getCompleteTipLevelDays(...all)).toEqual([
+      {
+        timestamp: UnixTime(UnixTime.DAY),
+        tipFromWei: 2_000_000_000,
+        txCount: 20,
+        nextBlockCount: 18,
+        within24sCount: 10,
+        within60sCount: 10,
+      },
+    ])
+  })
+
   it('deletes the days after a timestamp from every table', async () => {
     await repository.replaceDay(dayData(1, 1))
     await repository.replaceDay(dayData(2, 1))

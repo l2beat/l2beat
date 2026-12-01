@@ -2,6 +2,7 @@ import type {
   GasFeesTier,
   GasFeesTierWaitTotal,
   GasFeesTipHourlyRecord,
+  GasFeesTipLevelDay,
   GasFeesTipLevelWaitTotal,
   GasFeesTipPayersDailyRecord,
   GasFeesWallet,
@@ -44,6 +45,7 @@ export function getMockTippingInputs(
       keptCount: 700_000,
     })),
     levelWaits: mockLevelWaits(),
+    levelDays: days.slice(-90).flatMap(mockLevelDay),
     tierWaits: (Object.keys(TIERS) as GasFeesTier[]).flatMap((tier) =>
       waitBuckets(TIER_WAIT_SECONDS[tier], 5_000_000).map((b) => ({
         ...b,
@@ -94,10 +96,15 @@ function mockPayersDay(
 }
 
 /** The page's tip levels: 30 a decade from 0.01 to 0.1 gwei, then every 0.05 gwei to 2.05 */
-function mockLevelWaits(): GasFeesTipLevelWaitTotal[] {
+function mockLevelBounds(): number[] {
   const bounds: number[] = []
   for (let k = 0; k < 30; k++) bounds.push(Math.round(1e7 * 10 ** (k / 30)))
   for (let k = 0; k <= 39; k++) bounds.push(1e8 + k * 5e7)
+  return bounds
+}
+
+function mockLevelWaits(): GasFeesTipLevelWaitTotal[] {
+  const bounds = mockLevelBounds()
   return bounds.slice(0, -1).flatMap((tipFromWei, i) => {
     const tipToWei = bounds[i + 1] ?? tipFromWei
     const gwei = (tipFromWei + tipToWei) / 2e9
@@ -168,4 +175,23 @@ export function getMockLiveTips(): GasFeesLiveTips {
       ),
     ),
   }
+}
+
+/** Next-block share rising from about 93% at 0.01 gwei to 99% at 2, with a rare bad day */
+function mockLevelDay(timestamp: UnixTime): GasFeesTipLevelDay[] {
+  const bad = seededNoise('bad-day', timestamp) < 0.03
+  return mockLevelBounds().map((tipFromWei) => {
+    const gwei = tipFromWei / 1e9
+    const txCount = Math.round(jitter(3_000, 0.3, 'day-txs', timestamp + gwei))
+    const miss = (0.07 - 0.03 * Math.log10(gwei * 100)) * (bad ? 2 : 1)
+    const nextBlock = Math.max(0.9, 1 - jitter(miss, 0.3, 'nb', timestamp))
+    return {
+      timestamp,
+      tipFromWei,
+      txCount,
+      nextBlockCount: Math.round(txCount * nextBlock),
+      within24sCount: Math.round(txCount * (1 - (1 - nextBlock) / 4)),
+      within60sCount: Math.round(txCount * (1 - (1 - nextBlock) / 40)),
+    }
+  })
 }

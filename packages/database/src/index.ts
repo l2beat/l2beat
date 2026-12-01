@@ -74,6 +74,7 @@ export type {
   GasFeesMempoolDayStatus,
   GasFeesTierWaitRecord,
   GasFeesTierWaitTotal,
+  GasFeesTipLevelDay,
   GasFeesTipLevelWaitRecord,
   GasFeesTipLevelWaitTotal,
   GasFeesWaitBucket,

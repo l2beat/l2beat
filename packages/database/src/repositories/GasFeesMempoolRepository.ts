@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import type { Selectable } from 'kysely'
+import { type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type {
   GasFeesMempoolDay,
@@ -48,6 +48,17 @@ export interface GasFeesTierWaitRecord extends GasFeesWaitBucket {
   nextBlockCount: number
   within2BlocksCount: number
   within5BlocksCount: number
+}
+
+/** A tip level's landings on one complete day, by how soon they landed */
+export interface GasFeesTipLevelDay {
+  timestamp: UnixTime
+  tipFromWei: number
+  txCount: number
+  nextBlockCount: number
+  /** Landed in a block timestamped within 24 seconds of first seen: two slots */
+  within24sCount: number
+  within60sCount: number
 }
 
 /** A tip level's wait bucket, summed over days */
@@ -198,6 +209,41 @@ export class GasFeesMempoolRepository extends BaseRepository {
       tipToWei: Number(row.tipToWei),
       txCount: Number(row.txCount),
       tipSumGwei: Number(row.tipSumGwei),
+    }))
+  }
+
+  /** Per complete day and tip level, how many landed in the next block, within 24 s and within 60 s. */
+  async getCompleteTipLevelDays(
+    fromInclusive: UnixTime,
+    toInclusive: UnixTime,
+  ): Promise<GasFeesTipLevelDay[]> {
+    const within = (ms: number) =>
+      sql<string>`sum(case when wait."waitToMs" <= ${ms} then wait."txCount" else 0 end)`
+    const rows = await this.db
+      .selectFrom('GasFeesTipLevelWait as wait')
+      .innerJoin('GasFeesMempoolDay as day', 'day.timestamp', 'wait.timestamp')
+      .where('day.status', '=', 'complete' satisfies GasFeesMempoolDayStatus)
+      .where('wait.timestamp', '>=', UnixTime.toDate(fromInclusive))
+      .where('wait.timestamp', '<=', UnixTime.toDate(toInclusive))
+      .groupBy(['wait.timestamp', 'wait.tipFromWei'])
+      .select((eb) => [
+        'wait.timestamp',
+        'wait.tipFromWei',
+        eb.fn.sum('wait.txCount').as('txCount'),
+        eb.fn.sum('wait.nextBlockCount').as('nextBlockCount'),
+        within(24_000).as('within24sCount'),
+        within(60_000).as('within60sCount'),
+      ])
+      .orderBy('wait.timestamp', 'asc')
+      .orderBy('wait.tipFromWei', 'asc')
+      .execute()
+    return rows.map((row) => ({
+      timestamp: UnixTime.fromDate(row.timestamp),
+      tipFromWei: Number(row.tipFromWei),
+      txCount: Number(row.txCount),
+      nextBlockCount: Number(row.nextBlockCount),
+      within24sCount: Number(row.within24sCount),
+      within60sCount: Number(row.within60sCount),
     }))
   }
 
