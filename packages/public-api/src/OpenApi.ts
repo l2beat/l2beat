@@ -27,7 +27,7 @@ type OpenApiPath = {
   description?: string
   tags?: Tags[]
   parameters: OpenApiParameter[]
-  responses: Record<number, OpenApiResponse>
+  responses: Partial<Record<number, OpenApiResponse>>
 }
 
 type OpenApiParameter = {
@@ -48,7 +48,7 @@ type OpenApiResponse = {
   }
 }
 
-type Tags = 'projects' | 'tvs' | 'activity' | 'interop'
+type Tags = 'projects' | 'tvs' | 'activity' | 'interop' | 'crops'
 
 /** Older integrations still send the key they were given. It is ignored. */
 const LEGACY_QUERY_PARAMS = ['apiKey']
@@ -78,6 +78,15 @@ interface Route {
   options: OpenApiRouteOptions
 }
 
+/**
+ * Routes this host serves without this server, already in OpenAPI form.
+ * Listed so the document covers every URL of the host.
+ */
+export interface ExternalRoutes {
+  paths: Record<string, Record<string, OpenApiPath>>
+  schemas: Record<string, object>
+}
+
 export interface BaseOpenApiSchema {
   openapi: '3.1.0'
   info: {
@@ -95,6 +104,7 @@ export interface BaseOpenApiSchema {
 
 export class OpenApi {
   private routes: Route[] = []
+  private external: ExternalRoutes[] = []
 
   /**
    * @param onInvalidResponse Called when a route answers with a body that
@@ -186,6 +196,14 @@ export class OpenApi {
     })
   }
 
+  /** Lists routes in the document without answering them. */
+  document(external: ExternalRoutes) {
+    this.external.push({
+      paths: external.paths,
+      schemas: withEnumTypes(external.schemas),
+    })
+  }
+
   /**
    * Says how long each JSON body a route sends may be cached, and checks the
    * body against the schema the route documents.
@@ -219,15 +237,21 @@ export class OpenApi {
   }
 
   getOpenApiSchema() {
+    const paths = this.getPaths()
+    const { schemas } = this.getComponents()
+    for (const external of this.external) {
+      addUnique(paths, external.paths, 'Path')
+      addUnique(schemas, external.schemas, 'Schema')
+    }
     return {
       ...this.baseSchema,
-      paths: this.getPaths(),
-      components: this.getComponents(),
+      paths,
+      components: { schemas },
     }
   }
 
   private getComponents() {
-    const schemas = {} as Record<string, JsonSchema>
+    const schemas = {} as Record<string, object>
     for (const route of this.routes) {
       const { result, params, query, errors } = route.options
       if (
@@ -405,6 +429,20 @@ export class OpenApi {
     // @ts-expect-error - it's there
     const { $schema: _, ...rest } = _toJsonSchema(validator)
     return withEnumTypes(rest)
+  }
+}
+
+/** A second definition would silently replace the first in the document. */
+function addUnique<T>(
+  target: Record<string, T>,
+  source: Record<string, T>,
+  kind: string,
+) {
+  for (const [name, value] of Object.entries(source)) {
+    if (name in target) {
+      throw new Error(`${kind} ${name} is documented twice`)
+    }
+    target[name] = value
   }
 }
 

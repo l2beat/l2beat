@@ -5,6 +5,7 @@ import { expect, mockObject } from 'earl'
 import express from 'express'
 import { OpenApi } from './OpenApi'
 import { addActivityRoutes } from './routes/activity/routes'
+import { addCropsRoutes } from './routes/crops/routes'
 import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
@@ -14,7 +15,8 @@ import { addTvsRoutes } from './routes/tvs/routes'
 // duplicate id drops a method and an enum without a type becomes `any`.
 // How: the spec of the real routes, registered on an app that never serves.
 describe('the published OpenAPI spec', () => {
-  const openapi = new OpenApi(express(), {} as never)
+  const app = express()
+  const openapi = new OpenApi(app, {} as never)
   const ps = mockObject<ProjectService>()
   const db = mockObject<Database>()
   const cache = mockObject<InMemoryCache>()
@@ -22,6 +24,7 @@ describe('the published OpenAPI spec', () => {
   addTvsRoutes(openapi, ps, db, cache)
   addActivityRoutes(openapi, ps, db, cache)
   addInteropRoutes(openapi, ps, db, cache)
+  addCropsRoutes(openapi, app)
   const spec = openapi.getOpenApiSchema()
 
   it('gives every operation its own operationId', () => {

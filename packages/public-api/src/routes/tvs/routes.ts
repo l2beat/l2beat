@@ -17,6 +17,7 @@ import {
 import { getTokenTvsData } from './getTokenTvsData'
 import { getTvsData } from './getTvsData'
 import {
+  parseTvsCategory,
   type TokenExclusions,
   TokenTvsResultSchema,
   type TvsCategory,
@@ -36,20 +37,20 @@ export function addTvsRoutes(
     '/v1/tvs',
     {
       operationId: 'getTvsChart',
-      summary:
-        'Total Value Secured by scaling projects (layer 2s and layer 3s) with ability to control the time range',
+      summary: 'Get total TVS of scaling projects',
       description: [TVS_SUM_DESCRIPTION, TVS_CHART_DESCRIPTION].join('\n\n'),
       tags: ['tvs'],
       query: TvsSumQuerySchema,
       queryDescriptions: {
         category:
-          'Which projects the sum covers. Only `scaling`, the default: layer 2 and layer 3 projects. DeFi and privacy projects are not in it; read theirs from `/v1/tvs/{projectId}`.',
+          "Which projects the sum covers. Only `layer2s`, the default: layer 2 and layer 3 projects, like the website's Layer 2s section. `scaling` is its old name and returns the same. DeFi and privacy projects are not in it; read theirs from `/v1/tvs/{projectId}`.",
         ...TVS_QUERY_DESCRIPTIONS,
       },
       result: TvsResultSchema,
     },
     async (req, res) => {
-      const { range = '30d', category = 'scaling' } = req.query
+      const { range = '30d' } = req.query
+      const category = parseTvsCategory(req.query.category)
       const exclusions = parseTokenExclusions(req.query)
 
       const data = await cache.get(
@@ -80,8 +81,7 @@ export function addTvsRoutes(
     '/v1/tvs/:projectId',
     {
       operationId: 'getProjectTvsChart',
-      summary:
-        'Total Value Secured for a specific project with ability to control the time range.',
+      summary: "Get a project's TVS",
       description: TVS_CHART_DESCRIPTION,
       tags: ['tvs'],
       params: v.object({
@@ -131,8 +131,7 @@ export function addTvsRoutes(
     '/v1/tvs/token/:tokenId',
     {
       operationId: 'getTokenTvsChart',
-      summary:
-        'Total Value Secured for a specific token with ability to control the time range.',
+      summary: "Get a token's TVS",
       description: 'This endpoint may be affected by changes in the future.',
       tags: ['tvs'],
       params: v.object({
@@ -181,10 +180,10 @@ async function getTvsProjects(
   category: TvsCategory,
 ): Promise<ProjectId[]> {
   switch (category) {
-    // Like the website's scaling TVS and like /v1/activity. DeFi and privacy
+    // Like the website's Layer 2s TVS and like /v1/activity. DeFi and privacy
     // projects have TVS configs too, and their value is not secured by a
     // scaling project.
-    case 'scaling': {
+    case 'layer2s': {
       const projects = await ps.getProjects({
         select: ['tvsConfig'],
         where: ['scalingInfo'],
