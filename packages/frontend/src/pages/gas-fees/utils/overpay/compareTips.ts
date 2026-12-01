@@ -103,6 +103,17 @@ export function compareTips(
   }
 }
 
+/** The hours a check needs our readings for: each transaction's and the one after */
+export function hoursToRead(txs: readonly SentTx[]): number[] {
+  const hours = new Set<number>()
+  for (const tx of txs) {
+    const hourStart = tx.timestamp - (tx.timestamp % HOUR)
+    hours.add(hourStart)
+    hours.add(hourStart + HOUR)
+  }
+  return [...hours].sort((a, b) => a - b)
+}
+
 function sum(values: number[]): number {
   return values.reduce((a, b) => a + b, 0)
 }

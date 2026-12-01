@@ -9,9 +9,9 @@ import {
   getGasFeesSummary,
 } from '~/server/features/gas-fees/daily/getGasFeesSummary'
 import {
-  AddressOverpayParams,
-  getAddressOverpay,
-} from '~/server/features/gas-fees/overpay/getAddressOverpay'
+  getOverpayHourlyTips,
+  OverpayHourlyTipsParams,
+} from '~/server/features/gas-fees/overpay/getOverpayHourlyTips'
 import { getGasFeesLiveTips } from '~/server/features/gas-fees/tipping/getGasFeesLiveTips'
 import { procedure, router } from '../trpc'
 
@@ -30,7 +30,7 @@ export const gasFeesRouter = router({
     .input(GasFeesSummaryParams)
     .query(({ input }) => getGasFeesSummary(input)),
   liveTips: gasFeesProcedure.query(() => getGasFeesLiveTips()),
-  addressOverpay: gasFeesProcedure
-    .input(AddressOverpayParams)
-    .query(({ input }) => getAddressOverpay(input)),
+  overpayHourlyTips: gasFeesProcedure
+    .input(OverpayHourlyTipsParams)
+    .query(({ input }) => getOverpayHourlyTips(input)),
 })

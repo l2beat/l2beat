@@ -4,15 +4,22 @@ import type { SentTx } from './compareTips'
 /**
  * Blockscout's public Ethereum API lists an address's transactions with each
  * block's base fee, so one call gives the tip each one paid. Our RPC can't
- * list transactions by address. Queried from our server, so Blockscout sees
- * our server and not the reader's IP next to their address.
+ * list transactions by address. Read in the reader's browser, so its rate
+ * limit is each reader's own: from our server, every reader would share one.
  */
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2'
+/** Blockscout's name service: ENS names on chain 1 */
+const BENS = 'https://bens.services.blockscout.com/api/v1/1/domains'
 /** 50 transactions a page; 4 pages keep a lookup to a few seconds */
 const MAX_PAGES = 4
 const TIMEOUT_MS = 10_000
 
+export const ADDRESS = /^0x[0-9a-fA-F]{40}$/
+
 const Hash = v.object({ hash: v.string() })
+const EnsDomain = v.object({
+  resolved_address: v.union([Hash, v.null()]).optional(),
+})
 const BlockscoutTx = v.object({
   hash: v.string(),
   block_number: v.union([v.number(), v.null()]),
@@ -43,11 +50,24 @@ export interface SentTxs {
 }
 
 /** Mined transactions the address sent, newest first, down to `since` */
+/**
+ * The address an input names: itself when it's an address, or what an ENS
+ * name resolves to, undefined when the name resolves to nothing
+ */
+export async function resolveAddress(
+  input: string,
+): Promise<string | undefined> {
+  if (ADDRESS.test(input)) return input
+  const json = await getJson(`${BENS}/${encodeURIComponent(input)}`)
+  if (json === undefined) return undefined
+  return EnsDomain.parse(json).resolved_address?.hash
+}
+
 export async function readSentTxs(
   address: string,
   since: number,
 ): Promise<SentTxs> {
-  const infoJson = await getJson(`/addresses/${address}`)
+  const infoJson = await getJson(`${BLOCKSCOUT}/addresses/${address}`)
   // An address that never sent or received anything
   if (infoJson === undefined) {
     return { txs: [], more: false, isBlockProducer: false }
@@ -62,7 +82,7 @@ export async function readSentTxs(
       if (value !== null) query.set(key, String(value))
     }
     const page = TxPage.parse(
-      await getJson(`/addresses/${address}/transactions?${query}`),
+      await getJson(`${BLOCKSCOUT}/addresses/${address}/transactions?${query}`),
     )
     params = page.next_page_params
     for (const item of page.items) {
@@ -104,8 +124,8 @@ function toSentTx(
   }
 }
 
-async function getJson(path: string): Promise<unknown> {
-  const response = await fetch(`${BLOCKSCOUT}${path}`, {
+async function getJson(url: string): Promise<unknown> {
+  const response = await fetch(url, {
     headers: { accept: 'application/json' },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })

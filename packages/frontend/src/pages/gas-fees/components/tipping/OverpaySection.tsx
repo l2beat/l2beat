@@ -2,9 +2,10 @@ import {
   GAS_FEES_TIERS,
   GAS_FEES_TIP_BANDS,
   type GasFeesTier,
+  UnixTime,
 } from '@l2beat/shared-pure'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { CustomLink } from '~/components/link/CustomLink'
 import {
@@ -17,15 +18,29 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import { useQueryParam } from '~/hooks/useQueryParam'
-import type { AddressOverpay } from '~/server/features/gas-fees/overpay/getAddressOverpay'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { formatDate, formatGwei, formatUsd } from '../../utils/format'
+import {
+  compareTips,
+  hoursToRead,
+  type TipComparison,
+} from '../../utils/overpay/compareTips'
+import {
+  ADDRESS,
+  readSentTxs,
+  resolveAddress,
+  type SentTxs,
+} from '../../utils/overpay/readSentTxs'
 import { Eyebrow } from '../Eyebrow'
 import { TIER_LABELS } from './tiers'
 
-const ADDRESS = /^0x[0-9a-fA-F]{40}$/
+/** An ENS name: labels and dots, ending in a top-level name */
+const ENS_NAME = /^[^\s.]+(\.[^\s.]+)+$/
+/** The same year as the page's yearly figure */
+const LOOKBACK_SECONDS = 365 * UnixTime.DAY
+const STALE_MS = 5 * 60_000
 const ROWS_SHOWN = 8
 const METAMASK_GUIDE =
   'https://support.metamask.com/transactions-and-gas/gas-fees/how-to-customize-gas-settings/'
@@ -45,27 +60,41 @@ export function OverpaySection({
   const [tierParam, setTierParam] = useQueryParam('tier', 'fast', {
     replaceState: true,
   })
-  const address = ADDRESS.test(addressParam) ? addressParam : undefined
+  const checked = isAddressInput(addressParam) ? addressParam : undefined
   const tier = toTier(tierParam)
   const [draft, setDraft] = useState(addressParam)
-  const invalid = draft.trim() !== '' && !ADDRESS.test(draft.trim())
-  const query = useQuery({
-    ...trpc.gasFees.addressOverpay.queryOptions({
-      address: address ?? '',
-      tier,
-    }),
-    enabled: address !== undefined,
-    staleTime: 5 * 60_000,
+  const invalid = draft.trim() !== '' && !isAddressInput(draft.trim())
+  const txsQuery = useQuery({
+    queryKey: ['gas-fees-overpay-txs', checked?.toLowerCase()],
+    queryFn: () => readOverpayTxs(checked ?? ''),
+    enabled: checked !== undefined,
+    staleTime: STALE_MS,
     retry: false,
   })
+  const read = txsQuery.data
+  const hours =
+    read?.status === 'read' && !read.sent.isBlockProducer
+      ? hoursToRead(read.sent.txs)
+      : []
+  const hourlyQuery = useQuery({
+    ...trpc.gasFees.overpayHourlyTips.queryOptions({ hours }),
+    enabled: hours.length > 0,
+    staleTime: STALE_MS,
+    retry: false,
+  })
+  const result = useMemo(
+    () => toOverpay(read, hours.length > 0 ? hourlyQuery.data : [], tier),
+    [read, hours.length, hourlyQuery.data, tier],
+  )
+  const isFetching = txsQuery.isFetching || hourlyQuery.isFetching
 
   return (
     <section className="flex flex-col gap-4 border-divider border-t pt-6">
       <div className="flex flex-col gap-1">
         <Eyebrow>Your overtipping</Eyebrow>
         <p className="text-sm">
-          Paste an Ethereum address to see what its transactions tipped above
-          our estimated tip at the time.
+          Paste an Ethereum address or ENS name to see what its transactions
+          tipped above our estimated tip at the time.
         </p>
       </div>
       <form
@@ -73,15 +102,15 @@ export function OverpaySection({
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
-          if (ADDRESS.test(value)) setAddressParam(value)
+          if (isAddressInput(value)) setAddressParam(value)
         }}
       >
         <input
-          aria-label="Ethereum address"
+          aria-label="Ethereum address or ENS name"
           aria-invalid={invalid}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="0x…"
+          placeholder="0x… or name.eth"
           spellCheck={false}
           autoComplete="off"
           className={cn(
@@ -91,15 +120,15 @@ export function OverpaySection({
         />
         <button
           type="submit"
-          disabled={!ADDRESS.test(draft.trim()) || query.isFetching}
+          disabled={!isAddressInput(draft.trim()) || isFetching}
           className="h-10 rounded-lg bg-brand px-5 font-bold text-sm text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {query.isFetching ? 'Checking…' : 'Check'}
+          {isFetching ? 'Checking…' : 'Check'}
         </button>
       </form>
       {invalid && (
         <p className="text-negative text-sm">
-          An address is 0x and 40 hex characters. ENS names aren’t read yet.
+          An address is 0x and 40 hex characters; a name is like vitalik.eth.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -119,12 +148,12 @@ export function OverpaySection({
           {TIER_LABELS[tier].promise}
         </span>
       </div>
-      {address !== undefined && (
+      {checked !== undefined && (
         <OverpayResult
           tier={tier}
-          isLoading={query.isFetching && !query.data}
-          isError={query.isError}
-          result={query.data}
+          isLoading={!result && isFetching}
+          isError={txsQuery.isError || hourlyQuery.isError}
+          result={result}
           liveTipGwei={liveTips?.[tier]}
         />
       )}
@@ -160,6 +189,9 @@ function OverpayResult({
         in a minute.
       </p>
     )
+  }
+  if (result.status === 'notFound') {
+    return <p className="text-sm">This ENS name doesn’t point to an address.</p>
   }
   if (result.status === 'blockProducer') {
     return (
@@ -286,9 +318,10 @@ function Checked({
       )}
       <LowerTip tierName={tierName} liveTipGwei={liveTipGwei} />
       <p className="text-secondary text-xs">
-        Transactions from{' '}
+        Your browser reads the transactions from{' '}
         <CustomLink href="https://eth.blockscout.com">Blockscout</CustomLink>,
-        tips as what each paid above its block’s base fee.
+        which sees the address you check. Tips are what each paid above its
+        block’s base fee.
       </p>
     </div>
   )
@@ -315,6 +348,53 @@ function LowerTip({
       </p>
     </div>
   )
+}
+
+type AddressOverpay =
+  | ({
+      status: 'checked'
+      /** The year the check covers, unix seconds */
+      since: number
+      /** Sent transactions read, ordinary or not */
+      sentCount: number
+      /** The address sent more in the year than one check reads */
+      more: boolean
+    } & TipComparison)
+  /** Its transactions in its own blocks pay itself, so their tips aren't overpaid */
+  | { status: 'blockProducer' }
+  | { status: 'notFound' }
+
+type OverpayTxs =
+  | { status: 'read'; since: number; sent: SentTxs }
+  | { status: 'notFound' }
+
+async function readOverpayTxs(input: string): Promise<OverpayTxs> {
+  const address = await resolveAddress(input)
+  if (!address) return { status: 'notFound' }
+  const since = UnixTime.now() - LOOKBACK_SECONDS
+  return { status: 'read', since, sent: await readSentTxs(address, since) }
+}
+
+function toOverpay(
+  read: OverpayTxs | undefined,
+  hourly: Parameters<typeof compareTips>[1] | undefined,
+  tier: GasFeesTier,
+): AddressOverpay | undefined {
+  if (!read) return undefined
+  if (read.status === 'notFound') return read
+  if (read.sent.isBlockProducer) return { status: 'blockProducer' }
+  if (!hourly) return undefined
+  return {
+    status: 'checked',
+    since: read.since,
+    sentCount: read.sent.txs.length,
+    more: read.sent.more,
+    ...compareTips(read.sent.txs, hourly, tier),
+  }
+}
+
+function isAddressInput(value: string) {
+  return ADDRESS.test(value) || ENS_NAME.test(value)
 }
 
 function toTier(value: string): GasFeesTier {
