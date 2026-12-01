@@ -31,6 +31,7 @@ import { linkAddresses } from '~/utils/markdown/linkAddresses'
 import { getActivitySection } from '~/utils/project/activity/getActivitySection'
 import { getContractsSection } from '~/utils/project/contracts-and-permissions/getContractsSection'
 import { getContractUtils } from '~/utils/project/contracts-and-permissions/getContractUtils'
+import { getEscrowTokenLinks } from '~/utils/project/contracts-and-permissions/getEscrowTokenLinks'
 import {
   getPastUpgradesData,
   getProjectPastUpgrades,
@@ -191,6 +192,7 @@ export async function getL2ProjectEntry(
     allProjects,
     interopData,
     ossification,
+    escrowTokenLinks,
   ] = await Promise.all([
     getProjectsChangeReport(),
     getActivityProjectStats(project.id),
@@ -214,6 +216,7 @@ export async function getL2ProjectEntry(
     }),
     getL2ProjectInteropData(project.id, helpers),
     getProjectOssification(project),
+    getEscrowTokenLinks(project.tvsConfig),
   ])
 
   const projectLiveness = liveness[project.id]
@@ -524,6 +527,7 @@ export async function getL2ProjectEntry(
       slug: project.slug,
       contracts: project.contracts,
       tvsConfig: project.tvsConfig,
+      escrowTokenLinks,
       isUnderReview: !!project.statuses.reviewStatus,
       architectureImage: project.scalingTechnology.architectureImage,
     },

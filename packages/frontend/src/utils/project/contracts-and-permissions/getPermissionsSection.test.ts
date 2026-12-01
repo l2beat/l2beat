@@ -41,6 +41,7 @@ describe(getPermissionsSection.name, () => {
   it('does not group permissions with different usages', () => {
     const contractUtils = mockObject<ContractUtils>({
       getChainName: (chain) => chain,
+      getChainLink: () => undefined,
       getUsedIn: (_chain, address) =>
         address === ChainSpecificAddress.address(ADDRESS_A)
           ? [
@@ -104,6 +105,7 @@ describe(getPermissionsSection.name, () => {
 
 const defaultContractUtils = mockObject<ContractUtils>({
   getChainName: (chain) => chain,
+  getChainLink: () => undefined,
   getUsedIn: () => [],
 })
 

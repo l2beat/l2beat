@@ -7,8 +7,17 @@ import {
   PROJECT_PAGE_METADATA_FIELDS,
 } from '~/utils/project/getProjectUrl'
 
+export interface ChainLink {
+  /** Project page of the chain, when it has one. */
+  href?: string
+  icon: string
+}
+
 export interface ContractUtils {
   getChainName(chain: string): string
+
+  /** Keyed by the display name `getChainName` returns. */
+  getChainLink(chainName: string): ChainLink | undefined
 
   getUsedIn(chain: string, address: EthereumAddress | string): UsedInProject[]
 }
@@ -20,22 +29,30 @@ export async function getContractUtils(): Promise<ContractUtils> {
     return contractUtils
   }
 
-  const [chainNameMap, usageMap] = await Promise.all([
+  const [{ chainNameMap, chainLinkMap }, usageMap] = await Promise.all([
     getChainNameMap(),
     getContractUsageMap(),
   ])
 
-  contractUtils = createContractUtils(chainNameMap, usageMap)
+  contractUtils = createContractUtils(chainNameMap, chainLinkMap, usageMap)
   return contractUtils
 }
 
 async function getChainNameMap() {
-  const chains = await ps.getProjects({ select: ['chainConfig'] })
+  const chains = await ps.getProjects({
+    select: ['chainConfig'],
+    optional: [...PROJECT_PAGE_METADATA_FIELDS],
+  })
   const chainNameMap = new Map<string, string>()
+  const chainLinkMap = new Map<string, ChainLink>()
   for (const p of chains) {
     chainNameMap.set(p.chainConfig.name, p.name)
+    chainLinkMap.set(p.name, {
+      href: getProjectUrl(p),
+      icon: manifest.getUrl(`/icons/${p.slug}.png`),
+    })
   }
-  return chainNameMap
+  return { chainNameMap, chainLinkMap }
 }
 
 async function getContractUsageMap() {
@@ -119,6 +136,7 @@ async function getContractUsageMap() {
 
 function createContractUtils(
   chainNameMap: Map<string, string>,
+  chainLinkMap: Map<string, ChainLink>,
   usageMap: Map<string, Map<EthereumAddress | string, UsedInProject[]>>,
 ): ContractUtils {
   return {
@@ -128,6 +146,9 @@ function createContractUtils(
         throw new Error(`Unknown chain: ${chain}`)
       }
       return name
+    },
+    getChainLink(chainName) {
+      return chainLinkMap.get(chainName)
     },
     getUsedIn(chain, address) {
       return usageMap.get(chain)?.get(address) ?? []

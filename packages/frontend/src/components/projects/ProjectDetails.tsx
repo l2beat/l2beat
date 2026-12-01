@@ -1,5 +1,5 @@
 import { assertUnreachable } from '@l2beat/shared-pure'
-import type { ComponentType } from 'react'
+import { type ComponentType, useMemo } from 'react'
 import { LazyHydrate } from '~/components/LazyHydrate'
 import { ActivitySection } from './sections/ActivitySection'
 import { ContractsSection } from './sections/contracts/ContractsSection'
@@ -28,6 +28,10 @@ import { LivenessSection } from './sections/liveness/LivenessSection'
 import { MarkdownSection } from './sections/MarkdownSection'
 import { MilestonesAndIncidentsSection } from './sections/MilestonesAndIncidentsSection'
 import { PermissionsSection } from './sections/permissions/PermissionsSection'
+import {
+  buildLinkIndex,
+  LinkIndexContext,
+} from './sections/permissions-experiment/linkIndex'
 import { PrivacyAdversariesSection } from './sections/privacy/PrivacyAdversariesSection'
 import { PrivacyAdviceSection } from './sections/privacy/PrivacyAdviceSection'
 import { PrivacyAnonymitySetSection } from './sections/privacy/PrivacyAnonymitySetSection'
@@ -66,7 +70,8 @@ interface ProjectDetailsProps {
 }
 
 export function ProjectDetails(props: ProjectDetailsProps) {
-  return (
+  const linkIndex = useMemo(() => buildLinkIndex(props.items), [props.items])
+  const content = (
     <div>
       {props.items.map((item, index) => (
         <LazyHydrate
@@ -81,6 +86,14 @@ export function ProjectDetails(props: ProjectDetailsProps) {
         </LazyHydrate>
       ))}
     </div>
+  )
+  // Nested details (a Group) see only their own sections, so they keep the
+  // index the top-level page built.
+  if (props.nested) return content
+  return (
+    <LinkIndexContext.Provider value={linkIndex}>
+      {content}
+    </LinkIndexContext.Provider>
   )
 }
 

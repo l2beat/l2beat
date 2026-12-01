@@ -49,6 +49,12 @@ export interface TechnologyContract {
   pastUpgrades?: PastUpgradesData
   escrow?: TechnologyContractEscrow
   groupCount?: number
+  /** Prototype (ETH-15290): config marks the contract immutable. */
+  immutable?: boolean
+  /** Prototype (ETH-15290): config describes an upgradeable proxy. */
+  proxy?: boolean
+  /** Prototype (ETH-15290): EOA / Contract per account of a permission. */
+  accountTypes?: ('EOA' | 'Contract' | 'Reference')[]
 }
 
 export interface TechnologyContractAddress {
@@ -68,6 +74,8 @@ export interface TechnologyContractEscrow {
 interface TechnologyContractEscrowToken {
   symbol: string
   iconUrl: string
+  /** Token page, when the token database knows the token. */
+  href?: string
 }
 
 interface ContractEntryProps {

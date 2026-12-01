@@ -104,6 +104,7 @@ export function getPermissionsSection(
   return {
     ...section,
     permissionsByChain,
+    chainLinks: getChainLinks(Object.keys(permissionsByChain), contractUtils),
   }
 }
 
@@ -244,5 +245,18 @@ function toTechnologyContract(
     participants,
     references: permission.references ?? [],
     impactfulChange,
+    accountTypes: permission.accounts.map((a) => a.type),
   }
+}
+
+export function getChainLinks(
+  chainNames: string[],
+  contractUtils: ContractUtils,
+) {
+  return Object.fromEntries(
+    chainNames.flatMap((name) => {
+      const link = contractUtils.getChainLink(name)
+      return link ? [[name, link] as const] : []
+    }),
+  )
 }

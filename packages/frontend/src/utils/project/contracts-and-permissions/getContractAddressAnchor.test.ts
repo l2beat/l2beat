@@ -41,6 +41,7 @@ const historicalEscrowAddress = ChainSpecificAddress(
 
 const contractUtils = mockObject<ContractUtils>({
   getChainName: (chain) => chain,
+  getChainLink: () => undefined,
   getUsedIn: () => [],
 })
 

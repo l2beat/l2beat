@@ -19,7 +19,13 @@ import type { ContractsSectionProps } from '../../../components/projects/section
 import { toTechnologyRisk } from '../risk-summary/toTechnologyRisk'
 import { createAddressAnchors } from './getContractAddressAnchor'
 import type { ContractUtils } from './getContractUtils'
+import {
+  type EscrowToken,
+  escrowTokenKey,
+  getEscrowTokens,
+} from './getEscrowTokenLinks'
 import { getPastUpgradesData } from './getPastUpgradesData'
+import { getChainLinks } from './getPermissionsSection'
 import { getProgramHashes } from './getProgramHashes'
 import {
   groupTechnologyContracts,
@@ -36,6 +42,8 @@ type ProjectParams = {
   architectureImage?: string
   contracts?: ProjectContracts
   tvsConfig?: TvsToken[]
+  /** From `getEscrowTokenLinks`. */
+  escrowTokenLinks?: Map<string, string>
 }
 
 export type ContractsSection = Omit<
@@ -70,11 +78,17 @@ export function getContractsSection(
     : undefined
 
   const escrowTokenIconMap = getEscrowTokenIconMap(projectParams.tvsConfig)
+  const escrowTokens = getEscrowTokens(projectParams.tvsConfig)
   const escrows = activeEscrows.sort(moreTokensFirst)
   const escrowsByAddress = new Map(
     escrows.map((escrow) => [
       getEscrowKey(escrow.chain, escrow.address),
-      getEscrowDetails(escrow, escrowTokenIconMap),
+      getEscrowDetails(
+        escrow,
+        escrowTokenIconMap,
+        escrowTokens,
+        projectParams.escrowTokenLinks,
+      ),
     ]),
   )
   const matchedEscrows = new Set<string>()
@@ -144,6 +158,7 @@ export function getContractsSection(
 
   return {
     contracts,
+    chainLinks: getChainLinks(Object.keys(contracts), contractUtils),
     escrows: [],
     risks,
     diagram: getDiagramParams(
@@ -291,6 +306,11 @@ function makeTechnologyContract(
     chain,
     impactfulChange,
     upgradeableBy: item.upgradableBy,
+    immutable: item.upgradeability?.immutable === true ? true : undefined,
+    proxy:
+      item.upgradeability && item.upgradeability.immutable !== true
+        ? true
+        : undefined,
     upgradeConsiderations: item.upgradeConsiderations,
     pastUpgrades: getPastUpgradesData(pastUpgrades),
     escrow,
@@ -320,23 +340,43 @@ function groupProjectContracts(
 function getEscrowDetails(
   escrow: ProjectEscrow,
   tokenIconMap: Map<string, string>,
+  escrowTokens: EscrowToken[],
+  tokenLinks: Map<string, string> | undefined,
 ): NonNullable<TechnologyContract['escrow']> {
   const isCustom = escrow.source === 'custom-canonical'
+  const toToken = (symbol: string) => ({
+    symbol,
+    iconUrl: tokenIconMap.get(symbol) ?? TOKEN_PLACEHOLDER_ICON_URL,
+    href: tokenLinks?.get(
+      escrowTokenKey(escrow.chain, escrow.address.toString(), symbol),
+    ),
+  })
 
   if (escrow.tokens === '*') {
+    // "All tokens" says nothing about what is actually there: list the ones
+    // TVS tracks in this escrow.
+    const tracked = [
+      ...new Set(
+        escrowTokens
+          .filter(
+            (t) =>
+              t.chain === escrow.chain &&
+              t.escrowAddress.toLowerCase() ===
+                escrow.address.toString().toLowerCase(),
+          )
+          .map((t) => t.symbol),
+      ),
+    ]
     return {
       tokens: escrow.tokens,
-      tokenIcons: [],
+      tokenIcons: tracked.map(toToken),
       isCustom,
     }
   }
 
   return {
     tokens: escrow.tokens,
-    tokenIcons: escrow.tokens.map((symbol) => ({
-      symbol,
-      iconUrl: tokenIconMap.get(symbol) ?? TOKEN_PLACEHOLDER_ICON_URL,
-    })),
+    tokenIcons: escrow.tokens.map(toToken),
     isCustom,
   }
 }

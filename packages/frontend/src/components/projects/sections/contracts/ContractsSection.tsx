@@ -10,6 +10,10 @@ import {
   technologyContractKey,
 } from '../ContractEntry'
 import { ProjectSection } from '../ProjectSection'
+import { useSectionVariant } from '../permissions-experiment/linkIndex'
+import type { ChainLinkData } from '../permissions-experiment/parts'
+import { VariantSwitcher } from '../permissions-experiment/VariantSwitcher'
+import { ContractsVariant } from '../permissions-experiment/variants'
 import type { StateValidationProgramHashData } from '../program-hashes/ProgramHashesSection'
 import { ProgramHashesTable } from '../program-hashes/table/ProgramHashesTable'
 import type { TechnologyRisk } from '../RiskList'
@@ -25,6 +29,7 @@ export interface ContractsSectionProps {
   sectionOrder: string
   nested?: boolean
   contracts: Record<string, TechnologyContract[]>
+  chainLinks?: Record<string, ChainLinkData>
   escrows: TechnologyContract[]
   risks: TechnologyRisk[]
   diagram?: DiagramParams
@@ -38,6 +43,7 @@ export interface ContractsSectionProps {
 }
 
 export function ContractsSection(props: ContractsSectionProps) {
+  const variant = useSectionVariant()
   if (
     Object.keys(props.contracts).length === 0 &&
     props.risks.length === 0 &&
@@ -64,6 +70,7 @@ export function ContractsSection(props: ContractsSectionProps) {
       sectionOrder={props.sectionOrder}
       isUnderReview={props.isUnderReview}
     >
+      <VariantSwitcher current={variant} sectionId={props.id} />
       {hasContractsChanged && (
         <div className="mb-6">
           <ContractsUpdated />
@@ -95,7 +102,17 @@ export function ContractsSection(props: ContractsSectionProps) {
           </figcaption>
         </figure>
       )}
-      {Object.keys(partitionedContracts).length > 0 &&
+      {variant !== 'current' && (
+        <div className="mt-8">
+          <ContractsVariant
+            variant={variant}
+            contracts={props.contracts}
+            chainLinks={props.chainLinks}
+          />
+        </div>
+      )}
+      {variant === 'current' &&
+        Object.keys(partitionedContracts).length > 0 &&
         Object.entries(partitionedContracts).map(
           ([chainName, [changedContracts, unchangedContracts]]) => {
             return (
