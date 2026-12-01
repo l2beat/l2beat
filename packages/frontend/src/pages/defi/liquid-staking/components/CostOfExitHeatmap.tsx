@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { type PointerEvent, useMemo, useRef, useState } from 'react'
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
 import { ChartLoader } from '~/components/core/chart/ChartLoader'
 import { ChartNoDataState } from '~/components/core/chart/ChartNoDataState'
@@ -155,12 +155,13 @@ function HeatmapPlot({
     }),
     place: placeBeside({ x: plotLeft, width: plotWidth }),
     fitHeight: true,
-    // A keyboard selection after the pointer left must not outline its row.
-    onSelect: (index) => {
-      if (index === null) setHoveredRow(null)
-    },
   })
   const { active } = tooltip
+  // However the tooltip closes (pointer leaving, Escape, a tap elsewhere), a
+  // later keyboard selection must not outline the row last pointed at.
+  useEffect(() => {
+    if (!active) setHoveredRow(null)
+  }, [active])
   const activeDay = active ? days[active.index] : undefined
 
   const ticks = useMemo(() => {
