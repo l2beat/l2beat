@@ -122,9 +122,12 @@ function Sidebar({
           {/* Hidden once the sheet has slid away: iPhone Duo Safari keeps
               tinting its side status bar and bottom toolbar grey from a sheet
               that is only off-screen. Hidden here, not on the sheet, because
-              Safari re-tints only when a fixed element shows or hides. */}
+              Safari re-tints only when a fixed element shows or hides. The
+              delay runs only on closing, so tablets see the sheet slide out:
+              on opening, Base UI focuses the sheet before a transition would
+              have made it visible. */}
           <Drawer.Viewport
-            className="fixed inset-0 z-999 flex justify-end transition-[visibility] duration-450 data-closed:pointer-events-none data-closed:invisible max-sm:transition-none"
+            className="fixed inset-0 z-999 flex justify-end data-closed:pointer-events-none data-closed:invisible sm:data-closed:transition-[visibility] sm:data-closed:duration-450"
             render={keepRendered}
           >
             {/* From the right, next to the menu button that opens it: the
