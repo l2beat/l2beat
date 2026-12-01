@@ -264,7 +264,7 @@ export async function getPrivacyProjectEntry(
   sections.push({
     type: 'PrivacyExitWindowSection',
     props: {
-      id: EXIT_WINDOW.sectionId,
+      id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
       title: EXIT_WINDOW.title,
       exitWindow: details.exitWindow,
     },

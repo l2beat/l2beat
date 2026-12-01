@@ -3,16 +3,17 @@ import {
   PRIVACY_EXIT_WINDOW_ANCHOR,
   PRIVACY_METHODOLOGY_PATH,
 } from './methodology/paths'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS,
-  PRIVACY_COLUMN_SECTION_IDS,
-} from './privacySummaryColumns'
 
-/** Copy of the Exit window section, shared by the HTML and the markdown. */
+/**
+ * Copy of the Exit window section, shared by the HTML and the markdown. Every
+ * project page loads this file. Importing a file here that project pages did
+ * not load before, like the column descriptions or the walkaway test, costs
+ * each of them one more JS chunk (e2e/nav-perf).
+ */
 export const EXIT_WINDOW = {
-  sectionId: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
   title: 'Exit window',
-  intro: `${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow} The shortest of three channels sets it.`,
+  intro:
+    'The time a user has on each channel before anyone else can move their funds or block their exit. The shortest sets the exit window.',
   methodologyLink: 'How we rate each channel',
   methodologyHref: `${PRIVACY_METHODOLOGY_PATH}#${PRIVACY_EXIT_WINDOW_ANCHOR}`,
   /** In the order the methodology defines them. */

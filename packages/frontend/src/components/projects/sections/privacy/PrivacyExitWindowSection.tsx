@@ -2,7 +2,6 @@ import type { PrivacyExitWindow } from '@l2beat/config'
 import { CustomLink } from '~/components/link/CustomLink'
 import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import { PrivacySentimentDot } from '~/pages/privacy/PrivacySentimentDot'
-import { PrivacyWalkawayTestTooltipContent } from '~/pages/privacy/PrivacyWalkawayTestIcon'
 import { ProjectSection } from '../ProjectSection'
 import type { ProjectSectionProps } from '../types'
 
@@ -10,7 +9,7 @@ export interface PrivacyExitWindowSectionProps extends ProjectSectionProps {
   exitWindow: PrivacyExitWindow
 }
 
-/** The window of each channel behind the exit window stat, and the walkaway test. */
+/** The window of each channel behind the exit window stat. */
 export function PrivacyExitWindowSection({
   exitWindow,
   ...sectionProps
@@ -52,11 +51,6 @@ export function PrivacyExitWindowSection({
           )
         })}
       </ul>
-      <div className="mt-4">
-        <PrivacyWalkawayTestTooltipContent
-          walkawayTest={exitWindow.walkawayTest}
-        />
-      </div>
     </ProjectSection>
   )
 }
