@@ -1,16 +1,19 @@
 import type { Logger } from '@l2beat/backend-tools'
 import {
   type ConfigReader,
+  createSharedProviders,
   type DiscoveryModuleConfig,
   type DiscoveryPaths,
   discover,
   generateEntrypointsCommand,
   getChainConfigs,
+  getDiscoveryTimestamp,
   modelPermissionsCommand,
   type TemplateService,
 } from '@l2beat/discovery'
 import {
   assertProjectCanUpdateDiffHistory,
+  startPreviousDiscovery,
   updateDiffHistory,
 } from './updateDiffHistory'
 
@@ -35,7 +38,27 @@ export async function discoverAndUpdateDiffHistory(
       options.logger,
     )
   }
-  await discover(config, getChainConfigs(), options.logger)
+  const chainConfigs = getChainConfigs()
+  const sharedProviders = createSharedProviders(
+    chainConfigs,
+    config.overwriteCache,
+    options.logger,
+  )
+  // Fixed before discovery starts, so that the previous discovery, which
+  // diffHistory compares against, can start now and run alongside it.
+  const timestamp = getDiscoveryTimestamp(options.configReader, config)
+  const timedConfig: DiscoveryModuleConfig = { ...config, timestamp }
+  const previousDiscovery = mayStartPreviousDiscovery(config)
+    ? startPreviousDiscovery(
+        config.project,
+        timestamp,
+        config.overwriteCache,
+        options.configReader,
+        options.logger,
+        sharedProviders,
+      )
+    : undefined
+  await discover(timedConfig, chainConfigs, options.logger, sharedProviders)
   await modelPermissionsCommand(
     config.project,
     options.configReader,
@@ -55,6 +78,7 @@ export async function discoverAndUpdateDiffHistory(
     options.description,
     config.overwriteCache,
     options.logger,
+    previousDiscovery,
   )
   await generateEntrypointsCommand(
     options.configReader,
@@ -65,4 +89,27 @@ export async function discoverAndUpdateDiffHistory(
       keepLegacy: true,
     },
   )
+}
+
+/**
+ * Whether the previous discovery may run alongside this one: it has to use
+ * the configs and templates this one ends with, and `--ai` writes templates
+ * while it runs. A depth-limited run and a dry run update no diffHistory.
+ * diffHistory compares against discovered.json, which a run writing another
+ * file leaves as it was, so its timestamp is not this run's.
+ */
+function mayStartPreviousDiscovery(config: DiscoveryModuleConfig): boolean {
+  if (config.maxDepth !== undefined) {
+    return false
+  }
+  if (config.discoveryFilename !== undefined) {
+    return false
+  }
+  if (config.dryRun === true) {
+    return false
+  }
+  if (config.ai === true || config.aiRevisit === true) {
+    return false
+  }
+  return true
 }

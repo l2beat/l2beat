@@ -6,6 +6,7 @@
 
 import type { Logger } from '@l2beat/backend-tools'
 import {
+  type AllProviders,
   addReferencedDiscoveries,
   ConfigReader,
   clusterEntries,
@@ -25,6 +26,7 @@ import { hashJson } from '@l2beat/shared'
 import {
   assert,
   formatAsciiBorder,
+  type UnixTime,
   withoutUndefinedKeys,
 } from '@l2beat/shared-pure'
 import chalk from 'chalk'
@@ -39,10 +41,7 @@ import {
   shellQuote,
 } from '../common/git'
 import { updateDiffHistoryHash } from './hashing'
-import {
-  rediscoverStructureOnBlock,
-  type Timing,
-} from './rediscoverStructureOnBlock'
+import { rediscoverStructureOnBlock } from './rediscoverStructureOnBlock'
 
 const FIRST_SECTION_PREFIX = '# Diff at'
 
@@ -71,11 +70,61 @@ export function assertProjectCanUpdateDiffHistory(
   )
 }
 
+/**
+ * The discovery on the block of main's discovered.json, with the current
+ * configs, that `updateDiffHistory` compares against. It reads other blocks
+ * than the discovery it follows, so it can run while that one runs.
+ */
+export interface PreviousDiscovery {
+  timestamp: UnixTime
+  structure: Promise<DiscoveryOutput>
+}
+
+/**
+ * Starts the previous discovery that `updateDiffHistory` will need after a
+ * discovery at `currentTimestamp`, or returns undefined when it will need
+ * none.
+ */
+export function startPreviousDiscovery(
+  projectName: string,
+  currentTimestamp: UnixTime,
+  overwriteCache: boolean,
+  configReader: ConfigReader,
+  logger: Logger,
+  sharedProviders: AllProviders,
+): PreviousDiscovery | undefined {
+  const { discoveryFromMainBranch } = readDiscoveryFromMainBranch(
+    configReader,
+    projectName,
+    logger,
+  )
+  if (discoveryFromMainBranch === undefined) {
+    return undefined
+  }
+  if (discoveryFromMainBranch.timestamp >= currentTimestamp) {
+    return undefined
+  }
+  const timestamp = discoveryFromMainBranch.timestamp
+  const structure = rediscoverStructureOnBlock(
+    projectName,
+    { timestamp },
+    saveSourcesRequested(),
+    overwriteCache,
+    logger,
+    sharedProviders,
+  )
+  // A failure surfaces where `updateDiffHistory` awaits it. Until then it
+  // must not end the process as an unhandled rejection.
+  structure.catch(() => undefined)
+  return { timestamp, structure }
+}
+
 export async function updateDiffHistory(
   projectName: string,
   description?: string,
   overwriteCache = false,
   logger: Logger = getPlainLogger(),
+  previousDiscovery?: PreviousDiscovery,
 ) {
   const paths = getDiscoveryPaths()
   const configReader = new ConfigReader(paths.discovery)
@@ -85,19 +134,19 @@ export async function updateDiffHistory(
     description,
     overwriteCache,
     logger,
+    previousDiscovery,
   )
 }
 
-export async function updateDiffHistoryForChain(
+function readDiscoveryFromMainBranch(
   configReader: ConfigReader,
   projectName: string,
-  description?: string,
-  overwriteCache = false,
-  logger: Logger = getPlainLogger(),
-) {
-  // Get discovered.json from main branch and compare to current
-  logger.info(`Updating diffHistory for: ${projectName}`)
-  const curDiscovery = configReader.readDiscovery(projectName)
+  logger: Logger,
+): {
+  discoveryFolder: string
+  discoveryFromMainBranch: DiscoveryOutput | undefined
+  mainBranchHash: string
+} {
   const discoveryFolder =
     '.' +
     path.sep +
@@ -109,8 +158,28 @@ export async function updateDiffHistoryForChain(
     discoveryJsonFromMainBranch === ''
       ? undefined
       : (JSON.parse(discoveryJsonFromMainBranch) as DiscoveryOutput)
+  return { discoveryFolder, discoveryFromMainBranch, mainBranchHash }
+}
 
-  const saveSources = process.argv.some((a) => a === '--save-sources')
+function saveSourcesRequested(): boolean {
+  return process.argv.some((a) => a === '--save-sources')
+}
+
+export async function updateDiffHistoryForChain(
+  configReader: ConfigReader,
+  projectName: string,
+  description?: string,
+  overwriteCache = false,
+  logger: Logger = getPlainLogger(),
+  previousDiscovery?: PreviousDiscovery,
+) {
+  // Get discovered.json from main branch and compare to current
+  logger.info(`Updating diffHistory for: ${projectName}`)
+  const curDiscovery = configReader.readDiscovery(projectName)
+  const { discoveryFolder, discoveryFromMainBranch, mainBranchHash } =
+    readDiscoveryFromMainBranch(configReader, projectName, logger)
+
+  const saveSources = saveSourcesRequested()
 
   let diff: DiscoveryDiff[] = []
   let codeDiff
@@ -133,6 +202,7 @@ export async function updateDiffHistoryForChain(
       overwriteCache,
       configReader,
       logger,
+      previousDiscovery,
     )
     codeDiff = rerun.codeDiff
 
@@ -143,6 +213,10 @@ export async function updateDiffHistoryForChain(
       ...entriesForDiffPair(discoveryFromMainBranch, rerun.prevDiscovery),
     )
   } else {
+    assert(
+      previousDiscovery === undefined,
+      'A previous discovery was started for a diff that needs none',
+    )
     logger.info(
       'Discovery was run on the same block as main branch, skipping rerun.',
     )
@@ -250,23 +324,26 @@ async function performDiscoveryOnPreviousBlockButWithCurrentConfigs(
   overwriteCache: boolean,
   configReader: ConfigReader,
   logger: Logger,
+  previousDiscovery: PreviousDiscovery | undefined,
 ) {
   if (discoveryFromMainBranch === undefined) {
+    assert(
+      previousDiscovery === undefined,
+      'A previous discovery was started without one on main',
+    )
     logger.info(`No previous discovery found for ${projectName}`)
     return { prevDiscovery: undefined, codeDiff: undefined }
   }
 
   const discoveries = new DiscoveryRegistry()
   // We rediscover on the past block number, but with current configs and dependencies
-  const prevStructure = await rediscoverStructureOnBlock(
+  const prevStructure = await previousStructure(
     projectName,
-    {
-      blockNumber: undefined,
-      timestamp: discoveryFromMainBranch.timestamp,
-    } as Timing,
+    discoveryFromMainBranch.timestamp,
     saveSources,
     overwriteCache,
     logger,
+    previousDiscovery,
   )
   discoveries.set(prevStructure.name, prevStructure)
   // Without this the previous model spans one project while the current one
@@ -302,6 +379,30 @@ async function performDiscoveryOnPreviousBlockButWithCurrentConfigs(
   )
 
   return { prevDiscovery, codeDiff: flatDiff === '' ? undefined : flatDiff }
+}
+
+function previousStructure(
+  projectName: string,
+  timestamp: UnixTime,
+  saveSources: boolean,
+  overwriteCache: boolean,
+  logger: Logger,
+  previousDiscovery: PreviousDiscovery | undefined,
+): Promise<DiscoveryOutput> {
+  if (previousDiscovery === undefined) {
+    return rediscoverStructureOnBlock(
+      projectName,
+      { timestamp },
+      saveSources,
+      overwriteCache,
+      logger,
+    )
+  }
+  assert(
+    previousDiscovery.timestamp === timestamp,
+    `The previous discovery started at ${previousDiscovery.timestamp}, main's is at ${timestamp}`,
+  )
+  return previousDiscovery.structure
 }
 
 function compareFolders(path1: string, path2: string, logger: Logger): string {

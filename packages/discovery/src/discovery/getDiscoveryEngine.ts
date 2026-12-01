@@ -11,21 +11,25 @@ import type { DiscoveryCache } from './provider/DiscoveryCache'
 import { ProxyDetector } from './proxies/ProxyDetector'
 import { SourceCodeService } from './source/SourceCodeService'
 
+/** `cacheOrProviders`: a cache to make providers with, or providers to share. */
 export function getDiscoveryEngine(
   paths: DiscoveryPaths,
   chainConfigs: DiscoveryChainConfig[],
-  cache: DiscoveryCache,
+  cacheOrProviders: DiscoveryCache | AllProviders,
   http: HttpClient,
   logger: Logger,
   rpcMetricsAggregator?: RpcMetricsAggregator,
 ) {
-  const allProviders = new AllProviders(
-    chainConfigs,
-    http,
-    cache,
-    logger,
-    rpcMetricsAggregator,
-  )
+  const allProviders =
+    cacheOrProviders instanceof AllProviders
+      ? cacheOrProviders
+      : new AllProviders(
+          chainConfigs,
+          http,
+          cacheOrProviders,
+          logger,
+          rpcMetricsAggregator,
+        )
 
   const proxyDetector = new ProxyDetector()
   const sourceCodeService = new SourceCodeService()
