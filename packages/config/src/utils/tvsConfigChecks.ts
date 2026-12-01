@@ -314,34 +314,31 @@ function checkLegEnd(
 
 /**
  * A const or circulatingSupply leg reads no chain, so a chain cutoff does not
- * end it. Once every onchain leg of its formula has ended, it alone keeps
- * counting: Forknet's const minuend counted 2^128 ETH after archival. Each of
- * amount, valueForProject and valueForSummary is judged on its own; one with
- * no onchain leg follows the amount's.
+ * end it. Once every onchain leg of its token has ended, it alone keeps
+ * counting: Forknet's const minuend counted 2^128 ETH after archival. Judged
+ * per token: ValueService returns a const whatever its range, so its
+ * untilTimestamp only works by ending the token's sync range
+ * (getTokenSyncRange), and that needs every leg of the token to end.
  */
 function checkConstantsOutliveChains(
   projectId: string,
   token: TvsToken,
   legs: TokenLeg[],
 ): TvsViolation[] {
-  const amountEnd = getOnchainEnd(legs.filter((leg) => isInRoot(leg, 'amount')))
+  const end = getOnchainEnd(legs)
+  if (end === undefined || end === 'open') {
+    return []
+  }
   const violations: TvsViolation[] = []
-  for (const root of ['amount', 'valueForProject', 'valueForSummary']) {
-    const rootLegs = legs.filter((leg) => isInRoot(leg, root))
-    const end = getOnchainEnd(rootLegs) ?? amountEnd
-    if (end === undefined || end === 'open') {
-      continue
-    }
-    for (const leg of rootLegs) {
-      if (!isOnchainAmountFormula(leg.formula) && !endsBy(leg.formula, end)) {
-        violations.push(
-          violation(
-            'outlivesOnchainLegs',
-            { projectId, tokenId: token.id, leg },
-            `${leg.path}.untilTimestamp is ${optionalTime(leg.formula.untilTimestamp)}, but every onchain leg it is counted with ends by ${time(end)}. Set untilTimestamp to ${end} or earlier.`,
-          ),
-        )
-      }
+  for (const leg of legs) {
+    if (!isOnchainAmountFormula(leg.formula) && !endsBy(leg.formula, end)) {
+      violations.push(
+        violation(
+          'outlivesOnchainLegs',
+          { projectId, tokenId: token.id, leg },
+          `${leg.path}.untilTimestamp is ${optionalTime(leg.formula.untilTimestamp)}, but every onchain leg of the token ends by ${time(end)}. Set untilTimestamp to ${end} or earlier.`,
+        ),
+      )
     }
   }
   return violations
@@ -361,10 +358,6 @@ function getOnchainEnd(legs: TokenLeg[]): UnixTime | 'open' | undefined {
     }
   }
   return end
-}
-
-function isInRoot(leg: TokenLeg, root: string): boolean {
-  return leg.path === root || leg.path.startsWith(`${root}.`)
 }
 
 /**

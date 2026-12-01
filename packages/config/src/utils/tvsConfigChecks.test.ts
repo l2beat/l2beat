@@ -223,27 +223,6 @@ describe(checkTvsConfigs.name, () => {
       )
     })
 
-    it('judges valueForProject by its own onchain legs', () => {
-      const max: AmountFormula = {
-        type: 'const',
-        value: '1000',
-        decimals: 18,
-        sinceTimestamp: UnixTime(100),
-      }
-      const ending = escrow({ since: 100, until: 500 })
-      const project = withTokens([
-        token('X', supply({ since: 100 }), {
-          valueForProject: diff(value(max, 'price'), value(ending, 'price')),
-        }),
-      ])
-
-      const [violation] = only(checkTvsConfigs([project], []))
-
-      expect(violation.field).toEqual(
-        'valueForProject.arguments[0].amount.untilTimestamp',
-      )
-    })
-
     it('allows a constant while an onchain leg still runs', () => {
       const premint: AmountFormula = {
         type: 'const',
