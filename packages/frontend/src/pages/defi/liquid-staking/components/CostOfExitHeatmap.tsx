@@ -148,6 +148,10 @@ function HeatmapPlot({
     }),
     place: placeBeside({ x: plotLeft, width: plotWidth }),
     fitHeight: true,
+    // A keyboard selection after the pointer left must not outline its row.
+    onSelect: (index) => {
+      if (index === null) setHoveredRow(null)
+    },
   })
   const { active } = tooltip
   const activeDay = active ? days[active.index] : undefined
