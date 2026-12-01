@@ -5,6 +5,7 @@ import type { ChartUnit } from '~/components/chart/types'
 import { CheckIcon } from '~/icons/Check'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { cn } from '~/utils/cn'
+import { textColorOn } from '~/utils/color'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -254,10 +255,7 @@ function CheckSwatch({
       style={{
         borderColor: edge,
         backgroundColor: checked ? fill : 'transparent',
-        // White on dark fills, black on light ones.
-        color: stroke
-          ? 'var(--primary)'
-          : `oklch(from ${fill} clamp(0, (0.68 - l) * 1000, 1) 0 0)`,
+        color: stroke ? 'var(--primary)' : textColorOn(fill),
       }}
     >
       {checked && <CheckIcon className="size-3" strokeWidth={2.5} />}

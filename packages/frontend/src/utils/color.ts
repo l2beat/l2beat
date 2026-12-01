@@ -59,6 +59,14 @@ export function readableColor(
   return towards
 }
 
+/** Black or white, whichever reads better on `background`. */
+export function textColorOn(background: string): string {
+  return contrastRatio('#000000', background) >=
+    contrastRatio('#ffffff', background)
+    ? '#000000'
+    : '#ffffff'
+}
+
 function luminance([r, g, b]: Rgb): number {
   const linear = (c: number) => {
     const s = c / 255
