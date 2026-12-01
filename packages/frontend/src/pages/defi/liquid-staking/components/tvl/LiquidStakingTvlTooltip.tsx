@@ -44,20 +44,35 @@ export function LiquidStakingTvlTooltip({
 
   const base = VIEWS[scope].protocolShareOf
   const total = base.value(row)
+  // Against the supply, the supply leads and splits into staked and not.
+  const supply = notStaked ? row.supply : null
   return (
     <ChartTooltipWrapper>
       <div className="flex w-[220px] flex-col [@media(min-width:600px)]:w-64">
         <ChartTooltipTitle>
           {formatTimestamp(row.timestamp, { mode: 'date' })}
         </ChartTooltipTitle>
-        {total !== null && (
+        {supply !== null ? (
           <TooltipHeader
             className="mt-3"
-            label={base.label}
-            value={formatCurrency(total, unit)}
+            label="ETH supply"
+            value={formatCurrency(supply, unit)}
           />
+        ) : (
+          total !== null && (
+            <TooltipHeader
+              className="mt-3"
+              label={base.label}
+              value={formatCurrency(total, unit)}
+            />
+          )
         )}
         <div className="mt-2 flex flex-col gap-2">
+          {supply !== null && total !== null && (
+            <TooltipRow label={base.label}>
+              <Value value={total} total={supply} unit={unit} />
+            </TooltipRow>
+          )}
           {shown.map(({ key, value }) => (
             <Row key={key} name={key} value={value} total={total} unit={unit} />
           ))}
@@ -84,19 +99,13 @@ export function LiquidStakingTvlTooltip({
             </div>
           )}
           {notStaked && (
-            <div className="flex flex-col gap-2 border-divider border-t pt-2">
+            <div className="border-divider border-t pt-2">
               <Row
                 name={notStaked.key}
                 value={notStaked.value}
                 total={row.supply}
                 unit={unit}
               />
-              {row.supply !== null && (
-                <div className="flex justify-between font-medium text-label-value-13 text-secondary tabular-nums">
-                  <span>ETH supply</span>
-                  <span>{formatCurrency(row.supply, unit)}</span>
-                </div>
-              )}
             </div>
           )}
         </div>
