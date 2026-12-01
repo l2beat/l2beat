@@ -1,3 +1,4 @@
+import { GAS_FEES_TOKENS, type GasFeesToken } from '@l2beat/shared-pure'
 import type { GasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStats'
 import { cn } from '~/utils/cn'
 import { formatCount, formatShare, formatUsd } from '../../utils/format'
@@ -8,7 +9,7 @@ const HEIGHT = 220
 const GAP = 3
 const L2_COLOR = 'var(--chart-stacked-blue)'
 const ETHEREUM_COLOR = 'var(--chart-ethereum)'
-const TOKEN_COLORS = {
+const TOKEN_COLORS: Record<GasFeesToken, string> = {
   ETH: 'var(--chart-ethereum)',
   MNT: 'var(--chart-stacked-pink)',
 }
@@ -48,7 +49,7 @@ export function FlowBars({ stats }: { stats: GasFeesStats }) {
   const l2TxShare = stats.l2Share.txCount
   const l2FeeShare = stats.l2Share.feesUsd
   const tokens = stats.l2FeesUsdByToken
-  const tokenTotal = tokens.ETH + tokens.MNT
+  const tokenTotal = GAS_FEES_TOKENS.reduce((sum, t) => sum + tokens[t], 0)
 
   return (
     <div className="flex flex-col gap-4">
@@ -71,14 +72,15 @@ export function FlowBars({ stats }: { stats: GasFeesStats }) {
           </Eyebrow>
           <ShareBar
             className="h-1.5 min-w-24 flex-1 rounded-full"
-            parts={[
-              { key: 'ETH', value: tokens.ETH, color: TOKEN_COLORS.ETH },
-              { key: 'MNT', value: tokens.MNT, color: TOKEN_COLORS.MNT },
-            ]}
+            parts={GAS_FEES_TOKENS.map((token) => ({
+              key: token,
+              value: tokens[token],
+              color: TOKEN_COLORS[token],
+            }))}
             minLabelledShare={2}
           />
           <div className="flex gap-4 text-2xs">
-            {(['ETH', 'MNT'] as const).map((token) =>
+            {GAS_FEES_TOKENS.map((token) =>
               tokens[token] > 0 ? (
                 <span key={token} className="flex items-center gap-1.5">
                   <KeySwatch color={TOKEN_COLORS[token]} />

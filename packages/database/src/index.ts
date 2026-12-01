@@ -79,7 +79,6 @@ export type {
   GasFeesWaitBucket,
 } from './repositories/GasFeesMempoolRepository'
 export type {
-  GasFeesTier,
   GasFeesTipHourlyRecord,
   GasFeesTipsReading,
 } from './repositories/GasFeesTipHourlyRepository'

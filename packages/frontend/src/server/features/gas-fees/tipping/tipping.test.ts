@@ -4,32 +4,32 @@ import { expect } from 'earl'
 import { utcDay } from '../days'
 import {
   fitNonRising,
-  secondsWithin,
   toPriceOfSpeed,
   valueOnLine,
+  waitWithin,
 } from './toPriceOfSpeed'
 import { toTipPayers } from './toTipPayers'
 
 const FROM = utcDay('2026-01-01')
 const at = (days: number) => UnixTime(FROM + days * UnixTime.DAY)
 
-describe(secondsWithin.name, () => {
+describe(waitWithin.name, () => {
   it('interpolates the 99th percentile inside its bucket', () => {
     expect(
-      secondsWithin([
+      waitWithin([
         { waitFromMs: 0, waitToMs: 1_000, txCount: 98 },
         { waitFromMs: 10_000, waitToMs: 12_000, txCount: 2 },
       ]),
-    ).toEqual(11)
+    ).toEqual({ seconds: 11 })
   })
 
-  it('has no value in the open-ended last bucket', () => {
+  it('is only over its start in the open-ended last bucket', () => {
     expect(
-      secondsWithin([
+      waitWithin([
         { waitFromMs: 0, waitToMs: 1_000, txCount: 90 },
         { waitFromMs: 1_800_000, waitToMs: null, txCount: 10 },
       ]),
-    ).toEqual(undefined)
+    ).toEqual({ overSeconds: 1_800 })
   })
 })
 

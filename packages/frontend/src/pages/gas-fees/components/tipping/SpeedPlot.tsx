@@ -1,3 +1,4 @@
+import { GAS_FEES_TIP_BAND_NAMES } from '@l2beat/shared-pure'
 import { useRef, useState } from 'react'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
 import {
@@ -6,7 +7,6 @@ import {
   type SpeedPoint,
   valueOnLine,
 } from '~/server/features/gas-fees/tipping/toPriceOfSpeed'
-import { TIP_BANDS } from '~/server/features/gas-fees/tipping/toTipPayers'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   formatCount,
@@ -30,6 +30,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
   const { width = 0 } = useResizeObserver({ ref })
   const [hovered, setHovered] = useState<SpeedDot>()
   const { line, roundTips, fastTip, dots } = speed
+  const sure = `${Math.round(speed.sureShare * 100)}%`
 
   const plotWidth = Math.max(0, width - MARGIN.left - MARGIN.right)
   const plotHeight = HEIGHT - MARGIN.top - MARGIN.bottom
@@ -85,7 +86,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
   return (
     <div ref={ref} className="relative w-full" style={{ height: HEIGHT }}>
       <span className="absolute top-0 left-0 text-2xs text-secondary">
-        {hovered ? describeDot(hovered) : '99% sure you’re in within'}
+        {hovered ? describeDot(hovered) : `${sure} sure you’re in within`}
       </span>
       {width > 0 && maxUsd > 0 && (
         <svg
@@ -95,7 +96,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
           onPointerMove={onPointer}
           onPointerLeave={() => setHovered(undefined)}
           role="img"
-          aria-label="Seconds until 99% sure of inclusion, by what the tip adds to an ERC-20 transfer"
+          aria-label={`Seconds until ${sure} sure of inclusion, by what the tip adds to an ERC-20 transfer`}
         >
           {fastX !== undefined && (
             <g>
@@ -134,7 +135,7 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
               </text>
             </g>
           ))}
-          {TIP_BANDS.map((band) => {
+          {GAS_FEES_TIP_BAND_NAMES.map((band) => {
             const { fromGwei, toGwei, color } = TIP_BAND_STYLE[band]
             const from = x(Math.min(fromGwei * speed.usdPerGwei, maxUsd))
             const to = x(Math.min(toGwei * speed.usdPerGwei, maxUsd))
@@ -150,11 +151,11 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
             )
           })}
           {dots.map((dot) =>
-            dot.seconds === undefined || dot.seconds > yMax ? null : (
+            !('seconds' in dot.wait) || dot.wait.seconds > yMax ? null : (
               <circle
                 key={dot.fromGwei}
                 cx={x(dot.usd)}
-                cy={y(dot.seconds)}
+                cy={y(dot.wait.seconds)}
                 r={hovered === dot ? 4 : 2.5}
                 className="fill-secondary/60"
               />
@@ -262,7 +263,9 @@ export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
 
 function describeDot(dot: SpeedDot) {
   const wait =
-    dot.seconds === undefined ? 'over 30 min' : formatSeconds(dot.seconds)
+    'seconds' in dot.wait
+      ? formatSeconds(dot.wait.seconds)
+      : `over ${Math.round(dot.wait.overSeconds / 60)} min`
   return [
     `${formatGwei(dot.fromGwei)}–${formatGwei(dot.toGwei)} gwei`,
     `${formatCount(dot.txCount)} txs`,

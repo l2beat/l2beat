@@ -1,4 +1,4 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
 import type { Selectable } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type {
@@ -6,7 +6,6 @@ import type {
   GasFeesTierWait,
   GasFeesTipLevelWait,
 } from '../kysely/generated/types'
-import type { GasFeesTier } from './GasFeesTipHourlyRepository'
 
 /**
  * complete: Dune has at least 99% of the landed transactions in Flashbots'

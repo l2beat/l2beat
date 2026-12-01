@@ -9,6 +9,7 @@ import {
   TableHeaderRow,
   TableRow,
 } from '~/components/table/Table'
+import { getRowClassNames } from '~/components/table/utils/rowType'
 import type { PeriodMetric } from '~/server/features/gas-fees/daily/metrics'
 import type {
   ChainSummary,
@@ -149,10 +150,11 @@ export function CostsTable({
             <TableRow
               key={row.chain.id}
               highlightId={undefined}
-              className={cn(
-                'hover:bg-surface-secondary',
-                row.isEthereum && 'bg-surface-secondary/60',
-              )}
+              className={
+                row.isEthereum
+                  ? getRowClassNames('blue')
+                  : 'hover:bg-surface-secondary'
+              }
               onMouseEnter={() => highlight.setChain(row.chain.id)}
               onMouseLeave={() => highlight.setChain(undefined)}
             >

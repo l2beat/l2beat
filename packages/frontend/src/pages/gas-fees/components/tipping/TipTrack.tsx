@@ -1,4 +1,5 @@
 import type { GasFeesWallet } from '@l2beat/database'
+import { GAS_FEES_TIP_BAND_NAMES } from '@l2beat/shared-pure'
 import { useRef } from 'react'
 import {
   Tooltip,
@@ -7,7 +8,6 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import { Logo } from '~/components/Logo'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
-import { TIP_BANDS } from '~/server/features/gas-fees/tipping/toTipPayers'
 import { cn } from '~/utils/cn'
 import { formatGwei, formatUsd } from '../../utils/format'
 import { type LogScale, logPosition } from '../../utils/logScale'
@@ -115,7 +115,7 @@ function BandStrip({ scale }: { scale: LogScale }) {
   const low = 10 ** scale.min
   return (
     <div className="-translate-y-1/2 absolute inset-x-0 top-1/2 h-0.5">
-      {TIP_BANDS.map((band) => {
+      {GAS_FEES_TIP_BAND_NAMES.map((band) => {
         const { fromGwei, toGwei, color } = TIP_BAND_STYLE[band]
         const from = logPosition(scale, Math.max(fromGwei, low))
         const to = logPosition(scale, toGwei)

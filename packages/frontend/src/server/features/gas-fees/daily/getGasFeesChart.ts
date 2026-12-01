@@ -1,7 +1,7 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { gasFeesTokenOf, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { ChartRange } from '~/utils/range/range'
-import { GAS_FEES_CHART_KEYS, gasTokenOf } from '../chains'
+import { GAS_FEES_CHART_KEYS } from '../chains'
 import { eachDay, toDayRange } from '../days'
 import { sum } from '../math'
 import { hasPriorityFees } from './feeRules'
@@ -94,7 +94,7 @@ function dayColumns(days: GasFeesDay[], metric: GasFeesMetric): DayColumn[] {
   const values = new Map(
     days
       // A price per gas in another token can't sit on an ETH axis
-      .filter((d) => !perGas || gasTokenOf(d.chain) === 'ETH')
+      .filter((d) => !perGas || gasFeesTokenOf(d.chain) === 'ETH')
       .map((d) => [d.chain, getDayValues(d)[metric]]),
   )
   const l2Days = days.filter((d) => d.chain !== 'ethereum')
@@ -124,7 +124,7 @@ function combineL2s(
   let weighted = 0
   let weights = 0
   for (const d of l2Days) {
-    if (perGas && gasTokenOf(d.chain) !== 'ETH') continue
+    if (perGas && gasFeesTokenOf(d.chain) !== 'ETH') continue
     // The gas of a chain without priority fees paid none
     const paysNoTips = metric === 'priorityFee' && !hasPriorityFees(d.chain)
     const value = paysNoTips ? 0 : (values.get(d.chain) ?? null)
