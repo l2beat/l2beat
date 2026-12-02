@@ -16,6 +16,10 @@ import type {
  * The compliance framework. A lens is worse than a gate: with a gate the
  * user knows and can go elsewhere, with a lens they don't. Each ladder's
  * headline is its worst rung; scope, reach and holder never move a rung.
+ * A power sets a rung only if a user of the reference app cannot avoid it:
+ * one the app lets them route around is described, not graded. It must also
+ * be able to target a chosen user or chosen funds: pausing or rewriting
+ * everything at once is a governance risk, which the risk summary covers.
  */
 export const PRIVACY_COMPLIANCE_LADDERS: Record<
   PrivacyComplianceLadderId,
@@ -33,32 +37,25 @@ export const PRIVACY_COMPLIANCE_LADDERS: Record<
         rung: 1,
         label: 'Nobody can see or revoke',
         description:
-          "No one can refuse a deposit, withdraw its privacy later or view it without the user's consent.",
+          "No one can take privacy away from funds inside or view them without the user's consent.",
         sentiment: 'good',
       },
       {
         rung: 2,
-        label: 'Refused at entry',
-        description:
-          'Someone can refuse funds before they become private. Funds that got in stay private.',
-        sentiment: 'good',
-      },
-      {
-        rung: 3,
         label: 'Revoked after entry, with notice',
         description:
           'Someone can take privacy away from funds already inside, in a way the user can see.',
         sentiment: 'warning',
       },
       {
-        rung: 4,
+        rung: 3,
         label: 'Logged lens',
         description:
           "Someone can view users' activity without their consent, and the code records each access. Red when it reaches activity from before access was granted.",
         sentiment: 'warning',
       },
       {
-        rung: 5,
+        rung: 4,
         label: 'Silent lens',
         description:
           "Someone can view users' activity without their consent and without a record the user can check.",
@@ -77,26 +74,20 @@ export const PRIVACY_COMPLIANCE_LADDERS: Record<
       },
       {
         rung: 2,
-        label: 'Public exit guaranteed by code',
+        label: 'Refused at entry, or public exit only',
         description:
-          'Someone can block the private exit, but the code always lets the user withdraw publicly, which shows where their funds came from.',
+          'Someone can refuse a deposit, or block the private exit while the user can always withdraw publicly. No funds get stuck. The public exit shows where the funds came from and may need a tool other than the reference app.',
         sentiment: 'warning',
       },
       {
         rung: 3,
-        label: 'Exit depends on a party that can hold it',
-        description:
-          'A party on the exit path can delay or refuse a withdrawal.',
-        sentiment: 'warning',
-      },
-      {
-        rung: 4,
         label: 'Frozen',
-        description: "Someone can freeze users' funds in place.",
+        description:
+          "Someone can stop a user's funds from leaving, and no route gets them out without that party.",
         sentiment: 'bad',
       },
       {
-        rung: 5,
+        rung: 4,
         label: 'Seized',
         description: "Someone can take users' funds.",
         sentiment: 'bad',
@@ -114,32 +105,26 @@ export const PRIVACY_COMPLIANCE_LADDER_ORDER: PrivacyComplianceLadderId[] = [
 export const PRIVACY_DISCLOSURE_LEVELS: PrivacyDisclosureLevelInfo[] = [
   {
     level: 1,
-    label: 'One transfer',
-    description: 'The user can reveal a single transfer and nothing else.',
+    label: 'One payment',
+    description:
+      'The user can reveal a single payment, or one withdrawal with its deposit, and nothing else.',
     sentiment: 'good',
   },
   {
     level: 2,
-    label: 'One link',
-    description:
-      'The user can reveal which deposit funded one withdrawal, and nothing else.',
-    sentiment: 'good',
-  },
-  {
-    level: 3,
     label: 'One account, bounded',
     description:
       "The user can reveal one account's activity for a limited time, or revocably.",
     sentiment: 'warning',
   },
   {
-    level: 4,
+    level: 3,
     label: 'Whole history',
     description: "The user must reveal the account's whole past activity.",
     sentiment: 'bad',
   },
   {
-    level: 5,
+    level: 4,
     label: 'History and future',
     description:
       "The user must reveal the account's whole past and future activity, and cannot take it back.",
@@ -153,24 +138,24 @@ export const PRIVACY_COMPLIANCE_REQUIREMENTS: Record<
   string
 > = {
   entryScreening: 'Screening at entry',
+  locationBlocking: 'Location blocking',
   exclusionAfterEntry: 'Exclusion after entry',
   freeze: 'Freezing funds',
   seizure: 'Seizing funds',
   authorityView: 'Viewing users without their consent',
   userProof: 'Proofs made by the user',
   identityAtEntry: 'Identity checks at entry',
-  curatedList: 'Screening against a third-party list',
 }
 
 const REQUIREMENT_ORDER: PrivacyComplianceRequirementId[] = [
   'entryScreening',
+  'locationBlocking',
   'exclusionAfterEntry',
   'freeze',
   'seizure',
   'authorityView',
   'userProof',
   'identityAtEntry',
-  'curatedList',
 ]
 
 /**
@@ -186,21 +171,30 @@ export function definePrivacyCompliance(
   ) => config.powers.some((p) => p.ladder === ladder && test(p.rung))
 
   const met: Record<PrivacyComplianceRequirementId, boolean> = {
-    entryScreening: hasPower('privacy', (rung) => rung === 2),
-    exclusionAfterEntry: hasPower('privacy', (rung) => rung === 3),
-    freeze: hasPower('funds', (rung) => rung >= 4),
-    seizure: hasPower('funds', (rung) => rung === 5),
-    authorityView: hasPower('privacy', (rung) => rung >= 4),
+    entryScreening: config.entryScreening === true,
+    locationBlocking: config.locationBlocking === true,
+    exclusionAfterEntry: hasPower('privacy', (rung) => rung === 2),
+    freeze: hasPower('funds', (rung) => rung >= 3),
+    seizure: hasPower('funds', (rung) => rung === 4),
+    authorityView: hasPower('privacy', (rung) => rung >= 3),
     userProof: config.disclosure !== undefined,
     identityAtEntry: config.identityAtEntry === true,
-    curatedList: config.curatedList === true,
+  }
+
+  const ladders = PRIVACY_COMPLIANCE_LADDER_ORDER.map((id) =>
+    getLadder(id, config.powers),
+  )
+  // A screener at the door puts funds on rung 2 at least, so it needs its power there.
+  if (
+    config.entryScreening &&
+    ladders.some((ladder) => ladder.id === 'funds' && ladder.rung === 1)
+  ) {
+    throw new Error('Entry screening needs a funds power on rung 2 or worse')
   }
 
   return {
     description: config.description,
-    ladders: PRIVACY_COMPLIANCE_LADDER_ORDER.map((id) =>
-      getLadder(id, config.powers),
-    ),
+    ladders,
     disclosureLevels: PRIVACY_DISCLOSURE_LEVELS,
     disclosure: config.disclosure,
     requirements: REQUIREMENT_ORDER.map((id) => ({
@@ -226,13 +220,14 @@ function getLadder(
   )
   const rung = power?.rung ?? 1
   const info = rungs[rung - 1]
+  if (!info) throw new Error(`The ${id} ladder has no rung ${rung}`)
   return {
     id,
     label,
     rungs: rungs.map(({ sentiment: _, ...rest }) => rest),
     rung,
     sentiment:
-      rung === 4 && id === 'privacy' && power?.reachesPastHistory
+      rung === 3 && id === 'privacy' && power?.reachesPastHistory
         ? 'bad'
         : info.sentiment,
     power,

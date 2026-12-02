@@ -8,7 +8,7 @@ export const tornadoCashCompliance = definePrivacyCompliance({
   description:
     "Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/torndao777-eng/classic-ui/blob/8af0abd14d7eeb734f943b968ce687cb5946eac6/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share.",
   disclosure: {
-    level: 2,
+    level: 1,
     text: "The app's compliance page reports one withdrawal with its deposit, which the verifier checks onchain.",
     verifiableWithoutOperator: true,
     singleVerifier: true,

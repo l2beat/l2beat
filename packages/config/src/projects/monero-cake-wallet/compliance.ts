@@ -40,7 +40,7 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
     {
       ladder: 'funds',
       rung: 3,
-      text: "Swap services on Cake's path, such as ChangeNOW, can hold a deposit for identity and compliance checks.",
+      text: "A swap service on Cake's path, such as ChangeNOW, can hold the funds in a swap, never XMR in the wallet.",
       sources: [
         {
           title: 'ChangeNOW: automated AML holds, KYC through SumSub',

@@ -11,46 +11,27 @@ const SCREENING_LISTS = {
 
 export const umbraCompliance = definePrivacyCompliance({
   description:
-    "Screening runs in the app only. It refuses wallets, recipients and withdrawal addresses on its blocklist or Chainalysis's sanctions oracle, and hides payments from or to listed addresses.",
-  disclosure: {
-    level: 1,
-    text: "With the open umbra-js library, a user can share one payment's random number, which proves that payment alone.",
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
-    sources: [
-      {
-        title: 'umbra-js',
-        url: 'https://github.com/ScopeLift/umbra-protocol/blob/master/umbra-js/src/classes/Umbra.ts',
-        checked: '2026-11-27',
-      },
-    ],
-  },
+    "Screening runs in the app only. It refuses wallets, recipients and withdrawal addresses on its blocklist or Chainalysis's sanctions oracle, and hides payments from or to listed addresses. Token withdrawals go only through ScopeLift's closed relayer. A refused user can copy the stealth key in advanced mode and withdraw with another wallet.",
+  entryScreening: true,
   powers: [
     {
-      ladder: 'privacy',
-      rung: 2,
-      text: "ScopeLift's hosted app refuses to connect listed wallets or pay listed recipients.",
-      sources: [
-        SCREENING_LISTS,
-        {
-          title: 'Sending checks the recipient',
-          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L226-L227',
-        },
-        {
-          title: 'Connecting checks the wallet address',
-          url: UMBRA + 'frontend/src/store/wallet.ts#L289',
-        },
-      ],
-    },
-    {
       ladder: 'funds',
-      rung: 3,
-      text: "ScopeLift's hosted app refuses listed withdrawal addresses and hides payments from or to listed addresses.",
+      rung: 2,
+      text: "ScopeLift's app and relayer can refuse a withdrawal, but the stealth key withdraws from any other wallet.",
       sources: [
+        {
+          contract: 'Umbra',
+          title: 'withdrawToken: callable by the stealth address',
+        },
         SCREENING_LISTS,
         {
           title: 'Withdrawing checks the destination',
           url: UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L788',
+        },
+        {
+          title: 'Token withdrawals go through the relayer',
+          url:
+            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L792-L822',
         },
         {
           title: 'Scanning drops payments from or to listed addresses',
@@ -59,5 +40,4 @@ export const umbraCompliance = definePrivacyCompliance({
       ],
     },
   ],
-  curatedList: true,
 })

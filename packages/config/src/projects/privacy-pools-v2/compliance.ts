@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const privacyPoolsV2Compliance = definePrivacyCompliance({
   description:
-    "The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. A rejected deposit can leave only by ragequit.",
+    "The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. The ASP can also drop an approval later. Notes from a rejected or dropped deposit can leave only by ragequit, a public withdrawal to their owner.",
   disclosure: {
     level: 1,
     text: "The app exports a receipt for one note, which the verifier checks against the pool's events.",
@@ -15,21 +15,11 @@ export const privacyPoolsV2Compliance = definePrivacyCompliance({
       },
     ],
   },
+  entryScreening: true,
   powers: [
     {
       ladder: 'privacy',
       rung: 2,
-      text: "0xbow's ASP screens each depositor and can refuse to approve the deposit.",
-      sources: [
-        {
-          contract: 'ASPRegistry',
-          title: 'updateASPRoot: the postman publishes the approved list',
-        },
-      ],
-    },
-    {
-      ladder: 'privacy',
-      rung: 3,
       text: "0xbow's ASP can drop an approved label from its latest list, which every private spend must prove against.",
       sources: [
         {
@@ -44,15 +34,13 @@ export const privacyPoolsV2Compliance = definePrivacyCompliance({
     },
     {
       ladder: 'funds',
-      rung: 3,
-      text: "The admin multisig can lower the state tree's capacity so it fills, which stops every ragequit along with private exits.",
+      rung: 2,
+      text: "0xbow's ASP can block a private spend, but a note's owner can always ragequit it from the vault in public.",
       sources: [
         {
           contract: 'PoolVault',
-          title:
-            'maxStateTreeSize: a full tree stops deposits, transacts and ragequits',
+          title: 'ragequit: pays out a note without ASP approval',
         },
-        { section: 'upgrades-and-governance' },
       ],
     },
   ],

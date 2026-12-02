@@ -6,24 +6,11 @@ const HIDE_TRAIL = 'https://docs.fluidkey.com/readme/advanced-privacy/'
 
 export const fluidkeyCompliance = definePrivacyCompliance({
   description:
-    'Bank transfers through Noah need identity verification. Hide Trail, an optional route for more privacy, sends funds through Houdini and two exchanges, which see the route and can hold the funds.',
-  disclosure: {
-    level: 5,
-    text: "Fluidkey's open kit extracts the viewing key, which reveals every past and future Safe and cannot be revoked.",
-    verifiableWithoutOperator: true,
-    singleVerifier: true,
-    sources: [
-      {
-        title: 'Stealth account kit',
-        url: 'https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/main/src/extractViewingPrivateKeyNode.ts',
-        checked: '2026-11-27',
-      },
-    ],
-  },
+    'Bank transfers through Noah need identity verification. Hide Trail, an optional route for more privacy, sends funds through Houdini and two exchanges, which see the route and run AML monitoring. Fluidkey submits every send, so a user it refuses needs the open recovery app to move their funds.',
   powers: [
     {
       ladder: 'privacy',
-      rung: 5,
+      rung: 4,
       text: "Fluidkey holds every user's viewing key, so it can link all their Safes and tie their activity to their account.",
       sources: [
         {
@@ -39,9 +26,17 @@ export const fluidkeyCompliance = definePrivacyCompliance({
     },
     {
       ladder: 'funds',
-      rung: 3,
-      text: 'On Hide Trail, an optional route in the app, Houdini and two exchanges with AML monitoring can hold the funds.',
+      rung: 2,
+      text: "Fluidkey can refuse to submit a send, but the open recovery app moves the funds out of the user's Safes.",
       sources: [
+        {
+          contract: 'SmartAccountRelayer',
+          title: "Fluidkey's relayer contract submits every send",
+        },
+        {
+          title: 'Open recovery app',
+          url: 'https://github.com/fluidkey/sara/tree/e6e4fcd9e718722948b82fa0e819e0c4fca46e0d',
+        },
         {
           title: 'Hide Trail routes funds through two exchanges',
           url: HIDE_TRAIL,

@@ -6,10 +6,11 @@ const PAYY =
 export const payyCompliance = definePrivacyCompliance({
   description:
     "KYC is required for the Payy card and fiat ramps, not for transfers. Payy's backend can block a wallet or an IP address from its services, and its validator can refuse any transaction. The protocol has no view key, but Payy's backend ties each wallet to its KYC record and the notes the app reports.",
+  entryScreening: true,
   powers: [
     {
       ladder: 'privacy',
-      rung: 5,
+      rung: 4,
       text: "Payy's backend ties each wallet to its KYC record and the notes the app reports, with no record the user can check.",
       sources: [
         {
@@ -24,31 +25,15 @@ export const payyCompliance = definePrivacyCompliance({
       ],
     },
     {
-      ladder: 'privacy',
-      rung: 2,
-      text: "Payy's only validator can refuse any transaction, and Payy's backend can block a wallet or an IP address.",
+      ladder: 'funds',
+      rung: 3,
+      text: "Payy's only validator can refuse any user's transactions, and no exit works without it.",
       sources: [
         {
           contract: 'RollupV1',
-          title: 'Validator signatures on every state update',
+          title: 'verifyRollup: only the prover, with validator signatures',
         },
-        {
-          title: 'IP blocklist table',
-          url: PAYY + 'pkg/database/src/schema.rs#L3-L13',
-        },
-        {
-          title: 'Per-wallet fraud_block flag',
-          url: PAYY + 'pkg/database/src/schema.rs#L464-L481',
-        },
-      ],
-    },
-    {
-      ladder: 'funds',
-      rung: 5,
-      text: 'The PayyMultisig can overwrite the RollupV1 state root with setRoot, without a proof or delay.',
-      sources: [
-        { contract: 'RollupV1', title: 'setRoot' },
-        { section: 'permissions', title: 'PayyMultisig' },
+        { section: 'permissions' },
       ],
     },
   ],

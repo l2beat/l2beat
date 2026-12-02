@@ -3,21 +3,11 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 export const privacyPoolsCompliance = definePrivacyCompliance({
   description:
     "The ASP screens each depositing address before approving its deposit, under 0xbow's own due diligence. It may ask for a Proof of Association, which 0xbow's [separate app](https://tornado.0xbow.io) creates for Tornado Cash withdrawals. Every withdrawal must prove against the ASP's latest list, so a later list can revoke an earlier approval. A deposit without approval can leave only by ragequit.",
+  entryScreening: true,
   powers: [
     {
       ladder: 'privacy',
       rung: 2,
-      text: "0xbow's ASP screens each depositing address and can refuse to approve its deposit.",
-      sources: [
-        {
-          contract: 'PrivacyPoolsEntrypoint',
-          title: 'updateRoot: the postman publishes the approved list',
-        },
-      ],
-    },
-    {
-      ladder: 'privacy',
-      rung: 3,
       text: "0xbow's ASP can drop an approved deposit from its latest list, which every private withdrawal must prove against.",
       sources: [
         {

@@ -9,7 +9,7 @@ export const zkApiCompliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'privacy',
-      rung: 3,
+      rung: 2,
       text: "The operator, Open Anonymity, can cancel an escape with the user's request proof, which publishes that request's link onchain.",
       sources: [
         {
@@ -21,29 +21,13 @@ export const zkApiCompliance = definePrivacyCompliance({
     },
     {
       ladder: 'funds',
-      rung: 3,
-      text: 'The operator, Open Anonymity, can refuse a cooperative close, leaving the user a challengeable escape.',
+      rung: 2,
+      text: 'The operator, Open Anonymity, can refuse a cooperative close, but the user can still escape through the vault.',
       sources: [
         {
           title: "A cooperative close needs the operator's clearance",
           url: `${VAULT}#L115-L126`,
         },
-      ],
-    },
-    {
-      ladder: 'funds',
-      rung: 5,
-      text: 'The owner, Open Anonymity, can pause the vault until notes expire, and anyone then sweeps them to its treasury.',
-      sources: [
-        {
-          title: 'Pausing blocks closes and new escapes',
-          url: `${VAULT}#L115-L132`,
-        },
-        {
-          title: 'Expired notes go to the treasury',
-          url: `${VAULT}#L208-L218`,
-        },
-        { contract: 'ZkApiVault', title: 'pause' },
       ],
     },
   ],

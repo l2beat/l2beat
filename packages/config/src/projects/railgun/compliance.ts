@@ -8,9 +8,9 @@ const PPOI_DOCS = {
 
 export const railgunCompliance = definePrivacyCompliance({
   description:
-    "Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI, and a transaction the user submits directly skips the check.",
+    "Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. A list provider judges each shield once, about an hour after it. Broadcasters and RailOxide require a PPoI for every spend, and the contracts check none. RailOxide can only refund a blocked shield, in public, to the address that made it.",
   disclosure: {
-    level: 5,
+    level: 4,
     text: 'RailOxide exports a view-only key that shows the whole history and all future activity, and cannot be revoked.',
     verifiableWithoutOperator: true,
     singleVerifier: true,
@@ -22,19 +22,31 @@ export const railgunCompliance = definePrivacyCompliance({
       },
     ],
   },
+  entryScreening: true,
   powers: [
     {
       ladder: 'privacy',
-      rung: 3,
-      text: 'A list provider can exclude notes, and broadcasters then refuse them.',
-      sources: [PPOI_DOCS],
+      rung: 1,
+      text: 'No one holds a key into the pool, and the open list node cannot exclude a shield it has accepted.',
+      sources: [
+        PPOI_DOCS,
+        {
+          title: 'Open list node: a shield is allowed or blocked once',
+          url: 'https://github.com/Railgun-Community/private-proof-of-innocence/blob/4b1eaf6ef19099dbfd6b43b1ca78d2ce0132a752/packages/node/src/local-list-provider.ts#L10-L61',
+        },
+      ],
     },
     {
       ladder: 'funds',
       rung: 2,
-      text: 'Broadcasters refuse excluded notes, but the user can always unshield them in a transaction they send themselves.',
-      sources: [{ contract: 'RailgunSmartWallet', title: 'Unshield' }],
+      text: 'RailOxide cannot spend a blocked shield privately, but refunds it in public to the address that shielded it.',
+      sources: [
+        {
+          title: 'RailOxide refunds a blocked shield to its origin',
+          url: 'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/crates/wallet-ops/src/desktop/private_tx.rs#L427-L470',
+        },
+        { contract: 'RailgunSmartWallet', title: 'Unshield' },
+      ],
     },
   ],
-  curatedList: true,
 })

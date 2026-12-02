@@ -331,16 +331,16 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(compliance).toInclude(
-      '**Privacy:** rung 1 of 5, Nobody can see or revoke (sentiment: good).',
+      '**Privacy:** rung 1 of 4, Nobody can see or revoke (sentiment: good).',
     )
     expect(compliance).toInclude(
-      '**Funds:** rung 3 of 5, Exit depends on a party that can hold it (sentiment: warning).',
+      '**Funds:** rung 2 of 4, Refused at entry, or public exit only (sentiment: warning).',
     )
     expect(compliance).toInclude(
       'Relayers can refuse a withdrawal.\n\n**Sources**\n\n- [Relayer docs](https://example.com/relayers)',
     )
     expect(compliance).toInclude(
-      '**What you can prove:** One link, 2 of 5 (sentiment: good).',
+      '**What you can prove:** One payment, 1 of 4 (sentiment: good).',
     )
     expect(compliance).toInclude(
       '**Compliance requirements it can meet**\n\n- Yes: Proofs made by the user\n- No: Screening at entry',
@@ -651,7 +651,7 @@ const SECTIONS: ProjectDetailsSection[] = [
         powers: [
           {
             ladder: 'funds',
-            rung: 3,
+            rung: 2,
             text: 'Relayers can refuse a withdrawal.',
             sources: [
               { title: 'Relayer docs', url: 'https://example.com/relayers' },
@@ -659,7 +659,7 @@ const SECTIONS: ProjectDetailsSection[] = [
           },
         ],
         disclosure: {
-          level: 2,
+          level: 1,
           text: 'The app reports one withdrawal with its deposit.',
           verifiableWithoutOperator: true,
           singleVerifier: true,

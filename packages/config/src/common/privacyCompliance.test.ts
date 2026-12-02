@@ -26,15 +26,15 @@ describe(definePrivacyCompliance.name, () => {
   it('shows the worst power on each ladder', () => {
     const compliance = definePrivacyCompliance({
       description: '',
-      powers: [power('privacy', 2), power('privacy', 5), power('funds', 3)],
+      powers: [power('privacy', 2), power('privacy', 4), power('funds', 3)],
     })
     const [privacy, funds] = compliance.ladders
     expect(privacy.id).toEqual('privacy')
-    expect(privacy.rung).toEqual(5)
+    expect(privacy.rung).toEqual(4)
     expect(privacy.sentiment).toEqual('bad')
-    expect(privacy.power?.text).toEqual('privacy 5.')
+    expect(privacy.power?.text).toEqual('privacy 4.')
     expect(funds.rung).toEqual(3)
-    expect(funds.sentiment).toEqual('warning')
+    expect(funds.sentiment).toEqual('bad')
   })
 
   it('puts a ladder without powers on rung 1', () => {
@@ -50,11 +50,11 @@ describe(definePrivacyCompliance.name, () => {
   it('turns a logged lens red when it reaches past history', () => {
     const logged = definePrivacyCompliance({
       description: '',
-      powers: [power('privacy', 4)],
+      powers: [power('privacy', 3)],
     })
     const reaching = definePrivacyCompliance({
       description: '',
-      powers: [power('privacy', 4, { reachesPastHistory: true })],
+      powers: [power('privacy', 3, { reachesPastHistory: true })],
     })
     expect(logged.ladders[0].sentiment).toEqual('warning')
     expect(reaching.ladders[0].sentiment).toEqual('bad')
@@ -63,7 +63,8 @@ describe(definePrivacyCompliance.name, () => {
   it('derives the requirements from every power, not only the worst', () => {
     const compliance = definePrivacyCompliance({
       description: '',
-      powers: [power('privacy', 2), power('privacy', 5), power('funds', 5)],
+      powers: [power('privacy', 2), power('privacy', 4), power('funds', 4)],
+      entryScreening: true,
       disclosure: {
         level: 1,
         text: 'A tool.',
@@ -71,23 +72,34 @@ describe(definePrivacyCompliance.name, () => {
         singleVerifier: true,
         sources: [SOURCE],
       },
-      curatedList: true,
+      locationBlocking: true,
     })
     expect(met(compliance)).toEqual([
       'entryScreening',
+      'locationBlocking',
+      'exclusionAfterEntry',
       'freeze',
       'seizure',
       'authorityView',
       'userProof',
-      'curatedList',
     ])
+  })
+
+  it('rejects entry screening without a funds power on rung 2 or worse', () => {
+    expect(() =>
+      definePrivacyCompliance({
+        description: '',
+        powers: [],
+        entryScreening: true,
+      }),
+    ).toThrow()
   })
 
   it('rejects a rung 1 power next to another power on its ladder', () => {
     expect(() =>
       definePrivacyCompliance({
         description: '',
-        powers: [power('funds', 1), power('funds', 4)],
+        powers: [power('funds', 1), power('funds', 3)],
       }),
     ).toThrow()
   })

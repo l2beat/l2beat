@@ -1650,13 +1650,16 @@ export type PrivacySource =
 
 export type PrivacyComplianceLadderId = 'privacy' | 'funds'
 
-/** 1 is the best rung, 5 the worst. */
-export type PrivacyComplianceRung = 1 | 2 | 3 | 4 | 5
+/** 1 is the best rung. Both ladders have four rungs. */
+export type PrivacyComplianceRung = 1 | 2 | 3 | 4
 
 /**
  * A deployed ability to view, block or freeze, whatever it is called: admin
  * functions, services on the reference app's path, imported checks. Code
  * upgrades and freezes by a centralized token's issuer are out of scope.
+ * List only powers that can target a chosen user or chosen funds, and that
+ * a user of the reference app cannot avoid. One the app
+ * lets them route around belongs in the description.
  * Rung 1 states that the ladder has no power, with the evidence for that.
  */
 export interface PrivacyCompliancePower {
@@ -1664,13 +1667,13 @@ export interface PrivacyCompliancePower {
   rung: PrivacyComplianceRung
   /** One short sentence naming the power and its holder, shown on the rung. */
   text: string
-  /** A rung 4 lens that can read activity from before it was granted is red. */
+  /** A logged lens that can read activity from before it was granted is red. */
   reachesPastHistory?: true
   sources: PrivacySource[]
 }
 
-/** 1 discloses the least, 5 the most. */
-export type PrivacyDisclosureLevel = 1 | 2 | 3 | 4 | 5
+/** 1 discloses the least, 4 the most. */
+export type PrivacyDisclosureLevel = 1 | 2 | 3 | 4
 
 /**
  * The narrowest disclosure a user can make today, with the reference app or
@@ -1695,21 +1698,29 @@ export interface PrivacyComplianceConfig {
   powers: PrivacyCompliancePower[]
   /** Omitted when no tool exists. */
   disclosure?: PrivacyDisclosureTool
+  /**
+   * Someone can refuse funds before they become private. It takes no privacy
+   * from anyone, and counts like a forced public exit: funds rung 2.
+   */
+  entryScreening?: true
   /** Someone on the reference app's path identifies users before they enter. */
   identityAtEntry?: true
-  /** Screening follows a list a third party maintains. */
-  curatedList?: true
+  /**
+   * The reference app refuses users by IP address or location. Terms that
+   * only forbid a country, with no check, do not count.
+   */
+  locationBlocking?: true
 }
 
 export type PrivacyComplianceRequirementId =
   | 'entryScreening'
+  | 'locationBlocking'
   | 'exclusionAfterEntry'
   | 'freeze'
   | 'seizure'
   | 'authorityView'
   | 'userProof'
   | 'identityAtEntry'
-  | 'curatedList'
 
 export interface PrivacyComplianceRungInfo {
   rung: PrivacyComplianceRung
