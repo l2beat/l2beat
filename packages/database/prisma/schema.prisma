@@ -397,9 +397,13 @@ model EthereumStakingDaily {
 /// ETH in existence as each UTC day starts, from CoinGecko: its market cap over its price.
 model EthereumSupplyDaily {
   /// Start of the day.
-  timestamp DateTime @id @db.Timestamp(6)
+  timestamp           DateTime @id @db.Timestamp(6)
   /// In ETH; a known supply on the first day, plus issuance and less burn since.
-  supply    Float
+  supply              Float
+  /// In ETH; null on the anchor row.
+  previousDayIssuance Float?
+  /// In ETH; null on the anchor row.
+  previousDayBurn     Float?
 }
 
 model TokenMetadata {
