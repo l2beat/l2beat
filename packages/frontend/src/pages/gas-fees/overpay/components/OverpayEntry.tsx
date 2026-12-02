@@ -1,5 +1,5 @@
-import { OverpayAddressField } from '../../overpay/components/OverpayAddressField'
 import { OVERPAY_PATH } from '../../paths'
+import { OverpayAddressField } from './OverpayAddressField'
 
 /**
  * The way into the overpay check from the tipping card: a plain form, so it

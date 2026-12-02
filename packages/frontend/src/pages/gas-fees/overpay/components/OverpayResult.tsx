@@ -1,4 +1,4 @@
-import { GAS_FEES_TIP_BANDS, type GasFeesTier } from '@l2beat/shared-pure'
+import type { GasFeesTier } from '@l2beat/shared-pure'
 import { useState } from 'react'
 import { CustomLink } from '~/components/link/CustomLink'
 import {
@@ -15,7 +15,11 @@ import { formatTimestamp } from '~/utils/dates'
 import { TIER_LABELS } from '../../components/tipping/tiers'
 import { formatDate, formatGwei, formatUsd } from '../../utils/format'
 import type { CheckedOverpay, OverpayCheck } from '../useOverpayCheck'
-import type { ComparedTx, TipComparison } from '../utils/compareTips'
+import {
+  type ComparedTx,
+  ORDINARY_BELOW_GWEI,
+  type TipComparison,
+} from '../utils/compareTips'
 import { OverpayLoader } from './OverpayLoader'
 
 const ROWS_SHOWN = 8
@@ -28,6 +32,8 @@ export function OverpayResult({
   check: OverpayCheck
 }) {
   switch (check.status) {
+    case 'idle':
+      return null
     case 'loading':
       return <OverpayLoader progress={check.progress} />
     case 'error':
@@ -190,7 +196,6 @@ function countSkipped(skipped: TipComparison['skipped']): number {
   return skipped.highTip + skipped.forwarder + skipped.noEstimate
 }
 
-/** Undefined when nothing was left out */
 function describeSkipped({
   highTip,
   forwarder,
@@ -198,7 +203,7 @@ function describeSkipped({
 }: TipComparison['skipped']): string | undefined {
   const parts = [
     highTip > 0 &&
-      `${highTip} tipping ${GAS_FEES_TIP_BANDS.high[1]} gwei or more, which buys a place near the front of a block`,
+      `${highTip} tipping ${ORDINARY_BELOW_GWEI} gwei or more, which buys a place near the front of a block`,
     forwarder > 0 && `${forwarder} sent through a builder’s fee forwarder`,
     noEstimate > 0 && `${noEstimate} from hours we have no estimate for yet`,
   ].filter(Boolean)

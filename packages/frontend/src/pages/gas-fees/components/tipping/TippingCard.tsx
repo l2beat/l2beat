@@ -4,6 +4,7 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { DayPeriod } from '~/server/features/gas-fees/days'
 import type { GasFeesTipping } from '~/server/features/gas-fees/tipping/getGasFeesTipping'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { OverpayEntry } from '../../overpay/components/OverpayEntry'
 import {
   formatDate,
   formatPeriod,
@@ -13,7 +14,6 @@ import {
 import { Eyebrow } from '../Eyebrow'
 import { LiveStatus } from './LiveStatus'
 import { LiveTiers } from './LiveTiers'
-import { OverpayEntry } from './OverpayEntry'
 import { PriceOfSpeedSection } from './PriceOfSpeedSection'
 import { TipPayersSection } from './TipPayersSection'
 import { type LiveTips, useLiveTips } from './useLiveTips'

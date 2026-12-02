@@ -1,11 +1,11 @@
-import { GAS_FEES_TIP_BANDS } from '@l2beat/shared-pure'
 import { cn } from '~/utils/cn'
+import { MAX_TXS, TXS_PER_PAGE } from '../limits'
 import type { OverpayProgress } from '../useOverpayCheck'
-import { MAX_TXS } from '../utils/blockscout'
+import { ORDINARY_BELOW_GWEI } from '../utils/compareTips'
 
 /** Bars from this tip, gwei, up to where ordinary tips end, on a log scale */
 const LOWEST_GWEI = 0.001
-const HIGHEST_GWEI = GAS_FEES_TIP_BANDS.high[1]
+const HIGHEST_GWEI = ORDINARY_BELOW_GWEI
 
 /**
  * A check in progress: one bar per transaction's tip as its page arrives,
@@ -20,7 +20,6 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
       </p>
       <div aria-hidden className="flex h-24 items-end gap-[2px]">
         {Array.from({ length: MAX_TXS }, (_, slot) => {
-          // Slot 0 is the oldest of the 200, the right end the newest
           const tx = txs[MAX_TXS - 1 - slot]
           // Every other slot on phones, so a bar stays wider than a hairline
           const phoneHidden = slot % 2 === 1 && 'max-sm:hidden'
@@ -47,7 +46,7 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
               style={{
                 height: `${barHeight(tx.tipGwei)}%`,
                 // Each page's bars rise right to left, in the order they were sent
-                animationDelay: `${((MAX_TXS - 1 - slot) % 50) * 6}ms`,
+                animationDelay: `${((MAX_TXS - 1 - slot) % TXS_PER_PAGE) * 6}ms`,
               }}
             />
           )

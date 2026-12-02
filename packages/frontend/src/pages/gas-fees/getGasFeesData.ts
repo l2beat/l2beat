@@ -1,4 +1,3 @@
-import type { GasFeesWallet } from '@l2beat/database'
 import { ProjectId } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { getGasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStats'
@@ -13,6 +12,7 @@ import type { Manifest } from '~/utils/Manifest'
 import { optionToRange } from '~/utils/range/range'
 import { DEFAULT_METRIC } from './utils/metricLabels'
 import { DEFAULT_CHART_RANGE, DEFAULT_TABLE_RANGE } from './utils/ranges'
+import { getWalletIcons } from './walletIcons'
 
 export async function getGasFeesData(
   manifest: Manifest,
@@ -64,15 +64,5 @@ export async function getGasFeesData(
         queryState: helpers.dehydrate(),
       },
     },
-  }
-}
-
-export function getWalletIcons(
-  manifest: Manifest,
-): Record<GasFeesWallet, string> {
-  return {
-    Ambire: manifest.getUrl('/icons/ambire.png'),
-    MetaMask: manifest.getUrl('/icons/metamask.png'),
-    Rabby: manifest.getUrl('/icons/rabby.png'),
   }
 }

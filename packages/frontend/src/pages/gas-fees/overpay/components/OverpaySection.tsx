@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { useQueryParam } from '~/hooks/useQueryParam'
 import { TIER_LABELS } from '../../components/tipping/tiers'
+import { OVERPAY_ADDRESS_PARAM } from '../../paths'
 import { useOverpayCheck } from '../useOverpayCheck'
 import { isAddressInput } from '../utils/blockscout'
 import { OverpayAddressField } from './OverpayAddressField'
@@ -13,20 +14,24 @@ const DEFAULT_TIER: GasFeesTier = 'fast'
 
 /** The check's form: the address and the tier in the URL, so a check can be shared */
 export function OverpaySection() {
-  const [addressParam, setAddressParam] = useQueryParam('address', '', {
+  const [addressParam, setAddress] = useQueryParam(OVERPAY_ADDRESS_PARAM, '', {
     replaceState: true,
   })
+  // The entry form on the gas fees page sends what was typed, spaces and all
+  const address = addressParam.trim()
   const [tierParam, setTierParam] = useQueryParam('tier', DEFAULT_TIER, {
     replaceState: true,
   })
-  const checked = isAddressInput(addressParam) ? addressParam : undefined
   const tier = GAS_FEES_TIERS.find((t) => t === tierParam) ?? DEFAULT_TIER
-  const [draft, setDraft] = useState(addressParam)
+  const [draft, setDraft] = useState(address)
   // Checked on the first press of Check, then as the reader types. A value
   // that came in the link was pressed for on the page it came from.
-  const [submitted, setSubmitted] = useState(addressParam !== '')
+  const [submitted, setSubmitted] = useState(address !== '')
   const invalid = submitted && !isAddressInput(draft.trim())
-  const { check, isFetching } = useOverpayCheck(checked, tier)
+  const { check, isFetching } = useOverpayCheck(
+    isAddressInput(address) ? address : undefined,
+    tier,
+  )
 
   return (
     <section className="flex flex-col gap-4">
@@ -35,7 +40,7 @@ export function OverpaySection() {
           e.preventDefault()
           const value = draft.trim()
           setSubmitted(true)
-          if (isAddressInput(value)) setAddressParam(value)
+          if (isAddressInput(value)) setAddress(value)
         }}
       >
         <OverpayAddressField
@@ -70,7 +75,7 @@ export function OverpaySection() {
           {TIER_LABELS[tier].promise}
         </span>
       </div>
-      {checked !== undefined && <OverpayResult tier={tier} check={check} />}
+      <OverpayResult tier={tier} check={check} />
     </section>
   )
 }

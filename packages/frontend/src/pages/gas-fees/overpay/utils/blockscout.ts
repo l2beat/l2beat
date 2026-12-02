@@ -1,4 +1,5 @@
 import { v } from '@l2beat/validate'
+import { MAX_PAGES, MAX_TXS } from '../limits'
 import type { SentTx } from './compareTips'
 
 /**
@@ -10,9 +11,6 @@ import type { SentTx } from './compareTips'
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2'
 /** Blockscout's name service: ENS names on chain 1 */
 const BENS = 'https://bens.services.blockscout.com/api/v1/1/domains'
-/** 50 transactions a page; 4 pages keep a check to a few seconds */
-const MAX_PAGES = 4
-export const MAX_TXS = MAX_PAGES * 50
 const TIMEOUT_MS = 10_000
 
 /** Any casing: unlike EthereumAddress, a mixed-case address isn't held to its checksum */
@@ -28,7 +26,6 @@ const BlockscoutTx = v.object({
   hash: v.string(),
   block_number: v.union([v.number(), v.null()]),
   timestamp: v.union([v.string(), v.null()]),
-  from: Hash,
   to: v.union([Hash, v.null()]),
   gas_price: v.union([v.string(), v.null()]),
   base_fee_per_gas: v.union([v.string(), v.null()]),
@@ -89,7 +86,12 @@ export async function readSentTxs(
   const txs: SentTx[] = []
   let params: v.infer<typeof PageParams> | null = {}
   let reachedSince = false
-  for (let pages = 0; params && !reachedSince && pages < MAX_PAGES; pages++) {
+  let full = false
+  for (
+    let pages = 0;
+    params && !reachedSince && !full && pages < MAX_PAGES;
+    pages++
+  ) {
     const query = new URLSearchParams({ filter: 'from' })
     for (const [key, value] of Object.entries(params)) {
       if (value !== null) query.set(key, String(value))
@@ -99,31 +101,31 @@ export async function readSentTxs(
     )
     params = page.next_page_params
     for (const item of page.items) {
-      const tx = toSentTx(item, address)
+      const tx = toSentTx(item)
       if (!tx) continue
       if (tx.timestamp < since) {
         reachedSince = true
+        break
+      }
+      if (txs.length === MAX_TXS) {
+        full = true
         break
       }
       txs.push(tx)
     }
     onPage([...txs])
   }
-  return { txs, more: params !== null && !reachedSince }
+  return { txs, more: full || (params !== null && !reachedSince) }
 }
 
-function toSentTx(
-  item: v.infer<typeof BlockscoutTx>,
-  address: string,
-): SentTx | undefined {
+function toSentTx(item: v.infer<typeof BlockscoutTx>): SentTx | undefined {
   // Pending, or pre-London without a base fee, so no tip to read
   if (
     item.block_number === null ||
     item.timestamp === null ||
     item.gas_price === null ||
     item.base_fee_per_gas === null ||
-    item.gas_used === null ||
-    item.from.hash.toLowerCase() !== address.toLowerCase()
+    item.gas_used === null
   ) {
     return undefined
   }

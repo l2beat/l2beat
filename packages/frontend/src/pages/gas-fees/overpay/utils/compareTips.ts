@@ -1,4 +1,5 @@
 import {
+  GAS_FEES_FEE_FORWARDER,
   GAS_FEES_TIP_BANDS,
   type GasFeesTier,
   UnixTime,
@@ -44,8 +45,7 @@ export interface TipComparison {
 }
 
 /** The same rules as the yearly "ordinary transactions" on the page */
-const ORDINARY_BELOW_GWEI = GAS_FEES_TIP_BANDS.high[1]
-const FORWARDER = '0xfeeeeee44046c3f61a8cc081e0918ef0de0a7ffc'
+export const ORDINARY_BELOW_GWEI = GAS_FEES_TIP_BANDS.high[1]
 
 /**
  * Each ordinary transaction's tip against our tip for `tier` at the time. A reading
@@ -67,7 +67,7 @@ export function compareTips(
       skipped.highTip++
       continue
     }
-    if (tx.to?.toLowerCase() === FORWARDER) {
+    if (tx.to?.toLowerCase() === GAS_FEES_FEE_FORWARDER) {
       skipped.forwarder++
       continue
     }

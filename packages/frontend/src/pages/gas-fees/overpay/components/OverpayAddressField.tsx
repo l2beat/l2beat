@@ -1,10 +1,7 @@
 import type { InputHTMLAttributes } from 'react'
 import { cn } from '~/utils/cn'
+import { OVERPAY_ADDRESS_PARAM } from '../../paths'
 
-/**
- * The address field and its Check button, for a form that sends `address`:
- * the same on the tipping card's way in and on the check's own page
- */
 export function OverpayAddressField({
   size,
   invalid,
@@ -18,7 +15,7 @@ export function OverpayAddressField({
   return (
     <div className="flex min-w-0 flex-1 gap-2">
       <input
-        name="address"
+        name={OVERPAY_ADDRESS_PARAM}
         aria-invalid={invalid}
         placeholder="0x… or name.eth"
         spellCheck={false}

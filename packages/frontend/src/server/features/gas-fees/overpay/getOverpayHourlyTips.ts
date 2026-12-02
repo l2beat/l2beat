@@ -1,10 +1,8 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
+import { MAX_HOURS } from '~/pages/gas-fees/overpay/limits'
 import { getDb } from '~/server/database'
-
-/** Two hours for each of the 200 transactions a check reads */
-const MAX_HOURS = 400
 
 /** Our estimate as of the start of an hour */
 export interface OverpayHourlyTip {
@@ -28,11 +26,7 @@ export const OverpayHourlyTipsParams = v.object({
 })
 export type OverpayHourlyTipsParams = v.infer<typeof OverpayHourlyTipsParams>
 
-/**
- * Our tips as read at the start of each asked hour, for the hours we have.
- * The address's transactions are read in the reader's browser, so Blockscout's
- * rate limit is each reader's own and not shared through our server.
- */
+/** Our tips as read at the start of each asked hour, for the hours we have */
 export async function getOverpayHourlyTips({
   hours,
 }: OverpayHourlyTipsParams): Promise<OverpayHourlyTip[]> {

@@ -1,7 +1,6 @@
 import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
 import { skipToken, useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import type { OverpayHourlyTip } from '~/server/features/gas-fees/overpay/getOverpayHourlyTips'
 import { useTRPC } from '~/trpc/React'
 import {
   isAddress,
@@ -20,8 +19,6 @@ import {
 /** The same year as the gas fees page's yearly figure */
 const LOOKBACK_SECONDS = 365 * UnixTime.DAY
 const STALE_MS = 5 * 60_000
-/** No transactions need no readings of ours */
-const NO_HOURLY: OverpayHourlyTip[] = []
 
 export type OverpayProgress =
   | { stage: 'resolving'; name: string }
@@ -37,6 +34,7 @@ export interface CheckedOverpay extends TipComparison {
 }
 
 export type OverpayCheck =
+  | { status: 'idle' }
   | { status: 'loading'; progress: OverpayProgress }
   | { status: 'error' }
   | { status: 'notFound' }
@@ -53,7 +51,7 @@ type Read = { status: 'notFound' } | { status: 'blockProducer' } | Sent
 
 /**
  * One address's past year of tips against our tip for `tier` at the time.
- * `input` is an address or ENS name; without one the check stays loading.
+ * `input` is an address or ENS name.
  */
 export function useOverpayCheck(
   input: string | undefined,
@@ -81,11 +79,11 @@ export function useOverpayCheck(
   const hours = sent ? hoursToRead(sent.txs) : []
   const hourlyQuery = useQuery({
     ...trpc.gasFees.overpayHourlyTips.queryOptions({ hours }),
-    enabled: hours.length > 0,
+    enabled: sent !== undefined,
     staleTime: STALE_MS,
     retry: false,
   })
-  const hourly = hours.length > 0 ? hourlyQuery.data : NO_HOURLY
+  const hourly = hourlyQuery.data
   const compared = useMemo(
     () => sent && hourly && compareTips(sent.txs, hourly, tier),
     [sent, hourly, tier],
@@ -97,6 +95,7 @@ export function useOverpayCheck(
   }
 
   function toCheck(): OverpayCheck {
+    if (input === undefined) return { status: 'idle' }
     if (sentQuery.isError || hourlyQuery.isError) return { status: 'error' }
     // Also before the first fetch, as on the server render of a shared link
     if (!read) {
