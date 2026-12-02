@@ -426,15 +426,18 @@ function ChartCard({
 
 function ProjectLabel({ project }: { project: LiquidStakingChartProject }) {
   return (
-    <span className="inline-flex items-center gap-1">
-      <img
-        src={project.icon}
-        alt=""
-        width={14}
-        height={14}
-        className="size-3.5 rounded-full"
-      />
-      {project.shortName ?? project.name}
+    // The icon centres on the name's first line, by the swatch, when it wraps.
+    <span className="inline-flex items-start gap-1">
+      <span className="flex h-lh shrink-0 items-center">
+        <img
+          src={project.icon}
+          alt=""
+          width={14}
+          height={14}
+          className="size-3.5 rounded-full"
+        />
+      </span>
+      <span>{project.shortName ?? project.name}</span>
     </span>
   )
 }
