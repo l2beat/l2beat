@@ -202,6 +202,14 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
               if (pending && !modifiers.disabled) setHovered(toDay(date))
             }}
             modifiers={{
+              // For screen readers, which the styling below doesn't reach:
+              // the applied range, or the end that stays while picking
+              selected: (date) =>
+                pending
+                  ? isDay(date, kept)
+                  : value !== undefined &&
+                    toDay(date) >= value.from &&
+                    toDay(date) <= value.to,
               // Solid: the applied ends, or the end that stays
               endpoint: (date) =>
                 pending
