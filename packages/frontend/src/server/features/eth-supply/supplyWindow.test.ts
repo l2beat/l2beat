@@ -1,6 +1,11 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { getFlowRows, sliceRange, summarize } from './supplyWindow'
+import {
+  getFlowRows,
+  getMarketCapUsd,
+  sliceRange,
+  summarize,
+} from './supplyWindow'
 import type { EthSupplyDay } from './types'
 
 const DAY = UnixTime.DAY
@@ -69,3 +74,17 @@ function makeDays(
     ethPriceUsd: null,
   }))
 }
+
+describe(getMarketCapUsd.name, () => {
+  it('values the supply the day started with, as its price is from then', () => {
+    const day: EthSupplyDay = {
+      timestamp: START,
+      totalSupply: 121_980_000,
+      issuance: 2_000,
+      burn: 22_000,
+      ethPriceUsd: 3_000,
+    }
+
+    expect(getMarketCapUsd(day, 3_000)).toEqual(366_000_000_000)
+  })
+})

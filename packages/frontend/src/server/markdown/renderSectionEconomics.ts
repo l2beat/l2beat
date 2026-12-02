@@ -9,6 +9,7 @@ import {
 } from '~/components/projects/sections/economics/format'
 import { formatYield } from '~/pages/defi/liquid-staking/formatLiquidStaking'
 import {
+  getMarketCapUsd,
   sliceRange,
   summarize,
 } from '~/server/features/eth-supply/supplyWindow'
@@ -85,6 +86,6 @@ function renderPrice(day: EthSupplyDay | undefined) {
   if (!day || day.ethPriceUsd === null) return []
   return [
     `ETH price: ${formatUsdPrice(day.ethPriceUsd)} (${formatTimestamp(day.timestamp)})`,
-    `ETH market cap: ${formatUsd(day.ethPriceUsd * day.totalSupply)} (${formatTimestamp(day.timestamp)})`,
+    `ETH market cap: ${formatUsd(getMarketCapUsd(day, day.ethPriceUsd))} (${formatTimestamp(day.timestamp)})`,
   ]
 }

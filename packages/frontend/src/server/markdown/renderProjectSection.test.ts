@@ -592,7 +592,7 @@ describe(renderProjectSection.name, () => {
       '- Burn offset, past 2 days: 50.0% of issuance burned',
       '- Burn rate, past 2 days: 1,000 ETH per day on average',
       '- ETH price: $3,000 (1 Nov 2026)',
-      '- ETH market cap: $366.00 B (1 Nov 2026)',
+      '- ETH market cap: $365.99 B (1 Nov 2026)',
       '- Most burned day since Jan 2024: 17,000 ETH on 5 Feb 2024',
       '- Network yield: 3.00% per year',
       '- Supply anchor: 120,181,894 ETH at the start of 1 Jan 2024 UTC, from [ultrasound.money](https://ultrasound.money)',

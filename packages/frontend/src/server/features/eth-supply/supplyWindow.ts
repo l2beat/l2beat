@@ -66,6 +66,14 @@ export interface FlowRow {
   net: number
 }
 
+/**
+ * The day's price is from its start, so it values the supply the day started
+ * with, not the one it ended with.
+ */
+export function getMarketCapUsd(day: EthSupplyDay, priceUsd: number): number {
+  return priceUsd * (day.totalSupply - day.issuance + day.burn)
+}
+
 /** Daily rows up to 120 days, weekly averages beyond, ending on the last day. */
 export function getFlowRows(days: EthSupplyDay[]): FlowRow[] {
   const bucket = days.length > 120 ? 7 : 1
