@@ -11,7 +11,7 @@ import {
   isOnchainAmountFormula,
   ProjectTvsConfigSchema,
 } from '../types'
-import { checkTvsConfigs, type TvsViolation } from '../utils/tvsConfigChecks'
+import { checkTvsConfigs } from '../utils/tvsConfigChecks'
 
 type FormulaTest = (formula: Formula) => void
 
@@ -217,74 +217,15 @@ describe('tvs', () => {
   }
 })
 
-// Suspected data bugs that the checks found when they were added on
-// 2026-12-01. Each fix is a data decision, so it waits for a person. When you
-// fix one, delete its line. The test fails while a listed line no longer fires.
-const PENDING_DATA_FIXES: Record<string, string> = {
-  // Same pattern as cbETH (16ef2fedff) and eETH (fbbee67f00): the token
-  // starts at its deployment, not at its first CoinGecko price.
-  'startsBeforePrice lido lido-stETH amount.sinceTimestamp=1608242396':
-    '4 days before staked-ether is priced',
-  'startsBeforePrice rocketpool rocketpool-rETH amount.sinceTimestamp=1632980684':
-    '54 days before rocket-pool-eth is priced',
-  'startsBeforePrice starknet starknet-mRe7BTC amount.sinceTimestamp=1758799398':
-    '40 days before midas-mre7btc-2 is priced',
-  // The escrow got untilTimestamp in f16e1f98ae, tvs.json was not regenerated.
-  'outlivesEscrow zkfair zkfair-DAI amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-ETH amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-USDC amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-USDT amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-WBTC amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  'outlivesEscrow zkfair zkfair-ZKS amount.arguments[1].untilTimestamp=unset':
-    'swept escrow still counted',
-  // The Blast leg ends, its valueForSummary const 0 does not. No value is
-  // miscounted, but the pair is out of step with what tvs:generate writes.
-  'outlivesOnchainLegs zklinknova zklinknova-ezETH-3 valueForSummary.amount.untilTimestamp=unset':
-    'const leg has no end',
-  // Archived, but the chain has no untilTimestamp, so its own tokens keep
-  // reading it. The cutoff date is for a person to pick, not to infer.
-  'archivedChainWithoutCutoff kinto - chainConfig.untilTimestamp=unset':
-    'kinto-K reads the chain',
-  'archivedChainWithoutCutoff kroma - chainConfig.untilTimestamp=unset':
-    'KRO, M-BTC, WEMIX.e read the chain',
-  'archivedChainWithoutCutoff sophon - chainConfig.untilTimestamp=unset':
-    'archived in #14255; its 14 escrowed tokens read the chain',
-  'archivedChainWithoutCutoff real - chainConfig.untilTimestamp=unset':
-    'real-USDC-1 reads the chain',
-  'archivedChainWithoutCutoff treasure - chainConfig.untilTimestamp=unset':
-    'ETH and MAGIC read the chain',
-}
-
 describe('tvs incident checks on current config', () => {
-  const violations = checkTvsConfigs(
-    getProjects(),
-    generated.tokens.map((token) => GeneratedToken.parse(token)),
-  )
-
   it('finds no TVS data incident in current config', () => {
-    const unexpected = violations.filter(
-      (violation) => !(pendingKey(violation) in PENDING_DATA_FIXES),
+    const violations = checkTvsConfigs(
+      getProjects(),
+      generated.tokens.map((token) => GeneratedToken.parse(token)),
     )
-    expect(unexpected.map((violation) => violation.message)).toEqual([])
-  })
-
-  it('lists only pending fixes that still fail', () => {
-    const firing = new Set(violations.map(pendingKey))
-    const fixed = Object.keys(PENDING_DATA_FIXES).filter(
-      (key) => !firing.has(key),
-    )
-    expect(fixed).toEqual([])
+    expect(violations.map((violation) => violation.message)).toEqual([])
   })
 })
-
-function pendingKey(violation: TvsViolation): string {
-  return `${violation.check} ${violation.projectId} ${violation.tokenId ?? '-'} ${violation.field}=${violation.value ?? 'unset'}`
-}
 
 function testRecursive(
   formula: Formula | undefined,
