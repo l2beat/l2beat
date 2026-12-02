@@ -1,4 +1,4 @@
-import { hashJson } from '@l2beat/shared'
+import { DiscordClient, hashJson } from '@l2beat/shared'
 import { assertUnreachable, UnixTime } from '@l2beat/shared-pure'
 import { instrumentCoreFeatureRpcMetricsRun } from '../../tools/coreFeatureRpcMetrics'
 import { IndexerService } from '../../tools/uif/IndexerService'
@@ -18,6 +18,10 @@ import { StoredBlockSource } from './live/StoredBlockSource'
 import { BlockTxsCountService } from './services/txs/BlockTxsCountService'
 import { DayTxsCountService } from './services/txs/DayTxsCountService'
 import { SlotTxsCountService } from './services/txs/SlotTxsCountService'
+import { createActivityTrpcRouter } from './trpc/router'
+import { SignatureDatabase } from './trpc/SignatureDatabase'
+import { UopsCoverageNotifier } from './UopsCoverageNotifier'
+import { UopsCoverageWriter } from './UopsCoverageWriter'
 import { assessCount } from './utils/assessCount'
 
 export function initActivityModule({
@@ -65,6 +69,10 @@ export function initActivityModule({
             assessCount: assessCount(project.activityConfig.adjustCount),
           },
           logger,
+        )
+        providers.uopsCoverage.setAdjustment(
+          project.chainName,
+          assessCount(project.activityConfig.adjustCount),
         )
 
         const rpc = project.followHead
@@ -221,8 +229,33 @@ export function initActivityModule({
 
   // also with no follower, so blocks stored before it was turned off go too
   const cleaner = new LiveActivityCleaner(database, logger)
+  const uopsCoverageWriter = new UopsCoverageWriter(
+    providers.uopsCoverage,
+    database,
+    logger,
+  )
+  const uopsNotifications = config.notifications && config.notifications.uops
+  const uopsCoverageNotifier = uopsNotifications
+    ? new UopsCoverageNotifier(
+        {
+          clock,
+          db: database,
+          discord: new DiscordClient(uopsNotifications.discordWebhookUrl),
+          projects: config.activity.projects,
+          backofficeEnvironment: uopsNotifications.backofficeEnvironment,
+        },
+        logger,
+      )
+    : undefined
 
   return {
+    trpc: {
+      namespace: 'activity',
+      trpcRouter: createActivityTrpcRouter({
+        projects: config.activity.projects,
+        signatures: new SignatureDatabase(),
+      }),
+    },
     start: async () => {
       await Promise.all(headFollowers.map((follower) => follower.initialize()))
       await Promise.all(
@@ -231,6 +264,8 @@ export function initActivityModule({
         }),
       )
       cleaner.start()
+      uopsCoverageWriter.start()
+      uopsCoverageNotifier?.start()
       for (const follower of headFollowers) {
         follower.start()
       }
