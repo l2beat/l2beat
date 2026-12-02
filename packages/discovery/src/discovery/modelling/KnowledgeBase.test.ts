@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import type { ClingoFact } from './clingoparser'
+import type { ModelFact } from './evaluateModel'
 import { KnowledgeBase } from './KnowledgeBase'
 
 describe(KnowledgeBase.name, () => {
@@ -38,7 +38,7 @@ describe(KnowledgeBase.name, () => {
     })
 
     it('throws when multiple facts are found', () => {
-      const facts: ClingoFact[] = [
+      const facts: ModelFact[] = [
         {
           atom: 'fact',
           params: ['personA', 'can', 'eat', 'apple'],
@@ -126,7 +126,7 @@ const eoa_0xfe2bf40f2a9183774bf8e871d634a4e50255158b = {
   ],
 }
 
-const FACTS: ClingoFact[] = [
+const FACTS: ModelFact[] = [
   contract_0x09e9222e96e7b4ae2a407b98d48e330053351eee,
   contract_0x1d62ffeb72e4c360ccbbacf7c965153b00260417,
   contract_0x32e7af5a8151934f3787d0cd59eb6edd0a736b1d,

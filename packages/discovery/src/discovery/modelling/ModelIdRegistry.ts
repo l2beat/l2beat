@@ -1,5 +1,5 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import type { ClingoFact } from './clingoparser'
+import type { ModelFact } from './evaluateModel'
 import type { KnowledgeBase } from './KnowledgeBase'
 
 interface AddressData {
@@ -31,7 +31,7 @@ export class ModelIdRegistry {
       }
       this.dataById[modelId] = data
     })
-    const updateData = (fact: ClingoFact, field: keyof AddressData) => {
+    const updateData = (fact: ModelFact, field: keyof AddressData) => {
       const modelId = String(fact.params[0])
       const value = String(fact.params[1])
       const data = this.dataById[modelId]

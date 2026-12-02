@@ -17,8 +17,13 @@ import type {
   PermissionsOutput,
 } from '../output/types'
 import { buildAddressToNameMap } from './buildAddressToNameMap'
-import { type ClingoFact, parseClingoFact } from './clingoparser'
 import { DescriptionTable } from './DescriptionTable'
+import {
+  evaluateModel,
+  formatShownFacts,
+  type ModelFact,
+  shownFacts,
+} from './evaluateModel'
 import {
   generateClingoFromModelLp,
   generateClingoFromPermissionsConfig,
@@ -30,7 +35,6 @@ import {
   parseEoaWithUpgradePermissionsFacts,
   parseUltimatePermissionFact,
 } from './parseUltimatePermissionFact'
-import { runClingo } from './runClingo'
 
 export class DiscoveryRegistry {
   discoveries: {
@@ -127,7 +131,7 @@ export function clusterEntries(
     .flatMap((name) => discoveries.get(name).discoveryOutput.entries)
 }
 
-export async function modelPermissions(
+export function modelPermissions(
   project: string,
   discoveries: DiscoveryRegistry,
   configReader: ConfigReader,
@@ -136,13 +140,13 @@ export async function modelPermissions(
   options: {
     debug: boolean
   },
-): Promise<PermissionsOutput> {
+): PermissionsOutput {
   const {
     permissionFacts,
     descriptions,
     permissionsConfigHash,
     modelledAgainst,
-  } = await modelPermissionFactsUsingClingo(
+  } = modelPermissionFacts(
     project,
     discoveries,
     configReader,
@@ -159,7 +163,7 @@ export async function modelPermissions(
 }
 
 export function buildPermissionsOutput(
-  permissionFacts: ClingoFact[],
+  permissionFacts: ModelFact[],
   descriptions: DescriptionTable,
   permissionsConfigHash: Hash256,
   modelledAgainst: Record<string, Hash256>,
@@ -182,22 +186,7 @@ export function buildPermissionsOutput(
   }
 }
 
-export async function runClingoForSingleModel(clingoInput: string) {
-  const clingoResult = await runClingo(clingoInput)
-  if (clingoResult.Result === 'ERROR') {
-    throw new Error(clingoResult.Error)
-  }
-  if (clingoResult.Models.Number !== 1) {
-    throw new Error('Expected 1 model, got ' + clingoResult.Models.Number)
-  }
-  const facts = clingoResult.Call[0]?.Witnesses[0]?.Value as string[]
-  if (!facts) {
-    throw new Error('No facts found')
-  }
-  return facts
-}
-
-export async function modelPermissionFactsUsingClingo(
+export function modelPermissionFacts(
   project: string,
   discoveries: DiscoveryRegistry,
   configReader: ConfigReader,
@@ -226,13 +215,13 @@ export async function modelPermissionFactsUsingClingo(
     writeFileSync(inputFilePath, combinedClingo)
   }
 
-  const facts = await runClingoForSingleModel(combinedClingo)
+  const model = evaluateModel(combinedClingo)
 
   if (options.debug) {
-    writeFileSync(outputFilePath, facts.join('.\n'))
+    writeFileSync(outputFilePath, formatShownFacts(model))
   }
 
-  const result = facts.map(parseClingoFact)
+  const result = shownFacts(model)
 
   // Scoped to the clingo generated for this project, which keeps most shared
   // module churn out of it. Not fully insulated though: that clingo is written

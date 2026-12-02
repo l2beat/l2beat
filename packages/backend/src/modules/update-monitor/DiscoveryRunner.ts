@@ -61,7 +61,7 @@ export class DiscoveryRunner {
     // keeping the two sides in sync is handled through Update Monitor.
     addReferencedDiscoveries(discoveries, projectName, configReader, logger)
 
-    const permissionsOutput = await modelPermissions(
+    const permissionsOutput = modelPermissions(
       projectName,
       discoveries,
       configReader,

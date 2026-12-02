@@ -1,3 +1,19 @@
+% Read by the permission model engine in packages/discovery (modelling/datalog):
+% flat Datalog in Clingo syntax, with no recursion and no function terms.
+
+% Inputs a project may not produce at all.
+#defined address/3.
+#defined addressType/2.
+#defined permission/6.
+#defined permissionCondition/7.
+#defined member/2.
+#defined msig/2.
+#defined preventActingIndependently/1.
+% Read by the orbitstack Outbox template, made by the RollupProxyBoLD and
+% Timelock templates, which not every Orbit project has.
+#defined challengePeriodSeconds/1.
+#defined l2Entrypoint/1.
+
 % condition is nil if not defined
 defaultedPermissionCondition(G, P, R, Delay, Description, Role, nil) :-
   permission(G, P, R, Delay, Description, Role),
@@ -25,31 +41,37 @@ canActIndependently(Actor) :-
   not permission(_, "act", Actor, _, _, _),
   not preventActingIndependently(Actor).
 
-% 1. Building permissions with "Via" cons list and details such as descriptions and delays
+% 1. Following "act" permissions from the receiver to whoever holds the original permission
+
+% Receiver can do whatever Via can, after Delay.
+actEdge(Receiver, Via, Delay, Condition) :-
+  defaultedPermissionCondition(Receiver, "act", Via, Delay, _, _, Condition).
+
+% actChain(Receiver, Holder, ChainDelay, Via) is built in: every chain of
+% actEdge steps from Receiver to Holder that visits no address twice. Via lists
+% the steps as tuple(Address, "act", Delay, Condition).
 
 transitivePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, Delay, nil) :-
-  permission(Receiver, Permission, Giver, Delay, Description, Role),
   defaultedPermissionCondition(Receiver, Permission, Giver, Delay, Description, Role, Condition).
 
-transitivePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, (cons(tuple(Via, ViaPermission, ViaDelay, ViaCondition), IndirectVia))) :-
-  Receiver != Via, % deal with self-loops (e.g. timelock can act on timelock)
-  transitivePermission(Via, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, PreviousTotalDelay, IndirectVia),
-  permission(Receiver, ViaPermission, Via, ViaDelay, ViaDescription, ViaRole),
-  defaultedPermissionCondition(Receiver, ViaPermission, Via, ViaDelay, ViaDescription, ViaRole, ViaCondition),
-  ViaPermission == "act",
-  TotalDelay = PreviousTotalDelay + ViaDelay.
-  % OriginalPermission != "act". % we're only interested in the "final" permission, not intermediate "act".
+transitivePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, Via) :-
+  defaultedPermissionCondition(Holder, Permission, Giver, Delay, Description, Role, Condition),
+  actChain(Receiver, Holder, ChainDelay, Via),
+  TotalDelay = Delay + ChainDelay.
 
-% 2. Narrowing down to isFinal or directNonFinal 
-ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, Via, isFinal) :-
-  transitivePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, Via),
-  OriginalPermission != "act",
+% 2. Narrowing down to isFinal or directNonFinal
+
+finalPermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, Via) :-
+  transitivePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, Via),
+  Permission != "act",
   canActIndependently(Receiver).
 
-ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, Via, directNonFinal) :-
-  transitivePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, Via),
-  not ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalDescription, OriginalRole, OriginalCondition, TotalDelay, Via, isFinal),
-  Via == nil, % we only want to show direct permissions
+ultimatePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, Via, isFinal) :-
+  finalPermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, Via).
+
+ultimatePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, nil, directNonFinal) :-
+  transitivePermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, nil),
+  not finalPermission(Receiver, Permission, Giver, Delay, Description, Role, Condition, TotalDelay, nil),
   not member(Giver, Receiver). % for backwards compatibility, we didn't show direct "act" permission for multisig members
 
 % ------------------------------------------------------------------------------------------------
@@ -63,10 +85,6 @@ eoaWithUpgradePermissions(Eoa) :-
 % ------------------------------------------------------------------------------------------------
 
 #show address/3.
-% #show addressName/2.
-% #show addressType/2.
-% #show canActIndependently/1.
-% #show transitivePermission/9.
 #show ultimatePermission/10.
 
 #show eoaWithUpgradePermissions/1.

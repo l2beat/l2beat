@@ -1,11 +1,11 @@
 import { assert, type ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { Permission } from '../config/PermissionConfig'
-import type { ClingoFact } from './clingoparser'
 import type { DescriptionTable } from './DescriptionTable'
+import type { ModelFact } from './evaluateModel'
 import type { ModelIdRegistry } from './ModelIdRegistry'
 
 export function parseUltimatePermissionFact(
-  fact: ClingoFact,
+  fact: ModelFact,
   modelIdRegistry: ModelIdRegistry,
   descriptions: DescriptionTable,
 ) {
@@ -24,7 +24,7 @@ export function parseUltimatePermissionFact(
     via:
       fact.params[8] === undefined
         ? undefined
-        : ((fact.params[8] as ClingoFact[]).map((x) =>
+        : ((fact.params[8] as ModelFact[]).map((x) =>
             parseUltimatePermissionVia(x, modelIdRegistry),
           ) ?? undefined),
     isFinal: fact.params[9] === 'isFinal',
@@ -32,7 +32,7 @@ export function parseUltimatePermissionFact(
 }
 
 export function parseUltimatePermissionVia(
-  via: ClingoFact,
+  via: ModelFact,
   modelIdRegistry: ModelIdRegistry,
 ) {
   const delay = Number(via.params[2])
@@ -45,7 +45,7 @@ export function parseUltimatePermissionVia(
 }
 
 export function parseEoaWithUpgradePermissionsFacts(
-  facts: ClingoFact[],
+  facts: ModelFact[],
   modelIdRegistry: ModelIdRegistry,
 ): ChainSpecificAddress[] | undefined {
   const result = facts.map((f) => {

@@ -38,7 +38,7 @@ export async function modelPermissionsCommand(
   logger.info('Reading all related discoveries:')
   const discoveries = loadDiscoveriesForModelling(project, configReader, logger)
 
-  const ultimatePermissions = await modelPermissions(
+  const ultimatePermissions = modelPermissions(
     project,
     discoveries,
     configReader,

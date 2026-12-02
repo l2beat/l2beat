@@ -376,7 +376,7 @@ async function performDiscoveryOnPreviousBlockButWithCurrentConfigs(
 
   const discoveryPaths = getDiscoveryPaths()
   const templateService = new TemplateService(discoveryPaths.discovery)
-  const permissionsOutput = await modelPermissions(
+  const permissionsOutput = modelPermissions(
     projectName,
     discoveries,
     configReader,

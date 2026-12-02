@@ -1,10 +1,10 @@
 import { assert } from '@l2beat/shared-pure'
 import { createHash } from 'crypto'
 
-// Permission descriptions are opaque to clingo: the rules only carry them from
-// a permission fact to the matching ultimatePermission. Sending a short id
-// instead keeps them out of the program, whose size is capped by clingo-wasm,
-// and the text is joined back when the output is parsed.
+// Permission descriptions are opaque to the model: the rules only carry them
+// from a permission fact to the matching ultimatePermission. Sending a short id
+// instead keeps them out of the program, and the text is joined back when the
+// output is read.
 export class DescriptionTable {
   private readonly textById = new Map<string, string>()
 
