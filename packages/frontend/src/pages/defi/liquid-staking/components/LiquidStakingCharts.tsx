@@ -147,12 +147,11 @@ export function LiquidStakingCharts({
 }
 
 /**
- * The range bar drives every chart below it, so it heads them. Where the
- * charts stack, it sticks while any chart is on screen, so readers can change
- * the range without scrolling back up. On phones it is a full-width strip in
- * the cards' colour, as the cards there span the screen too; on tablets the
- * bar keeps its own width over the page background, as the cards there are
- * rounded and inset.
+ * The range bar drives every chart below it, so it heads them. It sticks while
+ * any chart is on screen, so readers can change the range without scrolling
+ * back up. On phones it is a full-width strip in the cards' colour, as the
+ * cards there span the screen too; wider, the bar keeps its own width over the
+ * page background, as the cards there are rounded and inset.
  */
 function RangeBar({ children }: { children: ReactNode }) {
   const breakpoint = useBreakpoint()
@@ -162,7 +161,6 @@ function RangeBar({ children }: { children: ReactNode }) {
       className={cn(
         'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2',
         'md:mt-2 md:flex md:justify-end md:border-0 md:bg-background md:px-0 md:pt-2 md:pb-4',
-        'lg:static lg:mt-4 lg:mb-4 lg:bg-transparent lg:p-0',
         // The strip is card-coloured, so the options take a card's track.
         isPhone && 'primary-card',
       )}
