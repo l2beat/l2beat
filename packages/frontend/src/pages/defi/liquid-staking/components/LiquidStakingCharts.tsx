@@ -6,7 +6,6 @@ import {
 import { scaleSymlog } from 'd3-scale'
 import { type ReactNode, useMemo, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
-import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import {
   ChartRangeControls,
   type ChartRangeOptionValue,
@@ -24,10 +23,12 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { type Breakpoint, useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
@@ -115,18 +116,16 @@ export function LiquidStakingCharts({
   )
 
   return (
-    // The range bar drives every chart below it, so it heads them. Where the
-    // charts stack, it sticks while any is on screen, so readers can change
-    // the range without scrolling back up.
     <div className="flex flex-col">
-      <ChartControlsWrapper className="sticky top-0 z-20 justify-end bg-background pt-2 pb-4 max-md:pr-4 md:mt-2 lg:static lg:mt-4 lg:mb-4 lg:p-0">
+      <RangeBar>
         <ChartRangeControls
           name="liquid-staking"
           value={range}
           setValue={setRange}
           options={LIQUID_STAKING_RANGE_OPTIONS}
+          fullWidth
         />
-      </ChartControlsWrapper>
+      </RangeBar>
       <div className="grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
         <LiquidStakingTvlChart
           projects={projects}
@@ -146,6 +145,31 @@ export function LiquidStakingCharts({
     </div>
   )
 }
+
+/**
+ * The range bar drives every chart below it, so it heads them. Where the
+ * charts stack, it is a full-width strip that sticks while any chart is on
+ * screen, so readers can change the range without scrolling back up.
+ */
+function RangeBar({ children }: { children: ReactNode }) {
+  const breakpoint = useBreakpoint()
+  const isStacked =
+    breakpoint !== undefined && !WIDE_BREAKPOINTS.includes(breakpoint)
+  return (
+    <div
+      className={cn(
+        'sticky top-0 z-20 border-divider border-b bg-surface-primary px-4 py-2 md:mt-4 md:mb-4 md:rounded-xl md:px-6',
+        'lg:static lg:flex lg:justify-end lg:border-0 lg:bg-transparent lg:p-0',
+        // The strip is card-coloured, so the options take a card's track.
+        isStacked && 'primary-card',
+      )}
+    >
+      <div className="lg:w-max">{children}</div>
+    </div>
+  )
+}
+
+const WIDE_BREAKPOINTS: Breakpoint[] = ['lg', 'xl', '2xl']
 
 /** A line per project, each in its own colour. */
 export function getProjectSeries(
