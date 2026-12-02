@@ -10,6 +10,7 @@ import { utils } from 'ethers'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -243,15 +244,30 @@ export const zkapi: BaseProject = {
         ],
       },
     ],
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description: `The owner can immediately pause cooperative closes and the start of escapes. An already pending escape can be finalized after ${values.challengePeriod}, including during a pause. An active note becomes sweepable after its deposit expiry.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The owner can pause the vault, which stops new escapes, and expired notes then go to a treasury the owner sets.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'Open Anonymity serves the chat app anew at each visit, and the app reads the note secret from browser storage.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The app signs only the one vault call each button authorizes.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Starting an escape needs an unpaused vault and the user's latest signed balance. The operator can cancel it with any request proof it holds for that balance, and only a new operator signature restores normal use.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:

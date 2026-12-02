@@ -1461,8 +1461,12 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
 
 export interface PrivacyExitWindow extends ExitWindowRisk {
   description: string
+  /** Each channel's own window, which the project page lists. */
+  channels: Record<PrivacyExitChannelId, PrivacySummaryValue>
   walkawayTest: PrivacyWalkawayTest
 }
+
+export type PrivacyExitChannelId = 'onchain' | 'app' | 'servers'
 
 export type PrivacyWalkawayTest =
   | { passed: true }

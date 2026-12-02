@@ -12,6 +12,7 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -76,10 +77,9 @@ const tornStaked = discovery.getContractValueBigInt(
   'TORNStaked',
 )
 
-const upgradeDelay = formatSeconds(
-  votingDelay + votingPeriod + executionDelay,
-  { fullUnit: true },
-)
+// From proposal to execution, the shortest time any governance change takes.
+const governanceDelay = votingDelay + votingPeriod + executionDelay
+const upgradeDelay = formatSeconds(governanceDelay, { fullUnit: true })
 
 const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
@@ -366,12 +366,25 @@ export const tornadoCash: BaseProject = {
         extractor: 'tornadoCashWithdrawal',
       })),
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The core Tornado Cash contracts are immutable, so users can always withdraw with a valid note and proof.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
+          description: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
@@ -433,7 +446,7 @@ export const tornadoCash: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'CR based on Ethereum L1 inclusion.',
         CROP_NOTES.passesWalkawayTest(),
         'Multiple active relayers; users can self-relay withdrawals.',
