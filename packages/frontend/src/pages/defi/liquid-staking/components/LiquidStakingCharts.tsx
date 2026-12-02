@@ -4,7 +4,14 @@ import {
   formatNumberWithCommas,
 } from '@l2beat/shared-pure'
 import { scaleSymlog } from 'd3-scale'
-import { type ReactNode, useMemo, useState } from 'react'
+import {
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import {
   ChartRangeControls,
@@ -151,18 +158,31 @@ export function LiquidStakingCharts({
  * any chart is on screen, so readers can change the range without scrolling
  * back up. On phones it is a full-width strip in the cards' colour, as the
  * cards there span the screen too. Wider, only the options stick, floating at
- * the right, since a full-width band would hide the chart beside them.
+ * the right, since a full-width band would hide the chart beside them. Stuck
+ * over a card, they lift off it like a popover and move in to the card's
+ * content edge, so they don't read as part of the card's corner.
  */
 function RangeBar({ children }: { children: ReactNode }) {
   const breakpoint = useBreakpoint()
   const isPhone = breakpoint === 'xs' || breakpoint === 'sm'
+  const ref = useRef<HTMLDivElement>(null)
+  useMarkStuck(ref, breakpoint)
   return (
     <div
+      ref={ref}
       className={cn(
         'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2',
         // The page description above ends in 12px of padding, so 4px more
         // gives 16px above the options, matching the 16px below.
-        'md:top-2 md:mt-1 md:mb-4 md:w-max md:self-end md:border-0 md:bg-transparent md:p-0',
+        'md:top-4 md:mt-1 md:mb-4 md:w-max md:self-end md:border-0 md:bg-transparent md:p-0',
+        // 24px is a card's side padding from md up.
+        'md:data-stuck:-translate-x-6 md:transition-transform md:duration-150 md:ease-out md:motion-reduce:transition-none',
+        // Over a card, the track takes the in-card colour.
+        'md:*:transition-colors md:*:duration-150 md:data-stuck:*:bg-surface-secondary',
+        // The shadow fades in on its own layer, as fading opacity is cheaper
+        // than animating a shadow. Whole, it darkens light cards too much;
+        // dark mode keeps it whole for its hairline edge.
+        'md:before:-z-10 md:before:pointer-events-none md:before:absolute md:before:inset-0 md:before:rounded-lg md:before:opacity-0 md:before:shadow-popover md:before:transition-opacity md:before:duration-150 md:data-stuck:before:opacity-60 md:dark:data-stuck:before:opacity-100',
         // The strip is card-coloured, so the options take a card's track.
         isPhone && 'primary-card',
       )}
@@ -170,6 +190,38 @@ function RangeBar({ children }: { children: ReactNode }) {
       {children}
     </div>
   )
+}
+
+/**
+ * Sets `data-stuck` on a sticky element while it is pinned. The attribute is
+ * toggled directly, so scrolling past the threshold never re-renders React.
+ * The element's `top` can differ per breakpoint, so the observer is rebuilt
+ * when the breakpoint changes.
+ */
+function useMarkStuck(
+  ref: RefObject<HTMLElement | null>,
+  breakpoint: ReturnType<typeof useBreakpoint>,
+) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element || !breakpoint) return
+    const stickyTop = Number.parseFloat(getComputedStyle(element).top) || 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return
+        element.toggleAttribute(
+          'data-stuck',
+          entry.intersectionRatio < 1 &&
+            entry.boundingClientRect.top <= stickyTop + 1,
+        )
+      },
+      // Cut the root just below where the element pins, so pinning drops the
+      // visible ratio under 1.
+      { rootMargin: `-${stickyTop + 1}px 0px 0px 0px`, threshold: 1 },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, breakpoint])
 }
 
 /** A line per project, each in its own colour. */
