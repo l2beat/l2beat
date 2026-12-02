@@ -1,3 +1,3 @@
 -- AlterTable
-ALTER TABLE "EthereumSupplyDaily" ADD COLUMN     "burn" DOUBLE PRECISION,
-ADD COLUMN     "issuance" DOUBLE PRECISION;
+ALTER TABLE "EthereumSupplyDaily" ADD COLUMN     "previousDayBurn" DOUBLE PRECISION,
+ADD COLUMN     "previousDayIssuance" DOUBLE PRECISION;
