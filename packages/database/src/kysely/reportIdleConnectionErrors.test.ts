@@ -54,6 +54,22 @@ describe(reportIdleConnectionErrors.name, () => {
     expect(() => pool.emit('error', error, {})).not.toThrow()
   })
 
+  it('keeps a reporter that throws from becoming an uncaught exception', () => {
+    const pool = new Pool()
+    reportIdleConnectionErrors(pool, () => {
+      throw new Error('logger failed')
+    })
+    const savedConsoleError = console.error
+    const printed: unknown[][] = []
+    console.error = (...args: unknown[]) => printed.push(args)
+    try {
+      expect(() => pool.emit('error', new Error('closed'), {})).not.toThrow()
+    } finally {
+      console.error = savedConsoleError
+    }
+    expect(printed.length).toEqual(1)
+  })
+
   it('leaves the ages undefined for a connection it never saw', () => {
     const pool = new Pool()
     const reported: IdleConnectionError[] = []

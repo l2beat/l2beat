@@ -35,12 +35,18 @@ export function reportIdleConnectionErrors(
     const nowMs = Date.now()
     const connectedAt = connectedAtMs.get(client)
     const releasedAt = releasedAtMs.get(client)
-    report({
-      error,
-      ageMs: connectedAt === undefined ? undefined : nowMs - connectedAt,
-      idleMs: releasedAt === undefined ? undefined : nowMs - releasedAt,
-      poolTotalCount: pool.totalCount,
-      poolIdleCount: pool.idleCount,
-    })
+    // A throw from a listener is an uncaught exception, the crash this
+    // listener is here to prevent
+    try {
+      report({
+        error,
+        ageMs: connectedAt === undefined ? undefined : nowMs - connectedAt,
+        idleMs: releasedAt === undefined ? undefined : nowMs - releasedAt,
+        poolTotalCount: pool.totalCount,
+        poolIdleCount: pool.idleCount,
+      })
+    } catch (reportError) {
+      console.error('Reporting an idle connection error failed', reportError)
+    }
   })
 }

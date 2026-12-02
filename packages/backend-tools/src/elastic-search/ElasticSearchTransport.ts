@@ -17,6 +17,9 @@ export interface ElasticSearchTransportOptions
 export type UuidProvider = () => string
 
 export const DEFAULT_BUFFER_ALERT_BYTES = 128 * 1024 * 1024 // 128 MiB
+// A healthy flush is two requests well under a second; a retrying one sleeps
+// 1-2 s per attempt.
+export const RUNNING_FLUSH_WAIT_MS_MAX = 1_000
 
 export class ElasticSearchTransport implements LoggerTransport {
   private readonly buffer: string[]
@@ -56,25 +59,32 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   /**
-   * Resolves once everything buffered at the call has been sent. Flushes run
-   * one at a time, so a running flush can't take a line and still be sending
-   * it when a caller's flush resolves and the process exits. A call during a
-   * running flush queues one more after it; callers arriving before that one
-   * starts share it, as it will pick up their logs too.
+   * Resolves once everything buffered at the call has been sent, and the
+   * flush running at the call has finished, so a flush that took a caller's
+   * line can't still be sending it when the caller exits. The new flush starts
+   * after the running one, or after `RUNNING_FLUSH_WAIT_MS_MAX` when that one
+   * is stuck in retries: a crash line logged after it took its batch must not
+   * wait out the retries. Callers arriving before the new flush starts share
+   * it, as it will pick up their logs too. Every caller gets the same promise,
+   * which never rejects.
    */
   public flush(): Promise<void> {
     if (this.flushNotStarted !== undefined) {
       return this.flushNotStarted
     }
-    const next = this.flushChain.then(() => {
-      this.flushNotStarted = undefined
-      return this.flushLogs()
-    })
-    this.flushNotStarted = next
-    this.flushChain = next.catch((error: unknown) => {
-      console.log(error)
-    })
-    return this.flushChain
+    const running = this.flushChain
+    const next = waitAtMost(running, RUNNING_FLUSH_WAIT_MS_MAX)
+      .then(() => {
+        this.flushNotStarted = undefined
+        return this.flushLogs()
+      })
+      .catch((error: unknown) => {
+        console.log(error)
+      })
+    const done = Promise.all([running, next]).then(() => undefined)
+    this.flushNotStarted = done
+    this.flushChain = done
+    return done
   }
 
   private async flushLogs(): Promise<void> {
@@ -183,6 +193,15 @@ export class ElasticSearchTransport implements LoggerTransport {
       )
     } catch {}
   }
+}
+
+function waitAtMost(promise: Promise<void>, waitMsMax: number): Promise<void> {
+  let timer: NodeJS.Timeout | undefined
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, waitMsMax)
+    timer.unref()
+  })
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
 function sumBufferUtf8Bytes(buffer: string[]): number {

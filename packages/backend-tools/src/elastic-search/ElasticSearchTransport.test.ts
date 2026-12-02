@@ -6,6 +6,7 @@ import {
   ElasticSearchTransport,
   type ElasticSearchTransportOptions,
   formatDate,
+  RUNNING_FLUSH_WAIT_MS_MAX,
   type UuidProvider,
 } from './ElasticSearchTransport'
 
@@ -248,6 +249,50 @@ describe(ElasticSearchTransport.name, () => {
     expect(shipped).toEqual([
       { id, ...JSON.parse(ecsSerializedLog(1)) },
       { id, ...JSON.parse(ecsSerializedLog(2)) },
+    ])
+  })
+
+  // Method: the timer flush's bulk hangs, as it does while the client sleeps
+  // between retries, after it took its batch. The crash line logged after
+  // that must still go out once the wait for the running flush runs out.
+  it('flush() stops waiting for a running flush stuck in retries', async () => {
+    const releaseFirstBulk = deferred()
+    const shipped: unknown[] = []
+    let bulkCalls = 0
+    const clientMock = mockObject<ElasticSearchClient>({
+      indexExist: mockFn(async (): Promise<boolean> => true),
+      indexCreate: mockFn(async (): Promise<void> => {}),
+      bulk: mockFn(async (documents: object[]) => {
+        bulkCalls++
+        if (bulkCalls === 1) {
+          await releaseFirstBulk.promise
+        }
+        shipped.push(...documents.map((document) => ({ ...document })))
+        return { isSuccess: true as const }
+      }),
+    })
+    const transportMock = createTransportMock(clientMock)
+    transportMock.push(ecsSerializedLog(1))
+    await clock.tickAsync(flushInterval)
+    expect(bulkCalls).toEqual(1)
+
+    transportMock.push(ecsSerializedLog(2))
+    let flushed = false
+    const flush = transportMock.flush().then(() => {
+      flushed = true
+    })
+    await clock.tickAsync(RUNNING_FLUSH_WAIT_MS_MAX - 1)
+    expect(shipped).toEqual([])
+
+    await clock.tickAsync(1)
+    expect(shipped).toEqual([{ id, ...JSON.parse(ecsSerializedLog(2)) }])
+    expect(flushed).toEqual(false)
+
+    releaseFirstBulk.resolve()
+    await flush
+    expect(shipped).toEqual([
+      { id, ...JSON.parse(ecsSerializedLog(2)) },
+      { id, ...JSON.parse(ecsSerializedLog(1)) },
     ])
   })
 

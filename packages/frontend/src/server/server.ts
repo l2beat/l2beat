@@ -184,13 +184,15 @@ function stopOnShutdownSignal(server: Server, logger: Logger) {
     process.once(signal, () => {
       logger.info(`Received ${signal}, shutting down`)
       // Flushed right away, so a deploy's restart is told apart from a crash
-      // in the logs even when an open request outlasts the forced exit
-      const signalLogged = flushLogsBeforeExit()
-      server.close(
-        () => void flushLogsBeforeExit().finally(() => process.exit(0)),
-      )
+      // in the logs even when an open request outlasts the forced exit. Both
+      // exits wait for the latest flush, which holds the last requests' logs.
+      let latestFlush = flushLogsBeforeExit()
+      server.close(() => {
+        latestFlush = flushLogsBeforeExit()
+        void latestFlush.finally(() => process.exit(0))
+      })
       setTimeout(
-        () => void signalLogged.finally(() => process.exit(0)),
+        () => void latestFlush.finally(() => process.exit(0)),
         forceExitAfterMs,
       ).unref()
     })
