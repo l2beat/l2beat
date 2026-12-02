@@ -147,8 +147,12 @@ function SectionSummary({ watches }: { watches: WatchSectionData }) {
   if (watches === 'unavailable') {
     return <SummaryText color="#ff5a64" text="Watch status unavailable" />
   }
+  if (watches.length === 0) {
+    return <SummaryText color="#6b7280" text="No public watches" />
+  }
   const withErrors = countWatches(watches, ['failed', 'stale'])
-  const withChanges = countWatches(watches, ['changes'])
+  // A stale watch keeps the diff from its last success, so count by diff.
+  const withChanges = watches.filter((w) => w.pending !== undefined).length
   // No comparable observation, so not a clean result either.
   const unchecked = countWatches(watches, [
     'awaiting-refresh',

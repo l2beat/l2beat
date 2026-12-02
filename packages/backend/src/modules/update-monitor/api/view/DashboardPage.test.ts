@@ -42,6 +42,11 @@ describe(renderDashboardPage.name, () => {
 
       expect(html.includes('Watches (offchain)')).toEqual(true)
       expect(html.includes('No public watches configured')).toEqual(true)
+      const sectionHeader = html.slice(
+        html.indexOf('Watches (offchain)'),
+        html.indexOf('No public watches configured'),
+      )
+      expect(sectionHeader.includes('No changes detected')).toEqual(false)
     })
 
     it('keeps project groups and flags the section when watches fail to load', () => {
@@ -70,6 +75,16 @@ describe(renderDashboardPage.name, () => {
       )
       expect(sectionHeader.includes('1 not checked')).toEqual(true)
       expect(sectionHeader.includes('No changes detected')).toEqual(false)
+    })
+
+    it('counts the kept diff of a stale watch as a change', () => {
+      const html = renderDashboardPage([], [], new Set(), DEPLOYMENT, [
+        { ...changedWatch('stale-watch'), status: 'stale' },
+      ])
+
+      expect(html.includes('Changes in 1 watch · 1 watch failing')).toEqual(
+        true,
+      )
     })
 
     it('claims no last success for a watch that publishes no record', () => {
