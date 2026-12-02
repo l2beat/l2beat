@@ -3,9 +3,14 @@ import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
 import { PercentChange } from '~/components/PercentChange'
 import { ProjectSummaryStat } from '~/components/projects/ProjectSummaryStat'
+import { ANONYMITY_SET_TOOLTIPS } from '~/server/features/privacy/anonymity-set/anonymitySetTooltips'
+import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
+import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import type { PrivacyRelayerStat } from '~/server/features/privacy/types'
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { PrivacyAnonymitySetValue } from '../../PrivacyAnonymitySetValue'
 import {
   PRIVACY_PROJECT_STATS_COPY as COPY,
   RELAYER_STAT_COPY,
@@ -13,6 +18,18 @@ import {
 
 /** On phones each stat is a row of the same height. */
 export const MOBILE_SUMMARY_ROWS = 'max-md:*:min-h-9 max-md:*:py-1'
+
+const DESKTOP_FLOW_GRID_COLS = {
+  2: 'md:grid-cols-[repeat(2,minmax(max-content,1fr))]',
+  3: 'md:grid-cols-[repeat(3,minmax(max-content,1fr))]',
+  4: 'md:grid-cols-[repeat(4,minmax(max-content,1fr))]',
+} as const
+
+const DESKTOP_NO_FLOW_GRID_COLS = {
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'md:grid-cols-4',
+} as const
 
 interface Props {
   totalValueLockedUsd: number | undefined
@@ -26,6 +43,8 @@ interface Props {
     change7d?: number
     last30d: number
   }
+  anonymitySet?: PrivacyAnonymitySetSummary
+  anonymitySetType?: PrivacyAnonymitySetType
   relayerStat?: PrivacyRelayerStat
 }
 
@@ -36,10 +55,34 @@ export function PrivacyProjectStats({
   assetsCount,
   bucketsCount,
   deposits,
+  anonymitySet,
+  anonymitySetType,
   relayerStat,
 }: Props) {
   const hasFlowTracking = bucketsCount > 0
   const hasRelayerTracking = relayerStat !== undefined
+  const hasTrackedAnonymitySet =
+    anonymitySet !== undefined &&
+    (anonymitySet.status === 'available' || anonymitySet.status === 'syncing')
+  const showAnonymitySet =
+    anonymitySet !== undefined &&
+    (hasFlowTracking || anonymitySet.status !== 'unavailable')
+
+  const anonymitySetElement = showAnonymitySet ? (
+    <ProjectSummaryStat
+      title={COPY.anonymitySet}
+      tooltip={
+        anonymitySetType ? ANONYMITY_SET_TOOLTIPS[anonymitySetType] : undefined
+      }
+      value={
+        <PrivacyAnonymitySetValue
+          anonymitySet={anonymitySet}
+          variant="header"
+        />
+      }
+    />
+  ) : undefined
+
   const relayerStatElement = hasRelayerTracking ? (
     <ProjectSummaryStat
       title={RELAYER_STAT_COPY[relayerStat.kind].title}
@@ -48,7 +91,12 @@ export function PrivacyProjectStats({
     />
   ) : undefined
 
-  if (!hasFlowTracking && !hasRelayerTracking && !hasTvl) {
+  if (
+    !hasFlowTracking &&
+    !hasRelayerTracking &&
+    !hasTvl &&
+    !hasTrackedAnonymitySet
+  ) {
     return (
       <div className={cn('grid md:grid-cols-4 md:gap-4', MOBILE_SUMMARY_ROWS)}>
         <NotTrackedStat className="md:col-span-4" {...COPY.untrackedMetrics} />
@@ -57,12 +105,17 @@ export function PrivacyProjectStats({
   }
 
   if (!hasFlowTracking) {
+    const columnCount = (1 +
+      (hasTvl ? 1 : 0) +
+      (showAnonymitySet ? 1 : 0) +
+      (hasRelayerTracking ? 1 : 0)) as 2 | 3 | 4
+
     return (
       <div
         className={cn(
           'grid md:gap-4',
           MOBILE_SUMMARY_ROWS,
-          hasTvl && hasRelayerTracking ? 'md:grid-cols-3' : 'md:grid-cols-2',
+          DESKTOP_NO_FLOW_GRID_COLS[columnCount],
         )}
       >
         {hasTvl && (
@@ -76,11 +129,16 @@ export function PrivacyProjectStats({
             }
           />
         )}
+        {anonymitySetElement}
         <NotTrackedStat {...COPY.untrackedAssetMetrics} />
         {relayerStatElement}
       </div>
     )
   }
+
+  const desktopColumnCount = (2 +
+    (showAnonymitySet ? 1 : 0) +
+    (hasRelayerTracking ? 1 : 0)) as 2 | 3 | 4
 
   // Columns never get narrower than their title or value, so neither wraps
   // nor spills past the separator.
@@ -89,9 +147,7 @@ export function PrivacyProjectStats({
       className={cn(
         'grid md:gap-4',
         MOBILE_SUMMARY_ROWS,
-        hasRelayerTracking
-          ? 'md:grid-cols-[repeat(5,minmax(max-content,1fr))]'
-          : 'md:grid-cols-[repeat(4,minmax(max-content,1fr))]',
+        DESKTOP_FLOW_GRID_COLS[desktopColumnCount],
       )}
     >
       <ProjectSummaryStat
@@ -119,7 +175,7 @@ export function PrivacyProjectStats({
       />
       <ProjectSummaryStat
         className="md:hidden"
-        title="Value locked"
+        title={COPY.totalValueLocked}
         value={
           hasTvl ? (
             <TvlValue
@@ -141,7 +197,14 @@ export function PrivacyProjectStats({
         title={COPY.bucketsTracked}
         value={formatInteger(bucketsCount ?? 0)}
       />
+      {anonymitySetElement}
       <ProjectSummaryStat
+        className="max-md:hidden"
+        title={COPY.deposits}
+        value={<DepositsSummaryValue deposits={deposits} />}
+      />
+      <ProjectSummaryStat
+        className="md:hidden"
         title={COPY.deposits7d}
         value={
           <SummaryValueWithChange
@@ -152,14 +215,53 @@ export function PrivacyProjectStats({
         }
       />
       <ProjectSummaryStat
+        className="md:hidden"
         title={COPY.deposits30d}
         value={formatInteger(deposits.last30d ?? 0)}
       />
       <ProjectSummaryStat
+        className="md:hidden"
         title={COPY.depositsTotal}
         value={formatInteger(deposits.total ?? 0)}
       />
       {relayerStatElement}
+    </div>
+  )
+}
+
+function DepositsSummaryValue({ deposits }: { deposits: Props['deposits'] }) {
+  return (
+    <div className="flex flex-col md:gap-1">
+      <div className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
+        <span>{formatInteger(deposits.last7d ?? 0)}</span>
+        <span className="inline-flex items-baseline gap-1 font-medium text-xs leading-none">
+          {deposits.change7d !== undefined && (
+            <PercentChange
+              value={deposits.change7d}
+              period="last7d"
+              className="min-w-0 font-bold"
+              textClassName="leading-none"
+            />
+          )}
+          <span className="text-secondary">/ 7d</span>
+        </span>
+      </div>
+      {/* contain-inline-size: wrap this line instead of widening the column */}
+      <span className="font-medium text-paragraph-12 text-secondary tabular-nums leading-normal contain-inline-size">
+        <span className="whitespace-nowrap">
+          <span className="font-semibold text-primary">
+            {formatInteger(deposits.last30d ?? 0)}
+          </span>{' '}
+          / 30d
+        </span>
+        {DOT_SEPARATOR}
+        <span className="whitespace-nowrap">
+          <span className="font-semibold text-primary">
+            {formatInteger(deposits.total ?? 0)}
+          </span>{' '}
+          total
+        </span>
+      </span>
     </div>
   )
 }

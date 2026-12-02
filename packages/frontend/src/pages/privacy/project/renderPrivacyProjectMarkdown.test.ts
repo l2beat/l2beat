@@ -33,6 +33,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(summary).toInclude(
       '- Value locked: $412.00 M (+1.50% compared to seven days ago)',
+      '- Anonymity set: 652 (0.1 ETH)',
       '- Assets tracked: 1',
       '- Buckets tracked: 2',
       '- Deposits 7d: 120 (-3.00% compared to the previous seven days)',
@@ -73,7 +74,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         ...ENTRY,
         hasTvl: false,
         bucketCount: 0,
-        summary: { ...ENTRY.summary, relayerStat: undefined },
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: { status: 'unavailable' },
+          relayerStat: undefined,
+        },
       }),
       'Summary',
     )
@@ -695,6 +700,24 @@ const ENTRY: ProjectPrivacyEntry = {
     totalValueLockedUsd: 412_000_000,
     totalValueLockedChange7d: 0.015,
     deposits: { total: 98_000, last7d: 120, change7d: -0.03, last30d: 540 },
+    anonymitySet: {
+      status: 'available',
+      value: 652,
+      syncingLabels: [],
+      series: {
+        id: '0.1-eth:100000000000000000',
+        projectId: 'tornado-cash',
+        bucketId: '0.1-eth',
+        label: '0.1 ETH',
+        compactLabel: '0.1 ETH',
+        headlineLabel: '0.1 ETH',
+        description: 'Unique depositors in the 0.1 ETH bucket.',
+        steps: ['Deposit 0.1 ETH.'],
+        minimumAmount: '100000000000000000',
+        sinceTimestamp: 0,
+      },
+    },
+    anonymitySetType: 'deposits',
     relayerStat: { kind: 'activeRelayers', value: 7 },
   },
   isUnderReview: false,

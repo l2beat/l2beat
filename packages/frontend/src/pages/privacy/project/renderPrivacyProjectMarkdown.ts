@@ -1,6 +1,8 @@
 import type { PrivacySummaryValue, PrivacyWalkawayTest } from '@l2beat/config'
+import { assertUnreachable } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import type { RosetteValue } from '~/components/rosette/types'
+import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import type { PrivacyAdversariesSummary } from '~/server/features/privacy/types'
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
@@ -66,11 +68,25 @@ function getFacts(entry: ProjectPrivacyEntry) {
   const { summary, hasTvl, bucketCount, assetsCount } = entry
   const hasFlowTracking = bucketCount > 0
   const relayerStat = summary.relayerStat
+  const anonymitySet = summary.anonymitySet
+  const hasTrackedAnonymitySet =
+    anonymitySet !== undefined &&
+    (anonymitySet.status === 'available' || anonymitySet.status === 'syncing')
+  const showAnonymitySet =
+    anonymitySet !== undefined &&
+    (hasFlowTracking ||
+      hasTrackedAnonymitySet ||
+      ((hasTvl || relayerStat !== undefined) &&
+        anonymitySet.status !== 'unavailable'))
   return compact([
     // Without flow tracking the HTML leaves the stat out instead of showing N/A.
     (hasTvl || hasFlowTracking) && {
       label: COPY.totalValueLocked,
       value: formatTotalValueLocked(entry),
+    },
+    showAnonymitySet && {
+      label: COPY.anonymitySet,
+      value: formatAnonymitySet(anonymitySet),
     },
     ...(hasFlowTracking
       ? [
@@ -91,7 +107,7 @@ function getFacts(entry: ProjectPrivacyEntry) {
         ]
       : [
           notTrackedFact(
-            hasTvl || relayerStat
+            hasTvl || relayerStat || hasTrackedAnonymitySet
               ? COPY.untrackedAssetMetrics
               : COPY.untrackedMetrics,
           ),
@@ -141,6 +157,25 @@ function formatTotalValueLocked({ summary, hasTvl }: ProjectPrivacyEntry) {
     summary.totalValueLockedChange7d !== undefined &&
       `(${formatChange(summary.totalValueLockedChange7d, '7D')})`,
   ]).join(' ')
+}
+
+function formatAnonymitySet(anonymitySet: PrivacyAnonymitySetSummary): string {
+  switch (anonymitySet.status) {
+    case 'available':
+      return anonymitySet.series.headlineLabel
+        ? `${formatCount(anonymitySet.value)} (${anonymitySet.series.headlineLabel})`
+        : formatCount(anonymitySet.value)
+    case 'not-applicable':
+      return `N/A. ${anonymitySet.description}`
+    case 'too-small':
+      return 'Too small. Too few users to track exactly.'
+    case 'syncing':
+      return 'Syncing'
+    case 'unavailable':
+      return NO_DATA
+    default:
+      assertUnreachable(anonymitySet)
+  }
 }
 
 function notTrackedFact(copy: { title: string; description: string }) {

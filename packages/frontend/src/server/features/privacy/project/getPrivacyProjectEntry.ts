@@ -14,6 +14,8 @@ import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/priv
 import { ADVICE } from '~/pages/privacy/adviceUi'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
+import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
+import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
 import { ps } from '~/server/projects'
@@ -84,6 +86,8 @@ export interface ProjectPrivacyEntry {
       change7d: number
       last30d: number
     }
+    anonymitySet?: PrivacyAnonymitySetSummary
+    anonymitySetType?: PrivacyAnonymitySetType
     relayerStat?: PrivacyRelayerStat
   }
   archivedAt?: UnixTime
@@ -402,6 +406,8 @@ export async function getPrivacyProjectEntry(
         ? tvs.projects[details.id]?.change.total
         : undefined,
       deposits: details.summary.deposits,
+      anonymitySet: details.summary.anonymitySet,
+      anonymitySetType: details.anonymitySetType,
       relayerStat: details.summary.relayerStat,
     },
     archivedAt: details.archivedAt,

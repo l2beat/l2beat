@@ -96,6 +96,90 @@ describe(PrivacyProjectStats.name, () => {
     expect(html).toInclude('Active relayers 30d')
     expect(html).toInclude('>3</span>')
   })
+
+  it('merges 7d, 30d and total deposits into one desktop tile', () => {
+    const html = render(
+      createElement(PrivacyProjectStats, {
+        ...BASE_PROPS,
+        deposits: {
+          total: 325_980,
+          last7d: 1_330,
+          change7d: -0.414,
+          last30d: 7_310,
+        },
+      }),
+    )
+
+    expect(html).toInclude('>Deposits</span>')
+    expect(html).toInclude('1.33')
+    expect(html).toInclude('/ 7d')
+    expect(html).toInclude('7.31')
+    expect(html).toInclude('/ 30d')
+    expect(html).toInclude('325.98')
+    expect(html).toInclude('total')
+  })
+
+  it('renders the anonymity set stat with its headline label', () => {
+    const html = render(
+      createElement(PrivacyProjectStats, {
+        ...BASE_PROPS,
+        anonymitySetType: 'deposits',
+        anonymitySet: {
+          status: 'available',
+          value: 652,
+          syncingLabels: [],
+          series: {
+            id: '0.1-eth:100000000000000000',
+            projectId: 'tornado-cash',
+            bucketId: '0.1-eth',
+            label: '0.1 ETH',
+            compactLabel: '0.1 ETH',
+            headlineLabel: '0.1 ETH',
+            description: 'Unique depositors in the 0.1 ETH bucket.',
+            steps: ['Deposit 0.1 ETH.'],
+            minimumAmount: '100000000000000000',
+            sinceTimestamp: 0,
+          },
+        },
+      }),
+    )
+
+    expect(html).toInclude('Anonymity set')
+    expect(html).toInclude('>652</span>')
+    expect(html).toInclude('>0.1 ETH</span>')
+  })
+
+  it('shows anonymity set when flow tracking is not configured', () => {
+    const html = render(
+      createElement(PrivacyProjectStats, {
+        ...BASE_PROPS,
+        hasTvl: false,
+        assetsCount: 0,
+        bucketsCount: 0,
+        anonymitySetType: 'key-registrations',
+        anonymitySet: {
+          status: 'available',
+          value: 142,
+          syncingLabels: [],
+          series: {
+            id: 'key-registrations',
+            projectId: 'umbra',
+            bucketId: 'key-registrations',
+            label: 'Registered recipients',
+            compactLabel: 'Registered recipients',
+            description: 'Unique addresses that registered stealth keys.',
+            steps: ['Register keys.'],
+            minimumAmount: '0',
+            sinceTimestamp: 0,
+          },
+        },
+      }),
+    )
+
+    expect(html).toInclude('Anonymity set')
+    expect(html).toInclude('>142</span>')
+    expect(html).toInclude('Live asset metrics')
+  })
 })
 
 function renderStats({
