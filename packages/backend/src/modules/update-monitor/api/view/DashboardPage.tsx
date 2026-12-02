@@ -1,5 +1,6 @@
 import { sortBySeverity } from '@l2beat/discovery'
 import React, { type ReactNode } from 'react'
+import type { ClassifiedWatch } from '../../../watch-monitor/api/WatchMonitorController'
 import { getQuickAccess } from '../../utils/getQuickAccess'
 import type { DashboardProject } from '../props/getDashboardProjects'
 import { Diff } from './components/Diff'
@@ -10,6 +11,7 @@ import {
   type GroupingProjectConfig,
   groupProjects,
 } from './groupProjects'
+import { WatchSection } from './WatchSection'
 
 const DASHBOARD_PATH = '/status/discovery'
 
@@ -22,6 +24,8 @@ interface DashboardPageProps {
   deployment: DashboardDeployment
   groups: Group[]
   projectsWithHighSeverityChanges: Set<string>
+  // Undefined when the WatchMonitor module is disabled.
+  watches: ClassifiedWatch[] | undefined
   selectedEmoji?: string
 }
 
@@ -29,6 +33,7 @@ function DashboardPage({
   deployment,
   groups,
   projectsWithHighSeverityChanges,
+  watches,
   selectedEmoji,
 }: DashboardPageProps) {
   const emojiFilters = Array.from(
@@ -171,6 +176,10 @@ function DashboardPage({
           paddingBottom: '40px',
         }}
       >
+        {/* Watches have no assignees, so an emoji filter hides them. */}
+        {watches !== undefined && !emojiFilterActive && (
+          <WatchSection watches={watches} />
+        )}
         {filteredGroups.length === 0 ? (
           <div
             style={{
@@ -226,6 +235,7 @@ function Group({
         backgroundColor: '#10131a',
         boxShadow: '5px 5px 0 #040507',
         width: '100%',
+        boxSizing: 'border-box',
         color: '#f6f4ee',
       }}
     >
@@ -646,6 +656,7 @@ export function renderDashboardPage(
   projectConfigs: GroupingProjectConfig[],
   projectsWithHighSeverityChanges: Set<string>,
   deployment: DashboardDeployment,
+  watches: ClassifiedWatch[] | undefined,
   selectedEmoji?: string,
 ) {
   const groups = groupProjects(projects, projectConfigs)
@@ -654,6 +665,7 @@ export function renderDashboardPage(
       deployment={deployment}
       groups={groups}
       projectsWithHighSeverityChanges={projectsWithHighSeverityChanges}
+      watches={watches}
       selectedEmoji={selectedEmoji}
     />,
   )

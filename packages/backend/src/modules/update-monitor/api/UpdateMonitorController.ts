@@ -1,6 +1,7 @@
 import { ProjectService } from '@l2beat/config'
 import type { Database } from '@l2beat/database'
 import type { ConfigReader, ConfigRegistry } from '@l2beat/discovery'
+import type { ClassifiedWatch } from '../../watch-monitor/api/WatchMonitorController'
 import {
   type DashboardProject,
   getDashboardProjects,
@@ -15,6 +16,10 @@ import {
 } from './view/DashboardPage'
 import type { GroupingProjectConfig } from './view/groupProjects'
 
+export interface PublicWatchSource {
+  getPublicWatchStatuses(): Promise<ClassifiedWatch[]>
+}
+
 export class UpdateMonitorController {
   private readonly onDiskConfigs: ConfigRegistry[] = []
   private projectConfigs: GroupingProjectConfig[] | undefined
@@ -24,6 +29,8 @@ export class UpdateMonitorController {
     private readonly configReader: ConfigReader,
     private readonly projectService: ProjectService,
     deployment: DashboardDeployment,
+    // Undefined when the WatchMonitor module is disabled.
+    private readonly watchSource: PublicWatchSource | undefined,
   ) {
     this.deployment = deployment
     this.onDiskConfigs = this.configReader
@@ -36,11 +43,13 @@ export class UpdateMonitorController {
   async getDiscoveryDashboard(selectedEmoji?: string): Promise<string> {
     const { projects, projectConfigs, projectsWithHighSeverityChanges } =
       await this.getDiscoveryDashboardData()
+    const watches = await this.watchSource?.getPublicWatchStatuses()
     return renderDashboardPage(
       projects,
       projectConfigs,
       projectsWithHighSeverityChanges,
       this.deployment,
+      watches,
       selectedEmoji,
     )
   }
