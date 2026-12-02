@@ -1,8 +1,8 @@
-import { Logger } from '@l2beat/backend-tools'
+import { type LogEntry, Logger } from '@l2beat/backend-tools'
 import { install } from '@sinonjs/fake-timers'
 import { expect, mockFn } from 'earl'
 
-import { Indexer } from './Indexer'
+import { Indexer, type IndexerOptions } from './Indexer'
 import { ChildIndexer } from './indexers/ChildIndexer'
 import { RootIndexer } from './indexers/RootIndexer'
 import type { RetryStrategy } from './Retries'
@@ -256,6 +256,110 @@ describe(Indexer.name, () => {
 
     await child.finishUpdate(200)
   })
+
+  describe('heartbeat', () => {
+    it('logs Heartbeat on start and periodically at heartbeatIntervalMs', async () => {
+      const clock = install()
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      try {
+        const indexer = new InitTestIndexer({ safeHeight: 42 }, logger, {
+          heartbeatIntervalMs: 1000,
+        })
+        await indexer.start()
+
+        const heartbeats = () =>
+          entries.filter((e) => e.message === 'Heartbeat')
+
+        expect(heartbeats()).toHaveLength(1)
+        expect(heartbeats()[0]?.parameters).toEqual({
+          service: 'InitTestIndexer',
+          status: 'init',
+          height: 0,
+          safeHeight: 0,
+        })
+
+        await clock.tickAsync(1000)
+
+        expect(heartbeats()).toHaveLength(2)
+        expect(heartbeats()[1]?.parameters).toEqual({
+          service: 'InitTestIndexer',
+          status: 'idle',
+          height: 42,
+          safeHeight: 42,
+        })
+
+        await clock.tickAsync(2000)
+
+        expect(heartbeats()).toHaveLength(4)
+      } finally {
+        clock.uninstall()
+      }
+    })
+
+    it('does not log Heartbeat when metrics are disabled', async () => {
+      const clock = install()
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      Indexer.setMetricsEnabled(false)
+      try {
+        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger, {
+          heartbeatIntervalMs: 1000,
+        })
+        await indexer.start()
+        await clock.tickAsync(3000)
+
+        expect(entries.filter((e) => e.message === 'Heartbeat')).toHaveLength(0)
+      } finally {
+        Indexer.setMetricsEnabled(true)
+        clock.uninstall()
+      }
+    })
+
+    it('does not log Heartbeat when heartbeatIntervalMs is 0', async () => {
+      const clock = install()
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      try {
+        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger, {
+          heartbeatIntervalMs: 0,
+        })
+        await indexer.start()
+        await clock.tickAsync(3000)
+
+        expect(entries.filter((e) => e.message === 'Heartbeat')).toHaveLength(0)
+      } finally {
+        clock.uninstall()
+      }
+    })
+  })
 })
 
 export async function waitUntil(predicate: () => boolean): Promise<void> {
@@ -272,8 +376,12 @@ export async function waitUntil(predicate: () => boolean): Promise<void> {
 export class InitTestIndexer extends RootIndexer {
   private readonly initState?: { safeHeight: number; configHash?: string }
 
-  constructor(initState?: { safeHeight: number; configHash?: string }) {
-    super(Logger.SILENT)
+  constructor(
+    initState?: { safeHeight: number; configHash?: string },
+    logger: Logger = Logger.SILENT,
+    opts?: IndexerOptions,
+  ) {
+    super(logger, opts)
     this.initState = initState
   }
 

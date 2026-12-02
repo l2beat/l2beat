@@ -15,10 +15,13 @@ import type {
 } from './reducer/types/IndexerEffect'
 import type { IndexerState } from './reducer/types/IndexerState'
 
+export const DEFAULT_HEARTBEAT_INTERVAL_MS = 30 * 60_000
+
 export interface IndexerOptions {
   tickRetryStrategy?: RetryStrategy
   updateRetryStrategy?: RetryStrategy
   invalidateRetryStrategy?: RetryStrategy
+  heartbeatIntervalMs?: number
 }
 
 export abstract class Indexer {
@@ -162,6 +165,7 @@ export abstract class Indexer {
   private readonly tickRetryStrategy: RetryStrategy
   private readonly updateRetryStrategy: RetryStrategy
   private readonly invalidateRetryStrategy: RetryStrategy
+  private readonly heartbeatIntervalMs: number
 
   constructor(
     protected logger: Logger,
@@ -183,6 +187,8 @@ export abstract class Indexer {
       options?.updateRetryStrategy ?? Indexer.getDefaultRetryStrategy()
     this.invalidateRetryStrategy =
       options?.invalidateRetryStrategy ?? Indexer.getDefaultRetryStrategy()
+    this.heartbeatIntervalMs =
+      options?.heartbeatIntervalMs ?? DEFAULT_HEARTBEAT_INTERVAL_MS
   }
 
   get safeHeight(): number {
@@ -193,6 +199,7 @@ export abstract class Indexer {
     assert(!this.started, 'Indexer already started')
     this.started = true
     this.logger.info('Starting...')
+    this.startHeartbeat()
 
     try {
       const initializedState = await this.initialize()
@@ -428,6 +435,30 @@ export abstract class Indexer {
       child.notifyUpdate(this, effect.safeHeight),
     )
     await this.setSafeHeight(effect.safeHeight)
+  }
+
+  private startHeartbeat(): void {
+    if (this.heartbeatIntervalMs <= 0) {
+      return
+    }
+    this.logHeartbeat()
+    const interval = setInterval(
+      () => this.logHeartbeat(),
+      this.heartbeatIntervalMs,
+    )
+    // object will not require the Node.js event loop to remain active
+    // nodejs.org/api/timers.html#timers_timeout_unref
+    interval.unref()
+  }
+
+  private logHeartbeat(): void {
+    if (Indexer.metricsEnabled) {
+      this.logger.info('Heartbeat', {
+        status: this.state.status,
+        height: this.state.height,
+        safeHeight: this.state.safeHeight,
+      })
+    }
   }
 
   private logMetrics(current: number, target: number): void {
