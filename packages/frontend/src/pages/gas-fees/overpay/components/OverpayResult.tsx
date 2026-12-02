@@ -59,10 +59,7 @@ export function OverpayResult({
       if (check.txs.length > 0) return <Checked tier={tier} result={check} />
       return (
         <p className="text-sm">
-          {countSkipped(check.skipped) === 0
-            ? `This address sent no transactions since ${formatDate(check.since)}.`
-            : 'None of this address’s transactions in the past year can be compared with our estimate.'}{' '}
-          {describeSkipped(check.skipped)}
+          {describeNoneCompared(check)} {describeSkipped(check.skipped)}
         </p>
       )
   }
@@ -190,6 +187,17 @@ function ComparedTxs({
       )}
     </>
   )
+}
+
+function describeNoneCompared(result: CheckedOverpay): string {
+  const read = countSkipped(result.skipped)
+  if (read === 0) {
+    return `This address sent no transactions since ${formatDate(result.since)}.`
+  }
+  if (result.more) {
+    return `None of this address’s latest ${read} transactions can be compared with our estimate; it may have sent more in the year.`
+  }
+  return 'None of this address’s transactions in the past year can be compared with our estimate.'
 }
 
 function countSkipped(skipped: TipComparison['skipped']): number {

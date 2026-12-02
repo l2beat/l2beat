@@ -11,6 +11,8 @@ import { OverpayResult } from './OverpayResult'
 
 /** The yearly figure's tier */
 const DEFAULT_TIER: GasFeesTier = 'fast'
+const ERROR_ID = 'gas-fees-overpay-address-error'
+const TIER_LABEL_ID = 'gas-fees-overpay-tier-label'
 
 /** The check's form: the address and the tier in the URL, so a check can be shared */
 export function OverpaySection() {
@@ -56,18 +58,22 @@ export function OverpaySection() {
             if (isAddressInput(e.target.value.trim())) setInvalid(false)
           }}
           invalid={invalid}
+          aria-describedby={invalid ? ERROR_ID : undefined}
           pending={isFetching}
         />
       </form>
       {invalid && (
-        <p className="text-negative text-sm">
+        <p id={ERROR_ID} className="text-negative text-sm">
           An address is 0x and 40 hex characters, and an ENS name looks like
           name.eth.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="font-medium text-sm">Compare with our</span>
+        <span id={TIER_LABEL_ID} className="font-medium text-sm">
+          Compare with our
+        </span>
         <RadioGroup
+          aria-labelledby={TIER_LABEL_ID}
           name="gasFeesOverpayTier"
           value={tier}
           onValueChange={setTierParam}
