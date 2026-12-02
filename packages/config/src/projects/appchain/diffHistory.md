@@ -1,3 +1,27 @@
+Generated with discovered.json: 0xccda1d9284156201af8cca176a92dd2c8f1fbea8
+
+# Diff at Tue, 01 Dec 2026 21:51:21 GMT:
+
+- id: 4b30a630
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795013056
+- current timestamp: 1796161680
+
+## Description
+
+EspressoNitroTEEVerifier: 1 signer added for the existing enclave hash.
+
+## Watched changes
+
+```diff
+    contract EspressoNitroTEEVerifier (eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699) [espresso/Sequencing/EspressoNitroTEEVerifier_WithServices] {
+    +++ description: Verifies attestations of an AWS Nitro TEE. 
+Note: currently only Succinct proofs are used.
+      values.registeredSigners.1:
++        "eth:0x11d5D0f31A56381b7C6E0F25d6f798f3A8030756"
+    }
+```
+
 Generated with discovered.json: 0xd790ac3f62331a819e1be74b20e2d9a7f924c97a
 
 # Diff at Wed, 18 Nov 2026 14:45:22 GMT:

@@ -28,21 +28,35 @@ export function runConfigAdjustments() {
   if (once) return
   once = true
 
-  const chains = [...layer2s, ...layer3s, ...refactored]
-    .map((x) => x.chainConfig)
-    .filter((x) => x !== undefined)
+  const chainsByName = new Map<string, ChainConfig>()
+  for (const project of [...layer2s, ...layer3s, ...refactored]) {
+    if (
+      project.chainConfig !== undefined &&
+      !chainsByName.has(project.chainConfig.name)
+    ) {
+      chainsByName.set(project.chainConfig.name, project.chainConfig)
+    }
+  }
+  const activeL3HostChains = new Set(
+    layer3s
+      .filter((p) => p.archivedAt === undefined && p.hostChain !== undefined)
+      .map((l3) => l3.hostChain),
+  )
 
   layer2s.forEach((p) => {
-    adjustLegacy(p, chains)
-    adjustBadges(p, layer3s)
+    adjustLegacy(p, chainsByName)
+    adjustBadges(p, activeL3HostChains)
   })
-  layer3s.forEach((p) => adjustLegacy(p, chains))
-  refactored.forEach((p) => adjustRefactored(p, chains))
+  layer3s.forEach((p) => adjustLegacy(p, chainsByName))
+  refactored.forEach((p) => adjustRefactored(p, chainsByName))
 }
 
-function adjustLegacy(project: ScalingProject | Bridge, chains: ChainConfig[]) {
+function adjustLegacy(
+  project: ScalingProject | Bridge,
+  chainsByName: Map<string, ChainConfig>,
+) {
   for (const escrow of project.config.escrows) {
-    const chain = chains.find((x) => x.name === escrow.chain)
+    const chain = chainsByName.get(escrow.chain)
     assert(chain, `Missing chain: ${escrow.chain}`)
     escrow.chainId = chain?.chainId
     if (escrow.contract) {
@@ -55,13 +69,16 @@ function adjustLegacy(project: ScalingProject | Bridge, chains: ChainConfig[]) {
       project.badges = undefined
     }
   }
-  adjustContracts(project, chains)
+  adjustContracts(project, chainsByName)
   adjustEscrows(project)
 
   project.discoveryInfo = adjustDiscoveryInfo(project)
 }
 
-function adjustRefactored(project: BaseProject, chains: ChainConfig[]) {
+function adjustRefactored(
+  project: BaseProject,
+  chainsByName: Map<string, ChainConfig>,
+) {
   if (project.statuses) {
     project.statuses.unverifiedContracts = uniq(
       project.statuses.unverifiedContracts.concat(
@@ -70,14 +87,14 @@ function adjustRefactored(project: BaseProject, chains: ChainConfig[]) {
     )
   }
   for (const escrow of project.escrows ?? []) {
-    const chain = chains.find((x) => x.name === escrow.chain)
+    const chain = chainsByName.get(escrow.chain)
     assert(chain, `Missing chain: ${escrow.chain}`)
     escrow.chainId = chain?.chainId
     if (escrow.contract) {
       escrow.contract.url = `${chain.explorerUrl}/address/${escrow.address}#code`
     }
   }
-  adjustContracts(project, chains)
+  adjustContracts(project, chainsByName)
   adjustDiscoveryVerdicts(project)
 }
 
@@ -110,12 +127,12 @@ function adjustDiscoveryVerdicts(project: BaseProject) {
 
 function adjustContracts(
   project: ScalingProject | Bridge | BaseProject,
-  chains: ChainConfig[],
+  chainsByName: Map<string, ChainConfig>,
 ) {
   if (project.contracts) {
     for (const chainName in project.contracts.addresses) {
       for (const contract of project.contracts.addresses[chainName]) {
-        const chain = chains.find((x) => x.name === contract.chain)
+        const chain = chainsByName.get(contract.chain)
         assert(chain, `Missing chain: ${contract.chain}`)
         assert(chain.explorerUrl, `Missing explorer url: ${chain.name}`)
         contract.url = `${chain.explorerUrl}/address/${ChainSpecificAddress.address(contract.address)}#code`
@@ -128,11 +145,11 @@ function adjustContracts(
   }
 }
 
-function adjustBadges(project: ScalingProject, l3s: ScalingProject[]) {
-  const hostsL3 = l3s
-    .filter((p) => p.archivedAt === undefined)
-    .some((l3) => l3.hostChain === project.id)
-  if (hostsL3) {
+function adjustBadges(
+  project: ScalingProject,
+  activeL3HostChains: Set<ScalingProject['hostChain']>,
+) {
+  if (activeL3HostChains.has(project.id)) {
     project.badges = mergeBadges(project.badges ?? [], [
       BADGES.Other.L3HostChain,
     ])

@@ -3,8 +3,6 @@ import type { Insertable, Selectable } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { GasFeesTipHourly } from '../kysely/generated/types'
 
-export type GasFeesTier = 'slow' | 'medium' | 'fast'
-
 /** Our estimator's tips, gwei, as of a moment, from the blocks before it. */
 export interface GasFeesTipsReading {
   /** The newest block read. */

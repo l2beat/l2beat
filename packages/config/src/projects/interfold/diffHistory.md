@@ -1,3 +1,425 @@
+Generated with discovered.json: 0x07997d3e3c555e5ae6dc0c981afe66e1e2855357
+
+# Diff at Wed, 02 Dec 2026 09:34:13 GMT:
+
+- id: 144a6189
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1795438893
+- current timestamp: 1796203928
+
+## Description
+
+Interfold and CiphernodeRegistry upgraded to v0.20.0 on 2026-11-30, the first step of Interfold's cutover runbook. New requests stay paused until it finishes. A Large committee (45 members, 23 decrypt) is compiled in but disabled, the other sizes and the 19-member minimum are unchanged. New key, decryption and ciphertext verifiers, the last pinning a new tally guest. CRISPProgramV4 is registered, CrispTokenVoting still calls the v0.19 program. Templates: new shapes, a Large committee field.
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract DkgAggregatorVerifier (eth:0x0a4D70bBD4e71b9e515Efc417F423c64D85197cb) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
+-   Status: DELETED
+    contract BfvDecryptionVerifier (eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
+      sourceHashes.1:
+-        "0xf368ee0ace4e9c82f5dc0c9f99a92a493b1bc3a7325cb27798ad1fcb4e970e9b"
++        "0x4d5a40253e5fc663e65b7261c58c7707591d43c13934392efaac47e77965025e"
+      values.$implementation:
+-        "eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d"
++        "eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8"
+      values.$pastUpgrades.4:
++        ["2026-11-30T15:37:47.000Z","0x9fbd375e544da9950376138ebc036799891cb466d1260ba11fc14efd0e59fe5c",["eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8"]]
+      values.$upgradeCount:
+-        4
++        5
++++ description: Compiled-in identifier of the BFV parameter set and circuit configuration accepted for new requests. Changing it requires a new implementation.
++++ severity: HIGH
+      values.activeCryptoConfigId:
+-        "0xa174862efd4487031d423ca96516807775ade0191c714e513aab93d0cc289baa"
++        "0x41d2f2a41bfb17dfb292332d8283b3a9238f9fa8fdc4eecf87de4d777f95c891"
++++ description: Verifier used for the encrypted computation output of future BFV E3s.
++++ severity: HIGH
+      values.bfvCiphertextVerifier:
+-        "eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1"
++        "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E"
++++ description: Verifier used for BFV threshold-decryption proofs for future E3s.
++++ severity: HIGH
+      values.bfvDecryptionVerifier:
+-        "eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE"
++        "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702"
++++ description: Verifier used for BFV distributed-key-generation proofs for future E3s.
++++ severity: HIGH
+      values.bfvPkVerifier:
+-        "eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b"
++        "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136"
++++ description: Members of the largest committee size the compiled-in BFV configurations support. Governance enables each size by setting its threshold.
+      values.MAX_COMMITTEE_SIZE:
+-        19
++        45
++++ description: E3 application contracts permanently allowlisted by governance. Registration cannot be revoked in the current implementation.
+      values.registeredE3Programs.4:
++        "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9"
++++ description: Whether new E3 requests are disabled.
+      values.requestsPaused:
+-        false
++        true
++++ description: Whether the largest enabled committee has 19 members, the capacity alert's threshold. A false value requires reviewing that alert.
++++ severity: MEDIUM
+      values.committeeCapacityAlertSupported:
++        true
++++ description: Members of a Large committee (CommitteeSize 3), 0 while governance has not enabled it. The compiled-in key-reconstruction threshold for this size is 23.
+      values.committeeMembersLarge:
++        0
+      errors:
+-        {"committeeCapacityAlertSupported":"Processing error occurred.","committeeMembersLarge":"Processing error occurred."}
+      implementationNames.eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d:
+-        "Interfold"
+      implementationNames.eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8:
++        "Interfold"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract BfvDecryptionVerifier (eth:0x31715a243b80484629040592Eaff619729E98B39) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
+    EOA (eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7) {
+    +++ description: None
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"attest that ballot inputs are available so a CRISP round can proceed.","role":".inputAvailabilitySigner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract BfvPkVerifierRouter (eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b) [interfold/BfvPkVerifierRouter]
+    +++ description: Immutable router for BFV distributed-key-generation proofs. It forwards each proof to the per-committee-size BfvPkVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+```
+
+```diff
+-   Status: DELETED
+    contract BfvDecryptionVerifier (eth:0x43c65d641A693962c942407A2834A7d923cEE1d8) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
+    contract InterfoldSafeA (eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.39:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract BfvPkVerifier (eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+```diff
+-   Status: DELETED
+    contract BfvPkVerifier (eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      directlyReceivedPermissions.30:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DecryptionAggregatorVerifier (eth:0x769C243b712aD4D844bCbAed3981F7C24fA64Ada) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
+-   Status: DELETED
+    contract DkgAggregatorVerifier (eth:0x7987EF7cd79478Ee1ed51A279eEF46D2996a793c) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
+    contract InterfoldSafeB (eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.39:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract BfvPkVerifier (eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.41:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+    contract NodeReleaseRegistry (eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A) [interfold/NodeReleaseRegistry] {
+    +++ description: Registry of ciphernode software releases. Operators self-attest the release they run; staying eligible for new E3 committees requires an attestation matching the exact governance-set protocol version and at least the required node generation. Raising the requirement instantly invalidates every operator's cached eligibility until they re-attest.
++++ description: Exact ciphernode protocol version operators must attest to remain eligible.
+      values.requiredProtocolVersion:
+-        8
++        10
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DkgAggregatorVerifier (eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
+-   Status: DELETED
+    contract BfvDecryptionVerifierRouter (eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE) [interfold/BfvDecryptionVerifierRouter]
+    +++ description: Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+```
+
+```diff
+-   Status: DELETED
+    contract DecryptionAggregatorVerifier (eth:0xbe012465a45179170cFb863405427f8ecAcb5C80) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      receivedPermissions.41:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DecryptionAggregatorVerifier (eth:0xC590b979c9BDA89f87443EBE134321272a5dD013) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
+    contract CiphernodeRegistry (eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7) [interfold/CiphernodeRegistry] {
+    +++ description: Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.
+      sourceHashes.1:
+-        "0x15fc7691fe2aef9e081c0a4c84c36701c7f1777903a9cd07d2598b200a683055"
++        "0x970e3a9064051b67a198ac465a5de7215cfd2c84ee5a40d4cb22423ae3f14dce"
+      values.$implementation:
+-        "eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A"
++        "eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7"
+      values.$pastUpgrades.4:
++        ["2026-11-30T15:37:47.000Z","0x9fbd375e544da9950376138ebc036799891cb466d1260ba11fc14efd0e59fe5c",["eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7"]]
+      values.$upgradeCount:
+-        4
++        5
+      implementationNames.eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A:
+-        "CiphernodeRegistryOwnable"
+      implementationNames.eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7:
++        "CiphernodeRegistryOwnable"
+    }
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      receivedPermissions.40:
++        {"permission":"interact","from":"eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9","description":"set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.","role":".owner","via":[{"address":"eth:0x652a31c669f9AB37f6040f279139a75D04F2679e"}]}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract DkgAggregatorVerifier (eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract DkgAggregatorVerifier (eth:0x1401edcD846d173822E007404F880d91F898FE53) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract BfvDecryptionVerifier (eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract DecryptionAggregatorVerifier (eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract BfvDecryptionVerifierRouter (eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702) [interfold/BfvDecryptionVerifierRouter]
+    +++ description: Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+```
+
+```diff
++   Status: CREATED
+    contract OpenVmBfvCiphertextVerifier (eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E) [interfold/OpenVmBfvCiphertextVerifier]
+    +++ description: Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.
+```
+
+```diff
++   Status: CREATED
+    contract DecryptionAggregatorVerifier (eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract DkgAggregatorVerifier (eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564) [interfold/DkgAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract BfvPkVerifier (eth:0x59f80609cC8246d204672e3868a085BFB598b1dd) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+```diff
++   Status: CREATED
+    contract CrispBallotVerifierV4 (eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.
+```
+
+```diff
++   Status: CREATED
+    contract BfvPkVerifier (eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+```diff
++   Status: CREATED
+    contract BfvDecryptionVerifier (eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract CRISPProgramV4 (eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9) [interfold/CRISPProgramOpenVm]
+    +++ description: CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.
+```
+
+```diff
++   Status: CREATED
+    contract AvailVectorXDataAvailabilityVerifier (eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D) [interfold/AvailVectorXDataAvailabilityVerifier]
+    +++ description: Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.
+```
+
+```diff
++   Status: CREATED
+    contract DecryptionAggregatorVerifier (eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454) [interfold/DecryptionAggregatorVerifier]
+    +++ description: Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.
+```
+
+```diff
++   Status: CREATED
+    contract OpenVmReceiptVerifier (eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330) [interfold/OpenVmReceiptVerifier]
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+```
+
+```diff
++   Status: CREATED
+    contract BfvPkVerifierRouter (eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136) [interfold/BfvPkVerifierRouter]
+    +++ description: Immutable router for BFV distributed-key-generation proofs. It forwards each proof to the per-committee-size BfvPkVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.
+```
+
+```diff
++   Status: CREATED
+    contract BfvDecryptionVerifier (eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4) [interfold/BfvDecryptionVerifier]
+    +++ description: Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract CrispOnchainBallotVerifierV4 (eth:0xfA711e5fc9de0088491c5021821116a0999da286) [N/A]
+    +++ description: Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.
+```
+
+```diff
++   Status: CREATED
+    contract BfvPkVerifier (eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6) [interfold/BfvPkVerifier]
+    +++ description: BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.
+```
+
+## Source code changes
+
+```diff
+...:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D.sol |   130 +
+ ...0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577.sol} |   212 +-
+ ...0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F.sol} |   212 +-
+ ...0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4.sol} |   212 +-
+ .../BfvDecryptionVerifierRouter.sol                |   127 +-
+ ...0x59f80609cC8246d204672e3868a085BFB598b1dd.sol} |     0
+ ...0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251.sol} |     0
+ ...0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6.sol} |     0
+ .../projects/interfold/.flat/CRISPProgramV4.sol    | 12281 +++++++++++++++++++
+ .../CiphernodeRegistryOwnable.sol                  |   755 +-
+ .../interfold/.flat/CrispBallotVerifierV4.sol      |  2537 ++++
+ .../.flat/CrispOnchainBallotVerifierV4.sol         |  2537 ++++
+ ...0x357279591b6e2Ef25BF081117aD48427E6d66c19.sol} |   219 +-
+ ...0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9.sol} |   219 +-
+ ...0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454.sol} |   219 +-
+ ...0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3.sol} |   219 +-
+ ...0x1401edcD846d173822E007404F880d91F898FE53.sol} |   219 +-
+ ...0x52D8D0Aa6934363750C8eE31F882bfEC84878564.sol} |   219 +-
+ .../Interfold/Interfold.sol                        |   204 +-
+ ...0x42d101C7Cc678d49Da1C63F018dF5959be6A678E.sol} |     0
+ ...:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1.sol |   158 +
+ ...0x0dd5E45414629F0f7D757cbb0310A9cfdc5B400b.sol} |     0
+ ...:0xaf286eD5248009B8291C6b4cDB5EfB663687A330.sol |    96 +
+ 23 files changed, 19984 insertions(+), 791 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438893 (main branch discovery), not current.
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
++++ description: Whether the largest enabled committee has 19 members, the capacity alert's threshold. A false value requires reviewing that alert.
++++ severity: MEDIUM
+      values.committeeCapacityAlertSupported:
+-        true
+      fieldMeta.MAX_COMMITTEE_SIZE.description:
+-        "Committee size of the compiled-in active BFV configuration; the matching decryption threshold is a constant of the ActiveCryptoConfig library in the verified source and is not readable onchain."
++        "Members of the largest committee size the compiled-in BFV configurations support. Governance enables each size by setting its threshold."
+      fieldMeta.committeeCapacityAlertSupported.description:
+-        "Whether the compiled-in committee size matches the capacity alert's threshold. A false value requires reviewing that alert."
++        "Whether the largest enabled committee has 19 members, the capacity alert's threshold. A false value requires reviewing that alert."
+      fieldMeta.committeeMembersLarge:
++        {"description":"Members of a Large committee (CommitteeSize 3), 0 while governance has not enabled it. The compiled-in key-reconstruction threshold for this size is 23.","type":"RISK_PARAMETER"}
+      errors:
++        {"committeeCapacityAlertSupported":"Processing error occurred.","committeeMembersLarge":"Processing error occurred."}
+    }
+```
+
 Generated with discovered.json: 0xb530149ba1d67e4479fefc99e3fbbd9c4667d7bd
 
 # Diff at Mon, 23 Nov 2026 13:15:10 GMT:

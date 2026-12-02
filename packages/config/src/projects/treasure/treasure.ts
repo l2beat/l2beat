@@ -77,6 +77,7 @@ export const treasure: ScalingProject = zkStackL2({
     chainId: undefined, // Archived - chainId 61166 now used by Ethscriptions
     explorerUrl: 'https://treasurescan.io',
     sinceTimestamp: UnixTime(1732617294),
+    untilTimestamp: UnixTime(1752676593), // archivedAt
     apis: [
       {
         type: 'rpc',

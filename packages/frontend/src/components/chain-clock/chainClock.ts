@@ -6,11 +6,15 @@ import { LIVE_LAG_SLOTS } from '~/server/features/data-availability/live-blobs/l
 const MAX_HEAD_LAG = (LIVE_LAG_SLOTS + 1) * SLOT_SECONDS
 /** Seconds into the slot: about when a block reaches us */
 const HEAD_SEEN_INTO_SLOT = 2
+/** A server's time reaches us this old at most: a read may be shared between requests, then it travels */
+const SERVER_TIME_AGE = 5
 
 export interface ChainClock {
   /** Fractional slots since genesis */
   progressNow: () => number
   correct: (head: number) => void
+  /** Corrects by the server's time, seconds, where no head is at hand */
+  syncTo: (serverNow: number) => void
 }
 
 /** Shared, so a correction from the belt reaches every number and the bay alike */
@@ -39,6 +43,10 @@ export function createChainClock(): ChainClock {
       if (at < start || at > start + MAX_HEAD_LAG) {
         offset += start + HEAD_SEEN_INTO_SLOT - at
       }
+    },
+    syncTo: (serverNow) => {
+      const at = now()
+      if (Math.abs(serverNow - at) > SERVER_TIME_AGE) offset += serverNow - at
     },
   }
 }

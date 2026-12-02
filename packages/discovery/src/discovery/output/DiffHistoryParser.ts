@@ -1,5 +1,10 @@
-import { hashJson } from '@l2beat/shared'
 import { assert } from '@l2beat/shared-pure'
+import { createHash } from 'crypto'
+
+function hashJson(value: unknown): string {
+  const hex = createHash('sha256').update(JSON.stringify(value)).digest('hex')
+  return `0x${hex}`
+}
 
 export type DiffHistorySectionKind =
   | 'watched-changes'
@@ -43,6 +48,7 @@ export interface DiffHistoryEntry {
 }
 
 const HASH_LINE_PREFIX = 'Generated with discovered.json: '
+const ENTRY_HEADER_PREFIX = '# Diff at '
 const ENTRY_HEADER_RE = /^# Diff at (.+):\s*$/
 // `block: N` is optional — some older entries omit it.
 const COMPARING_RE = /^(\S+)@([0-9a-fA-F]+)(?:\s+block:\s+(\d+))?$/
@@ -59,57 +65,84 @@ const SECTION_HEADERS: Record<string, DiffHistorySectionKind> = {
 
 export class DiffHistoryParser {
   parse(content: string): DiffHistoryEntry[] {
-    const lines = content.split('\n')
     const entries: DiffHistoryEntry[] = []
     const seenIdentities = new Map<string, number>()
     const seenIds = new Set<string>()
     let pendingHash: string | null = null
-    let i = 0
-    while (i < lines.length) {
-      const line = lines[i] ?? ''
-      if (line.startsWith(HASH_LINE_PREFIX)) {
-        pendingHash = line.slice(HASH_LINE_PREFIX.length).trim()
-        i++
+    const len = content.length
+    let pos = 0
+    // Track the next hash line offset so we don't rescan to EOF on every entry
+    // in files that only have a single hash line at the top.
+    let cachedHashIdx = content.indexOf(`\n${HASH_LINE_PREFIX}`, 0)
+
+    while (pos < len) {
+      const nl = content.indexOf('\n', pos)
+      const lineEnd = nl === -1 ? len : nl
+      const nextPos = nl === -1 ? len : nl + 1
+
+      if (content.startsWith(HASH_LINE_PREFIX, pos)) {
+        pendingHash = content
+          .slice(pos + HASH_LINE_PREFIX.length, lineEnd)
+          .trim()
+        pos = nextPos
         continue
       }
-      const headerMatch = line.match(ENTRY_HEADER_RE)
-      if (headerMatch) {
-        const date = (headerMatch[1] ?? '').trim()
-        let j = i + 1
-        while (j < lines.length) {
-          const l = lines[j] ?? ''
-          if (l.match(ENTRY_HEADER_RE) || l.startsWith(HASH_LINE_PREFIX)) {
-            break
+
+      if (content.startsWith(ENTRY_HEADER_PREFIX, pos)) {
+        const line = content.slice(pos, lineEnd)
+        const headerMatch = line.match(ENTRY_HEADER_RE)
+        if (headerMatch) {
+          const date = (headerMatch[1] ?? '').trim()
+          const bodyStart = nextPos
+          if (cachedHashIdx !== -1 && cachedHashIdx < bodyStart - 1) {
+            cachedHashIdx = content.indexOf(
+              `\n${HASH_LINE_PREFIX}`,
+              bodyStart - 1,
+            )
           }
-          j++
+          const nextHash = cachedHashIdx === -1 ? -1 : cachedHashIdx + 1
+          const nextHeader = findNextHeaderStart(content, bodyStart, nextHash)
+          const bodyEnd =
+            nextHash === -1
+              ? nextHeader === -1
+                ? len
+                : nextHeader
+              : nextHeader === -1
+                ? nextHash
+                : Math.min(nextHash, nextHeader)
+          const entry = this.parseEntry(
+            date,
+            pendingHash,
+            content.slice(bodyStart, bodyEnd),
+          )
+          if (entry.id === '') {
+            const identity = hashJson([
+              entry.date,
+              entry.current?.kind ?? null,
+              entry.current?.value ?? null,
+            ])
+            const ordinal = seenIdentities.get(identity) ?? 0
+            seenIdentities.set(identity, ordinal + 1)
+            entry.id = (
+              ordinal === 0 ? identity : hashJson([identity, ordinal])
+            ).slice(2, 10)
+          }
+          assert(!seenIds.has(entry.id), `duplicate diffHistory id ${entry.id}`)
+          seenIds.add(entry.id)
+          entries.push(entry)
+          // l2b watch puts its entry right under the hash line, which still
+          // describes the discovery entry below it.
+          if (entry.sections.some((s) => s.kind === 'offchain-changes')) {
+            entry.discoveryHash = null
+          } else {
+            pendingHash = null
+          }
+          pos = bodyEnd
+          continue
         }
-        const entry = this.parseEntry(date, pendingHash, lines.slice(i + 1, j))
-        if (entry.id === '') {
-          const identity = hashJson([
-            entry.date,
-            entry.current?.kind ?? null,
-            entry.current?.value ?? null,
-          ])
-          const ordinal = seenIdentities.get(identity) ?? 0
-          seenIdentities.set(identity, ordinal + 1)
-          entry.id = (
-            ordinal === 0 ? identity : hashJson([identity, ordinal])
-          ).slice(2, 10)
-        }
-        assert(!seenIds.has(entry.id), `duplicate diffHistory id ${entry.id}`)
-        seenIds.add(entry.id)
-        entries.push(entry)
-        // l2b watch puts its entry right under the hash line, which still
-        // describes the discovery entry below it.
-        if (entry.sections.some((s) => s.kind === 'offchain-changes')) {
-          entry.discoveryHash = null
-        } else {
-          pendingHash = null
-        }
-        i = j
-        continue
       }
-      i++
+
+      pos = nextPos
     }
     return entries
   }
@@ -117,7 +150,7 @@ export class DiffHistoryParser {
   private parseEntry(
     date: string,
     discoveryHash: string | null,
-    bodyLines: string[],
+    body: string,
   ): DiffHistoryEntry {
     let id = ''
     let author: string | null = null
@@ -130,72 +163,81 @@ export class DiffHistoryParser {
     let description = ''
     const sections: DiffHistorySection[] = []
 
-    let i = 0
+    const bodyEnd = body.length
+    let pos = 0
     // Metadata lines come before the first '## '
-    while (i < bodyLines.length) {
-      const line = bodyLines[i] ?? ''
-      if (line.startsWith('## ')) break
-      if (line.startsWith('- id:')) {
-        id = line.slice('- id:'.length).trim()
-        assert(id !== '', `empty id line in diffHistory entry ${date}`)
-      } else if (line.startsWith('- author:')) {
-        author = line.slice('- author:'.length).trim()
-      } else if (line.startsWith('- chain:')) {
-        chain = line.slice('- chain:'.length).trim()
-      } else if (line.startsWith('- comparing to:')) {
-        const rest = line.slice('- comparing to:'.length).trim()
-        const m = rest.match(COMPARING_RE)
-        if (m) {
-          comparingRef = m[1] ?? ''
-          comparingCommit = m[2] ?? ''
-          const blockStr = m[3]
-          comparingValue = blockStr !== undefined ? Number(blockStr) : null
-        }
-      } else if (line.startsWith('- current timestamp:')) {
-        const num = Number(line.slice('- current timestamp:'.length).trim())
-        if (Number.isFinite(num)) {
-          kind = 'timestamp'
-          currentValue = num
-        }
-      } else if (line.startsWith('- current block number:')) {
-        const num = Number(line.slice('- current block number:'.length).trim())
-        if (Number.isFinite(num)) {
-          kind = 'block'
-          currentValue = num
+    while (pos < bodyEnd) {
+      if (body.startsWith('## ', pos)) break
+      const nl = body.indexOf('\n', pos)
+      const lineEnd = nl === -1 ? bodyEnd : nl
+      const nextPos = nl === -1 ? bodyEnd : nl + 1
+
+      if (body.startsWith('- ', pos)) {
+        if (body.startsWith('- id:', pos)) {
+          id = body.slice(pos + '- id:'.length, lineEnd).trim()
+          assert(id !== '', `empty id line in diffHistory entry ${date}`)
+        } else if (body.startsWith('- author:', pos)) {
+          author = body.slice(pos + '- author:'.length, lineEnd).trim()
+        } else if (body.startsWith('- chain:', pos)) {
+          chain = body.slice(pos + '- chain:'.length, lineEnd).trim()
+        } else if (body.startsWith('- comparing to:', pos)) {
+          const rest = body
+            .slice(pos + '- comparing to:'.length, lineEnd)
+            .trim()
+          const m = rest.match(COMPARING_RE)
+          if (m) {
+            comparingRef = m[1] ?? ''
+            comparingCommit = m[2] ?? ''
+            const blockStr = m[3]
+            comparingValue = blockStr !== undefined ? Number(blockStr) : null
+          }
+        } else if (body.startsWith('- current timestamp:', pos)) {
+          const num = Number(
+            body.slice(pos + '- current timestamp:'.length, lineEnd).trim(),
+          )
+          if (Number.isFinite(num)) {
+            kind = 'timestamp'
+            currentValue = num
+          }
+        } else if (body.startsWith('- current block number:', pos)) {
+          const num = Number(
+            body.slice(pos + '- current block number:'.length, lineEnd).trim(),
+          )
+          if (Number.isFinite(num)) {
+            kind = 'block'
+            currentValue = num
+          }
         }
       }
-      i++
+      pos = nextPos
     }
 
-    while (i < bodyLines.length) {
-      const line = bodyLines[i] ?? ''
-      const sectionEnd = (j: number) => {
-        while (
-          j < bodyLines.length &&
-          !(bodyLines[j] ?? '').startsWith('## ')
-        ) {
-          j++
-        }
-        return j
+    while (pos < bodyEnd) {
+      const nl = body.indexOf('\n', pos)
+      const lineEnd = nl === -1 ? bodyEnd : nl
+      const nextPos = nl === -1 ? bodyEnd : nl + 1
+
+      if (!body.startsWith('## ', pos)) {
+        pos = nextPos
+        continue
       }
-      const trimmed = line.trimEnd()
+
+      const trimmed = body.slice(pos, lineEnd).trimEnd()
       if (trimmed === '## Description') {
-        const start = i + 1
-        const j = sectionEnd(start)
-        description = bodyLines.slice(start, j).join('\n').trim()
-        i = j
+        const nextSection = findNextSectionStart(body, nextPos)
+        description = body.slice(nextPos, nextSection).trim()
+        pos = nextSection
         continue
       }
       const sectionKind = SECTION_HEADERS[trimmed]
       if (sectionKind !== undefined) {
-        const start = i + 1
-        const j = sectionEnd(start)
-        const body = bodyLines.slice(start, j).join('\n').trim()
-        sections.push({ kind: sectionKind, body })
-        i = j
+        const nextSection = findNextSectionStart(body, nextPos)
+        const sectionBody = body.slice(nextPos, nextSection).trim()
+        sections.push({ kind: sectionKind, body: sectionBody })
+        pos = nextSection
         continue
       }
-      i++
+      pos = nextPos
     }
 
     const current: ChainPoint | null =
@@ -227,6 +269,37 @@ export class DiffHistoryParser {
       sections,
     }
   }
+}
+
+function findNextHeaderStart(
+  content: string,
+  from: number,
+  limit: number,
+): number {
+  const len = content.length
+  if (from >= len) return -1
+  let headerIdx = content.indexOf(`\n${ENTRY_HEADER_PREFIX}`, from - 1)
+  while (headerIdx !== -1) {
+    const lineStart = headerIdx + 1
+    if (limit !== -1 && lineStart >= limit) {
+      return -1
+    }
+    const nl = content.indexOf('\n', lineStart)
+    const lineEnd = nl === -1 ? len : nl
+    if (ENTRY_HEADER_RE.test(content.slice(lineStart, lineEnd))) {
+      return lineStart
+    }
+    headerIdx = content.indexOf(`\n${ENTRY_HEADER_PREFIX}`, lineEnd)
+  }
+  return -1
+}
+
+function findNextSectionStart(body: string, from: number): number {
+  const bodyEnd = body.length
+  if (from >= bodyEnd) return bodyEnd
+  if (body.startsWith('## ', from)) return from
+  const idx = body.indexOf('\n## ', from)
+  return idx === -1 ? bodyEnd : idx + 1
 }
 
 function getEntryTimestamp(

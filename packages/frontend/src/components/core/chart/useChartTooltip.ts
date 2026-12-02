@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { overflowsVertically } from '~/components/ScrollWithGradient'
 
 export const TOOLTIP_OFFSET = 16
 /** The least room left between a tooltip and the window's edge. */
@@ -67,9 +68,11 @@ export function useChartTooltip({
   const rootRef = useRef<HTMLDivElement>(null)
   const tooltipRef = useRef<HTMLDivElement>(null)
   const placeRef = useRef(place)
-  // Committed renders only; pointer events read it between renders.
+  const onSelectRef = useRef(onSelect)
+  // Committed renders only; pointer events read them between renders.
   useLayoutEffect(() => {
     placeRef.current = place
+    onSelectRef.current = onSelect
   })
 
   /**
@@ -120,11 +123,11 @@ export function useChartTooltip({
   // Not every browser focuses on tap, so blur alone cannot close a touch
   // tooltip.
   const isActive = active !== null
-  // biome-ignore lint/correctness/useExhaustiveDependencies: isOwn reads a ref and syncId
+  // biome-ignore lint/correctness/useExhaustiveDependencies: isOwn and clear read refs and syncId
   useEffect(() => {
     if (!isActive) return
     const closeOutside = (event: globalThis.PointerEvent) => {
-      if (!isOwn(event.target)) setActive(null)
+      if (!isOwn(event.target)) clear()
     }
     document.addEventListener('pointerdown', closeOutside)
     return () => document.removeEventListener('pointerdown', closeOutside)
@@ -136,12 +139,12 @@ export function useChartTooltip({
       return
     }
     setActive({ index, ...anchor })
-    onSelect?.(index)
+    onSelectRef.current?.(index)
   }
 
   function clear() {
     setActive(null)
-    onSelect?.(null)
+    onSelectRef.current?.(null)
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -218,8 +221,7 @@ function fitRows(tooltip: HTMLElement, height: number) {
   if (!rows) return
   const rest = tooltip.offsetHeight - rows.offsetHeight
   rows.style.maxHeight = `${height - rest}px`
-  tooltip.style.pointerEvents =
-    rows.scrollHeight > rows.clientHeight ? 'auto' : 'none'
+  tooltip.style.pointerEvents = overflowsVertically(rows) ? 'auto' : 'none'
 }
 
 /**

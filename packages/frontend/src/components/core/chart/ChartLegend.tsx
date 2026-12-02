@@ -94,7 +94,9 @@ export function ChartLegend({
                   />
                   <span
                     className={cn(
-                      'text-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px] transition-opacity',
+                      // flex centres a label with an icon on the item's row, where an
+                      // inline box would sit on the text's baseline
+                      'flex items-center text-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px] transition-opacity',
                       !isHidden &&
                         interactiveLegend &&
                         'group-hover/legend-item:opacity-50',

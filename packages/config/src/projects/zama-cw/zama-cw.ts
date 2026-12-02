@@ -375,8 +375,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_J348Y8oRddmUswJ1jstn91JMNeLe',
-      checked: '2026-11-26',
+      build: 'dpl_6KjdoNq4WWiQ8Z7BZ9x3sxNRD1px',
+      checked: '2026-12-02',
       checkedApps: [
         {
           name: 'Zerion',
@@ -396,15 +396,6 @@ export const zamaCw: BaseProject = {
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
           checked: '2026-10-27',
-        },
-        {
-          name: 'Zama SDK example app',
-          icon: 'zama-confidential-tokens',
-          finding:
-            'On mainnet the user has to run it themselves, with their own Zama API key, which Zama reviews and bills, or their own relayer.',
-          fix: "Host a mainnet instance, so its relayer key is the host's and not the user's.",
-          source:
-            'https://github.com/zama-ai/sdk/blob/c908f7709007fd501fa0afb50c43bbeabbc96266/examples/react-wagmi/README.md?plain=1#L66-L73',
         },
       ],
     },
@@ -439,8 +430,7 @@ export const zamaCw: BaseProject = {
     }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The contracts, the SDK and the coprocessor source are public. Zama's app is closed source.",
+      description: "Zama's app is closed source.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,

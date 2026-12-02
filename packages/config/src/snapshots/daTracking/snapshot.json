@@ -401,6 +401,18 @@
       }
     }
   ],
+  "collect": [
+    {
+      "id": "9169f07bfd79",
+      "config": {
+        "daLayer": "ethereum",
+        "type": "ethereum",
+        "inbox": "0x00d27164eb870d53abaa10681fa3676e2b524361",
+        "sequencers": ["0x8eafabaa4d09ed4fe2f55ea242e2defc2dbe5355"],
+        "sinceBlock": 26449851
+      }
+    }
+  ],
   "creator": [
     {
       "id": "54f3f96071b1",

@@ -7,7 +7,7 @@ import type { PrivacyExposureMap } from '../../types'
 const SRC =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/'
 const OA_CHAT =
-  'https://github.com/OpenAnonymity/oa-chat/blob/50d39b852c7967e9f72c04f38ec417f08b6a607f/'
+  'https://github.com/OpenAnonymity/oa-chat/blob/8cd95d6dd37c347ee07bc3851da23bf56094b039/'
 
 // Linkage here is deposit-to-request. Deposits and withdrawals of one note are
 // publicly linked by note id, which the promise says.

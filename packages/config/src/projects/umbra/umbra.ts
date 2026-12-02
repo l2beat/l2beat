@@ -127,7 +127,7 @@ export const umbra: BaseProject = {
       delivery: { type: 'hosted' },
       source: {
         repository: 'https://github.com/ScopeLift/umbra-protocol',
-        commit: '53ed4af5e575919680a4e70c1a090feafe365275',
+        commit: '8def54a0df702f9b45ca7c33b4a38cef934ed95e',
       },
     },
     trackedOn: ['ethereum'],

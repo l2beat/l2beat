@@ -158,12 +158,12 @@ export const strk20: BaseProject = {
         type: 'latestOnly',
         store: 'Chrome Web Store',
         rebuild:
-          'https://github.com/starknet-innovation/bramble/blob/a01b240c77db7e847091127975f927f1a1956cb2/BUILDING.md',
+          'https://github.com/starknet-innovation/bramble/blob/898879ff5007d5b9e7c387205341f597de635f09/BUILDING.md',
       },
-      version: '0.10.10',
+      version: '0.10.11',
       source: {
         repository: 'https://github.com/starknet-innovation/bramble',
-        commit: 'a01b240c77db7e847091127975f927f1a1956cb2',
+        commit: '898879ff5007d5b9e7c387205341f597de635f09',
       },
       checkedApps: [
         {
@@ -184,7 +184,7 @@ export const strk20: BaseProject = {
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
-          checked: '2026-10-30',
+          checked: '2026-12-02',
         },
         {
           name: 'Haven web app',
@@ -236,7 +236,7 @@ export const strk20: BaseProject = {
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the AVNU, Endur and escrow helpers is not published. Bramble's store build matches a rebuild of its tag.",
+        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble's store build matches a rebuild of its tag.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
