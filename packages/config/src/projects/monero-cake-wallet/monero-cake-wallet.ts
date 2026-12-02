@@ -136,9 +136,9 @@ export const moneroCakeWallet: BaseProject = {
             "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
+          ...PRIVACY_EXIT_WINDOW.none,
           description:
-            'The reviewed APK, checked by its hash, changes only when the user installs another release.',
+            "Cake builds the APK that holds the user's seed, and it does not rebuild from the source.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,

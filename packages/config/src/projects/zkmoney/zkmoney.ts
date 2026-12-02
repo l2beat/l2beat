@@ -411,9 +411,9 @@ export const zkmoney: BaseProject = {
             "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
+          ...PRIVACY_EXIT_WINDOW.none,
           description:
-            'The Desktop release has no updater, so its code changes only when the user installs another.',
+            "The Desktop bundle that holds the user's keys is not rebuilt from the source.",
         },
         servers: {
           ...PRIVACY_EXIT_WINDOW.infinite,

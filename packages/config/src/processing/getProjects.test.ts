@@ -497,18 +497,21 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    it('every reproducible project has a verified build', () => {
+    it('every reproducible project and fixed app has a verified build', () => {
       // Reproducible needs every artifact on the user's path, the reference
-      // app included, which reproduces only as a pinned, rebuilt release.
+      // app included, which reproduces only as a pinned, rebuilt release. A
+      // release that does not rebuild can hide any power, so its app channel
+      // is never green.
       const problems = privacyProjects
         .filter(({ privacyInfo }) => {
           const delivery = privacyInfo.referenceApp?.delivery
           return (
-            privacyInfo.reproducibility.value === 'Reproducible' &&
+            (privacyInfo.reproducibility.value === 'Reproducible' ||
+              privacyInfo.exitWindow.channels.app.sentiment === 'good') &&
             !(delivery?.type === 'pinned' && delivery.rebuild)
           )
         })
-        .map(({ project }) => `${project.id}: reproducible without one`)
+        .map(({ project }) => `${project.id}: no verified build`)
       expect(problems).toEqual([])
     })
 
