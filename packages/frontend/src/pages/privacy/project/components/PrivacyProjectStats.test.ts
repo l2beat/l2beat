@@ -98,6 +98,26 @@ describe(PrivacyProjectStats.name, () => {
     expect(html).toInclude('>3</span>')
   })
 
+  it('keeps a not-applicable anonymity set when nothing else is tracked', () => {
+    const html = render(
+      createElement(PrivacyProjectStats, {
+        ...BASE_PROPS,
+        hasTvl: false,
+        totalValueLockedUsd: undefined,
+        assetsCount: 0,
+        bucketsCount: 0,
+        anonymitySet: {
+          status: 'not-applicable',
+          description: 'Each payment goes to a fresh address.',
+        },
+      }),
+    )
+
+    expect(html).toInclude('Anonymity set')
+    expect(html).toInclude('N/A')
+    expect(html).toInclude('Live asset metrics')
+  })
+
   it('merges 7d, 30d and total deposits into one desktop tile', () => {
     const html = render(
       createElement(PrivacyProjectStats, {

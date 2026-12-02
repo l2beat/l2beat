@@ -62,9 +62,6 @@ export function PrivacyProjectStats({
 }: Props) {
   const hasFlowTracking = bucketsCount > 0
   const hasRelayerTracking = relayerStat !== undefined
-  const hasTrackedAnonymitySet =
-    anonymitySet !== undefined &&
-    (anonymitySet.status === 'available' || anonymitySet.status === 'syncing')
   const showAnonymitySet =
     anonymitySet !== undefined &&
     (hasFlowTracking || anonymitySet.status !== 'unavailable')
@@ -97,12 +94,7 @@ export function PrivacyProjectStats({
     />
   ) : undefined
 
-  if (
-    !hasFlowTracking &&
-    !hasRelayerTracking &&
-    !hasTvl &&
-    !hasTrackedAnonymitySet
-  ) {
+  if (!hasFlowTracking && !hasRelayerTracking && !hasTvl && !showAnonymitySet) {
     return (
       <div className={cn('grid md:grid-cols-4 md:gap-4', MOBILE_SUMMARY_ROWS)}>
         <NotTrackedStat className="md:col-span-4" {...COPY.untrackedMetrics} />

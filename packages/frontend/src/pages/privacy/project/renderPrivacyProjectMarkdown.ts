@@ -69,15 +69,10 @@ function getFacts(entry: ProjectPrivacyEntry) {
   const hasFlowTracking = bucketCount > 0
   const relayerStat = summary.relayerStat
   const anonymitySet = summary.anonymitySet
-  const hasTrackedAnonymitySet =
-    anonymitySet !== undefined &&
-    (anonymitySet.status === 'available' || anonymitySet.status === 'syncing')
+  // Same rule as the HTML stats: an unavailable set shows only next to flows.
   const showAnonymitySet =
     anonymitySet !== undefined &&
-    (hasFlowTracking ||
-      hasTrackedAnonymitySet ||
-      ((hasTvl || relayerStat !== undefined) &&
-        anonymitySet.status !== 'unavailable'))
+    (hasFlowTracking || anonymitySet.status !== 'unavailable')
   return compact([
     // Without flow tracking the HTML leaves the stat out instead of showing N/A.
     (hasTvl || hasFlowTracking) && {
@@ -107,7 +102,7 @@ function getFacts(entry: ProjectPrivacyEntry) {
         ]
       : [
           notTrackedFact(
-            hasTvl || relayerStat || hasTrackedAnonymitySet
+            hasTvl || relayerStat || showAnonymitySet
               ? COPY.untrackedAssetMetrics
               : COPY.untrackedMetrics,
           ),

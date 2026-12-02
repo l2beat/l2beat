@@ -90,6 +90,29 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).not.toInclude('Deposits')
   })
 
+  it('keeps an anonymity set explanation when nothing else is tracked', () => {
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        hasTvl: false,
+        bucketCount: 0,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            status: 'not-applicable',
+            description: 'Each payment goes to a fresh address.',
+          },
+          relayerStat: undefined,
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude('- Anonymity set:')
+    expect(summary).toInclude('Each payment goes to a fresh address.')
+    expect(summary).toInclude('- Live asset metrics: Not tracked.')
+  })
+
   it('marks value locked as not applicable when only flows are tracked', () => {
     const summary = getSection(
       renderPrivacyProjectMarkdown({ ...ENTRY, hasTvl: false }),
