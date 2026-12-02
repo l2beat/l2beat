@@ -368,7 +368,7 @@ export const railgun: BaseProject = {
         servers: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
           description:
-            'A swap through NEAR Intents pays the deposit address its quote returns, which the app does not verify.',
+            "A swap through NEAR Intents pays a deposit address that only 1Click's signed quote vouches for, and 1Click holds the funds until it delivers.",
         },
       },
       walkawayTest: { passed: true },

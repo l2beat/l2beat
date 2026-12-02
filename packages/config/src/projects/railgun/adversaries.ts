@@ -146,7 +146,7 @@ export function railgunAdversaries(upgradeDelay: string) {
     advice: [
       {
         name: 'Set up',
-        text: `Run \`flatpak mask io.github.triamazikamno.RailOxide\`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a ${toolLink('ethereumNode', 'local Ethereum node')} as the direct endpoint for reads, and keep one public endpoint for submissions.`,
+        text: `Run \`flatpak mask --user io.github.triamazikamno.RailOxide\`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a ${toolLink('ethereumNode', 'local Ethereum node')} as the direct endpoint for reads, and keep one public endpoint for submissions.`,
         against: ['networkObserver'],
         outside: true,
       },

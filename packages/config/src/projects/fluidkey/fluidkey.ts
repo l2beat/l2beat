@@ -122,9 +122,9 @@ export const fluidkey: BaseProject = {
             "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
         },
         servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.none,
           description:
-            "Fluidkey's server builds every send, and the app shows the server's own account of it before signing.",
+            "Fluidkey's server builds every send and can add any of the user's Safes, and the app signs it on the server's own summary.",
         },
       },
       walkawayTest: {
