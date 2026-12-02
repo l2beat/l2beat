@@ -6,7 +6,6 @@ import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type { L2ActivityEntry } from '~/server/features/layer2s/activity/getL2ActivityEntries'
-import { UopsExplorerLink } from '../../components/UopsExplorerLink'
 import { L2ActivityTable } from './table/L2ActivityTable'
 
 type Props = {
@@ -26,9 +25,8 @@ export function L2ActivityCard(props: Props) {
 
   return (
     <>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 max-md:mt-4 max-md:px-4">
+      <div className="max-md:mt-4 max-md:px-4">
         <TableFilters entries={props.entries} />
-        <UopsExplorerLink />
       </div>
 
       <PrimaryCard className="mt-4">

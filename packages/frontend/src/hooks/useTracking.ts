@@ -9,7 +9,6 @@ export const OpenPanelEvents = v.object({
   tabsChanged: v.object({ name: v.string(), value: v.string() }),
   searchBarProjectSelected: v.object({ name: v.string() }),
   searchBarSearched: v.object({ value: v.string() }),
-  uopsExplorerSelected: v.undefined().optional(),
   trustedSetupFrameworkSelected: v.undefined().optional(),
   whatsNewClicked: v.object({
     device: v.enum(['desktop', 'mobile']),

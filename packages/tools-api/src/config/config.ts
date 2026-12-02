@@ -5,7 +5,6 @@ import { encodePacked, keccak256 } from 'viem'
 import chainList from './chains.json'
 import { getDiscoveredConfig } from './discovery'
 import { getRpcUrls } from './getRpcUrls'
-import { getUopsChains } from './getUopsChains'
 import preImages from './preImages.json'
 import tokenList from './tokens.json'
 import { Chain, type Config } from './types'
@@ -41,7 +40,6 @@ export async function getConfig(): Promise<Config> {
     ),
     wellKnownAbi,
     hashes: getHashes(discovered.preImages.concat(preImages)),
-    uopsChains: await getUopsChains(),
   }
 }
 

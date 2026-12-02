@@ -18,6 +18,15 @@ export function createHttpServer(
 
   app.use('/api', cors())
 
+  // The UOPS explorer's API, removed with the explorer: say so in JSON
+  // rather than an HTML 404, for anything still calling it
+  app.all('/api/uops/*path', (_, res) => {
+    res.status(410).json({
+      error: 'The UOPS explorer was removed. UOPS are on the activity page.',
+      url: 'https://ethbeat.org/layer2s/activity',
+    })
+  })
+
   for (const module of modules) {
     for (const router of module.routers ?? []) {
       app.use(router)
