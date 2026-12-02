@@ -4,7 +4,6 @@ import {
   type GasFeesTier,
   UnixTime,
 } from '@l2beat/shared-pure'
-import sumBy from 'lodash/sumBy'
 import type { OverpayHourlyTip } from '~/server/features/gas-fees/overpay/getOverpayHourlyTips'
 
 /** A transaction the address sent, as the indexer reports it */
@@ -91,8 +90,8 @@ export function compareTips(
   }
   return {
     txs,
-    tipUsd: sumBy(txs, (t) => t.tipUsd),
-    aboveUsd: sumBy(txs, (t) => t.aboveUsd),
+    tipUsd: txs.reduce((sum, t) => sum + t.tipUsd, 0),
+    aboveUsd: txs.reduce((sum, t) => sum + t.aboveUsd, 0),
     skipped,
   }
 }
