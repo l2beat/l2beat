@@ -23,7 +23,7 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import { type Breakpoint, useBreakpoint } from '~/hooks/useBreakpoint'
+import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
@@ -148,28 +148,29 @@ export function LiquidStakingCharts({
 
 /**
  * The range bar drives every chart below it, so it heads them. Where the
- * charts stack, it is a full-width strip that sticks while any chart is on
- * screen, so readers can change the range without scrolling back up.
+ * charts stack, it sticks while any chart is on screen, so readers can change
+ * the range without scrolling back up. On phones it is a full-width strip in
+ * the cards' colour, as the cards there span the screen too; on tablets the
+ * bar keeps its own width over the page background, as the cards there are
+ * rounded and inset.
  */
 function RangeBar({ children }: { children: ReactNode }) {
   const breakpoint = useBreakpoint()
-  const isStacked =
-    breakpoint !== undefined && !WIDE_BREAKPOINTS.includes(breakpoint)
+  const isPhone = breakpoint === 'xs' || breakpoint === 'sm'
   return (
     <div
       className={cn(
-        'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2 md:mb-4 md:rounded-xl md:px-6',
-        'lg:static lg:flex lg:justify-end lg:border-0 lg:bg-transparent lg:p-0',
+        'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2',
+        'md:mt-2 md:flex md:justify-end md:border-0 md:bg-background md:px-0 md:pt-2 md:pb-4',
+        'lg:static lg:mt-4 lg:mb-4 lg:bg-transparent lg:p-0',
         // The strip is card-coloured, so the options take a card's track.
-        isStacked && 'primary-card',
+        isPhone && 'primary-card',
       )}
     >
-      <div className="lg:w-max">{children}</div>
+      <div className="md:w-max">{children}</div>
     </div>
   )
 }
-
-const WIDE_BREAKPOINTS: Breakpoint[] = ['lg', 'xl', '2xl']
 
 /** A line per project, each in its own colour. */
 export function getProjectSeries(
