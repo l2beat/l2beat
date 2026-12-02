@@ -17,14 +17,10 @@ export interface ElasticSearchTransportOptions
 export type UuidProvider = () => string
 
 export const DEFAULT_BUFFER_ALERT_BYTES = 128 * 1024 * 1024 // 128 MiB
-// A healthy flush is two requests well under a second; a retrying one sleeps
-// 1-2 s per attempt.
-export const RUNNING_FLUSH_WAIT_MS_MAX = 1_000
 
 export class ElasticSearchTransport implements LoggerTransport {
   private readonly buffer: string[]
-  private flushChain: Promise<void> = Promise.resolve()
-  private flushNotStarted: Promise<void> | undefined
+  private readonly flushesInFlight = new Set<Promise<void>>()
   private readonly bufferAlertBytes: number
 
   constructor(
@@ -59,32 +55,19 @@ export class ElasticSearchTransport implements LoggerTransport {
   }
 
   /**
-   * Resolves once everything buffered at the call has been sent, and the
-   * flush running at the call has finished, so a flush that took a caller's
-   * line can't still be sending it when the caller exits. The new flush starts
-   * after the running one, or after `RUNNING_FLUSH_WAIT_MS_MAX` when that one
-   * is stuck in retries: a crash line logged after it took its batch must not
-   * wait out the retries. Callers arriving before the new flush starts share
-   * it, as it will pick up their logs too. Every caller gets the same promise,
-   * which never rejects.
+   * Resolves once everything buffered at the call has been sent, and every
+   * flush already running has finished, as one of those may hold the
+   * caller's lines. Its own batch is sent at once, so a crash line doesn't
+   * wait out a running flush's retries. Never rejects.
    */
   public flush(): Promise<void> {
-    if (this.flushNotStarted !== undefined) {
-      return this.flushNotStarted
-    }
-    const running = this.flushChain
-    const next = waitAtMost(running, RUNNING_FLUSH_WAIT_MS_MAX)
-      .then(() => {
-        this.flushNotStarted = undefined
-        return this.flushLogs()
-      })
-      .catch((error: unknown) => {
-        console.log(error)
-      })
-    const done = Promise.all([running, next]).then(() => undefined)
-    this.flushNotStarted = done
-    this.flushChain = done
-    return done
+    const running = [...this.flushesInFlight]
+    const own = this.flushLogs().catch((error: unknown) => {
+      console.log(error)
+    })
+    this.flushesInFlight.add(own)
+    void own.finally(() => this.flushesInFlight.delete(own))
+    return Promise.all([...running, own]).then(() => undefined)
   }
 
   private async flushLogs(): Promise<void> {
@@ -92,22 +75,23 @@ export class ElasticSearchTransport implements LoggerTransport {
       return
     }
 
-    const bufferedBytes = sumBufferUtf8Bytes(this.buffer)
-    if (bufferedBytes > this.bufferAlertBytes) {
-      await this.reportBufferOverflow(bufferedBytes, this.buffer.length)
+    // Taken before the first await: a flush started later could otherwise
+    // take these lines, and this one would resolve before they are sent
+    const batch = this.buffer.splice(0)
+
+    const batchBytes = sumBufferUtf8Bytes(batch)
+    if (batchBytes > this.bufferAlertBytes) {
+      await this.reportBufferOverflow(batchBytes, batch.length)
     }
 
-    /** In scope for `catch` so we can correlate flush failures with batched log strings. */
-    let batch: string[] = []
-
     try {
-      const index = await this.createIndex()
-
-      // copy buffer contents as it may change during async operations below
-      batch = [...this.buffer]
-
-      //clear buffer
-      this.buffer.splice(0)
+      let index: string
+      try {
+        index = await this.createIndex()
+      } catch (error) {
+        this.returnToBuffer(batch)
+        throw error
+      }
 
       const documents = batch.map((log) => ({
         id: this.uuidProvider(),
@@ -154,6 +138,18 @@ export class ElasticSearchTransport implements LoggerTransport {
     }
   }
 
+  // Nothing was sent, so the next flush retries the batch. Pushed one by one,
+  // as spreading a large batch into one call overflows the stack.
+  private returnToBuffer(batch: string[]) {
+    const newer = this.buffer.splice(0)
+    for (const line of batch) {
+      this.buffer.push(line)
+    }
+    for (const line of newer) {
+      this.buffer.push(line)
+    }
+  }
+
   private async createIndex(): Promise<string> {
     const indexName = `${this.options.indexPrefix ?? 'logs'}-${formatDate(
       new Date(),
@@ -193,15 +189,6 @@ export class ElasticSearchTransport implements LoggerTransport {
       )
     } catch {}
   }
-}
-
-function waitAtMost(promise: Promise<void>, waitMsMax: number): Promise<void> {
-  let timer: NodeJS.Timeout | undefined
-  const timeout = new Promise<void>((resolve) => {
-    timer = setTimeout(resolve, waitMsMax)
-    timer.unref()
-  })
-  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
 function sumBufferUtf8Bytes(buffer: string[]): number {
