@@ -1,3 +1,29 @@
+Generated with discovered.json: 0x038021aa0068e372cdac68ef5ff8687919ce8389
+
+# Diff at Wed, 02 Dec 2026 09:45:37 GMT:
+
+- id: 2e9a1cb5
+- author: vincfurc (<10850139+vincfurc@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1795442299
+- current timestamp: 1796161715
+
+## Description
+
+Conduit Multisig 1: member added; threshold 4/10 → 4/11.
+
+## Watched changes
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7"
+      values.multisigThreshold:
+-        "4 of 10 (40%)"
++        "4 of 11 (36%)"
+    }
+```
+
 Generated with discovered.json: 0xaec18b56e05cd848b07ae2055fed46ad626e70d7
 
 # Diff at Mon, 23 Nov 2026 13:59:29 GMT:
