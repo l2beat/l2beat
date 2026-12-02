@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import { getProjectSeries } from '~/pages/defi/liquid-staking/components/LiquidStakingCharts'
+import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
 import { formatYield } from '~/pages/defi/liquid-staking/formatLiquidStaking'
+import { getProjectColors } from '~/pages/defi/liquid-staking/projectColors'
 import type { LiquidStakingOverview } from '~/server/features/defi/liquid-staking/getLiquidStakingOverview'
 import type { EthSupplyOverview } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { formatEthShort, formatShare } from './format'
-import { Figure, Swatch, Tile, TileTitle, TYPE } from './ui'
+import { Figure, Tile, type TileArea, TileTitle, TYPE } from './ui'
 
 const OTHER = 'var(--surface-tertiary)'
 
@@ -22,21 +23,23 @@ interface Part {
  * the tracked liquid staking protocols.
  */
 export function StakingTile({
+  area,
   staking,
   liquidStaking,
 }: {
+  area: TileArea
   staking: EthSupplyOverview['staking']
   liquidStaking: LiquidStakingOverview | undefined
 }) {
   const [focus, setFocus] = useState<string | null>(null)
-  const projectSeries = useMemo(
-    () => getProjectSeries(liquidStaking?.entries ?? []),
+  const colors = useMemo(
+    () => getProjectColors(liquidStaking?.entries ?? []),
     [liquidStaking],
   )
 
   if (!staking) {
     return (
-      <Tile area="staking" label="Staking">
+      <Tile area={area} label="Staking">
         <TileTitle>Staking</TileTitle>
         <div className="font-medium text-label-value-14 text-secondary">
           No staking data
@@ -48,11 +51,11 @@ export function StakingTile({
   const parts = getParts(
     liquidStaking?.entries ?? [],
     staking.timestamp,
-    new Map(projectSeries.map((s) => [s.key, s.color])),
+    colors,
   )
 
   return (
-    <Tile area="staking" label="Staking">
+    <Tile area={area} label="Staking">
       <TileTitle meta={formatTimestamp(staking.timestamp)}>Staking</TileTitle>
       <div className="grid grid-cols-2 gap-x-6 gap-y-5">
         <Figure
@@ -99,7 +102,10 @@ export function StakingTile({
                 onPointerLeave={() => setFocus(null)}
               >
                 <span className="flex items-center gap-1.5 font-medium text-label-value-12 text-primary">
-                  <Swatch color={part.color} />
+                  <ChartDataIndicator
+                    type={{ shape: 'square' }}
+                    backgroundColor={part.color}
+                  />
                   {part.icon && (
                     <img
                       src={part.icon}

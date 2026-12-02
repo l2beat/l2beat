@@ -61,10 +61,12 @@ interface ProjectDetailsProps {
    * Sections that only one page shows, passed in by that page so their code
    * stays out of every other project page (see e2e/nav-perf).
    */
-  pageSections?: {
-    LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
-    EconomicsSection?: ComponentType<EconomicsSectionProps>
-  }
+  pageSections?: PageSections
+}
+
+interface PageSections {
+  LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
+  EconomicsSection?: ComponentType<EconomicsSectionProps>
 }
 
 export function ProjectDetails(props: ProjectDetailsProps) {
@@ -427,12 +429,7 @@ function renderSection(
         />
       )
     case 'LiquidStakingYieldAndExitSection': {
-      const Section = props.pageSections?.LiquidStakingYieldAndExitSection
-      if (!Section) {
-        throw new Error('Page did not provide the section', {
-          cause: { type: item.type },
-        })
-      }
+      const Section = getPageSection(props, item.type)
       return (
         <Section
           key={item.props.id}
@@ -442,12 +439,7 @@ function renderSection(
       )
     }
     case 'EconomicsSection': {
-      const Section = props.pageSections?.EconomicsSection
-      if (!Section) {
-        throw new Error('Page did not provide the section', {
-          cause: { type: item.type },
-        })
-      }
+      const Section = getPageSection(props, item.type)
       return (
         <Section
           key={item.props.id}
@@ -507,4 +499,15 @@ function renderSection(
     default:
       assertUnreachable(item)
   }
+}
+
+function getPageSection<K extends keyof PageSections>(
+  props: ProjectDetailsProps,
+  type: K,
+): NonNullable<PageSections[K]> {
+  const Section = props.pageSections?.[type]
+  if (!Section) {
+    throw new Error('Page did not provide the section', { cause: { type } })
+  }
+  return Section
 }

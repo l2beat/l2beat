@@ -4,16 +4,18 @@ import type {
 } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { formatEth, formatMonthYear } from './format'
-import { Figure, Tile, TileTitle } from './ui'
+import { Figure, Tile, type TileArea, TileTitle } from './ui'
 
 /** The largest single-day burn and issuance, each over all of its data. */
 export function RecordsTile({
+  area,
   records,
 }: {
+  area: TileArea
   records: EthSupplyOverview['records']
 }) {
   return (
-    <Tile area="records" label="Record days">
+    <Tile area={area} label="Record days">
       <TileTitle>Record days</TileTitle>
       <div className="grid @lg:grid-cols-2 grid-cols-1 gap-x-6 gap-y-5">
         <Record label="Most burned" record={records.mostBurned} />

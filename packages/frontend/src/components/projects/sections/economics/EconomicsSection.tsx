@@ -1,10 +1,9 @@
-import { useMemo, useState } from 'react'
+import { type CSSProperties, useMemo, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { LiquidStakingOverview } from '~/server/features/defi/liquid-staking/getLiquidStakingOverview'
 import {
   type EconomicsRange,
-  getFlowRows,
   sliceRange,
   summarize,
 } from '~/server/features/eth-supply/supplyWindow'
@@ -20,6 +19,7 @@ import { PriceTile } from './PriceTile'
 import { RecordsTile } from './RecordsTile'
 import { StakingTile } from './StakingTile'
 import { SupplyTile } from './SupplyTile'
+import type { TileArea } from './ui'
 
 export interface EconomicsSectionProps extends ProjectSectionProps {
   ethSupply: EthSupplyOverview
@@ -38,8 +38,41 @@ export interface EconomicsSectionProps extends ProjectSectionProps {
  * band. From 740px, a zigzag: the supply with the burn on its right, the
  * flows with records and price on their left, staking across the bottom.
  */
+const ARRANGEMENTS: Record<string, TileArea[][]> = {
+  '--areas-1': [
+    ['supply'],
+    ['offset'],
+    ['rate'],
+    ['flows'],
+    ['records'],
+    ['price'],
+    ['staking'],
+  ],
+  '--areas-2': [
+    ['supply', 'supply'],
+    ['offset', 'records'],
+    ['rate', 'rate'],
+    ['flows', 'flows'],
+    ['price', 'staking'],
+  ],
+  '--areas-3': [
+    ['supply', 'supply', 'offset'],
+    ['supply', 'supply', 'rate'],
+    ['records', 'flows', 'flows'],
+    ['price', 'flows', 'flows'],
+    ['staking', 'staking', 'staking'],
+  ],
+}
+
+const BENTO_STYLE = Object.fromEntries(
+  Object.entries(ARRANGEMENTS).map(([name, rows]) => [
+    name,
+    rows.map((row) => `"${row.join(' ')}"`).join(' '),
+  ]),
+) as CSSProperties
+
 const BENTO_CLASS_NAME =
-  "grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:'hero'_'offset'_'rate'_'flows'_'records'_'price'_'staking'] @min-[600px]/economics:grid-cols-2 @min-[600px]/economics:[grid-template-areas:'hero_hero'_'offset_records'_'rate_rate'_'flows_flows'_'price_staking'] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:'hero_hero_offset'_'hero_hero_rate'_'records_flows_flows'_'price_flows_flows'_'staking_staking_staking']"
+  'grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:var(--areas-1)] @min-[600px]/economics:grid-cols-2 @min-[600px]/economics:[grid-template-areas:var(--areas-2)] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:var(--areas-3)]'
 
 export function EconomicsSection({
   ethSupply,
@@ -51,15 +84,12 @@ export function EconomicsSection({
   const windowDays = useMemo(() => sliceRange(days, range), [days, range])
   const summary = useMemo(() => summarize(windowDays), [windowDays])
   const summary30d = useMemo(() => summarize(sliceRange(days, '30d')), [days])
-  const rows = useMemo(() => getFlowRows(windowDays), [windowDays])
   const label = rangeLabel(range, windowDays)
   const last = days.at(-1)
 
   return (
     <ProjectSection {...sectionProps} className="pb-0 md:pb-0">
-      {/* Charts' server markup stretches to its box until measured, so its
-          strokes keep their width and its text and dots stay hidden. */}
-      <div className="@container/economics flex flex-col gap-4 [&_[data-unmeasured]_*]:[vector-effect:non-scaling-stroke] [&_[data-unmeasured]_circle]:invisible [&_[data-unmeasured]_text]:invisible">
+      <div className="@container/economics flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-label-value-13 text-secondary">
             <span>
@@ -90,20 +120,32 @@ export function EconomicsSection({
         {/* The cells run to the card's edges under the header; its bottom
             corners clip them from md up, where the card is rounded. */}
         <div className="-mx-4 md:-mx-6">
-          <div className={BENTO_CLASS_NAME}>
+          <div className={BENTO_CLASS_NAME} style={BENTO_STYLE}>
             <SupplyTile
-              days={days}
-              windowDays={windowDays}
-              summary={summary}
-              summary30d={summary30d}
-              range={range}
+              area="supply"
+              days={windowDays}
+              netIssuance={[
+                {
+                  label: `Net issuance, ${summary30d.days} days`,
+                  rate: summary30d.annualizedRate,
+                },
+                ...(range !== '30d'
+                  ? [
+                      {
+                        label: `Net issuance, ${label}`,
+                        rate: summary.annualizedRate,
+                      },
+                    ]
+                  : []),
+              ]}
             />
-            <OffsetTile summary={summary} rangeLabel={label} />
-            <BurnRateTile summary={summary} rangeLabel={label} />
-            <FlowsTile rows={rows} rangeLabel={label} />
-            <RecordsTile records={ethSupply.records} />
-            <PriceTile days={windowDays} rangeLabel={label} />
+            <OffsetTile area="offset" summary={summary} rangeLabel={label} />
+            <BurnRateTile area="rate" summary={summary} rangeLabel={label} />
+            <FlowsTile area="flows" days={windowDays} rangeLabel={label} />
+            <RecordsTile area="records" records={ethSupply.records} />
+            <PriceTile area="price" days={windowDays} rangeLabel={label} />
             <StakingTile
+              area="staking"
               staking={ethSupply.staking}
               liquidStaking={liquidStaking}
             />

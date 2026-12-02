@@ -1,15 +1,15 @@
-import { UnixTime } from '@l2beat/shared-pure'
 import type { EconomicsRange } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { optionToDays } from '~/utils/range/range'
 import { formatMonthYear } from './format'
 
-export const UPGRADES = [
-  { name: 'Dencun', timestamp: UnixTime.fromDate(new Date('2024-03-13')) },
-  { name: 'Pectra', timestamp: UnixTime.fromDate(new Date('2025-05-07')) },
-  { name: 'Fusaka', timestamp: UnixTime.fromDate(new Date('2025-12-03')) },
-]
+export const COLORS = {
+  issuance: 'var(--chart-ethereum)',
+  burn: 'var(--chart-orange)',
+  net: 'var(--primary)',
+  price: 'var(--chart-cyan)',
+}
 
 export const RANGE_OPTIONS: { value: EconomicsRange; label: string }[] = [
   { value: '30d', label: '30D' },

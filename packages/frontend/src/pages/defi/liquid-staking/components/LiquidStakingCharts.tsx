@@ -28,7 +28,6 @@ import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
-import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
 import type { HeatmapSeries } from '../costOfExitHeatmap'
@@ -40,6 +39,7 @@ import {
   formatMetricDate,
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
+import { getProjectColors } from '../projectColors'
 import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
@@ -149,11 +149,11 @@ export function LiquidStakingCharts({
 export function getProjectSeries(
   projects: LiquidStakingChartProject[],
 ): LiquidStakingChartSeries[] {
-  const colors = generateAccessibleColors(projects.length)
-  return projects.map((project, i) => ({
+  const colors = getProjectColors(projects)
+  return projects.map((project) => ({
     key: project.id,
     label: <ProjectLabel project={project} />,
-    color: colors[i] ?? 'var(--secondary)',
+    color: colors.get(project.id) ?? 'var(--secondary)',
   }))
 }
 

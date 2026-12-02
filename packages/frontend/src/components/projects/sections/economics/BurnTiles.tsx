@@ -1,14 +1,15 @@
+import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
 import type { WindowSummary } from '~/server/features/eth-supply/supplyWindow'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import { COLORS } from './chart'
+import { COLORS } from './economics'
 import {
   formatEth,
   formatEthShort,
   formatShare,
   formatSignedEth,
 } from './format'
-import { Figure, Swatch, Tile, TileTitle, TYPE } from './ui'
+import { Figure, Tile, type TileArea, TileTitle, TYPE } from './ui'
 
 const RING = 88
 const STROKE = 10
@@ -19,9 +20,11 @@ const STROKE = 10
  * burn larger than the issuance laps onto an inner ring.
  */
 export function OffsetTile({
+  area,
   summary,
   rangeLabel,
 }: {
+  area: TileArea
   summary: WindowSummary
   rangeLabel: string
 }) {
@@ -33,7 +36,7 @@ export function OffsetTile({
   const secondLap = Math.min(1, Math.max(0, share - 1))
 
   return (
-    <Tile area="offset" label="Burn offset">
+    <Tile area={area} label="Burn offset">
       <TileTitle meta={rangeLabel}>Burn offset</TileTitle>
       <div className="flex items-center justify-between gap-4">
         <Figure value={formatShare(share)} sub="of issuance burned" />
@@ -82,12 +85,14 @@ export function OffsetTile({
         <Line
           label="Issued"
           value={signedShort(summary.issued)}
-          swatch={<Swatch color={COLORS.issuance} className="opacity-50" />}
+          // As faint as the ring's issuance track
+          color={COLORS.issuance}
+          faded
         />
         <Line
           label="Burned"
           value={signedShort(-summary.burned)}
-          swatch={<Swatch color={COLORS.burn} />}
+          color={COLORS.burn}
         />
         <div className="border-divider border-t pt-2.5">
           <Line label="Net" value={signedShort(summary.net)} strong />
@@ -105,18 +110,27 @@ function signedShort(value: number): string {
 function Line({
   label,
   value,
-  swatch,
+  color,
+  faded,
   strong,
 }: {
   label: string
   value: string
-  swatch?: React.ReactNode
+  color?: string
+  faded?: boolean
   strong?: boolean
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
       <dt className="flex items-center gap-1.5 font-medium text-label-value-14 text-primary">
-        {swatch}
+        {color && (
+          <span className={cn(faded && 'opacity-50')}>
+            <ChartDataIndicator
+              type={{ shape: 'square' }}
+              backgroundColor={color}
+            />
+          </span>
+        )}
         {label}
       </dt>
       <dd
@@ -134,15 +148,17 @@ function Line({
 
 /** The window's average burn per day, with per hour and minute under it. */
 export function BurnRateTile({
+  area,
   summary,
   rangeLabel,
 }: {
+  area: TileArea
   summary: WindowSummary
   rangeLabel: string
 }) {
   const perDay = summary.burnPerDay
   return (
-    <Tile area="rate" label="Burn rate">
+    <Tile area={area} label="Burn rate">
       <TileTitle meta={`average, ${rangeLabel}`}>Burn rate</TileTitle>
       <Figure
         value={formatEth(perDay)}
