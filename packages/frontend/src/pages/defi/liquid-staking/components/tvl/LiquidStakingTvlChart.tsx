@@ -265,9 +265,12 @@ export function LiquidStakingTvlChart({
               loaderClassName="lg:group-has-[.chart-legend]:top-[calc(50%-5px)]"
               legend
               legendLeading={
+                // Other stakers and Not staked switch the view, so the
+                // button shows and hides only the protocols.
                 <ChartLegendToggleAll
                   showAllSelected={showAllSelected}
                   onToggleAll={toggleAllDataKeys}
+                  subject="protocols"
                 />
               }
               interactiveLegend={{
