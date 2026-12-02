@@ -10,7 +10,6 @@ export const zkMoneyRiskSummary = definePrivacyRisks({
   lost: [
     'a user loses their passkey.',
     "all registered signers stop serving and users cannot obtain or run the portal's approved enclave image, which for sUSDS is unpublished.",
-    'resolver screening blocks an external payment and the recipient lacks the tooling to re-derive its deposit address.',
   ],
   privacy: [
     {

@@ -22,5 +22,11 @@
     "address": "eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d",
     "chain": "ethereum",
     "blockNumber": 26204316
+  },
+  "InterfoldV5": {
+    "hash": "0x4d5a40253e5fc663e65b7261c58c7707591d43c13934392efaac47e77965025e",
+    "address": "eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8",
+    "chain": "ethereum",
+    "blockNumber": 26541519
   }
 }

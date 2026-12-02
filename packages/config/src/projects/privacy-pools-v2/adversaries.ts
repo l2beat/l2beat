@@ -6,25 +6,25 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.7.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.8.0 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.7.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.8.0',
   since: '2026-11-18',
-  version: '1.7.0',
+  version: '1.8.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeigfl4mmsqt3f3mqs6hlwmldrdttvdahivrekkjbbrvfkrl2bkbd3i',
+      cid: 'bafybeiamq6lymsenplke5oyhcli4cabfimbw2dhdujnwrlrakhwvhg4oyu',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/c7e5470e0e96ba750d6ce2e7fcf19cca9eb56f28/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/5755e0115700c2650c9a424a6b2b027f644549d3/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: 'c7e5470e0e96ba750d6ce2e7fcf19cca9eb56f28',
+    commit: '5755e0115700c2650c9a424a6b2b027f644549d3',
   },
   checkedApps: [
     {
@@ -33,7 +33,7 @@ export const REFERENCE_APP = {
         "Names the user's account to 0xbow's relayer in a fee quote when the send screen opens, before the relay names the recipient.",
       fix: 'Quote fees without naming an account until the recipient is set, as the release bundle does.',
       source:
-        'https://github.com/alexanderchopan/casberi/blob/881139276206d683aba3e54bce945796a43c1d93/Casberi/Casberi/Model/PrivateMove.swift#L318-L323',
+        'https://github.com/alexanderchopan/casberi/blob/95d76db103ba56e584c7207ba9ee716ad1abecd1/Casberi/Casberi/Model/PrivateMove.swift#L526-L540',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -151,7 +151,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         },
         {
           title: "The deposit screen polls a connected wallet's balances",
-          url: WEBSITE + 'components/home/action-hub.tsx#L2329-L2344',
+          url: WEBSITE + 'components/home/action-hub.tsx#L2391-L2406',
         },
       ],
     },
