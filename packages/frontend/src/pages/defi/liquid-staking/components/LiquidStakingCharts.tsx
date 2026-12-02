@@ -175,10 +175,14 @@ function RangeBar({ children }: { children: ReactNode }) {
         // The page description above ends in 12px of padding, so 4px more
         // gives 16px above the options, matching the 16px below.
         'md:top-4 md:mt-1 md:mb-4 md:w-max md:self-end md:border-0 md:bg-transparent md:p-0',
-        // 24px is a card's side padding from md up.
-        'md:data-stuck:-translate-x-6 md:transition-transform md:duration-150 md:ease-out md:motion-reduce:transition-none',
-        // Over a card, the track takes the in-card colour.
-        'md:*:transition-colors md:*:duration-150 md:data-stuck:*:bg-surface-secondary',
+        // 24px is a card's side padding from md up. A margin, not a
+        // translate: a transform here would become the containing block of
+        // the calendar popover, which is fixed-positioned and not portalled,
+        // and throw it off screen.
+        'md:transition-[margin] md:duration-150 md:ease-out md:motion-reduce:transition-none md:data-stuck:mr-6',
+        // Over a card, the track takes the in-card colour. Only the first
+        // child is the track; the calendar popover mounts after it.
+        'md:*:first:transition-colors md:*:first:duration-150 md:data-stuck:*:first:bg-surface-secondary',
         // The shadow fades in on its own layer, as fading opacity is cheaper
         // than animating a shadow. Whole, it darkens light cards too much;
         // dark mode keeps it whole for its hairline edge.
