@@ -3,7 +3,7 @@
   "projectId": "nillion",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "nillion-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0xDD72d0bD01Fc7BeCe4Cc0cFdD2be6a29b846B072",
             "decimals": 18,
             "sinceTimestamp": 1765911287
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0xB0a35Fc2eA18539B0a2f4C9B6eE1C43e996645b4",
+            "decimals": 18,
+            "sinceTimestamp": 1796142071
           }
         ]
       },

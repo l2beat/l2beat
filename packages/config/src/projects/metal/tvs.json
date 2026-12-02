@@ -3,7 +3,7 @@
   "projectId": "metal",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "metal-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0x6d0f65D59b55B0FEC5d2d15365154DcADC140BF3",
             "decimals": 18,
             "sinceTimestamp": 1711563659
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x090720Af22392F88d535E004176d8FDee0cfe341",
+            "decimals": 18,
+            "sinceTimestamp": 1796143127
           }
         ]
       },

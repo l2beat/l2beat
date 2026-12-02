@@ -3,7 +3,7 @@
   "projectId": "orderly",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "orderly-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0xe07eA0436100918F157DF35D01dCE5c11b16D1F1",
             "decimals": 18,
             "sinceTimestamp": 1696608347
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x06E8Ea261aC5c738cEc064554e3895880aDB019A",
+            "decimals": 18,
+            "sinceTimestamp": 1796142851
           }
         ]
       },
