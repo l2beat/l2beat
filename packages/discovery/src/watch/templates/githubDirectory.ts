@@ -2,7 +2,7 @@ import { assert, type json } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type { WatchTemplate } from '../WatchTemplate'
 import { sortDeep } from '../watchedValue'
-import { fetchGithubTree } from './github'
+import { fetchGithubTree, hasControlOrQueryChar, isRepository } from './github'
 
 const Params = v.strictObject({
   repository: v.string().check(isRepository, 'Expected owner/repo'),
@@ -75,20 +75,6 @@ function matchesExtension(filePath: string, extensions: string[]): boolean {
   return extensions.some((ext) => lower.endsWith(ext))
 }
 
-function isRepository(value: string): boolean {
-  const parts = value.split('/')
-  if (parts.length !== 2) {
-    return false
-  }
-  return parts.every(
-    (part) =>
-      part.length > 0 &&
-      part !== '.' &&
-      part !== '..' &&
-      !hasControlOrQueryChar(part),
-  )
-}
-
 function isBranch(value: string): boolean {
   return value.length > 0 && !hasControlOrQueryChar(value)
 }
@@ -99,18 +85,4 @@ function isDirectoryPath(value: string): boolean {
 
 function isExtension(value: string): boolean {
   return value.length > 1 && value.startsWith('.') && !value.includes('/')
-}
-
-function hasControlOrQueryChar(value: string): boolean {
-  for (let i = 0; i < value.length; i++) {
-    const code = value.charCodeAt(i)
-    if (code <= 32 || code === 127) {
-      return true
-    }
-    const ch = value[i]
-    if (ch === '?' || ch === '#') {
-      return true
-    }
-  }
-  return false
 }
