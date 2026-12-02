@@ -158,7 +158,7 @@ function RangeBar({ children }: { children: ReactNode }) {
   return (
     <div
       className={cn(
-        'sticky top-0 z-20 border-divider border-b bg-surface-primary px-4 py-2 md:mt-4 md:mb-4 md:rounded-xl md:px-6',
+        'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2 md:mb-4 md:rounded-xl md:px-6',
         'lg:static lg:flex lg:justify-end lg:border-0 lg:bg-transparent lg:p-0',
         // The strip is card-coloured, so the options take a card's track.
         isStacked && 'primary-card',
