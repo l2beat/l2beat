@@ -15,7 +15,7 @@ describeDatabase(EthereumSupplyDailyRepository.name, (db) => {
 
   it('upserts by day', async () => {
     await repository.upsertMany([record(0), record(1), record(2)])
-    const updated = { ...record(1), supply: 120_712_345.5, burn: 0 }
+    const updated = { ...record(1), supply: 120_712_345.5, previousDayBurn: 0 }
     await repository.upsertMany([updated])
 
     expect(await repository.getAll()).toEqual([record(0), updated, record(2)])
@@ -44,7 +44,7 @@ function record(day: number): EthereumSupplyDailyRecord {
   return {
     timestamp: UnixTime(day * UnixTime.DAY),
     supply: 120_000_000 + day * 1_000,
-    issuance: day === 0 ? null : 2_700 + day,
-    burn: day === 0 ? null : 100 + day,
+    previousDayIssuance: day === 0 ? null : 2_700 + day,
+    previousDayBurn: day === 0 ? null : 100 + day,
   }
 }
