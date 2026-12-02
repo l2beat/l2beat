@@ -115,9 +115,11 @@ export function LiquidStakingCharts({
   )
 
   return (
-    // The range bar drives every chart below it, so it heads them.
+    // The range bar drives every chart below it, so it heads them. Where the
+    // charts stack, it sticks while any is on screen, so readers can change
+    // the range without scrolling back up.
     <div className="flex flex-col">
-      <ChartControlsWrapper className="mb-4 justify-end max-md:pr-4 md:mt-4">
+      <ChartControlsWrapper className="sticky top-0 z-20 justify-end bg-background pt-2 pb-4 max-md:pr-4 md:mt-2 lg:static lg:mt-4 lg:mb-4 lg:p-0">
         <ChartRangeControls
           name="liquid-staking"
           value={range}
