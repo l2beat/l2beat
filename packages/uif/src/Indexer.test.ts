@@ -332,6 +332,67 @@ describe(Indexer.name, () => {
       }
     })
   })
+
+  describe('metrics', () => {
+    it('logs success: true on update success and success: false on update failure', async () => {
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      const parent = new TestRootIndexer(0)
+      const child = new TestChildIndexer(
+        [parent],
+        0,
+        'test',
+        {
+          updateRetryStrategy: {
+            shouldRetry: () => false,
+            markAttempt: () => {},
+            timeoutMs: () => 1000,
+            clear: () => {},
+            attempts: () => 1,
+          },
+        },
+        logger,
+      )
+
+      await parent.start()
+      await child.start()
+      await child.finishInvalidate(0)
+
+      await parent.doTick(10)
+      await parent.finishTick(10)
+      await child.finishUpdate(5)
+
+      await child.finishUpdate(new Error('boom'))
+
+      const metrics = entries.filter((e) => e.message === 'Metrics')
+      expect(metrics).toHaveLength(2)
+      expect(metrics[0]?.parameters).toEqual({
+        service: 'TestChildIndexer',
+        tag: 'test',
+        delay: 5,
+        current: 5,
+        target: 10,
+        success: true,
+      })
+      expect(metrics[1]?.parameters).toEqual({
+        service: 'TestChildIndexer',
+        tag: 'test',
+        delay: 5,
+        current: 5,
+        target: 10,
+        success: false,
+      })
+    })
+  })
 })
 
 export async function waitUntil(predicate: () => boolean): Promise<void> {
@@ -473,8 +534,9 @@ class TestChildIndexer extends ChildIndexer {
       invalidateRetryStrategy?: RetryStrategy
       updateRetryStrategy?: RetryStrategy
     },
+    logger: Logger = Logger.SILENT,
   ) {
-    super(Logger.SILENT.tag({ tag: name }), parents, retryStrategy ?? {})
+    super(logger.tag({ tag: name }), parents, retryStrategy ?? {})
     this.testSafeHeight = testSafeHeight
 
     const oldDispatch = Reflect.get(this, 'dispatch')

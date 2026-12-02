@@ -291,7 +291,7 @@ export abstract class Indexer {
         this.dispatch({ type: 'UpdateFailed', fatal: true })
       } else {
         this.dispatch({ type: 'UpdateSucceeded', from, newHeight })
-        this.logMetrics(newHeight, effect.targetHeight)
+        this.logMetrics(newHeight, effect.targetHeight, true)
         this.updateRetryStrategy.clear()
       }
     } catch (error) {
@@ -320,7 +320,7 @@ export abstract class Indexer {
           attempt,
         })
       }
-      this.logMetrics(this.state.height, effect.targetHeight)
+      this.logMetrics(this.state.height, effect.targetHeight, false)
       this.dispatch({ type: 'UpdateFailed', fatal })
     }
   }
@@ -454,12 +454,13 @@ export abstract class Indexer {
     }
   }
 
-  private logMetrics(current: number, target: number): void {
+  private logMetrics(current: number, target: number, success: boolean): void {
     if (Indexer.metricsEnabled) {
       this.logger.info('Metrics', {
         delay: target - current,
         current,
         target,
+        success,
       })
     }
   }
