@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { overflowsVertically } from '~/components/ScrollWithGradient'
 
 export const TOOLTIP_OFFSET = 16
 /** The least room left between a tooltip and the window's edge. */
@@ -220,8 +221,7 @@ function fitRows(tooltip: HTMLElement, height: number) {
   if (!rows) return
   const rest = tooltip.offsetHeight - rows.offsetHeight
   rows.style.maxHeight = `${height - rest}px`
-  tooltip.style.pointerEvents =
-    rows.scrollHeight > rows.clientHeight ? 'auto' : 'none'
+  tooltip.style.pointerEvents = overflowsVertically(rows) ? 'auto' : 'none'
 }
 
 /**
