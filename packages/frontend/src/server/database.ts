@@ -164,13 +164,12 @@ export function makeDbLogger(tag: string) {
     } else {
       logger.info('Query executed', {
         durationMs: event.queryDurationMillis,
-        sql: compiledToSqlQuery(event.query),
         ...(env.NODE_ENV === 'production'
           ? {
               sqlTemplate: event.query.sql,
               queryParameters: JSON.stringify(event.query.parameters),
             }
-          : {}),
+          : { sql: compiledToSqlQuery(event.query) }),
       })
     }
   }
