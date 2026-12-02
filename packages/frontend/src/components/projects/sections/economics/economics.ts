@@ -5,7 +5,8 @@ import { optionToDays } from '~/utils/range/range'
 import { formatMonthYear } from './format'
 
 export const COLORS = {
-  issuance: 'var(--chart-ethereum)',
+  // The stacked-chart blue, which axis labels stay readable on
+  issuance: 'var(--chart-stacked-blue)',
   burn: 'var(--chart-orange)',
   net: 'var(--primary)',
   price: 'var(--chart-cyan)',

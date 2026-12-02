@@ -1,5 +1,6 @@
 import type { Milestone } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
+import { NETWORK_UPGRADES } from '../ethereum/networkUpgrades'
 import { GAS_FEES_FIRST_DAY, utcDay } from './days'
 
 export interface NextUpgrade {
@@ -26,34 +27,6 @@ const NEXT: NextUpgrade = {
     'ePBS and block-level access lists, paving the way for much higher gas limits.',
   url: 'https://eips.ethereum.org/EIPS/eip-7773',
 }
-
-/** Ethereum's network upgrades, oldest first */
-export const NETWORK_UPGRADES: PastUpgrade[] = [
-  {
-    id: 'dencun',
-    kind: 'upgrade',
-    title: 'Dencun',
-    summary: 'Blobs: a cheaper place for L2s to post their data.',
-    url: 'https://eips.ethereum.org/EIPS/eip-7569',
-    timestamp: utcDay('2024-03-13'),
-  },
-  {
-    id: 'pectra',
-    kind: 'upgrade',
-    title: 'Pectra',
-    summary: 'More blobs, larger validator balances and smart accounts.',
-    url: 'https://eips.ethereum.org/EIPS/eip-7600',
-    timestamp: utcDay('2025-05-07'),
-  },
-  {
-    id: 'fusaka',
-    kind: 'upgrade',
-    title: 'Fusaka',
-    summary: 'PeerDAS: much more blob space for L2s.',
-    url: 'https://eips.ethereum.org/EIPS/eip-7607',
-    timestamp: utcDay('2025-12-03'),
-  },
-]
 
 const OWN: PastUpgrade[] = [
   ...NETWORK_UPGRADES,

@@ -14,7 +14,7 @@ import {
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { TooltipRow } from '~/components/core/tooltip/TooltipParts'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
-import { NETWORK_UPGRADES } from '~/server/features/gas-fees/getGasFeesUpgrades'
+import { NETWORK_UPGRADES } from '~/server/features/ethereum/networkUpgrades'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { COLORS } from './economics'
