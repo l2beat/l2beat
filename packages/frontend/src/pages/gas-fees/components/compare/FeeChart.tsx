@@ -1,10 +1,15 @@
 import { scaleLog } from 'd3-scale'
-import { useCallback, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
 import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import { ChartRangeControls } from '~/components/core/chart/ChartRangeControls'
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
+import {
+  ChartUpgradeOverlay,
+  flagsHeight,
+  usePlotRect,
+} from '~/components/core/chart/ChartUpgradeOverlay'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
 import {
   type ChartSeries,
@@ -34,7 +39,6 @@ import {
 import { GAS_FEES_RANGES } from '../../utils/ranges'
 import { useChainHighlight } from '../ChainHighlight'
 import { FeeChartTooltip } from './FeeChartTooltip'
-import { FLAGS_HEIGHT, type PlotRect, UpgradeOverlay } from './UpgradeOverlay'
 import { UpgradeStrip } from './UpgradeStrip'
 import { useUpgradeSelection } from './useUpgradeSelection'
 
@@ -125,21 +129,7 @@ export function FeeChart({
 
   const first = rows?.[0]?.timestamp
   const last = rows?.at(-1)?.timestamp
-  const [plot, setPlot] = useState<PlotRect>()
-  // The chart draws on every render; only a moved box is worth one here
-  const onPlotRect = useCallback(
-    (next: PlotRect) =>
-      setPlot((prev) =>
-        prev &&
-        prev.x === next.x &&
-        prev.y === next.y &&
-        prev.width === next.width &&
-        prev.height === next.height
-          ? prev
-          : next,
-      ),
-    [],
-  )
+  const [plot, onPlotRect] = usePlotRect()
   const selected = selection.selected
   const earlier =
     first === undefined
@@ -241,7 +231,7 @@ export function FeeChart({
               data={rows}
               series={series}
               ariaLabel={METRIC_LABELS[shownMetric].title}
-              margin={{ top: FLAGS_HEIGHT }}
+              margin={{ top: flagsHeight() }}
               highlight={highlighted}
               onPlotRect={onPlotRect}
               referenceAreas={
@@ -278,7 +268,8 @@ export function FeeChart({
               )}
             />
             {plot && first !== undefined && last !== undefined && (
-              <UpgradeOverlay
+              <ChartUpgradeOverlay
+                upgrades={selection.past}
                 selection={selection}
                 plot={plot}
                 domain={[first, last]}
