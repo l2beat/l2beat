@@ -454,7 +454,7 @@ export abstract class Indexer {
   private logHeartbeat(): void {
     if (Indexer.metricsEnabled) {
       this.logger.info('Heartbeat', {
-        status: this.state.status,
+        indexerStatus: this.state.status,
         height: this.state.height,
         safeHeight: this.state.safeHeight,
       })

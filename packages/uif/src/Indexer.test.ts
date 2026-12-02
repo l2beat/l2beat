@@ -283,7 +283,7 @@ describe(Indexer.name, () => {
         expect(heartbeats()).toHaveLength(1)
         expect(heartbeats()[0]?.parameters).toEqual({
           service: 'InitTestIndexer',
-          status: 'init',
+          indexerStatus: 'init',
           height: 0,
           safeHeight: 0,
         })
@@ -293,7 +293,7 @@ describe(Indexer.name, () => {
         expect(heartbeats()).toHaveLength(2)
         expect(heartbeats()[1]?.parameters).toEqual({
           service: 'InitTestIndexer',
-          status: 'idle',
+          indexerStatus: 'idle',
           height: 42,
           safeHeight: 42,
         })
