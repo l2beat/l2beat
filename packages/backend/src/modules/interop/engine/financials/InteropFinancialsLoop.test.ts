@@ -42,6 +42,25 @@ describe(getTokenInfos.name, () => {
 
     expect(result.size).toEqual(0)
   })
+
+  it('logs missing tokens once with a count and a bounded sample', async () => {
+    const ids = Array.from({ length: 12 }, () =>
+      DeployedTokenId.from('ethereum', EthereumAddress.random()),
+    )
+    const tokenDb = mockObject<TokenDbClient>({
+      deployedTokens: {
+        getByChainAndAddress: { query: mockFn().resolvesTo([]) },
+      },
+    } as any)
+    const logger = mockObject<Logger>({ info: mockFn().returns(undefined) })
+
+    await getTokenInfos(ids, tokenDb, logger)
+
+    expect(logger.info).toHaveBeenOnlyCalledWith('Missing token detected', {
+      count: 12,
+      deployedTokenIds: ids.slice(0, 10),
+    })
+  })
 })
 
 describe(InteropFinancialsLoop.name, () => {

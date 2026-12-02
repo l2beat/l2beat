@@ -69,7 +69,7 @@ export class BlockNumberIndexer extends RootIndexer {
 
     const blockNumber = this.delayedTip.number
     if (blockNumber > oldHeight) {
-      this.logger.info('Advanced block number', { blockNumber })
+      this.logger.debug('Advanced block number', { blockNumber })
     }
     return blockNumber
   }
