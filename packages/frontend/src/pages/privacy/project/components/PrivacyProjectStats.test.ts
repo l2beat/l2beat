@@ -47,8 +47,9 @@ describe(PrivacyProjectStats.name, () => {
       }),
     )
 
-    expect(html).toInclude('Active relayers 30d')
+    expect(html).toInclude('>Active relayers</span>')
     expect(html).toInclude('>12</span>')
+    expect(html).toInclude('/ 30d')
   })
 
   it('shows a zero active relayer count', () => {
@@ -59,7 +60,7 @@ describe(PrivacyProjectStats.name, () => {
       }),
     )
 
-    expect(html).toInclude('Active relayers 30d')
+    expect(html).toInclude('>Active relayers</span>')
   })
 
   it('shows the average daily relayer count for sampled tracking', () => {
@@ -72,13 +73,13 @@ describe(PrivacyProjectStats.name, () => {
 
     expect(html).toInclude('Avg. relayers 30d')
     expect(html).toInclude('>46</span>')
-    expect(html).not.toInclude('Active relayers 30d')
+    expect(html).not.toInclude('Active relayers')
   })
 
   it('hides the metric when relayer tracking is not configured', () => {
     const html = render(createElement(PrivacyProjectStats, BASE_PROPS))
 
-    expect(html).not.toInclude('Active relayers 30d')
+    expect(html).not.toInclude('Active relayers')
   })
 
   it('shows relayers when flow tracking is not configured', () => {
@@ -93,7 +94,7 @@ describe(PrivacyProjectStats.name, () => {
 
     expect(html).toInclude('Live asset metrics')
     expect(html).toInclude('Not tracked')
-    expect(html).toInclude('Active relayers 30d')
+    expect(html).toInclude('>Active relayers</span>')
     expect(html).toInclude('>3</span>')
   })
 
@@ -117,6 +118,21 @@ describe(PrivacyProjectStats.name, () => {
     expect(html).toInclude('/ 30d')
     expect(html).toInclude('325.98')
     expect(html).toInclude('total')
+  })
+
+  it('drops the zero decimals of a round count', () => {
+    const html = render(
+      createElement(PrivacyProjectStats, {
+        ...BASE_PROPS,
+        deposits: { total: 326_000, last7d: 1_300, last30d: 7_000 },
+      }),
+    )
+
+    // formatInteger puts a hair space before the unit.
+    expect(html).toInclude('326\u200aK')
+    expect(html).toInclude('1.3\u200aK')
+    expect(html).toInclude('>7\u200aK')
+    expect(html).not.toInclude('.00\u200aK')
   })
 
   it('renders the anonymity set stat with its headline label', () => {

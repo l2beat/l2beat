@@ -10,6 +10,7 @@ import type { PrivacyRelayerStat } from '~/server/features/privacy/types'
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { trimTrailingZeros } from '~/utils/trimTrailingZeros'
 import { PrivacyAnonymitySetValue } from '../../PrivacyAnonymitySetValue'
 import {
   PRIVACY_PROJECT_STATS_COPY as COPY,
@@ -86,7 +87,12 @@ export function PrivacyProjectStats({
   const relayerStatElement = hasRelayerTracking ? (
     <ProjectSummaryStat
       title={RELAYER_STAT_COPY[relayerStat.kind].title}
-      value={formatInteger(relayerStat.value)}
+      value={
+        <ValueWithPeriod
+          value={formatCount(relayerStat.value)}
+          period={RELAYER_STAT_COPY[relayerStat.kind].period}
+        />
+      }
       tooltip={RELAYER_STAT_COPY[relayerStat.kind].tooltip}
     />
   ) : undefined
@@ -166,8 +172,8 @@ export function PrivacyProjectStats({
               />
               {/* contain-inline-size: wrap this line instead of widening the column */}
               <span className="font-medium text-paragraph-12 text-secondary leading-normal contain-inline-size">
-                across {formatInteger(assetsCount ?? 0)} assets and{' '}
-                {formatInteger(bucketsCount ?? 0)} buckets
+                across {formatCount(assetsCount ?? 0)} assets and{' '}
+                {formatCount(bucketsCount ?? 0)} buckets
               </span>
             </div>
           )
@@ -190,12 +196,12 @@ export function PrivacyProjectStats({
       <ProjectSummaryStat
         className="md:hidden"
         title={COPY.assetsTracked}
-        value={formatInteger(assetsCount ?? 0)}
+        value={formatCount(assetsCount ?? 0)}
       />
       <ProjectSummaryStat
         className="md:hidden"
         title={COPY.bucketsTracked}
-        value={formatInteger(bucketsCount ?? 0)}
+        value={formatCount(bucketsCount ?? 0)}
       />
       {anonymitySetElement}
       <ProjectSummaryStat
@@ -208,7 +214,7 @@ export function PrivacyProjectStats({
         title={COPY.deposits7d}
         value={
           <SummaryValueWithChange
-            value={formatInteger(deposits.last7d ?? 0)}
+            value={formatCount(deposits.last7d ?? 0)}
             change={deposits.change7d}
             period="last7d"
           />
@@ -217,12 +223,12 @@ export function PrivacyProjectStats({
       <ProjectSummaryStat
         className="md:hidden"
         title={COPY.deposits30d}
-        value={formatInteger(deposits.last30d ?? 0)}
+        value={formatCount(deposits.last30d ?? 0)}
       />
       <ProjectSummaryStat
         className="md:hidden"
         title={COPY.depositsTotal}
-        value={formatInteger(deposits.total ?? 0)}
+        value={formatCount(deposits.total ?? 0)}
       />
       {relayerStatElement}
     </div>
@@ -233,7 +239,7 @@ function DepositsSummaryValue({ deposits }: { deposits: Props['deposits'] }) {
   return (
     <div className="flex flex-col md:gap-1">
       <div className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
-        <span>{formatInteger(deposits.last7d ?? 0)}</span>
+        <span>{formatCount(deposits.last7d ?? 0)}</span>
         <span className="inline-flex items-baseline gap-1 font-medium text-xs leading-none">
           {deposits.change7d !== undefined && (
             <PercentChange
@@ -250,14 +256,14 @@ function DepositsSummaryValue({ deposits }: { deposits: Props['deposits'] }) {
       <span className="font-medium text-paragraph-12 text-secondary tabular-nums leading-normal contain-inline-size">
         <span className="whitespace-nowrap">
           <span className="font-semibold text-primary">
-            {formatInteger(deposits.last30d ?? 0)}
+            {formatCount(deposits.last30d ?? 0)}
           </span>{' '}
           / 30d
         </span>
         {DOT_SEPARATOR}
         <span className="whitespace-nowrap">
           <span className="font-semibold text-primary">
-            {formatInteger(deposits.total ?? 0)}
+            {formatCount(deposits.total ?? 0)}
           </span>{' '}
           total
         </span>
@@ -333,4 +339,27 @@ function NotTrackedStat({
       }
     />
   )
+}
+
+function ValueWithPeriod({
+  value,
+  period,
+}: {
+  value: string
+  period: string | undefined
+}) {
+  if (period === undefined) return value
+  return (
+    <span className="flex items-baseline gap-1 whitespace-nowrap tabular-nums">
+      <span>{value}</span>
+      <span className="font-medium text-secondary text-xs leading-none">
+        / {period}
+      </span>
+    </span>
+  )
+}
+
+/** "326K", not "326.00K": formatInteger pads thousands to two decimals. */
+function formatCount(value: number) {
+  return trimTrailingZeros(formatInteger(value))
 }

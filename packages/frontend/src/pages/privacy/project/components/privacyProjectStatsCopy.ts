@@ -23,10 +23,11 @@ export const PRIVACY_PROJECT_STATS_COPY = {
 
 export const RELAYER_STAT_COPY: Record<
   PrivacyRelayerStat['kind'],
-  { title: string; tooltip: string }
+  { title: string; period?: string; tooltip: string }
 > = {
   activeRelayers: {
-    title: 'Active relayers 30d',
+    title: 'Active relayers',
+    period: '30d',
     tooltip:
       'Unique relayer addresses seen in withdrawals over the past 30 days, without self-relays. One operator can use several addresses.',
   },

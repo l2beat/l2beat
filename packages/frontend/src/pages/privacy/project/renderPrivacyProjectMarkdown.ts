@@ -113,7 +113,7 @@ function getFacts(entry: ProjectPrivacyEntry) {
           ),
         ]),
     relayerStat && {
-      label: RELAYER_STAT_COPY[relayerStat.kind].title,
+      label: formatRelayerLabel(RELAYER_STAT_COPY[relayerStat.kind]),
       value: formatCount(relayerStat.value),
     },
     entry.trackedOn.length > 0 && {
@@ -239,4 +239,14 @@ function describeWalkawayTest(walkawayTest: PrivacyWalkawayTest) {
   return walkawayTest.passed
     ? PRIVACY_WALKAWAY_TEST_TOOLTIPS.passed
     : `${PRIVACY_WALKAWAY_TEST_TOOLTIPS.notPassed} ${walkawayTest.reason}`
+}
+
+function formatRelayerLabel({
+  title,
+  period,
+}: {
+  title: string
+  period?: string
+}) {
+  return period ? `${title} ${period}` : title
 }
