@@ -1,3 +1,92 @@
+Generated with discovered.json: 0xca95542b51f8851d7e01627332b7bef01c491905
+
+# Diff at Tue, 01 Dec 2026 21:47:46 GMT:
+
+- id: 0bcbae33
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795615246
+- current timestamp: 1796160599
+
+## Description
+
+- CredibleRegistry: 2 builder EOAs added through the 3-day timelock (scheduled 2026-11-26, executed 2026-12-01). Neither has sent a transaction yet.
+- StateOracle: kpk Demo Fund (test token, no value) registered as an adopter with one assertion, under the demo manager EOA. ScenarioProxy had 14 assertions added and all of them removed again. One unverified adopter lost its manager and its assertion, and one account was removed from the registration allowlist.
+- AdminVerifierWhitelist: an unverified proxy assigned to the demo manager EOA. The kpkWETH "WETH Market" PoolV3, ether.fi's Liquid ETH vault, its ManagerWithMerkleVerification and its RolesAuthority assigned to the EOA that manages ScenarioProxy. None of these five is registered on the StateOracle. 3 assignments removed.
+
+## Watched changes
+
+```diff
+    contract StateOracle (eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D) [phylax/StateOracle] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 75 blocks later, and a new assertion needs a proof that a registered DA verifier accepts.
+      values.adopterManagers.eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc:
+-        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.adopterManagers.eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328:
++        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
+      values.assertions.eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc.0:
+-        "0x5c052863a39f6926be64ad81a7004c1d7965e1b30886c1e76079818f061f14a6"
+      values.assertions.eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328:
++        ["0xc63eb80c9e89d88eed203d5de8497d02806fd17dbe4e2aa823aee6d4da2733c2"]
++++ severity: MEDIUM
+      values.registrationAllowlist.2:
+-        "eth:0xF31b02F47596AcC7328E9fb04aFc52Fe91Da6071"
+    }
+```
+
+```diff
+    contract AdminVerifierWhitelist (eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130) [phylax/AdminVerifierWhitelist] {
+    +++ description: Admin verifier that approves a manager registration only from the account a whitelist admin assigned to that adopter. Whitelist admins can also exclude an adopter, which blocks assignments until the exclusion's releaser lifts it. Assignments are checked only at registration.
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.0:
+-        {"assertionAdopter":"eth:0x4cbB3297eC90b2811d22Fe1A63B6F93CF03CcA52","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.1:
+-        {"assertionAdopter":"eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.4:
+-        {"assertionAdopter":"eth:0xdaA6eB4557F1AABBDEbBfb9A08BA0211C1316B2e","admin":"eth:0xF31b02F47596AcC7328E9fb04aFc52Fe91Da6071"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.9:
++        {"assertionAdopter":"eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.10:
++        {"assertionAdopter":"eth:0x74f3a56fed0C4369C6f3242e355b5DB4D9552D7E","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.11:
++        {"assertionAdopter":"eth:0x9396DCbf78fc526bb003665337C5E73b699571EF","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.12:
++        {"assertionAdopter":"eth:0xf0bb20865277aBd641a307eCe5Ee04E79073416C","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.13:
++        {"assertionAdopter":"eth:0xf9f7969C357ce6dfd7973098Ea0D57173592bCCa","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.14:
++        {"assertionAdopter":"eth:0x485Bde66Bb668a51f2372E34e45B1c6226798122","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
+    }
+```
+
+```diff
+    contract CredibleRegistry (eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70) [phylax/CredibleRegistry] {
+    +++ description: Records the last block a whitelisted builder marked as credible. isCredibleBlock() returns true from the marker to the end of that block and in calls with a zero gas price. Changes to the builder set and to the delay are timelocked for at least 3d.
++++ severity: HIGH
+      values.builders.1:
++        "eth:0x275065450ecB7F1b5f6919C4508029fb3Acd6aF4"
++++ severity: HIGH
+      values.builders.2:
++        "eth:0x1A169Cd7f2a7B49FaE36B474Fc53A5AbB14C7E8d"
+    }
+```
+
 Generated with discovered.json: 0xed976f8b989b440df229f0c7ffd4bfb371ad666e
 
 # Diff at Wed, 25 Nov 2026 14:02:31 GMT:
