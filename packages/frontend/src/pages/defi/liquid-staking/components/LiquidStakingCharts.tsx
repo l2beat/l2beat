@@ -133,7 +133,9 @@ export function LiquidStakingCharts({
           fullWidth
         />
       </RangeBar>
-      <div className="grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
+      {/* Isolated so the charts' loading and empty overlays (z-30, z-40)
+          stay under the stuck range bar as they scroll beneath it. */}
+      <div className="isolate grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
         <LiquidStakingTvlChart
           projects={projects}
           projectSeries={projectSeries}
