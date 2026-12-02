@@ -88,7 +88,12 @@ export function FlowsTile({
               { key: 'net', stroke: COLORS.net },
             ]}
             ariaLabel="Issuance and burn per day, with the net"
-            yAxis={{ format: formatEthShort }}
+            yAxis={{
+              domain: 'fit',
+              headroom: 0.04,
+              tickCount: 5,
+              format: formatEthShort,
+            }}
             renderTooltip={(row) => <FlowsTooltip row={row} />}
           />
         </ChartContainer>
