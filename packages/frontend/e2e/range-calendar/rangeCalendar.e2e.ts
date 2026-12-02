@@ -73,15 +73,16 @@ test('the year arrows only step to another year', async ({ page }) => {
   const { calendar, caption } = await openLastMonth(page)
   await caption.click()
   const years = calendar.getByRole('button', { name: /back to days/ })
+  const nextYear = calendar.getByRole('button', { name: 'Next year' })
+  // Last month is in the year before in January, so step to the latest year
+  while (await nextYear.isEnabled()) await nextYear.click()
   const year = (await years.innerText()).trim()
   await calendar.getByRole('button', { name: `January ${year}` }).click()
   await caption.click()
 
   // A year on from January would pass the last month, and stop short of it
   await expect(years).toHaveText(year)
-  await expect(
-    calendar.getByRole('button', { name: 'Next year' }),
-  ).toBeDisabled()
+  await expect(nextYear).toBeDisabled()
 })
 
 async function openLastMonth(page: Page) {
