@@ -20,6 +20,7 @@ export const sophon: ScalingProject = zkStackL2({
   chainId,
   discovery,
   addedAt: UnixTime(1734480000), // 2024-12-18T00:00:00Z
+  archivedAt: UnixTime(1795996800), // 2026-11-30, mainnet shutdown https://x.com/Sophon/status/2112253258030882831
   display: {
     name: 'Sophon',
     slug: 'sophon',
