@@ -24,10 +24,12 @@ export function OverpaySection() {
   })
   const tier = GAS_FEES_TIERS.find((t) => t === tierParam) ?? DEFAULT_TIER
   const [draft, setDraft] = useState(address)
-  // Checked on the first press of Check, then as the reader types. A value
-  // that came in the link was pressed for on the page it came from.
-  const [submitted, setSubmitted] = useState(address !== '')
-  const invalid = submitted && !isAddressInput(draft.trim())
+  // Set by a press of Check on a wrong value, and cleared as soon as the
+  // reader types a right one. A value that came in the link was pressed for
+  // on the page it came from.
+  const [invalid, setInvalid] = useState(
+    address !== '' && !isAddressInput(address),
+  )
   const { check, isFetching } = useOverpayCheck(
     isAddressInput(address) ? address : undefined,
     tier,
@@ -39,15 +41,18 @@ export function OverpaySection() {
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
-          setSubmitted(true)
           if (isAddressInput(value)) setAddress(value)
+          else setInvalid(true)
         }}
       >
         <OverpayAddressField
           size="lg"
           aria-label="Ethereum address or ENS name"
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            setDraft(e.target.value)
+            if (isAddressInput(e.target.value.trim())) setInvalid(false)
+          }}
           invalid={invalid}
           pending={isFetching}
         />

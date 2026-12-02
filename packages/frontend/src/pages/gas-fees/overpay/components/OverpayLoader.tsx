@@ -18,7 +18,10 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
       <p className="text-sm">
         <ProgressText progress={progress} />
       </p>
-      <div aria-hidden className="flex h-24 items-end gap-[2px]">
+      <div
+        aria-hidden
+        className="flex h-24 items-end gap-[2px] border-divider border-b"
+      >
         {Array.from({ length: MAX_TXS }, (_, slot) => {
           const tx = txs[MAX_TXS - 1 - slot]
           // Every other slot on phones, so a bar stays wider than a hairline
@@ -27,12 +30,7 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
             return (
               <span
                 key={`slot-${slot}`}
-                className={cn(
-                  'h-[3px] min-w-0 flex-1 rounded-full bg-brand/40 motion-safe:animate-tip-slot-wait',
-                  phoneHidden,
-                )}
-                // A wave running right to left, the way the strip fills
-                style={{ animationDelay: `${-((MAX_TXS - slot) % 40) * 40}ms` }}
+                className={cn('min-w-0 flex-1', phoneHidden)}
               />
             )
           }
