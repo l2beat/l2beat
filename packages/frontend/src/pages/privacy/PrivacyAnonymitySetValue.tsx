@@ -1,7 +1,6 @@
 import { formatInteger } from '@l2beat/shared-pure'
 import { Badge, badgeVariants } from '~/components/badge/Badge'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
-import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
 import { Callout } from '~/components/Callout'
 import {
   Tooltip,
@@ -12,6 +11,7 @@ import { anonymitySetCoverageNote } from '~/components/projects/sections/section
 import { UserIcon } from '~/icons/User'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
+import { trimTrailingZeros } from '~/utils/trimTrailingZeros'
 import { getAnonymitySetSyncingNote } from './summary/components/anonymitySetTooltip'
 
 interface Props {
@@ -34,7 +34,12 @@ export function PrivacyAnonymitySetValue({ anonymitySet, variant }: Props) {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <NotApplicableBadge />
+          <button
+            type="button"
+            className={badgeVariants({ type: 'gray', size: 'small' })}
+          >
+            N/A
+          </button>
         </TooltipTrigger>
         <TooltipContent className="max-w-[320px]">
           {anonymitySet.description}
@@ -61,7 +66,10 @@ export function PrivacyAnonymitySetValue({ anonymitySet, variant }: Props) {
   }
 
   const { series } = anonymitySet
-  const displayValue = formatInteger(anonymitySet.value)
+  const formatted = formatInteger(anonymitySet.value)
+  // The header drops padded zeros like its other counts; the table keeps its format.
+  const displayValue =
+    variant === 'header' ? trimTrailingZeros(formatted) : formatted
   const syncingNote = getAnonymitySetSyncingNote(anonymitySet)
   const coverageNote = anonymitySetCoverageNote(
     anonymitySet.coverage,

@@ -16,6 +16,19 @@ const BASE_PROPS = {
   },
 }
 
+const SERIES = {
+  id: '0.1-eth:100000000000000000',
+  projectId: 'tornado-cash',
+  bucketId: '0.1-eth',
+  label: '0.1 ETH',
+  compactLabel: '0.1 ETH',
+  headlineLabel: '0.1 ETH',
+  description: 'Unique depositors in the 0.1 ETH bucket.',
+  steps: ['Deposit 0.1 ETH.'],
+  minimumAmount: '100000000000000000',
+  sinceTimestamp: 0,
+}
+
 describe(PrivacyProjectStats.name, () => {
   it('renders N/A when TVL is not configured', () => {
     const html = renderStats({ hasTvl: false, totalValueLockedUsd: undefined })
@@ -47,9 +60,9 @@ describe(PrivacyProjectStats.name, () => {
       }),
     )
 
-    expect(html).toInclude('>Active relayers</span>')
-    expect(html).toInclude('>12</span>')
-    expect(html).toInclude('/ 30d')
+    const relayerTile = html.slice(html.indexOf('>Active relayers</span>'))
+    expect(relayerTile).toInclude('>12</span>')
+    expect(relayerTile).toInclude('/ 30d')
   })
 
   it('shows a zero active relayer count', () => {
@@ -114,7 +127,7 @@ describe(PrivacyProjectStats.name, () => {
     )
 
     expect(html).toInclude('Anonymity set')
-    expect(html).toInclude('N/A')
+    expect(html).toInclude('>N/A</button>')
     expect(html).toInclude('Live asset metrics')
   })
 
@@ -145,6 +158,12 @@ describe(PrivacyProjectStats.name, () => {
       createElement(PrivacyProjectStats, {
         ...BASE_PROPS,
         deposits: { total: 326_000, last7d: 1_300, last30d: 7_000 },
+        anonymitySet: {
+          status: 'available',
+          value: 2_000,
+          syncingLabels: [],
+          series: SERIES,
+        },
       }),
     )
 
@@ -152,6 +171,7 @@ describe(PrivacyProjectStats.name, () => {
     expect(html).toInclude('326\u200aK')
     expect(html).toInclude('1.3\u200aK')
     expect(html).toInclude('>7\u200aK')
+    expect(html).toInclude('>2\u200aK</span>')
     expect(html).not.toInclude('.00\u200aK')
   })
 
@@ -164,18 +184,7 @@ describe(PrivacyProjectStats.name, () => {
           status: 'available',
           value: 652,
           syncingLabels: [],
-          series: {
-            id: '0.1-eth:100000000000000000',
-            projectId: 'tornado-cash',
-            bucketId: '0.1-eth',
-            label: '0.1 ETH',
-            compactLabel: '0.1 ETH',
-            headlineLabel: '0.1 ETH',
-            description: 'Unique depositors in the 0.1 ETH bucket.',
-            steps: ['Deposit 0.1 ETH.'],
-            minimumAmount: '100000000000000000',
-            sinceTimestamp: 0,
-          },
+          series: SERIES,
         },
       }),
     )
