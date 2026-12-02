@@ -160,7 +160,9 @@ function RangeBar({ children }: { children: ReactNode }) {
     <div
       className={cn(
         'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2',
-        'md:mt-2 md:flex md:justify-end md:border-0 md:bg-background md:px-0 md:pt-2 md:pb-4',
+        // The page description above ends in 12px of padding, so -4px evens the
+        // gaps above and below the bar at 16px each.
+        'md:-mt-1 md:mb-2 md:flex md:justify-end md:border-0 md:bg-background md:px-0',
         // The strip is card-coloured, so the options take a card's track.
         isPhone && 'primary-card',
       )}
