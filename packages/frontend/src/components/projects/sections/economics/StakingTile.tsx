@@ -131,8 +131,8 @@ export function StakingTile({
 
 /**
  * The stake split across the protocols, the rest as "Other stakers". None
- * unless every tracked protocol has a share of the tile's day's stake, since
- * a missing one would land in "Other stakers".
+ * unless every protocol has a share of the tile's day's stake, since a
+ * missing one would land in "Other stakers".
  */
 function getParts(
   entries: LiquidStakingOverview['entries'],
@@ -142,11 +142,7 @@ function getParts(
   const protocols: Part[] = []
   for (const entry of entries) {
     const share = entry.stakedEthShare
-    if (!share) {
-      if (entry.isTracked) return undefined
-      continue
-    }
-    if (share.timestamp !== timestamp) return undefined
+    if (share?.timestamp !== timestamp) return undefined
     protocols.push({
       key: entry.id,
       name: entry.shortName ?? entry.name,
