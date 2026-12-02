@@ -1,3 +1,51 @@
+Generated with discovered.json: 0x03c9ba0eed07b222b8956f24cfeb3954eb39eb2b
+
+# Diff at Wed, 02 Dec 2026 15:48:40 GMT:
+
+- id: 5657995c
+- author: vincfurc (<10850139+vincfurc@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1795438771
+- current timestamp: 1796226300
+
+## Description
+
+Conduit Multisig 1: member added; threshold 4/10 → 4/11.
+SystemConfig: unsafe block signer rotated.
+Safe eth:0xFA58659F64a393A6E1A548ABc70Ad2CfE1e8f9Cb (a member of the 1/2 Safe that only receives the vault bridge tokens' yield): member removed; threshold 2/10 → 2/9.
+
+## Watched changes
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7"
+      values.multisigThreshold:
+-        "4 of 10 (40%)"
++        "4 of 11 (36%)"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0xb6e1f8B589A14B79DDD3aD7F0589AB548c70C174) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.unsafeBlockSigner:
+-        "eth:0x450A3A6AE85904cb4Aa0809Fb41E53B687a28397"
++        "eth:0xc4dBb3B8b5E562627a0C1D4120aa2a87d8b7F905"
+    }
+```
+
+```diff
+    contract Safe (eth:0xFA58659F64a393A6E1A548ABc70Ad2CfE1e8f9Cb) [GnosisSafe] {
+    +++ description: None
+      values.$members.8:
+-        "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277"
+      values.multisigThreshold:
+-        "2 of 10 (20%)"
++        "2 of 9 (22%)"
+    }
+```
+
 Generated with discovered.json: 0xaea37c7e036f762d50ab5531eba246bee0dda2f3
 
 # Diff at Mon, 23 Nov 2026 13:15:11 GMT:
