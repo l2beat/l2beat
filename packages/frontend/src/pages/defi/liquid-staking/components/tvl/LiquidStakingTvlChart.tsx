@@ -5,6 +5,7 @@ import { TvsChartUnitControls } from '~/components/chart/tvs/TvsChartUnitControl
 import type { ChartUnit } from '~/components/chart/types'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
+import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
 import {
@@ -258,6 +259,12 @@ export function LiquidStakingTvlChart({
               isPlaceholderData={isPlaceholderData}
               className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
               legend
+              legendLeading={
+                <ChartLegendToggleAll
+                  showAllSelected={showAllSelected}
+                  onToggleAll={toggleAllDataKeys}
+                />
+              }
               interactiveLegend={{
                 dataKeys: visibleKeys,
                 onItemClick: onLegendClick,

@@ -2,6 +2,8 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
+import { trackScrollFades } from '~/components/ScrollWithGradient'
+import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CheckIcon } from '~/icons/Check'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { cn } from '~/utils/cn'
@@ -38,21 +40,36 @@ export function LiquidStakingTvlRail({
   onToggleLayer: (layer: TvlLayer) => void
   onToggleAll: () => void
 }) {
+  // Below lg the chart's legend toggles the layers, so the rows only show
+  // the numbers.
+  const breakpoint = useBreakpoint()
+  const isToggleable =
+    breakpoint === undefined || ['lg', 'xl', '2xl'].includes(breakpoint)
   const inChosenUnit = latest && inUnit(latest, unit)
   const protocolLayers = layers.filter((layer) => layer.role === 'protocol')
   const liquidColors = protocolLayers.slice(0, 3).map((layer) => layer.fill)
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
-      active={visibleKeys.includes(layer.key)}
-      onClick={() => onToggleLayer(layer)}
+      active={!isToggleable || visibleKeys.includes(layer.key)}
+      onClick={isToggleable ? () => onToggleLayer(layer) : undefined}
       swatch={
-        <CheckSwatch
-          checked={visibleKeys.includes(layer.key)}
-          fill={layer.fill}
-          stroke={layer.stroke}
-          dashed={!!layer.strokeDasharray}
-        />
+        isToggleable ? (
+          <CheckSwatch
+            checked={visibleKeys.includes(layer.key)}
+            fill={layer.fill}
+            stroke={layer.stroke}
+            dashed={!!layer.strokeDasharray}
+          />
+        ) : (
+          <Swatch
+            className={cn(
+              layer.stroke && 'border',
+              layer.strokeDasharray && 'border-dashed',
+            )}
+            style={{ backgroundColor: layer.fill, borderColor: layer.stroke }}
+          />
+        )
       }
       label={layer.label}
       value={inChosenUnit && layer.value(inChosenUnit)}
@@ -110,7 +127,7 @@ export function LiquidStakingTvlRail({
           <button
             type="button"
             onClick={onToggleAll}
-            className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary"
+            className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary max-lg:hidden"
           >
             {showAllSelected ? 'Hide protocols' : 'Show protocols'}
           </button>
@@ -128,7 +145,10 @@ export function LiquidStakingTvlRail({
           {/* Beside the chart, the protocols fill the height the chart sets
               and scroll in it, so adding one doesn't stretch the card. With
               no height of their own (basis 0), they never set it. */}
-          <div className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}>
+          <div
+            ref={trackScrollFades}
+            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
+          >
             {protocolLayers.map(renderRow)}
           </div>
           <div
