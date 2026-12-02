@@ -9,9 +9,9 @@ Generated with discovered.json: 0xca95542b51f8851d7e01627332b7bef01c491905
 
 ## Description
 
-- CredibleRegistry: 2 builder EOAs added through the 3-day timelock (scheduled 2026-11-26, executed 2026-12-01). Neither has sent a transaction yet.
-- StateOracle: kpk Demo Fund (test token, no value) registered as an adopter with one assertion, under the demo manager EOA. ScenarioProxy had 14 assertions added and all of them removed again. One unverified adopter lost its manager and its assertion, and one account was removed from the registration allowlist.
-- AdminVerifierWhitelist: an unverified proxy assigned to the demo manager EOA. The kpkWETH "WETH Market" PoolV3, ether.fi's Liquid ETH vault, its ManagerWithMerkleVerification and its RolesAuthority assigned to the EOA that manages ScenarioProxy. None of these five is registered on the StateOracle. 3 assignments removed.
+- CredibleRegistry: 2 builder EOAs added through the 3-day timelock. Both are unused so far.
+- StateOracle: kpk Demo Fund (test token) registered as an adopter with one assertion. ScenarioProxy's test assertions were all removed. One test adopter and one allowlisted account removed.
+- AdminVerifierWhitelist: kpkWETH, an unverified proxy and three ether.fi Liquid ETH contracts (vault, manager, RolesAuthority) assigned to Phylax-side EOAs. None is registered on the StateOracle. 3 assignments removed.
 
 ## Watched changes
 
