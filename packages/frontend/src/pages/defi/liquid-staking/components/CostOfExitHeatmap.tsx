@@ -6,7 +6,12 @@ import {
   useRef,
   useState,
 } from 'react'
+import {
+  ChartContext,
+  type ChartMeta,
+} from '~/components/core/chart/ChartContext'
 import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
+import { ChartLegend } from '~/components/core/chart/ChartLegend'
 import { ChartLoader } from '~/components/core/chart/ChartLoader'
 import { ChartNoDataState } from '~/components/core/chart/ChartNoDataState'
 import { previousChartDataClassName } from '~/components/core/chart/ChartPreviousData'
@@ -40,6 +45,17 @@ import {
 } from '../costOfExitHeatmap'
 import { formatDays } from '../formatLiquidStaking'
 import { COST_OF_EXIT_METRIC, formatMetricDate } from '../liquidStakingMetrics'
+
+const LEGEND_META: ChartMeta = Object.fromEntries(
+  [...COST_OF_EXIT_BANDS, NO_PRICED_EXIT].map((band) => [
+    band.label,
+    {
+      label: band.label,
+      color: band.color,
+      indicatorType: { shape: 'square' },
+    },
+  ]),
+)
 
 const ROW_GAP = 3
 /** Between the labels and the rows. */
@@ -93,22 +109,10 @@ export function CostOfExitHeatmap({
           )}
         </div>
       )}
-      {/* Wraps rather than scrolls like other chart legends: every band is
-          needed to read the colours. */}
-      <div className="mt-2 flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1.5">
-        {[...COST_OF_EXIT_BANDS, NO_PRICED_EXIT].map((band) => (
-          <span
-            key={band.label}
-            className="flex items-center gap-[3px] whitespace-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px]"
-          >
-            <ChartDataIndicator
-              type={{ shape: 'square' }}
-              backgroundColor={band.color}
-            />
-            {band.label}
-          </span>
-        ))}
-      </div>
+      {/* The line charts' legend, so the two cards' legends line up. */}
+      <ChartContext.Provider value={{ meta: LEGEND_META }}>
+        <ChartLegend />
+      </ChartContext.Provider>
     </div>
   )
 }
@@ -274,10 +278,11 @@ function HeatmapPlot({
         style={{ height: AXIS_HEIGHT, marginLeft: plotLeft, width: plotWidth }}
         aria-hidden
       >
+        {/* 3px down puts the labels level with the line charts' beside it. */}
         {ticks.map((tick) => (
           <span
             key={tick.value}
-            className="-translate-x-1/2 absolute top-1.5 whitespace-nowrap font-medium text-label-value-12 text-secondary"
+            className="-translate-x-1/2 absolute top-[3px] whitespace-nowrap font-medium text-label-value-12 text-secondary"
             style={{ left: `${tick.left}%` }}
           >
             {tick.label}
