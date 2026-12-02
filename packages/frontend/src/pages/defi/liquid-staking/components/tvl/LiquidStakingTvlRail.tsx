@@ -76,9 +76,16 @@ export function LiquidStakingTvlRail({
       share={formatShare(latest && layer.value(latest), latest?.staked)}
     />
   )
+  // Flat stripes in the bar's order: a blend turns into its middle colour
+  // at this size.
   const liquidSwatch =
     liquidColors.length > 1
-      ? `linear-gradient(135deg, ${liquidColors.join(', ')})`
+      ? `linear-gradient(to right, ${liquidColors
+          .map((color, i) => {
+            const step = 100 / liquidColors.length
+            return `${color} ${i * step}% ${(i + 1) * step}%`
+          })
+          .join(', ')})`
       : (liquidColors[0] ?? 'var(--brand)')
 
   return (
