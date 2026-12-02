@@ -4,6 +4,7 @@ import { area, line } from 'd3-shape'
 import { useId, useState } from 'react'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { COLORS, nearestIndex, nonNullRuns } from './chart'
 import { formatSignedShare, formatUsdPrice } from './format'
 import {
@@ -35,9 +36,8 @@ export function PriceTile({
   const [hover, setHover] = useState<number | null>(null)
   const priced = days.filter((p) => p.ethPriceUsd !== null)
   const latest = priced.at(-1)
-  const first = priced[0]
 
-  if (!latest || !first || latest.ethPriceUsd === null) {
+  if (!latest || latest.ethPriceUsd === null) {
     return (
       <Tile area="price" label="ETH price">
         <TileTitle meta={rangeLabel}>ETH price</TileTitle>
@@ -52,7 +52,8 @@ export function PriceTile({
   const values = priced.map((p) => p.ethPriceUsd ?? 0)
   const lo = Math.min(...values)
   const hi = Math.max(...values)
-  const change = first.ethPriceUsd ? price / first.ethPriceUsd - 1 : null
+  const change = getChange(days)
+  const marketCap = `${formatCurrency(price * latest.totalSupply, 'usd')} market cap`
   const x = scaleLinear()
     .domain([days[0]?.timestamp ?? 0, days.at(-1)?.timestamp ?? 1])
     .range([1, width - 6])
@@ -79,7 +80,11 @@ export function PriceTile({
             <span className={TYPE.value}>{formatSignedShare(change, 1)}</span>
           ) : undefined
         }
-        sub={`${formatCurrency(price * latest.totalSupply, 'usd')} market cap`}
+        sub={
+          latest === days.at(-1)
+            ? marketCap
+            : `${marketCap}${DOT_SEPARATOR}${formatTimestamp(latest.timestamp)}`
+        }
       />
       <div
         ref={ref}
@@ -172,4 +177,11 @@ export function PriceTile({
       </div>
     </Tile>
   )
+}
+
+/** Over the whole window, so none when its first or last day has no price. */
+function getChange(days: EthSupplyDay[]): number | null {
+  const first = days[0]?.ethPriceUsd
+  const last = days.at(-1)?.ethPriceUsd
+  return days.length > 1 && first && last ? last / first - 1 : null
 }

@@ -45,32 +45,11 @@ export function StakingTile({
     )
   }
 
-  const colorOf = new Map(projectSeries.map((s) => [s.key, s.color]))
-  const protocols: Part[] = (liquidStaking?.entries ?? [])
-    .flatMap((entry) =>
-      entry.stakedEthShare
-        ? [
-            {
-              key: entry.id,
-              name: entry.shortName ?? entry.name,
-              share: entry.stakedEthShare.value,
-              color: colorOf.get(entry.id) ?? 'var(--secondary)',
-              icon: entry.icon,
-            },
-          ]
-        : [],
-    )
-    .sort((a, b) => b.share - a.share)
-  const tracked = protocols.reduce((s, p) => s + p.share, 0)
-  const parts: Part[] = [
-    ...protocols,
-    {
-      key: 'other',
-      name: 'Other stakers',
-      share: Math.max(0, 1 - tracked),
-      color: OTHER,
-    },
-  ]
+  const parts = getParts(
+    liquidStaking?.entries ?? [],
+    staking.timestamp,
+    new Map(projectSeries.map((s) => [s.key, s.color])),
+  )
 
   return (
     <Tile area="staking" label="Staking">
@@ -89,7 +68,7 @@ export function StakingTile({
           />
         )}
       </div>
-      {protocols.length > 0 && (
+      {parts && (
         <div className="mt-auto flex flex-col gap-3 pt-1">
           <div className={TYPE.label}>
             Staked ETH by liquid staking protocol
@@ -142,4 +121,42 @@ export function StakingTile({
       )}
     </Tile>
   )
+}
+
+/**
+ * The stake split across the protocols, the rest as "Other stakers". None
+ * unless every tracked protocol has a share of the tile's day's stake, since
+ * a missing one would land in "Other stakers".
+ */
+function getParts(
+  entries: LiquidStakingOverview['entries'],
+  timestamp: number,
+  colorOf: Map<string, string>,
+): Part[] | undefined {
+  const protocols: Part[] = []
+  for (const entry of entries) {
+    const share = entry.stakedEthShare
+    if (!share) {
+      if (entry.isTracked) return undefined
+      continue
+    }
+    if (share.timestamp !== timestamp) return undefined
+    protocols.push({
+      key: entry.id,
+      name: entry.shortName ?? entry.name,
+      share: share.value,
+      color: colorOf.get(entry.id) ?? 'var(--secondary)',
+      icon: entry.icon,
+    })
+  }
+  if (protocols.length === 0) return undefined
+  protocols.sort((a, b) => b.share - a.share)
+  const other = 1 - protocols.reduce((sum, p) => sum + p.share, 0)
+  if (other < 0) return undefined
+  return other > 0
+    ? [
+        ...protocols,
+        { key: 'other', name: 'Other stakers', share: other, color: OTHER },
+      ]
+    : protocols
 }

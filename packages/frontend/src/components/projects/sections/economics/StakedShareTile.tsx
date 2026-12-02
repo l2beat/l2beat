@@ -68,7 +68,11 @@ export function StakedShareTile({
     .x((p) => x(p.timestamp))
     .y0(height)
     .y1((p) => y(p.share))(points)
-  const change = latest.share - first.share
+  // Measured from a later day, the change would not span the labelled range.
+  const change =
+    first.timestamp === from && first !== latest
+      ? latest.share - first.share
+      : null
   const hovered = hover !== null ? points[hover] : undefined
 
   return (
@@ -77,9 +81,11 @@ export function StakedShareTile({
       <Figure
         value={formatShare(latest.share)}
         after={
-          <span className="font-medium text-label-value-14 tabular-nums">
-            {formatPoints(change)}
-          </span>
+          change !== null ? (
+            <span className="font-medium text-label-value-14 tabular-nums">
+              {formatPoints(change)}
+            </span>
+          ) : undefined
         }
         sub={`${formatEthShort(latest.share * latest.totalSupply)} of ${formatEthShort(latest.totalSupply)} ETH`}
       />
