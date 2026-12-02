@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x82d4510b8444df6de0656721e239038ec37a8035
+
+# Diff at Wed, 02 Dec 2026 09:34:44 GMT:
+
+- id: db362812
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1794571906
+- current timestamp: 1796203603
+
+## Description
+
+The resolver operator 0x4748…b664 moves its gateway URL from rop-v6.v6-prod.oxide.zk.money to rop-v6.zk.money, both on CloudFront under the zk.money domain.
+
+## Watched changes
+
+```diff
+    contract AccountMetadataRegistry (eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9) [zkmoney/AccountMetadataRegistry] {
+    +++ description: Stores user records (Aztec L2 address, keys, chosen resolver operator) and resolver operator entries. User records can be written by the user or by the RegistrationController. Anyone can register as a resolver operator.
+      values.resolverOperators.eth:0x4748f1359c4dFf0cfB7A36968C05cc314016b664.2:
+-        "https://rop-v6.v6-prod.oxide.zk.money/{sender}/{data}.json"
++        "https://rop-v6.zk.money/{sender}/{data}.json"
+    }
+```
+
 Generated with discovered.json: 0x3a0b8cc3956ec557b956974fc0bd788d8c9afd96
 
 # Diff at Wed, 18 Nov 2026 10:52:31 GMT:

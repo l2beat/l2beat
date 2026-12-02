@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xe07e3bb15b7aa2aa866292c65ca8ff1dffa96bd9
+
+# Diff at Wed, 02 Dec 2026 09:34:40 GMT:
+
+- id: c5b17dd1
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1795689399
+- current timestamp: 1796203565
+
+## Description
+
+The Gateway registers BNB Chain (chain id 56) as a third host chain, so the same KMS serves it. ConfidentialSwap's only market maker EOA delegates to MetaMask's EIP7702StatelessDeleGator 1.3.0. The two GnosisSafes with a new member are spam-tagged and unrelated.
+
+## Watched changes
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7"
+      values.multisigThreshold:
+-        "4 of 10 (40%)"
++        "4 of 11 (36%)"
+    }
+```
+
+```diff
+    contract Safe (eth:0x8c0E2c46F96756C49DBd6723F4C57a03a254B4B0) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x3F4b64Ddd8B2f5B3B0c7ba0f688D47f8Fb13A605"
+      values.multisigThreshold:
+-        "2 of 4 (50%)"
++        "2 of 5 (40%)"
+    }
+```
+
+```diff
+    EOA (eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe) {
+    +++ description: None
+      proxyType:
+-        "EOA"
++        "EIP7702 EOA"
+      sourceHashes:
++        ["0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"]
+      values:
++        {"$implementation":"eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B","delegationManager":"eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3","DOMAIN_VERSION":"1","eip712Domain":{"fields":"0x0f","name":"EIP7702StatelessDeleGator","version":"1","chainId":1,"verifyingContract":"eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe","salt":"0x0000000000000000000000000000000000000000000000000000000000000000","extensions":[]},"entryPoint":"eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032","getDeposit":0,"getDomainHash":"0x453a77b4f2a960fc023491780a7e261b19f544175efb54278e7c77c888c70542","getNonce":0,"NAME":"EIP7702StatelessDeleGator","PACKED_USER_OP_TYPEHASH":"0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18","VERSION":"1.3.0"}
+    }
+```
+
+```diff
+    contract GatewayConfig (zama:0xDE537Be194777A56f8B19d14079E6a78249390ab) [zama/GatewayConfig_v0_7_0] {
+    +++ description: Central configuration contract for the Zama Gateway. A KMS context snapshots node transaction senders, signers, and workflow thresholds; the owner can create new contexts, retune the thresholds of any live context, and destroy non-current contexts, which immediately invalidates them for decryption. Registered host chains can be disabled, re-enabled, or removed by the owner. Since v0.7.0 the owner can designate a priority coprocessor transaction sender whose single response finalizes coprocessor consensus in InputVerification and CiphertextCommits, making the coprocessor majority threshold inert, and coprocessor set and threshold updates are applied live without pausing InputVerification.
++++ description: Registered host chains and their host-chain FHEVMExecutor and ACL endpoints. Returned addresses belong to the listed host chain, not to the gateway chain; Ethereum entries are exposed as formatted cross-chain references in ethereumHostChains.
+      values.getHostChains.2:
++        {"chainId":56,"fhevmExecutorAddress":"zama:0x2bD8708Aab9DE5D65f52E351893878e4D6a0db25","aclAddress":"zama:0xf54F39596A0CADd7b6f3611053e710CC334f5bc9","name":"bsc","website":"https://bscscan.com"}
+    }
+```
+
 Generated with discovered.json: 0x9a1672987221c0dab8978ce198970bdda1e0070e
 
 # Diff at Thu, 26 Nov 2026 12:05:46 GMT:
