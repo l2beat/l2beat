@@ -258,6 +258,11 @@ export function LiquidStakingTvlChart({
               isLoading={isLoading}
               isPlaceholderData={isPlaceholderData}
               className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              // The hidden legend still matches the frame's
+              // :has(.chart-legend), so beside the rail the watermark and
+              // loader keep their places for a chart without one.
+              logoClassName="lg:group-has-[.chart-legend]:bottom-12"
+              loaderClassName="lg:group-has-[.chart-legend]:top-[calc(50%-5px)]"
               legend
               legendLeading={
                 <ChartLegendToggleAll
