@@ -181,5 +181,8 @@ export {
   WatchReader,
 } from './watch/WatchReader'
 export type { WatchContext, WatchTemplate } from './watch/WatchTemplate'
-export { watchDiffToMarkdown } from './watch/watchDiffToMarkdown'
+export {
+  watchDiffToLines,
+  watchDiffToMarkdown,
+} from './watch/watchDiffToMarkdown'
 export { isPendingItem, sortDeep, visitObjects } from './watch/watchedValue'
