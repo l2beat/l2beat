@@ -6,7 +6,7 @@ import type {
   PrivacyField,
   ProjectPrivacyAdversaries,
 } from '@l2beat/config'
-import { ProjectId } from '@l2beat/shared-pure'
+import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -88,6 +88,28 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
     expect(summary).not.toInclude('Value locked')
     expect(summary).not.toInclude('Deposits')
+  })
+
+  it('says how many deposits the anonymity set could attribute', () => {
+    const anonymitySet = ENTRY.summary.anonymitySet
+    assert(anonymitySet?.status === 'available')
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            ...anonymitySet,
+            coverage: { attributed: 90, total: 100 },
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      '- Anonymity set: 652 (0.1 ETH). Depositors were identified for 90 of 100 deposits (90%)',
+    )
   })
 
   it('keeps an anonymity set explanation when nothing else is tracked', () => {

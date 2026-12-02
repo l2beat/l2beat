@@ -1,7 +1,9 @@
 import type { PrivacySummaryValue, PrivacyWalkawayTest } from '@l2beat/config'
 import { assertUnreachable } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
+import { anonymitySetCoverageNote } from '~/components/projects/sections/sectionCopy'
 import type { RosetteValue } from '~/components/rosette/types'
+import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import type { PrivacyAdversariesSummary } from '~/server/features/privacy/types'
@@ -156,10 +158,16 @@ function formatTotalValueLocked({ summary, hasTvl }: ProjectPrivacyEntry) {
 
 function formatAnonymitySet(anonymitySet: PrivacyAnonymitySetSummary): string {
   switch (anonymitySet.status) {
-    case 'available':
-      return anonymitySet.series.headlineLabel
+    case 'available': {
+      const value = anonymitySet.series.headlineLabel
         ? `${formatCount(anonymitySet.value)} (${anonymitySet.series.headlineLabel})`
         : formatCount(anonymitySet.value)
+      const coverageNote = anonymitySetCoverageNote(
+        anonymitySet.coverage,
+        ANONYMITY_SET_WINDOW_DAYS,
+      )
+      return coverageNote ? `${value}. ${coverageNote}` : value
+    }
     case 'not-applicable':
       return `N/A. ${anonymitySet.description}`
     case 'too-small':
