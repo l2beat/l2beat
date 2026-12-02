@@ -9,7 +9,7 @@ Generated with discovered.json: 0x3ee55019b11dd87611331a3445abbf4aea5e24a3
 
 ## Description
 
-ArbFilteredTransactionsManager: filter list 6236 → 6275. 22 of the new entries target the frozen wallet holding most of the Green Bull (VLAD) memecoin supply, 16 of them trying to re-delegate it with EIP-7702 authorizations signed by its key. The other 17 are bot swap batches that all route through the Artificial Inu (AI) memecoin.
+ArbFilteredTransactionsManager: filter list 6236 → 6275. 22 of the new entries involve the frozen wallet holding most of the Green Bull (VLAD) memecoin supply, 16 of them trying to re-delegate it with EIP-7702 authorizations signed by its key. The other 17 are bot swap batches that all route through the Artificial Inu (AI) memecoin.
 
 ## Watched changes
 
