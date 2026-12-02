@@ -262,7 +262,7 @@ export const hinkal: BaseProject = {
       value: 'Partially reproducible',
       sentiment: 'warning',
       description:
-        'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The helper that builds the public inputs of each proof, the Emporium implementation, the apps and the enclave are closed.',
+        'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

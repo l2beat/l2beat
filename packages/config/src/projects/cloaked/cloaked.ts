@@ -71,15 +71,6 @@ export const cloaked: BaseProject = {
           source: 'https://clkd.xyz/docs/api-reference',
           checked: '2026-10-27',
         },
-        {
-          name: 'Cloaked agent skill',
-          icon: 'cloaked',
-          finding:
-            "Feeds every API response to the agent's AI provider, which sees each fresh address and transaction under the user's provider account.",
-          fix: 'Fetch addresses and history in a local tool and pass the model only what the user asks for.',
-          source:
-            'https://github.com/cloakedxyz/clkd-agent-skill/blob/6dbdff0fae94852011d5b45ada912d0dafcb2be7/references/receive.md#L5-L23',
-        },
       ],
     },
     trackedOn: ['ethereum'],

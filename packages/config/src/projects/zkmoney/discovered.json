@@ -1,6 +1,6 @@
 {
   "name": "zkmoney",
-  "timestamp": 1794572098,
+  "timestamp": 1796203599,
   "configHash": "0xecec7778b303e21fe15a35b3893d022506f3ecec150288e8b32e2b55644c5957",
   "entries": [
     {
@@ -1043,7 +1043,7 @@
               "91380317572347884033234557058971661735677496832042332515746246346312091580181"
             ],
             "0x1847cc9b9248ca3a57e3c90c91188c2c41262b860b6be229966d843956f00ae7",
-            "https://rop-v6.v6-prod.oxide.zk.money/{sender}/{data}.json",
+            "https://rop-v6.zk.money/{sender}/{data}.json",
             "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
           ]
         }
@@ -2258,7 +2258,7 @@
     "zkmoney/UnprocessedDepositRefundVerifier": "0x973590db53f201980888f82d4c8ccc44430edb76a016489d94d133c448daaf8d",
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
-  "usedBlockNumbers": { "ethereum": 26405973 },
+  "usedBlockNumbers": { "ethereum": 26541527 },
   "permissionsConfigHash": "0x60d7677d3e8ec52df80ea33848cb8348b3af7871c21ffa59f693ad708cb59bfb",
   "permissions": {
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
