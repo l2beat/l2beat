@@ -132,6 +132,12 @@ export const searchBarPages = withIndex([
           href: '/gas-fees',
           tags: ['pages', 'gas', 'fees', 'costs', 'transaction', 'tips'],
         },
+        {
+          category: 'other' as const,
+          name: 'How much did I overpay?',
+          href: '/gas-fees/overpay',
+          tags: ['pages', 'gas', 'fees', 'tips', 'overpay', 'address', 'ens'],
+        },
       ]
     : []),
   {

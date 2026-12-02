@@ -33,13 +33,12 @@ import {
   resolveAddress,
   type SentTxs,
 } from '../../utils/overpay/readSentTxs'
-import { Eyebrow } from '../Eyebrow'
 import { OverpayLoader, type OverpayProgress } from './OverpayLoader'
 import { TIER_LABELS } from './tiers'
 
 /** An ENS name: labels and dots, ending in a top-level name */
 const ENS_NAME = /^[^\s.]+(\.[^\s.]+)+$/
-/** The same year as the page's yearly figure */
+/** The same year as the gas fees page's yearly figure */
 const LOOKBACK_SECONDS = 365 * UnixTime.DAY
 const STALE_MS = 5 * 60_000
 const ROWS_SHOWN = 8
@@ -57,8 +56,9 @@ export function OverpaySection() {
   const checked = isAddressInput(addressParam) ? addressParam : undefined
   const tier = toTier(tierParam)
   const [draft, setDraft] = useState(addressParam)
-  // Checked on the first press of Check, then as the reader types
-  const [submitted, setSubmitted] = useState(false)
+  // Checked on the first press of Check, then as the reader types. A value
+  // that came in the link was pressed for on the page it came from.
+  const [submitted, setSubmitted] = useState(addressParam !== '')
   const invalid = submitted && !isAddressInput(draft.trim())
   const checkKey = checked?.toLowerCase()
   const [progress, setProgress] = useState<{
@@ -100,14 +100,7 @@ export function OverpaySection() {
         : { stage: 'reading', txs: [] }
 
   return (
-    <section className="flex flex-col gap-4 border-divider border-t pt-6">
-      <div className="flex flex-col gap-1">
-        <Eyebrow>Your overtipping</Eyebrow>
-        <p className="text-sm">
-          Paste an Ethereum address or ENS name to see what its transactions
-          tipped above our estimated tip at the time.
-        </p>
-      </div>
+    <section className="flex flex-col gap-4">
       <form
         className="flex gap-2"
         onSubmit={(e) => {
@@ -126,14 +119,14 @@ export function OverpaySection() {
           spellCheck={false}
           autoComplete="off"
           className={cn(
-            'h-10 min-w-0 flex-1 rounded-lg border border-divider bg-surface-primary px-3 font-mono text-primary text-sm outline-none placeholder:text-secondary focus:border-brand',
+            'h-12 min-w-0 flex-1 rounded-lg border border-divider bg-surface-primary px-3 font-mono text-base text-primary outline-none placeholder:text-secondary focus:border-brand',
             invalid && 'border-negative focus:border-negative',
           )}
         />
         <button
           type="submit"
           disabled={isFetching}
-          className="h-10 rounded-lg bg-brand px-5 font-bold text-sm text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+          className="h-12 rounded-lg bg-brand px-6 font-bold text-base text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isFetching ? 'Checking…' : 'Check'}
         </button>

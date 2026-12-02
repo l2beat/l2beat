@@ -1,3 +1,4 @@
+import type { GasFeesWallet } from '@l2beat/database'
 import { ProjectId } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { getGasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStats'
@@ -57,15 +58,21 @@ export async function getGasFeesData(
         upgrades: getGasFeesUpgrades(ethereum?.milestones ?? []),
         tipping,
         stats,
-        walletIcons: {
-          Ambire: manifest.getUrl('/icons/ambire.png'),
-          MetaMask: manifest.getUrl('/icons/metamask.png'),
-          Rabby: manifest.getUrl('/icons/rabby.png'),
-        },
+        walletIcons: getWalletIcons(manifest),
         chartRange,
         tableRange,
         queryState: helpers.dehydrate(),
       },
     },
+  }
+}
+
+export function getWalletIcons(
+  manifest: Manifest,
+): Record<GasFeesWallet, string> {
+  return {
+    Ambire: manifest.getUrl('/icons/ambire.png'),
+    MetaMask: manifest.getUrl('/icons/metamask.png'),
+    Rabby: manifest.getUrl('/icons/rabby.png'),
   }
 }
