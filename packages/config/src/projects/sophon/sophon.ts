@@ -54,6 +54,7 @@ export const sophon: ScalingProject = zkStackL2({
     gasTokens: ['SOPH'],
     explorerUrl: 'https://explorer.sophon.xyz',
     sinceTimestamp: UnixTime(1729531437),
+    untilTimestamp: UnixTime(1795996800), // archivedAt
     apis: [
       {
         type: 'rpc',
