@@ -1,6 +1,5 @@
 import { sortBySeverity } from '@l2beat/discovery'
 import React, { type ReactNode } from 'react'
-import type { ClassifiedWatch } from '../../../watch-monitor/api/WatchMonitorController'
 import { getQuickAccess } from '../../utils/getQuickAccess'
 import type { DashboardProject } from '../props/getDashboardProjects'
 import { Diff } from './components/Diff'
@@ -11,7 +10,7 @@ import {
   type GroupingProjectConfig,
   groupProjects,
 } from './groupProjects'
-import { WatchSection } from './WatchSection'
+import { WatchSection, type WatchSectionData } from './WatchSection'
 
 const DASHBOARD_PATH = '/status/discovery'
 
@@ -25,7 +24,7 @@ interface DashboardPageProps {
   groups: Group[]
   projectsWithHighSeverityChanges: Set<string>
   // Undefined when the WatchMonitor module is disabled.
-  watches: ClassifiedWatch[] | undefined
+  watches: WatchSectionData | undefined
   selectedEmoji?: string
 }
 
@@ -656,7 +655,7 @@ export function renderDashboardPage(
   projectConfigs: GroupingProjectConfig[],
   projectsWithHighSeverityChanges: Set<string>,
   deployment: DashboardDeployment,
-  watches: ClassifiedWatch[] | undefined,
+  watches: WatchSectionData | undefined,
   selectedEmoji?: string,
 ) {
   const groups = groupProjects(projects, projectConfigs)

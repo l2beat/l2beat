@@ -62,13 +62,10 @@ const CHIPS: Record<WatchStatusKind, ChipStyle> = {
   'up-to-date': { label: 'QUIET', ...QUIET_CHIP_COLORS },
 }
 
-export function WatchSection({ watches }: { watches: ClassifiedWatch[] }) {
-  const sorted = [...watches].sort(compareWatches)
-  const withChanges = watches.filter((w) => w.status === 'changes').length
-  const withErrors = watches.filter(
-    (w) => w.status === 'failed' || w.status === 'stale',
-  ).length
+// Loading watches can fail on its own; the project groups still render.
+export type WatchSectionData = ClassifiedWatch[] | 'unavailable'
 
+export function WatchSection({ watches }: { watches: WatchSectionData }) {
   return (
     <section
       style={{
@@ -109,52 +106,76 @@ export function WatchSection({ watches }: { watches: ClassifiedWatch[] }) {
             </span>
             <span>Watches (offchain)</span>
           </div>
-          <SectionSummary withChanges={withChanges} withErrors={withErrors} />
+          <SectionSummary watches={watches} />
         </summary>
-        {sorted.length === 0 ? (
-          <div style={{ color: '#6b7280', fontSize: '13px' }}>
-            No public watches configured
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {sorted.map((watch, index) => (
-              <WatchRow
-                key={watch.location.name}
-                watch={watch}
-                isFirst={index === 0}
-              />
-            ))}
-          </div>
-        )}
+        <WatchList watches={watches} />
       </details>
     </section>
   )
 }
 
-function SectionSummary(props: { withChanges: number; withErrors: number }) {
-  const parts: string[] = []
-  if (props.withChanges > 0) {
-    parts.push(`Changes in ${props.withChanges} ${plural(props.withChanges)}`)
+function WatchList({ watches }: { watches: WatchSectionData }) {
+  if (watches === 'unavailable') {
+    return (
+      <div style={{ color: '#ff5a64', fontSize: '13px' }}>
+        Could not load watch status. See the backend logs.
+      </div>
+    )
   }
-  if (props.withErrors > 0) {
-    parts.push(`${props.withErrors} ${plural(props.withErrors)} failing`)
+  if (watches.length === 0) {
+    return (
+      <div style={{ color: '#6b7280', fontSize: '13px' }}>
+        No public watches configured
+      </div>
+    )
+  }
+  const sorted = [...watches].sort(compareWatches)
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      {sorted.map((watch, index) => (
+        <WatchRow
+          key={watch.location.name}
+          watch={watch}
+          isFirst={index === 0}
+        />
+      ))}
+    </div>
+  )
+}
+
+function SectionSummary({ watches }: { watches: WatchSectionData }) {
+  if (watches === 'unavailable') {
+    return <SummaryText color="#ff5a64" text="Watch status unavailable" />
+  }
+  const withErrors = countWatches(watches, ['failed', 'stale'])
+  const withChanges = countWatches(watches, ['changes'])
+  // No comparable observation, so not a clean result either.
+  const unchecked = countWatches(watches, [
+    'awaiting-refresh',
+    'never-run',
+    'disabled',
+  ])
+  const parts: string[] = []
+  if (withChanges > 0) {
+    parts.push(`Changes in ${withChanges} ${plural(withChanges)}`)
+  }
+  if (withErrors > 0) {
+    parts.push(`${withErrors} ${plural(withErrors)} failing`)
+  }
+  if (unchecked > 0) {
+    parts.push(`${unchecked} not checked`)
+  }
+  if (parts.length === 0) {
+    return <SummaryText color="#6b7280" text="No changes detected" />
   }
   const color =
-    props.withErrors > 0
-      ? '#ff5a64'
-      : props.withChanges > 0
-        ? '#ffb155'
-        : '#6b7280'
+    withErrors > 0 ? '#ff5a64' : withChanges > 0 ? '#ffb155' : '#ffe67a'
+  return <SummaryText color={color} text={parts.join(' · ')} />
+}
+
+function SummaryText({ color, text }: { color: string; text: string }) {
   return (
-    <span
-      style={{
-        fontSize: '12px',
-        color,
-        fontWeight: parts.length > 0 ? 600 : 400,
-      }}
-    >
-      {parts.length > 0 ? parts.join(' · ') : 'No changes detected'}
-    </span>
+    <span style={{ fontSize: '12px', color, fontWeight: 600 }}>{text}</span>
   )
 }
 
@@ -210,9 +231,11 @@ function WatchRowHeader({
       `${watch.pending.changedPaths} changed`,
     )
   }
-  details.push(
-    `last success ${formatTimestamp(watch.record?.timestamp ?? null)}`,
-  )
+  // Disabled and never-run watches publish no record, so there is no
+  // timestamp to claim either way.
+  if (watch.record !== undefined) {
+    details.push(`last success ${formatTimestamp(watch.record.timestamp)}`)
+  }
 
   return (
     <div
@@ -330,6 +353,13 @@ function formatTimestamp(timestamp: UnixTime | null): string {
     return 'never'
   }
   return UnixTime.toDate(timestamp).toISOString().replace('.000Z', 'Z')
+}
+
+function countWatches(
+  watches: ClassifiedWatch[],
+  statuses: WatchStatusKind[],
+): number {
+  return watches.filter((watch) => statuses.includes(watch.status)).length
 }
 
 function plural(count: number): string {

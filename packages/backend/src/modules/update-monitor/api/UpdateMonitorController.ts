@@ -1,3 +1,4 @@
+import type { Logger } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import type { Database } from '@l2beat/database'
 import type { ConfigReader, ConfigRegistry } from '@l2beat/discovery'
@@ -15,6 +16,7 @@ import {
   renderDashboardPage,
 } from './view/DashboardPage'
 import type { GroupingProjectConfig } from './view/groupProjects'
+import type { WatchSectionData } from './view/WatchSection'
 
 export interface PublicWatchSource {
   getPublicWatchStatuses(): Promise<ClassifiedWatch[]>
@@ -31,6 +33,7 @@ export class UpdateMonitorController {
     deployment: DashboardDeployment,
     // Undefined when the WatchMonitor module is disabled.
     private readonly watchSource: PublicWatchSource | undefined,
+    private readonly logger: Logger,
   ) {
     this.deployment = deployment
     this.onDiskConfigs = this.configReader
@@ -43,7 +46,7 @@ export class UpdateMonitorController {
   async getDiscoveryDashboard(selectedEmoji?: string): Promise<string> {
     const { projects, projectConfigs, projectsWithHighSeverityChanges } =
       await this.getDiscoveryDashboardData()
-    const watches = await this.watchSource?.getPublicWatchStatuses()
+    const watches = await this.getWatchSectionData()
     return renderDashboardPage(
       projects,
       projectConfigs,
@@ -52,6 +55,19 @@ export class UpdateMonitorController {
       watches,
       selectedEmoji,
     )
+  }
+
+  // A watch failure must not take down the project groups the page exists for.
+  private async getWatchSectionData(): Promise<WatchSectionData | undefined> {
+    if (this.watchSource === undefined) {
+      return undefined
+    }
+    try {
+      return await this.watchSource.getPublicWatchStatuses()
+    } catch (error) {
+      this.logger.error('Failed to load watch statuses', error)
+      return 'unavailable'
+    }
   }
 
   async getDiscoveryDashboardMarkdown(selectedEmoji?: string): Promise<string> {

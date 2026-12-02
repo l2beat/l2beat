@@ -108,6 +108,7 @@ export function createUpdateMonitorModule({
           config.watchMonitor.disabledWatches,
         )
       : undefined,
+    logger.for('UpdateMonitorController'),
   )
   const updateMonitorRouter = createUpdateMonitorRouter(updateMonitorController)
 

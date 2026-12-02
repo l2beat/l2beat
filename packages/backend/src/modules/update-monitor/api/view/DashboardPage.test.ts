@@ -44,6 +44,46 @@ describe(renderDashboardPage.name, () => {
       expect(html.includes('No public watches configured')).toEqual(true)
     })
 
+    it('keeps project groups and flags the section when watches fail to load', () => {
+      const html = renderDashboardPage(
+        [{ name: 'railgun', changes: {} }],
+        [],
+        new Set(),
+        DEPLOYMENT,
+        'unavailable',
+      )
+
+      expect(html.includes('RAILGUN')).toEqual(true)
+      expect(html.includes('Watch status unavailable')).toEqual(true)
+      expect(html.includes('No changes detected')).toEqual(true)
+    })
+
+    it('does not report unchecked watches as a clean result', () => {
+      const html = renderDashboardPage([], [], new Set(), DEPLOYMENT, [
+        quietWatch('quiet-watch'),
+        disabledWatch('disabled-watch'),
+      ])
+
+      const sectionHeader = html.slice(
+        html.indexOf('Watches (offchain)'),
+        html.indexOf('quiet-watch'),
+      )
+      expect(sectionHeader.includes('1 not checked')).toEqual(true)
+      expect(sectionHeader.includes('No changes detected')).toEqual(false)
+    })
+
+    it('claims no last success for a watch that publishes no record', () => {
+      const html = renderDashboardPage([], [], new Set(), DEPLOYMENT, [
+        disabledWatch('disabled-watch'),
+        failedWatch('failed-watch'),
+      ])
+
+      expect(html.includes('Disabled · last success')).toEqual(false)
+      expect(
+        html.includes('Failed (no successful run) · last success never'),
+      ).toEqual(true)
+    })
+
     it('renders a pending diff as colored unified-diff lines', () => {
       const html = renderDashboardPage([], [], new Set(), DEPLOYMENT, [
         changedWatch('sequencer-docs'),
@@ -155,6 +195,15 @@ function failedWatch(name: string): ClassifiedWatch {
   return {
     location: { name, kind: 'global', path: `/watches/${name}` },
     status: 'failed',
+    record: { ...record(name), timestamp: null, values: null },
+    pending: undefined,
+  }
+}
+
+function disabledWatch(name: string): ClassifiedWatch {
+  return {
+    location: { name, kind: 'global', path: `/watches/${name}` },
+    status: 'disabled',
     record: undefined,
     pending: undefined,
   }
