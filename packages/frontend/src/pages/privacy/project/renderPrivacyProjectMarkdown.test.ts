@@ -7,7 +7,7 @@ import type {
   PrivacyField,
   ProjectPrivacyAdversaries,
 } from '@l2beat/config'
-import { ProjectId } from '@l2beat/shared-pure'
+import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -34,6 +34,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(summary).toInclude(
       '- Value locked: $412.00 M (+1.50% compared to seven days ago)',
+      '- Anonymity set: 652 (0.1 ETH)',
       '- Assets tracked: 1',
       '- Buckets tracked: 2',
       '- Deposits 7d: 120 (-3.00% compared to the previous seven days)',
@@ -74,7 +75,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         ...ENTRY,
         hasTvl: false,
         bucketCount: 0,
-        summary: { ...ENTRY.summary, relayerStat: undefined },
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: { status: 'unavailable' },
+          relayerStat: undefined,
+        },
       }),
       'Summary',
     )
@@ -84,6 +89,51 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
     expect(summary).not.toInclude('Value locked')
     expect(summary).not.toInclude('Deposits')
+  })
+
+  it('says how many deposits the anonymity set could attribute', () => {
+    const anonymitySet = ENTRY.summary.anonymitySet
+    assert(anonymitySet?.status === 'available')
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            ...anonymitySet,
+            coverage: { attributed: 90, total: 100 },
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      '- Anonymity set: 652 (0.1 ETH). Depositors were identified for 90 of 100 deposits (90%)',
+    )
+  })
+
+  it('keeps an anonymity set explanation when nothing else is tracked', () => {
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        hasTvl: false,
+        bucketCount: 0,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            status: 'not-applicable',
+            description: 'Each payment goes to a fresh address.',
+          },
+          relayerStat: undefined,
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude('- Anonymity set:')
+    expect(summary).toInclude('Each payment goes to a fresh address.')
+    expect(summary).toInclude('- Live asset metrics: Not tracked.')
   })
 
   it('marks value locked as not applicable when only flows are tracked', () => {
@@ -732,6 +782,24 @@ const ENTRY: ProjectPrivacyEntry = {
     totalValueLockedUsd: 412_000_000,
     totalValueLockedChange7d: 0.015,
     deposits: { total: 98_000, last7d: 120, change7d: -0.03, last30d: 540 },
+    anonymitySet: {
+      status: 'available',
+      value: 652,
+      syncingLabels: [],
+      series: {
+        id: '0.1-eth:100000000000000000',
+        projectId: 'tornado-cash',
+        bucketId: '0.1-eth',
+        label: '0.1 ETH',
+        compactLabel: '0.1 ETH',
+        headlineLabel: '0.1 ETH',
+        description: 'Unique depositors in the 0.1 ETH bucket.',
+        steps: ['Deposit 0.1 ETH.'],
+        minimumAmount: '100000000000000000',
+        sinceTimestamp: 0,
+      },
+    },
+    anonymitySetType: 'deposits',
     relayerStat: { kind: 'activeRelayers', value: 7 },
   },
   isUnderReview: false,
