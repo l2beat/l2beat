@@ -252,6 +252,8 @@ const PENDING_DATA_FIXES: Record<string, string> = {
     'kinto-K reads the chain',
   'archivedChainWithoutCutoff kroma - chainConfig.untilTimestamp=unset':
     'KRO, M-BTC, WEMIX.e read the chain',
+  'archivedChainWithoutCutoff sophon - chainConfig.untilTimestamp=unset':
+    'archived in #14255; its 14 escrowed tokens read the chain',
   'archivedChainWithoutCutoff real - chainConfig.untilTimestamp=unset':
     'real-USDC-1 reads the chain',
   'archivedChainWithoutCutoff treasure - chainConfig.untilTimestamp=unset':
