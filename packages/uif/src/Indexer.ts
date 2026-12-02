@@ -15,13 +15,12 @@ import type {
 } from './reducer/types/IndexerEffect'
 import type { IndexerState } from './reducer/types/IndexerState'
 
-export const DEFAULT_HEARTBEAT_INTERVAL_MS = 30 * 60_000
+const HEARTBEAT_INTERVAL_MS = 30 * 60_000
 
 export interface IndexerOptions {
   tickRetryStrategy?: RetryStrategy
   updateRetryStrategy?: RetryStrategy
   invalidateRetryStrategy?: RetryStrategy
-  heartbeatIntervalMs?: number
 }
 
 export abstract class Indexer {
@@ -165,7 +164,6 @@ export abstract class Indexer {
   private readonly tickRetryStrategy: RetryStrategy
   private readonly updateRetryStrategy: RetryStrategy
   private readonly invalidateRetryStrategy: RetryStrategy
-  private readonly heartbeatIntervalMs: number
 
   constructor(
     protected logger: Logger,
@@ -187,8 +185,6 @@ export abstract class Indexer {
       options?.updateRetryStrategy ?? Indexer.getDefaultRetryStrategy()
     this.invalidateRetryStrategy =
       options?.invalidateRetryStrategy ?? Indexer.getDefaultRetryStrategy()
-    this.heartbeatIntervalMs =
-      options?.heartbeatIntervalMs ?? DEFAULT_HEARTBEAT_INTERVAL_MS
   }
 
   get safeHeight(): number {
@@ -438,13 +434,10 @@ export abstract class Indexer {
   }
 
   private startHeartbeat(): void {
-    if (this.heartbeatIntervalMs <= 0) {
-      return
-    }
     this.logHeartbeat()
     const interval = setInterval(
       () => this.logHeartbeat(),
-      this.heartbeatIntervalMs,
+      HEARTBEAT_INTERVAL_MS,
     )
     // object will not require the Node.js event loop to remain active
     // nodejs.org/api/timers.html#timers_timeout_unref

@@ -258,7 +258,9 @@ describe(Indexer.name, () => {
   })
 
   describe('heartbeat', () => {
-    it('logs Heartbeat on start and periodically at heartbeatIntervalMs', async () => {
+    const HEARTBEAT_MS = 30 * 60_000
+
+    it('logs Heartbeat on start and every 30 minutes', async () => {
       const clock = install()
       const entries: LogEntry[] = []
       const logger = new Logger({
@@ -272,9 +274,7 @@ describe(Indexer.name, () => {
       })
 
       try {
-        const indexer = new InitTestIndexer({ safeHeight: 42 }, logger, {
-          heartbeatIntervalMs: 1000,
-        })
+        const indexer = new InitTestIndexer({ safeHeight: 42 }, logger)
         await indexer.start()
 
         const heartbeats = () =>
@@ -288,7 +288,7 @@ describe(Indexer.name, () => {
           safeHeight: 0,
         })
 
-        await clock.tickAsync(1000)
+        await clock.tickAsync(HEARTBEAT_MS)
 
         expect(heartbeats()).toHaveLength(2)
         expect(heartbeats()[1]?.parameters).toEqual({
@@ -298,7 +298,7 @@ describe(Indexer.name, () => {
           safeHeight: 42,
         })
 
-        await clock.tickAsync(2000)
+        await clock.tickAsync(2 * HEARTBEAT_MS)
 
         expect(heartbeats()).toHaveLength(4)
       } finally {
@@ -321,41 +321,13 @@ describe(Indexer.name, () => {
 
       Indexer.setMetricsEnabled(false)
       try {
-        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger, {
-          heartbeatIntervalMs: 1000,
-        })
+        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger)
         await indexer.start()
-        await clock.tickAsync(3000)
+        await clock.tickAsync(3 * HEARTBEAT_MS)
 
         expect(entries.filter((e) => e.message === 'Heartbeat')).toHaveLength(0)
       } finally {
         Indexer.setMetricsEnabled(true)
-        clock.uninstall()
-      }
-    })
-
-    it('does not log Heartbeat when heartbeatIntervalMs is 0', async () => {
-      const clock = install()
-      const entries: LogEntry[] = []
-      const logger = new Logger({
-        level: 'INFO',
-        transports: [
-          {
-            log: (entry) => entries.push(entry),
-            flush: () => {},
-          },
-        ],
-      })
-
-      try {
-        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger, {
-          heartbeatIntervalMs: 0,
-        })
-        await indexer.start()
-        await clock.tickAsync(3000)
-
-        expect(entries.filter((e) => e.message === 'Heartbeat')).toHaveLength(0)
-      } finally {
         clock.uninstall()
       }
     })
