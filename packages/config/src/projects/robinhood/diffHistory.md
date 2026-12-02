@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x3ee55019b11dd87611331a3445abbf4aea5e24a3
+
+# Diff at Tue, 01 Dec 2026 21:51:27 GMT:
+
+- id: 215f4e8a
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795716090
+- current timestamp: 1796161680
+
+## Description
+
+ArbFilteredTransactionsManager: filter list 6236 → 6275. 22 of the new entries target the frozen wallet holding most of the Green Bull (VLAD) memecoin supply, 16 of them trying to re-delegate it with EIP-7702 authorizations signed by its key. The other 17 are bot swap batches that all route through the Artificial Inu (AI) memecoin.
+
+## Watched changes
+
+```diff
+    contract ArbFilteredTransactionsManager (robinhood:0x0000000000000000000000000000000000000074) [N/A] {
+    +++ description: ArbOS 61 transaction-filtering precompile. An authorized filterer registers tx hashes here; the state transition function then forcibly fails those transactions, including force-included ones, without delay.
+      values.filteredTransactionsAdded:
+-        6236
++        6275
+    }
+```
+
 Generated with discovered.json: 0x83fbf8d4f685f7c8ad396598eb6c1161aba534f5
 
 # Diff at Thu, 26 Nov 2026 18:13:37 GMT:

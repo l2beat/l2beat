@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x2c400f93df7859f9b6a32734fecf0d01015d0d8c
+
+# Diff at Tue, 01 Dec 2026 21:50:58 GMT:
+
+- id: e79613a8
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795716090
+- current timestamp: 1796161680
+
+## Description
+
+SequencerInbox `sequencerVersion` 0x00 → 0x88: batches are DAC certificates again since 2026-11-30.
+
+## Watched changes
+
+```diff
+    contract SequencerInbox (arb1:0xE6a92Ae29E24C343eE66A2B3D3ECB783d65E4a3C) [orbitstack/SequencerInbox_Espresso] {
+    +++ description: The Espresso TEE sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.sequencerVersion:
+-        "0x00"
++        "0x88"
+    }
+```
+
 Generated with discovered.json: 0x799830fe480ab495e315159217e5727bc8607a87
 
 # Diff at Thu, 26 Nov 2026 18:09:44 GMT:
