@@ -44,8 +44,8 @@ describe(calculateCalldataGasUsed.name, () => {
       const zeroBytes = dataLength - nonZeroBytes
       const standardCalldata = 16 * nonZeroBytes + 4 * zeroBytes
 
-      // Set gasUsed high enough to ensure compute >= 1.5 * standardCalldata
-      const compute = 1.5 * standardCalldata
+      // Set gasUsed high enough to ensure compute > 1.5 * standardCalldata
+      const compute = 1.5 * standardCalldata + 1
       const gasUsed = standardCalldata + 21000 + compute
 
       const result = calculateCalldataGasUsed(
@@ -59,6 +59,25 @@ describe(calculateCalldataGasUsed.name, () => {
       )
 
       expect(result).toEqual(standardCalldata)
+    })
+
+    it('returns floor calldata cost when the tx paid exactly the floor', () => {
+      const dataLength = 100
+      const nonZeroBytes = 60
+      const zeroBytes = dataLength - nonZeroBytes
+      const floorCalldata = 40 * nonZeroBytes + 10 * zeroBytes
+
+      const result = calculateCalldataGasUsed(
+        tx({
+          block_number: blockNumber,
+          block_time: blockTimestamp,
+          data_length: dataLength,
+          non_zero_bytes: nonZeroBytes,
+          gas_used: 21000 + floorCalldata,
+        }),
+      )
+
+      expect(result).toEqual(floorCalldata)
     })
 
     it('returns higher calldata cost when compute is lower than threshold', () => {
