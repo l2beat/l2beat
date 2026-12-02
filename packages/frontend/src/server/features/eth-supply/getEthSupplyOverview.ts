@@ -111,10 +111,7 @@ function getStaking(
   }
 }
 
-/**
- * Made-up, deterministic rows over the real date range, as the indexer
- * stores them: the last row is yesterday's start, which ends the day before.
- */
+/** Made-up, deterministic rows over the real date range, up to yesterday's. */
 function getMockEthSupplyOverview(
   now: UnixTime,
 ): EthSupplyOverview | undefined {
@@ -123,8 +120,8 @@ function getMockEthSupplyOverview(
     {
       timestamp: DATA_START,
       supply: 120_181_893.908,
-      issuance: null,
-      burn: null,
+      previousDayIssuance: null,
+      previousDayBurn: null,
     },
   ]
   const ethPrices = new Map<number, number>()
@@ -136,8 +133,8 @@ function getMockEthSupplyOverview(
     rows.push({
       timestamp: UnixTime(day),
       supply: previous + issuance - burn,
-      issuance,
-      burn,
+      previousDayIssuance: issuance,
+      previousDayBurn: burn,
     })
     ethPrices.set(day - DAY, 3_000 + 800 * Math.sin(i / 90))
   }

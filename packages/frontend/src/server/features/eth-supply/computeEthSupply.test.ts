@@ -75,7 +75,12 @@ describe(isStale.name, () => {
 })
 
 function anchor(i: number): EthereumSupplyDailyRecord {
-  return { timestamp: day(i), supply: 1_000, issuance: null, burn: null }
+  return {
+    timestamp: day(i),
+    supply: 1_000,
+    previousDayIssuance: null,
+    previousDayBurn: null,
+  }
 }
 
 function row(
@@ -84,7 +89,12 @@ function row(
   issuance: number,
   burn: number,
 ): EthereumSupplyDailyRecord {
-  return { timestamp: day(i), supply, issuance, burn }
+  return {
+    timestamp: day(i),
+    supply,
+    previousDayIssuance: issuance,
+    previousDayBurn: burn,
+  }
 }
 
 function supplyDay(i: number, burn: number): EthSupplyDay {

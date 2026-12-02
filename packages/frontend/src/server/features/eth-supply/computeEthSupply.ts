@@ -12,9 +12,8 @@ const DAY = UnixTime.DAY
 const STALE_AFTER = 3 * DAY
 
 /**
- * A row holds the supply as its day starts and the flows of the day before,
- * so it gives that day's flows and the supply at its end. The series ends at
- * a gap or a row without flows, as the supply past it is unknown.
+ * A day's supply at its end is the next row's. The series ends at a gap or a
+ * row without flows, as the supply past it is unknown.
  */
 export function toSupplyDays(
   rows: EthereumSupplyDailyRecord[],
@@ -26,8 +25,8 @@ export function toSupplyDays(
     if (!previous) continue
     if (
       row.timestamp !== previous.timestamp + DAY ||
-      row.issuance === null ||
-      row.burn === null
+      row.previousDayIssuance === null ||
+      row.previousDayBurn === null
     ) {
       if (days.length > 0) break
       continue
@@ -35,8 +34,8 @@ export function toSupplyDays(
     days.push({
       timestamp: previous.timestamp,
       totalSupply: round(row.supply, 2),
-      issuance: round(row.issuance, 4),
-      burn: round(row.burn, 4),
+      issuance: round(row.previousDayIssuance, 4),
+      burn: round(row.previousDayBurn, 4),
       ethPriceUsd: ethPrices.get(previous.timestamp) ?? null,
     })
   }
