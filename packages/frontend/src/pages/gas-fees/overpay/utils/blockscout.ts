@@ -15,7 +15,10 @@ const MAX_PAGES = 4
 export const MAX_TXS = MAX_PAGES * 50
 const TIMEOUT_MS = 10_000
 
-export const ADDRESS = /^0x[0-9a-fA-F]{40}$/
+/** Any casing: unlike EthereumAddress, a mixed-case address isn't held to its checksum */
+const ADDRESS = /^0x[0-9a-fA-F]{40}$/
+/** An ENS name: labels and dots, ending in a top-level name */
+const ENS_NAME = /^[^\s.]+(\.[^\s.]+)+$/
 
 const Hash = v.object({ hash: v.string() })
 const EnsDomain = v.object({
@@ -31,12 +34,13 @@ const BlockscoutTx = v.object({
   base_fee_per_gas: v.union([v.string(), v.null()]),
   gas_used: v.union([v.string(), v.null()]),
 })
+const PageParams = v.record(
+  v.string(),
+  v.union([v.string(), v.number(), v.null()]),
+)
 const TxPage = v.object({
   items: v.array(BlockscoutTx),
-  next_page_params: v.union([
-    v.record(v.string(), v.union([v.string(), v.number(), v.null()])),
-    v.null(),
-  ]),
+  next_page_params: v.union([PageParams, v.null()]),
 })
 const AddressInfo = v.object({
   has_validated_blocks: v.union([v.boolean(), v.null()]).optional(),
@@ -44,40 +48,46 @@ const AddressInfo = v.object({
 
 export interface SentTxs {
   txs: SentTx[]
-  /** The address sent more than we read, or older ones before `since` weren't read */
+  /** The address sent more since `since` than one check reads */
   more: boolean
-  /** The address produced blocks: its own transactions in them pay itself */
-  isBlockProducer: boolean
 }
 
-/** Mined transactions the address sent, newest first, down to `since` */
-/**
- * The address an input names: itself when it's an address, or what an ENS
- * name resolves to, undefined when the name resolves to nothing
- */
-export async function resolveAddress(
-  input: string,
+export function isAddress(value: string): boolean {
+  return ADDRESS.test(value)
+}
+
+/** What a check takes: an address, or an ENS name to resolve to one */
+export function isAddressInput(value: string): boolean {
+  return isAddress(value) || ENS_NAME.test(value)
+}
+
+/** The address an ENS name resolves to, undefined when it resolves to nothing */
+export async function resolveEnsName(
+  name: string,
 ): Promise<string | undefined> {
-  if (ADDRESS.test(input)) return input
-  const json = await getJson(`${BENS}/${encodeURIComponent(input)}`)
+  const json = await getJson(`${BENS}/${encodeURIComponent(name)}`)
   if (json === undefined) return undefined
   return EnsDomain.parse(json).resolved_address?.hash
 }
 
+/** The address produced blocks: its own transactions in them pay itself */
+export async function readIsBlockProducer(address: string): Promise<boolean> {
+  const json = await getJson(`${BLOCKSCOUT}/addresses/${address}`)
+  // Undefined for an address Blockscout has never seen
+  return (
+    json !== undefined && AddressInfo.parse(json).has_validated_blocks === true
+  )
+}
+
+/** Mined transactions the address sent, newest first, down to `since` */
 export async function readSentTxs(
   address: string,
   since: number,
   /** Called with every transaction read so far, after each page */
-  onPage?: (txs: SentTx[]) => void,
+  onPage: (txs: SentTx[]) => void,
 ): Promise<SentTxs> {
-  const infoJson = await getJson(`${BLOCKSCOUT}/addresses/${address}`)
-  // An address that never sent or received anything
-  if (infoJson === undefined) {
-    return { txs: [], more: false, isBlockProducer: false }
-  }
-  const info = AddressInfo.parse(infoJson)
   const txs: SentTx[] = []
-  let params: Record<string, string | number | null> | null = {}
+  let params: v.infer<typeof PageParams> | null = {}
   let reachedSince = false
   for (let pages = 0; params && !reachedSince && pages < MAX_PAGES; pages++) {
     const query = new URLSearchParams({ filter: 'from' })
@@ -90,16 +100,16 @@ export async function readSentTxs(
     params = page.next_page_params
     for (const item of page.items) {
       const tx = toSentTx(item, address)
-      if (tx) txs.push(tx)
+      if (!tx) continue
+      if (tx.timestamp < since) {
+        reachedSince = true
+        break
+      }
+      txs.push(tx)
     }
-    reachedSince = (txs.at(-1)?.timestamp ?? Number.POSITIVE_INFINITY) < since
-    onPage?.(txs.filter((t) => t.timestamp >= since))
+    onPage([...txs])
   }
-  return {
-    txs: txs.filter((t) => t.timestamp >= since),
-    more: params !== null && !reachedSince,
-    isBlockProducer: info.has_validated_blocks === true,
-  }
+  return { txs, more: params !== null && !reachedSince }
 }
 
 function toSentTx(
@@ -120,7 +130,6 @@ function toSentTx(
   const tipWei = BigInt(item.gas_price) - BigInt(item.base_fee_per_gas)
   return {
     hash: item.hash,
-    blockNumber: item.block_number,
     timestamp: Math.floor(Date.parse(item.timestamp) / 1000),
     to: item.to?.hash ?? null,
     tipGwei: Number(tipWei) / 1e9,
@@ -128,6 +137,7 @@ function toSentTx(
   }
 }
 
+/** Undefined when Blockscout doesn't know what was asked for */
 async function getJson(url: string): Promise<unknown> {
   const response = await fetch(url, {
     headers: { accept: 'application/json' },

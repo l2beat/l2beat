@@ -1,0 +1,76 @@
+import { GAS_FEES_TIERS, type GasFeesTier } from '@l2beat/shared-pure'
+import { useState } from 'react'
+import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
+import { useQueryParam } from '~/hooks/useQueryParam'
+import { TIER_LABELS } from '../../components/tipping/tiers'
+import { useOverpayCheck } from '../useOverpayCheck'
+import { isAddressInput } from '../utils/blockscout'
+import { OverpayAddressField } from './OverpayAddressField'
+import { OverpayResult } from './OverpayResult'
+
+/** The yearly figure's tier */
+const DEFAULT_TIER: GasFeesTier = 'fast'
+
+/** The check's form: the address and the tier in the URL, so a check can be shared */
+export function OverpaySection() {
+  const [addressParam, setAddressParam] = useQueryParam('address', '', {
+    replaceState: true,
+  })
+  const [tierParam, setTierParam] = useQueryParam('tier', DEFAULT_TIER, {
+    replaceState: true,
+  })
+  const checked = isAddressInput(addressParam) ? addressParam : undefined
+  const tier = GAS_FEES_TIERS.find((t) => t === tierParam) ?? DEFAULT_TIER
+  const [draft, setDraft] = useState(addressParam)
+  // Checked on the first press of Check, then as the reader types. A value
+  // that came in the link was pressed for on the page it came from.
+  const [submitted, setSubmitted] = useState(addressParam !== '')
+  const invalid = submitted && !isAddressInput(draft.trim())
+  const { check, isFetching } = useOverpayCheck(checked, tier)
+
+  return (
+    <section className="flex flex-col gap-4">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          const value = draft.trim()
+          setSubmitted(true)
+          if (isAddressInput(value)) setAddressParam(value)
+        }}
+      >
+        <OverpayAddressField
+          size="lg"
+          aria-label="Ethereum address or ENS name"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          invalid={invalid}
+          pending={isFetching}
+        />
+      </form>
+      {invalid && (
+        <p className="text-negative text-sm">
+          An address is 0x and 40 hex characters, and an ENS name looks like
+          name.eth.
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="font-medium text-sm">Compare with our</span>
+        <RadioGroup
+          name="gasFeesOverpayTier"
+          value={tier}
+          onValueChange={setTierParam}
+        >
+          {GAS_FEES_TIERS.map((t) => (
+            <RadioGroupItem key={t} value={t}>
+              {TIER_LABELS[t].name}
+            </RadioGroupItem>
+          ))}
+        </RadioGroup>
+        <span className="text-secondary text-sm">
+          {TIER_LABELS[tier].promise}
+        </span>
+      </div>
+      {checked !== undefined && <OverpayResult tier={tier} check={check} />}
+    </section>
+  )
+}

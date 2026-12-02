@@ -1,25 +1,20 @@
-import { GAS_FEES_TIP_BANDS, type GasFeesTier } from '@l2beat/shared-pure'
+import {
+  GAS_FEES_TIP_BANDS,
+  type GasFeesTier,
+  UnixTime,
+} from '@l2beat/shared-pure'
+import sumBy from 'lodash/sumBy'
+import type { OverpayHourlyTip } from '~/server/features/gas-fees/overpay/getOverpayHourlyTips'
 
 /** A transaction the address sent, as the indexer reports it */
 export interface SentTx {
   hash: string
-  blockNumber: number
   /** Unix seconds */
   timestamp: number
   to: string | null
   /** What the transaction paid above the block's base fee, per gas */
   tipGwei: number
   gasUsed: number
-}
-
-/** Our estimate as of the start of an hour */
-export interface HourlyTip {
-  /** Start of the hour, unix seconds */
-  timestamp: number
-  slowTipGwei: number
-  mediumTipGwei: number
-  fastTipGwei: number
-  ethUsd: number
 }
 
 export interface ComparedTx {
@@ -51,7 +46,6 @@ export interface TipComparison {
 /** The same rules as the yearly "ordinary transactions" on the page */
 const ORDINARY_BELOW_GWEI = GAS_FEES_TIP_BANDS.high[1]
 const FORWARDER = '0xfeeeeee44046c3f61a8cc081e0918ef0de0a7ffc'
-const HOUR = 3600
 
 /**
  * Each ordinary transaction's tip against our tip for `tier` at the time. A reading
@@ -61,7 +55,7 @@ const HOUR = 3600
  */
 export function compareTips(
   sent: readonly SentTx[],
-  hourly: readonly HourlyTip[],
+  hourly: readonly OverpayHourlyTip[],
   tier: GasFeesTier,
 ): TipComparison {
   const key = `${tier}TipGwei` as const
@@ -77,13 +71,13 @@ export function compareTips(
       skipped.forwarder++
       continue
     }
-    const hourStart = tx.timestamp - (tx.timestamp % HOUR)
+    const hourStart = UnixTime.toStartOf(tx.timestamp, 'hour')
     const before = byHour.get(hourStart)
     if (!before) {
       skipped.noEstimate++
       continue
     }
-    const after = byHour.get(hourStart + HOUR)
+    const after = byHour.get(hourStart + UnixTime.HOUR)
     const ourTipGwei = Math.max(before[key], after?.[key] ?? before[key])
     const usdPerGwei = tx.gasUsed * 1e-9 * before.ethUsd
     txs.push({
@@ -97,8 +91,8 @@ export function compareTips(
   }
   return {
     txs,
-    tipUsd: sum(txs.map((t) => t.tipUsd)),
-    aboveUsd: sum(txs.map((t) => t.aboveUsd)),
+    tipUsd: sumBy(txs, (t) => t.tipUsd),
+    aboveUsd: sumBy(txs, (t) => t.aboveUsd),
     skipped,
   }
 }
@@ -107,13 +101,9 @@ export function compareTips(
 export function hoursToRead(txs: readonly SentTx[]): number[] {
   const hours = new Set<number>()
   for (const tx of txs) {
-    const hourStart = tx.timestamp - (tx.timestamp % HOUR)
+    const hourStart = UnixTime.toStartOf(tx.timestamp, 'hour')
     hours.add(hourStart)
-    hours.add(hourStart + HOUR)
+    hours.add(hourStart + UnixTime.HOUR)
   }
   return [...hours].sort((a, b) => a - b)
-}
-
-function sum(values: number[]): number {
-  return values.reduce((a, b) => a + b, 0)
 }

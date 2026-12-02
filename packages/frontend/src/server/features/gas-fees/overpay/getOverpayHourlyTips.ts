@@ -1,16 +1,29 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
-import type { HourlyTip } from '~/pages/gas-fees/utils/overpay/compareTips'
 import { getDb } from '~/server/database'
 
 /** Two hours for each of the 200 transactions a check reads */
 const MAX_HOURS = 400
 
+/** Our estimate as of the start of an hour */
+export interface OverpayHourlyTip {
+  /** Start of the hour, unix seconds */
+  timestamp: number
+  slowTipGwei: number
+  mediumTipGwei: number
+  fastTipGwei: number
+  ethUsd: number
+}
+
 export const OverpayHourlyTipsParams = v.object({
   /** Starts of hours, unix seconds */
   hours: v
-    .array(v.number().check((h) => Number.isInteger(h) && h % 3600 === 0))
+    .array(
+      v
+        .number()
+        .check((h) => Number.isInteger(h) && UnixTime.isFull(h, 'hour')),
+    )
     .check((hours) => hours.length <= MAX_HOURS),
 })
 export type OverpayHourlyTipsParams = v.infer<typeof OverpayHourlyTipsParams>
@@ -22,7 +35,7 @@ export type OverpayHourlyTipsParams = v.infer<typeof OverpayHourlyTipsParams>
  */
 export async function getOverpayHourlyTips({
   hours,
-}: OverpayHourlyTipsParams): Promise<HourlyTip[]> {
+}: OverpayHourlyTipsParams): Promise<OverpayHourlyTip[]> {
   if (hours.length === 0) return []
   if (env.MOCK) return hours.map(getMockHourlyTip)
   const wanted = new Set(hours)
@@ -42,8 +55,8 @@ export async function getOverpayHourlyTips({
 }
 
 /** The same reading for an hour every time it's asked */
-function getMockHourlyTip(timestamp: number): HourlyTip {
-  const random = (Math.sin(timestamp / 3600) + 1) / 2
+function getMockHourlyTip(timestamp: number): OverpayHourlyTip {
+  const random = (Math.sin(timestamp / UnixTime.HOUR) + 1) / 2
   const fastTipGwei = 0.02 + random * 0.2
   return {
     timestamp,

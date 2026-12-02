@@ -1,8 +1,9 @@
 import { expect } from 'earl'
-import { compareTips, type HourlyTip, type SentTx } from './compareTips'
+import type { OverpayHourlyTip } from '~/server/features/gas-fees/overpay/getOverpayHourlyTips'
+import { compareTips, type SentTx } from './compareTips'
 
 const HOUR = 3600
-const hourly: HourlyTip[] = [
+const hourly: OverpayHourlyTip[] = [
   {
     timestamp: 10 * HOUR,
     slowTipGwei: 0.01,
@@ -22,7 +23,6 @@ const hourly: HourlyTip[] = [
 function tx(overrides: Partial<SentTx>): SentTx {
   return {
     hash: '0x1',
-    blockNumber: 1,
     timestamp: 10 * HOUR + 600,
     to: '0x0000000000000000000000000000000000000001',
     tipGwei: 1,

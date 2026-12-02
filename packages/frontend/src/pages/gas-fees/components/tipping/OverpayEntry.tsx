@@ -1,3 +1,4 @@
+import { OverpayAddressField } from '../../overpay/components/OverpayAddressField'
 import { OVERPAY_PATH } from '../../paths'
 
 /**
@@ -17,22 +18,7 @@ export function OverpayEntry() {
       >
         How much did you overpay?
       </label>
-      <div className="flex min-w-0 flex-1 gap-2">
-        <input
-          id="gas-fees-overpay-address"
-          name="address"
-          placeholder="0x… or name.eth"
-          spellCheck={false}
-          autoComplete="off"
-          className="h-10 min-w-0 flex-1 rounded-lg border border-divider bg-surface-primary px-3 font-mono text-primary text-sm outline-none placeholder:text-secondary focus:border-brand"
-        />
-        <button
-          type="submit"
-          className="h-10 rounded-lg bg-brand px-5 font-bold text-sm text-white"
-        >
-          Check
-        </button>
-      </div>
+      <OverpayAddressField size="md" id="gas-fees-overpay-address" />
     </form>
   )
 }

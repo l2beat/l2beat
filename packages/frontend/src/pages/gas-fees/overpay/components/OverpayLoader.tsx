@@ -1,12 +1,7 @@
 import { GAS_FEES_TIP_BANDS } from '@l2beat/shared-pure'
 import { cn } from '~/utils/cn'
-import type { SentTx } from '../../utils/overpay/compareTips'
-import { MAX_TXS } from '../../utils/overpay/readSentTxs'
-
-export type OverpayProgress =
-  | { stage: 'resolving'; name: string }
-  | { stage: 'reading'; txs: SentTx[] }
-  | { stage: 'comparing'; txs: SentTx[] }
+import type { OverpayProgress } from '../useOverpayCheck'
+import { MAX_TXS } from '../utils/blockscout'
 
 /** Bars from this tip, gwei, up to where ordinary tips end, on a log scale */
 const LOWEST_GWEI = 0.001

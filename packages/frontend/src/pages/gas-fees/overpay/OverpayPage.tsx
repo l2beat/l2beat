@@ -10,9 +10,9 @@ import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { Eyebrow } from '../components/Eyebrow'
 import { LiveStatus } from '../components/tipping/LiveStatus'
 import { LiveTiers } from '../components/tipping/LiveTiers'
-import { OverpaySection } from '../components/tipping/OverpaySection'
 import { useLiveTips } from '../components/tipping/useLiveTips'
 import { GAS_FEES_PATH } from '../paths'
+import { OverpaySection } from './components/OverpaySection'
 
 const TITLE = 'How much did I overpay?'
 
