@@ -228,6 +228,15 @@ export const privacyPools: BaseProject = {
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L251-L255',
         },
+        {
+          name: 'Ambire extension',
+          icon: 'ambire',
+          finding:
+            "By default, Ambire's RPC gets the depositing account and each recipient as it is typed, so it can link deposit and withdrawal.",
+          fix: 'Give the private account a session of its own that loads no public account, as the recovery phrase sign-in on v1.privacypools.com does.',
+          source:
+            'https://github.com/AmbireTech/extension/blob/93b1edbf05aee3c797aefcd469dd2f6cee528030/src/common/hooks/useReverseLookup/useReverseLookup.tsx#L33-L57',
+        },
       ],
     },
     trackedOn: ['ethereum'],
