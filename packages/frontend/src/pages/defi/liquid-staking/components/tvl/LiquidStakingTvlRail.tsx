@@ -7,7 +7,6 @@ import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CheckIcon } from '~/icons/Check'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { cn } from '~/utils/cn'
-import { textColorOn } from '~/utils/color'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -275,7 +274,7 @@ function CheckSwatch({
       style={{
         borderColor: edge,
         backgroundColor: checked ? fill : 'transparent',
-        color: stroke ? 'var(--primary)' : textColorOn(fill),
+        color: stroke ? 'var(--primary)' : 'white',
       }}
     >
       {checked && <CheckIcon className="size-3" strokeWidth={2.5} />}
