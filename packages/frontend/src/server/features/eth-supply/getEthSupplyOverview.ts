@@ -6,9 +6,11 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
 import {
-  computeYieldChart,
+  getLastChartDay,
+  NetworkSeries,
   toEth,
 } from '~/server/features/defi/liquid-staking/computeLiquidStakingCharts'
+import { getLatestValuesRange } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
 import { getRecordDay, isStale, toSupplyDays } from './computeEthSupply'
 import type { EthSupplyOverview } from './types'
 
@@ -41,12 +43,7 @@ export async function getEthSupplyOverview(): Promise<
       .filter((p) => p.timestamp === UnixTime.toStartOf(p.timestamp, 'day'))
       .map((p) => [p.timestamp, p.priceUsd]),
   )
-  return toOverview(
-    supplyRows,
-    ethPrices,
-    now,
-    getStaking(stakingDays, supplyRows),
-  )
+  return toOverview(supplyRows, ethPrices, now, getStaking(stakingDays))
 }
 
 function toOverview(
@@ -75,39 +72,16 @@ function toOverview(
   }
 }
 
-/** Each snapshot is taken as its day starts, so it pairs with that row's supply. */
+/** The latest snapshot, taken as its day starts. */
 function getStaking(
   stakingDays: EthereumStakingDailyRecord[],
-  supplyRows: EthereumSupplyDailyRecord[],
 ): EthSupplyOverview['staking'] {
   const latest = stakingDays.at(-1)
   if (!latest) return undefined
-  const [staking] = computeYieldChart({
-    days: [latest.timestamp],
-    projectIds: [],
-    snapshots: [],
-    network: stakingDays,
-    ethPrices: new Map(),
-  })
-  if (staking?.ethStaked == null) return undefined
-
-  const supplyByDay = new Map(supplyRows.map((r) => [r.timestamp, r.supply]))
   return {
-    timestamp: staking.timestamp,
-    ethStaked: staking.ethStaked,
-    networkYield: staking.network,
-    stakedShareHistory: stakingDays.flatMap((d) => {
-      const totalSupply = supplyByDay.get(d.timestamp)
-      return totalSupply
-        ? [
-            {
-              timestamp: d.timestamp,
-              share: toEth(d.activeBalance) / totalSupply,
-              totalSupply,
-            },
-          ]
-        : []
-    }),
+    timestamp: latest.timestamp,
+    ethStaked: toEth(latest.activeBalance),
+    networkYield: new NetworkSeries(stakingDays).yieldAt(latest.timestamp),
   }
 }
 
@@ -138,21 +112,10 @@ function getMockEthSupplyOverview(
     })
     ethPrices.set(day - DAY, 3_000 + 800 * Math.sin(i / 90))
   }
-  const ethStaked = 36_000_000
-  const latest = rows.at(-1)
-  return toOverview(
-    rows,
-    ethPrices,
-    now,
-    latest && {
-      timestamp: latest.timestamp,
-      ethStaked,
-      networkYield: 0.03,
-      stakedShareHistory: rows.map((r) => ({
-        timestamp: r.timestamp,
-        share: ethStaked / r.supply,
-        totalSupply: r.supply,
-      })),
-    },
-  )
+  return toOverview(rows, ethPrices, now, {
+    // The liquid staking mock's last day, so the protocol split shows
+    timestamp: getLastChartDay(getLatestValuesRange()[1], 'started'),
+    ethStaked: 36_000_000,
+    networkYield: 0.03,
+  })
 }

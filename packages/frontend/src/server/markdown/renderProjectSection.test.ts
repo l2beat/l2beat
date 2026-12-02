@@ -580,9 +580,6 @@ describe(renderProjectSection.name, () => {
             timestamp: day(1),
             ethStaked: 36_000_000,
             networkYield: 0.03,
-            stakedShareHistory: [
-              { timestamp: day(1), share: 0.295, totalSupply: 122_000_000 },
-            ],
           },
         },
       },
@@ -597,7 +594,6 @@ describe(renderProjectSection.name, () => {
       '- ETH price: $3,000 (1 Nov 2026)',
       '- ETH market cap: $366.00 B (1 Nov 2026)',
       '- Most burned day since Jan 2024: 17,000 ETH on 5 Feb 2024',
-      '- Share of supply staked: 29.5% (2 Nov 2026)',
       '- Network yield: 3.00% per year',
       '- Supply anchor: 120,181,894 ETH at the start of 1 Jan 2024 UTC, from [ultrasound.money](https://ultrasound.money)',
       '### Liquid staking',

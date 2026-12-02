@@ -1,17 +1,16 @@
 import { scaleLinear } from 'd3-scale'
 import { line } from 'd3-shape'
 import { useMemo, useState } from 'react'
+import type {
+  EconomicsRange,
+  WindowSummary,
+} from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { COLORS, nearestIndex, placeLabels, timeTicks } from './chart'
-import {
-  type EconomicsRange,
-  rangeLabel,
-  UPGRADES,
-  type WindowSummary,
-} from './economics'
+import { rangeLabel, UPGRADES } from './economics'
 import {
   formatEth,
   formatEthShort,

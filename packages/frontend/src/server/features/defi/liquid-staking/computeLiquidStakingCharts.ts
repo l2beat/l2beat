@@ -547,7 +547,8 @@ function averageWaitByDay(
   )
 }
 
-class NetworkSeries {
+/** The network's stake and yield, from the daily staking rows. */
+export class NetworkSeries {
   private readonly byTimestamp: Map<number, EthereumStakingDailyRecord>
 
   constructor(days: EthereumStakingDailyRecord[]) {

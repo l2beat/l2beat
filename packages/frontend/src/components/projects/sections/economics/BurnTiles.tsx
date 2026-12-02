@@ -1,8 +1,13 @@
+import type { WindowSummary } from '~/server/features/eth-supply/supplyWindow'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { COLORS } from './chart'
-import type { WindowSummary } from './economics'
-import { formatEth, formatEthShort, formatSignedEth } from './format'
+import {
+  formatEth,
+  formatEthShort,
+  formatShare,
+  formatSignedEth,
+} from './format'
 import { Figure, Swatch, Tile, TileTitle, TYPE } from './ui'
 
 const RING = 88
@@ -31,16 +36,13 @@ export function OffsetTile({
     <Tile area="offset" label="Burn offset">
       <TileTitle meta={rangeLabel}>Burn offset</TileTitle>
       <div className="flex items-center justify-between gap-4">
-        <Figure
-          value={`${(share * 100).toFixed(1)}%`}
-          sub="of issuance burned"
-        />
+        <Figure value={formatShare(share)} sub="of issuance burned" />
         <svg
           width={RING}
           height={RING}
           viewBox={`0 0 ${RING} ${RING}`}
           role="img"
-          aria-label={`Burn offset ${(share * 100).toFixed(1)}% of issuance`}
+          aria-label={`Burn offset ${formatShare(share)} of issuance`}
           className="-rotate-90 shrink-0"
         >
           <circle
@@ -138,7 +140,7 @@ export function BurnRateTile({
   summary: WindowSummary
   rangeLabel: string
 }) {
-  const perDay = summary.days > 0 ? summary.burned / summary.days : 0
+  const perDay = summary.burnPerDay
   return (
     <Tile area="rate" label="Burn rate">
       <TileTitle meta={`average, ${rangeLabel}`}>Burn rate</TileTitle>

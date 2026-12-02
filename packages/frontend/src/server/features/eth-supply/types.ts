@@ -42,11 +42,5 @@ export interface EthSupplyOverview {
     ethStaked: number
     /** Annualised over the previous 30 days */
     networkYield: number | null
-    /** Staked ETH over total supply as each day starts, oldest first */
-    stakedShareHistory: {
-      timestamp: number
-      share: number
-      totalSupply: number
-    }[]
   }
 }

@@ -1,9 +1,5 @@
 import type { EconomicsSectionProps } from '~/components/projects/sections/economics/EconomicsSection'
 import {
-  sliceRange,
-  summarize,
-} from '~/components/projects/sections/economics/economics'
-import {
   formatEth,
   formatMonthYear,
   formatShare,
@@ -12,6 +8,10 @@ import {
   formatUsdPrice,
 } from '~/components/projects/sections/economics/format'
 import { formatYield } from '~/pages/defi/liquid-staking/formatLiquidStaking'
+import {
+  sliceRange,
+  summarize,
+} from '~/server/features/eth-supply/supplyWindow'
 import type {
   EthSupplyDay,
   EthSupplyRecordDay,
@@ -44,18 +44,13 @@ export function renderEconomicsSection(
           `Total supply: ${formatEth(last.totalSupply)} ETH (end of ${formatTimestamp(last.timestamp)} UTC)`,
           `Past ${past30d.days} days: ${formatEth(past30d.issued)} ETH issued, ${formatEth(past30d.burned)} ETH burned, net ${formatSignedEth(past30d.net)} ETH (${formatSignedShare(past30d.annualizedRate)} per year)`,
           `Burn offset, past ${past30d.days} days: ${formatShare(past30d.burnOffset)} of issuance burned`,
-          ...(past30d.days > 0
-            ? [
-                `Burn rate, past ${past30d.days} days: ${formatEth(past30d.burned / past30d.days)} ETH per day on average`,
-              ]
-            : []),
+          `Burn rate, past ${past30d.days} days: ${formatEth(past30d.burnPerDay)} ETH per day on average`,
           ...renderPrice(days.findLast((d) => d.ethPriceUsd !== null)),
           ...renderRecord('Most burned day', records.mostBurned),
           ...renderRecord('Most issued day', records.mostIssued),
           ...(staking
             ? [
                 `Staked: ${formatEth(staking.ethStaked)} ETH (${formatTimestamp(staking.timestamp)})`,
-                ...renderStakedShare(staking.stakedShareHistory.at(-1)),
                 ...(staking.networkYield !== null
                   ? [
                       `Network yield: ${formatYield(staking.networkYield)} per year`,
@@ -91,14 +86,5 @@ function renderPrice(day: EthSupplyDay | undefined) {
   return [
     `ETH price: ${formatUsdPrice(day.ethPriceUsd)} (${formatTimestamp(day.timestamp)})`,
     `ETH market cap: ${formatUsd(day.ethPriceUsd * day.totalSupply)} (${formatTimestamp(day.timestamp)})`,
-  ]
-}
-
-function renderStakedShare(
-  point: { timestamp: number; share: number } | undefined,
-) {
-  if (!point) return []
-  return [
-    `Share of supply staked: ${formatShare(point.share)} (${formatTimestamp(point.timestamp)})`,
   ]
 }

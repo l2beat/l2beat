@@ -1,9 +1,9 @@
 import { scaleLinear } from 'd3-scale'
 import { line } from 'd3-shape'
 import { useMemo, useState } from 'react'
+import type { FlowRow } from '~/server/features/eth-supply/supplyWindow'
 import { formatRange, formatTimestamp } from '~/utils/dates'
 import { COLORS, nearestIndex, timeTicks } from './chart'
-import type { FlowRow } from './economics'
 import { formatEth, formatSignedEth } from './format'
 import {
   HoverTip,

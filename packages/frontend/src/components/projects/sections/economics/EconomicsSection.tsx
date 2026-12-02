@@ -2,24 +2,22 @@ import { useMemo, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { LiquidStakingOverview } from '~/server/features/defi/liquid-staking/getLiquidStakingOverview'
+import {
+  type EconomicsRange,
+  getFlowRows,
+  sliceRange,
+  summarize,
+} from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyOverview } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { ProjectSection } from '../ProjectSection'
 import type { ProjectSectionProps } from '../types'
 import { BurnRateTile, OffsetTile } from './BurnTiles'
-import {
-  type EconomicsRange,
-  getFlowRows,
-  RANGE_OPTIONS,
-  rangeLabel,
-  sliceRange,
-  summarize,
-} from './economics'
+import { RANGE_OPTIONS, rangeLabel } from './economics'
 import { FlowsTile } from './FlowsTile'
 import { LiquidStakingBlock } from './LiquidStakingBlock'
 import { PriceTile } from './PriceTile'
 import { RecordsTile } from './RecordsTile'
-import { StakedShareTile } from './StakedShareTile'
 import { StakingTile } from './StakingTile'
 import { SupplyTile } from './SupplyTile'
 
@@ -38,18 +36,17 @@ export interface EconomicsSectionProps extends ProjectSectionProps {
  * From 600px, wide tiles span both columns and narrow ones pair up with a
  * neighbour of about their height; the burn rate has none, so it runs as a
  * band. From 740px, a zigzag: the supply with the burn on its right, the
- * flows with records and price on their left, staking with its share of
- * the supply on its right.
+ * flows with records and price on their left, staking across the bottom.
  */
 const BENTO_CLASS_NAME =
-  "grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:'hero'_'offset'_'rate'_'flows'_'records'_'price'_'staking'_'share'] @min-[600px]/economics:grid-cols-2 @min-[600px]/economics:[grid-template-areas:'hero_hero'_'offset_records'_'rate_rate'_'flows_flows'_'staking_staking'_'share_price'] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:'hero_hero_offset'_'hero_hero_rate'_'records_flows_flows'_'price_flows_flows'_'staking_staking_share']"
+  "grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:'hero'_'offset'_'rate'_'flows'_'records'_'price'_'staking'] @min-[600px]/economics:grid-cols-2 @min-[600px]/economics:[grid-template-areas:'hero_hero'_'offset_records'_'rate_rate'_'flows_flows'_'price_staking'] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:'hero_hero_offset'_'hero_hero_rate'_'records_flows_flows'_'price_flows_flows'_'staking_staking_staking']"
 
 export function EconomicsSection({
   ethSupply,
   liquidStaking,
   ...sectionProps
 }: EconomicsSectionProps) {
-  const [range, setRange] = useState<EconomicsRange>('all')
+  const [range, setRange] = useState<EconomicsRange>('max')
   const { days } = ethSupply
   const windowDays = useMemo(() => sliceRange(days, range), [days, range])
   const summary = useMemo(() => summarize(windowDays), [windowDays])
@@ -109,11 +106,6 @@ export function EconomicsSection({
             <StakingTile
               staking={ethSupply.staking}
               liquidStaking={liquidStaking}
-            />
-            <StakedShareTile
-              staking={ethSupply.staking}
-              from={windowDays[0]?.timestamp ?? 0}
-              rangeLabel={label}
             />
           </div>
         </div>
