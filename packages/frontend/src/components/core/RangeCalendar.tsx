@@ -27,22 +27,38 @@ const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 type End = 'from' | 'to'
 
 /**
+ * What the next click on a day does: start a new range, finish the one the
+ * last click started (in either order), or change one end and keep the other
+ */
+type Picking =
+  | { kind: 'start' }
+  | { kind: 'finish'; kept: number }
+  | { kind: 'change'; end: End; kept: number }
+
+/**
  * Picks a range of UTC days. Clicking two days sets both ends, in either
  * order. Clicking FROM or TO first keeps the other end, so one more click
- * changes just that one. Until the last click the range follows the pointer,
- * so the visitor sees what it will apply.
+ * changes just that one, and days past the kept end can't be picked. Until
+ * the last click the range follows the pointer, so the visitor sees what it
+ * will apply.
  */
 export function RangeCalendar({ value, onChange, min, max, className }: Props) {
   const [month, setMonth] = useState(() => startOfMonth(value?.to ?? max))
   const [view, setView] = useState<'days' | 'months'>('days')
-  // The end the next click sets
-  const [editing, setEditing] = useState<End>('from')
-  // The end that stays, once the next click is the last one
-  const [kept, setKept] = useState<number>()
+  const [picking, setPicking] = useState<Picking>({ kind: 'start' })
   const [hovered, setHovered] = useState<number>()
   const bodyRef = useRef<HTMLDivElement>(null)
 
+  // The end that stays, once the next click is the last one
+  const kept = picking.kind === 'start' ? undefined : picking.kept
   const pending = kept !== undefined
+  // The end the next click sets
+  const editing: End =
+    picking.kind === 'change'
+      ? picking.end
+      : picking.kind === 'finish'
+        ? 'to'
+        : 'from'
   const shown = pending ? ordered(kept, hovered ?? kept) : value
 
   const firstMonth = startOfMonth(min)
@@ -50,6 +66,10 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
   const step = view === 'days' ? 1 : 12
   const previous = clamp(addMonths(month, -step), firstMonth, lastMonth)
   const next = clamp(addMonths(month, step), firstMonth, lastMonth)
+  // At the first or last month a step stops short, which in the month grid
+  // can leave it in the same year
+  const goesNowhere = (target: number) =>
+    view === 'days' ? target === month : yearOf(target) === yearOf(month)
 
   function goTo(target: number) {
     if (target === month) return
@@ -58,22 +78,25 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
   }
 
   function reset() {
-    setEditing('from')
-    setKept(undefined)
+    setPicking({ kind: 'start' })
     setHovered(undefined)
   }
 
   function pick(day: number) {
-    if (kept === undefined) {
-      setEditing('to')
-      setKept(day)
+    if (picking.kind === 'start') {
+      setPicking({ kind: 'finish', kept: day })
       setHovered(day)
       return
     }
     reset()
     // A one-day range has a single daily point, so it changes nothing
-    if (day !== kept) onChange(ordered(kept, day))
+    if (day !== picking.kept) onChange(ordered(picking.kept, day))
   }
+
+  // Changing one end can't move it past the other, which would change both
+  const crossesKept = (day: number) =>
+    picking.kind === 'change' &&
+    (picking.end === 'from' ? day > picking.kept : day < picking.kept)
 
   function edit(end: End) {
     if (!value) return
@@ -82,8 +105,11 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
       return
     }
     const changing = end === 'from' ? value.from : value.to
-    setEditing(end)
-    setKept(end === 'from' ? value.to : value.from)
+    setPicking({
+      kind: 'change',
+      end,
+      kept: end === 'from' ? value.to : value.from,
+    })
     setHovered(changing)
     setView('days')
     goTo(startOfMonth(changing))
@@ -137,13 +163,13 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
           <NavButton
             direction="previous"
             label={view === 'days' ? 'Previous month' : 'Previous year'}
-            disabled={previous === month}
+            disabled={goesNowhere(previous)}
             onClick={() => goTo(previous)}
           />
           <NavButton
             direction="next"
             label={view === 'days' ? 'Next month' : 'Next year'}
-            disabled={next === month}
+            disabled={goesNowhere(next)}
             onClick={() => goTo(next)}
           />
         </div>
@@ -162,7 +188,10 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
             onMonthChange={(date) => goTo(toDay(date))}
             startMonth={UnixTime.toDate(firstMonth)}
             endMonth={UnixTime.toDate(lastMonth)}
-            disabled={(date) => toDay(date) < min || toDay(date) > max}
+            disabled={(date) => {
+              const day = toDay(date)
+              return day < min || day > max || crossesKept(day)
+            }}
             onDayClick={(date, modifiers) => {
               if (!modifiers.disabled) pick(toDay(date))
             }}
@@ -321,7 +350,9 @@ function ReadoutField({
       <span
         className={cn(
           'font-semibold text-label-value-14 tabular-nums',
-          (day === undefined || tentative) && 'text-secondary',
+          day === undefined && 'text-secondary',
+          // Not applied yet: lighter, but still a value, so still primary
+          tentative && 'font-normal',
         )}
       >
         {day === undefined ? EM_DASH : formatTimestamp(day)}

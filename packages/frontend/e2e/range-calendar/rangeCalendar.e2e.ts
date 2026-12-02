@@ -36,6 +36,8 @@ test.describe('chart range calendar', () => {
     await expect(field(page, 'To')).toContainText(`20 ${month}`)
 
     await field(page, 'From').click()
+    // A start past the end would move the end too
+    await expect(day('25')).toBeDisabled()
     await day('10').click()
 
     await open()
@@ -65,6 +67,21 @@ test.describe('chart range calendar', () => {
     await expect(field(page, 'From')).toContainText(`20 ${month}`)
     await expect(field(page, 'To')).toContainText(`22 ${month}`)
   })
+})
+
+test('the year arrows only step to another year', async ({ page }) => {
+  const { calendar, caption } = await openLastMonth(page)
+  await caption.click()
+  const years = calendar.getByRole('button', { name: /back to days/ })
+  const year = (await years.innerText()).trim()
+  await calendar.getByRole('button', { name: `January ${year}` }).click()
+  await caption.click()
+
+  // A year on from January would pass the last month, and stop short of it
+  await expect(years).toHaveText(year)
+  await expect(
+    calendar.getByRole('button', { name: 'Next year' }),
+  ).toBeDisabled()
 })
 
 async function openLastMonth(page: Page) {
