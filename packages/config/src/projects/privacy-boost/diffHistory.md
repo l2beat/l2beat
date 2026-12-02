@@ -1,5 +1,153 @@
 Generated with discovered.json: 0xc759ec8995cd0b68b2a6cbc8d6f8e62406263af9
 
+# Diff at Fri, 11 Dec 2026 12:33:25 GMT:
+
+- id: 2981ca24
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@0a0c502df43843a1e0e6f05c089543fe70de1f41
+- current timestamp: 1796992404
+
+## Description
+
+Start monitoring the protocol repository
+
+## Offchain changes
+
+```diff
+    protocol {
++     sunnyside-io/privacy-boost-protocol:.gitignore: {"sha":"907d094184d6aecad72b32ef5b8c50644f0a3e6f","size":502}
++     sunnyside-io/privacy-boost-protocol:.gitmodules: {"sha":"f416845a43833f50ceac8619b5ae201c35704d03","size":469}
++     sunnyside-io/privacy-boost-protocol:LICENSE: {"sha":"35d2973b0b7e76caad4168358e69ab39811890b5","size":10770}
++     sunnyside-io/privacy-boost-protocol:README.md: {"sha":"dae567fc729d91c5dc3306b100ed8f04430e49cd","size":2360}
++     sunnyside-io/privacy-boost-protocol:assets/PB_logo_primary_symbol.png: {"sha":"d99780ce9f9596ee92844ff9be167e36b91dd4b4","size":146399}
++     sunnyside-io/privacy-boost-protocol:audits/2026-03-openzeppelin.pdf: {"sha":"b6dd2634d6901cf1074c185d6ec776190a33f1e6","size":451403}
++     sunnyside-io/privacy-boost-protocol:audits/2026-05-openzeppelin.pdf: {"sha":"3a778dbd282b8d1f07ecf7be4d6b215c254f78ea","size":201784}
++     sunnyside-io/privacy-boost-protocol:audits/2026-09-openzeppelin.pdf: {"sha":"43316ae8d5c003bdb4ae51a520afea8a374f039c","size":424169}
++     sunnyside-io/privacy-boost-protocol:contracts/foundry.toml: {"sha":"1dfe57c2c4fb9b85f86ea4ac6cdde225aeb18c71","size":685}
++     sunnyside-io/privacy-boost-protocol:contracts/src/AuthRegistry.sol: {"sha":"bbd00c9238253251ab30c7247b211fb1f854a6f9","size":39532}
++     sunnyside-io/privacy-boost-protocol:contracts/src/PortalDelegate.sol: {"sha":"30671c5df2debdb511bcdb0652b0fd954e821391","size":18150}
++     sunnyside-io/privacy-boost-protocol:contracts/src/PrivacyBoost.sol: {"sha":"8b7caf2039f459913a5ac97aa83404f52bd1241d","size":54791}
++     sunnyside-io/privacy-boost-protocol:contracts/src/TokenRegistry.sol: {"sha":"8b24ade6ef4605a087702eb400895d77fc476b40","size":2613}
++     sunnyside-io/privacy-boost-protocol:contracts/src/gateway/ExternalCallGateway.sol: {"sha":"79d529d34b124608c229765330a489697aa10b68","size":18716}
++     sunnyside-io/privacy-boost-protocol:contracts/src/hash/AuthPoseidon.sol: {"sha":"7832c37593033b276a472a46cd613019e8fb449b","size":5114}
++     sunnyside-io/privacy-boost-protocol:contracts/src/hash/Poseidon2T4.sol: {"sha":"3390c9e580b404b38cce67ad43126b1abfc162a5","size":21288}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/Constants.sol: {"sha":"fcfe2ebc39daeb7ca866c270c9d1bab784356ed2","size":9314}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IAuthRegistry.sol: {"sha":"5243ef714fc9e23825fde89dc0f4975e54ee969a","size":31146}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IGateway.sol: {"sha":"e86a13364da862b5fd5074231231faef74c443be","size":1992}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IMulticall3.sol: {"sha":"84da9df20676bd90e5eeab00cbd612ddd672690a","size":823}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IPrivacyBoost.sol: {"sha":"dacd0d0a92bc929be6c27146c3a1f1734c01331e","size":73740}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IStructs.sol: {"sha":"1911934048d8d3d6d6a7ed2ec7c45c1ec94a67f3","size":10888}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/ITokenRegistry.sol: {"sha":"e7b5a067740cc66b575dbfe0b6cd191e96bb27f4","size":3603}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/ITypes.sol: {"sha":"e21665c3cc55555d3901e3d8e89c84f557ce3cb2","size":712}
++     sunnyside-io/privacy-boost-protocol:contracts/src/interfaces/IWETH.sol: {"sha":"593ec1282411dcf812442041bfb56c1304f2107a","size":893}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibAuthZeroHashes.sol: {"sha":"94b402affeef4928196d4f6751e1992048641e10","size":3258}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibBabyJubJub.sol: {"sha":"efea00e04dcb9f9376a01eb2cc52625e2eeb8450","size":4297}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibDeposit.sol: {"sha":"339d14931dde9bccd2d1effcf2223192dd8b14c9","size":12838}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibDigest.sol: {"sha":"c1a096548e14557cfc193ec637a0386008139eb4","size":24173}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibEpoch.sol: {"sha":"51f4ef46bc2e1382dfc69c874f25181dd999a316","size":25129}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibForced.sol: {"sha":"15e58a4848a0739cc76be5cafe17072419c070ca","size":22147}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibGateway.sol: {"sha":"0992bcf3669c042bfe6f75d633e17e9779c1fcfd","size":32763}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibGift.sol: {"sha":"4b3c1aad36e09ac750fdb474efe4ae4a18d30713","size":20289}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibPoolShared.sol: {"sha":"e05c86a7f0f55ae829c8a8ab66aea18288a99921","size":3350}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibPortal.sol: {"sha":"884cd83fb9cebcae09ac44b997cc1f6d6f8bbafd","size":28288}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibPublicInputs.sol: {"sha":"6a7db26da56cdd5d390f01d9080c224e1a0cd8f7","size":38644}
++     sunnyside-io/privacy-boost-protocol:contracts/src/lib/LibZeroHashes.sol: {"sha":"7c61506aa381657e0255499e9370d11d34487668","size":3562}
++     sunnyside-io/privacy-boost-protocol:contracts/src/testnet/MockOneInchRouterV6.sol: {"sha":"e942c79a3cb52f769b13826cf29087764bdd046d","size":5268}
++     sunnyside-io/privacy-boost-protocol:contracts/src/testnet/MockWETH.sol: {"sha":"f229a2626b5b9d7859189e77e5554026b7d7ef79","size":3330}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16DepositVerifier.sol: {"sha":"665d1a5f3cead08661a43e2e1b0b8cf6d3847619","size":1931}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16EpochVerifier.sol: {"sha":"5c17449764076c077fdbcbcd3359b1447f75947a","size":5577}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16ForcedVerifier.sol: {"sha":"e369b7c889e1bcb64241d7311ec210af226d85d2","size":1978}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16GiftClaimVerifier.sol: {"sha":"204e5497321663da8fb91137951065178b51b56b","size":3627}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16PortalDepositVerifier.sol: {"sha":"4c09c4b6f83d348da124dca3ed31fe8bb8d19ab8","size":2685}
++     sunnyside-io/privacy-boost-protocol:contracts/src/verifier/Groth16Verifier.sol: {"sha":"44884cc6b86d1bf046dca2ee8bcb10a09f4eb86f","size":11633}
++     sunnyside-io/privacy-boost-protocol:contracts/test/AuthRegistry.t.sol: {"sha":"90458b726478ba6a58d6768f23e506b850945d8d","size":145374}
++     sunnyside-io/privacy-boost-protocol:contracts/test/AuthRegistrySpendApproval.t.sol: {"sha":"1d43637b6893362e81add9df7caa7c84897d05aa","size":22837}
++     sunnyside-io/privacy-boost-protocol:contracts/test/AuthRegistrySpendApprovalGas.t.sol: {"sha":"705cd90be02e48ee501ab1f33fc581778f5733a3","size":3679}
++     sunnyside-io/privacy-boost-protocol:contracts/test/Groth16EpochVerifier.t.sol: {"sha":"e4669547f378de0bb2b9d46941f63f5278c90302","size":4633}
++     sunnyside-io/privacy-boost-protocol:contracts/test/Groth16VerifierInvariant.t.sol: {"sha":"2b1f25e089c9f73816d9c5ccfa0960c7137f24f6","size":2009}
++     sunnyside-io/privacy-boost-protocol:contracts/test/Groth16VerifierMSMErrors.t.sol: {"sha":"2d178d0dbbaa89af105eccdb23290ea4ab635636","size":3583}
++     sunnyside-io/privacy-boost-protocol:contracts/test/PrivacyBoostGift.t.sol: {"sha":"4c1587a24ffcff69a2c9d31c96ca594c5bd1be03","size":51871}
++     sunnyside-io/privacy-boost-protocol:contracts/test/TokenRegistry.t.sol: {"sha":"3e4cb289eb2e2d5be410dc6f502e501b83dcb7cb","size":6045}
++     sunnyside-io/privacy-boost-protocol:contracts/test/Upgradeable.t.sol: {"sha":"9c545f1bec398a01b8bd02e42159b2c588e99c8c","size":23102}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayBase.t.sol: {"sha":"c7fd973f7d911a56062807ecc858d4f576d52c05","size":17258}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayDigestParity.t.sol: {"sha":"6d380b418658424c8bf9fa2635376c306e15c456","size":5374}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayExternalCallGateway.t.sol: {"sha":"f35271f684cfb057d0a2bc6d73cf0a8bdd059746","size":25376}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayExternalFlow.t.sol: {"sha":"65e6d4fa12823e897ee5b8aee7b63f9e9fb415a5","size":17074}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayOriginAndDigestBinding.t.sol: {"sha":"687258dc8c4dc556eb2f6ed3a0e3b376ccffec4e","size":12624}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewayRescue.t.sol: {"sha":"bed83c8ca54190c98b2a0891ecb6dd85b64b83ad","size":10900}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewaySimulation.t.sol: {"sha":"d510769469d1ba7a1911d68eac6482999caa5541","size":13526}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/GatewaySlotPairing.t.sol: {"sha":"2675c308ba8fc96917b36fd6ce13d5dc6605f7d4","size":4831}
++     sunnyside-io/privacy-boost-protocol:contracts/test/gateway/MockOneInchRouterV6.t.sol: {"sha":"376e1d6873659a67f1e20d615a78727060f44088","size":10685}
++     sunnyside-io/privacy-boost-protocol:contracts/test/hash/AuthPoseidon.t.sol: {"sha":"1dd36b9c6de6704101cdb4c2ef43f728704a2ba5","size":6692}
++     sunnyside-io/privacy-boost-protocol:contracts/test/hash/Poseidon2T4Vectors.t.sol: {"sha":"be50726d10399d2c71223d4a3a7f2b7ece2bde2c","size":6208}
++     sunnyside-io/privacy-boost-protocol:contracts/test/helpers/EpochHelpers.sol: {"sha":"2bf9835834bd8c4ecba7ee33c6f24ec78406a9e1","size":5206}
++     sunnyside-io/privacy-boost-protocol:contracts/test/helpers/GatewayMocks.sol: {"sha":"855820738452e3a11f7e178df1d05176e79f204c","size":6298}
++     sunnyside-io/privacy-boost-protocol:contracts/test/helpers/Mocks.sol: {"sha":"ec8d913a7f108daca21142e7bbb4c29687000adf","size":8646}
++     sunnyside-io/privacy-boost-protocol:contracts/test/helpers/PoolDeployer.sol: {"sha":"d15b6b3d21b5f6293d8ee45a061e732fc150435a","size":4932}
++     sunnyside-io/privacy-boost-protocol:contracts/test/interfaces/Constants.t.sol: {"sha":"13302c8578e687f0d8488834de2e8dc96f00e8e1","size":3148}
++     sunnyside-io/privacy-boost-protocol:contracts/test/lib/LibDigest.t.sol: {"sha":"d3224094abef5fcf0b039b0150154e99c8463218","size":24978}
++     sunnyside-io/privacy-boost-protocol:contracts/test/lib/LibPublicInputs.t.sol: {"sha":"7f788f1007b509571adff2529a2d4e8e66c1b0ed","size":27123}
++     sunnyside-io/privacy-boost-protocol:contracts/test/mocks/MockERC7739Account.sol: {"sha":"fc9d17d5e3457e8e293372276bcd382686b2c8f1","size":8183}
++     sunnyside-io/privacy-boost-protocol:contracts/test/mocks/MockSCSAccount.sol: {"sha":"1ae95d5a147208d2c2cc114909746f248b9dfb51","size":3821}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/AdminGovernance.t.sol: {"sha":"cef1eea89cbdd876fbc83e70811457b85a6caf0a","size":11933}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/CancelPortalDeposit.t.sol: {"sha":"b6771281418ec91e37a6869a24290b071a2d2eb1","size":14566}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/Fee.t.sol: {"sha":"43bf7826a6b90c97c0c25877f70b4283b548703e","size":6940}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/ForcedWithdrawal2Step.t.sol: {"sha":"375f9a65165f264e60957e9031c1630ef66d70ab","size":22148}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/MultiTreeRoots.t.sol: {"sha":"97d7a3d96848a6f035fd644d832e228b51cb3017","size":14015}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/Portal.t.sol: {"sha":"b25a5582f01732dab9075ac586f90dedecd07542","size":33037}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/PortalAdmin.t.sol: {"sha":"5a1d9af6a927395f55f639e614919fc1c9cc08b0","size":7204}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/PortalDelegate.t.sol: {"sha":"85b70484b76ca08705253ccc0eea783cec797026","size":15547}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/PortalDepositConservation.t.sol: {"sha":"5272ab5301291098412f91550284200767d4f80f","size":12050}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/PortalStorage.t.sol: {"sha":"437368df3fd1e61a1d1437d83661765027984eec","size":13381}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/Relay.t.sol: {"sha":"6bfaa4a5e5214e4aa29e2d052ad4f71cc628490d","size":9703}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/RequestDeposit.t.sol: {"sha":"12ef5830a44a46d7d1feac9531c48d957065ebac","size":18441}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/RequestPortalDeposit.t.sol: {"sha":"c314e23d33a4346b4e9645c56906378a677a3c80","size":30064}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/SparseRootsEdgeCases.t.sol: {"sha":"525b7116eebaf2f67e8b58e1f388320b60330a30","size":28142}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/SubmitDepositEpoch.t.sol: {"sha":"98ecb0b9f830ef54ab7e159aafbda7c98811007f","size":26327}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/SubmitEpochWithdrawal.t.sol: {"sha":"41976e9d46b8bf3ca00d3c3844adc60bb285b1fd","size":46479}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/SubmitEpochWithdrawalMarker.t.sol: {"sha":"0c803c3d0a6824a6adccf447d9f1b1951cebcef8","size":12237}
++     sunnyside-io/privacy-boost-protocol:contracts/test/pool/SubmitPortalDepositEpoch.t.sol: {"sha":"f4244b16434c763107d82f5264bb1ccd397b5319","size":61988}
++     sunnyside-io/privacy-boost-protocol:contracts/testdata/poseidon2t4/vectors.json: {"sha":"96797ebec454b64518eb4dd90032e2bf9562d42a","size":2559921}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/00-introduction.md: {"sha":"78a3389e93b44172a9f0e42bcb38ece37dd33307","size":9947}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/01-cryptographic-primitives.md: {"sha":"ac5f5db8a541599f8a9d6c17514cf2c03d1abe1d","size":13258}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/02-zero-knowledge-proof-system.md: {"sha":"cf3fd1e1e00c663511f0b4c8538fb9f562bfbbf0","size":15325}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/03-core-data-structures.md: {"sha":"ad73dade4037836563b8290b1494d0bba619b95a","size":15962}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/04-on-chain-contracts.md: {"sha":"9c46bb4f374727840fa41e65124f7d4844e6fb82","size":27988}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/05-authorization-system.md: {"sha":"b20b9814e18c24d710d39c27ac8853e65e4cc108","size":25864}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/06-public-inputs-and-digests.md: {"sha":"babbfcc5cbaadb39fdff5f819f1415263d06b848","size":19200}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/07-deposit-flow.md: {"sha":"8b5d8dd5577539498c91dfef82033fa696102644","size":20485}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/08-transfer-withdraw-flow.md: {"sha":"1531b380ea9fc635d547f09969b425a3fe508bb5","size":20348}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/09-forced-withdrawal.md: {"sha":"84ed1f756a6fd13af9506a2218512d8a738114c2","size":16229}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/10-encryption-message-formats.md: {"sha":"3a9b9aa80fd07c8fda839d54434451100d65c889","size":11666}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/11-key-management-ceremony.md: {"sha":"cea79f4f4848e53cb698b7bb02722387e94e2bb5","size":12837}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/12-security-model-invariants.md: {"sha":"bf2867053794bedd6985e88bdb5b602afb4f8392","size":24540}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/13-parameters-constants.md: {"sha":"4ed306078dad8c72b7dae1ecbfbf3af5fa5dc02c","size":14076}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/README.md: {"sha":"065d022ac0a2d7219ec4420aed262a26df1431b0","size":1318}
++     sunnyside-io/privacy-boost-protocol:docs/specs/privacy-boost-protocol/appendix-a-glossary.md: {"sha":"552428fe0815ea30e619df824124c005908a13d1","size":5412}
++     sunnyside-io/privacy-boost-protocol:frontend/auth_merkle.go: {"sha":"484f1cf16083973751dfb2f644378c98face58fa","size":1374}
++     sunnyside-io/privacy-boost-protocol:frontend/bool.go: {"sha":"4a52b85b6938501e343c645174ea8b491137d5d0","size":3175}
++     sunnyside-io/privacy-boost-protocol:frontend/constants.go: {"sha":"4aca21cef4c8741a3c8c0d8af0c38c3728cc3f17","size":13982}
++     sunnyside-io/privacy-boost-protocol:frontend/deposit_epoch_circuit.go: {"sha":"640270e8c9aed4ff8aee5a47a712277b00bc4ae2","size":21318}
++     sunnyside-io/privacy-boost-protocol:frontend/deposit_portal_circuit.go: {"sha":"c46be0c55f751dc4d15f6ea4b7271c1077ca249b","size":28793}
++     sunnyside-io/privacy-boost-protocol:frontend/eddsa_poseidon_verifier.go: {"sha":"f4e6d2b3e41f43c04662c1b59f4c4a6d7ab822c5","size":9183}
++     sunnyside-io/privacy-boost-protocol:frontend/epoch_circuit.go: {"sha":"86f41200db5f31e67b02d685cada3705d816915d","size":49529}
++     sunnyside-io/privacy-boost-protocol:frontend/forced_withdraw_circuit.go: {"sha":"3ab2bbcfba2fded333a8a3820dde2eae1b830a1b","size":15738}
++     sunnyside-io/privacy-boost-protocol:frontend/frontier_batch.go: {"sha":"db03b637790ce23f94a8adebefc8440c0920e6c8","size":15073}
++     sunnyside-io/privacy-boost-protocol:frontend/gift_claim_circuit.go: {"sha":"576ac48a8e955b19a886e9cc120b76addd731cc4","size":42035}
++     sunnyside-io/privacy-boost-protocol:frontend/helpers.go: {"sha":"92f1bcf5b3917498492cf521d3c8b4ebbbd27a1b","size":23269}
++     sunnyside-io/privacy-boost-protocol:frontend/merkle_fixed.go: {"sha":"9d74adb2293e4c5c89adc00dde48a1167f0c0d96","size":1341}
++     sunnyside-io/privacy-boost-protocol:frontend/poseidon2t4.go: {"sha":"902e146050e039a3958ec6e53f0f468fdf7d9344","size":15669}
++     sunnyside-io/privacy-boost-protocol:frontend/spendable_npk.go: {"sha":"122124df14d4a88f5deefabe2343b777d5bc9add","size":6154}
++     sunnyside-io/privacy-boost-protocol:frontend/test/circuits/eddsa_scalar_decomposition_test.go: {"sha":"f915007e5ba1cbb768fca49fe8edabb42d33e14c","size":7637}
++     sunnyside-io/privacy-boost-protocol:frontend/test/circuits/eddsa_verifier_soundness_test.go: {"sha":"2c84cdee6ccb323049ab7c227ddabb2e8a2b97be","size":4215}
++     sunnyside-io/privacy-boost-protocol:frontend/test/circuits/proof_commitment_format_test.go: {"sha":"da446c738f4203044c7abb37531e0a332ec130f3","size":3379}
++     sunnyside-io/privacy-boost-protocol:go.mod: {"sha":"08f259847564c6c66b86bfa3511322a202043300","size":1008}
++     sunnyside-io/privacy-boost-protocol:go.sum: {"sha":"b3db10f84c5d075bb383d97c9d051792adb3b31e","size":4344}
++     sunnyside-io/privacy-boost-protocol:prover/hash/poseidon2t4.go: {"sha":"94017ae344689c9d464cbb25a72b9beefa76c1ba","size":13120}
++     sunnyside-io/privacy-boost-protocol:testdata/crypto_vectors.json: {"sha":"8cbebbe555a5facb7db14e6d11d432fa611c0bb8","size":55917}
+    }
+```
+
 # Diff at Wed, 11 Nov 2026 08:53:11 GMT:
 
 - id: 47651579

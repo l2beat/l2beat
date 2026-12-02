@@ -1,0 +1,21 @@
+{
+  "public": true,
+  "watches": {
+    "app": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "ScopeLift/umbra-protocol",
+        "branch": "master",
+        "path": "frontend/src"
+      }
+    },
+    "umbraJs": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "ScopeLift/umbra-protocol",
+        "branch": "master",
+        "path": "umbra-js/src"
+      }
+    }
+  }
+}
