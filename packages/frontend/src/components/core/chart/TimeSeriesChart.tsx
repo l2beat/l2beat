@@ -1,5 +1,6 @@
 import {
   areaY,
+  barY,
   type ChartCurve,
   type ChartMark,
   createMark,
@@ -66,7 +67,7 @@ export interface ChartSeries<K extends string, T = unknown> {
   strokeWidth?: number
   strokeOpacity?: number
   strokeDasharray?: string
-  /** Area paint; omit for a line without fill. */
+  /** Area paint, or a bar's; omit for a line without fill. */
   fill?: string
   fillOpacity?: number
   curve?: 'linear' | 'step' | 'stepAfter' | 'monotone'
@@ -86,8 +87,14 @@ export interface ChartSeries<K extends string, T = unknown> {
   stack?: boolean
   axis?: 'right'
   /**
-   * Marks the hovered row; by default on every series except stacked ones
-   * below the top of their stack.
+   * A bar per row in `fill`, from `value0` (zero by default) to the value,
+   * instead of a line or an area. The bars take most of the gap between
+   * rows, and the x axis grows by half a gap at each end to fit them.
+   */
+  bar?: boolean
+  /**
+   * Marks the hovered row; by default on every series except bars and
+   * stacked ones below the top of their stack.
    */
   activeDot?: boolean
 }
@@ -379,6 +386,7 @@ export function TimeSeriesChart<T, K extends string>({
       string
     >
     const fills: Mark[] = []
+    const bars: Mark[] = []
     // Reference areas cover a filled series, line included, but not a
     // line-only series.
     const areaStrokes: Mark[] = []
@@ -389,6 +397,26 @@ export function TimeSeriesChart<T, K extends string>({
       const curve = s.curve ? CURVES[s.curve] : undefined
       const yScale = scaleOf(s)
       const top = (p: Plotted<T>) => p.top[s.key] ?? null
+      if (s.bar) {
+        bars.push(
+          decorative(
+            barY(
+              plotted.filter((p) => top(p) !== null),
+              {
+                id: `${s.key}-bar`,
+                x: getX,
+                y1: (p) => p.bottom[s.key] ?? 0,
+                y2: top,
+                key: getX,
+                fill: s.fill,
+                fillOpacity: s.fillOpacity,
+                yScale,
+              },
+            ),
+          ),
+        )
+        return
+      }
       const edges = getEdges<T>(s)
       const withValue = (y: (p: Plotted<T>) => number | null) =>
         plotted.filter((p) => y(p) !== null)
@@ -512,9 +540,10 @@ export function TimeSeriesChart<T, K extends string>({
       ),
     )
 
+    const barRoom = bars.length > 0 ? minGap(rows.map(xRef.current)) / 2 : 0
     const xDomain = xAxis?.domain ?? [
-      rows.length > 0 ? xRef.current(rows[0] as T) : 0,
-      rows.length > 0 ? lastX : 1,
+      rows.length > 0 ? xRef.current(rows[0] as T) - barRoom : 0,
+      rows.length > 0 ? lastX + barRoom : 1,
     ]
     const isInDomain = (d: ChartReferenceDot) => {
       const [y0, y1] = yTicksOf(d).domain
@@ -591,6 +620,7 @@ export function TimeSeriesChart<T, K extends string>({
         return {
           marks: [
             ...fills,
+            ...bars,
             ...areaStrokes,
             ...areaMarks,
             ...lineStrokes,
@@ -678,7 +708,8 @@ export function TimeSeriesChart<T, K extends string>({
   const dots = visible
     .filter(
       (s) =>
-        s.activeDot ?? (!stacked.has(s.key) || stackTops.get(s.axis) === s.key),
+        s.activeDot ??
+        (!s.bar && (!stacked.has(s.key) || stackTops.get(s.axis) === s.key)),
     )
     .flatMap((s) =>
       getEdges<T>(s).map(({ id, y }) => ({
@@ -765,6 +796,15 @@ function getEdges<T>(s: { key: string; value0?: unknown; stroke?: unknown }) {
     { id: s.key, y: top },
     ...(s.value0 && s.stroke ? [{ id: `${s.key}-bottom`, y: bottom }] : []),
   ]
+}
+
+/** The smallest gap between sorted values; 0 for fewer than two. */
+function minGap(values: number[]) {
+  let gap = Number.POSITIVE_INFINITY
+  for (let i = 1; i < values.length; i++) {
+    gap = Math.min(gap, (values[i] as number) - (values[i - 1] as number))
+  }
+  return Number.isFinite(gap) ? gap : 0
 }
 
 function getTimestamp<T>(row: T) {
