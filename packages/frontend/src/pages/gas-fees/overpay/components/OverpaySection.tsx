@@ -30,7 +30,7 @@ export function OverpaySection() {
   const [invalid, setInvalid] = useState(
     address !== '' && !isAddressInput(address),
   )
-  const { check, isFetching } = useOverpayCheck(
+  const { check, isFetching, retry } = useOverpayCheck(
     isAddressInput(address) ? address : undefined,
     tier,
   )
@@ -41,8 +41,10 @@ export function OverpaySection() {
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
-          if (isAddressInput(value)) setAddress(value)
-          else setInvalid(true)
+          if (!isAddressInput(value)) setInvalid(true)
+          // The same address again, in any casing, is a second try at a check that failed
+          else if (value.toLowerCase() === address.toLowerCase()) retry()
+          else setAddress(value)
         }}
       >
         <OverpayAddressField

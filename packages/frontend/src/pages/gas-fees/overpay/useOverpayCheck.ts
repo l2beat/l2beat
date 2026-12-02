@@ -29,7 +29,7 @@ export interface CheckedOverpay extends TipComparison {
   status: 'checked'
   /** The year the check covers, unix seconds */
   since: number
-  /** The address sent more in the year than one check reads */
+  /** There was more to read than one check reads */
   more: boolean
 }
 
@@ -56,7 +56,12 @@ type Read = { status: 'notFound' } | { status: 'blockProducer' } | Sent
 export function useOverpayCheck(
   input: string | undefined,
   tier: GasFeesTier,
-): { check: OverpayCheck; isFetching: boolean } {
+): {
+  check: OverpayCheck
+  isFetching: boolean
+  /** Reads again what a failed check couldn't */
+  retry: () => void
+} {
   const trpc = useTRPC()
   const key = input?.toLowerCase()
   // Kept with the input it is for, so a new check doesn't show the last one's
@@ -92,6 +97,10 @@ export function useOverpayCheck(
   return {
     check: toCheck(),
     isFetching: sentQuery.isFetching || hourlyQuery.isFetching,
+    retry: () => {
+      if (sentQuery.isError) void sentQuery.refetch()
+      else if (hourlyQuery.isError) void hourlyQuery.refetch()
+    },
   }
 
   function toCheck(): OverpayCheck {

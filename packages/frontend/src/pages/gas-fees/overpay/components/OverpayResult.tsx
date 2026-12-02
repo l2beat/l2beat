@@ -103,7 +103,7 @@ function Checked({
         {(result.more || skipped) && (
           <p>
             {result.more &&
-              `Only the latest ${result.txs.length + countSkipped(result.skipped)} transactions are read; the address sent more in the year. `}
+              `Only the latest ${result.txs.length + countSkipped(result.skipped)} transactions are read; the address may have sent more in the year. `}
             {skipped}
           </p>
         )}

@@ -31,8 +31,9 @@ export function OverpayLoader({ progress }: { progress: OverpayProgress }) {
               className={cn(
                 'min-w-0 flex-1 rounded-t-[1px] motion-safe:transition-[height,background-color] motion-safe:duration-300 motion-safe:ease-out-quint',
                 tx ? 'bg-brand' : 'bg-surface-tertiary',
-                // Every other slot on phones, so a bar stays wider than a hairline
-                slot % 2 === 1 && 'max-sm:hidden',
+                // Every other slot on phones, so a bar stays wider than a hairline;
+                // the newest, in the last slot, stays
+                slot % 2 === 0 && 'max-sm:hidden',
               )}
               style={{
                 height: `${tx ? barHeight(tx.tipGwei) : WAITING_HEIGHT}%`,

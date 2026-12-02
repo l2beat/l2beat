@@ -45,7 +45,7 @@ const AddressInfo = v.object({
 
 export interface SentTxs {
   txs: SentTx[]
-  /** The address sent more since `since` than one check reads */
+  /** The read stopped at its limit with more to read, since `since` or older */
   more: boolean
 }
 
