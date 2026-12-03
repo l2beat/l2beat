@@ -18,6 +18,10 @@ test.describe('chart range calendar', () => {
     await expect(field(page, 'To')).toContainText(`16 ${month}`)
     // Screen readers hear the range: the 5th to the 16th, both included
     await expect(calendar.locator('td[aria-selected="true"]')).toHaveCount(12)
+    await expect(calendar.getByRole('grid')).toHaveAttribute(
+      'aria-multiselectable',
+      'true',
+    )
   })
 
   test('FROM or TO changes one end and keeps the other', async ({ page }) => {

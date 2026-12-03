@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { useEffect, useRef, useState } from 'react'
+import { type ComponentProps, useEffect, useRef, useState } from 'react'
 import { type DayButtonProps, DayPicker } from 'react-day-picker'
 import { EM_DASH } from '~/consts/characters'
 import { ChevronIcon } from '~/icons/Chevron'
@@ -247,7 +247,7 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
               week: 'mt-0.5 flex first:mt-0 first:[&>td:first-child]:rounded-l-none last:[&>td:last-child]:rounded-r-none',
               day: 'relative h-(--cell-height) w-(--cell-width) p-0',
             }}
-            components={{ DayButton: CalendarDayButton }}
+            components={{ DayButton: CalendarDayButton, MonthGrid: DayGrid }}
           />
         ) : (
           <MonthGrid
@@ -401,6 +401,12 @@ function NavButton({
       />
     </button>
   )
+}
+
+// Selection runs through pick, not DayPicker's own range mode, which is what
+// would tell screen readers the grid holds more than one selected day
+function DayGrid(props: ComponentProps<'table'>) {
+  return <table {...props} aria-multiselectable />
 }
 
 function CalendarDayButton({
