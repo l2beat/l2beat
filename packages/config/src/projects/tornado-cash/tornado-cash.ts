@@ -38,12 +38,17 @@ const TORNADO_WITHDRAWAL_EVENT =
 // commitments (248-bit nullifier + 248-bit secret). Subtracting the withdrawal's
 // nullifier point from a deposit commitment leaves a point that must lie in the
 // image of the 2^248 Pedersen secret encodings (signed-digit windows across two
-// bases). Breaking elliptic-curve DLP lets an attacker test membership, which an
-// unrelated deposit passes with probability at most 2^248 / r ≈ 0.1653 (~1 in 6).
+// bases). Breaking elliptic-curve DLP lets an attacker test membership. The
+// encodings land on the r points like random throws and collide, so they cover
+// a share 1 - e^(-2^248 / r) ≈ 0.152 of them. An unrelated deposit passes with
+// that probability, below the bound 2^248 / r ≈ 0.165.
 const BABYJUBJUB_SUBGROUP_ORDER =
   2736030358979909402780800718157159386076813972158567259200215660948447373041n
 const ELLIPTIC_CURVE_BREAK_PASS_RATE =
-  Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER)
+  1 - Math.exp(-Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER))
+const ELLIPTIC_CURVE_BREAK_PASS_PERCENT = `${Math.round(
+  ELLIPTIC_CURVE_BREAK_PASS_RATE * 100,
+)}%`
 
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
@@ -326,7 +331,10 @@ export const tornadoCash: BaseProject = {
   },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
-    anonymitySetEllipticCurveBreakPassRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
+    anonymitySetEllipticCurveBreak: {
+      passRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
+      note: 'If elliptic-curve cryptography breaks, an attacker can rule out most unrelated deposits per withdrawal. Because a depositor stays a candidate if any of their deposits passes, depositor sets shrink less; the chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or linked withdrawals narrow it further.',
+    },
     referenceApp: {
       name: 'Tornado Cash classic app',
       url: 'https://explorer.ens.domains/tornadocash.eth/records',
@@ -390,7 +398,11 @@ export const tornadoCash: BaseProject = {
         'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
-    adversaries: tornadoCashAdversaries(upgradeDelay, REBUILT_APP_CID),
+    adversaries: tornadoCashAdversaries(
+      upgradeDelay,
+      REBUILT_APP_CID,
+      ELLIPTIC_CURVE_BREAK_PASS_PERCENT,
+    ),
     riskSummary: tornadoCashRiskSummary({
       upgradeDelay,
     }),

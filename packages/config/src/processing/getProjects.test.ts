@@ -565,16 +565,22 @@ describe('getProjects', () => {
           }
         }
 
-        const passRate = privacyInfo.anonymitySetEllipticCurveBreakPassRate
-        if (passRate !== undefined) {
+        const ellipticCurveBreak = privacyInfo.anonymitySetEllipticCurveBreak
+        if (ellipticCurveBreak !== undefined) {
+          const { passRate, note } = ellipticCurveBreak
           if (configuredBuckets === 0) {
             problems.push(
-              `${project.id}: anonymitySetEllipticCurveBreakPassRate without buckets`,
+              `${project.id}: anonymitySetEllipticCurveBreak without buckets`,
             )
           }
           if (!(passRate > 0 && passRate < 1)) {
             problems.push(
-              `${project.id}: invalid anonymitySetEllipticCurveBreakPassRate ${passRate}`,
+              `${project.id}: invalid anonymitySetEllipticCurveBreak passRate ${passRate}`,
+            )
+          }
+          if (note.trim() === '') {
+            problems.push(
+              `${project.id}: empty anonymitySetEllipticCurveBreak note`,
             )
           }
           for (const token of privacyInfo.tokens ?? []) {
@@ -585,7 +591,7 @@ describe('getProjects', () => {
                 bucket.anonymitySet.minimumAmounts.length !== 1
               ) {
                 problems.push(
-                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreakPassRate requires single-denomination buckets`,
+                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreak requires single-denomination buckets`,
                 )
               }
             }

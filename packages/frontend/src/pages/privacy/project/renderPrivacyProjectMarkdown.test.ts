@@ -239,7 +239,8 @@ describe(renderPrivacyProjectMarkdown.name, () => {
               ...section,
               props: {
                 ...section.props,
-                hasEllipticCurveBreakScenario: true,
+                ellipticCurveBreakNote:
+                  'If elliptic-curve cryptography breaks, sets shrink.',
               },
             }
           : section,

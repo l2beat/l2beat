@@ -136,7 +136,7 @@ async function getPrivacyAnonymitySetSnapshot(
             from,
             to,
           ),
-        project.privacyInfo.anonymitySetEllipticCurveBreakPassRate,
+        project.privacyInfo.anonymitySetEllipticCurveBreak?.passRate,
       ),
       getPrivacyAnonymitySetCoverage(db, project, currentDay),
     ])
@@ -268,7 +268,7 @@ function getMockResponse(
         Math.round((seriesIndex + 1) * days * 0.8),
       ),
     ])
-  const passRate = project.privacyInfo.anonymitySetEllipticCurveBreakPassRate
+  const passRate = project.privacyInfo.anonymitySetEllipticCurveBreak?.passRate
   const scaleMock = (value: number) => Math.round(value * 0.4)
 
   return {

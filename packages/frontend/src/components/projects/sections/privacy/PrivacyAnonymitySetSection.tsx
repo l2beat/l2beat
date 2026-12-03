@@ -17,11 +17,7 @@ import { useTRPC } from '~/trpc/React'
 import { formatTimestamp } from '~/utils/dates'
 import type { ChartRange } from '~/utils/range/range'
 import { ProjectSection } from '../ProjectSection'
-import {
-  ANONYMITY_SET_ELLIPTIC_CURVE_BREAK_NOTE,
-  anonymitySetCopy,
-  anonymitySetCoverageNote,
-} from '../sectionCopy'
+import { anonymitySetCopy, anonymitySetCoverageNote } from '../sectionCopy'
 import type { ProjectSectionProps } from '../types'
 
 export interface PrivacyAnonymitySetSectionProps extends ProjectSectionProps {
@@ -29,7 +25,8 @@ export interface PrivacyAnonymitySetSectionProps extends ProjectSectionProps {
   project: ChartProject
   milestones: Milestone[]
   anonymitySetType: PrivacyAnonymitySetType
-  hasEllipticCurveBreakScenario?: boolean
+  /** Set when the project charts an elliptic-curve break scenario. */
+  ellipticCurveBreakNote?: string
 }
 
 export function PrivacyAnonymitySetSection({
@@ -37,7 +34,7 @@ export function PrivacyAnonymitySetSection({
   project,
   milestones,
   anonymitySetType,
-  hasEllipticCurveBreakScenario,
+  ellipticCurveBreakNote,
   ...projectSectionProps
 }: PrivacyAnonymitySetSectionProps) {
   const copy = anonymitySetCopy(anonymitySetType, ANONYMITY_SET_WINDOW_DAYS)
@@ -62,7 +59,8 @@ export function PrivacyAnonymitySetSection({
   )
   const hasSyncedSeries = (data?.series.length ?? 0) > 0
   const hasEllipticCurveBreak =
-    hasEllipticCurveBreakScenario || data?.ellipticCurveBreak !== undefined
+    ellipticCurveBreakNote !== undefined ||
+    data?.ellipticCurveBreak !== undefined
   const effectiveMode: AnonymitySetMode =
     data?.ellipticCurveBreak !== undefined ? mode : 'today'
   const coverageNote = anonymitySetCoverageNote(
@@ -83,8 +81,8 @@ export function PrivacyAnonymitySetSection({
           </h3>
           <p className="mb-4 text-paragraph-15 text-secondary">
             {copy.historicDescription}
-            {hasEllipticCurveBreak && (
-              <> {ANONYMITY_SET_ELLIPTIC_CURVE_BREAK_NOTE}</>
+            {ellipticCurveBreakNote !== undefined && (
+              <> {ellipticCurveBreakNote}</>
             )}
             {coverageNote !== undefined && <> {coverageNote}</>}
           </p>
