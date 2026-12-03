@@ -55,10 +55,12 @@ export async function loadAnonymitySetCharts(
   let brokenHoldingDuration: PrivacyAnonymitySetHoldingDurationPoint[] = []
 
   for (const page of getPages(firstEndpoint, lastEndpoint)) {
-    const rows = await fetchSenderDays(
-      UnixTime(page.start - ANONYMITY_SET_WINDOW_DAYS * UnixTime.DAY),
-      page.end,
-    )
+    const historyFrom = page.start - ANONYMITY_SET_WINDOW_DAYS * UnixTime.DAY
+    const from =
+      page.end === lastEndpoint
+        ? Math.min(historyFrom, lastEndpoint - MAX_HOLDING_DAYS * UnixTime.DAY)
+        : historyFrom
+    const rows = await fetchSenderDays(UnixTime(from), page.end)
     const pageEndpoints = endpoints.filter(
       (endpoint) =>
         (endpoint > page.start ||

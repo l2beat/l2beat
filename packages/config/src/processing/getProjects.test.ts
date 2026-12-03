@@ -588,10 +588,13 @@ describe('getProjects', () => {
               if (bucket.anonymitySet === undefined) continue
               if (
                 bucket.type !== 'denomination' ||
-                bucket.anonymitySet.minimumAmounts.length !== 1
+                bucket.deposit.extractor !== 'fixedAmount' ||
+                bucket.anonymitySet.minimumAmounts.length !== 1 ||
+                bucket.anonymitySet.minimumAmounts[0] !==
+                  bucket.deposit.params.amount
               ) {
                 problems.push(
-                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreak requires single-denomination buckets`,
+                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreak requires fixed-amount single-denomination buckets`,
                 )
               }
             }

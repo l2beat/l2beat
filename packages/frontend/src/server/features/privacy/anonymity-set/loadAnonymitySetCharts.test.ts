@@ -69,7 +69,7 @@ describe(loadAnonymitySetCharts.name, () => {
   it('computes the elliptic-curve break series across pages when configured', async () => {
     const series = [makeSeries('1')]
     const rows = makeRows()
-    const passRate = 0.1653
+    const passRate = 0.1524
 
     const result = await loadAnonymitySetCharts(
       series,
@@ -89,6 +89,38 @@ describe(loadAnonymitySetCharts.name, () => {
         passRate,
       ),
     })
+  })
+
+  it('fetches the full holding-duration window even for short endpoint ranges', async () => {
+    const series = [makeSeries('1')]
+    const rows = makeRows()
+    const shortEndpoints = ENDPOINTS.slice(-10)
+
+    const result = await loadAnonymitySetCharts(
+      series,
+      shortEndpoints,
+      async (from, to) =>
+        rows.filter((row) => row.timestamp >= from && row.timestamp < to),
+      0.1524,
+    )
+
+    expect(result.holdingDuration).toEqual(
+      calculateAnonymitySetHoldingDuration(
+        rows,
+        series,
+        LAST_DAY,
+        HOLDING_DURATIONS,
+      ),
+    )
+    expect(result.ellipticCurveBreak?.holdingDuration).toEqual(
+      calculateAnonymitySetHoldingDuration(
+        rows,
+        series,
+        LAST_DAY,
+        HOLDING_DURATIONS,
+        0.1524,
+      ),
+    )
   })
 })
 
