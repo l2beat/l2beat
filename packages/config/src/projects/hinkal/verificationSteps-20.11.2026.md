@@ -10,4 +10,4 @@ Generally, to regenerate all Hinkal verification keys, the following has to be d
 
 Each proving key contains a single phase 2 contribution, see the Hinkal trusted setup description.
 
-Helper scripts that implement the flow above and more detailed explanations could be found in this [script .zip archive](https://trusted-setup-hosting.ethbeat.org/privacy/hinkal/verification_hinkal.zip). This .zip must be extracted next to a `Hinkal-Contracts-Circuits` checkout on commit `61b6839aa80fc0c33bfdcde0323753c83cb2ce67` before the execution.
+Helper scripts that implement the flow above and more detailed explanations could be found in this [script .zip archive](https://trusted-setup-hosting.ethbeat.org/privacy/hinkal/verification_hinkal.zip). Before extracting, check that `shasum -a 256 verification_hinkal.zip` prints `5bd54dadd97534ca98e5766a0d67e1bffe18b82570047bcb2687c40216d0a966`. This .zip must be extracted next to a `Hinkal-Contracts-Circuits` checkout on commit `61b6839aa80fc0c33bfdcde0323753c83cb2ce67` before the execution.
