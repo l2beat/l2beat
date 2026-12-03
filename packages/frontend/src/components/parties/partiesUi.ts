@@ -1,15 +1,15 @@
 import type { PartyId, PartyVerb, ProjectParties } from '@l2beat/config'
 import type { RosetteValue } from '~/components/rosette/types'
 
-/** Wording of the parties section and its rosette, a prototype of the rosette proposal. */
+/** Wording of the Powers section and its rosette, a prototype of the rosette proposal. */
 export const PARTIES = {
-  sectionId: 'parties',
-  title: 'Five parties',
-  rosetteTitle: 'Five parties',
+  sectionId: 'powers',
+  title: 'Powers',
+  rosetteTitle: 'Powers',
   intro:
     'Three parties stand between you and your funds: the app, the servers it calls and whoever holds a key in the contracts. Two stand outside: the public and the codebreaker. Each row says what one of them can see, stop or take.',
   tooltip:
-    'Five parties around every app: the app itself, its servers, the keyholders of its contracts, the public and the codebreaker. A slice takes the colour of the worst thing its party can do: see what the app hides, stop you, or take your funds.',
+    'What five parties around every app can do: the app itself, its servers, the keyholders of its contracts, the public and the codebreaker. A slice takes the colour of the worst power its party holds: to see what the app hides, to stop you, or to take your funds.',
   verbs: { see: 'See', stop: 'Stop', take: 'Take' } satisfies Record<
     PartyVerb,
     string
