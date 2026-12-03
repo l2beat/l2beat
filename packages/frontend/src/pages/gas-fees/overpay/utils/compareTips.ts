@@ -38,7 +38,7 @@ export interface TipComparison {
     highTip: number
     /** Sent through the builders' fee forwarder */
     forwarder: number
-    /** Before our first stored hour, or in an hour we don't have */
+    /** Without a reading on both sides: before our first stored hour, in a gap, or in the hour still running */
     noEstimate: number
   }
 }
@@ -72,12 +72,13 @@ export function compareTips(
     }
     const hourStart = UnixTime.toStartOf(tx.timestamp, 'hour')
     const before = byHour.get(hourStart)
-    if (!before) {
+    const after = byHour.get(hourStart + UnixTime.HOUR)
+    // With one reading only, a rise within the hour would go unseen
+    if (!before || !after) {
       skipped.noEstimate++
       continue
     }
-    const after = byHour.get(hourStart + UnixTime.HOUR)
-    const ourTipGwei = Math.max(before[key], after?.[key] ?? before[key])
+    const ourTipGwei = Math.max(before[key], after[key])
     const usdPerGwei = tx.gasUsed * 1e-9 * before.ethUsd
     txs.push({
       hash: tx.hash,

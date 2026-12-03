@@ -39,8 +39,10 @@ export function OverpayResult({
     case 'error':
       return (
         <p className="text-sm">
-          We couldn’t read this address’s transactions from Blockscout. Try
-          again in a minute.
+          {check.source === 'blockscout'
+            ? 'We couldn’t read this address’s transactions from Blockscout.'
+            : 'We couldn’t load our estimates to compare the transactions with.'}{' '}
+          Try again in a minute.
         </p>
       )
     case 'notFound':
@@ -51,8 +53,8 @@ export function OverpayResult({
       return (
         <p className="text-sm">
           This address has produced blocks. Its transactions in its own blocks
-          pay the tip to itself, so we don’t count them as overtipping, as the
-          yearly figure doesn’t.
+          pay the tip to itself, and this check can’t tell them from its others,
+          so it shows no figure for the address.
         </p>
       )
     case 'checked':
@@ -79,18 +81,23 @@ function Checked({
   const skipped = describeSkipped(result.skipped)
   return (
     <div className="flex flex-col gap-4">
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="whitespace-nowrap font-bold text-3xl text-brand-deep tabular-nums tracking-tight">
-          {formatUsd(result.aboveUsd)}
-        </span>
-        <span className="text-sm leading-snug">
-          of {formatUsd(result.tipUsd)} in tips went above {ourTip} on {above}{' '}
-          of {result.more ? 'the latest ' : ''}
-          {result.txs.length} ordinary transactions, back to{' '}
+      <div className="flex flex-col gap-1">
+        <p className="flex flex-wrap items-baseline gap-x-3">
+          <span className="whitespace-nowrap font-bold text-3xl text-brand-deep tabular-nums tracking-tight">
+            {formatUsd(result.aboveUsd)}
+          </span>
+          <span className="font-bold text-lg leading-snug">above {ourTip}</span>
+        </p>
+        <p className="text-sm leading-snug">
+          Of {formatUsd(result.tipUsd)} in tips, on {above} of{' '}
+          {result.more ? 'the latest ' : ''}
+          {result.txs.length} ordinary{' '}
+          {result.txs.length === 1 ? 'transaction' : 'transactions'}, back to{' '}
           {formatDate(oldest)}.
-        </span>
-      </p>
-      <div className="flex flex-col gap-1 text-secondary text-xs">
+        </p>
+      </div>
+      <ComparedTxs txs={result.txs} tierName={tierName} />
+      <div className="flex flex-col gap-1 border-divider border-t pt-4 text-secondary text-xs">
         <p>
           Each tip is held to {ourTip}: {TIER_LABELS[tier].promise}. Our
           estimate is read at the start of each hour, and a transaction is held
@@ -104,14 +111,14 @@ function Checked({
             {skipped}
           </p>
         )}
+        <p>
+          Your browser reads the transactions from{' '}
+          <CustomLink href="https://eth.blockscout.com">Blockscout</CustomLink>,
+          which sees the address you check. So does our server: the address is
+          in this page’s link. Tips are what each paid above its block’s base
+          fee.
+        </p>
       </div>
-      <ComparedTxs txs={result.txs} tierName={tierName} />
-      <p className="text-secondary text-xs">
-        Your browser reads the transactions from{' '}
-        <CustomLink href="https://eth.blockscout.com">Blockscout</CustomLink>,
-        which sees the address you check. Tips are what each paid above its
-        block’s base fee.
-      </p>
     </div>
   )
 }
@@ -127,55 +134,53 @@ function ComparedTxs({
   const rows = showAll ? txs : txs.slice(0, ROWS_SHOWN)
   return (
     <>
-      <div className="overflow-x-auto">
-        <Table>
-          <TableHeader>
-            <TableHeaderRow>
-              <TableHead>Date</TableHead>
-              <TableHead>Transaction</TableHead>
-              <TableHead align="right">Tipped</TableHead>
-              <TableHead align="right" className="pl-4">
-                Our {tierName} estimate
-              </TableHead>
-              <TableHead align="right" className="pl-4">
-                Above it
-              </TableHead>
-            </TableHeaderRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((tx) => (
-              <TableRow key={tx.hash} highlightId={undefined}>
-                <TableCell>
-                  {formatTimestamp(tx.timestamp, { mode: 'datetime' })}
-                </TableCell>
-                <TableCell className="pl-4">
-                  <CustomLink
-                    href={`https://etherscan.io/tx/${tx.hash}`}
-                    className="font-mono"
-                  >
-                    {tx.hash.slice(0, 8)}…{tx.hash.slice(-4)}
-                  </CustomLink>
-                </TableCell>
-                <TableCell align="right" className="pl-4 tabular-nums">
-                  {formatGwei(tx.tipGwei)} gwei
-                </TableCell>
-                <TableCell align="right" className="pl-4 tabular-nums">
-                  {formatGwei(tx.ourTipGwei)} gwei
-                </TableCell>
-                <TableCell
-                  align="right"
-                  className={cn(
-                    'pl-4 font-bold tabular-nums',
-                    tx.aboveUsd > 0 && 'text-brand-deep',
-                  )}
+      <Table>
+        <TableHeader>
+          <TableHeaderRow>
+            <TableHead>Date</TableHead>
+            <TableHead>Transaction</TableHead>
+            <TableHead align="right">Tipped</TableHead>
+            <TableHead align="right" className="pl-4">
+              Our {tierName} estimate
+            </TableHead>
+            <TableHead align="right" className="pl-4">
+              Above it
+            </TableHead>
+          </TableHeaderRow>
+        </TableHeader>
+        <TableBody>
+          {rows.map((tx) => (
+            <TableRow key={tx.hash} highlightId={undefined}>
+              <TableCell>
+                {formatTimestamp(tx.timestamp, { mode: 'datetime' })}
+              </TableCell>
+              <TableCell>
+                <CustomLink
+                  href={`https://etherscan.io/tx/${tx.hash}`}
+                  className="font-mono"
                 >
-                  {tx.aboveUsd > 0 ? formatUsd(tx.aboveUsd) : '–'}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+                  {tx.hash.slice(0, 8)}…{tx.hash.slice(-4)}
+                </CustomLink>
+              </TableCell>
+              <TableCell align="right" className="pl-4 tabular-nums">
+                {formatGwei(tx.tipGwei)} gwei
+              </TableCell>
+              <TableCell align="right" className="pl-4 tabular-nums">
+                {formatGwei(tx.ourTipGwei)} gwei
+              </TableCell>
+              <TableCell
+                align="right"
+                className={cn(
+                  'pl-4 font-bold tabular-nums',
+                  tx.aboveUsd > 0 && 'text-brand-deep',
+                )}
+              >
+                {tx.aboveUsd > 0 ? formatUsd(tx.aboveUsd) : '–'}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
       {txs.length > ROWS_SHOWN && (
         <button
           type="button"

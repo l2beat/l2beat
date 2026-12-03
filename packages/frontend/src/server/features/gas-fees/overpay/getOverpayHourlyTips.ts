@@ -14,13 +14,21 @@ export interface OverpayHourlyTip {
   ethUsd: number
 }
 
+/** The London fork: no transaction before it has a tip to compare */
+const FIRST_HOUR = UnixTime(1628164800)
+
 export const OverpayHourlyTipsParams = v.object({
   /** Starts of hours, unix seconds */
   hours: v
     .array(
-      v
-        .number()
-        .check((h) => Number.isInteger(h) && UnixTime.isFull(h, 'hour')),
+      v.number().check(
+        (h) =>
+          Number.isInteger(h) &&
+          UnixTime.isFull(h, 'hour') &&
+          h >= FIRST_HOUR &&
+          // A check asks for the hour after its newest transaction; the day is slack for clocks
+          h <= UnixTime.now() + UnixTime.DAY,
+      ),
     )
     .check((hours) => hours.length <= MAX_HOURS),
 })
@@ -32,20 +40,14 @@ export async function getOverpayHourlyTips({
 }: OverpayHourlyTipsParams): Promise<OverpayHourlyTip[]> {
   if (hours.length === 0) return []
   if (env.MOCK) return hours.map(getMockHourlyTip)
-  const wanted = new Set(hours)
-  const records = await getDb().gasFeesTipHourly.getInRange(
-    UnixTime(Math.min(...hours)),
-    UnixTime(Math.max(...hours)),
-  )
-  return records
-    .filter((r) => wanted.has(r.timestamp))
-    .map((r) => ({
-      timestamp: r.timestamp,
-      slowTipGwei: r.slowTipGwei,
-      mediumTipGwei: r.mediumTipGwei,
-      fastTipGwei: r.fastTipGwei,
-      ethUsd: r.ethUsd,
-    }))
+  const records = await getDb().gasFeesTipHourly.getByTimestamps(hours)
+  return records.map((r) => ({
+    timestamp: r.timestamp,
+    slowTipGwei: r.slowTipGwei,
+    mediumTipGwei: r.mediumTipGwei,
+    fastTipGwei: r.fastTipGwei,
+    ethUsd: r.ethUsd,
+  }))
 }
 
 /** The same reading for an hour every time it's asked */

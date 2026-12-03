@@ -13,6 +13,7 @@ import { LiveTiers } from '../components/tipping/LiveTiers'
 import { useLiveTips } from '../components/tipping/useLiveTips'
 import { GAS_FEES_PATH } from '../paths'
 import { OverpaySection } from './components/OverpaySection'
+import { MAX_TXS } from './limits'
 
 const TITLE = 'How much did I overpay?'
 
@@ -41,9 +42,9 @@ export function OverpayPage({ walletIcons, ...props }: Props) {
                 {TITLE}
               </h1>
               <p>
-                Paste an Ethereum address or ENS name to see what its
-                transactions in the past year tipped above our estimated tip at
-                the time.
+                Paste an Ethereum address or ENS name to see what its latest
+                transactions tipped above our estimated tip at the time: up to{' '}
+                {MAX_TXS}, from the past year.
               </p>
               <OverpaySection />
             </div>

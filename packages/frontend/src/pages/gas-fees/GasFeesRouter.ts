@@ -16,7 +16,7 @@ export function createGasFeesRouter(
   const router = express.Router()
 
   // One cache entry a page whatever the query string: the data doesn't depend
-  // on it. The overpay check reads its ?address= in the browser.
+  // on it. The render does: the overpay form comes filled with its ?address=.
   function servePage(
     path: string,
     getData: (manifest: Manifest, url: string) => Promise<RenderData>,

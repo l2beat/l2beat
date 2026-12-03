@@ -40,6 +40,7 @@ export function OverpaySection() {
   return (
     <section className="flex flex-col gap-4">
       <form
+        className="max-w-[640px]"
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
@@ -88,7 +89,16 @@ export function OverpaySection() {
           {TIER_LABELS[tier].promise}
         </span>
       </div>
-      <OverpayResult tier={tier} check={check} />
+      {check.status !== 'idle' && (
+        <div className="border-divider border-t pt-4">
+          {/* Keyed, so one address's opened table isn't the next one's */}
+          <OverpayResult
+            key={address.toLowerCase()}
+            tier={tier}
+            check={check}
+          />
+        </div>
+      )}
     </section>
   )
 }

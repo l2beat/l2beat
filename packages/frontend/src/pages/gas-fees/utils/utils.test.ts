@@ -57,9 +57,10 @@ describe('format', () => {
   })
 
   it('writes small amounts to two significant digits', () => {
-    expect([0.000_000_37, 0.1, 33_500_000].map(formatUsd)).toEqual([
+    expect([0.000_000_37, 0.1, 2.8, 33_500_000].map(formatUsd)).toEqual([
       '$0.00000037',
       '$0.10',
+      '$2.80',
       '$33.5\u200aM',
     ])
     expect(splitLeadingZeros(formatGwei(0.0000047))).toEqual(['0.00000', '47'])

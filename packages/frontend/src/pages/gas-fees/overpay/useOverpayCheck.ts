@@ -36,7 +36,8 @@ export interface CheckedOverpay extends TipComparison {
 export type OverpayCheck =
   | { status: 'idle' }
   | { status: 'loading'; progress: OverpayProgress }
-  | { status: 'error' }
+  /** `source` is whose read failed: Blockscout's, or ours of our estimates */
+  | { status: 'error'; source: 'blockscout' | 'estimates' }
   | { status: 'notFound' }
   /** Its transactions in its own blocks pay itself, so their tips aren't overpaid */
   | { status: 'blockProducer' }
@@ -50,7 +51,7 @@ interface Sent extends SentTxs {
 type Read = { status: 'notFound' } | { status: 'blockProducer' } | Sent
 
 /**
- * One address's past year of tips against our tip for `tier` at the time.
+ * One address's latest tips, from the past year, against our tip for `tier` at the time.
  * `input` is an address or ENS name.
  */
 export function useOverpayCheck(
@@ -74,7 +75,11 @@ export function useOverpayCheck(
     queryFn:
       input === undefined
         ? skipToken
-        : () => readSent(input, (progress) => setReading({ key, progress })),
+        : ({ signal }) =>
+            readSent(input, signal, (progress) => {
+              // A read that was stopped for a newer check has no loader to move
+              if (!signal.aborted) setReading({ key, progress })
+            }),
     staleTime: STALE_MS,
     retry: false,
   })
@@ -105,7 +110,8 @@ export function useOverpayCheck(
 
   function toCheck(): OverpayCheck {
     if (input === undefined) return { status: 'idle' }
-    if (sentQuery.isError || hourlyQuery.isError) return { status: 'error' }
+    if (sentQuery.isError) return { status: 'error', source: 'blockscout' }
+    if (hourlyQuery.isError) return { status: 'error', source: 'estimates' }
     // Also before the first fetch, as on the server render of a shared link
     if (!read) {
       return {
@@ -127,20 +133,23 @@ export function useOverpayCheck(
 
 async function readSent(
   input: string,
+  signal: AbortSignal,
   onProgress: (progress: OverpayProgress) => void,
 ): Promise<Read> {
   let address = input
   if (!isAddress(input)) {
     onProgress({ stage: 'resolving', name: input })
-    const resolved = await resolveEnsName(input)
+    const resolved = await resolveEnsName(input, signal)
     if (!resolved) return { status: 'notFound' }
     address = resolved
   }
   onProgress({ stage: 'reading', txs: [] })
   const since = UnixTime.now() - LOOKBACK_SECONDS
   const [isBlockProducer, sent] = await Promise.all([
-    readIsBlockProducer(address),
-    readSentTxs(address, since, (txs) => onProgress({ stage: 'reading', txs })),
+    readIsBlockProducer(address, signal),
+    readSentTxs(address, since, signal, (txs) =>
+      onProgress({ stage: 'reading', txs }),
+    ),
   ])
   if (isBlockProducer) return { status: 'blockProducer' }
   return { status: 'sent', since, ...sent }

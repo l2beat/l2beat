@@ -46,9 +46,10 @@ describe(compareTips.name, () => {
     expect(result.txs[0]?.ourTipGwei).toEqual(0.1)
   })
 
-  it('holds a tip to its own hour when the next has no reading', () => {
+  it('leaves out a transaction whose hour has no reading after it yet', () => {
     const result = compareTips([tx({ tipGwei: 1 })], [hourly[0]], 'fast')
-    expect(result.txs[0]?.ourTipGwei).toEqual(0.1)
+    expect(result.txs).toEqual([])
+    expect(result.skipped.noEstimate).toEqual(1)
   })
 
   it("reads the chosen tier's tips", () => {
