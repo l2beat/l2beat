@@ -410,6 +410,8 @@
       }
     },
     "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      // trusted counterpart of L1SCRGateway, can send withdrawal messages releasing L1 escrow; holds BURNER_ROLE on SCR
+      "critical": true,
       "fields": {
         "counterpart": { "edit": ["format", "EthereumAddress"] }
       }

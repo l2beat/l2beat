@@ -3591,6 +3591,7 @@
         "0x0764050caab6c1f15388cb7fe849442657cd1ce5c920536d00ede71e7d1a4869"
       ],
       "proxyType": "EIP1967 proxy",
+      "critical": true,
       "deployerAddress": "scr:0x0BFb12cE2554f2Ceee94c79B46eD35A88724b935",
       "sinceTimestamp": 1794942568,
       "sinceBlock": 35766580,
