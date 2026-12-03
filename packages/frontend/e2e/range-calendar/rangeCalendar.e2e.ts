@@ -71,6 +71,14 @@ test.describe('chart range calendar', () => {
   })
 })
 
+test('the latest month keeps its six weeks', async ({ page }) => {
+  await page.goto('/layer2s/activity', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Custom date range' }).first().click()
+  const calendar = page.locator('[data-slot="calendar"]')
+  // Next month's days fill the grid, so it keeps its size between months
+  await expect(calendar.locator('td button')).toHaveCount(42)
+})
+
 test('the year arrows only step to another year', async ({ page }) => {
   const { calendar, caption } = await openLastMonth(page)
   await caption.click()

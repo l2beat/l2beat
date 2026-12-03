@@ -186,8 +186,9 @@ export function RangeCalendar({ value, onChange, min, max, className }: Props) {
             fixedWeeks
             month={UnixTime.toDate(month)}
             onMonthChange={(date) => goTo(toDay(date))}
-            startMonth={UnixTime.toDate(firstMonth)}
-            endMonth={UnixTime.toDate(lastMonth)}
+            // No startMonth or endMonth: they hide the days beyond them, and
+            // every month needs its six full weeks. The arrows above stop at
+            // the first and last month, and days out of range are disabled
             disabled={(date) => {
               const day = toDay(date)
               return day < min || day > max || crossesKept(day)
@@ -432,6 +433,9 @@ function CalendarDayButton({
           'bg-brand font-medium text-white hover:bg-brand focus-visible:ring-primary',
         modifiers.disabled &&
           'cursor-default font-normal text-secondary opacity-50 hover:bg-transparent',
+        // Past the last day the next month's days still fill the six weeks,
+        // a step fainter so the month's own last day stays visible
+        modifiers.disabled && modifiers.outside && 'opacity-30',
         className,
       )}
       {...props}
