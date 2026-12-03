@@ -1,5 +1,5 @@
 import type { LivePoster } from '../model'
-import type { BlobBatch, ChainBlock } from './beaconChain'
+import type { BlobBatch, ChainBlock, ProposedBlock } from './beaconChain'
 import type { BeltLayers } from './beltLayers'
 import type { BeltLayout } from './beltLayout'
 import type { BeltPalette } from './beltPalette'
@@ -54,10 +54,10 @@ export function batchKey(slot: number, indexInBlock: number): number {
 export function findBatch(
   blocks: ReadonlyMap<number, ChainBlock>,
   key: number,
-): { slot: number; blockNumber: number; batch: BlobBatch } | undefined {
+): { block: ProposedBlock; batch: BlobBatch } | undefined {
   const slot = Math.floor(key / KEYS_PER_BLOCK)
   const block = blocks.get(slot)
   if (block?.status !== 'proposed') return undefined
   const batch = block.batches[key - slot * KEYS_PER_BLOCK]
-  return batch && { slot, blockNumber: block.blockNumber, batch }
+  return batch && { block, batch }
 }
