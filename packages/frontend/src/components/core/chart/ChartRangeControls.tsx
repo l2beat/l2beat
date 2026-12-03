@@ -1,7 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { useId, useState } from 'react'
-import type { DateRange } from 'react-day-picker'
-import { Calendar } from '~/components/core/Calendar'
 import {
   Drawer,
   DrawerContent,
@@ -9,6 +7,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '~/components/core/Drawer'
+import { type DayRange, RangeCalendar } from '~/components/core/RangeCalendar'
 import { selectTriggerClassnames } from '~/components/core/selectTriggerClassnames'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { useIsClient } from '~/hooks/useIsClient'
@@ -57,9 +56,7 @@ export function ChartRangeControls({
   fullWidth = false,
 }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [internalValue, setInternalValue] = useState<DateRange | undefined>(
-    undefined,
-  )
+  const [popoverOpen, setPopoverOpen] = useState(false)
 
   const { track } = useTracking()
   const isClient = useIsClient()
@@ -79,21 +76,15 @@ export function ChartRangeControls({
     options.map((option) => option.value),
   )
 
-  function onDateRangeChange(dateRange: DateRange | undefined) {
-    setInternalValue(dateRange)
-
-    if (dateRange?.from && dateRange?.to) {
-      setValue([
-        UnixTime.fromDate(dateRange.from),
-        Math.min(
-          UnixTime.toStartOf(UnixTime.now(), 'hour'),
-          UnixTime.fromDate(dateRange.to) +
-            23 * UnixTime.HOUR +
-            59 * UnixTime.MINUTE +
-            59,
-        ),
-      ])
-    }
+  function onDayRangeChange(range: DayRange) {
+    setValue([
+      range.from,
+      Math.min(
+        UnixTime.toStartOf(UnixTime.now(), 'hour'),
+        range.to + UnixTime.DAY - 1,
+      ),
+    ])
+    track('chartRangeSelected', { name, value: 'custom' })
   }
 
   if (showSelect) {
@@ -138,17 +129,18 @@ export function ChartRangeControls({
               setValue(range)
               setDrawerOpen(false)
             }}
-            setInternalValue={setInternalValue}
             selectedOption={selectedOption}
           />
           <p className="mt-4 font-medium text-label-value-12 text-secondary">
             Custom
           </p>
-          <CalendarComponent
-            className="mx-auto h-[286px]"
+          <ChartRangeCalendar
+            className="mx-auto"
             value={value}
-            internalValue={internalValue}
-            onDateRangeChange={onDateRangeChange}
+            onChange={(range) => {
+              onDayRangeChange(range)
+              setDrawerOpen(false)
+            }}
           />
         </DrawerContent>
       </Drawer>
@@ -156,13 +148,12 @@ export function ChartRangeControls({
   }
 
   return (
-    <Popover>
+    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
       <PredefinedOptions
         layout={fullWidth ? 'full-width-bar' : 'bar'}
         name={name}
         options={options}
         setValue={setValue}
-        setInternalValue={setInternalValue}
         selectedOption={selectedOption}
       >
         <VerticalSeparator />
@@ -184,19 +175,17 @@ export function ChartRangeControls({
         </PopoverTrigger>
       </PredefinedOptions>
       <PopoverContent
+        align="end"
         className="!p-0 !bg-surface-primary"
         // The calendar is nearly as wide as a phone, so it keeps off the
         // screen's edges when the bar spans the screen.
         collisionPadding={8}
       >
-        <CalendarComponent
+        <ChartRangeCalendar
           value={value}
-          internalValue={internalValue}
-          onDateRangeChange={(dateRange) => {
-            onDateRangeChange(dateRange)
-            if (dateRange?.from && dateRange?.to) {
-              track('chartRangeSelected', { name, value: 'custom' })
-            }
+          onChange={(range) => {
+            onDayRangeChange(range)
+            setPopoverOpen(false)
           }}
         />
       </PopoverContent>
@@ -218,7 +207,6 @@ function PredefinedOptions({
   name,
   options,
   setValue,
-  setInternalValue,
   selectedOption,
   children,
 }: {
@@ -226,7 +214,6 @@ function PredefinedOptions({
   name: string
   options: ChartRangeOption[]
   setValue: (range: ChartRange) => void
-  setInternalValue: (dateRange: DateRange | undefined) => void
   selectedOption: ChartRangeOptionValue | 'custom'
   children?: React.ReactNode
 }) {
@@ -265,7 +252,6 @@ function PredefinedOptions({
               if (option.disabled) return
               const range = optionToRange(option.value)
               setValue(range)
-              setInternalValue(undefined)
               track('chartRangeSelected', { name, value: option.value })
             }}
             type="button"
@@ -336,36 +322,34 @@ function groupDisabledReasons(options: ChartRangeOption[]) {
   return groups
 }
 
-function CalendarComponent({
+// 2020-01-01, before the first day any chart has data for
+const FIRST_DAY = 1577836800
+
+function ChartRangeCalendar({
   className,
   value,
-  internalValue,
-  onDateRangeChange,
+  onChange,
 }: {
   className?: string
   value: ChartRange
-  internalValue: DateRange | undefined
-  onDateRangeChange: (dateRange: DateRange | undefined) => void
+  onChange: (range: DayRange) => void
 }) {
-  const [month, setMonth] = useState<Date>(UnixTime.toDate(value[1]))
-
+  const [from, to] = value
   return (
-    <Calendar
-      mode="range"
-      month={month}
-      onMonthChange={setMonth}
-      // 2020-01-01
-      startMonth={UnixTime.toDate(1577836800)}
-      endMonth={UnixTime.toDate(UnixTime.toStartOf(UnixTime.now(), 'day'))}
-      selected={internalValue}
-      min={1}
-      timeZone="UTC"
-      disabled={(date) =>
-        date.getTime() > UnixTime.toStartOf(UnixTime.now(), 'day') * 1000
+    <RangeCalendar
+      className={className}
+      // A range from the first data point has no day to show as its start
+      value={
+        from === null
+          ? undefined
+          : {
+              from: UnixTime.toStartOf(from, 'day'),
+              to: UnixTime.toStartOf(to, 'day'),
+            }
       }
-      onSelect={onDateRangeChange}
-      captionLayout="dropdown"
-      className={cn('rounded-lg pb-3', className)}
+      onChange={onChange}
+      min={FIRST_DAY}
+      max={UnixTime.toStartOf(UnixTime.now(), 'day')}
     />
   )
 }
