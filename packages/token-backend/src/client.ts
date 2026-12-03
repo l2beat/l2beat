@@ -95,7 +95,8 @@ class NonJsonResponseError extends Error {
 // HTML page from the proxy or a login redirect, so fail before parsing.
 const fetchWithStatus: typeof fetch = async (input, init) => {
   const response = await fetch(input, init)
-  if (!response.headers.get('content-type')?.includes('application/json')) {
+  const contentType = response.headers.get('content-type')?.toLowerCase()
+  if (!contentType?.includes('application/json')) {
     await response.body?.cancel()
     throw new NonJsonResponseError(response.status)
   }

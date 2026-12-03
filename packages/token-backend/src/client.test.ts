@@ -89,6 +89,28 @@ describe(getTokenDbClient.name, () => {
     })
   }
 
+  it('accepts a JSON content type in any case', async () => {
+    responses.push(
+      () =>
+        new Response(ok().body, {
+          headers: { 'content-type': 'Application/JSON; charset=utf-8' },
+        }),
+    )
+    const client = getTokenDbClient({
+      apiUrl: API_URL,
+      authToken: undefined,
+      retry: { logger: Logger.SILENT },
+    })
+
+    const result = await settle(
+      client.abstractTokens.getAllWithDeployedTokens.query(),
+    )
+
+    expect(result).toEqual({
+      value: { abstractTokens: [], deployedWithoutAbstractTokens: [] },
+    })
+  })
+
   it('waits 1, 2, 4 and 8 seconds, then surfaces the last error', async () => {
     responses.push(...Array(5).fill(() => htmlError(502)))
     const client = getTokenDbClient({
