@@ -32,7 +32,7 @@ export const privacyPoolsV2RiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: "0xbow's ASP feed returns another viewing key for a recipient, so 0xbow reads that transfer and the recipient never finds the note.",
+      text: "0xbow's ASP feed returns another viewing key for a recipient, so 0xbow reads that transfer and the recipient's app misses the note.",
       see: ['privilegedInsider'],
     },
     {

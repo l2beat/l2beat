@@ -253,8 +253,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     },
     {
       name: 'Pay',
-      text: 'Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.',
-      against: ['chainAnalyst'],
+      text: "Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label. Pay through a payment request the recipient sent you directly, made without their wallet address, so the note is encrypted to the request's own key.",
+      against: ['chainAnalyst', 'privilegedInsider'],
     },
     {
       name: 'Wait',
