@@ -1,5 +1,5 @@
 import type { ProjectsSummedDataAvailabilityRecord } from '@l2beat/database'
-import { assert, type ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
@@ -28,7 +28,12 @@ export type ProjectDaThroughputChartPoint = [
 export const ProjectDaThroughputChartParams = v.object({
   range: ChartRange,
   includeL2Only: v.boolean(),
-  projectId: v.string(),
+  projectId: v
+    .string()
+    .check(
+      (id) => id === ProjectId.ETHEREUM,
+      'Only Ethereum DA throughput is tracked',
+    ),
 })
 export type ProjectDaThroughputChartParams = v.infer<
   typeof ProjectDaThroughputChartParams
@@ -165,19 +170,10 @@ function groupByTimestampAndProjectId(
 
 function getMockProjectDaThroughputChart({
   range,
-  projectId,
 }: ProjectDaThroughputChartParams): ProjectDaThroughputChart {
   const days = rangeToDays(range) ?? 730
   const to = UnixTime.toStartOf(UnixTime.now(), 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
-
-  if (projectId !== 'ethereum') {
-    return {
-      chart: [],
-      range: [from, to],
-      syncedUntil: UnixTime.now(),
-    }
-  }
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {

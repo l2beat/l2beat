@@ -17,15 +17,16 @@ import type {
 } from '~/server/features/gas-fees/daily/summarizeChains'
 import type { GasFeesChain } from '~/server/features/gas-fees/getGasFeesChains'
 import { cn } from '~/utils/cn'
-import { compareCosts } from '../../utils/compare'
-import { formatMissingDays, formatUsd } from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
 import {
   isOnScale,
   type LogScale,
   logPercent,
   logPosition,
   logScaleOf,
-} from '../../utils/logScale'
+} from '~/utils/logScale'
+import { compareCosts } from '../../utils/compare'
+import { formatMissingDays } from '../../utils/format'
 import { useChainHighlight } from '../ChainHighlight'
 import { DecadeAxis, DecadeLines, formatCentsDecade } from '../DecadeAxis'
 import { KeySwatch } from '../ShareBar'

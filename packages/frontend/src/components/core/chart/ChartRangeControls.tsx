@@ -41,9 +41,21 @@ interface Props {
   value: ChartRange
   setValue: (range: ChartRange) => void
   options: ChartRangeOption[]
+  /**
+   * Shows every option in a bar that fills its container, at every width,
+   * instead of collapsing to a drawer on phones. For a bar with a row of its
+   * own, where there is room for all the options.
+   */
+  fullWidth?: boolean
 }
 
-export function ChartRangeControls({ name, value, setValue, options }: Props) {
+export function ChartRangeControls({
+  name,
+  value,
+  setValue,
+  options,
+  fullWidth = false,
+}: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [internalValue, setInternalValue] = useState<DateRange | undefined>(
     undefined,
@@ -53,10 +65,14 @@ export function ChartRangeControls({ name, value, setValue, options }: Props) {
   const isClient = useIsClient()
   const breakpoint = useBreakpoint()
 
-  const showSelect = breakpoint === 'xs' || breakpoint === 'sm'
+  const showSelect = !fullWidth && (breakpoint === 'xs' || breakpoint === 'sm')
 
   if (!isClient) {
-    return <Skeleton className={cn('h-8 w-14 md:w-[320px]')} />
+    return (
+      <Skeleton
+        className={cn('h-8', fullWidth ? 'w-full' : 'w-14 md:w-[320px]')}
+      />
+    )
   }
   const selectedOption = rangeToOption(
     value,
@@ -142,7 +158,7 @@ export function ChartRangeControls({ name, value, setValue, options }: Props) {
   return (
     <Popover>
       <PredefinedOptions
-        layout="bar"
+        layout={fullWidth ? 'full-width-bar' : 'bar'}
         name={name}
         options={options}
         setValue={setValue}
@@ -167,7 +183,12 @@ export function ChartRangeControls({ name, value, setValue, options }: Props) {
           <CalendarIcon className="size-5 shrink-0" />
         </PopoverTrigger>
       </PredefinedOptions>
-      <PopoverContent className="!p-0 !bg-surface-primary">
+      <PopoverContent
+        className="!p-0 !bg-surface-primary"
+        // The calendar is nearly as wide as a phone, so it keeps off the
+        // screen's edges when the bar spans the screen.
+        collisionPadding={8}
+      >
         <CalendarComponent
           value={value}
           internalValue={internalValue}
@@ -186,10 +207,11 @@ export function ChartRangeControls({ name, value, setValue, options }: Props) {
 /**
  * `bar` sits inline in the chart header, so it stays 32px tall and explains a
  * disabled option in a tooltip, which the app's Tooltip opens on tap too.
+ * `full-width-bar` is the same bar with its options stretched to fill a row.
  * `drawer` is the touch layout: options are 40px tall so they are easy to
  * hit, and the reasons are written out under them, as nothing hovers there.
  */
-type PredefinedOptionsLayout = 'bar' | 'drawer'
+type PredefinedOptionsLayout = 'bar' | 'full-width-bar' | 'drawer'
 
 function PredefinedOptions({
   layout,
@@ -210,6 +232,7 @@ function PredefinedOptions({
 }) {
   const { track } = useTracking()
   const idPrefix = useId()
+  const isBar = layout !== 'drawer'
   const disabledReasons = groupDisabledReasons(options).map((group, i) => ({
     ...group,
     id: `${idPrefix}-${i}`,
@@ -219,7 +242,9 @@ function PredefinedOptions({
     <div
       className={cn(
         'group/radio-group items-center gap-1 rounded-lg p-1 font-medium',
-        layout === 'bar' ? 'inline-flex h-8 w-max' : 'flex w-full',
+        layout === 'bar' && 'inline-flex h-8 w-max',
+        layout === 'full-width-bar' && 'flex h-8 w-full',
+        layout === 'drawer' && 'flex w-full',
         // Off a card the page is already --surface-secondary, so the track
         // steps one darker and keeps the white pill used inside cards
         'bg-surface-tertiary primary-card:bg-surface-secondary dark:bg-surface-secondary',
@@ -232,7 +257,7 @@ function PredefinedOptions({
         // A natively disabled button takes no focus or taps, so a bar option
         // with a reason stays focusable and only announces itself disabled,
         // letting its tooltip open on hover, tap and focus
-        const explainsInTooltip = layout === 'bar' && !!disabledReason
+        const explainsInTooltip = isBar && !!disabledReason
         const button = (
           <button
             key={option.value}
@@ -256,7 +281,9 @@ function PredefinedOptions({
             }
             className={cn(
               'rounded-md px-2 text-xs disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 md:text-sm',
-              layout === 'bar' ? 'h-full' : 'h-10 min-w-0 flex-1 px-1',
+              layout === 'bar' && 'h-full',
+              layout === 'full-width-bar' && 'h-full flex-1',
+              layout === 'drawer' && 'h-10 min-w-0 flex-1 px-1',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 focus-visible:ring-offset-transparent',
               'data-[state=checked]:bg-pure-white dark:data-[state=checked]:bg-black',
             )}
@@ -278,7 +305,7 @@ function PredefinedOptions({
     </div>
   )
 
-  if (layout === 'bar') {
+  if (isBar) {
     return group
   }
   return (

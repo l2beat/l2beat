@@ -1,7 +1,8 @@
 import { GAS_FEES_TOKENS, type GasFeesToken } from '@l2beat/shared-pure'
 import type { GasFeesStats } from '~/server/features/gas-fees/daily/getGasFeesStats'
 import { cn } from '~/utils/cn'
-import { formatCount, formatShare, formatUsd } from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
+import { formatCount, formatShare } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { KeySwatch, ShareBar } from '../ShareBar'
 

@@ -7,6 +7,10 @@ import {
 } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
+import {
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_WINDOW,
+} from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -247,22 +251,34 @@ export const hinkal: BaseProject = {
     // so tracking would need a trace-based extractor.
     tokens: [],
     anonymitySet: { type: 'too-small' },
-    exitWindow: {
-      value: formatSeconds(timelockDelay),
-      sentiment: 'bad',
-      orderHint: timelockDelay,
-      description: `Changes to the verifiers, the helper and the Emporium wait ${formatSeconds(timelockDelay, { fullUnit: true })} in a timelock, which is short for users to withdraw before a change they reject.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `One EOA can upgrade the deposit-address factory and spend leftover approvals with no delay, while verifier changes wait ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Chrome installs Hinkal's extension updates by itself, and new code gets the recovery phrase at the next unlock.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "A bridge through NEAR Intents pays the deposit address Hinkal's quote route returns, which the app does not verify.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "No released app withdraws without Hinkal's relayers and servers. Only the SDK can submit a withdrawal from the user's own wallet.",
       },
-    },
+    }),
     reproducibility: {
       value: 'Partially reproducible',
       sentiment: 'warning',
       description:
-        'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The helper that builds the public inputs of each proof, the Emporium implementation, the apps and the enclave are closed.',
+        'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

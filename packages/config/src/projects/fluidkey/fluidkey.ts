@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -89,8 +90,8 @@ export const fluidkey: BaseProject = {
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       // Expo web entry bundle of the served app.
-      build: 'entrypoint-5acd0edd730f7f2af1e2fe5d61e8bb57',
-      checked: '2026-11-27',
+      build: 'entrypoint-8f7fdc810166c56009347935c97436db',
+      checked: '2026-12-02',
     },
     trackedOn: [
       'ethereum',
@@ -108,20 +109,34 @@ export const fluidkey: BaseProject = {
       description:
         'Fluidkey sends funds to individual stealth Safes instead of mixing deposits in a shared pool.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        "The user's funds sit in Safes controlled only by their keys. The open recovery app finds them and Eternal Safe withdraws them, both without Fluidkey. Money in auto-earn vaults follows the vaults' withdrawal rules.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Fluidkey's server builds every send and can add any of the user's Safes, and the app signs it on the server's own summary.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "Name lookups, new addresses in the app, finding the user's Safes and submitting sends all run on Fluidkey's servers.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey. The API, ENS gateway, indexer and relayer are closed.',
+        'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey.',
     },
     adversaries: fluidkeyAdversaries(
       discovery.getContractValue<number>('FluidkeyScore', 'holders'),

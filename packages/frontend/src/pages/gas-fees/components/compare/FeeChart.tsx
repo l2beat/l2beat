@@ -21,9 +21,9 @@ import type { GasFeesChain } from '~/server/features/gas-fees/getGasFeesChains'
 import type { GasFeesUpgrades } from '~/server/features/gas-fees/getGasFeesUpgrades'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
+import { formatGwei, formatUsd } from '~/utils/formatFee'
+import { decadesOf, logScaleOf } from '~/utils/logScale'
 import { type ChartRange, optionToRange } from '~/utils/range/range'
-import { formatGwei, formatUsd } from '../../utils/format'
-import { decadesOf, logScaleOf } from '../../utils/logScale'
 import {
   DEFAULT_METRIC,
   type FeeUnit,

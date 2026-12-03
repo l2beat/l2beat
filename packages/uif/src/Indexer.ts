@@ -15,6 +15,8 @@ import type {
 } from './reducer/types/IndexerEffect'
 import type { IndexerState } from './reducer/types/IndexerState'
 
+const HEARTBEAT_INTERVAL_MS = 30 * 60_000
+
 export interface IndexerOptions {
   tickRetryStrategy?: RetryStrategy
   updateRetryStrategy?: RetryStrategy
@@ -193,6 +195,7 @@ export abstract class Indexer {
     assert(!this.started, 'Indexer already started')
     this.started = true
     this.logger.info('Starting...')
+    this.startHeartbeat()
 
     try {
       const initializedState = await this.initialize()
@@ -288,7 +291,7 @@ export abstract class Indexer {
         this.dispatch({ type: 'UpdateFailed', fatal: true })
       } else {
         this.dispatch({ type: 'UpdateSucceeded', from, newHeight })
-        this.logMetrics(newHeight, effect.targetHeight)
+        this.logMetrics(newHeight, effect.targetHeight, true)
         this.updateRetryStrategy.clear()
       }
     } catch (error) {
@@ -317,7 +320,7 @@ export abstract class Indexer {
           attempt,
         })
       }
-      this.logMetrics(this.state.height, effect.targetHeight)
+      this.logMetrics(this.state.height, effect.targetHeight, false)
       this.dispatch({ type: 'UpdateFailed', fatal })
     }
   }
@@ -430,12 +433,34 @@ export abstract class Indexer {
     await this.setSafeHeight(effect.safeHeight)
   }
 
-  private logMetrics(current: number, target: number): void {
+  private startHeartbeat(): void {
+    this.logHeartbeat()
+    const interval = setInterval(
+      () => this.logHeartbeat(),
+      HEARTBEAT_INTERVAL_MS,
+    )
+    // object will not require the Node.js event loop to remain active
+    // nodejs.org/api/timers.html#timers_timeout_unref
+    interval.unref()
+  }
+
+  private logHeartbeat(): void {
+    if (Indexer.metricsEnabled) {
+      this.logger.info('Heartbeat', {
+        indexerStatus: this.state.status,
+        height: this.state.height,
+        safeHeight: this.state.safeHeight,
+      })
+    }
+  }
+
+  private logMetrics(current: number, target: number, success: boolean): void {
     if (Indexer.metricsEnabled) {
       this.logger.info('Metrics', {
         delay: target - current,
         current,
         target,
+        success,
       })
     }
   }

@@ -2,6 +2,9 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
+import { trackScrollFades } from '~/components/ScrollWithGradient'
+import { useBreakpoint } from '~/hooks/useBreakpoint'
+import { CheckIcon } from '~/icons/Check'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { cn } from '~/utils/cn'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
@@ -36,25 +39,36 @@ export function LiquidStakingTvlRail({
   onToggleLayer: (layer: TvlLayer) => void
   onToggleAll: () => void
 }) {
+  // Below lg the chart's legend toggles the layers, so the rows only show
+  // the numbers.
+  const breakpoint = useBreakpoint()
+  const isToggleable =
+    breakpoint === undefined || ['lg', 'xl', '2xl'].includes(breakpoint)
   const inChosenUnit = latest && inUnit(latest, unit)
   const protocolLayers = layers.filter((layer) => layer.role === 'protocol')
   const liquidColors = protocolLayers.slice(0, 3).map((layer) => layer.fill)
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
-      active={visibleKeys.includes(layer.key)}
-      onClick={() => onToggleLayer(layer)}
+      active={!isToggleable || visibleKeys.includes(layer.key)}
+      onClick={isToggleable ? () => onToggleLayer(layer) : undefined}
       swatch={
-        <Swatch
-          className={cn(
-            layer.stroke && 'border',
-            layer.strokeDasharray && 'border-dashed',
-          )}
-          style={{
-            backgroundColor: layer.fill,
-            borderColor: layer.stroke,
-          }}
-        />
+        isToggleable ? (
+          <CheckSwatch
+            checked={visibleKeys.includes(layer.key)}
+            fill={layer.fill}
+            stroke={layer.stroke}
+            dashed={!!layer.strokeDasharray}
+          />
+        ) : (
+          <Swatch
+            className={cn(
+              layer.stroke && 'border',
+              layer.strokeDasharray && 'border-dashed',
+            )}
+            style={{ backgroundColor: layer.fill, borderColor: layer.stroke }}
+          />
+        )
       }
       label={layer.label}
       value={inChosenUnit && layer.value(inChosenUnit)}
@@ -62,9 +76,16 @@ export function LiquidStakingTvlRail({
       share={formatShare(latest && layer.value(latest), latest?.staked)}
     />
   )
+  // Flat stripes in the bar's order: a blend turns into its middle colour
+  // at this size.
   const liquidSwatch =
     liquidColors.length > 1
-      ? `linear-gradient(135deg, ${liquidColors.join(', ')})`
+      ? `linear-gradient(to right, ${liquidColors
+          .map((color, i) => {
+            const step = 100 / liquidColors.length
+            return `${color} ${i * step}% ${(i + 1) * step}%`
+          })
+          .join(', ')})`
       : (liquidColors[0] ?? 'var(--brand)')
 
   return (
@@ -112,7 +133,7 @@ export function LiquidStakingTvlRail({
           <button
             type="button"
             onClick={onToggleAll}
-            className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary"
+            className="cursor-pointer font-medium text-[11px] text-secondary leading-none transition-colors hover:text-primary max-lg:hidden"
           >
             {showAllSelected ? 'Hide protocols' : 'Show protocols'}
           </button>
@@ -130,7 +151,10 @@ export function LiquidStakingTvlRail({
           {/* Beside the chart, the protocols fill the height the chart sets
               and scroll in it, so adding one doesn't stretch the card. With
               no height of their own (basis 0), they never set it. */}
-          <div className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}>
+          <div
+            ref={trackScrollFades}
+            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
+          >
             {protocolLayers.map(renderRow)}
           </div>
           <div
@@ -230,6 +254,41 @@ function Swatch({
   )
 }
 
+/**
+ * A swatch that reads as a checkbox, so the rows show that they toggle
+ * layers: filled and ticked when the layer is drawn, an empty outline when
+ * it is hidden.
+ */
+function CheckSwatch({
+  checked,
+  fill,
+  stroke,
+  dashed,
+}: {
+  checked: boolean
+  fill: string
+  /** Set for the translucent layers, whose tick takes the text colour. */
+  stroke: string | undefined
+  dashed: boolean
+}) {
+  const edge = stroke ?? fill
+  return (
+    <span
+      className={cn(
+        'flex size-3.5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px]',
+        dashed && 'border-dashed',
+      )}
+      style={{
+        borderColor: edge,
+        backgroundColor: checked ? fill : 'transparent',
+        color: stroke ? 'var(--primary)' : 'white',
+      }}
+    >
+      {checked && <CheckIcon className="size-3" strokeWidth={2.5} />}
+    </span>
+  )
+}
+
 function ShareRow({
   swatch,
   label,
@@ -247,15 +306,27 @@ function ShareRow({
   active?: boolean
   onClick?: () => void
 }) {
+  // The box stays at full strength, so an unticked one stays visible.
+  const dimmed = !active && 'opacity-50'
   const content = (
     <>
       <span className="flex min-w-0 items-center gap-1.5">
         {swatch}
-        <span className="truncate font-medium text-label-value-13 text-primary">
+        <span
+          className={cn(
+            'truncate font-medium text-label-value-13 text-primary',
+            dimmed,
+          )}
+        >
           {label}
         </span>
       </span>
-      <span className="flex shrink-0 items-baseline gap-2 whitespace-nowrap tabular-nums">
+      <span
+        className={cn(
+          'flex shrink-0 items-baseline gap-2 whitespace-nowrap tabular-nums',
+          dimmed,
+        )}
+      >
         {value != null ? (
           <span className="font-semibold text-label-value-13 text-primary">
             {formatCurrency(value, unit)}
@@ -283,10 +354,7 @@ function ShareRow({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={cn(
-        '-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-surface-secondary',
-        !active && 'opacity-40',
-      )}
+      className="-mx-1.5 flex w-[calc(100%+12px)] cursor-pointer items-center justify-between gap-2 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-surface-secondary"
     >
       {content}
     </button>

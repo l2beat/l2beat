@@ -8,12 +8,8 @@ import {
   valueOnLine,
 } from '~/server/features/gas-fees/tipping/toPriceOfSpeed'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import {
-  formatCount,
-  formatGwei,
-  formatSeconds,
-  formatUsd,
-} from '../../utils/format'
+import { formatGwei, formatUsd } from '~/utils/formatFee'
+import { formatCount, formatSeconds } from '../../utils/format'
 import { TIP_BAND_STYLE, tipBandOf } from './tipBands'
 
 const HEIGHT = 280

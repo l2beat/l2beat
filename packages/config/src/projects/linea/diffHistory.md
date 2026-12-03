@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xd770556fb7e829f11ac02f9b5230ffe8de58294b
+
+# Diff at Wed, 02 Dec 2026 09:16:49 GMT:
+
+- id: 930dfedf
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@6bac0aec45e5c9becf8d39b72957a714c419afac block: 1794828337
+- current timestamp: 1794828337
+
+## Description
+
+Zodiac modules deployed as EIP-1167 clones now report their implementation, so its code is discovered too.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794828337 (main branch discovery), not current.
+
+```diff
+    contract Delay (eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436) [gnosisSafeModules/ZodiacDelay] {
+    +++ description: A simple Safe module for that can queue and execute transactions as eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051 after a delay of currently 3mo, if registered as a module there.
+      sourceHashes.0:
++        "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190"
+      values.$implementation:
++        "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6"
+      implementationNames.eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6:
++        "Delay"
+    }
+```
+
 Generated with discovered.json: 0xfb5e3ca5cbd1d222a9afb9dfe6705e99bf79837b
 
 # Diff at Mon, 16 Nov 2026 12:26:57 GMT:

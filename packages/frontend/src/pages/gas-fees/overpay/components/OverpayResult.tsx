@@ -12,8 +12,9 @@ import {
 } from '~/components/table/Table'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
+import { formatGwei, formatUsd } from '~/utils/formatFee'
 import { TIER_LABELS } from '../../components/tipping/tiers'
-import { formatDate, formatGwei, formatUsd } from '../../utils/format'
+import { formatDate } from '../../utils/format'
 import type { CheckedOverpay, OverpayCheck } from '../useOverpayCheck'
 import {
   type ComparedTx,

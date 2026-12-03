@@ -1,8 +1,8 @@
-import { Logger } from '@l2beat/backend-tools'
+import { type LogEntry, Logger } from '@l2beat/backend-tools'
 import { install } from '@sinonjs/fake-timers'
 import { expect, mockFn } from 'earl'
 
-import { Indexer } from './Indexer'
+import { Indexer, type IndexerOptions } from './Indexer'
 import { ChildIndexer } from './indexers/ChildIndexer'
 import { RootIndexer } from './indexers/RootIndexer'
 import type { RetryStrategy } from './Retries'
@@ -256,6 +256,143 @@ describe(Indexer.name, () => {
 
     await child.finishUpdate(200)
   })
+
+  describe('heartbeat', () => {
+    const HEARTBEAT_MS = 30 * 60_000
+
+    it('logs Heartbeat on start and every 30 minutes', async () => {
+      const clock = install()
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      try {
+        const indexer = new InitTestIndexer({ safeHeight: 42 }, logger)
+        await indexer.start()
+
+        const heartbeats = () =>
+          entries.filter((e) => e.message === 'Heartbeat')
+
+        expect(heartbeats()).toHaveLength(1)
+        expect(heartbeats()[0]?.parameters).toEqual({
+          service: 'InitTestIndexer',
+          indexerStatus: 'init',
+          height: 0,
+          safeHeight: 0,
+        })
+
+        await clock.tickAsync(HEARTBEAT_MS)
+
+        expect(heartbeats()).toHaveLength(2)
+        expect(heartbeats()[1]?.parameters).toEqual({
+          service: 'InitTestIndexer',
+          indexerStatus: 'idle',
+          height: 42,
+          safeHeight: 42,
+        })
+
+        await clock.tickAsync(2 * HEARTBEAT_MS)
+
+        expect(heartbeats()).toHaveLength(4)
+      } finally {
+        clock.uninstall()
+      }
+    })
+
+    it('does not log Heartbeat when metrics are disabled', async () => {
+      const clock = install()
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      Indexer.setMetricsEnabled(false)
+      try {
+        const indexer = new InitTestIndexer({ safeHeight: 10 }, logger)
+        await indexer.start()
+        await clock.tickAsync(3 * HEARTBEAT_MS)
+
+        expect(entries.filter((e) => e.message === 'Heartbeat')).toHaveLength(0)
+      } finally {
+        Indexer.setMetricsEnabled(true)
+        clock.uninstall()
+      }
+    })
+  })
+
+  describe('metrics', () => {
+    it('logs success: true on update success and success: false on update failure', async () => {
+      const entries: LogEntry[] = []
+      const logger = new Logger({
+        level: 'INFO',
+        transports: [
+          {
+            log: (entry) => entries.push(entry),
+            flush: () => {},
+          },
+        ],
+      })
+
+      const parent = new TestRootIndexer(0)
+      const child = new TestChildIndexer(
+        [parent],
+        0,
+        'test',
+        {
+          updateRetryStrategy: {
+            shouldRetry: () => false,
+            markAttempt: () => {},
+            timeoutMs: () => 1000,
+            clear: () => {},
+            attempts: () => 1,
+          },
+        },
+        logger,
+      )
+
+      await parent.start()
+      await child.start()
+      await child.finishInvalidate(0)
+
+      await parent.doTick(10)
+      await parent.finishTick(10)
+      await child.finishUpdate(5)
+
+      await child.finishUpdate(new Error('boom'))
+
+      const metrics = entries.filter((e) => e.message === 'Metrics')
+      expect(metrics).toHaveLength(2)
+      expect(metrics[0]?.parameters).toEqual({
+        service: 'TestChildIndexer',
+        tag: 'test',
+        delay: 5,
+        current: 5,
+        target: 10,
+        success: true,
+      })
+      expect(metrics[1]?.parameters).toEqual({
+        service: 'TestChildIndexer',
+        tag: 'test',
+        delay: 5,
+        current: 5,
+        target: 10,
+        success: false,
+      })
+    })
+  })
 })
 
 export async function waitUntil(predicate: () => boolean): Promise<void> {
@@ -272,8 +409,12 @@ export async function waitUntil(predicate: () => boolean): Promise<void> {
 export class InitTestIndexer extends RootIndexer {
   private readonly initState?: { safeHeight: number; configHash?: string }
 
-  constructor(initState?: { safeHeight: number; configHash?: string }) {
-    super(Logger.SILENT)
+  constructor(
+    initState?: { safeHeight: number; configHash?: string },
+    logger: Logger = Logger.SILENT,
+    opts?: IndexerOptions,
+  ) {
+    super(logger, opts)
     this.initState = initState
   }
 
@@ -393,8 +534,9 @@ class TestChildIndexer extends ChildIndexer {
       invalidateRetryStrategy?: RetryStrategy
       updateRetryStrategy?: RetryStrategy
     },
+    logger: Logger = Logger.SILENT,
   ) {
-    super(Logger.SILENT.tag({ tag: name }), parents, retryStrategy ?? {})
+    super(logger.tag({ tag: name }), parents, retryStrategy ?? {})
     this.testSafeHeight = testSafeHeight
 
     const oldDispatch = Reflect.get(this, 'dispatch')

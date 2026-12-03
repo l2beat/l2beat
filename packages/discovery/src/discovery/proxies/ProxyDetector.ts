@@ -41,9 +41,14 @@ type Detector = (
 ) => Promise<ProxyDetails | undefined>
 
 // NOTE(radomski): 95% of all detected proxies are attributed to these five
-// detectors. Splitting this into "common" and "rare" we get two things. In 95%
-// of cases it's faster because we don't have to wait for others. And also it
-// reduces the amount of RPC calls made by around 1.5-2x
+// detectors. A common detector that matches wins over every rare one. Both
+// groups start together: the reads of one address in one tick go out as one
+// batched storage read and one multicall, so starting the rare ones a round
+// trip later only added requests. A rare detector fetches logs, blocks or
+// transactions only once its own first read matches, which a proxy of
+// another kind rarely does: EIP-2535 asks the address for
+// `facetAddresses()`, so only a proxy whose implementation has it pays for
+// the DiamondCut logs.
 //
 // Command uses to generate these statistics:
 //
@@ -143,11 +148,17 @@ export class ProxyDetector {
     address: ChainSpecificAddress,
   ): Promise<ProxyDetails | undefined> {
     const autos = this.commonAutoDetectors.map((fn) => fn(provider, address))
+    // Started with the common ones, so that their reads join the same
+    // batched requests instead of waiting a round trip for them. A rare
+    // detector still decides, and fails detection, only when no common one
+    // matched.
+    const rares = settle(
+      Promise.all(this.rareAutoDetectors.map((fn) => fn(provider, address))),
+    )
     const hit = (await Promise.all(autos)).find((x) => x !== undefined)
     if (hit !== undefined) return hit
 
-    const rares = this.rareAutoDetectors.map((fn) => fn(provider, address))
-    return (await Promise.all(rares)).find((x) => x !== undefined)
+    return unwrap(await rares).find((x) => x !== undefined)
   }
 
   async getManualProxy(
@@ -188,6 +199,23 @@ export class ProxyDetector {
     adjust$Arrays(result.values)
     return result
   }
+}
+
+type Settled<T> = { value: T } | { error: unknown }
+
+/** Holds a failure until `unwrap`, so that one never awaited is no unhandled rejection. */
+function settle<T>(promise: Promise<T>): Promise<Settled<T>> {
+  return promise.then(
+    (value) => ({ value }),
+    (error: unknown) => ({ error }),
+  )
+}
+
+function unwrap<T>(settled: Settled<T>): T {
+  if ('error' in settled) {
+    throw settled.error
+  }
+  return settled.value
 }
 
 function adjust$Arrays(values: Record<string, ContractValue | undefined>) {

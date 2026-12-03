@@ -837,7 +837,8 @@
           "type": "const",
           "value": "0",
           "decimals": 0,
-          "sinceTimestamp": 1710427013
+          "sinceTimestamp": 1710427013,
+          "untilTimestamp": 1793999543
         },
         "priceId": "renzo-restaked-eth"
       },
