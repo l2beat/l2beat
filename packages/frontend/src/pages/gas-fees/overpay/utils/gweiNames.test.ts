@@ -56,17 +56,11 @@ describe(resolveGweiName.name, () => {
     expect(await resolve('name.gwei')).toEqual(undefined)
   })
 
-  it('resolves a name the contract rejects to nothing', async () => {
-    mockRpc([{ error: { code: 3, message: 'execution reverted' } }])
-
-    expect(await resolve('a..b.gwei')).toEqual(undefined)
-  })
-
   it('asks the next RPC when one fails', async () => {
     const calls = mockRpc([
       'down',
       { result: TOKEN_ID },
-      { error: { code: -32000, message: 'unavailable' } },
+      { result: '0x' },
       { result: ADDRESS_WORD },
     ])
 

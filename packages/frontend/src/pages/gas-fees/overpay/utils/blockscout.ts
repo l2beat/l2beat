@@ -193,14 +193,18 @@ async function getJson(
   signal: AbortSignal,
   unknownStatuses: readonly number[] = [404],
 ): Promise<unknown> {
-  const response = await fetchWithTimeout(url, signal, {
-    headers: { accept: 'application/json' },
-  })
-  if (unknownStatuses.includes(response.status)) return undefined
-  if (!response.ok) {
-    throw new Error(`Blockscout responded ${response.status}`)
-  }
-  return await response.json()
+  return await fetchWithTimeout(
+    url,
+    signal,
+    { headers: { accept: 'application/json' } },
+    async (response) => {
+      if (unknownStatuses.includes(response.status)) return undefined
+      if (!response.ok) {
+        throw new Error(`Blockscout responded ${response.status}`)
+      }
+      return await response.json()
+    },
+  )
 }
 
 function toQuery(params: v.infer<typeof PageParams>): string {
