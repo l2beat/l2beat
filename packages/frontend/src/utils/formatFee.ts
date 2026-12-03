@@ -1,9 +1,10 @@
 import { formatCurrency } from '@l2beat/shared-pure'
 import { trimTrailingZeros } from './trimTrailingZeros'
 
-/** "$20.3M" from a dollar up, two significant digits below: "$0.0027", "$0.10" */
+/** "$20.3M" from ten dollars up, cents below: "$2.80", and two significant digits under a dollar: "$0.0027", "$0.10" */
 export function formatUsd(value: number): string {
-  if (value >= 1) return formatCurrency(value, 'usd', { decimals: 1 })
+  if (value >= 10) return formatCurrency(value, 'usd', { decimals: 1 })
+  if (value >= 1) return `$${value.toFixed(2)}`
   return `$${formatSignificant(value, 2)}`
 }
 
