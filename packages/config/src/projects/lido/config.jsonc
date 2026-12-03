@@ -39,6 +39,77 @@
     "eth:0x9dc70b5a4f4f5e4af9058c983d560564f031f1d7": {
       "ignoreMethods": ["getAllowedTargets"]
     },
+    // Second ConsolidationMigrator: source and target are both Curated Module v2.
+    "eth:0xc8a7f4917ca03fdcd24a5e11a48ab448318976e7": {
+      "description": "Coordinates validator consolidations between node operators inside Curated Module v2 through the delayed ConsolidationBus pipeline."
+    },
+    // Curated Module v2: per-operator top-up allocation flags.
+    "eth:0xda5f930ce326eb5205085d66c72a4e79d60cb8c1": {
+      "ignoreMethods": ["isTopUpAllocationEnabled"],
+      "fields": {
+        "topUpAllocationEnablers": {
+          "copy": "accessControl",
+          // The role does not exist before the v2 finalization.
+          "edit": [
+            "if",
+            [
+              "=",
+              ["pipe", ["pick", "ENABLE_TOP_UP_ALLOCATION_ROLE"], ["length"]],
+              1
+            ],
+            ["get", "ENABLE_TOP_UP_ALLOCATION_ROLE", "members"],
+            ["pipe", ["pick", "ENABLE_TOP_UP_ALLOCATION_ROLE"], ["to_entries"]]
+          ],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "enable top-up allocation for a node operator. Only the operator itself can disable it."
+            }
+          ]
+        }
+      }
+    },
+    "eth:0x8c9c8c8c91d6de09d256264b33e7c54794feb033": {
+      "description": "Permissionless beacon-state proof verifier for the Curated Staking Module. A valid proof that a non-slashed validator reached its withdrawable epoch reports it as withdrawn with its confirmed balance, without a withdrawal proof. It also reports validator balances and slashing.",
+      "category": "core",
+      "canActIndependently": false,
+      "ignoreRelatives": ["BEACON_ROOTS"],
+      "fields": {
+        "accessControl": {
+          "handler": { "type": "accessControl", "includeEmptyRoles": true }
+        },
+        "defaultAdmins": {
+          "copy": "accessControl",
+          "edit": ["get", "DEFAULT_ADMIN_ROLE", "members"],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "grant or revoke verifier pause and resume roles."
+            }
+          ]
+        },
+        "pausers": {
+          "copy": "accessControl",
+          "edit": ["get", "PAUSE_ROLE", "members"],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "pause processing of validator proofs."
+            }
+          ]
+        },
+        "resumers": {
+          "copy": "accessControl",
+          "edit": ["get", "RESUME_ROLE", "members"],
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "resume processing of validator proofs."
+            }
+          ]
+        }
+      }
+    },
     // Uninitialized StakingVault implementation. Authorities are set on each proxy.
     "eth:0x06a56487494aa080dec7bf69128eda9225784553": {
       "ignoreRelatives": ["owner", "depositor", "nodeOperator"]
