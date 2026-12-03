@@ -1,5 +1,5 @@
+import type { ApiAddressEntry } from '@l2beat/discoui/api-types'
 import type { EntryParameters } from '@l2beat/discovery'
-import type { ApiAddressEntry } from './types'
 
 export function getContractName(c: EntryParameters): ApiAddressEntry['name'] {
   if (c.values?.['$members']) {

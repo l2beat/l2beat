@@ -1,4 +1,4 @@
-import type { ApiChatProvider } from '../../types'
+import type { ApiChatProvider } from '@l2beat/discoui/api-types'
 
 export const CHAT_PROVIDERS = ['claude', 'codex'] as const
 

@@ -1,9 +1,9 @@
-import { v as z } from '@l2beat/validate'
 import type {
   ApiChatConfigOption,
   ApiChatEvent,
   ApiChatProvider,
-} from '../../types'
+} from '@l2beat/discoui/api-types'
+import { v as z } from '@l2beat/validate'
 import type { AgentTabs } from '../tabs'
 import { ACP_PROTOCOL_VERSION, AcpConnection, AcpError } from './acp'
 import { readConfigOptions } from './config'
