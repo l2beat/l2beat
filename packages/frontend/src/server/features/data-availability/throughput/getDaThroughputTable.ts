@@ -17,12 +17,19 @@ type LargestPoster = Omit<DataAvailabilityRecord, 'configurationId'> & {
 }
 
 export async function getDaThroughputTable(
-  ...parameters: Parameters<typeof getDaThroughputTableData>
-) {
-  if (env.MOCK) {
-    return getMockDaThroughputTableData(...parameters)
+  daLayerIds: string[],
+): Promise<ThroughputTableData> {
+  const supportedDaLayerIds = daLayerIds.filter(
+    (id) => id === ProjectId.ETHEREUM,
+  )
+  if (supportedDaLayerIds.length === 0) {
+    return { data: {}, l2OnlyData: {} }
   }
-  return await getDaThroughputTableData(...parameters)
+
+  if (env.MOCK) {
+    return getMockDaThroughputTableData(supportedDaLayerIds)
+  }
+  return await getDaThroughputTableData(supportedDaLayerIds)
 }
 
 type ThroughputTableData = Awaited<ReturnType<typeof getDaThroughputTableData>>
@@ -30,11 +37,11 @@ const getDaThroughputTableData = async (daLayerIds: string[]) => {
   const db = getDb()
   const lastDay = UnixTime.toStartOf(UnixTime.now(), 'day')
   const [values, maxHistoricalRecords, daLayers] = await Promise.all([
-    db.dataAvailability.getByDaLayersAndTimeRange(
-      ['ethereum'],
-      [lastDay - 7 * UnixTime.DAY, lastDay],
-    ),
-    db.dataAvailability.getMaxHistoricalRecordByDaLayer(['ethereum']),
+    db.dataAvailability.getByDaLayersAndTimeRange(daLayerIds, [
+      lastDay - 7 * UnixTime.DAY,
+      lastDay,
+    ]),
+    db.dataAvailability.getMaxHistoricalRecordByDaLayer(daLayerIds),
     ps.getProjects({
       ids: daLayerIds.map(ProjectId),
       select: ['daLayer'],
