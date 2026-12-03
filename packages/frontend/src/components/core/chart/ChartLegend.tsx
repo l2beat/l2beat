@@ -25,6 +25,9 @@ export function ChartLegend({
 }) {
   const contentRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
+  // Whether keyboard focus set the highlight, so blur clears only that one
+  // and leaves a mouse hover alone
+  const focusHighlightRef = useRef(false)
   const { meta, interactiveLegend } = useChart()
   const { setHasFinishedOnboarding } = useChartLegendOnboarding()
   const { showsHint, keepsRoom } = useLegendHint(interactiveLegend)
@@ -110,6 +113,7 @@ export function ChartLegend({
                           // A tap or click focuses too, and would leave the item
                           // highlighted after the pointer has gone
                           if (e.currentTarget.matches(':focus-visible')) {
+                            focusHighlightRef.current = true
                             interactiveLegend.onItemHover?.(key)
                           }
                         }
@@ -117,7 +121,12 @@ export function ChartLegend({
                   }
                   onBlur={
                     interactiveLegend?.onItemHover
-                      ? () => interactiveLegend.onItemHover?.(undefined)
+                      ? () => {
+                          if (focusHighlightRef.current) {
+                            focusHighlightRef.current = false
+                            interactiveLegend.onItemHover?.(undefined)
+                          }
+                        }
                       : undefined
                   }
                 >
