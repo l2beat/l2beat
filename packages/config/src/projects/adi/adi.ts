@@ -6,7 +6,6 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import {
-  CONTRACTS,
   DA_BRIDGES,
   DA_LAYERS,
   DA_MODES,
@@ -42,9 +41,31 @@ const govSecurityCouncilAddress = discovery.getContractValue<string>(
   'securityCouncil',
 )
 
+// the 'securityCouncil' role of Governance can execute proposals scheduled by
+// the owner without waiting for minDelay
+const govSecurityCouncilMultisig = discovery.getMultisigStats(
+  govSecurityCouncilAddress,
+)
+
+const govOwnerSigners = discovery.getContractValue<string[]>(
+  govOwnerAddress,
+  '$members',
+)
+const govSharedSigners = discovery
+  .getContractValue<string[]>(govSecurityCouncilAddress, '$members')
+  .filter((signer) => govOwnerSigners.includes(signer)).length
+
+// v31: the enforced delay is max(executionDelay, chainExecutionDelay(ADI diamond))
 const executionDelayS = discovery.getContractValue<number>(
-  'ValidatorTimelock',
-  'executionDelay',
+  'MultisigCommitter',
+  'executionDelayADI',
+)
+
+// the verifier the ADI diamond currently uses (the v31 verifier is registered
+// in the CTM but only written into the diamond when it applies the upgrade)
+const currentDualVerifier = discovery.getContractValue<ChainSpecificAddress>(
+  'Diamond',
+  'getVerifier',
 )
 
 export const adi: ScalingProject = {
@@ -275,18 +296,27 @@ export const adi: ScalingProject = {
       govOwnerAddress,
       minGovUpgradeDelayS: formatSeconds(minGovUpgradeDelayS),
       govSecurityCouncilAddress,
+      govSecurityCouncilMultisig,
+      govSharedSignersNote:
+        govSharedSigners > 0
+          ? ` It shares ${govSharedSigners} signer${govSharedSigners > 1 ? 's' : ''} with the owner Safe.`
+          : '',
     }),
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
     addresses: discovery.getDiscoveredContracts(),
     risks: [
-      CONTRACTS.UPGRADE_NO_DELAY_RISK, // There is a Governance minDelay, but it is set to 0 now. This should be updated if minDelay increases
+      {
+        category: 'Funds can be stolen if',
+        text: `a contract receives a malicious code upgrade. Upgrades are delayed by ${formatSeconds(minGovUpgradeDelayS)}, but a ${govSecurityCouncilMultisig} Safe can execute an upgrade scheduled by the Governance owner without delay.`,
+        isCritical: true,
+      },
     ],
     // zkProgramHashes: [ZK_PROGRAM_HASHES(l2BootloaderHash)],  still need to check how this actually works with Airbender
     zkVerifiers: [
       discovery.getContractValue<ChainSpecificAddress>(
-        'ZKsyncOSDualVerifier',
+        currentDualVerifier,
         'plonkVerifier0',
       ),
     ],

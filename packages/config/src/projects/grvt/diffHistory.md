@@ -1,3 +1,42 @@
+Generated with discovered.json: 0x1c2ba143d2036dfc8ef3394b55f6b075f6c2c98f
+
+# Diff at Thu, 03 Dec 2026 11:19:54 GMT:
+
+- id: 62388824
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691813
+- current timestamp: 1795691813
+
+## Description
+
+Clarified ADI governance template.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795691813 (main branch discovery), not current.
+
+```diff
+    contract GrvtChainAdminMultisig (eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender","via":[{"address":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335"}]}
+      directlyReceivedPermissions.3:
++        {"permission":"act","from":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335","role":".owner"}
+    }
+```
+
+```diff
+    contract Governance (eth:0xbdC07D62fA117B195E579c2e299f037b158E7335) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
+    }
+```
+
 Generated with discovered.json: 0x395af1d500d819ad8e3fce117d34c6cb7094a61d
 
 # Diff at Thu, 26 Nov 2026 11:17:59 GMT:

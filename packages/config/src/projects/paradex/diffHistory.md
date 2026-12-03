@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xd1931586f516c29fee1322150edfdd0fc33a298a
+
+# Diff at Thu, 03 Dec 2026 10:29:02 GMT:
+
+- id: 4f535555
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1792751394
+- current timestamp: 1796293672
+
+## Description
+
+- Starknet OS and aggregator program hashes updated from v0.14.2 to new versions not found in public StarkWare sources (sequencer, cairo-lang), so they are unverified.
+- Paradex Multisig 2 removed one signer (3/5 -> 3/4).
+
+## Watched changes
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
++++ description: Human-readable label for the current Starknet aggregator program hash.
++++ severity: HIGH
+      values.aggregatorHashMapped:
+-        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++        "2154850070971689496993993857683666895385615703841223453237288966161254412130"
++++ description: Cairo aggregator program hash used in the SHARP fact key when the program output declares aggregator mode. The output must also name the current Starknet OS hash. A malicious aggregator could fabricate the transition output attributed to otherwise valid OS executions.
++++ severity: HIGH
+      values.aggregatorProgramHash:
+-        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++        "2154850070971689496993993857683666895385615703841223453237288966161254412130"
++++ description: Previous Starknet aggregator program hashes emitted on each governance update. The current value is exposed separately as `aggregatorProgramHash`.
+      values.aggregatorProgramHashHistory.5:
++        "2571508110958925737463010241874806654058743535666147712534445437599630018294"
++++ description: Starknet OS program hash. In direct mode it is included in the SHARP fact key; in aggregator mode the aggregator's public output must contain this exact OS hash. A malicious OS program could prove arbitrary state transitions. Update the program-hash catalog and liveness tracking whenever this changes.
++++ severity: HIGH
+      values.programHash:
+-        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++        "1126902664320542508177912213368247992055704214727318109842834788788517774212"
++++ description: Previous Starknet OS program hashes emitted on each governance update. The current value is exposed separately as `programHash`.
+      values.programHashHistory.9:
++        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++++ description: Human-readable label for the current Starknet OS program hash.
++++ severity: HIGH
+      values.programHashMapped:
+-        "2733003247060056328192560178934419513655729851806095615814023997114795707702"
++        "1126902664320542508177912213368247992055704214727318109842834788788517774212"
+    }
+```
+
+```diff
+    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0xdaA9c7160E33d7c5C7D292f452c074Ec60f5C199"
+      values.multisigThreshold:
+-        "3 of 5 (60%)"
++        "3 of 4 (75%)"
+    }
+```
+
 Generated with discovered.json: 0xbbb473b351933ee981c858948dc353c0adcf499c
 
 # Diff at Sat, 24 Oct 2026 16:41:07 GMT:

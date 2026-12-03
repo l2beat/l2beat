@@ -1,27 +1,79 @@
 {
   "name": "adi",
-  "timestamp": 1796026834,
-  "configHash": "0xfaaf4d86af7375f80e688fd9b504ba28743d6f68669fa085937afe688431f0c0",
+  "timestamp": 1796293613,
+  "configHash": "0x3774f1aa17c556f9511bb2239aa6e141319a80aec82d83040aa19f57d1b04a1c",
   "entries": [
     {
       "name": "L1GenesisUpgrade",
-      "address": "eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28",
+      "address": "eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22",
       "type": "Contract",
       "template": "shared-zk-stack/L1GenesisUpgrade",
       "sourceHashes": [
-        "0x2bf1da6a2e717e38594c5d3afdc1f4167f4ffaba6dfea36e504503d2ee06f6c7"
+        "0x214d7f315f2372cb71d4a785fa2a84a3e0e6db0a1e1c6a6405f11b97678b178f"
       ],
       "proxyType": "immutable",
       "description": "Diamond implementation code to initialize new ZK chains. Used to set their chainID.",
       "ignoreInWatchMode": ["sharedTree"],
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
-      "sinceTimestamp": 1768895063,
-      "sinceBlock": 24274577,
+      "sinceTimestamp": 1795546091,
+      "sinceBlock": 26486910,
       "values": { "$immutable": true },
       "implementationNames": {
-        "eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28": "L1GenesisUpgrade"
+        "eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22": "L1GenesisUpgrade"
       },
       "category": { "name": "Spam", "priority": -1 }
+    },
+    {
+      "name": "ZKsyncOSDualVerifier",
+      "address": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961",
+      "type": "Contract",
+      "template": "shared-zk-stack/ZKsyncOSDualVerifier",
+      "sourceHashes": [
+        "0x7bfc14dec92c271ee6fd5ed8f74e18f4ed52bc46ff716d46f7143cbbef26a71d"
+      ],
+      "proxyType": "immutable",
+      "description": "A router contract for verifiers of ZKsync OS chains. Routes verification requests to the PLONK verifier of the version selected in the proof, currently eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D (version 0). The owner can add and remove verifier versions without a chain upgrade.",
+      "critical": true,
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795546127,
+      "sinceBlock": 26486913,
+      "values": {
+        "$immutable": true,
+        "fflonkVerifier0": "eth:0xc880bf4D956e2c567744D9Dc874007190647099D",
+        "fflonkVerifier1": "eth:0x0000000000000000000000000000000000000000",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "plonkVerifier0": "eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D",
+        "plonkVerifier1": "eth:0x0000000000000000000000000000000000000000",
+        "verificationKeyHash": "0xfe26bcecbb6472b26a2bd14ef114111d5f0d9084e6ef2eb2b55055aa18669ae7"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "fflonkVerifier0": {
+          "severity": "HIGH",
+          "description": "FFLONK verifier of version 0."
+        },
+        "plonkVerifier0": {
+          "severity": "HIGH",
+          "description": "PLONK verifier of version 0."
+        },
+        "fflonkVerifier1": {
+          "severity": "HIGH",
+          "description": "FFLONK verifier of version 1. Must be the zero address: a non-zero value means a new verifier version was added and this template needs a version 2 field."
+        },
+        "plonkVerifier1": {
+          "severity": "HIGH",
+          "description": "PLONK verifier of version 1. Must be the zero address: a non-zero value means a new verifier version was added and this template needs a version 2 field."
+        },
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "Verification key hash of the version 0 PLONK verifier (backwards compatibility)."
+        }
+      },
+      "implementationNames": {
+        "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961": "ZKsyncOSDualVerifier"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
       "address": "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8",
@@ -266,7 +318,7 @@
           "eth:0xFB630a206E6D7485cB9DFa929859E1a977F0a211",
           4
         ],
-        "getFirstUnprocessedPriorityTx": 536,
+        "getFirstUnprocessedPriorityTx": 537,
         "getL2BootloaderBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2DefaultAccountBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2EvmEmulatorBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
@@ -275,7 +327,7 @@
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getPriorityQueueSize": 0,
-        "getPriorityTreeRoot": "0xad7414932e168dcf4b2c66f2dd2cd1ccad69fc75cb34141cf655cb4493d17109",
+        "getPriorityTreeRoot": "0x7fce00c562cd74122ed8311d04e0439d42da8c081c3145174f7bea6da9d99d3a",
         "getPriorityTreeStartIndex": 0,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 128849018882,
@@ -283,13 +335,13 @@
         "getRollupDAManager": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
         "getSemverProtocolVersion": [0, 30, 2],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 17061,
-        "getTotalBatchesExecuted": 17061,
-        "getTotalBatchesVerified": 17061,
-        "getTotalBlocksCommitted": 17061,
-        "getTotalBlocksExecuted": 17061,
-        "getTotalBlocksVerified": 17061,
-        "getTotalPriorityTxs": 536,
+        "getTotalBatchesCommitted": 17153,
+        "getTotalBatchesExecuted": 17153,
+        "getTotalBatchesVerified": 17153,
+        "getTotalBlocksCommitted": 17153,
+        "getTotalBlocksExecuted": 17153,
+        "getTotalBlocksVerified": 17153,
+        "getTotalPriorityTxs": 537,
         "getTransactionFilterer": "eth:0x0000000000000000000000000000000000000000",
         "getVerifier": "eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39",
         "getVerifierParams": {
@@ -385,20 +437,20 @@
       "name": "ZKsyncOSChainTypeManager",
       "address": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
       "type": "Contract",
-      "template": "shared-zk-stack/ChainTypeManager",
+      "template": "shared-zk-stack/ChainTypeManager_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x6bc5b4d3a049af17ddd605f095ab123765781a3bad4f7a0e27a2b665b27c025e"
+        "0x90809e9e49eb5131d3ab64466d2f5fcbf7a679358fe6990554015cbda3c0fd49"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. The current protocol version is 0,30,2.",
+      "description": "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,31,2.",
       "critical": true,
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764062063,
       "sinceBlock": 23874860,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x721e27269ce348F71bdAAd7B7b033Afa60e404e0",
+        "$implementation": "eth:0x721Be1A2E996Da13FDd46240e4aB84787e185EF0",
         "$pastUpgrades": [
           [
             "2025-11-25T09:14:23.000Z",
@@ -409,20 +461,46 @@
             "2026-01-20T08:29:47.000Z",
             "0x9443189514311b66d96da238adb1a18e3043616a45b62a6e99cd6f64b5996e81",
             ["eth:0x721e27269ce348F71bdAAd7B7b033Afa60e404e0"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x721Be1A2E996Da13FDd46240e4aB84787e185EF0"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 3,
         "admin": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7",
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
-        "getSemverProtocolVersion": [0, 30, 2],
-        "initialCutHash": "0x8c06a7a3d4ce7eb8b62ffded867bcd4db8cbd092b1c1517d3ecaa6d02e6d1f55",
-        "initialForceDeploymentHash": "0xb17899fd9e58ac2342eee6c162a433bd929224f181a7ad5e30d8e33e27d8fab2",
-        "l1GenesisUpgrade": "eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28",
+        "currentProtocolVersionVerifier": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961",
+        "getSemverProtocolVersion": [0, 31, 2],
+        "initialCutHash": "0x5806c15c203d2d2757c66fd893bc3e9ce2e91ad896da980042aff9c4f8959d10",
+        "initialForceDeploymentHash": "0x5c7752f6c7bb7a21a59d77ed07bffc316f700a04c7f97fc1bd511f9389dbef25",
+        "INTEROP_CENTER": "eth:0x000000000000000000000000000000000001000d",
+        "isZKsyncOS": true,
+        "L1_BYTECODES_SUPPLIER": "eth:0x31926DDa7084130eB9A3f06a8AdC74516F954e49",
+        "l1GenesisUpgrade": "eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22",
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "protocolVersion": 128849018882,
+        "PERMISSIONLESS_VALIDATOR": "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40",
+        "protocolVersion": 133143986178,
+        "protocolVersionDeadlines": {
+          "124554051584": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "128849018880": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "128849018881": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "128849018882": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "133143986178": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        },
+        "protocolVersionVerifiers": {
+          "133143986178": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961"
+        },
         "serverNotifierAddress": "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C",
-        "storedBatchZero": "0x18bd4bd6909643336ab04fcab99eff346bc4e74799aeeb2ed809341e3a1df6f9",
+        "storedBatchZero": "0xe8ea3601dfa53f7d42f5032fc3180b0cf05779f57577774e37dd410bcca7365f",
+        "upgradeCutHashes": {
+          "124554051584": "0x2e13e2d08ec34fc5c0f3290b3ba6d8ab6809520c368864d60391092eac11c5b7",
+          "128849018880": "0xd30691db1277dccdc85affc3d5405f64b0a4a0194231273c91cd344f2e135c4e",
+          "128849018881": "0x45852300121dc05bfef9809687e132535879856217de4c9c92f5f93820e460f1",
+          "128849018882": "0xbb6c4b3e5bda4526b5d3d3f5b02f7800bd1ac057c2df875d711eec20855ac71e"
+        },
         "validatorTimelock": "eth:0x0000000000000000000000000000000000000000",
         "validatorTimelockPostV29": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186"
       },
@@ -430,11 +508,40 @@
         "owner": { "severity": "MEDIUM" },
         "admin": { "severity": "MEDIUM" },
         "validatorTimelock": { "severity": "HIGH" },
-        "validatorTimelockPostV29": { "severity": "HIGH" }
+        "validatorTimelockPostV29": { "severity": "HIGH" },
+        "serverNotifierAddress": { "severity": "MEDIUM" },
+        "PERMISSIONLESS_VALIDATOR": {
+          "description": "The only address allowed to commit, prove and execute batches of a chain while its Priority Mode is active. Written into each chain when it applies the v31 upgrade."
+        },
+        "currentProtocolVersionVerifier": {
+          "severity": "HIGH",
+          "description": "Verifier registered for the current protocol version. Chains receive it when they apply the upgrade to this version."
+        },
+        "protocolVersionVerifiers": {
+          "severity": "HIGH",
+          "description": "Verifier registered for each protocol version (populated since v31)."
+        },
+        "upgradeCutHashes": {
+          "severity": "HIGH",
+          "description": "Hash of the diamond cut that chains on the given (old) protocol version must apply to upgrade. A new entry means a new upgrade was registered for all chains of this CTM."
+        },
+        "protocolVersionDeadlines": {
+          "severity": "MEDIUM",
+          "description": "Timestamp until which chains may still run the given protocol version (max uint256 means no deadline)."
+        },
+        "initialCutHash": {
+          "severity": "HIGH",
+          "description": "Hash of the diamond cut (facets and init) used for newly created chains."
+        },
+        "initialForceDeploymentHash": {
+          "severity": "HIGH",
+          "description": "Hash of the L2 system contracts force-deployed into newly created chains."
+        },
+        "l1GenesisUpgrade": { "severity": "HIGH" }
       },
       "implementationNames": {
         "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA": "TransparentUpgradeableProxy",
-        "eth:0x721e27269ce348F71bdAAd7B7b033Afa60e404e0": "ZKsyncOSChainTypeManager"
+        "eth:0x721Be1A2E996Da13FDd46240e4aB84787e185EF0": "ZKsyncOSChainTypeManager"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -442,33 +549,41 @@
       "name": "L1NativeTokenVault",
       "address": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
       "type": "Contract",
-      "template": "shared-zk-stack/L1NativeTokenVault",
+      "template": "shared-zk-stack/L1NativeTokenVault_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0xcacbab74b3abde440d2b92fb0b9499baa58dcaf51bc91222f687508934da689b"
+        "0x4422fa65a08f9eeac1709e006b5c4cfe022d726d5b47a78ae34a23bffa53cd70"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Canonical central asset escrow for all ZK stack chains.",
+      "description": "Canonical central asset escrow for all ZK stack chains. Since v31 the per-chain balance accounting that caps what each chain can withdraw is enforced by the L1AssetTracker, which the vault calls on every deposit, withdrawal and failed deposit claim.",
       "critical": true,
+      "ignoreInWatchMode": ["bridgedTokensCount"],
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764060407,
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x2FC2a2dB562046C732d3aB0f4e1c1F62C3eE8e3E",
+        "$implementation": "eth:0xB4e6c5C582c391838A275b7412ed3FEc8ec012a5",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0x70c7ca0de2ffe71507b4900352721efaa0dcefe222c0e248e3c2149c6e981a06",
             ["eth:0x2FC2a2dB562046C732d3aB0f4e1c1F62C3eE8e3E"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0xB4e6c5C582c391838A275b7412ed3FEc8ec012a5"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "ASSET_ROUTER": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
         "BASE_TOKEN_ASSET_ID": "0x05e1c3ae4b9732444ae25217ac7666e46fa365fee1768de00c9fcb65532b7609",
         "bridgedTokenBeacon": "eth:0x3963EdB40EA5a0753e506767b20e02CF55666f93",
+        "bridgedTokensCount": 2,
         "L1_CHAIN_ID": 1,
         "L1_NULLIFIER": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+        "l1AssetTracker": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -477,12 +592,17 @@
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
         "paused": { "severity": "MEDIUM" },
-        "bridgedTokenBeacon": { "severity": "HIGH" }
+        "bridgedTokenBeacon": { "severity": "HIGH" },
+        "l1AssetTracker": {
+          "severity": "HIGH",
+          "description": "Enforces the per-chain token balances on every withdrawal and failed deposit claim. Can be repointed by the owner at any time."
+        }
       },
       "implementationNames": {
         "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065": "TransparentUpgradeableProxy",
-        "eth:0x2FC2a2dB562046C732d3aB0f4e1c1F62C3eE8e3E": "L1NativeTokenVault"
-      }
+        "eth:0xB4e6c5C582c391838A275b7412ed3FEc8ec012a5": "L1NativeTokenVault"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
       "name": "ChainAdminOwnable",
@@ -520,6 +640,38 @@
         "eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8": "ChainAdminOwnable"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "PermissionlessValidator",
+      "address": "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40",
+      "type": "Contract",
+      "template": "shared-zk-stack/PermissionlessValidator",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x6adf8782223304e2529e619983fc6c2eb2496ef38eb24645c9417c4e861a2b2f"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "The only address allowed to commit, prove and execute batches of a chain while its Priority Mode (escape hatch) is active. Anyone can call it to settle batches of such a chain in one transaction, bypassing the ValidatorTimelock delay. In Priority Mode each batch can contain only priority (L1 queue) transactions. Anyone can activate Priority Mode once the first unprocessed priority transaction is older than 4 days. This requires a permanent rollup whose admin has permanently allowed Priority Mode.",
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795546235,
+      "sinceBlock": 26486922,
+      "values": {
+        "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$implementation": "eth:0x5d7704Cc23718a6528D160fB15ba1C616f3D12fe",
+        "$pastUpgrades": [
+          [
+            "2026-11-24T18:50:35.000Z",
+            "0xeef2b12145c33c38c671144cdc4e8a9b46e6b91c4742d348d043ba2b3197c9ad",
+            ["eth:0x5d7704Cc23718a6528D160fB15ba1C616f3D12fe"]
+          ]
+        ],
+        "$upgradeCount": 1
+      },
+      "implementationNames": {
+        "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40": "TransparentUpgradeableProxy",
+        "eth:0x5d7704Cc23718a6528D160fB15ba1C616f3D12fe": "PermissionlessValidator"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
       "address": "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9",
@@ -562,6 +714,55 @@
       "address": "eth:0x2e48bd8536b3756D95B44312dBD5BE0e56c29Dc9",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "L1AssetTracker",
+      "address": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
+      "type": "Contract",
+      "template": "shared-zk-stack/L1AssetTracker",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x8a4992457f05bd23e2bf656efbc438d83ecb03a465d29389998ef9d884366320"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Keeps the per-chain token balances of the L1NativeTokenVault escrow: every deposit increases and every withdrawal or failed deposit claim decreases the balance of the chain (or of its whitelisted settlement layer), and a withdrawal that exceeds it reverts. Also migrates balances between a chain and its settlement layer on chain migrations. Legacy balances are moved here from the vault token by token through the permissionless registerLegacyToken().",
+      "critical": true,
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795544987,
+      "sinceBlock": 26486819,
+      "values": {
+        "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$implementation": "eth:0x3f5D788205365caFa0a0077C28be93E5fD1363C8",
+        "$pastUpgrades": [
+          [
+            "2026-11-24T18:29:47.000Z",
+            "0x06f54740224ad95c7361637262d842289e23ad233da9deb5976e0350a42c7860",
+            ["eth:0x3f5D788205365caFa0a0077C28be93E5fD1363C8"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+        "chainAssetHandler": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+        "L1_NULLIFIER": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+        "MESSAGE_ROOT": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
+        "NATIVE_TOKEN_VAULT": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "paused": false,
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "paused": { "severity": "MEDIUM" },
+        "chainAssetHandler": {
+          "severity": "HIGH",
+          "description": "Source of the migration number of each chain, used to validate token balance migrations."
+        }
+      },
+      "implementationNames": {
+        "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c": "TransparentUpgradeableProxy",
+        "eth:0x3f5D788205365caFa0a0077C28be93E5fD1363C8": "L1AssetTracker"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
       "name": "ProxyAdmin",
@@ -619,6 +820,41 @@
       "proxyType": "EOA"
     },
     {
+      "name": "ChainRegistrationSender",
+      "address": "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d",
+      "type": "Contract",
+      "template": "shared-zk-stack/ChainRegistrationSender",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0xa70c909c73b65c8549b1127d8c9d1d3c437db56f0bc356a5a53e051946388290"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Service contract that registers one ZK stack chain on another for interop by sending an L1->L2 service transaction through the Bridgehub. Only chains settling on the same settlement layer can be registered with each other.",
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795546031,
+      "sinceBlock": 26486905,
+      "values": {
+        "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+        "$implementation": "eth:0xC7729Cb82ee91631Ce185e80eC15B1fC61747B77",
+        "$pastUpgrades": [
+          [
+            "2026-11-24T18:47:11.000Z",
+            "0xdd1b21ad28699467b9a1a316afed5e1a359dfad6dd8606e752e87a6be6170340",
+            ["eth:0xC7729Cb82ee91631Ce185e80eC15B1fC61747B77"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+        "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+      },
+      "implementationNames": {
+        "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d": "TransparentUpgradeableProxy",
+        "eth:0xC7729Cb82ee91631Ce185e80eC15B1fC61747B77": "ChainRegistrationSender"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
+    },
+    {
       "name": "RollupDAManager",
       "address": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
       "type": "Contract",
@@ -666,32 +902,38 @@
       "name": "L1Nullifier",
       "address": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
       "type": "Contract",
-      "template": "shared-zk-stack/L1Nullifier",
+      "template": "shared-zk-stack/L1Nullifier_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x9771a3711c6bb3931cbf0903da92da8e5323f016d1f6ba67696ac20dec6d47f1"
+        "0x5246da6324941352876284507b9bf36625999e4a0217fe58695fd3a2dc651af5"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits. Does not escrow funds.",
+      "description": "Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.",
       "critical": true,
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764060407,
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x64E12498Afe66FAD714417E3fA7824E67189b31d",
+        "$implementation": "eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0xc8f25c8c05512ee3427467c81af5e2b8374ce4cd605988d6a7079bc98438c451",
             ["eth:0x64E12498Afe66FAD714417E3fA7824E67189b31d"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
         "l1AssetRouter": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
         "l1NativeTokenVault": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
         "legacyBridge": "eth:0x0000000000000000000000000000000000000000",
+        "MESSAGE_ROOT": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
@@ -700,11 +942,12 @@
         "owner": { "severity": "MEDIUM" },
         "paused": { "severity": "MEDIUM" },
         "l1AssetRouter": { "severity": "HIGH" },
+        "l1NativeTokenVault": { "severity": "HIGH" },
         "legacyBridge": { "severity": "HIGH" }
       },
       "implementationNames": {
         "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea": "TransparentUpgradeableProxy",
-        "eth:0x64E12498Afe66FAD714417E3fA7824E67189b31d": "L1Nullifier"
+        "eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D": "L1Nullifier"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -712,6 +955,34 @@
       "address": "eth:0x658Ad9977ebA17e2596841E5745617f6b1c5Fb8b",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "ZKsyncOSVerifierPlonk",
+      "address": "eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D",
+      "type": "Contract",
+      "template": "shared-zk-stack/L1VerifierPlonk",
+      "sourceHashes": [
+        "0x3f0953fba57857ba55a22458278d10fa1d87babd733c0d1a1cb8c1aeecfea51e"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies a zk-SNARK proof using an implementation of the PlonK proof system.",
+      "critical": true,
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795546115,
+      "sinceBlock": 26486912,
+      "values": {
+        "$immutable": true,
+        "verificationKeyHash": "0xfe26bcecbb6472b26a2bd14ef114111d5f0d9084e6ef2eb2b55055aa18669ae7"
+      },
+      "fieldMeta": {
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "keccak256 hash of the verification keys."
+        }
+      },
+      "implementationNames": {
+        "eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D": "ZKsyncOSVerifierPlonk"
+      }
     },
     {
       "address": "eth:0x76e8D4618fc6a05368CcDAAf7357E1F20e493053",
@@ -722,41 +993,60 @@
       "name": "L1MessageRoot",
       "address": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
       "type": "Contract",
-      "template": "shared-zk-stack/MessageRoot",
+      "template": "shared-zk-stack/MessageRoot_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x77b6666048392d0d8719487d0c447dc1b762165626bd2d64844ce9323a909b9f"
+        "0xae2c6df9e3dac8d19a4779e387f0258d678b24dfe68c26837f66b93d35f4087d"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Aggregates remote bridge message roots from all ZK stack chains. To be used with the Gateway when deployed.",
+      "description": "Stores the batch roots of all ZK stack chains and verifies the L2->L1 message, log and L1->L2 transaction status proofs used for withdrawals and failed deposit claims. Batch roots are appended by each chain while it settles on Ethereum; proofs of chains settling on a whitelisted settlement layer are verified recursively through that layer's roots. Batches produced before a chain's v31 upgrade are still verified against the chain's own diamond.",
       "critical": true,
-      "ignoreInWatchMode": ["sharedTree", "getAggregatedRoot"],
+      "ignoreInWatchMode": [
+        "sharedTree",
+        "getAggregatedRoot",
+        "interopRootLogId",
+        "lastEmitBlock"
+      ],
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764060407,
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x5BaC331B75f3bF88148bfb0be2a76be4FBb05417",
+        "$implementation": "eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0x20dedea6ad2da50130929c575615065d3842ab03ead9c9038f2e649172a2b94f",
             ["eth:0x5BaC331B75f3bF88148bfb0be2a76be4FBb05417"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+        "CHAIN_ASSET_HANDLER": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
         "chainCount": 2,
+        "ERA_GATEWAY_CHAIN_ID": 0,
         "getAggregatedRoot": "0xb04ffe79ef846099d7de7352643619d97a5913c1c48e33316f0bd59e7fe40d7e",
-        "getChainRoot": [
-          "0x0000000000000000000000000000000000000000000000000000000000000000"
-        ],
+        "interopRootLogId": 0,
         "L1_CHAIN_ID": 1,
+        "lastEmitBlock": 0,
         "sharedTree": { "_height": 1, "_leafNumber": 2 }
+      },
+      "fieldMeta": {
+        "CHAIN_ASSET_HANDLER": {
+          "description": "Decides which settlement layer a chain's batch belongs to when verifying recursive proofs, and registers migrating chains."
+        },
+        "ERA_GATEWAY_CHAIN_ID": {
+          "description": "Chain ID of the legacy Era-based Gateway, whose historical batch roots are kept for chains that settled there before v31."
+        }
       },
       "implementationNames": {
         "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37": "TransparentUpgradeableProxy",
-        "eth:0x5BaC331B75f3bF88148bfb0be2a76be4FBb05417": "L1MessageRoot"
+        "eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D": "L1MessageRoot"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -764,10 +1054,10 @@
       "name": "BridgeHub",
       "address": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
       "type": "Contract",
-      "template": "shared-zk-stack/BridgeHub",
+      "template": "shared-zk-stack/BridgeHub_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x3c13c6f9517df023e1e2cc9e717c1dc1d372cb9eaf923bf027f56f3709d5a620"
+        "0x0b660c5e7c8258c6c3df203c180fed083425b7ec3de00e5734c27a42eed8fd96"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "[FORK] This contract is not the standard hub contract from the Elastic network but a local fork for ADI chain. The main registry (hub) for chain contracts (supports more than ADI chain) and central entrypoint for bridge transactions. Stores important mappings like from chainId to diamond address, from chainId to parent CTM, from chainId to base token etc. A clone of Bridgehub is also deployed on each L2 chain, but this clone is only used on settlement layers.",
@@ -777,18 +1067,24 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0xcf1c73439c85f7eB9d4439dAf398Fd6392d176E6",
+        "$implementation": "eth:0x389dCAFb2F03815a475662839B4e74B52062a0AC",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0x24b5555ead6371a88f4727edf42d0a2d07901ce8b698fe2e999feebde6dd3fbe",
             ["eth:0xcf1c73439c85f7eB9d4439dAf398Fd6392d176E6"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x389dCAFb2F03815a475662839B4e74B52062a0AC"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "admin": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7",
         "assetRouter": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
         "chainAssetHandler": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+        "chainRegistrationSender": "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d",
         "chainsCreated": [
           {
             "chainId": 36900,
@@ -796,40 +1092,55 @@
             "chainGovernance": "eth:0x59Be28DE6eFb1f78802E96188d2b7907059Be59f"
           }
         ],
+        "chainTypeManagers": ["eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA"],
+        "eraGatewayWhitelisted": false,
         "getAllZKChainChainIDs": [36900],
         "getAllZKChains": ["eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B"],
         "L1_CHAIN_ID": 1,
         "l1CtmDeployer": "eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f",
         "MAX_NUMBER_OF_ZK_CHAINS": 100,
         "messageRoot": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
-        "migrationPaused": false,
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "settlementLayers": {},
+        "settlementLayerUpdates": 0,
         "sharedBridge": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A"
       },
       "fieldMeta": {
         "admin": { "severity": "MEDIUM" },
         "owner": { "severity": "MEDIUM" },
         "paused": { "severity": "MEDIUM" },
-        "migrationPaused": { "severity": "MEDIUM" },
         "assetRouter": { "severity": "HIGH" },
         "sharedBridge": { "severity": "HIGH" },
-        "messageRoot": { "severity": "HIGH" },
+        "messageRoot": {
+          "severity": "HIGH",
+          "description": "Verifies all L2->L1 message, log and L1->L2 transaction status proofs for every chain since v31."
+        },
         "l1CtmDeployer": { "severity": "HIGH" },
         "chainAssetHandler": { "severity": "HIGH" },
-        "chainsCreated": {
-          "description": "All new chains created go thorugh the central bridgehub and are stored here with their respective STMs."
+        "chainRegistrationSender": {
+          "severity": "MEDIUM",
+          "description": "Service contract that registers chains with each other for interop. Only stored here, not used by the Bridgehub itself."
         },
-        "settlementLayers": {
+        "chainTypeManagers": {
           "severity": "HIGH",
-          "description": "New settlement layers and their whitelist status. Chains can be migrated to whitelisted settlement layers by their chain admin."
+          "description": "ChainTypeManagers registered since the ChainTypeManagerAdded event exists (v29). The Era ChainTypeManager was registered earlier without an event; see the ChainTypeManager immutables of the ProtocolUpgradeHandler for both."
+        },
+        "chainsCreated": {
+          "description": "All new chains created go through the central Bridgehub and are stored here with their respective CTMs."
+        },
+        "settlementLayerUpdates": {
+          "severity": "HIGH",
+          "description": "Number of settlement layer whitelist updates (SettlementLayerRegistered logs). A change means a settlement layer was added or its whitelist status changed: check whitelistedSettlementLayers for the chain in question. Chains can only be migrated to whitelisted settlement layers (by their chain admin), and only whitelisted settlement layers are trusted by the L1AssetTracker for token balance migrations."
+        },
+        "eraGatewayWhitelisted": {
+          "severity": "HIGH",
+          "description": "Whether the legacy Era-based Gateway (chain 9075) is a whitelisted settlement layer. Removed from the whitelist by ZIP-18 (v31)."
         }
       },
       "implementationNames": {
         "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb": "TransparentUpgradeableProxy",
-        "eth:0xcf1c73439c85f7eB9d4439dAf398Fd6392d176E6": "L1Bridgehub"
+        "eth:0x389dCAFb2F03815a475662839B4e74B52062a0AC": "L1Bridgehub"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -869,7 +1180,7 @@
       "sinceBlock": 23874720,
       "values": {
         "$immutable": true,
-        "executedCount": 18,
+        "executedCount": 20,
         "minDelay": 259200,
         "owner": "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -898,20 +1209,20 @@
       "name": "L1ChainAssetHandler",
       "address": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
       "type": "Contract",
-      "template": "shared-zk-stack/ChainAssetHandler",
+      "template": "shared-zk-stack/ChainAssetHandler_v31",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x2d180ed196a27c14059bb8f0e0b19dd37fbef3fa98f255eb7fa382bcb5b0f318"
+        "0x1ef98e2f334c6e11a47bd8f91e8fffefa410f5ec37e6005c2b09cd3d80fc5055"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Specialized contract for managing chain assets, i.e. chain migrations.",
+      "description": "Specialized asset handler for chains as assets, i.e. chain migrations between Ethereum and whitelisted settlement layers. It records the migration number and the batch intervals of each chain per settlement layer, which the MessageRoot uses to validate proofs, and gates migrations on the chain being upgraded to v31 with its base token registered in the L1AssetTracker.",
       "critical": true,
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764060407,
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x0C06695f21B118a9A10101D303f00575A566D1A0",
+        "$implementation": "eth:0x912a3228bA0c813E47D0d4171e51449FE8c41f30",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
@@ -927,30 +1238,48 @@
             "2026-11-29T16:15:59.000Z",
             "0xc66ace02504f1776f7a9f581fff14cec55f4a25614cdfefbb96bfa08de9b3128",
             ["eth:0x0C06695f21B118a9A10101D303f00575A566D1A0"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x912a3228bA0c813E47D0d4171e51449FE8c41f30"]
           ]
         ],
-        "$upgradeCount": 3,
-        "migrationPaused": true,
+        "$upgradeCount": 4,
+        "ASSET_ROUTER": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
+        "BRIDGEHUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+        "ETH_TOKEN_ASSET_ID": "0x05e1c3ae4b9732444ae25217ac7666e46fa365fee1768de00c9fcb65532b7609",
+        "L1_CHAIN_ID": 1,
+        "MESSAGE_ROOT": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
+        "migrationPaused": false,
         "migrations": [],
+        "migrationsFinalized": [],
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
-        "migrationPaused": { "severity": "MEDIUM" },
+        "migrationPaused": {
+          "severity": "MEDIUM",
+          "description": "Stops chains from starting or finalizing migrations to and from settlement layers. Must be true while a new protocol version is registered in a ChainTypeManager."
+        },
         "paused": {
-          "severity": "LOW",
-          "description": "this 'paused' is unrelated to migrations and only used for initialization."
+          "severity": "MEDIUM",
+          "description": "Pauses starting and finalizing migrations (in addition to migrationPaused)."
         },
         "migrations": {
-          "description": "zk chain migrations that were started. Any chain's migration appears here; Era's own settlement moves are tracked as HIGH on its Diamond (getSettlementLayer)."
+          "description": "zk chain migrations that were started (chainId, migration number, target settlement layer). Any chain's migration appears here; Era's own settlement moves are tracked as HIGH on its Diamond (getSettlementLayer)."
+        },
+        "migrationsFinalized": {
+          "description": "zk chain migrations that were finalized on Ethereum (chainId, migration number)."
         }
       },
       "implementationNames": {
         "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1": "TransparentUpgradeableProxy",
-        "eth:0x0C06695f21B118a9A10101D303f00575A566D1A0": "L1ChainAssetHandler"
-      }
+        "eth:0x912a3228bA0c813E47D0d4171e51449FE8c41f30": "L1ChainAssetHandler"
+      },
+      "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
       "name": "Safe",
@@ -999,7 +1328,7 @@
       "template": "shared-zk-stack/CTMDeploymentTracker",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0xaf17ca5ee2e209df804f29aa9bf13e346e1e2d636d4fa392b9583436f074a9bd"
+        "0xd273602c91cf4fb59a10d0a1f59d108fe2f673d627ea3bf52f3ac533a7ec551f"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Asset deployment tracker where the 'asset' is a ChainTypeManager. The registering of asset IDs for ChainTypeManagers is necessary to be able to migrate them to a given settlement layer, for example the Gateway.",
@@ -1009,15 +1338,20 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0xB3AE8d7a583278C25faD1714F342AE284046fEa4",
+        "$implementation": "eth:0xb40258c1A2d28d004b366624634e5596d8a7F793",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0xe48b3a261a691f2d2fbdfe9226d0c5a2bd4900493b790aa1cd97544d35856cfd",
             ["eth:0xB3AE8d7a583278C25faD1714F342AE284046fEa4"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0xb40258c1A2d28d004b366624634e5596d8a7F793"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
         "L1_ASSET_ROUTER": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
@@ -1025,7 +1359,7 @@
       },
       "implementationNames": {
         "eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f": "TransparentUpgradeableProxy",
-        "eth:0xB3AE8d7a583278C25faD1714F342AE284046fEa4": "CTMDeploymentTracker"
+        "eth:0xb40258c1A2d28d004b366624634e5596d8a7F793": "CTMDeploymentTracker"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -1056,7 +1390,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 24,
+        "nonce": 26,
         "VERSION": "1.4.1"
       },
       "fieldMeta": {
@@ -1086,6 +1420,34 @@
       },
       "implementationNames": {
         "eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9": "ZKsyncOSVerifierPlonk"
+      }
+    },
+    {
+      "name": "L1VerifierFflonk",
+      "address": "eth:0xc880bf4D956e2c567744D9Dc874007190647099D",
+      "type": "Contract",
+      "template": "shared-zk-stack/L1VerifierFflonk",
+      "sourceHashes": [
+        "0x33c6c9fee0ba33a37e9286003b0bb2c28eff93c73454bb26fe1a04a02ee8b52b"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies a zk-SNARK proof using an implementation of the fflonk proof system.",
+      "critical": true,
+      "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
+      "sinceTimestamp": 1795546103,
+      "sinceBlock": 26486911,
+      "values": {
+        "$immutable": true,
+        "verificationKeyHash": "0x6f36a08c517b060fa97308cdb3e23b04842ff839d451a753ec8fae1a5408304a"
+      },
+      "fieldMeta": {
+        "verificationKeyHash": {
+          "severity": "HIGH",
+          "description": "keccak256 hash of the verification keys."
+        }
+      },
+      "implementationNames": {
+        "eth:0xc880bf4D956e2c567744D9Dc874007190647099D": "L1VerifierFflonk"
       }
     },
     {
@@ -1193,23 +1555,23 @@
       }
     },
     {
-      "name": "ValidatorTimelock",
+      "name": "MultisigCommitter",
       "address": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
       "type": "Contract",
-      "template": "shared-zk-stack/ValidatorTimelock_post29",
+      "template": "shared-zk-stack/MultisigCommitter",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x7d22e1a2eba7299ad6a85ae50e1b8e5d29df70b1b2b0b19d32e8a1f0705db1b1"
+        "0xd504136c807eb6231a00f5a520bdd6e152e37fe10b97ac7470fe873426b657d5"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by 0s.",
+      "description": "Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.",
       "critical": true,
       "deployerAddress": "eth:0xb63320480218fbC7Cc31c3f92C254D4732528985",
       "sinceTimestamp": 1764061739,
       "sinceBlock": 23874833,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x6CB28384f21B18924FA312AA2E10D4E813e66263",
+        "$implementation": "eth:0x351e7a12107e43d4D893B4534B192bea14e95C36",
         "$pastUpgrades": [
           [
             "2025-11-25T09:08:59.000Z",
@@ -1220,22 +1582,41 @@
             "2026-01-20T08:29:47.000Z",
             "0x9443189514311b66d96da238adb1a18e3043616a45b62a6e99cd6f64b5996e81",
             ["eth:0x6CB28384f21B18924FA312AA2E10D4E813e66263"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x351e7a12107e43d4D893B4534B192bea14e95C36"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 3,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+        "COMMIT_VALIDATOR_ROLE": "0xb3f13bdb4939e3cad9f8c67113ca59cd8749168573a363bc6f489d651096a93f",
         "COMMITTER_ROLE": "0x0b60b5d7f7e737e4561eecda7c6a01e19e626c495c26e6f45e5b255f76a20106",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "MultisigCommitter",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
         "executionDelay": 0,
         "executionDelay_fmt": "0s",
+        "executionDelayADI": 0,
+        "executionDelayADI_fmt": "0s",
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
         "executorVTL": ["eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8"],
         "getName": "ValidatorTimelock",
+        "MAX_EXECUTION_DELAY": 2592000,
         "OPTIONAL_COMMITTER_ADMIN_ROLE": "0x764da40dc482d3b385909d7a072df3207fef1d443f7a2633f4e7f1c0bb574ee0",
         "OPTIONAL_EXECUTOR_ADMIN_ROLE": "0xc77a7447d79c15063f9229278e1e1165208fb21eb078a86552a94a992151cc28",
         "OPTIONAL_PRECOMMITTER_ADMIN_ROLE": "0x03e138bd3674247b3c2730aba459026fc3de55a6c40e11b30be5d7afdb726d7d",
         "OPTIONAL_PROVER_ADMIN_ROLE": "0xd596cfca9f98786bbbcc61c1506316fd2ff44c96f6a4771a1e13e2cf7df55318",
         "OPTIONAL_REVERTER_ADMIN_ROLE": "0x5db23a41c9125bb814d45889d5f3f62adb67c27242e6ad726210a337aa8d65b7",
+        "OPTIONAL_UPGRADER_ADMIN_ROLE": "0xa1426e789273bde4307f3302768d8e4eb615f0f4dea304f29cccd58ff644d640",
         "owner": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "PRECOMMITTER_ROLE": "0x3353dfbbf9a3ed2a5be49cd3bd3a51ee03c3751d409cccac7723c4907332afee",
@@ -1264,15 +1645,36 @@
             "members": ["eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8"]
           }
         },
+        "sharedSigningThreshold": 0,
+        "sharedValidatorsCount": 0,
+        "sharedValidatorsMember": [],
+        "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3",
         "validatorVTL": ["eth:0x76e8D4618fc6a05368CcDAAf7357E1F20e493053"]
       },
       "fieldMeta": {
-        "executionDelay": { "severity": "HIGH" },
-        "executionDelay_fmt": { "severity": "HIGH" }
+        "owner": { "severity": "MEDIUM" },
+        "executionDelay": {
+          "severity": "HIGH",
+          "description": "Ecosystem-wide minimum execution delay (in seconds), set by the owner. The delay enforced for a chain is the maximum of this value and the chain-specific delay."
+        },
+        "executionDelay_fmt": {
+          "severity": "HIGH",
+          "description": "Ecosystem-wide minimum execution delay, set by the owner. The delay enforced for a chain is the maximum of this value and the chain-specific delay."
+        },
+        "sharedSigningThreshold": {
+          "severity": "HIGH",
+          "description": "Number of signatures from the shared commit validator set required to commit a batch, for chains that do not use a custom validator set. 0 means batches can be committed without signatures."
+        },
+        "sharedValidatorsMember": {
+          "severity": "MEDIUM",
+          "description": "Shared set of commit validators whose signatures are counted towards the sharedSigningThreshold."
+        },
+        "executionDelayADI": { "severity": "HIGH" },
+        "executionDelayADI_fmt": { "severity": "HIGH" }
       },
       "implementationNames": {
         "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186": "TransparentUpgradeableProxy",
-        "eth:0x6CB28384f21B18924FA312AA2E10D4E813e66263": "ValidatorTimelock"
+        "eth:0x351e7a12107e43d4D893B4534B192bea14e95C36": "MultisigCommitter"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -1283,7 +1685,7 @@
       "template": "shared-zk-stack/L1AssetRouter",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0x593c116cad4320c6760a18580f3103b6f65b31d84ff30b96e64db9cf940c3104"
+        "0x7b0babeec80ad067b98a6b7221389320e973acace9e8a0990ec432fac20fcb8a"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Canonical central asset router for all ZK stack chains. Routes deposits and withdrawals to the respective asset handlers (like the L1NativeTokenVault); does not escrow funds itself.",
@@ -1293,19 +1695,24 @@
       "sinceBlock": 23874722,
       "values": {
         "$admin": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
-        "$implementation": "eth:0x47eec6F57c7E84391Ba6C9Ac976537d0DB0bb257",
+        "$implementation": "eth:0x0DCA682400D8D0d651Bb38016d31504EcbFd1c3c",
         "$pastUpgrades": [
           [
             "2025-11-25T08:46:47.000Z",
             "0x940ca188ed2f661f4b78ba579d0fedf4fc3a6e25f30a62c6911761599140a282",
             ["eth:0x47eec6F57c7E84391Ba6C9Ac976537d0DB0bb257"]
+          ],
+          [
+            "2026-12-02T19:45:59.000Z",
+            "0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",
+            ["eth:0x0DCA682400D8D0d651Bb38016d31504EcbFd1c3c"]
           ]
         ],
-        "$upgradeCount": 1,
+        "$upgradeCount": 2,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
         "ERA_CHAIN_ID": 270,
+        "ERA_DIAMOND_PROXY": "eth:0x0000000000000000000000000000000000000000",
         "ETH_TOKEN_ASSET_ID": "0x05e1c3ae4b9732444ae25217ac7666e46fa365fee1768de00c9fcb65532b7609",
-        "L1_CHAIN_ID": 1,
         "L1_NULLIFIER": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
         "L1_WETH_TOKEN": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "legacyBridge": "eth:0x0057Ec1859EF305AA91bc6C3Efc53eb9BE9d1Aa1",
@@ -1322,7 +1729,7 @@
       },
       "implementationNames": {
         "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A": "TransparentUpgradeableProxy",
-        "eth:0x47eec6F57c7E84391Ba6C9Ac976537d0DB0bb257": "L1AssetRouter"
+        "eth:0x0DCA682400D8D0d651Bb38016d31504EcbFd1c3c": "L1AssetRouter"
       },
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
@@ -1437,7 +1844,7 @@
     }
   ],
   "abis": {
-    "eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28": [
+    "eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22": [
       "error AddressHasNoCode(address)",
       "error DelegateCallFailed(bytes returnData)",
       "error FacetExists(bytes4 selector, address)",
@@ -1456,19 +1863,20 @@
       "error PreviousUpgradeNotFinalized(bytes32 txHash)",
       "error ProtocolMajorVersionNotZero()",
       "error ProtocolVersionDeltaTooLarge(uint256 _proposedDelta, uint256 _maxDelta)",
-      "error ProtocolVersionTooSmall()",
+      "error ProtocolVersionTooSmall(uint256 _previousProtocolVersion, uint256 _newProtocolVersion)",
       "error PubdataGreaterThanLimit(uint256 limit, uint256 length)",
       "error RemoveFunctionFacetAddressNotZero(address facet)",
       "error RemoveFunctionFacetAddressZero()",
       "error ReplaceFunctionFacetAddressZero()",
       "error SelectorsMustAllHaveSameFreezability()",
+      "error SettlementLayerUpgradeMustPrecedeChainUpgrade()",
       "error TimeNotReached(uint256 expectedTimestamp, uint256 actualTimestamp)",
       "error TooManyFactoryDeps()",
       "error TooMuchGas()",
       "error TxnBodyGasLimitNotEnoughGas()",
       "error UndefinedDiamondCutAction()",
       "error ValidateTxnNotEnoughGas()",
-      "error ZeroGasPriceL1TxZKsyncOS()",
+      "error ZeroAddress()",
       "event DiamondCut(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata)",
       "event GenesisUpgrade(address indexed _zkChain, tuple(uint256 txType, uint256 from, uint256 to, uint256 gasLimit, uint256 gasPerPubdataByteLimit, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, uint256 paymaster, uint256 nonce, uint256 value, uint256[4] reserved, bytes data, bytes signature, uint256[] factoryDeps, bytes paymasterInput, bytes reservedDynamic) _l2Transaction, uint256 indexed _protocolVersion, bytes[] _factoryDeps)",
       "event NewL2BootloaderBytecodeHash(bytes32 indexed previousBytecodeHash, bytes32 indexed newBytecodeHash)",
@@ -1476,10 +1884,36 @@
       "event NewL2EvmEmulatorBytecodeHash(bytes32 indexed previousBytecodeHash, bytes32 indexed newBytecodeHash)",
       "event NewProtocolVersion(uint256 indexed previousProtocolVersion, uint256 indexed newProtocolVersion)",
       "event NewVerifier(address indexed oldVerifier, address indexed newVerifier)",
-      "event NewVerifierParams(tuple(bytes32 recursionNodeLevelVkHash, bytes32 recursionLeafLevelVkHash, bytes32 recursionCircuitsSetVksHash) oldVerifierParams, tuple(bytes32 recursionNodeLevelVkHash, bytes32 recursionLeafLevelVkHash, bytes32 recursionCircuitsSetVksHash) newVerifierParams)",
       "event UpgradeComplete(uint256 indexed newProtocolVersion, bytes32 indexed l2UpgradeTxHash, tuple(tuple(uint256 txType, uint256 from, uint256 to, uint256 gasLimit, uint256 gasPerPubdataByteLimit, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, uint256 paymaster, uint256 nonce, uint256 value, uint256[4] reserved, bytes data, bytes signature, uint256[] factoryDeps, bytes paymasterInput, bytes reservedDynamic) l2ProtocolUpgradeTx, bytes32 bootloaderHash, bytes32 defaultAccountHash, bytes32 evmEmulatorHash, address verifier, tuple(bytes32 recursionNodeLevelVkHash, bytes32 recursionLeafLevelVkHash, bytes32 recursionCircuitsSetVksHash) verifierParams, bytes l1ContractsUpgradeCalldata, bytes postUpgradeCalldata, uint256 upgradeTimestamp, uint256 newProtocolVersion) upgrade)",
       "function genesisUpgrade(address _l1GenesisUpgrade, uint256 _chainId, uint256 _protocolVersion, address _l1CtmDeployerAddress, bytes _fixedForceDeploymentsData, bytes[] _factoryDeps) returns (bytes32)",
       "function upgrade(tuple(tuple(uint256 txType, uint256 from, uint256 to, uint256 gasLimit, uint256 gasPerPubdataByteLimit, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, uint256 paymaster, uint256 nonce, uint256 value, uint256[4] reserved, bytes data, bytes signature, uint256[] factoryDeps, bytes paymasterInput, bytes reservedDynamic) l2ProtocolUpgradeTx, bytes32 bootloaderHash, bytes32 defaultAccountHash, bytes32 evmEmulatorHash, address verifier, tuple(bytes32 recursionNodeLevelVkHash, bytes32 recursionLeafLevelVkHash, bytes32 recursionCircuitsSetVksHash) verifierParams, bytes l1ContractsUpgradeCalldata, bytes postUpgradeCalldata, uint256 upgradeTimestamp, uint256 newProtocolVersion) _proposedUpgrade) returns (bytes32)"
+    ],
+    "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961": [
+      "constructor(address _fflonkVerifier, address _plonkVerifier, address _initialOwner)",
+      "error AddressAlreadySet(address addr)",
+      "error EmptyProofLength()",
+      "error EmptyPublicInputsLength()",
+      "error InvalidProofFormat()",
+      "error MockVerifierNotSupported()",
+      "error UnknownVerifierType()",
+      "error UnknownVerifierVersion()",
+      "error ZeroAddress()",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function acceptOwnership()",
+      "function addVerifier(uint32 version, address _fflonkVerifier, address _plonkVerifier)",
+      "function computeZKsyncOSHash(uint256 initialHash, uint256[] _publicInputs) pure returns (uint256 result)",
+      "function fflonkVerifiers(uint32) view returns (address)",
+      "function mockVerify(uint256[], uint256[]) view returns (bool)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function plonkVerifiers(uint32) view returns (address)",
+      "function removeVerifier(uint32 version)",
+      "function renounceOwnership()",
+      "function transferOwnership(address newOwner)",
+      "function verificationKeyHash() view returns (bytes32)",
+      "function verificationKeyHash(uint256 _verifierType) view returns (bytes32)",
+      "function verify(uint256[] _publicInputs, uint256[] _proof) view returns (bool)"
     ],
     "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B": [
       "constructor(uint256 _chainId, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
@@ -1529,39 +1963,80 @@
       "function tokenMultiplierSetter() view returns (address)",
       "function transferOwnership(address newOwner)"
     ],
-    "eth:0x0C06695f21B118a9A10101D303f00575A566D1A0": [
-      "constructor(uint256 _l1ChainId, address _owner, address _bridgehub, address _assetRouter, address _messageRoot)",
-      "error ChainIdNotRegistered(uint256 chainId)",
-      "error HyperchainNotRegistered()",
-      "error IncorrectChainAssetId(bytes32 assetId, bytes32 assetIdFromChainId)",
-      "error IncorrectSender(address prevMsgSender, address chainAdmin)",
-      "error MigrationPaused()",
+    "eth:0x0DCA682400D8D0d651Bb38016d31504EcbFd1c3c": [
+      "constructor(address _l1WethToken, address _bridgehub, address _l1Nullifier, uint256 _eraChainId, address _eraDiamondProxy)",
+      "error AddressAlreadySet(address addr)",
+      "error AssetHandlerDoesNotExist(bytes32 assetId)",
+      "error AssetIdNotSupported(bytes32 assetId)",
+      "error BadTransferDataLength()",
+      "error IncorrectTokenAddressFromNTV(bytes32 assetId, address tokenAddress)",
+      "error InvalidNTVBurnData()",
+      "error LegacyBridgeUsesNonNativeToken()",
+      "error LegacyEncodingUsedForNonL1Token()",
+      "error NativeTokenVaultAlreadySet()",
       "error NonEmptyMsgValue()",
-      "error NotAssetRouter(address msgSender, address sharedBridge)",
-      "error NotL1(uint256 l1ChainId, uint256 blockChainId)",
-      "error SLHasDifferentCTM()",
+      "error NotInitializedReentrancyGuard()",
+      "error Reentrancy()",
       "error SlotOccupied()",
-      "event BridgeBurn(uint256 indexed chainId, bytes32 indexed assetId, address indexed sender, address receiver, uint256 amount)",
-      "event BridgeMint(uint256 indexed chainId, bytes32 indexed assetId, address receiver, uint256 amount)",
+      "error TokenNotSupported(address token)",
+      "error TokensWithFeesNotSupported()",
+      "error Unauthorized(address caller)",
+      "error UnsupportedEncodingVersion()",
+      "error ZeroAddress()",
+      "event AssetDeploymentTrackerSet(bytes32 indexed assetId, address indexed assetDeploymentTracker, bytes32 indexed additionalData)",
+      "event AssetHandlerRegistered(bytes32 indexed assetId, address indexed _assetHandlerAddress)",
+      "event BridgehubDepositBaseTokenInitiated(uint256 indexed chainId, address indexed from, bytes32 assetId, uint256 amount)",
+      "event BridgehubDepositInitiated(uint256 indexed chainId, bytes32 indexed txDataHash, address indexed from, bytes32 assetId, bytes bridgeMintCalldata)",
+      "event ClaimedFailedDepositAssetRouter(uint256 indexed chainId, bytes32 indexed assetId, bytes assetData)",
+      "event DepositFinalizedAssetRouter(uint256 indexed chainId, bytes32 indexed assetId, bytes assetData)",
       "event Initialized(uint8 version)",
-      "event MigrationFinalized(uint256 indexed chainId, bytes32 indexed assetId, address indexed zkChain)",
-      "event MigrationStarted(uint256 indexed chainId, bytes32 indexed assetId, uint256 indexed settlementLayerChainId)",
+      "event LegacyDepositInitiated(uint256 indexed chainId, bytes32 indexed l2DepositTxHash, address indexed from, address to, address l1Token, uint256 amount)",
       "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
       "event Paused(address account)",
       "event Unpaused(address account)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function ERA_CHAIN_ID() view returns (uint256)",
+      "function ERA_DIAMOND_PROXY() view returns (address)",
+      "function ETH_TOKEN_ASSET_ID() view returns (bytes32)",
+      "function L1_NULLIFIER() view returns (address)",
+      "function L1_WETH_TOKEN() view returns (address)",
       "function acceptOwnership()",
-      "function bridgeBurn(uint256 _settlementChainId, uint256 _l2MsgValue, bytes32 _assetId, address _originalCaller, bytes _data) payable returns (bytes bridgehubMintData)",
-      "function bridgeMint(uint256, bytes32 _assetId, bytes _bridgehubMintData) payable",
-      "function bridgeRecoverFailedTransfer(uint256, bytes32 _assetId, address _depositSender, bytes _data) payable",
-      "function migrationPaused() view returns (bool)",
+      "function assetDeploymentTracker(bytes32 assetId) view returns (address assetDeploymentTracker)",
+      "function assetHandlerAddress(bytes32 assetId) view returns (address assetHandlerAddress)",
+      "function bridgeConfirmTransferResult(uint256 _chainId, uint8 _txStatus, address _depositSender, bytes32 _assetId, bytes _assetData)",
+      "function bridgeRecoverFailedTransfer(uint256 _chainId, address _depositSender, bytes32 _assetId, bytes _assetData, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
+      "function bridgehubConfirmL2Transaction(uint256 _chainId, bytes32 _txDataHash, bytes32 _txHash)",
+      "function bridgehubDeposit(uint256 _chainId, address _originalCaller, uint256 _value, bytes _data) payable returns (tuple(bytes32 magicValue, address l2Contract, bytes l2Calldata, bytes[] factoryDeps, bytes32 txDataHash) request)",
+      "function bridgehubDepositBaseToken(uint256 _chainId, bytes32 _assetId, address _originalCaller, uint256 _amount) payable",
+      "function claimFailedDeposit(uint256 _chainId, address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
+      "function depositLegacyErc20Bridge(address _originalCaller, address _l2Receiver, address _l1Token, uint256 _amount, uint256 _l2TxGasLimit, uint256 _l2TxGasPerPubdataByte, address _refundRecipient) payable returns (bytes32 txHash)",
+      "function finalizeDeposit(uint256 _chainId, bytes32 _assetId, bytes _transferData) payable",
+      "function finalizeWithdrawal(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes _message, bytes32[] _merkleProof)",
+      "function getDepositCalldata(address _sender, bytes32 _assetId, bytes _assetData) view returns (bytes)",
+      "function initialize(address _owner)",
+      "function isWithdrawalFinalized(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex) view returns (bool)",
+      "function l2BridgeAddress(uint256 _chainId) view returns (address)",
+      "function legacyBridge() view returns (address)",
+      "function nativeTokenVault() view returns (address)",
       "function owner() view returns (address)",
-      "function pauseMigration()",
+      "function pause()",
       "function paused() view returns (bool)",
       "function pendingOwner() view returns (address)",
       "function renounceOwnership()",
+      "function setAssetDeploymentTracker(bytes32 _assetRegistrationData, address _assetDeploymentTracker)",
+      "function setAssetHandlerAddressThisChain(bytes32 _assetRegistrationData, address _assetHandlerAddress)",
+      "function setL1Erc20Bridge(address _legacyBridge)",
+      "function setNativeTokenVault(address _nativeTokenVault)",
+      "function transferFundsToNTV(bytes32 _assetId, uint256 _amount, address _originalCaller) returns (bool)",
       "function transferOwnership(address newOwner)",
-      "function unpauseMigration()"
+      "function unpause()"
+    ],
+    "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
     ],
     "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7": [
       "constructor(address _initialOwner, address _initialTokenMultiplierSetter)",
@@ -1585,73 +2060,11 @@
       "function tokenMultiplierSetter() view returns (address)",
       "function transferOwnership(address newOwner)"
     ],
-    "eth:0x2FC2a2dB562046C732d3aB0f4e1c1F62C3eE8e3E": [
-      "constructor(address _l1WethAddress, address _l1AssetRouter, address _l1Nullifier)",
-      "error AddressMismatch(address expected, address supplied)",
-      "error AmountMustBeGreaterThanZero()",
-      "error AssetIdAlreadyRegistered()",
-      "error AssetIdMismatch(bytes32 expected, bytes32 supplied)",
-      "error BurningNativeWETHNotSupported()",
-      "error ClaimFailedDepositFailed()",
-      "error DeployingBridgedTokenForNativeToken()",
-      "error EmptyDeposit()",
-      "error EmptyToken()",
-      "error InsufficientChainBalance()",
-      "error InvalidNTVBurnData()",
-      "error NoFundsTransferred()",
-      "error NonEmptyMsgValue()",
-      "error OriginChainIdNotFound()",
-      "error TokenNotSupported(address token)",
-      "error TokensWithFeesNotSupported()",
-      "error Unauthorized(address caller)",
-      "error UnsupportedEncodingVersion()",
-      "error ValueMismatch(uint256 expected, uint256 actual)",
-      "error WithdrawFailed()",
-      "error WrongAmountTransferred(uint256 balance, uint256 nullifierChainBalance)",
-      "error WrongCounterpart()",
-      "error ZeroAddress()",
-      "error ZeroAmountToTransfer()",
-      "event BridgeBurn(uint256 indexed chainId, bytes32 indexed assetId, address indexed sender, address receiver, uint256 amount)",
-      "event BridgeMint(uint256 indexed chainId, bytes32 indexed assetId, address receiver, uint256 amount)",
-      "event BridgedTokenBeaconUpdated(address bridgedTokenBeacon, bytes32 bridgedTokenProxyBytecodeHash)",
-      "event Initialized(uint8 version)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event TokenBeaconUpdated(address indexed l2TokenBeacon)",
-      "event Unpaused(address account)",
-      "function ASSET_ROUTER() view returns (address)",
-      "function BASE_TOKEN_ASSET_ID() view returns (bytes32)",
-      "function L1_CHAIN_ID() view returns (uint256)",
-      "function L1_NULLIFIER() view returns (address)",
-      "function WETH_TOKEN() view returns (address)",
-      "function acceptOwnership()",
-      "function assetId(address tokenAddress) view returns (bytes32 assetId)",
-      "function bridgeBurn(uint256 _chainId, uint256 _l2MsgValue, bytes32 _assetId, address _originalCaller, bytes _data) payable returns (bytes _bridgeMintData)",
-      "function bridgeCheckCounterpartAddress(uint256, bytes32, address, address _assetHandlerAddressOnCounterpart) view",
-      "function bridgeMint(uint256 _chainId, bytes32 _assetId, bytes _data) payable",
-      "function bridgeRecoverFailedTransfer(uint256 _chainId, bytes32 _assetId, address _depositSender, bytes _data) payable",
-      "function bridgedTokenBeacon() view returns (address)",
-      "function calculateCreate2TokenAddress(uint256 _originChainId, address _nonNativeToken) view returns (address)",
-      "function chainBalance(uint256 chainId, bytes32 assetId) view returns (uint256 balance)",
-      "function ensureTokenIsRegistered(address _nativeToken) returns (bytes32 tokenAssetId)",
-      "function getERC20Getters(address _token, uint256 _originChainId) view returns (bytes)",
-      "function initialize(address _owner, address _bridgedTokenBeacon)",
-      "function originChainId(bytes32 assetId) view returns (uint256 originChainId)",
-      "function owner() view returns (address)",
-      "function pause()",
-      "function paused() view returns (bool)",
-      "function pendingOwner() view returns (address)",
-      "function registerEthToken()",
-      "function registerToken(address _nativeToken)",
-      "function renounceOwnership()",
-      "function tokenAddress(bytes32 assetId) view returns (address tokenAddress)",
-      "function tokenDataOriginChainId(bytes _erc20Data) view returns (uint256 tokenOriginChainId)",
-      "function transferFundsFromSharedBridge(address _token)",
-      "function transferOwnership(address newOwner)",
-      "function tryRegisterTokenFromBurnData(bytes _burnData, bytes32 _expectedAssetId)",
-      "function unpause()",
-      "function updateChainBalancesFromSharedBridge(address _token, uint256 _targetChainId)"
+    "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
     ],
     "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C": [
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
@@ -1663,6 +2076,275 @@
       "function transferOwnership(address newOwner)",
       "function upgrade(address proxy, address implementation)",
       "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
+    ],
+    "eth:0x351e7a12107e43d4D893B4534B192bea14e95C36": [
+      "constructor(address _bridgehubAddr)",
+      "error ChainRequiresValidatorsSignaturesForCommit()",
+      "error DefaultAdminTransferNotAllowed()",
+      "error ExecutionDelayNotIncreased(uint32 currentDelay, uint32 newDelay)",
+      "error ExecutionDelayTooLarge(uint32 delay, uint32 maxDelay)",
+      "error InvalidThreshold(uint256 max, uint256 got)",
+      "error NotAZKChain(address addr)",
+      "error NotEnoughSigners(uint256 provided, uint256 expected)",
+      "error RoleAccessDenied(address chainAddress, bytes32 role, address account)",
+      "error SignatureNotValid(address signer)",
+      "error SignaturesLengthMismatch(uint256 expected, uint256 actual)",
+      "error SignerNotAuthorized(address signer)",
+      "error SignersNotSorted()",
+      "error TimeNotReached(uint256 expectedTimestamp, uint256 actualTimestamp)",
+      "event BatchPrecommitmentSet(uint256 indexed batchNumber, uint256 indexed untrustedLastL2BlockNumberHint, bytes32 precommitment)",
+      "event BlockCommit(uint256 indexed batchNumber, bytes32 indexed batchHash, bytes32 indexed commitment)",
+      "event BlockExecution(uint256 indexed batchNumber, bytes32 indexed batchHash, bytes32 indexed commitment)",
+      "event BlocksRevert(uint256 totalBatchesCommitted, uint256 totalBatchesVerified, uint256 totalBatchesExecuted)",
+      "event BlocksVerification(uint256 indexed previousLastVerifiedBatch, uint256 indexed currentLastVerifiedBatch)",
+      "event EIP712DomainChanged()",
+      "event Initialized(uint8 version)",
+      "event NewChainExecutionDelay(address indexed _chainAddress, uint256 _newExecutionDelay)",
+      "event NewCustomSigningThreshold(address chainAddress, uint256 threshold)",
+      "event NewExecutionDelay(uint256 _newExecutionDelay)",
+      "event NewSharedSigningThreshold(uint256 threshold)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event ReportCommittedBatchRangeZKsyncOS(uint64 indexed batchNumber, uint64 indexed firstBlockNumber, uint64 indexed lastBlockNumber)",
+      "event RoleAdminChanged(address indexed chainAddress, bytes32 indexed role, bytes32 previousAdminRole, bytes32 newAdminRole)",
+      "event RoleGranted(address indexed chainAddress, bytes32 indexed role, address indexed account)",
+      "event RoleRevoked(address indexed chainAddress, bytes32 indexed role, address indexed account)",
+      "event SharedValidatorAdded(address validator)",
+      "event SharedValidatorRemoved(address validator)",
+      "event UseCustomValidators(address chainAddress, bool useCustomValidators)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function COMMITTER_ROLE() view returns (bytes32)",
+      "function COMMIT_VALIDATOR_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function EXECUTOR_ROLE() view returns (bytes32)",
+      "function MAX_EXECUTION_DELAY() view returns (uint32)",
+      "function OPTIONAL_COMMITTER_ADMIN_ROLE() view returns (bytes32)",
+      "function OPTIONAL_EXECUTOR_ADMIN_ROLE() view returns (bytes32)",
+      "function OPTIONAL_PRECOMMITTER_ADMIN_ROLE() view returns (bytes32)",
+      "function OPTIONAL_PROVER_ADMIN_ROLE() view returns (bytes32)",
+      "function OPTIONAL_REVERTER_ADMIN_ROLE() view returns (bytes32)",
+      "function OPTIONAL_UPGRADER_ADMIN_ROLE() view returns (bytes32)",
+      "function PRECOMMITTER_ROLE() view returns (bytes32)",
+      "function PROVER_ROLE() view returns (bytes32)",
+      "function REVERTER_ROLE() view returns (bytes32)",
+      "function UPGRADER_ROLE() view returns (bytes32)",
+      "function acceptOwnership()",
+      "function addSharedValidator(address validator)",
+      "function addValidator(address _chainAddress, address _validator)",
+      "function addValidatorForChainId(uint256 _chainId, address _validator)",
+      "function addValidatorRoles(address _chainAddress, address _validator, tuple(bool rotatePrecommitterRole, bool rotateCommitterRole, bool rotateReverterRole, bool rotateProverRole, bool rotateExecutorRole, bool rotateUpgraderRole) params)",
+      "function chainConfig(address chainAddress) view returns (bool useCustomValidators, uint64 signingThreshold)",
+      "function chainExecutionDelay(address _chainAddress) view returns (uint32)",
+      "function commitBatchesMultisig(address chainAddress, uint256 processBatchFrom, uint256 processBatchTo, bytes batchData, address[] signers, bytes[] signatures)",
+      "function commitBatchesSharedBridge(address _chainAddress, uint256 _processBatchFrom, uint256 _processBatchTo, bytes _batchData)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function executeBatchesSharedBridge(address _chainAddress, uint256 _processBatchFrom, uint256 _processBatchTo, bytes)",
+      "function executionDelay() view returns (uint32)",
+      "function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber) view returns (uint256)",
+      "function getExecutionDelay(address _chainAddress) view returns (uint32)",
+      "function getName() view returns (string)",
+      "function getRoleAdmin(address _chainAddress, bytes32 _role) view returns (bytes32)",
+      "function getRoleMember(address _chainAddress, bytes32 _role, uint256 _index) view returns (address)",
+      "function getRoleMemberCount(address _chainAddress, bytes32 _role) view returns (uint256)",
+      "function getSigningThreshold(address chainAddress) view returns (uint64)",
+      "function getValidatorsCount(address chainAddress) view returns (uint256)",
+      "function getValidatorsMember(address chainAddress, uint256 index) view returns (address)",
+      "function grantRole(address _chainAddress, bytes32 _role, address _account)",
+      "function hasRole(address _chainAddress, bytes32 _role, address _account) view returns (bool)",
+      "function hasRoleForChainId(uint256 _chainId, bytes32 _role, address _address) view returns (bool)",
+      "function increaseChainExecutionDelay(address _chainAddress, uint32 _newExecutionDelay)",
+      "function initialize(address _initialOwner, uint32 _initialExecutionDelay)",
+      "function initializeV2(address _initialOwner, uint32 _initialExecutionDelay)",
+      "function isCustomSigningSetActive(address chainAddress) view returns (bool)",
+      "function isSharedValidator(address validator) view returns (bool)",
+      "function isValidator(address chainAddress, address validator) view returns (bool)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function precommitSharedBridge(address _chainAddress, uint256, bytes)",
+      "function proveBatchesSharedBridge(address _chainAddress, uint256, uint256, bytes)",
+      "function reinitializeV2()",
+      "function removeSharedValidator(address validator)",
+      "function removeValidator(address _chainAddress, address _validator)",
+      "function removeValidatorForChainId(uint256 _chainId, address _validator)",
+      "function removeValidatorRoles(address _chainAddress, address _validator, tuple(bool rotatePrecommitterRole, bool rotateCommitterRole, bool rotateReverterRole, bool rotateProverRole, bool rotateExecutorRole, bool rotateUpgraderRole) params)",
+      "function renounceOwnership()",
+      "function renounceRole(address _chainAddress, bytes32 _role)",
+      "function revertBatchesSharedBridge(address _chainAddress, uint256)",
+      "function revokeRole(address _chainAddress, bytes32 _role, address _account)",
+      "function setChainExecutionDelay(address _chainAddress, uint32 _newExecutionDelay)",
+      "function setCustomSigningThreshold(address chainAddress, uint64 _signingThreshold)",
+      "function setExecutionDelay(uint32 _newExecutionDelay)",
+      "function setRoleAdmin(address _chainAddress, bytes32 _role, bytes32 _adminRole)",
+      "function setSharedSigningThreshold(uint64 _signingThreshold)",
+      "function sharedSigningThreshold() view returns (uint64)",
+      "function sharedValidatorsCount() view returns (uint256)",
+      "function sharedValidatorsMember(uint256 index) view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function upgradeChainFromVersion(address _chainAddress, uint256, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata))",
+      "function useCustomSigningSet(address chainAddress)",
+      "function useSharedSigningSet(address chainAddress)"
+    ],
+    "eth:0x389dCAFb2F03815a475662839B4e74B52062a0AC": [
+      "constructor(address _owner, uint256 _maxNumberOfZKChains)",
+      "error AlreadyCurrentSL(uint256 blockChainId)",
+      "error AssetHandlerNotRegistered(bytes32 assetId)",
+      "error AssetIdAlreadyRegistered()",
+      "error AssetIdNotSupported(bytes32 assetId)",
+      "error BridgeHubAlreadyRegistered()",
+      "error CTMAlreadyRegistered()",
+      "error CTMNotRegistered()",
+      "error ChainIdAlreadyExists()",
+      "error ChainIdCantBeCurrentChain()",
+      "error ChainIdIsHardcoded()",
+      "error ChainIdMismatch()",
+      "error ChainIdNotRegistered(uint256 chainId)",
+      "error ChainIdTooBig()",
+      "error EmptyAssetId()",
+      "error IncorrectBridgeHubAddress(address bridgehub)",
+      "error MsgValueMismatch(uint256 expectedMsgValue, uint256 providedMsgValue)",
+      "error NoCTMForAssetId(bytes32 assetId)",
+      "error NotChainAssetHandler(address sender, address chainAssetHandler)",
+      "error NotCurrentSettlementLayer()",
+      "error NotInitializedReentrancyGuard()",
+      "error Reentrancy()",
+      "error SLNotWhitelisted()",
+      "error SecondBridgeAddressTooLow(address secondBridgeAddress, address minSecondBridgeAddress)",
+      "error SettlementLayersMustSettleOnL1()",
+      "error SharedBridgeNotSet()",
+      "error SlotOccupied()",
+      "error Unauthorized(address caller)",
+      "error WrongMagicValue(uint256 expectedMagicValue, uint256 providedMagicValue)",
+      "error ZKChainLimitReached()",
+      "error ZeroAddress()",
+      "error ZeroChainId()",
+      "event AssetRegistered(bytes32 indexed assetInfo, address indexed _assetAddress, bytes32 indexed additionalData, address sender)",
+      "event BaseTokenAssetIdRegistered(bytes32 indexed assetId)",
+      "event ChainTypeManagerAdded(address indexed chainTypeManager)",
+      "event ChainTypeManagerRemoved(address indexed chainTypeManager)",
+      "event Initialized(uint8 version)",
+      "event NewAdmin(address indexed oldAdmin, address indexed newAdmin)",
+      "event NewChain(uint256 indexed chainId, address chainTypeManager, address indexed chainGovernance)",
+      "event NewPendingAdmin(address indexed oldPendingAdmin, address indexed newPendingAdmin)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event SettlementLayerRegistered(uint256 indexed chainId, bool isWhitelisted)",
+      "event Unpaused(address account)",
+      "function L1_CHAIN_ID() view returns (uint256)",
+      "function MAX_NUMBER_OF_ZK_CHAINS() view returns (uint256)",
+      "function __DEPRECATED_migrationPaused() view returns (bool)",
+      "function acceptAdmin()",
+      "function acceptOwnership()",
+      "function addChainTypeManager(address _chainTypeManager)",
+      "function addTokenAssetId(bytes32 _baseTokenAssetId)",
+      "function admin() view returns (address)",
+      "function assetIdIsRegistered(bytes32 baseTokenAssetId) view returns (bool)",
+      "function assetRouter() view returns (address)",
+      "function baseToken(uint256 _chainId) view returns (address)",
+      "function baseTokenAssetId(uint256 chainId) view returns (bytes32)",
+      "function chainAssetHandler() view returns (address)",
+      "function chainRegistrationSender() view returns (address)",
+      "function chainTypeManager(uint256 chainId) view returns (address)",
+      "function chainTypeManagerIsRegistered(address chainTypeManager) view returns (bool)",
+      "function createNewChain(uint256 _chainId, address _chainTypeManager, bytes32 _baseTokenAssetId, uint256 _salt, address _admin, bytes _initData, bytes[] _factoryDeps) returns (uint256 chainId)",
+      "function ctmAssetIdFromAddress(address ctmAddress) view returns (bytes32 ctmAssetId)",
+      "function ctmAssetIdFromChainId(uint256 _chainId) view returns (bytes32)",
+      "function ctmAssetIdToAddress(bytes32 ctmAssetId) view returns (address ctmAddress)",
+      "function forwardedBridgeBurnSetSettlementLayer(uint256 _chainId, uint256 _newSettlementLayerChainId) returns (address zkChain, address ctm)",
+      "function forwardedBridgeConfirmTransferResult(uint256 _chainId, uint8 _txStatus) returns (address zkChain, address ctm)",
+      "function forwardedBridgeMint(bytes32 _assetId, uint256 _chainId, tuple(bytes32 assetId, uint256 originChainId, address originToken) _baseTokenBridgingData) returns (address zkChain, address ctm)",
+      "function getAllZKChainChainIDs() view returns (uint256[])",
+      "function getAllZKChains() view returns (address[] chainAddresses)",
+      "function getHyperchain(uint256 _chainId) view returns (address)",
+      "function getZKChain(uint256 _chainId) view returns (address chainAddress)",
+      "function initialize(address _owner)",
+      "function l1CtmDeployer() view returns (address)",
+      "function l2TransactionBaseCost(uint256 _chainId, uint256 _gasPrice, uint256 _l2GasLimit, uint256 _l2GasPerPubdataByteLimit) view returns (uint256)",
+      "function messageRoot() view returns (address)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function pendingOwner() view returns (address)",
+      "function proveL1ToL2TransactionStatus(uint256 _chainId, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof, uint8 _status) view returns (bool)",
+      "function proveL2LogInclusion(uint256 _chainId, uint256 _batchNumber, uint256 _index, tuple(uint8 l2ShardId, bool isService, uint16 txNumberInBatch, address sender, bytes32 key, bytes32 value) _log, bytes32[] _proof) view returns (bool)",
+      "function proveL2MessageInclusion(uint256 _chainId, uint256 _batchNumber, uint256 _index, tuple(uint16 txNumberInBatch, address sender, bytes data) _message, bytes32[] _proof) view returns (bool)",
+      "function registerAlreadyDeployedZKChain(uint256 _chainId, address _zkChain)",
+      "function registerNewZKChain(uint256 _chainId, address _zkChain, bool _checkMaxNumberOfZKChains)",
+      "function removeChainTypeManager(address _chainTypeManager)",
+      "function renounceOwnership()",
+      "function requestL2TransactionDirect(tuple(uint256 chainId, uint256 mintValue, address l2Contract, uint256 l2Value, bytes l2Calldata, uint256 l2GasLimit, uint256 l2GasPerPubdataByteLimit, bytes[] factoryDeps, address refundRecipient) _request) payable returns (bytes32 canonicalTxHash)",
+      "function requestL2TransactionTwoBridges(tuple(uint256 chainId, uint256 mintValue, uint256 l2Value, uint256 l2GasLimit, uint256 l2GasPerPubdataByteLimit, address refundRecipient, address secondBridgeAddress, uint256 secondBridgeValue, bytes secondBridgeCalldata) _request) payable returns (bytes32 canonicalTxHash)",
+      "function setAddresses(address _assetRouter, address _l1CtmDeployer, address _messageRoot, address _chainAssetHandler, address _chainRegistrationSender)",
+      "function setAddressesV31(address _chainRegistrationSender)",
+      "function setCTMAssetAddress(bytes32 _additionalData, address _assetAddress)",
+      "function setPendingAdmin(address _newPendingAdmin)",
+      "function setSettlementLayerStatus(uint256 _settlementLayerChainId, bool _isWhitelisted)",
+      "function settlementLayer(uint256 chainId) view returns (uint256 activeSettlementLayerChainId)",
+      "function sharedBridge() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function unpause()",
+      "function whitelistedSettlementLayers(uint256 chainId) view returns (bool isWhitelistedSettlementLayer)"
+    ],
+    "eth:0x3f5D788205365caFa0a0077C28be93E5fD1363C8": [
+      "constructor(address _bridgehub, address _nativeTokenVault, address _messageRoot)",
+      "error AmountToKeepOnL1NotUint256()",
+      "error AssetAlreadyRegistered(bytes32 assetId)",
+      "error AssetIdMismatch(bytes32 expected, bytes32 supplied)",
+      "error AssetIdNotRegistered(bytes32 _assetId)",
+      "error AssetNotMigratedFromNTV(bytes32 _assetId)",
+      "error ChainBalanceMustBeZeroBeforeMigration(uint256 _chainId, bytes32 _assetId, uint256 _chainBalance)",
+      "error InsufficientChainBalance(uint256 _chainId, bytes32 _assetId, uint256 _amount)",
+      "error InvalidAssetMigrationNumber()",
+      "error InvalidChainId()",
+      "error InvalidChainMigrationNumber(uint256, uint256)",
+      "error InvalidFunctionSignature(bytes4 functionSignature)",
+      "error InvalidMigrationAmount(uint256 _availableAmount, uint256 _requiredAmount)",
+      "error InvalidMigrationNumber(uint256, uint256)",
+      "error InvalidProof()",
+      "error InvalidSender()",
+      "error InvalidSettlementLayer()",
+      "error InvalidVersion()",
+      "error InvalidWithdrawalChainId()",
+      "error NotMigratedChain()",
+      "error OnlyWhitelistedSettlementLayer(address, address)",
+      "error SlotOccupied()",
+      "error TransientBalanceChangeAlreadySet(uint256 storedAssetId, uint256 storedAmount)",
+      "error Unauthorized(address caller)",
+      "error ZeroAddress()",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event PauseDepositsForChainRequested(uint256 indexed chainId, uint256 indexed settlementLayer)",
+      "event Paused(address account)",
+      "event Unpaused(address account)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function L1_NULLIFIER() view returns (address)",
+      "function MESSAGE_ROOT() view returns (address)",
+      "function NATIVE_TOKEN_VAULT() view returns (address)",
+      "function acceptOwnership()",
+      "function assetMigrationNumber(uint256 chainId, bytes32 assetId) view returns (uint256 migrationNumber)",
+      "function chainAssetHandler() view returns (address)",
+      "function chainBalance(uint256 chainId, bytes32 assetId) view returns (uint256 balance)",
+      "function consumeBalanceChange(uint256 _callerChainId, uint256 _chainId) returns (bytes32 assetId, uint256 amount)",
+      "function handleChainBalanceDecreaseOnL1(uint256 _chainId, bytes32 _assetId, uint256 _amount)",
+      "function handleChainBalanceIncreaseOnL1(uint256 _chainId, bytes32 _assetId, uint256 _amount, uint256)",
+      "function initialize(address _owner)",
+      "function isAssetRegistered(bytes32 assetId) view returns (bool isAssetRegistered)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function pendingOwner() view returns (address)",
+      "function receiveGatewayToL1MigrationOnL1(tuple(uint256 chainId, uint256 l2BatchNumber, uint256 l2MessageIndex, address l2Sender, uint16 l2TxNumberInBatch, bytes message, bytes32[] merkleProof) _finalizeWithdrawalParams)",
+      "function receiveL1ToGatewayMigrationOnL1(tuple(uint256 chainId, uint256 l2BatchNumber, uint256 l2MessageIndex, address l2Sender, uint16 l2TxNumberInBatch, bytes message, bytes32[] merkleProof) _finalizeWithdrawalParams)",
+      "function registerLegacyToken(bytes32 _assetId)",
+      "function registerNewTokenIfNeeded(bytes32 _assetId, uint256 _originChainId)",
+      "function renounceOwnership()",
+      "function requestPauseDepositsForChainOnGateway(uint256 _chainId)",
+      "function setAddresses()",
+      "function tokenMigrated(uint256 _chainId, bytes32 _assetId) view returns (bool)",
+      "function tokenMigratedThisChain(bytes32 _assetId) view returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function unpause()"
     ],
     "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
       "constructor()",
@@ -1712,77 +2394,11 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
-    "eth:0x47eec6F57c7E84391Ba6C9Ac976537d0DB0bb257": [
-      "constructor(address _l1WethAddress, address _bridgehub, address _l1Nullifier, uint256 _eraChainId, address _eraDiamondProxy)",
-      "error AddressAlreadySet(address addr)",
-      "error AssetHandlerDoesNotExist(bytes32 assetId)",
-      "error AssetIdNotSupported(bytes32 assetId)",
-      "error IncorrectTokenAddressFromNTV(bytes32 assetId, address tokenAddress)",
-      "error InvalidNTVBurnData()",
-      "error LegacyBridgeUsesNonNativeToken()",
-      "error LegacyEncodingUsedForNonL1Token()",
-      "error NativeTokenVaultAlreadySet()",
-      "error NonEmptyMsgValue()",
-      "error NotInitializedReentrancyGuard()",
-      "error Reentrancy()",
-      "error SlotOccupied()",
-      "error TokenNotSupported(address token)",
-      "error TokensWithFeesNotSupported()",
-      "error Unauthorized(address caller)",
-      "error UnsupportedEncodingVersion()",
-      "error ZeroAddress()",
-      "event AssetDeploymentTrackerRegistered(bytes32 indexed assetId, bytes32 indexed additionalData, address assetDeploymentTracker)",
-      "event AssetDeploymentTrackerSet(bytes32 indexed assetId, address indexed assetDeploymentTracker, bytes32 indexed additionalData)",
-      "event AssetHandlerRegistered(bytes32 indexed assetId, address indexed _assetHandlerAddress)",
-      "event BridgehubDepositBaseTokenInitiated(uint256 indexed chainId, address indexed from, bytes32 assetId, uint256 amount)",
-      "event BridgehubDepositFinalized(uint256 indexed chainId, bytes32 indexed txDataHash, bytes32 indexed l2DepositTxHash)",
-      "event BridgehubDepositInitiated(uint256 indexed chainId, bytes32 indexed txDataHash, address indexed from, bytes32 assetId, bytes bridgeMintCalldata)",
-      "event BridgehubMintData(bytes bridgeMintData)",
-      "event BridgehubWithdrawalInitiated(uint256 chainId, address indexed sender, bytes32 indexed assetId, bytes32 assetDataHash)",
-      "event ClaimedFailedDepositAssetRouter(uint256 indexed chainId, bytes32 indexed assetId, bytes assetData)",
-      "event DepositFinalizedAssetRouter(uint256 indexed chainId, bytes32 indexed assetId, bytes assetData)",
-      "event Initialized(uint8 version)",
-      "event LegacyDepositInitiated(uint256 indexed chainId, bytes32 indexed l2DepositTxHash, address indexed from, address to, address l1Token, uint256 amount)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event Unpaused(address account)",
-      "function BRIDGE_HUB() view returns (address)",
-      "function ERA_CHAIN_ID() view returns (uint256)",
-      "function ETH_TOKEN_ASSET_ID() view returns (bytes32)",
-      "function L1_CHAIN_ID() view returns (uint256)",
-      "function L1_NULLIFIER() view returns (address)",
-      "function L1_WETH_TOKEN() view returns (address)",
-      "function acceptOwnership()",
-      "function assetDeploymentTracker(bytes32 assetId) view returns (address assetDeploymentTracker)",
-      "function assetHandlerAddress(bytes32 assetId) view returns (address assetHandlerAddress)",
-      "function bridgeRecoverFailedTransfer(uint256 _chainId, address _depositSender, bytes32 _assetId, bytes _assetData)",
-      "function bridgeRecoverFailedTransfer(uint256 _chainId, address _depositSender, bytes32 _assetId, bytes _assetData, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
-      "function bridgehubConfirmL2Transaction(uint256 _chainId, bytes32 _txDataHash, bytes32 _txHash)",
-      "function bridgehubDeposit(uint256 _chainId, address _originalCaller, uint256 _value, bytes _data) payable returns (tuple(bytes32 magicValue, address l2Contract, bytes l2Calldata, bytes[] factoryDeps, bytes32 txDataHash) request)",
-      "function bridgehubDepositBaseToken(uint256 _chainId, bytes32 _assetId, address _originalCaller, uint256 _amount) payable",
-      "function claimFailedDeposit(uint256 _chainId, address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
-      "function depositLegacyErc20Bridge(address _originalCaller, address _l2Receiver, address _l1Token, uint256 _amount, uint256 _l2TxGasLimit, uint256 _l2TxGasPerPubdataByte, address _refundRecipient) payable returns (bytes32 txHash)",
-      "function finalizeDeposit(uint256 _chainId, bytes32 _assetId, bytes _transferData) payable",
-      "function finalizeWithdrawal(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes _message, bytes32[] _merkleProof)",
-      "function getDepositCalldata(address _sender, bytes32 _assetId, bytes _assetData) view returns (bytes)",
-      "function initialize(address _owner)",
-      "function isWithdrawalFinalized(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex) view returns (bool)",
-      "function l2BridgeAddress(uint256 _chainId) view returns (address)",
-      "function legacyBridge() view returns (address)",
-      "function nativeTokenVault() view returns (address)",
-      "function owner() view returns (address)",
-      "function pause()",
-      "function paused() view returns (bool)",
-      "function pendingOwner() view returns (address)",
-      "function renounceOwnership()",
-      "function setAssetDeploymentTracker(bytes32 _assetRegistrationData, address _assetDeploymentTracker)",
-      "function setAssetHandlerAddressThisChain(bytes32 _assetRegistrationData, address _assetHandlerAddress)",
-      "function setL1Erc20Bridge(address _legacyBridge)",
-      "function setNativeTokenVault(address _nativeTokenVault)",
-      "function transferFundsToNTV(bytes32 _assetId, uint256 _amount, address _originalCaller) returns (bool)",
-      "function transferOwnership(address newOwner)",
-      "function unpause()"
+    "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
     ],
     "eth:0x56767eB2E3197A1dfa030faaD4A65cF38E807c81": [
       "constructor(uint256 _l1ChainId)",
@@ -1869,40 +2485,89 @@
       "function transferOwnership(address newOwner)",
       "function updateDAPair(address _l1DAValidator, uint8 _l2DACommitmentScheme, bool _status)"
     ],
-    "eth:0x5BaC331B75f3bF88148bfb0be2a76be4FBb05417": [
-      "constructor(address _bridgehub, uint256 _l1ChainId)",
-      "error ChainExists()",
-      "error MerkleWrongIndex(uint256 index, uint256 maxNodeNumber)",
-      "error MerkleWrongLength(uint256 newLeavesLength, uint256 leafNumber)",
-      "error MessageRootNotRegistered()",
-      "error NotL2()",
-      "error OnlyBridgehubOrChainAssetHandler(address sender, address bridgehub, address chainAssetHandler)",
-      "error OnlyChain(address msgSender, address zkChainAddress)",
-      "event AddedChain(uint256 indexed chainId, uint256 indexed chainIndex)",
-      "event AppendedChainBatchRoot(uint256 indexed chainId, uint256 indexed batchNumber, bytes32 chainBatchRoot)",
+    "eth:0x5d7704Cc23718a6528D160fB15ba1C616f3D12fe": [
+      "constructor()",
+      "error NotInitializedReentrancyGuard()",
+      "error Reentrancy()",
+      "error SlotOccupied()",
       "event Initialized(uint8 version)",
-      "event NewChainRoot(uint256 indexed chainId, bytes32 chainRoot, bytes32 chainIdLeafHash)",
-      "event NewInteropRoot(uint256 indexed chainId, uint256 indexed blockNumber, uint256 indexed logId, bytes32[] sides)",
-      "function BRIDGE_HUB() view returns (address)",
-      "function L1_CHAIN_ID() view returns (uint256)",
-      "function addChainBatchRoot(uint256 _chainId, uint256 _batchNumber, bytes32 _chainBatchRoot)",
-      "function addNewChain(uint256 _chainId)",
-      "function chainCount() view returns (uint256)",
-      "function chainIndex(uint256 chainId) view returns (uint256 chainIndex)",
-      "function chainIndexToId(uint256 chainIndex) view returns (uint256 chainId)",
-      "function chainRegistered(uint256 _chainId) view returns (bool)",
-      "function getAggregatedRoot() view returns (bytes32)",
-      "function getChainRoot(uint256 _chainId) view returns (bytes32)",
-      "function historicalRoot(uint256 blockNumber) view returns (bytes32 globalMessageRoot)",
       "function initialize()",
-      "function sharedTree() view returns (uint256 _height, uint256 _leafNumber)",
-      "function updateFullTree()"
+      "function settleBatchesSharedBridge(address _chainAddress, uint256 _processBatchFrom, uint256 _processBatchTo, bytes _commitData, bytes _proveData, bytes _executeData)"
     ],
     "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D": [
+      "constructor(address _bridgehub, address _messageRoot, uint256 _eraChainId, address _eraDiamondProxy)",
+      "error AddressAlreadySet(address addr)",
+      "error DepositDoesNotExist(bytes32, bytes32)",
+      "error DepositExists()",
+      "error EthAlreadyMigratedToL1NTV()",
+      "error IncorrectTokenAddressFromNTV(bytes32 assetId, address tokenAddress)",
+      "error InvalidNTVBurnData()",
+      "error InvalidProof()",
+      "error InvalidSelector(bytes4 func)",
+      "error L2WithdrawalMessageWrongLength(uint256 messageLen)",
+      "error LegacyBridgeNotSet()",
+      "error LegacyMethodForNonL1Token()",
+      "error NativeTokenVaultAlreadySet()",
+      "error NotInitializedReentrancyGuard()",
+      "error Reentrancy()",
+      "error SharedBridgeValueNotSet(uint8)",
+      "error SlotOccupied()",
+      "error TokenNotLegacy()",
+      "error Unauthorized(address caller)",
+      "error UnsupportedEncodingVersion()",
+      "error WithdrawalAlreadyFinalized()",
+      "error WrongL2Sender(address providedL2Sender)",
+      "error WrongMsgLength(uint256 expected, uint256 length)",
+      "error ZeroAddress()",
+      "event BridgehubDepositFinalized(uint256 indexed chainId, bytes32 indexed txDataHash, bytes32 indexed l2DepositTxHash)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event TransientSettlementLayerSet(uint256 indexed settlementLayerChainId)",
+      "event Unpaused(address account)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function MESSAGE_ROOT() view returns (address)",
+      "function __DEPRECATED_admin() view returns (address)",
+      "function __DEPRECATED_chainBalance(uint256 chainId, address l1Token) view returns (uint256 balance)",
+      "function __DEPRECATED_l2BridgeAddress(uint256 chainId) view returns (address l2Bridge)",
+      "function __DEPRECATED_pendingAdmin() view returns (address)",
+      "function acceptOwnership()",
+      "function bridgeConfirmTransferResult(tuple(uint256 _chainId, address _depositSender, uint16 _l2TxNumberInBatch, uint8 _txStatus, bytes32 _assetId, bytes _assetData, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, bytes32[] _merkleProof) _confirmTransferResultData)",
+      "function bridgeRecoverFailedTransfer(uint256 _chainId, address _depositSender, bytes32 _assetId, bytes _assetData, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
+      "function bridgehubConfirmL2TransactionForwarded(uint256 _chainId, bytes32 _txDataHash, bytes32 _txHash)",
+      "function chainBalance(uint256 _chainId, address _token) view returns (uint256)",
+      "function claimFailedDeposit(uint256 _chainId, address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
+      "function claimFailedDepositLegacyErc20Bridge(address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
+      "function depositHappened(uint256 chainId, bytes32 l2DepositTxHash) view returns (bytes32 depositDataHash)",
+      "function encodeTxDataHash(bytes1 _encodingVersion, address _originalCaller, bytes32 _assetId, bytes _transferData) view returns (bytes32 txDataHash)",
+      "function finalizeDeposit(tuple(uint256 chainId, uint256 l2BatchNumber, uint256 l2MessageIndex, address l2Sender, uint16 l2TxNumberInBatch, bytes message, bytes32[] merkleProof) _finalizeWithdrawalParams)",
+      "function finalizeWithdrawal(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes _message, bytes32[] _merkleProof)",
+      "function getTransientSettlementLayer() view returns (uint256, uint256)",
+      "function initialize(address _owner, uint256 _eraPostDiamondUpgradeFirstBatch, uint256 _eraPostLegacyBridgeUpgradeFirstBatch, uint256 _eraLegacyBridgeLastDepositBatch, uint256 _eraLegacyBridgeLastDepositTxNumber)",
+      "function isWithdrawalFinalized(uint256 chainId, uint256 l2BatchNumber, uint256 l2ToL1MessageNumber) view returns (bool isFinalized)",
+      "function l1AssetRouter() view returns (address)",
+      "function l1NativeTokenVault() view returns (address)",
+      "function l2BridgeAddress(uint256 _chainId) view returns (address)",
+      "function legacyBridge() view returns (address)",
+      "function nullifyChainBalanceByNTV(uint256 _chainId, address _token)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function pendingOwner() view returns (address)",
+      "function renounceOwnership()",
+      "function setL1AssetRouter(address _l1AssetRouter)",
+      "function setL1Erc20Bridge(address _legacyBridge)",
+      "function setL1NativeTokenVault(address _l1NativeTokenVault)",
+      "function transferOwnership(address newOwner)",
+      "function transferTokenToNTV(address _token)",
+      "function unpause()"
     ],
     "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B": [
       "constructor(address _delegationManager, address _entryPoint)",
@@ -1956,71 +2621,6 @@
       "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
       "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
     ],
-    "eth:0x64E12498Afe66FAD714417E3fA7824E67189b31d": [
-      "constructor(address _bridgehub, uint256 _eraChainId, address _eraDiamondProxy)",
-      "error AddressAlreadySet(address addr)",
-      "error DepositDoesNotExist()",
-      "error DepositExists()",
-      "error EthTransferFailed()",
-      "error IncorrectTokenAddressFromNTV(bytes32 assetId, address tokenAddress)",
-      "error InvalidNTVBurnData()",
-      "error InvalidProof()",
-      "error InvalidSelector(bytes4 func)",
-      "error L2WithdrawalMessageWrongLength(uint256 messageLen)",
-      "error LegacyBridgeNotSet()",
-      "error LegacyMethodForNonL1Token()",
-      "error NativeTokenVaultAlreadySet()",
-      "error NotInitializedReentrancyGuard()",
-      "error Reentrancy()",
-      "error SharedBridgeValueNotSet(uint8)",
-      "error SlotOccupied()",
-      "error TokenNotLegacy()",
-      "error Unauthorized(address caller)",
-      "error UnsupportedEncodingVersion()",
-      "error WithdrawalAlreadyFinalized()",
-      "error WrongL2Sender(address providedL2Sender)",
-      "error WrongMsgLength(uint256 expected, uint256 length)",
-      "error ZeroAddress()",
-      "event BridgehubDepositFinalized(uint256 indexed chainId, bytes32 indexed txDataHash, bytes32 indexed l2DepositTxHash)",
-      "event Initialized(uint8 version)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event Unpaused(address account)",
-      "function BRIDGE_HUB() view returns (address)",
-      "function __DEPRECATED_admin() view returns (address)",
-      "function __DEPRECATED_chainBalance(uint256 chainId, address l1Token) view returns (uint256 balance)",
-      "function __DEPRECATED_l2BridgeAddress(uint256 chainId) view returns (address l2Bridge)",
-      "function __DEPRECATED_pendingAdmin() view returns (address)",
-      "function acceptOwnership()",
-      "function bridgeRecoverFailedTransfer(uint256 _chainId, address _depositSender, bytes32 _assetId, bytes _assetData, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
-      "function bridgehubConfirmL2TransactionForwarded(uint256 _chainId, bytes32 _txDataHash, bytes32 _txHash)",
-      "function chainBalance(uint256 _chainId, address _token) view returns (uint256)",
-      "function claimFailedDeposit(uint256 _chainId, address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
-      "function claimFailedDepositLegacyErc20Bridge(address _depositSender, address _l1Token, uint256 _amount, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof)",
-      "function depositHappened(uint256 chainId, bytes32 l2DepositTxHash) view returns (bytes32 depositDataHash)",
-      "function encodeTxDataHash(bytes1 _encodingVersion, address _originalCaller, bytes32 _assetId, bytes _transferData) view returns (bytes32 txDataHash)",
-      "function finalizeDeposit(tuple(uint256 chainId, uint256 l2BatchNumber, uint256 l2MessageIndex, address l2Sender, uint16 l2TxNumberInBatch, bytes message, bytes32[] merkleProof) _finalizeWithdrawalParams)",
-      "function finalizeWithdrawal(uint256 _chainId, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes _message, bytes32[] _merkleProof)",
-      "function initialize(address _owner, uint256 _eraPostDiamondUpgradeFirstBatch, uint256 _eraPostLegacyBridgeUpgradeFirstBatch, uint256 _eraLegacyBridgeLastDepositBatch, uint256 _eraLegacyBridgeLastDepositTxNumber)",
-      "function isWithdrawalFinalized(uint256 chainId, uint256 l2BatchNumber, uint256 l2ToL1MessageNumber) view returns (bool isFinalized)",
-      "function l1AssetRouter() view returns (address)",
-      "function l1NativeTokenVault() view returns (address)",
-      "function l2BridgeAddress(uint256 _chainId) view returns (address)",
-      "function legacyBridge() view returns (address)",
-      "function nullifyChainBalanceByNTV(uint256 _chainId, address _token)",
-      "function owner() view returns (address)",
-      "function pause()",
-      "function paused() view returns (bool)",
-      "function pendingOwner() view returns (address)",
-      "function renounceOwnership()",
-      "function setL1AssetRouter(address _l1AssetRouter)",
-      "function setL1Erc20Bridge(address _legacyBridge)",
-      "function setL1NativeTokenVault(address _l1NativeTokenVault)",
-      "function transferOwnership(address newOwner)",
-      "function transferTokenToNTV(address _token)",
-      "function unpause()"
-    ],
     "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5": [
       "constructor()",
       "error ChainNotReadyForMigration(uint256 chainId)",
@@ -2048,77 +2648,21 @@
       "function setUpgradeTimestamp(uint256 _chainId, uint256 _upgradeTimestamp)",
       "function transferOwnership(address newOwner)"
     ],
-    "eth:0x6CB28384f21B18924FA312AA2E10D4E813e66263": [
-      "constructor(address _bridgehubAddr)",
-      "error DefaultAdminTransferNotAllowed()",
-      "error NotAZKChain(address addr)",
-      "error RoleAccessDenied(address chainAddress, bytes32 role, address account)",
-      "error TimeNotReached(uint256 expectedTimestamp, uint256 actualTimestamp)",
-      "event BatchPrecommitmentSet(uint256 indexed batchNumber, uint256 indexed untrustedLastL2BlockNumberHint, bytes32 precommitment)",
-      "event BlockCommit(uint256 indexed batchNumber, bytes32 indexed batchHash, bytes32 indexed commitment)",
-      "event BlockExecution(uint256 indexed batchNumber, bytes32 indexed batchHash, bytes32 indexed commitment)",
-      "event BlocksRevert(uint256 totalBatchesCommitted, uint256 totalBatchesVerified, uint256 totalBatchesExecuted)",
-      "event BlocksVerification(uint256 indexed previousLastVerifiedBatch, uint256 indexed currentLastVerifiedBatch)",
-      "event Initialized(uint8 version)",
-      "event NewExecutionDelay(uint256 _newExecutionDelay)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event ReportCommittedBatchRangeZKsyncOS(uint64 indexed batchNumber, uint64 indexed firstBlockNumber, uint64 indexed lastBlockNumber)",
-      "event RoleAdminChanged(address indexed chainAddress, bytes32 indexed role, bytes32 previousAdminRole, bytes32 newAdminRole)",
-      "event RoleGranted(address indexed chainAddress, bytes32 indexed role, address indexed account)",
-      "event RoleRevoked(address indexed chainAddress, bytes32 indexed role, address indexed account)",
-      "function BRIDGE_HUB() view returns (address)",
-      "function COMMITTER_ROLE() view returns (bytes32)",
-      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
-      "function EXECUTOR_ROLE() view returns (bytes32)",
-      "function OPTIONAL_COMMITTER_ADMIN_ROLE() view returns (bytes32)",
-      "function OPTIONAL_EXECUTOR_ADMIN_ROLE() view returns (bytes32)",
-      "function OPTIONAL_PRECOMMITTER_ADMIN_ROLE() view returns (bytes32)",
-      "function OPTIONAL_PROVER_ADMIN_ROLE() view returns (bytes32)",
-      "function OPTIONAL_REVERTER_ADMIN_ROLE() view returns (bytes32)",
-      "function PRECOMMITTER_ROLE() view returns (bytes32)",
-      "function PROVER_ROLE() view returns (bytes32)",
-      "function REVERTER_ROLE() view returns (bytes32)",
-      "function acceptOwnership()",
-      "function addValidator(address _chainAddress, address _validator)",
-      "function addValidatorForChainId(uint256 _chainId, address _validator)",
-      "function addValidatorRoles(address _chainAddress, address _validator, tuple(bool rotatePrecommitterRole, bool rotateCommitterRole, bool rotateReverterRole, bool rotateProverRole, bool rotateExecutorRole) params)",
-      "function commitBatchesSharedBridge(address _chainAddress, uint256 _processBatchFrom, uint256 _processBatchTo, bytes)",
-      "function executeBatchesSharedBridge(address _chainAddress, uint256 _processBatchFrom, uint256 _processBatchTo, bytes)",
-      "function executionDelay() view returns (uint32)",
-      "function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber) view returns (uint256)",
-      "function getName() view returns (string)",
-      "function getRoleAdmin(address _chainAddress, bytes32 _role) view returns (bytes32)",
-      "function getRoleMember(address _chainAddress, bytes32 _role, uint256 _index) view returns (address)",
-      "function getRoleMemberCount(address _chainAddress, bytes32 _role) view returns (uint256)",
-      "function grantRole(address _chainAddress, bytes32 _role, address _account)",
-      "function hasRole(address _chainAddress, bytes32 _role, address _account) view returns (bool)",
-      "function hasRoleForChainId(uint256 _chainId, bytes32 _role, address _address) view returns (bool)",
-      "function initialize(address _initialOwner, uint32 _initialExecutionDelay)",
-      "function owner() view returns (address)",
-      "function pendingOwner() view returns (address)",
-      "function precommitSharedBridge(address _chainAddress, uint256, bytes)",
-      "function proveBatchesSharedBridge(address _chainAddress, uint256, uint256, bytes)",
-      "function removeValidator(address _chainAddress, address _validator)",
-      "function removeValidatorForChainId(uint256 _chainId, address _validator)",
-      "function removeValidatorRoles(address _chainAddress, address _validator, tuple(bool rotatePrecommitterRole, bool rotateCommitterRole, bool rotateReverterRole, bool rotateProverRole, bool rotateExecutorRole) params)",
-      "function renounceOwnership()",
-      "function renounceRole(address _chainAddress, bytes32 _role)",
-      "function revertBatchesSharedBridge(address _chainAddress, uint256)",
-      "function revokeRole(address _chainAddress, bytes32 _role, address _account)",
-      "function setExecutionDelay(uint32 _executionDelay)",
-      "function setRoleAdmin(address _chainAddress, bytes32 _role, bytes32 _adminRole)",
-      "function transferOwnership(address newOwner)"
+    "eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D": [
+      "function verificationKeyHash() pure returns (bytes32 vkHash)",
+      "function verify(uint256[], uint256[]) view returns (bool)"
     ],
-    "eth:0x721e27269ce348F71bdAAd7B7b033Afa60e404e0": [
-      "constructor(address _bridgehub)",
+    "eth:0x721Be1A2E996Da13FDd46240e4aB84787e185EF0": [
+      "constructor(address _bridgehub, address _interopCenter, address _l1BytecodesSupplier, address _permissionlessValidator)",
       "error AdminZero()",
       "error ChainAlreadyLive()",
-      "error GenesisBatchCommitmentZero()",
+      "error GenesisBatchCommitmentIncorrect()",
       "error GenesisBatchHashZero()",
       "error GenesisUpgradeZero()",
       "error HashMismatch(bytes32 expected, bytes32 actual)",
       "error InitialForceDeploymentMismatch(bytes32 forceDeploymentHash, bytes32 initialForceDeploymentHash)",
+      "error MigrationsNotPaused()",
+      "error NotAPatchUpgrade(uint256 oldProtocolVersion, uint256 newProtocolVersion)",
       "error OutdatedProtocolVersion(uint256 protocolVersion, uint256 currentProtocolVersion)",
       "error SlotOccupied()",
       "error Unauthorized(address caller)",
@@ -2129,6 +2673,7 @@
       "event NewChainCreationParams(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) newInitialCut, bytes32 newInitialCutHash, bytes forceDeploymentsData, bytes32 forceDeploymentHash)",
       "event NewPendingAdmin(address indexed oldPendingAdmin, address indexed newPendingAdmin)",
       "event NewProtocolVersion(uint256 indexed oldProtocolVersion, uint256 indexed newProtocolVersion)",
+      "event NewProtocolVersionVerifier(uint256 indexed protocolVersion, address indexed verifier)",
       "event NewServerNotifier(address indexed oldServerNotifier, address indexed newServerNotifier)",
       "event NewUpgradeCutData(uint256 indexed protocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCutData)",
       "event NewUpgradeCutHash(uint256 indexed protocolVersion, bytes32 indexed upgradeCutHash)",
@@ -2139,15 +2684,20 @@
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
       "event UpdateProtocolVersionDeadline(uint256 indexed protocolVersion, uint256 deadline)",
       "function BRIDGE_HUB() view returns (address)",
+      "function INTEROP_CENTER() view returns (address)",
+      "function L1_BYTECODES_SUPPLIER() view returns (address)",
+      "function PERMISSIONLESS_VALIDATOR() view returns (address)",
       "function acceptAdmin()",
       "function acceptOwnership()",
       "function admin() view returns (address)",
       "function changeFeeParams(uint256 _chainId, tuple(uint8 pubdataPricingMode, uint32 batchOverheadL1Gas, uint32 maxPubdataPerBatch, uint32 maxL2GasPerBatch, uint32 priorityTxMaxPubdata, uint64 minimalL2GasPrice) _newFeeParams)",
       "function createNewChain(uint256 _chainId, bytes32 _baseTokenAssetId, address _admin, bytes _initData, bytes[] _factoryDeps) returns (address zkChainAddress)",
+      "function createNewPatchUpgrade(uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier, address _upgradeContract)",
+      "function deactivatePriorityMode(uint256 _chainId)",
       "function executeUpgrade(uint256 _chainId, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
       "function forwardedBridgeBurn(uint256 _chainId, bytes _data) view returns (bytes ctmForwardedBridgeMintData)",
+      "function forwardedBridgeConfirmTransferResult(uint256, uint8, bytes32, address, bytes)",
       "function forwardedBridgeMint(uint256 _chainId, bytes _ctmData) returns (address chainAddress)",
-      "function forwardedBridgeRecoverFailedTransfer(uint256, bytes32, address, bytes)",
       "function freezeChain(uint256 _chainId)",
       "function getChainAdmin(uint256 _chainId) view returns (address)",
       "function getHyperchain(uint256 _chainId) view returns (address)",
@@ -2157,23 +2707,27 @@
       "function getZKChainLegacy(uint256 _chainId) view returns (address chainAddress)",
       "function initialCutHash() view returns (bytes32)",
       "function initialForceDeploymentHash() view returns (bytes32)",
-      "function initialize(tuple(address owner, address validatorTimelock, tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) chainCreationParams, uint256 protocolVersion, address serverNotifier) _initializeData)",
+      "function initialize(tuple(address owner, address validatorTimelock, tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) chainCreationParams, uint256 protocolVersion, address verifier, address serverNotifier) _initializeData)",
+      "function isZKsyncOS() pure returns (bool)",
       "function l1GenesisUpgrade() view returns (address)",
+      "function newChainCreationParamsBlock(uint256 protocolVersion) view returns (uint256)",
       "function owner() view returns (address)",
       "function pendingOwner() view returns (address)",
       "function protocolVersion() view returns (uint256)",
       "function protocolVersionDeadline(uint256 _protocolVersion) view returns (uint256)",
       "function protocolVersionIsActive(uint256 _protocolVersion) view returns (bool)",
+      "function protocolVersionVerifier(uint256 protocolVersion) view returns (address)",
       "function renounceOwnership()",
       "function revertBatches(uint256 _chainId, uint256 _newLastBatch)",
       "function serverNotifierAddress() view returns (address)",
       "function setChainCreationParams(tuple(address genesisUpgrade, bytes32 genesisBatchHash, uint64 genesisIndexRepeatedStorageChanges, bytes32 genesisBatchCommitment, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) diamondCut, bytes forceDeploymentsData) _chainCreationParams)",
       "function setLegacyValidatorTimelock(address _validatorTimelock)",
-      "function setNewVersionUpgrade(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion)",
+      "function setNewVersionUpgrade(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion, uint256 _oldProtocolVersionDeadline, uint256 _newProtocolVersion, address _verifier)",
       "function setPendingAdmin(address _newPendingAdmin)",
       "function setPorterAvailability(uint256 _chainId, bool _zkPorterIsAvailable)",
       "function setPriorityTxMaxGasLimit(uint256 _chainId, uint256 _maxGasLimit)",
       "function setProtocolVersionDeadline(uint256 _protocolVersion, uint256 _timestamp)",
+      "function setProtocolVersionVerifier(uint256 _protocolVersion, address _verifier)",
       "function setServerNotifier(address _serverNotifier)",
       "function setTokenMultiplier(uint256 _chainId, uint128 _nominator, uint128 _denominator)",
       "function setUpgradeDiamondCut(tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _cutData, uint256 _oldProtocolVersion)",
@@ -2183,6 +2737,7 @@
       "function transferOwnership(address newOwner)",
       "function unfreezeChain(uint256 _chainId)",
       "function upgradeChainFromVersion(uint256 _chainId, uint256 _oldProtocolVersion, tuple(tuple(address facet, uint8 action, bool isFreezable, bytes4[] selectors)[] facetCuts, address initAddress, bytes initCalldata) _diamondCut)",
+      "function upgradeCutDataBlock(uint256 protocolVersion) view returns (uint256)",
       "function upgradeCutHash(uint256 protocolVersion) view returns (bytes32 cutHash)",
       "function validatorTimelock() view returns (address)",
       "function validatorTimelockPostV29() view returns (address)"
@@ -2248,6 +2803,67 @@
       "function transferOwnership(address newOwner)",
       "function updateDelay(uint256 _newDelay)",
       "function updateSecurityCouncil(address _newSecurityCouncil)"
+    ],
+    "eth:0x912a3228bA0c813E47D0d4171e51449FE8c41f30": [
+      "constructor(address _owner, address _bridgehub)",
+      "error BaseTokenOriginChainIdNotRegistered()",
+      "error BaseTokenOriginTokenNotRegistered()",
+      "error CTMNotRegistered()",
+      "error ChainIdNotRegistered(uint256 chainId)",
+      "error ChainNotReadyForMigration(uint256 chainId)",
+      "error HistoricalSettlementLayerMismatch(uint256 expectedSettlementLayer, uint256 actualSettlementLayer)",
+      "error IncorrectChainAssetId(bytes32 assetId, bytes32 assetIdFromChainId)",
+      "error IncorrectSender(address prevMsgSender, address chainAdmin)",
+      "error IteratedMigrationsNotSupported()",
+      "error MigrationIntervalInvalid()",
+      "error MigrationIntervalNotSet()",
+      "error MigrationNotToL1()",
+      "error MigrationNumberMismatch(uint256 _expected, uint256 _actual)",
+      "error MigrationPaused()",
+      "error NonEmptyMsgValue()",
+      "error NotAssetRouter(address sender, address assetRouter)",
+      "error SLHasDifferentCTM()",
+      "error SettlementLayerMustNotBeL1()",
+      "error SlotOccupied()",
+      "error ZKChainNotRegistered()",
+      "event BridgeBurn(uint256 indexed chainId, bytes32 indexed assetId, address indexed sender, address receiver, uint256 amount)",
+      "event BridgeMint(uint256 indexed chainId, bytes32 indexed assetId, address receiver, uint256 amount)",
+      "event Initialized(uint8 version)",
+      "event MigrationFinalized(uint256 indexed chainId, uint256 migrationNumber, bytes32 indexed assetId, address indexed zkChain)",
+      "event MigrationStarted(uint256 indexed chainId, uint256 migrationNumber, bytes32 indexed assetId, uint256 indexed settlementLayerChainId)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event PausedMigration(address indexed pauser)",
+      "event Unpaused(address account)",
+      "event UnpausedMigration(address indexed pauser)",
+      "function ASSET_ROUTER() view returns (address)",
+      "function BRIDGEHUB() view returns (address)",
+      "function ETH_TOKEN_ASSET_ID() view returns (bytes32)",
+      "function L1_CHAIN_ID() view returns (uint256)",
+      "function MESSAGE_ROOT() view returns (address)",
+      "function acceptOwnership()",
+      "function bridgeBurn(uint256 _settlementChainId, uint256 _l2MsgValue, bytes32 _assetId, address _originalCaller, bytes _data) payable returns (bytes bridgehubMintData)",
+      "function bridgeConfirmTransferResult(uint256, uint8 _txStatus, bytes32 _assetId, address _depositSender, bytes _data) payable",
+      "function bridgeMint(uint256, bytes32 _assetId, bytes _bridgehubMintData) payable",
+      "function initialize(address _owner)",
+      "function isMigrationInProgress(uint256 chainId) view returns (bool isMigrationInProgress)",
+      "function isReadyForMigration(uint256 _chainId) view returns (bool)",
+      "function isValidSettlementLayer(uint256 _chainId, uint256 _batchNumber, uint256 _claimedSettlementLayer, uint256 _claimedSettlementLayerBatchNumber) view returns (bool)",
+      "function migrationInterval(uint256 _chainId, uint256 _migrationNumber) view returns (tuple(uint256 migrateToGWBatchNumber, uint256 migrateFromGWBatchNumber, uint256 settlementLayerBatchLowerBound, uint256 settlementLayerBatchUpperBound, uint256 settlementLayerChainId, bool isActive) interval)",
+      "function migrationNumber(uint256 chainId) view returns (uint256 migrationNumber)",
+      "function migrationPaused() view returns (bool)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function pauseMigration()",
+      "function paused() view returns (bool)",
+      "function pendingOwner() view returns (address)",
+      "function renounceOwnership()",
+      "function setAddresses()",
+      "function setHistoricalMigrationInterval(uint256 _chainId, uint256 _migrationNumber, tuple(uint256 migrateToGWBatchNumber, uint256 migrateFromGWBatchNumber, uint256 settlementLayerBatchLowerBound, uint256 settlementLayerBatchUpperBound, uint256 settlementLayerChainId, bool isActive) _interval)",
+      "function transferOwnership(address newOwner)",
+      "function unpause()",
+      "function unpauseMigration()"
     ],
     "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1": [
       "constructor(address _logic, address admin_, bytes _data) payable",
@@ -2317,7 +2933,7 @@
     "eth:0xB272B188855128c10a933Edb62CC64c22B1f3754": [
       "constructor(address _singleton)"
     ],
-    "eth:0xB3AE8d7a583278C25faD1714F342AE284046fEa4": [
+    "eth:0xb40258c1A2d28d004b366624634e5596d8a7F793": [
       "constructor(address _bridgehub, address _l1AssetRouter)",
       "error CTMNotRegistered()",
       "error NoEthAllowed()",
@@ -2344,8 +2960,111 @@
       "function setCtmAssetHandlerAddressOnL1(address _ctmAddress)",
       "function transferOwnership(address newOwner)"
     ],
+    "eth:0xB4e6c5C582c391838A275b7412ed3FEc8ec012a5": [
+      "constructor(address _wethToken, address _assetRouter, address _l1Nullifier)",
+      "error AddressMismatch(address expected, address supplied)",
+      "error AmountMustBeGreaterThanZero()",
+      "error AssetIdAlreadyRegistered()",
+      "error AssetIdMismatch(bytes32 expected, bytes32 supplied)",
+      "error BurningNativeWETHNotSupported()",
+      "error ClaimFailedDepositFailed()",
+      "error DeployingBridgedTokenForNativeToken()",
+      "error EmptyData()",
+      "error EmptyDeposit()",
+      "error EmptyToken()",
+      "error InvalidNTVBurnData()",
+      "error NoFundsTransferred()",
+      "error NonEmptyMsgValue()",
+      "error OnlyFailureStatusAllowed()",
+      "error OriginChainIdNotFound()",
+      "error TokenAlreadyInBridgedTokensList()",
+      "error TokenNotLegacy()",
+      "error TokenNotSupported(address token)",
+      "error TokensWithFeesNotSupported()",
+      "error Unauthorized(address caller)",
+      "error UnsupportedEncodingVersion()",
+      "error ValueMismatch(uint256 expected, uint256 actual)",
+      "error WithdrawFailed()",
+      "error WrongCounterpart()",
+      "error ZeroAddress()",
+      "event BridgeBurn(uint256 indexed chainId, bytes32 indexed assetId, address indexed sender, address receiver, uint256 amount)",
+      "event BridgeMint(uint256 indexed chainId, bytes32 indexed assetId, address receiver, uint256 amount)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event TokenBeaconUpdated(address indexed l2TokenBeacon)",
+      "event Unpaused(address account)",
+      "function ASSET_ROUTER() view returns (address)",
+      "function BASE_TOKEN_ASSET_ID() view returns (bytes32)",
+      "function L1_CHAIN_ID() view returns (uint256)",
+      "function L1_NULLIFIER() view returns (address)",
+      "function WETH_TOKEN() view returns (address)",
+      "function acceptOwnership()",
+      "function addLegacyTokenToBridgedTokensList(address _token)",
+      "function assetId(address tokenAddress) view returns (bytes32 assetId)",
+      "function bridgeBurn(uint256 _chainId, uint256 _l2MsgValue, bytes32 _assetId, address _originalCaller, bytes _data) payable returns (bytes _bridgeMintData)",
+      "function bridgeCheckCounterpartAddress(uint256, bytes32, address, address _assetHandlerAddressOnCounterpart) view",
+      "function bridgeConfirmTransferResult(uint256 _chainId, uint8 _txStatus, bytes32 _assetId, address _depositSender, bytes _data) payable",
+      "function bridgeMint(uint256 _chainId, bytes32 _assetId, bytes _data) payable",
+      "function bridgedTokenBeacon() view returns (address)",
+      "function bridgedTokens(uint256 count) view returns (bytes32 assetId)",
+      "function bridgedTokensCount() view returns (uint256)",
+      "function calculateCreate2TokenAddress(uint256 _originChainId, address _nonNativeToken) view returns (address)",
+      "function chainBalance(uint256 _chainId, bytes32 _assetId) view returns (uint256)",
+      "function ensureTokenIsRegistered(address _nativeToken) returns (bytes32 tokenAssetId)",
+      "function getERC20Getters(address _token, uint256 _originChainId) view returns (bytes)",
+      "function initialize(address _owner, address _bridgedTokenBeacon)",
+      "function l1AssetTracker() view returns (address)",
+      "function migrateTokenBalanceToAssetTracker(uint256 _chainId, bytes32 _assetId) returns (uint256)",
+      "function originChainId(bytes32 assetId) view returns (uint256 originChainId)",
+      "function originToken(bytes32 _assetId) view returns (address)",
+      "function owner() view returns (address)",
+      "function pause()",
+      "function paused() view returns (bool)",
+      "function pendingOwner() view returns (address)",
+      "function registerEthToken()",
+      "function registerToken(address _nativeToken)",
+      "function renounceOwnership()",
+      "function setAssetTracker(address _l1AssetTracker)",
+      "function tokenAddress(bytes32 assetId) view returns (address tokenAddress)",
+      "function tokenDataOriginChainId(bytes _erc20Data) view returns (uint256 tokenOriginChainId)",
+      "function tokenIndex(bytes32 assetId) view returns (uint256 tokenIndex)",
+      "function transferOwnership(address newOwner)",
+      "function tryRegisterTokenFromBurnData(bytes _burnData, bytes32 _expectedAssetId)",
+      "function unpause()"
+    ],
     "eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9": [
       "function verificationKeyHash() pure returns (bytes32 vkHash)",
+      "function verify(uint256[], uint256[]) view returns (bool)"
+    ],
+    "eth:0xC7729Cb82ee91631Ce185e80eC15B1fC61747B77": [
+      "constructor(address _bridgehub)",
+      "error ChainAlreadyRegistered()",
+      "error ChainsSettlementLayerMismatch(uint256 chainToRegisterSL, uint256 chainRegisteredOnSL)",
+      "error ChainsSettlingOnL1()",
+      "error NoEthAllowed()",
+      "error SlotOccupied()",
+      "error Unauthorized(address caller)",
+      "error UnsupportedEncodingVersion()",
+      "error ZKChainNotRegistered()",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function acceptOwnership()",
+      "function bridgehubConfirmL2Transaction(uint256 _chainId, bytes32 _txDataHash, bytes32 _txHash)",
+      "function bridgehubDeposit(uint256 chainRegisteredOn, address, uint256, bytes _data) payable returns (tuple(bytes32 magicValue, address l2Contract, bytes l2Calldata, bytes[] factoryDeps, bytes32 txDataHash) request)",
+      "function chainRegisteredOnChain(uint256 chainToBeRegistered, uint256 chainRegisteredOn) view returns (bool isRegistered)",
+      "function initialize(address _owner)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function registerChain(uint256 chainToBeRegistered, uint256 chainRegisteredOn)",
+      "function renounceOwnership()",
+      "function transferOwnership(address newOwner)"
+    ],
+    "eth:0xc880bf4D956e2c567744D9Dc874007190647099D": [
+      "function verificationKeyHash() pure returns (bytes32)",
       "function verify(uint256[], uint256[]) view returns (bool)"
     ],
     "eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39": [
@@ -2371,121 +3090,80 @@
       "function verificationKeyHash(uint256 _verifierType) view returns (bytes32)",
       "function verify(uint256[] _publicInputs, uint256[] _proof) view returns (bool)"
     ],
-    "eth:0xcf1c73439c85f7eB9d4439dAf398Fd6392d176E6": [
-      "constructor(address _owner, uint256 _maxNumberOfZKChains)",
-      "error AlreadyCurrentSL(uint256 blockChainId)",
-      "error AssetHandlerNotRegistered(bytes32 assetId)",
-      "error AssetIdAlreadyRegistered()",
-      "error AssetIdNotSupported(bytes32 assetId)",
-      "error BridgeHubAlreadyRegistered()",
-      "error CTMAlreadyRegistered()",
-      "error CTMNotRegistered()",
-      "error ChainIdAlreadyExists()",
-      "error ChainIdAlreadyPresent()",
-      "error ChainIdCantBeCurrentChain()",
-      "error ChainIdMismatch()",
-      "error ChainIdNotRegistered(uint256 chainId)",
-      "error ChainIdTooBig()",
-      "error ChainNotLegacy()",
-      "error ChainNotPresentInCTM()",
-      "error EmptyAssetId()",
-      "error IncorrectBridgeHubAddress(address bridgehub)",
-      "error MsgValueMismatch(uint256 expectedMsgValue, uint256 providedMsgValue)",
-      "error NoCTMForAssetId(bytes32 assetId)",
-      "error NotChainAssetHandler(address sender, address chainAssetHandler)",
-      "error NotCurrentSL(uint256 settlementLayerChainId, uint256 blockChainId)",
-      "error NotInGatewayMode()",
-      "error NotInitializedReentrancyGuard()",
-      "error NotL1(uint256 l1ChainId, uint256 blockChainId)",
-      "error NotRelayedSender(address msgSender, address settlementLayerRelaySender)",
-      "error Reentrancy()",
-      "error SLNotWhitelisted()",
-      "error SecondBridgeAddressTooLow(address secondBridgeAddress, address minSecondBridgeAddress)",
-      "error SettlementLayersMustSettleOnL1()",
-      "error SharedBridgeNotSet()",
-      "error SlotOccupied()",
-      "error Unauthorized(address caller)",
-      "error WrongMagicValue(uint256 expectedMagicValue, uint256 providedMagicValue)",
-      "error ZKChainLimitReached()",
-      "error ZeroAddress()",
-      "error ZeroChainId()",
-      "event AssetRegistered(bytes32 indexed assetInfo, address indexed _assetAddress, bytes32 indexed additionalData, address sender)",
-      "event BaseTokenAssetIdRegistered(bytes32 indexed assetId)",
-      "event ChainTypeManagerAdded(address indexed chainTypeManager)",
-      "event ChainTypeManagerRemoved(address indexed chainTypeManager)",
-      "event Initialized(uint8 version)",
-      "event NewAdmin(address indexed oldAdmin, address indexed newAdmin)",
-      "event NewChain(uint256 indexed chainId, address chainTypeManager, address indexed chainGovernance)",
-      "event NewPendingAdmin(address indexed oldPendingAdmin, address indexed newPendingAdmin)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event SettlementLayerRegistered(uint256 indexed chainId, bool indexed isWhitelisted)",
-      "event Unpaused(address account)",
-      "function L1_CHAIN_ID() view returns (uint256)",
-      "function MAX_NUMBER_OF_ZK_CHAINS() view returns (uint256)",
-      "function acceptAdmin()",
-      "function acceptOwnership()",
-      "function addChainTypeManager(address _chainTypeManager)",
-      "function addTokenAssetId(bytes32 _baseTokenAssetId)",
-      "function admin() view returns (address)",
-      "function assetIdIsRegistered(bytes32 baseTokenAssetId) view returns (bool)",
-      "function assetRouter() view returns (address)",
-      "function baseToken(uint256 _chainId) view returns (address)",
-      "function baseTokenAssetId(uint256 chainId) view returns (bytes32)",
-      "function chainAssetHandler() view returns (address)",
-      "function chainTypeManager(uint256 chainId) view returns (address)",
-      "function chainTypeManagerIsRegistered(address chainTypeManager) view returns (bool)",
-      "function createNewChain(uint256 _chainId, address _chainTypeManager, bytes32 _baseTokenAssetId, uint256 _salt, address _admin, bytes _initData, bytes[] _factoryDeps) returns (uint256)",
-      "function ctmAssetIdFromAddress(address ctmAddress) view returns (bytes32 ctmAssetId)",
-      "function ctmAssetIdFromChainId(uint256 _chainId) view returns (bytes32)",
-      "function ctmAssetIdToAddress(bytes32 ctmAssetId) view returns (address ctmAddress)",
-      "function forwardTransactionOnGateway(uint256 _chainId, bytes32 _canonicalTxHash, uint64 _expirationTimestamp)",
-      "function forwardedBridgeBurnSetSettlementLayer(uint256 _chainId, uint256 _newSettlementLayerChainId) returns (address zkChain, address ctm)",
-      "function forwardedBridgeMint(bytes32 _assetId, uint256 _chainId, bytes32 _baseTokenAssetId) returns (address zkChain, address ctm)",
-      "function forwardedBridgeRecoverFailedTransfer(uint256 _chainId) returns (address zkChain, address ctm)",
-      "function getAllZKChainChainIDs() view returns (uint256[])",
-      "function getAllZKChains() view returns (address[] chainAddresses)",
-      "function getHyperchain(uint256 _chainId) view returns (address)",
-      "function getZKChain(uint256 _chainId) view returns (address chainAddress)",
-      "function initialize(address _owner)",
-      "function initializeV2()",
-      "function l1CtmDeployer() view returns (address)",
-      "function l2TransactionBaseCost(uint256 _chainId, uint256 _gasPrice, uint256 _l2GasLimit, uint256 _l2GasPerPubdataByteLimit) view returns (uint256)",
-      "function messageRoot() view returns (address)",
-      "function migrationPaused() view returns (bool)",
-      "function owner() view returns (address)",
-      "function pause()",
-      "function pauseMigration()",
-      "function paused() view returns (bool)",
-      "function pendingOwner() view returns (address)",
-      "function proveL1ToL2TransactionStatus(uint256 _chainId, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof, uint8 _status) view returns (bool)",
-      "function proveL2LogInclusion(uint256 _chainId, uint256 _batchNumber, uint256 _index, tuple(uint8 l2ShardId, bool isService, uint16 txNumberInBatch, address sender, bytes32 key, bytes32 value) _log, bytes32[] _proof) view returns (bool)",
-      "function proveL2MessageInclusion(uint256 _chainId, uint256 _batchNumber, uint256 _index, tuple(uint16 txNumberInBatch, address sender, bytes data) _message, bytes32[] _proof) view returns (bool)",
-      "function registerAlreadyDeployedZKChain(uint256 _chainId, address _zkChain)",
-      "function registerLegacyChain(uint256 _chainId)",
-      "function registerNewZKChain(uint256 _chainId, address _zkChain, bool _checkMaxNumberOfZKChains)",
-      "function registerSettlementLayer(uint256 _newSettlementLayerChainId, bool _isWhitelisted)",
-      "function removeChainTypeManager(address _chainTypeManager)",
-      "function renounceOwnership()",
-      "function requestL2TransactionDirect(tuple(uint256 chainId, uint256 mintValue, address l2Contract, uint256 l2Value, bytes l2Calldata, uint256 l2GasLimit, uint256 l2GasPerPubdataByteLimit, bytes[] factoryDeps, address refundRecipient) _request) payable returns (bytes32 canonicalTxHash)",
-      "function requestL2TransactionTwoBridges(tuple(uint256 chainId, uint256 mintValue, uint256 l2Value, uint256 l2GasLimit, uint256 l2GasPerPubdataByteLimit, address refundRecipient, address secondBridgeAddress, uint256 secondBridgeValue, bytes secondBridgeCalldata) _request) payable returns (bytes32 canonicalTxHash)",
-      "function setAddresses(address _assetRouter, address _l1CtmDeployer, address _messageRoot, address _chainAssetHandler)",
-      "function setCTMAssetAddress(bytes32 _additionalData, address _assetAddress)",
-      "function setChainAssetHandler(address _chainAssetHandler)",
-      "function setPendingAdmin(address _newPendingAdmin)",
-      "function settlementLayer(uint256 chainId) view returns (uint256 activeSettlementLayerChainId)",
-      "function sharedBridge() view returns (address)",
-      "function transferOwnership(address newOwner)",
-      "function unpause()",
-      "function unpauseMigration()",
-      "function whitelistedSettlementLayers(uint256 chainId) view returns (bool isWhitelistedSettlementLayer)"
-    ],
     "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D": [
+      "constructor(address _bridgehub, uint256 _eraGatewayChainId, address _chainAssetHandler)",
+      "error BatchZeroNotAllowed()",
+      "error ChainBatchRootAlreadyExists(uint256 chainId, uint256 batchNumber)",
+      "error ChainBatchRootZero()",
+      "error ChainExists()",
+      "error CurrentBatchNumberAlreadySet()",
+      "error DepthMoreThanOneForRecursiveMerkleProof()",
+      "error HashedLogIsDefault()",
+      "error InvalidProofLengthForFinalNode()",
+      "error InvalidSettlementLayerForBatch(uint256 chainId, uint256 batchNumber, uint256 claimedSettlementLayer)",
+      "error LocallyNoChainsAtGenesis()",
+      "error MerkleIndexOutOfBounds()",
+      "error MerkleNothingToProve()",
+      "error MerklePathEmpty()",
+      "error MerklePathOutOfBounds()",
+      "error MerkleWrongIndex(uint256 index, uint256 maxNodeNumber)",
+      "error MessageRootNotRegistered()",
+      "error NonConsecutiveBatchNumber(uint256 chainId, uint256 batchNumber)",
+      "error NotAllChainsOnL1()",
+      "error OnlyAssetTracker(address, address)",
+      "error OnlyBridgehubOrChainAssetHandler(address sender, address bridgehub, address chainAssetHandler)",
+      "error OnlyChain(address msgSender, address zkChainAddress)",
+      "error OnlyChainAssetHandler(address sender, address chainAssetHandler)",
+      "error OnlyOnSettlementLayer()",
+      "error TotalBatchesExecutedLessThanV31UpgradeChainBatchNumber()",
+      "error TotalBatchesExecutedZero()",
+      "error UnsupportedProofMetadataVersion(uint256 metadataVersion)",
+      "error V31UpgradeChainBatchNumberAlreadySet()",
+      "error ZeroAddress()",
+      "event AddedChain(uint256 indexed chainId, uint256 indexed chainIndex)",
+      "event AppendedChainBatchRoot(uint256 indexed chainId, uint256 indexed batchNumber, bytes32 chainBatchRoot)",
+      "event Initialized(uint8 version)",
+      "event NewChainRoot(uint256 indexed chainId, bytes32 chainRoot, bytes32 chainIdLeafHash)",
+      "event NewInteropRoot(uint256 indexed chainId, uint256 indexed blockNumber, uint256 indexed logId, bytes32[] sides)",
+      "function BRIDGE_HUB() view returns (address)",
+      "function CHAIN_ASSET_HANDLER() view returns (address)",
+      "function ERA_GATEWAY_CHAIN_ID() view returns (uint256)",
+      "function L1_CHAIN_ID() view returns (uint256)",
+      "function addChainBatchRoot(uint256 _chainId, uint256 _batchNumber, bytes32 _chainBatchRoot)",
+      "function addNewChain(uint256 _chainId, uint256 _startingBatchNumber)",
+      "function chainBatchRoots(uint256 chainId, uint256 batchNumber) view returns (bytes32 chainRoot)",
+      "function chainCount() view returns (uint256)",
+      "function chainIndex(uint256 chainId) view returns (uint256 chainIndex)",
+      "function chainIndexToId(uint256 chainIndex) view returns (uint256 chainId)",
+      "function chainRegistered(uint256 _chainId) view returns (bool)",
+      "function currentChainBatchNumber(uint256 chainId) view returns (uint256 currentChainBatchNumber)",
+      "function getAggregatedRoot() view returns (bytes32)",
+      "function getChainRoot(uint256 _chainId) view returns (bytes32)",
+      "function getChainTree(uint256 _chainId) view returns (tuple(uint256 _nextLeafIndex, bytes32[] _sides, bytes32[] _zeros))",
+      "function getMerklePathForChain(uint256 _chainId) view returns (bytes32[])",
+      "function getProofData(uint256 _chainId, uint256 _batchNumber, uint256 _leafProofMask, bytes32 _leaf, bytes32[] _proof) pure returns (tuple(uint256 settlementLayerChainId, uint256 settlementLayerBatchNumber, uint256 settlementLayerBatchRootMask, uint256 batchLeafProofLen, bytes32 batchSettlementRoot, bytes32 chainIdLeaf, uint256 ptr, bool finalProofNode))",
+      "function historicalRoot(uint256 blockNumber) view returns (bytes32 globalMessageRoot)",
+      "function initialize()",
+      "function initializeL1V31Upgrade()",
+      "function interopRootLogId() view returns (uint256)",
+      "function isPreV31(uint256 _chainId) view returns (bool)",
+      "function lastEmitBlock() view returns (uint256)",
+      "function proveL1DepositParamsInclusion(tuple(uint256 chainId, uint256 l2BatchNumber, uint256 l2MessageIndex, address l2Sender, uint16 l2TxNumberInBatch, bytes message, bytes32[] merkleProof) _finalizeWithdrawalParams) view returns (bool success)",
+      "function proveL1ToL2TransactionStatusShared(uint256 _chainId, bytes32 _l2TxHash, uint256 _l2BatchNumber, uint256 _l2MessageIndex, uint16 _l2TxNumberInBatch, bytes32[] _merkleProof, uint8 _status) view returns (bool)",
+      "function proveL2LeafInclusionShared(uint256 _chainId, uint256 _blockOrBatchNumber, uint256 _leafProofMask, bytes32 _leaf, bytes32[] _proof) view returns (bool)",
+      "function proveL2LeafInclusionSharedRecursive(uint256 _chainId, uint256 _blockOrBatchNumber, uint256 _leafProofMask, bytes32 _leaf, bytes32[] _proof, uint256 _depth) view returns (bool)",
+      "function proveL2LogInclusionShared(uint256 _chainId, uint256 _blockOrBatchNumber, uint256 _index, tuple(uint8 l2ShardId, bool isService, uint16 txNumberInBatch, address sender, bytes32 key, bytes32 value) _log, bytes32[] _proof) view returns (bool)",
+      "function proveL2MessageInclusionShared(uint256 _chainId, uint256 _blockOrBatchNumber, uint256 _index, tuple(uint16 txNumberInBatch, address sender, bytes data) _message, bytes32[] _proof) view returns (bool)",
+      "function saveV31UpgradeChainBatchNumber(uint256 _chainId)",
+      "function setMigratingChainBatchNumber(uint256 _chainId, uint256 _batchNumber)",
+      "function sharedTree() view returns (uint256 _height, uint256 _leafNumber)",
+      "function v31UpgradeChainBatchNumber(uint256 chainId) view returns (uint256 batchNumber)"
     ],
     "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186": [
       "constructor(address _logic, address admin_, bytes _data) payable",
@@ -2691,23 +3369,28 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "shared-zk-stack/BlobsL1DAValidatorZKsyncOS": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "shared-zk-stack/BridgeHub": "0x85d84032c3f2eae0ff0e6a0d3e425dd5bf1ae3a31fc2ef68fea4aa5f442edbd9",
+    "shared-zk-stack/BridgeHub_v31": "0x9ea2f67fc9584609ba7d01fb63f7398ac9472d38b75f7bf16ba3b04c2dcefbda",
     "shared-zk-stack/ChainAdmin": "0x8be9e939e27d818ead1d430f9f603f4143a5f3d809e6f287aa3d463e5a8f5b8b",
-    "shared-zk-stack/ChainAssetHandler": "0x8014df0d446cdb3c3b832daf6f52f4993f5315bacda2db187328db9c6a777312",
-    "shared-zk-stack/ChainTypeManager": "0x02d9f1f23d9ab85badca08caf6e170014e63af1bd7f8704f587cefdf0f1768cf",
+    "shared-zk-stack/ChainAssetHandler_v31": "0x22a704b8df8cc5c8813134d9e668b489fb87d20b8a669ce7b7c85f8046383729",
+    "shared-zk-stack/ChainRegistrationSender": "0x9c034c60d17f05c6ce5bf60a17e402d2233b77439d6c74ff0a8151e8a6e982a3",
+    "shared-zk-stack/ChainTypeManager_v31": "0xeb707c1765ac33e7605fed599bfb01e601f8f7c6f233f50f97ddcc240cb69781",
     "shared-zk-stack/CTMDeploymentTracker": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
     "shared-zk-stack/Diamond": "0xd2834698a75183a2a507735400ef998edd6d0efa0643b582577a0932c8c15866",
     "shared-zk-stack/L1AssetRouter": "0xc1bb5a7fd2afe6899ca1e9385569467241167cd21964c21604e55e2864b76ab9",
+    "shared-zk-stack/L1AssetTracker": "0x2b472b10384f8534765dab6c641085e02a0a0bdcf732d5739e2220694e28077f",
     "shared-zk-stack/L1GenesisUpgrade": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
-    "shared-zk-stack/L1NativeTokenVault": "0xdbb34d948c77bf3d53fc312d8ad484a70d5bdc083eb97978bfb1dfcba4417627",
-    "shared-zk-stack/L1Nullifier": "0x614d522d7f6aed93c6d04fda3957344b9cc6c94fd8060c2c5b760b2d49e0a84a",
+    "shared-zk-stack/L1NativeTokenVault_v31": "0xf4bf35b19303d3e65404f5314410c2818e9b2c1a12ae1b003d05f498e1d206ce",
+    "shared-zk-stack/L1Nullifier_v31": "0x9c4631fd5972e89ccf69184f6eea2df0fc0ba2310adb73fb2045b3359e150aff",
     "shared-zk-stack/L1VerifierFflonk": "0xa5872f4279977d125fbe7de800bcc56565d1b14b2acb9736ec9ef0be291ccc24",
-    "shared-zk-stack/MessageRoot": "0xbff1ea54952301b3b5c9dd16fcb265471a173687870eb62ec88bb5ad5eb68d0a",
+    "shared-zk-stack/L1VerifierPlonk": "0xa5872f4279977d125fbe7de800bcc56565d1b14b2acb9736ec9ef0be291ccc24",
+    "shared-zk-stack/MessageRoot_v31": "0x4c6b53aa049313fcb3cb6de29f1747386e9b5f76e2269e7f9c4f0946826bb0dd",
+    "shared-zk-stack/MultisigCommitter": "0x350ac7f08fd161f0bea0d204e2450ec6ad55637c8867c836c3861c2983e24397",
+    "shared-zk-stack/PermissionlessValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "shared-zk-stack/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
-    "shared-zk-stack/ValidatorTimelock_post29": "0xe85d88e60922135d7ddda6e3c8d3105129f43fe9e3cc4c4d689a891bfeb14c8e"
+    "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
-  "usedBlockNumbers": { "ethereum": 26526855 },
-  "permissionsConfigHash": "0x77de070242aed84f954d5ca8d51a1bcddea9aa0f3f2d4cfec00a2aa827444190",
+  "usedBlockNumbers": { "ethereum": 26549007 },
+  "permissionsConfigHash": "0x0b13ec7bc27d3e39c9ad5827cbb117066eea60f5fe15484a8c8b7dd4b166f8a4",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [
@@ -2809,6 +3492,21 @@
         },
         {
           "permission": "upgrade",
+          "from": "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
           "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
           "role": "admin"
         },
@@ -2845,17 +3543,34 @@
       ]
     },
     "eth:0x8253F33026c49A430963FE3991441c02175bda95": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961",
+          "description": "add and remove the FFLONK/PLONK verifier pairs that proofs of ZKsync OS chains can select by version.",
+          "role": ".owner"
+        },
         {
           "permission": "interact",
           "from": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
-          "description": "manage the shared ValidatorTimelock contract address and the admin role, register and execute upgrades (and set their deadlines), freeze, revert batches and set permissioned validators and fee params for all connected chains.",
+          "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
           "role": ".owner"
         },
         {
           "permission": "interact",
           "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
-          "description": "pause / unpause the bridge.",
+          "description": "pause / unpause the bridge and set the L1AssetTracker that enforces the per-chain balances.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
+          "description": "pause / unpause the tracker and re-sync its ChainAssetHandler reference from the Bridgehub.",
           "role": ".owner"
         },
         {
@@ -2873,93 +3588,30 @@
         {
           "permission": "interact",
           "from": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
-          "description": "set critical contract addresses for the shared cluster, register settlement layers, pause and unpause migrations and the bridge and manage zk chain registration.",
+          "description": "set critical contract addresses for the shared cluster (asset router, CTM deployer, message root, chain asset handler, chain registration sender), add and remove chain type managers, whitelist settlement layers, pause and unpause the bridge and register already deployed zk chains.",
           "role": ".owner"
         },
         {
           "permission": "interact",
           "from": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
-          "description": "pause, resume chain migrations.",
+          "description": "pause and resume chain migrations, pause and unpause the handler, re-sync its MessageRoot and AssetRouter references from the Bridgehub and backfill historical migration intervals of chains that settled on the legacy Gateway.",
           "role": ".owner"
         },
         {
-          "permission": "upgrade",
-          "from": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
+          "permission": "interact",
           "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217",
+          "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x95f0c748f60624ddAd536d979993fA23FD86021a": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+          "description": "execute proposals scheduled by the owner immediately, without waiting for the minimum delay.",
+          "role": ".securityCouncil"
         }
       ]
     },
@@ -2967,11 +3619,83 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961",
+          "description": "add and remove the FFLONK/PLONK verifier pairs that proofs of ZKsync OS chains can select by version.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
+          "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
           "description": "set the pending admin of this contract and the ServerNotifier contract address (ZK cluster Admin role).",
           "role": ".admin",
           "via": [
             { "address": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+          "description": "pause / unpause the bridge and set the L1AssetTracker that enforces the per-chain balances.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
+          "description": "pause / unpause the tracker and re-sync its ChainAssetHandler reference from the Bridgehub.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
+          "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "description": "pause, unpause and set critical escrow address references.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
           ]
         },
         {
@@ -2984,6 +3708,162 @@
           ]
         },
         {
+          "permission": "interact",
+          "from": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+          "description": "set critical contract addresses for the shared cluster (asset router, CTM deployer, message root, chain asset handler, chain registration sender), add and remove chain type managers, whitelist settlement layers, pause and unpause the bridge and register already deployed zk chains.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+          "description": "pause and resume chain migrations, pause and unpause the handler, re-sync its MessageRoot and AssetRouter references from the Bridgehub and backfill historical migration intervals of chains that settled on the legacy Gateway.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
+          "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2022B65F7ED0C2f670a25632719F24330339Ca40",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
           "permission": "upgrade",
           "from": "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C",
           "role": "admin",
@@ -2991,12 +3871,42 @@
             { "address": "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C" },
             { "address": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7" }
           ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217" },
+            {
+              "address": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+              "delay": 259200
+            }
+          ]
         }
       ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7",
+          "role": ".owner"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x8253F33026c49A430963FE3991441c02175bda95",
+          "delay": 259200,
           "role": ".owner"
         }
       ]

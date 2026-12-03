@@ -1,7 +1,7 @@
 {
   "name": "scroll",
-  "timestamp": 1795177421,
-  "configHash": "0x9492be6a1012d1ea1a7065b57a38d6dcc32e82fbdfeea8660646e7cd8f117ed5",
+  "timestamp": 1796294009,
+  "configHash": "0xc19a21b1a04e153b4129a5fc38c7321120a330643f5c21af6d486580d02a10eb",
   "entries": [
     {
       "name": "ZkEvmVerifierPostEuclid",
@@ -24,6 +24,58 @@
         "eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3": "ZkEvmVerifierPostEuclid"
       },
       "category": { "name": "Spam", "priority": -1 }
+    },
+    {
+      "name": "L1USXGateway",
+      "address": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227",
+      "type": "Contract",
+      "template": "scroll/L1CustomERC20Gateway",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x90665d039df7003fea97ba90f15bb4c14e67e3747666564bdbf20aae3b961fe2"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.",
+      "deployerAddress": "eth:0x6975Dd8c22f3B844bE6E6b53A3434b865bd5CCec",
+      "sinceTimestamp": 1795699595,
+      "sinceBlock": 26499663,
+      "values": {
+        "$admin": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072",
+        "$implementation": "eth:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493",
+        "$pastUpgrades": [
+          [
+            "2026-11-26T13:26:35.000Z",
+            "0xb5e06fcb55f814ab51b5b32e71db149362bb706e2ab7835d863301fbc925d396",
+            ["eth:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "counterpart": "scr:0x0353A725651535B4dE7a89893e4195470Dd31227",
+        "depositPaused": true,
+        "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
+        "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
+        "router": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
+        "tokenMapping": {
+          "eth:0x9dB97b5451780536dFA18C596E0ade8611e3346B": "scr:0x3b005fefC63Ca7c8d25eE21FbA3787229ba4CF03"
+        }
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "$admin": { "severity": "MEDIUM" },
+        "depositPaused": { "severity": "MEDIUM" },
+        "tokenMapping": {
+          "severity": "MEDIUM",
+          "description": "L1-to-L2 token mapping used to validate custom-token deposits and withdrawals."
+        }
+      },
+      "implementationNames": {
+        "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": "TransparentUpgradeableProxy",
+        "eth:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493": "L1CustomERC20Gateway"
+      },
+      "usedTypes": [
+        { "typeCaster": "ChainPrefix", "arg": { "prefix": "scr" } }
+      ],
+      "category": { "name": "Canonical Bridges", "priority": 2 }
     },
     {
       "name": "PlonkVerifierV1-1",
@@ -354,7 +406,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 4 (25%)",
-        "nonce": 42,
+        "nonce": 44,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -567,6 +619,59 @@
         "eth:0x40bD67b02EBf1CFB4AdA7F60CabAc94d6aafc6eE": "SafeProxy",
         "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
       }
+    },
+    {
+      "name": "L1SCRGateway",
+      "address": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+      "type": "Contract",
+      "template": "scroll/L1CustomERC20Gateway",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x90665d039df7003fea97ba90f15bb4c14e67e3747666564bdbf20aae3b961fe2"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.",
+      "critical": true,
+      "deployerAddress": "eth:0x0BFb12cE2554f2Ceee94c79B46eD35A88724b935",
+      "sinceTimestamp": 1794942371,
+      "sinceBlock": 26436747,
+      "values": {
+        "$admin": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072",
+        "$implementation": "eth:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba",
+        "$pastUpgrades": [
+          [
+            "2026-11-17T19:06:11.000Z",
+            "0xcd3d52241b1ba46f1e07dbde221e02937eed9ba9611871146f36a1252ff1103b",
+            ["eth:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "counterpart": "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+        "depositPaused": true,
+        "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
+        "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
+        "router": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
+        "tokenMapping": {
+          "eth:0xD26426393d9ccE416D36b3310F6D02eefF2796fB": "scr:0xd29687c813D741E2F938F4aC377128810E217b1b"
+        }
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "$admin": { "severity": "MEDIUM" },
+        "depositPaused": { "severity": "MEDIUM" },
+        "tokenMapping": {
+          "severity": "MEDIUM",
+          "description": "L1-to-L2 token mapping used to validate custom-token deposits and withdrawals."
+        }
+      },
+      "implementationNames": {
+        "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "TransparentUpgradeableProxy",
+        "eth:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba": "L1CustomERC20Gateway"
+      },
+      "usedTypes": [
+        { "typeCaster": "ChainPrefix", "arg": { "prefix": "scr" } }
+      ],
+      "category": { "name": "Canonical Bridges", "priority": 2 }
     },
     {
       "address": "eth:0x498C0c17e26EEEC63375A4A20Ba8A91Aa357CbcD",
@@ -782,11 +887,11 @@
         "$upgradeCount": 3,
         "enforcedTxGateway": "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d",
         "firstCrossDomainMessageIndex": 953885,
-        "getFirstUnfinalizedMessageEnqueueTime": 1795172699,
+        "getFirstUnfinalizedMessageEnqueueTime": 1796294003,
         "messageQueueV1": "eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B",
         "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
-        "nextCrossDomainMessageIndex": 999385,
-        "nextUnfinalizedQueueIndex": 999381,
+        "nextCrossDomainMessageIndex": 999454,
+        "nextUnfinalizedQueueIndex": 999454,
         "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
         "scrollChain": "eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556",
         "systemConfig": "eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D"
@@ -1844,12 +1949,13 @@
         "owner": "eth:0x9eBf2f33526CD571f8b2ad312492cb650870CFd6",
         "router": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
         "tokenMapping": {
-          "eth:0xD9A442856C234a39a81a089C06451EBAa4306a72": "eth:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
+          "eth:0xD9A442856C234a39a81a089C06451EBAa4306a72": "scr:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
         }
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
         "$admin": { "severity": "MEDIUM" },
+        "depositPaused": { "severity": "MEDIUM" },
         "tokenMapping": {
           "severity": "MEDIUM",
           "description": "L1-to-L2 token mapping used to validate custom-token deposits and withdrawals."
@@ -1933,14 +2039,14 @@
         "$upgradeCount": 8,
         "initialEuclidBatchIndex": 357915,
         "isEnforcedModeEnabled": false,
-        "lastFinalizedBatchIndex": 521036,
+        "lastFinalizedBatchIndex": 521420,
         "layer2ChainId": 534352,
         "messageQueueV1": "eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B",
         "messageQueueV2": "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
         "miscData": {
-          "lastCommittedBatchIndex": 521036,
-          "lastFinalizedBatchIndex": 521036,
-          "lastFinalizeTimestamp": 1795176431,
+          "lastCommittedBatchIndex": 521420,
+          "lastFinalizedBatchIndex": 521420,
+          "lastFinalizeTimestamp": 1796292503,
           "flags": 1,
           "reserved": 0
         },
@@ -2080,6 +2186,7 @@
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
         "$admin": { "severity": "MEDIUM" },
+        "depositPaused": { "severity": "MEDIUM" },
         "tokenMapping": {
           "severity": "MEDIUM",
           "description": "L1-to-L2 token mapping used to validate custom-token deposits and withdrawals."
@@ -2266,7 +2373,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
-        "nonce": 163,
+        "nonce": 164,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -2388,7 +2495,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 4,
+        "nonce": 6,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2612,7 +2719,7 @@
         "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
         "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
         "router": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
-        "totalBridgedUSDC": 3418778610941,
+        "totalBridgedUSDC": 3406934847109,
         "withdrawPaused": false
       },
       "fieldMeta": {
@@ -2666,7 +2773,9 @@
           "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F": "eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515",
           "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0": "eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504",
           "eth:0xD9A442856C234a39a81a089C06451EBAa4306a72": "eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a",
-          "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c": "eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2"
+          "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c": "eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2",
+          "eth:0xD26426393d9ccE416D36b3310F6D02eefF2796fB": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+          "eth:0x9dB97b5451780536dFA18C596E0ade8611e3346B": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227"
         },
         "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"
       },
@@ -2703,6 +2812,40 @@
       "address": "scr:0x0000000000000000000000000000000000000001",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "L2ReverseCustomERC20Gateway",
+      "address": "scr:0x0353A725651535B4dE7a89893e4195470Dd31227",
+      "type": "Contract",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x0781e894c5056b6782c53d787f1dfe4aaf95440a50f4e65288be777c5477b995"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "deployerAddress": "scr:0x6975Dd8c22f3B844bE6E6b53A3434b865bd5CCec",
+      "sinceTimestamp": 1795699951,
+      "sinceBlock": 35936924,
+      "values": {
+        "$admin": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026",
+        "$implementation": "scr:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493",
+        "$pastUpgrades": [
+          [
+            "2026-11-26T13:32:31.000Z",
+            "0xa2be50baf1ed17f076226ec47fa6afecb858be5985e1e2ba18282e2494757bf7",
+            ["scr:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "counterpart": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227",
+        "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
+        "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B",
+        "router": "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79"
+      },
+      "implementationNames": {
+        "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": "TransparentUpgradeableProxy",
+        "scr:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493": "L2ReverseCustomERC20Gateway"
+      },
+      "usedTypes": [{ "typeCaster": "ChainPrefix", "arg": { "prefix": "eth" } }]
     },
     {
       "name": "Scroll USDC",
@@ -3142,7 +3285,7 @@
         "getChainId": 534352,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 4 (25%)",
-        "nonce": 39,
+        "nonce": 42,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -3440,6 +3583,41 @@
       }
     },
     {
+      "name": "L2SCRGateway",
+      "address": "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+      "type": "Contract",
+      "sourceHashes": [
+        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
+        "0x0764050caab6c1f15388cb7fe849442657cd1ce5c920536d00ede71e7d1a4869"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "critical": true,
+      "deployerAddress": "scr:0x0BFb12cE2554f2Ceee94c79B46eD35A88724b935",
+      "sinceTimestamp": 1794942568,
+      "sinceBlock": 35766580,
+      "values": {
+        "$admin": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026",
+        "$implementation": "scr:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba",
+        "$pastUpgrades": [
+          [
+            "2026-11-17T19:09:28.000Z",
+            "0xff83e13062f12b9aaf867dc2d1fa98971a56a4fbac50df891907876f5af76562",
+            ["scr:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "counterpart": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+        "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
+        "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B",
+        "router": "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79"
+      },
+      "implementationNames": {
+        "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "TransparentUpgradeableProxy",
+        "scr:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba": "L2CustomERC20Gateway"
+      },
+      "usedTypes": [{ "typeCaster": "ChainPrefix", "arg": { "prefix": "eth" } }]
+    },
+    {
       "address": "scr:0x498C0c17e26EEEC63375A4A20Ba8A91Aa357CbcD",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3500,9 +3678,9 @@
       "sinceBlock": 0,
       "values": {
         "$immutable": true,
-        "messageRoot": "0xe3951ad66ebddc42c0d72ffa1117b3ec1b160a29f27992a61ed757c80264c492",
+        "messageRoot": "0x5dedad1249427fa81803d000a0d781559900a705e8bf5c826f29a14b5117b34a",
         "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
-        "nextMessageIndex": 324330,
+        "nextMessageIndex": 324444,
         "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
@@ -4559,7 +4737,7 @@
         "getChainId": 534352,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 1,
+        "nonce": 4,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -4583,6 +4761,7 @@
       ],
       "proxyType": "EIP1967 proxy",
       "critical": true,
+      "ignoreInWatchMode": ["totalSupply"],
       "deployerAddress": "scr:0x51eEfA64567AC847CAE747608E5cC139e8eFE44C",
       "sinceTimestamp": 1725336741,
       "sinceBlock": 8949006,
@@ -4619,7 +4798,7 @@
         "PARTIAL_DELEGATION_ON_BEHALF_TYPEHASH": "0x4dc32b402562441e55773362ffddbdd57eec2eb28753a7f166665d8197ba1826",
         "PARTIAL_DELEGATION_TYPEHASH": "0x9e1d0b06d698eeb1f691c964a40ee9b7666a7daf34e6c53572763b42b9978f98",
         "symbol": "SCR",
-        "totalSupply": "1000000000000000000000000000"
+        "totalSupply": "999998830587913283548333807"
       },
       "fieldMeta": { "$admin": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -4753,7 +4932,7 @@
         "getChainId": 534352,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
-        "nonce": 36,
+        "nonce": 37,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -4876,6 +5055,12 @@
       "function verifierDigest1() view returns (bytes32)",
       "function verifierDigest2() view returns (bytes32)",
       "function verify(bytes bundleProof, bytes publicInput) view"
+    ],
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
     ],
     "eth:0x08D77Ea90DB9BF6c0d3f66E6b8394DA2E81B9a03": [
       "constructor(address _counterpart, address _router, address _messenger)",
@@ -5305,6 +5490,12 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
+    ],
     "eth:0x4a5810F71B6836027c26C25bFF9708dFcD2B5432": [
       "constructor(address _l1USDC, address _l2USDC, address _counterpart, address _router, address _messenger)",
       "error ErrorCallerIsNotCounterpartGateway()",
@@ -5723,6 +5914,36 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
+    "eth:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493": [
+      "constructor(address _counterpart, address _router, address _messenger)",
+      "error ErrorCallerIsNotCounterpartGateway()",
+      "error ErrorCallerIsNotMessenger()",
+      "error ErrorNotInDropMessageContext()",
+      "error ErrorZeroAddress()",
+      "event DepositERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event FinalizeWithdrawERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event RefundERC20(address indexed token, address indexed recipient, uint256 amount)",
+      "event UpdateDepositPaused(bool paused)",
+      "event UpdateTokenMapping(address indexed l1Token, address indexed oldL2Token, address indexed newL2Token)",
+      "function counterpart() view returns (address)",
+      "function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) payable",
+      "function depositERC20(address _token, address _to, uint256 _amount, uint256 _gasLimit) payable",
+      "function depositERC20AndCall(address _token, address _to, uint256 _amount, bytes _data, uint256 _gasLimit) payable",
+      "function depositPaused() view returns (bool)",
+      "function finalizeWithdrawERC20(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _data) payable",
+      "function getL2ERC20Address(address _l1Token) view returns (address)",
+      "function initialize(address _counterpart, address _router, address _messenger)",
+      "function messenger() view returns (address)",
+      "function owner() view returns (address)",
+      "function pauseDeposit(bool _paused)",
+      "function renounceOwnership()",
+      "function router() view returns (address)",
+      "function tokenMapping(address) view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateTokenMapping(address _l1Token, address _l2Token) payable"
+    ],
     "eth:0xa8d4702Aa5c09AF5dD1323E1842a43789021F485": [
       "constructor(address _verifier, bytes32 _verifierDigest1, bytes32 _verifierDigest2, uint256 _protocolVersion)",
       "error VerificationFailed()",
@@ -5890,6 +6111,36 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba": [
+      "constructor(address _counterpart, address _router, address _messenger)",
+      "error ErrorCallerIsNotCounterpartGateway()",
+      "error ErrorCallerIsNotMessenger()",
+      "error ErrorNotInDropMessageContext()",
+      "error ErrorZeroAddress()",
+      "event DepositERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event FinalizeWithdrawERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event RefundERC20(address indexed token, address indexed recipient, uint256 amount)",
+      "event UpdateDepositPaused(bool paused)",
+      "event UpdateTokenMapping(address indexed l1Token, address indexed oldL2Token, address indexed newL2Token)",
+      "function counterpart() view returns (address)",
+      "function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) payable",
+      "function depositERC20(address _token, address _to, uint256 _amount, uint256 _gasLimit) payable",
+      "function depositERC20AndCall(address _token, address _to, uint256 _amount, bytes _data, uint256 _gasLimit) payable",
+      "function depositPaused() view returns (bool)",
+      "function finalizeWithdrawERC20(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _data) payable",
+      "function getL2ERC20Address(address _l1Token) view returns (address)",
+      "function initialize(address _counterpart, address _router, address _messenger)",
+      "function messenger() view returns (address)",
+      "function owner() view returns (address)",
+      "function pauseDeposit(bool _paused)",
+      "function renounceOwnership()",
+      "function router() view returns (address)",
+      "function tokenMapping(address) view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateTokenMapping(address _l1Token, address _l2Token) payable"
     ],
     "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": [
       "constructor()",
@@ -6098,6 +6349,12 @@
       "function renounceOwnership()",
       "function router() view returns (address)",
       "function transferOwnership(address newOwner)"
+    ],
+    "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
     ],
     "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4": [
       "constructor(address implementationContract)",
@@ -6563,6 +6820,12 @@
     "scr:0x40bD67b02EBf1CFB4AdA7F60CabAc94d6aafc6eE": [
       "constructor(address _singleton)"
     ],
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": [
+      "constructor(address _logic, address admin_, bytes _data) payable",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event Upgraded(address indexed implementation)"
+    ],
     "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -6945,6 +7208,38 @@
     "scr:0x9479ABfebefEea3c846163012a472b44F305b3d7": [
       "constructor(address _singleton)"
     ],
+    "scr:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493": [
+      "constructor(address _counterpart, address _router, address _messenger)",
+      "error ErrorCallerIsNotCounterpartGateway()",
+      "error ErrorCallerIsNotMessenger()",
+      "error ErrorL1TokenAddressIsZero()",
+      "error ErrorL1TokenAddressMismatch()",
+      "error ErrorNoCorrespondingL1Token()",
+      "error ErrorNonzeroMsgValue()",
+      "error ErrorNotInDropMessageContext()",
+      "error ErrorWithdrawZeroAmount()",
+      "error ErrorZeroAddress()",
+      "event FinalizeDepositERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event UpdateTokenMapping(address indexed l2Token, address indexed oldL1Token, address indexed newL1Token)",
+      "event WithdrawERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "function counterpart() view returns (address)",
+      "function finalizeDepositERC20(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _data) payable",
+      "function getL1ERC20Address(address _l2Token) view returns (address)",
+      "function getL2ERC20Address(address) pure returns (address)",
+      "function initialize(address _counterpart, address _router, address _messenger)",
+      "function messenger() view returns (address)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function router() view returns (address)",
+      "function tokenMapping(address) view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateTokenMapping(address _l2Token, address _l1Token)",
+      "function withdrawERC20(address _token, uint256 _amount, uint256 _gasLimit) payable",
+      "function withdrawERC20(address _token, address _to, uint256 _amount, uint256 _gasLimit) payable",
+      "function withdrawERC20AndCall(address _token, address _to, uint256 _amount, bytes _data, uint256 _gasLimit) payable"
+    ],
     "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026": [
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
       "function changeProxyAdmin(address proxy, address newAdmin)",
@@ -7215,6 +7510,33 @@
       "function votingDelay() view returns (uint256)",
       "function votingPeriod() view returns (uint256)"
     ],
+    "scr:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba": [
+      "constructor(address _counterpart, address _router, address _messenger)",
+      "error ErrorCallerIsNotCounterpartGateway()",
+      "error ErrorCallerIsNotMessenger()",
+      "error ErrorNotInDropMessageContext()",
+      "error ErrorZeroAddress()",
+      "event FinalizeDepositERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event UpdateTokenMapping(address indexed l2Token, address indexed oldL1Token, address indexed newL1Token)",
+      "event WithdrawERC20(address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256 amount, bytes data)",
+      "function counterpart() view returns (address)",
+      "function finalizeDepositERC20(address _l1Token, address _l2Token, address _from, address _to, uint256 _amount, bytes _data) payable",
+      "function getL1ERC20Address(address _l2Token) view returns (address)",
+      "function getL2ERC20Address(address) pure returns (address)",
+      "function initialize(address _counterpart, address _router, address _messenger)",
+      "function messenger() view returns (address)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function router() view returns (address)",
+      "function tokenMapping(address) view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function updateTokenMapping(address _l2Token, address _l1Token)",
+      "function withdrawERC20(address _token, uint256 _amount, uint256 _gasLimit) payable",
+      "function withdrawERC20(address _token, address _to, uint256 _amount, uint256 _gasLimit) payable",
+      "function withdrawERC20AndCall(address _token, address _to, uint256 _amount, bytes _data, uint256 _gasLimit) payable"
+    ],
     "scr:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": [
       "constructor()",
       "event AddedOwner(address owner)",
@@ -7301,7 +7623,7 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "scroll/EnforcedTxGateway": "0x39b04b4da5982cf565863e6467a115ccd1a7369753fa6450d48443fa35801689",
-    "scroll/L1CustomERC20Gateway": "0x50855d02694bdce9abcfc723ac8eef3ddb58e4ba1cbfe07d96929f8346c2a5d3",
+    "scroll/L1CustomERC20Gateway": "0xda9a5ea191fa7b9fcc2ec873ed064c04d71553d4ca9bc4ee3bbab976523e02a7",
     "scroll/L1ERC1155Gateway": "0x3784208f53f1338772877c84a8dd2ad2ca301321a2a988b289c115ee6e9709cd",
     "scroll/L1ERC721Gateway": "0x3784208f53f1338772877c84a8dd2ad2ca301321a2a988b289c115ee6e9709cd",
     "scroll/L1ETHGateway": "0x3784208f53f1338772877c84a8dd2ad2ca301321a2a988b289c115ee6e9709cd",
@@ -7320,8 +7642,8 @@
     "scroll/SystemConfig": "0x9b33b6c888c1460d4702e2f5ef9eb200122d6c94a2f8db964ba3d798d8e23fd8",
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
-  "usedBlockNumbers": { "ethereum": 26456282, "scroll": 35795053 },
-  "permissionsConfigHash": "0x37e50ab7ad7d83fa9e5a5ec4d1e5c97b18c8d58474471bf0bbe1fd327e1dbb7c",
+  "usedBlockNumbers": { "ethereum": 26549039, "scroll": 36233943 },
+  "permissionsConfigHash": "0x402fbc24ca1f30bf88262f2c2ef8a63890356f33f6114fed59ba476d99717928",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [
@@ -7594,6 +7916,16 @@
     },
     "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072": {
       "directlyReceivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+          "role": "admin"
+        },
         {
           "permission": "upgrade",
           "from": "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
@@ -8300,12 +8632,22 @@
       "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
+          "from": "scr:0x0353A725651535B4dE7a89893e4195470Dd31227",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
           "from": "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4",
           "role": "admin"
         },
         {
           "permission": "upgrade",
           "from": "scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
           "role": "admin"
         },
         {

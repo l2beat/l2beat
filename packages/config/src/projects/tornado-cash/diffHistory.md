@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x9e17cced713511fe66bd07fb4ef4f4070bd2933f
+
+# Diff at Thu, 03 Dec 2026 10:29:58 GMT:
+
+- id: ea79471e
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796203540
+- current timestamp: 1796293687
+
+## Description
+
+Proposal 75: pays 200 TORN to the proposer of 73 and pins a new app build (`torndao777-eng/classic-ui 4b1fbc4`). The new build changes how relayers are loaded and sets the Donate address to Governance. ETHBEAT rebuilt its CID exactly, proposal is verified to not be malicious.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      values.proposalCount:
+-        74
++        75
+    }
+```
+
 Generated with discovered.json: 0x242b537dcee78c932fd7a338b34880f986167670
 
 # Diff at Fri, 27 Nov 2026 15:21:53 GMT:
