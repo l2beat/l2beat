@@ -9,7 +9,6 @@ import {
   useChart,
 } from '~/components/core/chart/ChartContext'
 import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
-import { useLegendHint } from '~/components/core/chart/ChartLegendOnboardingContext'
 import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import {
   ChartTooltipRow,
@@ -24,7 +23,6 @@ import {
   TimeSeriesChart,
 } from '~/components/core/chart/TimeSeriesChart'
 import type { PrivacyAnonymitySetChartResponse } from '~/server/features/privacy/getPrivacyAnonymitySetChart'
-import { cn } from '~/utils/cn'
 import { formatSnapshotTimestamp } from '~/utils/dates'
 
 export type AnonymitySetMode = 'today' | 'compare' | 'elliptic-curve-break'
@@ -94,7 +92,6 @@ export function PrivacyAnonymitySetChart(props: Props) {
     }),
     [dataKeys, toggleDataKey, hasBreakScenario],
   )
-  const { keepsRoom: keepsHintRoom } = useLegendHint(interactiveLegend)
   const chartSeries = useMemo(
     () =>
       buildChartSeries(
@@ -113,78 +110,73 @@ export function PrivacyAnonymitySetChart(props: Props) {
   const hasData = (chartData?.length ?? 0) > 1 && series.length > 0
 
   return (
-    <div>
-      <ChartContainer
-        isPlaceholderData={isPlaceholderData}
+    <ChartContainer
+      isPlaceholderData={isPlaceholderData}
+      data={chartData}
+      meta={meta}
+      isLoading={isLoading}
+      project={project}
+      milestones={props.type === 'history' ? props.milestones : undefined}
+      interactiveLegend={interactiveLegend}
+      legend
+      legendLeading={
+        hasBreakScenario && series.length > 4 ? (
+          <ChartLegendToggleAll
+            showAllSelected={showAllSelected}
+            onToggleAll={toggleAllDataKeys}
+          />
+        ) : undefined
+      }
+      legendSecondary={
+        mode === 'compare' && hasData ? (
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-medium text-2xs text-primary leading-none">
+            <span className="inline-flex items-center gap-1.5">
+              <ChartDataIndicator
+                type={{ shape: 'line' }}
+                backgroundColor="var(--secondary)"
+              />
+              Today
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ChartDataIndicator
+                type={{ shape: 'line', strokeDasharray: '5 2' }}
+                backgroundColor="var(--secondary)"
+              />
+              If elliptic curves break
+            </span>
+          </div>
+        ) : undefined
+      }
+    >
+      <TimeSeriesChart
         data={chartData}
-        meta={meta}
-        isLoading={isLoading}
-        project={project}
-        milestones={props.type === 'history' ? props.milestones : undefined}
-        interactiveLegend={interactiveLegend}
-        legend
-        legendLeading={
-          hasBreakScenario && series.length > 4 ? (
-            <ChartLegendToggleAll
-              showAllSelected={showAllSelected}
-              onToggleAll={toggleAllDataKeys}
-            />
-          ) : undefined
+        ariaLabel="Anonymity set"
+        series={chartSeries}
+        syncedUntil={props.type === 'history' ? props.syncedUntil : undefined}
+        yAxis={{
+          domain: 'zero',
+          integer: true,
+          format: formatInteger,
+        }}
+        xAxis={
+          props.type === 'holding-duration'
+            ? {
+                // No 7d: it sits on the plot's left edge and would overflow.
+                ticks: [30, 90, 180, 365],
+                format: (value) => `${value}d`,
+              }
+            : undefined
         }
-      >
-        <TimeSeriesChart
-          data={chartData}
-          ariaLabel="Anonymity set"
-          series={chartSeries}
-          syncedUntil={props.type === 'history' ? props.syncedUntil : undefined}
-          yAxis={{
-            domain: 'zero',
-            integer: true,
-            format: formatInteger,
-          }}
-          xAxis={
-            props.type === 'holding-duration'
-              ? {
-                  // No 7d: it sits on the plot's left edge and would overflow.
-                  ticks: [30, 90, 180, 365],
-                  format: (value) => `${value}d`,
-                }
-              : undefined
-          }
-          renderTooltip={(row, keys) => (
-            <AnonymitySetTooltip
-              row={row}
-              keys={keys}
-              mode={mode}
-              formatTitle={formatTooltipTitle}
-            />
-          )}
-        />
-      </ChartContainer>
-      {mode === 'compare' && hasData && (
-        <div
-          className={cn(
-            'flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-medium text-2xs text-primary leading-none',
-            keepsHintRoom ? 'mt-5' : 'mt-1.5',
-          )}
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <ChartDataIndicator
-              type={{ shape: 'line' }}
-              backgroundColor="var(--secondary)"
-            />
-            Today
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <ChartDataIndicator
-              type={{ shape: 'line', strokeDasharray: '5 2' }}
-              backgroundColor="var(--secondary)"
-            />
-            If elliptic curves break
-          </span>
-        </div>
-      )}
-    </div>
+        renderTooltip={(row, keys) => (
+          <AnonymitySetTooltip
+            row={row}
+            keys={keys}
+            mode={mode}
+            formatTitle={formatTooltipTitle}
+          />
+        )}
+      />
+    </ChartContainer>
   )
 }
 

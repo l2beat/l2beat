@@ -13,10 +13,13 @@ import {
 /** The legend under a chart; items come from the chart meta, in order. */
 export function ChartLegend({
   leading,
+  secondary,
   align = 'center',
   className,
 }: {
   leading?: ReactNode
+  /** Second legend row rendered directly beneath the main items, above any onboarding hint. */
+  secondary?: ReactNode
   align?: 'center' | 'start'
   className?: string
 }) {
@@ -136,6 +139,11 @@ export function ChartLegend({
           </div>
         </OverflowWrapper>
       </div>
+      {secondary && (
+        <div className="chart-legend-secondary mt-1.5 flex flex-wrap items-center justify-center">
+          {secondary}
+        </div>
+      )}
       {showsHint && (
         <div
           className={cn(
