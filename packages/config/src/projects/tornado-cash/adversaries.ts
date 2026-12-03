@@ -101,7 +101,7 @@ export function tornadoCashAdversaries(
         sentiment: 'warning',
         exposureShort:
           'Whoever breaks elliptic-curve cryptography can test whether a given deposit could fund a withdrawal, since commitments use a Pedersen hash on an elliptic curve.',
-        exposureContinued: `An estimated ${ellipticCurveBreakPassPercent} of unrelated deposits pass the test for a single pair (modelling the valid secret encodings as random curve points), and no larger search rules out more from the hashes alone. This applies to every withdrawal already made; heuristics and matching across withdrawals can narrow sets further. Notes backed up onchain are encrypted with elliptic-curve keys, become readable and link exactly.`,
+        exposureContinued: `An estimated ${ellipticCurveBreakPassPercent} of unrelated deposits pass the test for a single pair (modelling the valid secret encodings as random curve points), and no larger search rules out more from the hashes alone. This applies to every withdrawal already made. Heuristics and matching across withdrawals can narrow sets further. Notes backed up onchain are encrypted with elliptic-curve keys, become readable and link exactly.`,
         sources: [
           {
             title: 'Pedersen hash circuit (pinned circomlib fork)',
