@@ -1,7 +1,7 @@
 {
   "name": "scroll",
   "timestamp": 1796294009,
-  "configHash": "0x15858066b817dd8de8eeba8bbd7ec50e39a28521827d1436fc8d29a48b86d3b1",
+  "configHash": "0xc19a21b1a04e153b4129a5fc38c7321120a330643f5c21af6d486580d02a10eb",
   "entries": [
     {
       "name": "ZkEvmVerifierPostEuclid",
@@ -2836,7 +2836,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "counterpart": "scr:0x0353A725651535B4dE7a89893e4195470Dd31227",
+        "counterpart": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227",
         "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
         "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B",
         "router": "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79"
@@ -2844,7 +2844,8 @@
       "implementationNames": {
         "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": "TransparentUpgradeableProxy",
         "scr:0xa4D3890002a07BDB080A49d1B93ED9b6d4D57493": "L2ReverseCustomERC20Gateway"
-      }
+      },
+      "usedTypes": [{ "typeCaster": "ChainPrefix", "arg": { "prefix": "eth" } }]
     },
     {
       "name": "Scroll USDC",
@@ -3604,7 +3605,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "counterpart": "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+        "counterpart": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
         "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
         "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B",
         "router": "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79"
@@ -3612,7 +3613,8 @@
       "implementationNames": {
         "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "TransparentUpgradeableProxy",
         "scr:0xd96Ad12D74f58a496Dd0cbEaFC0ccF575BD30Eba": "L2CustomERC20Gateway"
-      }
+      },
+      "usedTypes": [{ "typeCaster": "ChainPrefix", "arg": { "prefix": "eth" } }]
     },
     {
       "address": "scr:0x498C0c17e26EEEC63375A4A20Ba8A91Aa357CbcD",

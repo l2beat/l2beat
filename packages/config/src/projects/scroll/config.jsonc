@@ -409,6 +409,16 @@
         }
       }
     },
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
+      }
+    },
+    "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
+      }
+    },
     "scr:0xb5cE5F2277CFc547F48aA8263838FAEd424ae4BE": {
       // controller of USDC minters on Scroll: minter changes enable unauthorized minting redeemable against the L1 USDC escrow
       "critical": true,
