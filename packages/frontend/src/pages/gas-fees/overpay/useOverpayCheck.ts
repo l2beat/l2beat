@@ -96,6 +96,8 @@ export function useOverpayCheck(
     staleTime: STALE_MS,
     retry: false,
   })
+  // Only a read with transactions asks for estimates; without one the query is off and may still hold another check's error
+  const estimatesFailed = sent !== undefined && hourlyQuery.isError
   const hourly = hourlyQuery.data
   const compared = useMemo(
     () => sent && hourly && compareTips(sent.txs, sent.ownBlocks, hourly, tier),
@@ -107,14 +109,14 @@ export function useOverpayCheck(
     isFetching: sentQuery.isFetching || hourlyQuery.isFetching,
     retry: () => {
       if (sentQuery.isError) void sentQuery.refetch()
-      else if (hourlyQuery.isError) void hourlyQuery.refetch()
+      else if (estimatesFailed) void hourlyQuery.refetch()
     },
   }
 
   function toCheck(): OverpayCheck {
     if (input === undefined) return { status: 'idle' }
     if (sentQuery.isError) return { status: 'error', source: 'blockscout' }
-    if (hourlyQuery.isError) return { status: 'error', source: 'estimates' }
+    if (estimatesFailed) return { status: 'error', source: 'estimates' }
     // Also before the first fetch, as on the server render of a shared link
     if (!read) {
       return {
