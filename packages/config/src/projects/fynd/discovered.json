@@ -1,0 +1,863 @@
+{
+  "name": "fynd",
+  "timestamp": 1796295028,
+  "configHash": "0x74673e9d42c861e17ce8ae7017c9301aec604b6269d302a925e30b4daabab33c",
+  "entries": [
+    {
+      "name": "Permit2",
+      "address": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "type": "Contract",
+      "template": "uniswapv3/Permit2",
+      "sourceHashes": [
+        "0xea6870ee07ce35bfcdc4c18c2b8c3c938329760f8ebe44e73d3f03b580023341"
+      ],
+      "proxyType": "immutable",
+      "description": "Signature-based token approval hub. Users grant it one ERC20 approval per token, then authorize spenders via time- and amount-bounded signed permits, revocable via lockdown. Immutable and ownerless; any spender with a valid permit can pull the permitted amount.",
+      "deployerAddress": "eth:0xD32Ff78579352cA78f416120A9f68b65c410871b",
+      "sinceTimestamp": 1668647879,
+      "sinceBlock": 15986406,
+      "values": {
+        "$immutable": true,
+        "DOMAIN_SEPARATOR": "0x866a5aba21966af95d6c7ab78eb2b2fc913915c28be3b9aa07cc04ff903e3f28"
+      },
+      "implementationNames": {
+        "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3": "Permit2"
+      }
+    },
+    {
+      "address": "eth:0x028649e890077eF70D25D53EC7544Aa90d197Ec5",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "Safe",
+      "address": "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0x91DA22c36904361d2735802f9cb9A35FA6c9929C",
+      "sinceTimestamp": 1773657491,
+      "sinceBlock": 24669514,
+      "values": {
+        "$immutable": false,
+        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+        "$members": [
+          "eth:0x5D747257029f505921C1fD3AE78F861b3D5832D0",
+          "eth:0x378aD71BBeB52228013735fDe9808FD3ecdc1C1d",
+          "eth:0xb9C2e57838fE75A69215124ACfc2AA6EaD6242De",
+          "eth:0x91DA22c36904361d2735802f9cb9A35FA6c9929C",
+          "eth:0x5875E7C54C6677332095eC38F2f36687183e5481"
+        ],
+        "$threshold": 2,
+        "domainSeparator": "0x369767bf4a9ef9a28085b6f369218ec306c9962144c7eb058d486884da8bf857",
+        "getChainId": 1,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "2 of 5 (40%)",
+        "nonce": 7,
+        "VERSION": "1.4.1"
+      },
+      "implementationNames": {
+        "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf": "SafeProxy",
+        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+      }
+    },
+    {
+      "address": "eth:0x0Eb77FFc01B51Ddc3caFBe96f1C546b78eb4De0C",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "Safe",
+      "address": "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0xfd3d34f1Dc0b9d9e57CB0463afAA21CEf8f16777",
+      "sinceTimestamp": 1774455647,
+      "sinceBlock": 24735719,
+      "values": {
+        "$immutable": false,
+        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+        "$members": [
+          "eth:0xb78fD1a4b07778008D6bFffc489982627d26Af66",
+          "eth:0x3132B958D90a1f0F9006c2407f6d73Bf5245B5A1",
+          "eth:0xfd3d34f1Dc0b9d9e57CB0463afAA21CEf8f16777",
+          "eth:0x34695B7021C218849B522Eb1A9E3fC2965AF0Ff8",
+          "eth:0x59E3AfBdc806A0aDA9a479be16a9e356a467a141"
+        ],
+        "$threshold": 2,
+        "domainSeparator": "0x4db244293bc222c4fd4d9681ee641e090f3ccafbd1f9c04735fb3cc790436de5",
+        "getChainId": 1,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "2 of 5 (40%)",
+        "nonce": 32,
+        "VERSION": "1.4.1"
+      },
+      "implementationNames": {
+        "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D": "SafeProxy",
+        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+      }
+    },
+    {
+      "address": "eth:0x1938eCD26BD270B9536cAfa01CffAb42603DDE0b",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x2136f7cE5344Fb3f30c7F05d64b5E722c24bC451",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x26056145b93720A39EDB2884B94f7a2448bd68Fd",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x2a7822Ded3Ed88f9e11F99495F760Bf8A73F8b3E",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x3132B958D90a1f0F9006c2407f6d73Bf5245B5A1",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x33De9E5f9AEC6Cf13AC944A029703f942CD433e7",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x34695B7021C218849B522Eb1A9E3fC2965AF0Ff8",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x378aD71BBeB52228013735fDe9808FD3ecdc1C1d",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x42a542be332CCF24947c76e608FF6dBE373e0f15",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x5875E7C54C6677332095eC38F2f36687183e5481",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x58c920a2155B2325cddBF71fbE589395F04BADfB",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x59E3AfBdc806A0aDA9a479be16a9e356a467a141",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x5D747257029f505921C1fD3AE78F861b3D5832D0",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "Safe",
+      "address": "eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0xc40e86D3A75DcADDb3Bb5594628497a85f99021a",
+      "sinceTimestamp": 1773656783,
+      "sinceBlock": 24669455,
+      "values": {
+        "$immutable": false,
+        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+        "$members": [
+          "eth:0x42a542be332CCF24947c76e608FF6dBE373e0f15",
+          "eth:0x2136f7cE5344Fb3f30c7F05d64b5E722c24bC451",
+          "eth:0x26056145b93720A39EDB2884B94f7a2448bd68Fd",
+          "eth:0x028649e890077eF70D25D53EC7544Aa90d197Ec5",
+          "eth:0x58c920a2155B2325cddBF71fbE589395F04BADfB",
+          "eth:0xC995039E7bCC5D2B746a82204Bf98768FFcE7F77"
+        ],
+        "$threshold": 3,
+        "domainSeparator": "0x267de0d063aca78292e7e139fa3e137598f0921fa5391cc85d60aadf2fc5a173",
+        "getChainId": 1,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "3 of 6 (50%)",
+        "nonce": 41,
+        "VERSION": "1.4.1"
+      },
+      "implementationNames": {
+        "eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455": "SafeProxy",
+        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+      }
+    },
+    {
+      "address": "eth:0x70f32e4cF9798c1b611f641BD4492daB94A69a5d",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x91DA22c36904361d2735802f9cb9A35FA6c9929C",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "FeeCalculator",
+      "address": "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA",
+      "type": "Contract",
+      "template": "fynd/FeeCalculator",
+      "sourceHashes": [
+        "0xd153ad455486c1fa9b10bfcca4cb6b048a95b6e297e6bd882ccfc84928295121"
+      ],
+      "proxyType": "immutable",
+      "description": "Computes the fees the router takes from a swap's output, the router's share of a client's fee and its share of output above the expected amount.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1794514775,
+      "sinceBlock": 26401211,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": []
+          },
+          "ROUTER_FEE_SETTER_ROLE": {
+            "adminRole": "ROUTER_FEE_SETTER_ROLE",
+            "members": ["eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D"]
+          }
+        },
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "feeSetters": ["eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D"],
+        "getRouterFeeOnClientFee": 20000000,
+        "getRouterFeeOnOutput": 0,
+        "getRouterFeeReceiver": "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14",
+        "getRouterPositiveSlippageBps": 100000000,
+        "MAX_BPS": 100000000,
+        "MAX_BPS_SQUARED": "10000000000000000",
+        "ROUTER_FEE_SETTER_ROLE": "0x9939157be7760e9462f1d5a0dcad88b616ddc64138e317108b40b1cf55601348"
+      },
+      "implementationNames": {
+        "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA": "FeeCalculator"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "Safe",
+      "address": "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14",
+      "type": "Contract",
+      "template": "GnosisSafe",
+      "sourceHashes": [
+        "0xfe0725afd3cf2e5fb7627005a6bcf13ef7e35f78034eed2211edbffdb6a9aab5",
+        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
+      ],
+      "proxyType": "gnosis safe",
+      "ignoreInWatchMode": ["nonce"],
+      "deployerAddress": "eth:0xF40edaF18DcDf10a6E884d351e5c42c256E5B9b5",
+      "sinceTimestamp": 1773658079,
+      "sinceBlock": 24669563,
+      "values": {
+        "$immutable": false,
+        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+        "$members": [
+          "eth:0xBfcD2a013fb4Ab73233fAF92d22B3C4Cc31689c9",
+          "eth:0x33De9E5f9AEC6Cf13AC944A029703f942CD433e7",
+          "eth:0xB6593d7997a0118da5D94CDE44C36511D3807e96",
+          "eth:0x70f32e4cF9798c1b611f641BD4492daB94A69a5d",
+          "eth:0xF40edaF18DcDf10a6E884d351e5c42c256E5B9b5",
+          "eth:0x0Eb77FFc01B51Ddc3caFBe96f1C546b78eb4De0C"
+        ],
+        "$threshold": 2,
+        "domainSeparator": "0x961c7af4d9a117ea691c0ce768196be162b9a01ea677e49380400bc0ec5b80c4",
+        "getChainId": 1,
+        "GnosisSafe_modules": [],
+        "multisigThreshold": "2 of 6 (33%)",
+        "nonce": 20,
+        "VERSION": "1.4.1"
+      },
+      "implementationNames": {
+        "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14": "SafeProxy",
+        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+      }
+    },
+    {
+      "address": "eth:0xB6593d7997a0118da5D94CDE44C36511D3807e96",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xb78fD1a4b07778008D6bFffc489982627d26Af66",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xb9C2e57838fE75A69215124ACfc2AA6EaD6242De",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xBfcD2a013fb4Ab73233fAF92d22B3C4Cc31689c9",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xC995039E7bCC5D2B746a82204Bf98768FFcE7F77",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xce8176EC8E8814b0e517bD1eC54d4f425fF8f7f2",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "TychoRouterV3",
+      "address": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+      "type": "Contract",
+      "template": "fynd/TychoRouterV3",
+      "sourceHashes": [
+        "0xb96413cb26432865c9af2a04786480edcd0d9acf5cc3c6c6b089067e50965853"
+      ],
+      "proxyType": "immutable",
+      "description": "Swap router with no upgrade path. It pulls the input token, runs one approved executor per hop by delegatecall, takes fees from the output and reverts below the minimum output set in the call.",
+      "deployerAddress": "eth:0x58Dc7Bf9eD1f4890A7505D5bE4E4252978eAF655",
+      "sinceTimestamp": 1794848783,
+      "sinceBlock": 26428974,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": []
+          },
+          "PAUSER_ROLE": {
+            "adminRole": "UNPAUSER_ROLE",
+            "members": [
+              "eth:0xce8176EC8E8814b0e517bD1eC54d4f425fF8f7f2",
+              "eth:0x1938eCD26BD270B9536cAfa01CffAb42603DDE0b",
+              "eth:0x2a7822Ded3Ed88f9e11F99495F760Bf8A73F8b3E",
+              "eth:0xED9a30737747Ce4aBef78F592780bc499A428855"
+            ]
+          },
+          "UNPAUSER_ROLE": {
+            "adminRole": "UNPAUSER_ROLE",
+            "members": ["eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf"]
+          },
+          "EXECUTOR_SETTER_ROLE": {
+            "adminRole": "EXECUTOR_SETTER_ROLE",
+            "members": ["eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455"]
+          },
+          "ROUTER_FEE_SETTER_ROLE": {
+            "adminRole": "ROUTER_FEE_SETTER_ROLE",
+            "members": ["eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D"]
+          }
+        },
+        "CLIENT_FEE_TYPEHASH": "0xcaeeb59f261880532f82b8abef24d6c0b351a4a6c52f09c7e78629661602a36a",
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "DELAY_EXECUTOR_ACTIVATION": 86400,
+        "DELAY_FEE_CALCULATOR_ACTIVATION": 86400,
+        "EXECUTOR_SETTER_ROLE": "0x6a1dd52dcad5bd732e45b6af4e7344fa284e2d7d4b23b5b09cb55d36b0685c87",
+        "executorSetters": ["eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455"],
+        "feeCalculatorSetters": [
+          "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D"
+        ],
+        "getFeeCalculator": "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA",
+        "getPendingFeeCalculator": [
+          "eth:0x0000000000000000000000000000000000000000",
+          0
+        ],
+        "paused": false,
+        "PAUSER_ROLE": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+        "pausers": [
+          "eth:0xce8176EC8E8814b0e517bD1eC54d4f425fF8f7f2",
+          "eth:0x1938eCD26BD270B9536cAfa01CffAb42603DDE0b",
+          "eth:0x2a7822Ded3Ed88f9e11F99495F760Bf8A73F8b3E",
+          "eth:0xED9a30737747Ce4aBef78F592780bc499A428855"
+        ],
+        "permit2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "ROUTER_FEE_SETTER_ROLE": "0x9939157be7760e9462f1d5a0dcad88b616ddc64138e317108b40b1cf55601348",
+        "UNPAUSER_ROLE": "0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+        "unpausers": ["eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf"],
+        "vaultPaused": true
+      },
+      "implementationNames": {
+        "eth:0xe41c726421007e133a59365432fE886a73B45126": "TychoRouterV3"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0xED9a30737747Ce4aBef78F592780bc499A428855",
+      "type": "EOA",
+      "sourceHashes": [
+        "0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
+        "delegationManager": "eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+        "DOMAIN_VERSION": "1",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "EIP7702StatelessDeleGator",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0xED9a30737747Ce4aBef78F592780bc499A428855",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getDeposit": 0,
+        "getDomainHash": "0x44d47859a98cb2a183106eb3bbd6e07976be07d18326895f997daf87bd6ae5e6",
+        "getNonce": 0,
+        "NAME": "EIP7702StatelessDeleGator",
+        "PACKED_USER_OP_TYPEHASH": "0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18",
+        "VERSION": "1.3.0"
+      }
+    },
+    {
+      "address": "eth:0xF40edaF18DcDf10a6E884d351e5c42c256E5B9b5",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xfd3d34f1Dc0b9d9e57CB0463afAA21CEf8f16777",
+      "type": "EOA",
+      "proxyType": "EOA"
+    }
+  ],
+  "abis": {
+    "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3": [
+      "error AllowanceExpired(uint256 deadline)",
+      "error ExcessiveInvalidation()",
+      "error InsufficientAllowance(uint256 amount)",
+      "error InvalidAmount(uint256 maxAmount)",
+      "error InvalidContractSignature()",
+      "error InvalidNonce()",
+      "error InvalidSignature()",
+      "error InvalidSignatureLength()",
+      "error InvalidSigner()",
+      "error LengthMismatch()",
+      "error SignatureExpired(uint256 signatureDeadline)",
+      "event Approval(address indexed owner, address indexed token, address indexed spender, uint160 amount, uint48 expiration)",
+      "event Lockdown(address indexed owner, address token, address spender)",
+      "event NonceInvalidation(address indexed owner, address indexed token, address indexed spender, uint48 newNonce, uint48 oldNonce)",
+      "event Permit(address indexed owner, address indexed token, address indexed spender, uint160 amount, uint48 expiration, uint48 nonce)",
+      "event UnorderedNonceInvalidation(address indexed owner, uint256 word, uint256 mask)",
+      "function DOMAIN_SEPARATOR() view returns (bytes32)",
+      "function allowance(address, address, address) view returns (uint160 amount, uint48 expiration, uint48 nonce)",
+      "function approve(address token, address spender, uint160 amount, uint48 expiration)",
+      "function invalidateNonces(address token, address spender, uint48 newNonce)",
+      "function invalidateUnorderedNonces(uint256 wordPos, uint256 mask)",
+      "function lockdown(tuple(address token, address spender)[] approvals)",
+      "function nonceBitmap(address, uint256) view returns (uint256)",
+      "function permit(address owner, tuple(tuple(address token, uint160 amount, uint48 expiration, uint48 nonce)[] details, address spender, uint256 sigDeadline) permitBatch, bytes signature)",
+      "function permit(address owner, tuple(tuple(address token, uint160 amount, uint48 expiration, uint48 nonce) details, address spender, uint256 sigDeadline) permitSingle, bytes signature)",
+      "function permitTransferFrom(tuple(tuple(address token, uint256 amount) permitted, uint256 nonce, uint256 deadline) permit, tuple(address to, uint256 requestedAmount) transferDetails, address owner, bytes signature)",
+      "function permitTransferFrom(tuple(tuple(address token, uint256 amount)[] permitted, uint256 nonce, uint256 deadline) permit, tuple(address to, uint256 requestedAmount)[] transferDetails, address owner, bytes signature)",
+      "function permitWitnessTransferFrom(tuple(tuple(address token, uint256 amount) permitted, uint256 nonce, uint256 deadline) permit, tuple(address to, uint256 requestedAmount) transferDetails, address owner, bytes32 witness, string witnessTypeString, bytes signature)",
+      "function permitWitnessTransferFrom(tuple(tuple(address token, uint256 amount)[] permitted, uint256 nonce, uint256 deadline) permit, tuple(address to, uint256 requestedAmount)[] transferDetails, address owner, bytes32 witness, string witnessTypeString, bytes signature)",
+      "function transferFrom(tuple(address from, address to, uint160 amount, address token)[] transferDetails)",
+      "function transferFrom(address from, address to, uint160 amount, address token)"
+    ],
+    "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
+      "constructor()",
+      "event AddedOwner(address indexed owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address indexed handler)",
+      "event ChangedGuard(address indexed guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address indexed module)",
+      "event EnabledModule(address indexed module)",
+      "event ExecutionFailure(bytes32 indexed txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 indexed txHash, uint256 payment)",
+      "event RemovedOwner(address indexed owner)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool success)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B": [
+      "constructor(address _delegationManager, address _entryPoint)",
+      "error ECDSAInvalidSignature()",
+      "error ECDSAInvalidSignatureLength(uint256 length)",
+      "error ECDSAInvalidSignatureS(bytes32 s)",
+      "error ExecutionFailed()",
+      "error InvalidEIP712NameLength()",
+      "error InvalidEIP712VersionLength()",
+      "error InvalidShortString()",
+      "error NotDelegationManager()",
+      "error NotEntryPoint()",
+      "error NotEntryPointOrSelf()",
+      "error NotSelf()",
+      "error StringTooLong(string str)",
+      "error UnauthorizedCallContext()",
+      "error UnsupportedCallType(bytes1 callType)",
+      "error UnsupportedExecType(bytes1 execType)",
+      "event EIP712DomainChanged()",
+      "event SentPrefund(address indexed sender, uint256 amount, bool success)",
+      "event SetDelegationManager(address indexed newDelegationManager)",
+      "event SetEntryPoint(address indexed entryPoint)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "function DOMAIN_VERSION() view returns (string)",
+      "function NAME() view returns (string)",
+      "function PACKED_USER_OP_TYPEHASH() view returns (bytes32)",
+      "function VERSION() view returns (string)",
+      "function addDeposit() payable",
+      "function delegationManager() view returns (address)",
+      "function disableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function enableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
+      "function entryPoint() view returns (address)",
+      "function execute(tuple(address target, uint256 value, bytes callData) _execution) payable",
+      "function execute(bytes32 _mode, bytes _executionCalldata) payable",
+      "function executeFromExecutor(bytes32 _mode, bytes _executionCalldata) payable returns (bytes[] returnData_)",
+      "function getDeposit() view returns (uint256)",
+      "function getDomainHash() view returns (bytes32)",
+      "function getNonce(uint192 _key) view returns (uint256)",
+      "function getNonce() view returns (uint256)",
+      "function getPackedUserOperationHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
+      "function getPackedUserOperationTypedDataHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
+      "function isDelegationDisabled(bytes32 _delegationHash) view returns (bool)",
+      "function isValidSignature(bytes32 _hash, bytes _signature) view returns (bytes4 magicValue_)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) view returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) view returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) view returns (bytes4)",
+      "function redeemDelegations(bytes[] _permissionContexts, bytes32[] _modes, bytes[] _executionCallDatas)",
+      "function supportsExecutionMode(bytes32 _mode) view returns (bool)",
+      "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
+      "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
+    ],
+    "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA": [
+      "constructor(address routerFeeSetter, address routerFeeReceiver)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error FeeCalculator__AddressZero()",
+      "error FeeCalculator__CapTooHigh()",
+      "error FeeCalculator__FeeTooHigh()",
+      "error FeeCalculator__RouterPositiveSlippageBpsTooHigh()",
+      "error FeeCalculator__ShareTooHigh()",
+      "event ClientPositiveSlippageShareUpdated(address indexed client, uint32 oldShareBps, uint32 newShareBps)",
+      "event CustomRouterFeeOnClientFeeRemoved(address indexed client)",
+      "event CustomRouterFeeOnClientFeeUpdated(address indexed client, uint32 oldFeeBps, uint32 newFeeBps)",
+      "event CustomRouterFeeOnOutputRemoved(address indexed client)",
+      "event CustomRouterFeeOnOutputUpdated(address indexed client, uint32 oldFeeBps, uint32 newFeeBps)",
+      "event CustomRouterPositiveSlippageBpsRemoved(address indexed client)",
+      "event CustomRouterPositiveSlippageBpsUpdated(address indexed client, uint32 oldSlippageBps, uint32 newSlippageBps)",
+      "event PositiveSlippageCapUpdated(address indexed client, uint32 oldCapBps, uint32 newCapBps)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RouterFeeOnClientFeeUpdated(uint32 oldFeeBps, uint32 newFeeBps)",
+      "event RouterFeeOnOutputUpdated(uint32 oldFeeBps, uint32 newFeeBps)",
+      "event RouterFeeReceiverUpdated(address indexed oldReceiver, address indexed newReceiver)",
+      "event RouterPositiveSlippageBpsUpdated(uint32 oldSlippageBps, uint32 newSlippageBps)",
+      "event TokenPairFeeRemoved(address indexed token0, address indexed token1)",
+      "event TokenPairFeeUpdated(address indexed token0, address indexed token1, uint32 newFeeBps)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function MAX_BPS() view returns (uint32)",
+      "function MAX_BPS_SQUARED() view returns (uint64)",
+      "function ROUTER_FEE_SETTER_ROLE() view returns (bytes32)",
+      "function calculateFee(tuple(uint256 actualAmountOut, uint256 expectedAmountOut, uint256 amountIn, address tokenIn, address tokenOut, uint32 clientFeeBps, address client) feeInput) view returns (tuple(address recipient, uint256 feeAmount)[] feeRecipients)",
+      "function getAllClientFees(uint256 start, uint256 count) view returns (address[] clients, tuple(bool hasCustomFeeOnOutput, uint32 feeBpsOnOutput, bool hasCustomFeeOnClientFee, uint32 feeBpsOnClientFee)[] fees)",
+      "function getClientPositiveSlippageShare(address client) view returns (uint32)",
+      "function getCustomRouterPositiveSlippageBps(address client) view returns (bool isSet, uint32 slippageBps)",
+      "function getEffectiveRouterFees(address client, address tokenIn, address tokenOut) view returns (uint32 routerFeeOnOutputBps, uint32 routerFeeOnClientFeeBps)",
+      "function getPositiveSlippageCap(address client) view returns (uint32)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getRouterFeeOnClientFee() view returns (uint32)",
+      "function getRouterFeeOnOutput() view returns (uint32)",
+      "function getRouterFeeReceiver() view returns (address)",
+      "function getRouterPositiveSlippageBps() view returns (uint32)",
+      "function getTokenPairFee(address tokenA, address tokenB) view returns (bool isSet, uint32 feeBps)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function mustOutputThroughRouter(uint32 clientFeeBps, address client) view returns (bool)",
+      "function removeCustomRouterFeeOnClientFee(address client)",
+      "function removeCustomRouterFeeOnOutput(address client)",
+      "function removeCustomRouterPositiveSlippageBps(address client)",
+      "function removeTokenPairFee(address tokenA, address tokenB)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeRole(bytes32 role, address account)",
+      "function setClientPositiveSlippageShare(address client, uint32 shareBps)",
+      "function setCustomRouterFeeOnClientFee(address client, uint32 feeBps)",
+      "function setCustomRouterFeeOnOutput(address client, uint32 feeBps)",
+      "function setCustomRouterPositiveSlippageBps(address client, uint32 slippageBps)",
+      "function setPositiveSlippageCap(address client, uint32 capBps)",
+      "function setRouterFeeOnClientFee(uint32 feeBps)",
+      "function setRouterFeeOnOutput(uint32 feeBps)",
+      "function setRouterFeeReceiver(address routerFeeReceiver)",
+      "function setRouterPositiveSlippageBps(uint32 slippageBps)",
+      "function setTokenPairFee(address tokenA, address tokenB, uint32 feeBps)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)"
+    ],
+    "eth:0xA5503D92EE16a78E602996AD362674Dc49034A14": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0xe41c726421007e133a59365432fE886a73B45126": [
+      "constructor(address permit2_, address feeCalculator, address[] executors, address[] pausers, address unpauserAdmin, address executorSetterAdmin, address routerFeeSetterAdmin)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error Dispatcher__CallbackReverted(address executor)",
+      "error Dispatcher__ExecutorAlreadyExists(address executor)",
+      "error Dispatcher__ExecutorIsTimelocked(address executor)",
+      "error Dispatcher__NonContractExecutor()",
+      "error Dispatcher__SwapReverted(address executor)",
+      "error Dispatcher__UnapprovedExecutor(address executor)",
+      "error Dispatcher__UnsupportedSingleHopCycle(address token)",
+      "error ERC6909InsufficientAllowance(address spender, uint256 allowance, uint256 needed, uint256 id)",
+      "error ERC6909InsufficientBalance(address sender, uint256 balance, uint256 needed, uint256 id)",
+      "error ERC6909InvalidApprover(address approver)",
+      "error ERC6909InvalidReceiver(address receiver)",
+      "error ERC6909InvalidSender(address sender)",
+      "error ERC6909InvalidSpender(address spender)",
+      "error EnforcedPause()",
+      "error ExpectedPause()",
+      "error FailedCall()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error InvalidShortString()",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error SafeCastOverflowedUintToInt(uint256 value)",
+      "error SafeERC20FailedOperation(address token)",
+      "error StringTooLong(string str)",
+      "error TransferManager__DifferentTokenIn(address tokenIn, address tokenInStorage)",
+      "error TransferManager__ExceededTransferFromAllowance(uint256 allowedAmount, uint256 amountAttempted)",
+      "error TransferManager__NotAContract(address addr)",
+      "error TransferManager__UnknownTransferType()",
+      "error TychoRouter__AddressZero()",
+      "error TychoRouter__AmountOutZero()",
+      "error TychoRouter__EmptySwaps()",
+      "error TychoRouter__ExpiredClientSignature(uint256 deadline, uint256 blockTimestamp)",
+      "error TychoRouter__FeesExceedOutput(uint256 totalFees, uint256 actualAmountOut)",
+      "error TychoRouter__InvalidClientSignature()",
+      "error TychoRouter__InvalidMinAmountOut(uint256 minAmountOut, uint256 expectedAmountOut)",
+      "error TychoRouter__MsgValueDoesNotMatchAmountIn(uint256 msgValue, uint256 amountIn)",
+      "error TychoRouter__NegativeOutputDelta(int256 amount)",
+      "error TychoRouter__NegativeSlippage(uint256 amount, uint256 minAmount)",
+      "error TychoRouter__NoPendingFeeCalculator()",
+      "error TychoRouter__NotAContract(address addr)",
+      "error TychoRouter__TimelockNotExpired(uint256 activationTimestamp, uint256 blockTimestamp)",
+      "error TychoRouter__ZeroInput()",
+      "error Vault__AddressZero()",
+      "error Vault__AmountZero()",
+      "error Vault__EthNotAccepted(uint256 msgValue)",
+      "error Vault__InsufficientBalance(address user, address token, uint256 requested, uint256 available)",
+      "error Vault__Paused()",
+      "error Vault__UnexpectedInputDelta(int256 inputDelta)",
+      "error Vault__UnexpectedNonZeroCount(uint256 nonZeroCount)",
+      "error Vault__ValueMismatch(uint256 msgValue, uint256 amount)",
+      "event Approval(address indexed owner, address indexed spender, uint256 indexed id, uint256 amount)",
+      "event EIP712DomainChanged()",
+      "event ExecutorRemoved(address indexed executor)",
+      "event ExecutorSet(address indexed executor, uint256 timelockExpiresAt)",
+      "event FeeCalculatorActivated(address indexed oldCalculator, address indexed newCalculator)",
+      "event FeeCalculatorSet(address indexed feeCalculator, uint256 timelockExpiresAt)",
+      "event FeesTaken(address indexed token, tuple(address recipient, uint256 feeAmount)[] fees)",
+      "event OperatorSet(address indexed owner, address indexed spender, bool approved)",
+      "event Paused(address account)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event Transfer(address caller, address indexed sender, address indexed receiver, uint256 indexed id, uint256 amount)",
+      "event Unpaused(address account)",
+      "event VaultPaused(address indexed account)",
+      "event VaultUnpaused(address indexed account)",
+      "event Withdrawal(address indexed token, uint256 amount, address indexed receiver)",
+      "function CLIENT_FEE_TYPEHASH() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function DELAY_EXECUTOR_ACTIVATION() view returns (uint256)",
+      "function DELAY_FEE_CALCULATOR_ACTIVATION() view returns (uint256)",
+      "function EXECUTOR_SETTER_ROLE() view returns (bytes32)",
+      "function PAUSER_ROLE() view returns (bytes32)",
+      "function ROUTER_FEE_SETTER_ROLE() view returns (bytes32)",
+      "function UNPAUSER_ROLE() view returns (bytes32)",
+      "function activateFeeCalculator()",
+      "function allowance(address owner, address spender, uint256 id) view returns (uint256)",
+      "function approve(address spender, uint256 id, uint256 amount) returns (bool)",
+      "function balanceOf(address owner, uint256 id) view returns (uint256)",
+      "function deposit(address token, uint256 amount) payable",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function executorsActivationTimestamp(address) view returns (uint256)",
+      "function getFeeCalculator() view returns (address)",
+      "function getPendingFeeCalculator() view returns (address, uint256)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function isOperator(address owner, address spender) view returns (bool)",
+      "function pause()",
+      "function pauseVault()",
+      "function paused() view returns (bool)",
+      "function permit2() view returns (address)",
+      "function removeExecutor(address target)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeRole(bytes32 role, address account)",
+      "function sequentialSwap(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swaps) payable returns (uint256)",
+      "function sequentialSwapPermit2(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, tuple(tuple(address token, uint160 amount, uint48 expiration, uint48 nonce) details, address spender, uint256 sigDeadline) permitSingle, bytes signature, bytes swaps) returns (uint256)",
+      "function sequentialSwapUsingVault(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swaps) returns (uint256)",
+      "function setExecutors(address[] targets)",
+      "function setFeeCalculator(address feeCalculator)",
+      "function setOperator(address spender, bool approved) returns (bool)",
+      "function singleSwap(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swapData) payable returns (uint256)",
+      "function singleSwapPermit2(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, tuple(tuple(address token, uint160 amount, uint48 expiration, uint48 nonce) details, address spender, uint256 sigDeadline) permitSingle, bytes signature, bytes swapData) returns (uint256)",
+      "function singleSwapUsingVault(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swapData) returns (uint256)",
+      "function splitSwap(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, uint256 nTokens, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swaps) payable returns (uint256)",
+      "function splitSwapPermit2(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, uint256 nTokens, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, tuple(tuple(address token, uint160 amount, uint48 expiration, uint48 nonce) details, address spender, uint256 sigDeadline) permitSingle, bytes signature, bytes swaps) returns (uint256)",
+      "function splitSwapUsingVault(uint256 amountIn, address tokenIn, address tokenOut, uint256 expectedAmountOut, uint256 minAmountOut, uint256 nTokens, address receiver, tuple(uint32 clientFeeBps, address clientFeeReceiver, uint256 maxClientContribution, uint256 deadline, bytes clientSignature) clientFeeParams, bytes swaps) returns (uint256)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function transfer(address receiver, uint256 id, uint256 amount) returns (bool)",
+      "function transferFrom(address sender, address receiver, uint256 id, uint256 amount) returns (bool)",
+      "function unpause()",
+      "function unpauseVault()",
+      "function vaultPaused() view returns (bool)",
+      "function withdraw(address token, uint256 amount)"
+    ]
+  },
+  "usedTemplates": {
+    "fynd/FeeCalculator": "0x448438c01f6047b19239c81ac928158af6fa873b7644271cac392e5d819a3bf9",
+    "fynd/TychoRouterV3": "0x965b641d2768d9cb158c3b6eff05ae207c63c573d559fad15fbce8c31e35f138",
+    "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
+    "uniswapv3/Permit2": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
+  },
+  "usedBlockNumbers": { "ethereum": 26549124 },
+  "permissionsConfigHash": "0x9b80e7408c226508ab5acc99f3c6bc27c1c7616184e43871c183b51a06be4331",
+  "permissions": {
+    "eth:0x0e27D232A79dd76FBcB17830F45374c6d45bc1Cf": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "unpause the router and its vault, and grant or revoke the pauser role.",
+          "role": ".unpausers"
+        }
+      ]
+    },
+    "eth:0x109ff346BbfD47fDf7CD0dDCa207e19bA5fd601D": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA",
+          "description": "set the router's fee on output, its share of client fees and its share of output above the expected amount, each up to 100%.",
+          "role": ".feeSetters"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "delay": 86400,
+          "description": "replace the fee calculator.",
+          "role": ".feeCalculatorSetters"
+        }
+      ]
+    },
+    "eth:0x1938eCD26BD270B9536cAfa01CffAb42603DDE0b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "pause the router and its vault.",
+          "role": ".pausers"
+        }
+      ]
+    },
+    "eth:0x2a7822Ded3Ed88f9e11F99495F760Bf8A73F8b3E": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "pause the router and its vault.",
+          "role": ".pausers"
+        }
+      ]
+    },
+    "eth:0x613112ACD43d95d4bE257Dae562Fb8Ea4d7ED455": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "delay": 86400,
+          "description": "approve executors, which the router runs by delegatecall with its own token allowances, and remove them.",
+          "role": ".executorSetters"
+        }
+      ]
+    },
+    "eth:0xED9a30737747Ce4aBef78F592780bc499A428855": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "pause the router and its vault.",
+          "role": ".pausers"
+        }
+      ]
+    },
+    "eth:0xce8176EC8E8814b0e517bD1eC54d4f425fF8f7f2": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xe41c726421007e133a59365432fE886a73B45126",
+          "description": "pause the router and its vault.",
+          "role": ".pausers"
+        }
+      ]
+    }
+  }
+}
