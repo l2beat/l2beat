@@ -11,6 +11,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { lidoParties } from './parties'
 
 const discovery = new ProjectDiscovery('lido')
 
@@ -192,6 +193,14 @@ export const lido: BaseProject = {
     },
     badges: [],
   },
+  parties: lidoParties({
+    upgradeDelay: days(dgSubmitDays + dgScheduleDays),
+    rageQuitPercent,
+    oracleQuorum,
+    oracleMembers,
+    pauseCommittee: circuitBreakerCommittee,
+    pauseDays: circuitBreakerPauseDays,
+  }),
   defiInfo: {
     category: 'Liquid Staking',
     tvl: { source: 'l2beat' },

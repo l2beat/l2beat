@@ -1651,5 +1651,7 @@
   "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02",
   "static/images/architecture/sweth-deposits.png": "38bf5b5567f2bc4adb6e77a0233dc3f4",
   "static/images/architecture/sweth-withdrawals.png": "28b07e59537cd34bc22befe077813736",
-  "static/meta-images/defi/projects/sweth/opengraph-image.png": "ffd91f90bcd2b57674dbb40d6949265f"
+  "static/meta-images/defi/projects/sweth/opengraph-image.png": "ffd91f90bcd2b57674dbb40d6949265f",
+  "static/icons/fynd.png": "98ae1bb446d692269eaca7f039197636",
+  "static/meta-images/defi/projects/fynd/opengraph-image.png": "36365fa7f9a594f5e31137c5ddcc0165"
 }

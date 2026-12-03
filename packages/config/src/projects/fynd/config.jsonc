@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../discovery/schemas/config.v2.schema.json",
+  "name": "fynd",
+  "import": ["../globalConfig.jsonc"],
+  "initialAddresses": [
+    "eth:0xe41c726421007e133a59365432fE886a73B45126", // TychoRouterV3
+    "eth:0x9F014dE1937FDF4929D803C66F89cd0F61c80EBA" // FeeCalculator
+  ]
+}
