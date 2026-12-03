@@ -189,20 +189,22 @@ export function DaThroughputByProjectChart({
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(chartMeta, hiddenDataKeys)
 
-  const withBlobFee = blobFee !== undefined
+  // Like the projects, out of the legend until they load: the series and its
+  // legend item come together, as a series without one is always drawn
+  const withBlobFee = blobFee !== undefined && allProjects.length > 0
   const fee = useBlobFeeLine(blobFee?.data)
   // A line like capacity, so it follows it in the legend. Outside the
   // projects' meta, so showing or hiding them all leaves it be
   const legendMeta = useMemo(
     () =>
-      withBlobFee && allProjects.length > 0
+      withBlobFee
         ? ({
             ...capacityMeta,
             [BLOB_FEE_KEY]: BLOB_FEE_META,
             ...chartMeta,
           } as ChartMeta)
         : chartMeta,
-    [withBlobFee, allProjects.length, capacityMeta, chartMeta],
+    [withBlobFee, capacityMeta, chartMeta],
   )
 
   // The legend keeps its keys from the first data. A project that appears
