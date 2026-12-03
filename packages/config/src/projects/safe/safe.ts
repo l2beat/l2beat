@@ -5,6 +5,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { safeParties } from './parties'
 
 const discovery = new ProjectDiscovery('safe')
 
@@ -66,6 +67,7 @@ export const safe: BaseProject = {
   defiInfo: {
     category: 'Multisig',
   },
+  parties: safeParties,
   // Declared empty on purpose: accounts depend on no oracle, bridge or other
   // external contract. Modules and guards are chosen per account by its owners.
   externalDependencies: [],

@@ -9,6 +9,7 @@ import {
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { moneroCakeWalletAdversaries } from './adversaries'
+import { moneroCakeWalletParties } from './parties'
 import { moneroCakeWalletRiskSummary } from './riskSummary'
 
 export const moneroCakeWallet: BaseProject = {
@@ -54,6 +55,7 @@ export const moneroCakeWallet: BaseProject = {
     },
     badges: [],
   },
+  parties: moneroCakeWalletParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

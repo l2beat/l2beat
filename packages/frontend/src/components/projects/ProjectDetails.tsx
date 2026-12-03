@@ -27,6 +27,7 @@ import { L3RiskAnalysisSection } from './sections/L3RiskAnalysisSection'
 import { LivenessSection } from './sections/liveness/LivenessSection'
 import { MarkdownSection } from './sections/MarkdownSection'
 import { MilestonesAndIncidentsSection } from './sections/MilestonesAndIncidentsSection'
+import { PartiesSection } from './sections/parties/PartiesSection'
 import { PermissionsSection } from './sections/permissions/PermissionsSection'
 import { PrivacyAdversariesSection } from './sections/privacy/PrivacyAdversariesSection'
 import { PrivacyAdviceSection } from './sections/privacy/PrivacyAdviceSection'
@@ -475,6 +476,14 @@ function renderSection(
     case 'PrivacyExitWindowSection':
       return (
         <PrivacyExitWindowSection
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    case 'PartiesSection':
+      return (
+        <PartiesSection
           key={item.props.id}
           {...{ nested, sectionOrder }}
           {...item.props}

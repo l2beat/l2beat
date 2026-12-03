@@ -1,5 +1,6 @@
 import type { ProjectDefiCategory, ProjectRedWarning } from '@l2beat/config'
 import type { ProjectId } from '@l2beat/shared-pure'
+import { PARTIES } from '~/components/parties/partiesUi'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
@@ -67,6 +68,7 @@ export async function getDefiProjectEntry(
     slug,
     select: ['display', 'statuses', 'defiInfo'],
     optional: [
+      'parties',
       'contracts',
       'permissions',
       'tvsConfig',
@@ -150,6 +152,18 @@ export async function getDefiProjectEntry(
   const gardenCropsSection = await getGardenCropsSection(project, ossification)
   if (gardenCropsSection) {
     sections.push(gardenCropsSection)
+  }
+
+  // Prototype: the five parties of the rosette proposal.
+  if (project.parties) {
+    sections.push({
+      type: 'PartiesSection',
+      props: {
+        id: PARTIES.sectionId,
+        title: PARTIES.title,
+        parties: project.parties,
+      },
+    })
   }
 
   if (

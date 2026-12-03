@@ -9,6 +9,7 @@ import {
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zcashNearIntentsAdversaries } from './adversaries'
+import { zcashNearIntentsParties } from './parties'
 import { zcashNearIntentsRiskSummary } from './riskSummary'
 
 // The route has no Ethereum contracts: the custodial bridge holds funds in plain
@@ -67,6 +68,7 @@ export const zcashNearIntents: BaseProject = {
     },
     badges: [],
   },
+  parties: zcashNearIntentsParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

@@ -28,6 +28,7 @@ import type {
   ProjectLinks,
   ProjectLivenessConfig,
   ProjectLivenessInfo,
+  ProjectParties,
   ProjectPermissions,
   ProjectPrivacyInfo,
   ProjectRedWarning,
@@ -117,6 +118,7 @@ export interface ScalingProject {
   crops?: ProjectCrops
   /** Privacy data - if defined, the project is also shown on the privacy dashboard */
   privacyInfo?: ProjectPrivacyInfo
+  parties?: ProjectParties
 }
 
 export interface ProjectScalingConfig {

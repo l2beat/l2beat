@@ -19,6 +19,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zamaCwAdversaries } from './adversaries'
+import { zamaCwParties } from './parties'
 import { zamaCwRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zama-cw')
@@ -367,6 +368,7 @@ export const zamaCw: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zamaCwParties({ kmsKeyThreshold, kmsThreshold, kmsSignerCount }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,
     referenceApp: {
