@@ -73,7 +73,7 @@ function ProgressText({ progress }: { progress: OverpayProgress }) {
           <span className="font-bold text-brand-deep tabular-nums">
             {progress.txs.length}
           </span>{' '}
-          tips with ours at the time…
+          tips with our estimate at the time…
         </>
       )
   }
