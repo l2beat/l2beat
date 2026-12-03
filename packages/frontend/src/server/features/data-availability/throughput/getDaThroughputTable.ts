@@ -16,20 +16,13 @@ type LargestPoster = Omit<DataAvailabilityRecord, 'configurationId'> & {
   slug: string | undefined
 }
 
-export async function getDaThroughputTable(
-  daLayerIds: string[],
-): Promise<ThroughputTableData> {
-  const supportedDaLayerIds = daLayerIds.filter(
-    (id) => id === ProjectId.ETHEREUM,
-  )
-  if (supportedDaLayerIds.length === 0) {
-    return { data: {}, l2OnlyData: {} }
-  }
+const DA_LAYER_IDS: string[] = [ProjectId.ETHEREUM]
 
+export async function getDaThroughputTable(): Promise<ThroughputTableData> {
   if (env.MOCK) {
-    return getMockDaThroughputTableData(supportedDaLayerIds)
+    return getMockDaThroughputTableData(DA_LAYER_IDS)
   }
-  return await getDaThroughputTableData(supportedDaLayerIds)
+  return await getDaThroughputTableData(DA_LAYER_IDS)
 }
 
 type ThroughputTableData = Awaited<ReturnType<typeof getDaThroughputTableData>>
