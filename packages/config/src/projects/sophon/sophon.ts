@@ -6,7 +6,7 @@ import {
 } from '@l2beat/shared-pure'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { ScalingProject } from '../../internalTypes'
-import { getZkStackDaTracking, zkStackL2 } from '../../templates/zkStack'
+import { zkStackL2 } from '../../templates/zkStack'
 
 const discovery = new ProjectDiscovery('sophon')
 const chainId = 50104
@@ -65,7 +65,17 @@ export const sophon: ScalingProject = zkStackL2({
   },
   daTracking: [
     // rollup DA validator pair set after the v31 upgrade
-    getZkStackDaTracking(discovery, { sinceBlock: 26362912 }),
+    {
+      type: 'ethereum',
+      daLayer: ProjectId('ethereum'),
+      sinceBlock: 26362912,
+      untilBlock: 26543095, // validator roles revoked at shutdown, last batch committed @ 26528732
+      inbox: EthereumAddress('0x2e5110cF18678Ec99818bFAa849B8C881744b776'),
+      sequencers: [
+        EthereumAddress('0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B'),
+        EthereumAddress('0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3'),
+      ],
+    },
   ],
   nonTemplateEscrows: [
     discovery.getEscrowDetails({

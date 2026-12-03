@@ -1,3 +1,111 @@
+Generated with discovered.json: 0x45d348a312434fc28e74fa51d559491466194d1b
+
+# Diff at Thu, 03 Dec 2026 11:31:53 GMT:
+
+- id: 874e0061
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795177421
+- current timestamp: 1796294009
+
+## Description
+
+Added gateways to withdraw L2-native SCR and USX tokens to L1: https://forum.scroll.io/t/scroll-dao-monthly-update-september-2026/1500. Currently only Scroll -> Ethereum direction works.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.1:
++        {"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6) [scroll/L1GatewayRouter] {
+    +++ description: Main entry point for depositing ETH and ERC20 tokens, which are then forwarded to the correct gateway.
+      values.gateways.eth:0xD26426393d9ccE416D36b3310F6D02eefF2796fB:
++        "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703"
+      values.gateways.eth:0x9dB97b5451780536dFA18C596E0ade8611e3346B:
++        "eth:0x0353A725651535B4dE7a89893e4195470Dd31227"
+    }
+```
+
+```diff
+    contract ProxyAdmin (scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"scr:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.3:
++        {"permission":"upgrade","from":"scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract L1USXGateway (eth:0x0353A725651535B4dE7a89893e4195470Dd31227) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L1SCRGateway (eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L2ReverseCustomERC20Gateway (scr:0x0353A725651535B4dE7a89893e4195470Dd31227) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract L2SCRGateway (scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [N/A]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../.flat/L1SCRGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../.flat/L1USXGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1USXGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../L2ReverseCustomERC20Gateway.sol                | 1698 ++++++++++++++++++
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++++++++++
+ .../.flat/L2SCRGateway/L2CustomERC20Gateway.sol    | 1455 ++++++++++++++++
+ .../L2SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ 8 files changed, 10237 insertions(+)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177421 (main branch discovery), not current.
+
+```diff
+    contract pufETHEscrow (eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      values.tokenMapping.eth:0xD9A442856C234a39a81a089C06451EBAa4306a72:
+-        "eth:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
++        "scr:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
 Generated with discovered.json: 0xe7f88cfe94f31f16249bba27c68d86a452986563
 
 # Diff at Fri, 20 Nov 2026 13:08:22 GMT:

@@ -1,3 +1,121 @@
+Generated with discovered.json: 0x99ece2ccf671778f94f2d1b2b83574caf3f04bb7
+
+# Diff at Thu, 03 Dec 2026 10:28:46 GMT:
+
+- id: 28e60720
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794996740
+- current timestamp: 1796293661
+
+## Description
+
+Full Sophon shutdown: all admins and validators revoked. The chain can no longer settle or accept deposits.
+
+## Watched changes
+
+```diff
+    contract SophonTransactionFilterer (eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41) [sophon/SophonTransactionFilterer] {
+    +++ description: A contract implementing the ITransactionFilterer interface, allows only trxs from whitelisted superusers. The whitelist is defined in AccessControl roles.
+      values.accessControl.SUPERUSER_ROLE.members.0:
+-        "eth:0x50B238788747B26c408681283D148659F9da7Cf9"
+      values.accessControl.SUPERUSER_ROLE.members.1:
+-        "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
+      values.accessControl.SUPERUSER_ROLE.members.2:
+-        "eth:0xE1eeA4D6443b19D373Fe99De838b930Ef0ac2Ad3"
+      values.accessControl.SUPERUSER_ROLE.members.3:
+-        "eth:0x5afeCA1153D94750e170e6021B95416A68c60f4E"
+      values.accessControl.SUPERUSER_ROLE.members.4:
+-        "eth:0xBaEb92889696217A3A6be2175E5a95dC4cFFC9f7"
++++ description: Addresses with this role are on the whitelist as senders for requestL2Transaction() calls.
+      values.superuserAC.0:
+-        "eth:0x50B238788747B26c408681283D148659F9da7Cf9"
++++ description: Addresses with this role are on the whitelist as senders for requestL2Transaction() calls.
+      values.superuserAC.1:
+-        "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
++++ description: Addresses with this role are on the whitelist as senders for requestL2Transaction() calls.
+      values.superuserAC.2:
+-        "eth:0xE1eeA4D6443b19D373Fe99De838b930Ef0ac2Ad3"
++++ description: Addresses with this role are on the whitelist as senders for requestL2Transaction() calls.
+      values.superuserAC.3:
+-        "eth:0x5afeCA1153D94750e170e6021B95416A68c60f4E"
++++ description: Addresses with this role are on the whitelist as senders for requestL2Transaction() calls.
+      values.superuserAC.4:
+-        "eth:0xBaEb92889696217A3A6be2175E5a95dC4cFFC9f7"
+    }
+```
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.upgraderVTL.UPGRADER_ROLE.members.0:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTL.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTL.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTLFullAC.PRECOMMITTER_ROLE.members.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTLFullAC.PRECOMMITTER_ROLE.members.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTLFullAC.COMMITTER_ROLE.members.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTLFullAC.COMMITTER_ROLE.members.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTLFullAC.REVERTER_ROLE.members.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTLFullAC.REVERTER_ROLE.members.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTLFullAC.PROVER_ROLE.members.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTLFullAC.PROVER_ROLE.members.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+      values.validatorsVTLFullAC.EXECUTOR_ROLE.members.0:
+-        "eth:0xa7Fc7e6CF378523aF8C159Cb55073D258e32A13B"
+      values.validatorsVTLFullAC.EXECUTOR_ROLE.members.1:
+-        "eth:0xE2DDB84786aff975FE7B511acCc3AF5a1657AbF3"
+    }
+```
+
+```diff
+    EOA (eth:0x50B238788747B26c408681283D148659F9da7Cf9) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC"}
+    }
+```
+
+```diff
+    contract SophonZkEvmAdmin (eth:0xE1eeA4D6443b19D373Fe99De838b930Ef0ac2Ad3) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0xe4644b6d106A18062344c0A853666bc0B8f052d1 act through it.
+      directlyReceivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC"}
+    }
+```
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      directlyReceivedPermissions.4:
+-        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC"}
+    }
+```
+
+```diff
+    contract SophonChainAdminMultisig (eth:0xe4644b6d106A18062344c0A853666bc0B8f052d1) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC","via":[{"address":"eth:0xE1eeA4D6443b19D373Fe99De838b930Ef0ac2Ad3"}]}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      receivedPermissions.0:
+-        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
+    }
+```
+
 Generated with discovered.json: 0x69c5f9b75214d066461a6b86ee8101b5967a04ea
 
 # Diff at Fri, 20 Nov 2026 13:08:55 GMT:
