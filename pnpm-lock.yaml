@@ -210,9 +210,6 @@ importers:
       '@l2beat/token-backend':
         specifier: workspace:*
         version: link:../token-backend
-      '@l2beat/uif':
-        specifier: workspace:*
-        version: link:../uif
       '@l2beat/validate':
         specifier: workspace:*
         version: link:../validate
@@ -1356,22 +1353,6 @@ importers:
         version: 4.23.15
 
   packages/typescript-config: {}
-
-  packages/uif:
-    dependencies:
-      '@l2beat/backend-tools':
-        specifier: workspace:*
-        version: link:../backend-tools
-      '@l2beat/shared-pure':
-        specifier: workspace:*
-        version: link:../shared-pure
-    devDependencies:
-      '@l2beat/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
-      tsx:
-        specifier: ^4.23.0
-        version: 4.23.15
 
   packages/validate: {}
 

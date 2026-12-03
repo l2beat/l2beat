@@ -4,7 +4,7 @@ import type { CoingeckoCorrection } from '@l2beat/config/build/global/coingeckoC
 import type { TvsAmountRecord } from '@l2beat/database'
 import type { CirculatingSupplyProvider } from '@l2beat/shared'
 import { CoingeckoId } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
 import type {
