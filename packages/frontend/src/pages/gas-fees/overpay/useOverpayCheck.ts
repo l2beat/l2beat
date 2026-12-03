@@ -16,6 +16,7 @@ import {
   type SentTx,
   type TipComparison,
 } from './utils/compareTips'
+import { GweiLookupError, isGweiName, resolveGweiName } from './utils/gweiNames'
 
 /** The same year as the gas fees page's yearly figure */
 const LOOKBACK_SECONDS = 365 * UnixTime.DAY
@@ -37,8 +38,8 @@ export interface CheckedOverpay extends TipComparison {
 export type OverpayCheck =
   | { status: 'idle' }
   | { status: 'loading'; progress: OverpayProgress }
-  /** `source` is whose read failed: Blockscout's, or ours of our estimates */
-  | { status: 'error'; source: 'blockscout' | 'estimates' }
+  /** `source` is whose read failed: Blockscout's, the .gwei name lookup's, or ours of our estimates */
+  | { status: 'error'; source: 'blockscout' | 'gweiName' | 'estimates' }
   | { status: 'notFound' }
   /** It produced more blocks than a check reads, so its transactions in them, which pay itself, can't be told apart */
   | { status: 'blockProducer' }
@@ -55,7 +56,7 @@ type Read = { status: 'notFound' } | { status: 'blockProducer' } | Sent
 
 /**
  * One address's latest tips, from the past year, against our tip for `tier` at the time.
- * `input` is an address or ENS name.
+ * `input` is an address, or an ENS or .gwei name.
  */
 export function useOverpayCheck(
   input: string | undefined,
@@ -115,7 +116,11 @@ export function useOverpayCheck(
 
   function toCheck(): OverpayCheck {
     if (input === undefined) return { status: 'idle' }
-    if (sentQuery.isError) return { status: 'error', source: 'blockscout' }
+    if (sentQuery.isError) {
+      const source =
+        sentQuery.error instanceof GweiLookupError ? 'gweiName' : 'blockscout'
+      return { status: 'error', source }
+    }
     if (estimatesFailed) return { status: 'error', source: 'estimates' }
     // Also before the first fetch, as on the server render of a shared link
     if (!read) {
@@ -144,7 +149,9 @@ async function readSent(
   let address = input
   if (!isAddress(input)) {
     onProgress({ stage: 'resolving', name: input })
-    const resolved = await resolveEnsName(input, signal)
+    const resolved = isGweiName(input)
+      ? await resolveGweiName(input, signal)
+      : await resolveEnsName(input, signal)
     if (!resolved) return { status: 'notFound' }
     address = resolved
   }

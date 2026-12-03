@@ -45,6 +45,12 @@ export function OverpayResult({
   }
 }
 
+const ERRORS = {
+  blockscout: 'We couldn’t read this address’s transactions from Blockscout.',
+  gweiName: 'We couldn’t look this .gwei name up.',
+  estimates: 'We couldn’t load our estimates to compare the transactions with.',
+}
+
 /**
  * How a check ended, in a sentence or two: what the page shows when there is
  * no table to show, and what a screen reader hears when there is one.
@@ -59,13 +65,9 @@ export function describeOutcome(
     case 'loading':
       return undefined
     case 'error':
-      return `${
-        check.source === 'blockscout'
-          ? 'We couldn’t read this address’s transactions from Blockscout.'
-          : 'We couldn’t load our estimates to compare the transactions with.'
-      } Try again in a minute.`
+      return `${ERRORS[check.source]} Try again in a minute.`
     case 'notFound':
-      return 'This ENS name doesn’t point to an address.'
+      return 'This name doesn’t point to an address.'
     case 'blockProducer':
       return 'This address produces blocks too often for a check. Its transactions in its own blocks pay the tip to itself, and there are more of those blocks than one check reads, so it shows no figure for the address.'
     case 'checked':

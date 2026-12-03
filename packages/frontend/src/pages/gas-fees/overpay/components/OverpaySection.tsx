@@ -68,7 +68,7 @@ export function OverpaySection() {
       >
         <OverpayAddressField
           size="lg"
-          aria-label="Ethereum address or ENS name"
+          aria-label="Ethereum address, ENS name or .gwei name"
           value={draft}
           onChange={(e) => {
             const value = e.target.value
@@ -86,8 +86,8 @@ export function OverpaySection() {
       </form>
       {invalid && (
         <p id={ERROR_ID} className="text-negative text-sm">
-          An address is 0x and 40 hex characters, and an ENS name looks like
-          name.eth.
+          An address is 0x and 40 hex characters, and a name looks like name.eth
+          or name.gwei.
         </p>
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

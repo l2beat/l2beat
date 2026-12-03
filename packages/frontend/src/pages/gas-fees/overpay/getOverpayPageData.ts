@@ -15,7 +15,7 @@ export async function getOverpayPageData(
       metadata: getMetadata(manifest, {
         name: 'How much did I overpay?',
         description:
-          'Paste an Ethereum address or ENS name to see what its latest transactions, from the past year, tipped above our estimated tip at the time.',
+          'Paste an Ethereum address, ENS name or .gwei name to see what its latest transactions, from the past year, tipped above our estimated tip at the time.',
         url,
         openGraph: { image: '/meta-images/gas-fees/opengraph-image.png' },
       }),
