@@ -24,7 +24,7 @@ const size = {
  * the # so that it stays in the reader's browser; analytics sends the whole
  * URL on with every event.
  */
-const DROP_ADDRESS_FRAGMENT = `function(e){var p=e&&e.payload&&e.payload.properties;if(p&&typeof p.__path==='string')p.__path=p.__path.replace(/#(?:.*&)?${OVERPAY_ADDRESS_PARAM}=.*$/,'');return true}`
+const DROP_ADDRESS_FRAGMENT = `function(e){var p=e&&e.payload&&e.payload.properties;var i=p&&typeof p.__path==='string'?p.__path.indexOf('#'):-1;if(i>=0){try{if(new URLSearchParams(p.__path.slice(i+1)).has('${OVERPAY_ADDRESS_PARAM}'))p.__path=p.__path.slice(0,i)}catch(_){p.__path=p.__path.slice(0,i)}}return true}`
 
 export function Head({ manifest, metadata }: HeadProps) {
   return (

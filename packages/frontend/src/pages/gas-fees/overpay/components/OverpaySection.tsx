@@ -24,12 +24,17 @@ export function OverpaySection() {
   const address = addressParam.trim()
   const [tierParam, setTierParam] = useHashParam('tier')
   const tier = GAS_FEES_TIERS.find((t) => t === tierParam) ?? DEFAULT_TIER
-  // Undefined until the reader types: the field shows the link's address
-  const [typed, setTyped] = useState<string>()
+  // What the reader typed, and whether Check was pressed on a wrong value,
+  // while the link held `under`. A link with another address starts afresh,
+  // so the field never names one address over another's result.
+  const [edit, setEdit] = useState({
+    under: address,
+    typed: undefined as string | undefined,
+    pressedInvalid: false,
+  })
+  const { typed, pressedInvalid } =
+    edit.under === address ? edit : { typed: undefined, pressedInvalid: false }
   const draft = typed ?? address
-  // Set by a press of Check on a wrong value, and cleared as soon as the
-  // reader types a right one
-  const [pressedInvalid, setPressedInvalid] = useState(false)
   // A value that came in the link was pressed for on the page it came from
   const invalid =
     pressedInvalid ||
@@ -46,7 +51,9 @@ export function OverpaySection() {
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
-          if (!isAddressInput(value)) setPressedInvalid(true)
+          if (!isAddressInput(value)) {
+            setEdit({ under: address, typed: draft, pressedInvalid: true })
+          }
           // The same address again, in any casing, is a second try at a check that failed
           else if (value.toLowerCase() === address.toLowerCase()) retry()
           else setAddress(value)
@@ -57,8 +64,13 @@ export function OverpaySection() {
           aria-label="Ethereum address or ENS name"
           value={draft}
           onChange={(e) => {
-            setTyped(e.target.value)
-            if (isAddressInput(e.target.value.trim())) setPressedInvalid(false)
+            const value = e.target.value
+            setEdit({
+              under: address,
+              typed: value,
+              // Cleared as soon as the reader types a right value
+              pressedInvalid: pressedInvalid && !isAddressInput(value.trim()),
+            })
           }}
           invalid={invalid}
           aria-describedby={invalid ? ERROR_ID : undefined}

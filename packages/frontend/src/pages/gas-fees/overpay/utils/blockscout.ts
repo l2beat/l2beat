@@ -110,8 +110,9 @@ export async function readOwnBlocks(
     )
     params = page.next_page_params
     for (const { height } of page.items) {
-      if (height < fromBlock) return blocks
-      blocks.add(height)
+      if (height >= fromBlock) blocks.add(height)
+      // Reached, so whatever the next page holds is older
+      if (height <= fromBlock) return blocks
     }
   }
   return params === null ? blocks : undefined
