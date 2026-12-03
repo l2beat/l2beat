@@ -167,7 +167,7 @@ export function anonymitySetCopy(
 }
 
 export const ANONYMITY_SET_ELLIPTIC_CURVE_BREAK_NOTE =
-  'If elliptic-curve cryptography breaks, an attacker can rule out about 5 in 6 unrelated deposits per withdrawal. Because a depositor stays a candidate if any of their deposits passes, depositor sets shrink less; this is an upper bound for one isolated withdrawal before heuristics, note backups or linked withdrawals narrow it further.'
+  'If elliptic-curve cryptography breaks, an attacker can rule out about 5 in 6 unrelated deposits per withdrawal. Because a depositor stays a candidate if any of their deposits passes, depositor sets shrink less; the chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or linked withdrawals narrow it further.'
 
 export function anonymitySetCoverageNote(
   coverage: PrivacyAnonymitySetCoverage | undefined,
