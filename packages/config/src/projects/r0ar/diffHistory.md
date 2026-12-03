@@ -1,3 +1,102 @@
+Generated with discovered.json: 0x7d5714dd8b33a2082e5f654944c6da81ff866023
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: b3bd5801
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1765550969
+- current timestamp: 1765550969
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1765550969 (main branch discovery), not current.
+
+```diff
+    contract OptimismPortal (eth:0x2c6AF306F8D0Cd6d9E76D43b2DC9a4E60a7f446e) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["l2Oracle","l2Sender","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract DelayedWETH (eth:0x465833609d9ff2Cb9A070b0d71b700F318C97293) [opstack/DelayedWETH] {
+    +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x5b0e75a52862881b4077C865B244CC17cD2b531b) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","otherMessenger","portal","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x683ca289a8418Cb090E42929A73a263d7b81DfC2) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x689db31D7C367ed2c264994c0838a82EdD6Bc9AA) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","disputeGameFactory","gasPayingToken","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x73bD898CD5b1dE0Ad1ED5Bf51aaEb52129F697d8) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","bridge"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x8E2dF5BfA8F8840C588662eE2D1b727b3982CdCA) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract AnchorStateRegistry (eth:0xe7C8a3Dd5A03E01e92bD019bBd89bd67aCeC036F) [opstack/AnchorStateRegistry] {
+    +++ description: Contains the latest confirmed state root that can be used as a starting point in a dispute game.
+      unknownControl:
++        {"unaccountedFields":["disputeGameFactory"]}
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0xF014d8028A7028352baD6226A4894Ae596e2846c) [opstack/DisputeGameFactory] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them.
+      unknownControl:
++        {"unaccountedFields":["gameImpls"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xF24e68552ED9F4024E1cEBa8ECB8715F62Bb9259) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
 Generated with discovered.json: 0x7d650e06e4fa97dfd2999f0ae929efcf64cf7e0f
 
 # Diff at Fri, 16 Oct 2026 09:37:49 GMT:

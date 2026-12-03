@@ -3768,8 +3768,48 @@
     "ethereum": 26478002,
     "optimism": 159920066
   },
-  "permissionsConfigHash": "0x2b2b21238be971eb2df41761c92c231590089dba940e5d1670ce7a49fe7715c1",
+  "permissionsConfigHash": "0x98239f0c637ef3cdfa5d6fc79c14b59d1e94129f064c99915cb9b40b53c90880",
   "permissions": {
+    "arb1:0x146c8e409C113ED87C6183f4d25c50251DFfbb3a": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0xA45B5130f36CDcA45667738e2a258AB09f4A5f7F",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "arb1:0x184257d5b9e25A12D1dCafB697bFAaFE0F5CA150": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0x19cFCE47eD54a88614648DC3f19A5980097007dD",
+          "description": "set OApp delegate and crosschain peers, manage assets and other critical configurations.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0xA45B5130f36CDcA45667738e2a258AB09f4A5f7F",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
         {
@@ -3785,6 +3825,46 @@
           "role": ".planner"
         }
       ]
+    },
+    "base:0x7c20d58Cb9f3F3CF73b79a3fBDA3fFf412D7D82D": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x27a16dc786820B16E5c9028b75B99F6f604b5d26",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x5634c4a5FEd09819E3c46D86A965Dd9447d86e47",
+          "description": "set OApp delegate and crosschain peers, manage assets and other critical configurations.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0xdc181Bd607330aeeBEF6ea62e03e5e1Fb4B6F7C7",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "base:0xd47b03ee6d86Cf251ee7860FB2ACf9f91B9fD4d7": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x27a16dc786820B16E5c9028b75B99F6f604b5d26",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0xdc181Bd607330aeeBEF6ea62e03e5e1Fb4B6F7C7",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
@@ -3843,24 +3923,59 @@
       ]
     },
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
           "description": "execute Stargate messages sent via LayerZero at the destination.",
           "role": ".getExecutorConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "execute Stargate messages sent via LayerZero at the destination.",
+            "role": ".getExecutorConfig",
+            "via": [
+              { "address": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify Stargate messages sent via LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5": {
       "receivedPermissions": [
@@ -3883,7 +3998,12 @@
       "eoaWithUpgradePermissions": true
     },
     "eth:0xBE634B030FEAaB661300667EaF82510a3a025413": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
+          "role": ".admin"
+        },
         {
           "permission": "interact",
           "from": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
@@ -3895,15 +4015,6 @@
           "from": "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
           "description": "set critical configurations of the pool, potentially stealing funds.",
           "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
         },
         {
           "permission": "interact",
@@ -3925,42 +4036,15 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c",
           "description": "set critical configurations of the pool, potentially stealing funds.",
           "role": ".owner"
         },
         {
           "permission": "interact",
-          "from": "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973",
           "description": "set critical configurations of the pool, potentially stealing funds.",
           "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
         },
         {
           "permission": "interact",
@@ -3976,39 +4060,170 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
-        },
-        {
-          "permission": "interact",
           "from": "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3",
           "description": "set critical configurations of the pool, potentially stealing funds.",
           "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3",
-          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
-          "role": ".treasurer",
-          "via": [
-            { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" }
-          ]
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-          "role": ".admin"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getExecutors"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
+            "description": "set the admin address and withdraw treasury fees from the contract.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x6b8aD17795d89B283e6D0362A87A403f3544bb9d",
+            "description": "set OApp delegate, planner and critical configurations.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x6d6620eFa72948C5f68A3C8646d58C00d3f4A980",
+            "description": "set OApp delegate and crosschain peers, manage assets and other critical configurations.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x9b4D17b45d60B8173a5904b85a7bAaeC291E9173",
+            "description": "set OApp delegate, planner, mint and burn credits without validation and other critical configurations.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3",
+            "description": "set critical configurations of the pool, potentially stealing funds.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3",
+            "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+            "role": ".treasurer",
+            "via": [
+              { "address": "eth:0x1041D127b2d4BC700F0F563883bC689502606918" },
+              { "address": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
@@ -4033,7 +4248,49 @@
           "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getExecutors"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
+            "description": "configure the default send/receive libraries used for verification, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
       "directlyReceivedPermissions": [
@@ -4045,24 +4302,54 @@
       ]
     },
     "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getSigners", "priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify Stargate messages sent via LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify Stargate messages sent via LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
@@ -4116,6 +4403,23 @@
         }
       ]
     },
+    "oeth:0x644abb1e17291b4403966119d15Ab081e4a487e9": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        },
+        {
+          "permission": "interact",
+          "from": "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3",
+          "description": "withdraw fees and tokens that are not the pool token (sent by mistake).",
+          "role": ".treasurer"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "oeth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
         {
@@ -4131,6 +4435,29 @@
           "role": ".planner"
         }
       ]
+    },
+    "oeth:0xec230013182261343F235B8c92b443f90A8A3c86": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3",
+          "description": "set critical configurations of the pool, potentially stealing funds.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "oeth:0xF1fCb4CBd57B67d683972A59B6a7b1e2E8Bf27E6",
+          "description": "set OApp delegate and crosschain peers, manage assets and other critical configurations.",
+          "role": ".owner"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     }
   }
 }

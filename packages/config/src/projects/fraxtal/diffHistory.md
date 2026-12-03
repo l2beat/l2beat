@@ -1,3 +1,102 @@
+Generated with discovered.json: 0x72ba4a4d46945a68f5b14bf08eebc7e0b4859b89
+
+# Diff at Thu, 03 Dec 2026 13:04:24 GMT:
+
+- id: f96d3db8
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x11FE3be54aC01C13Dd985cE2BdD10eD77e1376cc) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","bridge"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x126bcc31Bc076B3d515f60FBC81FddE0B0d542Ed) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","otherMessenger","portal","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x13Fe62cB24aEa5afd179F20D362c056c3881ABcA) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x34a9f273cbD847d49c3De015FC26c3E66825f8b2) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","gasPayingToken","getAddresses","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","l2OutputOracle","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x34C0bD5877A5Ee7099D0f5688D65F4bB9158BDE2) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0x36cb65c1967A0Fb0EEE11569C51C2f2aA1Ca6f6D) [fraxtal/OptimismPortalCGT] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["FRXETH","gasPayingToken","l2Oracle","l2Sender","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract frxETH Minter (eth:0x7Bc6bad540453360F744666D625fec0ee1320cA3) [fraxtal/FraxEtherMinter] {
+    +++ description: Accepts user-supplied ETH to convert it to frxETH using auxiliary contracts like the EtherRouter.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["etherRouter","frxEthToken","sfrxEthToken"],"receivedPermissions":[{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array","via":[{"address":"eth:0x7Bc6bad540453360F744666D625fec0ee1320cA3"}]}]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xa9B5Fb84B7aeAF0D51C95DB04a76B1D4738D0eC5) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract frxETH Minter (eth:0xbAFA44EFE7901E04E39Dad13167D089C559c1138) [fraxtal/FrxEthMinter] {
+    +++ description: Accepts user-supplied ETH and converts it to frxETH.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["depositContract","frxETHToken","owner","sfrxETHToken"],"receivedPermissions":[{"permission":"interact","from":"eth:0x5E8422345238F34275888049021821E8E08CAa1f","description":"can mint frxETH tokens.","role":".minters_array","via":[{"address":"eth:0xbAFA44EFE7901E04E39Dad13167D089C559c1138"}]}]}
+    }
+```
+
 Generated with discovered.json: 0x51840d0d01c12c92a9ea9c0bbddad31df1b653e1
 
 # Diff at Fri, 16 Oct 2026 09:37:46 GMT:

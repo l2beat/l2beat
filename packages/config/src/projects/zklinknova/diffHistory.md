@@ -1,3 +1,354 @@
+Generated with discovered.json: 0xc1fc68fbdc4cf5d6d3929803bd1103e5ea664e5b
+
+# Diff at Thu, 03 Dec 2026 13:04:45 GMT:
+
+- id: a170658c
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1753687799
+- current timestamp: 1753687799
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1753687799 (main branch discovery), not current.
+
+```diff
+    contract ArbitrumL2Gateway (arb1:0x7bd79DEd935B542fb22c74305a4d2A293C18483a) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARB_SYS","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract ArbitrumL1ERC20Bridge (arb1:0xfB0Ad0B3C2605A7CA33d6badd0C685E11b8F5585) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract ArbitrumzkLink (arb1:0xFF73a1a1d27951A005eb23276dc99CB7F8d5420A) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract BaseL2Gateway (base:0x1054Ff8B3B7B9F68d2e55C4A42E8952332c69011) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract BaseL1ERC20Bridge (base:0x80d12A78EfE7604F00ed07aB2f16F643301674D5) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract BasezkLink (base:0xE473ce141b1416Fe526eb63Cf7433b7B8d7264Dd) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract BlastzkLink (blastmainnet:0x29BA92Fe724beD5c5EBfd0099F2F64a6DC5078FD) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract BlastL2Gateway (blastmainnet:0x3f64e2e09732969813904a8473074CFADeE66AF1) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract BlastL1ERC20Bridge (blastmainnet:0x8Df0c2bA3916bF4789c50dEc5A79b2fc719F500b) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract Arbitrator (eth:0x1Ee09A2cAa0813A5183f90F5a6d0E4871f4C6002) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["primaryChainGateway"]}
+    }
+```
+
+```diff
+    contract ArbitrumL1Gateway (eth:0x273D59aed2d793167c162E64b9162154B07583C0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","INBOX","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract BlastL1Gateway (eth:0x41FaF46Ca4Dfd912B65B66D29BdD432782BB1158) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract BaseL1Gateway (eth:0x4eEA93966AA5cd658225E0D43b665A5a491d2b7E) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract EthereumzkLink (eth:0x5fD9F73286b7E8683Bab45019C94553b93e015Cf) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract MantaL1Gateway (eth:0x649Dfa2c4d09D877419fA1eDC4005BfbEF7CD82D) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract OptimismL1Gateway (eth:0x668e8F67adB8219e1816C2E5bBEa055A78AF3026) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract LineaL1Gateway (eth:0x803460416C2682Ac54FccF03eF77b10A12f2809b) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract EthereumL1Gateway (eth:0x83Bc7394738A7A084081aF22EEC0051908c0055c) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","ZKLINK"]}
+    }
+```
+
+```diff
+    contract ScrollL1Gateway (eth:0x986c905087a663db3C81ad319b94c1E9dd388e92) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract EthereumL1ERC20Bridge (eth:0xAd16eDCF7DEB7e90096A259c81269d811544B6B6) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract MantleL1Gateway (eth:0xdE1Ce751405Fe6D836349226EEdCDFFE1C3BE269) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract EraL1Gateway (eth:0xeCD189e0f390826E137496a4e4a23ACf76c942Ab) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ARBITRATOR","MESSAGE_SERVICE","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract LineazkLink (linea:0x5Cb18b6e4e6F3b46Ce646b0f4704D53724C5Df05) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["no_upgrade_permission"],"unaccountedFields":["getGateway","getGovernor","getVerifier","validators"],"receivedPermissions":[{"permission":"upgrade","from":"linea:0x5Cb18b6e4e6F3b46Ce646b0f4704D53724C5Df05","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract LineaL1ERC20Bridge (linea:0x62cE247f34dc316f93D3830e4Bf10959FCe630f8) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract LineaL2Gateway (linea:0x7b5780d6df85A7dF96a3e1A019639a1dbDe937dB) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract Governance (linea:0xeF528a8Ca4B6aFDB6716Ef9f11bCa0c5C47454ec) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"linea:0x62cE247f34dc316f93D3830e4Bf10959FCe630f8","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"linea:0x62cE247f34dc316f93D3830e4Bf10959FCe630f8","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner"],"receivedPermissions":[{"permission":"upgrade","from":"linea:0x62cE247f34dc316f93D3830e4Bf10959FCe630f8","role":"admin","via":[{"address":"linea:0xeF528a8Ca4B6aFDB6716Ef9f11bCa0c5C47454ec"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract MantaL1ERC20Bridge (manta:0x44a65dc12865A1e5249b45b4868f32b0E37168FF) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract MantazkLink (manta:0xD784d7128B46B60Ca7d8BdC17dCEC94917455657) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract MantaL2Gateway (manta:0xe946aBB40928326ce5bFF303E7B8f0f253EA39D0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract MantleL1ERC20Bridge (mantle:0x62351b47e060c61868Ab7E05920Cb42bD9A5f2B2) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract MantlezkLink (mantle:0xD784d7128B46B60Ca7d8BdC17dCEC94917455657) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract MantleL2Gateway (mantle:0xe946aBB40928326ce5bFF303E7B8f0f253EA39D0) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","ethToken","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract OptimismzkLink (oeth:0x46C8D02E93d5a03899dFa7Cf8A40A07589A3fA1b) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract OptimismL1ERC20Bridge (oeth:0x5Bd51296423A9079b931414C1De65e7057326EaA) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract OptimismL2Gateway (oeth:0xaD5d729291C0d6A299E370814CA6Ce1c8C25b51c) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract ScrollzkLink (scr:0x119B9459D9119D07c23aD06778AeaBec804Fd1a2) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract ScrollL1ERC20Bridge (scr:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract ScrollL2Gateway (scr:0xd8428A59B60Df2d81514D429D57DF23293f1bCe7) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSAGE_SERVICE","ZKLINK","getRemoteGateway"]}
+    }
+```
+
+```diff
+    contract EraL1ERC20Bridge (zksync:0xaB3DDB86072a35d74beD49AA0f9210098ebf2D08) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    contract ErazkLink (zksync:0xaFe8C7Cf33eD0fee179DFF20ae174C660883273A) [zklinknova/secondaryZkLink] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gateway","getGateway"]}
+    }
+```
+
+```diff
+    contract EraL2Gateway (zksync:0xC203a2DF4DDFF9eDE2200F1F02054fD721182535) [zklinknova/secondaryGateway] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["L2_ETH_ADDRESS","ZKLINK","getRemoteGateway"]}
+    }
+```
+
 Generated with discovered.json: 0x01f181f47126a43806e0df5ab3daf638fb98cb1b
 
 # Diff at Tue, 20 Oct 2026 11:00:16 GMT:

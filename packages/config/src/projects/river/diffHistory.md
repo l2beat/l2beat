@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x25485b23fc6b4ac4eefdfbe1cff70170ee3395fe
+
+# Diff at Thu, 03 Dec 2026 13:04:33 GMT:
+
+- id: 7cf97b21
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1786656108
+- current timestamp: 1786656108
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786656108 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x22B0cd077c937b9912772B38519b6d2d91541c1A) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","otherMessenger","portal","superchainConfig"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x2d51D580Cae0a644a5328E665c768C2A4c0E4a03) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x42AABA8A896ca6C987068Ac9a9112c2e4dcA4c96) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x566c7DB023111D897F16b602B2B57f0F12f7bF44) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0x9fDEEa19836A413C04e9672d3d09f482278e863c) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["l2Oracle","l2Sender","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0xB5984cCf496a8FC2d921A5a425Bd5F7a740BE89C) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","bridge"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0xf565303B5326C8653E78e5f73a2984f6F778C9E8) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","l2OutputOracle","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
 Generated with discovered.json: 0x4321aff381c9af87b6ffb32643cc154fcce865ac
 
 # Diff at Fri, 16 Oct 2026 09:37:50 GMT:

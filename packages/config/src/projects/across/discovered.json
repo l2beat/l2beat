@@ -5393,7 +5393,7 @@
     "uma/VotingV2": "0x8f7872c0ad9d4612ce7305fb6318475b85db06d8406d8e835e88e5afc8367f64"
   },
   "usedBlockNumbers": { "ethereum": 26405648, "optimism": 159484690 },
-  "permissionsConfigHash": "0x5ebe6a714b4870a2e8c0b68a8d3aaae06eb21181080bbab183154141d775bfcf",
+  "permissionsConfigHash": "0x022890f8782647558584b08ea98256d00f40255c5475b1b63f2d17bdd949e8ae",
   "permissions": {
     "eth:0x2bAaA41d155ad8a4126184950B31F50A1513cE25": {
       "receivedPermissions": [
@@ -5415,17 +5415,35 @@
       ]
     },
     "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
           "description": "propose governance actions.",
           "role": ".proposer"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["finder", "governor", "token"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
+            "description": "propose governance actions.",
+            "role": ".proposer",
+            "via": [
+              { "address": "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC" }
+            ]
+          }
+        ]
+      }
+    },
+    "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5": {
+      "unknownControl": { "unaccountedFields": ["wrappedNativeToken"] }
     },
     "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x004395edb43EFca9885CEdad51EC9fAf93Bd34ac",
@@ -5486,7 +5504,103 @@
           "description": "set critical administrative parameters like default bonds, bond token, fees.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["finder", "getMember"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x004395edb43EFca9885CEdad51EC9fAf93Bd34ac",
+            "description": "set critical administrative parameters like migrating to a new contract and requesting governance actions (`requestPrice()`) directly.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x3e532e6222afe9Bcf02DCB87216802c75D5113aE",
+            "description": "manage registered contracts.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3",
+            "description": "manage address mappings.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC",
+            "description": "set the bond amount.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x54f44eA3D2e7aA0ac089c4d8F7C93C27844057BF",
+            "description": "set fees for disputes and manage all roles in the contract.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
+            "description": "manage all roles in the contract.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748",
+            "description": "remove and slash proposals, set the bond amount and the expiry time, manage the executor address.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xcF649d9Da4D1362C4DAEa67573430Bd6f945e570",
+            "description": "manage the whitelist.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xdBF90434dF0B98219f87d112F37d74B1D90758c7",
+            "description": "manage the addresses on the whitelist.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xfb55F43fB9F48F63f9269DB7Dde3BbBe1ebDC0dE",
+            "description": "set critical administrative parameters like default bonds, bond token, fees.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x8180D59b7175d4064bDFA8138A58e9baBFFdA44a": {
       "receivedPermissions": [
@@ -5499,120 +5613,6 @@
       ]
     },
     "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x3B03509645713718B78951126E0A6de6f10043f5",
-          "description": "update configuration values.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
-          "description": "set the token-to-messenger mappings that adapters use to route OFT cross-chain transfers.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
-          "description": "relay and delete root bundles, pause the contract, manage routes, set the withdrawal recipient (crosschain rebalancing target).",
-          "role": ".crossDomainAdmin",
-          "via": [
-            { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991",
-          "description": "set guard, avatar, target, delay, identifier, escalationManager, bond token and amount.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda",
-          "description": "pause the system, manage all fees, bonds and security parameters, manage tokens and chain support, and critical emergency actions like admin functions on remote SpokePools or deleting proposals (can steal funds).",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xee1DC6BCF1Ee967a350e9aC6CaaAA236109002ea",
-          "description": "manage the proposer role.",
-          "role": ".owner",
-          "via": [
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
-          "description": "relay and delete root bundles, pause the contract, manage routes, set the withdrawal recipient (crosschain rebalancing target).",
-          "role": ".crossDomainAdmin",
-          "via": [
-            { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
-          "description": "upgrade the SpokePool implementation. The admin is the HubPool on Ethereum; for L2 SpokePools it acts cross-chain via the canonical messenger.",
-          "role": ".crossDomainAdmin",
-          "via": [
-            { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
-          "description": "upgrade the SpokePool implementation. The admin is the HubPool on Ethereum; for L2 SpokePools it acts cross-chain via the canonical messenger.",
-          "role": ".crossDomainAdmin",
-          "via": [
-            { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
-            {
-              "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
-              "delay": 172800
-            }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
@@ -5620,27 +5620,193 @@
           "delay": 172800,
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "ZodiacModule_avatar",
+          "ZodiacModule_target",
+          "avatar",
+          "collateral",
+          "finder",
+          "optimisticOracleV3",
+          "target"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x3B03509645713718B78951126E0A6de6f10043f5",
+            "description": "update configuration values.",
+            "role": ".owner",
+            "via": [
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+            "description": "set the token-to-messenger mappings that adapters use to route OFT cross-chain transfers.",
+            "role": ".owner",
+            "via": [
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+            "description": "relay and delete root bundles, pause the contract, manage routes, set the withdrawal recipient (crosschain rebalancing target).",
+            "role": ".crossDomainAdmin",
+            "via": [
+              { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991",
+            "description": "set guard, avatar, target, delay, identifier, escalationManager, bond token and amount.",
+            "role": ".owner",
+            "via": [
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda",
+            "description": "pause the system, manage all fees, bonds and security parameters, manage tokens and chain support, and critical emergency actions like admin functions on remote SpokePools or deleting proposals (can steal funds).",
+            "role": ".owner",
+            "via": [
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xee1DC6BCF1Ee967a350e9aC6CaaAA236109002ea",
+            "description": "manage the proposer role.",
+            "role": ".owner",
+            "via": [
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
+            "description": "relay and delete root bundles, pause the contract, manage routes, set the withdrawal recipient (crosschain rebalancing target).",
+            "role": ".crossDomainAdmin",
+            "via": [
+              { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+            "description": "upgrade the SpokePool implementation. The admin is the HubPool on Ethereum; for L2 SpokePools it acts cross-chain via the canonical messenger.",
+            "role": ".crossDomainAdmin",
+            "via": [
+              { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
+            "description": "upgrade the SpokePool implementation. The admin is the HubPool on Ethereum; for L2 SpokePools it acts cross-chain via the canonical messenger.",
+            "role": ".crossDomainAdmin",
+            "via": [
+              { "address": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda" },
+              {
+                "address": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+                "delay": 172800
+              },
+              { "address": "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
           "description": "can bypass the voting system and execute proposals immediately.",
           "role": ".emergencyProposer"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["governor", "token"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
+            "description": "can bypass the voting system and execute proposals immediately.",
+            "role": ".emergencyProposer",
+            "via": [
+              { "address": "eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
           "description": "authenticate fills of V5-tagged deposits: only calls from this contract's live execution context can fill them, and executor-mode fills pull the output tokens from the standing token approvals that the current submitter (relayer) granted to the SpokePool.",
           "role": ".gateway"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["multicall3", "permit2"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+            "description": "authenticate fills of V5-tagged deposits: only calls from this contract's live execution context can fill them, and executor-mode fills pull the output tokens from the standing token approvals that the current submitter (relayer) granted to the SpokePool.",
+            "role": ".gateway",
+            "via": [
+              { "address": "eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xB524735356985D2f267FA010D681f061DfF03715": {
       "receivedPermissions": [
@@ -5745,7 +5911,23 @@
           "description": "upgrade the SpokePool implementation. The admin is the HubPool on Ethereum; for L2 SpokePools it acts cross-chain via the canonical messenger.",
           "role": ".crossDomainAdmin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "Adapters",
+          "CrossChainContracts",
+          "bondToken",
+          "finder",
+          "lpTokenFactory",
+          "optimismSpokePool",
+          "poolRebalanceRoutes",
+          "pooledTokens",
+          "protocolFeeCaptureAddress",
+          "rootBundleProposal",
+          "spokePool",
+          "weth"
+        ]
+      }
     },
     "eth:0xf7bAc63fc7CEaCf0589F25454Ecf5C2ce904997c": {
       "receivedPermissions": [
@@ -5766,15 +5948,42 @@
         }
       ]
     },
+    "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "cctpTokenMessenger",
+          "l2Eth",
+          "usdcToken",
+          "withdrawalRecipient",
+          "wrappedNativeToken"
+        ]
+      }
+    },
     "oeth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
           "description": "authenticate fills of V5-tagged deposits: only calls from this contract's live execution context can fill them, and executor-mode fills pull the output tokens from the standing token approvals that the current submitter (relayer) granted to the SpokePool.",
           "role": ".gateway"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["multicall3", "permit2"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281",
+            "description": "authenticate fills of V5-tagged deposits: only calls from this contract's live execution context can fill them, and executor-mode fills pull the output tokens from the standing token approvals that the current submitter (relayer) granted to the SpokePool.",
+            "role": ".gateway",
+            "via": [
+              { "address": "oeth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707" }
+            ]
+          }
+        ]
+      }
     },
     "oeth:0xd396CcB6770EAB84045c9Bce2939c478639E2A7F": {
       "receivedPermissions": [

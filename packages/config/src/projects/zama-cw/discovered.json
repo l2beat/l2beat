@@ -15018,7 +15018,7 @@
     "zama/ZamaProtocolConfig_v0_2_0": "0x7f8a1ee090861c2371d0205a652994f5d7be8d637a9a323e8e3a59a2238ef4c5"
   },
   "usedBlockNumbers": { "ethereum": 26541524, "zama": 4682140 },
-  "permissionsConfigHash": "0xc43dbab12e2256f274b1346c1771f31b1febd6e28b557e5849ac2adac16fba3b",
+  "permissionsConfigHash": "0x61ee4ea6a8eab8421d49ab27a76504d882d056a7e832c857fba4c758e8db6cd2",
   "permissions": {
     "eth:0x0e25B8DB74c754C8275C0B219ba2A6CD7c59E31D": {
       "receivedPermissions": [
@@ -15030,6 +15030,27 @@
         }
       ]
     },
+    "eth:0x126D6B697aD04228657Ba677c71CfE20A8745b03": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+          "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+          "role": ".eligibleAccounts"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "eth:0x1F6A937119c0c34Db0a2c4F000386a3BfD4A9e73": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x2e809E897AA8046Ff6e936502b6275F0B8993456": {
       "receivedPermissions": [
         {
@@ -15039,6 +15060,16 @@
           "role": ".getCoprocessorSigners"
         }
       ]
+    },
+    "eth:0x2ebBd099f66b0ca94DD82B4c06fe3eEf6AFf853c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0x31bBD7a242A38372DE92CA304fE29C12C90A382C": {
       "directlyReceivedPermissions": [
@@ -15084,7 +15115,14 @@
           "description": "upgrade the implementation.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$activePermissions",
+          "publicProposalCreators",
+          "publicProposalExecutors"
+        ]
+      }
     },
     "eth:0x373E36A8684A3344E177C5894179845Cbe57AE44": {
       "receivedPermissions": [
@@ -15181,7 +15219,22 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig"
+        ]
+      }
+    },
+    "eth:0x38Ee554f5D9018e802814fD3A1EAF0BE904537C7": {
+      "unknownControl": { "unaccountedFields": ["endpoint", "getACLAddress"] }
+    },
+    "eth:0x3b4da65e45Fda2CAa0285A735ab4361a44F171E2": {
+      "unknownControl": {
+        "unaccountedFields": ["aclAddress", "getFHEVMExecutorAddress"]
+      }
     },
     "eth:0x41b19EB4585450db79ac03ba9503106EC7895905": {
       "receivedPermissions": [
@@ -15213,6 +15266,26 @@
         }
       ]
     },
+    "eth:0x4Ee9f7127989cACE1929217190C098b7499e8d4E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x4FCCF8046FB7FB7AB76321BD39C27453e396B88f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x4eC7200E392B97913cbD6d8160B011406EB019F1": {
       "receivedPermissions": [
         {
@@ -15223,6 +15296,16 @@
         }
       ]
     },
+    "eth:0x501b014f86a73A7199E00cB31C0e9565Ac51e51B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x577Fd21e4BC7D644A4177C4B89146e1Ab394De04": {
       "receivedPermissions": [
         {
@@ -15232,6 +15315,17 @@
           "role": ".currentKmsTxSenders"
         }
       ]
+    },
+    "eth:0x5c9401fdA261fDb97188126e130e001DB38F1310": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+          "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+          "role": ".eligibleAccounts"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "eth:0x5d0e7033774dD43eE546D49b72Bd0B561E52f7C8": {
       "receivedPermissions": [
@@ -15253,6 +15347,16 @@
         }
       ]
     },
+    "eth:0x63a60aCC304b84eF829b263f28e7b636Bf77d45A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x6681101780Fb503591535B36bB3F15781f01EAAF": {
       "receivedPermissions": [
         {
@@ -15265,6 +15369,16 @@
           ]
         }
       ]
+    },
+    "eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0x679953d556e71F62673F38EE4775d6E7CCb23E64": {
       "receivedPermissions": [
@@ -15338,6 +15452,31 @@
         }
       ]
     },
+    "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "stakingToken"]
+      }
+    },
+    "eth:0x724E28b71C689B005fC245E047487a892c68bDB2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x73cc9aF9d6BEFdb3c3fAf8a5E8c05Cb95FdaEEf1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x74a1E2e87a4026b7B8b5252c747E514159515e9a": {
       "receivedPermissions": [
         {
@@ -15347,6 +15486,37 @@
           "role": ".currentKmsTxSenders"
         }
       ]
+    },
+    "eth:0x76A3f985315aAc9789Cb5BF8A5bb83BFF55FD5a6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "eip712Domain",
+          "gatewayDecryption",
+          "getKmsSigners",
+          "getProtocolConfigAddress",
+          "protocolConfig"
+        ]
+      }
+    },
+    "eth:0x77F8207ee451441336538bA07a2F425780dED8DB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0x7C17BE232e5968BDa9516478B798b9E90D013fCC": {
       "receivedPermissions": [
@@ -15367,6 +15537,56 @@
           "role": ".getKmsSigners"
         }
       ]
+    },
+    "eth:0x80Ae7dbCe3c1696d3eeD04Ec8348c3C432322273": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x80CB147Fd86dC6dEe3Eee7e4Cee33d1397d98071": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x85dE671c3bec1aDeD752c3Cea943521181C826bc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x8900123F7e17709C1D80eda1E611A9503Cf1B3df": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0x8Fe22dC7e624c02b1805d41E09741490E1018C01": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "feeRecipient",
+          "getEscrowFactory",
+          "marketMakerDecryptionAccess"
+        ]
+      }
     },
     "eth:0x8edFb885a32C72aF32943D4db13D319181d18CB8": {
       "receivedPermissions": [
@@ -15404,6 +15624,16 @@
         }
       ]
     },
+    "eth:0x9ABb8f3dC2863B1F108DeD7ea41902fEF6732A8c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0x9b828219ad863491eb9b5225aE2d133eEDEa9B71": {
       "receivedPermissions": [
         {
@@ -15425,6 +15655,36 @@
           "role": ".pausers"
         }
       ]
+    },
+    "eth:0xA28A369Df348ac232E4DAF7B0Ef90280d8707D7F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xB1B18Ad1F16D744c470cb6B09Cb826AfFcc9EB30": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0xB4CE988D382425F64c99A352375F72A5f1cf6FFB": {
       "receivedPermissions": [
@@ -16174,7 +16434,14 @@
           "from": "eth:0xFcAbd11434e98cEDB57e4B3416189f600A509E2E",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$activePermissions",
+          "publicProposalCreators",
+          "publicProposalExecutors"
+        ]
+      }
     },
     "eth:0xB7978e602D2AF68258dA614AF949E014BF0DE0eb": {
       "receivedPermissions": [
@@ -16185,6 +16452,16 @@
           "role": ".getKmsSigners"
         }
       ]
+    },
+    "eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F": {
       "receivedPermissions": [
@@ -17331,7 +17608,14 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig"
+        ]
+      }
     },
     "eth:0xBdBA7b00A4b2dd3d3382a4217e82C5930791E2aA": {
       "receivedPermissions": [
@@ -17346,6 +17630,16 @@
         }
       ]
     },
+    "eth:0xBf8E1DBD6564dccCCB81A23438a92794E129ECFf": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
     "eth:0xC105B5933446658D226582f7A112F49a70b54364": {
       "receivedPermissions": [
         {
@@ -17356,6 +17650,21 @@
         }
       ]
     },
+    "eth:0xCB3435eB17c3E78c79DF5896462fb85DFe640cd5": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xCe0FC2e05CFff1B719EFF7169f7D80Af770c8EA2": {
+      "unknownControl": {
+        "unaccountedFields": ["eip712Domain", "gatewayInputVerification"]
+      }
+    },
     "eth:0xD227C4B573800EdA3bAdA6DAC872E9134E012e6D": {
       "receivedPermissions": [
         {
@@ -17365,6 +17674,15 @@
           "role": ".currentKmsTxSenders"
         }
       ]
+    },
+    "eth:0xD82385dADa1ae3E969447f20A3164F6213100e75": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getACLAddress",
+          "getHCULimitAddress",
+          "getInputVerifierAddress"
+        ]
+      }
     },
     "eth:0xD87298Dde09403C68fF5c1FFa2aE02704CF930fe": {
       "receivedPermissions": [
@@ -18531,7 +18849,14 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig"
+        ]
+      }
     },
     "eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4": {
       "directlyReceivedPermissions": [
@@ -18542,6 +18867,16 @@
           "role": ".pausers"
         }
       ]
+    },
+    "eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0xEd1D622bd59d657580aBAc65312b40B4B2dA6236": {
       "receivedPermissions": [
@@ -18562,6 +18897,79 @@
           "role": ".getCoprocessorSigners"
         }
       ]
+    },
+    "eth:0xF921A5B0634f4236B21A4e948317abf9a2E86B6f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xFcAbd11434e98cEDB57e4B3416189f600A509E2E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xa7B2F4C31e71E4cD95e457EcbBaF4F7710AE3D2C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xb6e5299fc56053DD5440104Fd6Fd2A3CD064edbC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C": {
+      "unknownControl": {
+        "reasons": ["undiscovered"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C",
+            "description": "pause the ACL.",
+            "role": ".pausers"
+          }
+        ]
+      }
+    },
+    "eth:0xbaC6DeDf2C10D6D381F9DBd9EFd69D93FfCef50B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0xbaac6F9DD84bFB303F05B4DE45A88Eec86855BD0": {
       "receivedPermissions": [
@@ -18593,6 +19001,37 @@
         }
       ]
     },
+    "eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "WILDCARD_DELEGATION_ADDRESS",
+          "getConfidentialBridgeAddress",
+          "getFHEVMExecutorAddress",
+          "getPauserSetAddress"
+        ]
+      }
+    },
+    "eth:0xd86aE89C089B380f064Fe01899B4071F1eb6Bb3d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xdB4FE5977d4f78f251C0F821C18C1F7A16Ad3A5e": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+          "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+          "role": ".eligibleAccounts"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "eth:0xdC472efa1642D5afB684aAaa546E22FB24AAB965": {
       "receivedPermissions": [
         {
@@ -18602,6 +19041,27 @@
           "role": ".getKmsSigners"
         }
       ]
+    },
+    "eth:0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+          "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+          "role": ".eligibleAccounts"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "eth:0xda9396b82634Ea99243cE51258B6A5Ae512D4893": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
     },
     "eth:0xe6EeB6aD4DC458A7A630a733FBfba49dC08072a8": {
       "receivedPermissions": [
@@ -18613,6 +19073,30 @@
         }
       ]
     },
+    "eth:0xe978F22157048E5DB8E5d07971376e86671672B2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab": {
+      "unknownControl": {
+        "reasons": ["undiscovered"],
+        "unaccountedFields": ["accessControl", "stakingToken"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+            "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+            "role": ".eligibleAccounts"
+          }
+        ]
+      }
+    },
     "eth:0xe9f7ecfF21a2e0Ca58eA26ae869FEF38ab49ed6f": {
       "receivedPermissions": [
         {
@@ -18623,6 +19107,27 @@
         }
       ]
     },
+    "eth:0xeFA9c986810E848aB3284dE7D19884E3096CC0E0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "fheAcl",
+          "fheCoprocessor",
+          "fheKmsVerifier",
+          "underlying"
+        ]
+      }
+    },
+    "eth:0xeb5015fF021DB115aCe010f23F55C2591059bBA0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "confidentialTokens",
+          "getTokenConfidentialTokenPairs"
+        ]
+      }
+    },
+    "eth:0xf102cC9A9D2174630c394f5b7B7D63104E348daa": {
+      "unknownControl": { "unaccountedFields": ["protocolConfig"] }
+    },
     "eth:0xf299Cd189498D7d0F0FfACd4DdC94166f614fBBE": {
       "receivedPermissions": [
         {
@@ -18632,6 +19137,17 @@
           "role": ".pauserAC"
         }
       ]
+    },
+    "eth:0xf5A0f502C98Df9dC22A4E4f251eC3c75f2aD8098": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+          "description": "earn protocol staking rewards and claim newly minted ZAMA rewards for their stake.",
+          "role": ".eligibleAccounts"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "zama:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -18707,6 +19223,9 @@
         }
       ]
     },
+    "zama:0x055d9FD50a612A9027716ec8db663E7D68562468": {
+      "unknownControl": { "unaccountedFields": ["gatewayConfig"] }
+    },
     "zama:0x0e25B8DB74c754C8275C0B219ba2A6CD7c59E31D": {
       "receivedPermissions": [
         {
@@ -18722,6 +19241,19 @@
           "role": ".getKmsTxSenders"
         }
       ]
+    },
+    "zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "gatewayCiphertextCommits",
+          "gatewayConfig",
+          "gatewayMultichainACL",
+          "gatewayProtocolPayment"
+        ]
+      }
+    },
+    "zama:0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3": {
+      "unknownControl": { "unaccountedFields": ["gatewayConfig"] }
     },
     "zama:0x2e809E897AA8046Ff6e936502b6275F0B8993456": {
       "receivedPermissions": [
@@ -18867,6 +19399,19 @@
         }
       ]
     },
+    "zama:0x571ecb596fCc5c840DA35CbeCA175580db50ac1b": {
+      "unknownControl": {
+        "reasons": ["undiscovered"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "zama:0x571ecb596fCc5c840DA35CbeCA175580db50ac1b",
+            "description": "pause GatewayConfig and pausable gateway workflow contracts.",
+            "role": ".pausers"
+          }
+        ]
+      }
+    },
     "zama:0x577Fd21e4BC7D644A4177C4B89146e1Ab394De04": {
       "receivedPermissions": [
         {
@@ -18882,6 +19427,125 @@
           "role": ".getKmsTxSenders"
         }
       ]
+    },
+    "zama:0x57f866b5E7Fb82Fb812Ed3D3C79cdB35E9e91518": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24",
+          "description": "unpause Decryption.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zama:0x571ecb596fCc5c840DA35CbeCA175580db50ac1b",
+          "description": "add, remove, or swap gateway pausers.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89",
+          "description": "set gateway fee prices for input verification, public decryption, and user decryption.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287",
+          "description": "unpause InputVerification.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "zama:0xDE537Be194777A56f8B19d14079E6a78249390ab",
+          "description": "create KMS contexts that immediately become current, destroy historical KMS contexts, update thresholds of any live context, manage coprocessors, custodians and host chains, set or remove the priority coprocessor that alone finalizes coprocessor consensus, transfer ownership, and unpause gateway workflow contracts.",
+          "role": ".owner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0x055d9FD50a612A9027716ec8db663E7D68562468",
+          "description": "upgrade the MultichainACL implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24",
+          "description": "upgrade the Decryption implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3",
+          "description": "upgrade the KMSGeneration implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89",
+          "description": "upgrade the ProtocolPayment implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287",
+          "description": "upgrade the InputVerification implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0xd82cF70FC102028cd01acB87D0E107780ae4F41F",
+          "description": "upgrade the CiphertextCommits implementation.",
+          "role": ".gatewayOwner",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "zama:0xDE537Be194777A56f8B19d14079E6a78249390ab",
+          "role": "admin",
+          "via": [
+            { "address": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE",
+          "role": ".GnosisSafe_modules"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
     },
     "zama:0x5d0e7033774dD43eE546D49b72Bd0B561E52f7C8": {
       "receivedPermissions": [
@@ -19170,6 +19834,17 @@
         }
       ]
     },
+    "zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "decryption",
+          "feesSenderToBurner",
+          "gatewayConfig",
+          "inputVerification",
+          "zamaOFT"
+        ]
+      }
+    },
     "zama:0x8edFb885a32C72aF32943D4db13D319181d18CB8": {
       "receivedPermissions": [
         {
@@ -19285,6 +19960,17 @@
           "role": ".getKmsTxSenders"
         }
       ]
+    },
+    "zama:0xDE537Be194777A56f8B19d14079E6a78249390ab": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "decryption",
+          "ethereumHostChains",
+          "gatewayPauserSet",
+          "getHostChains",
+          "inputVerification"
+        ]
+      }
     },
     "zama:0xDFc9Dcb3D206AA164770874f36a4B5AD2EE5194f": {
       "receivedPermissions": [
@@ -19405,6 +20091,14 @@
           "role": ".getKmsSigners"
         }
       ]
+    },
+    "zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287": {
+      "unknownControl": {
+        "unaccountedFields": ["gatewayConfig", "gatewayProtocolPayment"]
+      }
+    },
+    "zama:0xd82cF70FC102028cd01acB87D0E107780ae4F41F": {
+      "unknownControl": { "unaccountedFields": ["gatewayConfig"] }
     },
     "zama:0xdC472efa1642D5afB684aAaa546E22FB24AAB965": {
       "receivedPermissions": [

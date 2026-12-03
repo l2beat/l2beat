@@ -1,3 +1,64 @@
+Generated with discovered.json: 0x9e0815792180ffc66d31da87c7d0902f49101ded
+
+# Diff at Thu, 03 Dec 2026 13:04:45 GMT:
+
+- id: 04ff7aa1
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1791789247
+- current timestamp: 1791789247
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791789247 (main branch discovery), not current.
+
+```diff
+    contract ZKFairValidium (eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["admin","bridgeAddress","dataCommitteeAddress","globalExitRootManager","matic","owner","rollupVerifier","trustedAggregator","trustedSequencer"]}
+    }
+```
+
+```diff
+    contract Timelock (eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["accessControl","cdkValidium"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17"}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17"}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17"}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract GlobalExitRoot (eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeAddress","rollupAddress"]}
+    }
+```
+
+```diff
+    contract ZKFairValidiumDAC (eth:0x997CfB0838544f68E59f877EDc905001456F125b) [N/A] {
+    +++ description: Committee attesting that data for a given dataRoot has been published. The DAC Owner can update the member set at any time.
+      unknownControl:
++        {"unaccountedFields":["members","owner"]}
+    }
+```
+
+```diff
+    contract OldBridge (eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["admin","feeAddress","gasTokenAddress","globalExitRootManager","polygonZkEVMaddress"]}
+    }
+```
+
 Generated with discovered.json: 0x63cc424794487dadccb302e83005a50ff0aa1dde
 
 # Diff at Fri, 16 Oct 2026 05:36:55 GMT:

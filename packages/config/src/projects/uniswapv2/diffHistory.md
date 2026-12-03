@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x39c440e21c667408d6611354b2298a5e145e70a1
+
+# Diff at Thu, 03 Dec 2026 13:04:42 GMT:
+
+- id: d8de6e01
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1791537166
+- current timestamp: 1791537166
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791537166 (main branch discovery), not current.
+
+```diff
+    contract GovernorBravo (eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3) [uniswapv3/GovernorBravoDelegate] {
+    +++ description: Upgradeable Governor Bravo governance proxy. Holders with more than the current proposal threshold of 1,000,000 UNI can create proposals. Voting begins 13,140 blocks after proposal creation and lasts 40,320 blocks; success requires more for-votes than against-votes and at least 40,000,000 UNI voting for. Successful proposals are queued in the configured timelock. The proxy admin can replace the implementation or nominate a new admin.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721","description":"can change the burn-token amount required per token-jar release.","role":".thresholdSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"interact","from":"eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721","description":"can replace the thresholdSetter.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"interact","from":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","description":"can queue, cancel, and execute timelocked transactions, and change the delay or admin (through the timelock itself).","role":".admin"},{"permission":"interact","from":"eth:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984","description":"can mint up to 2% of the token supply per mint after the minimum 1y interval, and set a new minter.","role":".minter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"interact","from":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3","description":"can set the voting delay, the voting period, and the proposal threshold.","role":".admin","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"interact","from":"eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f","description":"can set the protocol fee recipient, which switches on a protocol fee of 1/6 of LP swap fees on every pair, and transfer the fee setter role.","role":".feeToSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"interact","from":"eth:0xf38521f130fcCF29dB1961597bc5d2B60F995f85","description":"can replace the releaser and thereby redirect all held and future token balances.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]},{"permission":"upgrade","from":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3","description":"can replace the governor implementation or nominate a new proxy admin; the nominee can accept and thereafter control upgrades.","role":".admin","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","description":"can queue, cancel, and execute timelocked transactions, and change the delay or admin (through the timelock itself).","role":".admin"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["timelock","uni"],"receivedPermissions":[{"permission":"interact","from":"eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721","description":"can change the burn-token amount required per token-jar release.","role":".thresholdSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0x0D5Cd355e2aBEB8fb1552F56c965B867346d6721","description":"can replace the thresholdSetter.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","description":"can queue, cancel, and execute timelocked transactions, and change the delay or admin (through the timelock itself).","role":".admin","via":[{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984","description":"can mint up to 2% of the token supply per mint after the minimum 1y interval, and set a new minter.","role":".minter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3","description":"can set the voting delay, the voting period, and the proposal threshold.","role":".admin","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f","description":"can set the protocol fee recipient, which switches on a protocol fee of 1/6 of LP swap fees on every pair, and transfer the fee setter role.","role":".feeToSetter","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"interact","from":"eth:0xf38521f130fcCF29dB1961597bc5d2B60F995f85","description":"can replace the releaser and thereby redirect all held and future token balances.","role":".owner","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]},{"permission":"upgrade","from":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3","description":"can replace the governor implementation or nominate a new proxy admin; the nominee can accept and thereafter control upgrades.","role":".admin","via":[{"address":"eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC","delay":172800},{"address":"eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x853be1730e12c04695b64f3edcf187c2ef9c2ed0
 
 # Diff at Tue, 03 Nov 2026 11:22:33 GMT:

@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x3e27bd06997442ce8ccee4cb1c4a4936b647133c
+
+# Diff at Thu, 03 Dec 2026 13:04:42 GMT:
+
+- id: a358f5b8
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1791381204
+- current timestamp: 1791381204
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791381204 (main branch discovery), not current.
+
+```diff
+    contract UnwrapTokenV1ETH (eth:0x79973d557CD9dd87eb61E250cc2572c990e20196) [wbeth/UnwrapTokenV1ETH] {
+    +++ description: Redemption queue for wBETH. The token contract records a claim here when a holder burns wBETH; the claim becomes payable once ETH has been allocated to it (automatically on request if the queue already holds enough, otherwise by the operator) and the lock time of 1mo 10d has passed. Only ETH sent by the token operator or the rechargeAddress counts toward allocation; the contract has no way to pull ETH from validators. The operator can also send any surplus ETH back to the ethBackAddress.
+      unknownControl:
++        {"unaccountedFields":["WBETH_TOKEN_ADDRESS","ethBackAddress","rechargeAddress"]}
+    }
+```
+
+```diff
+    contract ExchangeRateUpdater (eth:0x81720695e43A39C52557Ce6386feB3FAAC215f06) [shared-wrapped-tokens/ExchangeRateUpdater] {
+    +++ description: Rate-limited relay registered as the token's oracle. Whitelisted callers write the exchange rate through it, and each caller has an allowance that caps the cumulative absolute change it may push, refilling linearly over its interval. Apart from the token's own minimum-value check, this is the only bound on the exchange rate, and the token owner can bypass it by repointing the oracle.
+      unknownControl:
++        {"unaccountedFields":["callerLimits","tokenContract"]}
+    }
+```
+
+```diff
+    contract wBETH (eth:0xa2E3356610840701BDf5611a53974510Ae27E2e1) [wbeth/WrapTokenV3ETH] {
+    +++ description: Liquid staking token (wBETH) built on Circle's FiatToken code with a staking layer on top. Anyone can mint by sending ETH to deposit(), receiving ETH ÷ exchangeRate tokens; the ETH stays in this contract until the operator moves it to the ethReceiver. Redemption is requestWithdrawEth(): the tokens are burned at the current rate and an ETH claim is recorded in the unwrap contract. Neither path is open while the token is paused or the caller is blacklisted. The exchange rate is a single storage value written by the oracle address, bounded only to be at least 1e18. Configured minters can additionally mint tokens with no ETH backing, up to their allowance.
+      unknownControl:
++        {"unaccountedFields":["_UNWRAP_ETH_ADDRESS","ethReceiver"]}
+    }
+```
+
+```diff
+    contract OperatorWallet (eth:0xb05a6449f383a1A43A172970858B97394FEcDAD6) [wbeth/OperatorWallet] {
+    +++ description: Binance's minting wallet. It is the only configured wBETH minter and its allowance is unlimited. Its operator or owner can mint wBETH to itself or to a registered hot wallet with no ETH deposited on-chain; this is how wBETH is issued to users who wrap BETH on the exchange, and it accounts for nearly all of the supply. The owner can also add hot wallets, pause the wallet, and execute arbitrary calls from it, which lets it mint to any address.
+      unknownControl:
++        {"unaccountedFields":["hotWallets"]}
+    }
+```
+
 Generated with discovered.json: 0x03274f8de79da729dcce3d5acc3285cf7915a959
 
 # Diff at Wed, 11 Nov 2026 10:51:50 GMT:

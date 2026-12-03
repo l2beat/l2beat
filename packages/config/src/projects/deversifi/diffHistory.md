@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x312e4ae9be6fe2ae8017d7238cc211dac7b284de
+
+# Diff at Thu, 03 Dec 2026 13:04:36 GMT:
+
+- id: dba980ad
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1741185503
+- current timestamp: 1741185503
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1741185503 (main branch discovery), not current.
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract StarkExchange (eth:0x5d22045DAcEAB03B158031eCB7D9d06Fad24609b) [starkex/StarkExchangeOld] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      unknownControl:
++        {"unaccountedFields":["getRegisteredAvailabilityVerifiers","getRegisteredVerifiers","orderRegistryAddress"]}
+    }
+```
+
 Generated with discovered.json: 0x6b17b5fbb251f563af116ed8b76b23ee0966e3d0
 
 # Diff at Fri, 16 Oct 2026 05:36:48 GMT:

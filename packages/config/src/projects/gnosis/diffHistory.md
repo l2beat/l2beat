@@ -1,3 +1,112 @@
+Generated with discovered.json: 0x48d3411f926d16104796b69abde418ec2f4e7038
+
+# Diff at Thu, 03 Dec 2026 13:04:25 GMT:
+
+- id: 579ed1cf
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1789471900
+- current timestamp: 1789471900
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1789471900 (main branch discovery), not current.
+
+```diff
+    contract XDaiForeignBridge (eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016) [gnosis/XDaiForeignBridge] {
+    +++ description: Ethereum-side ERC20-to-native bridge used to lock DAI or USDS on Ethereum and authorize xDAI minting on Gnosis. Message execution is validated by a dedicated validator set and can additionally be gated by Hashi.
+      unknownControl:
++        {"unaccountedFields":["DAI","DAI_USDS","USDS","daiToken","erc20token","hashiManager","sDaiToken","validatorContract"]}
+    }
+```
+
+```diff
+    contract ForeignAMB (eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e) [gnosis/ForeignAMB] {
+    +++ description: Ethereum-side Arbitrary Message Bridge endpoint that verifies validator signatures before relaying cross-chain calls to Gnosis. Hashi can be enabled as an additional verification layer.
+      unknownControl:
++        {"unaccountedFields":["hashiManager","validatorContract"]}
+    }
+```
+
+```diff
+    contract ForeignOmnibridge (eth:0x88ad09518695c6c3712AC10a214bE5109a655671) [gnosis/ForeignOmnibridge] {
+    +++ description: Ethereum-side Omnibridge mediator used for arbitrary token transfers between Ethereum and Gnosis via the AMB bridge.
+      unknownControl:
++        {"unaccountedFields":["bridgeContract","mediatorContractOnOtherSide","tokenFactory"]}
+    }
+```
+
+```diff
+    contract BridgeRouter (eth:0x9a873656c19Efecbfb4f9FAb5B7acdeAb466a0B0) [gnosis/BridgeRouter] {
+    +++ description: Entry router for bridging between Ethereum and Gnosis. It routes DAI and USDS through the legacy xDAI bridge, ETH through the WETH Omnibridge router, and other ERC20 tokens through Omnibridge.
+      unknownControl:
++        {"unaccountedFields":["DAI","FOREIGN_AMB","FOREIGN_OMNIBRIDGE","FOREIGN_XDAIBRIDGE","USDS","WETH_OMNIBRIDGE_ROUTER"]}
+    }
+```
+
+```diff
+    contract XDai Bridge Validators (eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E) [gnosis/BridgeValidators] {
+    +++ description: Validator set contract used by the bridge to require threshold signatures before cross-chain messages can be executed.
+      unknownControl:
++        {"unaccountedFields":["F_ADDR"]}
+    }
+```
+
+```diff
+    contract AMB Validators (eth:0xed84a648b3c51432ad0fD1C2cD2C45677E9d4064) [gnosis/BridgeValidators] {
+    +++ description: Validator set contract used by the bridge to require threshold signatures before cross-chain messages can be executed.
+      unknownControl:
++        {"unaccountedFields":["F_ADDR"]}
+    }
+```
+
+```diff
+    contract SBCDepositContract (gno:0x0B98057eA310F4d31F2a452B414647007d1645d9) [gnosis/SBCDepositContract] {
+    +++ description: Gnosis Beacon Chain deposit contract escrowing all validator-staked GNO. Differs from the similar contract on Ethereum by being upgradable, allowing critical permissioned function access and using the non-gastoken GNO as its staking token.
+      unknownControl:
++        {"unaccountedFields":["stake_token"]}
+    }
+```
+
+```diff
+    contract HomeAMB (gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59) [gnosis/HomeAMB] {
+    +++ description: Gnosis-side Arbitrary Message Bridge endpoint that verifies validator signatures before relaying cross-chain calls to Ethereum. Hashi can be enabled as an additional verification layer.
+      unknownControl:
++        {"unaccountedFields":["hashiManager"]}
+    }
+```
+
+```diff
+    contract GNO token (gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb) [gnosis/PermittableToken] {
+    +++ description: Immutable GNO token smart contract contract, administered from the Ethereum side by the Gnosis Bridge contract.
+      unknownControl:
++        {"unaccountedFields":["bridgeContract"]}
+    }
+```
+
+```diff
+    contract HomeAMB Validators (gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008) [gnosis/BridgeValidators] {
+    +++ description: Validator set contract used by the bridge to require threshold signatures before cross-chain messages can be executed.
+      receivedPermissions:
+-        [{"permission":"interact","from":"gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb","description":"mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.","role":".owner","via":[{"address":"gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d"},{"address":"gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["F_ADDR"],"receivedPermissions":[{"permission":"interact","from":"gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb","description":"mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.","role":".owner","via":[{"address":"gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d"},{"address":"gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59"},{"address":"gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008"}]}]}
+    }
+```
+
+```diff
+    contract HomeOmnibridge (gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d) [gnosis/HomeOmnibridge] {
+    +++ description: Gnosis-side Omnibridge mediator used for arbitrary token transfers between Gnosis and Ethereum via the AMB bridge.
+      unknownControl:
++        {"unaccountedFields":["feeManager","forwardingRulesManager","gasLimitManager","mediatorContractOnOtherSide","tokenFactory"]}
+    }
+```
+
 Generated with discovered.json: 0xe46cdb3861968ca689d66dea67b35d277093717a
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

@@ -2557,7 +2557,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25982580, "gnosis": 48262424 },
-  "permissionsConfigHash": "0xc3ccd8fca71f2304a7c707d70ff85a671c9ae5940158c57123675e579a2f79c6",
+  "permissionsConfigHash": "0x68afe4f52ed5c238e3c922bcc7175eb3a85fcc43787cb0f15b6a03ab52650943",
   "permissions": {
     "eth:0x1312E98995bbCc30fc63Db3cef807e20CDd33dca": {
       "receivedPermissions": [
@@ -2709,6 +2709,25 @@
         }
       ]
     },
+    "eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e": {
+      "unknownControl": {
+        "unaccountedFields": ["hashiManager", "validatorContract"]
+      }
+    },
+    "eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DAI",
+          "DAI_USDS",
+          "USDS",
+          "daiToken",
+          "erc20token",
+          "hashiManager",
+          "sDaiToken",
+          "validatorContract"
+        ]
+      }
+    },
     "eth:0x5524b7a3e2Dc024f4C9c2Ecd7FE003ee316ac624": {
       "receivedPermissions": [
         {
@@ -2744,6 +2763,27 @@
           "role": ".$members"
         }
       ]
+    },
+    "eth:0x88ad09518695c6c3712AC10a214bE5109a655671": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeContract",
+          "mediatorContractOnOtherSide",
+          "tokenFactory"
+        ]
+      }
+    },
+    "eth:0x9a873656c19Efecbfb4f9FAb5B7acdeAb466a0B0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DAI",
+          "FOREIGN_AMB",
+          "FOREIGN_OMNIBRIDGE",
+          "FOREIGN_XDAIBRIDGE",
+          "USDS",
+          "WETH_OMNIBRIDGE_ROUTER"
+        ]
+      }
     },
     "eth:0xA2746D5eE860a6A9cbb79C34533313144d467CA8": {
       "receivedPermissions": [
@@ -2810,6 +2850,12 @@
         }
       ]
     },
+    "eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E": {
+      "unknownControl": { "unaccountedFields": ["F_ADDR"] }
+    },
+    "eth:0xed84a648b3c51432ad0fD1C2cD2C45677E9d4064": {
+      "unknownControl": { "unaccountedFields": ["F_ADDR"] }
+    },
     "gno:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
         {
@@ -2818,6 +2864,9 @@
           "role": "admin"
         }
       ]
+    },
+    "gno:0x0B98057eA310F4d31F2a452B414647007d1645d9": {
+      "unknownControl": { "unaccountedFields": ["stake_token"] }
     },
     "gno:0x258667E543C913264388B33328337257aF208a8f": {
       "receivedPermissions": [
@@ -2866,7 +2915,8 @@
           "from": "gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d",
           "role": ".bridgeContract"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["hashiManager"] }
     },
     "gno:0x7a48Dac683DA91e4faa5aB13D91AB5fd170875bd": {
       "receivedPermissions": [
@@ -2952,26 +3002,34 @@
         }
       ]
     },
+    "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb": {
+      "unknownControl": { "unaccountedFields": ["bridgeContract"] }
+    },
     "gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb",
-          "description": "mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.",
-          "role": ".owner",
-          "via": [
-            { "address": "gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d" },
-            { "address": "gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59",
           "role": ".validatorContract"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["F_ADDR"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb",
+            "description": "mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.",
+            "role": ".owner",
+            "via": [
+              { "address": "gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d" },
+              { "address": "gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59" },
+              { "address": "gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008" }
+            ]
+          }
+        ]
+      }
     },
     "gno:0xAD93BffBC65002cC75AD2d5770d3AAfFdefd8D55": {
       "receivedPermissions": [
@@ -3011,7 +3069,16 @@
           "description": "mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "feeManager",
+          "forwardingRulesManager",
+          "gasLimitManager",
+          "mediatorContractOnOtherSide",
+          "tokenFactory"
+        ]
+      }
     }
   }
 }

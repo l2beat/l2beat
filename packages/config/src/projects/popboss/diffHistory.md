@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xc10b908a36e241cf861adb49de273daadd55f4e2
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: 9d0929a8
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1768984798
+- current timestamp: 1768984798
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768984798 (main branch discovery), not current.
+
+```diff
+    contract UpgradeExecutor (arb1:0x246bAB4F36095ABc74052Cc122c318298a9ef876) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RollupProxy (arb1:0x330F8fEB25f3427cABA32446728C36ae67f2135b) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","outbox","rollupEventInbox","sequencerInbox","validatorUtils","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract Bridge (arb1:0x53D82686BC9827fEc03bcEe661B37b855A18EcA9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"arb1:0x53D82686BC9827fEc03bcEe661B37b855A18EcA9","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract SequencerInbox (arb1:0x6eE94AD8057Fd7Ba4d47bb6278a261c8a9FD4E3f) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Outbox (arb1:0xa4270256B160C3Ebec2d6914a906c7EC38D8d072) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Inbox (arb1:0xEe30EfcaF812d10e1EFE25E9458f76a39DAD3239) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract ChallengeManager (arb1:0xf3224F90c0A6138209a9EbaFd1971AD1E04eEb0D) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      unknownControl:
++        {"unaccountedFields":["bridge","osp","resultReceiver","sequencerInbox"]}
+    }
+```
+
 Generated with discovered.json: 0x2c0186e7722da86edd6c071d8d3b1d945a2e60c8
 
 # Diff at Fri, 16 Oct 2026 05:36:52 GMT:

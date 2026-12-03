@@ -1,3 +1,190 @@
+Generated with discovered.json: 0xb87fd6bad293f15d0cdd159542cf0d1f086db35d
+
+# Diff at Thu, 03 Dec 2026 13:04:28 GMT:
+
+- id: 499c6728
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1793982680
+- current timestamp: 1793982680
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793982680 (main branch discovery), not current.
+
+```diff
+    contract LivenessModule (eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748) [gnosisSafeModules/LivenessModule] {
+    +++ description: used to remove members inactive for 3mo 8d while making sure that the threshold remains above 75%. If the number of members falls below 8, the eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92 takes ownership of the multisig
+      unknownControl:
++        {"unaccountedFields":["safe"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x05f23282FFDCA8286E4738C1aF79079f3d843750) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","disputeGameFactory","gasPayingToken","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x0CF7D3706a27CCE2017aEB11E8a9c8b5388c282C) [opstack/DisputeGameFactory] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them.
+      unknownControl:
++        {"unaccountedFields":["gameImpls"]}
+    }
+```
+
+```diff
+    contract LivenessGuard (eth:0x24424336F04440b1c28685a38303aC33C9D14a25) [gnosisSafeModules/LivenessGuard] {
+    +++ description: Modular contract to be used together with the LivenessModule. Tracks liveness / activity of Safe owners.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748","description":"can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.","role":".livenessGuard"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748","description":"can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.","role":".livenessGuard"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["safe"],"receivedPermissions":[{"permission":"interact","from":"eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748","description":"can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.","role":".livenessGuard","via":[{"address":"eth:0x24424336F04440b1c28685a38303aC33C9D14a25"}]}]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x2658723Bf70c7667De6B25F99fcce13A16D25d08) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract OptimismPortal2 (eth:0x26dB93F8b8b4f7016240af62F7730979d353f9A7) [opstack/OptimismPortal2] {
+    +++ description: The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the PermissionedDisputeGame.
+      unknownControl:
++        {"unaccountedFields":["disputeGameFactory","guardian","l2Sender","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x31B72D76FB666844C41EdF08dF0254875Dbb7edB) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","otherMessenger","portal","superchainConfig"]}
+    }
+```
+
+```diff
+    contract DelayedWETH (eth:0x31eFC2c8012c56E007E5Bdb8E5B7955D197C168e) [opstack/DelayedWETH] {
+    +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x3A44A3b263FB631cdbf25f339e2D29497511A81f) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract SuperchainProxyAdmin (eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract DeputyPauseModule (eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754) [opstack/DeputyPauseModule] {
+    +++ description: Allows eth:0x2fA150379bF32b6d79Eeb4ff9bD280E76049a87c, called the deputy pauser, to act on behalf of the eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92 if set as its Safe module.
+      unknownControl:
++        {"unaccountedFields":["foundationSafe","guardianSafe","superchainConfig"]}
+    }
+```
+
+```diff
+    contract AnchorStateRegistry (eth:0x7ad0d165B9607960AD850090DDd7B9eB381D9c1e) [opstack/AnchorStateRegistry] {
+    +++ description: Contains the latest confirmed state root that can be used as a starting point in a dispute game.
+      unknownControl:
++        {"unaccountedFields":["disputeGameFactory","superchainConfig"]}
+    }
+```
+
+```diff
+    contract L1ERC20TokenBridge (eth:0x9348AF23B01F2B517AFE8f29B3183d2Bb7d69Fcf) [lido/L1ERC20TokenBridge] {
+    +++ description: Escrow for custom external tokens that use the canonical bridge for messaging but are governed externally.
+      unknownControl:
++        {"unaccountedFields":["l1Token","l2Token","l2TokenBridge","messenger"]}
+    }
+```
+
+```diff
+    contract SuperchainConfig (eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C) [opstack/SuperchainConfig_expiry] {
+    +++ description: Used to manage global configuration values for multiple OP Chains within a single Superchain network. The SuperchainConfig contract manages individual pause states for each chain connected to it, as well as a global pause state for all chains. The guardian role can pause either separately, but each pause expires after 3 months if left untouched.
+      unknownControl:
++        {"unaccountedFields":["proxyAdminOwner"]}
+    }
+```
+
+```diff
+    contract SaferSafes (eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a) [gnosisSafeModules/SaferSafes] {
+    +++ description: A Gnosis Safe module combining LivenessModule and TimelockGuard. Provides liveness checks where a fallback owner can challenge and take over if Safe owners are unresponsive, plus optional timelock delays for transaction scheduling.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C","description":"Allowed to pause withdrawals. In op stack systems with a proof system, the Guardian can also blacklist dispute games and set the respected game type (permissioned / permissionless).","role":".guardian","via":[{"address":"eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2"},{"address":"eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03"},{"address":"eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748","condition":"if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."},{"address":"eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"receivedPermissions":[{"permission":"interact","from":"eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C","description":"Allowed to pause withdrawals. In op stack systems with a proof system, the Guardian can also blacklist dispute games and set the respected game type (permissioned / permissionless).","role":".guardian","via":[{"address":"eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2"},{"address":"eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03"},{"address":"eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748","condition":"if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."},{"address":"eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92"},{"address":"eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a"}]}]}
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0xc1dA06CC5DD5cE23bABa924463de7F762039252d) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","bridge"]}
+    }
+```
+
+```diff
+    contract L1OpUSDCBridgeAdapter (eth:0xE3622468Ea7dD804702B56ca2a4f88C0936995e6) [circle/L1OpUSDCBridgeAdapter] {
+    +++ description: Escrow for USDC that uses the canonical bridge for messaging but is governed externally.
+      unknownControl:
++        {"unaccountedFields":["LINKED_ADAPTER","MESSENGER","USDC"]}
+    }
+```
+
+```diff
+    contract L1OpEURCBridgeAdapter (eth:0xEb99c8c87c5e0C2dCb01E2A1E35AA01f5889F677) [circle/L1OpEURCBridgeAdapter] {
+    +++ description: Escrow for EURC that uses the canonical bridge for messaging but is governed externally.
+      unknownControl:
++        {"unaccountedFields":["EURC","LINKED_ADAPTER","MESSENGER"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xeC432c4F1d0E12737f3a42a459B84848Af979b2d) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x9348AF23B01F2B517AFE8f29B3183d2Bb7d69Fcf","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xb78222d308fb9aa3782433f28c61721c08419a21
 
 # Diff at Fri, 06 Nov 2026 16:32:34 GMT:

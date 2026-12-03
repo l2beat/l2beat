@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xcf4495fb6019e5a6d700562e9b5e06b94d380e5a
+
+# Diff at Thu, 03 Dec 2026 13:04:41 GMT:
+
+- id: 45d67fc3
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794558482
+- current timestamp: 1794558482
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794558482 (main branch discovery), not current.
+
+```diff
+    contract Moloch (eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E) [majeur/Moloch] {
+    +++ description: DAO of the Majeur framework. Holders of its shares vote on arbitrary calls, which the contract executes after the timelock. A proposal passes as soon as the quorum has voted with more votes for than against. Members can burn shares or loot for a pro-rata part of the treasury while ragequit is on.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"append the successor version of the app, which latest() then returns.","role":".steward"},{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"point the name anon.wei at any contract, which anon.wei.limo then serves.","role":".anonWeiOwner"},{"permission":"interact","from":"eth:0x00000051F365d898132f4ebF345Cd3968e02F288","description":"replace the URLs apps read from this registry, such as their RPC nodes, relay host and file mirrors, effective at their next read.","role":".owner"},{"permission":"interact","from":"eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12","description":"replace the RPC URLs apps read from this list, effective at their next read.","role":".owner"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"append the successor version of the app, which latest() then returns.","role":".steward"},{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"point the name anon.wei at any contract, which anon.wei.limo then serves.","role":".anonWeiOwner"},{"permission":"interact","from":"eth:0x00000051F365d898132f4ebF345Cd3968e02F288","description":"replace the URLs apps read from this registry, such as their RPC nodes, relay host and file mirrors, effective at their next read.","role":".owner"},{"permission":"interact","from":"eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12","description":"replace the RPC URLs apps read from this list, effective at their next read.","role":".owner"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["badges","loot","renderer","shares"],"receivedPermissions":[{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"append the successor version of the app, which latest() then returns.","role":".steward","via":[{"address":"eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E"}]},{"permission":"interact","from":"eth:0x0000000d42137547140b0812E1178F025e08bc49","description":"point the name anon.wei at any contract, which anon.wei.limo then serves.","role":".anonWeiOwner","via":[{"address":"eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E"}]},{"permission":"interact","from":"eth:0x00000051F365d898132f4ebF345Cd3968e02F288","description":"replace the URLs apps read from this registry, such as their RPC nodes, relay host and file mirrors, effective at their next read.","role":".owner","via":[{"address":"eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E"}]},{"permission":"interact","from":"eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12","description":"replace the RPC URLs apps read from this list, effective at their next read.","role":".owner","via":[{"address":"eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E"}]}]}
+    }
+```
+
 Generated with discovered.json: 0x1e1940d4ad17c0792828ce6dbb57bc0d20096cd4
 
 # Diff at Fri, 13 Nov 2026 13:04:12 GMT:

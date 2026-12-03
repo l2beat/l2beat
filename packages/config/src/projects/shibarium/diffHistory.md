@@ -1,3 +1,114 @@
+Generated with discovered.json: 0x22f2ddcd121be469e3fd2006851f6f97435e0bf7
+
+# Diff at Thu, 03 Dec 2026 13:04:39 GMT:
+
+- id: c28dd343
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    contract ERC1155Predicate (eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract MintableERC721Predicate (eth:0x03c77e03dB8183C8a9eFC178eC1Dfd98c1EfD665) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RootChainManager (eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82) [polygonposbridge/RootChainManager] {
+    +++ description: Main configuration contract to manage tokens, token types, escrows (predicates) for given token types. It also serves as an entry point for deposits and withdrawals effectively acting as a token router.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0x03c77e03dB8183C8a9eFC178eC1Dfd98c1EfD665","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0x98C831cFB18852f7deB3E3a970e907475b49730f","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0xc3897302aB4B42931cB4857050Fa60f53B775870","description":"move any tokens to or from the escrow.","role":".managersAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0x03c77e03dB8183C8a9eFC178eC1Dfd98c1EfD665","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0x98C831cFB18852f7deB3E3a970e907475b49730f","description":"move any tokens to or from the escrow.","role":".managersAC"},{"permission":"interact","from":"eth:0xc3897302aB4B42931cB4857050Fa60f53B775870","description":"move any tokens to or from the escrow.","role":".managersAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["ETHER_ADDRESS","PREDICATES","checkpointManagerAddress","childChainManagerAddress","stateSenderAddress"],"receivedPermissions":[{"permission":"interact","from":"eth:0x0057bed57066F61c64DACB395B38c6E1792e03B8","description":"move any tokens to or from the escrow.","role":".managersAC","via":[{"address":"eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82"}]},{"permission":"interact","from":"eth:0x03c77e03dB8183C8a9eFC178eC1Dfd98c1EfD665","description":"move any tokens to or from the escrow.","role":".managersAC","via":[{"address":"eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82"}]},{"permission":"interact","from":"eth:0x98C831cFB18852f7deB3E3a970e907475b49730f","description":"move any tokens to or from the escrow.","role":".managersAC","via":[{"address":"eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82"}]},{"permission":"interact","from":"eth:0xc3897302aB4B42931cB4857050Fa60f53B775870","description":"move any tokens to or from the escrow.","role":".managersAC","via":[{"address":"eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82"}]}]}
+    }
+```
+
+```diff
+    contract EventsHub (eth:0x12185669Dac70749f717247971E0B8819b2e472e) [polygonposbridge/EventsHub] {
+    +++ description: Emits staking events on behalf of the StakeManager and the validator share contracts.
+      unknownControl:
++        {"unaccountedFields":["registry"]}
+    }
+```
+
+```diff
+    contract WithdrawalManager (eth:0x5F683665ca87dbC3D1358913da80e3C71c328Fb0) [shibarium/WithdrawManager] {
+    +++ description: Contract handling users’ withdrawal finalization for tokens escrowed in DepositManager. It has blacklisting support.
+      unknownControl:
++        {"reasons":["no_upgrade_permission"],"unaccountedFields":["exitNft"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x5F683665ca87dbC3D1358913da80e3C71c328Fb0","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064) [polygonposbridge/StakeManager_shibarium] {
+    +++ description: Main configuration contract to manage stakers and their voting power and validate checkpoint signatures. After the shibarium hack, this contract also includes a validator blacklist managed by eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06.
+      unknownControl:
++        {"unaccountedFields":["NFTContract","eventsHub","extensionCode","getRegistry","logger","ownerOf","registry","rootChain","token","validatorShareFactory"]}
+    }
+```
+
+```diff
+    contract ERC20Predicate (eth:0x6Aca26bFCE7675FF71C734BF26C8c0aC4039A4Fa) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract DepositManager (eth:0x885fcE983b6a01633f764325B8c3c5D31032C995) [polygonposbridge/DepositManager] {
+    +++ description: Contract to deposit and escrow ETH, ERC20 or ERC721 tokens.
+      unknownControl:
++        {"unaccountedFields":["childChain","governance","registry","rootChain","stateSender"]}
+    }
+```
+
+```diff
+    contract ERC721Predicate (eth:0x98C831cFB18852f7deB3E3a970e907475b49730f) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract EtherPredicate (eth:0xc3897302aB4B42931cB4857050Fa60f53B775870) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RootChain (eth:0xd46042f503B8Ec0A166af8C0BFbB0a3C562353F9) [polygonposbridge/RootChain] {
+    +++ description: Contract storing chain checkpoints. Note that validity of these checkpoints is not verified, it is assumed to be valid if signed by 2/3 of the validators.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
 Generated with discovered.json: 0x51411027372923b505e28b7175c04a4d5599557d
 
 # Diff at Fri, 16 Oct 2026 15:41:18 GMT:

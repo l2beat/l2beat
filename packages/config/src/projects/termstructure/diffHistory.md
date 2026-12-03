@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x86ebefff2e2b4905ddbebd98dd772a7f9b4dd625
+
+# Diff at Thu, 03 Dec 2026 13:04:41 GMT:
+
+- id: 5c1075b2
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1722945083
+- current timestamp: 1722945083
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1722945083 (main branch discovery), not current.
+
+```diff
+    contract ZkTrueUp (eth:0x09E01425780094a9754B2bd8A3298f73ce837CF9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["no_upgrade_permission"],"unaccountedFields":["accessControl","getAaveV3Pool","getEvacuVerifier","getInsuranceAddr","getPoseidonUnit2","getTreasuryAddr","getVaultAddr","getVerifier","getWETH","owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x09E01425780094a9754B2bd8A3298f73ce837CF9","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xf088d92f7d5364bc5891da774ec16d1320151ef4
 
 # Diff at Fri, 27 Nov 2026 15:22:02 GMT:

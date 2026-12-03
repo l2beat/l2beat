@@ -1,3 +1,122 @@
+Generated with discovered.json: 0x035f3dc32c06c38380605eebd7e0efd05bb4f224
+
+# Diff at Thu, 03 Dec 2026 13:04:18 GMT:
+
+- id: cc593c8d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1790850905
+- current timestamp: 1790850905
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850905 (main branch discovery), not current.
+
+```diff
+    contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin"},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"transfer mastership.","role":".getMaster","via":[{"address":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190"}]},{"permission":"upgrade","from":"arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F","role":"admin","via":[{"address":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190"}]},{"permission":"upgrade","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","role":".getMaster","via":[{"address":"arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkLink Main (arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a) [apex-omni/ZkLink_main] {
+    +++ description: The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin"},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"interact","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","description":"transfer mastership.","role":".getMaster","via":[{"address":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD"}]},{"permission":"upgrade","from":"base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563","role":"admin","via":[{"address":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD"}]},{"permission":"upgrade","from":"base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7","role":".getMaster","via":[{"address":"base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkLink Base (base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin"},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"interact","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","description":"transfer mastership.","role":".getMaster","via":[{"address":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C"}]},{"permission":"upgrade","from":"bnb:0x1202e0557A23531D09015C802e993d6423685FfB","role":"admin","via":[{"address":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C"}]},{"permission":"upgrade","from":"bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9","role":".getMaster","via":[{"address":"bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkLink BNB (bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract ZkLink Ethereum (eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster"},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"interact","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","description":"transfer mastership.","role":".getMaster","via":[{"address":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753"}]},{"permission":"upgrade","from":"eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82","role":".getMaster","via":[{"address":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753"}]},{"permission":"upgrade","from":"eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba","role":"admin","via":[{"address":"eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","description":"transfer mastership.","role":".getMaster"},{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin"},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"interact","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","description":"transfer mastership.","role":".getMaster","via":[{"address":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059"}]},{"permission":"upgrade","from":"mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0","role":"admin","via":[{"address":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059"}]},{"permission":"upgrade","from":"mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c","role":".getMaster","via":[{"address":"mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkLink Mantle (mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
 Generated with discovered.json: 0xa58c0b31225ac959737fb15038b308687ff66624
 
 # Diff at Thu, 01 Oct 2026 14:18:28 GMT:

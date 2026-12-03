@@ -1,3 +1,58 @@
+Generated with discovered.json: 0xf06edcdf73249a8ae59a705ee6cb4f24f7890068
+
+# Diff at Thu, 03 Dec 2026 13:04:25 GMT:
+
+- id: 1d74006f
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796035337
+- current timestamp: 1796035337
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796035337 (main branch discovery), not current.
+
+```diff
+    contract HinkalFactory (eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c) [hinkal/HinkalFactory] {
+    +++ description: One-time deployer of the Hinkal contract from creation code stored in chunks. It keeps the DEFAULT_ADMIN_ROLE it received on Hinkal, and no function of it uses the role or deploys again.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"grant and revoke DEFAULT_ADMIN_ROLE.","role":".defaultAdmins"},{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"register or replace the external action contract for any externalActionId, which receives shielded funds during external transactions.","role":".defaultAdmins"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"grant and revoke DEFAULT_ADMIN_ROLE.","role":".defaultAdmins"},{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"register or replace the external action contract for any externalActionId, which receives shielded funds during external transactions.","role":".defaultAdmins"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["hinkal","owner"],"receivedPermissions":[{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"grant and revoke DEFAULT_ADMIN_ROLE.","role":".defaultAdmins","via":[{"address":"eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c"}]},{"permission":"interact","from":"eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4","description":"register or replace the external action contract for any externalActionId, which receives shielded funds during external transactions.","role":".defaultAdmins","via":[{"address":"eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c"}]}]}
+    }
+```
+
+```diff
+    contract Emporium (eth:0x795884e56c58D4fF1B26Eb1494F39FcfB38917a1) [hinkal/Emporium] {
+    +++ description: Upgradeable Hinkal external action. It runs a batch of calls with shielded funds, or through a public account's HinkalWallet when that account signed the batch, pays the relayer and returns the resulting token balances to Hinkal.
+      unknownControl:
++        {"unaccountedFields":["hinkalHelper"]}
+    }
+```
+
+```diff
+    contract ReceiveVaultFactory (eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd) [hinkal/ReceiveVaultFactory] {
+    +++ description: Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed.
+      unknownControl:
++        {"unaccountedFields":["hinkal","hinkalHelper"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0xF04310839973454155d9886a4023451F8D3Db7D0) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 6h.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x89bb4e896772a9e65eaec0d7ac50c78b2d8543e7
 
 # Diff at Mon, 30 Nov 2026 10:43:22 GMT:

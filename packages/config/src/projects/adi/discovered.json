@@ -3390,7 +3390,7 @@
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
   "usedBlockNumbers": { "ethereum": 26549007 },
-  "permissionsConfigHash": "0x0b13ec7bc27d3e39c9ad5827cbb117066eea60f5fe15484a8c8b7dd4b166f8a4",
+  "permissionsConfigHash": "0x8414a0d7fba16a854d0480bc998e41bfb8747ff9444f523e4810695bc4acb710",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [
@@ -3401,6 +3401,53 @@
           "role": ".executorVTL"
         }
       ]
+    },
+    "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B": {
+      "unknownControl": {
+        "reasons": ["no_upgrade_permission"],
+        "unaccountedFields": [
+          "getBaseToken",
+          "getBridgehub",
+          "getChainTypeManager",
+          "getDAValidatorPair",
+          "getRollupDAManager",
+          "getVerifier"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
+    "eth:0x0A0F8912162Ff83A036883dbaDA42efF647a3065": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ASSET_ROUTER",
+          "L1_NULLIFIER",
+          "WETH_TOKEN",
+          "bridgedTokenBeacon",
+          "l1AssetTracker"
+        ]
+      }
     },
     "eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8": {
       "directlyReceivedPermissions": [
@@ -3433,6 +3480,17 @@
         }
       ]
     },
+    "eth:0x30772842503C6aBE16A25C80659D7F43A53a5e9c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "MESSAGE_ROOT",
+          "NATIVE_TOKEN_VAULT",
+          "chainAssetHandler"
+        ]
+      }
+    },
     "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C": {
       "directlyReceivedPermissions": [
         {
@@ -3441,6 +3499,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x513182dEA2E2cC9F9d42B023c3c26f792C22861d": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
     },
     "eth:0x5CcF89Ba204457129E6250B2570d77DbA790366a": {
       "receivedPermissions": [
@@ -3451,6 +3512,16 @@
           "role": ".tokenMultiplierSetter"
         }
       ]
+    },
+    "eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "MESSAGE_ROOT",
+          "l1AssetRouter",
+          "l1NativeTokenVault"
+        ]
+      }
     },
     "eth:0x658Ad9977ebA17e2596841E5745617f6b1c5Fb8b": {
       "receivedPermissions": [
@@ -3477,6 +3548,26 @@
           "role": ".precommitterVTL"
         }
       ]
+    },
+    "eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "CHAIN_ASSET_HANDLER"]
+      }
+    },
+    "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetRouter",
+          "chainAssetHandler",
+          "chainRegistrationSender",
+          "chainTypeManagers",
+          "chainsCreated",
+          "getAllZKChains",
+          "l1CtmDeployer",
+          "messageRoot",
+          "sharedBridge"
+        ]
+      }
     },
     "eth:0x8140aBB60c9AfB5241D90af948Cfa7644b2D3217": {
       "directlyReceivedPermissions": [
@@ -3604,6 +3695,11 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x924E0145347243a94C5C69e372Ca52c77f8e6CF1": {
+      "unknownControl": {
+        "unaccountedFields": ["ASSET_ROUTER", "BRIDGEHUB", "MESSAGE_ROOT"]
+      }
     },
     "eth:0x95f0c748f60624ddAd536d979993fA23FD86021a": {
       "receivedPermissions": [
@@ -3912,14 +4008,29 @@
       ]
     },
     "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
           "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
           "role": ".validators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["BRIDGE_HUB", "rolesVTL"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B",
+            "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
+            "role": ".validators",
+            "via": [
+              { "address": "eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9": {
       "receivedPermissions": [
@@ -3940,6 +4051,26 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xaCD4a320f8a45abE71756B85DF519201d041EA5f": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "L1_ASSET_ROUTER", "owner"]
+      }
+    },
+    "eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
+    },
+    "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "L1_WETH_TOKEN",
+          "legacyBridge",
+          "nativeTokenVault",
+          "owner"
+        ]
+      }
     }
   }
 }

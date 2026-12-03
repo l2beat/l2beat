@@ -1,3 +1,254 @@
+Generated with discovered.json: 0xa0a89cd5681a6a535bcf958cc5b4c4371a3495ff
+
+# Diff at Thu, 03 Dec 2026 13:04:23 GMT:
+
+- id: b9520ee1
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794868372
+- current timestamp: 1794868372
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868372 (main branch discovery), not current.
+
+```diff
+    contract AuctionManager (eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9) [etherfi/AuctionManager] {
+    +++ description: Node-operator bid auction: operators post bids that are consumed when validators are assigned to them.
+      unknownControl:
++        {"unaccountedFields":["blacklister","nodeOperatorManager","roleRegistry","stakingManagerContractAddress","treasury"]}
+    }
+```
+
+```diff
+    contract EtherFiAdmin (eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705) [etherfi/EtherFiAdmin] {
+    +++ description: Executor that validates and applies EtherFiOracle reports (rebase, withdrawal finalization, validator approvals) subject to per-task bounds.
+      unknownControl:
++        {"unaccountedFields":["auctionManager","etherFiNodesManager","etherFiOracle","liquidityPool","priorityWithdrawalQueue","roleRegistry","stakingManager","withdrawRequestNft"]}
+    }
+```
+
+```diff
+    contract EtherFiRestaker (eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf) [etherfi/EtherFiRestaker] {
+    +++ description: Routes protocol ETH/LSTs into EigenLayer restaking and Lido withdrawals. EigenLayer and Lido contracts are external dependencies.
+      unknownControl:
++        {"unaccountedFields":["eigenLayerDelegationManager","eigenLayerStrategyManager","etherFiRedemptionManager","lido","lidoWithdrawalQueue","liquidityPool","liquifier","rateLimiter","rewardsCoordinator","roleRegistry"]}
+    }
+```
+
+```diff
+    contract AvsOperatorManager (eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a) [etherfi/AvsOperatorManager] {
+    +++ description: Deploys and controls per-AVS operator contracts (behind a beacon) for EigenLayer AVS registration. EigenLayer core is external.
+      unknownControl:
++        {"unaccountedFields":["avsDirectory","avsNodeRunner","delegationManager","ecdsaSigner","roleRegistry","upgradableBeacon"]}
+    }
+```
+
+```diff
+    contract StakingManager (eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d) [etherfi/StakingManager] {
+    +++ description: Registers validators and creates EtherFiNode instances (behind a beacon), with or without an EigenLayer EigenPod. Batches beacon-chain deposits from LiquidityPool ETH, binding withdrawal credentials to the node's EigenPod or, for a node without a pod, to the node itself.
+      unknownControl:
++        {"unaccountedFields":["auctionManager","depositContractEth2","etherFiNodeBeacon","etherFiNodesManager","getEtherFiNodeBeacon","implementation","liquidityPool","roleRegistry"]}
+    }
+```
+
+```diff
+    contract LiquidityPool (eth:0x308861A430be4cce5502d0A12724771Fc6DaF216) [etherfi/LiquidityPool] {
+    +++ description: The protocol hub and ETH custodian. Holds pooled ETH, mints/burns eETH, prices shares, routes deposits to validators via StakingManager and serves withdrawals through the WithdrawRequestNFT queue and the EtherFiRedemptionManager buffer.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","etherFiAdminContract","etherFiRedemptionManager","feeRecipient","liquifier","membershipManager","nodesManager","priorityWithdrawalQueue","roleRegistry","stakingManager","withdrawRequestNFT"]}
+    }
+```
+
+```diff
+    contract PriorityWithdrawalQueue (eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA) [etherfi/PriorityWithdrawalQueue] {
+    +++ description: Priority lane of the withdrawal system for privileged/large redemptions.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","liquidityPool","roleRegistry","weETH"]}
+    }
+```
+
+```diff
+    contract eETH (eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2) [etherfi/eETH] {
+    +++ description: Rebasing liquid staking token. Balances are shares × the LiquidityPool exchange rate and total supply tracks pooled ETH. Only the LiquidityPool can mint and burn.
+      unknownControl:
++        {"unaccountedFields":["blacklister","liquidityPool","rateLimiter","roleRegistry"]}
+    }
+```
+
+```diff
+    contract MembershipManager (eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000) [etherfi/MembershipManager] {
+    +++ description: Manages membership NFTs recording loyalty points and tiers for depositors.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","liquidityPool","membershipNFT","roleRegistry"]}
+    }
+```
+
+```diff
+    contract RevokeAdmin (eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e) [etherfi/RevokeAdmin] {
+    +++ description: Contract that can revoke admin and other roles in an emergency.
+      unknownControl:
++        {"unaccountedFields":["roleRegistry"]}
+    }
+```
+
+```diff
+    contract Blacklister (eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18) [etherfi/Blacklister] {
+    +++ description: Holds the blacklist consulted by eETH/weETH transfers.
+      unknownControl:
++        {"unaccountedFields":["roleRegistry"]}
+    }
+```
+
+```diff
+    contract EtherFiOracle (eth:0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41) [etherfi/EtherFiOracle] {
+    +++ description: Committee oracle: members submit periodic reports (beacon balances, rewards, withdrawal amounts) that reach consensus before EtherFiAdmin applies them.
+      unknownControl:
++        {"unaccountedFields":["etherFiAdmin","roleRegistry"]}
+    }
+```
+
+```diff
+    contract RoleRegistry (eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9) [etherfi/RoleRegistry] {
+    +++ description: Central access-control registry: named roles gate privileged functions across the protocol. Role membership is read live.
+      unknownControl:
++        {"unaccountedFields":["revokeAdmin"]}
+    }
+```
+
+```diff
+    contract EtherFiRateLimiter (eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8) [etherfi/EtherFiRateLimiter] {
+    +++ description: Shared rate limiter that bounds sensitive flows (e.g. withdrawals) per epoch.
+      unknownControl:
++        {"unaccountedFields":["eETH","roleRegistry","weETH"]}
+    }
+```
+
+```diff
+    contract CumulativeMerkleDrop (eth:0x6Db24Ee656843E3fE03eb8762a54D86186bA6B64) [etherfi/CumulativeMerkleDrop] {
+    +++ description: Distributor for cumulative Merkle-based claims of KING reward tokens.
+      unknownControl:
++        {"unaccountedFields":["endpoint","oftAdapter","token"]}
+    }
+```
+
+```diff
+    contract EtherFiRewardsRouter (eth:0x73f7b1184B5cD361cC0f7654998953E2a251dd58) [etherfi/EtherFiRewardsRouter] {
+    +++ description: Routes execution-layer/consensus rewards ETH back to the LiquidityPool and treasury.
+      unknownControl:
++        {"unaccountedFields":["liquidityPool","roleRegistry","treasury"]}
+    }
+```
+
+```diff
+    contract WithdrawRequestNFT (eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c) [etherfi/WithdrawRequestNFT] {
+    +++ description: The eETH withdrawal queue. Burning eETH mints an NFT claim that the oracle and admin finalize, after which holders redeem it for ETH.
+      unknownControl:
++        {"unaccountedFields":["blacklister","etherFiAdmin","liquidityPool","roleRegistry"]}
+    }
+```
+
+```diff
+    contract RestakingRewardsRouter (eth:0x89E45081437c959A827d2027135bC201Ab33a2C8) [etherfi/RestakingRewardsRouter] {
+    +++ description: Routes EigenLayer restaking rewards to their recipients. The reward token is external.
+      unknownControl:
++        {"unaccountedFields":["liquidityPool","recipientAddress","rewardTokenAddress","roleRegistry"]}
+    }
+```
+
+```diff
+    contract EtherFiNodesManager (eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F) [etherfi/EtherFiNodesManager] {
+    +++ description: Manages the fleet of EtherFiNode contracts: resolves each node's withdrawal-credential target (its EigenPod, or the node itself if it has none), forwards whitelisted EigenLayer and external calls, submits EIP-7002 exit and EIP-7251 consolidation requests and sweeps node ETH to the LiquidityPool.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ETH_STRATEGY_ADDRESS","rateLimiter","roleRegistry","stakingManager"]}
+    }
+```
+
+```diff
+    contract CumulativeMerkleRewardsDistributor (eth:0x9A8c5046a290664Bf42D065d33512fe403484534) [etherfi/CumulativeMerkleRewardsDistributor] {
+    +++ description: Cumulative Merkle distributor for protocol rewards.
+      unknownControl:
++        {"unaccountedFields":["ETH_ADDRESS","roleRegistry"]}
+    }
+```
+
+```diff
+    contract Liquifier (eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F) [etherfi/Liquifier] {
+    +++ description: Accepts whitelisted liquid staking tokens and restaked positions in exchange for eETH, later unwinding them to ETH.
+      unknownControl:
++        {"unaccountedFields":["blacklister","etherfiRestaker","l1SyncPool","lido","lidoWithdrawalQueue","liquidityPool","roleRegistry","stEthPriceFeed","stEth_Eth_Pool"]}
+    }
+```
+
+```diff
+    contract MembershipNFT (eth:0xb49e4420eA6e35F98060Cd133842DbeA9c27e479) [etherfi/MembershipNFT] {
+    +++ description: ERC-1155 membership NFT recording loyalty and tier points.
+      unknownControl:
++        {"unaccountedFields":["blacklister","liquidityPool","membershipManager","roleRegistry"]}
+    }
+```
+
+```diff
+    contract EtherfiOFTAdapterUpgradeable (eth:0xcd2eb13D6831d4602D80E5db9230A57596CDCA63) [etherfi/EtherfiOFTAdapterUpgradeable] {
+    +++ description: LayerZero OFT lock-box for weETH: locks mainnet weETH against cross-chain mint/burn. The LayerZero endpoint is external.
+      unknownControl:
++        {"unaccountedFields":["endpoint","owner","token"]}
+    }
+```
+
+```diff
+    contract weETH (eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee) [etherfi/weETH] {
+    +++ description: Non-rebasing wrapper of eETH. wrap() and unwrap() convert at the LiquidityPool rate. getRate() returns the eETH-per-weETH price.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","liquidityPool","roleRegistry"]}
+    }
+```
+
+```diff
+    contract DepositAdapter (eth:0xcfC6d9Bd7411962Bfe7145451A7EF71A24b6A7A2) [etherfi/DepositAdapter] {
+    +++ description: User-facing helper that wraps ETH and accepted liquid staking tokens into weETH in one call.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","liquidityPool","liquifier","roleRegistry","stETH","wETH","weETH","wstETH"]}
+    }
+```
+
+```diff
+    contract NodeOperatorManager (eth:0xd5edf7730ABAd812247F6F54D7bd31a52554e35E) [etherfi/NodeOperatorManager] {
+    +++ description: Registry of permissioned node operators and their key/bid allowances.
+      unknownControl:
++        {"unaccountedFields":["auctionManagerContractAddress","roleRegistry"]}
+    }
+```
+
+```diff
+    contract EtherfiL1SyncPoolETH (eth:0xD789870beA40D056A4d26055d0bEFcC8755DA146) [etherfi/EtherfiL1SyncPoolETH] {
+    +++ description: L1 side of the cross-chain deposit sync pool: mints eETH against ETH bridged from L2s via LayerZero. The endpoint is external.
+      unknownControl:
++        {"unaccountedFields":["_roleRegistry","endpoint","getEEth","getLiquifier","getLockBox","getTokenOut","owner"]}
+    }
+```
+
+```diff
+    contract EtherFiRedemptionManager (eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0) [etherfi/EtherFiRedemptionManager] {
+    +++ description: Instant-redemption buffer: swaps eETH/weETH for ETH from a liquidity buffer at a fee, bypassing the withdrawal queue up to available liquidity.
+      unknownControl:
++        {"unaccountedFields":["ETH_ADDRESS","blacklister","eEth","etherFiRestaker","lido","liquidityPool","priorityWithdrawalQueue","roleRegistry","stEthPriceFeed","treasury","weEth"]}
+    }
+```
+
+```diff
+    contract WeETHWithdrawAdapter (eth:0xFbfe6b9cEe0E555Bad7e2E7309EFFC75200cBE38) [etherfi/WeETHWithdrawAdapter] {
+    +++ description: Helper that lets a holder go from weETH directly into the eETH withdrawal queue in one transaction.
+      unknownControl:
++        {"unaccountedFields":["blacklister","eETH","liquidityPool","roleRegistry","weETH"]}
+    }
+```
+
 Generated with discovered.json: 0xa610ef12738b22bddec80deb3daa8e978e2783ec
 
 # Diff at Mon, 16 Nov 2026 22:34:18 GMT:

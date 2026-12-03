@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x0ff746e739a517f16d4d7395a9f90b84563f84e6
+
+# Diff at Thu, 03 Dec 2026 13:04:24 GMT:
+
+- id: 0a4c6089
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1784123940
+- current timestamp: 1784123940
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1784123940 (main branch discovery), not current.
+
+```diff
+    contract FuelERC20Gateway (eth:0xa4cA04d02bfdC3A2DF56B9b6994520E69dF43F67) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","fuelMessagePortal"]}
+    }
+```
+
+```diff
+    contract FuelMessagePortal (eth:0xAEB0c00D0125A8a788956ade4f4F12Ead9f65DDf) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","fuelChainStateContract"]}
+    }
+```
+
+```diff
+    contract FuelChainState (eth:0xf3D20Db1D16A4D0ad2f280A5e594FF3c7790f130) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x65ea7362e7ff74f58235e928c0fb21b1cd2c5128
 
 # Diff at Wed, 15 Jul 2026 14:00:21 GMT:

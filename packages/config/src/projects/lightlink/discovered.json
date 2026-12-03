@@ -1105,17 +1105,42 @@
     "opstack/L1StandardBridge": "0xe12a1d11b528a86198802d42c94a6960c55724bcfaf859346be9755694a1c641"
   },
   "usedBlockNumbers": { "ethereum": 22208513 },
-  "permissionsConfigHash": "0xf2458fd7b816465277eb1f2376cfb2fb43ed2c08fe7b6a822807a90d26dc59c9",
+  "permissionsConfigHash": "0x7c1bd3c797cebb6f9320d0e42fdd478bcb23359282667d247d2cfd7fcf7ce379",
   "permissions": {
+    "eth:0x1c1271bEE8556918092dA9238FcC77ee8be4b5Cd": {
+      "unknownControl": {
+        "unaccountedFields": ["chain", "chainOracle", "defender"]
+      }
+    },
+    "eth:0x2fbD45A4B57379492450c3D5a8fdcaD68336DB04": {
+      "unknownControl": {
+        "unaccountedFields": ["canonicalStateChain", "rlpReader"]
+      }
+    },
     "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x624631881655a310adcF0d1336658Cc977609b72",
           "description": "can remove and add validators, update their voting power, and change the required threshold.",
           "role": ".multisig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMemberByIndex", "getMembers"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x624631881655a310adcF0d1336658Cc977609b72",
+            "description": "can remove and add validators, update their voting power, and change the required threshold.",
+            "role": ".multisig",
+            "via": [
+              { "address": "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x514F8211B64f0620349659DeaDB5911a9896E7EC": {
       "receivedPermissions": [
@@ -1126,6 +1151,20 @@
           "role": ".publisher"
         }
       ]
+    },
+    "eth:0x624631881655a310adcF0d1336658Cc977609b72": {
+      "unknownControl": {
+        "unaccountedFields": ["getMultisig", "getValidators"]
+      }
+    },
+    "eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9": {
+      "unknownControl": { "unaccountedFields": ["bridgeRegistry"] }
+    },
+    "eth:0x65E325A22c0F519041db69F5693EbAc3b4AE71bE": {
+      "unknownControl": { "unaccountedFields": ["challenge"] }
+    },
+    "eth:0x670E1C42A7A5962348138110E3ede3F422c10e2f": {
+      "unknownControl": { "unaccountedFields": ["optimismPortal"] }
     },
     "eth:0x8D43A0d17F9883ED0b2Ddf89761d3cc74a5fC6C7": {
       "receivedPermissions": [
@@ -1183,6 +1222,30 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xA30eAe91b9184Bb5e14b86Dd10d463F67c699C38": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "otherMessenger",
+          "portal"
+        ]
+      }
+    },
+    "eth:0xB1Fb5A59A738c2df565d79572b0D6f348aE7cADE": {
+      "unknownControl": { "unaccountedFields": ["l2Oracle", "l2Sender"] }
+    },
+    "eth:0xc7a7199bb5F0aA7B54eca90fC793Ec83E5683b0c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge"
+        ]
+      }
     }
   }
 }

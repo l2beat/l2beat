@@ -2712,7 +2712,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 513140036 },
-  "permissionsConfigHash": "0x2a1ba333e1c4b92da67f4aa90520f6b79755f8f17d61d708cb10e1307871ad01",
+  "permissionsConfigHash": "0xa5399b4b1b16d7bfa59da04be36abcee76afa275051e8e10c257d3fad79f4fd1",
   "permissions": {
     "arb1:0x000d8C5A70B8805DF02f409F2715d05B9A63E871": {
       "directlyReceivedPermissions": [
@@ -2801,7 +2801,21 @@
           "from": "arb1:0xC47DacFbAa80Bd9D8112F4e8069482c2A3221336",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "arb1:0x1E400568AD4840dbE50FB32f306B842e9ddeF726": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0x22CCA5Dc96a4Ac1EC32c9c7C5ad4D66254a24C35": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
     },
     "arb1:0x25EA41f0bDa921a0eBf48291961B1F10b59BC6b8": {
       "receivedPermissions": [
@@ -2825,6 +2839,19 @@
           ]
         }
       ]
+    },
+    "arb1:0x36aDe24988E4C47602e38BD9a0Bd89031eF807a8": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0x3a3f62034a42a35eA1686B199bB73006aa525eE4": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
     },
     "arb1:0x4972A8EF186Ee42A14Cdd3c47f52ec06a6dc495E": {
       "receivedPermissions": [
@@ -2935,6 +2962,11 @@
         }
       ]
     },
+    "arb1:0x68D78D1E81379EfD9C61f8E9131D52CE571AF4fD": {
+      "unknownControl": {
+        "unaccountedFields": ["esXaiBeacon", "keyBucketBeacon", "poolBeacon"]
+      }
+    },
     "arb1:0x754286508D57Fae1256bC288461E075552175CBa": {
       "receivedPermissions": [
         {
@@ -3004,6 +3036,19 @@
         }
       ]
     },
+    "arb1:0x7dd8A76bdAeBE3BBBaCD7Aa87f1D4FDa1E60f94f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0x7f910C718bAF6698FBF9b56e047ECd52d157bAD6": {
       "receivedPermissions": [
         {
@@ -3016,6 +3061,23 @@
           ]
         }
       ]
+    },
+    "arb1:0x995a9d3ca121D48d21087eDE20bc8acb2398c8B1": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0xC47DacFbAa80Bd9D8112F4e8069482c2A3221336": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
     },
     "arb1:0xD88c8E0aE21beA6adE41A41130Bb4cd43e6b1723": {
       "directlyReceivedPermissions": [
@@ -3051,6 +3113,42 @@
         }
       ]
     },
+    "arb1:0xF9E08660223E2dbb1c0b28c82942aB6B5E38b8E5": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "deployerAddress",
+          "esXaiAddress",
+          "nodeLicenseAddress",
+          "refereeAddress",
+          "xaiVotingAddress"
+        ]
+      }
+    },
+    "arb1:0xaE21fDA3de92dE2FDAF606233b2863782Ba046F9": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "arb1:0xb591cE747CF19cF30e11d656EB94134F523A9e77": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
+    },
+    "arb1:0xbc14d8563b248B79689ECbc43bBa53290e0b6b66": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "esXaiAddress",
+          "fundsReceiver",
+          "refereeAddress",
+          "refereeCalculationsAddress",
+          "usdcAddress",
+          "xaiAddress"
+        ]
+      }
+    },
     "arb1:0xc7185e37A4aB4Af0E77bC08249CD2590AE3E1b51": {
       "receivedPermissions": [
         {
@@ -3063,6 +3161,19 @@
           ]
         }
       ]
+    },
+    "arb1:0xfD41041180571C5D371BEA3D9550E55653671198": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "esXaiAddress",
+          "gasSubsidyRecipient",
+          "nodeLicenseAddress",
+          "poolFactoryAddress",
+          "refereeCalculationsAddress",
+          "rollupAddress",
+          "xaiAddress"
+        ]
+      }
     }
   }
 }

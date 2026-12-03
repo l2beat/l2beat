@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x1c7468577c7383c329aab6fefb6b22ac71c89599
+
+# Diff at Thu, 03 Dec 2026 13:04:26 GMT:
+
+- id: b19e35ed
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1782118661
+- current timestamp: 1782118661
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782118661 (main branch discovery), not current.
+
+```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gasCollector"]}
+    }
+```
+
+```diff
+    contract RootAxelarBridgeAdaptor (eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gasService","gateway","initializerAddress","rootBridge"]}
+    }
+```
+
+```diff
+    contract StarkExchange (eth:0x5FDCCA53617f4d2b9134B29090C87D01058e27e9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["HOLDER_1_ETH","HOLDER_2_ETH","HOLDER_3_ETH","HOLDER_4_ETH","HOLDER_5_ETH","HOLDER_6_ETH","HOLDER_7_ETH","NATIVE_ETH","rootSenderAdapter","zkEVMBridge","zkEVMWithdrawalProcessor"]}
+    }
+```
+
+```diff
+    contract RootERC20BridgeFlowRate (eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["NATIVE_ETH","NATIVE_IMX","childETHToken","childTokenTemplate","initializerAddress","rootBridgeAdaptor","rootIMXToken","rootWETHToken"]}
+    }
+```
+
 Generated with discovered.json: 0x9aa4441dc923885b9e4a7c9bc5053fe8b98f8f3f
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

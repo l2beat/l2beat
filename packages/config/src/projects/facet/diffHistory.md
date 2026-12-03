@@ -1,3 +1,52 @@
+Generated with discovered.json: 0xdb5066979cf120ef89ade418c28ad9310000e9a4
+
+# Diff at Thu, 03 Dec 2026 13:04:23 GMT:
+
+- id: 3d4096d3
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1795535453
+- current timestamp: 1795535453
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795535453 (main branch discovery), not current.
+
+```diff
+    contract FacetSafeModule (eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF) [facet/FacetSafeModule] {
+    +++ description: Module that allows the Safe to send Facet transactions.
+      unknownControl:
++        {"unaccountedFields":["facetProxyAddress"]}
+    }
+```
+
+```diff
+    external contract (eth:0xDB866fD9241cd32851Df760c1Ec536f3199B22cE) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE","description":"can set the whitelisted proposers.","role":".owner","via":[{"address":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525","role":".GnosisSafe_modules"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (facet:0x4200000000000000000000000000000000000018) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"facet:0x4200000000000000000000000000000000000016","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x82165d8209e51f8bc89149ed67bbbc108936ebfc
 
 # Diff at Tue, 24 Nov 2026 15:53:22 GMT:

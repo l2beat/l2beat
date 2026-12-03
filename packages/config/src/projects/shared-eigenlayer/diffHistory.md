@@ -1,3 +1,286 @@
+Generated with discovered.json: 0x20cd08a12f16e3b9fa414f621730ff0c330fad25
+
+# Diff at Thu, 03 Dec 2026 13:04:34 GMT:
+
+- id: ee4916f0
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794868373
+- current timestamp: 1794868373
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794868373 (main branch discovery), not current.
+
+```diff
+    contract swETH-Strategy (eth:0x0Fe4F44beE93503346A3Ac9EE5A26b130a5796d6) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract TaskMailbox (eth:0x132b466d9d5723531F68797519DfED701aC2C749) [eigenlayer/TaskMailbox] {
+    +++ description: Task lifecycle manager where users create tasks with fee payments directed at specific executor operator sets, and executors submit results verified via BN254 or ECDSA certificate verification, with fee distribution on successful verification and refunds on task expiration.
+      unknownControl:
++        {"unaccountedFields":["BN254_CERTIFICATE_VERIFIER","ECDSA_CERTIFICATE_VERIFIER","feeSplitCollector","owner"]}
+    }
+```
+
+```diff
+    contract AVSDirectory (eth:0x135DDa560e946695d6f155dACaFC6f1F25C1F5AF) [eigenlayer/AVSDirectory] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["avs","delegation","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    contract ankrETH-Strategy (eth:0x13760F50a9d7377e4F20CB8CF9e4c26586c658ff) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract rETH-Strategy (eth:0x1BeE69b7dFFfA4E2d53C2a2Df135C388AD25dCD2) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract ProtocolRegistry (eth:0x27a84740FdDed5B7D66d9bb6E5d1DEA6eb0C0129) [eigenlayer/ProtocolRegistry] {
+    +++ description: Admin-controlled on-chain registry that tracks all EigenLayer protocol contract deployments (addresses, names, configs, and versioning) and provides a pauseAll function to pause every registered pausable contract in the protocol.
+      unknownControl:
++        {"unaccountedFields":["getAllDeployments"]}
+    }
+```
+
+```diff
+    contract METH-Strategy (eth:0x298aFB19A105D59E74658C4C334Ff360BadE6dd2) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract DelegationManager (eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A) [eigenlayer/DelegationManager] {
+    +++ description: The DelegationManager contract is responsible for registering EigenLayer operators and managing the EigenLayer strategies delegations. The EigenDA StakeRegistry contract reads from the DelegationManager to track the total stake of each EigenDA operator.
+      unknownControl:
++        {"unaccountedFields":["allocationManager","beaconChainETHStrategy","eigenPodManager","pauserRegistry","permissionController","strategyManager"]}
+    }
+```
+
+```diff
+    contract BN254CertificateVerifier (eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A) [eigenlayer/BN254CertificateVerifier] {
+    +++ description: Verifies BLS (BN254 curve) certificates for EigenLayer operator sets by computing the aggregate public key of signers, performing pairing-based signature verification, and returning signed-stake weights for quorum threshold validation.
+      unknownControl:
++        {"unaccountedFields":["operatorTableUpdater"]}
+    }
+```
+
+```diff
+    contract cbETH-Strategy (eth:0x54945180dB7943c0ed0FEE7EdaB2Bd24620256bc) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract KeyRegistrar (eth:0x54f4bC6bDEbe479173a2bbDc31dD7178408A57A4) [eigenlayer/KeyRegistrar] {
+    +++ description: Manages the registration and deregistration of operator cryptographic keys (ECDSA or BN254/BLS) for specific operator sets, enforcing signature-based proof of key ownership and global uniqueness of keys across the protocol.
+      unknownControl:
++        {"unaccountedFields":["allocationManager","permissionController"]}
+    }
+```
+
+```diff
+    contract OperatorTableUpdater (eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5) [eigenlayer/OperatorTableUpdater] {
+    +++ description: Central coordinator for EigenLayer's operator table system: accepts BN254-certified global Merkle table roots from a designated generator operator set, then allows Merkle proof submissions to push per-operator-set tables into the certificate verifier contracts.
+      unknownControl:
++        {"unaccountedFields":["bn254CertificateVerifier","ecdsaCertificateVerifier","getGenerator","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    contract osETH-Strategy (eth:0x57ba429517c3473B6d34CA9aCd56c0e735b94c02) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract StrategyFactory (eth:0x5e4C39Ad7A3E881585e383dB9827EB4811f6F647) [eigenlayer/StrategyFactory] {
+    +++ description: Factory contract for permissionless strategy creation via beacon proxies.
+      unknownControl:
++        {"unaccountedFields":["EIGEN","bEIGEN","durationVaultBeacon","owner","pauserRegistry","strategyBeacon","strategyManager"]}
+    }
+```
+
+```diff
+    contract EmissionsController (eth:0x619F988b4EA2f896ED068d84cE6F52550d6acE84) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ALLOCATION_MANAGER","BACKING_EIGEN","EIGEN","REWARDS_COORDINATOR","getDistribution","incentiveCouncil","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    contract TimelockControllerBeigen (eth:0x738130BC8eADe1Bc65A9c056DEa636835896bc53) [eigenlayer/TimelockControllerOwning] {
+    +++ description: A timelock that allows scheduling calls and executing or cancelling them with a delay.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RewardsCoordinator (eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda) [N/A] {
+    +++ description: Manages the distribution of rewards (arbitrary tokens, EIGEN) to restakers and commission to operators.
+      unknownControl:
++        {"unaccountedFields":["allocationManager","beaconChainETHStrategy","delegationManager","emissionsController","feeRecipient","owner","pauserRegistry","permissionController","rewardsUpdater","strategyManager"]}
+    }
+```
+
+```diff
+    contract wBETH-Strategy (eth:0x7CA911E83dabf90C90dD3De5411a10F1A6112184) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract bEIGEN token (eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75) [eigenlayer/bEIGENToken] {
+    +++ description: The token backing EIGEN and used for intersubjective staking.
+      unknownControl:
++        {"unaccountedFields":["EIGEN","Minters","owner"]}
+    }
+```
+
+```diff
+    contract StrategyManager (eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A) [eigenlayer/StrategyManager] {
+    +++ description: The StrategyManager contract is responsible for managing the EigenLayer token strategies. Each EigenDA quorum has at least one strategy that defines the operators quorum stake.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_BURN_ADDRESS","allocationManager","delegation","owner","pauserRegistry","strategyWhitelister"]}
+    }
+```
+
+```diff
+    contract sfrxETH-Strategy (eth:0x8CA7A5d6f3acd3A7A8bC468a8CD0FB14B6BD28b6) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract EigenPodManager (eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338) [eigenlayer/EigenPodManager] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["beaconChainETHStrategy","delegationManager","eigenPodBeacon","ethPOS","owner","pauserRegistry","proofTimestampSetter"]}
+    }
+```
+
+```diff
+    contract CrossChainRegistry (eth:0x9376A5863F2193cdE13e1aB7c678F22554E2Ea2b) [eigenlayer/CrossChainRegistry] {
+    +++ description: Allows AVSs to create generation reservations that configure and schedule the transport of operator tables (stake weight data) from L1 to whitelisted L2 chains, managing per-operator-set configs such as staleness periods and operator table calculators.
+      unknownControl:
++        {"unaccountedFields":["allocationManager","getActiveGenerationReservations","getSupportedChains","keyRegistrar","owner","pauserRegistry","permissionController"]}
+    }
+```
+
+```diff
+    contract stETH-Strategy (eth:0x93c4b944D05dfe6df7645A86cd2206016c51564D) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract AllocationManager (eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39) [eigenlayer/AllocationManager] {
+    +++ description: Contract used to create Operator Sets, and used by Operators to register to them. The Allocation Manager tracks allocation of stake to a Operator Set, and enables AVSs to slash that stake.
+      unknownControl:
++        {"unaccountedFields":["delegation","eigenStrategy","pauserRegistry","permissionController","viewImplementation"]}
+    }
+```
+
+```diff
+    contract ETHx-Strategy (eth:0x9d7eD45EE2E8FC5482fa2428f15C971e6369011d) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract OETH-Strategy (eth:0xa4C637e0F704745D182e4D38cAb7E7485321d059) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract bEIGEN-Strategy (eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract RiverV1-Strategy (eth:0xAe60d8180437b5C34bB956822ac2710972584473) [eigenlayer/Strategy] {
+    +++ description: A strategy implementation allowing to deposit a specific token as a restakable asset.
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    contract TimelockControllerOwning (eth:0xC06Fd4F821eaC1fF1ae8067b36342899b57BAa2d) [eigenlayer/TimelockControllerOwning] {
+    +++ description: A timelock that allows scheduling calls and executing or cancelling them with a delay.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ECDSACertificateVerifier (eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25) [eigenlayer/ECDSACertificateVerifier] {
+    +++ description: Verifies ECDSA-based certificates for EigenLayer operator sets by recovering signer addresses from concatenated signatures, confirming each signer is a registered operator, and tallying their stake weights against quorum thresholds.
+      unknownControl:
++        {"unaccountedFields":["operatorTableUpdater"]}
+    }
+```
+
+```diff
+    contract EIGEN token (eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83) [eigenlayer/EIGENToken] {
+    +++ description: The EIGEN token can be socially forked to slash operators for data withholding attacks (and other intersubjectively attributable faults). EIGEN is a wrapper over a second token, bEIGEN, which will be used solely for intersubjective staking. Forking EIGEN means changing the canonical implementation of the bEIGEN token in the EIGEN token contract.
+      unknownControl:
++        {"unaccountedFields":["bEIGEN","owner"]}
+    }
+```
+
+```diff
+    contract ReleaseManager (eth:0xeDA3CAd031c0cf367cF3f517Ee0DC98F9bA80C8F) [eigenlayer/ReleaseManager] {
+    +++ description: Manages software release lifecycle for EigenLayer operator sets, allowing AVS owners to publish versioned releases (containing artifact digests, registry URLs, and upgrade-by deadlines) and metadata URIs that operators can query for required software versions.
+      unknownControl:
++        {"unaccountedFields":["permissionController"]}
+    }
+```
+
 Generated with discovered.json: 0x64b1b29024764f653a3d0347e00aa7936d805723
 
 # Diff at Mon, 16 Nov 2026 22:34:49 GMT:

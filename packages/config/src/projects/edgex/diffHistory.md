@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x7eaba22be4091422afa8ae1086bb53ed07691534
+
+# Diff at Thu, 03 Dec 2026 13:04:36 GMT:
+
+- id: c5630417
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1786964851
+- current timestamp: 1786964851
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786964851 (main branch discovery), not current.
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD) [N/A] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xae8c8528e07376728de67fd3c361425648d5ac60
 
 # Diff at Mon, 07 Sep 2026 08:37:45 GMT:

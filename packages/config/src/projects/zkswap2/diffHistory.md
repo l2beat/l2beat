@@ -1,3 +1,66 @@
+Generated with discovered.json: 0x5716a7cd83153927c11329142aaec9e0cf0c0582
+
+# Diff at Thu, 03 Dec 2026 13:04:45 GMT:
+
+- id: f502f5e3
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1678088327
+- current timestamp: 1678088327
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1678088327 (main branch discovery), not current.
+
+```diff
+    contract UpgradeGatekeeper (eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x42F15EFE22993C88441EF3467f2E6Fa8FFA9ADef","role":"admin"},{"permission":"upgrade","from":"eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3","role":"admin"},{"permission":"upgrade","from":"eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B","role":"admin"},{"permission":"upgrade","from":"eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513","role":"admin"},{"permission":"upgrade","from":"eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x42F15EFE22993C88441EF3467f2E6Fa8FFA9ADef","role":"admin"},{"permission":"upgrade","from":"eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3","role":"admin"},{"permission":"upgrade","from":"eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B","role":"admin"},{"permission":"upgrade","from":"eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513","role":"admin"},{"permission":"upgrade","from":"eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x42F15EFE22993C88441EF3467f2E6Fa8FFA9ADef","role":"admin","via":[{"address":"eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7"}]},{"permission":"upgrade","from":"eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3","role":"admin","via":[{"address":"eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7"}]},{"permission":"upgrade","from":"eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B","role":"admin","via":[{"address":"eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7"}]},{"permission":"upgrade","from":"eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513","role":"admin","via":[{"address":"eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7"}]},{"permission":"upgrade","from":"eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D","role":"admin","via":[{"address":"eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkSync (eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["governance","pairManager","verifier","verifierExit","zkSyncCommitBlockAddress","zkSyncExitAddress"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["networkGovernor","tokenLister","validators"]}
+    }
+```
+
+```diff
+    contract VerifierExit (eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UniswapV2Factory (eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["zkSyncAddress"]}
+    }
+```
+
 Generated with discovered.json: 0x2c3cc3c475d87c0d700061a85a6712fb3c8ed255
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

@@ -1803,7 +1803,7 @@
     "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
   "usedBlockNumbers": { "ethereum": 26541521 },
-  "permissionsConfigHash": "0x0ad4b020142c6516aa3fd10a1e068768851caebfa05399eafcf07058109f09cc",
+  "permissionsConfigHash": "0xd2ac40f7a620256fa8b32583ff3470f91bdcdad07811f878e31808d2803bc866",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [
@@ -1813,7 +1813,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8": {
       "directlyReceivedPermissions": [
@@ -1865,7 +1868,8 @@
           "description": "update the Railgun smart wallet SNARK verifying keys through the Delegator.",
           "role": ".verificationKeyDelegates"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["verifier"] }
     },
     "eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F": {
       "directlyReceivedPermissions": [
@@ -1875,7 +1879,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x76EB574EFF49FB64DE6f7F2854952B05B5E24624": {
       "receivedPermissions": [
@@ -1895,7 +1902,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46": {
       "directlyReceivedPermissions": [
@@ -1905,7 +1915,8 @@
           "description": "update the Railgun smart wallet SNARK verifying keys through the Delegator.",
           "role": ".verificationKeyDelegates"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["verifier"] }
     },
     "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f": {
       "directlyReceivedPermissions": [
@@ -1915,7 +1926,8 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["staking", "treasury"] }
     },
     "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B": {
       "directlyReceivedPermissions": [
@@ -2012,7 +2024,16 @@
           "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$criticalDelegatedPermissionsRaw",
+          "$delegatedPermissionsRaw",
+          "criticalDelegatedPermissions",
+          "delegatedCallers",
+          "delegatedPermissions"
+        ]
+      }
     },
     "eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D": {
       "directlyReceivedPermissions": [
@@ -2022,7 +2043,16 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
+    },
+    "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9": {
+      "unknownControl": { "unaccountedFields": ["treasury"] }
     },
     "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686": {
       "directlyReceivedPermissions": [
@@ -2042,7 +2072,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0xbbc2fB58643235AFfBF1f0CDd27Bc6E6CFBBa4e2": {
       "receivedPermissions": [
@@ -2055,224 +2088,260 @@
       ]
     },
     "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598",
-          "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
-          "role": ".delegator",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46",
-          "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
-          "role": ".delegator",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
-          "description": "add or remove allowed reward safety vectors.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
-          "description": "add or remove reward tokens from the distribution set.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
-          "description": "change the per-interval reward rate.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
-          "description": "pause, unpause, transfer proxy ownership, or upgrade the GovernorRewards implementation.",
-          "role": ".$admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
-          "description": "pause, unpause, transfer proxy ownership, or upgrade the legacy Sweeper implementation.",
-          "role": ".$admin",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
+          "permission": "act",
+          "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+          "role": ".owner"
         },
         {
           "permission": "interact",
           "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
           "description": "grant or revoke delegated caller permissions and transfer ownership of the Delegator.",
           "role": ".owner"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D",
-          "description": "mint additional RAIL up to the hard cap and transfer token ownership.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "description": "grant or revoke treasury roles, including who can move ETH and ERC20s out of the treasury.",
-          "role": ".defaultAdminRoleMembers",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "description": "pause, unpause, transfer proxy ownership, or upgrade the treasury implementation.",
-          "role": ".$admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "description": "transfer ETH or ERC20s out of the treasury.",
-          "role": ".transferRoleMembers",
-          "via": [
-            { "address": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f" },
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "description": "transfer ETH or ERC20s out of the treasury.",
-          "role": ".transferRoleMembers",
-          "via": [
-            { "address": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "description": "transfer ETH or ERC20s out of the treasury.",
-          "role": ".transferRoleMembers",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "description": "add or remove allowed SNARK safety vectors.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "description": "add or remove tokens from the shielding blocklist.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "description": "change the shield, unshield, and NFT fee schedule.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "description": "change the treasury that receives protocol fees.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "description": "pause, unpause, transfer proxy ownership, or upgrade the Railgun smart wallet implementation.",
-          "role": ".$admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
-          ]
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
-          "role": ".owner"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["DELEGATOR_CONTRACT", "STAKING_CONTRACT"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598",
+            "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
+            "role": ".delegator",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46",
+            "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
+            "role": ".delegator",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
+            "description": "add or remove allowed reward safety vectors.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
+            "description": "add or remove reward tokens from the distribution set.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
+            "description": "change the per-interval reward rate.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
+            "description": "pause, unpause, transfer proxy ownership, or upgrade the GovernorRewards implementation.",
+            "role": ".$admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
+            "description": "pause, unpause, transfer proxy ownership, or upgrade the legacy Sweeper implementation.",
+            "role": ".$admin",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+            "description": "grant or revoke delegated caller permissions and transfer ownership of the Delegator.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D",
+            "description": "mint additional RAIL up to the hard cap and transfer token ownership.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "description": "grant or revoke treasury roles, including who can move ETH and ERC20s out of the treasury.",
+            "role": ".defaultAdminRoleMembers",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "description": "pause, unpause, transfer proxy ownership, or upgrade the treasury implementation.",
+            "role": ".$admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "description": "transfer ETH or ERC20s out of the treasury.",
+            "role": ".transferRoleMembers",
+            "via": [
+              { "address": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f" },
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "description": "transfer ETH or ERC20s out of the treasury.",
+            "role": ".transferRoleMembers",
+            "via": [
+              { "address": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "description": "transfer ETH or ERC20s out of the treasury.",
+            "role": ".transferRoleMembers",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "description": "add or remove allowed SNARK safety vectors.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "description": "add or remove tokens from the shielding blocklist.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "description": "change the shield, unshield, and NFT fee schedule.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "description": "change the treasury that receives protocol fees.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "description": "pause, unpause, transfer proxy ownership, or upgrade the Railgun smart wallet implementation.",
+            "role": ".$admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
+              { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" },
+              { "address": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A": {
       "directlyReceivedPermissions": [
@@ -2282,7 +2351,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     }
   }
 }

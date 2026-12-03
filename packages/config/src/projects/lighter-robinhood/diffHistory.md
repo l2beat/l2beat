@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x7f68402c47e3439d6b2e0d0ba3d8591e5fed72ec
+
+# Diff at Thu, 03 Dec 2026 13:04:28 GMT:
+
+- id: dd241b25
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1795519632
+- current timestamp: 1795519632
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795519632 (main branch discovery), not current.
+
+```diff
+    contract UpgradeGatekeeper (robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      unknownControl:
++        {"unaccountedFields":["managedContracts","zkLighterProxy"]}
+    }
+```
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      unknownControl:
++        {"unaccountedFields":["assetConfigQuote","desertVerifier","governance","insuranceFundOperator","registeredAssets","treasury","verifier"]}
+    }
+```
+
+```diff
+    contract Governance (robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7) [lighter/Governance] {
+    +++ description: Manages the list of validators and the network governor.
+      unknownControl:
++        {"unaccountedFields":["quoteAsset"]}
+    }
+```
+
 Generated with discovered.json: 0x0e0edda6eea5a73b5dadc8c3d52a2cc3a3972687
 
 # Diff at Tue, 24 Nov 2026 11:28:22 GMT:

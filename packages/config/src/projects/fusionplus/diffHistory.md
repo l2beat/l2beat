@@ -1,3 +1,40 @@
+Generated with discovered.json: 0x5636b0e07781d4134a67f0c864410e74af0b9f33
+
+# Diff at Thu, 03 Dec 2026 13:04:24 GMT:
+
+- id: c991e129
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794319727
+- current timestamp: 1794319727
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794319727 (main branch discovery), not current.
+
+```diff
+    contract ResolverAccessToken (eth:0xACCe550000159e70908C0499a1119D04e7039C28) [fusionplus/KycNFT] {
+    +++ description: Resolver Access Token (RES) used by this Fusion+ deployment. A balance of one marks an address as an authorized resolver: after an order's configured allowed time the holder can fill it outside its time-dependent whitelist (paying a fee when enabled), and after the relevant escrow timelocks the holder can execute public withdrawals or source-chain cancellations to the predetermined recipient in exchange for the safety deposit.
+      unknownControl:
++        {"reasons":["undiscovered"],"receivedPermissions":[{"permission":"interact","from":"eth:0xACCe550000159e70908C0499a1119D04e7039C28","description":"after order-specific or escrow-specific timelocks, fill orders outside their resolver whitelist and execute public escrow withdrawals or source-chain cancellations to the recipient fixed in the swap parameters.","role":".tokenOwners"}]}
+    }
+```
+
+```diff
+    external contract (eth:0x111111125421cA6dc452d289314280a0f8842A65) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A","description":"call the factory's protected order-interaction hooks, including the hook that validates resolver eligibility and deploys source escrows after a maker's signed order is filled.","role":".limitOrderProtocol"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0xefef7ac32962c6c79d48ab3b9b980cd40c343593
 
 # Diff at Tue, 10 Nov 2026 14:26:46 GMT:

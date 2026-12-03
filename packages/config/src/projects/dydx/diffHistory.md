@@ -1,3 +1,134 @@
+Generated with discovered.json: 0x7697d52500df5ea0350064b9401be47352a221df
+
+# Diff at Thu, 03 Dec 2026 13:04:22 GMT:
+
+- id: 154d576e
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1733483111
+- current timestamp: 1733483111
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1733483111 (main branch discovery), not current.
+
+```diff
+    contract MerkleDistributor (eth:0x01d3348601968aB85b4bb028979006eac235a588) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["REWARDS_TOKEN","REWARDS_TREASURY","accessControl","getRewardsOracle"]}
+    }
+```
+
+```diff
+    contract TreasuryProxyAdmin (eth:0x40D6992cbd03E0DC1c2DE9606D29Cb245E737a5d) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x639192D54431F8c816368D3FB4107Bc168d0E871","role":"admin","via":[{"address":"eth:0x40D6992cbd03E0DC1c2DE9606D29Cb245E737a5d"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract LiquidityStaking (eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BORROWERS_LIST","REWARDS_TOKEN","REWARDS_TREASURY","STAKED_TOKEN","accessControl"]}
+    }
+```
+
+```diff
+    contract TreasuryBridge (eth:0x639192D54431F8c816368D3FB4107Bc168d0E871) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","BURN_ADDRESS","TREASURY_VESTER","owner"]}
+    }
+```
+
+```diff
+    contract SafetyModule (eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["REWARDS_TOKEN","REWARDS_TREASURY","STAKED_TOKEN","accessControl"]}
+    }
+```
+
+```diff
+    contract SafetyModuleProxyAdmin (eth:0x6aaD0BCfbD91963Cf2c8FB042091fd411FB05b3C) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC","role":"admin","via":[{"address":"eth:0x6aaD0BCfbD91963Cf2c8FB042091fd411FB05b3C"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract MerkleDistributorProxyAdmin (eth:0x6C5cd3aD7A16Ae207D221908E6b997d9B0DcD7b0) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x01d3348601968aB85b4bb028979006eac235a588","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x01d3348601968aB85b4bb028979006eac235a588","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x01d3348601968aB85b4bb028979006eac235a588","role":"admin","via":[{"address":"eth:0x6C5cd3aD7A16Ae207D221908E6b997d9B0DcD7b0"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract PriorityExecutor (eth:0xa306989BA6BcacdECCf3C0614FfF2B8C668e3CaE) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["PRIORITY_CONTROLLERS","getAdmin"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin","via":[{"address":"eth:0xa306989BA6BcacdECCf3C0614FfF2B8C668e3CaE"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract LiquidityStakingProxyAdmin (eth:0xAc5D8bCD13da463bea96c75f9085c4e40037F790) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941","role":"admin","via":[{"address":"eth:0xAc5D8bCD13da463bea96c75f9085c4e40037F790"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["OPERATORS","escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"]}
+    }
+```
+
+```diff
+    contract StarkExRemoverGovernorV2 (eth:0xFCAac0F14deA11eDe11Afcb875f29130e1ad5ec0) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["MAIN_GOVERNORS_TO_REMOVE","PROXY_GOVERNORS_TO_REMOVE","STARK_PERPETUAL","owner"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8","role":"admin","via":[{"address":"eth:0xFCAac0F14deA11eDe11Afcb875f29130e1ad5ec0"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x990568fa4bfd5c7fdef707f9588025d866294e36
 
 # Diff at Fri, 12 Jun 2026 12:07:46 GMT:

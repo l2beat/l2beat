@@ -1,3 +1,134 @@
+Generated with discovered.json: 0x2d8ffe020cf26505cc16d80b02eb74d605c76392
+
+# Diff at Thu, 03 Dec 2026 13:04:22 GMT:
+
+- id: 0b1b159a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1793874763
+- current timestamp: 1793874763
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793874763 (main branch discovery), not current.
+
+```diff
+    contract DeBridgeGate (eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA) [debridge/DeBridgeGate] {
+    +++ description: Central hub of the deBridge messaging protocol on this chain: it emits cross-chain submissions (asset transfers and/or arbitrary messages), locks and releases native assets, mints and burns deBridge-wrapped assets (deTokens), and executes claimed submissions after their validator signatures are checked by the SignatureVerifier. Claiming is permissionless: anyone can execute a submission that carries enough validator signatures.
+      unknownControl:
++        {"unaccountedFields":["accessControl","callProxy","deBridgeTokenDeployer","feeProxy","signatureVerifier","weth","wethGate"]}
+    }
+```
+
+```diff
+    contract ExternalCallAdapter (eth:0x61eF2e01E603aEB5Cd96F9eC9AE76cc6A68f6cF9) [debridge/ExternalCallAdapter] {
+    +++ description: Escrow and dispatcher for external calls attached to DLN orders: it receives the taker's funds of orders that carry calldata and releases them when the calldata is executed by the registered executor, or refunds the order authority on cancellation.
+      unknownControl:
++        {"unaccountedFields":["accessControl","defaultExecutor","dlnDestination"]}
+    }
+```
+
+```diff
+    contract DeBridgeRouter (eth:0x663DC15D3C1aC63ff12E45Ab68FeA3F0a883C251) [debridge/DeBridgeRouter] {
+    +++ description: Optional periphery router that can swap input tokens via whitelisted DEX routers and forward the proceeds into the DLN contracts (order creation, or order fulfillment on the hardcoded DlnDestination via fillCrossChain) in a single transaction. It does not custody funds across transactions and is not part of the DLN critical path.
+      unknownControl:
++        {"unaccountedFields":["accessControl","dlnDestination","feeTreasury"]}
+    }
+```
+
+```diff
+    contract DeBridgeAllowanceHolder_v0_1_4 (eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A) [debridge/DeBridgeAllowanceHolder_v0_1_4] {
+    +++ description: Upgradeable approval holder for deBridge intents. Authorized spenders can transfer any approved token from any user to any recipient, through direct allowances or Permit2. Transfers carry no intent-level checks.
+      unknownControl:
++        {"unaccountedFields":["accessControl","permit2"]}
+    }
+```
+
+```diff
+    contract FeeTreasury (eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc) [debridge/FeeTreasury] {
+    +++ description: Holds fees collected by deBridge intent contracts. Authorized collectors can withdraw native tokens and ERC20 tokens to any recipient.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract DeBridgeTokenDeployer (eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464) [debridge/DeBridgeTokenDeployer] {
+    +++ description: Deploys deBridge-wrapped token (deToken) contracts when an asset is bridged to this chain for the first time (callable only by the DeBridgeGate). All deTokens are beacon proxies whose beacon is this contract itself, so its tokenImplementation applies to every deToken on this chain at once.
+      unknownControl:
++        {"unaccountedFields":["accessControl","debridgeAddress","tokenImplementation"]}
+    }
+```
+
+```diff
+    contract CallProxy (eth:0x8a0C79F5532f3b2a16AD1E4282A5DAF81928a824) [debridge/CallProxy] {
+    +++ description: Sandbox that executes arbitrary calldata attached to claimed cross-chain submissions on behalf of the DeBridgeGate. Calls are performed from this contract's address with attacker-choosable target and data, so external contracts must never trust it as a caller; it isolates such calls from the gate's balances.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract SignatureVerifier (eth:0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c) [debridge/SignatureVerifier] {
+    +++ description: Validation layer of the deBridge messaging protocol on this chain: it accepts a cross-chain submission if at least minConfirmations of the registered validators (oracles) have signed its submission ID with a plain ECDSA signature, and every validator flagged as 'required' has signed. There is no other proof system.
+      unknownControl:
++        {"unaccountedFields":["accessControl","debridgeAddress"]}
+    }
+```
+
+```diff
+    contract SimpleFeeProxy (eth:0xC2bAC0DB5B18B0c3225581Ba14BD0B448c623636) [debridge/SimpleFeeProxy] {
+    +++ description: The only contract allowed to withdraw protocol fees accrued in the DeBridgeGate. Fees are paid out directly to the caller of withdrawFees(), so the effective fee destination is whoever holds the FEE_COLLECTOR_ROLE.
+      unknownControl:
++        {"unaccountedFields":["accessControl","debridgeGate"]}
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager_v0_8_0 (eth:0xd2a4cA9DA7B84c16B888df340d96a5a92aA44F07) [debridge/DeBridgeIntentManager_v0_8_0] {
+    +++ description: Fills signed user intents through DLN orders or same-chain swaps. It pulls approved tokens through its configurable allowance holder. Fees, the DLN source and the fee recipient are configurable independently of user signatures.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A","description":"transfer approved tokens from any user to any recipient through direct allowances or Permit2.","role":".allowedSpenderAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A","description":"transfer approved tokens from any user to any recipient through direct allowances or Permit2.","role":".allowedSpenderAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["accessControl","getAllowanceHolder","getDlnSource","getFeeTreasury"],"receivedPermissions":[{"permission":"interact","from":"eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A","description":"transfer approved tokens from any user to any recipient through direct allowances or Permit2.","role":".allowedSpenderAC","via":[{"address":"eth:0xd2a4cA9DA7B84c16B888df340d96a5a92aA44F07"}]}]}
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager (eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708) [debridge/DeBridgeIntentManager] {
+    +++ description: Fills user-signed intents by creating DLN orders on their behalf: it pulls input tokens from users through the DeBridgeAllowanceHolder and forwards them into DlnSource in the same transaction, charging a variable fee that is not part of the user-signed intent.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xddddddddd4B6472c5002F95610b194D1161223d0","description":"unconditionally transfer any amount of any token from any user who approved the DeBridgeAllowanceHolder (directly or via Permit2) to any recipient, and make arbitrary calls from its address.","role":".allowedSpenderAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xddddddddd4B6472c5002F95610b194D1161223d0","description":"unconditionally transfer any amount of any token from any user who approved the DeBridgeAllowanceHolder (directly or via Permit2) to any recipient, and make arbitrary calls from its address.","role":".allowedSpenderAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["accessControl","allowanceHolder","dlnSource","feeTreasury","permit2"],"receivedPermissions":[{"permission":"interact","from":"eth:0xddddddddd4B6472c5002F95610b194D1161223d0","description":"unconditionally transfer any amount of any token from any user who approved the DeBridgeAllowanceHolder (directly or via Permit2) to any recipient, and make arbitrary calls from its address.","role":".allowedSpenderAC","via":[{"address":"eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708"}]}]}
+    }
+```
+
+```diff
+    contract DlnDestination (eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f) [debridge/DlnDestination] {
+    +++ description: Destination side of the deBridge Liquidity Network (DLN) intent protocol: takers fulfill orders here permissionlessly by paying the 'take' amount, which is forwarded to the order recipient in the same transaction (this contract holds no user funds). The taker then sends an unlock message back to the source chain's DlnSource through the deBridge messaging protocol to claim the escrowed maker funds.
+      unknownControl:
++        {"unaccountedFields":["accessControl","deBridgeGate","dlnSourceAddressesMap","externalCallAdapter"]}
+    }
+```
+
+```diff
+    contract DlnSource (eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66) [debridge/DlnSource] {
+    +++ description: Source-side escrow of the deBridge Liquidity Network (DLN) intent protocol: users lock the 'give' funds of a cross-chain order directly in this contract. Funds are released to the taker (claimUnlock) or refunded to the maker (claimCancel) only on a message from the DlnDestination configured for the order's destination chain, authenticated via the CallProxy of the deBridge messaging protocol (i.e. ultimately by deBridge validator signatures).
+      unknownControl:
++        {"unaccountedFields":["accessControl","deBridgeGate","dlnDestinationAddressesMap","intentManagerRights"]}
+    }
+```
+
 Generated with discovered.json: 0x43a242c5555dbb00f78d3c879b4edf2aa0a319fc
 
 # Diff at Thu, 05 Nov 2026 10:34:01 GMT:

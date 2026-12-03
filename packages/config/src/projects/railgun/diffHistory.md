@@ -1,3 +1,130 @@
+Generated with discovered.json: 0xe8b71a7862f1571b2c53885eec89ae84b9e6138a
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: 16553175
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796203534
+- current timestamp: 1796203534
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203534 (main branch discovery), not current.
+
+```diff
+    contract IntervalPayouts (eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract VerificationKeySetter_64DA (eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598) [railgun/VKeySetter] {
+    +++ description: Auxiliary verifier-key staging contract. Its owner stores replacement verification keys locally and, if Railgun governance switches the contract into COMMITTING state, can register the new keys in the Railgun smart wallet verifier.
+      unknownControl:
++        {"unaccountedFields":["verifier"]}
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0x859E0C1790b8a721F4943742603cDB685A73BA5D) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract VerificationKeySetter_9086 (eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46) [railgun/VKeySetter] {
+    +++ description: Auxiliary verifier-key staging contract. Its owner stores replacement verification keys locally and, if Railgun governance switches the contract into COMMITTING state, can register the new keys in the Railgun smart wallet verifier.
+      unknownControl:
++        {"unaccountedFields":["verifier"]}
+    }
+```
+
+```diff
+    contract GovernorRewards (eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f) [railgun/GovernorRewards] {
+    +++ description: Reward distributor that pulls assets from the Railgun treasury and allocates them to stakers via token voting.
+      unknownControl:
++        {"unaccountedFields":["staking","treasury"]}
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xa863262Bf5E97e8CFeC47a71402aC360C0983060) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract Delegator (eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) [railgun/Delegator] {
+    +++ description: Permission router proxy owned by Railgun governance.
+      unknownControl:
++        {"unaccountedFields":["$criticalDelegatedPermissionsRaw","$delegatedPermissionsRaw","criticalDelegatedPermissions","delegatedCallers","delegatedPermissions"]}
+    }
+```
+
+```diff
+    contract Voting (eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) [railgun/Voting] {
+    +++ description: Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598","description":"switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.","role":".delegator","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46","description":"switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.","role":".delegator","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"add or remove allowed reward safety vectors.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"add or remove reward tokens from the distribution set.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"change the per-interval reward rate.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"pause, unpause, transfer proxy ownership, or upgrade the GovernorRewards implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686","description":"pause, unpause, transfer proxy ownership, or upgrade the legacy Sweeper implementation.","role":".$admin","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B","description":"grant or revoke delegated caller permissions and transfer ownership of the Delegator.","role":".owner"},{"permission":"interact","from":"eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D","description":"mint additional RAIL up to the hard cap and transfer token ownership.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"grant or revoke treasury roles, including who can move ETH and ERC20s out of the treasury.","role":".defaultAdminRoleMembers","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"pause, unpause, transfer proxy ownership, or upgrade the treasury implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f"},{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"add or remove allowed SNARK safety vectors.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"add or remove tokens from the shielding blocklist.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"change the shield, unshield, and NFT fee schedule.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"change the treasury that receives protocol fees.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"pause, unpause, transfer proxy ownership, or upgrade the Railgun smart wallet implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"upgrade","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"upgrade","from":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686","role":"admin","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"upgrade","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]},{"permission":"upgrade","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B","description":"grant or revoke delegated caller permissions and transfer ownership of the Delegator.","role":".owner"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["DELEGATOR_CONTRACT","STAKING_CONTRACT"],"receivedPermissions":[{"permission":"interact","from":"eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598","description":"switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.","role":".delegator","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46","description":"switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.","role":".delegator","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"add or remove allowed reward safety vectors.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"add or remove reward tokens from the distribution set.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"change the per-interval reward rate.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","description":"pause, unpause, transfer proxy ownership, or upgrade the GovernorRewards implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686","description":"pause, unpause, transfer proxy ownership, or upgrade the legacy Sweeper implementation.","role":".$admin","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B","description":"grant or revoke delegated caller permissions and transfer ownership of the Delegator.","role":".owner","via":[{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D","description":"mint additional RAIL up to the hard cap and transfer token ownership.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"grant or revoke treasury roles, including who can move ETH and ERC20s out of the treasury.","role":".defaultAdminRoleMembers","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"pause, unpause, transfer proxy ownership, or upgrade the treasury implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f"},{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","description":"transfer ETH or ERC20s out of the treasury.","role":".transferRoleMembers","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"add or remove allowed SNARK safety vectors.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"add or remove tokens from the shielding blocklist.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"change the shield, unshield, and NFT fee schedule.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"change the treasury that receives protocol fees.","role":".owner","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"interact","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","description":"pause, unpause, transfer proxy ownership, or upgrade the Railgun smart wallet implementation.","role":".$admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"upgrade","from":"eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"upgrade","from":"eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686","role":"admin","via":[{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"upgrade","from":"eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]},{"permission":"upgrade","from":"eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9","role":"admin","via":[{"address":"eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8"},{"address":"eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"},{"address":"eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract Treasury (eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40) [railgun/Treasury] {
+    +++ description: Collects Railgun fees. Managed through access control roles.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract IntervalPayouts (eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A) [railgun/IntervalPayouts] {
+    +++ description: Immutable payout stream that can pull a fixed amount of a configured asset from the Railgun treasury to a fixed beneficiary whenever the next interval is due.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","token","treasury"]}
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      unknownControl:
++        {"unaccountedFields":["treasury"]}
+    }
+```
+
 Generated with discovered.json: 0x5e9564ea9e869d2a38560309474acb74740d886e
 
 # Diff at Thu, 26 Nov 2026 12:52:25 GMT:

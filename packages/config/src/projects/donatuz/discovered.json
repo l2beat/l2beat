@@ -716,8 +716,17 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "base": 39295911 },
-  "permissionsConfigHash": "0xd72a5afbe532198a764958ce865c3f529571d93a9439df1598f591a505389b43",
+  "permissionsConfigHash": "0xf9e7407c8ee8d9c8cdd95e728923750be3e50d0e26901830df5ba2c1b08af2ba",
   "permissions": {
+    "base:0x4A2b7478B9646c06C3517E6f06e1232684143C00": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager"
+        ]
+      }
+    },
     "base:0x7dCe2FEE5e30EFf298cD3d9B92649f00EBDfc104": {
       "receivedPermissions": [
         {
@@ -773,7 +782,8 @@
           "from": "base:0xBbea8Cc549702F67cc082d2cAA9842Ba3767536B",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "base:0x9C5657Fd52b200b3fE7652ADF20659ec071DD8b0": {
       "receivedPermissions": [
@@ -784,6 +794,21 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "base:0xBbea8Cc549702F67cc082d2cAA9842Ba3767536B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger"
+        ]
+      }
+    },
+    "base:0xa096dD38362bd2cE3C696474329989960722A7Fd": {
+      "unknownControl": {
+        "unaccountedFields": ["sequencerInbox", "unsafeBlockSigner"]
+      }
     },
     "base:0xb02b6c8e9970D7Fd54a000a95AC4fBAA3bb11288": {
       "receivedPermissions": [
@@ -845,6 +870,11 @@
         }
       ],
       "eoaWithUpgradePermissions": true
+    },
+    "base:0xb765Df9d2925a82678F4B7bc60eF5294c1604514": {
+      "unknownControl": {
+        "unaccountedFields": ["L2_ORACLE", "SYSTEM_CONFIG", "l2Sender"]
+      }
     },
     "base:0xfB04981fa938f03b82B4Ca8F5B1FAAA1A547306B": {
       "receivedPermissions": [

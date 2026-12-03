@@ -4561,7 +4561,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26348814 },
-  "permissionsConfigHash": "0xf1734b51f449d336db00a23581a394635adf9de6cfce52de8f6b893555549d92",
+  "permissionsConfigHash": "0x1379fd0af8add9aa07e6d53451cd4b05ee8413e5d4052274f7b595b025ec8389",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -4572,6 +4572,11 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7": {
+      "unknownControl": {
+        "unaccountedFields": ["getSubVaults", "metaVault", "subVaultsCurator"]
+      }
     },
     "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
       "receivedPermissions": [
@@ -4618,6 +4623,11 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3": {
+      "unknownControl": {
+        "unaccountedFields": ["feeRecipient", "subVaultsRegistry"]
+      }
     },
     "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da": {
       "receivedPermissions": [
@@ -4715,6 +4725,11 @@
         }
       ]
     },
+    "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4": {
+      "unknownControl": {
+        "unaccountedFields": ["getSubVaults", "metaVault", "subVaultsCurator"]
+      }
+    },
     "eth:0x314dC8be0272B821b9055d24c9C46914F933aEFA": {
       "receivedPermissions": [
         {
@@ -4724,6 +4739,11 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039": {
+      "unknownControl": {
+        "unaccountedFields": ["feeRecipient", "subVaultsRegistry"]
+      }
     },
     "eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57": {
       "receivedPermissions": [
@@ -4745,6 +4765,9 @@
         }
       ]
     },
+    "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0x4981331c3E7D60f2bf0884BdaACD7fCA2F0b4dBD": {
       "receivedPermissions": [
         {
@@ -4765,6 +4788,9 @@
         }
       ]
     },
+    "eth:0x4AafdB911085dd7703e57951279744DD713f744d": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0x4E81bfde2eb1574bf0839aDEFb65cEA0D8B07EFC": {
       "receivedPermissions": [
         {
@@ -4774,6 +4800,9 @@
           "role": ".oracles"
         }
       ]
+    },
+    "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0x624D55aB24b490cE416Ee1F7EE1468527076639f": {
       "receivedPermissions": [
@@ -4816,6 +4845,9 @@
           ]
         }
       ]
+    },
+    "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0x671D846eCd7D945011912a6fa42E6F3E39eD0569": {
       "receivedPermissions": [
@@ -4929,6 +4961,12 @@
         }
       ]
     },
+    "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
+    "eth:0xAC0F906E433d58FA868F936E8A43230473652885": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0xAcdC961c6DDEE379B0771d19F08dD9E5D949D7db": {
       "receivedPermissions": [
         {
@@ -4939,79 +4977,103 @@
         }
       ]
     },
+    "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
+    "eth:0xB266274F55e784689e97b7E363B0666d92e6305B": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
-          "description": "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
-          "description": "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
-          "description": "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
-          "description": "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
-          "description": "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C",
-          "description": "add and remove curators available to meta vaults, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0",
-          "description": "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module, with no delay.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "ZodiacModule_avatar",
+          "ZodiacModule_target",
+          "avatar",
+          "oracle",
+          "questionArbitrator",
+          "target"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+            "description": "set the liquidation threshold and bonus for escrowed positions and replace the authenticator that decides which vaults may register positions, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+            "description": "set the loan-to-value, liquidation threshold and bonus for any vault or by default, including disabling liquidations, and replace the redeemer, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+            "description": "replace the keeper allowed to write the reward rate, which also replaces the rate ceiling, and set the fee up to 100%, the treasury and the capacity, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+            "description": "approve or remove the vault implementations that vault admins may upgrade to, add or remove vault factories, register vaults directly, and accept a meta vault as a sub-vault of another meta vault, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+            "description": "add and remove oracles, which can also halt every update and with it every vault exit queue by removing them below a threshold, set both signature thresholds down to one, and replace the off-chain oracle configuration, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C",
+            "description": "add and remove curators available to meta vaults, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0",
+            "description": "invalidate any proposal before it executes, and change the arbitrator, question template, minimum bond, timeout, cooldown, expiration, avatar and target of the vote-execution module, with no delay.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934" },
+              { "address": "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xC38332FACB8E7fb79Ca4205f117B17d431694428": {
       "receivedPermissions": [
@@ -5022,6 +5084,36 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0xCFbFaC74C26F8647cBDb8c5caf80BB5b32E43134": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "role": ".admin",
+          "via": [
+            { "address": "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8",
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay.",
+          "role": ".admin",
+          "via": [
+            { "address": "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549",
+          "role": ".GnosisSafe_modules"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "eth:0xED5a1c366984215A28a95bE95A9a49d59a065e91": {
       "receivedPermissions": [
@@ -5063,15 +5155,32 @@
         }
       ]
     },
+    "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38",
           "description": "mint and burn the token for any address.",
           "role": ".controllers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38",
+            "description": "mint and burn the token for any address.",
+            "role": ".controllers",
+            "via": [
+              { "address": "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802": {
       "receivedPermissions": [

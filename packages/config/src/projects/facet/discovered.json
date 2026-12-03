@@ -1173,7 +1173,7 @@
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
   "usedBlockNumbers": { "ethereum": 26486027, "facet": 5140909 },
-  "permissionsConfigHash": "0xd039b2f51592bed52828c2fc843b76d318e2147b8101ae15d8c58a6970cd9327",
+  "permissionsConfigHash": "0xe26c0c8423450be9d023cb78695db308efd0b36ad457b53c4364317763857239",
   "permissions": {
     "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {
       "directlyReceivedPermissions": [
@@ -1182,7 +1182,8 @@
           "from": "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["facetProxyAddress"] }
     },
     "eth:0x615452db5467849689E98a8C5C242A96cF768a94": {
       "receivedPermissions": [
@@ -1194,6 +1195,27 @@
         }
       ]
     },
+    "eth:0xDB866fD9241cd32851Df760c1Ec536f3199B22cE": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE",
+          "description": "can set the whitelisted proposers.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525",
+          "role": ".GnosisSafe_modules"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525": {
       "receivedPermissions": [
         {
@@ -1203,6 +1225,16 @@
           "role": ".owner"
         }
       ]
+    },
+    "facet:0x4200000000000000000000000000000000000018": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "facet:0x4200000000000000000000000000000000000016",
+          "role": "admin"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
     }
   }
 }

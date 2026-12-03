@@ -1,3 +1,114 @@
+Generated with discovered.json: 0x1cfaef2f2cdc872203e0f7f8826cbe45c34688af
+
+# Diff at Thu, 03 Dec 2026 13:04:28 GMT:
+
+- id: 1f76705d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794828337
+- current timestamp: 1794828337
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794828337 (main branch discovery), not current.
+
+```diff
+    contract TokenBridge (eth:0x051F1D88f0aF5763fB888eC4378b4D8B29ea3319) [linea/L1TokenBridge_v1_1] {
+    +++ description: Contract used to bridge and escrow ERC-20 tokens.
+      unknownControl:
++        {"unaccountedFields":["accessControl","messageService","remoteSender","tokenBeacon"]}
+    }
+```
+
+```diff
+    contract CallForwardingProxy (eth:0x3697bD0bC6C050135b8321F989a5316eACbF367D) [linea/CallForwardingProxy] {
+    +++ description: A public proxy contract forwarding calls to a predefined target contract (eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F). Can be called by any address.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F","description":"submit and finalize blocks as the Operator role when 6 months of no finalizations have passed.","role":".livenessRecoveryOperator"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F","description":"submit and finalize blocks as the Operator role when 6 months of no finalizations have passed.","role":".livenessRecoveryOperator"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["target"],"receivedPermissions":[{"permission":"interact","from":"eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F","description":"submit and finalize blocks as the Operator role when 6 months of no finalizations have passed.","role":".livenessRecoveryOperator","via":[{"address":"eth:0x3697bD0bC6C050135b8321F989a5316eACbF367D"}]}]}
+    }
+```
+
+```diff
+    contract L1USDCBridge (eth:0x504A330327A089d8364C4ab3811Ee26976d388ce) [linea/L1USDCBridge] {
+    +++ description: L1 side of the old and now unused USDC bridge.
+      unknownControl:
++        {"unaccountedFields":["messageService","owner","remoteUSDCBridge"]}
+    }
+```
+
+```diff
+    contract Delay (eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436) [gnosisSafeModules/ZodiacDelay] {
+    +++ description: A simple Safe module for that can queue and execute transactions as eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051 after a delay of currently 3mo, if registered as a module there.
+      unknownControl:
++        {"unaccountedFields":["ZodiacModule_avatar","ZodiacModule_target","avatar","target"]}
+    }
+```
+
+```diff
+    contract LineaRollup (eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F) [linea/LineaRollup_ForcedTrx_v8_0] {
+    +++ description: The main contract of the Linea zkEVM rollup. Contains state roots, the verifier addresses and manages messages between L1 and the L2. ETH deployed to the rollup contract can be transfered to a yield protocol.
+      unknownControl:
++        {"unaccountedFields":["accessControl","addressFilter","verifierSetters","verifiers","yieldManager"]}
+    }
+```
+
+```diff
+    contract Timelock (eth:0xd6B95c960779c72B8C6752119849318E5d550574) [global/Timelock] {
+    +++ description: A standard timelock with access control. The current minimum delay is 0s.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract YieldManager (eth:0xeb63cABDd78537b9b72A2AFB573F7caa91bd8D94) [linea/YieldManager] {
+    +++ description: Manages flows of ETH and staked ETH in and out of rollup contract reserves. Tracks the available ETH balance for L2 exits, configures target parameters for amount of staked ETH, communicates with yield provider adaptors.
+      unknownControl:
++        {"unaccountedFields":["L1_MESSAGE_SERVICE","accessControl","allPausers","allUnpausers","securityCouncilAC","stakingPauseControllers","yieldProviderByIndex"]}
+    }
+```
+
+```diff
+    contract TokenBridge (linea:0x353012dc4a9A6cF55c941bADC267f82004A8ceB9) [linea/L1TokenBridge_v1_1] {
+    +++ description: Contract used to bridge and escrow ERC-20 tokens.
+      unknownControl:
++        {"unaccountedFields":["accessControl","messageService","remoteSender","tokenBeacon"]}
+    }
+```
+
+```diff
+    contract L2MessageService (linea:0x508Ca82Df566dCD1B0DE8296e70a96332cD644ec) [linea/L2MessageService_v1_0] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","allPausers","allUnpausers","l1l2Pausers","l1l2Unpausers","l2l1Pausers","l2l1Unpausers"]}
+    }
+```
+
+```diff
+    contract L2USDCBridge (linea:0xA2Ee6Fce4ACB62D95448729cDb781e3BEb62504A) [linea/OldL2USDCBridge] {
+    +++ description: L2 side of the old and now unused USDC bridge.
+      unknownControl:
++        {"unaccountedFields":["messageService","owner","remoteUSDCBridge"]}
+    }
+```
+
+```diff
+    contract L2Timelock (linea:0xc808BfCBeD34D90fa9579CAa664e67B9A03C56ca) [global/Timelock] {
+    +++ description: A standard timelock with access control. The current minimum delay is 0s.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0xd770556fb7e829f11ac02f9b5230ffe8de58294b
 
 # Diff at Wed, 02 Dec 2026 09:16:49 GMT:

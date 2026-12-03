@@ -7643,8 +7643,19 @@
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
   "usedBlockNumbers": { "ethereum": 26549039, "scroll": 36233943 },
-  "permissionsConfigHash": "0x402fbc24ca1f30bf88262f2c2ef8a63890356f33f6114fed59ba476d99717928",
+  "permissionsConfigHash": "0x94f0e492a64d38aba337666a4c74e84882cde94d65b31d614017dfaaa45d53b2",
   "permissions": {
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messenger",
+          "owner",
+          "router",
+          "tokenMapping"
+        ]
+      }
+    },
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [
         {
@@ -7689,7 +7700,8 @@
           "description": "upgrade all core contracts of the system.",
           "role": ".scNoDelay"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x0c5cc5155b346453154059aD9d2Ff695dB92f774": {
       "receivedPermissions": [
@@ -7751,7 +7763,8 @@
           "description": "set ERC20 gateways in the L1GatewayRouter.",
           "role": ".opsFast"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f": {
       "directlyReceivedPermissions": [
@@ -7789,7 +7802,60 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messenger",
+          "owner",
+          "router",
+          "tokenMapping"
+        ]
+      }
+    },
+    "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "enforcedTxGateway",
+          "messageQueueV1",
+          "messenger",
+          "owner",
+          "scrollChain",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner"]
+      }
+    },
+    "eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "enforcedTxGateway",
+          "feeVault",
+          "messageQueueV1",
+          "messageQueueV2",
+          "owner",
+          "rollup",
+          "xDomainMessageSender"
+        ]
+      }
     },
     "eth:0x6aE9233a6a66B5E4bEFB7f3d6bBAd07873b1664b": {
       "receivedPermissions": [
@@ -7871,6 +7937,11 @@
         }
       ]
     },
+    "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d": {
+      "unknownControl": {
+        "unaccountedFields": ["feeVault", "messageQueue", "owner"]
+      }
+    },
     "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6": {
       "directlyReceivedPermissions": [
         {
@@ -7884,7 +7955,201 @@
           "description": "update the minimum delay message queue parameters and enforced mode parameters.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["restricted_router"],
+        "unaccountedFields": ["accessControl"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D",
+            "description": "update the minimum delay message queue parameters and enforced mode parameters.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x0353A725651535B4dE7a89893e4195470Dd31227",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072" },
+              { "address": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2WETH",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
+    },
+    "eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
     },
     "eth:0x826714adD4dDA2b8750794A467C892c0Cd49216b": {
       "directlyReceivedPermissions": [
@@ -7912,7 +8177,53 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D": {
+      "unknownControl": { "unaccountedFields": ["getSigner"] }
+    },
+    "eth:0x9eBf2f33526CD571f8b2ad312492cb650870CFd6": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a",
+          "role": "admin"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
+    },
+    "eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messenger",
+          "router",
+          "tokenMapping"
+        ]
+      }
+    },
+    "eth:0xCC2C53556Bc75217cf698721b29071d6f12628A9": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504",
+          "role": "admin"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
+    },
+    "eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2TokenFactory",
+          "l2TokenImplementation",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072": {
       "directlyReceivedPermissions": [
@@ -8074,6 +8385,16 @@
         }
       ]
     },
+    "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "defaultERC20Gateway",
+          "ethGateway",
+          "gateways",
+          "owner"
+        ]
+      }
+    },
     "eth:0xFcf1f182FC79047d99e5db0d7113c0EfE2EC9402": {
       "receivedPermissions": [
         {
@@ -8113,6 +8434,44 @@
           ]
         }
       ]
+    },
+    "eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "messageQueueV1",
+          "messageQueueV2",
+          "owner",
+          "provers",
+          "sequencers",
+          "systemConfig",
+          "verifier"
+        ]
+      }
+    },
+    "eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b": {
+      "unknownControl": { "unaccountedFields": ["SCROLL_OWNER", "owner"] }
+    },
+    "eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner"]
+      }
+    },
+    "eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l1USDC",
+          "l2USDC",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc": {
       "receivedPermissions": [
@@ -8325,6 +8684,34 @@
         }
       ]
     },
+    "eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2USDC",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
+    },
+    "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "masterMinter",
+          "minterAllowances",
+          "owner",
+          "pauser",
+          "rescuer"
+        ]
+      }
+    },
     "scr:0x0c5cc5155b346453154059aD9d2Ff695dB92f774": {
       "receivedPermissions": [
         {
@@ -8365,6 +8752,26 @@
         }
       ]
     },
+    "scr:0x0c67D8D067E349669dfEAB132A7c03A90594eE09": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9",
+          "role": "admin",
+          "via": [
+            { "address": "scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45",
+          "role": ".owner"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
+    },
     "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B": {
       "directlyReceivedPermissions": [
         {
@@ -8382,7 +8789,158 @@
           "from": "scr:0xde4972789EA56c4e7ac7Ba655EaFe73a30155F1e",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["restricted_router"],
+        "unaccountedFields": ["accessControl"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "scr:0x0353A725651535B4dE7a89893e4195470Dd31227",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0x82e58e20Da6ecF4B07649C9B2237FAf27f02bC81" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x64CCBE37c9A82D85A1F2E74649b7A42923067988",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0xaC78dff3A87b5b534e366A93E785a0ce8fA6Cc62",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0xd29687c813D741E2F938F4aC377128810E217b1b",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xde4972789EA56c4e7ac7Ba655EaFe73a30155F1e" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "scr:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A",
+            "role": "admin",
+            "via": [
+              { "address": "scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026" },
+              { "address": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "scr:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f": {
       "directlyReceivedPermissions": [
@@ -8438,7 +8996,8 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "scr:0x2B2A8546Df3B23535fffd75B4e312f3C5c7B4351": {
       "receivedPermissions": [
@@ -8458,21 +9017,16 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0",
-          "description": "can configure contract settings such as voting delay, quorum, contract manager.",
-          "role": ".timelock",
-          "via": [
-            {
-              "address": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
-              "delay": 259200
-            }
-          ]
+          "permission": "act",
+          "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+          "delay": 259200,
+          "role": ".Proposer"
         },
         {
           "permission": "interact",
@@ -8491,28 +9045,104 @@
           "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
           "description": "propose transactions.",
           "role": ".Proposer"
-        },
-        {
-          "permission": "interact",
-          "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
-          "description": "update the minimum delay and manage all access control roles of the timelock.",
-          "role": ".timelockAdminAC",
-          "via": [
-            {
-              "address": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
-              "delay": 259200
-            }
-          ]
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
-          "delay": 259200,
-          "role": ".Proposer"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["PROPOSAL_TYPES_CONFIGURATOR", "token"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0",
+            "description": "can configure contract settings such as voting delay, quorum, contract manager.",
+            "role": ".timelock",
+            "via": [
+              {
+                "address": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+                "delay": 259200
+              },
+              { "address": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+            "description": "cancel queued transactions.",
+            "role": ".Canceller",
+            "via": [
+              { "address": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+            "description": "execute transactions that are ready.",
+            "role": ".Executor",
+            "via": [
+              { "address": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+            "description": "propose transactions.",
+            "role": ".Proposer",
+            "via": [
+              { "address": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+            "description": "update the minimum delay and manage all access control roles of the timelock.",
+            "role": ".timelockAdminAC",
+            "via": [
+              {
+                "address": "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14",
+                "delay": 259200
+              },
+              { "address": "scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0" }
+            ]
+          }
+        ]
+      }
+    },
+    "scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l1USDC",
+          "l2USDC",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
+    },
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79": {
+      "unknownControl": {
+        "unaccountedFields": ["defaultERC20Gateway", "ethGateway", "owner"]
+      }
+    },
+    "scr:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner"]
+      }
+    },
+    "scr:0x64CCBE37c9A82D85A1F2E74649b7A42923067988": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
+    "scr:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
     },
     "scr:0x6aE9233a6a66B5E4bEFB7f3d6bBAd07873b1664b": {
       "receivedPermissions": [
@@ -8554,6 +9184,18 @@
         }
       ]
     },
+    "scr:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "WETH",
+          "counterpart",
+          "l1WETH",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
+    },
     "scr:0x716f84f747e2B75aBB917ff0bCb0a71C41AA8831": {
       "receivedPermissions": [
         {
@@ -8594,6 +9236,16 @@
         }
       ]
     },
+    "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messageQueue",
+          "owner",
+          "xDomainMessageSender"
+        ]
+      }
+    },
     "scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14": {
       "directlyReceivedPermissions": [
         {
@@ -8608,7 +9260,13 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "scr:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner"]
+      }
     },
     "scr:0x82e58e20Da6ecF4B07649C9B2237FAf27f02bC81": {
       "directlyReceivedPermissions": [
@@ -8619,8 +9277,20 @@
         }
       ]
     },
+    "scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l1Token",
+          "l2Token",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
+    },
     "scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9",
@@ -8710,7 +9380,22 @@
           "description": "update the minimum delay and manage all access control roles of the timelock.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd": {
+      "unknownControl": { "unaccountedFields": ["SCROLL_OWNER", "owner"] }
+    },
+    "scr:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messenger",
+          "owner",
+          "router",
+          "tokenFactory"
+        ]
+      }
     },
     "scr:0xEfc9D1096fb65c832207E5e7F13C2D1102244dbe": {
       "receivedPermissions": [
@@ -8793,6 +9478,11 @@
           ]
         }
       ]
+    },
+    "scr:0xaC78dff3A87b5b534e366A93E785a0ce8fA6Cc62": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
     },
     "scr:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc": {
       "receivedPermissions": [

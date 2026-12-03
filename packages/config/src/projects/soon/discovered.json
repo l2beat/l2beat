@@ -1075,8 +1075,23 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26357022 },
-  "permissionsConfigHash": "0x4c3f39b957a0b215f08bb39c899ae30f00be578c1412382d89816be3c674979b",
+  "permissionsConfigHash": "0xc151efbbbc906156bb3bd4a393241178afe54b46928ea53a79d89200fe9f95a6",
   "permissions": {
+    "eth:0x1E69C2522Dc139c9fC74E6ecb89373d435E70Dd8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "disputeGameFactory",
+          "gasPayingToken",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x267576444F8504B23B98F2b3C0e31bB32eB6Eb7a": {
       "receivedPermissions": [
         {
@@ -1086,6 +1101,16 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x5A0702C7EbbEC83802b35DB737FCcDc5fc6c5E07": {
+      "unknownControl": {
+        "unaccountedFields": ["l2Oracle", "superchainConfig", "systemConfig"]
+      }
+    },
+    "eth:0x7d34832fc0cc6ed718a993CAAb4c6CAdaE9763A2": {
+      "unknownControl": {
+        "unaccountedFields": ["MESSENGER", "messenger", "superchainConfig"]
+      }
     },
     "eth:0x90b2Da5f99C0ca658067D621E3694C2Ec49C233d": {
       "directlyReceivedPermissions": [
@@ -1131,7 +1156,8 @@
           "description": "upgrading the bridge implementation can give access to all funds escrowed therein.",
           "role": ".$admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0xD686D498a67Bb96FAa4afA3b2b1Cf182f5c3A701": {
       "receivedPermissions": [
@@ -1250,6 +1276,17 @@
         }
       ]
     },
+    "eth:0xbB138cE37870443d5b2B02a36619D3478738E0f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "portal",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xc5B6f119823BA48C1366235cFc941aC0E2a6B306": {
       "directlyReceivedPermissions": [
         {
@@ -1333,6 +1370,16 @@
           ]
         }
       ]
+    },
+    "eth:0xe822c3d76ac133f7d9f12c39c1BF28a797624AA9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "messenger",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     }
   }
 }

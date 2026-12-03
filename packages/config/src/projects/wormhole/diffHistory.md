@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xdd304628736e1cad50a79555bed35b07e3a79295
+
+# Diff at Thu, 03 Dec 2026 13:04:43 GMT:
+
+- id: 00652560
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1783513675
+- current timestamp: 1783513675
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783513675 (main branch discovery), not current.
+
+```diff
+    contract TokenBridge (eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585) [wormhole/TokenBridge] {
+    +++ description: Wormhole Token Bridge on Ethereum. It escrows Ethereum-native tokens and mints or burns wrapped assets such as WSOL after Wormhole Core verifies Guardian-signed VAAs. WSOL has no Ethereum-side escrow because it is a wrapped asset on Ethereum.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"mint or burn WSOL after the Token Bridge accepts a valid Wormhole transfer VAA.","role":".owner"},{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"update WSOL metadata after the Token Bridge accepts a valid Wormhole attestation VAA.","role":".owner"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"mint or burn WSOL after the Token Bridge accepts a valid Wormhole transfer VAA.","role":".owner"},{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"update WSOL metadata after the Token Bridge accepts a valid Wormhole attestation VAA.","role":".owner"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["WETH","implementation","tokenImplementation","wsolWrappedAsset"],"receivedPermissions":[{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"mint or burn WSOL after the Token Bridge accepts a valid Wormhole transfer VAA.","role":".owner","via":[{"address":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585"}]},{"permission":"interact","from":"eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c","description":"update WSOL metadata after the Token Bridge accepts a valid Wormhole attestation VAA.","role":".owner","via":[{"address":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585"}]}]}
+    }
+```
+
+```diff
+    contract WormholeCore (eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B) [wormhole/WormholeCore] {
+    +++ description: Wormhole Core Bridge on Ethereum. It verifies VAAs signed by the active Wormhole Guardian set and is the security root for Wormhole application contracts on Ethereum, including the Token Bridge by storing the active Guardian set.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","description":"validate incoming transfers and register remote bridge peers.","role":".wormhole"},{"permission":"upgrade","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","role":".wormhole"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","description":"validate incoming transfers and register remote bridge peers.","role":".wormhole"},{"permission":"upgrade","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","role":".wormhole"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["guardianSet"],"receivedPermissions":[{"permission":"interact","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","description":"validate incoming transfers and register remote bridge peers.","role":".wormhole","via":[{"address":"eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B"}]},{"permission":"upgrade","from":"eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585","role":".wormhole","via":[{"address":"eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x20d2b808c3e78de2f5b8050c78bfce9380b2f179
 
 # Diff at Tue, 03 Nov 2026 11:22:34 GMT:

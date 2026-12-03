@@ -6947,11 +6947,23 @@
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
   "usedBlockNumbers": { "ethereum": 26477990, "katana": 48695960 },
-  "permissionsConfigHash": "0xae0d3f39b407217559a7b6f4830a3df59fb103f4245e3752ece2f19fc6d35c0f",
+  "permissionsConfigHash": "0x36ff14dfbd0fa84919b07afdf0a269a70598d5de420cd2e5ab5280fffe54c5f5",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x81bd6bccbbe0d06d77a8b51dac217ddd429fe2fa23d9ae978c0f5213a8748d99"
+    "shared-polygon-cdk": "0xd4eb17db745f4671da5dc5ae219538a4ed0f4ccd8d477606b2f34ec1eed55e73"
   },
   "permissions": {
+    "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "aggchainSigners",
+          "allRoutes",
+          "getAggchainSignerInfos",
+          "getAggchainSigners",
+          "routes"
+        ]
+      }
+    },
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
       "directlyReceivedPermissions": [
         {
@@ -6976,6 +6988,22 @@
         }
       ]
     },
+    "eth:0x100d3ca4f97776A40A7D93dB4AbF0FEA34230666": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "_legacyvKeyManager",
+          "admin",
+          "aggLayerGateway",
+          "bridgeAddress",
+          "getAggchainSignerInfos",
+          "getAggchainSigners",
+          "globalExitRootManager",
+          "pendingAdmin",
+          "pol",
+          "trustedSequencer"
+        ]
+      }
+    },
     "eth:0x14Be6579A41342ca6B402ec85E7be538e6Ade951": {
       "directlyReceivedPermissions": [
         {
@@ -6984,6 +7012,19 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x15a32FCeA89617Ff450F094cDE102CCa46598B7F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x19DbD16f0a8e706D817B7e3b7bcF72917Ebb8832": {
       "directlyReceivedPermissions": [
@@ -7038,7 +7079,8 @@
           "from": "eth:0xe06278351d120288eDfCB963F934113Ca3C21AFe",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0x1FFDA89C755f6D4Af069897D77CcAbb580Fd412a": {
       "receivedPermissions": [
@@ -7049,6 +7091,20 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x2008A6Ba8CAF85AaFAe7880664Dfe681D533ac2E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x20A53dCb196cD2bcc14Ece01F358f1C849aA51dE": {
       "receivedPermissions": [
@@ -7217,6 +7273,19 @@
         }
       ]
     },
+    "eth:0x250D30c523104bf0a06825e7eAdE4Dc46EdfE40E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x263b251D67BB154DD6b8352539466ACE7948ED56": {
       "directlyReceivedPermissions": [
         {
@@ -7225,6 +7294,32 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x2C24B57e2CCd1f273045Af6A5f632504C432374F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "asset",
+          "lxlyBridge",
+          "migrationManager",
+          "underlyingToken",
+          "yieldRecipient",
+          "yieldVault"
+        ]
+      }
+    },
+    "eth:0x2DC70fb75b88d2eB4715bc06E1595E6D97c34DFF": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "asset",
+          "lxlyBridge",
+          "migrationManager",
+          "underlyingToken",
+          "yieldRecipient",
+          "yieldVault"
+        ]
+      }
     },
     "eth:0x2De242e27386e224E5fbF110EA8406d5B70740ec": {
       "receivedPermissions": [
@@ -7271,6 +7366,21 @@
         }
       ]
     },
+    "eth:0x2F439B95fa789C5d3a5C99cc70EB3ee83D08a811": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeLib",
+          "getProxiedTokensManager",
+          "getWrappedTokenBridgeImplementation",
+          "globalExitRootManager",
+          "polygonRollupManager",
+          "wrappedTokenBytecodeStorer"
+        ]
+      }
+    },
     "eth:0x377a9e5df2882DC1DF8A0bD162cbc640eA634010": {
       "directlyReceivedPermissions": [
         {
@@ -7289,6 +7399,22 @@
           "role": ".emergencyCouncilAdminAC"
         }
       ]
+    },
+    "eth:0x3DD459dE96F9C28e3a343b831cbDC2B93c8C4855": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "asset",
+          "lxlyBridge",
+          "migrationManager",
+          "underlyingToken",
+          "yieldRecipient",
+          "yieldVault"
+        ]
+      }
+    },
+    "eth:0x417d01B64Ea30C4E163873f3a1f77b727c689e02": {
+      "unknownControl": { "unaccountedFields": ["accessControl", "lxlyBridge"] }
     },
     "eth:0x420693B32113a0e00Eb9f3315D5D5ec3b32C2d69": {
       "directlyReceivedPermissions": [
@@ -7310,13 +7436,54 @@
       ]
     },
     "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x100d3ca4f97776A40A7D93dB4AbF0FEA34230666",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "accessControl",
+          "aggLayerGateway",
+          "bridgeAddress",
+          "globalExitRootManager",
+          "pol",
+          "rollupTypes",
+          "rollupsDataV2"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x100d3ca4f97776A40A7D93dB4AbF0FEA34230666",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x53E82ABbb12638F09d9e624578ccB666217a765e": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "asset",
+          "lxlyBridge",
+          "migrationManager",
+          "underlyingToken",
+          "yieldRecipient",
+          "yieldVault"
+        ]
+      }
+    },
+    "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
+      "unknownControl": {
+        "unaccountedFields": ["bridgeAddress", "rollupManager"]
+      }
     },
     "eth:0x6d0ff67fb427422AfF35EEa8596949B374b09a52": {
       "directlyReceivedPermissions": [
@@ -7327,6 +7494,19 @@
         }
       ]
     },
+    "eth:0x6d4f9f9f8f0155509ecd6Ac6c544fF27999845CC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "asset",
+          "lxlyBridge",
+          "migrationManager",
+          "underlyingToken",
+          "yieldRecipient",
+          "yieldVault"
+        ]
+      }
+    },
     "eth:0x8970650CF3f1E57cA804C65B4DBcFf698789FE30": {
       "directlyReceivedPermissions": [
         {
@@ -7335,6 +7515,25 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x98906C3f90A06B5484DD67bf32938815d2993dBC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x99e1fe97767683bbba69fF570b4BbEd7C3e0649e": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
     },
     "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052": {
       "receivedPermissions": [
@@ -7354,6 +7553,11 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xA84C37cD0b9bA1B43276C11976DBE9d1344C7f4E": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
     },
     "eth:0xA8C31B2edd84c654d06d626383f4154D1E40C5Ff": {
       "receivedPermissions": [
@@ -7444,7 +7648,45 @@
           "role": ".timelockAdminAC",
           "condition": "(no delay if in emergency state)"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "polygonZkEVM",
+          "scheduledTransactionsDecoded"
+        ]
+      }
+    },
+    "eth:0xaA8a62563CFe4E36118ED479B5486F503b438376": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xb6e1f8B589A14B79DDD3aD7F0589AB548c70C174": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC": {
       "receivedPermissions": [
@@ -7575,6 +7817,19 @@
         }
       ]
     },
+    "eth:0xe06278351d120288eDfCB963F934113Ca3C21AFe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "challengerFromDGF",
+          "game1",
+          "proposerFromDGF",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
+    },
     "eth:0xf4F2f5F6bAdBE05433C4604320ecC56BbECBC04E": {
       "receivedPermissions": [
         {
@@ -7608,6 +7863,15 @@
         }
       ]
     },
+    "katana:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeLib",
+          "getWrappedTokenBridgeImplementation",
+          "globalExitRootManager"
+        ]
+      }
+    },
     "katana:0x3138BBdAeAd339d34F084445192B2be9dd4B9f27": {
       "receivedPermissions": [
         {
@@ -7617,6 +7881,61 @@
           "role": ".globalExitRootUpdater"
         }
       ]
+    },
+    "katana:0x4200000000000000000000000000000000000007": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "l1CrossDomainMessenger",
+          "otherMessenger",
+          "proxyAdminOwner"
+        ]
+      }
+    },
+    "katana:0x4200000000000000000000000000000000000010": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l1TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner"
+        ]
+      }
+    },
+    "katana:0x4200000000000000000000000000000000000011": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT", "l1FeeWallet"] }
+    },
+    "katana:0x4200000000000000000000000000000000000012": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "katana:0x4200000000000000000000000000000000000014": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner"
+        ]
+      }
+    },
+    "katana:0x4200000000000000000000000000000000000015": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DEPOSITOR_ACCOUNT",
+          "gasPayingToken",
+          "proxyAdminOwner"
+        ]
+      }
+    },
+    "katana:0x4200000000000000000000000000000000000017": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
     },
     "katana:0x4200000000000000000000000000000000000018": {
       "directlyReceivedPermissions": [
@@ -7708,14 +8027,38 @@
       ]
     },
     "katana:0x4200000000000000000000000000000000000019": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "katana:0x420000000000000000000000000000000000001b",
           "description": "receive fees.",
           "role": ".recipient"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["RECIPIENT"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "katana:0x420000000000000000000000000000000000001b",
+            "description": "receive fees.",
+            "role": ".recipient",
+            "via": [
+              { "address": "katana:0x4200000000000000000000000000000000000019" }
+            ]
+          }
+        ]
+      }
+    },
+    "katana:0x420000000000000000000000000000000000001A": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
+    },
+    "katana:0x420000000000000000000000000000000000001b": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
+    },
+    "katana:0x4200000000000000000000000000000000000021": {
+      "unknownControl": { "unaccountedFields": ["getSchemaRegistry"] }
     },
     "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a": {
       "receivedPermissions": [
@@ -7830,7 +8173,13 @@
           "from": "katana:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "scheduledTransactionsDecoded"]
+      }
+    },
+    "katana:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA": {
+      "unknownControl": { "unaccountedFields": ["bridgeAddress"] }
     },
     "katana:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC": {
       "receivedPermissions": [

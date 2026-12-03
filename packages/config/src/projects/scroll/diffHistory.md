@@ -1,3 +1,440 @@
+Generated with discovered.json: 0xfae0fdb8e9d6057c90cf66968c655ece51e17286
+
+# Diff at Thu, 03 Dec 2026 13:04:34 GMT:
+
+- id: 9b11e1e6
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796294009
+- current timestamp: 1796294009
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796294009 (main branch discovery), not current.
+
+```diff
+    contract L1USXGateway (eth:0x0353A725651535B4dE7a89893e4195470Dd31227) [scroll/L1CustomERC20Gateway] {
+    +++ description: Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router","tokenMapping"]}
+    }
+```
+
+```diff
+    contract TimelockSCEmergency (eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract TimelockFast (eth:0x0e58939204eEDa84F796FBc86840A50af10eC4F4) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 1d. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract TimelockSCSlow (eth:0x3f9041350B661c74C6CbE440c8Bd6BC4C168a9fd) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L1SCRGateway (eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [scroll/L1CustomERC20Gateway] {
+    +++ description: Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router","tokenMapping"]}
+    }
+```
+
+```diff
+    contract L1MessageQueueV2 (eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a) [scroll/L1MessageQueue] {
+    +++ description: Contains the array of queued L1 -> L2 messages, either appended using the L1ScrollMessenger or the EnforcedTxGateway.
+      unknownControl:
++        {"unaccountedFields":["enforcedTxGateway","messageQueueV1","messenger","owner","scrollChain","systemConfig"]}
+    }
+```
+
+```diff
+    contract L1ERC721Gateway (eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B) [scroll/L1ERC721Gateway] {
+    +++ description: Contract used to bridge ERC721 tokens from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner"]}
+    }
+```
+
+```diff
+    contract wstETHescrowLido (eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract DaiEscrow (eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1ScrollMessenger (eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367) [scroll/L1ScrollMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender.
+      unknownControl:
++        {"unaccountedFields":["counterpart","enforcedTxGateway","feeVault","messageQueueV1","messageQueueV2","owner","rollup","xDomainMessageSender"]}
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d) [scroll/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the proper sender.
+      unknownControl:
++        {"unaccountedFields":["feeVault","messageQueue","owner"]}
+    }
+```
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
+      unknownControl:
++        {"reasons":["restricted_router"],"unaccountedFields":["accessControl"],"receivedPermissions":[{"permission":"interact","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","description":"update the minimum delay message queue parameters and enforced mode parameters.","role":".owner","via":[{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x67260A8B73C5B77B55c1805218A42A7A6F98F515","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]},{"permission":"upgrade","from":"eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6","role":"admin","via":[{"address":"eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072"},{"address":"eth:0x798576400F7D662961BA15C6b3F3d813447a26a6"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract L1WETHGateway (eth:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE) [scroll/L1WETHGateway] {
+    +++ description: Contract used to bridge WETH from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2WETH","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1ETHGateway (eth:0x7F2b8C31F88B6006c382775eea88297Ec1e3E905) [scroll/L1ETHGateway] {
+    +++ description: Contract used to bridge ETH from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract TimelockEmergency (eth:0x826714adD4dDA2b8750794A467C892c0Cd49216b) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D) [scroll/SystemConfig] {
+    +++ description: System configuration contract for Scroll, contains enforcedBatchParameters and messageQueueParameters determining permissionless mode.
+      unknownControl:
++        {"unaccountedFields":["getSigner"]}
+    }
+```
+
+```diff
+    contract pufETHEscrow (eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","router","tokenMapping"]}
+    }
+```
+
+```diff
+    contract ScrollChain (eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556) [scroll/ScrollChain] {
+    +++ description: The main contract of the Scroll chain. Allows to post transaction data and state roots, along with proofs. Sequencing and proposing are behind a whitelist unless enforcedBatchMode is activated.
+      unknownControl:
++        {"unaccountedFields":["messageQueueV1","messageQueueV2","owner","provers","sequencers","systemConfig","verifier"]}
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract PauseController (eth:0xb8f7eA9998530833Cbb7E0EF4f0D945957229D8b) [scroll/PauseController] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["SCROLL_OWNER","owner"]}
+    }
+```
+
+```diff
+    contract L1ERC1155Gateway (eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6) [scroll/L1ERC1155Gateway] {
+    +++ description: Contract used to bridge ERC1155 tokens from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner"]}
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0xbc4b3d9A89F187dBaA0D2E60985Ea1FFFa5247d2) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","l1USDC","l2USDC","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1StandardERC20Gateway (eth:0xD8A791fE2bE73eb6E6cF1eb0cb3F36adC9B3F8f9) [scroll/L1StandardERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It uses a fixed token list.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2TokenFactory","l2TokenImplementation","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B) [scroll/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2USDC","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6) [scroll/L1GatewayRouter] {
+    +++ description: Main entry point for depositing ETH and ERC20 tokens, which are then forwarded to the correct gateway.
+      unknownControl:
++        {"unaccountedFields":["defaultERC20Gateway","ethGateway","gateways","owner"]}
+    }
+```
+
+```diff
+    contract L2ReverseCustomERC20Gateway (scr:0x0353A725651535B4dE7a89893e4195470Dd31227) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract Scroll USDC (scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4) [N/A] {
+    +++ description: Contract of the USDC token on Scroll.
+      unknownControl:
++        {"unaccountedFields":["blacklister","masterMinter","minterAllowances","owner","pauser","rescuer"]}
+    }
+```
+
+```diff
+    contract ScrollOwner (scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B) [scroll/ScrollOwnerL2] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
+      unknownControl:
++        {"reasons":["restricted_router"],"unaccountedFields":["accessControl"],"receivedPermissions":[{"permission":"upgrade","from":"scr:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0","role":"admin","via":[{"address":"scr:0x82e58e20Da6ecF4B07649C9B2237FAf27f02bC81"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x64CCBE37c9A82D85A1F2E74649b7A42923067988","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0xaC78dff3A87b5b534e366A93E785a0ce8fA6Cc62","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0xd29687c813D741E2F938F4aC377128810E217b1b","role":"admin","via":[{"address":"scr:0xde4972789EA56c4e7ac7Ba655EaFe73a30155F1e"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]},{"permission":"upgrade","from":"scr:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A","role":"admin","via":[{"address":"scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026"},{"address":"scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract TimelockSCEmergencyScroll (scr:0x1f807E2E8ab2e61230a0A9C271F90242831278b4) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract TimelockFast (scr:0x2b14d0E4b042d11C7e3Fc653132a2c82EFa7d376) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 1d. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract AgoraGovernor (scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0) [N/A] {
+    +++ description: Used to propose and manage onchain governance proposals.
+      receivedPermissions:
+-        [{"permission":"interact","from":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0","description":"can configure contract settings such as voting delay, quorum, contract manager.","role":".timelock","via":[{"address":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","delay":259200}]},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"propose transactions.","role":".Proposer"},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"update the minimum delay and manage all access control roles of the timelock.","role":".timelockAdminAC","via":[{"address":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","delay":259200}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"cancel queued transactions.","role":".Canceller"}
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"execute transactions that are ready.","role":".Executor"}
+      directlyReceivedPermissions.3:
++        {"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"propose transactions.","role":".Proposer"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["PROPOSAL_TYPES_CONFIGURATOR","token"],"receivedPermissions":[{"permission":"interact","from":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0","description":"can configure contract settings such as voting delay, quorum, contract manager.","role":".timelock","via":[{"address":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","delay":259200},{"address":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0"}]},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"cancel queued transactions.","role":".Canceller","via":[{"address":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0"}]},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"execute transactions that are ready.","role":".Executor","via":[{"address":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0"}]},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"propose transactions.","role":".Proposer","via":[{"address":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0"}]},{"permission":"interact","from":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","description":"update the minimum delay and manage all access control roles of the timelock.","role":".timelockAdminAC","via":[{"address":"scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14","delay":259200},{"address":"scr:0x2f3F2054776bd3C2fc30d750734A8F539Bb214f0"}]}]}
+    }
+```
+
+```diff
+    contract L2USDCGateway (scr:0x33B60d5Dd260d453cAC3782b0bDC01ce84672142) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","l1USDC","l2USDC","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2SCRGateway (scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2GatewayRouter (scr:0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79) [N/A] {
+    +++ description: Counterpart to the L1GatewayRouter contract.
+      unknownControl:
++        {"unaccountedFields":["defaultERC20Gateway","ethGateway","owner"]}
+    }
+```
+
+```diff
+    contract L2ERC1155Gateway (scr:0x62597Cc19703aF10B58feF87B0d5D29eFE263bcc) [N/A] {
+    +++ description: Counterpart to the L1ERC1155Gateway contract.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner"]}
+    }
+```
+
+```diff
+    contract L2CustomERC20Gateway (scr:0x64CCBE37c9A82D85A1F2E74649b7A42923067988) [N/A] {
+    +++ description: Counterpart to the L1CustomERC20Gateway contract.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2ETHGateway (scr:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0) [N/A] {
+    +++ description: Contract of the L2ScrollMessenger contract.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2WETHGateway (scr:0x7003E7B7186f0E6601203b99F7B8DECBfA391cf9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["WETH","counterpart","l1WETH","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2ScrollMessenger (scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC) [N/A] {
+    +++ description: ETH is pre-minted to this contract in the genesis block and released on Scroll whenever corresponding deposits are made on Ethereum.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messageQueue","owner","xDomainMessageSender"]}
+    }
+```
+
+```diff
+    contract TimelockSCSlow (scr:0x79D83D1518e2eAA64cdc0631df01b06e2762CC14) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L2ERC721Gateway (scr:0x7bC08E1c04fb41d75F1410363F0c5746Eae80582) [N/A] {
+    +++ description: Counterpart to the L1ERC721Gateway contract.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner"]}
+    }
+```
+
+```diff
+    contract L2LidoGateway (scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","l1Token","l2Token","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45) [global/ProxyAdmin] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9","role":"admin"}]
+    }
+```
+
+```diff
+    contract TimelockEmergency (scr:0xA77D19C1F2B06C9aeA9bE88C17B771a33892734f) [scroll/L1Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 0s. Proposals that passed their minimum delay can be executed by anyone.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L2DaiGateway (scr:0xaC78dff3A87b5b534e366A93E785a0ce8fA6Cc62) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["SCROLL_OWNER","owner"]}
+    }
+```
+
+```diff
+    contract L2GatewayRouter (scr:0xE2b4795039517653c5Ae8C2A9BFdd783b48f447A) [N/A] {
+    +++ description: Contract used to withdraw ERC20 tokens on L2 and finalize deposit the tokens from L1.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router","tokenFactory"]}
+    }
+```
+
+```diff
+    external contract (eth:0x9eBf2f33526CD571f8b2ad312492cb650870CFd6) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (eth:0xCC2C53556Bc75217cf698721b29071d6f12628A9) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x6625C6332c9F91F2D27c304E729B86db87A3f504","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (scr:0x0c67D8D067E349669dfEAB132A7c03A90594eE09) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9","role":"admin","via":[{"address":"scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"scr:0x8e34D07Eb348716a1f0a48A507A9de8a3A6DcE45","role":".owner"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xcb6f79972f1d2753ef05fef6421886249f0a34fe
 
 # Diff at Thu, 03 Dec 2026 12:34:10 GMT:

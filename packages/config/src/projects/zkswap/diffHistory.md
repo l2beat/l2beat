@@ -1,3 +1,74 @@
+Generated with discovered.json: 0x62eff5c55f1e016305313802021fea80b0672b16
+
+# Diff at Thu, 03 Dec 2026 13:04:45 GMT:
+
+- id: e9ced092
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1751872967
+- current timestamp: 1751872967
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751872967 (main branch discovery), not current.
+
+```diff
+    contract Governance (eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["networkGovernor","validators"]}
+    }
+```
+
+```diff
+    contract Verifier (eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract PairManager (eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x714B2D10210f2A3a7AA614F949259C87613689aB) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04","role":"admin"},{"permission":"upgrade","from":"eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56","role":"admin"},{"permission":"upgrade","from":"eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3","role":"admin"},{"permission":"upgrade","from":"eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad","role":"admin"},{"permission":"upgrade","from":"eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04","role":"admin"},{"permission":"upgrade","from":"eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56","role":"admin"},{"permission":"upgrade","from":"eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3","role":"admin"},{"permission":"upgrade","from":"eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad","role":"admin"},{"permission":"upgrade","from":"eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04","role":"admin","via":[{"address":"eth:0x714B2D10210f2A3a7AA614F949259C87613689aB"}]},{"permission":"upgrade","from":"eth:0x27C229937745d697d28FC7853d1bFEA7331Edf56","role":"admin","via":[{"address":"eth:0x714B2D10210f2A3a7AA614F949259C87613689aB"}]},{"permission":"upgrade","from":"eth:0x661121AE41edE3f6FECDed922c59acC19A3ea9B3","role":"admin","via":[{"address":"eth:0x714B2D10210f2A3a7AA614F949259C87613689aB"}]},{"permission":"upgrade","from":"eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad","role":"admin","via":[{"address":"eth:0x714B2D10210f2A3a7AA614F949259C87613689aB"}]},{"permission":"upgrade","from":"eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f","role":"admin","via":[{"address":"eth:0x714B2D10210f2A3a7AA614F949259C87613689aB"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ZkSync (eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["governance","pairManager","verifier","verifierExit","zkSyncCommitBlockAddress","zkSyncExitAddress"]}
+    }
+```
+
+```diff
+    contract VerifierExit (eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xa81529c4a59aaf9b6b80bd30cef9d552697a813b
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

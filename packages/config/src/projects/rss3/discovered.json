@@ -982,7 +982,7 @@
     "opstack/SystemConfig_rss3": "0xa1334b06652e047b9d4bd797bb81c5e603151f939921696a7cde6f23f6d5aca5"
   },
   "usedBlockNumbers": { "ethereum": 24972021 },
-  "permissionsConfigHash": "0x5c23aadb2ec3f3e294010967753d9cdc212cbe533740a1c117f0be853cd0cedb",
+  "permissionsConfigHash": "0x94dbf32a71061333d7645177d3db164fbce78b64213bb1c9c01ffa1a3ed3d921",
   "permissions": {
     "eth:0x1075B29e5F7a911128C77F3989702E150C988904": {
       "directlyReceivedPermissions": [
@@ -1032,7 +1032,35 @@
           "from": "eth:0xE6f24d2C32B3109B18ed33cF08eFb490b1e09C10",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x1D89222C28C3ba471be822203998f27Df4727C0b": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
+    },
+    "eth:0x4cbab69108Aa72151EDa5A3c164eA86845f18438": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x6A12432491bbbE8d3babf75F759766774C778Db4": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Oracle",
+          "l2Sender",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x7ef00577fAAa44D0491970D6516eB7b90EC3c80E": {
       "receivedPermissions": [
@@ -1055,6 +1083,22 @@
           "role": ".GUARDIAN"
         }
       ]
+    },
+    "eth:0x80e73D6BfC73c567032304C3891a06c2d9954d09": {
+      "unknownControl": {
+        "unaccountedFields": ["sequencerInbox", "unsafeBlockSigner"]
+      }
+    },
+    "eth:0x892CAa506c86C5101f5eC11C6f09589c9dC8A85C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "portal",
+          "superchainConfig"
+        ]
+      }
     },
     "eth:0x8AC80fa0993D95C9d6B8Cb494E561E6731038941": {
       "receivedPermissions": [
@@ -1145,6 +1189,17 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x938D0Bb4B584d4F6f793fCB7808cA2Eea15B69A8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
     },
     "eth:0xB5C248B428f9b2D8E8a03eE016760145b84098a9": {
       "receivedPermissions": [

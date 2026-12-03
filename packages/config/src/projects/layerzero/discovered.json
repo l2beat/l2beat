@@ -1424,20 +1424,39 @@
     "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e"
   },
   "usedBlockNumbers": { "ethereum": 26478001 },
-  "permissionsConfigHash": "0xc6cf140b18ca91fa6ae5609999f05e0df9df78494926fcb9bf4c0ed468c9783e",
+  "permissionsConfigHash": "0x0bb73808edd8e1ae020f5537c7aaeb38dceb287e58d22a4d62b0aca7f87939d8",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
           "description": "receive execution fees for rsETH OFT messages sent to Unichain through LayerZero.",
           "role": ".getExecutorConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "receive execution fees for rsETH OFT messages sent to Unichain through LayerZero.",
+            "role": ".getExecutorConfig",
+            "via": [
+              { "address": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
+            "role": "unknown"
+          }
+        ]
+      }
     },
     "eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
@@ -1450,10 +1469,34 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "receive validation fees for rsETH OFT messages sent to Unichain through LayerZero (the incoming vaidating DVN is defined on Unichain).",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
@@ -1466,7 +1509,31 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "receive validation fees for rsETH OFT messages sent to Unichain through LayerZero (the incoming vaidating DVN is defined on Unichain).",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5": {
       "receivedPermissions": [
@@ -1488,7 +1555,7 @@
       ]
     },
     "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
@@ -1513,7 +1580,49 @@
           "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getExecutors"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1a44076050125825900e736c501f859c50fE728c",
+            "description": "configure the default send/receive libraries used for verification, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
       "directlyReceivedPermissions": [
@@ -1525,7 +1634,7 @@
       ]
     },
     "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
@@ -1538,10 +1647,34 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getSigners", "priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "receive validation fees for rsETH OFT messages sent to Unichain through LayerZero (the incoming vaidating DVN is defined on Unichain).",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
@@ -1554,7 +1687,31 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["priceFeed", "workerFeeLib"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+            "description": "receive validation fees for rsETH OFT messages sent to Unichain through LayerZero (the incoming vaidating DVN is defined on Unichain).",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
+            "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
+            "role": ".getUlnConfig",
+            "via": [
+              { "address": "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d": {
       "receivedPermissions": [

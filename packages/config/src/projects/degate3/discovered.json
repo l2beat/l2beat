@@ -653,25 +653,68 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 22796394 },
-  "permissionsConfigHash": "0x4a314364088cc85c39a195dbf8a562c72a5550bcbe2d6f3dcce0b702c5f9ab8f",
+  "permissionsConfigHash": "0x0babf135763f77f59be3f80bafb93bfd186316b2253f37f8f4edfc1e4c0da152",
   "permissions": {
     "eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x9C07A72177c5A05410cA338823e790876E79D73B",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["admin"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x9C07A72177c5A05410cA338823e790876E79D73B",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x54D7aE423Edb07282645e740C046B9373970a168": {
+      "unknownControl": { "unaccountedFields": ["exchange", "owner"] }
+    },
+    "eth:0x9C07A72177c5A05410cA338823e790876E79D73B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDepositContract",
+          "loopringV3",
+          "owner",
+          "state"
+        ]
+      }
     },
     "eth:0xf2991507952d9594E71A44A54fb19f3109D213A5": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x54D7aE423Edb07282645e740C046B9373970a168",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["admin"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x54D7aE423Edb07282645e740C046B9373970a168",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xf2991507952d9594E71A44A54fb19f3109D213A5" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     }
   }
 }

@@ -1154,11 +1154,31 @@
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26334855 },
-  "permissionsConfigHash": "0xfaf64badb83aeb83b0e5a3ccb04cc08f7cd1837f7d7559df9fd239ae4be4343f",
+  "permissionsConfigHash": "0xdd2387217e9b81f5d805bf1f3795b560497d3cb8c67acee49dca332c965d177b",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0x4ef24bd27bc266bbc1e15ed3be525ef0ed9a00fed9a0d906db7a7fc7519dd9fb"
   },
   "permissions": {
+    "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "sharedValidatorsMember"]
+      }
+    },
+    "eth:0x1adF137F59949c9081157D5de1e002D1C992071F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [
         {
@@ -1178,7 +1198,7 @@
       ]
     },
     "eth:0x29D2e773A31C07D375c50F0110422832bd044d08": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1",
@@ -1191,7 +1211,31 @@
           "description": "soft freeze, hard freeze (all chains of the Era and ZKsync OS ChainTypeManagers), approve a protocol upgrade.",
           "role": ".securityCouncil"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1",
+            "description": "one of its 2/2 signers.",
+            "role": ".SECURITY_COUNCIL",
+            "via": [
+              { "address": "eth:0x29D2e773A31C07D375c50F0110422832bd044d08" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+            "description": "soft freeze, hard freeze (all chains of the Era and ZKsync OS ChainTypeManagers), approve a protocol upgrade.",
+            "role": ".securityCouncil",
+            "via": [
+              { "address": "eth:0x29D2e773A31C07D375c50F0110422832bd044d08" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x2cf3bD6a9056b39999F3883955E183F655345063": {
       "directlyReceivedPermissions": [
@@ -1215,14 +1259,44 @@
       ]
     },
     "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xF2704433d11842d15aa76BBF0E00407267a99C92",
           "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
           "role": ".validators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["BRIDGE_HUB", "owner"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xF2704433d11842d15aa76BBF0E00407267a99C92",
+            "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
+            "role": ".validators",
+            "via": [
+              { "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776" }
+            ]
+          }
+        ]
+      }
+    },
+    "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetRouter",
+          "chainAssetHandler",
+          "chainRegistrationSender",
+          "chainTypeManagers",
+          "chainsCreated",
+          "getAllZKChains",
+          "l1CtmDeployer",
+          "messageRoot",
+          "sharedBridge"
+        ]
+      }
     },
     "eth:0x309EfA797ec5cd324Cb473F141F95214F3a25ab2": {
       "directlyReceivedPermissions": [
@@ -1235,276 +1309,315 @@
       ]
     },
     "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB",
-          "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
-          "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
-          "description": "set critical contract addresses for the shared cluster (asset router, CTM deployer, message root, chain asset handler, chain registration sender), add and remove chain type managers, whitelist settlement layers, pause and unpause the bridge and register already deployed zk chains.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x433b6ff15824806c8C14EcE4a6FE1f1909F7da2F",
-          "description": "add and remove the FFLONK/PLONK verifier pairs that proofs of ZKsync OS chains can select by version.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc",
-          "description": "pause / unpause the tracker and re-sync its ChainAssetHandler reference from the Bridgehub.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6",
-          "description": "pause / unpause the bridge and set the L1AssetTracker that enforces the per-chain balances.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
-          "description": "manage allowed rollup DA configurations (allowed to be used by rollups in permanent rollup mode).",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
-          "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB",
-          "description": "pause, unpause and set critical escrow address references.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
-          "description": "pause and resume chain migrations, pause and unpause the handler, re-sync its MessageRoot and AssetRouter references from the Bridgehub and backfill historical migration intervals of chains that settled on the legacy Gateway.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45",
-          "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
-          "description": "control all roles in the ZkToken access control, including the minter roles.",
-          "role": ".DefaultAdmin",
-          "via": [
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x8509eA34177B051110826A36621C1C52C9752CAA",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
-          "role": "admin",
-          "via": [
-            { "address": "zksync:0xdB1E46B448e68a5E35CB693a99D59f784aD115CC" },
-            { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
           "role": ".emergencyUpgradeBoard"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB",
+            "description": "set the ecosystem-wide minimum execution delay, manage the shared set of commit validators and its signing threshold, and allow chains to use a custom commit validator set.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
+            "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+            "description": "set critical contract addresses for the shared cluster (asset router, CTM deployer, message root, chain asset handler, chain registration sender), add and remove chain type managers, whitelist settlement layers, pause and unpause the bridge and register already deployed zk chains.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x433b6ff15824806c8C14EcE4a6FE1f1909F7da2F",
+            "description": "add and remove the FFLONK/PLONK verifier pairs that proofs of ZKsync OS chains can select by version.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc",
+            "description": "pause / unpause the tracker and re-sync its ChainAssetHandler reference from the Bridgehub.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6",
+            "description": "pause / unpause the bridge and set the L1AssetTracker that enforces the per-chain balances.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
+            "description": "manage allowed rollup DA configurations (allowed to be used by rollups in permanent rollup mode).",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
+            "description": "manage the shared ValidatorTimelock contract address and the admin role, register upgrades and patch upgrades together with the verifier of each protocol version (and set their deadlines), execute upgrades, freeze, revert batches, deactivate Priority Mode and set permissioned validators and fee params for all connected chains.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB",
+            "description": "pause, unpause and set critical escrow address references.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
+            "description": "pause and resume chain migrations, pause and unpause the handler, re-sync its MessageRoot and AssetRouter references from the Bridgehub and backfill historical migration intervals of chains that settled on the legacy Gateway.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE689e79a06D3D09f99C21E534cCF6a8b7C9b3C45",
+            "description": "manage allowed rollup DA pairs (allowed to be used by rollups in permanent rollup mode).",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+            "description": "control all roles in the ZkToken access control, including the minter roles.",
+            "role": ".DefaultAdmin",
+            "via": [
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x8509eA34177B051110826A36621C1C52C9752CAA",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xE220059BBA4684BF2Cf0B9E6E5A9DF94D9fb90E9",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e" },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+            "role": "admin",
+            "via": [
+              {
+                "address": "zksync:0xdB1E46B448e68a5E35CB693a99D59f784aD115CC"
+              },
+              { "address": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3" },
+              { "address": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
     },
     "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
       "receivedPermissions": [
@@ -1567,6 +1680,40 @@
         }
       ]
     },
+    "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "CHAIN_ASSET_HANDLER"]
+      }
+    },
+    "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "L1_ASSET_ROUTER", "owner"]
+      }
+    },
+    "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "MESSAGE_ROOT",
+          "NATIVE_TOKEN_VAULT",
+          "chainAssetHandler"
+        ]
+      }
+    },
+    "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "ERA_DIAMOND_PROXY",
+          "L1_NULLIFIER",
+          "L1_WETH_TOKEN",
+          "legacyBridge",
+          "nativeTokenVault",
+          "owner"
+        ]
+      }
+    },
     "eth:0x8eb156588D2FAD21dE0066BAA5BfDcd940695196": {
       "receivedPermissions": [
         {
@@ -1601,6 +1748,9 @@
           "role": ".admin"
         }
       ]
+    },
+    "eth:0xBfaa733261500101996A10A231794263567d52ab": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1": {
       "directlyReceivedPermissions": [
@@ -1665,6 +1815,22 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "MESSAGE_ROOT",
+          "l1AssetRouter",
+          "l1NativeTokenVault",
+          "legacyBridge"
+        ]
+      }
+    },
+    "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076": {
+      "unknownControl": {
+        "unaccountedFields": ["ASSET_ROUTER", "BRIDGEHUB", "MESSAGE_ROOT"]
+      }
     },
     "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3": {
       "directlyReceivedPermissions": [
@@ -1760,7 +1926,40 @@
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "CHAIN_ASSET_HANDLER",
+          "CHAIN_TYPE_MANAGER",
+          "ERA_CHAIN_TYPE_MANAGER",
+          "L1_ASSET_ROUTER",
+          "L1_NATIVE_TOKEN_VAULT",
+          "L1_NULLIFIER",
+          "ZKSYNC_OS_CHAIN_TYPE_MANAGER"
+        ]
+      }
+    },
+    "eth:0xF2704433d11842d15aa76BBF0E00407267a99C92": {
+      "unknownControl": {
+        "reasons": ["no_upgrade_permission"],
+        "unaccountedFields": [
+          "getBaseToken",
+          "getBridgehub",
+          "getChainTypeManager",
+          "getDAValidatorPair",
+          "getRollupDAManager",
+          "getVerifier"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0xF2704433d11842d15aa76BBF0E00407267a99C92",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c": {
       "receivedPermissions": [
@@ -1784,6 +1983,33 @@
         }
       ]
     },
+    "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ASSET_ROUTER",
+          "L1_NULLIFIER",
+          "WETH_TOKEN",
+          "bridgedTokenBeacon",
+          "l1AssetTracker"
+        ]
+      }
+    },
+    "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelock",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b": {
       "directlyReceivedPermissions": [
         {
@@ -1792,6 +2018,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938": {
       "directlyReceivedPermissions": [
@@ -1826,34 +2055,16 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
-          "description": "grant the MINTER_ROLE to arbitrary addresses, thus controlling the minting of the ZK token.",
-          "role": ".MinterAdmin",
-          "via": [
-            {
-              "address": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
-              "delay": 259200
-            }
-          ]
-        },
-        {
-          "permission": "interact",
+          "permission": "act",
           "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
           "delay": 259200,
-          "description": "manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "via": [
-            {
-              "address": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
-              "delay": 259200
-            }
-          ]
+          "role": ".Executor"
         },
         {
           "permission": "interact",
@@ -1874,25 +2085,76 @@
           "role": ".Proposer"
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
-          "delay": 259200,
-          "role": ".Executor"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["timelock", "token"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+            "description": "grant the MINTER_ROLE to arbitrary addresses, thus controlling the minting of the ZK token.",
+            "role": ".MinterAdmin",
+            "via": [
+              {
+                "address": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+                "delay": 259200
+              },
+              { "address": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+            "delay": 259200,
+            "description": "manage all access control roles and change the minimum delay.",
+            "role": ".timelockAdminAC",
+            "via": [
+              {
+                "address": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+                "delay": 259200
+              },
+              { "address": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+            "description": "cancel queued transactions.",
+            "role": ".Canceller",
+            "via": [
+              { "address": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+            "description": "execute transactions that are ready.",
+            "role": ".Executor",
+            "via": [
+              { "address": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d",
+            "description": "propose transactions.",
+            "role": ".Proposer",
+            "via": [
+              { "address": "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf" }
+            ]
+          }
+        ]
+      }
+    },
+    "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
-          "permission": "interact",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "description": "start (queue) upgrades.",
-          "role": ".L2_PROTOCOL_GOVERNOR",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
+          "permission": "act",
+          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+          "role": ".Executor"
         },
         {
           "permission": "interact",
@@ -1909,26 +2171,67 @@
         {
           "permission": "interact",
           "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "description": "manage all access control roles and change the minimum delay.",
-          "role": ".timelockAdminAC",
-          "via": [
-            { "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
           "description": "propose transactions.",
           "role": ".Proposer"
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
-          "role": ".Executor"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["timelock", "token"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+            "description": "start (queue) upgrades.",
+            "role": ".L2_PROTOCOL_GOVERNOR",
+            "via": [
+              {
+                "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"
+              },
+              { "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+            "description": "cancel queued transactions.",
+            "role": ".Canceller",
+            "via": [
+              { "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+            "description": "execute transactions that are ready.",
+            "role": ".Executor",
+            "via": [
+              { "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+            "description": "manage all access control roles and change the minimum delay.",
+            "role": ".timelockAdminAC",
+            "via": [
+              {
+                "address": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714"
+              },
+              { "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
+            "description": "propose transactions.",
+            "role": ".Proposer",
+            "via": [
+              { "address": "zksync:0x76705327e682F2d96943280D99464Ab61219e34f" }
+            ]
+          }
+        ]
+      }
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
@@ -1970,7 +2273,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

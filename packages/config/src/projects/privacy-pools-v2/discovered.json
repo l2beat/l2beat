@@ -2587,8 +2587,50 @@
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26541521 },
-  "permissionsConfigHash": "0x6211c25ca859f5fa739d02cc3721d6ff4a7f50d3322212bc345f943716826822",
+  "permissionsConfigHash": "0xc3a7f2383c705513ba6bb0005eb426135e1347f35838c38c4631e811599ab586",
   "permissions": {
+    "eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCESS_ROUTER",
+          "aspRegistry",
+          "depositVerifier",
+          "keystore",
+          "ragequitVerifier",
+          "transactVerifier1x1",
+          "transactVerifier1x2",
+          "transactVerifier1x3",
+          "transactVerifier1x4",
+          "transactVerifier1x5",
+          "transactVerifier2x1",
+          "transactVerifier2x2",
+          "transactVerifier2x3",
+          "transactVerifier2x4",
+          "transactVerifier2x5",
+          "transactVerifier3x1",
+          "transactVerifier3x2",
+          "transactVerifier3x3",
+          "transactVerifier3x4",
+          "transactVerifier3x5",
+          "transactVerifier4x1",
+          "transactVerifier4x2",
+          "transactVerifier4x3",
+          "transactVerifier4x4",
+          "transactVerifier4x5",
+          "transactVerifier5x1",
+          "transactVerifier5x2",
+          "transactVerifier5x3",
+          "transactVerifier5x4",
+          "transactVerifier5x5"
+        ]
+      }
+    },
+    "eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0": {
+      "unknownControl": { "unaccountedFields": ["ACCESS_ROUTER"] }
+    },
+    "eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71": {
+      "unknownControl": { "unaccountedFields": ["ACCESS_ROUTER"] }
+    },
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {
       "receivedPermissions": [
         {
@@ -2600,14 +2642,29 @@
       ]
     },
     "eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
           "description": "deposit into the PoolVault on behalf of users.",
           "role": ".depositors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["ACCESS_ROUTER", "poolVault"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
+            "description": "deposit into the PoolVault on behalf of users.",
+            "role": ".depositors",
+            "via": [
+              { "address": "eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6": {
       "receivedPermissions": [

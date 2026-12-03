@@ -1,3 +1,106 @@
+Generated with discovered.json: 0xce1bffd9b91b0b73997bdd11e032c36944f01ba0
+
+# Diff at Thu, 03 Dec 2026 13:04:28 GMT:
+
+- id: ab3c37d6
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Challenge (eth:0x1c1271bEE8556918092dA9238FcC77ee8be4b5Cd) [lightlink/Challenge] {
+    +++ description: Allows to challenge block headers. Each challenge requires the payment of a challenger fee. DA challenges are enabled: false. Header challenges are enabled: true. L2 Header challenges are enabled: false.
+      unknownControl:
++        {"unaccountedFields":["chain","chainOracle","defender"]}
+    }
+```
+
+```diff
+    contract ChainOracle (eth:0x2fbD45A4B57379492450c3D5a8fdcaD68336DB04) [lightlink/ChainOracle] {
+    +++ description: Used to challenge L2 block headers. If L2 block header challenges are inactive, this contract is not used.
+      unknownControl:
++        {"unaccountedFields":["canonicalStateChain","rlpReader"]}
+    }
+```
+
+```diff
+    contract Lightlink Multisig 1 (eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8) [lightlink/Multisig] {
+    +++ description: Custom multisig implementation with a hardcoded n/2+1 threshold.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x624631881655a310adcF0d1336658Cc977609b72","description":"can remove and add validators, update their voting power, and change the required threshold.","role":".multisig"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x624631881655a310adcF0d1336658Cc977609b72","description":"can remove and add validators, update their voting power, and change the required threshold.","role":".multisig"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMemberByIndex","getMembers"],"receivedPermissions":[{"permission":"interact","from":"eth:0x624631881655a310adcF0d1336658Cc977609b72","description":"can remove and add validators, update their voting power, and change the required threshold.","role":".multisig","via":[{"address":"eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8"}]}]}
+    }
+```
+
+```diff
+    contract L1BridgeRegistry (eth:0x624631881655a310adcF0d1336658Cc977609b72) [lightlink/L1BridgeRegistry] {
+    +++ description: The L1BridgeRegistry contract is used to store the address of the LightLink multisig and the address and voting power of the validators managing the bridge.
+      unknownControl:
++        {"unaccountedFields":["getMultisig","getValidators"]}
+    }
+```
+
+```diff
+    contract L1ERC20Predicate (eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9) [lightlink/L1ERC20Predicate] {
+    +++ description: ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.
+      unknownControl:
++        {"unaccountedFields":["bridgeRegistry"]}
+    }
+```
+
+```diff
+    contract CanonicalStateChain (eth:0x65E325A22c0F519041db69F5693EbAc3b4AE71bE) [lightlink/CanonicalStateChain] {
+    +++ description: Contains the logic to update the state of the chain, and apply rollbacks based on an external challenger contract. If a block header is challenged and rolled back, then all subsequent blocks are also rolled back.
+      unknownControl:
++        {"unaccountedFields":["challenge"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x670E1C42A7A5962348138110E3ede3F422c10e2f) [lightlink/SystemConfig] {
+    +++ description: Fork of the OP stack's SystemConfig. It link to the main portal contract and stores a 'start block' number. Both values are currently unused. Most importantly, it does NOT contain the resource configuration info.
+      unknownControl:
++        {"unaccountedFields":["optimismPortal"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xA30eAe91b9184Bb5e14b86Dd10d463F67c699C38) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","otherMessenger","portal"]}
+    }
+```
+
+```diff
+    contract LightLinkPortal (eth:0xB1Fb5A59A738c2df565d79572b0D6f348aE7cADE) [lightlink/LightLinkPortal] {
+    +++ description: Main contract to deposit ETH and handle L1 to L2 messages. It also allows to prove and finalize withdrawals. It also stores the resource configuration for the chain.
+      unknownControl:
++        {"unaccountedFields":["l2Oracle","l2Sender"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0xc7a7199bb5F0aA7B54eca90fC793Ec83E5683b0c) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge"]}
+    }
+```
+
 Generated with discovered.json: 0x454eade2c858a89eb2072706c4a6c8498fd9af35
 
 # Diff at Wed, 23 Sep 2026 05:47:42 GMT:

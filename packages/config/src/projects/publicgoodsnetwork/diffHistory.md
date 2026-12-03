@@ -1,3 +1,74 @@
+Generated with discovered.json: 0x7eddf50e5bf3d3a5adeaa8f5fa54c16f9aae2a26
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: 9e090226
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1768984467
+- current timestamp: 1768984467
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768984467 (main branch discovery), not current.
+
+```diff
+    contract BalanceClaimer (eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21) [opstack/BalanceClaimer] {
+    +++ description: Allows proving ERC20 and/or ETH balances of L2 accounts with a merkle proof and without having to trigger a withdrawal transaction on the L2. The merkle root is immutable and set upon creation of this contract.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c","description":"withdraw ETH escrowed in the OptimismPortal.","role":".BALANCE_CLAIMER"},{"permission":"interact","from":"eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b","description":"withdraw ERC-20 tokens escrowed in the bridge.","role":".BALANCE_CLAIMER"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c","description":"withdraw ETH escrowed in the OptimismPortal.","role":".BALANCE_CLAIMER"},{"permission":"interact","from":"eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b","description":"withdraw ERC-20 tokens escrowed in the bridge.","role":".BALANCE_CLAIMER"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["ERC20_BALANCE_WITHDRAWER","ETH_BALANCE_WITHDRAWER"],"receivedPermissions":[{"permission":"interact","from":"eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c","description":"withdraw ETH escrowed in the OptimismPortal.","role":".BALANCE_CLAIMER","via":[{"address":"eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21"}]},{"permission":"interact","from":"eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b","description":"withdraw ERC-20 tokens escrowed in the bridge.","role":".BALANCE_CLAIMER","via":[{"address":"eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21"}]}]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x7Df716EAD1d83a2BF35B416B7BC84bd0700357C9) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x97BAf688E5d0465E149d1d5B497Ca99392a6760e) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c) [opstack/OptimismPortal_PGN_withdraw] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","SYSTEM_CONFIG","l2Sender"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xc6A8d2c5d0F068BE745f6A770378F01ca1714cc4) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b) [opstack/L1StandardBridge_PGN_withdraw] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger"]}
+    }
+```
+
 Generated with discovered.json: 0x8541b97f67cbb6335ba88e847c719ac77b13235a
 
 # Diff at Fri, 16 Oct 2026 09:37:49 GMT:

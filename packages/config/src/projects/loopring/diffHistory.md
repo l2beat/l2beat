@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x5ac9e3477fc19b60684bfc72e3811ca0b1513123
+
+# Diff at Thu, 03 Dec 2026 13:04:28 GMT:
+
+- id: abb114bd
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1783679500
+- current timestamp: 1783679500
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783679500 (main branch discovery), not current.
+
+```diff
+    contract ExchangeV3 (eth:0x0BABA1Ad5bE3a5C0a66E7ac838a129Bf948f1eA4) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["loopringV3"]}
+    }
+```
+
 Generated with discovered.json: 0xc7c8975b8fc9c1e8b5a14fb93b7a75570423522c
 
 # Diff at Fri, 10 Jul 2026 10:32:50 GMT:

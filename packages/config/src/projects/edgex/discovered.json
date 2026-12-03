@@ -912,9 +912,9 @@
     "starkex/FinalizableGpsFactAdapter": "0x2c4115608421d0d7aabe41291500b1f02a4d2989db1976f2c05a07b91fe4ba47"
   },
   "usedBlockNumbers": { "ethereum": 25774399 },
-  "permissionsConfigHash": "0xd7035ca3da8f7c173616373872a056c4f76c732bf724e41b77913b30a9df91dc",
+  "permissionsConfigHash": "0xa64a4a8f7105c692dabe5a052b1577a91da134f62ce58a793d02183b3c02f875",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x55ea05f7815e6a5ee9fc317fca979b081994720f95bea922d0655ad38ba6618f"
+    "shared-sharp-verifier": "0x7efc8c2d60d2cd54bf69937d3923c103590feeeea5c563a0c9047cec26d48b49"
   },
   "permissions": {
     "eth:0x17b287122363a0a6dBA7F185347DFcfb9816dA6e": {
@@ -966,6 +966,15 @@
           "role": ".signers"
         }
       ]
+    },
+    "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "StarkWareProxy_callImplementation",
+          "callProxyImplementation",
+          "customFactRegistryRoutes"
+        ]
+      }
     },
     "eth:0x57814cC6e075f517781cB7c3B42897B3Bb2C54d8": {
       "receivedPermissions": [
@@ -1033,6 +1042,24 @@
           "role": ".operators"
         }
       ]
+    },
+    "eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD": {
+      "unknownControl": {
+        "reasons": ["unverified"],
+        "unaccountedFields": [
+          "escapeVerifier",
+          "getRegisteredAvailabilityVerifiers",
+          "getRegisteredVerifiers"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     }
   }
 }

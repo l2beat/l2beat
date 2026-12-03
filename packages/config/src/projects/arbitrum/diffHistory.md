@@ -1,3 +1,390 @@
+Generated with discovered.json: 0xe110b4a5e57d1dbd7f3161eabefda7f75135b8d5
+
+# Diff at Thu, 03 Dec 2026 13:04:18 GMT:
+
+- id: afe06c0b
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract L2CustomGateway (arb1:0x096760F208390250649E3e8763348E783AEF5562) [orbitstack/layer2/L2CustomGateway] {
+    +++ description: Counterpart to the L1CustomGateway. Mints and burns custom ERC20 tokens on L2 for deposits and withdrawals through the L1CustomGateway escrow.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","router"]}
+    }
+```
+
+```diff
+    contract L2ERC20Gateway (arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe) [orbitstack/layer2/L2ERC20Gateway] {
+    +++ description: Counterpart to the L1ERC20Gateway. Can mint (deposit to L2) and burn (withdraw to L1) ERC20 tokens on L2.
+      unknownControl:
++        {"unaccountedFields":["beaconProxyFactory","counterpartGateway","router"]}
+    }
+```
+
+```diff
+    contract L2Timelock (arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0) [orbitstack/layer2/L2Timelock] {
+    +++ description: Delays constitutional AIPs from the CoreGovernor by 8d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L2SecurityCouncilEmergency (arb1:0x423552c0F05baCCac5Bfa91C6dCF1dc53a0A1641) [orbitstack/layer2/L2SecurityCouncilEmergency] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["GnosisSafe_modules"]}
+    }
+```
+
+```diff
+    contract SecurityCouncilMemberElectionGovernor (arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C) [orbitstack/layer2/SecurityCouncilMemberElectionGovernor] {
+    +++ description: Token governance contract for the Security Council member elections.
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to replace a Security Council member cohort.","role":".cohortReplacerAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to replace a Security Council member cohort.","role":".cohortReplacerAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["nomineeElectionGovernor","owner","securityCouncilManager","token"],"receivedPermissions":[{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to replace a Security Council member cohort.","role":".cohortReplacerAC","via":[{"address":"arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C"}]}]}
+    }
+```
+
+```diff
+    contract L2GatewayRouter (arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933) [orbitstack/layer2/L2GatewayRouter] {
+    +++ description: Router managing token <–> gateway mapping on L2.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway"]}
+    }
+```
+
+```diff
+    contract L2WethGateway (arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B) [orbitstack/layer2/L2WethGateway] {
+    +++ description: Counterpart to the Bridge on L1. Mints and burns WETH on L2.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","l1Weth","l2Weth","router"]}
+    }
+```
+
+```diff
+    contract SecurityCouncilMemberRemovalGovernor (arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad) [orbitstack/layer2/SecurityCouncilMemberRemovalGovernor] {
+    +++ description: Token governance contract for the Security Council member removals.
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to remove a Security Council member.","role":".memberRemoverAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to remove a Security Council member.","role":".memberRemoverAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["EXCLUDE_ADDRESS","owner","securityCouncilManager","token"],"receivedPermissions":[{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"schedule a proposal to remove a Security Council member.","role":".memberRemoverAC","via":[{"address":"arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad"}]}]}
+    }
+```
+
+```diff
+    contract TreasuryGovernor (arb1:0x789fC99093B09aD01C34DC7251D0C89ce743e5a4) [orbitstack/layer2/TreasuryGovernor] {
+    +++ description: Token governance contract used for creating non-constitutional AIPs (treasury proposals), e.g., transferring funds out of the DAO Treasury. Uses DVP-based quorum (percentage of Delegated Voting Power with floor and ceiling bounds).
+      unknownControl:
++        {"unaccountedFields":["EXCLUDE_ADDRESS","owner","timelock","token"]}
+    }
+```
+
+```diff
+    contract L2WETH (arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1) [N/A] {
+    +++ description: Canonical upgradeable WETH token burned by L2WethGateway when withdrawing against the L1 WETH escrow.
+      unknownControl:
++        {"unaccountedFields":["l1Address","l2Gateway"]}
+    }
+```
+
+```diff
+    contract SecurityCouncilNomineeElectionGovernor (arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0) [orbitstack/layer2/SecurityCouncilNomineeElectionGovernor] {
+    +++ description: Token governance contract for the Security Council nominee elections.
+      unknownControl:
++        {"unaccountedFields":["EXCLUDE_ADDRESS","nomineeVetter","owner","securityCouncilManager","securityCouncilMemberElectionGovernor","token"]}
+    }
+```
+
+```diff
+    contract L2ArbitrumToken (arb1:0x912CE59144191C1204E64559FE8253a0e49E6548) [orbitstack/layer2/L2ArbitrumToken] {
+    +++ description: The ARB token contract. Supply can be increased by the owner once per year by a maximum of 2%.
+      unknownControl:
++        {"unaccountedFields":["l1Address","owner"]}
+    }
+```
+
+```diff
+    contract L2SecurityCouncilPropose (arb1:0xADd68bCb0f66878aB9D37a447C7b9067C5dfa941) [orbitstack/layer2/L2SecurityCouncilPropose] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["GnosisSafe_modules"]}
+    }
+```
+
+```diff
+    contract TreasuryTimelock (arb1:0xbFc1FECa8B09A5c5D3EFfE7429eBE24b9c09EF58) [orbitstack/layer2/TreasuryTimelock] {
+    +++ description: Delays treasury proposals from the TreasuryGovernor by 259200 seconds. Is used as the main recipient for the ETH from L2SurplusFee and L2BaseFee contracts.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L2ARBGateway (arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E) [orbitstack/layer2/L2ARBGateway] {
+    +++ description: ARB sent from L2 to L1 is escrowed in this contract and minted on L1.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","router"]}
+    }
+```
+
+```diff
+    contract L2UpgradeExecutor (arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827) [orbitstack/layer2/L2UpgradeExecutor] {
+    +++ description: This contract can upgrade the L2 system's contracts through the L2ProxyAdmin. The upgrades can be done either by the Security Council or by the L1Timelock (via its alias on L2).
+      unknownControl:
++        {"unaccountedFields":["accessControl","chainOwners","transactionFilteringPrecompile"]}
+    }
+```
+
+```diff
+    contract SecurityCouncilManager (arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC) [orbitstack/layer2/SecurityCouncilManager] {
+    +++ description: This contract enforces the rules for changing members and cohorts of the SecurityCouncil and creates crosschain messages to Ethereum and Arbitrum Nova to keep the configuration in sync.
+      unknownControl:
++        {"unaccountedFields":["RETRYABLE_TICKET_MAGIC","getBothCohorts","getFirstCohort","getSecondCohort","l2CoreGovTimelock","router","securityCouncils"]}
+    }
+```
+
+```diff
+    contract CoreGovernor (arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9) [orbitstack/layer2/CoreGovernor] {
+    +++ description: Token governance contract accepting and managing constitutional Arbitrum Improvement Proposals (AIPs, core proposals). Uses DVP-based quorum (percentage of Delegated Voting Power with floor and ceiling bounds).
+      receivedPermissions:
+-        [{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"propose transactions.","role":".Proposer"},{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"set the minimum period between Security Council member key rotations.","role":".minRotationPeriodSetterAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9","description":"manage the pausers.","role":".pauserAdmins","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0","description":"Pause and unpause and set important roles and parameters in the system contracts: Can delegate Sequencer management to a BatchPosterManager address, manage data availability, DACs and the fastConfirmer role, set the Sequencer-only window, introduce an allowList to the bridge and whitelist Inboxes/Outboxes.","role":".owner","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"cancel queued transactions.","role":".Canceller","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"propose transactions.","role":".Proposer","via":[{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"update the minimum delay and manage all access control roles of the timelock.","role":".timelockAdminAC","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x096760F208390250649E3e8763348E783AEF5562","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x789fC99093B09aD01C34DC7251D0C89ce743e5a4","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0x912CE59144191C1204E64559FE8253a0e49E6548","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0xbFc1FECa8B09A5c5D3EFfE7429eBE24b9c09EF58","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0","role":"admin","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A","role":"admin","via":[{"address":"eth:0x171a2624302775eF943f4f62E76fd22A6813d7c4"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xcEe284F754E854890e311e3280b767F80797180d","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xd92023E9d9911199a6711321D1277285e6d4e2db","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]},{"permission":"upgrade","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"cancel queued transactions.","role":".Canceller"}
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"propose transactions.","role":".Proposer"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["EXCLUDE_ADDRESS","owner","timelock","token"],"receivedPermissions":[{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200,"description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"cancel queued transactions.","role":".Canceller","via":[{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","description":"propose transactions.","role":".Proposer","via":[{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","description":"set the minimum period between Security Council member key rotations.","role":".minRotationPeriodSetterAC","via":[{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9","description":"manage the pausers.","role":".pauserAdmins","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0","description":"Pause and unpause and set important roles and parameters in the system contracts: Can delegate Sequencer management to a BatchPosterManager address, manage data availability, DACs and the fastConfirmer role, set the Sequencer-only window, introduce an allowList to the bridge and whitelist Inboxes/Outboxes.","role":".owner","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"cancel queued transactions.","role":".Canceller","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"propose transactions.","role":".Proposer","via":[{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"interact","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","description":"update the minimum delay and manage all access control roles of the timelock.","role":".timelockAdminAC","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x096760F208390250649E3e8763348E783AEF5562","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x789fC99093B09aD01C34DC7251D0C89ce743e5a4","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1","role":"admin","via":[{"address":"arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0x912CE59144191C1204E64559FE8253a0e49E6548","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0xbFc1FECa8B09A5c5D3EFfE7429eBE24b9c09EF58","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9","role":"admin","via":[{"address":"arb1:0xdb216562328215E010F819B5aBe947bad4ca961e"},{"address":"arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0","role":"admin","via":[{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0","role":"admin","via":[{"address":"eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A","role":"admin","via":[{"address":"eth:0x171a2624302775eF943f4f62E76fd22A6813d7c4"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xcEe284F754E854890e311e3280b767F80797180d","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xd92023E9d9911199a6711321D1277285e6d4e2db","role":"admin","via":[{"address":"eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]},{"permission":"upgrade","from":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","role":"admin","via":[{"address":"eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"},{"address":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},{"address":"eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49","delay":259200},{"address":"eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a"},{"address":"eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840","delay":549816},{"address":"arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0","delay":691200},{"address":"arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract Outbox (eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1. Is also used to relay governance action messages from Arbitrum One to Ethereum, allowing the L2Timelock and its Governance actors on L2 to act as this address and inherit all its listed permissions.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract wstETHEscrow (eth:0x0F25c1DC2a9922304f2eac71DCa9B07E310e8E5a) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","counterpartGateway","inbox","l1Token","l2Token","router"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","reader4844","rollup"]}
+    }
+```
+
+```diff
+    contract PauseExecutor (eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9) [orbitstack/PauseExecutor] {
+    +++ description: Executor-role holder that can only forward `pause()` calls: PAUSER_ROLE holders can pause any contract the UpgradeExecutor is authorized on. Not upgradeable.
+      unknownControl:
++        {"unaccountedFields":["upgradeExecutor"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Inbox (eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","stakeToken","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract OutboxV0 (eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["beacon","bridge","rollup"]}
+    }
+```
+
+```diff
+    contract OspSoundnessGuard (eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c) [orbitstack/OspSoundnessGuard] {
+    +++ description: Permissionless circuit breaker: anyone proving that two rival edges both pass the one-step proof can pause the rollup through the PauseExecutor.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9","description":"pause contracts through the UpgradeExecutor.","role":".pausers"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9","description":"pause contracts through the UpgradeExecutor.","role":".pausers"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["pe","rollup","shadowImpl"],"receivedPermissions":[{"permission":"interact","from":"eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9","description":"pause contracts through the UpgradeExecutor.","role":".pausers","via":[{"address":"eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c"}]}]}
+    }
+```
+
+```diff
+    contract GatewayRouter (eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract OutboxV1 (eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract L1ERC20Gateway (eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC) [orbitstack/ERC20Gateway2] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract EdgeChallengeManager (eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0) [orbitstack/EdgeChallengeManager] {
+    +++ description: Contract that implements the main challenge protocol logic of the fraud proof system.
+      unknownControl:
++        {"unaccountedFields":["assertionChain","excessStakeReceiver","oneStepProofEntry","stakeToken"]}
+    }
+```
+
+```diff
+    contract L1ArbitrumToken (eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1) [N/A] {
+    +++ description: The ARB token on Ethereum. The L1ARBGateway burns it on deposits to Arbitrum One and mints it on withdrawals.
+      unknownControl:
++        {"unaccountedFields":["arbOneGateway","novaGateway","novaRouter"]}
+    }
+```
+
+```diff
+    contract L1ARBGateway (eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27) [N/A] {
+    +++ description: Canonical reverse gateway for ARB transfers between Ethereum and Arbitrum One.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","owner","router"]}
+    }
+```
+
+```diff
+    contract ClassicRollup (eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["challengeFactory","delayedBridge","getFacets","nodeFactory","outbox","owner","rollupEventBridge","sequencerBridge"]}
+    }
+```
+
+```diff
+    contract L1CustomGateway (eth:0xcEe284F754E854890e311e3280b767F80797180d) [orbitstack/CustomGateway2] {
+    +++ description: Escrows deposited assets for the canonical bridge that are externally governed or need custom token contracts with e.g. minting rights or upgradeability.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","owner","router"]}
+    }
+```
+
+```diff
+    contract L1WethGateway (eth:0xd92023E9d9911199a6711321D1277285e6d4e2db) [N/A] {
+    +++ description: Canonical WETH gateway escrowing L1 WETH and releasing it for withdrawals proven through the Arbitrum bridge.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l1Weth","l2Weth","router"]}
+    }
+```
+
+```diff
+    contract L1Timelock (eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49) [orbitstack/Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by the anyone.
+      unknownControl:
++        {"unaccountedFields":["RETRYABLE_TICKET_MAGIC","accessControl","governanceChainInbox","scheduledTransactions"]}
+    }
+```
+
+```diff
+    contract Arbitrum Security Council (eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85) [orbitstack/SecurityCouncil] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["GnosisSafe_modules"]}
+    }
+```
+
+```diff
+    external contract (eth:0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xA10c7CE4b876998858b1a9E12b10092229539400","description":"access all tokens in the escrow and manage the wards role.","role":".wards"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x0F25c1DC2a9922304f2eac71DCa9B07E310e8E5a","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (eth:0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xA10c7CE4b876998858b1a9E12b10092229539400","description":"access all tokens in the escrow and manage the wards role.","role":".wards"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0xba5cc10f24150d8514672b5a5ae8b2d2d13823d7
 
 # Diff at Tue, 01 Dec 2026 21:51:36 GMT:

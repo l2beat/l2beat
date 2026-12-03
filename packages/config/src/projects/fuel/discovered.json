@@ -608,5 +608,20 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25538506 },
-  "permissionsConfigHash": "0x4887ff578a4d6d12b5fbef22e8910cb798dbb418606cff6d54b64d7c49b247c9"
+  "permissionsConfigHash": "0x0622f41b577b5b3a10d9014ae19c567801bd421edf8287ed9ecec38ab3b02c41",
+  "permissions": {
+    "eth:0xAEB0c00D0125A8a788956ade4f4F12Ead9f65DDf": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "fuelChainStateContract"]
+      }
+    },
+    "eth:0xa4cA04d02bfdC3A2DF56B9b6994520E69dF43F67": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "fuelMessagePortal"]
+      }
+    },
+    "eth:0xf3D20Db1D16A4D0ad2f280A5e594FF3c7790f130": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    }
+  }
 }

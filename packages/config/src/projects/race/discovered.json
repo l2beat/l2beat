@@ -1050,8 +1050,34 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 22346290 },
-  "permissionsConfigHash": "0xc0e1b5304cd46be9dc01c221cc89a234f110e816f1cff7950caf6ac52a5bc882",
+  "permissionsConfigHash": "0xcc63eae20995551e615a3d78fc65f2d5f8eaed70e005e0d05c8b81793167ea26",
   "permissions": {
+    "eth:0x0485Ca8A73682B3D3f5ae98cdca1E5b512E728e9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Oracle",
+          "l2Sender",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x0f33D824d74180598311b3025095727BeA61f219": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x1d1c4C89AD5FF486c3C67E3DD84A22CF05420711": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
+    },
     "eth:0x2E7B9465B25C081c07274A31DbD05C6146f67961": {
       "receivedPermissions": [
         {
@@ -1170,6 +1196,18 @@
         }
       ]
     },
+    "eth:0x680969A6c58183987c8126ca4DE6b59C6540Cd2a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
     "eth:0x88D58BFbCD70c25409b67117fC1CDfeFDA113a78": {
       "receivedPermissions": [
         {
@@ -1244,7 +1282,8 @@
           "from": "eth:0xf54B2BAEF894cfF5511A5722Acaac0409F2F2d89",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0xBac1ad52745162c0aA3711fe88Df1Cc67034a3B9": {
       "receivedPermissions": [
@@ -1255,6 +1294,33 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xCf6A32dB8b3313b3d439CE6909511c2c3415fa32": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "gasPayingToken",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0xf54B2BAEF894cfF5511A5722Acaac0409F2F2d89": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "superchainConfig"
+        ]
+      }
     }
   }
 }

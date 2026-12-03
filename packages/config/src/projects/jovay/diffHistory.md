@@ -1,3 +1,96 @@
+Generated with discovered.json: 0x3ab1b635ce946fa7f9297350b3e331a4b2dfea88
+
+# Diff at Thu, 03 Dec 2026 13:04:26 GMT:
+
+- id: d7d2becc
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1762443722
+- current timestamp: 1762443722
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762443722 (main branch discovery), not current.
+
+```diff
+    contract  (eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"}]},{"permission":"upgrade","from":"eth:0x9869A90FDAc287519E48aff4cCE329907a995162","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"}]},{"permission":"upgrade","from":"eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"}]}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77","role":"unknown"},{"permission":"upgrade","from":"eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"},{"address":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77"}]},{"permission":"upgrade","from":"eth:0x9869A90FDAc287519E48aff4cCE329907a995162","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"},{"address":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77"}]},{"permission":"upgrade","from":"eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1","role":"admin","via":[{"address":"eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b"},{"address":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract DaimoP256Verifier (eth:0x783377992FCA09009eaD952D4fBa6519e25726b4) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["no_upgrade_permission"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x783377992FCA09009eaD952D4fBa6519e25726b4","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract TEEVerifierProxyOwner (eth:0x79241BbE3646d8405849Cbe8608e77b82c402892) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x79241BbE3646d8405849Cbe8608e77b82c402892","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract  (eth:0x83088c8Dd196a83f43140ddBD7B4727bD1d43AD4) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77","role":"admin","via":[{"address":"eth:0x83088c8Dd196a83f43140ddBD7B4727bD1d43AD4"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract L1ETHBridge (eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1) [jovay/L1ETHBridge] {
+    +++ description: The L1ETHBridge contract is used to bridge ETH between the L1 and L2.
+      unknownControl:
++        {"unaccountedFields":["mailBox","owner","toBridge"]}
+    }
+```
+
+```diff
+    contract L1Mailbox (eth:0x9869A90FDAc287519E48aff4cCE329907a995162) [jovay/L1Mailbox] {
+    +++ description: The L1Mailbox contract is used to send messages to the L2.
+      unknownControl:
++        {"unaccountedFields":["owner","rollup"]}
+    }
+```
+
+```diff
+    contract Rollup (eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1) [jovay/Rollup] {
+    +++ description: The Rollup contract is used to submit and verify L2 batches.
+      unknownControl:
++        {"unaccountedFields":["l1_mail_box","owner","tee_verifier","zk_verifier"]}
+    }
+```
+
+```diff
+    contract  (eth:0xf2A2Bee383C2e4d75d9aE5953b3A6cFABb661a47) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x79241BbE3646d8405849Cbe8608e77b82c402892","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x79241BbE3646d8405849Cbe8608e77b82c402892","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x79241BbE3646d8405849Cbe8608e77b82c402892","role":"admin","via":[{"address":"eth:0xf2A2Bee383C2e4d75d9aE5953b3A6cFABb661a47"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xdd362e42bda31b240bf09c7cd958460a79870514
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

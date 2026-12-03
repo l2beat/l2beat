@@ -1902,8 +1902,44 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26538050 },
-  "permissionsConfigHash": "0x4c5f6323bf3dbfe82d9e57ed7cc751c26f4cfe4c2b303d472d0d201a8d8b63bc",
+  "permissionsConfigHash": "0xc182503a4d06c8e7345d8fe9ccc668e145ac762794d14d2c106a12493bcc2b1a",
   "permissions": {
+    "eth:0x010aDE5d8F9DC340531140802438798C189c36E0": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0x19df42E085e2c3fC4497172E412057F54D9f013E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
+    "eth:0x269F6f6FC8177a5A8c475AE0e2487508634EC8Ed": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0x28293c7855797B0441000EF144119727f3cBCA9B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
+    },
     "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904": {
       "receivedPermissions": [
         {
@@ -2022,17 +2058,43 @@
           "from": "eth:0x28293c7855797B0441000EF144119727f3cBCA9B",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "espressoTEEVerifier",
+          "reader4844",
+          "rollup"
+        ]
+      }
     },
     "eth:0x809375C1e76653De11AdDE7E7bB59885af89b896": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699",
           "description": "set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.",
           "role": ".teeVerifier"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["espressoNitroTEEVerifier"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699",
+            "description": "set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.",
+            "role": ".teeVerifier",
+            "via": [
+              { "address": "eth:0x809375C1e76653De11AdDE7E7bB59885af89b896" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x8b2025e6a41CEA90F3D2aE47CBE9cAFE18eb1243": {
       "receivedPermissions": [
@@ -2070,6 +2132,16 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xB9B007aE55B81dd1498Bc500a54ad9Ae53234c9C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
     },
     "eth:0xBa7F4cd9f6ad55d1e2452cdEb356CF778E242DD1": {
       "receivedPermissions": [

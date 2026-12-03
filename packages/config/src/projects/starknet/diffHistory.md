@@ -1,3 +1,230 @@
+Generated with discovered.json: 0x5a6787514c8186eba10c81f527592f611537da48
+
+# Diff at Thu, 03 Dec 2026 13:04:40 GMT:
+
+- id: 698e257a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1792144225
+- current timestamp: 1792144225
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1792144225 (main branch discovery), not current.
+
+```diff
+    contract StarkgateManager (eth:0x0c5aE94f8939182F2D06097025324D1E537d5B60) [starknet/StarkgateManager] {
+    +++ description: Acts as a central contract to manage StarkGate bridge escrows (add new ones, deactivate existing, change configs) when given the Manager role from the respective escrows.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xF5b6Ee2CAEb6769659f6C091D209DfdCaF3F69Eb","description":"enroll new tokens or deactivate deposits into the escrow (for each token individually).","role":".manager"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xF5b6Ee2CAEb6769659f6C091D209DfdCaF3F69Eb","description":"enroll new tokens or deactivate deposits into the escrow (for each token individually).","role":".manager"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["accessControl","getRegistry"],"receivedPermissions":[{"permission":"interact","from":"eth:0xF5b6Ee2CAEb6769659f6C091D209DfdCaF3F69Eb","description":"enroll new tokens or deactivate deposits into the escrow (for each token individually).","role":".manager","via":[{"address":"eth:0x0c5aE94f8939182F2D06097025324D1E537d5B60"}]}]}
+    }
+```
+
+```diff
+    contract WBTCBridge (eth:0x283751A21eafBFcD52297820D27C1f1963D9b5b4) [starknet/StarknetMultiBridge_haltable] {
+    +++ description: Haltable version of the Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually. Deposits for a particular token can be halted by app governor, halt must be finalized in the second transaction that also sweeps all funds into a clrearing address. There is no logic to resume bridging after the halt.
+      unknownControl:
++        {"unaccountedFields":["accessControl","cleareanceAddress","l2TokenContract","messagingContract","tokenHaltCompleted","tokenHaltSignalled"]}
+    }
+```
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract FXSBridge (eth:0x66ba83ba3D3AD296424a2258145d9910E9E40B7C) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract LBTCBridge (eth:0x96C8AE2AC9A5cd5fC354e375dB4d0ca75fc0685e) [starknet/StarknetMultiBridge] {
+    +++ description: Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually.
+      unknownControl:
++        {"unaccountedFields":["l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract SolvBTCBridge (eth:0xA86b9b9c58d4f786F8ea89356c9c9Dde9432Ab10) [starknet/StarknetMultiBridge_haltable] {
+    +++ description: Haltable version of the Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually. Deposits for a particular token can be halted by app governor, halt must be finalized in the second transaction that also sweeps all funds into a clrearing address. There is no logic to resume bridging after the halt.
+      unknownControl:
++        {"unaccountedFields":["cleareanceAddress","l2TokenContract","messagingContract","tokenHaltCompleted","tokenHaltSignalled"]}
+    }
+```
+
+```diff
+    contract ETHBridge (eth:0xae0Ee0A63A2cE6BaeEFFE56e7714FB4EFE48D419) [starknet/StarknetEthBridge] {
+    +++ description: Standard Starkware canonical bridge escrow for ETH. Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract USDTBridge (eth:0xbb3400F107804DFB482565FF1Ec8D8aE66747605) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract wstETHBridge (eth:0xBf67F59D2988A46FBFF7ed79A621778a3Cd3985B) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract Starknet (eth:0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      unknownControl:
++        {"unaccountedFields":["verifier"]}
+    }
+```
+
+```diff
+    contract STRKBridge (eth:0xcE5485Cfb26914C5dcE00B9BAF0580364daFC7a4) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract rETHBridge (eth:0xcf58536D6Fab5E59B654228a5a4ed89b13A876C2) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract sfrxETHBridge (eth:0xd8E8531fdD446DF5298819d3Bc9189a5D8948Ee8) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract FRAXBridge (eth:0xDc687e1E0B85CB589b2da3C47c933De9Db3d1ebb) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract LUSDBridge (eth:0xF3F62F23dF9C1D2C7C63D9ea6B90E8d24c7E3DF5) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract MultiBridge (eth:0xF5b6Ee2CAEb6769659f6C091D209DfdCaF3F69Eb) [starknet/StarknetMultiBridge] {
+    +++ description: Starkware Multibridge escrow. Withdrawals can be throttled to 5% of the locked funds per 24 hours for each token individually.
+      unknownControl:
++        {"unaccountedFields":["accessControl","l2TokenContract","maxTotalTokenBalance","messagingContract"]}
+    }
+```
+
+```diff
+    contract USDCBridge (eth:0xF6080D9fbEEbcd44D89aFfBFd42F098cbFf92816) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract UNIBridge (eth:0xf76e6bF9e2df09D0f854F045A3B724074dA1236B) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 5% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    external contract (eth:0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x0437465dfb5B79726e35F08559B0cBea55bb585C","description":"access all tokens in the escrow and manage the wards role.","role":".wards"},{"permission":"interact","from":"eth:0x9F96fE0633eE838D0298E8b8980E6716bE81388d","description":"close the gateway (preventing deposits and forced withdrawals), set ceiling and max deposits and manage the wards role.","role":".wards"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0x2b7A09CB0c67aC5E8b84DE5670E4b4f723Bc05d1) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xA86b9b9c58d4f786F8ea89356c9c9Dde9432Ab10","description":"enroll new tokens or deactivate deposits into the escrow (for each token individually).","role":".manager"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xBf67F59D2988A46FBFF7ed79A621778a3Cd3985B","description":"disable the withdrawal limit and manage the security agent role that can enable it.","role":".secAdminAC"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x0437465dfb5B79726e35F08559B0cBea55bb585C","description":"access all tokens in the escrow and manage the wards role.","role":".wards"},{"permission":"interact","from":"eth:0x9F96fE0633eE838D0298E8b8980E6716bE81388d","description":"close the gateway (preventing deposits and forced withdrawals), set ceiling and max deposits and manage the wards role.","role":".wards"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0xc238E3D63DfD677Fa0FA9985576f0945C581A266) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x0437465dfb5B79726e35F08559B0cBea55bb585C","description":"access all tokens in the escrow and manage the wards role.","role":".wards"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0xf76b8bCC076cAb358C351F1DBDFeBDA799BD89dE) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x96C8AE2AC9A5cd5fC354e375dB4d0ca75fc0685e","description":"enroll new tokens or deactivate deposits into the escrow (for each token individually).","role":".manager"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0x6a547d10a3665c9342aa28f2e32dfd190546caf5
 
 # Diff at Sat, 24 Oct 2026 16:41:08 GMT:

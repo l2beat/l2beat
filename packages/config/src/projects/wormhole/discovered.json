@@ -676,7 +676,7 @@
     "wormhole/WormholeCore": "0xe9cd639e09731a38f64813812bd4d5dc25cd9844a52065c894c53cfa445f64da"
   },
   "usedBlockNumbers": { "ethereum": 25487847 },
-  "permissionsConfigHash": "0x553d38d9487ec055deaee6592153ce5f649b0145d00eebcf7efa5d45de0ed106",
+  "permissionsConfigHash": "0x1772dab3d1fcbdcc5597d80c2f020ca08e40dc7491ce42c8cad0c7415341e691",
   "permissions": {
     "eth:0x000aC0076727b35FBea2dAc28fEE5cCB0fEA768e": {
       "receivedPermissions": [
@@ -769,7 +769,7 @@
       "eoaWithUpgradePermissions": true
     },
     "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c",
@@ -782,7 +782,36 @@
           "description": "update WSOL metadata after the Token Bridge accepts a valid Wormhole attestation VAA.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "WETH",
+          "implementation",
+          "tokenImplementation",
+          "wsolWrappedAsset"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c",
+            "description": "mint or burn WSOL after the Token Bridge accepts a valid Wormhole transfer VAA.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c",
+            "description": "update WSOL metadata after the Token Bridge accepts a valid Wormhole attestation VAA.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x42579bFFbCF4276E290aB8E4C162bd4052b97970": {
       "receivedPermissions": [
@@ -893,7 +922,7 @@
       "eoaWithUpgradePermissions": true
     },
     "eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
@@ -905,7 +934,31 @@
           "from": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
           "role": ".wormhole"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["guardianSet"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+            "description": "validate incoming transfers and register remote bridge peers.",
+            "role": ".wormhole",
+            "via": [
+              { "address": "eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+            "role": ".wormhole",
+            "via": [
+              { "address": "eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0x9D16870160e703324D057c3361c34C5beFBa2c34": {
       "receivedPermissions": [

@@ -1,3 +1,262 @@
+Generated with discovered.json: 0x459f45a0f1047277b6270ca5798b5e9c4d27d32c
+
+# Diff at Thu, 03 Dec 2026 13:04:31 GMT:
+
+- id: 3e357a83
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1785484385
+- current timestamp: 1785484385
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785484385 (main branch discovery), not current.
+
+```diff
+    contract DepositWalletFactory (matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07) [polymarket/DepositWalletFactory] {
+    +++ description: Upgradeable CREATE2 wallet factory. Operator-role holders deploy deterministic beacon-proxy wallets and relay signed call batches; legacy-deployer-role holders can separately deploy deterministic legacy UUPS wallets. Admins manage both roles and set the 1h delay that wallet owners must wait after pausing before withdrawals unlock.
+      unknownControl:
++        {"unaccountedFields":["BEACON","LEGACY_IMPL","implementation","roleHolders"]}
+    }
+```
+
+```diff
+    contract PositionManager (matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF) [polymarket/PositionManager] {
+    +++ description: Upgradeable ERC1155 ledger of combination-outcome positions, mintable and burnable only by the outcome module registered for each position or a cross-authorised module. Admins can register or remove modules and grant registered modules cross-module mint and burn power.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","moduleById","roleHolders"]}
+    }
+```
+
+```diff
+    contract BinaryModule (matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba) [polymarket/BinaryModule] {
+    +++ description: Upgradeable outcome module for two-sided markets. Split, merge and redemption functions have no caller restriction. Bridge-role holders can mint positions without collateral backing, while resolver-role holders can report results directly, bypassing the oracle path; admins can pause reporting by a resolver or for a condition.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","CONDITIONAL_TOKENS","POSITION_MANAGER","USDCE","roleHolders"]}
+    }
+```
+
+```diff
+    contract NegRiskModule (matic:0x200000900045e3B6259600682756002200028933) [polymarket/NegRiskModule] {
+    +++ description: Upgradeable outcome module for multi-outcome (negative-risk) markets. Split, merge, redemption and event-level conversion functions have no caller restriction. Bridge-role holders can mint positions without collateral backing, while resolver-role holders can report results directly, bypassing the oracle path; admins can pause reporting by a resolver or for a condition.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","CONDITIONAL_TOKENS","NEG_RISK_ADAPTER","POSITION_MANAGER","USDCE","roleHolders"]}
+    }
+```
+
+```diff
+    contract ManagedOptimisticOracleV2 (matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1) [uma/ManagedOptimisticOracleV2] {
+    +++ description: Managed variant of the UMA Optimistic Oracle V2 that acts as an escalation layer before UMA's DVM. Only whitelisted requesters can create price requests. Both the proposal submitter and credited proposer must pass the effective proposer whitelist, which can be overridden per request. Anyone can dispute an active proposal by posting the required bond, but only a resolver-role holder can settle the request. The proposal liveness defaults to 2h, with a minimum dispute window of 5m. Because settlement is permissioned, a proposal that outlives its liveness window does not become final on its own and can still be disputed until a resolver settles it. Roles (OpenZeppelin AccessControl): the default admin can upgrade the contract and manage the config admin role; the config admin sets the requester and default proposer whitelists, the default liveness, the minimum dispute window and the allowed bond ranges, and manages request managers; request managers set per-request proposer whitelists, bonds and liveness; the self-governing resolver admin manages resolvers.
+      unknownControl:
++        {"unaccountedFields":["accessControl","defaultProposerWhitelist","finder","requesterWhitelist","umaFinder"]}
+    }
+```
+
+```diff
+    contract CombinatorialModule (matic:0x30000034706C7d8e12009DAB006Be20000c031A8) [polymarket/CombinatorialModule] {
+    +++ description: Upgradeable outcome module for combinatorial positions built from legs of other modules; payouts derive from the legs' resolved payouts. Position preparation, transformation and redemption functions have no caller restriction. Bridge-role holders can mint positions without collateral backing.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","POSITION_MANAGER","roleHolders"]}
+    }
+```
+
+```diff
+    contract USD Coin Token (matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359) [tokens/circle/USDC] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["undiscovered"],"receivedPermissions":[{"permission":"interact","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","description":"mint the token in the bounds of a preset minting allowance","role":".minters"}]}
+    }
+```
+
+```diff
+    contract Timelock (matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C) [polymarket/Timelock] {
+    +++ description: Timelock with enumerable roles: proposers queue batches with a delay of at least 12h and executors run them once it elapses. Role grants are not delayed, so an admin can install new proposers, executors or cancellers instantly.
+      receivedPermissions:
+-        [{"permission":"interact","from":"matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854","description":"can grant and revoke the admin role that can pause unwrapping of supported assets through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0x93070a847efEf7F70739046A929D47a521F5B8ee","description":"can grant and revoke the admin role that pauses wrapping through this contract.","role":".owner"},{"permission":"interact","from":"matic:0xADa100874d00e3331D00F2007a9c336a65009718","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xAdA100Db00Ca00073811820692005400218FcE1f","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xAdA200001000ef00D07553cEE7006808F895c6F1","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xadA2005600Dec949baf300f4C6120000bDB6eAab","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08","description":"can grant and revoke the admin and witness roles; admins can pause wrapping and unwrapping through this contract with no delay, witnesses co-sign every operation.","role":".owner"},{"permission":"upgrade","from":"matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07","description":"can upgrade the factory implementation, manage all roles, and authorise or unauthorise implementations for legacy wallet upgrades.","role":".owner"},{"permission":"upgrade","from":"matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF","description":"can upgrade the implementation of the outcome-token ledger and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x200000900045e3B6259600682756002200028933","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x30000034706C7d8e12009DAB006Be20000c031A8","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a","description":"can replace the default implementation used by every caller without a pinned implementation.","role":".owner"},{"permission":"upgrade","from":"matic:0xa1200000d0002264C9a1698e001292D00E1b00af","description":"can upgrade the redemption helper implementation and manage all roles. An upgrade could transfer positions belonging to users who approved this contract or redirect their redemption proceeds.","role":".owner"},{"permission":"upgrade","from":"matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB","description":"can upgrade the token implementation, and grant or revoke the minter and wrapper roles.","role":".owner"},{"permission":"upgrade","from":"matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1","description":"can execute arbitrary calls from the account, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.","role":".getNativeOwner"},{"permission":"upgrade","from":"matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa","description":"can upgrade the exchange implementation and manage all roles.","role":".owner"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854","description":"can grant and revoke the admin role that can pause unwrapping of supported assets through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0x93070a847efEf7F70739046A929D47a521F5B8ee","description":"can grant and revoke the admin role that pauses wrapping through this contract.","role":".owner"},{"permission":"interact","from":"matic:0xADa100874d00e3331D00F2007a9c336a65009718","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xAdA100Db00Ca00073811820692005400218FcE1f","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xAdA200001000ef00D07553cEE7006808F895c6F1","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xadA2005600Dec949baf300f4C6120000bDB6eAab","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner"},{"permission":"interact","from":"matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08","description":"can grant and revoke the admin and witness roles; admins can pause wrapping and unwrapping through this contract with no delay, witnesses co-sign every operation.","role":".owner"},{"permission":"upgrade","from":"matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07","description":"can upgrade the factory implementation, manage all roles, and authorise or unauthorise implementations for legacy wallet upgrades.","role":".owner"},{"permission":"upgrade","from":"matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF","description":"can upgrade the implementation of the outcome-token ledger and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x200000900045e3B6259600682756002200028933","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x30000034706C7d8e12009DAB006Be20000c031A8","description":"can upgrade the module implementation and manage all roles.","role":".owner"},{"permission":"upgrade","from":"matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a","description":"can replace the default implementation used by every caller without a pinned implementation.","role":".owner"},{"permission":"upgrade","from":"matic:0xa1200000d0002264C9a1698e001292D00E1b00af","description":"can upgrade the redemption helper implementation and manage all roles. An upgrade could transfer positions belonging to users who approved this contract or redirect their redemption proceeds.","role":".owner"},{"permission":"upgrade","from":"matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB","description":"can upgrade the token implementation, and grant or revoke the minter and wrapper roles.","role":".owner"},{"permission":"upgrade","from":"matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1","description":"can execute arbitrary calls from the account, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.","role":".getNativeOwner"},{"permission":"upgrade","from":"matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa","description":"can upgrade the exchange implementation and manage all roles.","role":".owner"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["OPEN_ROLE_HOLDER","roleHolders"],"receivedPermissions":[{"permission":"interact","from":"matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854","description":"can grant and revoke the admin role that can pause unwrapping of supported assets through this contract with no delay.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0x93070a847efEf7F70739046A929D47a521F5B8ee","description":"can grant and revoke the admin role that pauses wrapping through this contract.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0xADa100874d00e3331D00F2007a9c336a65009718","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0xAdA100Db00Ca00073811820692005400218FcE1f","description":"can grant and revoke the admin role that can pause splitting, merging and redeeming through this contract with no delay.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0xAdA200001000ef00D07553cEE7006808F895c6F1","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0xadA2005600Dec949baf300f4C6120000bDB6eAab","description":"can grant and revoke the admin role that can pause splitting, merging, redeeming and converting through this contract with no delay.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"interact","from":"matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08","description":"can grant and revoke the admin and witness roles; admins can pause wrapping and unwrapping through this contract with no delay, witnesses co-sign every operation.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07","description":"can upgrade the factory implementation, manage all roles, and authorise or unauthorise implementations for legacy wallet upgrades.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF","description":"can upgrade the implementation of the outcome-token ledger and manage all roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba","description":"can upgrade the module implementation and manage all roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x200000900045e3B6259600682756002200028933","description":"can upgrade the module implementation and manage all roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x30000034706C7d8e12009DAB006Be20000c031A8","description":"can upgrade the module implementation and manage all roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a","description":"can replace the default implementation used by every caller without a pinned implementation.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0xa1200000d0002264C9a1698e001292D00E1b00af","description":"can upgrade the redemption helper implementation and manage all roles. An upgrade could transfer positions belonging to users who approved this contract or redirect their redemption proceeds.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB","description":"can upgrade the token implementation, and grant or revoke the minter and wrapper roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1","description":"can execute arbitrary calls from the account, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.","role":".getNativeOwner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]},{"permission":"upgrade","from":"matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa","description":"can upgrade the exchange implementation and manage all roles.","role":".owner","via":[{"address":"matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UmaCtfAdapterNegRisk (matic:0x69c47De9D4D3Dad79590d61b9e05918E03775f24) [polymarket/UmaCtfAdapter] {
+    +++ description: Resolution adapter registering market questions with an UMA optimistic oracle and reporting settled answers to the outcome-token ledger. Anyone can call initialize, but the adapter is the requester seen by the oracle, and the oracle's own access controls determine who may propose and settle the answer. After the oracle has settled an answer, anyone can call resolve to copy it into the outcome-token ledger unless an admin has paused the question. Admins can pause, unpause, reset or flag initialized questions, unflag them until the safety period has passed, and after 1h manually resolve a flagged question with either outcome or an even split.
+      receivedPermissions:
+-        [{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"report the boolean outcome of any prepared question.","role":".oracle"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"report the boolean outcome of any prepared question.","role":".oracle"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["adminsEverObserved","collateralWhitelist","ctf","optimisticOracle"],"receivedPermissions":[{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"report the boolean outcome of any prepared question.","role":".oracle","via":[{"address":"matic:0x69c47De9D4D3Dad79590d61b9e05918E03775f24"}]}]}
+    }
+```
+
+```diff
+    contract AutoRedeemer (matic:0xa1200000d0002264C9a1698e001292D00E1b00af) [polymarket/AutoRedeemer] {
+    +++ description: Upgradeable helper that batch-redeems resolved positions for users who approved it on the relevant ERC1155 ledger. Operator-role holders choose which approved positions to redeem and when, but the current implementation always sends proceeds to the position owner.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_ONRAMP","COLLATERAL_TOKEN","CONDITIONAL_TOKENS","NEG_RISK_ADAPTER","POSITION_MANAGER","USDCE","WRAPPED_COLLATERAL","roleHolders"]}
+    }
+```
+
+```diff
+    contract OperationsAccount (matic:0xAC9930b2AE455a671b62dE86876A7e8587825294) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.","role":".admins"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.","role":".admins"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"interact","from":"matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93","description":"prepare markets and questions, flag or unflag questions to control public resolution, and force an outcome of their choosing on a flagged question after the 0s delay period.","role":".admins","via":[{"address":"matic:0xAC9930b2AE455a671b62dE86876A7e8587825294"}]},{"permission":"upgrade","from":"matic:0xAC9930b2AE455a671b62dE86876A7e8587825294","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract GovernorChildTunnel (matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"matic:0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64","description":"manage address mappings.","role":".owner"},{"permission":"interact","from":"matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55","description":"manage the addresses on the whitelist.","role":".owner"},{"permission":"interact","from":"matic:0x2271a5E74eA8A29764ab10523575b41AA52455f0","description":"manage the whitelist.","role":".owner"},{"permission":"interact","from":"matic:0xE58480CA74f1A819faFd777BEDED4E2D5629943d","description":"set fees for disputes and manage all roles in the contract.","role":".owner"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"matic:0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64","description":"manage address mappings.","role":".owner"},{"permission":"interact","from":"matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55","description":"manage the addresses on the whitelist.","role":".owner"},{"permission":"interact","from":"matic:0x2271a5E74eA8A29764ab10523575b41AA52455f0","description":"manage the whitelist.","role":".owner"},{"permission":"interact","from":"matic:0xE58480CA74f1A819faFd777BEDED4E2D5629943d","description":"set fees for disputes and manage all roles in the contract.","role":".owner"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["fxChild","fxRootTunnel"],"receivedPermissions":[{"permission":"interact","from":"matic:0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64","description":"manage address mappings.","role":".owner","via":[{"address":"matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376"}]},{"permission":"interact","from":"matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55","description":"manage the addresses on the whitelist.","role":".owner","via":[{"address":"matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376"}]},{"permission":"interact","from":"matic:0x2271a5E74eA8A29764ab10523575b41AA52455f0","description":"manage the whitelist.","role":".owner","via":[{"address":"matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376"}]},{"permission":"interact","from":"matic:0xE58480CA74f1A819faFd777BEDED4E2D5629943d","description":"set fees for disputes and manage all roles in the contract.","role":".owner","via":[{"address":"matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376"}]}]}
+    }
+```
+
+```diff
+    contract CollateralToken (matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB) [polymarket/CollateralToken] {
+    +++ description: Upgradeable ERC20 (pUSD) that wraps either of two immutable supported assets one-for-one, transferring deposits to an immutable vault. Wrapper-role holders can wrap and unwrap; minter-role holders can mint without depositing an asset and burn their own balance.
+      unknownControl:
++        {"unaccountedFields":["USDC","USDCE","VAULT","roleHolders"]}
+    }
+```
+
+```diff
+    contract CollateralVault (matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1) [polymarket/CollateralVault] {
+    +++ description: Upgradeable ERC-4337 single-owner smart account. Its owner can execute arbitrary calls, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.
+      unknownControl:
++        {"unaccountedFields":["ENTRY_POINT","PLUGIN_MANAGER","getEntryPoint"]}
+    }
+```
+
+```diff
+    contract NegRiskAdapter (matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296) [polymarket/NegRiskAdapter] {
+    +++ description: Immutable adapter composing binary conditions into multi-outcome (negative-risk) markets and acting as the on-ledger oracle for them. Split, merge, redeem and conversion functions have no caller restriction; conversions can charge a per-market fee that accrues to a fixed vault.
+      unknownControl:
++        {"unaccountedFields":["NO_TOKEN_BURN_ADDRESS","adminsEverObserved","col","ctf","vault","wcol"]}
+    }
+```
+
+```diff
+    contract CombosExchange (matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa) [polymarket/CombosExchange] {
+    +++ description: Upgradeable request-for-quote exchange where operator-role holders settle EIP-712 signed orders for combination positions. Operators supply the fee on each fill; it is not part of the signed order and is checked only against a global limit of 1000 bps fixed at deployment. A zero limit means fees have no percentage cap, not that fees are zero: an operator can charge up to all proceeds on a sell or collect an additional amount from a buyer, subject to the buyer's balance and allowance.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","COMBINATORIAL_MODULE","FEE_RECEIVER","POSITION_MANAGER","roleHolders"]}
+    }
+```
+
+```diff
+    external contract (matic:0x067b07ED153F2D4640638f7d2945fBe4ED1bF1ac) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","description":"manage minter addresses.","role":".masterMinter"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0x355b8E02e7F5301E6fac9b7cAc1D6D9c86C0343f) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (matic:0x78769D50Be1763ed1CA0D5E878D93f05aabff29e) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2","description":"can deposit underlying and mint wrapper units to any recipient, mint units to itself without depositing underlying, burn its own units, and release underlying held by the contract to any recipient. This owner is immutable and cannot be changed.","role":".owner","via":[{"address":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296","description":"can transfer outcome tokens on behalf of a user through this adapter, but only if the user has independently approved both the admin and this adapter as operators on the token ledger, and can add or remove admins.","role":".admins"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0x9238E612387eBBA4D4Fa0d76DbFbA99b453417b3) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","role":"admin"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0xA2fB1d6BC5b7aEeC5E7eF7FCA16D60880C5C8Ae1) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","description":"pause the USDC token (no transfers, mints, burns).","role":".pauser"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0xAEE29e350Dbb28Ce77D0595D898be658626d2BCC) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","description":"manage all critical roles like pausers, blacklisters, minters, rescuer.","role":".owner"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0xB768891e3130F6dF18214Ac804d4DB76c2C37730) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2","description":"can deposit underlying and mint wrapper units to any recipient, mint units to itself without depositing underlying, burn its own units, and release underlying held by the contract to any recipient. This owner is immutable and cannot be changed.","role":".owner","via":[{"address":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296","description":"can transfer outcome tokens on behalf of a user through this adapter, but only if the user has independently approved both the admin and this adapter as operators on the token ledger, and can add or remove admins.","role":".admins"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0xC5d563A36AE78145C45a50134d48A1215220f80a) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2","description":"can deposit underlying and mint wrapper units to any recipient, mint units to itself without depositing underlying, burn its own units, and release underlying held by the contract to any recipient. This owner is immutable and cannot be changed.","role":".owner","via":[{"address":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296","description":"can transfer outcome tokens on behalf of a user through this adapter, but only if the user has independently approved both the admin and this adapter as operators on the token ledger, and can add or remove admins.","role":".admins"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (matic:0xe99Cf1D0418302535936F96eA6625C71BF1695b6) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359","description":"blacklist addresses, freezing any interactions with the USDC token for them.","role":".blacklister"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0x1ef9b2122a5a2c3d91ce2e1b767acc45c53567d3
 
 # Diff at Wed, 12 Aug 2026 09:20:27 GMT:

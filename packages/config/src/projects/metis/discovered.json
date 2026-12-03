@@ -2536,8 +2536,48 @@
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
   "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x7de92948bdf60008d0af3e360fcf8a9fc8cecc44e837d06bc9c36ef339a6977b",
+  "permissionsConfigHash": "0x674d6b2c7b9fef63b36af2ea474791531ceebd58284c30e780cf7291785b8d80",
   "permissions": {
+    "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ResolvedDelegateProxy_addressManager",
+          "libAddressManager"
+        ]
+      }
+    },
+    "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "l1Token",
+          "l2Token",
+          "manager",
+          "owner",
+          "rewardPayer"
+        ]
+      }
+    },
+    "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3": {
+      "unknownControl": {
+        "unaccountedFields": ["METIS", "accessControl", "gameImpls"]
+      }
+    },
+    "eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb": {
+      "unknownControl": {
+        "unaccountedFields": ["addressManager", "config", "owner", "token"]
+      }
+    },
+    "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "addressmgr",
+          "l2TokenBridge",
+          "messenger",
+          "metis"
+        ]
+      }
+    },
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [
         {
@@ -2577,6 +2617,14 @@
         }
       ]
     },
+    "eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0": {
+      "unknownControl": { "unaccountedFields": ["libAddressManager"] }
+    },
+    "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6": {
+      "unknownControl": {
+        "unaccountedFields": ["batches", "libAddressManager"]
+      }
+    },
     "eth:0xAaaAA9A2e72753cE09915fee7c0AFa6f34745799": {
       "receivedPermissions": [
         {
@@ -2596,6 +2644,11 @@
           "role": ".1088_MVM_FraudVerifier"
         }
       ]
+    },
+    "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": {
+      "unknownControl": {
+        "unaccountedFields": ["escrow", "mpcAddress", "owner", "sequencers"]
+      }
     },
     "eth:0xaE4d46bD9117Cb017C5185844699c51107cB28a9": {
       "receivedPermissions": [
@@ -2693,6 +2746,11 @@
           "role": "._1088_MVM_Proposer"
         }
       ]
+    },
+    "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "metisToken", "owner"]
+      }
     }
   }
 }
