@@ -39,6 +39,10 @@ const TxPage = v.object({
   items: v.array(BlockscoutTx),
   next_page_params: v.union([PageParams, v.null()]),
 })
+const BlockPage = v.object({
+  items: v.array(v.object({ height: v.number() })),
+  next_page_params: v.union([PageParams, v.null()]),
+})
 const AddressInfo = v.object({
   has_validated_blocks: v.union([v.boolean(), v.null()]).optional(),
 })
@@ -73,7 +77,7 @@ export async function resolveEnsName(
   return EnsDomain.parse(json).resolved_address?.hash
 }
 
-/** The address produced blocks: its own transactions in them pay itself */
+/** The address has produced blocks: its own transactions in them pay itself */
 export async function readIsBlockProducer(
   address: string,
   signal: AbortSignal,
@@ -83,6 +87,34 @@ export async function readIsBlockProducer(
   return (
     json !== undefined && AddressInfo.parse(json).has_validated_blocks === true
   )
+}
+
+/**
+ * The blocks the address produced, from `fromBlock` up. Undefined when it
+ * produced more of them than one check reads.
+ */
+export async function readOwnBlocks(
+  address: string,
+  fromBlock: number,
+  signal: AbortSignal,
+): Promise<Set<number> | undefined> {
+  const blocks = new Set<number>()
+  let params: v.infer<typeof PageParams> | null = {}
+  // Newest first, like the transactions
+  for (let pages = 0; params && pages < MAX_PAGES; pages++) {
+    const page = BlockPage.parse(
+      await getJson(
+        `${BLOCKSCOUT}/addresses/${address}/blocks-validated?${toQuery(params)}`,
+        signal,
+      ),
+    )
+    params = page.next_page_params
+    for (const { height } of page.items) {
+      if (height < fromBlock) return blocks
+      blocks.add(height)
+    }
+  }
+  return params === null ? blocks : undefined
 }
 
 /** Mined transactions the address sent, newest first, down to `since` */
@@ -102,13 +134,9 @@ export async function readSentTxs(
     params && !reachedSince && !full && pages < MAX_PAGES;
     pages++
   ) {
-    const query = new URLSearchParams({ filter: 'from' })
-    for (const [key, value] of Object.entries(params)) {
-      if (value !== null) query.set(key, String(value))
-    }
     const page = TxPage.parse(
       await getJson(
-        `${BLOCKSCOUT}/addresses/${address}/transactions?${query}`,
+        `${BLOCKSCOUT}/addresses/${address}/transactions?${toQuery({ filter: 'from', ...params })}`,
         signal,
       ),
     )
@@ -146,6 +174,7 @@ function toSentTx(item: v.infer<typeof BlockscoutTx>): SentTx | undefined {
   const tipWei = BigInt(item.gas_price) - BigInt(item.base_fee_per_gas)
   return {
     hash: item.hash,
+    blockNumber: item.block_number,
     timestamp: toUnixSeconds(item.timestamp),
     to: item.to?.hash ?? null,
     tipGwei: Number(tipWei) / 1e9,
@@ -166,13 +195,35 @@ async function getJson(
   signal: AbortSignal,
   unknownStatuses: readonly number[] = [404],
 ): Promise<unknown> {
-  const response = await fetch(url, {
-    headers: { accept: 'application/json' },
-    signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
-  })
-  if (unknownStatuses.includes(response.status)) return undefined
-  if (!response.ok) {
-    throw new Error(`Blockscout responded ${response.status}`)
+  // By hand: Safari before 17.4 has no AbortSignal.any to join the two with
+  const controller = new AbortController()
+  const stop = () => controller.abort(signal.reason)
+  if (signal.aborted) stop()
+  signal.addEventListener('abort', stop)
+  const timeout = setTimeout(
+    () => controller.abort(new DOMException('Timed out', 'TimeoutError')),
+    TIMEOUT_MS,
+  )
+  try {
+    const response = await fetch(url, {
+      headers: { accept: 'application/json' },
+      signal: controller.signal,
+    })
+    if (unknownStatuses.includes(response.status)) return undefined
+    if (!response.ok) {
+      throw new Error(`Blockscout responded ${response.status}`)
+    }
+    return await response.json()
+  } finally {
+    clearTimeout(timeout)
+    signal.removeEventListener('abort', stop)
   }
-  return response.json()
+}
+
+function toQuery(params: v.infer<typeof PageParams>): string {
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null) query.set(key, String(value))
+  }
+  return query.toString()
 }

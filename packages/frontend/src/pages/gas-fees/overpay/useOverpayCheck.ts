@@ -5,6 +5,7 @@ import { useTRPC } from '~/trpc/React'
 import {
   isAddress,
   readIsBlockProducer,
+  readOwnBlocks,
   readSentTxs,
   resolveEnsName,
   type SentTxs,
@@ -39,13 +40,15 @@ export type OverpayCheck =
   /** `source` is whose read failed: Blockscout's, or ours of our estimates */
   | { status: 'error'; source: 'blockscout' | 'estimates' }
   | { status: 'notFound' }
-  /** Its transactions in its own blocks pay itself, so their tips aren't overpaid */
+  /** It produced more blocks than a check reads, so its transactions in them, which pay itself, can't be told apart */
   | { status: 'blockProducer' }
   | CheckedOverpay
 
 interface Sent extends SentTxs {
   status: 'sent'
   since: number
+  /** The blocks the address produced itself, among those its transactions are in */
+  ownBlocks: ReadonlySet<number>
 }
 
 type Read = { status: 'notFound' } | { status: 'blockProducer' } | Sent
@@ -95,7 +98,7 @@ export function useOverpayCheck(
   })
   const hourly = hourlyQuery.data
   const compared = useMemo(
-    () => sent && hourly && compareTips(sent.txs, hourly, tier),
+    () => sent && hourly && compareTips(sent.txs, sent.ownBlocks, hourly, tier),
     [sent, hourly, tier],
   )
 
@@ -151,6 +154,11 @@ async function readSent(
       onProgress({ stage: 'reading', txs }),
     ),
   ])
-  if (isBlockProducer) return { status: 'blockProducer' }
-  return { status: 'sent', since, ...sent }
+  const oldest = sent.txs.at(-1)
+  const ownBlocks =
+    isBlockProducer && oldest
+      ? await readOwnBlocks(address, oldest.blockNumber, signal)
+      : new Set<number>()
+  if (!ownBlocks) return { status: 'blockProducer' }
+  return { status: 'sent', since, ownBlocks, ...sent }
 }

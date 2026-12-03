@@ -1,5 +1,6 @@
 import { SITE_NAME } from '~/consts/siteName'
 import { env } from '~/env'
+import { OVERPAY_ADDRESS_PARAM } from '~/pages/gas-fees/paths'
 import { jsonForInlineScript } from '~/utils/jsonForInlineScript'
 import type { Manifest } from '~/utils/Manifest'
 import { FontStyles } from './FontStyles'
@@ -16,6 +17,14 @@ const size = {
   width: 1200,
   height: 630,
 }
+
+/**
+ * An OpenPanel event filter that cuts the fragment off a tracked page URL
+ * when it holds an address. The overpay check keeps the checked address after
+ * the # so that it stays in the reader's browser; analytics sends the whole
+ * URL on with every event.
+ */
+const DROP_ADDRESS_FRAGMENT = `function(e){var p=e&&e.payload&&e.payload.properties;if(p&&typeof p.__path==='string')p.__path=p.__path.replace(/#(?:.*&)?${OVERPAY_ADDRESS_PARAM}=.*$/,'');return true}`
 
 export function Head({ manifest, metadata }: HeadProps) {
   return (
@@ -88,6 +97,7 @@ export function Head({ manifest, metadata }: HeadProps) {
                     trackScreenViews: true,
                     trackOutgoingLinks: true,
                     trackAttributes: true,
+                    filter: ${DROP_ADDRESS_FRAGMENT},
                   });`,
             }}
           />

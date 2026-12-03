@@ -37,35 +37,49 @@ export function OverpayResult({
       return null
     case 'loading':
       return <OverpayLoader progress={check.progress} />
-    case 'error':
-      return (
-        <p className="text-sm">
-          {check.source === 'blockscout'
-            ? 'We couldn’t read this address’s transactions from Blockscout.'
-            : 'We couldn’t load our estimates to compare the transactions with.'}{' '}
-          Try again in a minute.
-        </p>
-      )
-    case 'notFound':
-      return (
-        <p className="text-sm">This ENS name doesn’t point to an address.</p>
-      )
-    case 'blockProducer':
-      return (
-        <p className="text-sm">
-          This address has produced blocks. Its transactions in its own blocks
-          pay the tip to itself, and this check can’t tell them from its others,
-          so it shows no figure for the address.
-        </p>
-      )
     case 'checked':
       if (check.txs.length > 0) return <Checked tier={tier} result={check} />
-      return (
-        <p className="text-sm">
-          {describeNoneCompared(check)} {describeSkipped(check.skipped)}
-        </p>
-      )
+      return <p className="text-sm">{describeOutcome(check, tier)}</p>
+    default:
+      return <p className="text-sm">{describeOutcome(check, tier)}</p>
   }
+}
+
+/**
+ * How a check ended, in a sentence or two: what the page shows when there is
+ * no table to show, and what a screen reader hears when there is one.
+ * Undefined while there is no outcome yet.
+ */
+export function describeOutcome(
+  check: OverpayCheck,
+  tier: GasFeesTier,
+): string | undefined {
+  switch (check.status) {
+    case 'idle':
+    case 'loading':
+      return undefined
+    case 'error':
+      return `${
+        check.source === 'blockscout'
+          ? 'We couldn’t read this address’s transactions from Blockscout.'
+          : 'We couldn’t load our estimates to compare the transactions with.'
+      } Try again in a minute.`
+    case 'notFound':
+      return 'This ENS name doesn’t point to an address.'
+    case 'blockProducer':
+      return 'This address produces blocks too often for a check. Its transactions in its own blocks pay the tip to itself, and there are more of those blocks than one check reads, so it shows no figure for the address.'
+    case 'checked':
+      if (check.txs.length > 0) {
+        return `${formatUsd(check.aboveUsd)} above ${describeOurTip(tier)}, of ${formatUsd(check.tipUsd)} in tips.`
+      }
+      return [describeNoneCompared(check), describeSkipped(check.skipped)]
+        .filter(Boolean)
+        .join(' ')
+  }
+}
+
+function describeOurTip(tier: GasFeesTier): string {
+  return `our estimated ${TIER_LABELS[tier].name.toLowerCase()} tip`
 }
 
 function Checked({
@@ -76,7 +90,7 @@ function Checked({
   result: CheckedOverpay
 }) {
   const tierName = TIER_LABELS[tier].name.toLowerCase()
-  const ourTip = `our estimated ${tierName} tip`
+  const ourTip = describeOurTip(tier)
   const above = result.txs.filter((t) => t.aboveUsd > 0).length
   const oldest = result.txs.at(-1)?.timestamp ?? result.since
   const skipped = describeSkipped(result.skipped)
@@ -115,9 +129,9 @@ function Checked({
         <p>
           Your browser reads the transactions from{' '}
           <CustomLink href="https://eth.blockscout.com">Blockscout</CustomLink>,
-          which sees the address you check. So does our server: the address is
-          in this page’s link. Tips are what each paid above its block’s base
-          fee.
+          which sees the address you check. Our server doesn’t: it gets only the
+          hours to look up our estimates for. Tips are what each paid above its
+          block’s base fee.
         </p>
       </div>
     </div>
@@ -207,18 +221,23 @@ function describeNoneCompared(result: CheckedOverpay): string {
 }
 
 function countSkipped(skipped: TipComparison['skipped']): number {
-  return skipped.highTip + skipped.forwarder + skipped.noEstimate
+  return (
+    skipped.highTip + skipped.forwarder + skipped.ownBlock + skipped.noEstimate
+  )
 }
 
 function describeSkipped({
   highTip,
   forwarder,
+  ownBlock,
   noEstimate,
 }: TipComparison['skipped']): string | undefined {
   const parts = [
     highTip > 0 &&
       `${highTip} tipping ${ORDINARY_BELOW_GWEI} gwei or more, which buys a place near the front of a block`,
     forwarder > 0 && `${forwarder} sent through a builder’s fee forwarder`,
+    ownBlock > 0 &&
+      `${ownBlock} in blocks the address produced itself, where the tip came back to it`,
     noEstimate > 0 && `${noEstimate} from hours we have no estimate for yet`,
   ].filter(Boolean)
   if (parts.length === 0) return undefined

@@ -1,37 +1,39 @@
 import { GAS_FEES_TIERS, type GasFeesTier } from '@l2beat/shared-pure'
 import { useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
-import { useQueryParam } from '~/hooks/useQueryParam'
+import { useHashParam } from '~/hooks/useHashParam'
 import { TIER_LABELS } from '../../components/tipping/tiers'
 import { OVERPAY_ADDRESS_PARAM } from '../../paths'
 import { useOverpayCheck } from '../useOverpayCheck'
 import { isAddressInput } from '../utils/blockscout'
 import { OverpayAddressField } from './OverpayAddressField'
-import { OverpayResult } from './OverpayResult'
+import { describeOutcome, OverpayResult } from './OverpayResult'
 
 /** The yearly figure's tier */
 const DEFAULT_TIER: GasFeesTier = 'fast'
 const ERROR_ID = 'gas-fees-overpay-address-error'
 const TIER_LABEL_ID = 'gas-fees-overpay-tier-label'
 
-/** The check's form: the address and the tier in the URL, so a check can be shared */
+/**
+ * The check's form. The address and the tier are in the URL, so a check can
+ * be shared, and after its #, so the address never reaches our server.
+ */
 export function OverpaySection() {
-  const [addressParam, setAddress] = useQueryParam(OVERPAY_ADDRESS_PARAM, '', {
-    replaceState: true,
-  })
+  const [addressParam, setAddress] = useHashParam(OVERPAY_ADDRESS_PARAM)
   // The entry form on the gas fees page sends what was typed, spaces and all
   const address = addressParam.trim()
-  const [tierParam, setTierParam] = useQueryParam('tier', DEFAULT_TIER, {
-    replaceState: true,
-  })
+  const [tierParam, setTierParam] = useHashParam('tier')
   const tier = GAS_FEES_TIERS.find((t) => t === tierParam) ?? DEFAULT_TIER
-  const [draft, setDraft] = useState(address)
+  // Undefined until the reader types: the field shows the link's address
+  const [typed, setTyped] = useState<string>()
+  const draft = typed ?? address
   // Set by a press of Check on a wrong value, and cleared as soon as the
-  // reader types a right one. A value that came in the link was pressed for
-  // on the page it came from.
-  const [invalid, setInvalid] = useState(
-    address !== '' && !isAddressInput(address),
-  )
+  // reader types a right one
+  const [pressedInvalid, setPressedInvalid] = useState(false)
+  // A value that came in the link was pressed for on the page it came from
+  const invalid =
+    pressedInvalid ||
+    (typed === undefined && address !== '' && !isAddressInput(address))
   const { check, isFetching, retry } = useOverpayCheck(
     isAddressInput(address) ? address : undefined,
     tier,
@@ -44,7 +46,7 @@ export function OverpaySection() {
         onSubmit={(e) => {
           e.preventDefault()
           const value = draft.trim()
-          if (!isAddressInput(value)) setInvalid(true)
+          if (!isAddressInput(value)) setPressedInvalid(true)
           // The same address again, in any casing, is a second try at a check that failed
           else if (value.toLowerCase() === address.toLowerCase()) retry()
           else setAddress(value)
@@ -55,8 +57,8 @@ export function OverpaySection() {
           aria-label="Ethereum address or ENS name"
           value={draft}
           onChange={(e) => {
-            setDraft(e.target.value)
-            if (isAddressInput(e.target.value.trim())) setInvalid(false)
+            setTyped(e.target.value)
+            if (isAddressInput(e.target.value.trim())) setPressedInvalid(false)
           }}
           invalid={invalid}
           aria-describedby={invalid ? ERROR_ID : undefined}
@@ -77,7 +79,7 @@ export function OverpaySection() {
           aria-labelledby={TIER_LABEL_ID}
           name="gasFeesOverpayTier"
           value={tier}
-          onValueChange={setTierParam}
+          onValueChange={(t) => setTierParam(t === DEFAULT_TIER ? '' : t)}
         >
           {GAS_FEES_TIERS.map((t) => (
             <RadioGroupItem key={t} value={t}>
@@ -89,6 +91,10 @@ export function OverpaySection() {
           {TIER_LABELS[tier].promise}
         </span>
       </div>
+      {/* Always there, so a screen reader hears the outcome when it arrives */}
+      <p role="status" className="sr-only">
+        {describeOutcome(check, tier)}
+      </p>
       {check.status !== 'idle' && (
         <div className="border-divider border-t pt-4">
           {/* Keyed, so one address's opened table isn't the next one's */}

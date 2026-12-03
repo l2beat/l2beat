@@ -9,6 +9,7 @@ import type { OverpayHourlyTip } from '~/server/features/gas-fees/overpay/getOve
 /** A transaction the address sent, as the indexer reports it */
 export interface SentTx {
   hash: string
+  blockNumber: number
   /** Unix seconds */
   timestamp: number
   to: string | null
@@ -38,6 +39,8 @@ export interface TipComparison {
     highTip: number
     /** Sent through the builders' fee forwarder */
     forwarder: number
+    /** In a block the address produced itself, so the tip came back to it */
+    ownBlock: number
     /** Without a reading on both sides: before our first stored hour, in a gap, or in the hour still running */
     noEstimate: number
   }
@@ -54,14 +57,20 @@ export const ORDINARY_BELOW_GWEI = GAS_FEES_TIP_BANDS.high[1]
  */
 export function compareTips(
   sent: readonly SentTx[],
+  /** The blocks the sender produced itself */
+  ownBlocks: ReadonlySet<number>,
   hourly: readonly OverpayHourlyTip[],
   tier: GasFeesTier,
 ): TipComparison {
   const key = `${tier}TipGwei` as const
   const byHour = new Map(hourly.map((h) => [h.timestamp, h]))
-  const skipped = { highTip: 0, forwarder: 0, noEstimate: 0 }
+  const skipped = { highTip: 0, forwarder: 0, ownBlock: 0, noEstimate: 0 }
   const txs: ComparedTx[] = []
   for (const tx of sent) {
+    if (ownBlocks.has(tx.blockNumber)) {
+      skipped.ownBlock++
+      continue
+    }
     if (tx.tipGwei >= ORDINARY_BELOW_GWEI) {
       skipped.highTip++
       continue

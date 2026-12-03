@@ -1,6 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
 import { cn } from '~/utils/cn'
-import { OVERPAY_ADDRESS_PARAM } from '../../paths'
 
 export function OverpayAddressField({
   size,
@@ -14,8 +13,8 @@ export function OverpayAddressField({
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'size'>) {
   return (
     <div className="flex min-w-0 flex-1 gap-2">
+      {/* No name: a form that submits before the page hydrates must not send the address to the server */}
       <input
-        name={OVERPAY_ADDRESS_PARAM}
         aria-invalid={invalid}
         placeholder="0x… or name.eth"
         spellCheck={false}
