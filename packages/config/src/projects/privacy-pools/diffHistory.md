@@ -1,5 +1,27 @@
 Generated with discovered.json: 0x89f2b86ff7410174e0406260098653e4497c99c6
 
+# Diff at Thu, 03 Dec 2026 12:03:38 GMT:
+
+- id: 4d5039b7
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299418
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     0xbow-…core:audit/circuits_audit_oxorio.md: {"sha":"6aeca054627c981ca5feab8d818d7a48c171e44d","size":31805}
++     0xbow-…core:audit/contracts_audit_auditware.md: {"sha":"9c04af78a873d225e60ad0859803d8fca9d4d7b2","size":876437}
++     0xbow-…core:audit/contracts_audit_oxorio.md: {"sha":"0df476f14cf23fa32986ceab614f9ff0281c2a8f","size":39620}
++     0xbow-…core:audit/entrypoint_upgrade_audit_oxorio.md: {"sha":"49403a617792cd40d2b6f4bbea58aec1c699d1fb","size":23398}
+    }
+```
+
 # Diff at Tue, 03 Nov 2026 15:45:08 GMT:
 
 - id: cffa8f6b

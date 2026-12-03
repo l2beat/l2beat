@@ -1,5 +1,24 @@
 Generated with discovered.json: 0x6a547d10a3665c9342aa28f2e32dfd190546caf5
 
+# Diff at Thu, 03 Dec 2026 12:03:43 GMT:
+
+- id: 598602f5
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299422
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     {"starkware-libs/starknet-staking:docs/audits/BTC Staking.pdf":{"sha":"709289abf0e5dfd4c5477b1b31af855b79fea7ef","size":248664},"starkware-libs/starknet-staking:docs/audits/Staking V1.pdf":{"sha":"284f5a70c35954b58101a4cebd5e94a5cd441745","size":843328},"starkware-libs/starknet-staking:docs/audits/Staking V2.pdf":{"sha":"3bca109a148d4f8595b5c703cf69def2f53130c9","size":204000}}
+    }
+```
+
 # Diff at Sat, 24 Oct 2026 16:41:08 GMT:
 
 - id: 22370581
