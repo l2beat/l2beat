@@ -356,7 +356,7 @@ export const tornadoCash: BaseProject = {
           // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
           // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
-            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars that let an elliptic-curve break link its withdrawals exactly.",
+            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
           fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
             'https://github.com/tornado-dao/tornado-cli/blob/662dc0ea769bc72a785c29faa0269c866d34757f/cli.js#L1726',
