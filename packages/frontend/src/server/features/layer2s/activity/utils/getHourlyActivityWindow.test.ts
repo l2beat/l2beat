@@ -115,6 +115,27 @@ describe(getHourlyActivityWindow.name, () => {
     expect(window.behind).toEqual([])
   })
 
+  it('ends a chain that stopped making blocks at the hour of its last one', () => {
+    // Synced to a target that keeps moving, but no block since 09:xx yesterday
+    const window = getHourlyActivityWindow(
+      optionToRange('1d'),
+      [
+        synced('ethereum', '2026-10-28T14:00:00Z'),
+        {
+          ...synced('stopped', '2026-10-28T14:00:00Z'),
+          syncedUntil: at('2026-10-27T10:00:00Z'),
+        },
+      ],
+      { waitForAll: true },
+    )
+
+    expect(window).toEqual({
+      start: at('2026-10-26T10:00:00Z'),
+      end: at('2026-10-27T09:00:00Z'),
+      behind: [],
+    })
+  })
+
   it('ends where everything stopped when all projects are behind', () => {
     const window = getHourlyActivityWindow(optionToRange('1d'), [
       synced('arbitrum', '2026-10-28T05:00:00Z'),

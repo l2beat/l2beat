@@ -1,5 +1,6 @@
 import type { SyncMetadataRecord } from '@l2beat/database'
 import { assert, UnixTime } from '@l2beat/shared-pure'
+import { isCaughtUpWithChain } from '~/server/features/utils/syncState'
 import { type ChartRange, optionToDays } from '~/utils/range/range'
 
 const HOUR = UnixTime.HOUR
@@ -66,7 +67,9 @@ function getFullySyncedUntil(record: SyncMetadataRecord): UnixTime | undefined {
   if (record.blockSyncedUntil === null) return record.syncedUntil
   // Block chains sync to the last block before an hourly target, so they hold
   // every block until it, even when they have had none for a while
-  if (record.blockSyncedUntil === record.blockTarget) return record.target
+  if (isCaughtUpWithChain(record)) return record.target
+  // A chain that stopped holds the hour of its last block whole, and no more
+  if (record.blockSyncedUntil === record.blockTarget) return record.syncedUntil
   // Before that, they sync until the end of the hour of their latest block,
   // which can still get more
   return UnixTime.toStartOf(record.syncedUntil, 'hour') - HOUR

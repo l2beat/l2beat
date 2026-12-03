@@ -39,6 +39,22 @@ function isFeatureSynced(
     (record.target >= timestamp &&
       record.syncedUntil &&
       record.syncedUntil >= timestamp) ||
-    record.blockSyncedUntil === record.blockTarget
+    isCaughtUpWithChain(record)
   )
+}
+
+/** How long a chain may go without a block before we read it as stopped */
+const MAX_HEAD_AGE = UnixTime.DAY
+
+/**
+ * Whether a project holds all its chain's activity up to its target. A block
+ * chain synced to its block target does, even after a quiet spell. Its
+ * syncedUntil then ends the hour of its latest block, so a target over a day
+ * later means the chain stopped: what came after that block is unknown, not
+ * zero. Projects counted per day or hour have no blocks and always pass
+ */
+export function isCaughtUpWithChain(record: SyncMetadataRecord): boolean {
+  if (record.blockSyncedUntil !== record.blockTarget) return false
+  if (record.blockTarget === null || record.syncedUntil === null) return true
+  return record.target - record.syncedUntil <= MAX_HEAD_AGE
 }
