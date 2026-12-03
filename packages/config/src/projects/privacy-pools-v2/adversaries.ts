@@ -160,18 +160,24 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
       exposureShort:
         'The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.',
       exposureContinued:
-        "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
+        "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
       interior: {
         sender: 'private',
         recipient: {
           verdict: 'atRisk',
           note: 'The relayer sees the recipient of every exit, with the IP that asked.',
         },
-        amount: 'private',
-        asset: 'private',
+        amount: {
+          verdict: 'atRisk',
+          note: "A swapped viewing key from 0xbow's ASP feed opens a transfer's amount.",
+        },
+        asset: {
+          verdict: 'atRisk',
+          note: "A swapped viewing key from 0xbow's ASP feed opens a transfer's token.",
+        },
         linkage: {
           verdict: 'atRisk',
-          note: 'The ASP can narrow the approved list, and 0xbow can pair sessions across its ASP and relayer.',
+          note: "The ASP can narrow the approved list, and 0xbow can pair sessions or swap a recipient's viewing key.",
         },
       },
       sources: [
@@ -182,6 +188,10 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         {
           contract: 'PoolVault',
           title: 'transact: only the latest ASP root is accepted',
+        },
+        {
+          title: 'Viewing keys from the ASP feed are used unchecked',
+          url: WEBSITE + 'services/viewing-key-cache.ts#L276-L312',
         },
         {
           title: 'What the relayer receives, the IP included',
