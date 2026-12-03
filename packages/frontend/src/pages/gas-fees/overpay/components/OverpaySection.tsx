@@ -14,6 +14,14 @@ const DEFAULT_TIER: GasFeesTier = 'fast'
 const ERROR_ID = 'gas-fees-overpay-address-error'
 const TIER_LABEL_ID = 'gas-fees-overpay-tier-label'
 
+interface Edit {
+  /** The link's address at the time */
+  under: string
+  /** Undefined until the reader types: the field shows the link's address */
+  typed?: string
+  pressedInvalid: boolean
+}
+
 /**
  * The check's form. The address and the tier are in the URL, so a check can
  * be shared, and after its #, so the address never reaches our server.
@@ -27,13 +35,12 @@ export function OverpaySection() {
   // What the reader typed, and whether Check was pressed on a wrong value,
   // while the link held `under`. A link with another address starts afresh,
   // so the field never names one address over another's result.
-  const [edit, setEdit] = useState({
-    under: address,
-    typed: undefined as string | undefined,
-    pressedInvalid: false,
-  })
-  const { typed, pressedInvalid } =
-    edit.under === address ? edit : { typed: undefined, pressedInvalid: false }
+  const untouched: Edit = { under: address, pressedInvalid: false }
+  const [kept, setEdit] = useState(untouched)
+  const edit = kept.under === address ? kept : untouched
+  // Dropped for good, not hidden: it must not come back with the address
+  if (edit !== kept) setEdit(untouched)
+  const { typed, pressedInvalid } = edit
   const draft = typed ?? address
   // A value that came in the link was pressed for on the page it came from
   const invalid =
