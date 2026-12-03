@@ -22,6 +22,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkApiAdversaries } from './adversaries'
+import { zkapiParties } from './parties'
 import { zkApiRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zkapi')
@@ -175,6 +176,7 @@ export const zkapi: BaseProject = {
       },
     ],
   },
+  parties: zkapiParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.anonymousAccess,
     referenceApp: {

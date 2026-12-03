@@ -2,6 +2,7 @@ import type {
   PrivacyCategory,
   PrivacyExitWindow,
   PrivacySummaryValue,
+  ProjectParties,
   ProjectRedWarning,
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
@@ -51,6 +52,8 @@ export interface PrivacySummaryEntry {
   exitWindow: PrivacyExitWindow
   reproducibility: PrivacySummaryValue
   adversaries: PrivacyAdversariesSummary
+  /** Prototype of the rosette proposal, absent until a project has its cells. */
+  parties?: ProjectParties
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
   verifiedBuild: boolean
@@ -182,6 +185,7 @@ function getPrivacySummaryBaseEntry(
     exitWindow: project.privacyInfo.exitWindow,
     reproducibility: project.privacyInfo.reproducibility,
     adversaries: toPrivacyAdversariesSummary(project.privacyInfo.adversaries),
+    parties: project.parties,
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
       !!project.privacyInfo.referenceApp &&

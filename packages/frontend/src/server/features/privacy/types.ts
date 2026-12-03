@@ -18,6 +18,7 @@ export type PrivacyProject = Project<
   | 'ossificationHistory'
   | 'milestones'
   | 'archivedAt'
+  | 'parties'
 > & {
   /** Own zkCatalogInfo trusted setups, or those of privacyInfo.zkCatalogId. */
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']

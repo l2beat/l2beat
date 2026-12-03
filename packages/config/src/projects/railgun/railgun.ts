@@ -28,6 +28,7 @@ import {
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { railgunAdversaries } from './adversaries'
+import { railgunParties } from './parties'
 import { railgunRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('railgun')
@@ -262,6 +263,9 @@ export const railgun: BaseProject = {
       },
     ],
   },
+  parties: railgunParties({
+    upgradeDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

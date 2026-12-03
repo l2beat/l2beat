@@ -16,6 +16,7 @@ const OPTIONAL = [
   'ossificationHistory',
   'milestones',
   'archivedAt',
+  'parties',
 ] as const
 
 /** Archived projects drop out of the summary and are listed on the archived

@@ -30,6 +30,7 @@ import {
   TACIT_REPOSITORY,
   tacitPayAdversaries,
 } from './adversaries'
+import { tacitPayParties } from './parties'
 import { tacitPayRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('tacit-pay')
@@ -227,6 +228,7 @@ export const tacitPay: BaseProject = {
       },
     ],
   },
+  parties: tacitPayParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,

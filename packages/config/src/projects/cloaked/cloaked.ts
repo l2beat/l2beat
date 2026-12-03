@@ -12,6 +12,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { cloakedAdversaries } from './adversaries'
+import { cloakedParties } from './parties'
 import { cloakedRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('cloaked')
@@ -51,6 +52,7 @@ export const cloaked: BaseProject = {
     },
     badges: [],
   },
+  parties: cloakedParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {

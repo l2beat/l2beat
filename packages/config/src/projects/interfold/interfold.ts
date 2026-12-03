@@ -18,6 +18,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { interfoldAdversaries } from './adversaries'
+import { interfoldParties } from './parties'
 import { interfoldRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('interfold')
@@ -173,6 +174,10 @@ export const interfold: BaseProject = {
       type: 'general',
     },
   ],
+  parties: interfoldParties({
+    decryptionThreshold: voteCommittee.decryptionThreshold,
+    members: voteCommittee.members,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.secretBallot,
     referenceApp: {

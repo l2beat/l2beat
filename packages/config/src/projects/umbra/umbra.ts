@@ -15,6 +15,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { umbraAdversaries } from './adversaries'
+import { umbraParties } from './parties'
 import { umbraRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('umbra')
@@ -118,6 +119,7 @@ export const umbra: BaseProject = {
     },
     badges: [],
   },
+  parties: umbraParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {

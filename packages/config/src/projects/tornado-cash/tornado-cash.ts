@@ -26,6 +26,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { RECIPE, tornadoCashAdversaries } from './adversaries'
+import { tornadoCashParties } from './parties'
 import { tornadoCashRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('tornado-cash')
@@ -329,6 +330,7 @@ export const tornadoCash: BaseProject = {
       },
     ],
   },
+  parties: tornadoCashParties({ upgradeDelay }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     anonymitySetEllipticCurveBreak: {

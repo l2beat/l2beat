@@ -36,6 +36,7 @@ import {
   privacyPoolsV2Adversaries,
   REFERENCE_APP,
 } from './adversaries'
+import { privacyPoolsV2Parties } from './parties'
 import { privacyPoolsV2RiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('privacy-pools-v2')
@@ -233,6 +234,7 @@ export const privacyPoolsV2: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsV2Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,

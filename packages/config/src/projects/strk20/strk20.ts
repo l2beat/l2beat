@@ -10,6 +10,7 @@ import {
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { strk20Adversaries } from './adversaries'
+import { strk20Parties } from './parties'
 import { strk20RiskSummary } from './riskSummary'
 
 const STRK20_POOL = {
@@ -147,6 +148,7 @@ export const strk20: BaseProject = {
       type: 'general',
     },
   ],
+  parties: strk20Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
