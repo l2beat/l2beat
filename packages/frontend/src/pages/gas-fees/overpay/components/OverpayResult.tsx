@@ -73,7 +73,7 @@ function Checked({
   result: CheckedOverpay
 }) {
   const tierName = TIER_LABELS[tier].name.toLowerCase()
-  const ourTip = `our ${tierName} tip`
+  const ourTip = `our estimated ${tierName} tip`
   const above = result.txs.filter((t) => t.aboveUsd > 0).length
   const oldest = result.txs.at(-1)?.timestamp ?? result.since
   const skipped = describeSkipped(result.skipped)
@@ -135,7 +135,7 @@ function ComparedTxs({
               <TableHead>Transaction</TableHead>
               <TableHead align="right">Tipped</TableHead>
               <TableHead align="right" className="pl-4">
-                Our {tierName} tip
+                Our {tierName} estimate
               </TableHead>
               <TableHead align="right" className="pl-4">
                 Above it

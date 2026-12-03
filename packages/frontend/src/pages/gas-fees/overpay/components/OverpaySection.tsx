@@ -70,7 +70,7 @@ export function OverpaySection() {
       )}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span id={TIER_LABEL_ID} className="font-medium text-sm">
-          Compare with our
+          Compare with our estimated tip
         </span>
         <RadioGroup
           aria-labelledby={TIER_LABEL_ID}

@@ -67,7 +67,7 @@ function TipNowCard({
     <PrimaryCard>
       <div ref={ref} className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Eyebrow>Our tip right now{DOT_SEPARATOR}L1 only</Eyebrow>
+          <Eyebrow>Our estimated tip right now{DOT_SEPARATOR}L1 only</Eyebrow>
           <LiveStatus live={live} />
         </div>
         <LiveTiers live={live} walletIcons={walletIcons} />
