@@ -9,6 +9,7 @@ import { anomalySubtypeToLabel } from '~/components/projects/sections/liveness/a
 import type { LivenessSectionProps } from '~/components/projects/sections/liveness/LivenessSection'
 import type { PrivacyAnonymitySetSectionProps } from '~/components/projects/sections/privacy/PrivacyAnonymitySetSection'
 import {
+  ANONYMITY_SET_ELLIPTIC_CURVE_BREAK_NOTE,
   anonymitySetCopy,
   COSTS_DESCRIPTION,
   DATA_POSTED_DESCRIPTION,
@@ -162,16 +163,22 @@ export function renderThroughputSection(
 
 /** The explanations around the two charts; the charts load in the browser. */
 export function renderPrivacyAnonymitySetSection(
-  props: Pick<PrivacyAnonymitySetSectionProps, 'id' | 'anonymitySetType'>,
+  props: Pick<
+    PrivacyAnonymitySetSectionProps,
+    'id' | 'anonymitySetType' | 'hasEllipticCurveBreakScenario'
+  >,
   level: number,
 ) {
   const days = ANONYMITY_SET_WINDOW_DAYS
   const copy = anonymitySetCopy(props.anonymitySetType, days)
+  const historicDescription = props.hasEllipticCurveBreakScenario
+    ? `${copy.historicDescription} ${ANONYMITY_SET_ELLIPTIC_CURVE_BREAK_NOTE}`
+    : copy.historicDescription
   return joinBlocks([
     subsection(
       level,
       `${days}-day historic anonymity set`,
-      joinBlocks([copy.historicDescription, copy.looksBackwardsNote]),
+      joinBlocks([historicDescription, copy.looksBackwardsNote]),
     ),
     subsection(level, copy.durationTitle, copy.durationDescription),
     htmlPagePointer('The interactive charts are shown', props.id),

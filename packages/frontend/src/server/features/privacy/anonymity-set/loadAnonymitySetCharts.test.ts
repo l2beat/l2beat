@@ -65,6 +65,31 @@ describe(loadAnonymitySetCharts.name, () => {
 
     expect(result).toEqual({ history: [], holdingDuration: [] })
   })
+
+  it('computes the elliptic-curve break series across pages when configured', async () => {
+    const series = [makeSeries('1')]
+    const rows = makeRows()
+    const passRate = 0.1653
+
+    const result = await loadAnonymitySetCharts(
+      series,
+      ENDPOINTS,
+      async (from, to) =>
+        rows.filter((row) => row.timestamp >= from && row.timestamp < to),
+      passRate,
+    )
+
+    expect(result.ellipticCurveBreak).toEqual({
+      history: calculateAnonymitySetHistory(rows, series, ENDPOINTS, passRate),
+      holdingDuration: calculateAnonymitySetHoldingDuration(
+        rows,
+        series,
+        LAST_DAY,
+        HOLDING_DURATIONS,
+        passRate,
+      ),
+    })
+  })
 })
 
 function makeSeries(minimumAmount: string): PrivacyAnonymitySetSeries {
@@ -96,6 +121,7 @@ function makeRows(): PrivacyAnonymitySetSenderDayRecord[] {
         timestamp,
         sender: `sender-${day % 41}`,
         maximumAmount: BigInt((day % 9) + 1),
+        depositCount: (day % 3) + 1,
       },
       {
         projectId: 'project',
@@ -103,6 +129,7 @@ function makeRows(): PrivacyAnonymitySetSenderDayRecord[] {
         timestamp,
         sender: `sender-${(day * 7) % 53}`,
         maximumAmount: BigInt((day % 3) + 1),
+        depositCount: 1,
       },
     ]
   })

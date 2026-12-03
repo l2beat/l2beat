@@ -82,6 +82,7 @@ export interface PrivacyProjectDetails {
   referenceApp?: ProjectPrivacyReferenceApp
   reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
+  hasEllipticCurveBreakScenario: boolean
   hasTvl: boolean
   detailedDescription?: string
   riskSummary?: PrivacyRiskGroup[]
@@ -310,6 +311,8 @@ export async function getPrivacyProjectDetails(
     referenceApp: project.privacyInfo.referenceApp,
     reproducibility: project.privacyInfo.reproducibility,
     anonymitySetType: getPrivacyAnonymitySetType(project),
+    hasEllipticCurveBreakScenario:
+      project.privacyInfo.anonymitySetEllipticCurveBreakPassRate !== undefined,
     hasTvl: project.tvsConfig !== undefined,
     detailedDescription:
       project.privacyInfo.detailedDescription ??

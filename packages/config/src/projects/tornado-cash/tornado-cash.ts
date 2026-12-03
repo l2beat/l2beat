@@ -34,6 +34,17 @@ const TORNADO_DEPOSIT_EVENT =
 const TORNADO_WITHDRAWAL_EVENT =
   '0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931'
 
+// BabyJubjub prime-order subgroup order r used by Tornado Cash's Pedersen hash
+// commitments (248-bit nullifier + 248-bit secret). Subtracting the withdrawal's
+// nullifier point from a deposit commitment leaves a point that must lie in the
+// image of the 2^248 Pedersen secret encodings (signed-digit windows across two
+// bases). Breaking elliptic-curve DLP lets an attacker test membership, which an
+// unrelated deposit passes with probability at most 2^248 / r ≈ 0.1653 (~1 in 6).
+const BABYJUBJUB_SUBGROUP_ORDER =
+  2736030358979909402780800718157159386076813972158567259200215660948447373041n
+const ELLIPTIC_CURVE_BREAK_PASS_RATE =
+  Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER)
+
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
   'PROPOSAL_THRESHOLD',
@@ -315,6 +326,7 @@ export const tornadoCash: BaseProject = {
   },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
+    anonymitySetEllipticCurveBreakPassRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
     referenceApp: {
       name: 'Tornado Cash classic app',
       url: 'https://explorer.ens.domains/tornadocash.eth/records',

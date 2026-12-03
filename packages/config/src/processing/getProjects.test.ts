@@ -564,6 +564,33 @@ describe('getProjects', () => {
             problems.push(`${project.id}: non-positive registry sinceTimestamp`)
           }
         }
+
+        const passRate = privacyInfo.anonymitySetEllipticCurveBreakPassRate
+        if (passRate !== undefined) {
+          if (configuredBuckets === 0) {
+            problems.push(
+              `${project.id}: anonymitySetEllipticCurveBreakPassRate without buckets`,
+            )
+          }
+          if (!(passRate > 0 && passRate < 1)) {
+            problems.push(
+              `${project.id}: invalid anonymitySetEllipticCurveBreakPassRate ${passRate}`,
+            )
+          }
+          for (const token of privacyInfo.tokens ?? []) {
+            for (const bucket of token.buckets) {
+              if (bucket.anonymitySet === undefined) continue
+              if (
+                bucket.type !== 'denomination' ||
+                bucket.anonymitySet.minimumAmounts.length !== 1
+              ) {
+                problems.push(
+                  `${project.id} ${bucket.id}: anonymitySetEllipticCurveBreakPassRate requires single-denomination buckets`,
+                )
+              }
+            }
+          }
+        }
       }
       expect(problems).toEqual([])
     })

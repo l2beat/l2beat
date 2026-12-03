@@ -41,6 +41,11 @@ export interface PrivacyAnonymitySetChartResponse {
   series: Pick<PrivacyAnonymitySetSeries, 'id' | 'label' | 'minimumAmount'>[]
   history: PrivacyAnonymitySetHistoryPoint[]
   holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[]
+  /** Expected remaining depositors per series if elliptic curves break. */
+  ellipticCurveBreak?: {
+    history: PrivacyAnonymitySetHistoryPoint[]
+    holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[]
+  }
   /** Labels of configured series excluded from the charts while their history is indexed. */
   syncingLabels: string[]
   coverage?: PrivacyAnonymitySetCoverage
@@ -120,21 +125,35 @@ async function getPrivacyAnonymitySetSnapshot(
     [UnixTime(firstSeriesDay), UnixTime(holdingEndpoint)],
     'day',
   )
-  const [{ history, holdingDuration }, coverage] = await Promise.all([
-    loadAnonymitySetCharts(syncedSeries, historyEndpoints, (from, to) =>
-      db.privacyAnonymitySetEvent.getSenderDaysByProjectIds(
-        [project.id],
-        from,
-        to,
+  const [{ history, holdingDuration, ellipticCurveBreak }, coverage] =
+    await Promise.all([
+      loadAnonymitySetCharts(
+        syncedSeries,
+        historyEndpoints,
+        (from, to) =>
+          db.privacyAnonymitySetEvent.getSenderDaysByProjectIds(
+            [project.id],
+            from,
+            to,
+          ),
+        project.privacyInfo.anonymitySetEllipticCurveBreakPassRate,
       ),
-    ),
-    getPrivacyAnonymitySetCoverage(db, project, currentDay),
-  ])
+      getPrivacyAnonymitySetCoverage(db, project, currentDay),
+    ])
+
+  const trimmedHistory = trimLeadingEmptyAnonymitySetHistory(history)
+  const trimmedCount = history.length - trimmedHistory.length
 
   return {
     series: toResponseSeries(syncedSeries),
-    history: trimLeadingEmptyAnonymitySetHistory(history),
+    history: trimmedHistory,
     holdingDuration,
+    ...(ellipticCurveBreak && {
+      ellipticCurveBreak: {
+        history: ellipticCurveBreak.history.slice(trimmedCount),
+        holdingDuration: ellipticCurveBreak.holdingDuration,
+      },
+    }),
     syncingLabels,
     ...(coverage && { coverage }),
     syncedUntil: holdingEndpoint,
@@ -163,6 +182,13 @@ export function orderAnonymitySetSeriesByCurrentSize(
     series: order.flatMap((index) => snapshot.series[index] ?? []),
     history: snapshot.history.map(reorderValues),
     holdingDuration: snapshot.holdingDuration.map(reorderValues),
+    ...(snapshot.ellipticCurveBreak && {
+      ellipticCurveBreak: {
+        history: snapshot.ellipticCurveBreak.history.map(reorderValues),
+        holdingDuration:
+          snapshot.ellipticCurveBreak.holdingDuration.map(reorderValues),
+      },
+    }),
   }
 }
 
@@ -190,6 +216,14 @@ export function selectPrivacyAnonymitySetChartRange(
   return {
     ...snapshot,
     history: snapshot.history.filter(([timestamp]) => timestamp >= fromDay),
+    ...(snapshot.ellipticCurveBreak && {
+      ellipticCurveBreak: {
+        ...snapshot.ellipticCurveBreak,
+        history: snapshot.ellipticCurveBreak.history.filter(
+          ([timestamp]) => timestamp >= fromDay,
+        ),
+      },
+    }),
   }
 }
 
@@ -219,21 +253,39 @@ function getMockResponse(
   const start = endpoint - 365 * UnixTime.DAY
   const endpoints = generateTimestamps([UnixTime(start), endpoint], 'day')
 
-  return {
-    series: toResponseSeries(series),
-    history: endpoints.map((timestamp, index) => [
+  const history: PrivacyAnonymitySetHistoryPoint[] = endpoints.map(
+    (timestamp, index) => [
       timestamp,
       ...series.map((_, seriesIndex) =>
         Math.round((seriesIndex + 1) * 20 + index * 0.5),
       ),
-    ]),
-    holdingDuration: HOLDING_DURATIONS.map((days) => {
-      return [
-        days,
-        ...series.map((_, seriesIndex) =>
-          Math.round((seriesIndex + 1) * days * 0.8),
-        ),
-      ]
+    ],
+  )
+  const holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[] =
+    HOLDING_DURATIONS.map((days) => [
+      days,
+      ...series.map((_, seriesIndex) =>
+        Math.round((seriesIndex + 1) * days * 0.8),
+      ),
+    ])
+  const passRate = project.privacyInfo.anonymitySetEllipticCurveBreakPassRate
+  const scaleMock = (value: number) => Math.round(value * 0.4)
+
+  return {
+    series: toResponseSeries(series),
+    history,
+    holdingDuration,
+    ...(passRate !== undefined && {
+      ellipticCurveBreak: {
+        history: history.map(([timestamp, ...values]) => [
+          timestamp,
+          ...values.map(scaleMock),
+        ]),
+        holdingDuration: holdingDuration.map(([days, ...values]) => [
+          days,
+          ...values.map(scaleMock),
+        ]),
+      },
     }),
     syncingLabels: [],
     ...(project.privacyInfo.anonymitySet?.type === 'partially-attributed' && {

@@ -81,10 +81,36 @@ export function ChartLegend({
                         }
                       : undefined
                   }
+                  onPointerEnter={
+                    interactiveLegend?.onItemHover
+                      ? (e) => {
+                          if (e.pointerType === 'mouse') {
+                            interactiveLegend.onItemHover?.(key)
+                          }
+                        }
+                      : undefined
+                  }
+                  onPointerLeave={
+                    interactiveLegend?.onItemHover
+                      ? (e) => {
+                          if (e.pointerType === 'mouse') {
+                            interactiveLegend.onItemHover?.(undefined)
+                          }
+                        }
+                      : undefined
+                  }
                   // Chrome leaves a partly visible item where it is on focus
                   onFocus={
                     interactiveLegend
-                      ? (e) => revealInStrip(stripRef.current, e.currentTarget)
+                      ? (e) => {
+                          revealInStrip(stripRef.current, e.currentTarget)
+                          interactiveLegend.onItemHover?.(key)
+                        }
+                      : undefined
+                  }
+                  onBlur={
+                    interactiveLegend?.onItemHover
+                      ? () => interactiveLegend.onItemHover?.(undefined)
                       : undefined
                   }
                 >
@@ -97,6 +123,7 @@ export function ChartLegend({
                       'text-nowrap font-medium text-2xs text-primary leading-none tracking-[-0.2px] transition-opacity',
                       !isHidden &&
                         interactiveLegend &&
+                        !interactiveLegend.onItemHover &&
                         'group-hover/legend-item:opacity-50',
                       isHidden && 'line-through',
                     )}

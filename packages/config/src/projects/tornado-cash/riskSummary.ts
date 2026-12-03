@@ -17,7 +17,7 @@ export function tornadoCashRiskSummary({
     lost: ['a user loses the note required to withdraw.'],
     privacy: [
       {
-        text: 'elliptic-curve cryptography is broken, which lets an attacker test candidate deposits for each withdrawal and read notes backed up onchain.',
+        text: 'elliptic-curve cryptography breaks, ruling out about 5 in 6 unrelated deposits per withdrawal (past withdrawals included) and exposing onchain note backups.',
         see: ['futureAdversary'],
       },
     ],

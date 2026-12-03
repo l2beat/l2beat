@@ -207,6 +207,9 @@ export async function getPrivacyProjectEntry(
         project: chartProject,
         milestones: details.milestones,
         anonymitySetType: details.anonymitySetType,
+        ...(details.hasEllipticCurveBreakScenario && {
+          hasEllipticCurveBreakScenario: true,
+        }),
       },
     })
   }

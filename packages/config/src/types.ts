@@ -1238,6 +1238,12 @@ export interface ProjectPrivacyInfo {
     | { type: 'too-small' }
     | ProjectPrivacyKeyRegistrationsAnonymitySet
   /**
+   * Probability that an unrelated deposit still passes the linkage test if
+   * elliptic-curve cryptography breaks. When set, the anonymity set charts
+   * plot the expected remaining depositors alongside the current set.
+   */
+  anonymitySetEllipticCurveBreakPassRate?: number
+  /**
    * Privacy-specific detailed description shown on the privacy project page.
    * Falls back to display.detailedDescription when not set.
    */
