@@ -33,13 +33,81 @@ export function generateClingoFromPermissionsConfig(
     permissionTemplate,
     permissionOverride,
   )
+  const modelTemplate = entry.template
+    ? templateService.loadClingoModelTemplate(entry.template)
+    : undefined
+  const modelLpFields =
+    modelTemplate !== undefined
+      ? extractModelLpFields(modelTemplate)
+      : undefined
 
   return buildPermissionsModel(
     mergedPermissionsConfig,
     entry,
     addressToNameMap,
     descriptions,
+    modelLpFields,
   )
+}
+
+export function extractModelLpFields(modelTemplate: string): Set<string> {
+  const fields = new Set<string>()
+  const pattern = /&([a-zA-Z0-9_$.]+)(:raw)?(\|lower)?(\|quote)?(\|orNil)?/g
+  const withoutComments = stripClingoComments(modelTemplate)
+  for (const match of withoutComments.matchAll(pattern)) {
+    const key = match[1]
+    if (key !== undefined && !key.startsWith('$.')) {
+      fields.add(key)
+    }
+  }
+  return fields
+}
+
+function stripClingoComments(source: string): string {
+  let out = ''
+  let inString = false
+  let inBlock = false
+  let inLine = false
+  for (let i = 0; i < source.length; i++) {
+    const ch = source[i]
+    const next = source[i + 1]
+    if (inBlock) {
+      if (ch === '*' && next === '%') {
+        inBlock = false
+        i++
+      }
+      continue
+    }
+    if (inLine) {
+      if (ch === '\n') {
+        inLine = false
+        out += ch
+      }
+      continue
+    }
+    if (inString) {
+      out += ch
+      if (ch === '\\' && next !== undefined) {
+        out += next
+        i++
+      } else if (ch === '"') {
+        inString = false
+      }
+      continue
+    }
+    if (ch === '"') {
+      inString = true
+      out += ch
+    } else if (ch === '%' && next === '*') {
+      inBlock = true
+      i++
+    } else if (ch === '%') {
+      inLine = true
+    } else {
+      out += ch
+    }
+  }
+  return out
 }
 
 export function generateClingoFromModelLp(

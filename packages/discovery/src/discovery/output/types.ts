@@ -105,10 +105,28 @@ export type ColorEntry = {
   category?: ContractCategory
 }
 
+export type UnknownControlReason =
+  | 'unmodelled'
+  | 'restricted_router'
+  | 'unverified'
+  | 'no_upgrade_permission'
+  | 'undiscovered'
+  | 'undiscovered_member'
+  | 'incomplete_multisig'
+  | 'depth_exceeded'
+
+export type UnknownPermissionEntry = {
+  reasons?: UnknownControlReason[]
+  unaccountedFields?: string[]
+  receivedPermissions?: ReceivedPermission[]
+  canUpgrade?: boolean
+}
+
 export type PermissionEntry = {
   receivedPermissions?: ReceivedPermission[]
   directlyReceivedPermissions?: ReceivedPermission[]
   eoaWithUpgradePermissions?: boolean
+  unknownControl?: UnknownPermissionEntry
 }
 
 export type EntryParameters = StructureEntry & ColorEntry & PermissionEntry
@@ -119,10 +137,14 @@ export interface ColorOutput {
 
 export type PermissionsOutput = {
   eoasWithUpgradePermissions?: ChainSpecificAddress[]
+  unknownWithUpgradePermissions?: ChainSpecificAddress[]
+  unknownReasons?: Record<ChainSpecificAddress, UnknownControlReason[]>
+  unaccountedFields?: Record<ChainSpecificAddress, string[]>
   permissionsConfigHash: Hash256
   modelledAgainst: Record<string, Hash256>
   permissions: {
     receiver: ChainSpecificAddress
+    isUnknown?: boolean
     permission: Permission
     from: ChainSpecificAddress
     delay?: number

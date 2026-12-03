@@ -6,7 +6,7 @@ import type {
   PermissionsOutput,
   ReceivedPermission,
 } from '../output/types'
-import { getReachableEntries } from '../utils/reachable'
+import { getReachableAddresses, mapToReferenceNodes } from '../utils/reachable'
 
 // Permissions are stored outside `entries`, in one map keyed by the address
 // that holds them, so that an entry stays a description of a contract and
@@ -34,14 +34,21 @@ export function combinePermissionsIntoDiscovery(
   // Keyed by receiver rather than by entry: modelling now spans the whole
   // cluster, so an address that holds a permission is often owned by a
   // referenced project and has no entry here beyond a Reference stub.
-  const receivers = new Set(
-    permissionsOutput.permissions.map((p) => p.receiver.toString()),
-  )
+  const receivers = new Set([
+    ...permissionsOutput.permissions.map((p) => p.receiver.toString()),
+    ...Object.keys(permissionsOutput.unaccountedFields ?? {}),
+  ])
 
   const byAddress: Record<string, PermissionEntry> = {}
   for (const receiver of receivers) {
+    const addr = ChainSpecificAddress(receiver)
+    // A renounced zero-address admin is not a real holder; skip storing a
+    // synthetic entry when the zero address was never discovered.
+    if (isZeroAddress(addr) && !allAddresses.has(addr.toLowerCase())) {
+      continue
+    }
     const permissionEntry = buildPermissionEntry(
-      ChainSpecificAddress(receiver),
+      addr,
       permissionsOutput,
       clusterEntries,
       allAddresses,
@@ -89,9 +96,10 @@ function reachableFromEntrypoints(
 
   const entrypoints = discovery.entries.map((entry) => entry.address)
   return new Set(
-    getReachableEntries(withPermissions, entrypoints).map((entry) =>
-      entry.address.toString(),
-    ),
+    getReachableAddresses(
+      mapToReferenceNodes(withPermissions),
+      entrypoints,
+    ).map((address) => address.toString()),
   )
 }
 
@@ -101,9 +109,12 @@ function buildPermissionEntry(
   clusterEntries: EntryParameters[],
   allAddresses: Set<string>,
 ): PermissionEntry {
-  const pick = (isFinal: boolean) => {
+  const pick = (isFinal: boolean, isUnknown: boolean) => {
     const forEntry = permissionsOutput.permissions.filter(
-      (p) => p.receiver === receiver && p.isFinal === isFinal,
+      (p) =>
+        p.receiver === receiver &&
+        p.isFinal === isFinal &&
+        Boolean(p.isUnknown) === isUnknown,
     )
     if (forEntry.length === 0) {
       return undefined
@@ -112,7 +123,7 @@ function buildPermissionEntry(
       sortReceivedPermissions(
         forEntry.map((p) => {
           // Remove some fields for backwards compatibility
-          const { receiver: _, isFinal: __, ...rest } = p
+          const { receiver: _, isFinal: __, isUnknown: ___, ...rest } = p
           return rest
         }),
       ),
@@ -124,12 +135,12 @@ function buildPermissionEntry(
   // copy such a key onto the entry and make the diff report a phantom change.
   const permissionEntry: PermissionEntry = {}
 
-  const receivedPermissions = pick(true)
+  const receivedPermissions = pick(true, false)
   if (receivedPermissions !== undefined) {
     permissionEntry.receivedPermissions = receivedPermissions
   }
 
-  const directlyReceivedPermissions = pick(false)
+  const directlyReceivedPermissions = pick(false, false)
   if (directlyReceivedPermissions !== undefined) {
     permissionEntry.directlyReceivedPermissions = directlyReceivedPermissions
   }
@@ -141,6 +152,42 @@ function buildPermissionEntry(
     upgradesCriticalContract(receivedPermissions, clusterEntries)
   ) {
     permissionEntry.eoaWithUpgradePermissions = true
+  }
+
+  const unknownReceivedPermissions = pick(true, true)
+  const reasons = permissionsOutput.unknownReasons?.[receiver]
+  const unaccountedFields = permissionsOutput.unaccountedFields?.[receiver]
+  const isUndiscovered = reasons?.includes('undiscovered') === true
+  const hasStructuralUnknown =
+    unknownReceivedPermissions !== undefined ||
+    (isUndiscovered &&
+      (receivedPermissions !== undefined ||
+        directlyReceivedPermissions !== undefined) &&
+      !isZeroAddress(receiver))
+
+  if (hasStructuralUnknown || unaccountedFields !== undefined) {
+    if (hasStructuralUnknown) {
+      assert(
+        reasons !== undefined && reasons.length > 0,
+        `Missing structural unknownControl reasons for ${receiver}`,
+      )
+    }
+    const relevantForUpgrade = unknownReceivedPermissions ?? receivedPermissions
+    const canUpgrade =
+      hasStructuralUnknown &&
+      permissionsOutput.unknownWithUpgradePermissions?.includes(receiver) ===
+        true &&
+      !isZeroAddress(receiver) &&
+      upgradesCriticalContract(relevantForUpgrade, clusterEntries)
+
+    permissionEntry.unknownControl = {
+      ...(hasStructuralUnknown && reasons !== undefined ? { reasons } : {}),
+      ...(unaccountedFields !== undefined ? { unaccountedFields } : {}),
+      ...(unknownReceivedPermissions !== undefined
+        ? { receivedPermissions: unknownReceivedPermissions }
+        : {}),
+      ...(canUpgrade ? { canUpgrade: true } : {}),
+    }
   }
 
   return permissionEntry
