@@ -10,6 +10,7 @@ const genesisTimestamp = UnixTime(1765911289)
 
 export const nillion: ScalingProject = opStackL2({
   addedAt: UnixTime(1769731200), // 2026-01-30
+  archivedAt: UnixTime(1796256000), // 2026-12-03, L2 wound down (https://x.com/nillion/status/2110735418887201000); public RPC answers "RPC disabled, chain is winding down"
   additionalBadges: [BADGES.RaaS.Conduit, BADGES.Other.MigratedFromL1],
   discovery,
   reasonsForBeingOther: [
