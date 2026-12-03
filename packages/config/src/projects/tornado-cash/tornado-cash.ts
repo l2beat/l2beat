@@ -333,7 +333,7 @@ export const tornadoCash: BaseProject = {
     category: PRIVACY_CATEGORIES.pool,
     anonymitySetEllipticCurveBreak: {
       passRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
-      note: 'If elliptic-curve cryptography breaks, an attacker can rule out most unrelated deposits per withdrawal. Because a depositor stays a candidate if any of their deposits passes, depositor sets shrink less; the chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or linked withdrawals narrow it further.',
+      note: 'If elliptic-curve cryptography breaks, an attacker can rule out most unrelated deposits per withdrawal. Because a depositor stays a candidate if any of their deposits passes, depositor sets shrink less; the chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or linked withdrawals narrow it further. The pass rate is a modelled estimate that treats the valid secret encodings as random curve points.',
     },
     referenceApp: {
       name: 'Tornado Cash classic app',

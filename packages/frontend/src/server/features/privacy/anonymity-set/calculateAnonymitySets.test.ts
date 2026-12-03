@@ -66,10 +66,10 @@ describe(calculateAnonymitySetHistory.name, () => {
     //   unrelated = (1 - 0.8^3) + (1 - 0.8^10) + (1 - 0.8^1) = 1.5806
     //   withdrawer = (3*0.8^3 + 10*0.8^10 + 1*0.8^1) / 14 = 0.2435
     //   total = 1.824 -> rounds to 2
-    // At ENDPOINT: alice's 2 deposits from day -31 leave the window, so alice has 1, bob has 10, carol has 1 (D=12)
-    //   unrelated = 0.2 + 0.8926 + 0.2 = 1.2926
-    //   withdrawer = (1*0.8 + 10*0.8^10 + 1*0.8) / 12 = 0.2228
-    //   total = 1.515 -> rounds to 2; if bob also leaves, alice(1)+carol(1) -> 1 + 0.2 = 1.2 -> rounds to 1
+    // At ENDPOINT: both day -31 rows leave the window, so alice has 1 and carol has 1 (D=2)
+    //   unrelated = 0.2 + 0.2 = 0.4
+    //   withdrawer = (1*0.8 + 1*0.8) / 2 = 0.8
+    //   total = 1.2 -> rounds to 1 (0 without the withdrawer term)
     const rows = [
       senderDay('alice', ENDPOINT - 31 * UnixTime.DAY, 10n, 'bucket', 2),
       senderDay('bob', ENDPOINT - 31 * UnixTime.DAY, 10n, 'bucket', 10),
@@ -87,6 +87,34 @@ describe(calculateAnonymitySetHistory.name, () => {
     expect(result).toEqual([
       [ENDPOINT - UnixTime.DAY, 2],
       [ENDPOINT, 1],
+    ])
+  })
+
+  it('weights the withdrawer term by deposits, not by depositors', () => {
+    // alice(8), bob(1), p = 0.2 (D=9)
+    //   unrelated = (1 - 0.8^8) + 0.2 = 1.0322
+    //   withdrawer = (8*0.8^8 + 1*0.8) / 9 = 0.2380
+    //   total = 1.270 -> rounds to 1; per-depositor weighting would give
+    //   (0.8^8 + 0.8) / 2 = 0.4839 -> 1.516 -> rounds to 2
+    const rows = [
+      senderDay('alice', ENDPOINT - 3 * UnixTime.DAY, 10n, 'bucket', 8),
+      senderDay('bob', ENDPOINT - 2 * UnixTime.DAY, 10n, 'bucket', 1),
+    ]
+
+    expect(
+      calculateAnonymitySetHistory(rows, [series()], [ENDPOINT], 0.2),
+    ).toEqual([[ENDPOINT, 1]])
+    expect(
+      calculateAnonymitySetHoldingDuration(
+        rows,
+        [series()],
+        ENDPOINT,
+        [2, 30],
+        0.2,
+      ),
+    ).toEqual([
+      [2, 1],
+      [30, 1],
     ])
   })
 
@@ -123,12 +151,14 @@ describe(calculateAnonymitySetHoldingDuration.name, () => {
   })
 
   it('accumulates repeat deposits and includes the withdrawer across holding durations', () => {
-    const passRate = 0.25
-    // At 7d: alice(1), bob(1) -> 1 + 1 * 0.25 = 1.25 -> rounds to 1
+    const passRate = 0.2
+    // At 5d: alice(1) alone -> exactly 1
+    // At 7d: alice(1), bob(1) -> unrelated 0.4 + withdrawer 0.8 = 1.2 -> rounds to 1
     // At 30d: alice(5), bob(5), carol(4) (D=14)
-    //   unrelated = 2*(1 - 0.75^5) + (1 - 0.75^4) = 2.2090
-    //   withdrawer = (10*0.75^5 + 4*0.75^4) / 14 = 0.2600
-    //   total = 2.469 -> rounds to 2 (and for single depositor at 5d: exactly 1)
+    //   unrelated = 2*(1 - 0.8^5) + (1 - 0.8^4) = 1.9350
+    //   withdrawer = (10*0.8^5 + 4*0.8^4) / 14 = 0.3511
+    //   total = 2.286 -> rounds to 2; ignoring repeat deposits (k = 1 each)
+    //   would give 0.6 + 0.8 = 1.4 -> rounds to 1
     const rows = [
       senderDay('alice', ENDPOINT - 5 * UnixTime.DAY, 10n, 'bucket', 1),
       senderDay('alice', ENDPOINT - 20 * UnixTime.DAY, 10n, 'bucket', 4),

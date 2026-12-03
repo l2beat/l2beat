@@ -107,7 +107,11 @@ export function ChartLegend({
                     interactiveLegend
                       ? (e) => {
                           revealInStrip(stripRef.current, e.currentTarget)
-                          interactiveLegend.onItemHover?.(key)
+                          // A tap or click focuses too, and would leave the item
+                          // highlighted after the pointer has gone
+                          if (e.currentTarget.matches(':focus-visible')) {
+                            interactiveLegend.onItemHover?.(key)
+                          }
                         }
                       : undefined
                   }
