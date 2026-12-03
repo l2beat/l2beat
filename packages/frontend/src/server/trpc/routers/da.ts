@@ -55,7 +55,8 @@ export const daRouter = router({
     .input(DaPastDayUsageParams)
     .query(async ({ input }) => getDaPastDayUsage(input)),
 
-  blobFeeChart: blobsPageProcedure
+  // Also drawn on the Ethereum page's throughput chart, so not behind the blobs page flag
+  blobFeeChart: procedure
     .input(BlobFeeChartParams)
     .query(async ({ input }) => getBlobFeeChart(input)),
 

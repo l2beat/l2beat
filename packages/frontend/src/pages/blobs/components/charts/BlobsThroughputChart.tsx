@@ -3,11 +3,13 @@ import { formatBytes, UnixTime } from '@l2beat/shared-pure'
 import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
+import type { BlobFeeLine } from '~/components/chart/data-availability/blobFeeLine'
 import { DaThroughputByProjectChart } from '~/components/chart/data-availability/DaThroughputByProjectChart'
 import { getDataWithConfiguredThroughputs } from '~/components/chart/data-availability/getDataWithConfiguredThroughputs'
 import { ProjectDaAbsoluteThroughputChart } from '~/components/chart/data-availability/ProjectDaAbsoluteThroughputChart'
 import type { ChartProject } from '~/components/core/chart/ChartContext'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
+import { ETHEREUM_PROJECT_PATH } from '~/pages/ethereum/paths'
 import { useTRPC } from '~/trpc/React'
 import { formatTimestamp } from '~/utils/dates'
 import { optionToRange, rangeToResolution } from '~/utils/range/range'
@@ -22,6 +24,8 @@ export interface BlobsThroughputChartProps {
 
 type View = 'total' | 'per-project'
 
+const ETHEREUM_THROUGHPUT_PATH = `${ETHEREUM_PROJECT_PATH}#throughput`
+
 export function BlobsThroughputChart({
   project,
   configuredThroughputs,
@@ -30,6 +34,7 @@ export function BlobsThroughputChart({
 }: BlobsThroughputChartProps) {
   const trpc = useTRPC()
   const [view, setView] = useState<View>('total')
+  const [blobFeeShown, setBlobFeeShown] = useState(false)
   // Kept for the life of the page, a new range every render would refetch
   const [range] = useState(() => optionToRange('1y'))
   const resolution = useMemo(() => rangeToResolution(range), [range])
@@ -52,7 +57,12 @@ export function BlobsThroughputChart({
     trpc.da.pastDayUsage.queryOptions({ daLayerId: project.id }),
   )
   // Hidden until picked in the legend, so it waits for nothing
-  const blobFee = useQuery(trpc.da.blobFeeChart.queryOptions({ range }))
+  const blobFeeQuery = useQuery(trpc.da.blobFeeChart.queryOptions({ range }))
+  const blobFee: BlobFeeLine = {
+    data: blobFeeQuery.data,
+    shown: blobFeeShown,
+    onToggle: () => setBlobFeeShown((shown) => !shown),
+  }
 
   const dataWithConfiguredThroughputs = getDataWithConfiguredThroughputs(
     total.data?.chart,
@@ -80,7 +90,7 @@ export function BlobsThroughputChart({
           resolution={resolution}
           hideProjectLogo
           disableLegendOnboarding
-          blobFee={{ data: blobFee.data }}
+          blobFee={blobFee}
         />
       ) : (
         <DaThroughputByProjectChart
@@ -100,6 +110,7 @@ export function BlobsThroughputChart({
           milestones={milestones}
           resolution={resolution}
           disableLegendOnboarding
+          blobFee={blobFee}
         />
       )}
     </div>
@@ -124,6 +135,8 @@ function Header({
   return (
     <ChartCardHeader
       title="Data posted"
+      link={{ href: ETHEREUM_THROUGHPUT_PATH, label: 'Ethereum throughput' }}
+      accessoryAfterTitle
       accessory={
         <RadioGroup
           name="blobsThroughputView"
