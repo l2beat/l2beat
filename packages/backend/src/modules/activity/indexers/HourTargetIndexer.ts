@@ -1,7 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
 import { UnixTime } from '@l2beat/shared-pure'
-import { RootIndexer } from '@l2beat/uif'
 import type { Clock } from '../../../tools/Clock'
+import { RootIndexer } from '../../../tools/uif/indexers/RootIndexer'
 
 /** Heights are hours since the epoch, up to the clock's last full hour */
 export class HourTargetIndexer extends RootIndexer {

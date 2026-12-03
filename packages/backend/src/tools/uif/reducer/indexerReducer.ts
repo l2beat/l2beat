@@ -1,4 +1,4 @@
-import { assertUnreachable } from '../assertUnreachable'
+import { assertUnreachable } from '@l2beat/shared-pure'
 import { handleChildReady } from './handlers/handleChildReady'
 import { handleInitialized } from './handlers/handleInitialized'
 import { handleInvalidateFailed } from './handlers/handleInvalidateFailed'

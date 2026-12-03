@@ -1,7 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 
-import { assert } from '@l2beat/shared-pure'
-import { assertUnreachable } from './assertUnreachable'
+import { assert, assertUnreachable } from '@l2beat/shared-pure'
 import { Retries, type RetryStrategy } from './Retries'
 import { getInitialState } from './reducer/getInitialState'
 import { indexerReducer } from './reducer/indexerReducer'
