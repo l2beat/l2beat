@@ -1,6 +1,6 @@
 {
   "name": "basesolbridge",
-  "timestamp": 1787816633,
+  "timestamp": 1796304029,
   "configHash": "0x5d6b9a129ea2aa12caff8e708f367ef76c8a0626f5640b86b58816c4f337105f",
   "entries": [
     {
@@ -63,8 +63,8 @@
         "$upgradeCount": 0,
         "BRIDGE_VALIDATOR": "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
         "CROSS_CHAIN_ERC20_FACTORY": "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2",
-        "getNextNonce": 2478,
-        "getRoot": "0xcb3718311371c0b6a918f37389201ed6dba030255774a9e80abd838ebd70ad2e",
+        "getNextNonce": 3773,
+        "getRoot": "0xf69e1ae21d2db209c412280a131bbb8a57b379bb6b1975aeabf60d11a84a63f7",
         "GUARDIAN_ROLE": 1,
         "guardians": ["base:0x25646667cD30e52c0b458bAAcCB9fAdA7046f167"],
         "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
@@ -222,7 +222,6 @@
             "adminRole": "ADMIN_ROLE",
             "members": [
               "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA",
-              "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F",
               "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB"
             ]
           },
@@ -235,7 +234,6 @@
             "members": [
               "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA",
               "base:0x29adcaFEdB612cBDDAfAddB676b72e9Ac80682F2",
-              "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F",
               "base:0x68c38b653535daAF7E067CBC814cD34E88280CfE",
               "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB"
             ]
@@ -255,7 +253,6 @@
         "cancellerRoleMembers": [
           "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA",
           "base:0x29adcaFEdB612cBDDAfAddB676b72e9Ac80682F2",
-          "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F",
           "base:0x68c38b653535daAF7E067CBC814cD34E88280CfE",
           "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB"
         ],
@@ -270,7 +267,6 @@
         "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
         "proposerRoleMembers": [
           "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA",
-          "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F",
           "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB"
         ]
       },
@@ -353,7 +349,7 @@
         "getBaseValidatorCount": 2,
         "GUARDIAN_ROLE": 1,
         "MAX_PARTNER_VALIDATOR_THRESHOLD": 5,
-        "nextNonce": 3528,
+        "nextNonce": 4886,
         "PARTNER_VALIDATORS": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
         "partnerValidatorThreshold": 3
       },
@@ -901,7 +897,7 @@
     "global/UpgradeableBeacon": "0x5131b8b980cf5a0a571c88590e4878fe796a0b46c9d9854db77dfdf4125f92c9",
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
-  "usedBlockNumbers": { "base": 50513643 },
+  "usedBlockNumbers": { "base": 65568271 },
   "permissionsConfigHash": "0x324f82dd48efe10203f36024788f8d37fa80d8982912c0404d23659f3ad407c7",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {

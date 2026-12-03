@@ -1,3 +1,51 @@
+Generated with discovered.json: 0x065b93346d51b5adbae60c7928b9548306f54046
+
+# Diff at Thu, 03 Dec 2026 13:30:17 GMT:
+
+- id: adfdf9cc
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1795438771
+- current timestamp: 1796303891
+
+## Description
+
+Signer changes, thresholds unchanged. Conduit Multisig 1, the challenger of the permissioned dispute game, gained a signer (4 of 11). The Safe that co-owns the vault bridge yield recipient lost a signer (2 of 9).
+
+The SystemConfig has a new `unsafeBlockSigner`, the key that signs unsafe blocks for p2p gossip.
+
+## Watched changes
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7"
+      values.multisigThreshold:
+-        "4 of 10 (40%)"
++        "4 of 11 (36%)"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0xb6e1f8B589A14B79DDD3aD7F0589AB548c70C174) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.unsafeBlockSigner:
+-        "eth:0x450A3A6AE85904cb4Aa0809Fb41E53B687a28397"
++        "eth:0xc4dBb3B8b5E562627a0C1D4120aa2a87d8b7F905"
+    }
+```
+
+```diff
+    contract Safe (eth:0xFA58659F64a393A6E1A548ABc70Ad2CfE1e8f9Cb) [GnosisSafe] {
+    +++ description: None
+      values.$members.8:
+-        "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277"
+      values.multisigThreshold:
+-        "2 of 10 (20%)"
++        "2 of 9 (22%)"
+    }
+```
+
 Generated with discovered.json: 0xaea37c7e036f762d50ab5531eba246bee0dda2f3
 
 # Diff at Mon, 23 Nov 2026 13:15:11 GMT:
