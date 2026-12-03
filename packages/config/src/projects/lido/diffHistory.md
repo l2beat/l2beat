@@ -1,3 +1,208 @@
+Generated with discovered.json: 0x78e32679f69cfe52788e633fe88453bf5535a99f
+
+# Diff at Tue, 01 Dec 2026 21:51:26 GMT:
+
+- id: 988e8084
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795716090
+- current timestamp: 1796160599
+
+## Description
+
+Dual Governance proposal 16 (submitted by Aragon vote 207, executed 2026-11-27) changed Curated Module v2 (staking module 4, `curated-onchain-v2`):
+
+- CuratedModule upgraded: top-ups now go only to operators with a flag switched on. It was switched on for all operators with active keys. The CuratedModuleCommittee can switch it on through the new `ENABLE_TOP_UP_ALLOCATION_ROLE`; only the operator can switch it off. Diff: https://disco.l2beat.com/diff/eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337/eth:0x02bEFd784c6C382a021774472563671Ae23980C0
+- Verifier replaced by a new CuratedVerifier. The old one needed a proof of the withdrawal payout, which a consolidated validator never produces. The new one only proves that a non-slashed validator reached its withdrawable epoch, and reports the balance the module already has on record. The exit balance is no longer checked onchain: if a validator left with less, the CuratedModuleCommittee has to report the difference as a penalty. Admin, pausers and resumer are unchanged. Diff: https://disco.l2beat.com/diff/eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3/eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033
+- Second ConsolidationMigrator added, for consolidations between operators inside module 4. It can publish to the ConsolidationBus (`PUBLISH_ROLE`). The CuratedModuleCommittee allows and removes operator pairs (`ALLOW_PAIR_ROLE`, `DISALLOW_PAIR_ROLE`).
+
+## Watched changes
+
+```diff
+    contract CuratedModuleCommittee (eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.9:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"allow a source and target operator pair and select the address allowed to submit its consolidation.","role":".pairAllowers"}
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"remove an allowed source and target operator pair.","role":".pairDisallowers"}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1","description":"enable top-up allocation for a node operator. Only the operator itself can disable it.","role":".topUpAllocationEnablers"}
+    }
+```
+
+```diff
+    contract Voting (eth:0x2e59A20f205bB85a89C53f1936454680651E618e) [lido/Voting] {
+    +++ description: Lido DAO's Aragon token voting application. LDO holders vote on executable DAO scripts, with configurable support, quorum, vote duration, and an objection phase.
+      receivedPermissions.85:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.86:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.87:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"resume processing of validator proofs.","role":".resumers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.129:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.130:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.131:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"resume processing of validator proofs.","role":".resumers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.133:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"grant or revoke ConsolidationMigrator roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.221:
++        {"permission":"upgrade","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","role":"admin","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+    }
+```
+
+```diff
+    contract Lido Dao Agent (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) [lido/LidoDaoAgent] {
+    +++ description: The Lido DAO's Aragon execution and treasury agent. It can transfer assets, execute arbitrary calls or scripts, and validate signatures according to granular ACL permissions.
+      directlyReceivedPermissions.44:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.68:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.70:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"grant or revoke ConsolidationMigrator roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.129:
++        {"permission":"upgrade","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","role":"admin"}
+    }
+```
+
+```diff
+    contract CircuitBreaker (eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7) [lido/CircuitBreaker] {
+    +++ description: Emergency pause coordinator. The admin assigns one heartbeat-gated pauser to each registered protocol contract; a live pauser can trigger one time-bounded pause before its assignment is consumed.
+      values.$pausersByPausable.eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3:
+-        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.$pausersByPausable.eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.activePausers.14:
+-        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.activePausers.23:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.getPausables.17:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
+      values.getPausables.23:
+-        "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers"}
+      receivedPermissions.17:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers"}
+    }
+```
+
+```diff
+    contract ResealManager (eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24) [lido/ResealManager] {
+    +++ description: Adapter that lets the governance configured in the EmergencyProtectedTimelock indefinitely extend an existing pause or resume a supported sealable contract.
+      directlyReceivedPermissions.28:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers"}
+      directlyReceivedPermissions.29:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"resume processing of validator proofs.","role":".resumers"}
+      directlyReceivedPermissions.34:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers"}
+      directlyReceivedPermissions.35:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"resume processing of validator proofs.","role":".resumers"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract Community Staking Module Verifier (eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3) [lido/CSVerifier]
+    +++ description: Permissionless beacon-state proof verifier for a Community Staking Module. Valid proofs report validator balances, withdrawals and slashing to the connected module.
+```
+
+```diff
+    contract ConsolidationBus (eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8) [lido/ConsolidationBus] {
+    +++ description: Queues validator consolidation batches and, after an execution delay, forwards proven EIP-7251 requests to ConsolidationGateway.
+      values.accessControl.PUBLISH_ROLE.members.1:
++        "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+      values.publishers.1:
++        "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+    }
+```
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      sourceHashes.1:
+-        "0x0ceb6b13fce2d21622791203fc60e34a4b7c935d47af0d436c7dc2b3134302e6"
++        "0x4dffa05ad66e23be075fbaa989c7dfdd5008f5a99a6dc466246bf0bc76649fe9"
+      values.$implementation:
+-        "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337"
++        "eth:0x02bEFd784c6C382a021774472563671Ae23980C0"
+      values.$pastUpgrades.2:
++        ["2026-11-27T13:49:23.000Z","0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",["eth:0x02bEFd784c6C382a021774472563671Ae23980C0"]]
+      values.$upgradeCount:
+-        2
++        3
+      values.accessControl.VERIFIER_ROLE.members.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.accessControl.REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE.members.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.accessControl.ENABLE_TOP_UP_ALLOCATION_ROLE:
++        {"adminRole":"DEFAULT_ADMIN_ROLE","members":["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"]}
+      values.getInitializedVersion:
+-        1
++        2
+      values.proxy__getImplementation:
+-        "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337"
++        "eth:0x02bEFd784c6C382a021774472563671Ae23980C0"
+      values.regularWithdrawalReporters.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.topUpAllocationEnablers.0:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.verifiers.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.ENABLE_TOP_UP_ALLOCATION_ROLE:
++        "0xf541c17eb0542b50d1f6df03622f7d9ab80d01dffb50bbd033a4dd4c57f09889"
+      implementationNames.eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337:
+-        "CuratedModule"
+      implementationNames.eth:0x02bEFd784c6C382a021774472563671Ae23980C0:
++        "CuratedModule"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract CuratedVerifier (eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033) [N/A]
+    +++ description: Permissionless beacon-state proof verifier for the Curated Staking Module. A valid proof that a non-slashed validator reached its withdrawable epoch reports it as withdrawn with its confirmed balance, without a withdrawal proof. It also reports validator balances and slashing.
+```
+
+```diff
++   Status: CREATED
+    contract ConsolidationMigrator (eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7) [lido/ConsolidationMigrator]
+    +++ description: Coordinates validator consolidations between node operators inside Curated Module v2 through the delayed ConsolidationBus pipeline.
+```
+
+## Source code changes
+
+```diff
+.../ConsolidationMigrator.sol                      |    0
+ .../OssifiableProxy.p.sol                          |    0
+ .../ConsolidationMigrator.sol                      | 1545 ++++++++++++++++++++
+ .../OssifiableProxy.p.sol                          |  686 +++++++++
+ .../CuratedModule/CuratedModule.sol                |  117 +-
+ .../CuratedVerifier.sol}                           |  248 +---
+ 6 files changed, 2395 insertions(+), 201 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795716090 (main branch discovery), not current.
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      values.topUpAllocationEnablers:
++        []
+    }
+```
+
 Generated with discovered.json: 0x3f67ab9a2f30e60316d89722070e2998b553eeb0
 
 # Diff at Thu, 26 Nov 2026 18:15:04 GMT:

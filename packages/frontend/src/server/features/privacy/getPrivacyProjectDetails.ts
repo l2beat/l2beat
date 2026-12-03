@@ -40,6 +40,10 @@ import {
   getPrivacyAnonymitySetType,
   type PrivacyAnonymitySetType,
 } from './anonymity-set/getPrivacyAnonymitySetSeries'
+import {
+  getPrivacyAnonymitySetSummaries,
+  type PrivacyAnonymitySetSummary,
+} from './anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getPrivacyProject } from './getPrivacyProjects'
 import type {
   PrivacyAsset,
@@ -104,6 +108,7 @@ export interface PrivacyProjectDetails {
       last7d: number
       last30d: number
     }
+    anonymitySet: PrivacyAnonymitySetSummary
     relayerStat?: PrivacyRelayerStat
   }
 }
@@ -125,12 +130,14 @@ export async function getPrivacyProjectDetails(
 
   const [
     { totals, daily30d, tokenValues, bucketTvls },
+    anonymitySets,
     relayerStat,
     trackedOn,
     scalingProjects,
     ossification,
   ] = await Promise.all([
     getPrivacyProjectFlowData(project, last30dCutoff, currentDay, now),
+    getPrivacyAnonymitySetSummaries([project], currentDay),
     getRelayerStat(project, UnixTime(now - 30 * UnixTime.DAY), now),
     getTrackedOn(project),
     getScalingProjects(project),
@@ -345,6 +352,7 @@ export async function getPrivacyProjectDetails(
         last7d: summaryValue7d,
         last30d: summaryValue30d,
       },
+      anonymitySet: anonymitySets.get(project.id) ?? { status: 'unavailable' },
       relayerStat,
     },
   }

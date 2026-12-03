@@ -3,6 +3,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -157,12 +158,12 @@ export const strk20: BaseProject = {
         type: 'latestOnly',
         store: 'Chrome Web Store',
         rebuild:
-          'https://github.com/starknet-innovation/bramble/blob/a01b240c77db7e847091127975f927f1a1956cb2/BUILDING.md',
+          'https://github.com/starknet-innovation/bramble/blob/898879ff5007d5b9e7c387205341f597de635f09/BUILDING.md',
       },
-      version: '0.10.10',
+      version: '0.10.11',
       source: {
         repository: 'https://github.com/starknet-innovation/bramble',
-        commit: 'a01b240c77db7e847091127975f927f1a1956cb2',
+        commit: '898879ff5007d5b9e7c387205341f597de635f09',
       },
       checkedApps: [
         {
@@ -183,7 +184,7 @@ export const strk20: BaseProject = {
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
-          checked: '2026-10-30',
+          checked: '2026-12-02',
         },
         {
           name: 'Haven web app',
@@ -208,20 +209,34 @@ export const strk20: BaseProject = {
     trackedOn: ['starknet'],
     tokens: getPrivacyTokens(),
     zkCatalogId: ProjectId('stwo'),
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The pool and the anonymizer that owns every shadow account are immediately upgradeable, so users have no delay to withdraw before a malicious upgrade can take effect.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Chrome installs Bramble's updates by itself, and new code gets the account key at the next unlock.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "The prover and discovery service are open and self-hostable. StarkWare's permissioned sequencer alone checks client proofs and includes pool transactions, so users cannot exit without it.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the AVNU, Endur and escrow helpers is not published. Bramble's store build matches a rebuild of its tag, while its gateway runs closed code.",
+        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble's store build matches a rebuild of its tag.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

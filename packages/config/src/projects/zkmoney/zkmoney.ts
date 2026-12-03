@@ -12,6 +12,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -402,21 +403,36 @@ export const zkmoney: BaseProject = {
     runsOn: [ProjectId('aztecnetwork')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description: 'The escrow and the approved enclave image are immutable.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "The Desktop bundle that holds the user's keys is not rebuilt from the source.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The reviewed release builds no refund and takes no transaction from a server.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. The approved sUSDS image is absent from the documented public downloads. The assessed wallet requires modification to replace zk.money services.',
       },
-    },
+    }),
     // Hosted wallet build on 2026-10-30: ea3459dc, absent from the public
     // mirror (main 8fd1984). The DAI privacy reference is Desktop v0.5.0.
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The Ethereum contracts, desktop wallet, DAI enclave and circuit sources are public. The refund and resolver verifiers match the published circuits. The complete enclave image build, resolver service and frozen-chain snapshot service are unpublished, and so are the sUSDS enclave image and its source. The hosted wallet runs a build absent from the public source. Verification instructions cover the refund and resolver circuits and the DAI and sUSDS tokens pinned by their Ethereum portals.',
+        'The Ethereum contracts, desktop wallet, DAI enclave and circuit sources are public. The refund and resolver verifiers match the published circuits. The complete enclave image build and the frozen-chain snapshot service are unpublished, and so are the sUSDS enclave image and its source. The hosted wallet runs a build absent from the public source. Verification instructions cover the refund and resolver circuits and the DAI and sUSDS tokens pinned by their Ethereum portals.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
