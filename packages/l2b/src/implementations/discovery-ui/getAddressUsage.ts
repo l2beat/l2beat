@@ -1,3 +1,8 @@
+import type {
+  ApiAddressUsage,
+  ApiAddressUsageResponse,
+  ApiEntrypointInfo,
+} from '@l2beat/discoui/api-types'
 import {
   type ConfigReader,
   type DiscoveryOutput,
@@ -7,11 +12,6 @@ import { assert } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { existsSync } from 'fs'
 import path from 'path'
-import type {
-  ApiAddressUsage,
-  ApiAddressUsageResponse,
-  ApiEntrypointInfo,
-} from './types'
 
 type EntrypointsFile = v.infer<typeof EntrypointsFile>
 const EntrypointsFile = v.object({

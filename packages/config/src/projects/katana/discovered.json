@@ -1,6 +1,6 @@
 {
   "name": "katana",
-  "timestamp": 1795438771,
+  "timestamp": 1796303891,
   "configHash": "0x885f978781bdd02b57d74dc791e9b2704321d8c631e128c4eb9c6dfd0e7a4549",
   "entries": [
     {
@@ -19,6 +19,11 @@
       "type": "Reference",
       "targetType": "Contract",
       "targetProject": "shared-polygon-cdk"
+    },
+    {
+      "address": "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x09f5F2592791208219A1F51e3855Be9419fF6bE4",
@@ -119,12 +124,12 @@
         "lastAccInputHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "lastForceBatch": 0,
         "lastForceBatchSequenced": 0,
-        "latestBlockNumber": 48692238,
-        "latestOutputIndex": 12414,
+        "latestBlockNumber": 49558483,
+        "latestOutputIndex": 12835,
         "MAX_AGGCHAIN_SIGNERS": 255,
         "networkName": "katana",
-        "nextBlockNumber": 48692239,
-        "nextOutputIndex": 12415,
+        "nextBlockNumber": 49558484,
+        "nextOutputIndex": 12836,
         "optimisticMode": false,
         "optimisticModeManager": "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
         "pendingAdmin": "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
@@ -341,7 +346,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
-        "nonce": 3405,
+        "nonce": 3421,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -701,7 +706,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
-        "nonce": 349,
+        "nonce": 351,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -824,10 +829,10 @@
         "REBALANCER_ROLE": "0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46",
         "reservedAssets": 0,
         "reservePercentage": 0,
-        "stakedAssets": 6762762129,
+        "stakedAssets": 13099386004,
         "symbol": "vbWBTC",
-        "totalAssets": 6762762129,
-        "totalSupply": 6762762129,
+        "totalAssets": 13099386004,
+        "totalSupply": 13099386004,
         "underlyingToken": "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "version": "0.5.0",
         "yield": 0,
@@ -914,7 +919,7 @@
         "asset": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "backingDifference": {
           "positive": true,
-          "difference": "72134582228553485"
+          "difference": "67251912830101140"
         },
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -938,15 +943,15 @@
         "paused": false,
         "PAUSER_ROLE": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
         "REBALANCER_ROLE": "0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46",
-        "reservedAssets": "586386628707100185758",
-        "reservePercentage": "218337455849754261",
-        "stakedAssets": "2099375079498325661432",
+        "reservedAssets": "665361815068254426889",
+        "reservePercentage": "240602194723735858",
+        "stakedAssets": "2100107538983485361957",
         "symbol": "vbETH",
-        "totalAssets": "2685761708205425847190",
-        "totalSupply": "2685689573623197293705",
+        "totalAssets": "2765469354051739788846",
+        "totalSupply": "2765402102138909687706",
         "underlyingToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "version": "0.5.0",
-        "yield": "72134582228553485",
+        "yield": "67251912830101140",
         "YIELD_COLLECTOR_ROLE": "0x4a43bb67995c7ae052564b1795e7bc07c4a74f92efdf2192466c19356570d627",
         "yieldRecipient": "eth:0x261a25ec6c396389B75B6b22BD4A8227070E3B50",
         "yieldVault": "eth:0x31A5684983EeE865d943A696AAC155363bA024f9",
@@ -1308,11 +1313,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x450A3A6AE85904cb4Aa0809Fb41E53B687a28397",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "Conduit Multisig 1",
       "address": "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746",
       "type": "Contract",
@@ -1330,6 +1330,7 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
+          "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7",
           "eth:0x9402c42dB162d5a0927c032136f40Cc9C71853F2",
           "eth:0xcdC931935768c0562AfE989A366a3Dc4d52F4853",
           "eth:0xA9FCCc53F1c9095DA867Bd648683F8bdCcc78d09",
@@ -1345,8 +1346,8 @@
         "domainSeparator": "0x0f634ad56005ddbd68dc52233931a858f740b8ab706671c42b055efef561257e",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "4 of 10 (40%)",
-        "nonce": 385,
+        "multisigThreshold": "4 of 11 (36%)",
+        "nonce": 403,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1485,7 +1486,7 @@
           }
         },
         "asset": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-        "backingDifference": { "positive": true, "difference": 610988478 },
+        "backingDifference": { "positive": true, "difference": 768105174 },
         "decimals": 6,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "DOMAIN_SEPARATOR": "0xf208e01223892bb2dfb35c2d306f682552de4492b4e45dff4876243fc048a8c2",
@@ -1510,13 +1511,13 @@
         "REBALANCER_ROLE": "0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46",
         "reservedAssets": 0,
         "reservePercentage": 0,
-        "stakedAssets": 10541220990315,
+        "stakedAssets": 8144391152817,
         "symbol": "vbUSDC",
-        "totalAssets": 10541220990315,
-        "totalSupply": 10540610001837,
+        "totalAssets": 8144391152817,
+        "totalSupply": 8143623047643,
         "underlyingToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "version": "0.5.0",
-        "yield": 610988478,
+        "yield": 768105174,
         "YIELD_COLLECTOR_ROLE": "0x4a43bb67995c7ae052564b1795e7bc07c4a74f92efdf2192466c19356570d627",
         "yieldRecipient": "eth:0x261a25ec6c396389B75B6b22BD4A8227070E3B50",
         "yieldVault": "eth:0xBEefb9f61CC44895d8AEc381373555a64191A9c4",
@@ -1604,7 +1605,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 6 (33%)",
-        "nonce": 119,
+        "nonce": 121,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1702,7 +1703,7 @@
           }
         },
         "asset": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
-        "backingDifference": { "positive": true, "difference": 174107788 },
+        "backingDifference": { "positive": true, "difference": 170434305 },
         "decimals": 6,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "DOMAIN_SEPARATOR": "0xb80a4f7d2a2cc76fdaf2e936f017dddaca3e63f59cc318bc7506fafc54b81d3c",
@@ -1727,13 +1728,13 @@
         "REBALANCER_ROLE": "0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46",
         "reservedAssets": 0,
         "reservePercentage": 0,
-        "stakedAssets": 2463837974424,
+        "stakedAssets": 2445525167133,
         "symbol": "vbUSDT",
-        "totalAssets": 2463837974424,
-        "totalSupply": 2463663866636,
+        "totalAssets": 2445525167133,
+        "totalSupply": 2445354732828,
         "underlyingToken": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "version": "0.5.0",
-        "yield": 174107788,
+        "yield": 170434305,
         "YIELD_COLLECTOR_ROLE": "0x4a43bb67995c7ae052564b1795e7bc07c4a74f92efdf2192466c19356570d627",
         "yieldRecipient": "eth:0x261a25ec6c396389B75B6b22BD4A8227070E3B50",
         "yieldVault": "eth:0xc54b4E08C1Dcc199fdd35c6b5Ab589ffD3428a8d",
@@ -1817,7 +1818,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 9 (33%)",
-        "nonce": 345,
+        "nonce": 347,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1981,7 +1982,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 8 (25%)",
-        "nonce": 55,
+        "nonce": 56,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2381,7 +2382,7 @@
         "startBlock": 22441727,
         "superchainConfig": "eth:0x2F439B95fa789C5d3a5C99cc70EB3ee83D08a811",
         "UNSAFE_BLOCK_SIGNER_SLOT": "0x65a7ed542fb37fe237fdfbdd70b31598523fe5b32879e307bae27a0bd9581c08",
-        "unsafeBlockSigner": "eth:0x450A3A6AE85904cb4Aa0809Fb41E53B687a28397",
+        "unsafeBlockSigner": "eth:0xc4dBb3B8b5E562627a0C1D4120aa2a87d8b7F905",
         "version": "3.14.2",
         "VERSION": 0
       },
@@ -2415,6 +2416,11 @@
     },
     {
       "address": "eth:0xC357eE8a8DdE88Dd5a3Ea54847Adef6846A28c51",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xc4dBb3B8b5E562627a0C1D4120aa2a87d8b7F905",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -2458,7 +2464,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
-        "nonce": 55,
+        "nonce": 56,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2864,15 +2870,14 @@
           "eth:0x573D7a729cfcF20B81D70732d625Ae31549B8b91",
           "eth:0xb20d2bA1C74744a0Df7852f62BF802AbC8e4d91E",
           "eth:0x5F050BECf0746E4E95C4dB3254eA0E9a56268C0d",
-          "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277",
           "eth:0xFAc88BB6229F47A31A78F0Ba91E5a541Cb1866a3"
         ],
         "$threshold": 2,
         "domainSeparator": "0x351a80af369845a1d7c52607cdd385b378bc661c149942b8eadfbeb20da78a32",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "2 of 10 (20%)",
-        "nonce": 175,
+        "multisigThreshold": "2 of 9 (22%)",
+        "nonce": 178,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -3011,19 +3016,19 @@
         "$upgradeCount": 4,
         "bridgeLib": "katana:0xb30C032b183525de7427f04e79F45Cd19866E124",
         "bridgeManager": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
-        "claimedGlobalIndexHashChain": "0xe36fd1f008c404a37cfa2b38e8563e9a67a86efead9432590d88fd3a5a6a04f6",
-        "depositCount": 23972,
+        "claimedGlobalIndexHashChain": "0x2b180e0da15cad6b9185c6bead4722dc7207ec04087022d442b81ed4b9e1671a",
+        "depositCount": 24070,
         "emergencyBridgePauser": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
         "emergencyBridgeUnpauser": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
         "gasTokenAddress": "katana:0x0000000000000000000000000000000000000000",
         "gasTokenMetadata": "0x",
         "gasTokenNetwork": 0,
         "getProxiedTokensManager": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
-        "getRoot": "0x3fbb3a63dab44110ff8d9c8d0226bfe8af327af85ce0f8604397cd883b55ecdc",
+        "getRoot": "0xbceca083b769fe7590d01f9eedbb8ebc3e548c8e29de6bdf16fca27ce6cd8eae",
         "getWrappedTokenBridgeImplementation": "katana:0xF0777a825470092b3Debc9af291634460b8E1a2c",
         "globalExitRootManager": "katana:0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA",
         "isEmergencyState": false,
-        "lastUpdatedDepositCount": 23972,
+        "lastUpdatedDepositCount": 24070,
         "networkID": 20,
         "pendingEmergencyBridgePauser": "katana:0x0000000000000000000000000000000000000000",
         "pendingEmergencyBridgeUnpauser": "katana:0x0000000000000000000000000000000000000000",
@@ -3183,7 +3188,7 @@
         "$upgradeCount": 3,
         "baseFee": 0,
         "baseFeeScalar": 1368,
-        "blobBaseFee": 11701706,
+        "blobBaseFee": 672895275,
         "blobBaseFeeScalar": 801949,
         "decimals": 6,
         "DECIMALS": 6,
@@ -3192,7 +3197,7 @@
         "isFjord": true,
         "isIsthmus": true,
         "isJovian": true,
-        "l1BaseFee": 199934965,
+        "l1BaseFee": 10904091989,
         "version": "1.6.0"
       },
       "implementationNames": {
@@ -3464,10 +3469,10 @@
           ]
         ],
         "$upgradeCount": 3,
-        "basefee": 199934965,
+        "basefee": 10904091989,
         "baseFeeScalar": 1368,
         "batcherHash": "0x0000000000000000000000001ffda89c755f6d4af069897d77ccabb580fd412a",
-        "blobBaseFee": 11701706,
+        "blobBaseFee": 672895275,
         "blobBaseFeeScalar": 801949,
         "daFootprintGasScalar": 400,
         "DEPOSITOR_ACCOUNT": "katana:0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
@@ -3477,17 +3482,17 @@
         },
         "gasPayingTokenName": "Ether",
         "gasPayingTokenSymbol": "ETH",
-        "hash": "0xfcf59804d96c0d05a9669d41126e29775a3bceb25ff158365b1d1a34561ac993",
+        "hash": "0xadac94ee8ca64c3fa1c51cbc6e1c04c1b5bed182628414adcd3df09d3db5dcf3",
         "isCustomGasToken": false,
         "l1FeeOverhead": 0,
         "l1FeeScalar": 0,
-        "number": 26477986,
+        "number": 26549857,
         "operatorFeeConstant": 0,
         "operatorFeeScalar": 600000,
         "proxyAdmin": "katana:0x4200000000000000000000000000000000000018",
         "proxyAdminOwner": "katana:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
-        "sequenceNumber": 2,
-        "timestamp": 1795438715,
+        "sequenceNumber": 11,
+        "timestamp": 1796303819,
         "version": "1.9.0"
       },
       "implementationNames": {
@@ -3764,7 +3769,7 @@
         "proxyAdminOwner": "katana:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
         "recipient": "katana:0x4200000000000000000000000000000000000019",
         "RECIPIENT": "katana:0x4200000000000000000000000000000000000019",
-        "totalProcessed": "110679430137471706780",
+        "totalProcessed": "144217730444631706780",
         "version": "1.1.1",
         "WITHDRAWAL_NETWORK": 1,
         "withdrawalNetwork": 1
@@ -3937,7 +3942,7 @@
         "getChainId": 747474,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
-        "nonce": 18,
+        "nonce": 21,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -3970,8 +3975,8 @@
         "GER_SOVEREIGN_VERSION": "al-v0.3.0",
         "globalExitRootRemover": "katana:0x4e981bAe8E3cd06Ca911ffFE5504B2653ac1C38a",
         "globalExitRootUpdater": "katana:0x3138BBdAeAd339d34F084445192B2be9dd4B9f27",
-        "insertedGERHashChain": "0xe693e6fc3ed592be171509b0eec2c2a7b172b5cdb51992ab27c02f00f864fe1d",
-        "lastRollupExitRoot": "0x3fbb3a63dab44110ff8d9c8d0226bfe8af327af85ce0f8604397cd883b55ecdc",
+        "insertedGERHashChain": "0x7b16e14453ec6ef83c1badafce78a432bf373c01ce3e8ecf0a83392e2baabc4b",
+        "lastRollupExitRoot": "0xbceca083b769fe7590d01f9eedbb8ebc3e548c8e29de6bdf16fca27ce6cd8eae",
         "pendingGlobalExitRootRemover": "katana:0x0000000000000000000000000000000000000000",
         "pendingGlobalExitRootUpdater": "katana:0x0000000000000000000000000000000000000000",
         "removedGERHashChain": "0x0000000000000000000000000000000000000000000000000000000000000000"
@@ -4183,7 +4188,7 @@
         "getChainId": 747474,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
-        "nonce": 58,
+        "nonce": 59,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -6946,10 +6951,10 @@
     "polygon-cdk/L2Timelock": "0xabef12a0b5dfe935a21e07c0e869f49752b4e127836e2001215b9f0b2c24a5e7",
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
-  "usedBlockNumbers": { "ethereum": 26477990, "katana": 48695960 },
-  "permissionsConfigHash": "0xae0d3f39b407217559a7b6f4830a3df59fb103f4245e3752ece2f19fc6d35c0f",
+  "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
+  "permissionsConfigHash": "0x0f20b45c88c92bbeb3334a67edffc162a7082ea35e427892ea1074b3fd97726b",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x81bd6bccbbe0d06d77a8b51dac217ddd429fe2fa23d9ae978c0f5213a8748d99"
+    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

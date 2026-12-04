@@ -2,6 +2,7 @@ import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
+  API_MIGRATION_GUIDE_PATH,
   formatSunsetDate,
   OLD_PUBLIC_API_PATH,
   OLD_PUBLIC_API_SUNSET_AT,
@@ -23,7 +24,7 @@ import { getBrownoutWindows } from '~/server/routers/PublicApiRouter/brownouts'
 export function getApiMigrationGuide(): ApiMigrationGuide {
   return {
     title: 'Upgrade to the ETHBEAT API',
-    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with Swagger docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`.`,
+    lede: `ETHBEAT data now comes from a documented API. Every endpoint is described in an OpenAPI 3.1 schema, with interactive docs where you can try each request in the browser. It replaces the undocumented JSON endpoints under \`${OLD}/\`.`,
     links: [
       { label: 'Open the API docs', url: PUBLIC_API_DOCS_URL },
       { label: 'OpenAPI schema', url: `${NEW}/openapi` },
@@ -33,7 +34,7 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
       notes: [
         {
           title: 'Documented end to end',
-          text: 'Swagger docs list every endpoint, parameter and response field. Try a request without writing code.',
+          text: 'The interactive docs list every endpoint, parameter and response field. Try a request without writing code.',
         },
         {
           title: 'An OpenAPI 3.1 schema',
@@ -80,6 +81,11 @@ export function getApiMigrationGuide(): ApiMigrationGuide {
         'The upgrade is not a drop-in replacement. The new API names projects by id where the old one used slugs, and its responses have a different shape, so a client has to be changed by hand. This page lists what to change for each endpoint.',
         'Until the sunset, every old response carries three headers: `Deprecation` (when the API was deprecated), `Sunset` (when it stops) and `Link` (this page and the new API).',
       ],
+    },
+    agentPrompt: {
+      title: 'Migrate with a coding agent',
+      text: 'Paste this prompt into a coding agent, such as Claude Code, Codex or Cursor, opened in the code that calls the old API. It works from this guide, checks its changes against the live API and tells you where your numbers will change.',
+      prompt: AGENT_PROMPT,
     },
     // Left out when the outages are called off, so the guide never lists
     // windows that will not happen
@@ -175,6 +181,12 @@ export interface ApiMigrationGuide {
     facts: { label: string; value: string; detail: string }[]
     intro: string[]
   }
+  agentPrompt: {
+    title: string
+    text: string
+    /** Plain text, copied as it is. */
+    prompt: string
+  }
   brownouts?: {
     title: string
     text: string[]
@@ -219,6 +231,21 @@ const OLD = `${PRODUCTION_ORIGIN}${OLD_PUBLIC_API_PATH}`
 const NEW = PUBLIC_API_URL
 const SUNSET_DATE = formatSunsetDate(OLD_PUBLIC_API_SUNSET_AT)
 const SAME = 'Same name, same value.'
+
+/**
+ * Points the agent at the markdown guide rather than restating it, so the
+ * guide stays the one place each difference is written down.
+ */
+const AGENT_PROMPT = `Migrate this codebase off the old L2BEAT API (paths under \`${OLD_PUBLIC_API_PATH}/\` on l2beat.com or ethbeat.org) onto the ETHBEAT API at ${NEW}. The old API stops on ${SUNSET_DATE}.
+
+Read ${PRODUCTION_ORIGIN}${API_MIGRATION_GUIDE_PATH}.md in full before editing. It is the spec: it maps every old endpoint to its new one and lists every renamed, removed and added field and every difference in the numbers. Exact response types are in the OpenAPI schema at ${NEW}/openapi.
+
+1. Find every use of the old API: URLs and paths containing \`${OLD_PUBLIC_API_PATH}\`, and the code that reads their responses (types, parsers, tests, fixtures, docs).
+2. Rewrite each use as the guide says. Replace every project slug with its id from ${NEW}/v1/projects. Some ids differ from their slugs, so look each one up.
+3. Keep what the code outputs the same wherever the new API allows it: e.g. pass \`excludeRwaRestrictedTokens=true\` where the old default applied, and rebuild removed values (such as \`usdValue\`) and the \`type\` and \`projectIds\` filters the way the guide describes for each endpoint.
+4. Call each new URL the code now uses and check that the code parses the real response. Run the project's build and tests.
+
+You are done when no use of \`${OLD_PUBLIC_API_PATH}\` is left and every changed call has been checked against a live response. Then report the files you changed and every place where the output now differs from before: the guide's differences in the numbers that apply here, and anything the new API cannot reproduce exactly, such as the 30-day \`chart\` of \`/summary\` or a TVS sum over some projects only.`
 
 const SUMMARY: EndpointGuide = {
   id: 'summary',

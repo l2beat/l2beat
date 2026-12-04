@@ -112,6 +112,7 @@ export const kroma: ScalingProject = {
     explorerUrl: 'https://kromascan.com',
     multicallContracts: [],
     sinceTimestamp: UnixTime.fromDate(new Date('2023-09-05T03:00:00Z')),
+    untilTimestamp: UnixTime(1752041971), // archivedAt
     apis: [
       { type: 'rpc', url: 'https://api.kroma.network', callsPerMinute: 300 },
       { type: 'etherscan', chainId },

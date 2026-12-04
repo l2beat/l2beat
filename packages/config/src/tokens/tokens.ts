@@ -25,14 +25,22 @@ export function getTokenList(chains: ChainConfig[]): LegacyToken[] {
 }
 
 export function getGeneratedTokenList(chains: ChainConfig[]): LegacyToken[] {
-  return generated.tokens.map((t) => toToken(GeneratedToken.parse(t), chains))
+  const chainsById = new Map<number, ChainConfig>()
+  for (const chain of chains) {
+    if (chain.chainId !== undefined && !chainsById.has(chain.chainId)) {
+      chainsById.set(chain.chainId, chain)
+    }
+  }
+  return generated.tokens.map((t) =>
+    toToken(GeneratedToken.parse(t), chainsById),
+  )
 }
 
 function toToken(
   generated: GeneratedToken,
-  chains: ChainConfig[],
+  chainsById: Map<number, ChainConfig>,
 ): LegacyToken {
-  const chain = chains.find((c) => c.chainId === +generated.chainId)
+  const chain = chainsById.get(+generated.chainId)
   assert(chain, `Chain not found for ${generated.symbol}`)
   assert(
     chain.sinceTimestamp,

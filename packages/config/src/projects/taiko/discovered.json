@@ -1,6 +1,6 @@
 {
   "name": "taiko",
-  "timestamp": 1795438918,
+  "timestamp": 1796304487,
   "configHash": "0xcfd16f890685a9936edce243ac633fd8a183a5fe99edf0ceed09079392f12bab",
   "entries": [
     {
@@ -604,11 +604,6 @@
       }
     },
     {
-      "address": "eth:0x0F026a3efE44E0Fe34B87375EFe69b16c05D0438",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "SignerList (Security Council)",
       "address": "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2",
       "type": "Contract",
@@ -794,7 +789,7 @@
           ]
         ],
         "$upgradeCount": 7,
-        "clock": 1795438907,
+        "clock": 1796304479,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0x15dfeacb963b1d12ac3b844e6bfc8a2eb912596d4287394b77f927575cd14cb2",
@@ -985,11 +980,6 @@
       }
     },
     {
-      "address": "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "Taiko Foundation Treasury Multisig",
       "address": "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da",
       "type": "Contract",
@@ -1018,7 +1008,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 195,
+        "nonce": 196,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1114,11 +1104,6 @@
       "implementationNames": {
         "eth:0x44c220f0598345195cE99AD6A57aDfFcb9Ea33e7": "RiscZeroVerifierEmergencyStop"
       }
-    },
-    {
-      "address": "eth:0x45D4403351Bc34283CE6450D91c099f40D06dA4e",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "address": "eth:0x4757D97449acA795510b9f3152C6a9019A3545c3",
@@ -1240,11 +1225,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x5F62d006C10C009ff50C878Cd6157aC861C99990",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "RiscZeroVerifierEmergencyStop",
       "address": "eth:0x68dC2cB4e61774873971c499D9b239ec5Ac540E3",
       "type": "Contract",
@@ -1343,12 +1323,12 @@
           "permissionlessInclusionMultiplier": 160
         },
         "getCoreState": {
-          "nextProposalId": 51049,
-          "lastProposalBlockId": 26477975,
-          "lastFinalizedProposalId": 51044,
-          "lastFinalizedTimestamp": 1795437395,
-          "lastCheckpointTimestamp": 1795437395,
-          "lastFinalizedBlockHash": "0xa0cccdab157c2f1fd8de34042cb0095ddbaca29784460ec2ce867ec3f0f43757"
+          "nextProposalId": 53303,
+          "lastProposalBlockId": 26549882,
+          "lastFinalizedProposalId": 53299,
+          "lastFinalizedTimestamp": 1796303411,
+          "lastCheckpointTimestamp": 1796303411,
+          "lastFinalizedBlockHash": "0x038bfe6d3cc2ff7b91d3bdf60416076528600ca4415265c04f35b7675076813d"
         },
         "getCurrentForcedInclusionFee": 1000000,
         "getForcedInclusionState": { "head_": 4, "tail_": 4 },
@@ -1872,6 +1852,11 @@
       ]
     },
     {
+      "address": "eth:0x905F16Cb84E08885431D00f01ba69717c3284068",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "address": "eth:0x91982D80b132a422Ba85D192E927f16E09D120f9",
       "type": "EOA",
       "proxyType": "EOA"
@@ -1982,7 +1967,7 @@
         "minVetoPercent": "10",
         "minVetoRatio": 100000,
         "pluginType": 0,
-        "proposalCount": 42,
+        "proposalCount": 43,
         "proposalIds": [
           "594318504305273196926027118847304676812617940992",
           "594333808845007833054360677244409987180489867265",
@@ -2025,7 +2010,8 @@
           "608479335948875503511285097395089134668700712998",
           "609097156697645562436844254022738698161067393063",
           "609192021977025249345447570106396801273767657512",
-          "609381197194961808191081799941267350559458852905"
+          "609381197194961808191081799941267350559458852905",
+          "611224071215142873046529569471042596590483144746"
         ],
         "PROPOSER_PERMISSION_ID": "0x8513c2609a72007a81419055c80fdd2cf7e49f07dffbb28683bb4593636ce3b2",
         "taikoBridge": "eth:0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC",
@@ -2168,7 +2154,7 @@
       "template": "GnosisSafe",
       "sourceHashes": [
         "0x81a7349eebb98ac33b0bc6842e3cb258034a8f2a4ba004570bb8e2e25947f9ff",
-        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
+        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
       ],
       "proxyType": "gnosis safe",
       "ignoreInWatchMode": ["nonce"],
@@ -2177,7 +2163,7 @@
       "sinceBlock": 19744335,
       "values": {
         "$immutable": false,
-        "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+        "$implementation": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
         "$members": [
           "eth:0xFa92ff698D57f7B875570D9F59501812B843CD44",
           "eth:0xDC4ece5620659F4d5d1536Cab52BD5e5B15F8a0a",
@@ -2188,15 +2174,14 @@
         ],
         "$threshold": 4,
         "domainSeparator": "0x3a173428d0c590136352934d6660e8d16a6dc0181538aa341048cf31a1316c16",
-        "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 150,
-        "VERSION": "1.4.1"
+        "nonce": 154,
+        "VERSION": "1.5.0"
       },
       "implementationNames": {
         "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F": "GnosisSafeProxy",
-        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
+        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b": "Safe"
       }
     },
     {
@@ -2622,7 +2607,12 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xa5cb34B75bD72f15290ef37A01F06183E8036875",
+      "address": "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -2980,7 +2970,7 @@
         "GAS_RESERVE": 800000,
         "impl": "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6",
         "inNonReentrant": false,
-        "nextMessageId": 40644,
+        "nextMessageId": 40661,
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
         "pauser": "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
@@ -3054,7 +3044,7 @@
           "proposalExpirationPeriod": 1209600
         },
         "pluginType": 0,
-        "proposalCount": 27,
+        "proposalCount": 30,
         "UPDATE_MULTISIG_SETTINGS_PERMISSION_ID": "0xb1750e46d35a0069c8465b8643e7838d2149a842a2db8ee233d9835590040cad",
         "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5"
       },
@@ -3106,6 +3096,11 @@
       "proxyType": "EOA"
     },
     {
+      "address": "eth:0xe3229657e202185A09D7C1EF962b78531c733815",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "Gustavo Gonzalez",
       "address": "eth:0xe63E61BbB3aa1b82d44471AbcAb490102C17c986",
       "type": "EOA",
@@ -3147,8 +3142,8 @@
         "proverManager": "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
         "resolver": "eth:0x0000000000000000000000000000000000000000",
         "whitelisted": [
-          "eth:0xa5cb34B75bD72f15290ef37A01F06183E8036875",
-          "eth:0x91982D80b132a422Ba85D192E927f16E09D120f9"
+          "eth:0x91982D80b132a422Ba85D192E927f16E09D120f9",
+          "eth:0x905F16Cb84E08885431D00f01ba69717c3284068"
         ]
       },
       "fieldMeta": {
@@ -3221,7 +3216,7 @@
         "domainSeparator": "0x4c82f73c33fa21e15c8ca1a193a093e7c4a9955a56c610cc81de54318a0e8511",
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
-        "nonce": 74,
+        "nonce": 88,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -3361,20 +3356,17 @@
           ]
         ],
         "$upgradeCount": 4,
-        "ejecters": [
-          "eth:0x45D4403351Bc34283CE6450D91c099f40D06dA4e",
-          "eth:0x0F026a3efE44E0Fe34B87375EFe69b16c05D0438"
-        ],
-        "getOperatorForCurrentEpoch": "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06",
-        "getOperatorForNextEpoch": "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06",
+        "ejecters": ["eth:0xe3229657e202185A09D7C1EF962b78531c733815"],
+        "getOperatorForCurrentEpoch": "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F",
+        "getOperatorForNextEpoch": "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F",
         "impl": "eth:0xDBae46E35C18719E6c78aaBF9c8869c4eC84c149",
         "inNonReentrant": false,
-        "latestActivationEpoch": 1793869271,
+        "latestActivationEpoch": 1795792343,
         "OPERATOR_CHANGE_DELAY": 2,
         "operatorCount": 2,
         "operatorMapping": [
-          "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06",
-          "eth:0x5F62d006C10C009ff50C878Cd6157aC861C99990"
+          "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768",
+          "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F"
         ],
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
@@ -3394,11 +3386,6 @@
     },
     {
       "address": "taiko:0x0000000000000000000000000000000000000000",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "taiko:0x0000777735367b36bC9B61C50022d9D0700dB4Ec",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -3478,7 +3465,7 @@
         "GAS_RESERVE": 800000,
         "impl": "taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3",
         "inNonReentrant": false,
-        "nextMessageId": 10881,
+        "nextMessageId": 10917,
         "owner": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C",
         "paused": false,
         "pauser": "taiko:0x0000000000000000000000000000000000000000",
@@ -3839,8 +3826,8 @@
         "ANCHOR_GAS_LIMIT": 1000000,
         "checkpointStore": "taiko:0x1670000000000000000000000000000000000005",
         "getBlockState": {
-          "anchorBlockNumber": 26477970,
-          "ancestorsHash": "0xf7826d76241a3fd74953c8fba1e094a68c5b175e3cb6275937f06efd8f81db2a"
+          "anchorBlockNumber": 26549877,
+          "ancestorsHash": "0x0c219b94ebe43c339839cc86eca45affd90007e856806d19aed898b02ef47278"
         },
         "GOLDEN_TOUCH_ADDRESS": "taiko:0x0000777735367b36bC9B61C50022d9D0700dB4Ec",
         "impl": "taiko:0x7e83Af941FDcf90EB44ED7dc8754a201B156E0BA",
@@ -6329,7 +6316,7 @@
     "risc0/RiscZeroSetVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "risc0/RiscZeroVerifierEmergencyStop": "0x51834983916be3dbcb2599e427fff7336cf176a2a5839ac470883eb1d9703763",
     "risc0/RiscZeroVerifierRouter": "0xa11b86378f3fef09bf67f9307006c3858772d15e0c7661160a2425428ac75c3b",
-    "taiko/Anchor": "0x253bf4abf75c82a9325756b6fd335d5a81a73ce284481cd0d03e42a3095b868f",
+    "taiko/Anchor": "0x237f0eb130be58420b640e21bfa5f9e640cdd3747698ee5f04fafb5d5f332393",
     "taiko/AutomataDcapV3Attestation": "0x77ce33dfbd82b388ffd6e7b381633e89c98879c8cf40f8474aa483581888bd83",
     "taiko/Bridge": "0xf07b48ec953b29abda669be7fa9d98aab789971aef9eea74d90216a397a84349",
     "taiko/DAO": "0x669ad0377b9f39510353dccc877bfcb06c050e7f954ddbf5f991e138b477e10e",
@@ -6358,22 +6345,12 @@
     "taiko/TaikoToken": "0x2928a873325e7669bf5aac6837ff54be716e1cb4bbdb4b6edca642762b9d3fff",
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
-  "usedBlockNumbers": { "ethereum": 26478002, "taiko": 14397419 },
-  "permissionsConfigHash": "0x9537cfe990d95ba2fc795a7f19598ebda68d2f93b55eb9381b21e98e89cb2356",
+  "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
+  "permissionsConfigHash": "0xced6622e43b21505ec5d5f8f2223e4f925137a2681cc22063ca1787afcefcd6a",
   "modelledAgainst": {
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
   "permissions": {
-    "eth:0x0F026a3efE44E0Fe34B87375EFe69b16c05D0438": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
-          "description": "add operators after a two-epoch activation delay and remove existing operators immediately.",
-          "role": ".ejecters"
-        }
-      ]
-    },
     "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
       "receivedPermissions": [
         {
@@ -7072,16 +7049,6 @@
         }
       ]
     },
-    "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
-          "description": "eligible to propose batches on L1; only the selected current-epoch operator can successfully propose.",
-          "role": ".operatorMapping"
-        }
-      ]
-    },
     "eth:0x3D4997AAC0834BEb5ede861c424807Aa3F29b5bB": {
       "receivedPermissions": [
         {
@@ -7092,26 +7059,6 @@
           "via": [
             { "address": "eth:0xf1cF63589A1e012F9124182c9eAa36B5333e5f06" }
           ]
-        }
-      ]
-    },
-    "eth:0x45D4403351Bc34283CE6450D91c099f40D06dA4e": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
-          "description": "add operators after a two-epoch activation delay and remove existing operators immediately.",
-          "role": ".ejecters"
-        }
-      ]
-    },
-    "eth:0x5F62d006C10C009ff50C878Cd6157aC861C99990": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
-          "description": "eligible to propose batches on L1; only the selected current-epoch operator can successfully propose.",
-          "role": ".operatorMapping"
         }
       ]
     },
@@ -7389,6 +7336,26 @@
         }
       ]
     },
+    "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
+          "description": "eligible to propose batches on L1; only the selected current-epoch operator can successfully propose.",
+          "role": ".operatorMapping"
+        }
+      ]
+    },
+    "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
+          "description": "eligible to propose batches on L1; only the selected current-epoch operator can successfully propose.",
+          "role": ".operatorMapping"
+        }
+      ]
+    },
     "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [
         {
@@ -7544,6 +7511,16 @@
           "from": "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC",
           "description": "consume ETH withdrawal quota when ETH leaves the bridge.",
           "role": ".bridge"
+        }
+      ]
+    },
+    "eth:0xe3229657e202185A09D7C1EF962b78531c733815": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xFD019460881e6EeC632258222393d5821029b2ac",
+          "description": "add operators after a two-epoch activation delay and remove existing operators immediately.",
+          "role": ".ejecters"
         }
       ]
     },

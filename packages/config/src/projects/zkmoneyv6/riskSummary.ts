@@ -10,7 +10,6 @@ export const zkMoneyV6RiskSummary = definePrivacyRisks({
   lost: [
     'a user loses their passkey.',
     'all registered signers stop serving and nobody hosts and registers a new enclave on AWS Nitro.',
-    'resolver screening blocks an external payment and the recipient lacks the tooling to re-derive its deposit address.',
   ],
   privacy: [
     {

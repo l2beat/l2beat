@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/ethereum-optimism/optimism/tree/develop/docs/security-reviews
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "ethereum-optimism/optimism",
+        "branch": "develop",
+        "path": "docs/security-reviews",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

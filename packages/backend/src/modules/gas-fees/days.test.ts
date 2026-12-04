@@ -1,8 +1,9 @@
 import { Logger } from '@l2beat/backend-tools'
 import { UnixTime } from '@l2beat/shared-pure'
-import { ChildIndexer, RootIndexer } from '@l2beat/uif'
 import { install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
+import { ChildIndexer } from '../../tools/uif/indexers/ChildIndexer'
+import { RootIndexer } from '../../tools/uif/indexers/RootIndexer'
 import { DuneDayWait, nextDays } from './days'
 
 describe(nextDays.name, () => {

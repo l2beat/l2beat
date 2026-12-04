@@ -1,8 +1,8 @@
+import type { ApiProjectResponse } from '@l2beat/discoui/api-types'
 import { ConfigReader, getDiscoveryPaths } from '@l2beat/discovery'
 import { expect } from 'earl'
 import type { Server } from 'http'
 import { createDiscoveryUiApp } from '../src/implementations/discovery-ui/main'
-import type { ApiProjectResponse } from '../src/implementations/discovery-ui/types'
 
 const projects = new ConfigReader(
   getDiscoveryPaths().discovery,

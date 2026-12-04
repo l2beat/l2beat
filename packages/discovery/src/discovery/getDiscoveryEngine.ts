@@ -1,5 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { HttpClient, RpcMetricsAggregator } from '@l2beat/shared'
+import { assert } from '@l2beat/shared-pure'
 import type { DiscoveryChainConfig } from '../config/types'
 import { AddressAnalyzer } from './analysis/AddressAnalyzer'
 import { TemplateService } from './analysis/TemplateService'
@@ -11,21 +12,34 @@ import type { DiscoveryCache } from './provider/DiscoveryCache'
 import { ProxyDetector } from './proxies/ProxyDetector'
 import { SourceCodeService } from './source/SourceCodeService'
 
+/**
+ * `cacheOrProviders`: a cache to make providers with, or providers to share.
+ * Shared providers were made already, with their own chains, HTTP client
+ * and RPC metrics, so they cannot take these.
+ */
 export function getDiscoveryEngine(
   paths: DiscoveryPaths,
   chainConfigs: DiscoveryChainConfig[],
-  cache: DiscoveryCache,
+  cacheOrProviders: DiscoveryCache | AllProviders,
   http: HttpClient,
   logger: Logger,
   rpcMetricsAggregator?: RpcMetricsAggregator,
 ) {
-  const allProviders = new AllProviders(
-    chainConfigs,
-    http,
-    cache,
-    logger,
-    rpcMetricsAggregator,
+  assert(
+    !(cacheOrProviders instanceof AllProviders) ||
+      rpcMetricsAggregator === undefined,
+    'Shared providers record no RPC metrics given here',
   )
+  const allProviders =
+    cacheOrProviders instanceof AllProviders
+      ? cacheOrProviders
+      : new AllProviders(
+          chainConfigs,
+          http,
+          cacheOrProviders,
+          logger,
+          rpcMetricsAggregator,
+        )
 
   const proxyDetector = new ProxyDetector()
   const sourceCodeService = new SourceCodeService()

@@ -24,8 +24,9 @@ export function useChartDataKeys<T extends ChartMeta>(
   }, [chartMeta, hiddenDataKeys])
 
   const allKeys = Object.keys(chartMeta)
+  // Not by count: the selection may hold keys the chart no longer has
   const showAllSelected =
-    allKeys.length > 0 && (dataKeys ?? []).length === allKeys.length
+    allKeys.length > 0 && allKeys.every((key) => dataKeys?.includes(key))
 
   const toggleDataKey = (dataKey: keyof T | (string & {})) => {
     setDataKeys((prev) =>

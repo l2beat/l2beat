@@ -14,15 +14,7 @@ export function watchDiffToMarkdown(
   diff: WatchDiff[],
   maxLength: number = Number.MAX_SAFE_INTEGER,
 ): string {
-  const lines = [FENCE_START]
-  for (const { key, changes } of diff) {
-    lines.push(`${KEY_INDENT}${key} {`)
-    for (const change of changes) {
-      lines.push(...changeToLines(change))
-    }
-    lines.push(`${KEY_INDENT}}`)
-  }
-  const body = lines.join('\n')
+  const body = [FENCE_START, ...watchDiffToLines(diff)].join('\n')
   const full = `${body}${FENCE_END}`
   if (full.length <= maxLength) {
     return full
@@ -34,6 +26,20 @@ export function watchDiffToMarkdown(
     { maxLength },
   )
   return `${body.slice(0, limit)}${OVERFLOW_SUFFIX}`
+}
+
+// Lines start with `-`, `+` or a space, as in a unified diff, so HTML views
+// can color them the same way the markdown fence does.
+export function watchDiffToLines(diff: WatchDiff[]): string[] {
+  const lines: string[] = []
+  for (const { key, changes } of diff) {
+    lines.push(`${KEY_INDENT}${key} {`)
+    for (const change of changes) {
+      lines.push(...changeToLines(change))
+    }
+    lines.push(`${KEY_INDENT}}`)
+  }
+  return lines
 }
 
 function changeToLines(change: WatchChange): string[] {

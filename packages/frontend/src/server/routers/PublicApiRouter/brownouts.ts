@@ -41,19 +41,29 @@ export function findBrownout(
 }
 
 /**
- * Answers 410 during a brownout, so that callers who never read the
+ * Shuts the old API down at the sunset: from then on every request gets a
+ * permanent 410, with no deploy needed on the day. Before the sunset it
+ * answers 410 during a brownout, so that callers who never read the
  * deprecation headers notice before the API is gone for good.
  */
-export function BrownoutMiddleware(options: {
-  enabled: boolean
+export function SunsetMiddleware(options: {
+  brownouts: boolean
   sunsetAt: UnixTime
   now?: () => UnixTime
 }) {
-  const windows = options.enabled ? getBrownoutWindows(options.sunsetAt) : []
+  const windows = options.brownouts ? getBrownoutWindows(options.sunsetAt) : []
   const now = options.now ?? UnixTime.now
 
   return (_req: Request, res: Response, next: NextFunction) => {
     const time = now()
+    if (time >= options.sunsetAt) {
+      res
+        .status(410)
+        // The answer never changes again, so the edge may keep it
+        .header('Cache-Control', 'public, max-age=3600, s-maxage=86400')
+        .json(getGoneBody({ sunsetAt: options.sunsetAt }))
+      return
+    }
     const brownout = findBrownout(windows, time)
     if (!brownout) {
       next()

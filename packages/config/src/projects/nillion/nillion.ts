@@ -10,6 +10,7 @@ const genesisTimestamp = UnixTime(1765911289)
 
 export const nillion: ScalingProject = opStackL2({
   addedAt: UnixTime(1769731200), // 2026-01-30
+  archivedAt: UnixTime(1796083200), // 2026-12-01, L2 retirement https://x.com/nillion/status/2122313811055268070
   additionalBadges: [BADGES.RaaS.Conduit, BADGES.Other.MigratedFromL1],
   discovery,
   reasonsForBeingOther: [

@@ -3,7 +3,6 @@ import type { FieldValue } from '../../../api/types'
 import { AddressDisplay } from './AddressDisplay'
 import { groupDigits } from './groupDigits'
 
-const EM_DASH = '—'
 export const HEX_WORD_LENGTH = 66
 
 export interface FieldValueDisplayProps {
@@ -117,8 +116,6 @@ export const FieldValueDisplay = memo(function FieldValueDisplay({
         Error: {value.error}
       </span>
     )
-  } else if (value.type === 'empty') {
-    inlineDisplay = <span className="text-coffee-400 text-xs">{EM_DASH}</span>
   }
 
   if (topLevel) {

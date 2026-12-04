@@ -1,9 +1,9 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { DaBlob, DaProvider } from '@l2beat/shared'
 import { assert, UnixTime } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
 import type { BlockDaIndexedConfig } from '../../../config/Config'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
 import type {

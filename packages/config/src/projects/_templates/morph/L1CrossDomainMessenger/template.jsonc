@@ -1,6 +1,6 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
-  "description": "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender.",
+  "description": "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.",
   // Validates L2 -> L1 withdrawal messages against the Rollup and escrows the canonical ETH.
   "critical": true,
   "ignoreMethods": ["prevReplayIndex"],
@@ -13,9 +13,23 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "set critical configs and contract references and pause/unpause."
+          "description": "set critical configs and contract references, pause/unpause, set or disable the ETH rate limit and appoint the rate limit admin."
         }
       ]
+    },
+    "rateLimitAdmin": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "tighten the ETH rate limit: enable it or lower its capacity and refill rate, down to zero, which blocks every L2 -> L1 message that carries ETH."
+        }
+      ]
+    },
+    "currentETHRateLimiterState": {
+      "description": "Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts.",
+      "severity": "MEDIUM",
+      "edit": ["delete", "tokens", "lastUpdated"]
     },
     // Rollup reference used to validate withdrawal proofs against finalized state roots.
     "rollup": {

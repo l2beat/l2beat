@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/0xbow-io/privacy-pools-core/tree/main/audit
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "0xbow-io/privacy-pools-core",
+        "branch": "main",
+        "path": "audit",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

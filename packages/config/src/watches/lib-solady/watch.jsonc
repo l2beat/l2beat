@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/Vectorized/solady/tree/main/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "Vectorized/solady",
+        "branch": "main",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

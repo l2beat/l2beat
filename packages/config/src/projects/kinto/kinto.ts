@@ -111,6 +111,7 @@ export const kinto: ScalingProject = orbitStackL2({
     explorerUrl: 'https://explorer.kinto.xyz',
     // this is the full launch of their mainnet, should be negligible socket bridged tvl before
     sinceTimestamp: UnixTime.fromDate(new Date('2024-05-21T00:00:01Z')),
+    untilTimestamp: UnixTime(1759409514), // archivedAt
     multicallContracts: [
       {
         address: EthereumAddress('0x2cc0188fA85FD8Ce748C7Df6066873fdcfaD95e9'),

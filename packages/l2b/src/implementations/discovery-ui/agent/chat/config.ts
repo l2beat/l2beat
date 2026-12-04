@@ -1,5 +1,5 @@
+import type { ApiChatConfigOption } from '@l2beat/discoui/api-types'
 import { v as z } from '@l2beat/validate'
-import type { ApiChatConfigOption } from '../../types'
 
 // The panel offers the model and how hard it thinks. Agents send more, like
 // permission modes, which DiscoUI leaves at the researcher's own settings.

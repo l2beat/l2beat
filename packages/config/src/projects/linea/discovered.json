@@ -543,6 +543,7 @@
       "type": "Contract",
       "template": "gnosisSafeModules/ZodiacDelay",
       "sourceHashes": [
+        "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190",
         "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190"
       ],
       "proxyType": "gnosis safe zodiac module",
@@ -553,6 +554,7 @@
       "sinceBlock": 22996844,
       "values": {
         "$immutable": false,
+        "$implementation": "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6",
         "avatar": "eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051",
         "getGuard": "eth:0x0000000000000000000000000000000000000000",
         "guard": "eth:0x0000000000000000000000000000000000000000",
@@ -584,7 +586,8 @@
         "ZodiacModule_modules": { "severity": "HIGH" }
       },
       "implementationNames": {
-        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay"
+        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay",
+        "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": "Delay"
       }
     },
     {
@@ -3012,6 +3015,48 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": [
+      "constructor(address _owner, address _avatar, address _target, uint256 _cooldown, uint256 _expiration)",
+      "event AvatarSet(address indexed previousAvatar, address indexed newAvatar)",
+      "event ChangedGuard(address guard)",
+      "event DelaySetup(address indexed initiator, address indexed owner, address indexed avatar, address target)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event TargetSet(address indexed previousTarget, address indexed newTarget)",
+      "event TransactionAdded(uint256 indexed queueNonce, bytes32 indexed txHash, address to, uint256 value, bytes data, uint8 operation)",
+      "function avatar() view returns (address)",
+      "function disableModule(address prevModule, address module)",
+      "function enableModule(address module)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function executeNextTx(address to, uint256 value, bytes data, uint8 operation)",
+      "function getGuard() view returns (address _guard)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation) pure returns (bytes32)",
+      "function getTxCreatedAt(uint256 _nonce) view returns (uint256)",
+      "function getTxHash(uint256 _nonce) view returns (bytes32)",
+      "function guard() view returns (address)",
+      "function isModuleEnabled(address _module) view returns (bool)",
+      "function owner() view returns (address)",
+      "function queueNonce() view returns (uint256)",
+      "function renounceOwnership()",
+      "function setAvatar(address _avatar)",
+      "function setGuard(address _guard)",
+      "function setTarget(address _target)",
+      "function setTxCooldown(uint256 cooldown)",
+      "function setTxExpiration(uint256 expiration)",
+      "function setTxNonce(uint256 _nonce)",
+      "function setUp(bytes initParams)",
+      "function skipExpired()",
+      "function target() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function txCooldown() view returns (uint256)",
+      "function txCreatedAt(uint256) view returns (uint256)",
+      "function txExpiration() view returns (uint256)",
+      "function txHash(uint256) view returns (bytes32)",
+      "function txNonce() view returns (uint256)"
     ],
     "eth:0xD6481cC92eD746EbC679788654723Ce49D45EbeA": [
       "constructor(address _singleton)"

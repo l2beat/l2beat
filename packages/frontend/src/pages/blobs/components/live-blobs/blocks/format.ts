@@ -1,4 +1,5 @@
-import { pluralize, SLOT_SECONDS } from '@l2beat/shared-pure'
+import { formatCurrency, pluralize, SLOT_SECONDS } from '@l2beat/shared-pure'
+import { formatSignificant } from '~/utils/formatFee'
 
 /** Every blob takes its full size, used or not */
 export const BLOB_KIB = 128
@@ -62,4 +63,15 @@ const CLOCK = new Intl.DateTimeFormat('en-US', {
 /** With seconds: slots are 12 s, so minutes alone repeat */
 export function formatClock(unixSeconds: number): string {
   return `${CLOCK.format(unixSeconds * 1000)} UTC`
+}
+
+/** In dollars: two significant digits below a dollar, cents from a dollar up, shortened from a thousand ("$1.23 K"). In ETH while no ETH price is stored */
+export function formatEthValue(
+  eth: number,
+  ethPriceUsd: number | undefined,
+): string {
+  if (ethPriceUsd === undefined) return `${formatSignificant(eth, 2)} ETH`
+  const usd = eth * ethPriceUsd
+  if (usd >= 1) return formatCurrency(usd, 'usd')
+  return `$${formatSignificant(usd, 2)}`
 }

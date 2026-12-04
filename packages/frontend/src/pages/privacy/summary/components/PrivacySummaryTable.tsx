@@ -25,7 +25,10 @@ import { useTable } from '~/hooks/useTable'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
 import { getPrivacyAdversariesTableValue } from '../../adversaries/privacyAdversaryUi'
 import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
-import { PRIVACY_COLUMN_DESCRIPTIONS } from '../../privacySummaryColumns'
+import {
+  PRIVACY_COLUMN_DESCRIPTIONS,
+  PRIVACY_COLUMN_SECTION_IDS,
+} from '../../privacySummaryColumns'
 import { PrivacyRosetteCell } from '../../rosette/PrivacyRosetteCell'
 import { toPrivacyProjectCellProject } from '../../toPrivacyProjectCellProject'
 import {
@@ -217,6 +220,7 @@ function getColumns(anonymitySetTooltip: string | undefined) {
           cell: (ctx) => (
             <PrivacyTrustedSetupCell
               trustedSetup={ctx.row.original.trustedSetup}
+              href={ctx.row.original.href}
             />
           ),
           enableSorting: false,
@@ -232,6 +236,7 @@ function getColumns(anonymitySetTooltip: string | undefined) {
             <PrivacyAssessmentCell
               value={ctx.row.original.exitWindow}
               walkawayTest={ctx.row.original.exitWindow.walkawayTest}
+              href={`${ctx.row.original.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
             />
           ),
           sortDescFirst: true,

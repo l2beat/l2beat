@@ -30,6 +30,7 @@ import { saveDiscoveryResult } from './output/saveDiscoveryResult'
 import { toDiscoveryOutput } from './output/toDiscoveryOutput'
 import type { DiscoveryOutput } from './output/types'
 import type { AllProviders } from './provider/AllProviders'
+import type { DiscoveryCache } from './provider/DiscoveryCache'
 import { SQLiteCache } from './provider/SQLiteCache'
 import { type AllProviderStats, printProviderStats } from './provider/Stats'
 import {
@@ -39,10 +40,14 @@ import {
 } from './templatizer/Templatizer'
 import { getTemplatizerSettings } from './templatizer/templatizerSettings'
 
-function getTimestamp(
+/**
+ * The time `runDiscovery` reads the chains at. Exported so that a caller can
+ * know it before discovery ends, and pass it in as `timestamp` to be sure.
+ */
+export function getDiscoveryTimestamp(
   configReader: ConfigReader,
   config: DiscoveryModuleConfig,
-): Date {
+): UnixTime {
   // TODO(radomski): I don't know how to handle discovery on a block with different chains
   if (config.blockNumber !== undefined) {
     throw new Error('Discovery on a block is not supported yet')
@@ -59,7 +64,7 @@ function getTimestamp(
       : undefined) ??
     UnixTime.now() - UnixTime.MINUTE
 
-  return UnixTime.toDate(configuredTimestamp)
+  return configuredTimestamp
 }
 
 function readProjectConfig(
@@ -79,10 +84,13 @@ export async function runDiscovery(
   config: DiscoveryModuleConfig,
   chainConfigs: DiscoveryChainConfig[],
   logger: Logger,
+  sharedProviders?: AllProviders,
 ): Promise<void> {
   const projectConfig = readProjectConfig(configReader, config)
 
-  const timestampDate = getTimestamp(configReader, config)
+  const timestampDate = UnixTime.toDate(
+    getDiscoveryTimestamp(configReader, config),
+  )
 
   const { result, timestamp, usedBlockNumbers, providerStats, addressStats } =
     await discover(
@@ -94,6 +102,7 @@ export async function runDiscovery(
       http,
       config.overwriteCache,
       await getTemplatizerSettings(config, paths, configReader),
+      sharedProviders,
     )
 
   const templatesFolder = path.join(paths.discovery, TEMPLATES_PATH)
@@ -263,6 +272,7 @@ export async function discover(
   http: HttpClient,
   overwriteCache: boolean,
   templatizerSettings?: TemplatizerSettings,
+  sharedProviders?: AllProviders,
 ): Promise<{
   result: Analysis[]
   timestamp: UnixTime
@@ -270,16 +280,10 @@ export async function discover(
   providerStats: Record<string, AllProviderStats>
   addressStats: AddressStats
 }> {
-  const sqliteCache = new SQLiteCache(paths.cache)
-
-  const cache = overwriteCache
-    ? new OverwriteCacheWrapper(sqliteCache)
-    : sqliteCache
-
   const { allProviders, discoveryEngine, templateService } = getDiscoveryEngine(
     paths,
     chainConfigs,
-    cache,
+    sharedProviders ?? openCache(paths.cache, overwriteCache),
     http,
     logger,
   )
@@ -318,6 +322,14 @@ export async function discover(
     providerStats: allProviders.getStats(),
     addressStats,
   }
+}
+
+export function openCache(
+  cachePath: string,
+  overwriteCache: boolean,
+): DiscoveryCache {
+  const sqliteCache = new SQLiteCache(cachePath)
+  return overwriteCache ? new OverwriteCacheWrapper(sqliteCache) : sqliteCache
 }
 
 interface TemplatizeContext {

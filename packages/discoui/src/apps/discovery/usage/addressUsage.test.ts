@@ -1,3 +1,4 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type {
   ApiAddressEntry,
@@ -220,6 +221,7 @@ function chain(project: string, addresses: string[]): ApiProjectChain {
     discoveredContracts: [],
     eoas: addresses.map((address) => ({
       ...entry(address),
+      address: ChainSpecificAddress(address),
       roles: [],
       type: 'EOA',
       referencedBy: [],

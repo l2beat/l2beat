@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "sideEffects": false,
+  "exports": {
+    "./api-types": {
+      "types": "./src/api/types.ts"
+    }
+  },
   "scripts": {
     "clean": "rm -rf dist *.tsbuildinfo",
     "prebuild": "pnpm clean",

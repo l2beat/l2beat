@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/base/contracts/tree/main/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "base/contracts",
+        "branch": "main",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

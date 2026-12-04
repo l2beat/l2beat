@@ -1,0 +1,44 @@
+{
+  "timestamp": 1796299415,
+  "configHash": "0x90557a1499e9104911069b9ca700f7e8da1ca16988963e61d75fa7449cb6c635",
+  "values": {
+    "audits": {
+      "base/contracts:audits/README.md": {
+        "sha": "cd331d0d61785a18acb76f1efa0c8b3382f5b0b7",
+        "size": 2883
+      },
+      "base/contracts:audits/cantina_coinbase_200ms_blocks_oct2026.pdf": {
+        "sha": "2f6ea4ede40b2c92da6f28d9767407ee73e9ad68",
+        "size": 124029
+      },
+      "base/contracts:audits/cantina_coinbase_aggregateverifier_apr2026.pdf": {
+        "sha": "db2acee5b3c076e8dc6bd3208a1caafe2fbbf038",
+        "size": 502454
+      },
+      "base/contracts:audits/cantina_coinbase_cobalt_sep2026.pdf": {
+        "sha": "a96d00b4e64739dbacd9292da5ee4b11e0cc301c",
+        "size": 431837
+      },
+      "base/contracts:audits/cantina_coinbase_dynamic_upgrades_sep2026.pdf": {
+        "sha": "521f8c9b543117950d63eedccc7206288dd8dded",
+        "size": 166177
+      },
+      "base/contracts:audits/cantina_coinbase_multiproof_mar2026.pdf": {
+        "sha": "5debd6359385caa44a6736a0925d88e6e1caaa10",
+        "size": 540781
+      },
+      "base/contracts:audits/cantina_coinbase_nitro_enclave_apr2026.pdf": {
+        "sha": "010b49cd26badb74e4741218fa2e264c9a532429",
+        "size": 483158
+      },
+      "base/contracts:audits/cantina_coinbase_nitro_enclave_mar2026.pdf": {
+        "sha": "fe676717e4039918415697679d720328e08bde6f",
+        "size": 502376
+      },
+      "base/contracts:audits/cantina_coinbase_proof_contracts_update_jun2026.pdf": {
+        "sha": "1bc31958f35a185f95ac923c67d3bdcbb770e3df",
+        "size": 463827
+      }
+    }
+  }
+}

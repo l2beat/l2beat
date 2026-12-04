@@ -1,3 +1,48 @@
+Generated with discovered.json: 0x31834e18f12e0c5da3afd22ad09d052205f6dd4b
+
+# Diff at Thu, 03 Dec 2026 13:30:21 GMT:
+
+- id: 01d3d910
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1767608184
+- current timestamp: 1796303887
+
+## Description
+
+The aggchainManager (PolygonAdminMultisig) replaced the only aggchainSigner with a new EOA. The threshold stays 1 of 1. This key alone signs the state transitions of the archived chain, pessimistic proofs only bound what it can withdraw from the shared bridge. No state transition has been settled with the new signer.
+
+## Watched changes
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the polygon zkEVM Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
++++ severity: HIGH
+      values.aggchainMultisigHash:
+-        "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3"
++        "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c"
+      values.aggchainSigners.0:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+      values.getAggchainMultisigHash:
+-        "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3"
++        "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c"
+      values.getAggchainSignerInfos.0.addr:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+      values.getAggchainSigners.0:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+    }
+```
+
+```diff
+    EOA (eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987","description":"sign state transitions (replaces state validation for this aggchain).","role":".aggchainSigners"}]
+    }
+```
+
 Generated with discovered.json: 0xd316a9db5756bee777832d253adbecf8b1a6ee95
 
 # Diff at Thu, 01 Oct 2026 12:51:36 GMT:

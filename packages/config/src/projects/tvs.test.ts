@@ -1,6 +1,8 @@
 import { assert, ProjectId, TokenId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { getProjects } from '../processing/getProjects'
+import generated from '../tokens/generated.json'
+import { GeneratedToken } from '../tokens/types'
 import {
   type AmountFormula,
   BalanceOfEscrowsAmountFormulaSchema,
@@ -9,6 +11,7 @@ import {
   isOnchainAmountFormula,
   ProjectTvsConfigSchema,
 } from '../types'
+import { checkTvsConfigs } from '../utils/tvsConfigChecks'
 
 type FormulaTest = (formula: Formula) => void
 
@@ -109,19 +112,14 @@ describe('tvs', () => {
           }
         }
 
-        // CalculationFormula have at least two arguments (diff has max two)
+        // CalculationFormula have at least two arguments. A diff may have
+        // more: ValueService subtracts every argument after the first.
         const hasCorrectNumberOfArguments: FormulaTest = (formula) => {
           if (formula.type === 'calculation') {
             assert(
               formula.arguments.length > 1,
               `Wrong number of arguments for token ${token.id}`,
             )
-            if (formula.operator === 'diff') {
-              assert(
-                (formula.arguments.length = 2),
-                `Wrong number of arguments for token ${token.id}`,
-              )
-            }
           }
         }
 
@@ -168,9 +166,14 @@ describe('tvs', () => {
 
         // chain.untilTimestamp (set when a project is archived) is not applied
         // at runtime, so an onchain leg without its own cutoff keeps polling
-        // the stopped chain's RPC forever. Regenerate tvs.json after archiving.
+        // the stopped chain's RPC forever, and a circulatingSupply leg keeps
+        // counting the token on a chain that no longer exists. Regenerate
+        // tvs.json after archiving.
         const untilBeforeChainCutoff: FormulaTest = (formula) => {
-          if (isOnchainAmountFormula(formula)) {
+          if (
+            isOnchainAmountFormula(formula) ||
+            formula.type === 'circulatingSupply'
+          ) {
             const chainUntil = chainUntilTimestamps.get(formula.chain)
             if (chainUntil !== undefined) {
               assert(
@@ -214,6 +217,16 @@ describe('tvs', () => {
   }
 })
 
+describe('tvs incident checks on current config', () => {
+  it('finds no TVS data incident in current config', () => {
+    const violations = checkTvsConfigs(
+      getProjects(),
+      generated.tokens.map((token) => GeneratedToken.parse(token)),
+    )
+    expect(violations.map((violation) => violation.message)).toEqual([])
+  })
+})
+
 function testRecursive(
   formula: Formula | undefined,
   tests: ((formula: Formula) => void)[],
@@ -226,12 +239,13 @@ function testRecursive(
     test(formula)
   }
 
-  if (formula.type !== 'calculation') {
-    return
+  if (formula.type === 'value') {
+    testRecursive(formula.amount, tests)
   }
-
-  for (const arg of formula.arguments) {
-    testRecursive(arg, tests)
+  if (formula.type === 'calculation') {
+    for (const arg of formula.arguments) {
+      testRecursive(arg, tests)
+    }
   }
 }
 

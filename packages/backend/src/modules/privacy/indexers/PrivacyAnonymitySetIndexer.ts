@@ -10,9 +10,9 @@ import {
   UnixTime,
   unique,
 } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
 import groupBy from 'lodash/groupBy'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
 import type {

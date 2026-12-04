@@ -5,7 +5,11 @@ import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapp
 import { ProjectChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
-import { PrivacyAnonymitySetChart } from '~/pages/privacy/project/components/PrivacyAnonymitySetChart'
+import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
+import {
+  type AnonymitySetMode,
+  PrivacyAnonymitySetChart,
+} from '~/pages/privacy/project/components/PrivacyAnonymitySetChart'
 import { PrivacyAnonymitySetChartRangeControls } from '~/pages/privacy/project/components/PrivacyAnonymitySetChartRangeControls'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
@@ -21,6 +25,8 @@ export interface PrivacyAnonymitySetSectionProps extends ProjectSectionProps {
   project: ChartProject
   milestones: Milestone[]
   anonymitySetType: PrivacyAnonymitySetType
+  /** Set when the project charts an elliptic-curve break scenario. */
+  ellipticCurveBreakNote?: string
 }
 
 export function PrivacyAnonymitySetSection({
@@ -28,11 +34,13 @@ export function PrivacyAnonymitySetSection({
   project,
   milestones,
   anonymitySetType,
+  ellipticCurveBreakNote,
   ...projectSectionProps
 }: PrivacyAnonymitySetSectionProps) {
   const copy = anonymitySetCopy(anonymitySetType, ANONYMITY_SET_WINDOW_DAYS)
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
+  const [mode, setMode] = useState<AnonymitySetMode>('compare')
   const { data, isLoading, isPlaceholderData } = useChartQuery(
     trpc.privacy.anonymitySetChart,
     {
@@ -50,6 +58,11 @@ export function PrivacyAnonymitySetSection({
     [data],
   )
   const hasSyncedSeries = (data?.series.length ?? 0) > 0
+  const hasEllipticCurveBreak =
+    ellipticCurveBreakNote !== undefined ||
+    data?.ellipticCurveBreak !== undefined
+  const effectiveMode: AnonymitySetMode =
+    data?.ellipticCurveBreak !== undefined ? mode : 'today'
   const coverageNote = anonymitySetCoverageNote(
     data?.coverage,
     ANONYMITY_SET_WINDOW_DAYS,
@@ -68,6 +81,9 @@ export function PrivacyAnonymitySetSection({
           </h3>
           <p className="mb-4 text-paragraph-15 text-secondary">
             {copy.historicDescription}
+            {ellipticCurveBreakNote !== undefined && (
+              <> {ellipticCurveBreakNote}</>
+            )}
             {coverageNote !== undefined && <> {coverageNote}</>}
           </p>
           {data !== undefined && data.syncingLabels.length > 0 && (
@@ -78,6 +94,29 @@ export function PrivacyAnonymitySetSection({
                 {data.syncingLabels.join(', ')}
               </span>
               .
+            </div>
+          )}
+          {hasEllipticCurveBreak && (
+            <div className="mb-4 max-w-full overflow-x-auto">
+              <RadioGroup
+                name="privacyAnonymitySetMode"
+                variant="highlighted"
+                value={isLoading ? mode : effectiveMode}
+                onValueChange={(value) => setMode(value as AnonymitySetMode)}
+              >
+                <RadioGroupItem className="whitespace-nowrap" value="today">
+                  Today
+                </RadioGroupItem>
+                <RadioGroupItem className="whitespace-nowrap" value="compare">
+                  Compare
+                </RadioGroupItem>
+                <RadioGroupItem
+                  className="whitespace-nowrap"
+                  value="elliptic-curve-break"
+                >
+                  If elliptic curves break
+                </RadioGroupItem>
+              </RadioGroup>
             </div>
           )}
           <ChartControlsWrapper className="mb-4">
@@ -93,6 +132,8 @@ export function PrivacyAnonymitySetSection({
           <PrivacyAnonymitySetChart
             isPlaceholderData={isPlaceholderData}
             data={data?.history}
+            ellipticCurveBreakData={data?.ellipticCurveBreak?.history}
+            mode={effectiveMode}
             series={data?.series}
             syncedUntil={data?.syncedUntil}
             isLoading={isLoading}
@@ -116,6 +157,8 @@ export function PrivacyAnonymitySetSection({
           <PrivacyAnonymitySetChart
             isPlaceholderData={isPlaceholderData}
             data={data?.holdingDuration}
+            ellipticCurveBreakData={data?.ellipticCurveBreak?.holdingDuration}
+            mode={effectiveMode}
             series={data?.series}
             isLoading={isLoading}
             project={project}

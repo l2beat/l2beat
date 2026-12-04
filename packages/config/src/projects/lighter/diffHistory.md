@@ -1,3 +1,28 @@
+Generated with discovered.json: 0x10a915b8b2f815242ea4f0788249d9b308f1f1f0
+
+# Diff at Thu, 03 Dec 2026 10:30:41 GMT:
+
+- id: ee9df520
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691872
+- current timestamp: 1796293778
+
+## Description
+
+Added two new markets.
+
+## Watched changes
+
+```diff
+    contract L1CoreMessaging (eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) [lighter/L1CoreMessaging] {
+    +++ description: Entry point for all non-deposit L1 priority requests: users force withdrawals, orders, order cancellations, pool share burns and API key changes through it, and the network governor registers and updates assets, markets and the system config. Requests are validated here and appended to the priority queue of eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7, which accepts them only from this contract.
+      values.createdMarkets.3:
++        "INJ"
+      values.createdMarkets.4:
++        "SOXS"
+    }
+```
+
 Generated with discovered.json: 0x8fe272f956cb75fcd337d0e407841ac791d526ff
 
 # Diff at Thu, 26 Nov 2026 11:18:55 GMT:

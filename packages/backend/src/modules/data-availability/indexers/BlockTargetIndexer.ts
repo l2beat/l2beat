@@ -1,9 +1,10 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { BlockTimestampProvider } from '@l2beat/shared'
 import { assert, type UnixTime } from '@l2beat/shared-pure'
-import { Indexer, RootIndexer } from '@l2beat/uif'
 import type { Clock } from '../../../tools/Clock'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
+import { RootIndexer } from '../../../tools/uif/indexers/RootIndexer'
 
 /**
  * This indexer is almost an exact copy of the Activity's BlockTargetIndexer.

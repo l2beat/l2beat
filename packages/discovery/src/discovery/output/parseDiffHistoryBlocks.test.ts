@@ -231,7 +231,11 @@ describe(parseDiffHistoryStatuses.name, () => {
       if (!existsSync(file)) continue
       for (const entry of parser.parse(readFileSync(file, 'utf-8'))) {
         for (const { kind, body } of entry.sections) {
-          if (kind === 'source-code-changes') continue
+          // Only these sections hold contract diff blocks; getDiffHistoryChanges
+          // parses no others.
+          if (kind !== 'watched-changes' && kind !== 'config-related-changes') {
+            continue
+          }
           const expected = parseDiffHistoryBlocks(body)
             .filter((block) => block.type !== undefined)
             .map(({ diff, description, ...block }) => block)

@@ -1,5 +1,5 @@
+import type { ApiAgentEvent, ApiChatEvent } from '@l2beat/discoui/api-types'
 import { expect } from 'earl'
-import type { ApiAgentEvent, ApiChatEvent } from '../../types'
 import { AgentTabs, type TabStream } from '../tabs'
 import { ChatError, ChatSession } from './ChatSession'
 

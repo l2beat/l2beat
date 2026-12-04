@@ -1,5 +1,9 @@
 export { createDatabase, type Database } from './database'
-export { type KyselyLogEvent, type Transaction } from './kysely'
+export {
+  type IdleConnectionError,
+  type KyselyLogEvent,
+  type Transaction,
+} from './kysely'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
@@ -36,6 +40,8 @@ export {
   AppStatePair,
   type AppStateRecord,
 } from './repositories/AppStateRepository'
+export type { BlobFeeHourlyRecord } from './repositories/BlobFeeHourlyRepository'
+export type { BlobFeeRecord } from './repositories/BlobFeeRepository'
 export type { BlobRecord } from './repositories/BlobsRepository'
 export type {
   ChainApi,
@@ -73,11 +79,12 @@ export type {
   GasFeesMempoolDayRecord,
   GasFeesMempoolDayStatus,
   GasFeesTierWaitRecord,
+  GasFeesTierWaitTotal,
   GasFeesTipLevelWaitRecord,
+  GasFeesTipLevelWaitTotal,
   GasFeesWaitBucket,
 } from './repositories/GasFeesMempoolRepository'
 export type {
-  GasFeesTier,
   GasFeesTipHourlyRecord,
   GasFeesTipsReading,
 } from './repositories/GasFeesTipHourlyRepository'
@@ -230,4 +237,9 @@ export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'
 export type { UpdateNotifierRecord } from './repositories/UpdateNotifierRepository'
 export { mergeTransferTypeStats } from './repositories/utils/mergeTransferTypeStats'
+export type {
+  WatchMonitorRecord,
+  WatchObservation,
+  WatchPendingNotification,
+} from './repositories/WatchMonitorRepository'
 export type { CleanableRepoName } from './utils/deleteArchivedRecords'

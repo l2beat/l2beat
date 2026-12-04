@@ -4,9 +4,15 @@ import {
   formatNumberWithCommas,
 } from '@l2beat/shared-pure'
 import { scaleSymlog } from 'd3-scale'
-import { type ReactNode, useMemo, useState } from 'react'
+import {
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
-import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import {
   ChartRangeControls,
   type ChartRangeOptionValue,
@@ -24,13 +30,16 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import type { ChartRange } from '~/utils/range/range'
 import { ALL_ROUTES_COST_OF_EXIT } from '../costOfExitDescription'
+import type { HeatmapSeries } from '../costOfExitHeatmap'
 import { formatDays, formatYield } from '../formatLiquidStaking'
 import {
   COST_OF_EXIT_METRIC,
@@ -39,6 +48,7 @@ import {
   formatMetricDate,
   YIELD_METRIC,
 } from '../liquidStakingMetrics'
+import { CostOfExitHeatmap } from './CostOfExitHeatmap'
 import {
   type LiquidStakingChartBackground,
   type LiquidStakingChartData,
@@ -77,7 +87,8 @@ export function LiquidStakingCharts({
   tvlLatest,
   defaultRange,
 }: {
-  projects: (LiquidStakingChartProject & Pick<LiquidStakingEntry, 'risks'>)[]
+  projects: (LiquidStakingChartProject &
+    Pick<LiquidStakingEntry, 'risks' | 'hasTrackedExit'>)[]
   tvlLatest: CompleteTvlBreakdown | undefined
   defaultRange: ChartRange
 }) {
@@ -91,6 +102,17 @@ export function LiquidStakingCharts({
         .map((project) => project.id),
     [projects],
   )
+  const heatmapSeries = useMemo(
+    () =>
+      projects.map(
+        (project): HeatmapSeries<ReactNode> => ({
+          key: project.id,
+          label: <ProjectLabel project={project} />,
+          untracked: !project.hasTrackedExit,
+        }),
+      ),
+    [projects],
+  )
   const rangePreset = useMemo(
     () =>
       rangeToOption(
@@ -101,17 +123,19 @@ export function LiquidStakingCharts({
   )
 
   return (
-    // The range bar drives every chart below it, so it heads them.
     <div className="flex flex-col">
-      <ChartControlsWrapper className="mb-4 justify-end max-md:pr-4 md:mt-4">
+      <RangeBar>
         <ChartRangeControls
           name="liquid-staking"
           value={range}
           setValue={setRange}
           options={LIQUID_STAKING_RANGE_OPTIONS}
+          fullWidth
         />
-      </ChartControlsWrapper>
-      <div className="grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
+      </RangeBar>
+      {/* Isolated so the charts' loading and empty overlays (z-30, z-40)
+          stay under the stuck range bar as they scroll beneath it. */}
+      <div className="isolate grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
         <LiquidStakingTvlChart
           projects={projects}
           projectSeries={projectSeries}
@@ -125,16 +149,85 @@ export function LiquidStakingCharts({
           range={range}
           frame={ChartCard}
         />
-        <CostOfExitChart
-          projectSeries={projectSeries}
-          hiddenKeys={unreviewedKeys}
-          range={range}
-          description={ALL_ROUTES_COST_OF_EXIT.chart}
-          frame={ChartCard}
-        />
+        <CostOfExitHeatmapCard series={heatmapSeries} range={range} />
       </div>
     </div>
   )
+}
+
+/**
+ * The range bar drives every chart below it, so it heads them. It sticks while
+ * any chart is on screen, so readers can change the range without scrolling
+ * back up. On phones it is a full-width strip in the cards' colour, as the
+ * cards there span the screen too. Wider, only the options stick, floating at
+ * the right, since a full-width band would hide the chart beside them. Stuck
+ * over a card, they lift off it like a popover and move in to the card's
+ * content edge, so they don't read as part of the card's corner.
+ */
+function RangeBar({ children }: { children: ReactNode }) {
+  const breakpoint = useBreakpoint()
+  const isPhone = breakpoint === 'xs' || breakpoint === 'sm'
+  const ref = useRef<HTMLDivElement>(null)
+  useMarkStuck(ref, breakpoint)
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        'sticky top-0 z-20 mt-4 border-divider border-b bg-surface-primary px-4 py-2',
+        // The page description above ends in 12px of padding, so 4px more
+        // gives 16px above the options, matching the 16px below.
+        'md:top-4 md:mt-1 md:mb-4 md:w-max md:self-end md:border-0 md:bg-transparent md:p-0',
+        // 24px is a card's side padding from md up. A margin, not a
+        // translate: a transform here would become the containing block of
+        // the calendar popover, which is fixed-positioned and not portalled,
+        // and throw it off screen.
+        'md:transition-[margin] md:duration-150 md:ease-out md:motion-reduce:transition-none md:data-stuck:mr-6',
+        // Over a card, the track takes the in-card colour. Only the first
+        // child is the track; the calendar popover mounts after it.
+        'md:*:first:transition-colors md:*:first:duration-150 md:data-stuck:*:first:bg-surface-secondary',
+        // The shadow fades in on its own layer, as fading opacity is cheaper
+        // than animating a shadow. Whole, it darkens light cards too much;
+        // dark mode keeps it whole for its hairline edge.
+        'md:before:-z-10 md:before:pointer-events-none md:before:absolute md:before:inset-0 md:before:rounded-lg md:before:opacity-0 md:before:shadow-popover md:before:transition-opacity md:before:duration-150 md:data-stuck:before:opacity-60 md:dark:data-stuck:before:opacity-100',
+        // The strip is card-coloured, so the options take a card's track.
+        isPhone && 'primary-card',
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+/**
+ * Sets `data-stuck` on a sticky element while it is pinned. The attribute is
+ * toggled directly, so scrolling past the threshold never re-renders React.
+ * The element's `top` can differ per breakpoint, so the observer is rebuilt
+ * when the breakpoint changes.
+ */
+function useMarkStuck(
+  ref: RefObject<HTMLElement | null>,
+  breakpoint: ReturnType<typeof useBreakpoint>,
+) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element || !breakpoint) return
+    const stickyTop = Number.parseFloat(getComputedStyle(element).top) || 0
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return
+        element.toggleAttribute(
+          'data-stuck',
+          entry.intersectionRatio < 1 &&
+            entry.boundingClientRect.top <= stickyTop + 1,
+        )
+      },
+      // Cut the root just below where the element pins, so pinning drops the
+      // visible ratio under 1.
+      { rootMargin: `-${stickyTop + 1}px 0px 0px 0px`, threshold: 1 },
+    )
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [ref, breakpoint])
 }
 
 /** A line per project, each in its own colour. */
@@ -349,6 +442,41 @@ function withProjectValues(
   return hasValue ? data : []
 }
 
+function CostOfExitHeatmapCard({
+  series,
+  range,
+}: {
+  series: HeatmapSeries<ReactNode>[]
+  range: ChartRange
+}) {
+  const trpc = useTRPC()
+  const { data, isLoading, isPlaceholderData } = useChartQuery(
+    trpc.defi.liquidStakingCostOfExitChart,
+    { range },
+  )
+  return (
+    <ChartCard
+      title="Cost of exit"
+      description={ALL_ROUTES_COST_OF_EXIT.chart}
+      // A cell is a day, so the range runs to the end of the last one.
+      timeRange={getChartTimeRangeFromData(data, { bucket: 'day' })}
+      isPlaceholderData={isPlaceholderData}
+    >
+      {/* As tall as the yield chart beside it, however many protocols: the
+          rows scroll inside instead of growing the card. */}
+      <div className="relative min-h-[228px] flex-1 2xl:min-h-[258px]">
+        <CostOfExitHeatmap
+          className="absolute inset-0"
+          series={series}
+          data={data}
+          isLoading={isLoading}
+          isPlaceholderData={isPlaceholderData}
+        />
+      </div>
+    </ChartCard>
+  )
+}
+
 function ChartCard({
   title,
   description,
@@ -357,7 +485,8 @@ function ChartCard({
   children,
 }: LiquidStakingChartFrameProps) {
   return (
-    <PrimaryCard>
+    // A column, so a body that fills the card's height can.
+    <PrimaryCard className="flex flex-col">
       <ChartCardHeader
         title={title}
         subtitle={
@@ -375,22 +504,25 @@ function ChartCard({
           />
         }
       />
-      <div className="mt-4">{children}</div>
+      <div className="mt-4 flex flex-1 flex-col">{children}</div>
     </PrimaryCard>
   )
 }
 
 function ProjectLabel({ project }: { project: LiquidStakingChartProject }) {
   return (
-    <span className="inline-flex items-center gap-1">
-      <img
-        src={project.icon}
-        alt=""
-        width={14}
-        height={14}
-        className="size-3.5 rounded-full"
-      />
-      {project.shortName ?? project.name}
+    // The icon centres on the name's first line, by the swatch, when it wraps.
+    <span className="inline-flex items-start gap-1">
+      <span className="flex h-lh shrink-0 items-center">
+        <img
+          src={project.icon}
+          alt=""
+          width={14}
+          height={14}
+          className="size-3.5 rounded-full"
+        />
+      </span>
+      <span>{project.shortName ?? project.name}</span>
     </span>
   )
 }

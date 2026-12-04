@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/zokyo-sec/audit-reports/tree/main/RAILGUN
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "zokyo-sec/audit-reports",
+        "branch": "main",
+        "path": "RAILGUN",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

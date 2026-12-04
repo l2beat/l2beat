@@ -38,5 +38,6 @@ describe(renderApiMigrationGuideMarkdown.name, () => {
     for (const note of notes) {
       expect(markdown).toInclude(note.text)
     }
+    expect(markdown).toInclude(guide.agentPrompt.prompt)
   })
 })

@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/celo-org/celo-monorepo/tree/master/packages/protocol/security-reviews
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "celo-org/celo-monorepo",
+        "branch": "master",
+        "path": "packages/protocol/security-reviews",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

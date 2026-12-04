@@ -9,6 +9,12 @@ import {
 } from 'kysely'
 import { defaults, Pool, type PoolConfig, types } from 'pg'
 import type { DB as GeneratedDB } from './generated/types'
+import {
+  type IdleConnectionError,
+  reportIdleConnectionErrors,
+} from './reportIdleConnectionErrors'
+
+export type { IdleConnectionError }
 
 export type KyselyLogEvent = LogEvent
 export type DB = GeneratedDB
@@ -19,6 +25,11 @@ types.setTypeParser(types.builtins.TIMESTAMP, (value) => new Date(value + 'Z'))
 export type Transaction = Omit<KyselyTransaction<DB>, 'transaction'>
 export type QueryBuilder = Omit<Kysely<DB>, 'transaction'>
 
+export type DatabaseConfig = PoolConfig & {
+  log?: LogConfig
+  onIdleConnectionError?: (event: IdleConnectionError) => void
+}
+
 export class DatabaseClient {
   private readonly kysely: Kysely<DB>
   private context = new AsyncLocalStorage<{
@@ -26,11 +37,13 @@ export class DatabaseClient {
     isolationLevel?: IsolationLevel
   }>()
 
-  constructor({ log, ...config }: PoolConfig & { log?: LogConfig }) {
+  constructor({ log, onIdleConnectionError, ...config }: DatabaseConfig) {
+    const pool = new Pool({ types, ...config })
+    if (onIdleConnectionError) {
+      reportIdleConnectionErrors(pool, onIdleConnectionError)
+    }
     this.kysely = new Kysely<DB>({
-      dialect: new PostgresDialect({
-        pool: new Pool({ types, ...config }),
-      }),
+      dialect: new PostgresDialect({ pool }),
       log,
     })
   }

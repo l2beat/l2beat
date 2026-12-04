@@ -1,6 +1,6 @@
+import type { ApiAgentContext } from '@l2beat/discoui/api-types'
 import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { createHash } from 'crypto'
-import type { ApiAgentContext } from '../types'
 import { type CodeSource, lineAt, matchAt } from './codeAnchor'
 import { excerptAt } from './excerpt'
 import { type AgentEntry, describeEntry } from './resolveRef'

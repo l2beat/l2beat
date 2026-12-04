@@ -1,6 +1,4 @@
-import type { LogConfig } from 'kysely'
-import type { PoolConfig } from 'pg'
-import { DatabaseClient } from './kysely'
+import { DatabaseClient, type DatabaseConfig } from './kysely'
 import { AbstractTokenRepository } from './repositories/AbstractTokenRepository'
 import { ChainRepository } from './repositories/ChainRepository'
 import { DeployedTokenRepository } from './repositories/DeployedTokenRepository'
@@ -12,7 +10,7 @@ import { TvsCoverageDismissalRepository } from './repositories/TvsCoverageDismis
 import { getDatabaseStats } from './utils/getDatabaseStats'
 
 export type TokenDatabase = ReturnType<typeof createTokenDatabase>
-export function createTokenDatabase(config?: PoolConfig & { log?: LogConfig }) {
+export function createTokenDatabase(config?: DatabaseConfig) {
   const db = new DatabaseClient({ ...config })
 
   return {

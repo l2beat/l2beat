@@ -1,0 +1,20 @@
+{
+  "timestamp": 1796299425,
+  "configHash": "0x52658e18b9388c582a0939b2147fbf33463a12926416e7e4e0b9529a0453d40e",
+  "values": {
+    "audits": {
+      "Uniswap/v3-core:audits/abdk/audit.pdf": {
+        "sha": "d851413d0d76e3dee9559ebad2837f438bbd9858",
+        "size": 1149996
+      },
+      "Uniswap/v3-core:audits/tob/README.md": {
+        "sha": "5e4b55e125fa0b1d517e5c2839a85aefb76cb3ad",
+        "size": 7732
+      },
+      "Uniswap/v3-core:audits/tob/audit.pdf": {
+        "sha": "7a7f0dc49436abdd9f8966ba2e274aa9dade6335",
+        "size": 573061
+      }
+    }
+  }
+}

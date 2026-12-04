@@ -175,7 +175,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: A.ipHidingRoute('Cake'),
+      text: `Install the APK of the [6.5.4 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.5.4) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
       against: ['networkObserver'],
       outside: true,
     },

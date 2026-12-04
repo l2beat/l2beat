@@ -3,6 +3,7 @@ import type {
   LiquidStakingSnapshotRecord,
 } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
+import { median } from '~/utils/math'
 import type {
   LiquidStakingCostOfExitPoint,
   LiquidStakingYieldPoint,
@@ -593,15 +594,6 @@ class NetworkSeries {
       start.builderPayments + start.priorityFees + start.directTransfers
     return toEth(consensus + execution)
   }
-}
-
-function median(values: number[]): number | undefined {
-  if (values.length === 0) return undefined
-  const sorted = [...values].sort((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1
-    ? sorted[middle]
-    : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
 }
 
 /** Wei, or an 18-decimal rate, as a number of ETH. */

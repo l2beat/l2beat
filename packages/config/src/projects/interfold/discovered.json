@@ -1,7 +1,7 @@
 {
   "name": "interfold",
-  "timestamp": 1795438893,
-  "configHash": "0x37ca56e49b232ff7e6bf4b6ddca0cd17cacb0c66c619e384a040eb8623725b5a",
+  "timestamp": 1796203928,
+  "configHash": "0x38b4de51de24504652fd7929c612820c29652a0757924f87173f5ddb21b61f8e",
   "entries": [
     {
       "name": "BondedVotes",
@@ -20,7 +20,7 @@
       "values": {
         "$immutable": true,
         "checkpoints": "eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963",
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
@@ -97,8 +97,8 @@
         "enableUpdateVotingPowerHook": true,
         "epochId": 1484,
         "epochStart": 1796256000,
-        "epochVoteEnd": 1795647600,
-        "epochVoteStart": 1795438883,
+        "epochVoteEnd": 1796203919,
+        "epochVoteStart": 1796259600,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
         "GAUGE_ADMIN_ROLE": "0xfda1ae526c1fb38407f23e8b7712f7cfacc146f3e340a04221488331e0d42014",
         "gaugeList": [],
@@ -120,7 +120,7 @@
         "SET_TARGET_CONFIG_PERMISSION_ID": "0x568cc693d84eb1901f8bcecba154cbdef23ca3cf67efc0a0b698528a06c660f7",
         "totalVotingPowerCast": 0,
         "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5",
-        "votingActive": true
+        "votingActive": false
       },
       "fieldMeta": {
         "dao": {
@@ -159,20 +159,20 @@
     },
     {
       "name": "DkgAggregatorVerifier",
-      "address": "eth:0x0a4D70bBD4e71b9e515Efc417F423c64D85197cb",
+      "address": "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3",
       "type": "Contract",
       "template": "interfold/DkgAggregatorVerifier",
       "sourceHashes": [
-        "0xcd85d39a587ad1e51819b8085d271848eeda68de83a2bf4cabc199d6a32aefe8"
+        "0xf032e4172b8a683af6ec02e24f75b129ee85cd87a88f0d676a0e808c82b027e4"
       ],
       "proxyType": "immutable",
       "description": "Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569939,
-      "sinceBlock": 26156600,
+      "sinceTimestamp": 1795798067,
+      "sinceBlock": 26507838,
       "values": { "$immutable": true },
       "implementationNames": {
-        "eth:0x0a4D70bBD4e71b9e515Efc417F423c64D85197cb": "DkgAggregatorVerifier"
+        "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3": "DkgAggregatorVerifier"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -356,10 +356,8 @@
           "eth:0xDb78ebaB8597AF977B686E540DCe734E613Eba88",
           "eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1",
           "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310",
-          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178",
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28",
-          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8",
           "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E"
@@ -575,18 +573,18 @@
           "eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1": "32000000000000000000000",
           "eth:0x407C88F8d1a951da8B7889a140f6181ED88EBF8C": 0,
           "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310": "32000000000000000000000",
-          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178": "32000000000000000000000",
+          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178": 0,
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5": "32000000000000000000000",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28": "32000000000000000000000",
-          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": "32000000000000000000000",
+          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": 0,
           "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": "32000000000000000000000",
           "eth:0x8ED74C5c44DDc65667AD5764c6286dC9785Db6B0": 0,
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984": "32000000000000000000000",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E": "32000000000000000000000"
         },
         "ciphernodeBondToken": "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904",
-        "committeeOwnerCapacity": 32,
-        "eligibilityConfigurationVersion": 7,
+        "committeeOwnerCapacity": 25,
+        "eligibilityConfigurationVersion": 8,
         "exitDelay": 2592000,
         "getCiphernodeBondToken": "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904",
         "getTicketToken": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
@@ -595,8 +593,8 @@
         "MAX_EXIT_DELAY": 7776000,
         "MIN_EXIT_DELAY": 86400,
         "minTicketBalance": 1,
-        "numActiveOperators": 46,
-        "numRegisteredOperators": 47,
+        "numActiveOperators": 31,
+        "numRegisteredOperators": 45,
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
@@ -612,7 +610,7 @@
           "eth:0x980AaA907E51a4e3cc89b8FF8e37Aa0D55D46597": "3000000000000000000000",
           "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": "1000000000000000000000",
           "eth:0xD81f88b9Ae6261d684f8BfEb6a642692213dAe86": "3000000000000000000000",
-          "eth:0x3b62d921EFdbc295B017fAb9Ba8a521457F037d3": "8000000000000000000000",
+          "eth:0x3b62d921EFdbc295B017fAb9Ba8a521457F037d3": "1000000000000000000000",
           "eth:0x252a6c33C87C0b439671b983C3f730D2C46a5F1d": 0,
           "eth:0x2179a7A0bE3EB10c45A9aeec11F260E2bC4B1A7C": 0,
           "eth:0xCdc8B4379dDF736f8e34B0A65585E07dE7060A84": "2000000000000000000000",
@@ -620,7 +618,7 @@
           "eth:0x18ddBf8Aa6F72FC4D9E1911527d0CE1E9f3597d8": "2000000000000000000000",
           "eth:0xc798b5f60150FbB2Db9b061817831DF62D2b269C": "2000000000000000000000",
           "eth:0x12c75ce176D5a58d2a72e85Af158Cbd8749fE1D8": "8000000000000000000000",
-          "eth:0xB6Bb517ca0bD9a8b0eD2817e604b327d31626190": "8000000000000000000000",
+          "eth:0xB6Bb517ca0bD9a8b0eD2817e604b327d31626190": "1000000000000000000000",
           "eth:0xcb6ce8C3a16DeF797167e8A2aED7998A065f2513": "8000000000000000000000",
           "eth:0x1dF428833f2C9FB1eF098754e5D710432450d706": "1000000000000000000000",
           "eth:0x59461947EC279863138fae477C35B0c551A5c3a6": "8000000000000000000000",
@@ -683,11 +681,11 @@
           "eth:0x15de07b6280ae5F5D37F6d77dF88c37875ef2877": 0,
           "eth:0xDb78ebaB8597AF977B686E540DCe734E613Eba88": "4000000000000000000000",
           "eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1": "8000000000000000000000",
-          "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310": "8000000000000000000000",
-          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178": "8000000000000000000000",
+          "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310": "1000000000000000000000",
+          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178": 0,
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5": "8000000000000000000000",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28": "5000000000000000000000",
-          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": "8000000000000000000000",
+          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": 0,
           "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": "8000000000000000000000",
           "eth:0x8ED74C5c44DDc65667AD5764c6286dC9785Db6B0": 0,
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984": "1000000000000000000000",
@@ -695,8 +693,8 @@
         },
         "ticketPrice": "1000000000000000000000",
         "ticketToken": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
-        "totalCiphernodeBondLiability": "2676184000000000000000000",
-        "unresolvedCommitteeCount": 1
+        "totalCiphernodeBondLiability": "1716184000000000000000000",
+        "unresolvedCommitteeCount": 0
       },
       "fieldMeta": {
         "owner": {
@@ -770,6 +768,25 @@
       "address": "eth:0x12c75ce176D5a58d2a72e85Af158Cbd8749fE1D8",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "DkgAggregatorVerifier",
+      "address": "eth:0x1401edcD846d173822E007404F880d91F898FE53",
+      "type": "Contract",
+      "template": "interfold/DkgAggregatorVerifier",
+      "sourceHashes": [
+        "0x63cc26ed041e145fc54738c163f76b79a15dbc8351d2ffba6926bd1f19c56789"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798247,
+      "sinceBlock": 26507853,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0x1401edcD846d173822E007404F880d91F898FE53": "DkgAggregatorVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x160AC642aC8Ef8bd4491d22A46772B773960B4b5",
@@ -849,58 +866,6 @@
         "eth:0x7C85D6C39EdAfCE6398fF1299b2a1eaBa0645870": "E3RefundManager"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "BfvDecryptionVerifier",
-      "address": "eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5",
-      "type": "Contract",
-      "template": "interfold/BfvDecryptionVerifier",
-      "sourceHashes": [
-        "0xc1aedbd9da3b976869bcfb8c15300a78e4ec776c82148f8e6b56b51d5d717112"
-      ],
-      "proxyType": "immutable",
-      "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569975,
-      "sinceBlock": 26156603,
-      "values": {
-        "$immutable": true,
-        "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-        "circuitVerifier": "eth:0x769C243b712aD4D844bCbAed3981F7C24fA64Ada",
-        "expectedC6FoldKeyHash": "0x19c89e27648c081865104ee23ecffdbc1065fe36e241dac95a8813fe9da55857",
-        "expectedC7KeyHash": "0x173fd38d9a28fb727de56110dc12c9ce31f33677f6c5301a6b71f8ab6347159d",
-        "threshold": 4
-      },
-      "fieldMeta": {
-        "circuitVerifier": {
-          "description": "Generated onchain verifier for the BFV threshold-decryption proof.",
-          "type": "CODE_CHANGE"
-        },
-        "ciphernodeRegistry": {
-          "description": "Immutable committee and public-key source against which decryption proofs are checked."
-        },
-        "threshold": {
-          "description": "Immutable number of decryption shares required by this proof circuit.",
-          "type": "RISK_PARAMETER"
-        },
-        "expectedC6FoldKeyHash": {
-          "description": "Immutable hash binding the accepted C6-fold verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedC7KeyHash": {
-          "description": "Immutable hash binding the accepted C7 verification key.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5": "BfvDecryptionVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "address": "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "address": "eth:0x1d4205bc727E4f3799B25d0FEAe8e45d365858b1",
@@ -1062,7 +1027,7 @@
       "template": "interfold/Interfold",
       "sourceHashes": [
         "0x3335d1c5141feebb2c3729ab3dc2810d3d9196ee836d49c75be1c2b800a77d81",
-        "0xf368ee0ace4e9c82f5dc0c9f99a92a493b1bc3a7325cb27798ad1fcb4e970e9b"
+        "0x4d5a40253e5fc663e65b7261c58c7707591d43c13934392efaac47e77965025e"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.",
@@ -1072,7 +1037,7 @@
       "sinceBlock": 25786382,
       "values": {
         "$admin": "eth:0xB3985D7fF844FA0F5E0aaC5feb5DD8BE15e88580",
-        "$implementation": "eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d",
+        "$implementation": "eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8",
         "$pastUpgrades": [
           [
             "2026-08-19T03:11:47.000Z",
@@ -1093,17 +1058,23 @@
             "2026-10-12T13:43:59.000Z",
             "0x0cdf46abaaa48475a18ffd505f6c07d736083ddf936364f4faea18cbef77030c",
             ["eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d"]
+          ],
+          [
+            "2026-11-30T15:37:47.000Z",
+            "0x9fbd375e544da9950376138ebc036799891cb466d1260ba11fc14efd0e59fe5c",
+            ["eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8"]
           ]
         ],
-        "$upgradeCount": 4,
-        "activeCryptoConfigId": "0xa174862efd4487031d423ca96516807775ade0191c714e513aab93d0cc289baa",
+        "$upgradeCount": 5,
+        "activeCryptoConfigId": "0x41d2f2a41bfb17dfb292332d8283b3a9238f9fa8fdc4eecf87de4d777f95c891",
         "activeE3Count": 0,
-        "bfvCiphertextVerifier": "eth:0x6cD258E0a893612Aea41c42dC47450ac1A6E2dD1",
-        "bfvDecryptionVerifier": "eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE",
-        "bfvPkVerifier": "eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b",
+        "bfvCiphertextVerifier": "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E",
+        "bfvDecryptionVerifier": "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702",
+        "bfvPkVerifier": "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136",
         "bondingRegistry": "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F",
         "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
         "committeeCapacityAlertSupported": true,
+        "committeeMembersLarge": 0,
         "committeeMembersMicro": 9,
         "committeeMembersMinimum": 3,
         "committeeMembersSmall": 19,
@@ -1135,7 +1106,7 @@
         },
         "insufficientCommitteeOwnerCapacity": false,
         "markFailedGracePeriod": 3600,
-        "MAX_COMMITTEE_SIZE": 19,
+        "MAX_COMMITTEE_SIZE": 45,
         "MAX_DURATION_CAP": 31536000,
         "MAX_MARGIN_BPS": 5000,
         "MAX_PROTOCOL_SHARE_BPS": 5000,
@@ -1149,9 +1120,10 @@
           "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7",
           "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f",
           "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
-          "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28"
+          "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28",
+          "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9"
         ],
-        "requestsPaused": false,
+        "requestsPaused": true,
         "slashingManager": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4"
       },
       "fieldMeta": {
@@ -1188,7 +1160,7 @@
           "type": "CODE_CHANGE"
         },
         "MAX_COMMITTEE_SIZE": {
-          "description": "Committee size of the compiled-in active BFV configuration; the matching decryption threshold is a constant of the ActiveCryptoConfig library in the verified source and is not readable onchain.",
+          "description": "Members of the largest committee size the compiled-in BFV configurations support. Governance enables each size by setting its threshold.",
           "type": "RISK_PARAMETER"
         },
         "committeeMembersMinimum": {
@@ -1203,9 +1175,13 @@
           "description": "Members of a Small committee (CommitteeSize 2). The compiled-in key-reconstruction threshold for this size is 10.",
           "type": "RISK_PARAMETER"
         },
+        "committeeMembersLarge": {
+          "description": "Members of a Large committee (CommitteeSize 3), 0 while governance has not enabled it. The compiled-in key-reconstruction threshold for this size is 23.",
+          "type": "RISK_PARAMETER"
+        },
         "committeeCapacityAlertSupported": {
           "severity": "MEDIUM",
-          "description": "Whether the compiled-in committee size matches the capacity alert's threshold. A false value requires reviewing that alert.",
+          "description": "Whether the largest enabled committee has 19 members, the capacity alert's threshold. A false value requires reviewing that alert.",
           "type": "RISK_PARAMETER"
         },
         "insufficientCommitteeOwnerCapacity": {
@@ -1239,7 +1215,7 @@
       },
       "implementationNames": {
         "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715": "TransparentUpgradeableProxy",
-        "eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d": "Interfold"
+        "eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8": "Interfold"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1254,46 +1230,24 @@
       "proxyType": "EOA"
     },
     {
-      "name": "ProxyAdmin",
-      "address": "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7",
-      "type": "Contract",
-      "template": "global/ProxyAdmin",
-      "sourceHashes": [
-        "0x8fd8f837bb320bd2a7463c103bea2ff207b0969b5795f320a6c868858aa92074"
-      ],
-      "proxyType": "immutable",
-      "deployerAddress": "eth:0x53bcFaEd43441C7bB6149563eC11f756739C9f6A",
-      "sinceTimestamp": 1787109059,
-      "sinceBlock": 25786378,
-      "values": {
-        "$immutable": true,
-        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
-      },
-      "fieldMeta": { "owner": { "severity": "MEDIUM" } },
-      "implementationNames": {
-        "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7": "ProxyAdmin"
-      }
-    },
-    {
       "name": "BfvDecryptionVerifier",
-      "address": "eth:0x31715a243b80484629040592Eaff619729E98B39",
+      "address": "eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577",
       "type": "Contract",
       "template": "interfold/BfvDecryptionVerifier",
       "sourceHashes": [
-        "0xc1aedbd9da3b976869bcfb8c15300a78e4ec776c82148f8e6b56b51d5d717112"
+        "0x104b898312fa3d13f681704dc45b3a709b3444bc54de31c6c8825924e4e37635"
       ],
       "proxyType": "immutable",
       "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570059,
-      "sinceBlock": 26156610,
+      "sinceTimestamp": 1795798295,
+      "sinceBlock": 26507857,
       "values": {
         "$immutable": true,
         "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-        "circuitVerifier": "eth:0xbe012465a45179170cFb863405427f8ecAcb5C80",
-        "expectedC6FoldKeyHash": "0x04a9c1b23d71dc7fc4ca6f7547b4b63a81ee7abe8df359bc30b49d868a396bb1",
-        "expectedC7KeyHash": "0x1aa19b5c1c7fe5b1c0a24b00fc9206eb0588079656d231a2497dcf21439e798d",
+        "circuitVerifier": "eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454",
+        "expectedC6FoldKeyHash": "0x2434af9a7886541a693a064187a46c31cdae181757174f4b2d94a25326f9cee4",
+        "expectedC7KeyHash": "0x273cd303b95c702986695d430c6d173a367658cb15c562503abab1856e379e97",
         "threshold": 1
       },
       "fieldMeta": {
@@ -1318,9 +1272,31 @@
         }
       },
       "implementationNames": {
-        "eth:0x31715a243b80484629040592Eaff619729E98B39": "BfvDecryptionVerifier"
+        "eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577": "BfvDecryptionVerifier"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "ProxyAdmin",
+      "address": "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7",
+      "type": "Contract",
+      "template": "global/ProxyAdmin",
+      "sourceHashes": [
+        "0x8fd8f837bb320bd2a7463c103bea2ff207b0969b5795f320a6c868858aa92074"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "eth:0x53bcFaEd43441C7bB6149563eC11f756739C9f6A",
+      "sinceTimestamp": 1787109059,
+      "sinceBlock": 25786378,
+      "values": {
+        "$immutable": true,
+        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
+        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+      },
+      "fieldMeta": { "owner": { "severity": "MEDIUM" } },
+      "implementationNames": {
+        "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7": "ProxyAdmin"
+      }
     },
     {
       "address": "eth:0x3394971Ee0cb5bc6336F8C36bc8807CDAA8BB017",
@@ -1333,127 +1309,131 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x3b62d921EFdbc295B017fAb9Ba8a521457F037d3",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "name": "BfvPkVerifierRouter",
-      "address": "eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b",
+      "name": "DecryptionAggregatorVerifier",
+      "address": "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19",
       "type": "Contract",
-      "template": "interfold/BfvPkVerifierRouter",
+      "template": "interfold/DecryptionAggregatorVerifier",
       "sourceHashes": [
-        "0xf97d70fa671a2cb5596352dfa974e2a3b451d984eaf5106f2757ae20b0522b9f"
+        "0xc36be83d6380c7f2901e19c0d6aa5539b1eac6f7be31be6555cb2c3064f186ac"
       ],
       "proxyType": "immutable",
-      "description": "Immutable router for BFV distributed-key-generation proofs. It forwards each proof to the per-committee-size BfvPkVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.",
+      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570071,
-      "sinceBlock": 26156611,
+      "sinceTimestamp": 1795798175,
+      "sinceBlock": 26507847,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19": "DecryptionAggregatorVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "BfvDecryptionVerifierRouter",
+      "address": "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702",
+      "type": "Contract",
+      "template": "interfold/BfvDecryptionVerifierRouter",
+      "sourceHashes": [
+        "0xcba6ffe77c63d8519c345324891944777ce28315debb6435d32d39531268c98c"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798319,
+      "sinceBlock": 26507859,
       "values": {
         "$immutable": true,
-        "h": 14,
         "routeAt": [
           [
-            "eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE",
-            48,
-            "0x2413c33fcd06960633608db78b6d2f9f00ef4613ffd511c387ffb6d89d6c8787",
-            "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230"
+            "eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4",
+            88,
+            "0x24a4fd650eb735a3dea41574e717caf90c1f582f24ca96694bc0c9a70b901c43",
+            "0x251e54cf7e120bacf1f01f767e3606a8c75bc44d7d1cd3afb2c294896312e593"
           ],
           [
-            "eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023",
-            21,
-            "0x03157278dbf82a18c66ff0f965ce1cec1abde36cc4fa980abf897885418569fc",
-            "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2"
+            "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F",
+            73,
+            "0x15088b65089d1a01fff6e3200c6e02e9eed4bbd70fe76243c6359975808fff36",
+            "0x095257b85826689a4ea081ed1bdd52ecb6d2115950b395244f5464b5b83d905b"
           ],
           [
-            "eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4",
-            12,
-            "0x1395f79a5789ab0eb02b020681dbc9a3726c04b8f1db9431db2f99cb624a1175",
-            "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608"
+            "eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577",
+            64,
+            "0x2434af9a7886541a693a064187a46c31cdae181757174f4b2d94a25326f9cee4",
+            "0x273cd303b95c702986695d430c6d173a367658cb15c562503abab1856e379e97"
           ]
         ],
         "routeCount": 3,
         "routes": [
           {
-            "verifier": "eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE",
-            "expectedPublicInputsLen": 48,
-            "expectedNodesFoldKeyHash": "0x2413c33fcd06960633608db78b6d2f9f00ef4613ffd511c387ffb6d89d6c8787",
-            "expectedC5KeyHash": "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230"
+            "verifier": "eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4",
+            "expectedPublicInputsLen": 88,
+            "expectedC6FoldKeyHash": "0x24a4fd650eb735a3dea41574e717caf90c1f582f24ca96694bc0c9a70b901c43",
+            "expectedC7KeyHash": "0x251e54cf7e120bacf1f01f767e3606a8c75bc44d7d1cd3afb2c294896312e593"
           },
           {
-            "verifier": "eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023",
-            "expectedPublicInputsLen": 21,
-            "expectedNodesFoldKeyHash": "0x03157278dbf82a18c66ff0f965ce1cec1abde36cc4fa980abf897885418569fc",
-            "expectedC5KeyHash": "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2"
+            "verifier": "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F",
+            "expectedPublicInputsLen": 73,
+            "expectedC6FoldKeyHash": "0x15088b65089d1a01fff6e3200c6e02e9eed4bbd70fe76243c6359975808fff36",
+            "expectedC7KeyHash": "0x095257b85826689a4ea081ed1bdd52ecb6d2115950b395244f5464b5b83d905b"
           },
           {
-            "verifier": "eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4",
-            "expectedPublicInputsLen": 12,
-            "expectedNodesFoldKeyHash": "0x1395f79a5789ab0eb02b020681dbc9a3726c04b8f1db9431db2f99cb624a1175",
-            "expectedC5KeyHash": "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608"
+            "verifier": "eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577",
+            "expectedPublicInputsLen": 64,
+            "expectedC6FoldKeyHash": "0x2434af9a7886541a693a064187a46c31cdae181757174f4b2d94a25326f9cee4",
+            "expectedC7KeyHash": "0x273cd303b95c702986695d430c6d173a367658cb15c562503abab1856e379e97"
           }
-        ]
+        ],
+        "threshold": 9
       },
       "fieldMeta": {
         "routes": {
           "description": "Per-committee-size verifiers with the public-input length and verification-key hashes each one enforces.",
           "type": "CODE_CHANGE"
         },
-        "h": {
-          "description": "Default honest-node count reported to the coordinator for the active committee configuration.",
+        "threshold": {
+          "description": "Default decryption-share threshold reported to the coordinator for the active committee configuration.",
           "type": "RISK_PARAMETER"
         }
       },
       "implementationNames": {
-        "eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b": "BfvPkVerifierRouter"
+        "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702": "BfvDecryptionVerifierRouter"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "BfvDecryptionVerifier",
-      "address": "eth:0x43c65d641A693962c942407A2834A7d923cEE1d8",
+      "address": "eth:0x3b62d921EFdbc295B017fAb9Ba8a521457F037d3",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "OpenVmBfvCiphertextVerifier",
+      "address": "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E",
       "type": "Contract",
-      "template": "interfold/BfvDecryptionVerifier",
+      "template": "interfold/OpenVmBfvCiphertextVerifier",
       "sourceHashes": [
-        "0xc1aedbd9da3b976869bcfb8c15300a78e4ec776c82148f8e6b56b51d5d717112"
+        "0xdccfc8304f0c6bbcff6752be32763598675d89e5b0269f503c5bc7a8f4bb0896"
       ],
       "proxyType": "immutable",
-      "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
+      "description": "Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569879,
-      "sinceBlock": 26156595,
+      "sinceTimestamp": 1795795619,
+      "sinceBlock": 26507634,
       "values": {
         "$immutable": true,
-        "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-        "circuitVerifier": "eth:0xC590b979c9BDA89f87443EBE134321272a5dD013",
-        "expectedC6FoldKeyHash": "0x19e2236581e878959319a14a31f251030e04af5696806330dd9615ae80192fa4",
-        "expectedC7KeyHash": "0x0584dc38705e18d40b2cdeff7f7419e3aa2be4c2822a2fa202a7cf79fc8ec665",
-        "threshold": 9
+        "imageId": "0xf810ab105e2397c44571e876baf278fc55de8202d460dcc97fdbec067c9af06f",
+        "openVmVerifier": "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330"
       },
       "fieldMeta": {
-        "circuitVerifier": {
-          "description": "Generated onchain verifier for the BFV threshold-decryption proof.",
+        "imageId": {
+          "description": "Immutable OpenVM guest image ID accepted as the encrypted-computation program. It must equal the image ID of the OpenVM receipt verifier.",
           "type": "CODE_CHANGE"
         },
-        "ciphernodeRegistry": {
-          "description": "Immutable committee and public-key source against which decryption proofs are checked."
-        },
-        "threshold": {
-          "description": "Immutable number of decryption shares required by this proof circuit.",
-          "type": "RISK_PARAMETER"
-        },
-        "expectedC6FoldKeyHash": {
-          "description": "Immutable hash binding the accepted C6-fold verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedC7KeyHash": {
-          "description": "Immutable hash binding the accepted C7 verification key.",
-          "type": "CODE_CHANGE"
+        "openVmVerifier": {
+          "description": "Immutable OpenVM receipt verifier used to validate computation proofs."
         }
       },
       "implementationNames": {
-        "eth:0x43c65d641A693962c942407A2834A7d923cEE1d8": "BfvDecryptionVerifier"
+        "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E": "OpenVmBfvCiphertextVerifier"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1536,9 +1516,47 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "name": "DecryptionAggregatorVerifier",
+      "address": "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9",
+      "type": "Contract",
+      "template": "interfold/DecryptionAggregatorVerifier",
+      "sourceHashes": [
+        "0x8155694379e2000e961a454628287005fca3129a5a1c33c1db02b19831792f94"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798079,
+      "sinceBlock": 26507839,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9": "DecryptionAggregatorVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "DkgAggregatorVerifier",
+      "address": "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564",
+      "type": "Contract",
+      "template": "interfold/DkgAggregatorVerifier",
+      "sourceHashes": [
+        "0xfb3500de6670fa7946c2b4e830df2fc4c41dda196e3b9b5c6d5d1a9931598e2f"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798163,
+      "sinceBlock": 26507846,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564": "DkgAggregatorVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "CRISPProgramV2",
@@ -1677,7 +1695,7 @@
     },
     {
       "name": "BfvPkVerifier",
-      "address": "eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4",
+      "address": "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd",
       "type": "Contract",
       "template": "interfold/BfvPkVerifier",
       "sourceHashes": [
@@ -1686,14 +1704,14 @@
       "proxyType": "immutable",
       "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570047,
-      "sinceBlock": 26156609,
+      "sinceTimestamp": 1795798187,
+      "sinceBlock": 26507848,
       "values": {
         "$immutable": true,
-        "circuitVerifier": "eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc",
-        "expectedC5KeyHash": "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608",
-        "expectedNodesFoldKeyHash": "0x1395f79a5789ab0eb02b020681dbc9a3726c04b8f1db9431db2f99cb624a1175",
-        "h": 2
+        "circuitVerifier": "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564",
+        "expectedC5KeyHash": "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2",
+        "expectedNodesFoldKeyHash": "0x2d4e6c1723ca41e27204145694b1eddd76743ff5adf41db3a92051a8126a7543",
+        "h": 5
       },
       "fieldMeta": {
         "circuitVerifier": {
@@ -1714,7 +1732,7 @@
         }
       },
       "implementationNames": {
-        "eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4": "BfvPkVerifier"
+        "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd": "BfvPkVerifier"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1722,49 +1740,6 @@
       "address": "eth:0x5BA3ef7913D6dD46e2b4EBd8A05eF4615ae8Be5B",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "BfvPkVerifier",
-      "address": "eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE",
-      "type": "Contract",
-      "template": "interfold/BfvPkVerifier",
-      "sourceHashes": [
-        "0x13506be90fff7c3922e3b110f61dcfe0114bdaeda4e9e883448e30f4969cd771"
-      ],
-      "proxyType": "immutable",
-      "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569867,
-      "sinceBlock": 26156594,
-      "values": {
-        "$immutable": true,
-        "circuitVerifier": "eth:0x7987EF7cd79478Ee1ed51A279eEF46D2996a793c",
-        "expectedC5KeyHash": "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230",
-        "expectedNodesFoldKeyHash": "0x2413c33fcd06960633608db78b6d2f9f00ef4613ffd511c387ffb6d89d6c8787",
-        "h": 14
-      },
-      "fieldMeta": {
-        "circuitVerifier": {
-          "description": "Generated onchain verifier for the BFV distributed-key-generation proof.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedNodesFoldKeyHash": {
-          "description": "Immutable hash binding the accepted nodes-fold verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedC5KeyHash": {
-          "description": "Immutable hash binding the accepted C5 verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "h": {
-          "description": "Immutable circuit parameter used by the BFV public-key proof.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE": "BfvPkVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x5cFc8841C3fBb3CA8dCb2BfBD3a39a98dE5B942a",
@@ -1790,6 +1765,23 @@
       "address": "eth:0x630B9c418aCb02829E34F2E0B7948b4A9c92e05F",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "CrispBallotVerifierV4",
+      "address": "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xd531419b4e58a400f4849679ead85002214088730aeebc7679d12e3be5645a33"
+      ],
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795795667,
+      "sinceBlock": 26507638,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "HonkVerifier"
+      }
     },
     {
       "name": "InterfoldGovCore",
@@ -2426,7 +2418,7 @@
       "values": {
         "$immutable": true,
         "checkpoints": "eth:0xDbCaeec5B040A134314FfD43aA2ca0D16006f963",
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
@@ -2466,6 +2458,49 @@
         "eth:0x6Cd2976AD3d908E503c6D93A5E010392E25DcFB6": "BondedVotes"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "BfvPkVerifier",
+      "address": "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251",
+      "type": "Contract",
+      "template": "interfold/BfvPkVerifier",
+      "sourceHashes": [
+        "0x13506be90fff7c3922e3b110f61dcfe0114bdaeda4e9e883448e30f4969cd771"
+      ],
+      "proxyType": "immutable",
+      "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798091,
+      "sinceBlock": 26507840,
+      "values": {
+        "$immutable": true,
+        "circuitVerifier": "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3",
+        "expectedC5KeyHash": "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230",
+        "expectedNodesFoldKeyHash": "0x17b002f053d62232c9ab712565f92b5736ce66caed96316ac47f2c4ba93b6a55",
+        "h": 14
+      },
+      "fieldMeta": {
+        "circuitVerifier": {
+          "description": "Generated onchain verifier for the BFV distributed-key-generation proof.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedNodesFoldKeyHash": {
+          "description": "Immutable hash binding the accepted nodes-fold verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedC5KeyHash": {
+          "description": "Immutable hash binding the accepted C5 verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "h": {
+          "description": "Immutable circuit parameter used by the BFV public-key proof.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251": "BfvPkVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "CrispBallotVerifier",
@@ -2516,7 +2551,7 @@
         ],
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
-        "currentExitingAmount": "6334264046833603832133211",
+        "currentExitingAmount": "6700009495960025592346565",
         "curve": "eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "decimals": 18,
@@ -2532,8 +2567,8 @@
         "SPLIT_WHITELIST_ANY_ADDRESS": "eth:0x89203EDb30c2eCF12612E709afB87C85a170dA0a",
         "SWEEPER_ROLE": "0xfdecf383ad5026ade6d21db07b04781efb7ede2811d8b5fe299044cc4bb91fc9",
         "token": "eth:0xE172e9B6cfBeeB5593bDcE3f077356FDb33af904",
-        "totalLocked": "15042851538166981613048491",
-        "totalVotingPower": "8708587491333377780915280",
+        "totalLocked": "14025516982789597903378658",
+        "totalVotingPower": "7325507486829572311032093",
         "voter": "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0"
       },
       "fieldMeta": {
@@ -2709,25 +2744,6 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "DecryptionAggregatorVerifier",
-      "address": "eth:0x769C243b712aD4D844bCbAed3981F7C24fA64Ada",
-      "type": "Contract",
-      "template": "interfold/DecryptionAggregatorVerifier",
-      "sourceHashes": [
-        "0xdc107e88edafdb9413343d11ed4180890968688ff843d7aa642441721464115e"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569951,
-      "sinceBlock": 26156601,
-      "values": { "$immutable": true },
-      "implementationNames": {
-        "eth:0x769C243b712aD4D844bCbAed3981F7C24fA64Ada": "DecryptionAggregatorVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "address": "eth:0x76f3491D36138450F957b03F657dDa258Ad4c0E7",
       "type": "EOA",
       "proxyType": "EOA"
@@ -2738,21 +2754,49 @@
       "proxyType": "EOA"
     },
     {
-      "name": "DkgAggregatorVerifier",
-      "address": "eth:0x7987EF7cd79478Ee1ed51A279eEF46D2996a793c",
+      "name": "BfvDecryptionVerifier",
+      "address": "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F",
       "type": "Contract",
-      "template": "interfold/DkgAggregatorVerifier",
+      "template": "interfold/BfvDecryptionVerifier",
       "sourceHashes": [
-        "0x7247b5dae046178757479440a1d261a367d3960ad0980ebebae9a90c60ea552e"
+        "0x104b898312fa3d13f681704dc45b3a709b3444bc54de31c6c8825924e4e37635"
       ],
       "proxyType": "immutable",
-      "description": "Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.",
+      "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791566231,
-      "sinceBlock": 26156292,
-      "values": { "$immutable": true },
+      "sinceTimestamp": 1795798199,
+      "sinceBlock": 26507849,
+      "values": {
+        "$immutable": true,
+        "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
+        "circuitVerifier": "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19",
+        "expectedC6FoldKeyHash": "0x15088b65089d1a01fff6e3200c6e02e9eed4bbd70fe76243c6359975808fff36",
+        "expectedC7KeyHash": "0x095257b85826689a4ea081ed1bdd52ecb6d2115950b395244f5464b5b83d905b",
+        "threshold": 4
+      },
+      "fieldMeta": {
+        "circuitVerifier": {
+          "description": "Generated onchain verifier for the BFV threshold-decryption proof.",
+          "type": "CODE_CHANGE"
+        },
+        "ciphernodeRegistry": {
+          "description": "Immutable committee and public-key source against which decryption proofs are checked."
+        },
+        "threshold": {
+          "description": "Immutable number of decryption shares required by this proof circuit.",
+          "type": "RISK_PARAMETER"
+        },
+        "expectedC6FoldKeyHash": {
+          "description": "Immutable hash binding the accepted C6-fold verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedC7KeyHash": {
+          "description": "Immutable hash binding the accepted C7 verification key.",
+          "type": "CODE_CHANGE"
+        }
+      },
       "implementationNames": {
-        "eth:0x7987EF7cd79478Ee1ed51A279eEF46D2996a793c": "DkgAggregatorVerifier"
+        "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F": "BfvDecryptionVerifier"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -2955,56 +2999,13 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 62,
+        "nonce": 64,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
         "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593": "SafeProxy",
         "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": "Safe"
       }
-    },
-    {
-      "name": "BfvPkVerifier",
-      "address": "eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023",
-      "type": "Contract",
-      "template": "interfold/BfvPkVerifier",
-      "sourceHashes": [
-        "0x13506be90fff7c3922e3b110f61dcfe0114bdaeda4e9e883448e30f4969cd771"
-      ],
-      "proxyType": "immutable",
-      "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791569963,
-      "sinceBlock": 26156602,
-      "values": {
-        "$immutable": true,
-        "circuitVerifier": "eth:0x0a4D70bBD4e71b9e515Efc417F423c64D85197cb",
-        "expectedC5KeyHash": "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2",
-        "expectedNodesFoldKeyHash": "0x03157278dbf82a18c66ff0f965ce1cec1abde36cc4fa980abf897885418569fc",
-        "h": 5
-      },
-      "fieldMeta": {
-        "circuitVerifier": {
-          "description": "Generated onchain verifier for the BFV distributed-key-generation proof.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedNodesFoldKeyHash": {
-          "description": "Immutable hash binding the accepted nodes-fold verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "expectedC5KeyHash": {
-          "description": "Immutable hash binding the accepted C5 verification key.",
-          "type": "CODE_CHANGE"
-        },
-        "h": {
-          "description": "Immutable circuit parameter used by the BFV public-key proof.",
-          "type": "CODE_CHANGE"
-        }
-      },
-      "implementationNames": {
-        "eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023": "BfvPkVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0x8DEeF8799921D549BAC469aD6d37912DBeB2432a",
@@ -3037,7 +3038,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "DELEGATION_ADMIN_ROLE": "0xc4a19b785a540c2c44664ee81553e51ce4d2ff785f770bea0ef0e33e9fc2e896",
@@ -3268,7 +3269,7 @@
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "requiredNodeGeneration": 2,
-        "requiredProtocolVersion": 8
+        "requiredProtocolVersion": 10
       },
       "fieldMeta": {
         "owner": {
@@ -3637,6 +3638,96 @@
       "proxyType": "EOA"
     },
     {
+      "name": "CRISPProgramV4",
+      "address": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+      "type": "Contract",
+      "template": "interfold/CRISPProgramOpenVm",
+      "sourceHashes": [
+        "0xc3acadc94c3a6d538c224bd7ba2d20fbed5b79381430711a385ea2c0ddeab827"
+      ],
+      "proxyType": "immutable",
+      "description": "CRISP encrypted-ballot E3 application. It verifies ballot eligibility and encryption proofs, commits ciphertext inputs, checks that an OpenVM tally proof is bound to its input root and parameters, and decodes the threshold-decrypted tally.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795795727,
+      "sinceBlock": 26507643,
+      "values": {
+        "$immutable": true,
+        "availabilityFinalizationWindow": 10800,
+        "ballotVerifier": "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6",
+        "constructorArgs": {
+          "_initialOwner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
+          "_openVmVerifier": "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330",
+          "_honkVerifier": "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6",
+          "_onchainHonkVerifier": "eth:0xfA711e5fc9de0088491c5021821116a0999da286",
+          "_dataAvailabilityVerifier": "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D",
+          "_availabilityFinalizationWindow": "10800",
+          "_inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+          "_imageId": "0xf810ab105e2397c44571e876baf278fc55de8202d460dcc97fdbec067c9af06f"
+        },
+        "dataAvailabilityVerifier": "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "CRISP",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "ENCRYPTION_SCHEME_ID": "0x2c2a814a0495f913a3a312fc4771e37552bc14f8a2d4075a08122d356f0849c6",
+        "imageId": "0xf810ab105e2397c44571e876baf278fc55de8202d460dcc97fdbec067c9af06f",
+        "INPUT_AVAILABILITY_ATTESTATION_TTL": 600,
+        "INPUT_AVAILABILITY_TYPEHASH": "0x0ef694fb5d94f599d7d0df06cd7107089ff602e1780eb83f71819ce33dfd8cd1",
+        "inputAvailabilitySigner": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+        "interfold": "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715",
+        "MAX_INPUTS_PER_ROUND": 100000,
+        "MIN_VOTING_DURATION": 3600,
+        "onchainBallotVerifier": "eth:0xfA711e5fc9de0088491c5021821116a0999da286",
+        "openVmVerifier": "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330",
+        "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
+        "TREE_DEPTH": 20
+      },
+      "fieldMeta": {
+        "owner": {
+          "description": "Account controlling application-level proof configuration and requester-supplied census roots.",
+          "type": "PERMISSION"
+        },
+        "interfold": { "description": "Bound E3 coordinator." },
+        "openVmVerifier": {
+          "description": "Application-level OpenVM receipt verifier. The owner can replace it.",
+          "type": "CODE_CHANGE"
+        },
+        "imageId": {
+          "description": "Application-level OpenVM image ID, copied from the receipt verifier. It must agree with the protocol ciphertext verifier for successful completion.",
+          "type": "CODE_CHANGE"
+        },
+        "dataAvailabilityVerifier": {
+          "description": "Immutable verifier of the proof-backed data availability attestation for ballot inputs.",
+          "type": "CODE_CHANGE"
+        },
+        "inputAvailabilitySigner": {
+          "description": "Immutable signer whose attestations vouch for ballot input availability.",
+          "type": "PERMISSION"
+        },
+        "availabilityFinalizationWindow": {
+          "description": "Immutable window after voting in which input availability must be finalized.",
+          "type": "RISK_PARAMETER"
+        },
+        "ballotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds whose voters are listed in a Merkle tree.",
+          "type": "CODE_CHANGE"
+        },
+        "onchainBallotVerifier": {
+          "description": "Immutable verifier of ballot proofs for rounds that read voting power from the token at the snapshot, as Interfold governance votes do.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": "CRISPProgram"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xA2bA6A63335cdB2789b0e636987Ce12C3D44662a",
       "type": "EOA",
       "proxyType": "EOA"
@@ -3647,14 +3738,107 @@
       "proxyType": "EOA"
     },
     {
+      "name": "AvailVectorXDataAvailabilityVerifier",
+      "address": "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D",
+      "type": "Contract",
+      "template": "interfold/AvailVectorXDataAvailabilityVerifier",
+      "sourceHashes": [
+        "0x2caf22863464e74bad406713b9c50f9365d72475453b8600bf9f88d42e81f531"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable verifier of Avail blob inclusion used by the CRISP program to attest that encrypted ballot inputs were published. It checks inclusion proofs against the Avail bridge and VectorX light-client contracts fixed at deployment.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795795715,
+      "sinceBlock": 26507642,
+      "values": {
+        "$immutable": true,
+        "bridge": "eth:0x054fd961708D8E2B9c10a63F6157c74458889F0a",
+        "vectorx": "eth:0x02993cdC11213985b9B13224f3aF289F03bf298d"
+      },
+      "fieldMeta": {
+        "bridge": {
+          "description": "Avail bridge contract used for blob attestation lookups. The external Avail deployment is outside this discovery perimeter."
+        },
+        "vectorx": {
+          "description": "Avail VectorX light-client contract whose data roots anchor the inclusion proofs. The external Avail deployment is outside this discovery perimeter."
+        }
+      },
+      "implementationNames": {
+        "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D": "AvailVectorXDataAvailabilityVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xA8C3c4B6aE7f31193057A6d8833980853Ef71f85",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
+      "name": "DecryptionAggregatorVerifier",
+      "address": "eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454",
+      "type": "Contract",
+      "template": "interfold/DecryptionAggregatorVerifier",
+      "sourceHashes": [
+        "0x1dff96f1a9cbf3f5c319858a457bd39a3a9607fdf852ac79510264e998a4d8e5"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798259,
+      "sinceBlock": 26507854,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454": "DecryptionAggregatorVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xAF062fC363c3AE910ec76676346f798792bEB851",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "OpenVmReceiptVerifier",
+      "address": "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330",
+      "type": "Contract",
+      "template": "interfold/OpenVmReceiptVerifier",
+      "sourceHashes": [
+        "0x998dd40bdeeba60c8b1998006b3f8f81afbea53b89c700405febe28d85ae2c3d"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795795607,
+      "sinceBlock": 26507633,
+      "values": {
+        "$immutable": true,
+        "appExeCommit": "0x0018def64b32f6e0a829d166ebe017c8a766f0547ee002d686929b51f2bdd4d4",
+        "appVmCommit": "0x009034802c4d22df352e22772fc613453a77e387b95479ef296bbef78edc588a",
+        "IMAGE_DOMAIN": "0xdf1553954242540219e25976ce26bf8028509fbf538e020305e4056cdc3bee7b",
+        "imageId": "0xf810ab105e2397c44571e876baf278fc55de8202d460dcc97fdbec067c9af06f",
+        "verifier": "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904"
+      },
+      "fieldMeta": {
+        "verifier": {
+          "description": "Immutable generated OpenVM Halo2 verifier that checks the proof."
+        },
+        "appExeCommit": {
+          "description": "Immutable commitment to the OpenVM guest executable whose execution the proof attests.",
+          "type": "CODE_CHANGE"
+        },
+        "appVmCommit": {
+          "description": "Immutable commitment to the OpenVM VM configuration the guest runs on.",
+          "type": "CODE_CHANGE"
+        },
+        "imageId": {
+          "description": "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330": "OpenVmReceiptVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0xAF92b142F15eb873f7D1d9F05c8c9b1855698249",
@@ -3702,117 +3886,6 @@
       "address": "eth:0xBB3f49DED0EdE92ba3C9247A93E925770ac68671",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "DkgAggregatorVerifier",
-      "address": "eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc",
-      "type": "Contract",
-      "template": "interfold/DkgAggregatorVerifier",
-      "sourceHashes": [
-        "0xc9ff24a653d24509d474fbc4f7460b6af9f813dc81340d7608940131f13a9e27"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable generated Honk verifier for the BFV distributed-key-generation aggregation circuit.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570023,
-      "sinceBlock": 26156607,
-      "values": { "$immutable": true },
-      "implementationNames": {
-        "eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc": "DkgAggregatorVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "BfvDecryptionVerifierRouter",
-      "address": "eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE",
-      "type": "Contract",
-      "template": "interfold/BfvDecryptionVerifierRouter",
-      "sourceHashes": [
-        "0x29ea02453bced641af8094bb05e86e4d7d11dc6ae4f8d2221bc82ee5295c0ad0"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570083,
-      "sinceBlock": 26156612,
-      "values": {
-        "$immutable": true,
-        "routeAt": [
-          [
-            "eth:0x43c65d641A693962c942407A2834A7d923cEE1d8",
-            88,
-            "0x19e2236581e878959319a14a31f251030e04af5696806330dd9615ae80192fa4",
-            "0x0584dc38705e18d40b2cdeff7f7419e3aa2be4c2822a2fa202a7cf79fc8ec665"
-          ],
-          [
-            "eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5",
-            73,
-            "0x19c89e27648c081865104ee23ecffdbc1065fe36e241dac95a8813fe9da55857",
-            "0x173fd38d9a28fb727de56110dc12c9ce31f33677f6c5301a6b71f8ab6347159d"
-          ],
-          [
-            "eth:0x31715a243b80484629040592Eaff619729E98B39",
-            64,
-            "0x04a9c1b23d71dc7fc4ca6f7547b4b63a81ee7abe8df359bc30b49d868a396bb1",
-            "0x1aa19b5c1c7fe5b1c0a24b00fc9206eb0588079656d231a2497dcf21439e798d"
-          ]
-        ],
-        "routeCount": 3,
-        "routes": [
-          {
-            "verifier": "eth:0x43c65d641A693962c942407A2834A7d923cEE1d8",
-            "expectedPublicInputsLen": 88,
-            "expectedC6FoldKeyHash": "0x19e2236581e878959319a14a31f251030e04af5696806330dd9615ae80192fa4",
-            "expectedC7KeyHash": "0x0584dc38705e18d40b2cdeff7f7419e3aa2be4c2822a2fa202a7cf79fc8ec665"
-          },
-          {
-            "verifier": "eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5",
-            "expectedPublicInputsLen": 73,
-            "expectedC6FoldKeyHash": "0x19c89e27648c081865104ee23ecffdbc1065fe36e241dac95a8813fe9da55857",
-            "expectedC7KeyHash": "0x173fd38d9a28fb727de56110dc12c9ce31f33677f6c5301a6b71f8ab6347159d"
-          },
-          {
-            "verifier": "eth:0x31715a243b80484629040592Eaff619729E98B39",
-            "expectedPublicInputsLen": 64,
-            "expectedC6FoldKeyHash": "0x04a9c1b23d71dc7fc4ca6f7547b4b63a81ee7abe8df359bc30b49d868a396bb1",
-            "expectedC7KeyHash": "0x1aa19b5c1c7fe5b1c0a24b00fc9206eb0588079656d231a2497dcf21439e798d"
-          }
-        ],
-        "threshold": 9
-      },
-      "fieldMeta": {
-        "routes": {
-          "description": "Per-committee-size verifiers with the public-input length and verification-key hashes each one enforces.",
-          "type": "CODE_CHANGE"
-        },
-        "threshold": {
-          "description": "Default decryption-share threshold reported to the coordinator for the active committee configuration.",
-          "type": "RISK_PARAMETER"
-        }
-      },
-      "implementationNames": {
-        "eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE": "BfvDecryptionVerifierRouter"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "DecryptionAggregatorVerifier",
-      "address": "eth:0xbe012465a45179170cFb863405427f8ecAcb5C80",
-      "type": "Contract",
-      "template": "interfold/DecryptionAggregatorVerifier",
-      "sourceHashes": [
-        "0xd6f966756381a04b4a08d60153dd17bc71ca35d6ecf4d85931861715558d57fa"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791570035,
-      "sinceBlock": 26156608,
-      "values": { "$immutable": true },
-      "implementationNames": {
-        "eth:0xbe012465a45179170cFb863405427f8ecAcb5C80": "DecryptionAggregatorVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0xBf11E6B5be2ff90CDC6860BAe7941e44aa52DEc3",
@@ -3866,7 +3939,7 @@
       "sinceBlock": 25786372,
       "values": {
         "$immutable": true,
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "eip712Domain": {
@@ -3880,7 +3953,7 @@
         },
         "name": "Interfold Ticket Token",
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
-        "payableBalance": "190000000000000000000000",
+        "payableBalance": "77000000000000000000000",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "pendingRegistry": "eth:0x0000000000000000000000000000000000000000",
         "pendingRegistryActivationTime": 0,
@@ -3888,7 +3961,7 @@
         "REGISTRY_CHANGE_DELAY": 86400,
         "registryLocked": true,
         "symbol": "tFOLD",
-        "totalSupply": "215000000000000000000000",
+        "totalSupply": "178000000000000000000000",
         "underlying": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
       },
       "fieldMeta": {
@@ -4044,25 +4117,6 @@
       "proxyType": "EOA"
     },
     {
-      "name": "DecryptionAggregatorVerifier",
-      "address": "eth:0xC590b979c9BDA89f87443EBE134321272a5dD013",
-      "type": "Contract",
-      "template": "interfold/DecryptionAggregatorVerifier",
-      "sourceHashes": [
-        "0xad196b015e725e72b5b8ccbd95938b4a6e7fcdc147220a8eec0f1d9d8f653dd8"
-      ],
-      "proxyType": "immutable",
-      "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
-      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
-      "sinceTimestamp": 1791566243,
-      "sinceBlock": 26156293,
-      "values": { "$immutable": true },
-      "implementationNames": {
-        "eth:0xC590b979c9BDA89f87443EBE134321272a5dD013": "DecryptionAggregatorVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "name": "RandomnessProvider",
       "address": "eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00",
       "type": "Contract",
@@ -4141,7 +4195,7 @@
       "template": "interfold/CiphernodeRegistry",
       "sourceHashes": [
         "0x3335d1c5141feebb2c3729ab3dc2810d3d9196ee836d49c75be1c2b800a77d81",
-        "0x15fc7691fe2aef9e081c0a4c84c36701c7f1777903a9cd07d2598b200a683055"
+        "0x970e3a9064051b67a198ac465a5de7215cfd2c84ee5a40d4cb22423ae3f14dce"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.",
@@ -4158,7 +4212,7 @@
       "sinceBlock": 25786378,
       "values": {
         "$admin": "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7",
-        "$implementation": "eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A",
+        "$implementation": "eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7",
         "$pastUpgrades": [
           [
             "2026-08-19T03:10:59.000Z",
@@ -4179,9 +4233,14 @@
             "2026-09-24T18:43:35.000Z",
             "0x8e6d53a9137ad0cb441aef11b4752abfa936258661668d1b2692bf6c2678b4a2",
             ["eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A"]
+          ],
+          [
+            "2026-11-30T15:37:47.000Z",
+            "0x9fbd375e544da9950376138ebc036799891cb466d1260ba11fc14efd0e59fe5c",
+            ["eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7"]
           ]
         ],
-        "$upgradeCount": 4,
+        "$upgradeCount": 5,
         "ACCUSATION_VOTE_VALIDITY_TIMELOCK": 172800,
         "accusationVoteValidity": 1800,
         "bondingRegistry": "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F",
@@ -4197,7 +4256,7 @@
         "MAX_COMMITTEE_PUBLIC_KEY_BYTES": 524288,
         "MAX_SORTITION_SUBMISSION_WINDOW": 86400,
         "MIN_SORTITION_SUBMISSION_WINDOW": 60,
-        "numCiphernodes": 47,
+        "numCiphernodes": 45,
         "owner": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "pendingAccusationVoteValidity": 0,
         "pendingAccusationVoteValidityAt": 0,
@@ -4248,20 +4307,18 @@
           "eth:0xDb78ebaB8597AF977B686E540DCe734E613Eba88",
           "eth:0x86Ab0b3C4A36cAB3037d750C850D660cE710e2a1",
           "eth:0x516C12B6D622A62166bDe3580628d6d23ae5b310",
-          "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178",
           "eth:0x6073Be0C811884Aa8d1185C4Fe695b3f37e588C5",
           "eth:0x97c4CD466A0c3ff2dBa262DfE8dd796fb240fD28",
-          "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8",
           "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871",
           "eth:0x4A63207154B6d6722D2060e5103B2b82e4529984",
           "eth:0x492042B12c06F8bAf60557C4555ef29A5950860E"
         ],
-        "root": "21594261018907075323824042024149102026898372947400083313066101479958231417311",
+        "root": "5292195130520938407038418242440889855016219815628148819089044167142824170922",
         "slashingManager": "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4",
         "sortitionSubmissionWindow": 600,
         "TREE_DEPTH": 20,
         "treeSize": 75,
-        "unreleasedCommitteeCount": 1
+        "unreleasedCommitteeCount": 0
       },
       "fieldMeta": {
         "owner": {
@@ -4312,7 +4369,7 @@
       },
       "implementationNames": {
         "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7": "TransparentUpgradeableProxy",
-        "eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A": "CiphernodeRegistryOwnable"
+        "eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7": "CiphernodeRegistryOwnable"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -4360,22 +4417,22 @@
         "CLOCK_ADMIN_ROLE": "0x440d025ee487c9fe654894f3750aeb18132e334d52d7a9c0a3f6a5c77450a9b5",
         "currentEpoch": 1484,
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
-        "elapsedInEpoch": 392483,
+        "elapsedInEpoch": 1157519,
         "epochDuration": 1209600,
-        "epochNextCheckpointIn": 212317,
-        "epochNextCheckpointTs": 1795651200,
-        "epochPrevCheckpointElapsed": 392483,
-        "epochPrevCheckpointTs": 1795046400,
-        "epochStartsIn": 817117,
+        "epochNextCheckpointIn": 52081,
+        "epochNextCheckpointTs": 1796256000,
+        "epochPrevCheckpointElapsed": 552719,
+        "epochPrevCheckpointTs": 1795651200,
+        "epochStartsIn": 52081,
         "epochStartTs": 1796256000,
-        "epochVoteEndsIn": 208717,
-        "epochVoteEndTs": 1795647600,
-        "epochVoteStartsIn": 0,
-        "epochVoteStartTs": 1795438883,
+        "epochVoteEndsIn": 0,
+        "epochVoteEndTs": 1796203919,
+        "epochVoteStartsIn": 55681,
+        "epochVoteStartTs": 1796259600,
         "implementation": "eth:0xEC0162045B44C5506954E3A04dbbcdfe39f64f21",
         "voteDuration": 604800,
         "voteWindowBuffer": 3600,
-        "votingActive": true
+        "votingActive": false
       },
       "fieldMeta": {
         "dao": {
@@ -4519,6 +4576,79 @@
       "proxyType": "EOA"
     },
     {
+      "name": "BfvPkVerifierRouter",
+      "address": "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136",
+      "type": "Contract",
+      "template": "interfold/BfvPkVerifierRouter",
+      "sourceHashes": [
+        "0xf97d70fa671a2cb5596352dfa974e2a3b451d984eaf5106f2757ae20b0522b9f"
+      ],
+      "proxyType": "immutable",
+      "description": "Immutable router for BFV distributed-key-generation proofs. It forwards each proof to the per-committee-size BfvPkVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798307,
+      "sinceBlock": 26507858,
+      "values": {
+        "$immutable": true,
+        "h": 14,
+        "routeAt": [
+          [
+            "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251",
+            48,
+            "0x17b002f053d62232c9ab712565f92b5736ce66caed96316ac47f2c4ba93b6a55",
+            "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230"
+          ],
+          [
+            "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd",
+            21,
+            "0x2d4e6c1723ca41e27204145694b1eddd76743ff5adf41db3a92051a8126a7543",
+            "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2"
+          ],
+          [
+            "eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6",
+            12,
+            "0x12f5eac73e6e46f13c8f76814b9a2e341f047c9db9a1590affafdba61cc6569f",
+            "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608"
+          ]
+        ],
+        "routeCount": 3,
+        "routes": [
+          {
+            "verifier": "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251",
+            "expectedPublicInputsLen": 48,
+            "expectedNodesFoldKeyHash": "0x17b002f053d62232c9ab712565f92b5736ce66caed96316ac47f2c4ba93b6a55",
+            "expectedC5KeyHash": "0x278a97248a55fb9e7b79c98255c6082bb3fa989c6dad65163e20cc89f12dc230"
+          },
+          {
+            "verifier": "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd",
+            "expectedPublicInputsLen": 21,
+            "expectedNodesFoldKeyHash": "0x2d4e6c1723ca41e27204145694b1eddd76743ff5adf41db3a92051a8126a7543",
+            "expectedC5KeyHash": "0x22b80edd65add3a454b4f3dd09205c20234e1dceee9eaa083e8f324df64f4fe2"
+          },
+          {
+            "verifier": "eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6",
+            "expectedPublicInputsLen": 12,
+            "expectedNodesFoldKeyHash": "0x12f5eac73e6e46f13c8f76814b9a2e341f047c9db9a1590affafdba61cc6569f",
+            "expectedC5KeyHash": "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608"
+          }
+        ]
+      },
+      "fieldMeta": {
+        "routes": {
+          "description": "Per-committee-size verifiers with the public-input length and verification-key hashes each one enforces.",
+          "type": "CODE_CHANGE"
+        },
+        "h": {
+          "description": "Default honest-node count reported to the coordinator for the active committee configuration.",
+          "type": "RISK_PARAMETER"
+        }
+      },
+      "implementationNames": {
+        "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136": "BfvPkVerifierRouter"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xd698bC33a4A98a019881c6e2664f1dAc62c4B3B5",
       "type": "EOA",
       "sourceHashes": [
@@ -4558,11 +4688,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0xDa1D20efb36e7F3bb47CEDbF471feB099051e717",
       "type": "EOA",
       "proxyType": "EOA"
@@ -4588,7 +4713,7 @@
       "sinceBlock": 25786391,
       "values": {
         "$immutable": true,
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "registry": "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F"
       },
@@ -4735,7 +4860,7 @@
         "CCA_END": 1783692000,
         "CCA_START": 1783346400,
         "CLAIM_SOURCE": "eth:0x687Cc38d8279dF3352b64cF3EC1fe8e033933595",
-        "clock": 1795438883,
+        "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -4828,6 +4953,53 @@
       "proxyType": "EOA"
     },
     {
+      "name": "BfvDecryptionVerifier",
+      "address": "eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4",
+      "type": "Contract",
+      "template": "interfold/BfvDecryptionVerifier",
+      "sourceHashes": [
+        "0x104b898312fa3d13f681704dc45b3a709b3444bc54de31c6c8825924e4e37635"
+      ],
+      "proxyType": "immutable",
+      "description": "Threshold-decryption proof wrapper. It checks the generated circuit proof and binds its parties and public-key context to the committee recorded by CiphernodeRegistry.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798115,
+      "sinceBlock": 26507842,
+      "values": {
+        "$immutable": true,
+        "ciphernodeRegistry": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
+        "circuitVerifier": "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9",
+        "expectedC6FoldKeyHash": "0x24a4fd650eb735a3dea41574e717caf90c1f582f24ca96694bc0c9a70b901c43",
+        "expectedC7KeyHash": "0x251e54cf7e120bacf1f01f767e3606a8c75bc44d7d1cd3afb2c294896312e593",
+        "threshold": 9
+      },
+      "fieldMeta": {
+        "circuitVerifier": {
+          "description": "Generated onchain verifier for the BFV threshold-decryption proof.",
+          "type": "CODE_CHANGE"
+        },
+        "ciphernodeRegistry": {
+          "description": "Immutable committee and public-key source against which decryption proofs are checked."
+        },
+        "threshold": {
+          "description": "Immutable number of decryption shares required by this proof circuit.",
+          "type": "RISK_PARAMETER"
+        },
+        "expectedC6FoldKeyHash": {
+          "description": "Immutable hash binding the accepted C6-fold verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedC7KeyHash": {
+          "description": "Immutable hash binding the accepted C7 verification key.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4": "BfvDecryptionVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "VotingPowerCurve",
       "address": "eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9",
       "type": "Contract",
@@ -4857,7 +5029,7 @@
         "CURVE_ADMIN_ROLE": "0x065385aea91ea94bccc193b44dcdc1da3bcab7e7328692e0b12cda00df64eac4",
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
-        "globalPointLatestIndex": 170,
+        "globalPointLatestIndex": 197,
         "implementation": "eth:0x59417A78C133a6Fddf8a3b5e751378aF8d42e249",
         "maxTime": 62899200,
         "warmupPeriod": 0
@@ -5096,7 +5268,7 @@
         "LOCK_ADMIN_ROLE": "0x54e26bc44f032b9c63f050973076cd279ea75ee2dceeaee6367075804fd03838",
         "name": "Vote Escrow FOLD",
         "symbol": "veFOLD",
-        "totalSupply": 218,
+        "totalSupply": 198,
         "WHITELIST_ANY_ADDRESS": "eth:0x95A53aa925FDd6f1733830EbB7A586B33CbD4355"
       },
       "fieldMeta": {
@@ -5115,6 +5287,23 @@
         "eth:0x5F8a4394415a7630e715B8eb6F84b73c6172881a": "LockV1_2_0"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "CrispOnchainBallotVerifierV4",
+      "address": "eth:0xfA711e5fc9de0088491c5021821116a0999da286",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xa3f50b75f537f405f262dbf75589b3cfeace4a2343326cd7abc76b9eb1045663"
+      ],
+      "proxyType": "immutable",
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795795703,
+      "sinceBlock": 26507641,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "HonkVerifier"
+      }
     },
     {
       "name": "PublicTokenVoting",
@@ -5237,6 +5426,49 @@
       "proxyType": "EOA"
     },
     {
+      "name": "BfvPkVerifier",
+      "address": "eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6",
+      "type": "Contract",
+      "template": "interfold/BfvPkVerifier",
+      "sourceHashes": [
+        "0x13506be90fff7c3922e3b110f61dcfe0114bdaeda4e9e883448e30f4969cd771"
+      ],
+      "proxyType": "immutable",
+      "description": "BFV public-key proof wrapper. It binds the generated circuit verifier to the expected DKG-fold and C5 verification-key hashes.",
+      "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
+      "sinceTimestamp": 1795798283,
+      "sinceBlock": 26507856,
+      "values": {
+        "$immutable": true,
+        "circuitVerifier": "eth:0x1401edcD846d173822E007404F880d91F898FE53",
+        "expectedC5KeyHash": "0x06b8b089ed341146e56c7a3feca5458eaf002fe9471a473edc8d6f704a0cb608",
+        "expectedNodesFoldKeyHash": "0x12f5eac73e6e46f13c8f76814b9a2e341f047c9db9a1590affafdba61cc6569f",
+        "h": 2
+      },
+      "fieldMeta": {
+        "circuitVerifier": {
+          "description": "Generated onchain verifier for the BFV distributed-key-generation proof.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedNodesFoldKeyHash": {
+          "description": "Immutable hash binding the accepted nodes-fold verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "expectedC5KeyHash": {
+          "description": "Immutable hash binding the accepted C5 verification key.",
+          "type": "CODE_CHANGE"
+        },
+        "h": {
+          "description": "Immutable circuit parameter used by the BFV public-key proof.",
+          "type": "CODE_CHANGE"
+        }
+      },
+      "implementationNames": {
+        "eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6": "BfvPkVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0xFF79709339F5dBCA606c8b9D4940390d61cB4B29",
       "type": "EOA",
       "proxyType": "EOA"
@@ -5338,7 +5570,200 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0x0a4D70bBD4e71b9e515Efc417F423c64D85197cb": [
+    "eth:0x0bf52BDF606CC992CD214031F4b174eceAcC3DF7": [
+      "constructor()",
+      "error AccusationVoteValidityDecreaseRequiresTimelock()",
+      "error AccusationVoteValidityMismatch(uint256 pending, uint256 provided)",
+      "error AccusationVoteValidityProposalExpired(uint256 expiredAt, uint256 nowAt)",
+      "error AccusationVoteValidityTimelockActive(uint256 readyAt, uint256 nowAt)",
+      "error AttestationBindingCountMismatch()",
+      "error BondingRegistryNotSet()",
+      "error CiphernodeNotEnabled(address node)",
+      "error CiphernodeTreeExhausted()",
+      "error CommitteeAccusationWindowOpen(uint256 e3Id, uint64 submissionDeadline)",
+      "error CommitteeAlreadyFinalized()",
+      "error CommitteeAlreadyPublished()",
+      "error CommitteeAlreadyRequested()",
+      "error CommitteeDeadlineReached()",
+      "error CommitteeNotFinalized()",
+      "error CommitteeNotInitializedOrFinalized()",
+      "error CommitteeNotPublished()",
+      "error CommitteeNotRequested()",
+      "error CommitteeObligationsAlreadyReleased(uint256 e3Id)",
+      "error DkgProofRequired()",
+      "error E3NotTerminal(uint256 e3Id)",
+      "error ExitDelayMustExceedSortitionWindow(uint256 exitDelay, uint256 requiredDelay)",
+      "error FoldAttestationVerifierAlreadySet()",
+      "error FoldAttestationVerifierNotSet()",
+      "error FoldAttestationsRequired()",
+      "error IncompatibleSlashingManager(address candidate)",
+      "error InsufficientBondOwners(uint256 required, uint256 available)",
+      "error InsufficientCiphernodes(uint256 requested, uint256 available)",
+      "error InvalidDkgProof()",
+      "error InvalidFoldAttestation()",
+      "error InvalidInitialization()",
+      "error InvalidProof()",
+      "error InvalidPublicKeyChunk()",
+      "error InvalidPublicKeyLength(uint256 supplied, uint256 maximum)",
+      "error InvalidRandomnessProvider(address provider)",
+      "error InvalidRandomnessRequestId()",
+      "error InvalidSynchronizedDkgPublication()",
+      "error InvalidTicketNumber()",
+      "error NoPendingAccusationVoteValidityUpdate()",
+      "error NoPendingVerifierUpdate()",
+      "error NodeAlreadySubmitted()",
+      "error NodeNotBonded(address node)",
+      "error NodeNotEligible()",
+      "error NodeNotSubmitted()",
+      "error NotInitializing()",
+      "error NotOwnerOrBondingRegistry()",
+      "error NotSlashingManager()",
+      "error OnlyInterfold()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error PartyIdNotInProof()",
+      "error PartyIdOutOfBounds(uint256 partyId, uint256 committeeSize)",
+      "error PkCommitmentRequired()",
+      "error PublicKeyPublisherNotCommitteeMember()",
+      "error RandomnessConfigurationInUse(uint256 unreleasedCommittees)",
+      "error RandomnessConfigurationRequiresPause()",
+      "error RandomnessProviderRequesterMismatch(address provider, address expected, address actual)",
+      "error RandomnessRequestTimeoutOutOfBounds(uint256 timeout)",
+      "error RegistryGenerationNotDrained()",
+      "error RenounceOwnershipDisabled()",
+      "error ServiceDependencyMigrationNotDrained()",
+      "error ServiceDependencyMigrationRequiresPause()",
+      "error SortitionSeedUnavailable(uint256 e3Id, uint256 requestId)",
+      "error SortitionSubmissionWindowOutOfBounds(uint256 window)",
+      "error SubmissionWindowClosed()",
+      "error SubmissionWindowNotClosed()",
+      "error SynchronizedDkgPublicationRequired()",
+      "error ThresholdNotMet()",
+      "error Unauthorized()",
+      "error VerifierMismatch(address pending, address provided)",
+      "error VerifierUpdateTimelockActive(uint256 readyAt, uint256 nowAt)",
+      "error ZeroAddress()",
+      "event AccusationVoteValidityProposalCancelled(uint256 accusationVoteValidity)",
+      "event AccusationVoteValidityProposed(uint256 accusationVoteValidity, uint256 readyAt)",
+      "event AccusationVoteValiditySet(uint256 accusationVoteValidity)",
+      "event BondingRegistrySet(address indexed bondingRegistry)",
+      "event CiphernodeAdded(address indexed node, uint256 index, uint256 numNodes, uint256 size)",
+      "event CiphernodeRemoved(address indexed node, uint256 index, uint256 numNodes, uint256 size)",
+      "event CiphernodeTreeCapacityWarning(uint256 size, uint256 capacity)",
+      "event CommitteeActivationChanged(uint256 indexed e3Id, bool active)",
+      "event CommitteeBondOwnerCapEnabled(uint256 indexed e3Id)",
+      "event CommitteeFormationFailed(uint256 indexed e3Id, uint256 nodesSubmitted, uint256 thresholdRequired)",
+      "event CommitteeMemberExpelled(uint256 indexed e3Id, address indexed node, bytes32 reason, uint256 activeCountAfter)",
+      "event CommitteeProofPublished(uint256 indexed e3Id, address[] nodes, bytes32 pkCommitment, bytes proof)",
+      "event CommitteePublicKeyChunkPublished(uint256 indexed e3Id, address indexed publisher, bytes32 indexed candidateHash, address[] nodes, bytes32 pkCommitment, uint16 chunkIndex, uint16 chunkCount, uint32 totalLength, bytes chunk)",
+      "event CommitteePublished(uint256 indexed e3Id, address[] nodes, bytes publicKey, bytes32 pkCommitment, bytes proof)",
+      "event CommitteeRandomnessRequested(uint256 indexed e3Id, uint256 indexed requestId, address indexed provider, uint256 randomnessDeadline)",
+      "event CommitteeRequested(uint256 indexed e3Id, uint256 entropyBlock, uint32[2] threshold, uint256 requestBlock, uint256 committeeDeadline, uint256 ticketPrice)",
+      "event CommitteeViabilityUpdated(uint256 indexed e3Id, uint256 activeCount, uint256 thresholdM, bool viable)",
+      "event DkgFoldAttestationContextEstablished(uint256 indexed e3Id, address indexed registry, address indexed dkgFoldAttestationVerifier)",
+      "event DkgFoldAttestationVerifierProposalCancelled(address indexed verifier)",
+      "event DkgFoldAttestationVerifierProposed(address indexed verifier, uint256 readyAt)",
+      "event DkgFoldAttestationVerifierUpdated(address indexed verifier)",
+      "event Initialized(uint64 version)",
+      "event InterfoldSet(address indexed interfold)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event RandomnessCircuitBreakerTripped(uint256 indexed e3Id, uint256 indexed requestId, address indexed randomnessProvider)",
+      "event RandomnessProviderSet(address indexed randomnessProvider)",
+      "event RandomnessRequestTimeoutSet(uint256 randomnessRequestTimeout)",
+      "event RegistrySlashingManagerSet(address indexed slashingManager)",
+      "event SlashingManagerSet(address indexed slashingManager)",
+      "event SortitionCommitteeFinalized(uint256 indexed e3Id, address[] committee, uint256[] scores)",
+      "event SortitionSubmissionWindowSet(uint256 sortitionSubmissionWindow)",
+      "event SynchronizedDkgAuthorityPublished(uint256 indexed e3Id, tuple(uint8 version, address verifier, bytes32 cryptoConfigId, bytes32 setupBinding, bytes32 dealerBatch, bytes32 pkCommitment, uint256[] partyIds, bytes32[] thresholdPkCommits, bytes32[] skAggCommits, bytes32[] keyBundleCommits) authority)",
+      "event SynchronizedDkgContextEstablished(uint256 indexed e3Id, address registry, address verifier, bytes32 cryptoConfigId)",
+      "event TicketSubmitted(uint256 indexed e3Id, address indexed node, uint256 ticketId, uint256 score)",
+      "function ACCUSATION_VOTE_VALIDITY_TIMELOCK() view returns (uint256)",
+      "function CIPHERNODE_TREE_WARNING_THRESHOLD() view returns (uint256)",
+      "function DEFAULT_ACCUSATION_VOTE_VALIDITY() view returns (uint256)",
+      "function DKG_FOLD_VERIFIER_TIMELOCK() view returns (uint256)",
+      "function MAX_CIPHERNODE_LEAVES() view returns (uint256)",
+      "function MAX_COMMITTEE_PUBLIC_KEY_BYTES() view returns (uint256)",
+      "function MAX_SORTITION_SUBMISSION_WINDOW() view returns (uint256)",
+      "function MIN_SORTITION_SUBMISSION_WINDOW() view returns (uint256)",
+      "function TREE_DEPTH() view returns (uint8)",
+      "function acceptOwnership()",
+      "function accusationVoteValidity() view returns (uint256)",
+      "function addCiphernode(address node)",
+      "function bondingRegistry() view returns (address)",
+      "function cancelAccusationVoteValidityProposal()",
+      "function cancelDkgFoldAttestationVerifierProposal()",
+      "function canonicalCommitteeNodeAt(uint256 e3Id, uint256 partyId) view returns (address)",
+      "function ciphernodeEnabled(address node) view returns (bool enabled)",
+      "function ciphernodeTreeIndex(address node) view returns (uint40 index)",
+      "function ciphernodes() view returns (uint40 maxIndex, uint40 numberOfLeaves)",
+      "function commitAccusationVoteValidity(uint256 _accusationVoteValidity)",
+      "function commitDkgFoldAttestationVerifier(address verifier)",
+      "function committeePublicKey(uint256 e3Id) view returns (bytes32 publicKeyHash)",
+      "function committeeThresholdMet(uint256 e3Id) view returns (bool)",
+      "function dkgFoldAttestationVerifier() view returns (address)",
+      "function dkgFoldAttestationVerifierFor(uint256 e3Id) view returns (address)",
+      "function exitDelayFloor() view returns (uint256 floor)",
+      "function expelCommitteeMember(uint256 e3Id, address node, bytes32 reason) returns (uint256 activeCount, uint32 thresholdM)",
+      "function finalizeCommittee(uint256 e3Id) returns (bool success)",
+      "function getActiveCommitteeNodes(uint256 e3Id) view returns (address[] nodes, uint256[] scores)",
+      "function getBondingRegistry() view returns (address)",
+      "function getCommitteeDeadline(uint256 e3Id) view returns (uint256)",
+      "function getCommitteeHash(uint256 e3Id) view returns (bytes32 committeeHash)",
+      "function getCommitteeNodes(uint256 e3Id) view returns (address[] nodes)",
+      "function getCommitteeViability(uint256 e3Id) view returns (uint256 activeCount, uint32 thresholdM, uint32 thresholdN, bool viable)",
+      "function getDkgAnchors(uint256 e3Id) view returns (uint256[] partyIds, bytes32[] skAggCommits, bytes32[] esmAggCommits)",
+      "function getSortitionRequest(uint256 e3Id) view returns (uint32[2] threshold, uint256 requestBlock, uint256 committeeDeadline, uint256 ticketPrice)",
+      "function getSynchronizedDkgAuthority(uint256 e3Id) view returns (tuple(uint8 version, address verifier, bytes32 cryptoConfigId, bytes32 setupBinding, bytes32 dealerBatch, bytes32 pkCommitment, uint256[] partyIds, bytes32[] thresholdPkCommits, bytes32[] skAggCommits, bytes32[] keyBundleCommits))",
+      "function initialize(address _owner, uint256 _submissionWindow)",
+      "function interfold() view returns (address)",
+      "function isCiphernodeEligible(address node) view returns (bool)",
+      "function isCommitteeMember(uint256 e3Id, address node) view returns (bool)",
+      "function isCommitteeMemberActive(uint256 e3Id, address node) view returns (bool)",
+      "function isEnabled(address node) view returns (bool)",
+      "function isOpen(uint256 e3Id) view returns (bool)",
+      "function numCiphernodes() view returns (uint256)",
+      "function owner() view returns (address)",
+      "function pendingAccusationVoteValidity() view returns (uint256)",
+      "function pendingAccusationVoteValidityAt() view returns (uint256)",
+      "function pendingDkgFoldAttestationVerifier() view returns (address)",
+      "function pendingDkgFoldAttestationVerifierAt() view returns (uint256)",
+      "function pendingOwner() view returns (address)",
+      "function proposeAccusationVoteValidity(uint256 _accusationVoteValidity)",
+      "function proposeDkgFoldAttestationVerifier(address verifier)",
+      "function publicKeyHashes(uint256 e3Id) view returns (bytes32 publicKeyHash)",
+      "function publishCommittee(uint256 e3Id, bytes32 pkCommitment, bytes proof, bytes dkgAttestationBundle)",
+      "function publishCommitteePublicKey(uint256 e3Id, bytes32 candidateHash, uint16 chunkIndex, uint16 chunkCount, uint32 totalLength, bytes chunk)",
+      "function publishSynchronizedCommittee(uint256 e3Id, tuple(bytes32 pkCommitment, bytes32 dealerBatch, uint256[] partyIds, bytes proof, bytes[] signatures) publication)",
+      "function randomnessDegraded() view returns (bool)",
+      "function randomnessProvider() view returns (address)",
+      "function randomnessRequestTimeout() view returns (uint256)",
+      "function releaseCommittee(uint256 e3Id)",
+      "function removeCiphernode(address node)",
+      "function renounceOwnership() pure",
+      "function requestCommittee(uint256 e3Id, uint256, uint32[2] threshold) returns (bool success)",
+      "function root() view returns (uint256)",
+      "function rootAt(uint256 e3Id) view returns (uint256)",
+      "function roots(uint256 e3Id) view returns (uint256 root)",
+      "function setAccusationVoteValidity(uint256 _accusationVoteValidity)",
+      "function setBondingRegistry(address _bondingRegistry)",
+      "function setInitialDkgFoldAttestationVerifier(address verifier)",
+      "function setInterfold(address _interfold)",
+      "function setRandomnessProvider(address provider)",
+      "function setRandomnessRequestTimeout(uint256 timeout)",
+      "function setSlashingManager(address _slashingManager)",
+      "function setSortitionSubmissionWindow(uint256 _sortitionSubmissionWindow)",
+      "function slashingManager() view returns (address)",
+      "function sortitionSeed(uint256 e3Id) view returns (bool ready, uint256 seed)",
+      "function sortitionSubmissionWindow() view returns (uint256)",
+      "function sortitionTicketPrices(uint256 e3Id) view returns (uint256 ticketPrice)",
+      "function submitTicket(uint256 e3Id, uint256 ticketNumber)",
+      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function treeSize() view returns (uint256)",
+      "function unreleasedCommitteeCount() view returns (uint256)"
+    ],
+    "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3": [
       "constructor()",
       "error ConsistencyCheckFailed()",
       "error GeminiChallengeInSubgroup()",
@@ -5381,6 +5806,23 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)"
     ],
+    "eth:0x1401edcD846d173822E007404F880d91F898FE53": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    ],
     "eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e": [
       "constructor(address _logic, address initialOwner, bytes _data) payable",
       "error AddressEmptyCode(address target)",
@@ -5392,26 +5834,197 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0x194A489c918b74F11C6b03e12Ea26F198110f9A5": [
-      "constructor(address _circuitVerifier, address _ciphernodeRegistry, bytes32 _expectedC6FoldKeyHash, bytes32 _expectedC7KeyHash, uint256 _threshold)",
-      "error CiphertextCommitmentMismatch()",
-      "error DkgAnchorMismatch()",
-      "error DkgAnchorNotFound()",
-      "error DomainBindingMismatch()",
-      "error InvalidCircuitVerifier(address verifier)",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerificationKeyHash()",
-      "error MessageCoefficientOutOfRange(uint256 index)",
-      "error NonCanonicalPublicInput(uint256 index)",
-      "error PlaintextHashMismatch()",
-      "error VkHashMismatch()",
+    "eth:0x197e31EA4e804177B28930E05Ee5a96513728cF8": [
+      "constructor()",
+      "error AssetTransferMismatch(address token, uint256 expected, uint256 actual)",
+      "error BelowMinCommitteeSize(uint256 size, uint256 minimum)",
+      "error BelowMinThreshold(uint256 threshold, uint256 minimum)",
+      "error BpsExceedsMax(uint256 value)",
+      "error CiphertextOutputAlreadyPublished(uint256 e3Id)",
+      "error CiphertextOutputNotPublished(uint256 e3Id)",
+      "error CommitteeDutiesCompleted(uint256 e3Id, uint256 expiration)",
+      "error CommitteeSelectionFailed()",
+      "error CommitteeSizeNotConfigured(uint8 committeeSize)",
+      "error CommitteeSizeTooSmall(uint8 committeeSize)",
+      "error ComputeDeadlinePrecedesCommitteeFinalization(uint256 computeDeadline, uint256 committeeDeadline)",
+      "error CryptoConfigChanged(bytes32 expected, bytes32 actual)",
+      "error DKGDeadlinePassed(uint256 e3Id, uint256 deadline)",
+      "error DependencyConfigurationMismatch()",
+      "error DependencyGenerationNotDrained()",
+      "error E3AlreadyComplete(uint256 e3Id)",
+      "error E3AlreadyFailed(uint256 e3Id)",
+      "error E3DoesNotExist(uint256 e3Id)",
+      "error E3IdSpaceExhausted()",
+      "error E3NotCancellable(uint256 e3Id, uint8 stage)",
+      "error E3NotFailed(uint256 e3Id)",
+      "error E3ProgramInterfaceMissing(address e3Program)",
+      "error E3ProgramNotAllowed(address e3Program)",
+      "error FailureConditionNotMet(uint256 e3Id)",
+      "error FeeExceedsMaximum(uint256 fee, uint256 maximum)",
+      "error FeeTokenChanged(address expected, address actual)",
+      "error FeeTokenDecimalsMismatch(address feeToken, uint8 expected, uint8 actual)",
+      "error FeeTokenDecimalsUnavailable(address feeToken)",
+      "error FeeTokenNotAllowed(address token)",
+      "error InputDeadlineNotReached(uint256 e3Id, uint256 inputDeadline)",
+      "error InputWindowClosedBeforeKeyPublication(uint256 e3Id, uint256 inputDeadline)",
+      "error InvalidBondingRegistry(address bondingRegistry)",
+      "error InvalidCiphernodeRegistry(address ciphernodeRegistry)",
+      "error InvalidDuration(uint256 duration)",
+      "error InvalidEncryptionScheme(bytes32 encryptionSchemeId)",
+      "error InvalidFailureReason(uint8 reason)",
+      "error InvalidFeeToken(address feeToken)",
+      "error InvalidInitialization()",
+      "error InvalidInputDeadline(uint256 deadline)",
+      "error InvalidInputDeadlineEnd(uint256 end)",
+      "error InvalidInputDeadlineStart(uint256 start)",
+      "error InvalidOutput(bytes output)",
+      "error InvalidStage(uint256 e3Id, uint8 expected, uint8 actual)",
+      "error InvalidThresholdValues()",
+      "error InvalidTimeoutWindow()",
+      "error MarkE3FailedInGracePeriod(uint256 e3Id, uint256 gracePeriodEnds)",
+      "error MinSizeBelowMinThreshold()",
+      "error ModuleAlreadyEnabled(address module)",
+      "error NoPaymentToRefund(uint256 e3Id)",
+      "error NotInitializing()",
+      "error NotRequester(uint256 e3Id, address caller)",
+      "error NothingToClaim()",
+      "error OnlyCiphernodeRegistry()",
+      "error OnlyCiphernodeRegistryOrSlashingManager()",
+      "error OnlySlashingManager()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error ParamSetAlreadyRegistered(uint8 paramSet)",
+      "error PaymentRequired(uint256 value)",
+      "error PlaintextOutputAlreadyPublished(uint256 e3Id)",
+      "error ProofRequired()",
+      "error ReentrancyGuardReentrantCall()",
+      "error RenounceOwnershipDisabled()",
+      "error RequestsPaused()",
+      "error ThresholdTooSmall(uint256 threshold)",
+      "error TreasuryRequired()",
+      "error UnsupportedCryptoConfig()",
+      "error UtilizationBpsExceedsMax(uint256 value)",
+      "error VerifierThresholdMismatch(uint256 actual, uint256 expected)",
+      "event BondingRegistrySet(address bondingRegistry)",
+      "event CiphernodeRegistrySet(address ciphernodeRegistry)",
+      "event CiphertextOutputPublished(uint256 indexed e3Id, bytes ciphertextOutput, bytes32 ciphertextCommitment)",
+      "event CiphertextOutputReferencePublished(uint256 indexed e3Id, bytes32 contentHash, bytes32 ciphertextCommitment, uint32 availabilityBlock, uint128 availabilityLeafIndex)",
+      "event CiphertextVerifierSet(bytes32 indexed encryptionSchemeId, address indexed ciphertextVerifier)",
+      "event CommitteeFinalized(uint256 indexed e3Id)",
+      "event CommitteeFormed(uint256 indexed e3Id)",
+      "event CommitteeThresholdsUpdated(uint8 indexed size, uint32[2] threshold)",
+      "event E3Failed(uint256 indexed e3Id, uint8 failedAtStage, uint8 reason)",
+      "event E3FailureProcessed(uint256 indexed e3Id, uint256 paymentAmount, uint256 honestNodeCount)",
+      "event E3FailureReclassified(uint256 indexed e3Id, uint8 previousReason, uint8 reason)",
+      "event E3ProgramRegistered(address e3Program)",
+      "event E3ProgramUnregistered(address e3Program)",
+      "event E3RefundManagerSet(address indexed e3RefundManager)",
+      "event E3Requested(uint256 e3Id, tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3, bytes32 indexed cryptoConfigId)",
+      "event E3StageChanged(uint256 indexed e3Id, uint8 previousStage, uint8 newStage)",
+      "event EncryptionSchemeEnabled(bytes32 encryptionSchemeId)",
+      "event FeeAssetConfigUpdated(address indexed token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing)",
+      "event FeeTokenAllowed(address indexed token, bool allowed)",
+      "event Initialized(uint64 version)",
+      "event InputPublished(uint256 indexed e3Id, bytes data, uint256 inputHash, uint256 index)",
+      "event MarkFailedGracePeriodSet(uint256 gracePeriod)",
+      "event MaxDurationSet(uint256 maxDuration)",
+      "event NodeReleaseRegistrySet(address indexed nodeReleaseRegistry)",
+      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event ParamSetRegistered(uint8 paramSet, bytes encodedParams)",
+      "event PkVerifierSet(bytes32 indexed encryptionSchemeId, address indexed pkVerifier)",
+      "event PlaintextOutputPublished(uint256 indexed e3Id, bytes plaintextOutput, bytes proof)",
+      "event RequestsPausedSet(bool paused)",
+      "event RewardClaimed(uint256 indexed e3Id, address indexed account, address indexed token, uint256 amount)",
+      "event RewardCredited(uint256 indexed e3Id, address indexed account, address indexed token, uint256 amount)",
+      "event RewardsDistributed(uint256 indexed e3Id, address[] nodes, uint256[] amounts)",
+      "event SlashedFundsEscrowed(uint256 indexed e3Id, address indexed token, uint256 amount)",
+      "event SlashingManagerSet(address indexed slashingManager)",
+      "event TimeoutConfigUpdated(tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
+      "event TreasuryClaimed(address indexed treasury, address indexed token, uint256 amount)",
+      "event TreasuryCredited(uint256 indexed e3Id, address indexed treasury, address indexed token, uint256 amount)",
+      "function MAX_COMMITTEE_SIZE() view returns (uint32)",
+      "function MAX_DURATION_CAP() view returns (uint256)",
+      "function MAX_MARGIN_BPS() view returns (uint16)",
+      "function MAX_PROTOCOL_SHARE_BPS() view returns (uint16)",
+      "function MAX_TIMEOUT_WINDOW() view returns (uint256)",
+      "function acceptOwnership()",
+      "function activeCryptoConfigId() pure returns (bytes32)",
+      "function activeE3Count() view returns (uint256)",
+      "function bondingRegistry() view returns (address)",
+      "function cancelE3(uint256 e3Id)",
+      "function checkFailureCondition(uint256 e3Id) view returns (bool canFail, uint8 reason)",
       "function ciphernodeRegistry() view returns (address)",
-      "function circuitVerifier() view returns (address)",
-      "function expectedC6FoldKeyHash() view returns (bytes32)",
-      "function expectedC7KeyHash() view returns (bytes32)",
-      "function threshold() view returns (uint256)",
-      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)"
+      "function claimReward(uint256 e3Id) returns (uint256 amount)",
+      "function claimRewards(uint256[] e3Ids)",
+      "function committeeThresholds(uint8, uint256) view returns (uint32 threshold)",
+      "function decryptionVerifiers(bytes32 encryptionSchemeId) view returns (address decryptionVerifier)",
+      "function e3CryptoConfigIds(uint256 e3Id) view returns (bytes32 configId)",
+      "function e3Payments(uint256 e3Id) view returns (uint256 e3Payment)",
+      "function e3Programs(address e3Program) view returns (bool allowed)",
+      "function e3RefundManager() view returns (address)",
+      "function e3s(uint256 e3Id) view returns (uint256 seed, uint8 committeeSize, uint256 requestBlock, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment)",
+      "function escrowSlashedFunds(uint256 e3Id, uint256 proposalId, address operator, address token, uint256 amount)",
+      "function feeToken() view returns (address)",
+      "function feeTokenDecimals() view returns (uint8)",
+      "function getCiphertextVerifier(bytes32 encryptionSchemeId) view returns (address)",
+      "function getDeadlines(uint256 e3Id) view returns (tuple(uint256 dkgDeadline, uint256 computeDeadline, uint256 decryptionDeadline) deadlines)",
+      "function getDecryptionVerifier(bytes32 encryptionSchemeId) view returns (address)",
+      "function getE3(uint256 e3Id) view returns (tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3)",
+      "function getE3LifecycleDeadline(uint256 e3Id) view returns (uint256 deadline)",
+      "function getE3Quote(tuple(uint8 committeeSize, uint256[2] inputWindow, address e3Program, uint8 paramSet, bytes computeProviderParams, bytes customParams, address expectedFeeToken, bytes32 expectedCryptoConfigId, uint256 maxFee) requestParams) view returns (uint256 fee)",
+      "function getE3Stage(uint256 e3Id) view returns (uint8 stage)",
+      "function getE3TimeoutConfig(uint256 e3Id) view returns (tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
+      "function getFailureReason(uint256 e3Id) view returns (uint8 reason)",
+      "function getPkVerifier(bytes32 encryptionSchemeId) view returns (address)",
+      "function getPricingConfig() view returns (tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee))",
+      "function getRequester(uint256 e3Id) view returns (address requester)",
+      "function getTimeoutConfig() view returns (tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
+      "function initialize(address _owner, address _ciphernodeRegistry, address _bondingRegistry, address _e3RefundManager, tuple(address token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing) feeAssetConfig, uint256 _maxDuration, tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config, address initialE3Program)",
+      "function isFeeTokenAllowed(address token) view returns (bool)",
+      "function markE3Failed(uint256 e3Id) returns (uint8 reason)",
+      "function markFailedGracePeriod() view returns (uint256)",
+      "function maxDuration() view returns (uint256)",
+      "function nexte3Id() view returns (uint256)",
+      "function nodeReleaseRegistry() view returns (address)",
+      "function onCommitteeFinalized(uint256 e3Id)",
+      "function onCommitteePublished(uint256 e3Id, bytes32 committeePublicKey)",
+      "function onE3Failed(uint256 e3Id, uint8 reason)",
+      "function owner() view returns (address)",
+      "function paramSetRegistry(uint8) view returns (bytes)",
+      "function pendingOwner() view returns (address)",
+      "function pendingReward(uint256 e3Id, address account) view returns (uint256)",
+      "function pendingTreasuryClaim(address treasury, address token) view returns (uint256)",
+      "function pkVerifiers(bytes32 encryptionSchemeId) view returns (address pkVerifier)",
+      "function processE3Failure(uint256 e3Id)",
+      "function publishCiphertextOutput(uint256 e3Id, bytes encodedOutputReference)",
+      "function publishPlaintextOutput(uint256 e3Id, bytes plaintextOutput, bytes proof) returns (bool success)",
+      "function registerE3Program(address e3Program)",
+      "function renounceOwnership() view",
+      "function request(tuple(uint8 committeeSize, uint256[2] inputWindow, address e3Program, uint8 paramSet, bytes computeProviderParams, bytes customParams, address expectedFeeToken, bytes32 expectedCryptoConfigId, uint256 maxFee) requestParams) returns (uint256 e3Id, tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3)",
+      "function requestsPaused() view returns (bool)",
+      "function setBondingRegistry(address _bondingRegistry)",
+      "function setCiphernodeRegistry(address _ciphernodeRegistry)",
+      "function setCiphertextVerifier(bytes32 encryptionSchemeId, address ciphertextVerifier)",
+      "function setCommitteeThresholds(uint8 size, uint32[2] threshold)",
+      "function setDecryptionVerifier(bytes32 encryptionSchemeId, address decryptionVerifier)",
+      "function setE3RefundManager(address _e3RefundManager)",
+      "function setFeeAssetConfig(tuple(address token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing) config)",
+      "function setFeeTokenAllowed(address token, bool allowed)",
+      "function setMarkFailedGracePeriod(uint256 gracePeriod)",
+      "function setMaxDuration(uint256 _maxDuration)",
+      "function setNodeReleaseRegistry(address newNodeReleaseRegistry)",
+      "function setParamSet(uint8 paramSet, bytes encodedParams)",
+      "function setPkVerifier(bytes32 encryptionSchemeId, address pkVerifier)",
+      "function setRandomnessFlatFee(uint192 randomnessFlatFee)",
+      "function setRequestsPaused(bool paused)",
+      "function setSlashingManager(address _slashingManager)",
+      "function setTimeoutConfig(tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
+      "function slashingManager() view returns (address)",
+      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
+      "function transferOwnership(address newOwner)",
+      "function treasuryClaim(address token) returns (uint256 amount)",
+      "function unregisterE3Program(address e3Program)"
     ],
     "eth:0x1EA4dBdec0F2F1E9235915847fc59EF4045EEe28": [
       "constructor(address _initialOwner, address _openVmVerifier, address _honkVerifier, address _onchainHonkVerifier, address _dataAvailabilityVerifier, uint256 _availabilityFinalizationWindow, address _inputAvailabilitySigner, bytes32 _imageId)",
@@ -5633,18 +6246,7 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7": [
-      "constructor(address initialOwner)",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
-      "function owner() view returns (address)",
-      "function renounceOwnership()",
-      "function transferOwnership(address newOwner)",
-      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
-    ],
-    "eth:0x31715a243b80484629040592Eaff619729E98B39": [
+    "eth:0x2BCB6Bee7DBC92e023d9dde78787cE5330d11577": [
       "constructor(address _circuitVerifier, address _ciphernodeRegistry, bytes32 _expectedC6FoldKeyHash, bytes32 _expectedC7KeyHash, uint256 _threshold)",
       "error CiphertextCommitmentMismatch()",
       "error DkgAnchorMismatch()",
@@ -5664,6 +6266,51 @@
       "function expectedC7KeyHash() view returns (bytes32)",
       "function threshold() view returns (uint256)",
       "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)"
+    ],
+    "eth:0x2DFb93A8C3cE68Be3d8129479d7870646d89aDa7": [
+      "constructor(address initialOwner)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "function UPGRADE_INTERFACE_VERSION() view returns (string)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function transferOwnership(address newOwner)",
+      "function upgradeAndCall(address proxy, address implementation, bytes data) payable"
+    ],
+    "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    ],
+    "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702": [
+      "constructor(address[] verifiers, uint256 defaultThreshold)",
+      "error CiphertextCommitmentMismatch()",
+      "error DkgAnchorMismatch()",
+      "error DkgAnchorNotFound()",
+      "error DomainBindingMismatch()",
+      "error EmptyVerifierRoutes()",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerifierRoute(address verifier)",
+      "error PlaintextHashMismatch()",
+      "error VkHashMismatch()",
+      "function routeAt(uint256 index) view returns (address verifier, uint256 expectedPublicInputsLen, bytes32 expectedC6FoldKeyHash, bytes32 expectedC7KeyHash)",
+      "function routeCount() view returns (uint256)",
+      "function threshold() view returns (uint256)",
+      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool success)"
     ],
     "eth:0x3Bb4420311fe1AD580a6971B0731Cf1825b914db": [
       "constructor()",
@@ -5850,20 +6497,6 @@
       "function unresolvedCommitteeCount() view returns (uint256)",
       "function withdrawSlashedFunds(uint256 ticketAmount, uint256 ciphernodeBondAmount)"
     ],
-    "eth:0x3E9614e711ee301DAC3FeF7D86031ED015bc406b": [
-      "constructor(address[] verifiers, uint256 defaultH)",
-      "error DomainBindingMismatch()",
-      "error EmptyVerifierRoutes()",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerifierRoute(address verifier)",
-      "error PkCommitmentMismatch()",
-      "error VkHashMismatch()",
-      "function h() view returns (uint256)",
-      "function routeAt(uint256 index) view returns (address verifier, uint256 expectedPublicInputsLen, bytes32 expectedNodesFoldKeyHash, bytes32 expectedC5KeyHash)",
-      "function routeCount() view returns (uint256)",
-      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool success)"
-    ],
     "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a": [
       "constructor()",
       "event AddedOwner(address indexed owner)",
@@ -5999,26 +6632,13 @@
       "function votes(address _address, address _gauge) view returns (uint256)",
       "function votingActive() view returns (bool)"
     ],
-    "eth:0x43c65d641A693962c942407A2834A7d923cEE1d8": [
-      "constructor(address _circuitVerifier, address _ciphernodeRegistry, bytes32 _expectedC6FoldKeyHash, bytes32 _expectedC7KeyHash, uint256 _threshold)",
-      "error CiphertextCommitmentMismatch()",
-      "error DkgAnchorMismatch()",
-      "error DkgAnchorNotFound()",
-      "error DomainBindingMismatch()",
-      "error InvalidCircuitVerifier(address verifier)",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerificationKeyHash()",
-      "error MessageCoefficientOutOfRange(uint256 index)",
-      "error NonCanonicalPublicInput(uint256 index)",
-      "error PlaintextHashMismatch()",
-      "error VkHashMismatch()",
-      "function ciphernodeRegistry() view returns (address)",
-      "function circuitVerifier() view returns (address)",
-      "function expectedC6FoldKeyHash() view returns (bytes32)",
-      "function expectedC7KeyHash() view returns (bytes32)",
-      "function threshold() view returns (uint256)",
-      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)"
+    "eth:0x42d101C7Cc678d49Da1C63F018dF5959be6A678E": [
+      "constructor(address verifier, bytes32 guestImageId)",
+      "error InvalidImageId()",
+      "error InvalidVerifier()",
+      "function imageId() view returns (bytes32)",
+      "function openVmVerifier() view returns (address)",
+      "function verify(uint256 e3Id, bytes32 encryptionSchemeId, bytes32 paramsHash, bytes32 committeePublicKey, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes encodedProof) view returns (bool)"
     ],
     "eth:0x4976E5E47852eFCe6851d35B95A1A2E19456F3D7": [
       "event InputPublished(uint256 indexed e3Id, address indexed publisher, bytes data)",
@@ -6043,6 +6663,23 @@
       "function protocolVersion() pure returns (uint8[3])",
       "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
       "function updateRules(tuple(uint8 id, uint8 op, uint240 value, bytes32 permissionId)[] _rules)"
+    ],
+    "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
     "eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371": [
       "error AddresslistLengthOutOfBounds(uint16 limit, uint256 actual)",
@@ -6114,6 +6751,23 @@
       "function updateMultisigSettings(tuple(bool onlyListed, uint16 minApprovals) _multisigSettings)",
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
+    ],
+    "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
     "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3": [
       "constructor(address _initialOwner, address _risc0Verifier, address _honkVerifier, address _onchainHonkVerifier, address _dataAvailabilityVerifier, uint256 _availabilityFinalizationWindow, address _inputAvailabilitySigner, bytes32 _imageId)",
@@ -6336,22 +6990,7 @@
       "function votingPowerAt(uint256 _tokenId, uint256 _t) view returns (uint256)",
       "function warmupPeriod() view returns (uint48)"
     ],
-    "eth:0x5b93A3D59f8D65548748fc303f75a21b082EB2f4": [
-      "constructor(address _circuitVerifier, bytes32 _expectedNodesFoldKeyHash, bytes32 _expectedC5KeyHash, uint256 _h)",
-      "error DomainBindingMismatch()",
-      "error InvalidCircuitVerifier(address verifier)",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerificationKeyHash()",
-      "error PkCommitmentMismatch()",
-      "error VkHashMismatch()",
-      "function circuitVerifier() view returns (address)",
-      "function expectedC5KeyHash() view returns (bytes32)",
-      "function expectedNodesFoldKeyHash() view returns (bytes32)",
-      "function h() view returns (uint256)",
-      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool)"
-    ],
-    "eth:0x5CcE227e613A41239b7E07764ad8b5a1cCA0a2CE": [
+    "eth:0x59f80609cC8246d204672e3868a085BFB598b1dd": [
       "constructor(address _circuitVerifier, bytes32 _expectedNodesFoldKeyHash, bytes32 _expectedC5KeyHash, uint256 _h)",
       "error DomainBindingMismatch()",
       "error InvalidCircuitVerifier(address verifier)",
@@ -6531,6 +7170,23 @@
       "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
       "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
     ],
+    "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    ],
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": [
       "constructor(address _logic, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -6592,6 +7248,21 @@
       "function token() view returns (address)",
       "function totalSupply() view returns (uint256)",
       "function votesSource() view returns (address)"
+    ],
+    "eth:0x6Df538C75642e43da8f5f1BeeC90D5393ed1e251": [
+      "constructor(address _circuitVerifier, bytes32 _expectedNodesFoldKeyHash, bytes32 _expectedC5KeyHash, uint256 _h)",
+      "error DomainBindingMismatch()",
+      "error InvalidCircuitVerifier(address verifier)",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerificationKeyHash()",
+      "error PkCommitmentMismatch()",
+      "error VkHashMismatch()",
+      "function circuitVerifier() view returns (address)",
+      "function expectedC5KeyHash() view returns (bytes32)",
+      "function expectedNodesFoldKeyHash() view returns (bytes32)",
+      "function h() view returns (uint256)",
+      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool)"
     ],
     "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": [
       "constructor()",
@@ -6785,39 +7456,26 @@
       "error ProofVerificationFailed()",
       "function verify(bytes publicValues, bytes proofData, bytes32 appExeCommit, bytes32 appVmCommit) view"
     ],
-    "eth:0x769C243b712aD4D844bCbAed3981F7C24fA64Ada": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
-    ],
-    "eth:0x7987EF7cd79478Ee1ed51A279eEF46D2996a793c": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    "eth:0x79C2db81EcB8579A29C1D330e55aCeEFBAD9280F": [
+      "constructor(address _circuitVerifier, address _ciphernodeRegistry, bytes32 _expectedC6FoldKeyHash, bytes32 _expectedC7KeyHash, uint256 _threshold)",
+      "error CiphertextCommitmentMismatch()",
+      "error DkgAnchorMismatch()",
+      "error DkgAnchorNotFound()",
+      "error DomainBindingMismatch()",
+      "error InvalidCircuitVerifier(address verifier)",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerificationKeyHash()",
+      "error MessageCoefficientOutOfRange(uint256 index)",
+      "error NonCanonicalPublicInput(uint256 index)",
+      "error PlaintextHashMismatch()",
+      "error VkHashMismatch()",
+      "function ciphernodeRegistry() view returns (address)",
+      "function circuitVerifier() view returns (address)",
+      "function expectedC6FoldKeyHash() view returns (bytes32)",
+      "function expectedC7KeyHash() view returns (bytes32)",
+      "function threshold() view returns (uint256)",
+      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)"
     ],
     "eth:0x7C85D6C39EdAfCE6398fF1299b2a1eaBa0645870": [
       "constructor()",
@@ -7003,193 +7661,6 @@
       "function upgradeToAndCall(address newImplementation, bytes data) payable",
       "function withdraw(uint256 _amount)"
     ],
-    "eth:0x8354E51d14C118f6386C3F6F73E79190D71FFA3A": [
-      "constructor()",
-      "error AccusationVoteValidityDecreaseRequiresTimelock()",
-      "error AccusationVoteValidityMismatch(uint256 pending, uint256 provided)",
-      "error AccusationVoteValidityProposalExpired(uint256 expiredAt, uint256 nowAt)",
-      "error AccusationVoteValidityTimelockActive(uint256 readyAt, uint256 nowAt)",
-      "error AttestationBindingCountMismatch()",
-      "error BondingRegistryNotSet()",
-      "error CiphernodeNotEnabled(address node)",
-      "error CiphernodeTreeExhausted()",
-      "error CommitteeAccusationWindowOpen(uint256 e3Id, uint64 submissionDeadline)",
-      "error CommitteeAlreadyFinalized()",
-      "error CommitteeAlreadyPublished()",
-      "error CommitteeAlreadyRequested()",
-      "error CommitteeDeadlineReached()",
-      "error CommitteeNotFinalized()",
-      "error CommitteeNotInitializedOrFinalized()",
-      "error CommitteeNotPublished()",
-      "error CommitteeNotRequested()",
-      "error CommitteeObligationsAlreadyReleased(uint256 e3Id)",
-      "error DkgProofRequired()",
-      "error E3NotTerminal(uint256 e3Id)",
-      "error ExitDelayMustExceedSortitionWindow(uint256 exitDelay, uint256 requiredDelay)",
-      "error FoldAttestationVerifierAlreadySet()",
-      "error FoldAttestationVerifierNotSet()",
-      "error FoldAttestationsRequired()",
-      "error IncompatibleSlashingManager(address candidate)",
-      "error InsufficientBondOwners(uint256 required, uint256 available)",
-      "error InsufficientCiphernodes(uint256 requested, uint256 available)",
-      "error InvalidDkgProof()",
-      "error InvalidFoldAttestation()",
-      "error InvalidInitialization()",
-      "error InvalidProof()",
-      "error InvalidPublicKeyChunk()",
-      "error InvalidPublicKeyLength(uint256 supplied, uint256 maximum)",
-      "error InvalidRandomnessProvider(address provider)",
-      "error InvalidRandomnessRequestId()",
-      "error InvalidTicketNumber()",
-      "error NoPendingAccusationVoteValidityUpdate()",
-      "error NoPendingVerifierUpdate()",
-      "error NodeAlreadySubmitted()",
-      "error NodeNotBonded(address node)",
-      "error NodeNotEligible()",
-      "error NodeNotSubmitted()",
-      "error NotInitializing()",
-      "error NotOwnerOrBondingRegistry()",
-      "error NotSlashingManager()",
-      "error OnlyInterfold()",
-      "error OwnableInvalidOwner(address owner)",
-      "error OwnableUnauthorizedAccount(address account)",
-      "error PartyIdNotInProof()",
-      "error PartyIdOutOfBounds(uint256 partyId, uint256 committeeSize)",
-      "error PkCommitmentRequired()",
-      "error PublicKeyPublisherNotCommitteeMember()",
-      "error RandomnessConfigurationInUse(uint256 unreleasedCommittees)",
-      "error RandomnessConfigurationRequiresPause()",
-      "error RandomnessProviderRequesterMismatch(address provider, address expected, address actual)",
-      "error RandomnessRequestTimeoutOutOfBounds(uint256 timeout)",
-      "error RegistryGenerationNotDrained()",
-      "error RenounceOwnershipDisabled()",
-      "error ServiceDependencyMigrationNotDrained()",
-      "error ServiceDependencyMigrationRequiresPause()",
-      "error SortitionSeedUnavailable(uint256 e3Id, uint256 requestId)",
-      "error SortitionSubmissionWindowOutOfBounds(uint256 window)",
-      "error SubmissionWindowClosed()",
-      "error SubmissionWindowNotClosed()",
-      "error ThresholdNotMet()",
-      "error Unauthorized()",
-      "error VerifierMismatch(address pending, address provided)",
-      "error VerifierUpdateTimelockActive(uint256 readyAt, uint256 nowAt)",
-      "error ZeroAddress()",
-      "event AccusationVoteValidityProposalCancelled(uint256 accusationVoteValidity)",
-      "event AccusationVoteValidityProposed(uint256 accusationVoteValidity, uint256 readyAt)",
-      "event AccusationVoteValiditySet(uint256 accusationVoteValidity)",
-      "event BondingRegistrySet(address indexed bondingRegistry)",
-      "event CiphernodeAdded(address indexed node, uint256 index, uint256 numNodes, uint256 size)",
-      "event CiphernodeRemoved(address indexed node, uint256 index, uint256 numNodes, uint256 size)",
-      "event CiphernodeTreeCapacityWarning(uint256 size, uint256 capacity)",
-      "event CommitteeActivationChanged(uint256 indexed e3Id, bool active)",
-      "event CommitteeBondOwnerCapEnabled(uint256 indexed e3Id)",
-      "event CommitteeFormationFailed(uint256 indexed e3Id, uint256 nodesSubmitted, uint256 thresholdRequired)",
-      "event CommitteeMemberExpelled(uint256 indexed e3Id, address indexed node, bytes32 reason, uint256 activeCountAfter)",
-      "event CommitteeProofPublished(uint256 indexed e3Id, address[] nodes, bytes32 pkCommitment, bytes proof)",
-      "event CommitteePublicKeyChunkPublished(uint256 indexed e3Id, address indexed publisher, bytes32 indexed candidateHash, address[] nodes, bytes32 pkCommitment, uint16 chunkIndex, uint16 chunkCount, uint32 totalLength, bytes chunk)",
-      "event CommitteePublished(uint256 indexed e3Id, address[] nodes, bytes publicKey, bytes32 pkCommitment, bytes proof)",
-      "event CommitteeRandomnessRequested(uint256 indexed e3Id, uint256 indexed requestId, address indexed provider, uint256 randomnessDeadline)",
-      "event CommitteeRequested(uint256 indexed e3Id, uint256 entropyBlock, uint32[2] threshold, uint256 requestBlock, uint256 committeeDeadline, uint256 ticketPrice)",
-      "event CommitteeViabilityUpdated(uint256 indexed e3Id, uint256 activeCount, uint256 thresholdM, bool viable)",
-      "event DkgFoldAttestationContextEstablished(uint256 indexed e3Id, address indexed registry, address indexed dkgFoldAttestationVerifier)",
-      "event DkgFoldAttestationVerifierProposalCancelled(address indexed verifier)",
-      "event DkgFoldAttestationVerifierProposed(address indexed verifier, uint256 readyAt)",
-      "event DkgFoldAttestationVerifierUpdated(address indexed verifier)",
-      "event Initialized(uint64 version)",
-      "event InterfoldSet(address indexed interfold)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event RandomnessCircuitBreakerTripped(uint256 indexed e3Id, uint256 indexed requestId, address indexed randomnessProvider)",
-      "event RandomnessProviderSet(address indexed randomnessProvider)",
-      "event RandomnessRequestTimeoutSet(uint256 randomnessRequestTimeout)",
-      "event RegistrySlashingManagerSet(address indexed slashingManager)",
-      "event SlashingManagerSet(address indexed slashingManager)",
-      "event SortitionCommitteeFinalized(uint256 indexed e3Id, address[] committee, uint256[] scores)",
-      "event SortitionSubmissionWindowSet(uint256 sortitionSubmissionWindow)",
-      "event TicketSubmitted(uint256 indexed e3Id, address indexed node, uint256 ticketId, uint256 score)",
-      "function ACCUSATION_VOTE_VALIDITY_TIMELOCK() view returns (uint256)",
-      "function CIPHERNODE_TREE_WARNING_THRESHOLD() view returns (uint256)",
-      "function DEFAULT_ACCUSATION_VOTE_VALIDITY() view returns (uint256)",
-      "function DKG_FOLD_VERIFIER_TIMELOCK() view returns (uint256)",
-      "function MAX_CIPHERNODE_LEAVES() view returns (uint256)",
-      "function MAX_COMMITTEE_PUBLIC_KEY_BYTES() view returns (uint256)",
-      "function MAX_SORTITION_SUBMISSION_WINDOW() view returns (uint256)",
-      "function MIN_SORTITION_SUBMISSION_WINDOW() view returns (uint256)",
-      "function TREE_DEPTH() view returns (uint8)",
-      "function acceptOwnership()",
-      "function accusationVoteValidity() view returns (uint256)",
-      "function addCiphernode(address node)",
-      "function bondingRegistry() view returns (address)",
-      "function cancelAccusationVoteValidityProposal()",
-      "function cancelDkgFoldAttestationVerifierProposal()",
-      "function canonicalCommitteeNodeAt(uint256 e3Id, uint256 partyId) view returns (address)",
-      "function ciphernodeEnabled(address node) view returns (bool enabled)",
-      "function ciphernodeTreeIndex(address node) view returns (uint40 index)",
-      "function ciphernodes() view returns (uint40 maxIndex, uint40 numberOfLeaves)",
-      "function commitAccusationVoteValidity(uint256 _accusationVoteValidity)",
-      "function commitDkgFoldAttestationVerifier(address verifier)",
-      "function committeePublicKey(uint256 e3Id) view returns (bytes32 publicKeyHash)",
-      "function committeeThresholdMet(uint256 e3Id) view returns (bool)",
-      "function dkgFoldAttestationVerifier() view returns (address)",
-      "function dkgFoldAttestationVerifierFor(uint256 e3Id) view returns (address)",
-      "function exitDelayFloor() view returns (uint256 floor)",
-      "function expelCommitteeMember(uint256 e3Id, address node, bytes32 reason) returns (uint256 activeCount, uint32 thresholdM)",
-      "function finalizeCommittee(uint256 e3Id) returns (bool success)",
-      "function getActiveCommitteeNodes(uint256 e3Id) view returns (address[] nodes, uint256[] scores)",
-      "function getBondingRegistry() view returns (address)",
-      "function getCommitteeDeadline(uint256 e3Id) view returns (uint256)",
-      "function getCommitteeHash(uint256 e3Id) view returns (bytes32 committeeHash)",
-      "function getCommitteeNodes(uint256 e3Id) view returns (address[] nodes)",
-      "function getCommitteeViability(uint256 e3Id) view returns (uint256 activeCount, uint32 thresholdM, uint32 thresholdN, bool viable)",
-      "function getDkgAnchors(uint256 e3Id) view returns (uint256[] partyIds, bytes32[] skAggCommits, bytes32[] esmAggCommits)",
-      "function getSortitionRequest(uint256 e3Id) view returns (uint32[2] threshold, uint256 requestBlock, uint256 committeeDeadline, uint256 ticketPrice)",
-      "function initialize(address _owner, uint256 _submissionWindow)",
-      "function interfold() view returns (address)",
-      "function isCiphernodeEligible(address node) view returns (bool)",
-      "function isCommitteeMember(uint256 e3Id, address node) view returns (bool)",
-      "function isCommitteeMemberActive(uint256 e3Id, address node) view returns (bool)",
-      "function isEnabled(address node) view returns (bool)",
-      "function isOpen(uint256 e3Id) view returns (bool)",
-      "function numCiphernodes() view returns (uint256)",
-      "function owner() view returns (address)",
-      "function pendingAccusationVoteValidity() view returns (uint256)",
-      "function pendingAccusationVoteValidityAt() view returns (uint256)",
-      "function pendingDkgFoldAttestationVerifier() view returns (address)",
-      "function pendingDkgFoldAttestationVerifierAt() view returns (uint256)",
-      "function pendingOwner() view returns (address)",
-      "function proposeAccusationVoteValidity(uint256 _accusationVoteValidity)",
-      "function proposeDkgFoldAttestationVerifier(address verifier)",
-      "function publicKeyHashes(uint256 e3Id) view returns (bytes32 publicKeyHash)",
-      "function publishCommittee(uint256 e3Id, bytes32 pkCommitment, bytes proof, bytes dkgAttestationBundle)",
-      "function publishCommitteePublicKey(uint256 e3Id, bytes32 candidateHash, uint16 chunkIndex, uint16 chunkCount, uint32 totalLength, bytes chunk)",
-      "function randomnessDegraded() view returns (bool)",
-      "function randomnessProvider() view returns (address)",
-      "function randomnessRequestTimeout() view returns (uint256)",
-      "function releaseCommittee(uint256 e3Id)",
-      "function removeCiphernode(address node)",
-      "function renounceOwnership() pure",
-      "function requestCommittee(uint256 e3Id, uint256, uint32[2] threshold) returns (bool success)",
-      "function root() view returns (uint256)",
-      "function rootAt(uint256 e3Id) view returns (uint256)",
-      "function roots(uint256 e3Id) view returns (uint256 root)",
-      "function setAccusationVoteValidity(uint256 _accusationVoteValidity)",
-      "function setBondingRegistry(address _bondingRegistry)",
-      "function setInitialDkgFoldAttestationVerifier(address verifier)",
-      "function setInterfold(address _interfold)",
-      "function setRandomnessProvider(address provider)",
-      "function setRandomnessRequestTimeout(uint256 timeout)",
-      "function setSlashingManager(address _slashingManager)",
-      "function setSortitionSubmissionWindow(uint256 _sortitionSubmissionWindow)",
-      "function slashingManager() view returns (address)",
-      "function sortitionSeed(uint256 e3Id) view returns (bool ready, uint256 seed)",
-      "function sortitionSubmissionWindow() view returns (uint256)",
-      "function sortitionTicketPrices(uint256 e3Id) view returns (uint256 ticketPrice)",
-      "function submitTicket(uint256 e3Id, uint256 ticketNumber)",
-      "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
-      "function transferOwnership(address newOwner)",
-      "function treeSize() view returns (uint256)",
-      "function unreleasedCommitteeCount() view returns (uint256)"
-    ],
     "eth:0x847A22303639017bcDB7F7E49EEa4a4629c1169f": [
       "constructor(address _initialOwner, address _risc0Verifier, address _honkVerifier, address _onchainHonkVerifier, bytes32 _imageId)",
       "error CallerNotAuthorized()",
@@ -7258,21 +7729,6 @@
     ],
     "eth:0x8B43b2852fc5031D01DDfCDF702973D93A2FF593": [
       "constructor(address _singleton)"
-    ],
-    "eth:0x8d4c0bd5c796a5FEd7C419deA56f6A88EdB51023": [
-      "constructor(address _circuitVerifier, bytes32 _expectedNodesFoldKeyHash, bytes32 _expectedC5KeyHash, uint256 _h)",
-      "error DomainBindingMismatch()",
-      "error InvalidCircuitVerifier(address verifier)",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerificationKeyHash()",
-      "error PkCommitmentMismatch()",
-      "error VkHashMismatch()",
-      "function circuitVerifier() view returns (address)",
-      "function expectedC5KeyHash() view returns (bytes32)",
-      "function expectedNodesFoldKeyHash() view returns (bytes32)",
-      "function h() view returns (uint256)",
-      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool)"
     ],
     "eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc": [
       "constructor(address _logic, bytes _data) payable",
@@ -7348,197 +7804,156 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
-    "eth:0xA1FAB087d7315d2220910C6e0dEcaf659F3f4d2d": [
-      "constructor()",
-      "error AssetTransferMismatch(address token, uint256 expected, uint256 actual)",
-      "error BelowMinCommitteeSize(uint256 size, uint256 minimum)",
-      "error BelowMinThreshold(uint256 threshold, uint256 minimum)",
-      "error BpsExceedsMax(uint256 value)",
-      "error CiphertextOutputAlreadyPublished(uint256 e3Id)",
-      "error CiphertextOutputNotPublished(uint256 e3Id)",
-      "error CommitteeDutiesCompleted(uint256 e3Id, uint256 expiration)",
-      "error CommitteeSelectionFailed()",
-      "error CommitteeSizeNotConfigured(uint8 committeeSize)",
-      "error CommitteeSizeTooSmall(uint8 committeeSize)",
-      "error ComputeDeadlinePrecedesCommitteeFinalization(uint256 computeDeadline, uint256 committeeDeadline)",
-      "error CryptoConfigChanged(bytes32 expected, bytes32 actual)",
-      "error DKGDeadlinePassed(uint256 e3Id, uint256 deadline)",
-      "error DependencyConfigurationMismatch()",
-      "error DependencyGenerationNotDrained()",
-      "error E3AlreadyComplete(uint256 e3Id)",
-      "error E3AlreadyFailed(uint256 e3Id)",
-      "error E3DoesNotExist(uint256 e3Id)",
-      "error E3IdSpaceExhausted()",
-      "error E3NotCancellable(uint256 e3Id, uint8 stage)",
-      "error E3NotFailed(uint256 e3Id)",
-      "error E3ProgramInterfaceMissing(address e3Program)",
-      "error E3ProgramNotAllowed(address e3Program)",
-      "error FailureConditionNotMet(uint256 e3Id)",
-      "error FeeExceedsMaximum(uint256 fee, uint256 maximum)",
-      "error FeeTokenChanged(address expected, address actual)",
-      "error FeeTokenDecimalsMismatch(address feeToken, uint8 expected, uint8 actual)",
-      "error FeeTokenDecimalsUnavailable(address feeToken)",
-      "error FeeTokenNotAllowed(address token)",
-      "error InputDeadlineNotReached(uint256 e3Id, uint256 inputDeadline)",
-      "error InputWindowClosedBeforeKeyPublication(uint256 e3Id, uint256 inputDeadline)",
-      "error InvalidBondingRegistry(address bondingRegistry)",
-      "error InvalidCiphernodeRegistry(address ciphernodeRegistry)",
-      "error InvalidDuration(uint256 duration)",
-      "error InvalidEncryptionScheme(bytes32 encryptionSchemeId)",
-      "error InvalidFailureReason(uint8 reason)",
-      "error InvalidFeeToken(address feeToken)",
-      "error InvalidInitialization()",
-      "error InvalidInputDeadline(uint256 deadline)",
-      "error InvalidInputDeadlineEnd(uint256 end)",
-      "error InvalidInputDeadlineStart(uint256 start)",
-      "error InvalidOutput(bytes output)",
-      "error InvalidStage(uint256 e3Id, uint8 expected, uint8 actual)",
-      "error InvalidThresholdValues()",
-      "error InvalidTimeoutWindow()",
-      "error MarkE3FailedInGracePeriod(uint256 e3Id, uint256 gracePeriodEnds)",
-      "error MinSizeBelowMinThreshold()",
-      "error ModuleAlreadyEnabled(address module)",
-      "error NoPaymentToRefund(uint256 e3Id)",
-      "error NotInitializing()",
-      "error NotRequester(uint256 e3Id, address caller)",
-      "error NothingToClaim()",
-      "error OnlyCiphernodeRegistry()",
-      "error OnlyCiphernodeRegistryOrSlashingManager()",
-      "error OnlySlashingManager()",
+    "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": [
+      "constructor(address _initialOwner, address _openVmVerifier, address _honkVerifier, address _onchainHonkVerifier, address _dataAvailabilityVerifier, uint256 _availabilityFinalizationWindow, address _inputAvailabilitySigner, bytes32 _imageId)",
+      "error CallerNotAuthorized()",
+      "error CensusModeRequiresConstantCredits()",
+      "error CensusModeRequiresToken()",
+      "error ComputeWindowTooShort(uint256 e3Id, uint256 computeWindow, uint256 required)",
+      "error CreditsExceedPlaintextModulus(uint256 credits, uint256 plaintextModulus)",
+      "error CustomCreditsRequireVotesToken()",
+      "error DataAvailabilityHashMismatch(bytes32 expected, bytes32 actual)",
+      "error E3AlreadyInitialized()",
+      "error E3NotAcceptingInputs(uint256 e3Id)",
+      "error E3NotAssignedToProgram(uint256 e3Id)",
+      "error ECDSAInvalidSignature()",
+      "error ECDSAInvalidSignatureLength(uint256 length)",
+      "error ECDSAInvalidSignatureS(bytes32 s)",
+      "error EmptyInputData()",
+      "error InputAlreadyCommitted(bytes32 inputId)",
+      "error InputAvailabilityAttestationExpired(uint64 expiresAt)",
+      "error InputAvailabilityPending(uint40 count)",
+      "error InputAvailabilitySignerAddressZero()",
+      "error InputCommitmentDeadlinePassed(uint256 e3Id, uint256 deadline)",
+      "error InputDeadlinePassed(uint256 e3Id, uint256 deadline)",
+      "error InputLimitReached(uint256 e3Id, uint256 limit)",
+      "error InputNotCommitted(bytes32 inputId)",
+      "error InputWindowTooShort(uint256 e3Id, uint256 duration, uint256 required)",
+      "error InterfoldAddressZero()",
+      "error InterfoldAlreadyBound()",
+      "error InterfoldNotContract()",
+      "error InvalidCensusMode()",
+      "error InvalidComputeContext()",
+      "error InvalidCredits()",
+      "error InvalidDataAvailabilityVerifier()",
+      "error InvalidHonkVerifier()",
+      "error InvalidImageId()",
+      "error InvalidInputAvailabilityAttestation()",
+      "error InvalidMerkleRoot()",
+      "error InvalidNoirProof()",
+      "error InvalidNumOptions()",
+      "error InvalidShortString()",
+      "error InvalidTallyLength()",
+      "error KeyNotPublished(uint256 e3Id)",
+      "error MerkleRootAlreadySet()",
+      "error MerkleRootNotSet()",
+      "error MinVotingPowerBelowScale()",
+      "error OpenVmVerifierAddressZero()",
       "error OwnableInvalidOwner(address owner)",
       "error OwnableUnauthorizedAccount(address account)",
-      "error ParamSetAlreadyRegistered(uint8 paramSet)",
-      "error PaymentRequired(uint256 value)",
-      "error PlaintextOutputAlreadyPublished(uint256 e3Id)",
-      "error ProofRequired()",
-      "error ReentrancyGuardReentrantCall()",
-      "error RenounceOwnershipDisabled()",
-      "error RequestsPaused()",
-      "error ThresholdTooSmall(uint256 threshold)",
-      "error TreasuryRequired()",
-      "error UnsupportedCryptoConfig()",
-      "error UtilizationBpsExceedsMax(uint256 value)",
-      "error VerifierThresholdMismatch(uint256 actual, uint256 expected)",
-      "event BondingRegistrySet(address bondingRegistry)",
-      "event CiphernodeRegistrySet(address ciphernodeRegistry)",
-      "event CiphertextOutputPublished(uint256 indexed e3Id, bytes ciphertextOutput, bytes32 ciphertextCommitment)",
-      "event CiphertextOutputReferencePublished(uint256 indexed e3Id, bytes32 contentHash, bytes32 ciphertextCommitment, uint32 availabilityBlock, uint128 availabilityLeafIndex)",
-      "event CiphertextVerifierSet(bytes32 indexed encryptionSchemeId, address indexed ciphertextVerifier)",
-      "event CommitteeFinalized(uint256 indexed e3Id)",
-      "event CommitteeFormed(uint256 indexed e3Id)",
-      "event CommitteeThresholdsUpdated(uint8 indexed size, uint32[2] threshold)",
-      "event E3Failed(uint256 indexed e3Id, uint8 failedAtStage, uint8 reason)",
-      "event E3FailureProcessed(uint256 indexed e3Id, uint256 paymentAmount, uint256 honestNodeCount)",
-      "event E3FailureReclassified(uint256 indexed e3Id, uint8 previousReason, uint8 reason)",
-      "event E3ProgramRegistered(address e3Program)",
-      "event E3ProgramUnregistered(address e3Program)",
-      "event E3RefundManagerSet(address indexed e3RefundManager)",
-      "event E3Requested(uint256 e3Id, tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3, bytes32 indexed cryptoConfigId)",
-      "event E3StageChanged(uint256 indexed e3Id, uint8 previousStage, uint8 newStage)",
-      "event EncryptionSchemeEnabled(bytes32 encryptionSchemeId)",
-      "event FeeAssetConfigUpdated(address indexed token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing)",
-      "event FeeTokenAllowed(address indexed token, bool allowed)",
-      "event Initialized(uint64 version)",
-      "event InputPublished(uint256 indexed e3Id, bytes data, uint256 inputHash, uint256 index)",
-      "event MarkFailedGracePeriodSet(uint256 gracePeriod)",
-      "event MaxDurationSet(uint256 maxDuration)",
-      "event NodeReleaseRegistrySet(address indexed nodeReleaseRegistry)",
-      "event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner)",
+      "error ProgramNotRegistered()",
+      "error SlotIsEmpty()",
+      "error SlotNotEligible()",
+      "error StringTooLong(string str)",
+      "error UnknownParentInput(uint40 parentIndex)",
+      "error VotingPowerDivisorBelowMinimum(uint256 divisor, uint256 minimum)",
+      "error VotingStartsBeforeKeyDeadline(uint256 e3Id, uint256 earliestStart, uint256 actualStart)",
+      "error VotingWindowTooShort(uint256 e3Id, uint256 votingStartsAt, uint256 commitmentDeadline, uint256 required)",
+      "error ZeroEncryptedVoteHash()",
+      "event EIP712DomainChanged()",
+      "event InputCommitted(uint256 indexed e3Id, bytes32 indexed inputId, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, uint40 index)",
+      "event InputPublished(uint256 indexed e3Id, address indexed slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint32 availabilityBlock, uint128 availabilityLeafIndex, uint256 index, uint40 parentIndexPlusOne)",
+      "event InterfoldBound(address indexed interfold)",
       "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event ParamSetRegistered(uint8 paramSet, bytes encodedParams)",
-      "event PkVerifierSet(bytes32 indexed encryptionSchemeId, address indexed pkVerifier)",
-      "event PlaintextOutputPublished(uint256 indexed e3Id, bytes plaintextOutput, bytes proof)",
-      "event RequestsPausedSet(bool paused)",
-      "event RewardClaimed(uint256 indexed e3Id, address indexed account, address indexed token, uint256 amount)",
-      "event RewardCredited(uint256 indexed e3Id, address indexed account, address indexed token, uint256 amount)",
-      "event RewardsDistributed(uint256 indexed e3Id, address[] nodes, uint256[] amounts)",
-      "event SlashedFundsEscrowed(uint256 indexed e3Id, address indexed token, uint256 amount)",
-      "event SlashingManagerSet(address indexed slashingManager)",
-      "event TimeoutConfigUpdated(tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
-      "event TreasuryClaimed(address indexed treasury, address indexed token, uint256 amount)",
-      "event TreasuryCredited(uint256 indexed e3Id, address indexed treasury, address indexed token, uint256 amount)",
-      "function MAX_COMMITTEE_SIZE() view returns (uint32)",
-      "function MAX_DURATION_CAP() view returns (uint256)",
-      "function MAX_MARGIN_BPS() view returns (uint16)",
-      "function MAX_PROTOCOL_SHARE_BPS() view returns (uint16)",
-      "function MAX_TIMEOUT_WINDOW() view returns (uint256)",
-      "function acceptOwnership()",
-      "function activeCryptoConfigId() pure returns (bytes32)",
-      "function activeE3Count() view returns (uint256)",
-      "function bondingRegistry() view returns (address)",
-      "function cancelE3(uint256 e3Id)",
-      "function checkFailureCondition(uint256 e3Id) view returns (bool canFail, uint8 reason)",
-      "function ciphernodeRegistry() view returns (address)",
-      "function claimReward(uint256 e3Id) returns (uint256 amount)",
-      "function claimRewards(uint256[] e3Ids)",
-      "function committeeThresholds(uint8, uint256) view returns (uint32 threshold)",
-      "function decryptionVerifiers(bytes32 encryptionSchemeId) view returns (address decryptionVerifier)",
-      "function e3CryptoConfigIds(uint256 e3Id) view returns (bytes32 configId)",
-      "function e3Payments(uint256 e3Id) view returns (uint256 e3Payment)",
-      "function e3Programs(address e3Program) view returns (bool allowed)",
-      "function e3RefundManager() view returns (address)",
-      "function e3s(uint256 e3Id) view returns (uint256 seed, uint8 committeeSize, uint256 requestBlock, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment)",
-      "function escrowSlashedFunds(uint256 e3Id, uint256 proposalId, address operator, address token, uint256 amount)",
-      "function feeToken() view returns (address)",
-      "function feeTokenDecimals() view returns (uint8)",
-      "function getCiphertextVerifier(bytes32 encryptionSchemeId) view returns (address)",
-      "function getDeadlines(uint256 e3Id) view returns (tuple(uint256 dkgDeadline, uint256 computeDeadline, uint256 decryptionDeadline) deadlines)",
-      "function getDecryptionVerifier(bytes32 encryptionSchemeId) view returns (address)",
-      "function getE3(uint256 e3Id) view returns (tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3)",
-      "function getE3LifecycleDeadline(uint256 e3Id) view returns (uint256 deadline)",
-      "function getE3Quote(tuple(uint8 committeeSize, uint256[2] inputWindow, address e3Program, uint8 paramSet, bytes computeProviderParams, bytes customParams, address expectedFeeToken, bytes32 expectedCryptoConfigId, uint256 maxFee) requestParams) view returns (uint256 fee)",
-      "function getE3Stage(uint256 e3Id) view returns (uint8 stage)",
-      "function getE3TimeoutConfig(uint256 e3Id) view returns (tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
-      "function getFailureReason(uint256 e3Id) view returns (uint8 reason)",
-      "function getPkVerifier(bytes32 encryptionSchemeId) view returns (address)",
-      "function getPricingConfig() view returns (tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee))",
-      "function getRequester(uint256 e3Id) view returns (address requester)",
-      "function getTimeoutConfig() view returns (tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
-      "function initialize(address _owner, address _ciphernodeRegistry, address _bondingRegistry, address _e3RefundManager, tuple(address token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing) feeAssetConfig, uint256 _maxDuration, tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config, address initialE3Program)",
-      "function isFeeTokenAllowed(address token) view returns (bool)",
-      "function markE3Failed(uint256 e3Id) returns (uint8 reason)",
-      "function markFailedGracePeriod() view returns (uint256)",
-      "function maxDuration() view returns (uint256)",
-      "function nexte3Id() view returns (uint256)",
-      "function nodeReleaseRegistry() view returns (address)",
-      "function onCommitteeFinalized(uint256 e3Id)",
-      "function onCommitteePublished(uint256 e3Id, bytes32 committeePublicKey)",
-      "function onE3Failed(uint256 e3Id, uint8 reason)",
+      "function ENCRYPTION_SCHEME_ID() view returns (bytes32)",
+      "function INPUT_AVAILABILITY_ATTESTATION_TTL() view returns (uint64)",
+      "function INPUT_AVAILABILITY_TYPEHASH() view returns (bytes32)",
+      "function MAX_INPUTS_PER_ROUND() view returns (uint256)",
+      "function MIN_VOTING_DURATION() view returns (uint256)",
+      "function TREE_DEPTH() view returns (uint8)",
+      "function availabilityFinalizationWindow() view returns (uint256)",
+      "function ballotDigest(uint256 e3Id, address slot, bytes32 ciphertextCommitment) view returns (bytes32)",
+      "function bindInterfold(address _interfold)",
+      "function censusModeOf(uint256 e3Id) view returns (uint8)",
+      "function dataAvailabilityVerifier() view returns (address)",
+      "function decodeTally(uint256 e3Id) view returns (uint256[] votes)",
+      "function earliestVotingStart() view returns (uint256)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function finalizeInput(uint256 e3Id, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne, bytes availabilityProof)",
+      "function getParamsHash(uint256 e3Id) view returns (bytes32)",
+      "function getRoundData(uint256 e3Id) view returns (uint256 merkleRoot, bytes32 paramsHash, uint256 numOptions, uint8 creditMode, uint256 inputRoot, uint40 numberOfVotes)",
+      "function imageId() view returns (bytes32)",
+      "function inputAvailabilityDigest(uint256 e3Id, bytes32 id, uint64 expiresAt) view returns (bytes32)",
+      "function inputAvailabilitySigner() view returns (address)",
+      "function inputCommitmentDeadline(uint256 e3Id) view returns (uint256)",
+      "function inputCommitmentOf(uint256 e3Id, address slotAddress, uint40 index) view returns (bytes32)",
+      "function inputId(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bytes32)",
+      "function inputLeaf(bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) pure returns (uint256)",
+      "function interfold() view returns (address)",
+      "function isInputCommitted(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
+      "function isInputPublished(uint256 e3Id, bytes32 encryptedVoteHash, bytes32 commitment, address slotAddress, uint40 parentIndexPlusOne) view returns (bool)",
+      "function openVmVerifier() view returns (address)",
       "function owner() view returns (address)",
-      "function paramSetRegistry(uint8) view returns (bytes)",
-      "function pendingOwner() view returns (address)",
-      "function pendingReward(uint256 e3Id, address account) view returns (uint256)",
-      "function pendingTreasuryClaim(address treasury, address token) view returns (uint256)",
-      "function pkVerifiers(bytes32 encryptionSchemeId) view returns (address pkVerifier)",
-      "function processE3Failure(uint256 e3Id)",
-      "function publishCiphertextOutput(uint256 e3Id, bytes encodedOutputReference)",
-      "function publishPlaintextOutput(uint256 e3Id, bytes plaintextOutput, bytes proof) returns (bool success)",
-      "function registerE3Program(address e3Program)",
-      "function renounceOwnership() view",
-      "function request(tuple(uint8 committeeSize, uint256[2] inputWindow, address e3Program, uint8 paramSet, bytes computeProviderParams, bytes customParams, address expectedFeeToken, bytes32 expectedCryptoConfigId, uint256 maxFee) requestParams) returns (uint256 e3Id, tuple(uint256 seed, uint8 committeeSize, uint256 requestBlock, uint256[2] inputWindow, bytes32 encryptionSchemeId, address e3Program, uint8 paramSet, bytes customParams, address decryptionVerifier, address pkVerifier, bytes32 committeePublicKey, bytes32 ciphertextOutput, bytes plaintextOutput, address requester, bytes32 ciphertextCommitment) e3)",
-      "function requestsPaused() view returns (bool)",
-      "function setBondingRegistry(address _bondingRegistry)",
-      "function setCiphernodeRegistry(address _ciphernodeRegistry)",
-      "function setCiphertextVerifier(bytes32 encryptionSchemeId, address ciphertextVerifier)",
-      "function setCommitteeThresholds(uint8 size, uint32[2] threshold)",
-      "function setDecryptionVerifier(bytes32 encryptionSchemeId, address decryptionVerifier)",
-      "function setE3RefundManager(address _e3RefundManager)",
-      "function setFeeAssetConfig(tuple(address token, uint8 expectedDecimals, tuple(uint256 keyGenFixedPerNode, uint256 keyGenPerEncryptionProof, uint256 coordinationPerPair, uint256 availabilityPerNodePerSec, uint256 decryptionPerNode, uint256 publicationBase, uint256 verificationPerProof, address protocolTreasury, uint16 marginBps, uint16 protocolShareBps, uint16 dkgUtilizationBps, uint16 computeUtilizationBps, uint16 decryptUtilizationBps, uint32 minCommitteeSize, uint32 minThreshold, uint192 randomnessFlatFee) pricing) config)",
-      "function setFeeTokenAllowed(address token, bool allowed)",
-      "function setMarkFailedGracePeriod(uint256 gracePeriod)",
-      "function setMaxDuration(uint256 _maxDuration)",
-      "function setNodeReleaseRegistry(address newNodeReleaseRegistry)",
-      "function setParamSet(uint8 paramSet, bytes encodedParams)",
-      "function setPkVerifier(bytes32 encryptionSchemeId, address pkVerifier)",
-      "function setRandomnessFlatFee(uint192 randomnessFlatFee)",
-      "function setRequestsPaused(bool paused)",
-      "function setSlashingManager(address _slashingManager)",
-      "function setTimeoutConfig(tuple(uint256 dkgWindow, uint256 computeWindow, uint256 decryptionWindow) config)",
-      "function slashingManager() view returns (address)",
+      "function pendingInputCount(uint256 e3Id) view returns (uint40)",
+      "function publishInput(uint256 e3Id, bytes data)",
+      "function renounceOwnership()",
+      "function setMerkleRoot(uint256 _e3Id, uint256 _root)",
+      "function setOpenVmVerifier(address _openVmVerifier)",
+      "function snapshotOf(uint256 e3Id) view returns (uint48)",
       "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
       "function transferOwnership(address newOwner)",
-      "function treasuryClaim(address token) returns (uint256 amount)",
-      "function unregisterE3Program(address e3Program)"
+      "function validate(uint256 e3Id, uint256, bytes e3ProgramParams, bytes, bytes customParams) returns (bytes32)",
+      "function validateInputProof(uint256 e3Id, bytes noirProof, address slotAddress, bytes32 encryptedVoteCommitment, bytes32 encryptedVoteHash, uint40 parentIndexPlusOne) view returns (bool)",
+      "function verify(uint256 e3Id, bytes32 ciphertextOutputHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)",
+      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)",
+      "function votingPowerDivisorOf(uint256 e3Id) view returns (uint256)",
+      "function votingPowerOf(uint256 e3Id, address slot) view returns (uint256)"
+    ],
+    "eth:0xa80AE1D7CfcEcC4e5dE997ED6014628e6C5EBE7D": [
+      "constructor(address _bridge, address _vectorx)",
+      "error BlockNumberOverflow()",
+      "error ContentHashMismatch(bytes32 expected, bytes32 actual)",
+      "error DataRootIndexTooLarge(uint256 value)",
+      "error InvalidAvailabilityProof()",
+      "error InvalidBridge()",
+      "error InvalidVectorX()",
+      "error LeafIndexTooLarge(uint256 value)",
+      "error ZeroContentHash()",
+      "function bridge() view returns (address)",
+      "function vectorx() view returns (address)",
+      "function verifyDataAvailability(bytes32 expectedContentHash, bytes proof) view returns (tuple(bytes32 contentHash, uint32 blockNumber, uint128 leafIndex) receipt)"
+    ],
+    "eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    ],
+    "eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330": [
+      "constructor(address verifier_, bytes32 appExeCommit_, bytes32 appVmCommit_)",
+      "error InvalidAppCommitment()",
+      "error InvalidProofDataLength()",
+      "error InvalidSealEncoding()",
+      "error InvalidSealVersion()",
+      "error InvalidVerifier()",
+      "error WrongImageId()",
+      "function IMAGE_DOMAIN() view returns (bytes32)",
+      "function appExeCommit() view returns (bytes32)",
+      "function appVmCommit() view returns (bytes32)",
+      "function imageId() view returns (bytes32)",
+      "function verifier() view returns (address)",
+      "function verify(bytes seal, bytes32 expectedImageId, bytes32 expectedJournalDigest) view"
     ],
     "eth:0xB3985D7fF844FA0F5E0aaC5feb5DD8BE15e88580": [
       "constructor(address initialOwner)",
@@ -7618,23 +8033,6 @@
       "function upgradeTo(address newImplementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
     ],
-    "eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
-    ],
     "eth:0xbbc277951D93e866700471f71616b2c9D304E6F6": [
       "error AlreadyInitialized()",
       "error DaoUnauthorized(address dao, address where, address who, bytes32 permissionId)",
@@ -7713,40 +8111,6 @@
       "function upgradeToAndCall(address newImplementation, bytes data) payable",
       "function vote(uint256 _proposalId, uint8 _voteOption, bool _tryEarlyExecution)",
       "function votingMode() view returns (uint8)"
-    ],
-    "eth:0xbbFF7101A3Be43e06b64B00e2e656529E6aDf2eE": [
-      "constructor(address[] verifiers, uint256 defaultThreshold)",
-      "error CiphertextCommitmentMismatch()",
-      "error DkgAnchorMismatch()",
-      "error DkgAnchorNotFound()",
-      "error DomainBindingMismatch()",
-      "error EmptyVerifierRoutes()",
-      "error InvalidProof()",
-      "error InvalidPublicInputsLength()",
-      "error InvalidVerifierRoute(address verifier)",
-      "error PlaintextHashMismatch()",
-      "error VkHashMismatch()",
-      "function routeAt(uint256 index) view returns (address verifier, uint256 expectedPublicInputsLen, bytes32 expectedC6FoldKeyHash, bytes32 expectedC7KeyHash)",
-      "function routeCount() view returns (uint256)",
-      "function threshold() view returns (uint256)",
-      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool success)"
-    ],
-    "eth:0xbe012465a45179170cFb863405427f8ecAcb5C80": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
     "eth:0xC038C7ba5717bDa886115e5d954085bce069069E": [
       "constructor(address _bridge, address _vectorx)",
@@ -7865,23 +8229,6 @@
       "event Upgraded(address indexed implementation)"
     ],
     "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": [
-      "constructor()",
-      "error ConsistencyCheckFailed()",
-      "error GeminiChallengeInSubgroup()",
-      "error InvertOfZero()",
-      "error NotPowerOfTwo()",
-      "error PointAtInfinity()",
-      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
-      "error PublicInputsLengthWrong()",
-      "error ShpleminiFailed()",
-      "error SumcheckFailed()",
-      "error ValueGeFieldOrder()",
-      "error ValueGeGroupOrder()",
-      "error ValueGeLimbMax()",
-      "error VerificationKeyConfigurationMismatch()",
-      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
-    ],
-    "eth:0xC590b979c9BDA89f87443EBE134321272a5dD013": [
       "constructor()",
       "error ConsistencyCheckFailed()",
       "error GeminiChallengeInSubgroup()",
@@ -8060,6 +8407,20 @@
       "function protocolVersion() pure returns (uint8[3])",
       "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
       "function updateRules(tuple(uint8 id, uint8 op, uint240 value, bytes32 permissionId)[] _rules)"
+    ],
+    "eth:0xd50deC8b5B691AF9527e25Fa9D04DDEec447D136": [
+      "constructor(address[] verifiers, uint256 defaultH)",
+      "error DomainBindingMismatch()",
+      "error EmptyVerifierRoutes()",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerifierRoute(address verifier)",
+      "error PkCommitmentMismatch()",
+      "error VkHashMismatch()",
+      "function h() view returns (uint256)",
+      "function routeAt(uint256 index) view returns (address verifier, uint256 expectedPublicInputsLen, bytes32 expectedNodesFoldKeyHash, bytes32 expectedC5KeyHash)",
+      "function routeCount() view returns (uint256)",
+      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool success)"
     ],
     "eth:0xdB3c40bb17e9AD1f51178AF5A66eF32d19176A1c": [
       "error DaoUnauthorized(address dao, address where, address who, bytes32 permissionId)",
@@ -8286,6 +8647,27 @@
       "function decodeProofPublicInputs(bytes proof) pure returns (bytes32[] publicInputs)",
       "function verify(address registry, uint256 chainId, uint256 e3Id, bytes proof, bytes dkgAttestationBundle) view returns (uint256[] partyIds, bytes32[] skAggCommits, bytes32[] esmAggCommits)"
     ],
+    "eth:0xE6D74C40c30DB3047d5c6F5935cB245BB00bA0F4": [
+      "constructor(address _circuitVerifier, address _ciphernodeRegistry, bytes32 _expectedC6FoldKeyHash, bytes32 _expectedC7KeyHash, uint256 _threshold)",
+      "error CiphertextCommitmentMismatch()",
+      "error DkgAnchorMismatch()",
+      "error DkgAnchorNotFound()",
+      "error DomainBindingMismatch()",
+      "error InvalidCircuitVerifier(address verifier)",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerificationKeyHash()",
+      "error MessageCoefficientOutOfRange(uint256 index)",
+      "error NonCanonicalPublicInput(uint256 index)",
+      "error PlaintextHashMismatch()",
+      "error VkHashMismatch()",
+      "function ciphernodeRegistry() view returns (address)",
+      "function circuitVerifier() view returns (address)",
+      "function expectedC6FoldKeyHash() view returns (bytes32)",
+      "function expectedC7KeyHash() view returns (bytes32)",
+      "function threshold() view returns (uint256)",
+      "function verify(uint256 e3Id, bytes32 decryptionDomain, bytes32 plaintextOutputHash, bytes32 committeeHash, bytes32 ciphertextCommitment, bytes proof) view returns (bool)"
+    ],
     "eth:0xEC0162045B44C5506954E3A04dbbcdfe39f64f21": [
       "constructor()",
       "error DaoUnauthorized(address dao, address where, address who, bytes32 permissionId)",
@@ -8392,11 +8774,43 @@
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
     ],
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": [
+      "constructor()",
+      "error ConsistencyCheckFailed()",
+      "error GeminiChallengeInSubgroup()",
+      "error InvertOfZero()",
+      "error NotPowerOfTwo()",
+      "error PointAtInfinity()",
+      "error ProofLengthWrongWithLogN(uint256 logN, uint256 actualLength, uint256 expectedLength)",
+      "error PublicInputsLengthWrong()",
+      "error ShpleminiFailed()",
+      "error SumcheckFailed()",
+      "error ValueGeFieldOrder()",
+      "error ValueGeGroupOrder()",
+      "error ValueGeLimbMax()",
+      "error VerificationKeyConfigurationMismatch()",
+      "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
+    ],
     "eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC": [
       "constructor(address _logic, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xfE6A2fC1d2fC3ed210889c58726DB77440aBeBc6": [
+      "constructor(address _circuitVerifier, bytes32 _expectedNodesFoldKeyHash, bytes32 _expectedC5KeyHash, uint256 _h)",
+      "error DomainBindingMismatch()",
+      "error InvalidCircuitVerifier(address verifier)",
+      "error InvalidProof()",
+      "error InvalidPublicInputsLength()",
+      "error InvalidVerificationKeyHash()",
+      "error PkCommitmentMismatch()",
+      "error VkHashMismatch()",
+      "function circuitVerifier() view returns (address)",
+      "function expectedC5KeyHash() view returns (bytes32)",
+      "function expectedNodesFoldKeyHash() view returns (bytes32)",
+      "function h() view returns (uint256)",
+      "function verify(uint256 e3Id, uint256 committeeRoot, address[] sortedNodes, bytes32 pkCommitment, bytes32 committeeHash, bytes proof) view returns (bool)"
     ]
   },
   "usedTemplates": {
@@ -8413,7 +8827,7 @@
     "interfold/BondedVotes": "0xb5444ab7c3df5a7f0aabdb59f4a1fa5497015053c02315ed39b89551ca60de9c",
     "interfold/BondingRegistry": "0xe2d79fa21ee367ad731a65b625560625e4f142d26321bd3a35b9ae7c2c8b7f18",
     "interfold/ChainlinkVrfRandomnessProvider": "0x288e9d662bd6ec1b644494a31643f7d25d2a5a73db51bb110028ecde018d07ce",
-    "interfold/CiphernodeRegistry": "0x4f761cfae32b8d85ec5c022b7040a1149c2f74795144d99d674f0354b0d6efd4",
+    "interfold/CiphernodeRegistry": "0x6c668ca0f4158f5a849e6dfcf1e4d686a5a994312f133a50c01e7bc97c0b7865",
     "interfold/CRISPProgram": "0xbc5cf16d0e1b7b897793a7fc0df0c2e1fa3e390b75f50f20baf9f134b9fd520b",
     "interfold/CRISPProgramOpenVm": "0x20c8e5f718f43170d6a31408c745f042341cc5ade641c65ef5c6c1e8c17d54d9",
     "interfold/CrispVoting": "0x2e77bd08460dd06f751df79cf12ac20500e91ca3ce0bbebd774cee6eed0e7bbd",
@@ -8422,7 +8836,7 @@
     "interfold/DkgFoldAttestationVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "interfold/E3RefundManager": "0x855bd52811ecbdce8287a6e031b9bc6af760fd2e4918c6b243080d4b043c66a1",
     "interfold/EscrowVotesAdapter": "0xc0fcfd319841f6937a3f8cb19a9667b0a98ae0242a228bb95f5fa611d026d742",
-    "interfold/Interfold": "0xb4b66c3d14eb535dc61f1b0022b97a943042e0326df721db61776470f038f066",
+    "interfold/Interfold": "0xa6498c8dbf904efbeba2aea5ecf28fcd9bc876b90c4107de7c974c4e84a1e8d1",
     "interfold/InterfoldTicketToken": "0xdbb50b3322880f5d78622512b57176b8ddac288df786babb28eb8189ed3379c5",
     "interfold/InterfoldToken": "0x4c2298a429359011baf43e387dc7bf32acbfa98825e4f38b88d4895f5b82192a",
     "interfold/ListedCheckCondition": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
@@ -8444,8 +8858,8 @@
     "zama/GovCore": "0xd23019ed0b17920b8f219de9ded254b4bf3befa1fdb55f092019d6c1c15ad739",
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
-  "usedBlockNumbers": { "ethereum": 26478000 },
-  "permissionsConfigHash": "0xc2a507092c406fe06da1cb4346028dcd53e923e9099cf511b74e57f3d5547d16",
+  "usedBlockNumbers": { "ethereum": 26541554 },
+  "permissionsConfigHash": "0x5e3455a4f692a3d5bdcb20ec5eca7094e528a1b3564f3543508fd40ceb8bae3d",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [
@@ -8516,16 +8930,6 @@
           "from": "eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F",
           "description": "deposit and credit ticket collateral for an operator.",
           "role": ".authorizedDistributors"
-        }
-      ]
-    },
-    "eth:0x1C650115c1a3bF726D936A6B4A4578763f6B2Eb8": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-          "description": "be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.",
-          "role": ".registeredCiphernodes"
         }
       ]
     },
@@ -8621,6 +9025,12 @@
         {
           "permission": "interact",
           "from": "eth:0x53FCdb21E73A461CfE6c64B19855204384B91BA3",
+          "description": "attest that ballot inputs are available so a CRISP round can proceed.",
+          "role": ".inputAvailabilitySigner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
           "description": "attest that ballot inputs are available so a CRISP round can proceed.",
           "role": ".inputAvailabilitySigner"
         }
@@ -9058,6 +9468,15 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
           "description": "schedule and activate a registry replacement after one day when all ticket liabilities are zero, and rescue ERC-20s other than the underlying sUSDS.",
           "role": ".owner",
@@ -9448,6 +9867,12 @@
           "permission": "interact",
           "from": "eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A",
           "description": "raise the required ciphernode protocol version and node generation, which instantly invalidates every operator's cached eligibility until they attest the new release. The requirement can only increase, and only while new E3 requests are paused and no E3s or committees are active.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
           "role": ".owner"
         },
         {
@@ -9897,6 +10322,15 @@
           "role": ".delegationTokenManagers",
           "via": [
             { "address": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B" },
+            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "role": ".owner",
+          "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
         },
@@ -10490,6 +10924,15 @@
           "role": ".delegationTokenManagers",
           "via": [
             { "address": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B" },
+            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "role": ".owner",
+          "via": [
             { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
           ]
         },
@@ -11288,6 +11731,15 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
           "description": "schedule and activate a registry replacement after one day when all ticket liabilities are zero, and rescue ERC-20s other than the underlying sUSDS.",
           "role": ".owner",
@@ -11852,6 +12304,15 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9",
+          "description": "set census roots and replace the application OpenVM receipt verifier, and with it the image ID, immediately. Such replacement cannot change the verifier snapshotted by Interfold, but can make an in-flight round fail.",
+          "role": ".owner",
+          "via": [
+            { "address": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xC0B5b49a3949eC4B520eF21BaCFE16e3695F3B5D",
           "description": "schedule and activate a registry replacement after one day when all ticket liabilities are zero, and rescue ERC-20s other than the underlying sUSDS.",
           "role": ".owner",
@@ -12085,16 +12546,6 @@
       ]
     },
     "eth:0xd698bC33a4A98a019881c6e2664f1dAc62c4B3B5": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7",
-          "description": "be selected by ticket-weighted sortition into E3 committees, whose members create key shares and threshold-decrypt E3 outputs. Enough colluding members of one committee can decrypt every input of that E3.",
-          "role": ".registeredCiphernodes"
-        }
-      ]
-    },
-    "eth:0xd999F7EA9173BCbFDB17c423Fd714557219f9178": {
       "receivedPermissions": [
         {
           "permission": "interact",

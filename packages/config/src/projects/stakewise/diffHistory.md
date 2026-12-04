@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xa1b0a5307785393a83543262a580a64e12aa00bb
+
+# Diff at Wed, 02 Dec 2026 09:18:28 GMT:
+
+- id: a4b4367f
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@6bac0aec45e5c9becf8d39b72957a714c419afac block: 1793883886
+- current timestamp: 1793883886
+
+## Description
+
+Zodiac modules deployed as EIP-1167 clones now report their implementation, so its code is discovered too.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793883886 (main branch discovery), not current.
+
+```diff
+    contract StakeWise DAO RealityModule (eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0) [gnosisSafeModules/RealityModule] {
+    +++ description: Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 1,000,000 of the oracle's bond token, stays open for 1d after the last answer, can execute after a further 1d and expires 7d later.
+      sourceHashes.0:
++        "0xe5daccf7be0ae7b50a7b7e887d1eb442fff2fb6123b46fa0bb560a05edb0dfdf"
+      values.$implementation:
++        "eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889"
+      implementationNames.eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889:
++        "RealityModuleERC20"
+    }
+```
+
 Generated with discovered.json: 0x0dbfbb15957a71e061e071349e2bea7c834a3664
 
 # Diff at Thu, 12 Nov 2026 11:58:15 GMT:

@@ -1,5 +1,24 @@
 Generated with discovered.json: 0x793e4c49a0af86597ad549f3633cc5532a844431
 
+# Diff at Thu, 03 Dec 2026 12:03:36 GMT:
+
+- id: 9e8c25ed
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299415
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     {"celo-org/celo-monorepo:packages/protocol/security-reviews/2024_12-Cel2-TrailOfBits.pdf":{"sha":"0a50f43961a687eea5f94a2b654052a9ce4a7cc4","size":990866}}
+    }
+```
+
 # Diff at Thu, 26 Nov 2026 12:32:45 GMT:
 
 - id: d25e09ba

@@ -1,6 +1,6 @@
 {
   "name": "zkmoneyv6",
-  "timestamp": 1794571906,
+  "timestamp": 1796203603,
   "configHash": "0x92b85128b35989cff76c6b5c90ce55ae2a40077eb95eebee7bc8feb64c82d634",
   "entries": [
     {
@@ -251,13 +251,13 @@
       "sinceTimestamp": 1793018447,
       "sinceBlock": 26276922,
       "values": {
-        "_$cachedAvailable": "99998654209425147579949",
+        "_$cachedAvailable": "98007785970644131729320",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1794570755,
+        "_$lastUpdatedTime": 1796167235,
         "$immutable": true,
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
@@ -406,13 +406,13 @@
       "sinceTimestamp": 1794498911,
       "sinceBlock": 26399894,
       "values": {
-        "_$cachedAvailable": "99991380801462416549571",
+        "_$cachedAvailable": "99990645327699570624418",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1794565919,
+        "_$lastUpdatedTime": 1795729439,
         "$immutable": true,
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
@@ -1206,13 +1206,13 @@
       "sinceTimestamp": 1793015927,
       "sinceBlock": 26276712,
       "values": {
-        "_$cachedAvailable": "99991209689626022664460",
+        "_$cachedAvailable": "99999500000000000000000",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1794568223,
+        "_$lastUpdatedTime": 1796163635,
         "$immutable": true,
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
@@ -1402,7 +1402,7 @@
               "91380317572347884033234557058971661735677496832042332515746246346312091580181"
             ],
             "0x1847cc9b9248ca3a57e3c90c91188c2c41262b860b6be229966d843956f00ae7",
-            "https://rop-v6.v6-prod.oxide.zk.money/{sender}/{data}.json",
+            "https://rop-v6.zk.money/{sender}/{data}.json",
             "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
           ]
         }
@@ -3059,7 +3059,7 @@
     "zkmoney/v6/UnprocessedDepositRefundVerifier": "0x7597d2213cb07f1cfca0eab680b611acc813f6c9e7849accbff64abd84fd7f0d",
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
-  "usedBlockNumbers": { "ethereum": 26405957 },
+  "usedBlockNumbers": { "ethereum": 26541527 },
   "permissionsConfigHash": "0x3f6754a4353c55104f217efa722d3d9052754023b3eb9b16edb41b9a9b407db5",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {

@@ -11,16 +11,15 @@ export interface BlobBatch {
   txHash: string
 }
 
-export type ChainBlock =
-  | {
-      slot: number
-      status: 'proposed'
-      blockNumber: number
-      hash: string
-      /** Bottom up */
-      batches: BlobBatch[]
-    }
-  | { slot: number; status: 'missed' }
+export type ChainBlock = ProposedBlock | { slot: number; status: 'missed' }
+
+export type ProposedBlock = Omit<
+  Extract<LiveBlock, { status: 'proposed' }>,
+  'batches'
+> & {
+  /** Bottom up */
+  batches: BlobBatch[]
+}
 
 export type PosterIndexOf = (projectId: string | undefined) => number
 

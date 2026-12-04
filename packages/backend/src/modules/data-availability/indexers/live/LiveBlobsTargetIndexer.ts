@@ -2,8 +2,8 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { Database, LiveBlockRecord } from '@l2beat/database'
 import type { EVMBlock, IRpcClient } from '@l2beat/shared'
 import { slotAt, slotStart } from '@l2beat/shared-pure'
-import { RootIndexer } from '@l2beat/uif'
 import { withCoreFeatureRpcMetricsContext } from '../../../../tools/coreFeatureRpcMetrics'
+import { RootIndexer } from '../../../../tools/uif/indexers/RootIndexer'
 import {
   getLiveRetryStrategy,
   LIVE_METRICS_CONTEXT,

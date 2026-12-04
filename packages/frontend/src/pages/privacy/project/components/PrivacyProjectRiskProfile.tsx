@@ -22,7 +22,10 @@ import {
   PrivacyWalkawayTestTooltipContent,
 } from '../../PrivacyWalkawayTestIcon'
 import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
-import { PRIVACY_COLUMN_DESCRIPTIONS } from '../../privacySummaryColumns'
+import {
+  PRIVACY_COLUMN_DESCRIPTIONS,
+  PRIVACY_COLUMN_SECTION_IDS,
+} from '../../privacySummaryColumns'
 import { PrivacyProjectRosette } from '../../rosette/PrivacyProjectRosette'
 import { sentimentToRiskDot } from '../../sentimentToRiskDot'
 import { MOBILE_SUMMARY_ROWS } from './PrivacyProjectStats'
@@ -74,6 +77,12 @@ export function PrivacyProjectRiskProfile({
             value={trustedSetup}
             risk={trustedSetup.risk}
             dotOnly={trustedSetup.label === undefined}
+            // A project without a setup has no such section.
+            href={
+              trustedSetup.risk === 'None'
+                ? undefined
+                : `${href}#${PRIVACY_COLUMN_SECTION_IDS.trustedSetup}`
+            }
           />
         }
       />
@@ -85,6 +94,7 @@ export function PrivacyProjectRiskProfile({
             value={exitWindow}
             risk={sentimentToRiskDot(exitWindow.sentiment)}
             walkawayTest={exitWindow.walkawayTest}
+            href={`${href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
           />
         }
       />
@@ -107,37 +117,44 @@ function RiskValue({
   risk,
   walkawayTest,
   dotOnly,
+  href,
 }: {
   value: PrivacyExitWindow | PrivacySummaryValue
   risk: TrustedSetupRisk
   walkawayTest?: PrivacyWalkawayTest
   /** Leaves the value to the tooltip. */
   dotOnly?: boolean
+  /** The section of this page that explains the value. A tap only follows it, like the rosette. */
+  href?: string
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
+        asChild={!!href}
+        disabledOnTouch={!!href}
         className={cn(
-          'flex items-center gap-2 text-left',
+          'flex w-fit items-center gap-2 text-left',
           // A lone 16px dot is too small to tap; the padding grows the
           // target without moving the dot.
           dotOnly && 'max-md:-m-2 max-md:p-2',
         )}
         aria-label={value.value}
       >
-        {/* Text height on phones, where the dots sit in rows of text. */}
-        <TrustedSetupRiskDot
-          risk={risk}
-          size={null}
-          className="size-4 shrink-0 md:size-6"
-        />
-        {!dotOnly && <span>{value.value}</span>}
-        {walkawayTest && (
-          <PrivacyWalkawayTestIcon
-            passed={walkawayTest.passed}
-            className="max-md:size-4"
+        <OptionalLink href={href}>
+          {/* Text height on phones, where the dots sit in rows of text. */}
+          <TrustedSetupRiskDot
+            risk={risk}
+            size={null}
+            className="size-4 shrink-0 md:size-6"
           />
-        )}
+          {!dotOnly && <span>{value.value}</span>}
+          {walkawayTest && (
+            <PrivacyWalkawayTestIcon
+              passed={walkawayTest.passed}
+              className="max-md:size-4"
+            />
+          )}
+        </OptionalLink>
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
         <ProjectRiskTooltipContent risk={value} variant="table" />
@@ -146,5 +163,16 @@ function RiskValue({
         )}
       </TooltipContent>
     </Tooltip>
+  )
+}
+
+/** A link when given an href, so a tooltip trigger can render as one. */
+function OptionalLink({ href, children, ...props }: React.ComponentProps<'a'>) {
+  return href ? (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ) : (
+    children
   )
 }

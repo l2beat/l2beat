@@ -3,8 +3,6 @@ import type { Insertable, Selectable } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { GasFeesTipHourly } from '../kysely/generated/types'
 
-export type GasFeesTier = 'slow' | 'medium' | 'fast'
-
 /** Our estimator's tips, gwei, as of a moment, from the blocks before it. */
 export interface GasFeesTipsReading {
   /** The newest block read. */
@@ -60,6 +58,20 @@ export class GasFeesTipHourlyRepository extends BaseRepository {
       .selectAll()
       .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
       .where('timestamp', '<=', UnixTime.toDate(toInclusive))
+      .orderBy('timestamp', 'asc')
+      .execute()
+    return rows.map(toRecord)
+  }
+
+  /** The stored hours among `timestamps`, oldest first. */
+  async getByTimestamps(
+    timestamps: UnixTime[],
+  ): Promise<GasFeesTipHourlyRecord[]> {
+    if (timestamps.length === 0) return []
+    const rows = await this.db
+      .selectFrom('GasFeesTipHourly')
+      .selectAll()
+      .where('timestamp', 'in', timestamps.map(UnixTime.toDate))
       .orderBy('timestamp', 'asc')
       .execute()
     return rows.map(toRecord)

@@ -12,6 +12,7 @@ import type { PrivacyAdversariesSectionProps } from '~/components/projects/secti
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
 import type { PrivacyComplianceSectionProps } from '~/components/projects/sections/privacy/PrivacyComplianceSection'
+import type { PrivacyExitWindowSectionProps } from '~/components/projects/sections/privacy/PrivacyExitWindowSection'
 import {
   getExposure,
   getExposureNote,
@@ -29,6 +30,7 @@ import {
   getWaitInstruction,
 } from '~/pages/privacy/adviceUi'
 import { COMPLIANCE, getComplianceIntro } from '~/pages/privacy/complianceUi'
+import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
   formatBucketLabel,
   getPrivacyAssetsTotals,
@@ -99,9 +101,10 @@ function renderReferenceApps(app: PrivacyReferenceApp) {
       ? `${delivery.check.label}: ${delivery.check.value}`
       : delivery.check.label)
   const deliveryMeta = [
-    `${delivery.kind.label}: ${delivery.kind.description}`,
-    `${delivery.source.label}: ${delivery.source.description}`,
-    delivery.rebuild && link(REFERENCE_APP.rebuildLink, delivery.rebuild),
+    ...delivery.parts.flatMap((part) => [
+      `${part.label}: ${part.description}`,
+      part.href && link(REFERENCE_APP.rebuildLink, part.href),
+    ]),
     check,
   ]
   return joinBlocks([
@@ -238,6 +241,24 @@ export function renderPrivacyCompliance({
         ...unmet.map((r) => `No: ${r.label}`),
       ]),
     ]),
+  ])
+}
+
+/**
+ * Each channel's window. The walkaway test stays with the summary, which
+ * already explains it.
+ */
+export function renderPrivacyExitWindow({
+  exitWindow,
+}: Pick<PrivacyExitWindowSectionProps, 'exitWindow'>) {
+  return joinBlocks([
+    `${EXIT_WINDOW.intro} ${link(EXIT_WINDOW.methodologyLink, EXIT_WINDOW.methodologyHref)}`,
+    bulletList(
+      EXIT_WINDOW.channels.map(({ id, label }) => {
+        const channel = exitWindow.channels[id]
+        return `**${label}:** ${withSentiment(channel.value, channel.sentiment)}. ${channel.description}`
+      }),
+    ),
   ])
 }
 

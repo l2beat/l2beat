@@ -4,15 +4,29 @@ import {
 } from '@l2beat/shared-pure'
 import { toJsonSchemaDefinitions } from '@l2beat/validate'
 import {
+  CROPS_API_BASE_PATH,
   CROPS_API_ROUTES,
   CROPS_API_SCHEMAS,
   type CropsApiRoute,
   type CropsAttestationsMeta,
 } from './api'
 
+export { toLegacyPath } from './api'
+
 const COMPONENT_SCHEMAS_REF = '#/components/schemas/'
 
+/** The tag the routes carry, so a document that lists other APIs groups them. */
+export const CROPS_API_TAG = 'crops'
+
+/** All the description needs: where the attestation lives. */
+export type AttestationNetwork = Pick<
+  CropsAttestationsMeta,
+  'network' | 'chainId'
+>
+
 export interface OpenApiOperation {
+  operationId: string
+  tags: [typeof CROPS_API_TAG]
   summary: string
   description: string
   parameters: {
@@ -31,39 +45,34 @@ export interface OpenApiOperation {
   }
 }
 
-export function buildOpenApiDocument(attestations: CropsAttestationsMeta) {
-  return {
-    openapi: '3.1.0',
-    info: {
-      title: 'ETHBEAT CROPS API',
-      version: '1.0.0',
-      description: describeApi(attestations),
-    },
-    paths: Object.fromEntries(
-      CROPS_API_ROUTES.map((route) => [
-        route.path,
-        { get: toOperation(route) },
-      ]),
-    ),
-    components: {
-      // Every published validator, with `$ref`s already pointing under components.
-      schemas: toJsonSchemaDefinitions(CROPS_API_SCHEMAS, {
-        refPrefix: COMPONENT_SCHEMAS_REF,
-      }),
-    },
-  }
+// The API has no document of its own. The public API serves both from one
+// host, so its OpenAPI document lists these routes, schemas and description
+// beside its own, without answering the routes itself.
+
+/** The routes, keyed by OpenAPI path. */
+export function buildOpenApiPaths() {
+  return Object.fromEntries(
+    CROPS_API_ROUTES.map((route) => [route.path, { get: toOperation(route) }]),
+  )
+}
+
+/** Every published validator, with `$ref`s already pointing under components. */
+export function buildOpenApiSchemas() {
+  return toJsonSchemaDefinitions(CROPS_API_SCHEMAS, {
+    refPrefix: COMPONENT_SCHEMAS_REF,
+  })
 }
 
 /** Only the network section depends on the attestations. */
-export function describeApi(attestations: CropsAttestationsMeta): string {
+export function describeApi(attestations: AttestationNetwork): string {
   const where = `lives on ${attestations.network} (chain id ${attestations.chainId})`
   return `CROPS is ETHBEAT's review of a protocol along four crops: censorship resistance, open source, privacy and security. Each crop gets a sentiment (good, warning, bad or neutral) and a status saying how far the review went. A protocol is listed in the CROPS guide (\`inGarden\`) when no crop is bad and it has an ossification score. Security is capped by that score: below ${OSSIFICATION_SCORE_BANDS.good} it is at most warning, and below ${OSSIFICATION_SCORE_BANDS.warning}, which means ${OSSIFICATION_BAND_MEANING.warning}, it is bad. Separately, the set of reviewed protocols is attested onchain with the Ethereum Attestation Service.
 
-Every response is a static file generated from the ETHBEAT repository, so it is served from a CDN with no API key and no rate limit.
+Every response is a static file generated from the ETHBEAT repository, so it is served from a CDN with no API key and no rate limit. From a browser, send a plain GET with no custom headers: the files do not answer a CORS preflight.
 
 ## Not found means not reviewed
 
-\`/v1/project/{id}.json\` and \`/v1/address/{chainId}/{address}.json\` answer 404 with an empty body when ETHBEAT has not reviewed the project or the address. Treat 404 as "not reviewed", not as an error.
+\`${CROPS_API_BASE_PATH}/project/{id}.json\` and \`${CROPS_API_BASE_PATH}/address/{chainId}/{address}.json\` answer 404 with an empty body when ETHBEAT has not reviewed the project or the address. Treat 404 as "not reviewed", not as an error.
 
 ## Address lookups
 
@@ -79,11 +88,13 @@ The attestation ${where}. It proves the set ETHBEAT named, not that the ratings 
 2. Check \`attester\` and \`schema\` against \`attestations.attester\` and \`attestations.schemaUid\`, so an attestation someone else made cannot be mistaken for ETHBEAT's.
 3. Check it is the current one. The newest wins: of the attester's attestations under the schema that are not revoked, the one with the highest revision names the current set. A change is a new attestation that points to the one it supersedes through \`refUID\`; older ones stay valid in EAS but no longer count.
 4. Decode \`projectIds\`: these are the protocols ETHBEAT has reviewed, as of \`reviewedAt\`, at revision \`revision\`.
-5. For the rating per property, the reasoning and what was not looked at, read \`/v1/project/{id}.json\`.`
+5. For the rating per property, the reasoning and what was not looked at, read \`${CROPS_API_BASE_PATH}/project/{id}.json\`.`
 }
 
 function toOperation(route: CropsApiRoute): OpenApiOperation {
   return {
+    operationId: route.operationId,
+    tags: [CROPS_API_TAG],
     summary: route.summary,
     description: route.description,
     parameters: route.params.map((param) => ({

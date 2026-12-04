@@ -600,6 +600,7 @@ describe(renderProjectSection.name, () => {
             description: 'Lido description',
             isUnderReview: false,
             isTracked: true,
+            hasTrackedExit: true,
             tokens: [
               { symbol: 'stETH', href: '/tokens/steth/lido/steth' },
               { symbol: 'wstETH' },
@@ -619,6 +620,7 @@ describe(renderProjectSection.name, () => {
             description: 'wBETH description',
             isUnderReview: true,
             isTracked: true,
+            hasTrackedExit: true,
             tokens: [{ symbol: 'wBETH' }],
           },
           {
@@ -628,6 +630,7 @@ describe(renderProjectSection.name, () => {
             icon: '/icons/meth.png',
             isUnderReview: false,
             isTracked: false,
+            hasTrackedExit: false,
             tokens: [],
             totalValueLockedUsd: 1_000_000_000,
           },

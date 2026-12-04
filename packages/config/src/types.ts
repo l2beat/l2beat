@@ -269,6 +269,12 @@ export interface BaseProject {
   // feature configs
   tvsInfo?: ProjectTvsInfo
   tvsConfig?: TvsToken[]
+  /**
+   * Built from `tvsConfig` when config builds: the token contracts each
+   * token's amount is read from, by token id. A token that reads no contract
+   * (a native balance or a fixed amount) has no entry.
+   */
+  tvsTokenAddresses?: Record<string, TvsTokenAddress[]>
   activityConfig?: ProjectActivityConfig
   livenessInfo?: ProjectLivenessInfo
   livenessConfig?: ProjectLivenessConfig
@@ -1232,6 +1238,16 @@ export interface ProjectPrivacyInfo {
     | { type: 'too-small' }
     | ProjectPrivacyKeyRegistrationsAnonymitySet
   /**
+   * When set, the anonymity set charts plot the expected remaining depositors
+   * if elliptic-curve cryptography breaks alongside the current set.
+   */
+  anonymitySetEllipticCurveBreak?: {
+    /** Probability that an unrelated deposit still passes the linkage test. */
+    passRate: number
+    /** Explains the scenario and its curve under the historic chart's title. */
+    note: string
+  }
+  /**
    * Privacy-specific detailed description shown on the privacy project page.
    * Falls back to display.detailedDescription when not set.
    */
@@ -1460,8 +1476,12 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
 
 export interface PrivacyExitWindow extends ExitWindowRisk {
   description: string
+  /** Each channel's own window, which the project page lists. */
+  channels: Record<PrivacyExitChannelId, PrivacySummaryValue>
   walkawayTest: PrivacyWalkawayTest
 }
+
+export type PrivacyExitChannelId = 'onchain' | 'app' | 'servers'
 
 export type PrivacyWalkawayTest =
   | { passed: true }
@@ -2878,6 +2898,12 @@ export function isOnchainAmountFormula(
 
 // token deployed to single chain
 export type TvsToken = v.infer<typeof TvsTokenSchema>
+
+export interface TvsTokenAddress {
+  address: string
+  /** Name of the chain the contract is on, e.g. "arbitrum". */
+  chain: string
+}
 export const TvsTokenSchema = v.object({
   mode: v.enum(['auto', 'custom']),
   id: v.string().transform(TokenId),

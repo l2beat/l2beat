@@ -190,12 +190,17 @@ export function ChartTooltipValue({
   )
 }
 
-/** Scrolling the tooltip must not move the chart's hover beneath it. */
+/**
+ * Scrolling the tooltip must not move the chart's hover beneath it, nor
+ * close it: the browser cancels the pointer once a touch turns into a
+ * scroll, and the chart closes its tooltip on a cancelled pointer.
+ */
 const stopPropagation = (e: SyntheticEvent) => e.stopPropagation()
 const keepTouchesInTooltip = {
   onClick: stopPropagation,
   onPointerDown: stopPropagation,
   onPointerMove: stopPropagation,
+  onPointerCancel: stopPropagation,
   onTouchStart: stopPropagation,
   onTouchMove: stopPropagation,
   onTouchEnd: stopPropagation,

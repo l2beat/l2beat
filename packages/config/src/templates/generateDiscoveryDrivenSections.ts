@@ -5,9 +5,12 @@ import type { ProjectContract, ProjectPermissions } from '../types'
 export function generateDiscoveryDrivenContracts(
   discoveries: ProjectDiscovery[],
 ): Record<string, ProjectContract[]> {
-  let result: Record<string, ProjectContract[]> = {}
-  for (const discovery of discoveries) {
-    result = merge(result, discovery.getDiscoveredContracts())
+  if (discoveries.length === 0) {
+    return {}
+  }
+  const result = discoveries[0].getDiscoveredContracts()
+  for (let i = 1; i < discoveries.length; i++) {
+    merge(result, discoveries[i].getDiscoveredContracts())
   }
 
   return result
@@ -16,9 +19,12 @@ export function generateDiscoveryDrivenContracts(
 export function generateDiscoveryDrivenPermissions(
   discoveries: ProjectDiscovery[],
 ): Record<string, ProjectPermissions> {
-  let result: Record<string, ProjectPermissions> = {}
-  for (const discovery of discoveries) {
-    result = merge(result, discovery.getDiscoveredPermissions())
+  if (discoveries.length === 0) {
+    return {}
+  }
+  const result = discoveries[0].getDiscoveredPermissions()
+  for (let i = 1; i < discoveries.length; i++) {
+    merge(result, discoveries[i].getDiscoveredPermissions())
   }
 
   return result

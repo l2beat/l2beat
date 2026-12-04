@@ -1,5 +1,30 @@
 Generated with discovered.json: 0xaec18b56e05cd848b07ae2055fed46ad626e70d7
 
+# Diff at Thu, 03 Dec 2026 12:03:41 GMT:
+
+- id: ef46c77c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299420
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     axieinfinity/audit-reports:README.md: {"sha":"865114f647ce12036c514b3908d9b930fc96c9fa","size":111}
++     axieinfinity/audit-reports:axie-infinity/OpenZeppelin_Axie_Infinity_Staking_Audit_Report-finalized.pdf: {"sha":"243c0479af5b46374728dcb51e7c7fc5d15ba1db","size":488556}
++     axieinfinity/audit-reports:axie-infinity/Quantstamp_AXS_Audit_Report.pdf: {"sha":"bcf3e907dadde39f975328912713e372eb347b61","size":347150}
++     axieinfinity/audit-reports:ronin-bridge/CertiK-Audit-for-Axie-Infinity---Audit-v8.pdf: {"sha":"ef8e5a930582fce99f34fa492eb536694b2672a9","size":2936411}
++     axieinfinity/audit-reports:ronin-bridge/Verichains Public Audit Report - Ronin Bridge - v1.1.pdf: {"sha":"f026ec1cb378d9d379f58f3b8e470bf8667ce2e3","size":1476376}
++     axieinfinity/audit-reports:ronin-wallet/Verichains Public Audit Report - Ronin Mobile Wallet - v1.1.pdf: {"sha":"f607fbf3471d6f5a645b39bc38bd297987bf5ccb","size":425623}
++     axieinfinity/audit-reports:ronin-wallet/Verichains Public Audit Report - Ronin Wallet Extension - v1.1.pdf: {"sha":"d278798b6567e89c07b56e0e581cb4202317f8bf","size":443323}
+    }
+```
+
 # Diff at Mon, 23 Nov 2026 13:59:29 GMT:
 
 - id: 02938b4c

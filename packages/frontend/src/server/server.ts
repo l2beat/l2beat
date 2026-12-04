@@ -30,6 +30,7 @@ import { MetricsMiddleware } from './middlewares/MetricsMiddleware'
 import { RequestIdMiddleware } from './middlewares/RequestIdMiddleware'
 import { SafeSendHandler } from './middlewares/SafeSendHandler'
 import { loadPagePreloads } from './PagePreloads'
+import { flushLogsBeforeExit } from './processHealth'
 import { createApiRouter } from './routers/ApiRouter'
 import { createLegacyPathsRouter } from './routers/LegacyPathsRouter'
 import { createLlmsTxtRouter } from './routers/LlmsTxtRouter'
@@ -182,8 +183,18 @@ function stopOnShutdownSignal(server: Server, logger: Logger) {
   for (const signal of ['SIGTERM', 'SIGINT'] as const) {
     process.once(signal, () => {
       logger.info(`Received ${signal}, shutting down`)
-      server.close(() => process.exit(0))
-      setTimeout(() => process.exit(0), forceExitAfterMs).unref()
+      // Flushed right away, so a deploy's restart is told apart from a crash
+      // in the logs even when an open request outlasts the forced exit. Both
+      // exits wait for the latest flush, which holds the last requests' logs.
+      let latestFlush = flushLogsBeforeExit()
+      server.close(() => {
+        latestFlush = flushLogsBeforeExit()
+        void latestFlush.finally(() => process.exit(0))
+      })
+      setTimeout(
+        () => void latestFlush.finally(() => process.exit(0)),
+        forceExitAfterMs,
+      ).unref()
     })
   }
 }

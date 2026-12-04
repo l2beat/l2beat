@@ -1,10 +1,25 @@
-import { Bytes, type EthereumAddress } from '@l2beat/shared-pure'
+import { assert, Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type {
   MulticallConfig,
   MulticallRequest,
   MulticallResponse,
 } from './types'
+
+// A call that hits INVALID, as an out-of-bounds read does before Solidity
+// 0.8, burns all the gas it was given, and the batch around it runs out of
+// gas. Discovery reads every `uint256` getter at five indices at once, so
+// this is common. Rather than call every request of such a batch by itself,
+// the batch is split in this many parts and each is tried again...
+const OUT_OF_GAS_PARTS = 4
+// ...until a part is this small, which is then called request by request.
+const OUT_OF_GAS_INDIVIDUAL_MAX = 4
+
+interface RequestRange {
+  start: number
+  end: number
+  individually: boolean
+}
 
 export interface CallProvider {
   call(
@@ -92,6 +107,58 @@ export class MulticallClient {
     blockNumber: number,
     config: MulticallConfig,
   ): Promise<MulticallResponse[]> {
+    const responses: (MulticallResponse | undefined)[] = requests.map(
+      () => undefined,
+    )
+    let ranges: RequestRange[] = [
+      { start: 0, end: requests.length, individually: false },
+    ]
+    // A part that holds a call burning all its gas still completes, but
+    // leaves the calls after it 1/64 of the gas, so a heavy getter among
+    // them fails. A failure from a part is trusted only from a call of its
+    // own, as before the split.
+    const failedInPart: number[] = []
+    for (let split = false; ranges.length > 0; split = true) {
+      const outOfGas = await Promise.all(
+        ranges.map(async (range) => {
+          const part = requests.slice(range.start, range.end)
+          const partResponses = range.individually
+            ? await this.executeIndividual(part, blockNumber)
+            : await this.tryExecuteBatch(part, blockNumber, config)
+          if (partResponses === undefined) {
+            return true
+          }
+          assert(partResponses.length === part.length, 'Response count')
+          responses.splice(range.start, part.length, ...partResponses)
+          if (split && !range.individually) {
+            partResponses.forEach((response, i) => {
+              if (!response.success) failedInPart.push(range.start + i)
+            })
+          }
+          return false
+        }),
+      )
+      ranges = ranges.filter((_, i) => outOfGas[i]).flatMap(splitRange)
+    }
+    const retried = await this.executeIndividual(
+      failedInPart.map((i) => requests[i] as MulticallRequest),
+      blockNumber,
+    )
+    failedInPart.forEach((index, i) => {
+      responses[index] = retried[i]
+    })
+    return responses.map((response) => {
+      assert(response !== undefined, 'Request left without a response')
+      return response
+    })
+  }
+
+  /** Returns undefined when the batch ran out of gas. */
+  private async tryExecuteBatch(
+    requests: MulticallRequest[],
+    blockNumber: number,
+    config: MulticallConfig,
+  ): Promise<MulticallResponse[] | undefined> {
     const encoded = config.encodeBatch(requests)
     try {
       const result = await this.provider.call(
@@ -102,17 +169,31 @@ export class MulticallClient {
       return config.decodeBatch(result)
     } catch (e) {
       const parsed = ethersError.safeValidate(e)
-      if (parsed.success) {
-        // NOTE(radomski): If we batch a call that will execute an INVALID
-        // opcode we have no way of knowing which call failed. Just execute
-        // them individually.
-        if (parsed.data.error.error.message.includes('out of gas')) {
-          return await this.executeIndividual(requests, blockNumber)
-        }
+      if (
+        parsed.success &&
+        parsed.data.error.error.message.includes('out of gas')
+      ) {
+        return undefined
       }
       throw e
     }
   }
+}
+
+function splitRange(range: RequestRange): RequestRange[] {
+  assert(!range.individually, 'Requests called one by one cannot run out')
+  const size = range.end - range.start
+  assert(size > 0, 'Empty range')
+  if (size <= OUT_OF_GAS_INDIVIDUAL_MAX) {
+    return [{ ...range, individually: true }]
+  }
+  const partSize = Math.ceil(size / OUT_OF_GAS_PARTS)
+  const parts: RequestRange[] = []
+  for (let start = range.start; start < range.end; start += partSize) {
+    const end = Math.min(start + partSize, range.end)
+    parts.push({ start, end, individually: false })
+  }
+  return parts
 }
 
 function toBatches<T>(items: T[], batchSize: number): T[][] {

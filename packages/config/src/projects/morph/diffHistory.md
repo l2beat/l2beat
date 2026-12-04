@@ -1,3 +1,93 @@
+Generated with discovered.json: 0x10b7caea6ceb4a8387b4d836b35aeaf30911b249
+
+# Diff at Thu, 03 Dec 2026 13:30:19 GMT:
+
+- id: 2b4ba3b1
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1793703220
+- current timestamp: 1796304235
+
+## Description
+
+L1CrossDomainMessenger upgrade ([diff](https://disco.l2beat.com/diff/eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9/eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B)): a token bucket now limits the ETH that `proveAndRelayMessage` releases. It is enabled with a capacity of 200 ETH and a refill of 200 ETH per day, while the messenger holds about 4295 ETH. All ETH withdrawals share the bucket. A relay reverts until the bucket covers it, and a message carrying more than the capacity cannot be relayed. Messages without ETH (ERC-20 withdrawals) are not limited.
+
+New role `rateLimitAdmin`, held by Morph Multisig 2 (3 of 5). It can only tighten the limit, down to zero, which blocks all ETH withdrawals. Only the owner, Morph Multisig 1 (4 of 6), can loosen or disable it.
+
+Config: new template shape, rate limiter fields and the `rateLimitAdmin` permission. Research: exit mechanism and milestone.
+
+## Watched changes
+
+```diff
+    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.6:
++        {"permission":"interact","from":"eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304","description":"tighten the ETH rate limit: enable it or lower its capacity and refill rate, down to zero, which blocks every L2 -> L1 message that carries ETH.","role":".rateLimitAdmin"}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      sourceHashes.1:
+-        "0xa9970d78ff281a8a07d08c5be88cdd0c2ec926c46e6f34509a67a27df762ffdf"
++        "0x71cc358742162069e05184710bc9770b5c466597c285af28d957be8bda2edc60"
+      values.$implementation:
+-        "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9"
++        "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B"
+      values.$pastUpgrades.3:
++        ["2026-12-01T03:19:35.000Z","0x59209a0960aebba56f3333e90425151d029433990f6d35ef6fc321bdf661c39a",["eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B"]]
+      values.$upgradeCount:
+-        3
++        4
++++ description: Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts.
++++ severity: MEDIUM
+      values.currentETHRateLimiterState:
++        {"isEnabled":true,"capacity":"200000000000000000000","rate":2314814814814814}
++++ severity: MEDIUM
+      values.rateLimitAdmin:
++        "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377"
+      implementationNames.eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B:
++        "L1CrossDomainMessenger"
+    }
+```
+
+## Source code changes
+
+```diff
+.../L1CrossDomainMessenger.sol                     | 275 +++++++++++++++++++--
+ 1 file changed, 258 insertions(+), 17 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703220 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      description:
+-        "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender."
++        "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter."
+      fieldMeta.rateLimitAdmin:
++        {"severity":"MEDIUM"}
+      fieldMeta.currentETHRateLimiterState:
++        {"severity":"MEDIUM","description":"Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts."}
+    }
+```
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.6.description:
+-        "set critical configs and contract references and pause/unpause."
++        "set critical configs and contract references, pause/unpause, set or disable the ETH rate limit and appoint the rate limit admin."
+    }
+```
+
 Generated with discovered.json: 0x794989a55c66b35d494062149d27b8c3679e9afa
 
 # Diff at Thu, 05 Nov 2026 08:58:39 GMT:

@@ -34,7 +34,7 @@ Tags such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
 Name claims need the domain owner's signature. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
 
 ### Resolver
-For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient and announces it to them on L2. The assessed wallet can derive its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. Users can choose a custom operator for name payments.
+For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. The assessed wallet can derive its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. Users can choose a custom operator for name payments.
 
 ### Exits
 

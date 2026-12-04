@@ -67,6 +67,9 @@ export const pageLoaders = {
   ChainProjectPage: async () =>
     (await import('./chain/ChainProjectPage')).ChainProjectPage,
   BlobsPage: async () => (await import('./blobs/BlobsPage')).BlobsPage,
+  GasFeesPage: async () => (await import('./gas-fees/GasFeesPage')).GasFeesPage,
+  OverpayPage: async () =>
+    (await import('./gas-fees/overpay/OverpayPage')).OverpayPage,
   PrivacySummaryPage: async () =>
     (await import('./privacy/summary/PrivacySummaryPage')).PrivacySummaryPage,
   PrivacyArchivedPage: async () =>

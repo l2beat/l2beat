@@ -21,7 +21,8 @@ export function addActivityRoutes(
   openapi.get(
     '/v1/activity',
     {
-      summary: 'Activity data with ability to control the time range.',
+      operationId: 'getActivityChart',
+      summary: 'Get total activity of scaling projects',
       description: ACTIVITY_CHART_DESCRIPTION,
       tags: ['activity'],
       query: v.object({
@@ -51,8 +52,8 @@ export function addActivityRoutes(
   openapi.get(
     '/v1/activity/:projectId',
     {
-      summary:
-        'Activity data for a specific project with ability to control the time range.',
+      operationId: 'getProjectActivityChart',
+      summary: "Get a project's activity",
       description: ACTIVITY_CHART_DESCRIPTION,
       tags: ['activity'],
       params: v.object({

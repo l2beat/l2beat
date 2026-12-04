@@ -8,6 +8,8 @@ import {
   useRef,
   useState,
 } from 'react'
+import { useChainClock } from '~/components/chain-clock/chainClock'
+import { NextBlock } from '~/components/chain-clock/NextBlock'
 import { TooltipFootnote } from '~/components/core/tooltip/TooltipParts'
 import { useElementSize } from '~/hooks/useElementSize'
 import { useIsOnScreen } from '~/hooks/useIsOnScreen'
@@ -16,22 +18,31 @@ import { useThemeTokens } from '~/hooks/useThemeTokens'
 import { CustomLinkIcon } from '~/icons/Outlink'
 import type { LiveBlobs } from '~/server/features/data-availability/live-blobs/LiveBlobsFeed'
 import { cn } from '~/utils/cn'
-import { useChainClock } from '../chainClock'
 import { useImages } from '../hooks'
 import { LivePulse } from '../LivePulse'
 import { LandingsContext } from '../landings'
 import { clampView, earliestView } from '../lookBack'
 import { type BlockLimits, type LivePoster, UNKNOWN_ID } from '../model'
-import { NextBlock } from '../NextBlock'
 import { PointerTooltip } from '../PointerTooltip'
 import type { LiveStatus } from '../useLiveBlobs'
 import { BELT_HEIGHT, BeltLegend } from './BeltFrame'
-import type { BlobBatch, ChainBlock, PosterIndexOf } from './beaconChain'
+import { BlobCost } from './BlobCost'
+import type {
+  BlobBatch,
+  ChainBlock,
+  PosterIndexOf,
+  ProposedBlock,
+} from './beaconChain'
 import { paintLayers } from './beltLayers'
 import { type BeltLayout, layoutBelt, racksAroundBay } from './beltLayout'
 import { paletteFor } from './beltPalette'
 import { type BeltScene, findBatch } from './beltScene'
-import { formatAverage, formatBlobCount, formatWhole } from './format'
+import {
+  formatAverage,
+  formatBlobCount,
+  formatEthValue,
+  formatWhole,
+} from './format'
 import { BATCH_STAGGER, LAND_AFTER } from './motion'
 import { roundIcons } from './roundIcons'
 import { RECENT_BLOCKS, useBeaconChain } from './useBeaconChain'
@@ -66,6 +77,7 @@ export function LiveBlocks({ live, status, posters, limits }: Props) {
   const onScreen = useIsOnScreen(beltRef)
   const reducedMotion = usePrefersReducedMotion()
   const { maxBlobsPerBlock, targetBlobsPerBlock } = limits
+  const ethPriceUsd = live?.ethPriceUsd
 
   const posterIndexOf = useMemo(() => createPosterIndexOf(posters), [posters])
   // the belt drops what the chain brings in, and the belt needs the chain's
@@ -170,7 +182,9 @@ export function LiveBlocks({ live, status, posters, limits }: Props) {
   const hovered = belt.hover && findBatch(blocks, belt.hover.key)
   const hoveredPoster = hovered && posters[hovered.batch.posterIndex]
 
-  const average = useMemo(() => averageBlobs(chainBlocks), [chainBlocks])
+  const recent = useMemo(() => recentProposed(chainBlocks), [chainBlocks])
+  const average = useMemo(() => averageBlobs(recent), [recent])
+  const newestCostEth = recent[0]?.blobCostEth
 
   return (
     <div className="flex flex-col gap-3">
@@ -200,6 +214,16 @@ export function LiveBlocks({ live, status, posters, limits }: Props) {
           // fades in where the skeleton was, rather than swapping for it
           className="absolute inset-0 size-full starting:opacity-0 transition-opacity duration-300 ease-out"
         />
+        {layout && newestCostEth != null && (
+          // level with the bay's caption, at the belt's free left end
+          <BlobCost
+            costEth={newestCostEth}
+            ethPriceUsd={ethPriceUsd}
+            hidden={look.view !== undefined}
+            className="pointer-events-none absolute left-0"
+            style={{ top: layout.bayCaptionY - NEXT_BLOCK_ABOVE_BASELINE }}
+          />
+        )}
         {layout && !layout.compact && (
           // level with the bay's caption, at the belt's free right end
           <NextBlock
@@ -217,8 +241,8 @@ export function LiveBlocks({ live, status, posters, limits }: Props) {
             <BatchTooltipContent
               poster={hoveredPoster}
               batch={hovered.batch}
-              slot={hovered.slot}
-              blockNumber={hovered.blockNumber}
+              block={hovered.block}
+              ethPriceUsd={ethPriceUsd}
               pinned={belt.hover.pinned}
             />
           </BatchTooltip>
@@ -306,12 +330,16 @@ function createPosterIndexOf(posters: LivePoster[]): PosterIndexOf {
   return (projectId) => indexById.get(projectId ?? UNKNOWN_ID) ?? unknown
 }
 
-/** Blobs per block over the blocks known, up to the last `RECENT_BLOCKS` */
-function averageBlobs(blocks: ReadonlyMap<number, ChainBlock>) {
-  const proposed = [...blocks.values()]
+/** The last `RECENT_BLOCKS` proposed blocks known, newest first */
+function recentProposed(blocks: ReadonlyMap<number, ChainBlock>) {
+  return [...blocks.values()]
     .filter((block) => block.status === 'proposed')
     .sort((a, b) => b.slot - a.slot)
     .slice(0, RECENT_BLOCKS)
+}
+
+/** Blobs per block over the given blocks */
+function averageBlobs(proposed: ProposedBlock[]) {
   if (proposed.length === 0) return undefined
   const blobs = proposed
     .flatMap((block) => block.batches)
@@ -368,21 +396,24 @@ function BatchTooltip({
 function BatchTooltipContent({
   poster,
   batch,
-  slot,
-  blockNumber,
+  block,
+  ethPriceUsd,
   pinned,
 }: {
   poster: LivePoster
   batch: BlobBatch
-  slot: number
-  blockNumber: number
+  block: ProposedBlock
+  ethPriceUsd: number | undefined
   pinned: boolean
 }) {
   const rows: [string, string][] = [
     ['Batch', formatBlobCount(batch.blobs)],
-    ['Slot', formatWhole(slot)],
-    ['Block', formatWhole(blockNumber)],
+    ['Slot', formatWhole(block.slot)],
+    ['Block', formatWhole(block.blockNumber)],
   ]
+  if (block.blobCostEth !== null) {
+    rows.push(['Blob cost', formatEthValue(block.blobCostEth, ethPriceUsd)])
+  }
   // an inbox nobody claims is the one clue to who sent it
   if (poster.id === UNKNOWN_ID) rows.push(['Sent to', formatAddress(batch.to)])
   return (

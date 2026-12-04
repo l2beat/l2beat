@@ -141,6 +141,30 @@ describe(fitXTicks.name, () => {
     expect(narrow.map(toIsoDate).at(-1)).toEqual('2026-09-01')
     expect(wide.map(toIsoDate).at(-1)).toEqual('2026-11-01')
   })
+
+  it('with a minimum gap, keeps every nth tick so labels stay apart', () => {
+    const ticksAt = (plotWidth: number) =>
+      fitXTicks(
+        [10, 20, 30, 40, 50, 60],
+        () => 'abcd',
+        [0, 70],
+        plotWidth,
+        10,
+        {
+          minGap: 8,
+        },
+      )
+
+    // Labels about 22 px wide: 40 px apart all fit, 20 px apart every other.
+    expect(ticksAt(280)).toEqual([10, 20, 30, 40, 50, 60])
+    expect(ticksAt(140)).toEqual([10, 30, 50])
+  })
+
+  it('with a minimum gap, keeps a lone tick', () => {
+    expect(
+      fitXTicks([50], () => 'abcd', [0, 100], 100, 10, { minGap: 8 }),
+    ).toEqual([50])
+  })
 })
 
 function dailyPoints(from: string, to: string) {

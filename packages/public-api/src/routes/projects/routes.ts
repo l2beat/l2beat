@@ -32,7 +32,8 @@ export function addProjectsRoutes(
   openapi.get(
     '/v1/projects',
     {
-      summary: 'List all projects',
+      operationId: 'listProjects',
+      summary: 'List projects',
       description: PROJECT_DESCRIPTION,
       tags: ['projects'],
       query: v.object({
@@ -58,7 +59,8 @@ export function addProjectsRoutes(
   openapi.get(
     '/v1/project/:projectId',
     {
-      summary: 'Get a project by ID',
+      operationId: 'getProject',
+      summary: 'Get a project',
       description: PROJECT_DESCRIPTION,
       tags: ['projects'],
       params: v.object({
@@ -89,7 +91,8 @@ export function addProjectsRoutes(
   openapi.get(
     '/v1/project/:projectId/contracts',
     {
-      summary: ' List of contracts associated with the project and the chains',
+      operationId: 'listProjectContracts',
+      summary: "List a project's contracts",
       tags: ['projects'],
       params: v.object({
         projectId: v.string(),
@@ -138,7 +141,8 @@ export function addProjectsRoutes(
   openapi.get(
     '/v1/project/:projectId/tokens',
     {
-      summary: 'List of tokens associated with the project',
+      operationId: 'listProjectTokens',
+      summary: "List a project's tokens",
       description: 'This endpoint may be affected by changes in the future.',
       tags: ['projects'],
       params: v.object({
@@ -154,7 +158,7 @@ export function addProjectsRoutes(
       const { projectId } = req.params
 
       const { project, notFoundMessage } = await findProject(ps, projectId, {
-        optional: ['tvsConfig', 'chainConfig'],
+        optional: ['tvsConfig', 'tvsTokenAddresses', 'chainConfig'],
       })
 
       if (!project) {
@@ -183,5 +187,5 @@ export function addProjectsRoutes(
 
 const PROJECT_DESCRIPTION = [
   '`stage`, `risks` and `isUnderReview` are the assessment the ETHBEAT website shows. Only layer 2 and layer 3 projects have a stage and risks.',
-  '`tvs` is `null` when we do not track TVS for the project or have not synced it yet. It leaves out restricted RWA tokens, like the website; `/v1/tvs/{projectId}` counts them unless you pass `excludeRwaRestrictedTokens=true`.',
+  '`tvs` is `null` when we do not track TVS for the project or have not synced it yet. It leaves out restricted RWA tokens, like the website and like `/v1/tvs/{projectId}` by default.',
 ].join('\n\n')

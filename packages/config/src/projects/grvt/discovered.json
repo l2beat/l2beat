@@ -3941,7 +3941,7 @@
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26499017 },
-  "permissionsConfigHash": "0xa522041f7a0f7c787c9bdf8f7edcecca73466699f280183aec30c2b8cff3f10c",
+  "permissionsConfigHash": "0x2c38ceda442823c801c9d76fc249bc3a0cb1095ec38c569074881e87d056a80e",
   "modelledAgainst": {
     "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
   },
@@ -4403,6 +4403,15 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a",
+          "description": "address is part of the GRVTTransactionFilterer whitelist.",
+          "role": ".whitelistedSender",
+          "via": [
+            { "address": "eth:0xbdC07D62fA117B195E579c2e299f037b158E7335" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x4e29715b7Ca2569678027c01627D936235eA36De",
           "description": "cancel queued transactions.",
           "role": ".Canceller"
@@ -4598,6 +4607,11 @@
         {
           "permission": "act",
           "from": "eth:0x6308ee1Ebdb8D5E60bB88D3EA3b56CE326193e7D",
+          "role": ".owner"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xbdC07D62fA117B195E579c2e299f037b158E7335",
           "role": ".owner"
         },
         {
@@ -5154,7 +5168,7 @@
       ]
     },
     "eth:0xbdC07D62fA117B195E579c2e299f037b158E7335": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a",

@@ -7,6 +7,10 @@ import { v } from '@l2beat/validate'
 const DISPATCHED_KEY = 'cropsApiDispatchedUid'
 const WORKFLOW_DISPATCH_URL =
   'https://api.github.com/repos/l2beat/l2beat/actions/workflows/deploy-crops-api.yml/dispatches'
+/**
+ * The files' own host, not the public API's: this reads what the Worker
+ * serves, whether or not the Cloudflare route in front of it is in place.
+ */
 const LIVE_CROPS_URL = 'https://crops.ethbeat.org/v1/crops.json'
 /** A run times out after 15 minutes; one that has not deployed by then failed. */
 const REDISPATCH_AFTER_SECONDS = 30 * 60

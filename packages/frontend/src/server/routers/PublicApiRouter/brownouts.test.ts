@@ -2,11 +2,7 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import express from 'express'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
-import {
-  BrownoutMiddleware,
-  findBrownout,
-  getBrownoutWindows,
-} from './brownouts'
+import { findBrownout, getBrownoutWindows, SunsetMiddleware } from './brownouts'
 
 const SUNSET = UnixTime.fromDate(new Date('2026-12-11T00:00:00Z'))
 const DAY = UnixTime.DAY
@@ -75,15 +71,16 @@ describe(findBrownout.name, () => {
   })
 })
 
-// Why: a caller hit by a brownout has only this response to learn what is
-// going on, and a cached copy of it would extend the outage.
+// Why: a caller hit by a brownout or the shutdown has only this response to
+// learn what is going on, a cached brownout would extend the outage, and the
+// shutdown must happen at the sunset with no deploy on the day.
 // Method: mount the middleware with a fixed clock in front of a stub route
 // and read the real HTTP response.
-describe(BrownoutMiddleware.name, () => {
+describe(SunsetMiddleware.name, () => {
   const inWindow = SUNSET - 7 * DAY + 5 * 60
 
   it('answers 410 during a window, uncached, saying when it ends and where to go', async () => {
-    const response = await fetchAt(inWindow, { enabled: true })
+    const response = await fetchAt(inWindow, { brownouts: true })
 
     expect(response.status).toEqual(410)
     expect(response.headers.get('cache-control')).toEqual('no-store')
@@ -100,23 +97,51 @@ describe(BrownoutMiddleware.name, () => {
   })
 
   it('lets requests through outside the windows', async () => {
-    const response = await fetchAt(inWindow + HOUR, { enabled: true })
+    const response = await fetchAt(inWindow + HOUR, { brownouts: true })
 
     expect(response.status).toEqual(200)
   })
 
   it('lets requests through during a window when switched off', async () => {
-    const response = await fetchAt(inWindow, { enabled: false })
+    const response = await fetchAt(inWindow, { brownouts: false })
 
     expect(response.status).toEqual(200)
   })
+
+  it('lets requests through in the last second before the sunset', async () => {
+    const response = await fetchAt(SUNSET - 1, { brownouts: true })
+
+    expect(response.status).toEqual(200)
+  })
+
+  it('answers a cacheable 410 for good from the sunset on, saying where to go', async () => {
+    const response = await fetchAt(SUNSET, { brownouts: true })
+
+    expect(response.status).toEqual(410)
+    expect(response.headers.get('cache-control')).toEqual(
+      'public, max-age=3600, s-maxage=86400',
+    )
+    expect(response.headers.get('retry-after')).toEqual(null)
+    expect(await response.json()).toEqual({
+      success: false,
+      error:
+        'This API was shut down on 2026-12-11T00:00:00.000Z. Use https://api.ethbeat.org instead: see https://ethbeat.org/api-migration',
+      sunset: '2026-12-11T00:00:00.000Z',
+      migrationGuide: 'https://ethbeat.org/api-migration',
+      newApi: 'https://api.ethbeat.org',
+    })
+  })
+
+  it('shuts down at the sunset also with brownouts switched off', async () => {
+    const response = await fetchAt(SUNSET + 30 * DAY, { brownouts: false })
+
+    expect(response.status).toEqual(410)
+  })
 })
 
-function fetchAt(now: UnixTime, options: { enabled: boolean }) {
+function fetchAt(now: UnixTime, options: { brownouts: boolean }) {
   const router = express.Router()
-  router.use(
-    BrownoutMiddleware({ ...options, sunsetAt: SUNSET, now: () => now }),
-  )
+  router.use(SunsetMiddleware({ ...options, sunsetAt: SUNSET, now: () => now }))
   router.get('/data', (_req, res) => {
     res.json({ ok: true })
   })

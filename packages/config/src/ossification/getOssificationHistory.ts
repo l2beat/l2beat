@@ -198,40 +198,42 @@ function getPerimeter(sources: OssificationSources): Map<string, Member> {
     })
   }
 
-  const deleted = sources.changes.filter(
-    (change) =>
-      change.status === 'deleted' &&
-      change.addressType === 'Contract' &&
-      !members.has(key(change.address.toString())),
-  )
   const deletions = new Map<
     string,
     { address: ChainSpecificAddress; timestamp: number; template?: string }
   >()
-  for (const change of deleted) {
-    const address = key(change.address.toString())
-    const seen = deletions.get(address)
-    deletions.set(address, {
-      address: change.address,
-      timestamp: Math.max(change.timestamp, seen?.timestamp ?? 0),
-      template: seen?.template ?? change.template,
-    })
+  let createdByAddress: Map<string, number> | undefined
+  for (const change of sources.changes) {
+    if (change.status === 'deleted' && change.addressType === 'Contract') {
+      const address = key(change.address.toString())
+      if (members.has(address)) continue
+      const seen = deletions.get(address)
+      deletions.set(address, {
+        address: change.address,
+        timestamp: Math.max(change.timestamp, seen?.timestamp ?? 0),
+        template: seen?.template ?? change.template,
+      })
+    } else if (
+      change.section === 'watched-changes' &&
+      change.status === 'created'
+    ) {
+      const address = key(change.address.toString())
+      createdByAddress ??= new Map()
+      const existing = createdByAddress.get(address)
+      if (existing === undefined || change.timestamp < existing) {
+        createdByAddress.set(address, change.timestamp)
+      }
+    }
   }
   for (const [address, deletion] of deletions) {
     const flag = sources.judgement.critical(address, deletion.template)
     if (flag === undefined) continue
     const { since, until } = bounds(flag)
-    const created = sources.changes.filter(
-      (change) =>
-        change.section === 'watched-changes' &&
-        change.status === 'created' &&
-        key(change.address.toString()) === address,
-    )
     members.set(address, {
       address: deletion.address,
       name: deletion.address,
       isVerified: true,
-      deployedAt: earliest(...created.map((change) => change.timestamp)),
+      deployedAt: createdByAddress?.get(address),
       since,
       until: until ?? deletion.timestamp,
       upgrades: [],
@@ -331,23 +333,25 @@ function getAppendingUpdates(
 ): ReadonlyMap<string, string> {
   const ignoredUpdates = new Set(sources.patch.ignoredUpdates)
   const updates = new Map<string, string>()
-  const recorded = sources.changes
-    .filter(
-      (change) =>
-        change.section === 'watched-changes' &&
-        !ignoredUpdates.has(change.entryId),
-    )
-    .sort((a, b) => a.timestamp - b.timestamp)
-  for (const change of recorded) {
+  const recorded: DiffHistoryChange[] = []
+  for (const change of sources.changes) {
     const upgrade = change.upgrade
     if (
       upgrade === undefined ||
+      change.section !== 'watched-changes' ||
       change.previous === undefined ||
       upgrade.timestamp > change.timestamp ||
-      upgrade.timestamp < change.previous
+      upgrade.timestamp < change.previous ||
+      ignoredUpdates.has(change.entryId)
     ) {
       continue
     }
+    recorded.push(change)
+  }
+  recorded.sort((a, b) => a.timestamp - b.timestamp)
+  for (const change of recorded) {
+    const upgrade = change.upgrade
+    if (upgrade === undefined) continue
     const upgradeId = upgradeKey(change.address.toString(), upgrade.transaction)
     if (upgradeId !== undefined && !updates.has(upgradeId)) {
       updates.set(upgradeId, change.entryId)
@@ -397,25 +401,27 @@ function getDiffHistoryEvents(
   const ignoredTransactions = new Set(
     sources.patch.ignoredTransactions.map(key),
   )
-  const blockKey = (change: DiffHistoryChange) =>
-    `${change.entryId} ${key(change.address.toString())}`
-
-  const relevant = sources.changes.filter(
-    (change) =>
-      change.section === 'watched-changes' &&
-      !ignoredUpdates.has(change.entryId) &&
-      !superseded.has(blockKey(change)) &&
-      !has(ignoredTransactions, change.upgrade?.transaction),
-  )
   const blocks = new Map<string, DiffHistoryChange[]>()
-  for (const change of relevant) {
-    const member = members.get(key(change.address.toString()))
+  for (const change of sources.changes) {
+    if (
+      change.section !== 'watched-changes' ||
+      ignoredUpdates.has(change.entryId) ||
+      has(ignoredTransactions, change.upgrade?.transaction)
+    ) {
+      continue
+    }
+    const addr = key(change.address.toString())
+    const member = members.get(addr)
     if (member === undefined) continue
     if (member.until !== undefined && change.timestamp > member.until) continue
-    blocks.set(blockKey(change), [
-      ...(blocks.get(blockKey(change)) ?? []),
-      change,
-    ])
+    const bk = `${change.entryId} ${addr}`
+    if (superseded.has(bk)) continue
+    let list = blocks.get(bk)
+    if (list === undefined) {
+      list = []
+      blocks.set(bk, list)
+    }
+    list.push(change)
   }
 
   return [...blocks.values()].flatMap((block) =>
@@ -470,10 +476,6 @@ function getBlockEvents(
     timestamp: snap ?? first.timestamp,
     earliest: snap ?? first.previous,
   }
-  const highFields = judgement.highSeverityFields(
-    first.address.toString(),
-    first.template,
-  )
   if (
     appended.length === 0 &&
     !context.upgradeCovered.has(contract) &&
@@ -483,13 +485,23 @@ function getBlockEvents(
   }
   if (
     block.some(
-      (change) =>
-        change.kind === 'value' &&
-        change.field !== undefined &&
-        highFields.has(change.field),
+      (change) => change.kind === 'value' && change.field !== undefined,
     )
   ) {
-    events.push({ ...base, ...observed, type: 'state' })
+    const highFields = judgement.highSeverityFields(
+      first.address.toString(),
+      first.template,
+    )
+    if (
+      block.some(
+        (change) =>
+          change.kind === 'value' &&
+          change.field !== undefined &&
+          highFields.has(change.field),
+      )
+    ) {
+      events.push({ ...base, ...observed, type: 'state' })
+    }
   }
   return events
 }

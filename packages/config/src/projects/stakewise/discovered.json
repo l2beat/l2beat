@@ -2114,6 +2114,7 @@
       "type": "Contract",
       "template": "gnosisSafeModules/RealityModule",
       "sourceHashes": [
+        "0xe5daccf7be0ae7b50a7b7e887d1eb442fff2fb6123b46fa0bb560a05edb0dfdf",
         "0xe5daccf7be0ae7b50a7b7e887d1eb442fff2fb6123b46fa0bb560a05edb0dfdf"
       ],
       "proxyType": "gnosis safe zodiac module",
@@ -2123,6 +2124,7 @@
       "sinceBlock": 14879406,
       "values": {
         "$immutable": false,
+        "$implementation": "eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889",
         "answerExpiration": 604800,
         "answerExpirationFormatted": "7d",
         "avatar": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
@@ -2157,7 +2159,8 @@
         "minimumBondFormatted": { "severity": "HIGH" }
       },
       "implementationNames": {
-        "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": "RealityModuleERC20"
+        "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": "RealityModuleERC20",
+        "eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889": "RealityModuleERC20"
       },
       "usedTypes": [{ "typeCaster": "Undecimal", "arg": { "decimals": 18 } }],
       "category": { "name": "Governance", "priority": 3 }
@@ -3362,6 +3365,56 @@
       "function updateExitSignatures(address vault, uint256 deadline, string exitSignaturesIpfsHash, bytes oraclesSignatures)",
       "function updateRewards(tuple(bytes32 rewardsRoot, uint256 avgRewardPerSecond, uint64 updateTimestamp, string rewardsIpfsHash, bytes signatures) params)",
       "function validatorsMinOracles() view returns (uint256)"
+    ],
+    "eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889": [
+      "constructor(address _owner, address _avatar, address _target, address _oracle, uint32 timeout, uint32 cooldown, uint32 expiration, uint256 bond, uint256 templateId, address arbitrator)",
+      "event AvatarSet(address indexed previousAvatar, address indexed newAvatar)",
+      "event ChangedGuard(address guard)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event ProposalQuestionCreated(bytes32 indexed questionId, string indexed proposalId)",
+      "event RealityModuleSetup(address indexed initiator, address indexed owner, address indexed avatar, address target)",
+      "event TargetSet(address indexed previousTarget, address indexed newTarget)",
+      "function DOMAIN_SEPARATOR_TYPEHASH() view returns (bytes32)",
+      "function INVALIDATED() view returns (bytes32)",
+      "function TRANSACTION_TYPEHASH() view returns (bytes32)",
+      "function addProposal(string proposalId, bytes32[] txHashes)",
+      "function addProposalWithNonce(string proposalId, bytes32[] txHashes, uint256 nonce)",
+      "function answerExpiration() view returns (uint32)",
+      "function avatar() view returns (address)",
+      "function buildQuestion(string proposalId, bytes32[] txHashes) pure returns (string)",
+      "function executeProposal(string proposalId, bytes32[] txHashes, address to, uint256 value, bytes data, uint8 operation)",
+      "function executeProposalWithIndex(string proposalId, bytes32[] txHashes, address to, uint256 value, bytes data, uint8 operation, uint256 txIndex)",
+      "function executedProposalTransactions(bytes32, bytes32) view returns (bool)",
+      "function generateTransactionHashData(address to, uint256 value, bytes data, uint8 operation, uint256 nonce) view returns (bytes)",
+      "function getChainId() view returns (uint256)",
+      "function getGuard() view returns (address _guard)",
+      "function getQuestionId(string question, uint256 nonce) view returns (bytes32)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 nonce) view returns (bytes32)",
+      "function guard() view returns (address)",
+      "function markProposalAsInvalid(string proposalId, bytes32[] txHashes)",
+      "function markProposalAsInvalidByHash(bytes32 questionHash)",
+      "function markProposalWithExpiredAnswerAsInvalid(bytes32 questionHash)",
+      "function minimumBond() view returns (uint256)",
+      "function oracle() view returns (address)",
+      "function owner() view returns (address)",
+      "function questionArbitrator() view returns (address)",
+      "function questionCooldown() view returns (uint32)",
+      "function questionIds(bytes32) view returns (bytes32)",
+      "function questionTimeout() view returns (uint32)",
+      "function renounceOwnership()",
+      "function setAnswerExpiration(uint32 expiration)",
+      "function setArbitrator(address arbitrator)",
+      "function setAvatar(address _avatar)",
+      "function setGuard(address _guard)",
+      "function setMinimumBond(uint256 bond)",
+      "function setQuestionCooldown(uint32 cooldown)",
+      "function setQuestionTimeout(uint32 timeout)",
+      "function setTarget(address _target)",
+      "function setTemplate(uint256 templateId)",
+      "function setUp(bytes initParams)",
+      "function target() view returns (address)",
+      "function template() view returns (uint256)",
+      "function transferOwnership(address newOwner)"
     ],
     "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e": [
       "constructor(address vaultsRegistry)",
