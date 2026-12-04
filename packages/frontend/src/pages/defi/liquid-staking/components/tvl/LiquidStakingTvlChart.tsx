@@ -25,6 +25,7 @@ import {
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useIsClient } from '~/hooks/useIsClient'
 import { InfoIcon } from '~/icons/Info'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import {
   type CompleteTvlBreakdown,
   getTvlChanges,
@@ -59,6 +60,7 @@ export function LiquidStakingTvlChart({
   projects,
   projectSeries,
   latest,
+  stakingCompanies,
   range,
   rangePreset,
 }: {
@@ -66,6 +68,8 @@ export function LiquidStakingTvlChart({
   projectSeries: LiquidStakingChartSeries[]
   /** The latest day, from the server, whatever the chart's range. */
   latest: CompleteTvlBreakdown | undefined
+  /** The largest stakers outside the protocols, part of Other stakers. */
+  stakingCompanies: StakingCompanies | undefined
   range: ChartRange
   rangePreset?: ChartRangeOptionValue | 'custom'
 }) {
@@ -181,6 +185,7 @@ export function LiquidStakingTvlChart({
         <LiquidStakingTvlRail
           layers={stakedLayers}
           latest={latest}
+          stakingCompanies={stakingCompanies}
           unit={unit}
           visibleKeys={visibleKeys}
           showAllSelected={showAllSelected}

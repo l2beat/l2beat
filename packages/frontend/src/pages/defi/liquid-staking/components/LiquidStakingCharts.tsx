@@ -33,6 +33,7 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import type { LiquidStakingEntry } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
+import type { StakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
@@ -85,11 +86,13 @@ export const LIQUID_STAKING_RANGE_OPTIONS: {
 export function LiquidStakingCharts({
   projects,
   tvlLatest,
+  stakingCompanies,
   defaultRange,
 }: {
   projects: (LiquidStakingChartProject &
     Pick<LiquidStakingEntry, 'risks' | 'hasTrackedExit'>)[]
   tvlLatest: CompleteTvlBreakdown | undefined
+  stakingCompanies: StakingCompanies | undefined
   defaultRange: ChartRange
 }) {
   const [range, setRange] = useState<ChartRange>(defaultRange)
@@ -140,6 +143,7 @@ export function LiquidStakingCharts({
           projects={projects}
           projectSeries={projectSeries}
           latest={tvlLatest}
+          stakingCompanies={stakingCompanies}
           range={range}
           rangePreset={rangePreset}
         />

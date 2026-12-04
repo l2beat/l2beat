@@ -8,6 +8,11 @@ import {
   LIQUID_STAKING_METRICS,
 } from '~/pages/defi/liquid-staking/liquidStakingMetrics'
 import {
+  STAKALYTICS_CREDIT,
+  STAKALYTICS_URL,
+} from '~/server/features/defi/liquid-staking/getStakingCompanies'
+import { formatPercent } from '~/utils/calculatePercentageChange'
+import {
   formatUsd,
   joinBlocks,
   link,
@@ -21,11 +26,16 @@ import { formatUtcDateOrDay, formatUtcDateTime } from './renderSectionParts'
 export function renderLiquidStakingSection({
   entries,
   ethStaked,
-}: Pick<LiquidStakingSectionProps, 'entries' | 'ethStaked'>) {
+  stakingCompanies,
+}: Pick<
+  LiquidStakingSectionProps,
+  'entries' | 'ethStaked' | 'stakingCompanies'
+>) {
   return joinBlocks([
     ethStaked
       ? `${ETH_STAKED_TITLE}: ${withRegularSpaces(formatEthStakedWithUsd(ethStaked.value, ethStaked.valueUsd))} (as of ${formatUtcDateTime(ethStaked.timestamp)})`
       : '',
+    renderCompanies(stakingCompanies),
     table(
       [
         'Name',
@@ -66,4 +76,18 @@ function formatTvl(entry: LiquidStakingSectionProps['entries'][number]) {
   return details.length > 0
     ? `${formatUsd(entry.totalValueLockedUsd)} (${details.join(', ')})`
     : formatUsd(entry.totalValueLockedUsd)
+}
+
+/** The largest stakers outside the protocols, as the page lists them. */
+function renderCompanies(
+  stakingCompanies: LiquidStakingSectionProps['stakingCompanies'],
+): string {
+  if (!stakingCompanies) return ''
+  return [
+    `Largest companies that stake, outside the protocols below, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}. Only stake tied to them by contracts or recorded evidence counts, so each is a floor:`,
+    ...stakingCompanies.companies.map(
+      (company) =>
+        `- ${company.name} (${company.kind}): ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.withoutToken ? `, without the ETH behind ${company.withoutToken}` : ''}`,
+    ),
+  ].join('\n')
 }
