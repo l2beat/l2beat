@@ -135,9 +135,9 @@ function Header({
   return (
     <ChartCardHeader
       title="Data posted"
-      link={{ href: ETHEREUM_THROUGHPUT_PATH, label: 'Ethereum throughput' }}
-      accessoryAfterTitle
-      accessory={
+      // Cards keep their link opposite the title, so the switch goes by the figure
+      link={{ href: ETHEREUM_THROUGHPUT_PATH, label: 'Ethereum page' }}
+      valueAccessory={
         <RadioGroup
           name="blobsThroughputView"
           value={view}
