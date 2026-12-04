@@ -1,3 +1,262 @@
+Generated with discovered.json: 0xf6b073f2b039170b118b8951cefec83c7c9e0cf2
+
+# Diff at Fri, 04 Dec 2026 16:10:40 GMT:
+
+- id: f476d92a
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796203527
+- current timestamp: 1796203527
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203527 (main branch discovery), not current.
+
+```diff
+    contract PrivacyPoolRelay (eth:0x01a8Fa4dbb60187aD8d3c3d08E7Fb8C14198A461) [privacy-pools-v2/PrivacyPoolRelay] {
+    +++ description: Withdrawal processor that submits the transact proof and pays the recipient and the relayer's fee, capped per asset.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Transact4x5Verifier (eth:0x01b4954E3b3C1F68785f60D7465c38C31266bfab) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact1x2Verifier (eth:0x0e13d94235d8a0d8f9fC3B63BB41D666eF0677Ed) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact5x3Verifier (eth:0x20D4B794A2A1ae7A34AF184172dd931d3ff2Fa32) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact1x1Verifier (eth:0x21347145497569b34efAB7d73952208866520042) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact2x1Verifier (eth:0x338625F2199675D2aC4Fbf7A89567864ac990710) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact1x4Verifier (eth:0x3ee4A00e0ba1AC0Ef8aD3e4b541CA42FBB4592c3) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact4x2Verifier (eth:0x454F1Da26DD4c7c89a849019BeC4c7C7C404d3A4) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact4x4Verifier (eth:0x4Cb752CEF56a5095321Ed72699cD7A699D48F4b5) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact3x1Verifier (eth:0x579f6734d35937b8432BA8FfC17C3120eb657c82) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract RagequitVerifier (eth:0x5a06582115953E2cAbeD8e6A0EeAE35BA430118f) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact5x1Verifier (eth:0x61573Cf3c3A20C9739b68B8e742Ca51971387Cb5) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact2x5Verifier (eth:0x62Cf8963300F284016daE0cD19f5D9BC60846a46) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Keystore (eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71) [privacy-pools-v2/Keystore] {
+    +++ description: Account registry of Privacy Pools v2: one leaf per account with its nullifying key hash and auth policy, plus an optional X25519 viewing public key.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Transact5x4Verifier (eth:0x766c2F31483935CD55355fcE00fc5eDB82A15acC) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact3x2Verifier (eth:0x76D574559765fd4b90903fFa682964Ae7e7e878a) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact5x5Verifier (eth:0x7BeE2554970A749D7671424DFa3fAbE15d7e4BD8) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact5x2Verifier (eth:0x8ABfb288dAc87392EaFdD59F6809825fcA0e8b85) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact4x1Verifier (eth:0x909ECAF2A4959726a2BC3d82Fc837B8D3F1c61d3) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact4x3Verifier (eth:0x95dEC97ac78E8C0FfDc6315FDc0A0791238b93A3) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact2x2Verifier (eth:0xAc716f21626994c4264eA457Fe208071050611B5) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact3x3Verifier (eth:0xAeCDf3E27A602f23cEc2E5CE250093b3E806D041) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact2x3Verifier (eth:0xB8aa00333b8D6958da72A15D59179BbDD1e49064) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact1x3Verifier (eth:0xC5E1D9D9CF12E796Ec8E072646c6BF29A1e55382) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Transact3x4Verifier (eth:0xe0aec1eE10eBfCDcB09b6e5a7ea6Ae34D066219d) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract DepositVerifier (eth:0xEe96Ca04d2Ab2eC9A8803eb78F39b2875dFF6fdf) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact2x4Verifier (eth:0xF1C6c55B70EC3Df923f5E9bcd64aee5c3073C42c) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact1x5Verifier (eth:0xfa0138C5dE45E520AbA349BE38a827DAb470f70A) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Transact3x5Verifier (eth:0xFdF4EbC7645E1F4c04aE33285b6e3f78e4A3a275) [privacy-pools-v2/Groth16Verifier] {
+    +++ description: Groth16 verifier for one Privacy Pools v2 circuit, with that circuit's trusted-setup verification key hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x91156fc679826a4f5ebd4d8cfff691cfb1ca7259
 
 # Diff at Thu, 03 Dec 2026 12:03:39 GMT:

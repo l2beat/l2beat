@@ -145,6 +145,7 @@
             ["eth:0x1b50d902F01ad1e6358FD6116BC115E0a43Fe925"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "checkpointManagerAddress": "eth:0xd46042f503B8Ec0A166af8C0BFbB0a3C562353F9",
         "childChainManagerAddress": "eth:0xc107664eeEEA2c84e51D56F1B7a479EbCf9541c4",
@@ -307,6 +308,7 @@
       "sinceBlock": 17849210,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "getApproved": [
           "eth:0x0000000000000000000000000000000000000000",
           "eth:0x0000000000000000000000000000000000000000",
@@ -489,6 +491,7 @@
             ["eth:0x269C0ebb7a39995dB531Ccd61D015e431530b87A"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 6,
         "auctionPeriod": 7,
         "CHECKPOINT_REWARD": "100000000000000000000",
@@ -681,6 +684,7 @@
       "sinceBlock": 17849214,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "heimdallId": "0x2d1b61c7cbff527a84da0d1da4e5ba94d46c39894530664ecfb67e21036736f1",
         "isOwner": false,
         "jailCheckpoints": 5,

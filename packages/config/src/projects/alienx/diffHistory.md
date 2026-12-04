@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xbf27b03137874128d861382eb1806665a1a1c06f
+
+# Diff at Fri, 04 Dec 2026 15:21:09 GMT:
+
+- id: 84e75d0f
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1787668918
+- current timestamp: 1787668918
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787668918 (main branch discovery), not current.
+
+```diff
+    contract AlienXMultisig (eth:0x32f6CAE58A89aA7c91D736Bb1100E377C570bb27) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x6fa8b24c85409A4fcb541c9964766862aA007f39) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0x93F64468FF52Ba8b92ca574284E960EE8E4ecD76) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xb7d188eb30e7984f93Bec34Ee8b45A148bd594C6) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0xeb84f47ba24d6ab2dc7006e887aca5da5e37fea2
 
 # Diff at Fri, 16 Oct 2026 09:37:44 GMT:

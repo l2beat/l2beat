@@ -1,15 +1,15 @@
 Generated with discovered.json: 0xbc152a0fb7f218fbc4d1b5d58f38f92fa8b97ddd
 
-# Diff at Thu, 03 Dec 2026 13:30:13 GMT:
+# Diff at Fri, 04 Dec 2026 15:21:14 GMT:
 
 - id: 29fa2d08
-- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
-- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1787816633
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1787816633
 - current timestamp: 1796304029
 
 ## Description
 
-The RBACTimelock that manages the partner signer set lost one of its three proposers, `base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F`, which was also a canceller. Its delay is unchanged.
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
 
 ## Watched changes
 

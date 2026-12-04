@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x260ac55746c22c7903b398279cb7a428b223e4c3
+
+# Diff at Fri, 04 Dec 2026 15:21:26 GMT:
+
+- id: a1f7a059
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1793874763
+- current timestamp: 1793874763
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793874763 (main branch discovery), not current.
+
+```diff
+    contract Admin Multisig (eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SignatureVerifier (eth:0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c) [debridge/SignatureVerifier] {
+    +++ description: Validation layer of the deBridge messaging protocol on this chain: it accepts a cross-chain submission if at least minConfirmations of the registered validators (oracles) have signed its submission ID with a plain ECDSA signature, and every validator flagged as 'required' has signed. There is no other proof system.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DeBridgeToken (eth:0xCAceBE8c354b70Fa6E3107f3F6F699e4Fbb3A98B) [debridge/DeBridgeToken] {
+    +++ description: Implementation contract for deBridge-wrapped tokens (deTokens). Minting and burning of deTokens is restricted to the MINTER_ROLE, which is held by the DeBridgeGate.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DeBridgeIntentManager_v0_8_0 (eth:0xd2a4cA9DA7B84c16B888df340d96a5a92aA44F07) [debridge/DeBridgeIntentManager_v0_8_0] {
+    +++ description: Fills signed user intents through DLN orders or same-chain swaps. It pulls approved tokens through its configurable allowance holder. Fees, the DLN source and the fee recipient are configurable independently of user signatures.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x43a242c5555dbb00f78d3c879b4edf2aa0a319fc
 
 # Diff at Thu, 05 Nov 2026 10:34:01 GMT:

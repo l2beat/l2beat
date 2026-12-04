@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x229c16d3f172be5cdfefc0901121959dc980be74
+
+# Diff at Fri, 04 Dec 2026 15:21:28 GMT:
+
+- id: 4c6d2bb0
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794986370
+- current timestamp: 1794986370
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986370 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Eclipse Multisig (eth:0x4720342419C1D316B948690d12C86D5b485C64E0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Eclipse Multisig 2 (eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe18a8726d592d3b39efd10699aad9256f2e5d33d
 
 # Diff at Wed, 18 Nov 2026 08:06:29 GMT:

@@ -1,15 +1,15 @@
-Generated with discovered.json: 0x1c2ba143d2036dfc8ef3394b55f6b075f6c2c98f
+Generated with discovered.json: 0x4ea07ed83a860949eaf00933f8b475b2733c6302
 
-# Diff at Thu, 03 Dec 2026 11:19:54 GMT:
+# Diff at Fri, 04 Dec 2026 15:57:03 GMT:
 
 - id: 62388824
-- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
 - comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691813
 - current timestamp: 1795691813
 
 ## Description
 
-Clarified ADI governance template.
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
 
 ## Config/verification related changes
 
@@ -18,12 +18,62 @@ or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1795691813 (main branch discovery), not current.
 
 ```diff
+    contract NativeBridgeGateway (eth:0x17CBac7631063d8A79ddb5c3fc7C2336F0161915) [grvt/NativeBridgeGateway] {
+    +++ description: Bridges ETH of the GRVTL1TreasuryVault to the exchange on GRVT and returns failed ETH deposits to the vault. Only the vault can bridge through it.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GenericSwapStrategy (eth:0x189b2c1CE2f4Cd8e535E98B005A2d7e798124B18) [grvt/GenericSwapStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault for one vault token. Whitelisted operators swap registered receipt tokens (e.g. tokenized treasuries) with the strategy at the price of their price sources, within per-swap and per-token exposure caps. Only the vault can allocate to and withdraw from it.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
     contract GrvtChainAdminMultisig (eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5) [GnosisSafe] {
     +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
       receivedPermissions.1:
 +        {"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender","via":[{"address":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335"}]}
       directlyReceivedPermissions.3:
 +        {"permission":"act","from":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335","role":".owner"}
+    }
+```
+
+```diff
+    contract GrvtBridgeAdminMultisig (eth:0x5CC33778d3aFa0979e6C59efEE27b73496c1B65c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract AaveV3StrategyV2 (eth:0x646123424BEcBF14a7542bc44340AdB241BA32b3) [grvt/AaveV3StrategyV2] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault that supplies the vault token to Aave V3. Only the vault can allocate to and withdraw from it.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract  (eth:0x67fB799C70ee1Ecbc015AcB25F0BA8E77F20F251) [N/A] {
+    +++ description: None
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SGHOStrategy (eth:0x89D76f493AECaEe10caBbC1a67dbdC92E947b85E) [grvt/SGHOStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault that converts the vault token to GHO through the Aave GHO Stability Module and deposits it into sGHO. Only the vault can allocate to and withdraw from it.
+      values.$precompilesIncomplete:
++        true
     }
 ```
 
@@ -34,6 +84,30 @@ discovery. Values are for block 1795691813 (main branch discovery), not current.
 -        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
       directlyReceivedPermissions:
 +        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
+    }
+```
+
+```diff
+    contract HighYieldEarnVaultCompartment (eth:0xD3A975f7dca47D7bDfA426BB7cD64F4145CcEc44) [grvt/HighYieldEarnVaultCompartment] {
+    +++ description: Compartment of a GRVT vault. It holds vault capital withdrawn from GRVT and deploys it into venues that the REGISTRY_ADMIN_ROLE of the CompartmentRegistry lists as Axcess loan vaults, Nest vaults or Wildcat V2 markets. Proceeds of venue exits return to the compartment. Apart from venue deposits, its code moves funds only to GRVT through the GRVTBridgeProxy, which derives the destination from the compartment's registered vault id and from parameters that the bridge owner sets.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GRVTBridgeProxy (eth:0xE17aeD2fC55f4A876315376ffA49FE6358113a65) [grvt/GRVTBridgeProxy] {
+    +++ description: Checks the signature of the DepositApprover for each user deposit and, on succeeding, forwards the user's funds and bridging request to the L1SharedBridge contract to deposit to GRVT. Compartments registered in the compartmentRegistry can deposit without a signature, but only to the L2 deposit proxy derived from their registered vault ID.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GenericSwapStrategy (eth:0xEC33298A3aC7A5F5B3f21A3218a5D8E862Da8a12) [grvt/GenericSwapStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault for one vault token. Whitelisted operators swap registered receipt tokens (e.g. tokenized treasuries) with the strategy at the price of their price sources, within per-swap and per-token exposure caps. Only the vault can allocate to and withdraw from it.
+      values.$precompilesIncomplete:
++        true
     }
 ```
 

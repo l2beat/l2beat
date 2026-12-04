@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xe9c9d12f845b3af72f258e14383a764ec47a665b
+
+# Diff at Fri, 04 Dec 2026 15:21:11 GMT:
+
+- id: 0d053b95
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xe228afcec719de4f294ef0e3ef1d5cab72c527fd
 
 # Diff at Fri, 13 Nov 2026 13:03:53 GMT:

@@ -178,7 +178,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261940,
       "sinceBlock": 11474705,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x09193888b3f38C82dEdfda55259A82C0E7De875E": "WithdrawVerifier"
       },
@@ -1104,6 +1107,7 @@
             ["eth:0x84b0c75c1F6211450FEC7289c32D717AdaDD702A"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "ens": "eth:0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e",
         "feeManager": "eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7",
@@ -1774,7 +1778,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261963,
       "sinceBlock": 11474706,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x653477c392c16b0765603074f157314Cc4f40c32": "TreeUpdateVerifier"
       },
@@ -1936,6 +1943,7 @@
       "sinceBlock": 11474599,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "canUnpauseAfter": 1612148437,
         "chainID": 1,
         "decimals": 18,
@@ -2006,7 +2014,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261918,
       "sinceBlock": 11474704,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x88fd245fEdeC4A936e700f9173454D1931B4C307": "RewardVerifier"
       },
@@ -2109,7 +2120,7 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608262087,
       "sinceBlock": 11474711,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79": ""
       },
@@ -2195,6 +2206,7 @@
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x6a099f0299dd8f1f4f845f9cbb6f384c8e1a7286db4f6a4377ae579eaf2e8181",
         "getModules": [],
@@ -2629,7 +2641,10 @@
       "deployerAddress": "eth:0x8589427373D6D84E98730D7795D8f6f8731FDA16",
       "sinceTimestamp": 1589278208,
       "sinceBlock": 10050743,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A": "Verifier"
       }
@@ -2759,7 +2774,7 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608262097,
       "sinceBlock": 11474712,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2": ""
       },
@@ -2882,7 +2897,10 @@
       "deployerAddress": "eth:0x8589427373D6D84E98730D7795D8f6f8731FDA16",
       "sinceTimestamp": 1616688852,
       "sinceBlock": 12109083,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6": "BatchTreeUpdateVerifier"
       },

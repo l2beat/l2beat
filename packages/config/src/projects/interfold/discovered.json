@@ -90,6 +90,7 @@
             ["eth:0x41d565fcC636805E3addDa99714067cB020F09Aa"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
         "currentEpochStart": 1795046400,
@@ -170,7 +171,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798067,
       "sinceBlock": 26507838,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3": "DkgAggregatorVerifier"
       },
@@ -782,7 +786,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798247,
       "sinceBlock": 26507853,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x1401edcD846d173822E007404F880d91F898FE53": "DkgAggregatorVerifier"
       },
@@ -915,6 +922,8 @@
       "sinceBlock": 26156236,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "availabilityFinalizationWindow": 10800,
         "ballotVerifier": "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0",
         "constructorArgs": {
@@ -1321,7 +1330,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798175,
       "sinceBlock": 26507847,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x357279591b6e2Ef25BF081117aD48427E6d66c19": "DecryptionAggregatorVerifier"
       },
@@ -1495,6 +1507,7 @@
       "sinceBlock": 26160375,
       "values": {
         "$implementation": "eth:0xE437E5c7EeB0D49F97CfD040fb8a02A60a61c0f0",
+        "$precompilesIncomplete": true,
         "dao": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "getRules": [],
         "protocolVersion": [1, 4, 0],
@@ -1528,7 +1541,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798079,
       "sinceBlock": 26507839,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x4eCc12Ba1896022b0b5dC108DF06d387F9295DE9": "DecryptionAggregatorVerifier"
       },
@@ -1552,7 +1568,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798163,
       "sinceBlock": 26507846,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564": "DkgAggregatorVerifier"
       },
@@ -1573,6 +1592,8 @@
       "sinceBlock": 25998868,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "availabilityFinalizationWindow": 10800,
         "dataAvailabilityVerifier": "eth:0xC038C7ba5717bDa886115e5d954085bce069069E",
         "eip712Domain": {
@@ -1651,6 +1672,7 @@
           "eth:0x26f8034baBfbcA2233350a0Dca1CCcE3d01Fa41F",
           "eth:0x7b4273f9291aEAC9ea85f44093Aca5fC873A7Cf5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x3ad9930badfc06cf3a3a15538a370d3e376cc164f607bcf51b8c6a5ba4d8b429",
         "getChainId": 1,
@@ -1778,7 +1800,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795795667,
       "sinceBlock": 26507638,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "HonkVerifier"
       }
@@ -2085,6 +2110,7 @@
             ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "adminPluginExecutors": [
           "eth:0x5429D8c7fD14023f3c414126F94BbE25A05fC018",
@@ -2514,7 +2540,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1791565475,
       "sinceBlock": 26156229,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": "HonkVerifier"
       }
@@ -2549,6 +2578,7 @@
             ["eth:0x201d4c1cd48F2fC1297eEa56B14A29a039164a91"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
         "currentExitingAmount": "6700009495960025592346565",
@@ -2634,6 +2664,7 @@
       "sinceBlock": 25998899,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -2737,7 +2768,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1791565415,
       "sinceBlock": 26156224,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0x75cECF62f1ADe2C7b95d5a93460f450c6885F904": "OpenVmHalo2Verifier"
       },
@@ -2834,6 +2868,7 @@
             ["eth:0x037c00ba58D4d2A4870017aeaD7f79A0D23A294f"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
         "cooldown": 2592000,
@@ -2897,6 +2932,7 @@
       "sinceBlock": 25812209,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "eip712Domain": {
           "fields": "0x0f",
           "name": "CRISP",
@@ -2994,6 +3030,7 @@
           "eth:0x26f8034baBfbcA2233350a0Dca1CCcE3d01Fa41F",
           "eth:0x7b4273f9291aEAC9ea85f44093Aca5fC873A7Cf5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x323a7eaa84d02194b787222b9a891b5f73c417cd6206a7b276d4bf72793aa17f",
         "getChainId": 1,
@@ -3037,6 +3074,7 @@
             ["eth:0xB67C1ABaC78686c67b91bBd1032813D86047104B"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
@@ -3174,6 +3212,7 @@
             ["eth:0xCB895791C84484530d9fC9f68652b9bCC9D5288d"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "currentStages": [
           [
@@ -3459,6 +3498,7 @@
             ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clockAdmins": ["eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"],
         "curveAdmins": ["eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B"],
@@ -3652,6 +3692,8 @@
       "sinceBlock": 26507643,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "availabilityFinalizationWindow": 10800,
         "ballotVerifier": "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6",
         "constructorArgs": {
@@ -3786,7 +3828,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795798259,
       "sinceBlock": 26507854,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0xA955E9b37BFDFf1A3442C8159ef5e8FdEE34F454": "DecryptionAggregatorVerifier"
       },
@@ -3939,6 +3984,7 @@
       "sinceBlock": 25786372,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "clock": 1796203919,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
@@ -4017,6 +4063,7 @@
             ["eth:0xCB895791C84484530d9fC9f68652b9bCC9D5288d"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "currentStages": [
           [
@@ -4106,7 +4153,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1791565535,
       "sinceBlock": 26156234,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "HonkVerifier"
       }
@@ -4412,6 +4462,7 @@
             ["eth:0xEC0162045B44C5506954E3A04dbbcdfe39f64f21"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "checkpointInterval": 604800,
         "CLOCK_ADMIN_ROLE": "0x440d025ee487c9fe654894f3750aeb18132e334d52d7a9c0a3f6a5c77450a9b5",
@@ -4521,6 +4572,7 @@
       "sinceBlock": 25798247,
       "values": {
         "$implementation": "eth:0xE437E5c7EeB0D49F97CfD040fb8a02A60a61c0f0",
+        "$precompilesIncomplete": true,
         "dao": "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e",
         "getRules": [
           {
@@ -4752,6 +4804,7 @@
             ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$threshold": 1,
         "$upgradeCount": 1,
         "addresslistLength": 1,
@@ -4838,6 +4891,8 @@
       "sinceBlock": 25473449,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -4941,7 +4996,7 @@
       "deployerAddress": "eth:0x53bcFaEd43441C7bB6149563eC11f756739C9f6A",
       "sinceTimestamp": 1787109347,
       "sinceBlock": 25786402,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["ecrecover"] },
       "implementationNames": {
         "eth:0xE5657c0756B772B600D6c73eDbF046f32129c770": "DkgFoldAttestationVerifier"
       },
@@ -5024,6 +5079,7 @@
             ["eth:0x59417A78C133a6Fddf8a3b5e751378aF8d42e249"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "clock": "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166",
         "CURVE_ADMIN_ROLE": "0x065385aea91ea94bccc193b44dcdc1da3bcab7e7328692e0b12cda00df64eac4",
@@ -5081,6 +5137,7 @@
             ["eth:0x8153c6dce903b3A4a886399D310668FB8c97cEC6"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "availabilityFinalizationWindow": 10800,
         "CREATE_PROPOSAL_PERMISSION_ID": "0x8c433a4cd6b51969eca37f974940894297b9fcf4b282a213fea5cd8f85289c90",
@@ -5261,6 +5318,7 @@
             ["eth:0x5F8a4394415a7630e715B8eb6F84b73c6172881a"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "dao": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
         "escrow": "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12",
@@ -5300,7 +5358,10 @@
       "deployerAddress": "eth:0x34655732dB9BBfA627021D18d786EfF7Bde211F7",
       "sinceTimestamp": 1795795703,
       "sinceBlock": 26507641,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "HonkVerifier"
       }
@@ -5329,6 +5390,7 @@
             ["eth:0xbbc277951D93e866700471f71616b2c9D304E6F6"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "CREATE_PROPOSAL_PERMISSION_ID": "0x8c433a4cd6b51969eca37f974940894297b9fcf4b282a213fea5cd8f85289c90",
         "customProposalParamsABI": "(uint256 allowFailureMap, uint8 voteOption, bool tryEarlyExecution)",

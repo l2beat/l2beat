@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x3bbb487b4f5fcbff897b08fd9668635462bc2b67
+
+# Diff at Fri, 04 Dec 2026 16:08:23 GMT:
+
+- id: 31d66238
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1791373302
+- current timestamp: 1791373302
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791373302 (main branch discovery), not current.
+
+```diff
+    contract Groth16ProofAdapter (eth:0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1) [zkapi/Groth16ProofAdapter] {
+    +++ description: BN254 Groth16 verifier containing the request and withdrawal verification keys for zkapi-v2-note-bound-v1. Request proofs hide the note identity, exact balance and state signature. Withdrawal proofs expose the note id, destination, final balance and nullifier. The published circuit-specific keys were generated in a single-party setup. Retained setup secrets can allow forged proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x09cb59747104b260475678ee50eef780b7eaa7bc
 
 # Diff at Fri, 16 Oct 2026 05:36:55 GMT:

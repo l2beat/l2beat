@@ -18,6 +18,7 @@
       "sinceBlock": 25302306,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "adaptImplementation": "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963",
         "DOMAIN_SEPARATOR": "0x077e144cc74113895f9af8ef1f7e238e017df7a8d6077e7ca21ea2c0eee1bed2",
         "EXECUTE_TYPEHASH": "0xf24df5a0a7b800b8aa018f2ee7814e1f20511e66c80cc9b50ad5e68d95c85ff0",
@@ -45,6 +46,7 @@
       "sinceBlock": 26078451,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "adaptImplementation": "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e",
         "DOMAIN_SEPARATOR": "0x62615f60e6de8a1f4686082f9507bcd1b989a17bf7aad577657d344991d12c56",
         "EXECUTE_TYPEHASH": "0xf24df5a0a7b800b8aa018f2ee7814e1f20511e66c80cc9b50ad5e68d95c85ff0",
@@ -1215,6 +1217,7 @@
           ]
         ],
         "$paused": false,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "$upgradeCount": 5,
         "blocklistAdditionCount": 0,
         "blocklistRemovalCount": 0,

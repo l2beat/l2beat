@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x3b5881d75f7c100a5c11dafacf4f99f398385a92
+
+# Diff at Fri, 04 Dec 2026 15:21:17 GMT:
+
+- id: e7bfde2b
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1790850950
+- current timestamp: 1790850950
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850950 (main branch discovery), not current.
+
+```diff
+    contract Cartesi Multisig (eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xc9737a0948224a3c5ea9292911defedaaee63b3d
 
 # Diff at Fri, 02 Oct 2026 08:08:19 GMT:

@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xd2d567e224e5fb8b3390a2aa20e09cd760f54020
+
+# Diff at Fri, 04 Dec 2026 16:07:18 GMT:
+
+- id: 63a26351
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794558482
+- current timestamp: 1794558482
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794558482 (main branch discovery), not current.
+
+```diff
+    contract TransactVerifier (eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153) [tacit-pay/TransactVerifier] {
+    +++ description: Groth16 verifier for the transact circuit, with the verification key of its trusted setup hard-coded.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x1e1940d4ad17c0792828ce6dbb57bc0d20096cd4
 
 # Diff at Fri, 13 Nov 2026 13:04:12 GMT:

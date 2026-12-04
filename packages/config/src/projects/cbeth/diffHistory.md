@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xfcd2708b492ad969d8b3df79e39150e0b09f7f5c
+
+# Diff at Fri, 04 Dec 2026 15:21:17 GMT:
+
+- id: 3e3816fb
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1792491622
+- current timestamp: 1792491622
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1792491622 (main branch discovery), not current.
+
+```diff
+    contract cbETH (eth:0xBe9895146f7AF43049ca1c1AE358B0541Ea49704) [cbeth/StakedTokenV1] {
+    +++ description: Value-accruing staked-ETH token (cbETH) built on Circle's FiatToken code with an exchange-rate layer on top. The contract has no deposit or redemption function and holds no ETH: supply changes only through mint() and burn() by configured minters, and the ETH-per-token exchange rate is a single storage value written by the oracle address, bounded only to be non-zero. Transfers, approvals, mints and burns revert while the token is paused or when either party is blacklisted.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x22444215927b11b862e2a5dc5c05b6f4307b057d
 
 # Diff at Wed, 11 Nov 2026 10:51:50 GMT:

@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xd178d4f6154454bc928eb470d0e75705a9383f82
+
+# Diff at Fri, 04 Dec 2026 15:21:26 GMT:
+
+- id: eec16af7
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1726837979
+- current timestamp: 1726837979
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1726837979 (main branch discovery), not current.
+
+```diff
+    contract DeBank Multisig (eth:0xfB04A190dC7D91E86109433858A48E0B98EF1450) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xed54887bc5dd37bb676fd985cd79cc5a368cbe20
 
 # Diff at Fri, 16 Oct 2026 09:37:45 GMT:

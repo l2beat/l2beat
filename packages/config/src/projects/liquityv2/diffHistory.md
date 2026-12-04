@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xab80103f7946bd4948123c3883e879e79c2db417
+
+# Diff at Fri, 04 Dec 2026 16:13:00 GMT:
+
+- id: ce143db3
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1793199364
+- current timestamp: 1793199364
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793199364 (main branch discovery), not current.
+
+```diff
+    contract TroveNFT_WETH (eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013) [liquityv2/TroveNFT] {
+    +++ description: The ERC721 that represents ownership of a trove: opening one mints an NFT and closing it burns one, both by the branch's TroveManager. The holder of a trove's NFT is its owner, with full control over the position, and transferring the NFT hands the entire trove, collateral and debt alike, to the new holder. In every other respect it is a standard ERC721.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract RETHPriceFeed (eth:0x34F1E9c7dcc279ec70d3c4488EB2D80FBa8B7b2B) [liquityv2/RETHPriceFeed] {
+    +++ description: The price source for the rETH branch. It builds the rETH/USD price from Chainlink's ETH/USD feed and the rETH/ETH rate, using the more conservative of Chainlink's market rETH/ETH feed and the canonical rate reported by the rETH token to blunt upward market manipulation. Fetching the price is permissionless and happens on every branch operation. A Chainlink feed is treated as failed if it reverts, returns a non-positive answer, or grows stale beyond its staleness window, which is 1d for the ETH/USD feed and 2d for the rETH/ETH feed. If the ETH/USD feed or the canonical rate fails the branch is permanently shut down and priced from its last healthy value; if only the rETH/ETH feed fails, the branch shuts down but keeps pricing from the ETH/USD feed and the canonical rate.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract BOLD Stablecoin Token (eth:0x6440f144b7e50D6a8439336510312d2F54beB01D) [liquityv2/BoldToken] {
+    +++ description: BOLD, the protocol's stablecoin and the debt side of every trove. It is a standard ERC20 with permit, so anyone can hold, transfer, and approve it, but only the protocol's own branch contracts can create or destroy it. New BOLD is minted when a borrower draws debt (by a branch's BorrowerOperations or ActivePool) and burned when debt is repaid, liquidated, or redeemed (by a branch's BorrowerOperations, TroveManager, or StabilityPool, or by the CollateralRegistry on redemption), so the total supply always tracks the system's outstanding debt. The set of addresses allowed to mint and burn is a fixed whitelist: each branch's contracts were registered once at deployment, after which ownership was renounced, so no minter or burner can ever be added or removed.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract TroveNFT_rETH (eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873) [liquityv2/TroveNFT] {
+    +++ description: The ERC721 that represents ownership of a trove: opening one mints an NFT and closing it burns one, both by the branch's TroveManager. The holder of a trove's NFT is its owner, with full control over the position, and transferring the NFT hands the entire trove, collateral and debt alike, to the new holder. In every other respect it is a standard ERC721.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract TroveNFT_wstETH (eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04) [liquityv2/TroveNFT] {
+    +++ description: The ERC721 that represents ownership of a trove: opening one mints an NFT and closing it burns one, both by the branch's TroveManager. The holder of a trove's NFT is its owner, with full control over the position, and transferring the NFT hands the entire trove, collateral and debt alike, to the new holder. In every other respect it is a standard ERC721.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract WETHPriceFeed (eth:0xCC5F8102eb670c89a4a3c567C13851260303c24F) [liquityv2/WETHPriceFeed] {
+    +++ description: The price source for the WETH branch: it reports the collateral's USD value by reading Chainlink's ETH/USD feed. Fetching the price is permissionless and happens on every branch operation. If that feed fails, meaning it reverts, returns a zero or negative answer, or has not updated within its 1d staleness window, the branch is permanently shut down and thereafter priced from the last value recorded while the feed was healthy.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract WSTETHPriceFeed (eth:0xe7Aa2Ba9E086A379d3beb224098bC634a46e314E) [liquityv2/WSTETHPriceFeed] {
+    +++ description: The price source for the wstETH branch. It builds the wstETH/USD price from two inputs: Chainlink's stETH/USD feed and the wstETH-to-stETH exchange rate reported by the wstETH token. Fetching the price is permissionless and happens on every branch operation. A Chainlink feed is treated as failed if it reverts, returns a non-positive answer, or has not updated within its 1d staleness window. If the exchange rate or the ETH/USD reference feed fails the branch is permanently shut down and priced from its last healthy value; if only the stETH/USD feed fails, the branch shuts down but keeps pricing from the ETH/USD feed and the exchange rate.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0x2de188ffc246e44ca9750592469cabc63325ccd4
 
 # Diff at Mon, 07 Sep 2026 08:37:52 GMT:
