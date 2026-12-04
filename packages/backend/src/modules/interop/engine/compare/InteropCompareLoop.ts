@@ -74,7 +74,7 @@ export class InteropCompareLoop extends TimeLoop {
       if (!existing.has(key(item))) {
         if (item.isLatest) {
           skipped.push(item)
-          this.logger.warn('Missing item skipped', {
+          this.logger.debug('Missing item skipped', {
             plugin: this.plugin.name,
             item,
           })

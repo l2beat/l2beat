@@ -58,39 +58,27 @@ describe(InteropCompareLoop.name, () => {
       await comparator.run()
       await comparator.run()
 
-      expect(tagLogger.warn).toHaveBeenNthCalledWith(
-        1,
-        'Missing item skipped',
-        {
-          plugin: 'plugin',
-          item: {
-            ...unknown[0],
-            isLatest: true,
-          },
+      expect(tagLogger.debug).toHaveBeenCalledWith('Missing item skipped', {
+        plugin: 'plugin',
+        item: {
+          ...unknown[0],
+          isLatest: true,
         },
-      )
-      expect(tagLogger.warn).toHaveBeenNthCalledWith(
-        2,
-        'Missing item detected',
-        {
-          plugin: 'plugin',
-          item: {
-            ...unknown[0],
-            isLatest: false,
-          },
+      })
+      expect(tagLogger.debug).toHaveBeenCalledWith('Missing item skipped', {
+        plugin: 'plugin',
+        item: {
+          ...unknown[1],
+          isLatest: true,
         },
-      )
-      expect(tagLogger.warn).toHaveBeenNthCalledWith(
-        3,
-        'Missing item skipped',
-        {
-          plugin: 'plugin',
-          item: {
-            ...unknown[1],
-            isLatest: true,
-          },
+      })
+      expect(tagLogger.warn).toHaveBeenOnlyCalledWith('Missing item detected', {
+        plugin: 'plugin',
+        item: {
+          ...unknown[0],
+          isLatest: false,
         },
-      )
+      })
     })
   })
 })

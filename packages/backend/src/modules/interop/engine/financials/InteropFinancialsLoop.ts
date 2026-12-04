@@ -36,6 +36,7 @@ export type TokenInfos = Map<
 >
 
 const DEFAULT_BATCH_SIZE = 10_000
+const MISSING_TOKENS_LOG_SAMPLE = 10
 
 interface InteropFinancialsLoopOptions {
   analyzer?: InteropTransferAnalyzer
@@ -423,11 +424,12 @@ export async function getTokenInfos(
     ]),
   )
 
+  const missing: DeployedTokenId[] = []
   for (const d of deployedTokens) {
     const tokenData = tokensMap.get(d)
 
     if (!tokenData) {
-      logger.info('Missing token detected', { deployedTokenId: d })
+      missing.push(d)
       continue
     }
 
@@ -443,6 +445,13 @@ export async function getTokenInfos(
       coingeckoId: abstractToken.coingeckoId,
       decimals: deployedToken.decimals,
       isPriceUnreliable: abstractToken.isPriceUnreliable,
+    })
+  }
+
+  if (missing.length > 0) {
+    logger.info('Missing token detected', {
+      count: missing.length,
+      deployedTokenIds: missing.slice(0, MISSING_TOKENS_LOG_SAMPLE),
     })
   }
 
