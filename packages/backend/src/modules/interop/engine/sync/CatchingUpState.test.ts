@@ -4,7 +4,9 @@ import type { RpcBlock, RpcLog, RpcTransaction } from '@l2beat/shared'
 import { assert, EthereumAddress, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import type { InteropEvent, LogToCapture } from '../../plugins/types'
+import type { InteropEventStore } from '../capture/InteropEventStore'
 import { CatchingUpState } from './CatchingUpState'
+import type { DerivedTxStore } from './DerivedTxStore'
 import { FollowingState } from './FollowingState'
 import type { InteropEventSyncer } from './InteropEventSyncer'
 import { LogQuery } from './InteropEventSyncer'
@@ -579,6 +581,11 @@ function createSyncer(
     latestBlockNumber: 10n,
     waitingForWipe: false,
     logRangeDivider: undefined,
+    store: mockObject<InteropEventStore>({
+      derivedTxStore: mockObject<DerivedTxStore>({
+        resetHistoryCheck: mockFn().returns(undefined),
+      }),
+    }),
     getResyncState: mockFn().resolvesTo({
       resyncFrom: undefined,
       wipeRequired: false,
