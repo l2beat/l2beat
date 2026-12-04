@@ -6,12 +6,13 @@ import {
 } from '../../common/privacyAdversaries'
 import type { PrivacyExposureMap } from '../../types'
 
-const ENGINE =
-  'https://github.com/Railgun-Community/engine/blob/6e2614d53a106dd62abad91e7ce03ee4a3956138/src/'
 // Railgun names no reference wallet. The cells are rated with RailOxide, the
 // most private released open-source client we found.
 const RAILOXIDE =
   'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/'
+// The Railgun library the pinned RailOxide release builds on.
+const RAILGUN_RUST =
+  'https://github.com/triamazikamno/railgun-rust/blob/95e05b0cc06bb6ee6d0d44d5112540b26da947c3/crates/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -33,12 +34,16 @@ export function railgunAdversaries(upgradeDelay: string) {
         sentiment: 'good',
         exposureShort:
           'Everything inside the pool is hidden, including which shield funds which unshield.',
-        exposureContinued: `${S.entryExitPublic('Shields and unshields')} DeFi bundles unshield to an adapter in cleartext.`,
+        exposureContinued: `${S.entryExitPublic('Shields and unshields')} DeFi bundles unshield to an adapter in cleartext. Each transaction shows which of its new notes return to the sender.`,
         interior: INTERIOR,
         sources: [
           { contract: 'RailgunSmartWallet', title: 'Shield and unshield' },
           { contract: 'RelayAdapt', title: 'DeFi bundles' },
           { contract: 'RelayAdapt7702_1F74', title: 'Swap accounts' },
+          {
+            title: "A note to the sender's own address carries two equal keys",
+            url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
+          },
         ],
       },
       chainAnalyst: {
@@ -118,9 +123,9 @@ export function railgunAdversaries(upgradeDelay: string) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          "Each shield stores its recipient's viewing public key onchain, encrypted with a key made from the shielding wallet's signature, so whoever breaks elliptic-curve cryptography decrypts every note that user received or sent.",
+          "Whoever breaks elliptic-curve cryptography recovers every user's viewing key from onchain data and decrypts all their notes.",
         exposureContinued:
-          "Each note also carries the sender's and recipient's viewing keys under one blinding factor, so an opened account opens the accounts it paid or was paid by. A decrypted note holds its token and amount.",
+          "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
         interior: {
           sender: 'exposed',
           recipient: 'exposed',
@@ -130,29 +135,21 @@ export function railgunAdversaries(upgradeDelay: string) {
         },
         sources: [
           {
-            title:
-              "A shield stores the recipient's viewing key under the shield key",
-            url: `${ENGINE}note/shield-note.ts#L87-L106`,
+            title: 'The shield key is a hash of a wallet signature',
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L179-L200`,
           },
           {
-            title: 'RailOxide makes the shield key from a wallet signature',
-            url: `${RAILOXIDE}crates/wallet-ops/src/public_wallet/signer.rs#L197-L214`,
+            title:
+              "A shield stores the recipient's viewing key under the shield key",
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L202-L242`,
           },
           {
             title: 'One scalar blinds both viewing keys of a note',
-            url: `${ENGINE}utils/keys-utils.ts#L143-L161`,
+            url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
           },
           {
-            title: 'A viewing key decrypts received and sent notes',
-            url: `${ENGINE}wallet/abstract-wallet.ts#L584-L587`,
-          },
-          {
-            title: 'Shared key derivation (Ed25519 ECDH)',
-            url: `${ENGINE}utils/keys-utils.ts#L186-L224`,
-          },
-          {
-            title: 'AES-GCM note encryption',
-            url: `${ENGINE}utils/encryption/aes.ts#L24-L40`,
+            title: "The sender's viewing key opens sent notes too",
+            url: `${RAILGUN_RUST}railgun-wallet/src/notes.rs#L118-L131`,
           },
         ],
       },
