@@ -154,7 +154,7 @@ export const strk20Adversaries = definePrivacyAdversaries({
       sentiment: 'bad',
       exposureShort:
         'Whoever breaks elliptic-curve cryptography recovers the auditor key from its onchain public key, and with it every escrowed viewing key and the whole history.',
-      exposureContinued: `Channel keys and note contents use the same elliptic-curve encryption. ${S.walletSignatureAccounts()}`,
+      exposureContinued: `The pool also stores each user's viewing public key next to their address, so every viewing key can be recovered without the auditor key. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -164,12 +164,21 @@ export const strk20Adversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'Stark-curve ECDH encryption of channel and note data',
-          url: SDK + 'utils/encryptions.ts',
-        },
-        {
           title: 'Viewing key escrowed under the onchain auditor public key',
           url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
+        },
+        {
+          title: 'A viewing public key is stored for each user address',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L315-L357',
+        },
+        {
+          title:
+            "The channel key is encrypted to the recipient's viewing public key",
+          url: SNP + 'packages/privacy/src/utils.cairo#L187-L200',
+        },
+        {
+          title: 'Amounts are masked with a hash of the channel key',
+          url: SNP + 'packages/privacy/src/utils.cairo#L281-L287',
         },
         { title: 'Auditor public key in pool storage', url: POOL },
       ],
