@@ -1,12 +1,12 @@
-import type { ClingoFact } from './clingoparser'
+import type { ModelFact } from './evaluateModel'
 
 export class KnowledgeBase {
-  constructor(public readonly facts: ClingoFact[]) {}
+  constructor(public readonly facts: ModelFact[]) {}
 
   getFacts(
     id: string,
     params: (string | number | undefined)[] = [],
-  ): ClingoFact[] {
+  ): ModelFact[] {
     return this.facts.filter(
       (fact) =>
         fact.atom === id &&
@@ -20,7 +20,7 @@ export class KnowledgeBase {
   getFactOrUndefined(
     id: string,
     params: (string | number | undefined)[],
-  ): ClingoFact | undefined {
+  ): ModelFact | undefined {
     const facts = this.getFacts(id, params)
     if (facts.length > 1) {
       throw new Error(
@@ -30,7 +30,7 @@ export class KnowledgeBase {
     return facts[0]
   }
 
-  getFact(id: string, params: (string | number | undefined)[]): ClingoFact {
+  getFact(id: string, params: (string | number | undefined)[]): ModelFact {
     const fact = this.getFactOrUndefined(id, params)
     if (fact === undefined) {
       throw new Error(

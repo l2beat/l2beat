@@ -81,7 +81,7 @@ describe('cluster permission modelling', () => {
       registry.set('consumer', fresh)
       addReferencedDiscoveries(registry, 'consumer', reader)
       const paths = getDiscoveryPaths()
-      const model = await modelPermissions(
+      const model = modelPermissions(
         'consumer',
         registry,
         reader,
@@ -100,7 +100,7 @@ describe('cluster permission modelling', () => {
       ])
       const templateService = new TemplateService(root)
       for (const name of ['governance', 'shared']) {
-        const own = await modelPermissions(
+        const own = modelPermissions(
           name,
           loadDiscoveriesForModelling(name, reader),
           reader,
@@ -212,7 +212,7 @@ describe('cluster permission modelling', () => {
         generatePermissionConfigHash(inConsumerCluster.clingoByProject.module!),
       ).not.toEqual(ownHash)
 
-      const model = await modelPermissions(
+      const model = modelPermissions(
         'consumer',
         registry,
         reader,
@@ -220,7 +220,7 @@ describe('cluster permission modelling', () => {
         paths,
         { debug: false },
       )
-      const standalone = await modelPermissions(
+      const standalone = modelPermissions(
         'module',
         loadDiscoveriesForModelling('module', reader),
         reader,

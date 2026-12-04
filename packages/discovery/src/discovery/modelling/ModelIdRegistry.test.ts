@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import type { ClingoFact } from './clingoparser'
+import type { ModelFact } from './evaluateModel'
 import { KnowledgeBase } from './KnowledgeBase'
 import { ModelIdRegistry } from './ModelIdRegistry'
 
@@ -63,7 +63,7 @@ describe(ModelIdRegistry.name, () => {
   })
 })
 
-const facts: ClingoFact[] = [
+const facts: ModelFact[] = [
   {
     atom: 'address',
     params: [

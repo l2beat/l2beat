@@ -757,9 +757,6 @@ importers:
       chalk:
         specifier: ^4.1.2
         version: 4.1.2
-      clingo-wasm:
-        specifier: 0.6.0
-        version: 0.6.0
       cmd-ts:
         specifier: ^0.13.0
         version: 0.13.0(supports-color@8.1.1)
@@ -3656,10 +3653,6 @@ packages:
   cli-truncate@2.1.0:
     resolution: {integrity: sha512-n8fOixwDD6b/ObinzTrp1ZKFzbgvKZvuz/TvejnLn1aQfC6r52XEx85FmuC+3HI+JM7coBRXUvNqEU2PHVrHpg==}
     engines: {node: '>=8'}
-
-  clingo-wasm@0.6.0:
-    resolution: {integrity: sha512-W9SeUtT726D/LMA/qwhsU/H0/f27QX7lTcUqGMgA8MSRZZYx97Y/B4D20ZS2wfgHwgvZPE8nbPgI0W8PEM6toQ==}
-    engines: {node: '>=22'}
 
   cliui@7.0.4:
     resolution: {integrity: sha512-OcRE68cOsVMXp1Yvonl/fzkQOyjLSu/8bhPDfQt0e0/Eb283TKP20Fs2MqoPsr9SwA595rRCA+QMzYc9nBP+JQ==}
@@ -9043,8 +9036,6 @@ snapshots:
     dependencies:
       slice-ansi: 3.0.0
       string-width: 4.2.3
-
-  clingo-wasm@0.6.0: {}
 
   cliui@7.0.4:
     dependencies:
