@@ -116,22 +116,36 @@ export function railgunAdversaries(upgradeDelay: string) {
         ],
       },
       futureAdversary: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         exposureShort:
-          'Whoever breaks elliptic-curve cryptography decrypts every note sent to a 0zk address they know.',
+          "Each shield stores its recipient's viewing public key onchain, encrypted with a key made from the shielding wallet's signature, so whoever breaks elliptic-curve cryptography decrypts every note that user received or sent.",
         exposureContinued:
-          'A user who gives theirs to payers depends on each of them keeping it private.',
+          "Each note also carries the sender's and recipient's viewing keys under one blinding factor, so an opened account opens the accounts it paid or was paid by. A decrypted note holds its token and amount.",
         interior: {
-          sender: 'atRisk',
-          recipient: 'atRisk',
-          amount: 'atRisk',
-          asset: 'atRisk',
-          linkage: {
-            verdict: 'atRisk',
-            note: "Private only while the user's 0zk address stays unshared.",
-          },
+          sender: 'exposed',
+          recipient: 'exposed',
+          amount: 'exposed',
+          asset: 'exposed',
+          linkage: 'exposed',
         },
         sources: [
+          {
+            title:
+              "A shield stores the recipient's viewing key under the shield key",
+            url: `${ENGINE}note/shield-note.ts#L87-L106`,
+          },
+          {
+            title: 'RailOxide makes the shield key from a wallet signature',
+            url: `${RAILOXIDE}crates/wallet-ops/src/public_wallet/signer.rs#L197-L214`,
+          },
+          {
+            title: 'One scalar blinds both viewing keys of a note',
+            url: `${ENGINE}utils/keys-utils.ts#L143-L161`,
+          },
+          {
+            title: 'A viewing key decrypts received and sent notes',
+            url: `${ENGINE}wallet/abstract-wallet.ts#L584-L587`,
+          },
           {
             title: 'Shared key derivation (Ed25519 ECDH)',
             url: `${ENGINE}utils/keys-utils.ts#L186-L224`,
@@ -154,11 +168,6 @@ export function railgunAdversaries(upgradeDelay: string) {
         name: 'Shield',
         text: 'Shield a token many others shield, since an unshield hides only among shields of the same token.',
         against: ['chainAnalyst'],
-      },
-      {
-        name: 'Receive',
-        text: 'Share your 0zk address privately, and only with payers you trust to keep it.',
-        against: ['futureAdversary'],
       },
       {
         name: 'Wait',

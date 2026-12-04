@@ -26,7 +26,7 @@ export function railgunRiskSummary({
         see: ['networkObserver'],
       },
       {
-        text: 'elliptic-curve cryptography is broken, which decrypts every note sent to a 0zk address the attacker knows.',
+        text: "elliptic-curve cryptography is broken, which recovers each account's viewing key from its shields and decrypts its notes.",
         see: ['futureAdversary'],
       },
     ],
