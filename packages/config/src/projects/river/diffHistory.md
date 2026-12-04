@@ -1,3 +1,31 @@
+Generated with discovered.json: 0xfd6424e0165cd2e54931f81d6a7ffdbbc55098f2
+
+# Diff at Wed, 02 Dec 2026 09:45:39 GMT:
+
+- id: 294af86e
+- author: vincfurc (<10850139+vincfurc@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1786656108
+- current timestamp: 1796161715
+
+## Description
+
+RiverMultisig: a signer's EOA became an EIP-7702 account delegating to MetaMask's EIP7702StatelessDeleGator 1.3.0. Only its own key validates signatures, but the account can now also act through ERC-4337 user operations and through delegations it signs in MetaMask's DelegationManager, for example to approve Safe transactions. The same EOA signs for MantaMultisig.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A) {
+    +++ description: None
+      proxyType:
+-        "EOA"
++        "EIP7702 EOA"
+      sourceHashes:
++        ["0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"]
+      values:
++        {"$implementation":"eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B","delegationManager":"eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3","DOMAIN_VERSION":"1","eip712Domain":{"fields":"0x0f","name":"EIP7702StatelessDeleGator","version":"1","chainId":1,"verifyingContract":"eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A","salt":"0x0000000000000000000000000000000000000000000000000000000000000000","extensions":[]},"entryPoint":"eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032","getDeposit":0,"getDomainHash":"0xed60d2a38008eb1e8f38d7c5705b4f8088144e4f4ca6f6725fd30d249f46f8ac","getNonce":0,"NAME":"EIP7702StatelessDeleGator","PACKED_USER_OP_TYPEHASH":"0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18","VERSION":"1.3.0"}
+    }
+```
+
 Generated with discovered.json: 0x4321aff381c9af87b6ffb32643cc154fcce865ac
 
 # Diff at Fri, 16 Oct 2026 09:37:50 GMT:

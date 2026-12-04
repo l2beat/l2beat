@@ -49,7 +49,7 @@
       }
     },
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "zircuit-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -74,6 +74,14 @@
             "escrowAddress": "0x386B76D9cA5F5Fb150B6BFB35CF5379B22B26dd8",
             "decimals": 18,
             "sinceTimestamp": 1719936539
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0xE8D6969FfC224cCb695b7108CCE3A0b2d1c9070E",
+            "decimals": 18,
+            "sinceTimestamp": 1796143607
           }
         ]
       },

@@ -1,3 +1,396 @@
+Generated with discovered.json: 0x9d0d00c6c29ce199c953397b0609d4e9570d6a77
+
+# Diff at Wed, 02 Dec 2026 09:45:35 GMT:
+
+- id: 1d474476
+- author: vincfurc (<10850139+vincfurc@users.noreply.github.com>)
+- comparing to: main@5a6cfda5ab8c010d6fe41223924a00b802db133b block: 1795442290
+- current timestamp: 1796161715
+
+## Description
+
+Upgrade 21 (op-contracts/v9.0.0) through OPContractsManagerV2 9.0.3. ETH moves from OptimismPortal2 into a new ETHLockbox, and pause and guardian checks go through the ETHLockbox instead of the SystemConfig. Messenger withdrawals can no longer get stuck when relaying them on L1 runs out of gas: the L1CrossDomainMessenger keeps back 135,000 gas (was 40,000) to record a failed message, and OptimismPortal2 reverts the finalization if it still cannot. Anyone can delete a withdrawal proof whose dispute game lost or was blacklisted. The permissioned game and its prestate are unchanged; its init bond goes 0 → 1 wei. Bob's own SuperchainConfig fork also moves to 2.5.0, which only adds an `isLocalOrGlobalPaused` view.
+Version changes and implementation diffs:
+- SystemConfig 3.14.2 -> 4.3.0: https://disco.l2beat.com/diff/eth:0x42Ad0173051225Ac784100e9acD43349707F4db9/eth:0xADe27248542c0F3E89b49e4eB76155e267F14377
+- OptimismPortal2 5.6.1 -> 6.1.0: https://disco.l2beat.com/diff/eth:0x1FeD97C63C44f0cC6F861a9Ba2E8AedFE466485c/eth:0xe5E4Ac08f8d111dEaFf8117dd459BA60A3A6eC5b
+- AnchorStateRegistry 3.9.0 -> 4.0.0: https://disco.l2beat.com/diff/eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09/eth:0x41244afFA54406daf4016BA43BE315312b092342
+- DelayedWETH 1.5.1 -> 2.0.0: https://disco.l2beat.com/diff/eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1/eth:0xF89CF966fF848f1B929a3748e2206030ae314D64
+- L1CrossDomainMessenger 2.11.1 -> 2.13.0: https://disco.l2beat.com/diff/eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0/eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448
+- SuperchainConfig 2.4.2 -> 2.5.0: https://disco.l2beat.com/diff/eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550/eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7
+
+## Watched changes
+
+```diff
+    contract DelayedWETH (eth:0x048D0cfF3F0729117F44da6494Dbf4d78e593D95) [opstack/DelayedWETH] {
+    +++ description: Contract designed to hold the bonded ETH for each game. It is designed as a wrapper around WETH to allow an owner to function as a backstop if a game would incorrectly distribute funds.
+      sourceHashes.1:
+-        "0x4261e89f13bbc8c62ec81929edcaffd5d0ce457496741bd4cacc527722a3f5e2"
++        "0x02609c2374653d3ec97ddd154d41a72c2eb2335ffc0405b036171512f6d7b187"
+      values.$implementation:
+-        "eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1"
++        "eth:0xF89CF966fF848f1B929a3748e2206030ae314D64"
+      values.$pastUpgrades.2:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.3:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1"]]
+      values.$pastUpgrades.4:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.5:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1"]]
+      values.$pastUpgrades.6:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.7:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xF89CF966fF848f1B929a3748e2206030ae314D64"]]
+      values.$pastUpgrades.8:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.9:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xF89CF966fF848f1B929a3748e2206030ae314D64"]]
+      values.$upgradeCount:
+-        2
++        10
+      values.systemConfig:
+-        "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393"
+      values.version:
+-        "1.5.1"
++        "2.0.0"
+      values.ethLockbox:
++        "eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688"
+      implementationNames.eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1:
+-        "DelayedWETH"
+      implementationNames.eth:0xF89CF966fF848f1B929a3748e2206030ae314D64:
++        "DelayedWETH"
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.8:
++        {"permission":"upgrade","from":"eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688","role":"admin"}
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x5557408ab14013ce9Dbb300dE0D87D386BB09cb6) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$pastUpgrades.9:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.10:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]]
+      values.$pastUpgrades.11:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.12:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]]
+      values.$pastUpgrades.13:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]]
+      values.$pastUpgrades.15:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.16:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12"]]
+      values.$upgradeCount:
+-        9
++        17
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x5fF93263D5181b2A826f8c51d54BC0da2d20D50a) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$pastUpgrades.12:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.13:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]]
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.15:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]]
+      values.$pastUpgrades.16:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.17:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]]
+      values.$pastUpgrades.18:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.19:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e"]]
+      values.$upgradeCount:
+-        12
++        20
+    }
+```
+
+```diff
+    contract OptimismPortal2 (eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E) [opstack/OptimismPortal2] {
+    +++ description: The OptimismPortal contract is the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals. It specifies which game type can be used for withdrawals, which currently is the PermissionedDisputeGame.
+      sourceHashes.1:
+-        "0xe1df4caf26d9a0735bd53eeb020546840bd2f2fd4d0d9e2519f873306b5e19b1"
++        "0x9ee4540859351bc4af37b89f7fa89dc8e2155d3c50d5014479d4e2f1fb12e110"
+      values.$implementation:
+-        "eth:0x1FeD97C63C44f0cC6F861a9Ba2E8AedFE466485c"
++        "eth:0xe5E4Ac08f8d111dEaFf8117dd459BA60A3A6eC5b"
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.15:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xC6DDa12f4C504351CfcAE34C0d5De4df40569acd"]]
+      values.$pastUpgrades.16:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.17:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xC6DDa12f4C504351CfcAE34C0d5De4df40569acd"]]
+      values.$pastUpgrades.18:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.19:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xe5E4Ac08f8d111dEaFf8117dd459BA60A3A6eC5b"]]
+      values.$pastUpgrades.20:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.21:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xe5E4Ac08f8d111dEaFf8117dd459BA60A3A6eC5b"]]
+      values.$upgradeCount:
+-        14
++        22
++++ severity: HIGH
+      values.ethLockbox:
+-        "eth:0x0000000000000000000000000000000000000000"
++        "eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688"
+      values.version:
+-        "5.6.1"
++        "6.1.0"
+      implementationNames.eth:0x1FeD97C63C44f0cC6F861a9Ba2E8AedFE466485c:
+-        "OptimismPortal2"
+      implementationNames.eth:0xe5E4Ac08f8d111dEaFf8117dd459BA60A3A6eC5b:
++        "OptimismPortal2"
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079) [opstack/DisputeGameFactory_v2] {
+    +++ description: The dispute game factory allows the creation of dispute games, used to propose state roots and eventually challenge them. This variant exposes per-type reads only; the legacy array views (gameImpls[], initBonds[]) were removed in the new implementation.
+      values.$pastUpgrades.7:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.8:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]]
+      values.$pastUpgrades.9:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.10:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]]
+      values.$pastUpgrades.11:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.12:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]]
+      values.$pastUpgrades.13:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b"]]
+      values.$upgradeCount:
+-        7
++        15
+      values.initBondGame1:
+-        0
++        1
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      sourceHashes.1:
+-        "0x3d8e7cdbbdbf274bba0a11a060b01d5a50e3a478683af9ec079874d1758576d6"
++        "0x97fbf6193d46623d373018a57d173d3ba7f7b72f4bc41481d30660dbce223e17"
+      values.$implementation:
+-        "eth:0x42Ad0173051225Ac784100e9acD43349707F4db9"
++        "eth:0xADe27248542c0F3E89b49e4eB76155e267F14377"
+      values.$pastUpgrades.13:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x670b850A235A6fA98cD7a195eB139D0277E471fA"]]
+      values.$pastUpgrades.15:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.16:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x670b850A235A6fA98cD7a195eB139D0277E471fA"]]
+      values.$pastUpgrades.17:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.18:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xADe27248542c0F3E89b49e4eB76155e267F14377"]]
+      values.$pastUpgrades.19:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.20:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xADe27248542c0F3E89b49e4eB76155e267F14377"]]
+      values.$upgradeCount:
+-        13
++        21
+      values.BATCH_INBOX_SLOT:
+-        "0x71ac12829d66ee73d8d95bff50b3589745ce57edae70a3fb111a2342464dc597"
+      values.batchInbox:
+-        "eth:0x008e0E9215d6bDb44A351ce5b8b8037A274f055B"
++++ description: Feature flags enabled with setFeature, as bytes32-encoded names (ETH_LOCKBOX, CUSTOM_GAS_TOKEN, INTEROP).
++++ severity: HIGH
+      values.enabledFeatures.0:
++        "0x4554485f4c4f434b424f58000000000000000000000000000000000000000000"
+      values.getAddresses.opcm:
+-        "eth:0x60Fb77F80B8319b6BDae875BCc29E2e37627F8d3"
++        "eth:0x732F2ee98d66aC7D29AC73728610573A9cc87534"
+      values.lastUsedOPCM:
+-        "eth:0x60Fb77F80B8319b6BDae875BCc29E2e37627F8d3"
++        "eth:0x732F2ee98d66aC7D29AC73728610573A9cc87534"
+      values.lastUsedOPCMVersion:
+-        "7.1.17"
++        "9.0.3"
+      values.version:
+-        "3.14.2"
++        "4.3.0"
+      implementationNames.eth:0x42Ad0173051225Ac784100e9acD43349707F4db9:
+-        "SystemConfig"
+      implementationNames.eth:0xADe27248542c0F3E89b49e4eB76155e267F14377:
++        "SystemConfig"
+    }
+```
+
+```diff
+    contract Bob Multisig 1 (eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.13:
++        {"permission":"upgrade","from":"eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688","role":"admin","via":[{"address":"eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0"}]}
+    }
+```
+
+```diff
+    contract AnchorStateRegistry (eth:0xC9AC21AcD8696B64270716528bF83630Ea7a293c) [opstack/AnchorStateRegistry_post20] {
+    +++ description: Contains the latest confirmed state root that can be used as a starting point in a dispute game. This variant stores respectedGameType, retirementTimestamp, and disputeGameFinalityDelaySeconds locally and drops the legacy *FromGame fields, since the AggregateVerifier model does not expose vm()/weth()/absolutePrestate() on its game implementation.
+      sourceHashes.1:
+-        "0x10f64124093daab87c84d97148854054f9622bf86e09e98d496f123be3368122"
++        "0x7197656ab0e2deaeee836e2a501e55ae1822f623a5467bd7dde5c8aeeecff5bc"
+      values.$implementation:
+-        "eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09"
++        "eth:0x41244afFA54406daf4016BA43BE315312b092342"
+      values.$pastUpgrades.5:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.6:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09"]]
+      values.$pastUpgrades.7:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.8:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09"]]
+      values.$pastUpgrades.9:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.10:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x41244afFA54406daf4016BA43BE315312b092342"]]
+      values.$pastUpgrades.11:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.12:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x41244afFA54406daf4016BA43BE315312b092342"]]
+      values.$upgradeCount:
+-        5
++        13
+      values.systemConfig:
+-        "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393"
+      values.version:
+-        "3.9.0"
++        "4.0.0"
+      values.ethLockbox:
++        "eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688"
+      implementationNames.eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09:
+-        "AnchorStateRegistry"
+      implementationNames.eth:0x41244afFA54406daf4016BA43BE315312b092342:
++        "AnchorStateRegistry"
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xE3d981643b806FB8030CDB677D6E60892E547EdA) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      sourceHashes.1:
+-        "0x694050f95b40e6d92ee91ca0f60acb9c4a74d1b0325c33fd4bd7445fde90e806"
++        "0xcbacb373c2208a2fe5c4a368b85facbfda196159950f1e854f67a6aa9ae89cc2"
+      values.$implementation:
+-        "eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0"
++        "eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448"
+      values.$pastUpgrades.13:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.14:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0"]]
+      values.$pastUpgrades.15:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.16:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0"]]
+      values.$pastUpgrades.17:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.18:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448"]]
+      values.$pastUpgrades.19:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.20:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448"]]
+      values.$upgradeCount:
+-        13
++        21
+      values.version:
+-        "2.11.1"
++        "2.13.0"
+      implementationNames.eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0x7d4Ec7fB1A1b9e6D61c04d5e21E3d68cfF639448:
++        "L1CrossDomainMessenger"
+    }
+```
+
+```diff
+    contract SuperchainConfig (eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46) [opstack/SuperchainConfigFake_expiry] {
+    +++ description: This is NOT the shared SuperchainConfig contract of the OP stack Superchain but rather a local fork. It manages pause states for each chain connected to it, as well as a global pause state for all chains. The guardian role can pause either separately, but each pause expires after 3mo 1d if left untouched.
+      sourceHashes.1:
+-        "0x2cd597b7305a446a1df355e6909cbd75fe38aa045faf4876a8e5496eebc1734f"
++        "0x16be77d04285e6ef110e395e6664cfa03f06bc550200439779c0b90c43ac3de9"
+      values.$implementation:
+-        "eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550"
++        "eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"
+      values.$pastUpgrades.5:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.6:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x5570b1f2b97B1E35b5C6f9Ee76f6cf02c9917504"]]
+      values.$pastUpgrades.7:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.8:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x5570b1f2b97B1E35b5C6f9Ee76f6cf02c9917504"]]
+      values.$pastUpgrades.9:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.10:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$pastUpgrades.11:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0x2476c911E6D4D9411E677D8Faf15a64ac1fDEEe8"]]
+      values.$pastUpgrades.12:
++        ["2026-12-01T11:37:11.000Z","0xd7b3231588d933119aae4ebd6da0f0a989ac3e8476a5064ece72c9fb4f2cf2e7",["eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7"]]
+      values.$upgradeCount:
+-        5
++        13
+      values.version:
+-        "2.4.2"
++        "2.5.0"
+      implementationNames.eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550:
+-        "SuperchainConfig"
+      implementationNames.eth:0xA303a644cfbC0c34f6a9dBEaFdebA4C967EA01e7:
++        "SuperchainConfig"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract ETHLockbox (eth:0xbFbE28646a1d7847be1b79fBcF0222dD5402b688) [opstack/ETHLockbox]
+    +++ description: A simple escrow contract storing ETH for the canonical bridge.
+```
+
+## Source code changes
+
+```diff
+.../AnchorStateRegistry/AnchorStateRegistry.sol    |  628 +++++--
+ .../DelayedWETH/DelayedWETH.sol                    |  782 ++++++++-
+ .../projects/bob/.flat/ETHLockbox/ETHLockbox.sol   | 1839 ++++++++++++++++++++
+ .../src/projects/bob/.flat/ETHLockbox/Proxy.p.sol  | 1389 +++++++++++++++
+ .../L1CrossDomainMessenger.sol                     | 1165 +++++++++----
+ .../OptimismPortal2/OptimismPortal2.sol            | 1145 ++++++++++--
+ .../SuperchainConfig/SuperchainConfig.sol          |   23 +-
+ .../SystemConfig/SystemConfig.sol                  |  386 ++--
+ 8 files changed, 6484 insertions(+), 873 deletions(-)
+```
+
 Generated with discovered.json: 0x09f5c3edd868134ae1f1b51355b2a3b8a6c1d148
 
 # Diff at Mon, 23 Nov 2026 13:59:18 GMT:

@@ -3,7 +3,7 @@
   "projectId": "phala",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "phala-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -28,6 +28,14 @@
             "escrowAddress": "0x6A3444d11cA2697fe4A19AC8995ABDd8Dd301521",
             "decimals": 18,
             "sinceTimestamp": 1734387299
+          },
+          {
+            "type": "balanceOfEscrow",
+            "address": "native",
+            "chain": "ethereum",
+            "escrowAddress": "0x64a6207355948B868Ff56087edA0f7D27ff27521",
+            "decimals": 18,
+            "sinceTimestamp": 1796143031
           }
         ]
       },
