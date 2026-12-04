@@ -1,0 +1,155 @@
+import { expect } from 'earl'
+import {
+  parseCsvLine,
+  readEntities,
+  summariseCompanies,
+} from './summariseCompanies'
+
+const ENTITIES = [
+  'entity,name,kind,parent,organisation,url',
+  'bitmine,BitMine,treasury_company,,bitmine,',
+  'coinbase,Coinbase,exchange,,coinbase,',
+  'coinbase/custody,"Coinbase custody clients, provider not identified",custody_staking,coinbase,coinbase,',
+  'kraken,Kraken,exchange,,kraken,',
+  'lido,Lido,protocol,,lido,',
+]
+
+describe(summariseCompanies.name, () => {
+  it('counts only stake attributed from contracts or recorded evidence', async () => {
+    const summary = await summarise([
+      [2048, 'bitmine', 'asserted'],
+      [32, 'coinbase', 'derived'],
+      [32, 'coinbase', 'inferred'],
+      [64, 'kraken', 'inferred'],
+      [32, '', ''],
+    ])
+
+    expect(summary).toEqual({
+      totalEth: 2208,
+      attributedEth: 2080,
+      validators: 5,
+      companies: [
+        {
+          id: 'bitmine',
+          name: 'BitMine',
+          kind: 'treasury_company',
+          eth: 2048,
+          validators: 1,
+        },
+        {
+          id: 'coinbase',
+          name: 'Coinbase',
+          kind: 'exchange',
+          eth: 32,
+          validators: 1,
+        },
+      ],
+    })
+  })
+
+  it('leaves out the protocols whose validators the page reads itself', async () => {
+    const summary = await summarise([
+      [3200, 'lido', 'derived'],
+      [320, 'etherfi', 'derived'],
+      [320, 'rocket-pool', 'derived'],
+      [320, 'stakewise', 'derived'],
+      [32, 'bitmine', 'asserted'],
+    ])
+
+    expect(summary.companies.map((company) => company.id)).toEqual(['bitmine'])
+    expect(summary.attributedEth).toEqual(32)
+  })
+
+  it('stores organisations from a tenth of a percent, but counts all as attributed', async () => {
+    const summary = await summarise([
+      [31_000, '', ''],
+      [31, 'coinbase', 'asserted'],
+      [32, 'bitmine', 'asserted'],
+    ])
+
+    expect(summary.companies.map((company) => company.id)).toEqual(['bitmine'])
+    expect(summary.attributedEth).toEqual(63)
+  })
+
+  it('names an organisation missing from the entities by its id', async () => {
+    const summary = await summarise([[32, 'newcorp', 'asserted']])
+
+    expect(summary.companies).toEqual([
+      { id: 'newcorp', name: 'newcorp', kind: '', eth: 32, validators: 1 },
+    ])
+  })
+
+  it('throws on a missing column', async () => {
+    await expect(
+      summariseCompanies(
+        lines(['validator_index,effective_balance_eth,organisation', '0,32,x']),
+        new Map(),
+      ),
+    ).toBeRejectedWith('Stakalytics columns missing')
+  })
+
+  it('throws on a balance that is not a number', async () => {
+    await expect(
+      summariseCompanies(
+        lines([
+          'effective_balance_eth,organisation,allocator_basis',
+          ',bitmine,asserted',
+        ]),
+        new Map(),
+      ),
+    ).toBeRejectedWith('Stakalytics balance is not a number')
+  })
+
+  it('throws on an empty file', async () => {
+    await expect(summariseCompanies(lines([]), new Map())).toBeRejectedWith(
+      'Stakalytics file is empty',
+    )
+  })
+})
+
+describe(readEntities.name, () => {
+  it('reads names, quoted or not, and kinds', async () => {
+    const entities = await readEntities(lines(ENTITIES))
+
+    expect(entities.get('bitmine')).toEqual({
+      name: 'BitMine',
+      kind: 'treasury_company',
+    })
+    expect(entities.get('coinbase/custody')).toEqual({
+      name: 'Coinbase custody clients, provider not identified',
+      kind: 'custody_staking',
+    })
+  })
+})
+
+describe(parseCsvLine.name, () => {
+  it('splits on commas outside quotes', () => {
+    expect(parseCsvLine('a,"b, c",,"d ""e"""')).toEqual([
+      'a',
+      'b, c',
+      '',
+      'd "e"',
+    ])
+  })
+
+  it('keeps empty trailing cells', () => {
+    expect(parseCsvLine('a,,')).toEqual(['a', '', ''])
+  })
+})
+
+async function summarise(rows: [number, string, string][]) {
+  return summariseCompanies(
+    lines([
+      // The real file has more columns, in another order.
+      'validator_index,effective_balance_eth,credentials_prefix,organisation,allocator,allocator_basis',
+      ...rows.map(([eth, organisation, basis], i) =>
+        [i, eth, '0x02', organisation, organisation, basis].join(','),
+      ),
+    ]),
+    await readEntities(lines(ENTITIES)),
+  )
+}
+
+async function* lines(values: string[]): AsyncGenerator<string> {
+  for (const value of values) yield value
+}
