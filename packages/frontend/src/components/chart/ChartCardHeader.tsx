@@ -18,8 +18,9 @@ interface Props {
    */
   accessoryAfterTitle?: boolean
   /**
-   * Controls opposite the figure, for a card whose title row holds the link.
-   * Wraps under the figure when the card is too narrow for both.
+   * Controls opposite the figure, or opposite `meta` when there is no figure,
+   * for a card whose title row holds the link. Wraps under them when the card
+   * is too narrow.
    */
   valueAccessory?: ReactNode
   /** A line under the figure, or under the title when there is no figure. */
@@ -68,6 +69,15 @@ export function ChartCardHeader({
       {title}
     </h2>
   )
+  const withValueAccessory = (content: ReactNode) =>
+    valueAccessory ? (
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {content}
+        {valueAccessory}
+      </div>
+    ) : (
+      content
+    )
   const accessoryGroup = accessory && (
     <div className="flex shrink-0 items-center gap-2">{accessory}</div>
   )
@@ -107,11 +117,11 @@ export function ChartCardHeader({
             !accessoryAfterTitle && accessoryGroup
           )}
         </div>
-        {!hasFigure && meta}
+        {!hasFigure && withValueAccessory(meta)}
       </div>
       {hasFigure && (
         <div className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          {withValueAccessory(
             <div
               className={cn(
                 'flex h-8 items-baseline gap-x-2 whitespace-nowrap',
@@ -150,9 +160,8 @@ export function ChartCardHeader({
                   )}
                 </>
               )}
-            </div>
-            {valueAccessory}
-          </div>
+            </div>,
+          )}
           {meta}
         </div>
       )}
