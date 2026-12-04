@@ -8,6 +8,22 @@ interface UserOperation {
   callData: string
 }
 
+interface AggregatedOps {
+  userOps: UserOperation[]
+}
+
+/** Each user operation, plus the deployment of its account when it has one */
+function eachUserOperation(ops: UserOperation[]): Operation[] {
+  return ops.flatMap((op) => {
+    const operations: Operation[] = []
+    if (op.initCode && op.initCode !== '0x') {
+      operations.push({ type: 'static', name: 'contract_deployment', count: 1 })
+    }
+    operations.push({ type: 'recursive', calldata: op.callData, to: op.sender })
+    return operations
+  })
+}
+
 interface Call {
   to: string
   data: string
@@ -21,69 +37,34 @@ interface TargetCall {
 export const ERC4337_methods: Method[] = [
   defineMethod(
     'function handleOps(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, uint256 callGasLimit, uint256 verificationGasLimit, uint256 preVerificationGas, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, bytes paymasterAndData, bytes signature)[] calldata ops, address beneficiary)',
-    ([ops]) => {
-      return ops.flatMap((op: UserOperation) => {
-        const operations: Operation[] = []
-        if (op.initCode && op.initCode !== '0x') {
-          operations.push({
-            type: 'static',
-            name: 'contract_deployment',
-            count: 1,
-          })
-        }
-        operations.push({
-          type: 'recursive',
-          calldata: op.callData,
-          to: op.sender,
-        })
-        return operations
-      })
-    },
+    ([ops]) => eachUserOperation(ops),
     'ERC-4337:EntryPoint0.6.0',
   ),
   defineMethod(
     'function handleOps(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature)[] calldata ops, address beneficiary)',
-    ([ops]) => {
-      return ops.flatMap((op: UserOperation) => {
-        const operations: Operation[] = []
-        if (op.initCode && op.initCode !== '0x') {
-          operations.push({
-            type: 'static',
-            name: 'contract_deployment',
-            count: 1,
-          })
-        }
-        operations.push({
-          type: 'recursive',
-          calldata: op.callData,
-          to: op.sender,
-        })
-        return operations
-      })
-    },
+    ([ops]) => eachUserOperation(ops),
     'ERC-4337:EntryPoint0.7.0',
   ),
   defineMethod(
     'function handleOps(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature)[] calldata ops, address beneficiary)',
-    ([ops]) => {
-      return ops.flatMap((op: UserOperation) => {
-        const operations: Operation[] = []
-        if (op.initCode && op.initCode !== '0x') {
-          operations.push({
-            type: 'static',
-            name: 'contract_deployment',
-            count: 1,
-          })
-        }
-        operations.push({
-          type: 'recursive',
-          calldata: op.callData,
-          to: op.sender,
-        })
-        return operations
-      })
-    },
+    ([ops]) => eachUserOperation(ops),
     'ERC-4337:EntryPoint0.8.0',
+  ),
+  defineMethod(
+    'function handleAggregatedOps(tuple(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, uint256 callGasLimit, uint256 verificationGasLimit, uint256 preVerificationGas, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas, bytes paymasterAndData, bytes signature)[] userOps, address aggregator, bytes signature)[] opsPerAggregator, address beneficiary)',
+    ([opsPerAggregator]) =>
+      opsPerAggregator.flatMap((batch: AggregatedOps) =>
+        eachUserOperation(batch.userOps),
+      ),
+    'ERC-4337:EntryPoint0.6.0',
+  ),
+  defineMethod(
+    'function handleAggregatedOps(tuple(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature)[] userOps, address aggregator, bytes signature)[] opsPerAggregator, address beneficiary)',
+    ([opsPerAggregator]) =>
+      opsPerAggregator.flatMap((batch: AggregatedOps) =>
+        eachUserOperation(batch.userOps),
+      ),
+    'ERC-4337:EntryPoint0.7.0',
   ),
   defineMethod(
     'function executeBatch(address[] addresses, bytes[] inputs)',
