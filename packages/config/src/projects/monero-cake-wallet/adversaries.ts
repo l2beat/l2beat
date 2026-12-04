@@ -142,7 +142,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers every Monero output key from public chain data, so every ring shows its real spend.',
+        'An elliptic-curve break recovers the private key of every Monero output from public chain data, so every ring shows its real spend.',
       exposureContinued:
         "A known address also yields its view key, and anyone learns a service's address by starting a trade. The user's XMR can then be followed from the entry service to the exit service, where amounts and timing pair it with both Ethereum legs.",
       interior: {
