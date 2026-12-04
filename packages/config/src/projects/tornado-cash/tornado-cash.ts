@@ -35,6 +35,22 @@ const TORNADO_DEPOSIT_EVENT =
 const TORNADO_WITHDRAWAL_EVENT =
   '0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931'
 
+// BabyJubjub prime-order subgroup order r used by Tornado Cash's Pedersen hash
+// commitments (248-bit nullifier + 248-bit secret). Subtracting the withdrawal's
+// nullifier point from a deposit commitment leaves a point that must lie in the
+// image of the 2^248 Pedersen secret encodings (signed-digit windows across two
+// bases). Breaking elliptic-curve DLP lets an attacker test membership. The
+// encodings land on the r points like random throws and collide, so they cover
+// a share 1 - e^(-2^248 / r) ≈ 0.152 of them. An unrelated deposit passes with
+// that probability, below the bound 2^248 / r ≈ 0.165.
+const BABYJUBJUB_SUBGROUP_ORDER =
+  2736030358979909402780800718157159386076813972158567259200215660948447373041n
+const ELLIPTIC_CURVE_BREAK_PASS_RATE =
+  1 - Math.exp(-Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER))
+const ELLIPTIC_CURVE_BREAK_PASS_PERCENT = `${Math.round(
+  ELLIPTIC_CURVE_BREAK_PASS_RATE * 100,
+)}%`
+
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
   'PROPOSAL_THRESHOLD',
@@ -315,6 +331,10 @@ export const tornadoCash: BaseProject = {
   },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
+    anonymitySetEllipticCurveBreak: {
+      passRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
+      note: 'If elliptic-curve cryptography breaks, an attacker can rule out most unrelated deposits per withdrawal. The chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or matching across withdrawals narrow it further.',
+    },
     referenceApp: {
       name: 'Tornado Cash classic app',
       url: 'https://explorer.ens.domains/tornadocash.eth/records',
@@ -332,9 +352,12 @@ export const tornadoCash: BaseProject = {
         {
           name: 'Tornado CLI',
           icon: 'tornado-cash',
+          // Also uses @tornado/websnark 0.0.4 in Node (cli.js#L511-L514), where
+          // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
+          // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
-            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal.",
-          fix: 'Send the fee checks through the Tor proxy like every other request.',
+            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
+          fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
             'https://github.com/tornado-dao/tornado-cli/blob/662dc0ea769bc72a785c29faa0269c866d34757f/cli.js#L1726',
         },
@@ -391,7 +414,11 @@ export const tornadoCash: BaseProject = {
         'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
-    adversaries: tornadoCashAdversaries(upgradeDelay, REBUILT_APP_CID),
+    adversaries: tornadoCashAdversaries(
+      upgradeDelay,
+      REBUILT_APP_CID,
+      ELLIPTIC_CURVE_BREAK_PASS_PERCENT,
+    ),
     riskSummary: tornadoCashRiskSummary({
       upgradeDelay,
     }),

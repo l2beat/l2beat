@@ -24,6 +24,7 @@ export interface ChartProject {
 export interface ChartInteractiveLegend {
   dataKeys: string[]
   onItemClick: (dataKey: string) => void
+  onItemHover?: (dataKey: string | undefined) => void
   disableOnboarding?: boolean
 }
 

@@ -282,6 +282,28 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
+  it('notes the elliptic-curve break curve when configured', () => {
+    const markdown = renderPrivacyProjectMarkdown({
+      ...ENTRY,
+      sections: SECTIONS.map((section) =>
+        section.type === 'PrivacyAnonymitySetSection'
+          ? {
+              ...section,
+              props: {
+                ...section.props,
+                ellipticCurveBreakNote:
+                  'If elliptic-curve cryptography breaks, sets shrink.',
+              },
+            }
+          : section,
+      ),
+    })
+
+    expect(getSection(markdown, 'Anonymity sets')).toInclude(
+      'If elliptic-curve cryptography breaks',
+    )
+  })
+
   describe('privacy section', () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')

@@ -17,7 +17,11 @@ const APP =
   'https://github.com/torndao777-eng/classic-ui/blob/8af0abd14d7eeb734f943b968ce687cb5946eac6/'
 
 /** `appCid` is the reviewed release, which the steps load instead of the name. */
-export function tornadoCashAdversaries(upgradeDelay: string, appCid: string) {
+export function tornadoCashAdversaries(
+  upgradeDelay: string,
+  appCid: string,
+  ellipticCurveBreakPassPercent: string,
+) {
   return definePrivacyAdversaries({
     promise: {
       protects: 'linkage',
@@ -97,8 +101,7 @@ export function tornadoCashAdversaries(upgradeDelay: string, appCid: string) {
         sentiment: 'warning',
         exposureShort:
           'Whoever breaks elliptic-curve cryptography can test whether a given deposit could fund a withdrawal, since commitments use a Pedersen hash on an elliptic curve.',
-        exposureContinued:
-          'The test shrinks the candidate set without singling out one deposit. Notes backed up onchain are encrypted with elliptic-curve keys and become readable.',
+        exposureContinued: `An estimated ${ellipticCurveBreakPassPercent} of unrelated deposits pass the test for a single pair (modelling the valid secret encodings as random curve points), and no larger search rules out more from the hashes alone. This applies to every withdrawal already made. Heuristics and matching across withdrawals can narrow sets further. Notes backed up onchain are encrypted with elliptic-curve keys, become readable and link exactly.`,
         sources: [
           {
             title: 'Pedersen hash circuit (pinned circomlib fork)',
