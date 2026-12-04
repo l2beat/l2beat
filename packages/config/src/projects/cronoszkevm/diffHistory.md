@@ -1,15 +1,80 @@
 Generated with discovered.json: 0x2a871616bbdce68ec4bd16be1c3bcf6b9abc07c8
 
-# Diff at Fri, 04 Dec 2026 15:21:25 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:37 GMT:
 
-- id: 915c6649
+- id: c82da1d8
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1793715840
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796379548
 - current timestamp: 1796379548
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796379548 (main branch discovery), not current.
+
+```diff
+    contract CronosChainAdminMultisig (eth:0x4c57b73435FcB2D60AAf581e44d6a8AFc57ddFce) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract TxFiltererOwnerMultisig (eth:0xC774CDFc4d2AcE7aaD12D77B6A3752a393E1ab8b) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xd4c58a8113ea7660b00a054ac5e04e54d379c88c
+
+# Diff at Fri, 04 Dec 2026 10:20:11 GMT:
+
+- id: 915c6649
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1796293646
+- current timestamp: 1796379548
+
+## Description
+
+The batch carrying the v31 L2 upgrade transaction (1029) is executed, so the Diamond clears its pending L2 system contracts upgrade fields. This completes the v31 upgrade.
+
+## Watched changes
+
+```diff
+    contract Diamond (eth:0x7b2DA4e77BAE0e0d23c53C3BE6650497d0576CFc) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      values.getL2SystemContractsUpgradeBatchNumber:
+-        1029
++        0
+      values.getL2SystemContractsUpgradeBlockNumber:
+-        1029
++        0
+      values.getL2SystemContractsUpgradeTxHash:
+-        "0x6dee9280e4b547501c96683bf716c105faca1db4892796778d213c52d85ec480"
++        "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+```
+
+Generated with discovered.json: 0x6bd4d9fcb7d527cf1aa01e17cfa5bfdf3acb7f43
+
+# Diff at Thu, 03 Dec 2026 10:28:29 GMT:
+
+- id: c8665d08
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1793715840
+- current timestamp: 1796293646
+
+## Description
+
+Cronos zkEVM applies the v31 upgrade (ZIP-18), 0.30.1 -> 0.33.0: https://etherscan.io/tx/0xff814e3d37a6d8a748c3cac1be20e3b9f2878a5357b81ffa672f8c2a803bdcd7. Facets, verifier, L2 bytecode hashes and RollupDAManager are identical to ZKsync Era and GRVT. Still a validium (ValidiumL1DAValidator with the EMPTY_NO_DA commitment scheme).
 
 ## Watched changes
 
@@ -99,6 +164,15 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
       values.getL2EvmEmulatorBytecodeHash:
 -        "0x01000d8bae37b82f311186426184866498b357f41d7a02ced11f3e3fbfbacd63"
 +        "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60"
+      values.getL2SystemContractsUpgradeBatchNumber:
+-        0
++        1029
+      values.getL2SystemContractsUpgradeBlockNumber:
+-        0
++        1029
+      values.getL2SystemContractsUpgradeTxHash:
+-        "0x0000000000000000000000000000000000000000000000000000000000000000"
++        "0x6dee9280e4b547501c96683bf716c105faca1db4892796778d213c52d85ec480"
 +++ description: Protocol version, increments with each protocol upgrade.
 +++ severity: MEDIUM
       values.getProtocolVersion:
@@ -197,44 +271,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
  .../EraVerifierFflonk.sol => /dev/null             | 1632 ------
  .../EraVerifierPlonk.sol => /dev/null              | 1720 ------
  9 files changed, 21792 insertions(+), 9132 deletions(-)
-```
-
-## Config/verification related changes
-
-Following changes come from updates made to the config file,
-or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1793715840 (main branch discovery), not current.
-
-```diff
-    contract EraVerifierPlonk (eth:0x0DAAB2B7b38ab48712996E760152c569FA356DbF) [shared-zk-stack/L1VerifierPlonk] {
-    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
-    }
-```
-
-```diff
-    contract CronosChainAdminMultisig (eth:0x4c57b73435FcB2D60AAf581e44d6a8AFc57ddFce) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
-    }
-```
-
-```diff
-    contract EraVerifierFflonk (eth:0x8470d6B3fd71B5fE3906B4ea04498d18F721eDe9) [shared-zk-stack/L1VerifierFflonk] {
-    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
-    }
-```
-
-```diff
-    contract TxFiltererOwnerMultisig (eth:0xC774CDFc4d2AcE7aaD12D77B6A3752a393E1ab8b) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
-    }
 ```
 
 Generated with discovered.json: 0xf6295260cd822c671d98f5a180dba74cf87c7409

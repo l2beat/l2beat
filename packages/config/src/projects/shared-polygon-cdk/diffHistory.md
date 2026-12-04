@@ -1,52 +1,21 @@
 Generated with discovered.json: 0xbf4a397649698b2bf4f50439588746c15b595433
 
-# Diff at Fri, 04 Dec 2026 16:05:05 GMT:
+# Diff at Fri, 04 Dec 2026 16:18:29 GMT:
 
-- id: 226ca26a
+- id: 6886f885
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795438713
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796303838
 - current timestamp: 1796303838
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
 
-## Watched changes
-
-```diff
-    contract AgglayerManager (eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2) [polygon-cdk/AgglayerManager] {
-    +++ description: The central shared managing contract for Polygon Agglayer chains. This contract coordinates chain deployments and proof validation. All connected Layer 2s can be globally paused by activating the 'Emergency State'. This can be done by the eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6 or by anyone after 1 week of inactive verifiers.
-      values.rollupTypes.8.obsolete:
--        false
-+        true
-      values.rollupTypes.9.obsolete:
--        false
-+        true
-      values.rollupTypes.10.obsolete:
--        false
-+        true
-    }
-```
-
-```diff
-    contract PolygonCreateRollupMultisig (eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB) [GnosisSafe] {
-    +++ description: None
-      values.$members.0:
-+        "eth:0x0Acac1D1c7536378542ca783d7FcaF37348A378d"
-      values.$members.2:
--        "eth:0xD9478f759a13Bfa1d9dAB3cDF5ff0C099d5EfCFC"
-+        "eth:0x14E7737b48D7783d551C5cf516a6B65f309d3741"
-      values.multisigThreshold:
--        "3 of 5 (60%)"
-+        "3 of 6 (50%)"
-    }
-```
-
 ## Config/verification related changes
 
 Following changes come from updates made to the config file,
 or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1795438713 (main branch discovery), not current.
+discovery. Values are for block 1796303838 (main branch discovery), not current.
 
 ```diff
     contract SP1Verifier (eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459) [succinct/SP1Verifier] {
@@ -85,6 +54,52 @@ discovery. Values are for block 1795438713 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x6d1f8d369323e2a4994f67815cc4816d28fee963
+
+# Diff at Thu, 03 Dec 2026 13:30:37 GMT:
+
+- id: 226ca26a
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1795438713
+- current timestamp: 1796303838
+
+## Description
+
+Rollup types 9, 10 and 11 are obsolete: no chain can be created with them or updated to them. They are the pessimistic types with a direct SP1 verifier and a fixed program vkey, and no chain uses them. The remaining live types (12 to 14) all verify through the AgglayerGateway.
+
+PolygonCreateRollupMultisig, which can create new chains, is now 3 of 6: one signer added, one swapped.
+
+## Watched changes
+
+```diff
+    contract AgglayerManager (eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2) [polygon-cdk/AgglayerManager] {
+    +++ description: The central shared managing contract for Polygon Agglayer chains. This contract coordinates chain deployments and proof validation. All connected Layer 2s can be globally paused by activating the 'Emergency State'. This can be done by the eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6 or by anyone after 1 week of inactive verifiers.
+      values.rollupTypes.8.obsolete:
+-        false
++        true
+      values.rollupTypes.9.obsolete:
+-        false
++        true
+      values.rollupTypes.10.obsolete:
+-        false
++        true
+    }
+```
+
+```diff
+    contract PolygonCreateRollupMultisig (eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "eth:0x0Acac1D1c7536378542ca783d7FcaF37348A378d"
+      values.$members.2:
+-        "eth:0xD9478f759a13Bfa1d9dAB3cDF5ff0C099d5EfCFC"
++        "eth:0x14E7737b48D7783d551C5cf516a6B65f309d3741"
+      values.multisigThreshold:
+-        "3 of 5 (60%)"
++        "3 of 6 (50%)"
     }
 ```
 

@@ -1,33 +1,21 @@
 Generated with discovered.json: 0xe36b3d2ec34ca65c44db1da2f58c4cba119cf99a
 
-# Diff at Fri, 04 Dec 2026 16:05:50 GMT:
+# Diff at Fri, 04 Dec 2026 16:18:31 GMT:
 
-- id: 9b23dfdb
+- id: 71f50244
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026858
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796293655
 - current timestamp: 1796293655
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
 
-## Watched changes
-
-```diff
-    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
-    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
-+++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
-+++ severity: HIGH
-      values.upgradeTimestamps.28:
-+        {"chainId":388,"protocolVersion":128849018881,"upgradeTimestamp":1}
-    }
-```
-
 ## Config/verification related changes
 
 Following changes come from updates made to the config file,
 or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1796026858 (main branch discovery), not current.
+discovery. Values are for block 1796293655 (main branch discovery), not current.
 
 ```diff
     contract MultisigCommitter (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) [shared-zk-stack/MultisigCommitter] {
@@ -186,6 +174,31 @@ discovery. Values are for block 1796026858 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x97c5c7ca970cac6ec06f8689757611a7f03bcec4
+
+# Diff at Thu, 03 Dec 2026 10:28:41 GMT:
+
+- id: 9b23dfdb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026858
+- current timestamp: 1796293655
+
+## Description
+
+Cronos zkevm upgrade announced.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.28:
++        {"chainId":388,"protocolVersion":128849018881,"upgradeTimestamp":1}
     }
 ```
 

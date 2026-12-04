@@ -1,23 +1,94 @@
 Generated with discovered.json: 0x88469395157127c786ade0876d890b377266d041
 
-# Diff at Fri, 04 Dec 2026 15:21:08 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:35 GMT:
 
-- id: 6984caf1
+- id: b56318f3
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026834
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796379533
 - current timestamp: 1796379533
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
 
-## Watched changes
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796379533 (main branch discovery), not current.
 
 ```diff
--   Status: DELETED
-    contract L1GenesisUpgrade (eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28) [shared-zk-stack/L1GenesisUpgrade]
-    +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
+    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$precompilesIncomplete:
++        true
+    }
 ```
+
+```diff
+    contract ZKsyncOSVerifierPlonk (eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x95f0c748f60624ddAd536d979993fA23FD86021a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0xc880bf4D956e2c567744D9Dc874007190647099D) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract MultisigCommitter (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xb4009207645cccf1b1a96dccacdcb2a1ebf65d4b
+
+# Diff at Fri, 04 Dec 2026 10:20:03 GMT:
+
+- id: 6984caf1
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1796293613
+- current timestamp: 1796379533
+
+## Description
+
+The ADI Diamond applies the v31 upgrade registered in the CTM yesterday, 0.30.2 -> 0.31.2: https://etherscan.io/tx/0x5a4e3bde314cfb5329071af76000f783c048e78e69257fa12261936f53c4e096. The facets (now Admin, Getters, Mailbox, Executor, Migrator, Committer) have the same source as the v31 facets of Cronos zkEVM, completing the upgrade to 0.31.2 that started yesterday.
+
+Config: the v31.2 verifier is added to the Airbender ZK catalog, the v30.2 one is commented out.
+
+## Watched changes
 
 ```diff
     contract Diamond (eth:0x0583Ef2B6416cb7B287406438B940E4d99680C5B) [shared-zk-stack/Diamond] {
@@ -128,6 +199,83 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
       implementationNames.eth:0xc0A54d061ee511450322409687Ed3d05B0025a30:
 +        "CommitterFacet"
     }
+```
+
+```diff
+    contract ChainAdminOwnable (eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8) [shared-zk-stack/ChainAdmin] {
+    +++ description: A governance proxy that lets eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9 act through it.
++++ description: Timestamps for new protocol version upgrades can be registered here (NOT enforced)
+      values.upgradeTimestamps.4:
++        {"_protocolVersion":133143986178,"_upgradeTimestamp":1796311500}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSVerifierPlonk (eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9) [N/A]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSDualVerifier (eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39) [adi/ZKsyncOSDualVerifier_post_v30]
+    +++ description: A router contract for verifiers. Routes verification requests to THE PLONK VERIFIER ONLY depending on the supplied proof version.
+```
+
+```diff
+    contract ServerNotifier (eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.1:
++        {"chainId":36900,"protocolVersion":128849018882,"upgradeTimestamp":1796311500}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract ZKsyncOSVerifierFflonk (eth:0xF6b3708BE4192CE4526c2F87D4c3eABA79230E6A) [shared-zk-stack/L1VerifierFflonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+```
+
+## Source code changes
+
+```diff
+.../Diamond/AdminFacet.1.sol                       |  2636 ++---
+ .../adi/.flat/Diamond/CommitterFacet.6.sol         |  6055 +++++++++++
+ .../Diamond/ExecutorFacet.4.sol                    |  7260 ++++++-------
+ .../Diamond/GettersFacet.2.sol}                    |  3586 ++++---
+ .../Diamond/MailboxFacet.3.sol}                    | 10151 ++++++++-----------
+ .../projects/adi/.flat/Diamond/MigratorFacet.5.sol |  5533 ++++++++++
+ .../dev/null                                       |   336 -
+ .../ZKsyncOSDualVerifier.sol}                      |     0
+ .../ZKsyncOSVerifierFflonk.sol => /dev/null        |  1632 ---
+ .../dev/null                                       |  1720 ----
+ .../ZKsyncOSVerifierPlonk.sol}                     |     0
+ 11 files changed, 22565 insertions(+), 16344 deletions(-)
+```
+
+Generated with discovered.json: 0x70d22e41a2279b24d8c2e0944d7e330a03006fbe
+
+# Diff at Thu, 03 Dec 2026 10:59:24 GMT:
+
+- id: 2d469ad1
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026834
+- current timestamp: 1796293613
+
+## Description
+
+The Governance proposals scheduled on 2026-11-26 are executed (https://etherscan.io/tx/0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2): the ADI ecosystem moves to ZKsync OS v0.31.2. All new contracts and verifiers are identical to known v31 deployments. The registered diamond facets are byte-identical to the Elastic ZKsync OS 0.31.2 facets, except Admin and Mailbox, which differ only in ADI ecosystem addresses. ValidatorTimelock becomes MultisigCommitter (threshold 0). The ADI Diamond itself is still on 0.30.2.
+
+Config: added `executionDelayADI`, the effective v31 delay for the ADI diamond. The ADI Governance template now models its owner (acts with the `minDelay` delay) and its `securityCouncil` (executes scheduled proposals without delay).
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract L1GenesisUpgrade (eth:0x03174e2BE35A2Dd4380c93385181B1299949eE28) [shared-zk-stack/L1GenesisUpgrade]
+    +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
 ```
 
 ```diff
@@ -259,15 +407,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 ```
 
 ```diff
-    contract ChainAdminOwnable (eth:0x0a8a2473cc5731575a94f58F470851Bc6695B5B8) [shared-zk-stack/ChainAdmin] {
-    +++ description: A governance proxy that lets eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9 act through it.
-+++ description: Timestamps for new protocol version upgrades can be registered here (NOT enforced)
-      values.upgradeTimestamps.4:
-+        {"_protocolVersion":133143986178,"_upgradeTimestamp":1796311500}
-    }
-```
-
-```diff
     contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier_v31] {
     +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
       template:
@@ -315,8 +454,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 +        "eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D"
       values.$pastUpgrades.1:
 +        ["2026-12-02T19:45:59.000Z","0x33cedccc9257708c8614a99db0df836e3dbe01ea7fb5972fb22ce616f7d9a2f2",["eth:0xde9a78Fa9f2dEFD2C3Ad47957572fc049D620C2D"]]
-      values.$precompilesIncomplete:
--        true
       values.$upgradeCount:
 -        1
 +        2
@@ -571,28 +708,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 ```
 
 ```diff
--   Status: DELETED
-    contract ZKsyncOSVerifierPlonk (eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9) [N/A]
-    +++ description: None
-```
-
-```diff
--   Status: DELETED
-    contract ZKsyncOSDualVerifier (eth:0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39) [adi/ZKsyncOSDualVerifier_post_v30]
-    +++ description: A router contract for verifiers. Routes verification requests to THE PLONK VERIFIER ONLY depending on the supplied proof version.
-```
-
-```diff
-    contract ServerNotifier (eth:0xd477bd7f14F9A26ebd51827EFB1d40a41f71b70C) [shared-zk-stack/ServerNotifier] {
-    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
-+++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
-+++ severity: HIGH
-      values.upgradeTimestamps.1:
-+        {"chainId":36900,"protocolVersion":128849018882,"upgradeTimestamp":1796311500}
-    }
-```
-
-```diff
     contract MultisigCommitter (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/MultisigCommitter] {
     +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
       name:
@@ -615,8 +730,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
       values.$upgradeCount:
 -        2
 +        3
-      values.$precompiles:
-+        ["ecrecover"]
       values.COMMIT_VALIDATOR_ROLE:
 +        "0xb3f13bdb4939e3cad9f8c67113ca59cd8749168573a363bc6f489d651096a93f"
       values.eip712Domain:
@@ -688,12 +801,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 ```
 
 ```diff
--   Status: DELETED
-    contract ZKsyncOSVerifierFflonk (eth:0xF6b3708BE4192CE4526c2F87D4c3eABA79230E6A) [shared-zk-stack/L1VerifierFflonk]
-    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
-```
-
-```diff
 +   Status: CREATED
     contract L1GenesisUpgrade (eth:0x01AC1e84eA0B20D060e45E810DfAe882bf734D22) [shared-zk-stack/L1GenesisUpgrade]
     +++ description: Diamond implementation code to initialize new ZK chains. Used to set their chainID.
@@ -738,33 +845,29 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 ## Source code changes
 
 ```diff
-.../BridgeHub/L1Bridgehub.sol                      |  5086 ++++++----
- .../CTMDeploymentTracker/CTMDeploymentTracker.sol  |  5141 +++++++++-
- .../ChainRegistrationSender.sol                    |  1600 +++
- .../TransparentUpgradeableProxy.p.sol              |     0
- .../Diamond/AdminFacet.1.sol                       |  2636 ++---
- .../adi/.flat/Diamond/CommitterFacet.6.sol         |  6055 +++++++++++
- .../Diamond/ExecutorFacet.4.sol                    |  7260 ++++++-------
- .../Diamond/GettersFacet.2.sol}                    |  3586 ++++---
- .../Diamond/MailboxFacet.3.sol}                    | 10151 ++++++++-----------
- .../projects/adi/.flat/Diamond/MigratorFacet.5.sol |  5533 ++++++++++
- .../L1AssetRouter/L1AssetRouter.sol                |  7571 ++++++++++----
- .../adi/.flat/L1AssetTracker/L1AssetTracker.sol    |  6541 ++++++++++++
- .../TransparentUpgradeableProxy.p.sol              |   864 ++
- .../L1ChainAssetHandler/L1ChainAssetHandler.sol    |  9242 ++++++++++-------
- .../L1GenesisUpgrade.sol                           |  6699 +++++++-----
- .../L1MessageRoot/L1MessageRoot.sol                |  2524 +++--
- .../L1NativeTokenVault/L1NativeTokenVault.sol      |  6611 ++++++++++--
- .../L1Nullifier/L1Nullifier.sol                    |  7779 ++++++++++----
- .../L1VerifierFflonk.sol}                          |     2 +-
- .../MultisigCommitter/MultisigCommitter.sol}       |  8775 +++++++++-------
- .../TransparentUpgradeableProxy.p.sol              |   864 ++
- .../PermissionlessValidator.sol                    |   725 ++
- .../TransparentUpgradeableProxy.p.sol              |   864 ++
- .../ZKsyncOSChainTypeManager.sol                   |  1391 ++-
- .../ZKsyncOSDualVerifier.sol                       |    71 +-
- .../ZKsyncOSVerifierPlonk.sol                      |    10 +-
- 26 files changed, 76156 insertions(+), 31425 deletions(-)
+.../BridgeHub/L1Bridgehub.sol                      | 5086 ++++++-----
+ .../CTMDeploymentTracker/CTMDeploymentTracker.sol  | 5141 ++++++++++-
+ .../ChainRegistrationSender.sol                    | 1600 ++++
+ .../TransparentUpgradeableProxy.p.sol              |    0
+ .../L1AssetRouter/L1AssetRouter.sol                | 7571 +++++++++++-----
+ .../adi/.flat/L1AssetTracker/L1AssetTracker.sol    | 6541 ++++++++++++++
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++
+ .../L1ChainAssetHandler/L1ChainAssetHandler.sol    | 9242 ++++++++++++--------
+ .../L1GenesisUpgrade.sol                           | 6699 +++++++++-----
+ .../L1MessageRoot/L1MessageRoot.sol                | 2524 ++++--
+ .../L1NativeTokenVault/L1NativeTokenVault.sol      | 6611 +++++++++++---
+ .../L1Nullifier/L1Nullifier.sol                    | 7779 +++++++++++-----
+ .../src/projects/adi/.flat/L1VerifierFflonk.sol    | 1632 ++++
+ .../MultisigCommitter/MultisigCommitter.sol}       | 8775 +++++++++++--------
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++
+ .../PermissionlessValidator.sol                    |  725 ++
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++
+ .../ZKsyncOSChainTypeManager.sol                   | 1391 ++-
+ ...:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961.sol |  379 +
+ ...0xccbdfd7f9A8e60d0C1e79fa620205d14121e7a39.sol} |    0
+ ...:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D.sol | 1720 ++++
+ ...0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9.sol} |    0
+ 22 files changed, 57259 insertions(+), 18749 deletions(-)
 ```
 
 ## Config/verification related changes
@@ -772,22 +875,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 Following changes come from updates made to the config file,
 or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1796026834 (main branch discovery), not current.
-
-```diff
-    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier] {
-    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits. Does not escrow funds.
-      values.$precompilesIncomplete:
-+        true
-    }
-```
-
-```diff
-    contract L1MessageRoot (eth:0x783e8Cb57366888F84d815fd53c3aeE99b2d6d37) [shared-zk-stack/MessageRoot] {
-    +++ description: Aggregates remote bridge message roots from all ZK stack chains. To be used with the Gateway when deployed.
-      values.$precompilesIncomplete:
-+        true
-    }
-```
 
 ```diff
     contract Governance (eth:0x8253F33026c49A430963FE3991441c02175bda95) [adi/Governance] {
@@ -812,8 +899,6 @@ discovery. Values are for block 1796026834 (main branch discovery), not current.
 ```diff
     contract Safe (eth:0x95f0c748f60624ddAd536d979993fA23FD86021a) [GnosisSafe] {
     +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
       receivedPermissions:
 +        [{"permission":"interact","from":"eth:0x8253F33026c49A430963FE3991441c02175bda95","description":"execute proposals scheduled by the owner immediately, without waiting for the minimum delay.","role":".securityCouncil"}]
     }
@@ -822,8 +907,6 @@ discovery. Values are for block 1796026834 (main branch discovery), not current.
 ```diff
     contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
     +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
       receivedPermissions.0:
 +        {"permission":"interact","from":"eth:0x08A1D2962fC29AA46e869A1E7561112cc1026EfA","description":"manage the shared ValidatorTimelock contract address and the admin role, register and execute upgrades (and set their deadlines), freeze, revert batches and set permissioned validators and fee params for all connected chains.","role":".owner","via":[{"address":"eth:0x8253F33026c49A430963FE3991441c02175bda95","delay":259200}]}
       receivedPermissions.2:
@@ -860,14 +943,6 @@ discovery. Values are for block 1796026834 (main branch discovery), not current.
 ```
 
 ```diff
-    contract ZKsyncOSVerifierPlonk (eth:0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9) [N/A] {
-    +++ description: None
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
-    }
-```
-
-```diff
     contract ValidatorTimelock (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/ValidatorTimelock_post29] {
     +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by 0s.
       fieldMeta.executionDelayADI:
@@ -876,22 +951,6 @@ discovery. Values are for block 1796026834 (main branch discovery), not current.
 +        {"severity":"HIGH"}
       errors:
 +        {"executionDelayADI":"Processing error occurred.","executionDelayADI_fmt":"Processing error occurred."}
-    }
-```
-
-```diff
-    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
-    }
-```
-
-```diff
-    contract ZKsyncOSVerifierFflonk (eth:0xF6b3708BE4192CE4526c2F87D4c3eABA79230E6A) [shared-zk-stack/L1VerifierFflonk] {
-    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
     }
 ```
 

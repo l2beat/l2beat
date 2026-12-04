@@ -1,10 +1,10 @@
 Generated with discovered.json: 0x4ea07ed83a860949eaf00933f8b475b2733c6302
 
-# Diff at Fri, 04 Dec 2026 15:57:03 GMT:
+# Diff at Fri, 04 Dec 2026 16:18:39 GMT:
 
-- id: 62388824
+- id: 537b2e9c
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691813
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1795691813
 - current timestamp: 1795691813
 
 ## Description
@@ -38,10 +38,6 @@ discovery. Values are for block 1795691813 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
-      receivedPermissions.1:
-+        {"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender","via":[{"address":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335"}]}
-      directlyReceivedPermissions.3:
-+        {"permission":"act","from":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335","role":".owner"}
     }
 ```
 
@@ -78,16 +74,6 @@ discovery. Values are for block 1795691813 (main branch discovery), not current.
 ```
 
 ```diff
-    contract Governance (eth:0xbdC07D62fA117B195E579c2e299f037b158E7335) [adi/Governance] {
-    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
-      receivedPermissions:
--        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
-      directlyReceivedPermissions:
-+        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
-    }
-```
-
-```diff
     contract HighYieldEarnVaultCompartment (eth:0xD3A975f7dca47D7bDfA426BB7cD64F4145CcEc44) [grvt/HighYieldEarnVaultCompartment] {
     +++ description: Compartment of a GRVT vault. It holds vault capital withdrawn from GRVT and deploys it into venues that the REGISTRY_ADMIN_ROLE of the CompartmentRegistry lists as Axcess loan vaults, Nest vaults or Wildcat V2 markets. Proceeds of venue exits return to the compartment. Apart from venue deposits, its code moves funds only to GRVT through the GRVTBridgeProxy, which derives the destination from the compartment's registered vault id and from parameters that the bridge owner sets.
       values.$precompilesIncomplete:
@@ -108,6 +94,45 @@ discovery. Values are for block 1795691813 (main branch discovery), not current.
     +++ description: Yield strategy of the GRVTL1TreasuryVault for one vault token. Whitelisted operators swap registered receipt tokens (e.g. tokenized treasuries) with the strategy at the price of their price sources, within per-swap and per-token exposure caps. Only the vault can allocate to and withdraw from it.
       values.$precompilesIncomplete:
 +        true
+    }
+```
+
+Generated with discovered.json: 0x1c2ba143d2036dfc8ef3394b55f6b075f6c2c98f
+
+# Diff at Thu, 03 Dec 2026 11:19:54 GMT:
+
+- id: 62388824
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691813
+- current timestamp: 1795691813
+
+## Description
+
+Clarified ADI governance template.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795691813 (main branch discovery), not current.
+
+```diff
+    contract GrvtChainAdminMultisig (eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender","via":[{"address":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335"}]}
+      directlyReceivedPermissions.3:
++        {"permission":"act","from":"eth:0xbdC07D62fA117B195E579c2e299f037b158E7335","role":".owner"}
+    }
+```
+
+```diff
+    contract Governance (eth:0xbdC07D62fA117B195E579c2e299f037b158E7335) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a","description":"address is part of the GRVTTransactionFilterer whitelist.","role":".whitelistedSender"}]
     }
 ```
 

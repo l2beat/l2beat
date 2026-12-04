@@ -1,15 +1,67 @@
 Generated with discovered.json: 0x94e4ad3294a702f3466cd6ca76a25f245742cdbc
 
-# Diff at Fri, 04 Dec 2026 16:02:24 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:42 GMT:
 
-- id: 4f535555
+- id: faf0e357
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1792751394
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796293672
 - current timestamp: 1796293672
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293672 (main branch discovery), not current.
+
+```diff
+    contract Paradex Multisig (eth:0x0a64d3D7747549aF6d65C225D56ac8f71e436B93) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract USDC Bridge (eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 0% of the locked funds per 24 hours.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xd1931586f516c29fee1322150edfdd0fc33a298a
+
+# Diff at Thu, 03 Dec 2026 10:29:02 GMT:
+
+- id: 4f535555
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1792751394
+- current timestamp: 1796293672
+
+## Description
+
+- Starknet OS and aggregator program hashes updated from v0.14.2 to new versions not found in public StarkWare sources (sequencer, cairo-lang), so they are unverified.
+- Paradex Multisig 2 removed one signer (3/5 -> 3/4).
 
 ## Watched changes
 
@@ -53,44 +105,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
       values.multisigThreshold:
 -        "3 of 5 (60%)"
 +        "3 of 4 (75%)"
-    }
-```
-
-## Config/verification related changes
-
-Following changes come from updates made to the config file,
-or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1792751394 (main branch discovery), not current.
-
-```diff
-    contract Paradex Multisig (eth:0x0a64d3D7747549aF6d65C225D56ac8f71e436B93) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
-    }
-```
-
-```diff
-    contract USDC Bridge (eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3) [starknet/StarknetERC20Bridge] {
-    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 0% of the locked funds per 24 hours.
-      values.$precompilesIncomplete:
-+        true
-    }
-```
-
-```diff
-    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
-    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
-      values.$precompiles:
-+        ["kzgPointEvaluation"]
-    }
-```
-
-```diff
-    contract Paradex Multisig 2 (eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
     }
 ```
 

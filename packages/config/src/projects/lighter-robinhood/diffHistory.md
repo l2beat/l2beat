@@ -1,15 +1,15 @@
 Generated with discovered.json: 0x5d490fdad19e19c99919b7fb2b4904c8267ffbaa
 
-# Diff at Fri, 04 Dec 2026 16:01:47 GMT:
+# Diff at Fri, 04 Dec 2026 10:41:10 GMT:
 
 - id: b8b10b70
-- author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795519632
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1795519632
 - current timestamp: 1796379572
 
 ## Description
 
-Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+New verifier deployed (no sources published yet). ZkLighter implementation upgraded to change the state root (because of the cicuit updates).
 
 ## Watched changes
 

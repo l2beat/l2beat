@@ -1,10 +1,10 @@
 Generated with discovered.json: 0x55772c1da31a796270ecc099783926a08fd690f3
 
-# Diff at Fri, 04 Dec 2026 16:01:41 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:40 GMT:
 
-- id: ee9df520
+- id: 7172843b
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691872
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796379566
 - current timestamp: 1796379566
 
 ## Description
@@ -15,7 +15,7 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
 
 Following changes come from updates made to the config file,
 or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1795691872 (main branch discovery), not current.
+discovery. Values are for block 1796379566 (main branch discovery), not current.
 
 ```diff
     contract Lighter (eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7) [lighter/ZkLighterWithCoreMessaging] {
@@ -70,6 +70,31 @@ discovery. Values are for block 1795691872 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+Generated with discovered.json: 0x697137d09905f7ddcf4f95a550ca87fbc19528ea
+
+# Diff at Thu, 03 Dec 2026 10:30:41 GMT:
+
+- id: ee9df520
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795691872
+- current timestamp: 1796293778
+
+## Description
+
+Added two new markets.
+
+## Watched changes
+
+```diff
+    contract L1CoreMessaging (eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) [lighter/L1CoreMessaging] {
+    +++ description: Entry point for all non-deposit L1 priority requests: users force withdrawals, orders, order cancellations, pool share burns and API key changes through it, and the network governor registers and updates assets, markets and the system config. Requests are validated here and appended to the priority queue of eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7, which accepts them only from this contract.
+      values.createdMarkets.3:
++        "INJ"
+      values.createdMarkets.4:
++        "SOXS"
     }
 ```
 

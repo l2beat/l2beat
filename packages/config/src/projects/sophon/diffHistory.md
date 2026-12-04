@@ -1,15 +1,42 @@
 Generated with discovered.json: 0xa7ed512b78108873d3d21b4e9d6d647c9499654c
 
-# Diff at Fri, 04 Dec 2026 16:06:03 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:46 GMT:
 
-- id: 28e60720
+- id: 09ea170e
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794996740
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796293661
 - current timestamp: 1796293661
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293661 (main branch discovery), not current.
+
+```diff
+    contract SophonChainAdminMultisig (eth:0xe4644b6d106A18062344c0A853666bc0B8f052d1) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x99ece2ccf671778f94f2d1b2b83574caf3f04bb7
+
+# Diff at Thu, 03 Dec 2026 10:28:46 GMT:
+
+- id: 28e60720
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794996740
+- current timestamp: 1796293661
+
+## Description
+
+Full Sophon shutdown: all admins and validators revoked. The chain can no longer settle or accept deposits.
 
 ## Watched changes
 
@@ -113,20 +140,6 @@ Record the elliptic-curve and pairing precompiles each Ethereum contract calls (
     +++ description: None
       receivedPermissions.0:
 -        {"permission":"interact","from":"eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41","description":"call requestL2Transaction() with any target/calldata (whitelisted superuser sender).","role":".superuserAC","via":[{"address":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"}]}
-    }
-```
-
-## Config/verification related changes
-
-Following changes come from updates made to the config file,
-or/and contracts becoming verified, not from differences found during
-discovery. Values are for block 1794996740 (main branch discovery), not current.
-
-```diff
-    contract SophonChainAdminMultisig (eth:0xe4644b6d106A18062344c0A853666bc0B8f052d1) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
     }
 ```
 

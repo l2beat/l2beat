@@ -1,15 +1,78 @@
 Generated with discovered.json: 0x5e274507658d2e4d94ee34648e5e1599fbc24565
 
-# Diff at Fri, 04 Dec 2026 16:02:10 GMT:
+# Diff at Fri, 04 Dec 2026 16:17:41 GMT:
 
-- id: 2b4ba3b1
+- id: 3f8704be
 - author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1793703220
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796304235
 - current timestamp: 1796304235
 
 ## Description
 
 Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304235 (main branch discovery), not current.
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0x9774CE99E8Ab3f13582bC6c2Bd2832e5A25C4624) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7) [morph/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the L1 sender. Currently paused: false.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZkEvmVerifierV1 (eth:0xFF31F579F723e0493D969B46095FE718ebf4401A) [morph/ZkEvmVerifierV1] {
+    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+Generated with discovered.json: 0x10b7caea6ceb4a8387b4d836b35aeaf30911b249
+
+# Diff at Thu, 03 Dec 2026 13:30:19 GMT:
+
+- id: 2b4ba3b1
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1793703220
+- current timestamp: 1796304235
+
+## Description
+
+L1CrossDomainMessenger upgrade ([diff](https://disco.l2beat.com/diff/eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9/eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B)): a token bucket now limits the ETH that `proveAndRelayMessage` releases. It is enabled with a capacity of 200 ETH and a refill of 200 ETH per day, while the messenger holds about 4295 ETH. All ETH withdrawals share the bucket. A relay reverts until the bucket covers it, and a message carrying more than the capacity cannot be relayed. Messages without ETH (ERC-20 withdrawals) are not limited.
+
+New role `rateLimitAdmin`, held by Morph Multisig 2 (3 of 5). It can only tighten the limit, down to zero, which blocks all ETH withdrawals. Only the owner, Morph Multisig 1 (4 of 6), can loosen or disable it.
+
+Config: new template shape, rate limiter fields and the `rateLimitAdmin` permission. Research: exit mechanism and milestone.
 
 ## Watched changes
 
@@ -63,30 +126,6 @@ or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1793703220 (main branch discovery), not current.
 
 ```diff
-    contract ZkEvmVerifierV1 (eth:0x9774CE99E8Ab3f13582bC6c2Bd2832e5A25C4624) [morph/ZkEvmVerifierV1] {
-    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
-    }
-```
-
-```diff
-    contract Morph Multisig 2 (eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377) [GnosisSafe] {
-    +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
-    }
-```
-
-```diff
-    contract EnforcedTxGateway (eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7) [morph/EnforcedTxGateway] {
-    +++ description: Contracts to force L1 -> L2 messages with the L1 sender. Currently paused: false.
-      values.$precompiles:
-+        ["ecrecover"]
-    }
-```
-
-```diff
     contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
     +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
       description:
@@ -102,19 +141,9 @@ discovery. Values are for block 1793703220 (main branch discovery), not current.
 ```diff
     contract Morph Multisig 1 (eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887) [GnosisSafe] {
     +++ description: None
-      values.$precompiles:
-+        ["ecrecover"]
       receivedPermissions.6.description:
 -        "set critical configs and contract references and pause/unpause."
 +        "set critical configs and contract references, pause/unpause, set or disable the ETH rate limit and appoint the rate limit admin."
-    }
-```
-
-```diff
-    contract ZkEvmVerifierV1 (eth:0xFF31F579F723e0493D969B46095FE718ebf4401A) [morph/ZkEvmVerifierV1] {
-    +++ description: A snark verifier based on SP1 by Succinct. It verifies RISC-V execution in a PLONK proof. Used to verify the validity of L2 state transitions for single round fraud proofs.
-      values.$precompiles:
-+        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
     }
 ```
 
