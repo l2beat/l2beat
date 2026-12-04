@@ -153,8 +153,9 @@ export const strk20Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "The pool stores every user's viewing public key next to their address, so whoever breaks elliptic-curve cryptography recovers each viewing key and with it that user's whole history.",
-      exposureContinued: `Each auditor key falls the same way from its onchain public key and opens the viewing keys escrowed under it. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
+        "Whoever breaks elliptic-curve cryptography recovers each user's viewing key from the public key the pool stores beside their address, which opens their whole history.",
+      exposureContinued:
+        "The viewing key decrypts incoming channels and recomputes outgoing channels and nullifiers, which reveal counterparties, amounts, tokens and spends. It also recomputes each shadow account's commitment, which ties that account to the user's address.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -168,19 +169,18 @@ export const strk20Adversaries = definePrivacyAdversaries({
           url: SNP + 'packages/privacy/src/privacy.cairo#L315-L357',
         },
         {
-          title: 'Viewing key escrowed under the onchain auditor public key',
-          url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
-        },
-        {
           title:
             "The channel key is encrypted to the recipient's viewing public key",
           url: SNP + 'packages/privacy/src/utils.cairo#L187-L200',
         },
         {
-          title: 'Amounts are masked with a hash of the channel key',
-          url: SNP + 'packages/privacy/src/utils.cairo#L281-L287',
+          title: 'Channel keys and outgoing channels hash the viewing key',
+          url: SNP + 'packages/privacy/src/hashes.cairo#L119-L148',
         },
-        { title: 'Auditor public key in pool storage', url: POOL },
+        {
+          title: 'Nullifiers hash the owner viewing key',
+          url: SNP + 'packages/privacy/src/hashes.cairo#L229-L236',
+        },
       ],
     },
   },
