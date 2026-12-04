@@ -14,6 +14,11 @@ export const STAKALYTICS_DATASET_URL =
  * timeout is idle time between chunks, not the whole download.
  */
 const TIMEOUT_MS = 60_000
+/**
+ * Rows are a few hundred characters; a longer run without a newline is not
+ * the dataset, and buffering it would hold the whole file after all.
+ */
+const MAX_LINE_LENGTH = 64 * 1024
 
 export const StakalyticsManifest = v.object({
   licence: v.string(),
@@ -116,6 +121,9 @@ export class StakalyticsClient {
       for await (const chunk of output as AsyncIterable<Buffer>) {
         const lines = (rest + decoder.write(chunk)).split('\n')
         rest = lines.pop() ?? ''
+        if (rest.length > MAX_LINE_LENGTH) {
+          throw new StakalyticsDataError('Stakalytics line too long', { name })
+        }
         for (const line of lines) {
           yield trimCarriageReturn(line)
         }
