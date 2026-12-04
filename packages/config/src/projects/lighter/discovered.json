@@ -1,6 +1,6 @@
 {
   "name": "lighter",
-  "timestamp": 1796293778,
+  "timestamp": 1796379566,
   "configHash": "0xb9d6fb62fa33ae3d7d0c180d6d8c2c7f8f2f54af58e6cf54a4feb3fe26a5ab1f",
   "entries": [
     {
@@ -20,6 +20,7 @@
       "proxyType": "EIP1967 proxy",
       "description": "Entry point for all non-deposit L1 priority requests: users force withdrawals, orders, order cancellations, pool share burns and API key changes through it, and the network governor registers and updates assets, markets and the system config. Requests are validated here and appended to the priority queue of eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7, which accepts them only from this contract.",
       "critical": true,
+      "ignoreInWatchMode": ["createdMarkets"],
       "deployerAddress": "eth:0x8a825c03e03CDE06798a757ddd191ae6B1CFa130",
       "sinceTimestamp": 1793921819,
       "sinceBlock": 26351964,
@@ -28,7 +29,18 @@
         "$implementation": "eth:0x15c3FEA3F0A18BfC308F5c9cE7996E44062aD1Bb",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
-        "createdMarkets": ["ASELS", "ANT", "SNDK", "INJ", "SOXS"],
+        "createdMarkets": [
+          "ASELS",
+          "ANT",
+          "SNDK",
+          "INJ",
+          "SOXS",
+          "PURRDAT",
+          "NET",
+          "NFLX",
+          "TQQQ",
+          "NIGHT"
+        ],
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
         "getTarget": "eth:0x15c3FEA3F0A18BfC308F5c9cE7996E44062aD1Bb",
         "governance": "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1",
@@ -278,8 +290,8 @@
           "depositCapTicks": "1152921504606846975",
           "minDepositTicks": 1000000
         },
-        "committedBatchesCount": 282989,
-        "committedPriorityRequestCount": 2005352,
+        "committedBatchesCount": 284394,
+        "committedPriorityRequestCount": 2006802,
         "coreMessaging": "eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D",
         "createdMarketsPostSpot": [
           "ETH/USDC",
@@ -476,17 +488,17 @@
         ],
         "desertMode": false,
         "desertVerifier": "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc",
-        "executedBatchesCount": 282966,
-        "executedOnChainBatchesCount": 158882,
-        "executedPriorityRequestCount": 2005325,
+        "executedBatchesCount": 284384,
+        "executedOnChainBatchesCount": 159236,
+        "executedPriorityRequestCount": 2006788,
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
         "getTarget": "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F",
         "governance": "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1",
         "insuranceFundOperator": "eth:0x9ccE444F8c60BD570986cd7D0ED7aEc29f127310",
-        "lastAccountIndex": 774500,
-        "lastVerifiedEndBlockNumber": 411862151,
-        "lastVerifiedStateRoot": "0xe17e979173d5966feb019cca4426941d2e149901ded8f73cfc40d86145efb96e",
-        "lastVerifiedValidiumRoot": "0xb5b0fdbadd9ea81ff207741123bb2f4d76329a1202ae4804fc059624d511b017",
+        "lastAccountIndex": 774818,
+        "lastVerifiedEndBlockNumber": 414130951,
+        "lastVerifiedStateRoot": "0xbad5ab8ab1d0a209f8194d6c617f0e7a7a76b6588f1d062fe2bc6400143daefa",
+        "lastVerifiedValidiumRoot": "0x59ebfa69168632472fa96e12abed4224e4901c4dca8e5190b9a0609ecb7c3aaa",
         "MAX_ACCOUNT_INDEX": 281474976710654,
         "MAX_API_KEY_INDEX": 254,
         "MAX_ASSET_INDEX": 62,
@@ -510,8 +522,8 @@
         "NATIVE_ASSET_INDEX": 1,
         "NIL_ACCOUNT_INDEX": 281474976710655,
         "NIL_PUBLIC_MARKET_INDEX": 255,
-        "openPriorityRequestCount": 77,
-        "pendingOnChainBatchesCount": 9,
+        "openPriorityRequestCount": 20,
+        "pendingOnChainBatchesCount": 3,
         "PRIORITY_EXPIRATION": 1209600,
         "registeredAssets": [
           {
@@ -567,13 +579,13 @@
             "tokenAddress": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
           }
         ],
-        "stateRoot": "0xe17e979173d5966feb019cca4426941d2e149901ded8f73cfc40d86145efb96e",
+        "stateRoot": "0xbad5ab8ab1d0a209f8194d6c617f0e7a7a76b6588f1d062fe2bc6400143daefa",
         "stateRootUpgradeVerifier": "eth:0x0000000000000000000000000000000000000000",
         "treasury": "eth:0x3dD7c834EAa70c98e1C224808a3c62163b344daE",
         "USDC_ASSET_INDEX": 3,
-        "validiumRoot": "0xb5b0fdbadd9ea81ff207741123bb2f4d76329a1202ae4804fc059624d511b017",
-        "verifiedBatchesCount": 282966,
-        "verifiedPriorityRequestCount": 2005325,
+        "validiumRoot": "0x59ebfa69168632472fa96e12abed4224e4901c4dca8e5190b9a0609ecb7c3aaa",
+        "verifiedBatchesCount": 284384,
+        "verifiedPriorityRequestCount": 2006788,
         "verifier": "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA"
       },
       "fieldMeta": {
@@ -798,7 +810,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 262,
+        "nonce": 263,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1926,12 +1938,12 @@
   "usedTemplates": {
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "lighter/GovernancePausable": "0xd138c37a3d800d97dc7b7173e52f60c34e0566d719abc06205fd9f9633bd783b",
-    "lighter/L1CoreMessaging": "0x14e3c117363a8693c4f6e37cc0e58cb9715b60abf34a92613e107412caf5e48b",
+    "lighter/L1CoreMessaging": "0x4168e05b9d0e24b1c37e0834609520c4f6b3d3832f618cf3841b3b20064143c4",
     "lighter/UpgradeGatekeeper": "0x510c4667b3a31f0719ea9fac40e598ae3d96880abc579c8f901e03d153b19bdb",
     "lighter/ZkLighterVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "lighter/ZkLighterWithCoreMessaging": "0x557fce146526c6fd859e5d8ec58a0d624c2c2d1d2372e1d433f3d132136f6ba7"
   },
-  "usedBlockNumbers": { "ethereum": 26549020 },
+  "usedBlockNumbers": { "ethereum": 26556147 },
   "permissionsConfigHash": "0xf3c42b18a69388da9b5780ff6c16201c4793f85a51b8c9b0a36bfaf9ea347996",
   "permissions": {
     "eth:0x191fF0EC830F83916A427d169a234c33e48aA79f": {

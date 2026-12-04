@@ -1,6 +1,6 @@
 {
   "name": "cronoszkevm",
-  "timestamp": 1796293646,
+  "timestamp": 1796379548,
   "configHash": "0x36a165d64b6f00974e4ebed6bf7e6f751e2b89ff59b42e96f6cc609969d36abe",
   "entries": [
     {
@@ -546,9 +546,9 @@
         "getL2BootloaderBytecodeHash": "0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37",
         "getL2DefaultAccountBytecodeHash": "0x010005d9ae0fb8ab4bc73a1b9934c344139a2ea02894394fe79633cdd0463f29",
         "getL2EvmEmulatorBytecodeHash": "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60",
-        "getL2SystemContractsUpgradeBatchNumber": 1029,
-        "getL2SystemContractsUpgradeBlockNumber": 1029,
-        "getL2SystemContractsUpgradeTxHash": "0x6dee9280e4b547501c96683bf716c105faca1db4892796778d213c52d85ec480",
+        "getL2SystemContractsUpgradeBatchNumber": 0,
+        "getL2SystemContractsUpgradeBlockNumber": 0,
+        "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getPriorityQueueSize": 0,
         "getPriorityTreeRoot": "0x72bc4785574ba6abbfd8b5e2fa1d48fc53b01559e8c0a1c569ccf2fd29076ab3",
@@ -559,12 +559,12 @@
         "getRollupDAManager": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
         "getSemverProtocolVersion": [0, 33, 0],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 1030,
-        "getTotalBatchesExecuted": 1028,
-        "getTotalBatchesVerified": 1030,
-        "getTotalBlocksCommitted": 1030,
-        "getTotalBlocksExecuted": 1028,
-        "getTotalBlocksVerified": 1030,
+        "getTotalBatchesCommitted": 1031,
+        "getTotalBatchesExecuted": 1030,
+        "getTotalBatchesVerified": 1031,
+        "getTotalBlocksCommitted": 1031,
+        "getTotalBlocksExecuted": 1030,
+        "getTotalBlocksVerified": 1031,
         "getTotalPriorityTxs": 4849,
         "getTransactionFilterer": "eth:0xA8998F231a660Eca365B382943c71ad9b7619139",
         "getVerifier": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
@@ -1317,7 +1317,7 @@
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f",
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26549010 },
+  "usedBlockNumbers": { "ethereum": 26556145 },
   "permissionsConfigHash": "0x582cfb6d39ceba731e55b9254663f3b6175e2c95a0a61b4943d6222b9c1d9b70",
   "modelledAgainst": {
     "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
