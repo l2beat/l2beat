@@ -1,6 +1,6 @@
 {
   "name": "polygonzkevm",
-  "timestamp": 1767608184,
+  "timestamp": 1796303887,
   "configHash": "0x7b0820f3e81914fee65e0434dd9568cd41b65db98707947820aa0244f8b5c71b",
   "entries": [
     {
@@ -12,6 +12,11 @@
     },
     {
       "address": "eth:0x099198353446A9E3a20672eDC1Bd461E978842c3",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -154,8 +159,8 @@
         "AGGCHAIN_TYPE": "0x0000",
         "aggchainManager": "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21",
         "aggchainMetadataManager": "eth:0x0000000000000000000000000000000000000000",
-        "aggchainMultisigHash": "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3",
-        "aggchainSigners": ["eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"],
+        "aggchainMultisigHash": "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c",
+        "aggchainSigners": ["eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"],
         "aggLayerGateway": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
         "bridgeAddress": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
         "CONSENSUS_TYPE": 1,
@@ -163,15 +168,15 @@
         "forceBatchTimeout": 432000,
         "gasTokenAddress": "eth:0x0000000000000000000000000000000000000000",
         "gasTokenNetwork": 0,
-        "getAggchainMultisigHash": "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3",
+        "getAggchainMultisigHash": "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c",
         "getAggchainSignerInfos": [
           {
-            "addr": "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A",
+            "addr": "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b",
             "url": "https://zkevm-rpc.com/"
           }
         ],
         "getAggchainSigners": [
-          "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
+          "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
         ],
         "getAggchainSignersCount": 1,
         "getThreshold": 1,
@@ -803,10 +808,10 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
-  "usedBlockNumbers": { "ethereum": 24167804 },
-  "permissionsConfigHash": "0xa150d721879afc755e3808dd28321cae7412d373f82dcf4a77ee39472288ee03",
+  "usedBlockNumbers": { "ethereum": 26549862 },
+  "permissionsConfigHash": "0x44fb95f34ab6d1a5beb6b7ce1aedf1b1ed07833786a10896b68305d639afe275",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x2b01a21f2facb60eb34137e255be78fc4ff5ad7f156454e2886c4290de5b9ddf"
+    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -840,6 +845,16 @@
           "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
           "description": "Permissioned to post new state roots and global exit roots accompanied by ZK proofs.",
           "role": ".trustedAggregatorAC"
+        }
+      ]
+    },
+    "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987",
+          "description": "sign state transitions (replaces state validation for this aggchain).",
+          "role": ".aggchainSigners"
         }
       ]
     },
@@ -1044,16 +1059,6 @@
           "from": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
           "description": "deploy new projects that use predefined rollup types (implementations) and connect them or other Agglayer chains to the PolygonRollupManager.",
           "role": ".createRollupAC"
-        }
-      ]
-    },
-    "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987",
-          "description": "sign state transitions (replaces state validation for this aggchain).",
-          "role": ".aggchainSigners"
         }
       ]
     },
