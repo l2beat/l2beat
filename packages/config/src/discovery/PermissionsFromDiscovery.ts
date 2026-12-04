@@ -13,10 +13,75 @@ import {
 } from './utils'
 
 type IssuedPermission = ReceivedPermission & { to: ChainSpecificAddress }
+type UnknownIssuedPermission = IssuedPermission & {
+  isActor: boolean
+  isUndiscovered: boolean
+}
+
+function isSyntheticSelfUpgrade(
+  contractAddress: ChainSpecificAddress,
+  p: ReceivedPermission,
+): boolean {
+  return (
+    p.permission === 'upgrade' &&
+    p.from === contractAddress &&
+    p.role === 'unknown' &&
+    (p.via === undefined || p.via.length === 0)
+  )
+}
+
+function stripTrailingSelfHop(
+  contractAddress: ChainSpecificAddress,
+  p: ReceivedPermission,
+): ReceivedPermission {
+  if (p.via === undefined || p.via.length === 0) {
+    return p
+  }
+  const last = p.via[p.via.length - 1]
+  if (last?.address !== contractAddress) {
+    return p
+  }
+  const trimmed = p.via.slice(0, -1)
+  return {
+    ...p,
+    via: trimmed.length === 0 ? undefined : trimmed,
+  }
+}
+
+export function hasUnknownTerminalPermissions(
+  contract: EntryParameters,
+): boolean {
+  const unknown = contract.unknownControl
+  if (
+    unknown?.reasons === undefined ||
+    unknown.receivedPermissions === undefined
+  ) {
+    return false
+  }
+  const isUnmodelledTerminal =
+    unknown.reasons.includes('unmodelled') ||
+    unknown.reasons.includes('unverified')
+  return (
+    isUnmodelledTerminal &&
+    unknown.receivedPermissions.some(
+      (p) => !isSyntheticSelfUpgrade(contract.address, p),
+    )
+  )
+}
+
+export function isPermissionedContract(contract: EntryParameters): boolean {
+  return (
+    contract.receivedPermissions !== undefined ||
+    hasUnknownTerminalPermissions(contract)
+  )
+}
 
 export class PermissionsFromDiscovery implements PermissionRegistry {
   private ultimatelyIssuedByFrom:
     | Map<ChainSpecificAddress, IssuedPermission[]>
+    | undefined
+  private unknownIssuedByFrom:
+    | Map<ChainSpecificAddress, UnknownIssuedPermission[]>
     | undefined
   private issuedByFrom:
     | Map<ChainSpecificAddress, IssuedPermission[]>
@@ -28,17 +93,14 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
     const contracts = this.projectDiscovery.getReachableContracts()
 
     return [
-      ...contracts.filter(
-        (contract) => contract.receivedPermissions !== undefined,
-      ),
+      ...contracts.filter((contract) => isPermissionedContract(contract)),
       // We show multisigs even without ultimate permissions,
       // because they can be members of msigs with permissions.
       // We can also assume that msigs are always permissioned.
       // But we show them last.
       ...contracts.filter(
         (contract) =>
-          contract.receivedPermissions === undefined &&
-          isMultisigLike(contract),
+          !isPermissionedContract(contract) && isMultisigLike(contract),
       ),
     ].map((e) => e.address)
   }
@@ -50,10 +112,14 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
       .map((e) => e.address)
   }
 
-  describeUpgradePermissions(contractOrEoa: EntryParameters) {
+  describeUpgradePermissions(
+    contractOrEoa: EntryParameters,
+    permissions = contractOrEoa.receivedPermissions,
+    unknownDelay = false,
+  ) {
     // Formatting follows: https://docs.ethbeat.org/l2b_specs/permissions.html
 
-    const upgradePermissions = (contractOrEoa.receivedPermissions ?? []).filter(
+    const upgradePermissions = (permissions ?? []).filter(
       (p) =>
         p.permission === 'upgrade' && this.projectDiscovery.isReachable(p.from),
     )
@@ -75,7 +141,15 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
       ([delays, permissionsByDelay]) => {
         const delaysString = delays
           .split('►')
-          .map((d) => formatPermissionDelay(Number(d)))
+          .map((d) => {
+            const seconds = Number(d)
+            if (!unknownDelay) {
+              return formatPermissionDelay(seconds)
+            }
+            return seconds === 0
+              ? 'with unknown delay'
+              : `${formatPermissionDelay(seconds)} (unknown)`
+          })
           .join(' or ')
         return [
           `* Can upgrade **${delaysString}**`,
@@ -91,12 +165,13 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
     )
   }
 
-  describeInteractPermissions(contractOrEoa: EntryParameters) {
+  describeInteractPermissions(
+    contractOrEoa: EntryParameters,
+    permissions = contractOrEoa.receivedPermissions,
+  ) {
     // Formatting follows: https://docs.ethbeat.org/l2b_specs/permissions.html
 
-    const interactPermissions = (
-      contractOrEoa.receivedPermissions ?? []
-    ).filter(
+    const interactPermissions = (permissions ?? []).filter(
       (p) =>
         p.permission === 'interact' &&
         this.projectDiscovery.isReachable(p.from),
@@ -169,14 +244,41 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
     return [result.join('\n')]
   }
 
+  describeUnknownControl(contractOrEoa: EntryParameters): string[] {
+    const reasons = contractOrEoa.unknownControl?.reasons
+    if (reasons === undefined || reasons.length === 0) {
+      return []
+    }
+    const header = `* Unknown control (${reasons.join(', ')})`
+    if (!hasUnknownTerminalPermissions(contractOrEoa)) {
+      return [header]
+    }
+    const externalPerms = (
+      contractOrEoa.unknownControl?.receivedPermissions ?? []
+    )
+      .filter((p) => !isSyntheticSelfUpgrade(contractOrEoa.address, p))
+      .map((p) => stripTrailingSelfHop(contractOrEoa.address, p))
+    const upgrade = this.describeUpgradePermissions(
+      contractOrEoa,
+      externalPerms,
+      true,
+    )
+    const interact = this.describeInteractPermissions(
+      contractOrEoa,
+      externalPerms,
+    )
+    return [header, ...upgrade, ...interact]
+  }
+
   describePermissions(
     contractOrEoa: EntryParameters,
     describeRoles = true,
   ): string {
     const upgrade = this.describeUpgradePermissions(contractOrEoa)
     const interact = this.describeInteractPermissions(contractOrEoa)
+    const unknown = this.describeUnknownControl(contractOrEoa)
     const roles = describeRoles ? this.describeRoles(contractOrEoa) : []
-    return [...upgrade, ...interact, ...roles]
+    return [...upgrade, ...interact, ...unknown, ...roles]
       .filter((s) => s !== '')
       .join('\n')
   }
@@ -201,34 +303,87 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
     return this.ultimatelyIssuedByFrom.get(fromAddress) ?? []
   }
 
+  getUnknownIssuedPermissions(fromAddress: ChainSpecificAddress) {
+    if (this.unknownIssuedByFrom === undefined) {
+      const index = new Map<ChainSpecificAddress, UnknownIssuedPermission[]>()
+      const add = (
+        to: ChainSpecificAddress,
+        isActor: boolean,
+        isUndiscovered: boolean,
+        p: ReceivedPermission,
+      ) => {
+        let list = index.get(p.from)
+        if (list === undefined) {
+          list = []
+          index.set(p.from, list)
+        }
+        list.push({ to, isActor, isUndiscovered, ...p })
+      }
+      for (const c of this.projectDiscovery.getEntries()) {
+        const received = c.unknownControl?.receivedPermissions
+        if (received === undefined) continue
+        const isActor =
+          hasUnknownTerminalPermissions(c) && (c.category?.priority ?? 0) >= 0
+        for (const p of received) {
+          add(
+            c.address,
+            isActor && !isSyntheticSelfUpgrade(c.address, p),
+            false,
+            p,
+          )
+        }
+      }
+      for (const {
+        address,
+        entry,
+      } of this.projectDiscovery.getUndiscoveredPermissions()) {
+        for (const p of entry.receivedPermissions ?? []) {
+          add(address, false, true, p)
+        }
+      }
+      this.unknownIssuedByFrom = index
+    }
+    return this.unknownIssuedByFrom.get(fromAddress) ?? []
+  }
+
   getIssuedPermissions(fromAddress: ChainSpecificAddress) {
     if (!this.projectDiscovery.isReachable(fromAddress)) {
       return []
     }
     if (this.issuedByFrom === undefined) {
       const index = new Map<ChainSpecificAddress, IssuedPermission[]>()
+      const add = (to: ChainSpecificAddress, p: ReceivedPermission) => {
+        let list = index.get(p.from)
+        if (list === undefined) {
+          list = []
+          index.set(p.from, list)
+        }
+        list.push({ to, ...p })
+      }
       for (const c of this.projectDiscovery.getEntries()) {
-        const received = c.receivedPermissions
-        if (received !== undefined) {
-          for (const p of received) {
-            let list = index.get(p.from)
-            if (list === undefined) {
-              list = []
-              index.set(p.from, list)
+        for (const p of c.receivedPermissions ?? []) {
+          add(c.address, p)
+        }
+        for (const p of c.directlyReceivedPermissions ?? []) {
+          add(c.address, p)
+        }
+        if (hasUnknownTerminalPermissions(c)) {
+          for (const p of c.unknownControl?.receivedPermissions ?? []) {
+            if (!isSyntheticSelfUpgrade(c.address, p)) {
+              add(c.address, p)
             }
-            list.push({ to: c.address, ...p })
           }
         }
-        const direct = c.directlyReceivedPermissions
-        if (direct !== undefined) {
-          for (const p of direct) {
-            let list = index.get(p.from)
-            if (list === undefined) {
-              list = []
-              index.set(p.from, list)
-            }
-            list.push({ to: c.address, ...p })
-          }
+      }
+      for (const {
+        address,
+        entry,
+      } of this.projectDiscovery.getUndiscoveredPermissions()) {
+        for (const p of entry.receivedPermissions ?? []) {
+          add(address, p)
+        }
+        for (const p of entry.directlyReceivedPermissions ?? []) {
+          add(address, p)
         }
       }
       this.issuedByFrom = index
@@ -240,30 +395,66 @@ export class PermissionsFromDiscovery implements PermissionRegistry {
     const issuedPermissions = this.getUltimatelyIssuedPermissions(
       contract.address,
     )
+    const unknownPermissions = this.getUnknownIssuedPermissions(
+      contract.address,
+    )
 
     const upgradersWithDelay: Record<
       string,
-      { delay: number; unreachable: boolean }
-    > = Object.fromEntries(
-      issuedPermissions
-        ?.filter((p) => p.permission === 'upgrade')
-        .map((p) => {
-          const actor = this.projectDiscovery.getName(p.to)
-          const delay =
-            (p.delay ?? 0) + sum(p.via?.map((v) => v.delay ?? 0) ?? [])
-          return [
-            actor,
-            {
-              delay,
-              unreachable: !this.projectDiscovery.isReachable(p.to),
-            },
-          ]
-        }) ?? [],
-    )
+      { delay: number; unreachable: boolean; unknownDelay: boolean }
+    > = {}
+
+    const recordUpgrader = (
+      actor: string,
+      delay: number,
+      unreachable: boolean,
+      unknownDelay: boolean,
+    ) => {
+      const existing = upgradersWithDelay[actor]
+      if (existing === undefined || delay < existing.delay) {
+        upgradersWithDelay[actor] = { delay, unreachable, unknownDelay }
+      }
+    }
+
+    for (const p of issuedPermissions) {
+      if (p.permission !== 'upgrade') continue
+      recordUpgrader(
+        this.projectDiscovery.getName(p.to),
+        totalPermissionDelay(p),
+        !this.projectDiscovery.isReachable(p.to),
+        false,
+      )
+    }
+
+    for (const p of unknownPermissions) {
+      if (p.permission !== 'upgrade') continue
+      const delay = totalPermissionDelay(p)
+      if (p.isActor) {
+        recordUpgrader(
+          this.projectDiscovery.getName(p.to),
+          delay,
+          !this.projectDiscovery.isReachable(p.to),
+          true,
+        )
+        continue
+      }
+      const label = p.isUndiscovered
+        ? `Unknown (undiscovered ${p.to})`
+        : p.to === contract.address
+          ? `Unknown (${this.projectDiscovery.getName(p.to)})`
+          : `Unknown (via ${this.projectDiscovery.getName(p.to)})`
+      recordUpgrader(label, delay, true, true)
+    }
 
     return Object.entries(upgradersWithDelay).map(([actor, value]) => ({
       name: actor,
-      delay: value.delay === 0 ? 'no' : formatSeconds(value.delay),
+      delay: value.unknownDelay
+        ? value.delay === 0
+          ? 'unknown'
+          : `${formatSeconds(value.delay)} (unknown)`
+        : value.delay === 0
+          ? 'no'
+          : formatSeconds(value.delay),
       ...(value.unreachable ? { unreachable: true } : {}),
     }))
   }
