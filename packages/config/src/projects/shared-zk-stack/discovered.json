@@ -5569,8 +5569,28 @@
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
   "usedBlockNumbers": { "ethereum": 26549011, "zksync2": 73196949 },
-  "permissionsConfigHash": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763",
+  "permissionsConfigHash": "0xeffd2a2ab4e3e55e58ea04a048a7581ba9cadb542b679dfc653954109d406e96",
   "permissions": {
+    "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "sharedValidatorsMember"]
+      }
+    },
+    "eth:0x1adF137F59949c9081157D5de1e002D1C992071F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [
         {
@@ -5603,7 +5623,8 @@
           "description": "soft freeze, hard freeze (all chains of the Era and ZKsync OS ChainTypeManagers), approve a protocol upgrade.",
           "role": ".securityCouncil"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
     },
     "eth:0x2cf3bD6a9056b39999F3883955E183F655345063": {
       "directlyReceivedPermissions": [
@@ -5625,6 +5646,21 @@
           "role": ".admin"
         }
       ]
+    },
+    "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetRouter",
+          "chainAssetHandler",
+          "chainRegistrationSender",
+          "chainTypeManagers",
+          "chainsCreated",
+          "getAllZKChains",
+          "l1CtmDeployer",
+          "messageRoot",
+          "sharedBridge"
+        ]
+      }
     },
     "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1": {
       "receivedPermissions": [
@@ -5887,7 +5923,11 @@
           "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
           "role": ".emergencyUpgradeBoard"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
+    },
+    "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
     },
     "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
       "receivedPermissions": [
@@ -5950,6 +5990,40 @@
         }
       ]
     },
+    "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "CHAIN_ASSET_HANDLER"]
+      }
+    },
+    "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "L1_ASSET_ROUTER", "owner"]
+      }
+    },
+    "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "MESSAGE_ROOT",
+          "NATIVE_TOKEN_VAULT",
+          "chainAssetHandler"
+        ]
+      }
+    },
+    "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "ERA_DIAMOND_PROXY",
+          "L1_NULLIFIER",
+          "L1_WETH_TOKEN",
+          "legacyBridge",
+          "nativeTokenVault",
+          "owner"
+        ]
+      }
+    },
     "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172": {
       "directlyReceivedPermissions": [
         {
@@ -5964,6 +6038,9 @@
           "role": ".admin"
         }
       ]
+    },
+    "eth:0xBfaa733261500101996A10A231794263567d52ab": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1": {
       "directlyReceivedPermissions": [
@@ -6023,6 +6100,22 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "MESSAGE_ROOT",
+          "l1AssetRouter",
+          "l1NativeTokenVault",
+          "legacyBridge"
+        ]
+      }
+    },
+    "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076": {
+      "unknownControl": {
+        "unaccountedFields": ["ASSET_ROUTER", "BRIDGEHUB", "MESSAGE_ROOT"]
+      }
     },
     "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3": {
       "directlyReceivedPermissions": [
@@ -6118,7 +6211,19 @@
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "CHAIN_ASSET_HANDLER",
+          "CHAIN_TYPE_MANAGER",
+          "ERA_CHAIN_TYPE_MANAGER",
+          "L1_ASSET_ROUTER",
+          "L1_NATIVE_TOKEN_VAULT",
+          "L1_NULLIFIER",
+          "ZKSYNC_OS_CHAIN_TYPE_MANAGER"
+        ]
+      }
     },
     "eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c": {
       "receivedPermissions": [
@@ -6142,6 +6247,33 @@
         }
       ]
     },
+    "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ASSET_ROUTER",
+          "L1_NULLIFIER",
+          "WETH_TOKEN",
+          "bridgedTokenBeacon",
+          "l1AssetTracker"
+        ]
+      }
+    },
+    "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelock",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b": {
       "directlyReceivedPermissions": [
         {
@@ -6150,6 +6282,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938": {
       "directlyReceivedPermissions": [
@@ -6184,7 +6319,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
@@ -6239,7 +6375,11 @@
           "delay": 259200,
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
+    },
+    "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
       "receivedPermissions": [
@@ -6286,7 +6426,8 @@
           "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
     },
     "zksync:0xB99860AD8B1de3376d8b4c5f4D52Efa46e413A8c": {
       "receivedPermissions": [
@@ -6329,7 +6470,8 @@
           "delay": 259200,
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
     },
     "zksync:0xC9E442574958f96C026DeF9a50C3236cab17428a": {
       "directlyReceivedPermissions": [
@@ -6340,7 +6482,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
@@ -6382,7 +6525,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

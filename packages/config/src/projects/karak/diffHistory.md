@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xdbbaa522df21806d67bd8290f6a719920aaa141f
+
+# Diff at Fri, 04 Dec 2026 11:27:45 GMT:
+
+- id: cb723ac2
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1789570151
+- current timestamp: 1789570151
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1789570151 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0x1612F868EbA1cea65ee66bF4A7C75001b0D4065C) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x622333688CC1878C7ff4205c89bDe051798788A7) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","l2OutputOracle","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x952851CecB07705A5bb483C1CE080F97e1E7491E) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x9BFfA66a8FcAAd7AC9ea7c7d4b9a6fc46777022d) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","portal"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0xBA61F25dd9f2d5f02D01B1C2c1c5F0B14c4B48A3) [opstack/L1StandardBridge_K2_claim] {
+    +++ description: Modified L1StandardBridge: deposits and finalizing withdrawals are disabled. ERC20 tokens held by the contract can only be claimed with a Merkle proof against merkleRoot. After the recovery timestamp and while claims are paused (both read from OPTIMISM_PORTAL), the guardian can withdraw all tokens and ETH.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OPTIMISM_PORTAL","OTHER_BRIDGE","l2TokenBridge","messenger","otherBridge"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xeeCE9CD7Abd1CC84d9dfc7493e7e68079E47eA73) [opstack/OptimismPortal_K2_claim] {
+    +++ description: Modified OptimismPortal: deposits, proving and finalizing withdrawals are disabled. ETH held by the contract can only be claimed with a Merkle proof against merkleRootETH. After RECOVERY_TIMESTAMP and while claims are paused, the guardian can withdraw the whole ETH balance.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","SYSTEM_CONFIG","l2Oracle","l2Sender","systemConfig"]}
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0xF04a74899FF4c4410fAF3B5faa29B8Fd199C13DB) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","bridge"]}
+    }
+```
+
 Generated with discovered.json: 0xfc08d683d2925f2fc09a1cc75af499fbd4004794
 
 # Diff at Fri, 16 Oct 2026 09:37:47 GMT:

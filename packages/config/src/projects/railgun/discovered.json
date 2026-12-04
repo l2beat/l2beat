@@ -1803,7 +1803,7 @@
     "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
   "usedBlockNumbers": { "ethereum": 26541521 },
-  "permissionsConfigHash": "0x0ad4b020142c6516aa3fd10a1e068768851caebfa05399eafcf07058109f09cc",
+  "permissionsConfigHash": "0xd2ac40f7a620256fa8b32583ff3470f91bdcdad07811f878e31808d2803bc866",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [
@@ -1813,7 +1813,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8": {
       "directlyReceivedPermissions": [
@@ -1865,7 +1868,8 @@
           "description": "update the Railgun smart wallet SNARK verifying keys through the Delegator.",
           "role": ".verificationKeyDelegates"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["verifier"] }
     },
     "eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F": {
       "directlyReceivedPermissions": [
@@ -1875,7 +1879,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x76EB574EFF49FB64DE6f7F2854952B05B5E24624": {
       "receivedPermissions": [
@@ -1895,7 +1902,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46": {
       "directlyReceivedPermissions": [
@@ -1905,7 +1915,8 @@
           "description": "update the Railgun smart wallet SNARK verifying keys through the Delegator.",
           "role": ".verificationKeyDelegates"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["verifier"] }
     },
     "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f": {
       "directlyReceivedPermissions": [
@@ -1915,7 +1926,8 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["staking", "treasury"] }
     },
     "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B": {
       "directlyReceivedPermissions": [
@@ -2012,7 +2024,16 @@
           "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$criticalDelegatedPermissionsRaw",
+          "$delegatedPermissionsRaw",
+          "criticalDelegatedPermissions",
+          "delegatedCallers",
+          "delegatedPermissions"
+        ]
+      }
     },
     "eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D": {
       "directlyReceivedPermissions": [
@@ -2022,7 +2043,16 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
+    },
+    "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9": {
+      "unknownControl": { "unaccountedFields": ["treasury"] }
     },
     "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686": {
       "directlyReceivedPermissions": [
@@ -2042,7 +2072,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     },
     "eth:0xbbc2fB58643235AFfBF1f0CDd27Bc6E6CFBBa4e2": {
       "receivedPermissions": [
@@ -2272,7 +2305,10 @@
           "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["DELEGATOR_CONTRACT", "STAKING_CONTRACT"]
+      }
     },
     "eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A": {
       "directlyReceivedPermissions": [
@@ -2282,7 +2318,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beneficiary", "token", "treasury"]
+      }
     }
   }
 }

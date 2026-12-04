@@ -1774,7 +1774,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26342122 },
-  "permissionsConfigHash": "0x8bb3a21f804dfdc87db8b30faa5feb44a1f6eb3b47b33a0bc5b090f18de2a954",
+  "permissionsConfigHash": "0xaaf5f3b653f0acea10c39d27a4193206bc78b1a5ce29f9cf9716fe8bea8bfdff",
   "permissions": {
     "eth:0x082b616Ec99167B2FEdee053F07db6795D4dA821": {
       "receivedPermissions": [
@@ -1791,6 +1791,21 @@
           "role": ".PROPOSER"
         }
       ]
+    },
+    "eth:0x0Ec68c5B10F21EFFb74f2A5C61DFe6b08C0Db6Cb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Oracle",
+          "l2Sender",
+          "systemConfig",
+          "yieldManager"
+        ]
+      }
+    },
+    "eth:0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513": {
+      "unknownControl": { "unaccountedFields": ["DAI"] }
     },
     "eth:0x364289230b8cc7d9120eF962AF37ebCFe23cE883": {
       "directlyReceivedPermissions": [
@@ -1850,7 +1865,21 @@
           "from": "eth:0xa45A0c7C47DB8C6e99b2d7C4939F7f7Cf69C8975",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x3a05E5d33d7Ab3864D53aaEc93c8301C1Fa49115": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "ethYieldManager",
+          "messenger",
+          "otherBridge",
+          "portal",
+          "usdYieldManager"
+        ]
+      }
     },
     "eth:0x415c8893D514F9BC5211d36eEDA4183226b84AA7": {
       "receivedPermissions": [
@@ -2016,6 +2045,46 @@
         }
       ]
     },
+    "eth:0x5531DcfF39EC1ec727C4c5D2fc49835368F805a9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "l2OutputOracle",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "portal"
+        ]
+      }
+    },
+    "eth:0x5F6AE08B8AeB7078cf2F96AFb089D7c9f51DA47d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "CURVE_3POOL",
+          "DAI",
+          "DSR_MANAGER",
+          "LIDO",
+          "PSM",
+          "USDC",
+          "USDT",
+          "getMainnetBridge",
+          "staker"
+        ]
+      }
+    },
     "eth:0x67CA7Ca75b69711cfd48B44eC3F64E469BaF608C": {
       "receivedPermissions": [
         {
@@ -2024,6 +2093,56 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x697402166Fbf2F22E970df8a6486Ef171dbfc524": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge"
+        ]
+      }
+    },
+    "eth:0x6B916DcCa661d23794e78509723A6f4348564847": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
+    },
+    "eth:0x98078db053902644191f93988341E31289E1C8FE": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "admin",
+          "blastBridge",
+          "insurance",
+          "owner",
+          "portal"
+        ]
+      }
+    },
+    "eth:0x9D31771458B421C7EA8A06CB8D12663E91617869": {
+      "unknownControl": { "unaccountedFields": ["DAI"] }
+    },
+    "eth:0xa230285d5683C74935aD14c446e137c8c8828438": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "TOKEN",
+          "admin",
+          "blastBridge",
+          "insurance",
+          "owner",
+          "portal"
+        ]
+      }
+    },
+    "eth:0xa45A0c7C47DB8C6e99b2d7C4939F7f7Cf69C8975": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge"
+        ]
+      }
     }
   }
 }

@@ -2941,7 +2941,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26348055 },
-  "permissionsConfigHash": "0x638d8af2df52d75ba40cf0e41307fef433dd9a6580d1aa44cf25a62c4017444b",
+  "permissionsConfigHash": "0xe1348b4df1595f0f67384299ec2bf649e0fb9a627a9d1e7603556bc37d581653",
   "permissions": {
     "eth:0x0746e7e4d15F30885616B4ac3D274393354E80c0": {
       "receivedPermissions": [
@@ -2988,6 +2988,19 @@
         }
       ]
     },
+    "eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "callProxy",
+          "deBridgeTokenDeployer",
+          "feeProxy",
+          "signatureVerifier",
+          "weth",
+          "wethGate"
+        ]
+      }
+    },
     "eth:0x4CA2191cDE585d65EB6AFC09D23D60b8A0AB677D": {
       "receivedPermissions": [
         {
@@ -3028,6 +3041,15 @@
         }
       ]
     },
+    "eth:0x61eF2e01E603aEB5Cd96F9eC9AE76cc6A68f6cF9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "defaultExecutor",
+          "dlnDestination"
+        ]
+      }
+    },
     "eth:0x6436BBcA322b8cD0c56d8b9aD7837b13960dA426": {
       "receivedPermissions": [
         {
@@ -3037,6 +3059,11 @@
           "role": ".oracleAddresses"
         }
       ]
+    },
+    "eth:0x663DC15D3C1aC63ff12E45Ab68FeA3F0a883C251": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "dlnDestination", "feeTreasury"]
+      }
     },
     "eth:0x6681b27BEC88Ba8c6F0E4B42dD6E3e5c1a797021": {
       "receivedPermissions": [
@@ -3053,6 +3080,12 @@
           "role": ".defaultAdminAC"
         }
       ]
+    },
+    "eth:0x6A4C907A987635Fe0cD7C5003740599D4026C25A": {
+      "unknownControl": { "unaccountedFields": ["accessControl", "permit2"] }
+    },
+    "eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5": {
       "receivedPermissions": [
@@ -3219,6 +3252,15 @@
         }
       ]
     },
+    "eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "debridgeAddress",
+          "tokenImplementation"
+        ]
+      }
+    },
     "eth:0x83f81E7f9E284AAFFEDED797008663595f7342bF": {
       "receivedPermissions": [
         {
@@ -3290,6 +3332,14 @@
         }
       ]
     },
+    "eth:0x8a0C79F5532f3b2a16AD1E4282A5DAF81928a824": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "debridgeAddress"]
+      }
+    },
     "eth:0xA7b88A746FA457578D5abd6234471f07D895F46b": {
       "directlyReceivedPermissions": [
         {
@@ -3318,6 +3368,11 @@
         }
       ]
     },
+    "eth:0xC2bAC0DB5B18B0c3225581Ba14BD0B448c623636": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "debridgeGate"]
+      }
+    },
     "eth:0xC86ab72dc6da7eF91a96650f3BC23125cD997130": {
       "directlyReceivedPermissions": [
         {
@@ -3345,7 +3400,16 @@
           "description": "unconditionally transfer any amount of any token from any user who approved the DeBridgeAllowanceHolder (directly or via Permit2) to any recipient, and make arbitrary calls from its address.",
           "role": ".allowedSpenderAC"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "allowanceHolder",
+          "dlnSource",
+          "feeTreasury",
+          "permit2"
+        ]
+      }
     },
     "eth:0xE4427af3555CD9303D728C491364FAdFDD7494Fe": {
       "directlyReceivedPermissions": [
@@ -3375,6 +3439,16 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "deBridgeGate",
+          "dlnSourceAddressesMap",
+          "externalCallAdapter"
+        ]
+      }
     },
     "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F": {
       "directlyReceivedPermissions": [
@@ -3412,7 +3486,15 @@
           "description": "transfer approved tokens from any user to any recipient through direct allowances or Permit2.",
           "role": ".allowedSpenderAC"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "getAllowanceHolder",
+          "getDlnSource",
+          "getFeeTreasury"
+        ]
+      }
     },
     "eth:0xd6dF82F60a2FE1e61aEc29679bc4954F33D8C1EC": {
       "receivedPermissions": [
@@ -3446,6 +3528,16 @@
         }
       ],
       "eoaWithUpgradePermissions": true
+    },
+    "eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "deBridgeGate",
+          "dlnDestinationAddressesMap",
+          "intentManagerRights"
+        ]
+      }
     },
     "eth:0xebec9bc53f9C65f69DB8591B9f240BbCDb563c54": {
       "receivedPermissions": [

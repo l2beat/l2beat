@@ -1,3 +1,142 @@
+Generated with discovered.json: 0x873a09999174817bc5ec29e85633825f152146e1
+
+# Diff at Fri, 04 Dec 2026 11:27:49 GMT:
+
+- id: 34bc744c
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1785484385
+- current timestamp: 1785484385
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785484385 (main branch discovery), not current.
+
+```diff
+    contract DepositWalletFactory (matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07) [polymarket/DepositWalletFactory] {
+    +++ description: Upgradeable CREATE2 wallet factory. Operator-role holders deploy deterministic beacon-proxy wallets and relay signed call batches; legacy-deployer-role holders can separately deploy deterministic legacy UUPS wallets. Admins manage both roles and set the 1h delay that wallet owners must wait after pausing before withdrawals unlock.
+      unknownControl:
++        {"unaccountedFields":["BEACON","LEGACY_IMPL","implementation","roleHolders"]}
+    }
+```
+
+```diff
+    contract PositionManager (matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF) [polymarket/PositionManager] {
+    +++ description: Upgradeable ERC1155 ledger of combination-outcome positions, mintable and burnable only by the outcome module registered for each position or a cross-authorised module. Admins can register or remove modules and grant registered modules cross-module mint and burn power.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","moduleById","roleHolders"]}
+    }
+```
+
+```diff
+    contract BinaryModule (matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba) [polymarket/BinaryModule] {
+    +++ description: Upgradeable outcome module for two-sided markets. Split, merge and redemption functions have no caller restriction. Bridge-role holders can mint positions without collateral backing, while resolver-role holders can report results directly, bypassing the oracle path; admins can pause reporting by a resolver or for a condition.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","CONDITIONAL_TOKENS","POSITION_MANAGER","USDCE","roleHolders"]}
+    }
+```
+
+```diff
+    contract NegRiskModule (matic:0x200000900045e3B6259600682756002200028933) [polymarket/NegRiskModule] {
+    +++ description: Upgradeable outcome module for multi-outcome (negative-risk) markets. Split, merge, redemption and event-level conversion functions have no caller restriction. Bridge-role holders can mint positions without collateral backing, while resolver-role holders can report results directly, bypassing the oracle path; admins can pause reporting by a resolver or for a condition.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","CONDITIONAL_TOKENS","NEG_RISK_ADAPTER","POSITION_MANAGER","USDCE","roleHolders"]}
+    }
+```
+
+```diff
+    contract ManagedOptimisticOracleV2 (matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1) [uma/ManagedOptimisticOracleV2] {
+    +++ description: Managed variant of the UMA Optimistic Oracle V2 that acts as an escalation layer before UMA's DVM. Only whitelisted requesters can create price requests. Both the proposal submitter and credited proposer must pass the effective proposer whitelist, which can be overridden per request. Anyone can dispute an active proposal by posting the required bond, but only a resolver-role holder can settle the request. The proposal liveness defaults to 2h, with a minimum dispute window of 5m. Because settlement is permissioned, a proposal that outlives its liveness window does not become final on its own and can still be disputed until a resolver settles it. Roles (OpenZeppelin AccessControl): the default admin can upgrade the contract and manage the config admin role; the config admin sets the requester and default proposer whitelists, the default liveness, the minimum dispute window and the allowed bond ranges, and manages request managers; request managers set per-request proposer whitelists, bonds and liveness; the self-governing resolver admin manages resolvers.
+      unknownControl:
++        {"unaccountedFields":["accessControl","defaultProposerWhitelist","finder","requesterWhitelist","umaFinder"]}
+    }
+```
+
+```diff
+    contract CombinatorialModule (matic:0x30000034706C7d8e12009DAB006Be20000c031A8) [polymarket/CombinatorialModule] {
+    +++ description: Upgradeable outcome module for combinatorial positions built from legs of other modules; payouts derive from the legs' resolved payouts. Position preparation, transformation and redemption functions have no caller restriction. Bridge-role holders can mint positions without collateral backing.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","POSITION_MANAGER","roleHolders"]}
+    }
+```
+
+```diff
+    contract Timelock (matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C) [polymarket/Timelock] {
+    +++ description: Timelock with enumerable roles: proposers queue batches with a delay of at least 12h and executors run them once it elapses. Role grants are not delayed, so an admin can install new proposers, executors or cancellers instantly.
+      unknownControl:
++        {"unaccountedFields":["OPEN_ROLE_HOLDER","roleHolders"]}
+    }
+```
+
+```diff
+    contract UmaCtfAdapterNegRisk (matic:0x69c47De9D4D3Dad79590d61b9e05918E03775f24) [polymarket/UmaCtfAdapter] {
+    +++ description: Resolution adapter registering market questions with an UMA optimistic oracle and reporting settled answers to the outcome-token ledger. Anyone can call initialize, but the adapter is the requester seen by the oracle, and the oracle's own access controls determine who may propose and settle the answer. After the oracle has settled an answer, anyone can call resolve to copy it into the outcome-token ledger unless an admin has paused the question. Admins can pause, unpause, reset or flag initialized questions, unflag them until the safety period has passed, and after 1h manually resolve a flagged question with either outcome or an even split.
+      unknownControl:
++        {"unaccountedFields":["adminsEverObserved","collateralWhitelist","ctf","optimisticOracle"]}
+    }
+```
+
+```diff
+    contract DepositWalletBeacon (matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a) [polymarket/DepositWalletBeacon] {
+    +++ description: Beacon with an owner-controlled default wallet implementation and per-caller implementation pins. Its owner can replace the default implementation in one transaction; callers can pin themselves to the current default and later rejoin default upgrades.
+      unknownControl:
++        {"unaccountedFields":["defaultImplementation","implementation"]}
+    }
+```
+
+```diff
+    contract AutoRedeemer (matic:0xa1200000d0002264C9a1698e001292D00E1b00af) [polymarket/AutoRedeemer] {
+    +++ description: Upgradeable helper that batch-redeems resolved positions for users who approved it on the relevant ERC1155 ledger. Operator-role holders choose which approved positions to redeem and when, but the current implementation always sends proceeds to the position owner.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_ONRAMP","COLLATERAL_TOKEN","CONDITIONAL_TOKENS","NEG_RISK_ADAPTER","POSITION_MANAGER","USDCE","WRAPPED_COLLATERAL","roleHolders"]}
+    }
+```
+
+```diff
+    contract GovernorChildTunnel (matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["fxChild","fxRootTunnel"]}
+    }
+```
+
+```diff
+    contract CollateralToken (matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB) [polymarket/CollateralToken] {
+    +++ description: Upgradeable ERC20 (pUSD) that wraps either of two immutable supported assets one-for-one, transferring deposits to an immutable vault. Wrapper-role holders can wrap and unwrap; minter-role holders can mint without depositing an asset and burn their own balance.
+      unknownControl:
++        {"unaccountedFields":["USDC","USDCE","VAULT","roleHolders"]}
+    }
+```
+
+```diff
+    contract CollateralVault (matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1) [polymarket/CollateralVault] {
+    +++ description: Upgradeable ERC-4337 single-owner smart account. Its owner can execute arbitrary calls, install or uninstall plugins, and upgrade the implementation, giving it full control over any assets held by the account.
+      unknownControl:
++        {"unaccountedFields":["ENTRY_POINT","PLUGIN_MANAGER","getEntryPoint"]}
+    }
+```
+
+```diff
+    contract NegRiskAdapter (matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296) [polymarket/NegRiskAdapter] {
+    +++ description: Immutable adapter composing binary conditions into multi-outcome (negative-risk) markets and acting as the on-ledger oracle for them. Split, merge, redeem and conversion functions have no caller restriction; conversions can charge a per-market fee that accrues to a fixed vault.
+      unknownControl:
++        {"unaccountedFields":["NO_TOKEN_BURN_ADDRESS","adminsEverObserved","col","ctf","vault","wcol"]}
+    }
+```
+
+```diff
+    contract CombosExchange (matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa) [polymarket/CombosExchange] {
+    +++ description: Upgradeable request-for-quote exchange where operator-role holders settle EIP-712 signed orders for combination positions. Operators supply the fee on each fill; it is not part of the signed order and is checked only against a global limit of 1000 bps fixed at deployment. A zero limit means fees have no percentage cap, not that fees are zero: an operator can charge up to all proceeds on a sell or collect an additional amount from a buyer, subject to the buyer's balance and allowance.
+      unknownControl:
++        {"unaccountedFields":["COLLATERAL_TOKEN","COMBINATORIAL_MODULE","FEE_RECEIVER","POSITION_MANAGER","roleHolders"]}
+    }
+```
+
 Generated with discovered.json: 0x1ef9b2122a5a2c3d91ce2e1b767acc45c53567d3
 
 # Diff at Wed, 12 Aug 2026 09:20:27 GMT:

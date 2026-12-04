@@ -34,9 +34,10 @@ export function combinePermissionsIntoDiscovery(
   // Keyed by receiver rather than by entry: modelling now spans the whole
   // cluster, so an address that holds a permission is often owned by a
   // referenced project and has no entry here beyond a Reference stub.
-  const receivers = new Set(
-    permissionsOutput.permissions.map((p) => p.receiver.toString()),
-  )
+  const receivers = new Set([
+    ...permissionsOutput.permissions.map((p) => p.receiver.toString()),
+    ...Object.keys(permissionsOutput.unaccountedFields ?? {}),
+  ])
 
   const byAddress: Record<string, PermissionEntry> = {}
   for (const receiver of receivers) {
@@ -143,13 +144,19 @@ function buildPermissionEntry(
     permissionEntry.eoaWithUpgradePermissions = true
   }
 
+  const unaccountedFields = permissionsOutput.unaccountedFields?.[receiver]
+  if (unaccountedFields !== undefined) {
+    assert(unaccountedFields.length > 0, `Empty field list for ${receiver}`)
+    permissionEntry.unknownControl = { unaccountedFields }
+  }
+
   return permissionEntry
 }
 
 // Renounced admin slots point at the zero address, which the modelling
 // still reports as an EOA with upgrade permissions even though nobody
 // controls it.
-function isZeroAddress(address: ChainSpecificAddress): boolean {
+export function isZeroAddress(address: string): boolean {
   const hexAddr = address.split(':0x')[1]
   return hexAddr !== undefined && BigInt('0x' + hexAddr) === 0n
 }

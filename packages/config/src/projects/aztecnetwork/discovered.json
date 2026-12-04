@@ -1865,9 +1865,9 @@
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
   "usedBlockNumbers": { "ethereum": 26405656 },
-  "permissionsConfigHash": "0xe3e69a3688785243c288c7e948675ae4d0c761ccf4817843f7e3f7a5b4fd56da",
+  "permissionsConfigHash": "0x9fe838aacb2067087e1cf85e3e973005a1aa603e4a3c25fcf8e11c2b50ade99a",
   "modelledAgainst": {
-    "shared-aztec": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53"
+    "shared-aztec": "0x7d2f4efc8671cbd88681442e042520c76a864dcb53740eef282ade4868e2e674"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
@@ -1878,7 +1878,8 @@
           "description": "mint AZTEC only through the CoinIssuer's capped issuance function. The CoinIssuer exposes no path to transfer or renounce ownership of the AZTEC token.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
       "receivedPermissions": [
@@ -1899,7 +1900,10 @@
           "role": ".governanceProposer",
           "condition": "the proposal payload passed the sequencer signalling round."
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["GSE", "REGISTRY", "getGovernance", "getInstance"]
+      }
     },
     "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
       "receivedPermissions": [
@@ -1981,7 +1985,8 @@
           "role": ".GOVERNANCE",
           "condition": "slashing is enabled and the payload has not been vetoed."
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x367eD02480809f5020234181B61D9069a08974dD": {
       "receivedPermissions": [
@@ -2011,7 +2016,8 @@
           "description": "mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ATP_REGISTRY", "owner"] }
     },
     "eth:0x8A36b8F2Ca71D8d8Bd98e03Ebf8B4D0939Daf0bA": {
       "receivedPermissions": [
@@ -2044,7 +2050,14 @@
           "role": ".PROPOSER",
           "condition": "matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "INSTANCE",
+          "SLASHER",
+          "SLASH_PAYLOAD_IMPLEMENTATION"
+        ]
+      }
     },
     "eth:0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34": {
       "directlyReceivedPermissions": [
@@ -2078,7 +2091,25 @@
           "description": "record submitted archives for designated escape-hatch proposers, which are later used to validate or slash them.",
           "role": ".getRollup"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "constructorArgs",
+          "getBurnAddress",
+          "getEpochProofVerifier",
+          "getEscapeHatch",
+          "getFeeAsset",
+          "getFeeAssetPortal",
+          "getGSE",
+          "getInbox",
+          "getOutbox",
+          "getRewardBooster",
+          "getRewardConfig",
+          "getRewardDistributor",
+          "getStakingAsset",
+          "linkedLibraries"
+        ]
+      }
     },
     "eth:0x92Ba0FD39658105FaC4dF2B9BADE998B5816b350": {
       "receivedPermissions": [

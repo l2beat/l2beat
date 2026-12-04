@@ -2256,8 +2256,11 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26501028 },
-  "permissionsConfigHash": "0xe2642c4408d9c8f9f0f6d413344ddc857f848bb61e0b7dd74ae73fd00799d5c5",
+  "permissionsConfigHash": "0xaaf7451f71e163a1c6b373f585209e1a41fee574619c9ac83caa1c8c035cb00f",
   "permissions": {
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
         {
@@ -2381,6 +2384,87 @@
         }
       ]
     },
+    "eth:0x7a69a90d8ea11E9618855da55D09E6F953730686": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "eth:0x886B187C3D293B1449A3A0F23Ca9e2269E0f2664": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0x91493a61ab83b62943E6dCAa5475Dd330704Cc84": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x92667f1aa549d0EC6aD1500df66B18341328fF72": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
+    },
+    "eth:0x934Ab59Ef14b638653b1C0FEf7aB9a72186393DC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xBaf9dD4C5DD9389b263A5394513943bE06f1C0F0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xC8BF04A73704051E5E274F1B43B1F2F153Db2136": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "challengerFromDGF",
+          "game1",
+          "proposerFromDGF",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
+    },
     "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5": {
       "directlyReceivedPermissions": [
         {
@@ -2443,7 +2527,36 @@
           "from": "eth:0xe07eA0436100918F157DF35D01dCE5c11b16D1F1",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0xc76543A64666d9a073FaEF4e75F651c88e7DBC08": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xe07eA0436100918F157DF35D01dCE5c11b16D1F1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0xf8dB8Aba597fF36cCD16fECfbb1B816B3236E9b8": {
       "receivedPermissions": [

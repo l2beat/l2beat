@@ -6346,9 +6346,9 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
-  "permissionsConfigHash": "0xced6622e43b21505ec5d5f8f2223e4f925137a2681cc22063ca1787afcefcd6a",
+  "permissionsConfigHash": "0x450dd03eb28a86b6013f2cbb80439f495258a3587ff9fc59288b9380521864f3",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
     "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
@@ -7031,7 +7031,8 @@
           "role": ".currentSignerListPermissions",
           "condition": "(emergency proposals bypass the delay)"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["settings"] }
     },
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       "directlyReceivedPermissions": [
@@ -7047,7 +7048,33 @@
           "description": "add/remove verifiers and the selectors they are mapped to.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "callsExecuted",
+          "callsScheduled"
+        ]
+      }
+    },
+    "eth:0x0b470dd3A0e1C41228856Fb319649E7c08f419Aa": {
+      "unknownControl": { "unaccountedFields": ["resolver"] }
+    },
+    "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261": {
+      "unknownControl": { "unaccountedFields": ["pemCertLib", "sigVerifyLib"] }
+    },
+    "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "TAIKO_DAO_CONTROLLER",
+          "TAIKO_ERC20_VAULT",
+          "TAIKO_FOUNDATION_TREASURY",
+          "getNonVotingAccounts"
+        ]
+      }
+    },
+    "eth:0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd": {
+      "unknownControl": { "unaccountedFields": ["multisigSettings"] }
     },
     "eth:0x3D4997AAC0834BEb5ede861c424807Aa3F29b5bB": {
       "receivedPermissions": [
@@ -7061,6 +7088,9 @@
           ]
         }
       ]
+    },
+    "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f": {
+      "unknownControl": { "unaccountedFields": ["getConfig"] }
     },
     "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a": {
       "directlyReceivedPermissions": [
@@ -7221,6 +7251,17 @@
         }
       ]
     },
+    "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e": {
+      "unknownControl": { "unaccountedFields": ["namedAddresses"] }
+    },
+    "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3": {
+      "unknownControl": { "unaccountedFields": ["pemCertLib", "sigVerifyLib"] }
+    },
+    "eth:0x989E348275b659d36f8751ea1c10D146211650BE": {
+      "unknownControl": {
+        "unaccountedFields": ["taikoBridge", "taikoL1", "votingToken"]
+      }
+    },
     "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab": {
       "receivedPermissions": [
         {
@@ -7229,7 +7270,10 @@
           "description": "consume ERC20 withdrawal quota when tokens leave the vault.",
           "role": ".erc20Vault"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["PERMIT2", "quotaManager", "resolver"]
+      }
     },
     "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F": {
       "receivedPermissions": [
@@ -7334,7 +7378,10 @@
           "from": "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["permsGranted", "permsRevoked"]
+      }
     },
     "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768": {
       "receivedPermissions": [
@@ -7371,6 +7418,12 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xD7dA1C25E915438720692bC55eb3a7170cA90321": {
+      "unknownControl": { "unaccountedFields": ["multisigSettings"] }
+    },
+    "eth:0xEa798547d97e345395dA071a0D7ED8144CD612Ae": {
+      "unknownControl": { "unaccountedFields": ["whitelisted"] }
     },
     "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412": {
       "receivedPermissions": [
@@ -7484,6 +7537,17 @@
         }
       ]
     },
+    "eth:0xFD019460881e6EeC632258222393d5821029b2ac": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getOperatorForCurrentEpoch",
+          "getOperatorForNextEpoch"
+        ]
+      }
+    },
+    "eth:0xaf145913EA4a56BE22E120ED9C24589659881702": {
+      "unknownControl": { "unaccountedFields": ["resolver"] }
+    },
     "eth:0xb284810536C0dAB6A8e48153B58588A9B9e0F701": {
       "receivedPermissions": [
         {
@@ -7512,7 +7576,10 @@
           "description": "consume ETH withdrawal quota when ETH leaves the bridge.",
           "role": ".bridge"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["quotaManager", "resolver", "signalService"]
+      }
     },
     "eth:0xe3229657e202185A09D7C1EF962b78531c733815": {
       "receivedPermissions": [
@@ -7553,6 +7620,26 @@
           "role": ".pauser"
         }
       ]
+    },
+    "taiko:0x1670000000000000000000000000000000000001": {
+      "unknownControl": { "unaccountedFields": ["resolver", "signalService"] }
+    },
+    "taiko:0x1670000000000000000000000000000000000002": {
+      "unknownControl": { "unaccountedFields": ["PERMIT2", "resolver"] }
+    },
+    "taiko:0x1670000000000000000000000000000000000003": {
+      "unknownControl": { "unaccountedFields": ["resolver"] }
+    },
+    "taiko:0x1670000000000000000000000000000000000004": {
+      "unknownControl": { "unaccountedFields": ["resolver"] }
+    },
+    "taiko:0x1670000000000000000000000000000000010001": {
+      "unknownControl": {
+        "unaccountedFields": ["GOLDEN_TOUCH_ADDRESS", "checkpointStore"]
+      }
+    },
+    "taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984": {
+      "unknownControl": { "unaccountedFields": ["namedAddresses"] }
     },
     "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C": {
       "directlyReceivedPermissions": [
@@ -7632,7 +7719,8 @@
           "from": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["l2Bridge"] }
     }
   }
 }

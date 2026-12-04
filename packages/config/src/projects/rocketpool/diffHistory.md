@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x319eb0ffecede725fa197ebd5ec05601b8d2d1a1
+
+# Diff at Fri, 04 Dec 2026 11:27:50 GMT:
+
+- id: 9682eb5d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795457619
+- current timestamp: 1795457619
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795457619 (main branch discovery), not current.
+
+```diff
+    contract RocketStorage (eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46) [rocketpool/RocketStorage] {
+    +++ description: Eternal-storage registry and the root of the protocol. It holds every protocol variable in typed key-value maps and is the only contract with persistent state; the logic contracts are stateless and read and write through it. Each logic contract is registered under the hash of its name, so repointing a name in a single write moves every caller to a new implementation on its next call. Write access is limited to addresses flagged as registered contracts, which means the registry itself imposes no delay: any delay comes from the contract performing the write. Registered names are not enumerable on-chain, so discovery resolves each one by calling the address lookup with its name hash.
+      unknownControl:
++        {"unaccountedFields":["addressQueueStorage","addressSetStorage","beaconStateVerifier","casperDeposit","linkedListStorage","rocketAuctionManager","rocketClaimDAO","rocketDAONodeTrusted","rocketDAONodeTrustedActions","rocketDAONodeTrustedProposals","rocketDAONodeTrustedSettingsMembers","rocketDAONodeTrustedSettingsMinipool","rocketDAONodeTrustedSettingsProposals","rocketDAONodeTrustedSettingsRewards","rocketDAOProposal","rocketDAOProtocol","rocketDAOProtocolActions","rocketDAOProtocolProposal","rocketDAOProtocolSettingsAuction","rocketDAOProtocolSettingsDeposit","rocketDAOProtocolSettingsInflation","rocketDAOProtocolSettingsMegapool","rocketDAOProtocolSettingsMinipool","rocketDAOProtocolSettingsNetwork","rocketDAOProtocolSettingsNode","rocketDAOProtocolSettingsProposals","rocketDAOProtocolSettingsRewards","rocketDAOProtocolSettingsSecurity","rocketDAOProtocolVerifier","rocketDAOSecurity","rocketDAOSecurityActions","rocketDAOSecurityUpgrade","rocketDepositPool","rocketHotfixNodeFee","rocketMegapoolDelegate","rocketMegapoolFactory","rocketMegapoolManager","rocketMegapoolPenalties","rocketMegapoolProxy","rocketMerkleDistributorMainnet","rocketMinipoolBase","rocketMinipoolBondReducer","rocketMinipoolDelegate","rocketMinipoolFactory","rocketMinipoolManager","rocketMinipoolPenalty","rocketMinipoolQueue","rocketMinipoolStatus","rocketNetworkBalances","rocketNetworkFees","rocketNetworkPenalties","rocketNetworkPrices","rocketNetworkRevenues","rocketNetworkSnapshots","rocketNetworkSnapshotsTime","rocketNetworkVoting","rocketNodeDeposit","rocketNodeDistributorDelegate","rocketNodeDistributorFactory","rocketNodeManager","rocketNodeStaking","rocketRewardsPool","rocketSmoothingPool","rocketTokenRETH","rocketTokenRPL","rocketTokenRPLFixedSupply","rocketUpgradeOneDotFour","rocketUpgradeOneDotFourDissolveHotfix","rocketUpgradeOneDotOne","rocketUpgradeOneDotThree","rocketUpgradeOneDotThreeDotOne","rocketUpgradeOneDotTwo","rocketVault"]}
+    }
+```
+
+```diff
+    contract RocketDAOProtocolProposal (eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25) [rocketpool/RocketDAOProtocolProposal] {
+    +++ description: Voting machine for token-holder governance. Voting power is proven optimistically: a proposer posts a bond and a claimed voting-power tree, which anyone can challenge within a challenge window by posting their own bond, and an unanswered challenge defeats the proposal and forfeits the proposer's bond. Voting runs in two phases; a proposal needs 15% support to pass and can be blocked by 20% of voting power voting against it outright. A passed proposal has 28d to execute.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","proposalSettings"]}
+    }
+```
+
+```diff
+    contract RocketDAOSecurityProposals (eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e) [rocketpool/RocketDAOSecurityProposals] {
+    +++ description: Proposal front end for the security council, limited to an explicit allowlist of settings. Every write checks a per-setting allow flag in the registry and reverts if it is not set, so the council can only touch keys that token-holder governance has opened to it; which keys are open is registry state, read from the chain at discovery time as one flag per setting. A numeric setting on the list is additionally capped by the executing code. A proposal here becomes executable the moment it reaches quorum, with no delay of its own.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
+```diff
+    contract RocketDAONodeTrustedUpgrade (eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10) [rocketpool/RocketDAONodeTrustedUpgrade] {
+    +++ description: The only path that changes which code the protocol runs. A passed oracle-set proposal records a pending change here rather than applying it; the change becomes applicable after 7d and, until then, the security council can cancel it. Once the delay has run and the change was not cancelled, any oracle-set member applies it. A fixed list of names is refused outright: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract. Registering an entirely new name is allowed and grants that address write access to the registry, which is how the exclusion list is worked around. The bootstrap account had an immediate path here; it is permanently closed.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","pendingUpgradeAddresses","securitySettings"]}
+    }
+```
+
+```diff
+    contract RocketDAOSecurityUpgrade (eth:0x950BaF0358164339114914169BF16754789B5Dc4) [rocketpool/RocketDAOSecurityUpgrade] {
+    +++ description: Veto lever over pending contract changes. A council member proposes a veto against a change that is still inside its waiting period; the veto passes at 33% of the council's seats and takes effect as soon as it reaches that threshold, so it always lands inside the window. A vetoed change can never be applied. This contract can only cancel changes; it cannot make one.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","securitySettings"]}
+    }
+```
+
+```diff
+    contract RocketDAONodeTrusted (eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9) [rocketpool/RocketDAONodeTrusted] {
+    +++ description: Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 8. Each seat carries one vote and a proposal passes once votes for it reach 4.08. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","memberSettings"]}
+    }
+```
+
+```diff
+    contract RocketDAOProtocolProposals (eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b) [rocketpool/RocketDAOProtocolProposals] {
+    +++ description: Executes what token-holder governance has voted for: setting any protocol parameter, splitting the reward inflation between claimant groups, spending the treasury as a one-off or as a recurring payment stream, and seating, removing, or replacing security-council members. It has no upgrade entry point, so token holders cannot change which code the protocol runs.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
 Generated with discovered.json: 0xa0f7ce3bfee6a3b89fd65da9ca3c56858288839a
 
 # Diff at Mon, 23 Nov 2026 18:14:54 GMT:

@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x886a4824a70d6fdba899607a4a199a1e2edffff4
+
+# Diff at Fri, 04 Dec 2026 11:27:54 GMT:
+
+- id: 10dc930b
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1792751506
+- current timestamp: 1792751506
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1792751506 (main branch discovery), not current.
+
+```diff
+    contract FluentRollup (eth:0x1cF53Fd9CD0b713be29F2b41cA17A943f138727f) [fluent/FluentRollup] {
+    +++ description: Core Fluent rollup contract. Sequencers commit batch roots and EIP-4844 blob hashes; an AWS Nitro Enclave preconfirms each batch via a signature whose key is bound to a PCR0 measurement verified by SP1; participants holding CHALLENGER_ROLE can dispute and the prover resolves disputes with SP1 ZK proofs; batches finalize after a block-count delay or immediately once all blocks are proven.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridge","nitroVerifiers","sp1Verifier"]}
+    }
+```
+
+```diff
+    contract NativeGateway (eth:0x8976Ca4E0c8467097Da675399fB7DB454a1b56dd) [fluent/NativeGateway] {
+    +++ description: L1 entry point for ETH deposits into Fluent. Forwards ETH to L1FluentBridge for actual escrow custody and emits the corresponding bridge message. UUPS-upgradeable; upgrades are gated by the contract owner.
+      unknownControl:
++        {"unaccountedFields":["NATIVE_LIMIT_KEY","getBlacklistRegistry","getBridgeContract","getFastWithdrawalList"]}
+    }
+```
+
+```diff
+    contract L1FluentBridge (eth:0x9CAcf613fC29015893728563f423fD26dCdB8Ddc) [fluent/L1FluentBridge] {
+    +++ description: Bridge core for Fluent. Routes deposits from L1 gateways into a FIFO queue consumed by the sequencer, and lets anyone process L2->L1 messages with two Merkle proofs against a preconfirmed or finalized batch root. Custodies bridged ETH on L1 (gateways forward ETH here on deposit). UUPS-upgradeable; upgrades and gateway-whitelist / oracle / pause changes are gated by DEFAULT_ADMIN_ROLE.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getRollup"]}
+    }
+```
+
+```diff
+    contract ERC20TokenFactory (eth:0xF6d49E874Cb64b8ee56D6F99BD340134B30AB225) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["beacon","implementation","paymentGateway"]}
+    }
+```
+
+```diff
+    contract ERC20Gateway (eth:0xFD4C62647A34FF6d6802092F5fbe176099223B61) [fluent/ERC20Gateway] {
+    +++ description: L1 entry point for ERC-20 deposits into Fluent. Custodies ERC-20 tokens directly on L1 and emits the corresponding bridge message; on the L2 side the canonical pegged token is minted via the ERC20TokenFactory. UUPS-upgradeable; upgrades are gated by the contract owner.
+      unknownControl:
++        {"unaccountedFields":["getBlacklistRegistry","getBridgeContract","getFastWithdrawalList","getOtherSideFactory","getOtherSideTokenImplementation","getTokenFactory"]}
+    }
+```
+
 Generated with discovered.json: 0x60f27aeff17f530bbf1321fc44deaa4c7cb2606a
 
 # Diff at Tue, 03 Nov 2026 11:22:18 GMT:

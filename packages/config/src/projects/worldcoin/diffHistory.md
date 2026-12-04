@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xe9734e945dcc4cd78b9da118c72de3c0c3ba9449
+
+# Diff at Fri, 04 Dec 2026 11:27:59 GMT:
+
+- id: 52a093b1
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1785325462
+- current timestamp: 1785325462
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785325462 (main branch discovery), not current.
+
+```diff
+    contract WorldIdIdentityManager2 (eth:0xf7134CE138832c1456F2a91D64621eE90c2bddEa) [N/A] {
+    +++ description: Does what it says: Manages identities for Worldcoin. The identityOperator can register or delete identities by submitting zk proofs.
+      unknownControl:
++        {"unaccountedFields":["getDeleteIdentitiesVerifierLookupTableAddress","getRegisterIdentitiesVerifierLookupTableAddress","getSemaphoreVerifierAddress","identityOperator"]}
+    }
+```
+
+```diff
+    contract WorldIDRouterV1 (oeth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["routeFor"]}
+    }
+```
+
+```diff
+    contract WorldIDIdentityManagerV2 (oeth:0x86D26Ed31556EA7694BD0cC4e674D7526f70511a) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getDeleteIdentitiesVerifierLookupTableAddress","getRegisterIdentitiesVerifierLookupTableAddress","getSemaphoreVerifierAddress","identityOperator"]}
+    }
+```
+
 Generated with discovered.json: 0xfca2e91a611965e6393d7027dae0dfb9121931c6
 
 # Diff at Wed, 29 Jul 2026 11:46:15 GMT:

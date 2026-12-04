@@ -2235,7 +2235,7 @@
     "hinkal/VerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170"
   },
   "usedBlockNumbers": { "ethereum": 26527563 },
-  "permissionsConfigHash": "0xc9963bb20422137097126a61ae4f6b604a61e12fca95258c02db5e185e1e8dea",
+  "permissionsConfigHash": "0xf62122366ac153a1ca5385895c342c7337b32c7aaa58ebcb3da2f6a8b2238096",
   "permissions": {
     "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {
       "receivedPermissions": [
@@ -2251,7 +2251,8 @@
           "description": "register or replace the external action contract for any externalActionId, which receives shielded funds during external transactions.",
           "role": ".defaultAdmins"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["hinkal", "owner"] }
     },
     "eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB": {
       "receivedPermissions": [
@@ -2406,6 +2407,12 @@
         }
       ]
     },
+    "eth:0x795884e56c58D4fF1B26Eb1494F39FcfB38917a1": {
+      "unknownControl": { "unaccountedFields": ["hinkalHelper"] }
+    },
+    "eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd": {
+      "unknownControl": { "unaccountedFields": ["hinkal", "hinkalHelper"] }
+    },
     "eth:0xB8D5E90d8Baf0650e5b9D6bb988c6dd206F4BaaD": {
       "receivedPermissions": [
         {
@@ -2515,7 +2522,8 @@
           "description": "grant and revoke the proposer, executor, canceller and timelock admin roles without delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

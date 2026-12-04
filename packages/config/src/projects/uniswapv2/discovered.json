@@ -661,7 +661,7 @@
     "uniswapv3/Uni": "0x0552485ac57ab489375e7de7a08024b2601c9d94bf2db3e2f65878c444c1545f"
   },
   "usedBlockNumbers": { "ethereum": 26153876 },
-  "permissionsConfigHash": "0xd04fcc3794b35f88f319d99eff1a86d1cba7396ae159d6a3bdf892785573763c",
+  "permissionsConfigHash": "0x405e5dd433f03fe4245649ac0e6d80995cec25bb8eac198570958d6b72735c55",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [
@@ -809,7 +809,8 @@
           "delay": 172800,
           "role": ".admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "uni"] }
     }
   }
 }

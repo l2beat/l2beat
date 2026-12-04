@@ -1932,8 +1932,11 @@
     "lighter/ZkLighterWithCoreMessaging": "0x557fce146526c6fd859e5d8ec58a0d624c2c2d1d2372e1d433f3d132136f6ba7"
   },
   "usedBlockNumbers": { "ethereum": 26549020 },
-  "permissionsConfigHash": "0xf3c42b18a69388da9b5780ff6c16201c4793f85a51b8c9b0a36bfaf9ea347996",
+  "permissionsConfigHash": "0xd49f8e3b5f99ab159b57b3ecf420e3bcf1d41443c1a614173f1967ba259f61a4",
   "permissions": {
+    "eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D": {
+      "unknownControl": { "unaccountedFields": ["governance", "zkLighter"] }
+    },
     "eth:0x191fF0EC830F83916A427d169a234c33e48aA79f": {
       "receivedPermissions": [
         {
@@ -1963,6 +1966,20 @@
           "role": ".pauseGuardian"
         }
       ]
+    },
+    "eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetConfigUSDC",
+          "coreMessaging",
+          "desertVerifier",
+          "governance",
+          "insuranceFundOperator",
+          "registeredAssets",
+          "treasury",
+          "verifier"
+        ]
+      }
     },
     "eth:0x750bdb90AC72A78308d21eAC78999bBAE31cd63d": {
       "receivedPermissions": [
@@ -2006,7 +2023,10 @@
           "from": "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["managedContracts", "zkLighterProxy"]
+      }
     },
     "eth:0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2": {
       "receivedPermissions": [
@@ -2079,6 +2099,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1": {
+      "unknownControl": { "unaccountedFields": ["usdc"] }
     }
   }
 }

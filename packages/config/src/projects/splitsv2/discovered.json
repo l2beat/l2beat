@@ -769,5 +769,5 @@
     "splits/SplitsWarehouse": "0x285e9eadf2f33177d8c2e21c1079b9dd2af8de104bcbf0a7f4ba1363d08de8d4"
   },
   "usedBlockNumbers": { "ethereum": 26384750 },
-  "permissionsConfigHash": "0x80c3067348f5a263f3e5127b97a615b8ddd616d4aa400733d951c21eb6ad70d5"
+  "permissionsConfigHash": "0x58407cc3eace7d34c4d3e61fd8e79464086ed303b2bd8f3b8243a9f1e2577418"
 }

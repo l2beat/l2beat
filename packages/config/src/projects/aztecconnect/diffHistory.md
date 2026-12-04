@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xfca953763297d81b9d0750a2ec0f4a574cdf64f5
+
+# Diff at Fri, 04 Dec 2026 11:27:39 GMT:
+
+- id: 3e010cb9
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1729849619
+- current timestamp: 1729849619
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1729849619 (main branch discovery), not current.
+
+```diff
+    contract RollupProcessorV3 (eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["defiBridgeProxy","getSupportedAsset","getSupportedBridge","rollupProviders","verifier"]}
+    }
+```
+
 Generated with discovered.json: 0x997907eec16e4396c95410d2b410a9237eb77891
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

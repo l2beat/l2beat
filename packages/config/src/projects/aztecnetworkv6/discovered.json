@@ -1611,9 +1611,9 @@
     "aztecnetwork/ValidatorOperationsExtLib": "0x85a15d05fdc1ce926a97e31cd9f09ae813b449a9982a9e5a8d7bf37cc56a95f5"
   },
   "usedBlockNumbers": { "ethereum": 26478004 },
-  "permissionsConfigHash": "0x52abf3ff1bcc7319d170003edd48aec5d32a563a96a13e5b0a71897683acb009",
+  "permissionsConfigHash": "0x3883f14622126ab0579f3a74bede3386e3bed279317dc7240575316a045bc453",
   "modelledAgainst": {
-    "shared-aztec": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53"
+    "shared-aztec": "0x7d2f4efc8671cbd88681442e042520c76a864dcb53740eef282ade4868e2e674"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
@@ -1624,7 +1624,8 @@
           "description": "mint AZTEC only through the CoinIssuer's capped issuance function. The CoinIssuer exposes no path to transfer or renounce ownership of the AZTEC token.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
       "receivedPermissions": [
@@ -1635,7 +1636,10 @@
           "role": ".governanceProposer",
           "condition": "the proposal payload passed the sequencer signalling round."
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["GSE", "REGISTRY", "getGovernance", "getInstance"]
+      }
     },
     "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7": {
       "directlyReceivedPermissions": [
@@ -1734,7 +1738,8 @@
           "role": ".GOVERNANCE",
           "condition": "GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
       "directlyReceivedPermissions": [
@@ -1744,7 +1749,8 @@
           "description": "mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ATP_REGISTRY", "owner"] }
     },
     "eth:0x92Ba0FD39658105FaC4dF2B9BADE998B5816b350": {
       "receivedPermissions": [
@@ -1810,7 +1816,25 @@
           "description": "insert L2 to L1 message roots that recipients later prove against to consume withdrawals or messages.",
           "role": ".ROLLUP"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "constructorArgs",
+          "getEpochProofVerifier",
+          "getEscapeHatch",
+          "getFeeAsset",
+          "getFeeAssetPortal",
+          "getGSE",
+          "getInbox",
+          "getOutbox",
+          "getProtocolFeeRecipient",
+          "getRewardBooster",
+          "getRewardConfig",
+          "getRewardDistributor",
+          "getSequencerRewardCalculator",
+          "getStakingAsset"
+        ]
+      }
     },
     "eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295": {
       "receivedPermissions": [
@@ -1843,7 +1867,14 @@
           "role": ".PROPOSER",
           "condition": "matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "INSTANCE",
+          "SLASHER",
+          "SLASH_PAYLOAD_IMPLEMENTATION"
+        ]
+      }
     }
   }
 }

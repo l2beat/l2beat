@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x6bb1cbd17f92d82aed89388a9cf170d18504855d
+
+# Diff at Fri, 04 Dec 2026 11:27:49 GMT:
+
+- id: 7f6ced65
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796203527
+- current timestamp: 1796203527
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203527 (main branch discovery), not current.
+
+```diff
+    contract PoolVault (eth:0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed) [privacy-pools-v2/PoolVault] {
+    +++ description: Holds every pool asset and the state tree of note commitments and spent nullifiers.
+      unknownControl:
++        {"unaccountedFields":["ACCESS_ROUTER","aspRegistry","depositVerifier","keystore","ragequitVerifier","transactVerifier1x1","transactVerifier1x2","transactVerifier1x3","transactVerifier1x4","transactVerifier1x5","transactVerifier2x1","transactVerifier2x2","transactVerifier2x3","transactVerifier2x4","transactVerifier2x5","transactVerifier3x1","transactVerifier3x2","transactVerifier3x3","transactVerifier3x4","transactVerifier3x5","transactVerifier4x1","transactVerifier4x2","transactVerifier4x3","transactVerifier4x4","transactVerifier4x5","transactVerifier5x1","transactVerifier5x2","transactVerifier5x3","transactVerifier5x4","transactVerifier5x5"]}
+    }
+```
+
+```diff
+    contract ASPRegistry (eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0) [privacy-pools-v2/ASPRegistry] {
+    +++ description: Publishes the association set provider's approved-label roots with their IPFS CIDs, and receives the data that ties each deposit to its label, encrypted to the ASP.
+      unknownControl:
++        {"unaccountedFields":["ACCESS_ROUTER"]}
+    }
+```
+
+```diff
+    contract Keystore (eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71) [privacy-pools-v2/Keystore] {
+    +++ description: Account registry of Privacy Pools v2: one leaf per account with its nullifying key hash and auth policy, plus an optional X25519 viewing public key.
+      unknownControl:
++        {"unaccountedFields":["ACCESS_ROUTER"]}
+    }
+```
+
+```diff
+    contract Entrypoint (eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3) [privacy-pools-v2/Entrypoint] {
+    +++ description: Deposit gate of Privacy Pools v2. It checks each deposit against its asset's configuration and keeps the vetting fee.
+      unknownControl:
++        {"unaccountedFields":["ACCESS_ROUTER","poolVault"]}
+    }
+```
+
 Generated with discovered.json: 0x91156fc679826a4f5ebd4d8cfff691cfb1ca7259
 
 # Diff at Thu, 03 Dec 2026 12:03:39 GMT:

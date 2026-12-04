@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x8f97d373b00c250f30f2dd7ab752578ece1263f0
+
+# Diff at Fri, 04 Dec 2026 11:27:39 GMT:
+
+- id: 230b65a9
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796304029
+- current timestamp: 1796304029
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304029 (main branch discovery), not current.
+
+```diff
+    contract Bridge (base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188) [basesolbridge/Bridge] {
+    +++ description: Core contract of the Base <> Solana bridge on the Base side. Outgoing messages (token transfers and arbitrary Solana instructions) are appended to an onchain merkle mountain range accumulator that is consumed by offchain infrastructure and the bridge program on Solana. Incoming messages from Solana must first be attested in the BridgeValidator and can then be relayed permissionlessly: they mint CrossChainERC20 tokens, release escrowed Base-native assets or execute arbitrary calls through per-user Twin contracts. Base-native assets (ETH, ERC20s) that are bridged to Solana are escrowed in this contract.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_VALIDATOR","CROSS_CHAIN_ERC20_FACTORY","TWIN_BEACON"]}
+    }
+```
+
+```diff
+    contract RBACTimelock (base:0x7B0328745A01634c32eFAf041d91432a075B308D) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract BridgeValidator (base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B) [basesolbridge/BridgeValidator] {
+    +++ description: Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The validator set and thresholds are fixed at initialization: the contract exposes no functions to change them and its proxy has no admin.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","PARTNER_VALIDATORS"]}
+    }
+```
+
+```diff
+    contract CrossChainERC20Factory (base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2) [basesolbridge/CrossChainERC20Factory] {
+    +++ description: Factory that permissionlessly deploys CrossChainERC20 token contracts (beacon proxies) representing Solana-native assets (SOL and SPL tokens) on Base. The deployed tokens are minted and burned by the Bridge.
+      unknownControl:
++        {"unaccountedFields":["BEACON"]}
+    }
+```
+
 Generated with discovered.json: 0xbc152a0fb7f218fbc4d1b5d58f38f92fa8b97ddd
 
 # Diff at Thu, 03 Dec 2026 13:30:13 GMT:

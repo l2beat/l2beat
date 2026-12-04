@@ -1568,7 +1568,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 24799210 },
-  "permissionsConfigHash": "0x5f503a33be00344728d2f389ad321e1a64167fda3a670fe775a74e3fbbc838b1",
+  "permissionsConfigHash": "0xfd8961a3133e6926f4c75c9f9a076afde1e75eaa48c09d2577d32841eb77e5d4",
   "permissions": {
     "eth:0x0181F0f0260Ac4149CA7Abf6c53d3E8053f95715": {
       "receivedPermissions": [
@@ -1579,6 +1579,9 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0x06084a0AC843084a1d1B8ba0f67E048e4f8f3B95": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
     },
     "eth:0x1c46E1029C2Bd8b18448faA9Ab0ac03412D46790": {
       "directlyReceivedPermissions": [
@@ -1629,6 +1632,16 @@
         }
       ]
     },
+    "eth:0x284696FB7BF57dB7133Fd8c9EB74f49A76b2485F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x3648e2c562F00DeEA11B0b335Cf55C5EB2Df3A5F": {
       "receivedPermissions": [
         {
@@ -1638,6 +1651,15 @@
           "role": ".validators"
         }
       ]
+    },
+    "eth:0x50Df2E43aDefee3b6510b637697d30e7dc155e13": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0x5E6B2D08EA7B3251fef4a244F54D508E0cBD6D3A": {
+      "unknownControl": { "unaccountedFields": ["FLT", "RECIPIENT", "USDC"] }
+    },
+    "eth:0x5d436201d1fD53Dc9ECeA4268f257C6fC87c598D": {
+      "unknownControl": { "unaccountedFields": ["FLT", "RECIPIENT", "USDC"] }
     },
     "eth:0x6BCe4c44668C77ff67730C14d2378857103F53C7": {
       "directlyReceivedPermissions": [
@@ -1657,7 +1679,8 @@
           "from": "eth:0xD085B74A57D1d7947B9C9f8E2d75cB6832d62d0f",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x75feC8Bb2d99076D776A5D46D1E3d42686520eF1": {
       "receivedPermissions": [
@@ -1828,6 +1851,25 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0xD04Cf183526aDC4a37B72D49bFe6eE19d9E19bd0": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
+    },
+    "eth:0xD085B74A57D1d7947B9C9f8E2d75cB6832d62d0f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
     },
     "eth:0xD19ee3f6Bf22A3A23eCd25B5ED0C655a2a56F65E": {
       "receivedPermissions": [

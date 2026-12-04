@@ -1616,7 +1616,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26538050 },
-  "permissionsConfigHash": "0x63925556055c6c9834c9ddfcb2da1261286047d7e6f250597c3c8be3765f0116",
+  "permissionsConfigHash": "0xbe0f503c2ba15981b330ed7587f5780d79c72ef411f1c78a066bd113ef839f70",
   "permissions": {
     "eth:0x07390626b8Bc2C04b1D93c7D246A0629198D7868": {
       "directlyReceivedPermissions": [
@@ -1636,7 +1636,8 @@
           "from": "eth:0xB55002d2795217Fd3B91EcBb3385ba9A231E5327",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x312F51C032ea949b824381acb7B3f2C712593802": {
       "receivedPermissions": [
@@ -1648,6 +1649,18 @@
         }
       ]
     },
+    "eth:0x383c03c4EfF819E73409DbC690755a9992393814": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x3ec947F2A6690a4a82E0AC59Ff0837474572CEE5": {
       "receivedPermissions": [
         {
@@ -1657,6 +1670,9 @@
           "role": ".getValidators"
         }
       ]
+    },
+    "eth:0x3f373b0A7DcEe7b7bCfC16DF85CfAE18388542c9": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -1749,6 +1765,14 @@
         }
       ]
     },
+    "eth:0x672109752635177ebcb17F2C7e04575A709014BD": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "eth:0x6CA2A628fb690Bd431F4aA608655ce37c66aff9d": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
+    },
     "eth:0x74627dd54FA6E94c87F12DBAdAEc275758f51dF9": {
       "directlyReceivedPermissions": [
         {
@@ -1787,6 +1811,34 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xB55002d2795217Fd3B91EcBb3385ba9A231E5327": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "stakeToken",
+          "validatorWalletCreator"
+        ]
+      }
+    },
+    "eth:0xBA105c3F0FfAAF093614C1eFEcA0AEe7Bc1a0098": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assertionChain",
+          "excessStakeReceiver",
+          "oneStepProofEntry",
+          "stakeToken"
+        ]
+      }
+    },
+    "eth:0xFd9f59554351122b231F832a0e0A1aBb0604D7fd": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     }
   }
 }

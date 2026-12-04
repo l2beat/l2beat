@@ -2351,8 +2351,38 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26501028 },
-  "permissionsConfigHash": "0x82d27f0401d126626b05942d4670eafec172fdb1f58179d171a5f861ce519f92",
+  "permissionsConfigHash": "0xe348ef55d640ceceb0db5ad7b50a922582ba6efeaeaf95c0b3e2ad52dd866acd",
   "permissions": {
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x1a0ad011913A150f69f6A19DF447A0CfD9551054": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x3e2Ea9B92B7E48A52296fD261dc26fd995284631": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x48247032092e7b0ecf5dEF611ad89eaf3fC888Dd": {
       "receivedPermissions": [
         {
@@ -2486,6 +2516,17 @@
         }
       ]
     },
+    "eth:0x54027b388330415a34b2dBa9E6d25895649eEFf1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x625726c858dBF78c0125436C943Bf4b4bE9d9033": {
       "receivedPermissions": [
         {
@@ -2495,6 +2536,51 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x83A4521A3573Ca87f3a971B169C5A0E1d34481c3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xA3cAB0126d5F504B071b81a3e8A2BBBF17930d86": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0xB0F15106fa1e473Ddb39790f197275BC979Aa37e": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "game1",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
     },
     "eth:0xC72aE5c7cc9a332699305E29F68Be66c73b60542": {
       "receivedPermissions": [
@@ -2559,7 +2645,13 @@
           "from": "eth:0xF25e70Aea14e0b9794E05d3A9BFBdEEC9acd6bb1",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0xF25e70Aea14e0b9794E05d3A9BFBdEEC9acd6bb1": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
     },
     "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5": {
       "directlyReceivedPermissions": [
@@ -2569,6 +2661,25 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xc52BC7344e24e39dF1bf026fe05C4e6E23CfBcFf": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "eth:0xdC40a14d9abd6F410226f1E6de71aE03441ca506": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     }
   }
 }

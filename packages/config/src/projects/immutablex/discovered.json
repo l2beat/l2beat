@@ -1052,8 +1052,38 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25372090 },
-  "permissionsConfigHash": "0xbd3e1fc013a02f26dfbaa0e68193512d8eaa21f5d0bf0dee4650dc7189bcc877",
+  "permissionsConfigHash": "0x0ffa4d867131c97fdca65e4af51041ce0347f3b699906ecd8b2196e77ab9cbe5",
   "permissions": {
+    "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
+      "unknownControl": { "unaccountedFields": ["gasCollector"] }
+    },
+    "eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "gasService",
+          "gateway",
+          "initializerAddress",
+          "rootBridge"
+        ]
+      }
+    },
+    "eth:0x5FDCCA53617f4d2b9134B29090C87D01058e27e9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "HOLDER_1_ETH",
+          "HOLDER_2_ETH",
+          "HOLDER_3_ETH",
+          "HOLDER_4_ETH",
+          "HOLDER_5_ETH",
+          "HOLDER_6_ETH",
+          "HOLDER_7_ETH",
+          "NATIVE_ETH",
+          "rootSenderAdapter",
+          "zkEVMBridge",
+          "zkEVMWithdrawalProcessor"
+        ]
+      }
+    },
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
         {
@@ -1062,6 +1092,20 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "NATIVE_ETH",
+          "NATIVE_IMX",
+          "childETHToken",
+          "childTokenTemplate",
+          "initializerAddress",
+          "rootBridgeAdaptor",
+          "rootIMXToken",
+          "rootWETHToken"
+        ]
+      }
     },
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": {
       "receivedPermissions": [

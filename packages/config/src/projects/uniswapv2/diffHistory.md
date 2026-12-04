@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x04bc1dcb01243b6e5eeec7473a187e2f257a4c19
+
+# Diff at Fri, 04 Dec 2026 11:27:58 GMT:
+
+- id: 6915d347
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1791537166
+- current timestamp: 1791537166
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791537166 (main branch discovery), not current.
+
+```diff
+    contract GovernorBravo (eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3) [uniswapv3/GovernorBravoDelegate] {
+    +++ description: Upgradeable Governor Bravo governance proxy. Holders with more than the current proposal threshold of 1,000,000 UNI can create proposals. Voting begins 13,140 blocks after proposal creation and lasts 40,320 blocks; success requires more for-votes than against-votes and at least 40,000,000 UNI voting for. Successful proposals are queued in the configured timelock. The proxy admin can replace the implementation or nominate a new admin.
+      unknownControl:
++        {"unaccountedFields":["timelock","uni"]}
+    }
+```
+
 Generated with discovered.json: 0x853be1730e12c04695b64f3edcf187c2ef9c2ed0
 
 # Diff at Tue, 03 Nov 2026 11:22:33 GMT:

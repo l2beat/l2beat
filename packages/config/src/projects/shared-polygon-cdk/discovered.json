@@ -2519,8 +2519,20 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26549858 },
-  "permissionsConfigHash": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c",
+  "permissionsConfigHash": "0x900cb113c28be53884afe2b5f56af7956e270338be634548794c52909394f067",
   "permissions": {
+    "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "aggchainSigners",
+          "allRoutes",
+          "getAggchainSignerInfos",
+          "getAggchainSigners",
+          "routes"
+        ]
+      }
+    },
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
       "directlyReceivedPermissions": [
         {
@@ -2712,6 +2724,18 @@
         }
       ]
     },
+    "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeLib",
+          "getProxiedTokensManager",
+          "getWrappedTokenBridgeImplementation",
+          "globalExitRootManager",
+          "polygonRollupManager",
+          "wrappedTokenBytecodeStorer"
+        ]
+      }
+    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "receivedPermissions": [
         {
@@ -2721,6 +2745,24 @@
           "role": ".emergencyCouncilAdminAC"
         }
       ]
+    },
+    "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "aggLayerGateway",
+          "bridgeAddress",
+          "globalExitRootManager",
+          "pol",
+          "rollupTypes",
+          "rollupsDataV2"
+        ]
+      }
+    },
+    "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
+      "unknownControl": {
+        "unaccountedFields": ["bridgeAddress", "rollupManager"]
+      }
     },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "receivedPermissions": [
@@ -2772,7 +2814,14 @@
           "role": ".timelockAdminAC",
           "condition": "(no delay if in emergency state)"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "polygonZkEVM",
+          "scheduledTransactionsDecoded"
+        ]
+      }
     }
   }
 }

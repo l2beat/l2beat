@@ -2693,8 +2693,48 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26501028, "zircuit": 37889937 },
-  "permissionsConfigHash": "0x19d3275fdf2245e8241a93457033b0f5b26fe3a39cf326fd5c910386f72c49cc",
+  "permissionsConfigHash": "0x9a8647b2eacae3f4c7f7174c123b76e814e802cb209ff98658d0aa227a6b13d7",
   "permissions": {
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x17bfAfA932d2e23Bd9B909Fd5B4D2e2a27043fb1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x2613d77fFBE105CA861D526061dC3ef191E17051": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x2a721cBE81a128be0F01040e3353c3805A5EA091": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x2d14057c3ad6b04a480b06Da2356AdcdF5Ed97eE": {
       "receivedPermissions": [
         {
@@ -2704,6 +2744,41 @@
           "role": ".proposerFromDGF"
         }
       ]
+    },
+    "eth:0x30F82a1Ca89226E8b8815d6EbB728e3b18a428ff": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0x386B76D9cA5F5Fb150B6BFB35CF5379B22B26dd8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x3A317fCEE068868BE7628eFb233170df2DD5B71d": {
       "directlyReceivedPermissions": [
@@ -2758,7 +2833,8 @@
           "from": "eth:0xc77ece87C91C44AFb5f19638f9a0F75b5d90E932",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -2910,6 +2986,45 @@
         }
       ]
     },
+    "eth:0x64555e021B913963e2D17de97efCc2723D3ec037": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
+    },
+    "eth:0x6b9e81504e961a9CDf81A06e916720fb4c273e90": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "game1",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
+    },
+    "eth:0x912C7271a6A3622dfb8B218eb46a6122aB046C79": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "l1Token",
+          "l2Token",
+          "l2TokenBridge",
+          "messenger"
+        ]
+      }
+    },
+    "eth:0x994eEb321F9cD79B077a5455fC248c77f30Dd244": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xCf8225801DF6Ef90aD3bc86808F574403A309de8": {
       "receivedPermissions": [
         {
@@ -2928,6 +3043,16 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xc77ece87C91C44AFb5f19638f9a0F75b5d90E932": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "zircuit:0x4200000000000000000000000000000000000015": {
+      "unknownControl": {
+        "unaccountedFields": ["DEPOSITOR_ACCOUNT", "gasPayingToken"]
+      }
     },
     "zircuit:0x4200000000000000000000000000000000000018": {
       "directlyReceivedPermissions": [

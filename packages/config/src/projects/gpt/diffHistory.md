@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x7a33fb7be2da6697546dbbeba1373b37ef33d230
+
+# Diff at Fri, 04 Dec 2026 11:27:52 GMT:
+
+- id: 39760290
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1762264385
+- current timestamp: 1762264385
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264385 (main branch discovery), not current.
+
+```diff
+    external contract AgglayerBridge (eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeLib","getProxiedTokensManager","getWrappedTokenBridgeImplementation","globalExitRootManager","polygonRollupManager","wrappedTokenBytecodeStorer"]}
+    }
+```
+
+```diff
+    external contract AgglayerManager (eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggLayerGateway","bridgeAddress","globalExitRootManager","pol","rollupTypes","rollupsDataV2"]}
+    }
+```
+
+```diff
+    external contract AgglayerGER (eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeAddress","rollupManager"]}
+    }
+```
+
+```diff
+    contract PolygonDataCommittee (eth:0x75E26A2996DEAbA20386B6f3c1C957eFadb3f6E8) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 2/1).
+      unknownControl:
++        {"unaccountedFields":["members"]}
+    }
+```
+
+```diff
+    contract Validium (eth:0xC4E903D3Af4c3d2e437492d602adcC9d9b536858) [polygon-cdk/PolygonZkEVM] {
+    +++ description: The main system contract defining the gpt-mainnet Layer 2 logic. Entry point for sequencing batches.
+      unknownControl:
++        {"unaccountedFields":["GLOBAL_EXIT_ROOT_MANAGER_L2","bridgeAddress","dataAvailabilityProtocol","gasTokenAddress","globalExitRootManager","pol"]}
+    }
+```
+
+```diff
+    external contract (eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggchainSigners","allRoutes","getAggchainSignerInfos","getAggchainSigners","routes"]}
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","polygonZkEVM","scheduledTransactionsDecoded"]}
+    }
+```
+
 Generated with discovered.json: 0x29d82a02b659d36fbc2ee01a03ec1cd19f557a24
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

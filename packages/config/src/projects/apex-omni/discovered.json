@@ -2959,7 +2959,7 @@
     "ethereum": 26096904,
     "mantle": 101360296
   },
-  "permissionsConfigHash": "0x30bf35d1bfbf0698a1732703d396ae60fa76ccdee6be6b114265fe97072745d4",
+  "permissionsConfigHash": "0xaadbbd8a025d1d82e0d1e12f2da2416f5e360f5c97e057293f522b4b5c220262",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
       "receivedPermissions": [
@@ -2979,7 +2979,15 @@
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
+    },
+    "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "arb1:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
@@ -3041,7 +3049,10 @@
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
     },
     "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
@@ -3064,6 +3075,11 @@
           "role": ".governor"
         }
       ]
+    },
+    "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "bnb:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
@@ -3093,7 +3109,15 @@
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
+    },
+    "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
@@ -3116,6 +3140,11 @@
           "role": ".governor"
         }
       ]
+    },
+    "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "eth:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
@@ -3167,7 +3196,10 @@
           "from": "eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
     },
     "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": {
       "receivedPermissions": [
@@ -3187,7 +3219,15 @@
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
+    },
+    "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "mantle:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [

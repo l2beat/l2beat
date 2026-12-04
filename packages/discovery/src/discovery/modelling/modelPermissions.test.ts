@@ -247,6 +247,138 @@ describe('cluster permission modelling', () => {
   })
 })
 
+// Methodology: one project on disk, modelled end to end through Clingo, then
+// read back the way the site reads it.
+describe('unaccounted address fields', () => {
+  const bridge = ChainSpecificAddress.from('eth', '0x111')
+  const proxyAdmin = ChainSpecificAddress.from('eth', '0x222')
+  const owner = ChainSpecificAddress.from('eth', '0x333')
+  const emergencyAdmin = ChainSpecificAddress.from('eth', '0x444')
+  const registry = ChainSpecificAddress.from('eth', '0x555')
+  const entries: EntryParameters[] = [
+    {
+      type: 'Contract',
+      address: bridge,
+      proxyType: 'EIP1967 proxy',
+      values: { $admin: proxyAdmin },
+    },
+    {
+      type: 'Contract',
+      address: proxyAdmin,
+      proxyType: 'immutable',
+      values: { owner, emergencyAdmin },
+    },
+    {
+      type: 'Contract',
+      address: registry,
+      proxyType: 'immutable',
+      values: { listedToken: emergencyAdmin },
+    },
+    { type: 'EOA', address: owner },
+    { type: 'EOA', address: emergencyAdmin },
+  ]
+  const ownerActs = { owner: { permissions: [{ type: 'act' }] } }
+
+  it('lists a field of a permission holder that nothing models', async () => {
+    const discovery = await modelSingleProject(entries, {
+      [proxyAdmin]: { fields: ownerActs },
+    })
+
+    const holder = discovery.permissions?.[proxyAdmin]
+    expect(holder?.unknownControl).toEqual({
+      unaccountedFields: ['emergencyAdmin'],
+    })
+    expect(holder?.directlyReceivedPermissions?.map((p) => p.from)).toEqual([
+      bridge,
+    ])
+    // The to-do list does not change who controls what.
+    const ownerUpgrades = discovery.permissions?.[owner]?.receivedPermissions
+    expect(
+      ownerUpgrades?.map((p) => [p.permission, p.from, p.via?.[0]?.address]),
+    ).toEqual([['upgrade', bridge, proxyAdmin]])
+    // Not upgradeable and holding no permission: nothing it points at can
+    // reach an upgrade, so it stays off the list.
+    expect(discovery.permissions?.[registry]).toEqual(undefined)
+  })
+
+  it('lists a field of a contract upgradeable only through an annotation', async () => {
+    const beacon = ChainSpecificAddress.from('eth', '0x666')
+    const implementation = ChainSpecificAddress.from('eth', '0x777')
+    const discovery = await modelSingleProject(
+      [
+        {
+          type: 'Contract',
+          address: beacon,
+          proxyType: 'immutable',
+          values: { owner, defaultImplementation: implementation },
+        },
+        { type: 'EOA', address: owner },
+        { type: 'Contract', address: implementation },
+      ],
+      {
+        [beacon]: {
+          fields: { owner: { permissions: [{ type: 'upgrade' }] } },
+        },
+      },
+    )
+
+    expect(discovery.permissions?.[beacon]?.unknownControl).toEqual({
+      unaccountedFields: ['defaultImplementation'],
+    })
+  })
+
+  it('drops the field once research marks it permissions: []', async () => {
+    const discovery = await modelSingleProject(entries, {
+      [proxyAdmin]: {
+        fields: { ...ownerActs, emergencyAdmin: { permissions: [] } },
+      },
+    })
+
+    expect(discovery.permissions?.[proxyAdmin]?.unknownControl).toEqual(
+      undefined,
+    )
+  })
+
+  async function modelSingleProject(
+    entries: EntryParameters[],
+    overrides: Record<string, unknown>,
+  ): Promise<DiscoveryOutput> {
+    const root = mkdtempSync(join(tmpdir(), 'unaccounted-fields-'))
+    try {
+      const dir = join(root, 'proj')
+      mkdirSync(dir)
+      const discovery = output('proj', entries)
+      writeFileSync(join(dir, 'discovered.json'), JSON.stringify(discovery))
+      writeFileSync(
+        join(dir, 'config.jsonc'),
+        JSON.stringify({
+          name: 'proj',
+          initialAddresses: [entries[0]?.address],
+          overrides,
+        }),
+      )
+      const reader = new ConfigReader(root)
+      const registry = loadDiscoveriesForModelling('proj', reader)
+      const model = await modelPermissions(
+        'proj',
+        registry,
+        reader,
+        new TemplateService(root),
+        getDiscoveryPaths(),
+        { debug: false },
+      )
+      combinePermissionsIntoDiscovery(
+        discovery,
+        model,
+        clusterEntries(registry),
+      )
+      return discovery
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+})
+
 function output(name: string, entries: EntryParameters[]): DiscoveryOutput {
   return {
     name,

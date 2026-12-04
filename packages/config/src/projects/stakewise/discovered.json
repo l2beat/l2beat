@@ -4561,7 +4561,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26348814 },
-  "permissionsConfigHash": "0xf1734b51f449d336db00a23581a394635adf9de6cfce52de8f6b893555549d92",
+  "permissionsConfigHash": "0x715c42252d97df73ef32cb8cc97e89e69e6594a9900ae5f734c06259c7e82452",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -4572,6 +4572,11 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7": {
+      "unknownControl": {
+        "unaccountedFields": ["getSubVaults", "metaVault", "subVaultsCurator"]
+      }
     },
     "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
       "receivedPermissions": [
@@ -4618,6 +4623,11 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3": {
+      "unknownControl": {
+        "unaccountedFields": ["feeRecipient", "subVaultsRegistry"]
+      }
     },
     "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da": {
       "receivedPermissions": [
@@ -4715,6 +4725,11 @@
         }
       ]
     },
+    "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4": {
+      "unknownControl": {
+        "unaccountedFields": ["getSubVaults", "metaVault", "subVaultsCurator"]
+      }
+    },
     "eth:0x314dC8be0272B821b9055d24c9C46914F933aEFA": {
       "receivedPermissions": [
         {
@@ -4724,6 +4739,11 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039": {
+      "unknownControl": {
+        "unaccountedFields": ["feeRecipient", "subVaultsRegistry"]
+      }
     },
     "eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57": {
       "receivedPermissions": [
@@ -4745,6 +4765,9 @@
         }
       ]
     },
+    "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0x4981331c3E7D60f2bf0884BdaACD7fCA2F0b4dBD": {
       "receivedPermissions": [
         {
@@ -4765,6 +4788,9 @@
         }
       ]
     },
+    "eth:0x4AafdB911085dd7703e57951279744DD713f744d": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0x4E81bfde2eb1574bf0839aDEFb65cEA0D8B07EFC": {
       "receivedPermissions": [
         {
@@ -4774,6 +4800,9 @@
           "role": ".oracles"
         }
       ]
+    },
+    "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0x624D55aB24b490cE416Ee1F7EE1468527076639f": {
       "receivedPermissions": [
@@ -4816,6 +4845,9 @@
           ]
         }
       ]
+    },
+    "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0x671D846eCd7D945011912a6fa42E6F3E39eD0569": {
       "receivedPermissions": [
@@ -4929,6 +4961,12 @@
         }
       ]
     },
+    "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
+    "eth:0xAC0F906E433d58FA868F936E8A43230473652885": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
     "eth:0xAcdC961c6DDEE379B0771d19F08dD9E5D949D7db": {
       "receivedPermissions": [
         {
@@ -4938,6 +4976,12 @@
           "role": ".validatorsManager"
         }
       ]
+    },
+    "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
+    },
+    "eth:0xB266274F55e784689e97b7E363B0666d92e6305B": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": {
       "receivedPermissions": [
@@ -5011,7 +5055,17 @@
           "from": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ZodiacModule_avatar",
+          "ZodiacModule_target",
+          "avatar",
+          "oracle",
+          "questionArbitrator",
+          "target"
+        ]
+      }
     },
     "eth:0xC38332FACB8E7fb79Ca4205f117B17d431694428": {
       "receivedPermissions": [
@@ -5062,6 +5116,9 @@
           "role": ".oracles"
         }
       ]
+    },
+    "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08": {
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "mevEscrow"] }
     },
     "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2": {
       "receivedPermissions": [

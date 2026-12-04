@@ -3060,7 +3060,7 @@
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
   "usedBlockNumbers": { "ethereum": 26541527 },
-  "permissionsConfigHash": "0x3f6754a4353c55104f217efa722d3d9052754023b3eb9b16edb41b9a9b407db5",
+  "permissionsConfigHash": "0x03320ae821df94081a6fc6f06de1aa82487fbd9fd923bbf60f00e83b6c173c24",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [

@@ -540,7 +540,7 @@
     "wbeth/WrapTokenV3ETH": "0x49732aee04baa0e994a33265af990039b9b2e38aeff872b635d167a9a49c1b68"
   },
   "usedBlockNumbers": { "ethereum": 26140932 },
-  "permissionsConfigHash": "0x4d6a4316ed6e3de3f6f04524c793416970bd092fa74e8590b67c407245bd9232",
+  "permissionsConfigHash": "0xf1717f3b89e49d42eabe91915731f9564c6e50c82a10eee56ba81e09db3930da",
   "permissions": {
     "eth:0x099d699C07Bbc8eE6eB5703746063E04B2aA62A7": {
       "receivedPermissions": [
@@ -616,6 +616,15 @@
         }
       ]
     },
+    "eth:0x79973d557CD9dd87eb61E250cc2572c990e20196": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "WBETH_TOKEN_ADDRESS",
+          "ethBackAddress",
+          "rechargeAddress"
+        ]
+      }
+    },
     "eth:0x7CfE99c15537753682def016D17d4b29A7caB4EE": {
       "receivedPermissions": [
         {
@@ -634,7 +643,10 @@
           "description": "set the exchange rate used for minting and redemption. The token itself only requires the new rate to be at least 1e18; any tighter bound comes from the oracle contract.",
           "role": ".oracle"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["callerLimits", "tokenContract"]
+      }
     },
     "eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853": {
       "receivedPermissions": [
@@ -661,6 +673,11 @@
         }
       ]
     },
+    "eth:0xa2E3356610840701BDf5611a53974510Ae27E2e1": {
+      "unknownControl": {
+        "unaccountedFields": ["_UNWRAP_ETH_ADDRESS", "ethReceiver"]
+      }
+    },
     "eth:0xa42436335a41fA6C82CDe224Ae2B82C025027e5b": {
       "receivedPermissions": [
         {
@@ -679,7 +696,8 @@
           "description": "mint wBETH to itself or to any address with no ETH backing, up to its minter allowance, and burn its own balance.",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["hotWallets"] }
     }
   }
 }

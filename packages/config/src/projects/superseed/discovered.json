@@ -2166,8 +2166,48 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 25846617 },
-  "permissionsConfigHash": "0xfdcb6e476c5700174e3276aeaf8e4b1532f3485442e758c3d97c1d36f988d4b5",
+  "permissionsConfigHash": "0xcc83d8cf354fba303648b54423f96dc3861692aebd05bae00a9cb7cbe4c6fc2f",
   "permissions": {
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x2c2150aa5c75A24fB93d4fD2F2a895D618054f07": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x32F1a0d76d222eDcF856968AC7d6fB7Ba5685607": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
+    },
+    "eth:0x3a30AEd8fa7717aC2D8454D82c125cF6B875061a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x484529223d68a0Cf85902Bf5E781394f0D0f837C": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
         {
@@ -2291,6 +2331,67 @@
         }
       ]
     },
+    "eth:0x525a2744134805516a45B8abb6Aa0aA1dA3809F6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0x657c1b0e31FFc69A02B207Be20699bDFF938c7E7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "challengerFromDGF",
+          "game1",
+          "proposerFromDGF",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
+    },
+    "eth:0x8b0576E39F1233679109F9b40cFcC2a7E0901Ede": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xA99f82730e68968a78AA21522FC7eb90DB76D8Cb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xF3b7697c9C0CbdE923f34991F2D19cC1c66612bD": {
       "directlyReceivedPermissions": [
         {
@@ -2344,7 +2445,8 @@
           "from": "eth:0xe412DfF37688441b0b3CEC2C081ABC483d87C639",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0xa9B074B27DE97f492F8F07fD7C213400E4ca5391": {
       "receivedPermissions": [
@@ -2364,6 +2466,17 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xe412DfF37688441b0b3CEC2C081ABC483d87C639": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     }
   }
 }

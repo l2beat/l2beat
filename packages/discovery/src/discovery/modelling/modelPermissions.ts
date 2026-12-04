@@ -29,6 +29,7 @@ import { ModelIdRegistry } from './ModelIdRegistry'
 import {
   parseEoaWithUpgradePermissionsFacts,
   parseUltimatePermissionFact,
+  parseUnaccountedFieldsFacts,
 } from './parseUltimatePermissionFact'
 import { runClingo } from './runClingo'
 
@@ -174,11 +175,16 @@ export function buildPermissionsOutput(
     kb.getFacts('eoaWithUpgradePermissions'),
     modelIdRegistry,
   )
+  const unaccountedFields = parseUnaccountedFieldsFacts(
+    kb.getFacts('activeUnaccountedField'),
+    modelIdRegistry,
+  )
   return {
     permissionsConfigHash,
     modelledAgainst,
     permissions: ultimatePermissions,
     eoasWithUpgradePermissions,
+    ...(unaccountedFields !== undefined ? { unaccountedFields } : {}),
   }
 }
 

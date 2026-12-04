@@ -767,7 +767,7 @@
     "jovay/TEEVerifierProxy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23741202 },
-  "permissionsConfigHash": "0x587a03aa01370151a0efc7315645ae10e12a2d8704e15508125cb91cda96c7fa",
+  "permissionsConfigHash": "0xa38cc13eb347fac6c2383345a4dbf1352dfe060541adc74cc4df53ed2c3c1b43",
   "permissions": {
     "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77": {
       "receivedPermissions": [
@@ -813,6 +813,14 @@
         }
       ]
     },
+    "eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1": {
+      "unknownControl": {
+        "unaccountedFields": ["mailBox", "owner", "toBridge"]
+      }
+    },
+    "eth:0x9869A90FDAc287519E48aff4cCE329907a995162": {
+      "unknownControl": { "unaccountedFields": ["owner", "rollup"] }
+    },
     "eth:0xA217ee134CB95B1ab56eF83a33956E5A979bf6e7": {
       "receivedPermissions": [
         {
@@ -844,6 +852,16 @@
           "role": ".relayer"
         }
       ]
+    },
+    "eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "l1_mail_box",
+          "owner",
+          "tee_verifier",
+          "zk_verifier"
+        ]
+      }
     },
     "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b": {
       "directlyReceivedPermissions": [

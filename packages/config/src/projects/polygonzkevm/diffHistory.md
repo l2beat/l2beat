@@ -1,3 +1,94 @@
+Generated with discovered.json: 0xc87848fdbd315ef6dce3008ff2afff7d5fd71387
+
+# Diff at Fri, 04 Dec 2026 11:27:53 GMT:
+
+- id: cb38bd08
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796303887
+- current timestamp: 1796303887
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796303887 (main branch discovery), not current.
+
+```diff
+    external contract AgglayerGateway (eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggchainSigners","allRoutes","getAggchainSignerInfos","getAggchainSigners","routes"]}
+    }
+```
+
+```diff
+    external contract AgglayerBridge (eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeLib","getProxiedTokensManager","getWrappedTokenBridgeImplementation","globalExitRootManager","polygonRollupManager","wrappedTokenBytecodeStorer"]}
+    }
+```
+
+```diff
+    contract daiBridge (eth:0x4A27aC91c5cD3768F140ECabDe3FC2B2d92eDb98) [N/A] {
+    +++ description: Custom Bridge escrow for DAI bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      unknownControl:
++        {"unaccountedFields":["beneficiary","dai","destAddress","sdai","zkEvmBridge"]}
+    }
+```
+
+```diff
+    external contract AgglayerManager (eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggLayerGateway","bridgeAddress","globalExitRootManager","pol","rollupTypes","rollupsDataV2"]}
+    }
+```
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the polygon zkEVM Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
+      unknownControl:
++        {"unaccountedFields":["aggLayerGateway","bridgeAddress","getAggchainSignerInfos","getAggchainSigners","globalExitRootManager","pol","trustedSequencer"]}
+    }
+```
+
+```diff
+    external contract AgglayerGER (eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeAddress","rollupManager"]}
+    }
+```
+
+```diff
+    contract usdcBridge (eth:0x70E70e58ed7B1Cec0D8ef7464072ED8A52d755eB) [N/A] {
+    +++ description: Custom Bridge escrow for USDC bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      unknownControl:
++        {"unaccountedFields":["bridge","l1USDC","zkMinterBurner"]}
+    }
+```
+
+```diff
+    contract wstETHBridge (eth:0xf0CDE1E7F0FAD79771cd526b1Eb0A12F69582C01) [N/A] {
+    +++ description: Custom Bridge escrow for wstETH bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartContract","originTokenAddress","polygonZkEVMBridge","wrappedTokenAddress"]}
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","polygonZkEVM","scheduledTransactionsDecoded"]}
+    }
+```
+
 Generated with discovered.json: 0x31834e18f12e0c5da3afd22ad09d052205f6dd4b
 
 # Diff at Thu, 03 Dec 2026 13:30:21 GMT:

@@ -340,11 +340,23 @@
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
   "usedBlockNumbers": { "ethereum": 26096901 },
-  "permissionsConfigHash": "0xd8561893ee7c6138b075ea6d0a23ac719168a08e0d029e276461b5603be998c6",
+  "permissionsConfigHash": "0x67d1d0ed0032bcc221ff66c6cd5a0635b6157bfe24a474afc68b49e0e7cad55f",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x2b01a21f2facb60eb34137e255be78fc4ff5ad7f156454e2886c4290de5b9ddf"
+    "shared-polygon-cdk": "0x900cb113c28be53884afe2b5f56af7956e270338be634548794c52909394f067"
   },
   "permissions": {
+    "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "aggchainSigners",
+          "allRoutes",
+          "getAggchainSignerInfos",
+          "getAggchainSigners",
+          "routes"
+        ]
+      }
+    },
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
       "directlyReceivedPermissions": [
         {
@@ -546,6 +558,18 @@
         }
       ]
     },
+    "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeLib",
+          "getProxiedTokensManager",
+          "getWrappedTokenBridgeImplementation",
+          "globalExitRootManager",
+          "polygonRollupManager",
+          "wrappedTokenBytecodeStorer"
+        ]
+      }
+    },
     "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
       "receivedPermissions": [
         {
@@ -555,6 +579,20 @@
           "role": ".emergencyCouncilAdminAC"
         }
       ]
+    },
+    "eth:0x419dcD0f72ebAFd3524b65a97ac96699C7fBebdB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "aggLayerGateway",
+          "bridgeAddress",
+          "getAggchainSignerInfos",
+          "getAggchainSigners",
+          "globalExitRootManager",
+          "pendingAdmin",
+          "pol",
+          "trustedSequencer"
+        ]
+      }
     },
     "eth:0x47ed9538faA1522be7abD8a8BCAEc8d9C04Ed60D": {
       "receivedPermissions": [
@@ -573,7 +611,23 @@
           "from": "eth:0x419dcD0f72ebAFd3524b65a97ac96699C7fBebdB",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "aggLayerGateway",
+          "bridgeAddress",
+          "globalExitRootManager",
+          "pol",
+          "rollupTypes",
+          "rollupsDataV2"
+        ]
+      }
+    },
+    "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
+      "unknownControl": {
+        "unaccountedFields": ["bridgeAddress", "rollupManager"]
+      }
     },
     "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
       "receivedPermissions": [
@@ -625,7 +679,14 @@
           "role": ".timelockAdminAC",
           "condition": "(no delay if in emergency state)"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "polygonZkEVM",
+          "scheduledTransactionsDecoded"
+        ]
+      }
     },
     "eth:0xef5D7af5dbBeE845860E75cE8f8e8fE7F6e8dBF7": {
       "receivedPermissions": [

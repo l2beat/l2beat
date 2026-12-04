@@ -1,3 +1,142 @@
+Generated with discovered.json: 0x6baa78de354f602a27377e991d4de1c4d918d48d
+
+# Diff at Fri, 04 Dec 2026 11:27:49 GMT:
+
+- id: 46235da7
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796304023
+- current timestamp: 1796304023
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304023 (main branch discovery), not current.
+
+```diff
+    contract ERC1155Predicate (eth:0x0B9020d4E32990D67559b1317c7BF0C15D6EB88f) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract WithdrawManager (eth:0x2A88696e0fFA76bAA1338F2C74497cC013495922) [polygonposbridge/WithdrawManager] {
+    +++ description: Contract handling users’ withdrawal finalization for tokens escrowed in DepositManager.
+      unknownControl:
++        {"unaccountedFields":["exitNft"]}
+    }
+```
+
+```diff
+    contract MintableERC1155Predicate (eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract DepositManager (eth:0x401F6c983eA34274ec46f84D70b31C151321188b) [polygonposbridge/DepositManager] {
+    +++ description: Contract to deposit and escrow ETH, ERC20 or ERC721 tokens.
+      unknownControl:
++        {"unaccountedFields":["childChain","governance","registry","rootChain","stateSender"]}
+    }
+```
+
+```diff
+    contract ERC20Predicate (eth:0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908) [polygon-pos/StakeManager] {
+    +++ description: Manages the validator set, stakes and rewards. The RootChain uses it to check that each checkpoint is signed by more than 2/3 of the stake.
+      unknownControl:
++        {"unaccountedFields":["NFTContract","eventsHub","getRegistry","governance","logger","migration","ownerOf","registry","rootChain","token","tokenMatic","validatorPass","validatorShareFactory"]}
+    }
+```
+
+```diff
+    contract EventsHub (eth:0x6dF5CB08d3f0193C768C8A01f42ac4424DC5086b) [polygonposbridge/EventsHub] {
+    +++ description: Emits staking events on behalf of the StakeManager and the validator share contracts.
+      unknownControl:
++        {"unaccountedFields":["registry"]}
+    }
+```
+
+```diff
+    contract EtherPredicate (eth:0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RootChain (eth:0x86E4Dc95c7FBdBf52e33D563BbDB00823894C287) [polygonposbridge/RootChain] {
+    +++ description: Contract storing chain checkpoints. Note that validity of these checkpoints is not verified, it is assumed to be valid if signed by 2/3 of the validators.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
+```diff
+    contract MintableERC721Predicate (eth:0x932532aA4c0174b8453839A6E44eE09Cc615F2b7) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract MintableERC20Predicate (eth:0x9923263fA127b3d1484cFD649df8f1831c2A74e4) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract RootChainManager (eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77) [polygonposbridge/RootChainManagerMigrator] {
+    +++ description: Main configuration contract to manage tokens, token types and the escrows (predicates) for each token type. It is the entry point for deposits and withdrawals and verifies exits against the checkpoints of the checkpoint manager.
+      unknownControl:
++        {"unaccountedFields":["ETHER_ADDRESS","PREDICATES","USDT_ADDRESS","accessControl","checkpointManagerAddress","childChainManagerAddress","stateSenderAddress","tokensMapped"]}
+    }
+```
+
+```diff
+    contract Timelock (eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf) [polygon-pos/Timelock] {
+    +++ description: A standard timelock with access control. Proposers can also cancel queued transactions. The current minimum delay is 0s.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ChainExitERC1155Predicate (eth:0xDB2382413bCb9c2F1B6b62B52238558266361D68) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ERC721Predicate (eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD) [polygonposbridge/predicate] {
+    +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0xe314ba4b277a1b8097f19c319911a83df30c3f37
 
 # Diff at Thu, 03 Dec 2026 13:30:21 GMT:

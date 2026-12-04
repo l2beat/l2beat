@@ -997,7 +997,7 @@
     "uniswapv4/V4FeePolicy": "0xebe90526446ca427a224bf116b8d21f9fde112f11d851b5b1392a07d35616e52"
   },
   "usedBlockNumbers": { "ethereum": 25846806 },
-  "permissionsConfigHash": "0xc2df2a229de9e20b85d7dcbb41dbebe01bd62bcefa68d18501835c13a7495742",
+  "permissionsConfigHash": "0x5d24a260757a132498ceb1652d2e2aff0b7d9e667d433cd8189413d200fb22f4",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [
@@ -1234,7 +1234,8 @@
           "delay": 172800,
           "role": ".admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "uni"] }
     },
     "eth:0x89A5D5bF00a27D55c02951E49078a5C5771051dB": {
       "receivedPermissions": [
@@ -1244,7 +1245,10 @@
           "description": "can set protocol fees on any pool up to the hard-coded cap of 0.1% per swap direction, and collect accrued protocol fees to an arbitrary recipient.",
           "role": ".protocolFeeController"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["POOL_MANAGER", "TOKEN_JAR", "policy"]
+      }
     },
     "eth:0xbd123D5b1E148266154F5722C1d059D70059Cf93": {
       "directlyReceivedPermissions": [
@@ -1254,6 +1258,11 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xd1428Ba554F4C8450b763a0B2040A4935c63f06C": {
+      "unknownControl": {
+        "unaccountedFields": ["poolManager", "wrappedNative"]
+      }
     }
   }
 }

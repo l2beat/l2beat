@@ -62,6 +62,26 @@ eoaWithUpgradePermissions(Eoa) :-
 % END
 % ------------------------------------------------------------------------------------------------
 
+% ------------------------------------------------------------------------------------------------
+% BEGIN: To-do list of address fields no permission annotation or model.lp reads
+% Only where it can matter: on a contract that can be upgraded or that holds a permission.
+
+activeUnaccountedField(Contract, Field) :-
+  unaccountedField(Contract, Field),
+  upgradeable(Contract).
+
+activeUnaccountedField(Contract, Field) :-
+  unaccountedField(Contract, Field),
+  permission(Contract, _, _, _, _, _).
+
+% Upgradeable through a permission annotation, where proxy detection sees nothing.
+activeUnaccountedField(Contract, Field) :-
+  unaccountedField(Contract, Field),
+  permission(_, "upgrade", Contract, _, _, _).
+
+% END
+% ------------------------------------------------------------------------------------------------
+
 #show address/3.
 % #show addressName/2.
 % #show addressType/2.
@@ -70,3 +90,4 @@ eoaWithUpgradePermissions(Eoa) :-
 #show ultimatePermission/10.
 
 #show eoaWithUpgradePermissions/1.
+#show activeUnaccountedField/2.

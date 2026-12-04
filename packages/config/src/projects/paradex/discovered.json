@@ -1167,9 +1167,9 @@
     "starknet/StarknetERC20Bridge": "0x2e2541f04c46b7c8acf11507b954418d31524b2fb5f1e661281ca8efeb18f765"
   },
   "usedBlockNumbers": { "ethereum": 26549012 },
-  "permissionsConfigHash": "0xd3bc75de1808bca1774838aee46929b8bb0687418c2a3eb1f7c150541ab2af7b",
+  "permissionsConfigHash": "0xed69bc2cfbfcf0fef47a283699457d06a60e7718343ed642f380e503b97d0d2f",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056"
+    "shared-sharp-verifier": "0x7efc8c2d60d2cd54bf69937d3923c103590feeeea5c563a0c9047cec26d48b49"
   },
   "permissions": {
     "eth:0x09d1ad25B369A0C48Bdf4CaAb85aFd08a3f07044": {
@@ -1233,7 +1233,10 @@
           "description": "deactivate bridging for deposits into the escrow.",
           "role": ".manager"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "getRegistry"]
+      }
     },
     "eth:0x27aFEd9831209B58Cf24fa241E028dD1e80Fb17D": {
       "receivedPermissions": [
@@ -1277,6 +1280,15 @@
         }
       ]
     },
+    "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "StarkWareProxy_callImplementation",
+          "callProxyImplementation",
+          "customFactRegistryRoutes"
+        ]
+      }
+    },
     "eth:0xC70ae19B5FeAA5c19f576e621d2bad9771864fe2": {
       "receivedPermissions": [
         {
@@ -1286,6 +1298,19 @@
           "role": ".operators"
         }
       ]
+    },
+    "eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "bridgedToken",
+          "l2TokenContract",
+          "messagingContract"
+        ]
+      }
+    },
+    "eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640": {
+      "unknownControl": { "unaccountedFields": ["verifier"] }
     },
     "eth:0xFF57A3bB6465501c993acF8f3b29125a862661C0": {
       "receivedPermissions": [

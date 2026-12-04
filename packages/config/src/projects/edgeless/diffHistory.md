@@ -1,3 +1,142 @@
+Generated with discovered.json: 0xaf7a81d6827307905eb5708e64a4aca7ff7d4a22
+
+# Diff at Fri, 04 Dec 2026 11:27:42 GMT:
+
+- id: 7d43ecf8
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1744201739
+- current timestamp: 1744201739
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1744201739 (main branch discovery), not current.
+
+```diff
+    contract StakingManager (eth:0x1e6d08769be5Dc83d38C64C5776305Ad6F01c227) [N/A] {
+    +++ description: Manages strategies to be used with funds forwarded from the EdgelessDeposit contract.
+      unknownControl:
++        {"unaccountedFields":["ETH_ADDRESS","owner","staker","strategies"]}
+    }
+```
+
+```diff
+    contract Outbox (eth:0x5e8749760c5051fF80b73319cCf4d05ef9959563) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract ERC20Gateway (eth:0x6a1B2ea25c3099CAFcbd4E60a3Ae251E52B69e78) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0x6B595398152999bBc759D5D8ed8169793F915488) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","nativeToken","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract EdgelessDeposit (eth:0x7E0bc314535f430122caFEF18eAbd508d62934bf) [N/A] {
+    +++ description: Receives deposits and issues ewETH tokens. Funds are forwarded to the StakingManger contract.
+      unknownControl:
++        {"unaccountedFields":["owner","stakingManager","wrappedEth"]}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x890025891508a463A636f81D2f532a97210240de) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","validatorUtils","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0x893057442A952E3254CA53d007AD6BBB502f557e) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      unknownControl:
++        {"unaccountedFields":["bridge","osp","resultReceiver","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract CustomGateway (eth:0x99790790B030CF116efed1c7577e2262072EfCc9) [orbitstack/CustomGateway] {
+    +++ description: Escrows deposited assets for the canonical bridge that are externally governed or need custom token contracts with e.g. minting rights or upgradeability.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","owner","router"]}
+    }
+```
+
+```diff
+    contract GatewayRouter (eth:0xb47D14b4282DF795E036e9Ea43E54C31FCB0eCAC) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract RenzoStrategy (eth:0xBCc1Ceb75De4BBb75918627E7CB301DF9Ccc8aF9) [N/A] {
+    +++ description: Deposits funds into the Renzo protocol.
+      unknownControl:
++        {"unaccountedFields":["ezETH","owner","renzo","stakingManager"]}
+    }
+```
+
+```diff
+    contract EthStrategy (eth:0xbD95aa0f68B95e6C01d02F1a36D8fde29C6C8e7b) [N/A] {
+    +++ description: Deposits funds into the Lido protocol.
+      unknownControl:
++        {"unaccountedFields":["owner","stakingManager"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0xc213d433802ea473e23623476b26FB12e9B4eFe6) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Inbox (eth:0xf51551afD112a50Fc5EDa0454111078fE6E6096E) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0xFa213CdA43f879FfaF17170B6E3b3AbE9900cAB1) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xFfbf2b49524e09B1F1fBcA707B830e79c68c2086) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","reader4844","rollup"]}
+    }
+```
+
 Generated with discovered.json: 0x95c8ff532805727ae4961cb29720d2108b478946
 
 # Diff at Fri, 16 Oct 2026 09:37:46 GMT:

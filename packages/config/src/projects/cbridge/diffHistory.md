@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xe670c3c9aae15f6f87046e67fb76565920ba0d9c
+
+# Diff at Fri, 04 Dec 2026 11:27:40 GMT:
+
+- id: 11f8940f
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1779355836
+- current timestamp: 1779355836
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1779355836 (main branch discovery), not current.
+
+```diff
+    contract MessageBus (eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["liquidityBridge","owner","pegBridge","pegBridgeV2","pegVault","pegVaultV2","sigsVerifier"]}
+    }
+```
+
+```diff
+    contract Sentinel (eth:0xF140024969F6c76494a78518D9a99c8776B55f70) [N/A] {
+    +++ description: The Sentinel is itself a Governor and Pauser in the bridge contracts. It allows additional Sentinel-Governors to make changes in its name that can be restricted by Guards changing the Sentinel's relaxed state.
+      unknownControl:
++        {"unaccountedFields":["governors","guards","owner","pausersPauseOnly"]}
+    }
+```
+
+```diff
+    contract SimpleGovernance (eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getVoters"]}
+    }
+```
+
 Generated with discovered.json: 0x00ee859d143454f55623b99deaf361973e8ccb3d
 
 # Diff at Fri, 16 Oct 2026 05:36:48 GMT:

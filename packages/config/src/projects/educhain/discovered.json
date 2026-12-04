@@ -1839,8 +1839,37 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 529270381 },
-  "permissionsConfigHash": "0x0ed03666dfd7fba8f703544b3538a337e41fef33ea1cb14d0c9c4a5007f768a7",
+  "permissionsConfigHash": "0xcbcc9ceac6ffecd66b9b5f6b61fe7271167fed176263a816c1f56690fb6191d3",
   "permissions": {
+    "arb1:0x2F12c50b46adB01a4961AdDa5038c0974C7C78e8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
+    "arb1:0x419e439e5c0B839d6e31d7C438939EEE1A4f4184": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
+    },
+    "arb1:0x590044e628ea1B9C10a86738Cf7a7eeF52D031B8": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "arb1:0x6339965Cb3002f5c746895e4eD895bd775dbfdf9": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
     "arb1:0x79C2abE3eBA9dc119318FdAaA48118e1CDB53F56": {
       "receivedPermissions": [
         {
@@ -2031,7 +2060,8 @@
           "from": "arb1:0xC92793985e0026583Dc70aBDFBa167b1932b834D",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "arb1:0x92D81CCc020E18C748f17178a71A7300d60c8816": {
       "receivedPermissions": [
@@ -2052,6 +2082,42 @@
         }
       ]
     },
+    "arb1:0xA3464bf0ed52cFe6676D3e34ab1F4DF53f193631": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0xC92793985e0026583Dc70aBDFBa167b1932b834D": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "stakeToken",
+          "validatorWalletCreator"
+        ]
+      }
+    },
+    "arb1:0xD36cd2624a7187ED41ec30FC1d6E6B7b3abAf251": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0xDa4ac9E9cB8Af8afBB2Df1ffe7b82efEA17ba0f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
+    },
+    "arb1:0xDd7A9dEcBB0b16B37fE6777e245b18fC0aC63759": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpartGateway", "inbox", "owner", "router"]
+      }
+    },
     "arb1:0xF4620078b10CDfD0Dc8E4BCec4250642fa5B517b": {
       "directlyReceivedPermissions": [
         {
@@ -2061,6 +2127,16 @@
           "role": ".anyTrustFastConfirmer"
         }
       ]
+    },
+    "arb1:0xaaEEAcf6bcCc50E46af95464696BB269848eaAfd": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assertionChain",
+          "excessStakeReceiver",
+          "oneStepProofEntry",
+          "stakeToken"
+        ]
+      }
     },
     "arb1:0xfB61f6Dff37F794eE56D9A1Cf4BB73f189E92399": {
       "receivedPermissions": [

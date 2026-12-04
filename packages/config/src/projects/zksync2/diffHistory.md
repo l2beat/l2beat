@@ -1,3 +1,246 @@
+Generated with discovered.json: 0x9db0d80188ffa2bb80d97bcaaac50b27b68398c4
+
+# Diff at Fri, 04 Dec 2026 11:28:00 GMT:
+
+- id: e5539136
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794319619
+- current timestamp: 1794319619
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794319619 (main branch discovery), not current.
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","owner"]}
+    }
+```
+
+```diff
+    external contract BridgeHub (eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["assetRouter","chainAssetHandler","chainRegistrationSender","chainTypeManagers","chainsCreated","getAllZKChains","l1CtmDeployer","messageRoot","sharedBridge"]}
+    }
+```
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      unknownControl:
++        {"unaccountedFields":["ROLLUP_DA_MANAGER","getBaseToken","getBridgehub","getChainTypeManager","getDAValidatorPair","getRollupDAManager","getVerifier"]}
+    }
+```
+
+```diff
+    contract L1ERC20Bridge_wstETH (eth:0x41527B2d03844dB6b0945f25702cB958b6d55989) [N/A] {
+    +++ description: Bridge for depositing wrapped stETH (Lido) to ZKsync Era. These deposits and withdrawals do not go through the shared Bridge.
+      unknownControl:
++        {"unaccountedFields":["l1Token","l2Bridge","l2Token","zkSync"]}
+    }
+```
+
+```diff
+    contract L1ERC20Bridge (eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063) [N/A] {
+    +++ description: Legacy bridge for depositing ERC20 tokens to ZKsync Era. Forwards deposits and withdrawals to the BridgeHub.
+      unknownControl:
++        {"unaccountedFields":["L1_ASSET_ROUTER","L1_NATIVE_TOKEN_VAULT","L1_NULLIFIER","l2Bridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    external contract L1AssetRouter (eth:0x8829AD80E425C646DAB305381ff105169FeEcE56) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","ERA_DIAMOND_PROXY","L1_NULLIFIER","L1_WETH_TOKEN","legacyBridge","nativeTokenVault","owner"]}
+    }
+```
+
+```diff
+    external contract L1NativeTokenVault (eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","L1_NULLIFIER","WETH_TOKEN","bridgedTokenBeacon","l1AssetTracker"]}
+    }
+```
+
+```diff
+    external contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelock","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    external contract L1Nullifier (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","MESSAGE_ROOT","l1AssetRouter","l1NativeTokenVault","legacyBridge"]}
+    }
+```
+
+```diff
+    contract EraMultisigValidator (eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d) [shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable] {
+    +++ description: A multisig wrapper around `ValidatorTimelock` that requires a threshold of approvals before batch execution can proceed, provides additional security through 2FA.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","multisigMembers","validatorTimelock"]}
+    }
+```
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER","CHAIN_TYPE_MANAGER","ERA_CHAIN_TYPE_MANAGER","L1_ASSET_ROUTER","L1_NATIVE_TOKEN_VAULT","L1_NULLIFIER","ZKSYNC_OS_CHAIN_TYPE_MANAGER"]}
+    }
+```
+
+```diff
+    contract L2SharedBridgeLegacy (zksync:0x11f943b2c77b743AB90f4A0Ae7d5A4e7FCA3E102) [N/A] {
+    +++ description: Legacy L2 bridge of ZKsync Era. Deploys the bridged tokens of legacy deposits as beacon proxies of the l2TokenBeacon.
+      unknownControl:
++        {"unaccountedFields":["l1Bridge","l1SharedBridge","l2TokenBeacon"]}
+    }
+```
+
+```diff
+    external contract (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","sharedValidatorsMember"]}
+    }
+```
+
+```diff
+    external contract (eth:0x1adF137F59949c9081157D5de1e002D1C992071F) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    external contract (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x419A453e690CEac6E57C7798a375cbB2454dd919) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_ASSET_ROUTER","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_NULLIFIER","MESSAGE_ROOT","NATIVE_TOKEN_VAULT","chainAssetHandler"]}
+    }
+```
+
+```diff
+    external contract (eth:0xBfaa733261500101996A10A231794263567d52ab) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","BRIDGEHUB","MESSAGE_ROOT"]}
+    }
+```
+
+```diff
+    external contract (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0xb1f1986c223695fb8f0f8b186e5fae92053da8bf
 
 # Diff at Thu, 03 Dec 2026 12:03:46 GMT:

@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x57ef86ac7049a99af2e9a79cc52ae2dd9fe4a049
+
+# Diff at Fri, 04 Dec 2026 11:27:57 GMT:
+
+- id: 082d6653
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796293687
+- current timestamp: 1796293687
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293687 (main branch discovery), not current.
+
+```diff
+    contract TornadoTreesV2 (eth:0x527653eA119F3E6a1F5BD18fbF4714081D7B31ce) [tornado-cash/TornadoTreesV2] {
+    +++ description: Anonymity Mining - Upgradeable batch-based Tornado Trees contract that reuses legacy tree state, queues new leaves from the newer proxy, and accepts batched root updates proven by a verifier.
+      unknownControl:
++        {"unaccountedFields":["tornadoProxy","tornadoTreesV1","treeUpdateVerifier"]}
+    }
+```
+
+```diff
+    contract RelayerRegistry (eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2) [tornado-cash/RelayerRegistry] {
+    +++ description: Upgradeable registry of relayers, their worker addresses and their staked TORN. The app lists the relayers registered here, while the pools pay any relayer a withdrawal names.
+      unknownControl:
++        {"unaccountedFields":["ens","feeManager","registeredRelayers","staking","torn","tornadoRouter"]}
+    }
+```
+
+```diff
+    contract TornadoStakingRewards (eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29) [tornado-cash/TornadoStakingRewards] {
+    +++ description: Staking contract that escrows TORN staked by relayers. With time, their stake is subtracted from for being officially registered as relayers and receiving fees from each withdrawal, and is redirected as TORN rewards for governance participants who are locking their TORN for voting/staking.
+      unknownControl:
++        {"unaccountedFields":["relayerRegistry","torn"]}
+    }
+```
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      unknownControl:
++        {"unaccountedFields":["Staking","appEnsResolver","gasCompensationVault","returnMultisigAddress","torn","userVault"]}
+    }
+```
+
+```diff
+    contract FeeManager (eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7) [tornado-cash/FeeManager] {
+    +++ description: Upgradeable fee manager that derives relayer burn fees for each Tornado instance from registry settings and Uniswap TWAP data.
+      unknownControl:
++        {"unaccountedFields":["feeDeviations","registry","torn"]}
+    }
+```
+
+```diff
+    contract InstanceRegistry (eth:0xB20c66C4DE72433F3cE747b58B86830c459CA911) [tornado-cash/InstanceRegistry] {
+    +++ description: Upgradeable registry of supported Tornado Cash pool instances and their mutable per-instance fee and routing configuration.
+      unknownControl:
++        {"unaccountedFields":["getAllInstanceAddresses","getAllInstances","router"]}
+    }
+```
+
 Generated with discovered.json: 0x9e17cced713511fe66bd07fb4ef4f4070bd2933f
 
 # Diff at Thu, 03 Dec 2026 10:29:58 GMT:

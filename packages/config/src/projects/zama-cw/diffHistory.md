@@ -1,3 +1,470 @@
+Generated with discovered.json: 0x2d3a69833ce92e02d59ed92f152c32e0103c642c
+
+# Diff at Fri, 04 Dec 2026 11:27:59 GMT:
+
+- id: d53d3024
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796203565
+- current timestamp: 1796203565
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203565 (main branch discovery), not current.
+
+```diff
+    contract ConfidentialSteakUSDTWrapper (eth:0x1F6A937119c0c34Db0a2c4F000386a3BfD4A9e73) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDCpWrapper (eth:0x2ebBd099f66b0ca94DD82B4c06fe3eEf6AFf853c) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ZamaDeFiGovCore (eth:0x31bBD7a242A38372DE92CA304fE29C12C90A382C) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      unknownControl:
++        {"unaccountedFields":["$activePermissions","publicProposalCreators","publicProposalExecutors"]}
+    }
+```
+
+```diff
+    contract ZamaDeFiMultisig (eth:0x37c8bfa303f173350eefCB6D4a995E68FFbdF3FD) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract ConfidentialBridge (eth:0x38Ee554f5D9018e802814fD3A1EAF0BE904537C7) [zama/ConfidentialBridge] {
+    +++ description: LayerZero application that moves ciphertext handles between FHEVM host chains. A sender needs ACL rights on every handle it sends, and the receiving bridge derives new handles on its chain. The bridge holds no tokens and exchanges messages only with the peers its owner sets. Its owner is always the ACL owner.
+      unknownControl:
++        {"unaccountedFields":["endpoint","getACLAddress"]}
+    }
+```
+
+```diff
+    contract HCULimit (eth:0x3b4da65e45Fda2CAa0285A735ab4361a44F171E2) [zama/ZamaHCULimit_v0_5_0] {
+    +++ description: Tracks and enforces per-transaction and per-block homomorphic computation unit limits for FHEVM operation requests. v0.3.0 adds pricing for the fheSum and fheIsIn operations. v0.5.0 adds a computation allowlist: while it is activated, FHE operations revert for callers that are not listed.
+      unknownControl:
++        {"unaccountedFields":["aclAddress","getFHEVMExecutorAddress"]}
+    }
+```
+
+```diff
+    contract ConfidentialYzPRVTWrapper (eth:0x4Ee9f7127989cACE1929217190C098b7499e8d4E) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialRoxUSDCyWrapper (eth:0x4FCCF8046FB7FB7AB76321BD39C27453e396B88f) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialBbqUSDCWrapper (eth:0x501b014f86a73A7199E00cB31C0e9565Ac51e51B) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDTpWrapper (eth:0x63a60aCC304b84eF829b263f28e7b636Bf77d45A) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialSteakcUSDCWrapper (eth:0x66Bf74E96900D1a19c7070D939D124f2F565C458) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract Staking (Coprocessor) (eth:0x7147485b892158f2B875f7aC5Ea48A9937C66AE8) [zama/ProtocolStaking] {
+    +++ description: Staking contract that escrows ZAMA, issues non-transferable staked voting tokens, and mints protocol rewards to eligible stakers at a configurable reward rate.
+      unknownControl:
++        {"unaccountedFields":["accessControl","stakingToken"]}
+    }
+```
+
+```diff
+    contract ConfidentialSatcUSDCWrapper (eth:0x724E28b71C689B005fC245E047487a892c68bDB2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialXAUTWrapper (eth:0x73cc9aF9d6BEFdb3c3fAf8a5E8c05Cb95FdaEEf1) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialFAUSDeWrapper (eth:0x76A3f985315aAc9789Cb5BF8A5bb83BFF55FD5a6) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract KMSVerifier (eth:0x77627828a55156b04Ac0DC0eb30467f1a552BB03) [zama/ZamaKMSVerifier_v0_4_0] {
+    +++ description: Ethereum host-chain verifier for public decryption results produced through the Zama Gateway Decryption contract. Since v0.3.0 it is a stateless proof checker: KMS signer sets and thresholds are read from the ProtocolConfig contract, and confidential token wrappers accept a decrypted value when it is signed by the threshold of the current or any explicitly selected non-destroyed KMS context. v0.4.0 also accepts proofs whose extra data names a key epoch beside the KMS context.
+      unknownControl:
++        {"unaccountedFields":["eip712Domain","gatewayDecryption","getKmsSigners","getProtocolConfigAddress","protocolConfig"]}
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDCsWrapper (eth:0x77F8207ee451441336538bA07a2F425780dED8DB) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialBbqUSDTWrapper (eth:0x80Ae7dbCe3c1696d3eeD04Ec8348c3C432322273) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialZAMAWrapper (eth:0x80CB147Fd86dC6dEe3Eee7e4Cee33d1397d98071) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialBRONWrapper (eth:0x85dE671c3bec1aDeD752c3Cea943521181C826bc) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialPENDLEWrapper (eth:0x8900123F7e17709C1D80eda1E611A9503Cf1B3df) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialSwap (eth:0x8Fe22dC7e624c02b1805d41E09741490E1018C01) [zama/ConfidentialSwap] {
+    +++ description: Request-for-quote protocol for swaps between confidential tokens. A maker escrows an encrypted intent that hides the real order among candidate orders, whitelisted market makers quote every candidate in a sealed-bid auction, and the revealed winner settles within the settlement window or the maker reclaims the escrow.
+      unknownControl:
++        {"unaccountedFields":["accessControl","feeRecipient","getEscrowFactory","marketMakerDecryptionAccess"]}
+    }
+```
+
+```diff
+    contract ConfidentialPAPYWrapper (eth:0x9ABb8f3dC2863B1F108DeD7ea41902fEF6732A8c) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialFcUSDTWrapper (eth:0xA28A369Df348ac232E4DAF7B0Ef90280d8707D7F) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialPPLUSWrapper (eth:0xa7B2F4C31e71E4cD95e457EcbBaF4F7710AE3D2C) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialTGBPWrapper (eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialUSDTWrapper (eth:0xAe0207C757Aa2B4019Ad96edD0092ddc63EF0c50) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialRoxcUSDCWrapper (eth:0xB1B18Ad1F16D744c470cb6B09Cb826AfFcc9EB30) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ZamaGovCore (eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      unknownControl:
++        {"unaccountedFields":["$activePermissions","publicProposalCreators","publicProposalExecutors"]}
+    }
+```
+
+```diff
+    contract ConfidentialPendleUSDCWrapper (eth:0xb6e5299fc56053DD5440104Fd6Fd2A3CD064edbC) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialBbqTGBPWrapper (eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialArmUSDTsWrapper (eth:0xbaC6DeDf2C10D6D381F9DBd9EFd69D93FfCef50B) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ZamaGovMultisigB (eth:0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract ConfidentialNOPALWrapper (eth:0xBf8E1DBD6564dccCCB81A23438a92794E129ECFf) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ACL (eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6) [zama/ZamaACL_v0_5_0] {
+    +++ description: Ethereum host-chain access-control registry for encrypted handles, storing handle allowances and delegation state for ciphertext references. Its public-decryption and user-delegation events are mirrored into the Gateway MultichainACL by coprocessor consensus. Since v0.4.0 users can delegate user decryption of their handles across all app contracts at once via a wildcard delegation. Since v0.5.0 the ConfidentialBridge can grant transient access to handles like the FHEVMExecutor, and an account can record a cutoff that invalidates its earlier decryption signatures, which no contract here reads.
+      unknownControl:
++        {"unaccountedFields":["WILDCARD_DELEGATION_ADDRESS","getConfidentialBridgeAddress","getFHEVMExecutorAddress","getPauserSetAddress"]}
+    }
+```
+
+```diff
+    contract ConfidentialEEARNWrapper (eth:0xCB3435eB17c3E78c79DF5896462fb85DFe640cd5) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract InputVerifier (eth:0xCe0FC2e05CFff1B719EFF7169f7D80Af770c8EA2) [zama/ZamaInputVerifier] {
+    +++ description: Ethereum host-chain verifier for encrypted input attestations produced by the Zama Gateway InputVerification contract. The FHEVMExecutor calls it before accepting user-provided ciphertext handles.
+      unknownControl:
++        {"unaccountedFields":["eip712Domain","gatewayInputVerification"]}
+    }
+```
+
+```diff
+    contract FHEVMExecutor (eth:0xD82385dADa1ae3E969447f20A3164F6213100e75) [zama/ZamaFHEVMExecutor_v0_6_0] {
+    +++ description: FHEVM executor that accepts encrypted operation requests, accounts for computation usage, and stores ciphertext handles for operation results. v0.5.0 rejects plaintext scalar operands and trivial-encryption inputs that do not fit their FHE type, checks division by zero in the shared binary-operation path, and adds a checkHandleType view that asserts the type of an initialized handle. v0.6.0 adds the fheMulDiv operation.
+      unknownControl:
++        {"unaccountedFields":["getACLAddress","getHCULimitAddress","getInputVerifierAddress"]}
+    }
+```
+
+```diff
+    contract ConfidentialWBTCWrapper (eth:0xd86aE89C089B380f064Fe01899B4071F1eb6Bb3d) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialWETHWrapper (eth:0xda9396b82634Ea99243cE51258B6A5Ae512D4893) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ZamaGovMultisigA (eth:0xE43c73aAb2b6aBBad6d0461997ce1cfea5ABe66f) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract ConfidentialUSDCWrapper (eth:0xe978F22157048E5DB8E5d07971376e86671672B2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract Staking (KMS) (eth:0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab) [zama/ProtocolStaking] {
+    +++ description: Staking contract that escrows ZAMA, issues non-transferable staked voting tokens, and mints protocol rewards to eligible stakers at a configurable reward rate.
+      unknownControl:
++        {"unaccountedFields":["accessControl","stakingToken"]}
+    }
+```
+
+```diff
+    contract ConfidentialAUSDWrapper (eth:0xEa9A15A29DD180c40442142CaeEfC491d37bfDB2) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialTokenWrappersRegistry (eth:0xeb5015fF021DB115aCe010f23F55C2591059bBA0) [zama/ConfidentialTokenWrappersRegistry] {
+    +++ description: Registry for Zama confidential token wrappers.
+      unknownControl:
++        {"unaccountedFields":["confidentialTokens","getTokenConfidentialTokenPairs"]}
+    }
+```
+
+```diff
+    contract ConfidentialRe7coUSDCWrapper (eth:0xeFA9c986810E848aB3284dE7D19884E3096CC0E0) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract KMSGeneration (eth:0xf102cC9A9D2174630c394f5b7B7D63104E348daa) [zama/ZamaKMSGeneration_v0_2_0] {
+    +++ description: Orchestrates FHE key and CRS generation on the Ethereum host chain, taking over the workflows removed from the Gateway KMSGeneration in v0.5.0. The ACL owner triggers and aborts generations; KMS node transaction senders registered in ProtocolConfig submit EIP-712-signed responses that activate a key or CRS once the ProtocolConfig key-generation threshold is reached. v0.2.0 binds each request to the current KMS context and epoch and lists the completed key and CRS ids.
+      unknownControl:
++        {"unaccountedFields":["protocolConfig"]}
+    }
+```
+
+```diff
+    contract ConfidentialArmcWBTCWrapper (eth:0xF921A5B0634f4236B21A4e948317abf9a2E86B6f) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract ConfidentialNvHOMEWrapper (eth:0xFcAbd11434e98cEDB57e4B3416189f600A509E2E) [zama/ConfidentialWrapper] {
+    +++ description: ERC-20 wrapper that escrows an underlying token and issues confidential balances. It supports encrypted transfers, wrapping, unwrapping, local blocking, optional underlying-token denylist checks, owner-managed observers with wildcard decryption access, and pausing.
+      unknownControl:
++        {"unaccountedFields":["fheAcl","fheCoprocessor","fheKmsVerifier","underlying"]}
+    }
+```
+
+```diff
+    contract MultichainACL (zama:0x055d9FD50a612A9027716ec8db663E7D68562468) [zama/MultichainACL] {
+    +++ description: Gateway-side ACL mirror that records coprocessor consensus for host-chain public decryption permissions, account handle allowances, and delegated user-decryption access. For Ethereum, it mirrors ACL events emitted by the L1 ACL contract registered in GatewayConfig.
+      unknownControl:
++        {"unaccountedFields":["gatewayConfig"]}
+    }
+```
+
+```diff
+    contract Decryption (zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) [zama/Decryption_v0_6_0] {
+    +++ description: Gateway contract that orchestrates public and user decryption requests and checks committed ciphertext material. Each request pins a KMS context at request time (explicitly through extraData or the then-current context) and rejects unknown or destroyed contexts; responses must reference the pinned context. Requests recorded before v0.5.0 fall back to the context declared by each response. KMS nodes enforce host-chain ACL state offchain, and Ethereum KMSVerifier verifies public results against this contract's EIP-712 domain. v0.6.0 adds a unified user decryption request that covers direct and delegated access: the contract checks its format and no signature, and leaves the signature and ACL checks to the KMS nodes.
+      unknownControl:
++        {"unaccountedFields":["gatewayCiphertextCommits","gatewayConfig","gatewayMultichainACL","gatewayProtocolPayment"]}
+    }
+```
+
+```diff
+    contract KMSGeneration (zama:0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3) [zama/KMSGeneration_v0_5_0] {
+    +++ description: View-only gateway contract retaining historical queries for previously generated FHE keys and CRS materials. All state-changing key-generation, CRS-generation, PRSS, and key-resharing workflows were removed in v0.5.0 after their move to Ethereum.
+      unknownControl:
++        {"unaccountedFields":["gatewayConfig"]}
+    }
+```
+
+```diff
+    contract ProtocolPayment (zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) [zama/ProtocolPayment] {
+    +++ description: Gateway fee contract that charges ZAMA fees for encrypted input verification, public decryption, and user decryption requests, then forwards the collected fees to the configured fee burner sender.
+      unknownControl:
++        {"unaccountedFields":["decryption","feesSenderToBurner","gatewayConfig","inputVerification","zamaOFT"]}
+    }
+```
+
+```diff
+    contract InputVerification (zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287) [zama/InputVerification_v0_5_0] {
+    +++ description: Gateway contract that receives encrypted input verification requests from registered and enabled host chains, collects coprocessor responses, and emits a threshold-signed attestation once coprocessor consensus is reached. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single response finalizes verification or rejection and the attestation carries only its signature. Ethereum InputVerifier verifies attestations against this contract's EIP-712 domain.
+      unknownControl:
++        {"unaccountedFields":["gatewayConfig","gatewayProtocolPayment"]}
+    }
+```
+
+```diff
+    contract CiphertextCommits (zama:0xd82cF70FC102028cd01acB87D0E107780ae4F41F) [zama/CiphertextCommits_v0_5_0] {
+    +++ description: Gateway contract that stores ciphertext and SNS ciphertext digests after coprocessor consensus, allowing decryption requests to reference committed ciphertext material. Digests referencing unregistered or disabled host chains are rejected. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single submission commits the material on its own.
+      unknownControl:
++        {"unaccountedFields":["gatewayConfig"]}
+    }
+```
+
+```diff
+    contract GatewayConfig (zama:0xDE537Be194777A56f8B19d14079E6a78249390ab) [zama/GatewayConfig_v0_7_0] {
+    +++ description: Central configuration contract for the Zama Gateway. A KMS context snapshots node transaction senders, signers, and workflow thresholds; the owner can create new contexts, retune the thresholds of any live context, and destroy non-current contexts, which immediately invalidates them for decryption. Registered host chains can be disabled, re-enabled, or removed by the owner. Since v0.7.0 the owner can designate a priority coprocessor transaction sender whose single response finalizes coprocessor consensus in InputVerification and CiphertextCommits, making the coprocessor majority threshold inert, and coprocessor set and threshold updates are applied live without pausing InputVerification.
+      unknownControl:
++        {"unaccountedFields":["decryption","ethereumHostChains","gatewayPauserSet","getHostChains","inputVerification"]}
+    }
+```
+
 Generated with discovered.json: 0xe07e3bb15b7aa2aa866292c65ca8ff1dffa96bd9
 
 # Diff at Wed, 02 Dec 2026 09:34:40 GMT:

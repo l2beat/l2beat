@@ -1,3 +1,134 @@
+Generated with discovered.json: 0x523245093823f00f8618c3d304e89dff14e9f3fa
+
+# Diff at Fri, 04 Dec 2026 11:27:54 GMT:
+
+- id: 1397acbc
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794829337
+- current timestamp: 1794829337
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794829337 (main branch discovery), not current.
+
+```diff
+    contract OPSuccinctL2OutputOracle (eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481) [succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. The SuccinctL2OutputOracle modifies the L2OutputOracle to support whenNotOptimistic mode, in which a validity proof can be passed as input argument to the proposeL2Output function.
+      unknownControl:
++        {"unaccountedFields":["CHALLENGER","verifier"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf) [opstack/SystemConfig_v1_4_0_mantle] {
+    +++ description: Contains configuration parameters such as the batch submitter (Sequencer) address, the L2 gas limit, the unsafe block signer address and the Arsia fee/gas mechanics (base/blob scalars, EIP-1559 params, minimum base fee, DA footprint gas scalar and EIP-7706-style operator fee).
+      unknownControl:
++        {"unaccountedFields":["sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x65331ff6F8B0fc2612F2a0deBD9d04Fce60a447F) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 1d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x676A795fe6E43C17c668de16730c3F690FEB7120) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS","OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS","MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS","L2_ORACLE","SYSTEM_CONFIG","l2Sender"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xca35F8338054739D138884685e08b39EE2217794) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract L2CrossDomainMessenger (mantle:0x4200000000000000000000000000000000000007) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS","OTHER_MESSENGER","l1CrossDomainMessenger"]}
+    }
+```
+
+```diff
+    contract L2StandardBridge (mantle:0x4200000000000000000000000000000000000010) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS","MESSENGER","OTHER_BRIDGE","l1TokenBridge","messenger"]}
+    }
+```
+
+```diff
+    contract SequencerFeeVault (mantle:0x4200000000000000000000000000000000000011) [opstack/Layer2/SequencerFeeVault_mantle] {
+    +++ description: Collects the sequencer fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      unknownControl:
++        {"unaccountedFields":["RECIPIENT"]}
+    }
+```
+
+```diff
+    contract L2ToL1MessagePasser (mantle:0x4200000000000000000000000000000000000016) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["L1_MNT_ADDRESS"]}
+    }
+```
+
+```diff
+    contract BaseFeeVault (mantle:0x4200000000000000000000000000000000000019) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the EIP-1559 base fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      unknownControl:
++        {"unaccountedFields":["RECIPIENT"]}
+    }
+```
+
+```diff
+    contract L1FeeVault (mantle:0x420000000000000000000000000000000000001A) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the L1 data portion of the L2 transaction fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      unknownControl:
++        {"unaccountedFields":["RECIPIENT"]}
+    }
+```
+
+```diff
+    contract OperatorFeeVault (mantle:0x420000000000000000000000000000000000001b) [opstack/Layer2/BaseFeeVault_mantle] {
+    +++ description: Collects the operator fees, which anyone can withdraw as MNT to the recipient on L1 once the minimum withdrawal amount is reached.
+      unknownControl:
++        {"unaccountedFields":["RECIPIENT"]}
+    }
+```
+
 Generated with discovered.json: 0x8e9f915e2c78ee1a69278375cf085dca3e2613a5
 
 # Diff at Thu, 03 Dec 2026 12:03:37 GMT:

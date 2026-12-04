@@ -3863,8 +3863,13 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26478280 },
-  "permissionsConfigHash": "0xb4e16bbcf8d5224d3b1a2995c070523fb79823fdd62266fbf8ce5004f1998afd",
+  "permissionsConfigHash": "0x6a9088cec55143e88b1ce245d7156e65bd99a3ccb2f201fc8464bd90fb2b7051",
   "permissions": {
+    "eth:0x048D0cfF3F0729117F44da6494Dbf4d78e593D95": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
+    },
     "eth:0x08F9F14fF43E112B18c96f0986F28Cb1878f1D11": {
       "receivedPermissions": [
         {
@@ -3874,6 +3879,16 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x091dF5E1284E49fA682407096aD34cfD42B95B72": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "l1Token",
+          "l2Token",
+          "l2TokenBridge",
+          "messenger"
+        ]
+      }
     },
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       "directlyReceivedPermissions": [
@@ -3889,7 +3904,14 @@
           "description": "add/remove verifiers and the selectors they are mapped to.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "callsExecuted",
+          "callsScheduled"
+        ]
+      }
     },
     "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0": {
       "directlyReceivedPermissions": [
@@ -3944,7 +3966,40 @@
           "from": "eth:0xE3d981643b806FB8030CDB677D6E60892E547EdA",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x3F6cE1b36e5120BBc59D0cFe8A5aC8b6464ac1f7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x5557408ab14013ce9Dbb300dE0D87D386BB09cb6": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "eth:0x5fF93263D5181b2A826f8c51d54BC0da2d20D50a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x7cB1022D30b9860C36b243E7B181A1d46f618C69": {
       "receivedPermissions": [
@@ -3961,6 +4016,52 @@
           "role": ".vanguard"
         }
       ]
+    },
+    "eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "game1",
+          "game1337",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
+    },
+    "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E": {
       "receivedPermissions": [
@@ -4096,6 +4197,34 @@
         }
       ]
     },
+    "eth:0xC9AC21AcD8696B64270716528bF83630Ea7a293c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xE3d981643b806FB8030CDB677D6E60892E547EdA": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
     "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412": {
       "receivedPermissions": [
         {
@@ -4185,6 +4314,9 @@
           "role": ".Executor"
         }
       ]
+    },
+    "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d": {
+      "unknownControl": { "unaccountedFields": ["RISC_ZERO_VERIFIER"] }
     },
     "eth:0xa70ddfb3e00fCFD083E64B200FE867104f703E1c": {
       "directlyReceivedPermissions": [

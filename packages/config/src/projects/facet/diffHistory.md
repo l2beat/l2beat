@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x29e53d9084490a2a6d36dcbb207970e793a62641
+
+# Diff at Fri, 04 Dec 2026 11:27:43 GMT:
+
+- id: b87dd1e3
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795535453
+- current timestamp: 1795535453
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795535453 (main branch discovery), not current.
+
+```diff
+    contract FacetSafeModule (eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF) [facet/FacetSafeModule] {
+    +++ description: Module that allows the Safe to send Facet transactions.
+      unknownControl:
++        {"unaccountedFields":["facetProxyAddress"]}
+    }
+```
+
 Generated with discovered.json: 0x82165d8209e51f8bc89149ed67bbbc108936ebfc
 
 # Diff at Tue, 24 Nov 2026 15:53:22 GMT:

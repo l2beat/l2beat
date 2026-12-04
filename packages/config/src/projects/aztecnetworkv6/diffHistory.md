@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x6e765cc644a7e1bcf5056953ca8f68c4cfa9a1c4
+
+# Diff at Fri, 04 Dec 2026 11:27:51 GMT:
+
+- id: e4045ded
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    external contract Governance (eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    contract SlashingProposer (eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295) [aztecnetwork/SlashingProposer] {
+    +++ description: Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.
+      unknownControl:
++        {"unaccountedFields":["INSTANCE","SLASHER","SLASH_PAYLOAD_IMPLEMENTATION"]}
+    }
+```
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","getEpochProofVerifier","getEscapeHatch","getFeeAsset","getFeeAssetPortal","getGSE","getInbox","getOutbox","getProtocolFeeRecipient","getRewardBooster","getRewardConfig","getRewardDistributor","getSequencerRewardCalculator","getStakingAsset"]}
+    }
+```
+
+```diff
+    external contract (eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    external contract (eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["GSE","REGISTRY","getGovernance","getInstance"]}
+    }
+```
+
+```diff
+    external contract (eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ATP_REGISTRY","owner"]}
+    }
+```
+
 Generated with discovered.json: 0x5b87b7fc65a474c3ddf018f7bcd7aca830482513
 
 # Diff at Mon, 23 Nov 2026 13:15:02 GMT:

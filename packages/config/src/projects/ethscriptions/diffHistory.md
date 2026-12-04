@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x919e9eb5031a40ce24f081c5e08e7483b1095792
+
+# Diff at Fri, 04 Dec 2026 11:27:42 GMT:
+
+- id: cadc6d69
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1769601454
+- current timestamp: 1769601454
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1769601454 (main branch discovery), not current.
+
+```diff
+    contract Ethscriptions (ethscr:0x3300000000000000000000000000000000000001) [N/A] {
+    +++ description: Core Ethscriptions NFT contract that manages ethscription ownership and metadata on L2.
+      unknownControl:
++        {"unaccountedFields":["prover"]}
+    }
+```
+
 Generated with discovered.json: 0x3240102c12469192e715ac5c07fa541b3793a835
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

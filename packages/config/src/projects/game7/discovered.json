@@ -2099,7 +2099,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 423632297 },
-  "permissionsConfigHash": "0x1e6f3e9163e0866d27c2d45d0b2dd27160c63f7f47e78542358f5233c3dfe37f",
+  "permissionsConfigHash": "0x55afddb98edd0ca919823aa14433b8d53f0887c08096fa951cbbe8c72b911527",
   "permissions": {
     "arb1:0x026919DbCFab70a2A45775088C933331A7B25Ac6": {
       "receivedPermissions": [
@@ -2175,6 +2175,19 @@
         }
       ]
     },
+    "arb1:0x20aD3d835e152F25Bf8c7B6fbC31adD32393559e": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0x336dD5a1aB948058E4c699fD7732c2AA78C10d90": {
       "receivedPermissions": [
         {
@@ -2193,6 +2206,23 @@
           "role": "admin"
         }
       ]
+    },
+    "arb1:0x404922a9B29b4a5205a6074AbA31A7392BD28944": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l1USDC",
+          "owner",
+          "router"
+        ]
+      }
+    },
+    "arb1:0x4066F7e44B76Cd4b745C7c8913F21A19a32044a1": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "arb1:0x4cFe930c5B2F03Cf81B44D2e62297beb79222B68": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0x4e597125DB0aDC355F084d09B945DBfc6B8e9BE5": {
       "receivedPermissions": [
@@ -2233,6 +2263,20 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "arb1:0x60DAdF13101C66F14C958E9141498b0C0eaE0773": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
     },
     "arb1:0x6963d94D76D5315158B47DE0B0Ce1fd6E0F61bcB": {
       "receivedPermissions": [
@@ -2396,6 +2440,26 @@
         }
       ]
     },
+    "arb1:0x8098247EE48ee54ADD4Feda2F93b3bA0d014d4c7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
+    },
+    "arb1:0x832CF28be3042b6F60D7225E393E924D7f0936F6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0x83433d51B327392aA694455231D2db092eE2A5Db": {
       "receivedPermissions": [
         {
@@ -2424,7 +2488,8 @@
           "from": "arb1:0x60DAdF13101C66F14C958E9141498b0C0eaE0773",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "arb1:0x936cCC684c091b20806fA3C6668F7F1fD2B3C772": {
       "receivedPermissions": [
@@ -2435,6 +2500,9 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "arb1:0xB1146A7eb098ECF46e8AAf695f4A960A963948d6": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
     },
     "arb1:0xB180d28c01D3248C3fa88d67154a5070e5039135": {
       "receivedPermissions": [
@@ -2595,6 +2663,16 @@
         }
       ]
     },
+    "arb1:0xe41363751bd1C305384375F428585C20e3dF516A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
+    },
     "arb1:0xe7685c09633B47Fe123ff47ebeA903C3763924a2": {
       "receivedPermissions": [
         {
@@ -2614,6 +2692,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "arb1:0xfbe537816d181888fAbE52338a5D921eE131E9Db": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0xfe7C286480C7ff638319f8Aa1A97D224d82A55C6": {
       "receivedPermissions": [

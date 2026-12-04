@@ -734,7 +734,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 24016547 },
-  "permissionsConfigHash": "0x30e8e53be9ea2144a7605b030c253fda4d6e0ecf21a570dfe7ebf580d6988cc5",
+  "permissionsConfigHash": "0xeedc59e45593da0ef824bd29169aee39ce8ce395e2b78495b66e7ead0580ca18",
   "permissions": {
     "eth:0x07a00a617e1DaB02Aa31887Eb5d521d4529a32E3": {
       "receivedPermissions": [
@@ -748,7 +748,30 @@
           "from": "eth:0xA68D85dF56E733A06443306A095646317B5Fa633",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["owner"] }
+    },
+    "eth:0x15468b45eD46C8383F5c0b1b6Cf2EcF403C2AeC2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getBootCoordinator",
+          "governanceAddress",
+          "hermezRollup",
+          "tokenHEZ"
+        ]
+      }
+    },
+    "eth:0xA68D85dF56E733A06443306A095646317B5Fa633": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "hermezAuctionContract",
+          "hermezGovernanceAddress",
+          "rollupVerifiers",
+          "tokenHEZ",
+          "withdrawDelayerContract",
+          "withdrawVerifier"
+        ]
+      }
     }
   }
 }

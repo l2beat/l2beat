@@ -5436,8 +5436,49 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26430603 },
-  "permissionsConfigHash": "0x9497a454e9f3bedc1beca407a72d3cb189378eeb3c9621b63f5a3646b61b33de",
+  "permissionsConfigHash": "0xb8545da710c464395e702cb0029e1ab3a2b2f79905712c26fca1cdc6235589ea",
   "permissions": {
+    "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "nodeOperatorManager",
+          "roleRegistry",
+          "stakingManagerContractAddress",
+          "treasury"
+        ]
+      }
+    },
+    "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "auctionManager",
+          "etherFiNodesManager",
+          "etherFiOracle",
+          "liquidityPool",
+          "priorityWithdrawalQueue",
+          "roleRegistry",
+          "stakingManager",
+          "withdrawRequestNft"
+        ]
+      }
+    },
+    "eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "eigenLayerDelegationManager",
+          "eigenLayerStrategyManager",
+          "etherFiRedemptionManager",
+          "lido",
+          "lidoWithdrawalQueue",
+          "liquidityPool",
+          "liquifier",
+          "rateLimiter",
+          "rewardsCoordinator",
+          "roleRegistry"
+        ]
+      }
+    },
     "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a": {
       "directlyReceivedPermissions": [
         {
@@ -5446,7 +5487,17 @@
           "description": "change the beacon implementation.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "avsDirectory",
+          "avsNodeRunner",
+          "delegationManager",
+          "ecdsaSigner",
+          "roleRegistry",
+          "upgradableBeacon"
+        ]
+      }
     },
     "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d": {
       "directlyReceivedPermissions": [
@@ -5456,7 +5507,19 @@
           "description": "change the beacon implementation.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "auctionManager",
+          "depositContractEth2",
+          "etherFiNodeBeacon",
+          "etherFiNodesManager",
+          "getEtherFiNodeBeacon",
+          "implementation",
+          "liquidityPool",
+          "roleRegistry"
+        ]
+      }
     },
     "eth:0x2aCA71020De61bb532008049e1Bd41E451aE8AdC": {
       "receivedPermissions": [
@@ -5474,6 +5537,133 @@
           "role": ".proposers"
         }
       ]
+    },
+    "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "etherFiAdminContract",
+          "etherFiRedemptionManager",
+          "feeRecipient",
+          "liquifier",
+          "membershipManager",
+          "nodesManager",
+          "priorityWithdrawalQueue",
+          "roleRegistry",
+          "stakingManager",
+          "withdrawRequestNFT"
+        ]
+      }
+    },
+    "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "liquidityPool",
+          "roleRegistry",
+          "weETH"
+        ]
+      }
+    },
+    "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "liquidityPool",
+          "rateLimiter",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "liquidityPool",
+          "membershipNFT",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e": {
+      "unknownControl": { "unaccountedFields": ["roleRegistry"] }
+    },
+    "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18": {
+      "unknownControl": { "unaccountedFields": ["roleRegistry"] }
+    },
+    "eth:0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41": {
+      "unknownControl": {
+        "unaccountedFields": ["etherFiAdmin", "roleRegistry"]
+      }
+    },
+    "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9": {
+      "unknownControl": { "unaccountedFields": ["revokeAdmin"] }
+    },
+    "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8": {
+      "unknownControl": {
+        "unaccountedFields": ["eETH", "roleRegistry", "weETH"]
+      }
+    },
+    "eth:0x6Db24Ee656843E3fE03eb8762a54D86186bA6B64": {
+      "unknownControl": {
+        "unaccountedFields": ["endpoint", "oftAdapter", "token"]
+      }
+    },
+    "eth:0x73f7b1184B5cD361cC0f7654998953E2a251dd58": {
+      "unknownControl": {
+        "unaccountedFields": ["liquidityPool", "roleRegistry", "treasury"]
+      }
+    },
+    "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "etherFiAdmin",
+          "liquidityPool",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0x89E45081437c959A827d2027135bC201Ab33a2C8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "liquidityPool",
+          "recipientAddress",
+          "rewardTokenAddress",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BEACON_ETH_STRATEGY_ADDRESS",
+          "rateLimiter",
+          "roleRegistry",
+          "stakingManager"
+        ]
+      }
+    },
+    "eth:0x9A8c5046a290664Bf42D065d33512fe403484534": {
+      "unknownControl": { "unaccountedFields": ["ETH_ADDRESS", "roleRegistry"] }
+    },
+    "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "etherfiRestaker",
+          "l1SyncPool",
+          "lido",
+          "lidoWithdrawalQueue",
+          "liquidityPool",
+          "roleRegistry",
+          "stEthPriceFeed",
+          "stEth_Eth_Pool"
+        ]
+      }
     },
     "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761": {
       "directlyReceivedPermissions": [
@@ -5518,6 +5708,29 @@
         }
       ]
     },
+    "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "liquidityPool",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0xD789870beA40D056A4d26055d0bEFcC8755DA146": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "_roleRegistry",
+          "endpoint",
+          "getEEth",
+          "getLiquifier",
+          "getLockBox",
+          "getTokenOut",
+          "owner"
+        ]
+      }
+    },
     "eth:0xDBf6bE120D4dc72f01534673a1223182D9F6261D": {
       "directlyReceivedPermissions": [
         {
@@ -5527,6 +5740,34 @@
         }
       ]
     },
+    "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ETH_ADDRESS",
+          "blacklister",
+          "eEth",
+          "etherFiRestaker",
+          "lido",
+          "liquidityPool",
+          "priorityWithdrawalQueue",
+          "roleRegistry",
+          "stEthPriceFeed",
+          "treasury",
+          "weEth"
+        ]
+      }
+    },
+    "eth:0xFbfe6b9cEe0E555Bad7e2E7309EFFC75200cBE38": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "liquidityPool",
+          "roleRegistry",
+          "weETH"
+        ]
+      }
+    },
     "eth:0xa9E9bBf04F95688D7fd82036f83544630E463CAc": {
       "directlyReceivedPermissions": [
         {
@@ -5535,6 +5776,19 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xb49e4420eA6e35F98060Cd133842DbeA9c27e479": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "liquidityPool",
+          "membershipManager",
+          "roleRegistry"
+        ]
+      }
+    },
+    "eth:0xcd2eb13D6831d4602D80E5db9230A57596CDCA63": {
+      "unknownControl": { "unaccountedFields": ["endpoint", "owner", "token"] }
     },
     "eth:0xcdd57D11476c22d265722F68390b036f3DA48c21": {
       "receivedPermissions": [
@@ -5615,6 +5869,26 @@
           "role": ".proposers"
         }
       ]
+    },
+    "eth:0xcfC6d9Bd7411962Bfe7145451A7EF71A24b6A7A2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blacklister",
+          "eETH",
+          "liquidityPool",
+          "liquifier",
+          "roleRegistry",
+          "stETH",
+          "wETH",
+          "weETH",
+          "wstETH"
+        ]
+      }
+    },
+    "eth:0xd5edf7730ABAd812247F6F54D7bd31a52554e35E": {
+      "unknownControl": {
+        "unaccountedFields": ["auctionManagerContractAddress", "roleRegistry"]
+      }
     },
     "eth:0xf8a86ea1Ac39EC529814c377Bd484387D395421e": {
       "receivedPermissions": [

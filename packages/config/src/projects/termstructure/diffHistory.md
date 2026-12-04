@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x221953df299e9d7a55131fb5e487d9bb5d5f3dba
+
+# Diff at Fri, 04 Dec 2026 11:27:57 GMT:
+
+- id: 6691b239
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1722945083
+- current timestamp: 1722945083
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1722945083 (main branch discovery), not current.
+
+```diff
+    contract ZkTrueUp (eth:0x09E01425780094a9754B2bd8A3298f73ce837CF9) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","getAaveV3Pool","getEvacuVerifier","getInsuranceAddr","getPoseidonUnit2","getTreasuryAddr","getVaultAddr","getVerifier","getWETH","owner"]}
+    }
+```
+
 Generated with discovered.json: 0xf088d92f7d5364bc5891da774ec16d1320151ef4
 
 # Diff at Fri, 27 Nov 2026 15:22:02 GMT:

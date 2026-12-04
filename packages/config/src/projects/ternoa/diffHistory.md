@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xbe0e1165d662bc4ddb469ae89c53aff305e2bd82
+
+# Diff at Fri, 04 Dec 2026 11:27:57 GMT:
+
+- id: 3c29f6fb
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1768816541
+- current timestamp: 1768816541
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768816541 (main branch discovery), not current.
+
+```diff
+    external contract AgglayerBridge (eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeLib","getProxiedTokensManager","getWrappedTokenBridgeImplementation","globalExitRootManager","polygonRollupManager","wrappedTokenBytecodeStorer"]}
+    }
+```
+
+```diff
+    external contract AgglayerManager (eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggLayerGateway","bridgeAddress","globalExitRootManager","pol","rollupTypes","rollupsDataV2"]}
+    }
+```
+
+```diff
+    external contract AgglayerGER (eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bridgeAddress","rollupManager"]}
+    }
+```
+
+```diff
+    contract Validium (eth:0x7fF0B5fF6Eb8B789456639AC2A02487c338c1789) [polygon-cdk/PolygonZkEVM] {
+    +++ description: The main system contract defining the Ternoa Layer 2 logic. Entry point for sequencing batches.
+      unknownControl:
++        {"unaccountedFields":["GLOBAL_EXIT_ROOT_MANAGER_L2","bridgeAddress","dataAvailabilityProtocol","gasTokenAddress","globalExitRootManager","pol"]}
+    }
+```
+
+```diff
+    contract PolygonDataCommittee (eth:0xB408a216927d31A27fd96176dbF1B825630f0301) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 1/1).
+      unknownControl:
++        {"unaccountedFields":["members"]}
+    }
+```
+
+```diff
+    external contract (eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","aggchainSigners","allRoutes","getAggchainSignerInfos","getAggchainSigners","routes"]}
+    }
+```
+
+```diff
+    external contract (eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","polygonZkEVM","scheduledTransactionsDecoded"]}
+    }
+```
+
 Generated with discovered.json: 0x0976d857524c2a86752c970e22a54577a45d076b
 
 # Diff at Fri, 16 Oct 2026 05:36:54 GMT:

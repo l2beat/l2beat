@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xaecafb0b50126f4696826c95d0790c0d4b7c670b
+
+# Diff at Fri, 04 Dec 2026 11:27:48 GMT:
+
+- id: 8cc9b548
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796203517
+- current timestamp: 1796203517
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203517 (main branch discovery), not current.
+
+```diff
+    contract RollupV1 (eth:0x367C1eAF14AA06b78ce76bd0243297de79d85270) [payy/Rollup] {
+    +++ description: Main contract of the Payy ZK rollup. It stores the state root, escrows USDC backing the notes on the rollup, processes deposits (mints) and withdrawals (burns), and accepts state updates that must include an aggregated ZK proof and signatures from more than 2/3 of the current validator set.
+      unknownControl:
++        {"unaccountedFields":["usdc","zkVerifiers"]}
+    }
+```
+
 Generated with discovered.json: 0xfd7fbde5bd6ce256aa6f22a3c073bf9f6870c240
 
 # Diff at Fri, 16 Oct 2026 05:36:52 GMT:

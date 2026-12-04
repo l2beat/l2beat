@@ -410,7 +410,7 @@
     "hyperliquid/HyperliquidBridge": "0x6349c4d94e64347ff4aa348ac6cfad812936cdf0f3ba72b0e7f12d0caf1574c3"
   },
   "usedBlockNumbers": { "arbitrum": 492017408, "hyperevm": 42539214 },
-  "permissionsConfigHash": "0x390bf895f788eab788e16a0b7457f7301439adda8656c6e572a4fea85dd3ae35",
+  "permissionsConfigHash": "0xeca731e96a7ef9c79429512ec09d6114df805f64abff05925a98bdaffb168da0",
   "permissions": {
     "arb1:0x263294039413B96D25E4173a5F7599F8b3801504": {
       "receivedPermissions": [
@@ -555,6 +555,19 @@
           "role": ".lockers"
         }
       ]
+    },
+    "hyperevm:0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getCoreProtocolConstants",
+          "owner",
+          "pauser",
+          "rescuer",
+          "token",
+          "tokenMessenger",
+          "tokenSystemAddress"
+        ]
+      }
     },
     "hyperevm:0x8E66c6AC847f06b9502fA2512435a62005f5Fb92": {
       "receivedPermissions": [

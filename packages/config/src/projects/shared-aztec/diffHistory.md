@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x9c920bcc656a0854711b2d6f2c5d105b70f7f053
+
+# Diff at Fri, 04 Dec 2026 11:27:51 GMT:
+
+- id: 71dc7635
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794568266
+- current timestamp: 1794568266
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568266 (main branch discovery), not current.
+
+```diff
+    contract CoinIssuer (eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6) [aztecnetwork/CoinIssuer] {
+    +++ description: Manages the inflation and minting schedule of the Aztec token. It enforces an annual percentage cap and mints new tokens for the budget.
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    contract GovernanceProposer (eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef) [aztecnetwork/GovernanceProposer] {
+    +++ description: Intermediary contract through which the designated proposer for each L2 slot can signal support for an L1 payload. A signalling round comprises 1000 slots. A payload that receives at least 600 signals can be submitted to the L1 Governance contract within the configured lifetime.
+      unknownControl:
++        {"unaccountedFields":["GSE","REGISTRY","getGovernance","getInstance"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e) [aztecnetwork/Governance] {
+    +++ description: DAO contract used for proposals and token voting. Heavily interdependent with the GSE for voting power snapshots.
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    contract ProtocolTreasury (eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a) [aztecnetwork/ProtocolTreasury] {
+    +++ description: Holds the protocol's funds controlled by Governance. It acts as a timelocked executor for spending or relaying transactions approved by the DAO.
+      unknownControl:
++        {"unaccountedFields":["ATP_REGISTRY","owner"]}
+    }
+```
+
 Generated with discovered.json: 0xc925cc895047a84bc551f5b30fcf1a66753befcc
 
 # Diff at Mon, 16 Nov 2026 10:54:13 GMT:

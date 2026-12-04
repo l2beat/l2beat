@@ -3768,7 +3768,7 @@
     "ethereum": 26478002,
     "optimism": 159920066
   },
-  "permissionsConfigHash": "0x2b2b21238be971eb2df41761c92c231590089dba940e5d1670ce7a49fe7715c1",
+  "permissionsConfigHash": "0x68e734b9f3b9b24b454d75401207841bc67b1c1ca0b6c0a158ba8205c1b87402",
   "permissions": {
     "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
@@ -3860,7 +3860,8 @@
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["priceFeed", "workerFeeLib"] }
     },
     "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5": {
       "receivedPermissions": [
@@ -4005,7 +4006,8 @@
           "from": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
           "role": ".admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getExecutors"] }
     },
     "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478": {
       "receivedPermissions": [
@@ -4033,7 +4035,8 @@
           "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getExecutors"] }
     },
     "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
       "directlyReceivedPermissions": [
@@ -4052,7 +4055,10 @@
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getSigners", "priceFeed", "workerFeeLib"]
+      }
     },
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
       "receivedPermissions": [
@@ -4062,7 +4068,8 @@
           "description": "verify Stargate messages sent via LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["priceFeed", "workerFeeLib"] }
     },
     "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [

@@ -1822,8 +1822,13 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "base": 58172181, "ethereum": 26426985 },
-  "permissionsConfigHash": "0xdf55333aedda3f901b3ffade5de1753f5c72d30cc5880a45c11b00eaa5d687f9",
+  "permissionsConfigHash": "0xf9b0564c214787f12b9a4c09296240d00a20c23ac6e239f08ef99406bf7f8cfc",
   "permissions": {
+    "base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": {
+      "unknownControl": {
+        "unaccountedFields": ["failedReceiver", "reserve", "verifier", "wToken"]
+      }
+    },
     "base:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [
         {
@@ -1977,6 +1982,11 @@
           "role": ".adminRole"
         }
       ]
+    },
+    "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": {
+      "unknownControl": {
+        "unaccountedFields": ["failedReceiver", "reserve", "verifier", "wToken"]
+      }
     },
     "eth:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [

@@ -8859,8 +8859,19 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26541554 },
-  "permissionsConfigHash": "0x5e3455a4f692a3d5bdcb20ec5eca7094e528a1b3564f3543508fd40ceb8bae3d",
+  "permissionsConfigHash": "0x7d8b678b146ae9bfe29e5dc1d93c3c0e20bd641501e9c4baf847fe45b518deb8",
   "permissions": {
+    "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "clock",
+          "dao",
+          "escrow",
+          "getTargetConfig",
+          "ivotesAdapter"
+        ]
+      }
+    },
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [
         {
@@ -8891,7 +8902,21 @@
           "description": "write bonded-FOLD voting-power checkpoints.",
           "role": ".registry"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "activeOperators",
+          "bondOwners",
+          "bondedCheckpoints",
+          "ciphernodeBondToken",
+          "getCiphernodeBondToken",
+          "getTicketToken",
+          "registry",
+          "slashedFundsTreasury",
+          "slashingManager",
+          "ticketToken"
+        ]
+      }
     },
     "eth:0x12c75ce176D5a58d2a72e85Af158Cbd8749fE1D8": {
       "receivedPermissions": [
@@ -8931,7 +8956,8 @@
           "description": "deposit and credit ticket collateral for an operator.",
           "role": ".authorizedDistributors"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["bondingRegistry", "treasury"] }
     },
     "eth:0x1d4205bc727E4f3799B25d0FEAe8e45d365858b1": {
       "receivedPermissions": [
@@ -8993,7 +9019,22 @@
           "description": "request and release E3 committees.",
           "role": ".interfold"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "bfvCiphertextVerifier",
+          "bfvDecryptionVerifier",
+          "bfvPkVerifier",
+          "bondingRegistry",
+          "ciphernodeRegistry",
+          "e3RefundManager",
+          "feeToken",
+          "getPricingConfig",
+          "nodeReleaseRegistry",
+          "registeredE3Programs",
+          "slashingManager"
+        ]
+      }
     },
     "eth:0x291bD021638B9aef86c6d47e29CdA1cF3804bafb": {
       "receivedPermissions": [
@@ -9899,7 +9940,29 @@
           "description": "upgrade this contract's implementation.",
           "role": ".daoUpgraders"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$activePermissions",
+          "publicProposalCreators",
+          "publicProposalExecutors"
+        ]
+      }
+    },
+    "eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "SPLIT_WHITELIST_ANY_ADDRESS",
+          "clock",
+          "curve",
+          "dao",
+          "ivotesAdapter",
+          "lockNFT",
+          "queue",
+          "token",
+          "voter"
+        ]
+      }
     },
     "eth:0x73F8511492fE99B1d3b230B1015e22db53DaA9a1": {
       "receivedPermissions": [
@@ -9925,7 +9988,21 @@
           "description": "expel selected members from active committees.",
           "role": ".slashingManager"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "bondingRegistry",
+          "ciphernodeRegistry",
+          "defaultAdmin",
+          "e3RefundManager",
+          "interfold",
+          "owner"
+        ]
+      }
+    },
+    "eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f": {
+      "unknownControl": { "unaccountedFields": ["clock", "dao", "escrow"] }
     },
     "eth:0x856F8E59dEd8386C57f48a55b007F21F89724CFC": {
       "receivedPermissions": [
@@ -10497,6 +10574,11 @@
           "role": ".adminPluginExecutors"
         }
       ]
+    },
+    "eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc": {
+      "unknownControl": {
+        "unaccountedFields": ["dao", "escrow", "escrowClock"]
+      }
     },
     "eth:0x9393573a9EF85c9A37d91E32702a340084A48b6E": {
       "directlyReceivedPermissions": [
@@ -11098,7 +11180,15 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "currentStages",
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig"
+        ]
+      }
     },
     "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B": {
       "directlyReceivedPermissions": [
@@ -11238,7 +11328,14 @@
           "from": "eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B",
           "role": ".votingEscrowAdmins"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "$activePermissions",
+          "publicProposalCreators",
+          "publicProposalExecutors"
+        ]
+      }
     },
     "eth:0xA2bA6A63335cdB2789b0e636987Ce12C3D44662a": {
       "receivedPermissions": [
@@ -11307,7 +11404,18 @@
           "description": "deliver the entropy used to select ciphernode committees for each E3.",
           "role": ".randomnessProvider"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["requester", "s_vrfCoordinator"]
+      }
+    },
+    "eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "dkgFoldAttestationVerifier",
+          "getBondingRegistry"
+        ]
+      }
     },
     "eth:0xCdc8B4379dDF736f8e34B0A65585E07dE7060A84": {
       "receivedPermissions": [
@@ -11343,7 +11451,14 @@
           "description": "change multisig plugin target execution configuration.",
           "role": ".multisigTargetConfigAdmins"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig"
+        ]
+      }
     },
     "eth:0xDb78ebaB8597AF977B686E540DCe734E613Eba88": {
       "receivedPermissions": [
@@ -11900,7 +12015,13 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["dao", "getTargetConfig"] }
+    },
+    "eth:0xF3eeE0f5E721b8c0073C8d85bf26A3d6EC293A0E": {
+      "unknownControl": {
+        "unaccountedFields": ["WHITELIST_ANY_ADDRESS", "dao", "escrow"]
+      }
     },
     "eth:0xb8d9Bf1b6C283D29dC3dC5711C9036F6896a963A": {
       "receivedPermissions": [
@@ -12473,7 +12594,10 @@
           "description": "execute arbitrary calls from this contract.",
           "role": ".daoExecutors"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["currentStages", "dao", "getTargetConfig"]
+      }
     },
     "eth:0xc4A926A4B8bf90a4858971eBAb15095d32698871": {
       "receivedPermissions": [
@@ -12504,6 +12628,9 @@
           "role": ".registeredCiphernodes"
         }
       ]
+    },
+    "eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166": {
+      "unknownControl": { "unaccountedFields": ["dao"] }
     },
     "eth:0xcb6ce8C3a16DeF797167e8A2aED7998A065f2513": {
       "receivedPermissions": [
@@ -12575,6 +12702,9 @@
         }
       ]
     },
+    "eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9": {
+      "unknownControl": { "unaccountedFields": ["clock", "dao", "escrow"] }
+    },
     "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c": {
       "receivedPermissions": [
         {
@@ -12583,7 +12713,17 @@
           "description": "change multisig plugin target execution configuration.",
           "role": ".multisigTargetConfigAdmins"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig",
+          "getVotingToken",
+          "interfold",
+          "interfoldFeeToken"
+        ]
+      }
     },
     "eth:0xf1511Fc32abf7Bd3a3213ddCF08C07259b53972b": {
       "directlyReceivedPermissions": [
@@ -12602,7 +12742,15 @@
           "description": "change multisig plugin target execution configuration.",
           "role": ".multisigTargetConfigAdmins"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "dao",
+          "getCurrentTargetConfig",
+          "getTargetConfig",
+          "getVotingToken"
+        ]
+      }
     }
   }
 }

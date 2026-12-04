@@ -1,3 +1,190 @@
+Generated with discovered.json: 0xeedcd89b9950880f7b0cd9a67668cca70e6fdd44
+
+# Diff at Fri, 04 Dec 2026 11:27:45 GMT:
+
+- id: 3982b256
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796203928
+- current timestamp: 1796203928
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203928 (main branch discovery), not current.
+
+```diff
+    contract VotingEscrowGaugeVoter (eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0) [interfold/VotingEscrowGaugeVoter] {
+    +++ description: Upgradeable, currently paused gauge-voting plugin connected to VotingEscrow. It can update voting state used by escrow lock operations but is not the Interfold governance proposal-voting plugin.
+      unknownControl:
++        {"unaccountedFields":["clock","dao","escrow","getTargetConfig","ivotesAdapter"]}
+    }
+```
+
+```diff
+    contract BondingRegistry (eth:0x0ec90465095C21830BEcED07e032809A2Bd2915F) [interfold/BondingRegistry] {
+    +++ description: Collateral registry for ciphernode operators. Operators become eligible by depositing ticket collateral backed by sUSDS and a FOLD bond, and by attesting a current software release in the NodeReleaseRegistry; the contract also enforces exits, committee obligations, bans and slashing debits. It checkpoints bond ownership so that committee sortition admits at most one operator key per bond owner, and applies an owner-set admission policy (cooldown and pause) to future committees.
+      unknownControl:
++        {"unaccountedFields":["activeOperators","bondOwners","bondedCheckpoints","ciphernodeBondToken","getCiphernodeBondToken","getTicketToken","registry","slashedFundsTreasury","slashingManager","ticketToken"]}
+    }
+```
+
+```diff
+    contract E3RefundManager (eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e) [interfold/E3RefundManager] {
+    +++ description: Upgradeable accounting contract that snapshots the refund policy for each E3 and distributes request fees and routed slashed funds between the requester, honest committee members, protocol treasury and reserve.
+      unknownControl:
++        {"unaccountedFields":["bondingRegistry","treasury"]}
+    }
+```
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
+      unknownControl:
++        {"unaccountedFields":["bfvCiphertextVerifier","bfvDecryptionVerifier","bfvPkVerifier","bondingRegistry","ciphernodeRegistry","e3RefundManager","feeToken","getPricingConfig","nodeReleaseRegistry","registeredE3Programs","slashingManager"]}
+    }
+```
+
+```diff
+    contract InterfoldGovCore (eth:0x652a31c669f9AB37f6040f279139a75D04F2679e) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      unknownControl:
++        {"unaccountedFields":["$activePermissions","publicProposalCreators","publicProposalExecutors"]}
+    }
+```
+
+```diff
+    contract VotingEscrow (eth:0x71360F335e4Ec9c010e29bA7171bc62c9B4c1F12) [interfold/VotingEscrow] {
+    +++ description: veFOLD escrow that custodies locked FOLD, issues lock NFTs and calculates the voting power consumed by BondedVotes through EscrowVotesAdapter.
+      unknownControl:
++        {"unaccountedFields":["SPLIT_WHITELIST_ANY_ADDRESS","clock","curve","dao","ivotesAdapter","lockNFT","queue","token","voter"]}
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4) [interfold/SlashingManager] {
+    +++ description: Policy and evidence router for ciphernode penalties, appeals and bans. Slashing is effective only for reasons with an enabled policy and through a manager authorized by the BondingRegistry.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bondingRegistry","ciphernodeRegistry","defaultAdmin","e3RefundManager","interfold","owner"]}
+    }
+```
+
+```diff
+    contract VotingEscrowExitQueue (eth:0x8095C0B90Be4abCBF5CA7371f588fe1637E02b7f) [interfold/VotingEscrowExitQueue] {
+    +++ description: Queue applying cooldowns and optional fees to withdrawals from VotingEscrow.
+      unknownControl:
++        {"unaccountedFields":["clock","dao","escrow"]}
+    }
+```
+
+```diff
+    contract EscrowVotesAdapter (eth:0x8f141B4D294d39e7D1530916A3eD65B3970C6FEc) [interfold/EscrowVotesAdapter] {
+    +++ description: Upgradeable IVotes adapter that exposes voting power from veFOLD locks. BondedVotes uses it as its primary voting-power source.
+      unknownControl:
++        {"unaccountedFields":["dao","escrow","escrowClock"]}
+    }
+```
+
+```diff
+    contract PublicStagedProposalProcessor (eth:0x9c0Ff283399Bd1D3111E6c9C689066759b7AccDb) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      unknownControl:
++        {"unaccountedFields":["currentStages","dao","getCurrentTargetConfig","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract VotingEscrowGovCore (eth:0x9e9617418DFb9E4daD00E2D1e8f21e214901989B) [zama/GovCore] {
+    +++ description: Aragon governance contract that stores permissions and executes action batches for whoever holds its execute permission.
+      unknownControl:
++        {"unaccountedFields":["$activePermissions","publicProposalCreators","publicProposalExecutors"]}
+    }
+```
+
+```diff
+    contract ProtocolProposalProcessor (eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3) [interfold/StagedProposalProcessor] {
+    +++ description: Upgradeable Aragon staged-proposal plugin that executes governance actions after proposals pass its configured sequence of voting or manual bodies, thresholds and timing windows.
+      unknownControl:
++        {"unaccountedFields":["currentStages","dao","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract RandomnessProvider (eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00) [interfold/ChainlinkVrfRandomnessProvider] {
+    +++ description: Supplies committee-sortition entropy as a Chainlink VRF v2.5 subscription consumer. Only its fixed requester (the CiphernodeRegistry) can request randomness, each E3 can be served exactly once, and requests revert while the funding subscription balance is below the configured minimum. All VRF parameters are immutable.
+      unknownControl:
++        {"unaccountedFields":["requester","s_vrfCoordinator"]}
+    }
+```
+
+```diff
+    contract CiphernodeRegistry (eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7) [interfold/CiphernodeRegistry] {
+    +++ description: Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.
+      unknownControl:
++        {"unaccountedFields":["dkgFoldAttestationVerifier","getBondingRegistry"]}
+    }
+```
+
+```diff
+    contract VotingEscrowClock (eth:0xc9707d36C07c3E0C4215a4574DB760b4e0E79166) [interfold/VotingEscrowClock] {
+    +++ description: Timestamp clock defining veFOLD epochs, checkpoint cadence and gauge-voting windows.
+      unknownControl:
++        {"unaccountedFields":["dao"]}
+    }
+```
+
+```diff
+    contract VotingEscrowMultisig (eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract VotingPowerCurve (eth:0xf023390C78CF95a77A8910187d5B09BBC05F37e9) [interfold/VotingPowerCurve] {
+    +++ description: Curve that converts veFOLD lock amount and duration into voting power.
+      unknownControl:
++        {"unaccountedFields":["clock","dao","escrow"]}
+    }
+```
+
+```diff
+    contract CrispTokenVoting (eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c) [interfold/CrispVoting] {
+    +++ description: Upgradeable Aragon voting plugin from the interfold-crisp plugin repo. Votes are cast as encrypted CRISP ballots and tallied through an Interfold E3, so individual votes stay confidential to the ciphernode committee threshold. Used as the token-holder voting stage of the Interfold Protocol Proposal path.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig","getVotingToken","interfold","interfoldFeeToken"]}
+    }
+```
+
+```diff
+    contract AdminPlugin (eth:0xF21e25455988887EE797050080141eba67B33920) [interfold/AdminPlugin] {
+    +++ description: Non-upgradeable Aragon Admin plugin. Holders of the EXECUTE_PROPOSAL permission its governance contract grants can submit actions that the plugin forwards immediately, without a vote or onchain delay.
+      unknownControl:
++        {"unaccountedFields":["dao","getTargetConfig"]}
+    }
+```
+
+```diff
+    contract VotingEscrowLockNFT (eth:0xF3eeE0f5E721b8c0073C8d85bf26A3d6EC293A0E) [interfold/VotingEscrowLockNFT] {
+    +++ description: ERC-721 whose tokens represent individual veFOLD lock positions.
+      unknownControl:
++        {"unaccountedFields":["WHITELIST_ANY_ADDRESS","dao","escrow"]}
+    }
+```
+
+```diff
+    contract PublicTokenVoting (eth:0xfb4e1e518E5F7F8903233e639662110F31Db0BDC) [interfold/TokenVoting] {
+    +++ description: Upgradeable Aragon majority-voting plugin used as the voting body in Interfold's public staged proposal path. Voting power comes from the immutable BondedVotes adapter.
+      unknownControl:
++        {"unaccountedFields":["dao","getCurrentTargetConfig","getTargetConfig","getVotingToken"]}
+    }
+```
+
 Generated with discovered.json: 0x07997d3e3c555e5ae6dc0c981afe66e1e2855357
 
 # Diff at Wed, 02 Dec 2026 09:34:13 GMT:

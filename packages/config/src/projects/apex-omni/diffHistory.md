@@ -1,3 +1,102 @@
+Generated with discovered.json: 0xba615e028692c9c294ba098836a03b39d7c5c588
+
+# Diff at Fri, 04 Dec 2026 11:27:38 GMT:
+
+- id: 513ce343
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1790850905
+- current timestamp: 1790850905
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1790850905 (main branch discovery), not current.
+
+```diff
+    contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkLink Main (arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a) [apex-omni/ZkLink_main] {
+    +++ description: The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkLink Base (base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkLink BNB (bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract ZkLink Ethereum (eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkLink Mantle (mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_FEE_ADDRESS","syncServices","verifier"]}
+    }
+```
+
 Generated with discovered.json: 0xa58c0b31225ac959737fb15038b308687ff66624
 
 # Diff at Thu, 01 Oct 2026 14:18:28 GMT:

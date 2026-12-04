@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x055e9a0d4fc401e57b905f5b62c51b0e0b481086
+
+# Diff at Fri, 04 Dec 2026 11:27:57 GMT:
+
+- id: af7ee6eb
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794558482
+- current timestamp: 1794558482
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794558482 (main branch discovery), not current.
+
+```diff
+    contract Moloch (eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E) [majeur/Moloch] {
+    +++ description: DAO of the Majeur framework. Holders of its shares vote on arbitrary calls, which the contract executes after the timelock. A proposal passes as soon as the quorum has voted with more votes for than against. Members can burn shares or loot for a pro-rata part of the treasury while ragequit is on.
+      unknownControl:
++        {"unaccountedFields":["badges","loot","renderer","shares"]}
+    }
+```
+
 Generated with discovered.json: 0x1e1940d4ad17c0792828ce6dbb57bc0d20096cd4
 
 # Diff at Fri, 13 Nov 2026 13:04:12 GMT:

@@ -3701,8 +3701,18 @@
     "linea/YieldManager": "0x81618822c5f6142492897bb40b0042b6b278e7a79970835861b25e4ff087d3c0"
   },
   "usedBlockNumbers": { "ethereum": 26427278, "linea": 32622775 },
-  "permissionsConfigHash": "0xa153aaa86cd76bee2ee52830fdd1f9e62c5af8d13cb598132f59fe0ac69de46b",
+  "permissionsConfigHash": "0xb05707fed44c7e121cfa5d4681b5af0d1f6969f669bf25700a321b8ab3b400c5",
   "permissions": {
+    "eth:0x051F1D88f0aF5763fB888eC4378b4D8B29ea3319": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "messageService",
+          "remoteSender",
+          "tokenBeacon"
+        ]
+      }
+    },
     "eth:0x2532bfdc9Ba58B13358A9C5C05136d6938Bc42d0": {
       "receivedPermissions": [
         {
@@ -3727,7 +3737,8 @@
           "description": "submit and finalize blocks as the Operator role when 6 months of no finalizations have passed.",
           "role": ".livenessRecoveryOperator"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["target"] }
     },
     "eth:0x41fAD3Df1B07B647D120D055259E474fE8046eb5": {
       "directlyReceivedPermissions": [
@@ -3748,6 +3759,11 @@
         }
       ]
     },
+    "eth:0x504A330327A089d8364C4ab3811Ee26976d388ce": {
+      "unknownControl": {
+        "unaccountedFields": ["messageService", "owner", "remoteUSDCBridge"]
+      }
+    },
     "eth:0x52FF08F313A00A54e3Beffb5C4a7F7446eFb6754": {
       "receivedPermissions": [
         {
@@ -3765,7 +3781,15 @@
           "from": "eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ZodiacModule_avatar",
+          "ZodiacModule_target",
+          "avatar",
+          "target"
+        ]
+      }
     },
     "eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3": {
       "receivedPermissions": [
@@ -4109,6 +4133,17 @@
         }
       ]
     },
+    "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "addressFilter",
+          "verifierSetters",
+          "verifiers",
+          "yieldManager"
+        ]
+      }
+    },
     "eth:0xd6B95c960779c72B8C6752119849318E5d550574": {
       "directlyReceivedPermissions": [
         {
@@ -4122,7 +4157,21 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xeb63cABDd78537b9b72A2AFB573F7caa91bd8D94": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MESSAGE_SERVICE",
+          "accessControl",
+          "allPausers",
+          "allUnpausers",
+          "securityCouncilAC",
+          "stakingPauseControllers",
+          "yieldProviderByIndex"
+        ]
+      }
     },
     "linea:0x1E1f6F22f97b4a7522D8B62e983953639239774E": {
       "directlyReceivedPermissions": [
@@ -4157,6 +4206,34 @@
           "role": ".l1l2MessageSetter"
         }
       ]
+    },
+    "linea:0x353012dc4a9A6cF55c941bADC267f82004A8ceB9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "messageService",
+          "remoteSender",
+          "tokenBeacon"
+        ]
+      }
+    },
+    "linea:0x508Ca82Df566dCD1B0DE8296e70a96332cD644ec": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "allPausers",
+          "allUnpausers",
+          "l1l2Pausers",
+          "l1l2Unpausers",
+          "l2l1Pausers",
+          "l2l1Unpausers"
+        ]
+      }
+    },
+    "linea:0xA2Ee6Fce4ACB62D95448729cDb781e3BEb62504A": {
+      "unknownControl": {
+        "unaccountedFields": ["messageService", "owner", "remoteUSDCBridge"]
+      }
     },
     "linea:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051": {
       "receivedPermissions": [
@@ -4199,7 +4276,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "linea:0xcB04d0AD0D3ceA5aEc1B480957Ddb20CA47EA30c": {
       "directlyReceivedPermissions": [

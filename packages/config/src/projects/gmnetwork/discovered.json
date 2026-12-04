@@ -1031,7 +1031,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 22208402 },
-  "permissionsConfigHash": "0x451bc87ab4d404bc1d4781689a8122a6f39983531072b8d5044976afae1d404d",
+  "permissionsConfigHash": "0x04d7f431826db8dfd8be7223a6bd1103a7ac2463efd4ebfd3b9f07d53575a186",
   "permissions": {
     "eth:0x081A54442Af40a26Ae453Da0F044a49Aa3314453": {
       "directlyReceivedPermissions": [
@@ -1086,7 +1086,23 @@
           "from": "eth:0xea6390d969aacd4BA217F6b4614dDAE4bdDb1B3B",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x2321F7982Af3cBbA1Ab9D426ae7fe595E1CF427C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x34B4AcC9e4523Cc6bbfC367B9034121c447b4083": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
     },
     "eth:0x4FACE9ec6237C04a22d434989Beb30b43055886D": {
       "receivedPermissions": [
@@ -1120,6 +1136,17 @@
         }
       ]
     },
+    "eth:0x6345b54426A5B80A377d07C97672331Bda3432e6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
     "eth:0x652b0ee2F6727e3627328E170Fa2373B50E81601": {
       "receivedPermissions": [
         {
@@ -1135,6 +1162,21 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x8C467dAC40f01DFA83666F39108992a0635faeD9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "l2OutputOracle",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "eth:0xA1D6a47973D55FD4F6432B370CE5381fB24A3094": {
       "receivedPermissions": [
@@ -1158,6 +1200,18 @@
         }
       ]
     },
+    "eth:0xd2726bde3D07645faf5aD7cCF15C94817B3556D6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Oracle",
+          "l2Sender",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xd668A64E69ef82026deB46491BFCd28ba14024C8": {
       "receivedPermissions": [
         {
@@ -1167,6 +1221,18 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0xea6390d969aacd4BA217F6b4614dDAE4bdDb1B3B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "superchainConfig"
+        ]
+      }
     },
     "eth:0xf040a7A04e914E1b4383C04359D03Ab5F12E7828": {
       "receivedPermissions": [

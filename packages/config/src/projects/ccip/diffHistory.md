@@ -1,3 +1,854 @@
+Generated with discovered.json: 0xfb902e7ed0abbd4749d49da5c771174e05de51e7
+
+# Diff at Fri, 04 Dec 2026 11:27:40 GMT:
+
+- id: 5b11c7b8
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794986308
+- current timestamp: 1794986308
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986308 (main branch discovery), not current.
+
+```diff
+    contract CapabilitiesRegistry (eth:0x006bC1F599a10B73C88cc3cD19a92829C4AC1E83) [ccip/CapabilitiesRegistry] {
+    +++ description: Keystone CapabilitiesRegistry used by CCIP to manage node operators, nodes, capabilities, and DONs. When a DON includes the registered CCIP capability, updating it forwards the DON membership and configuration to CCIPHome, where the payload can set, revoke, or promote an OCR configuration.
+      unknownControl:
++        {"unaccountedFields":["getCapabilities"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x01346721418045A6c07b71052e452eF8615e9084) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract HybridLockReleaseUSDCTokenPool (eth:0x03D19033AdA17750D5BC2d8E325337D0748F9FEF) [transporter/HybridLockReleaseUSDCTokenPool] {
+    +++ description: A token pool for USDC which uses CCTP for supported chains and Lock/Release for all others
+      unknownControl:
++        {"unaccountedFields":["getRmnProxy","getRouter","i_previousPool","owner"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x0428dF02c581E605AABF83005b427b1561b587De) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract GHOEthereumTokenPool (eth:0x06179f7C1be40863405f374E7f5F8806c728660A) [transporter/TokenPool] {
+    +++ description: GHO lock-and-release token pool on Ethereum. It trusts configured remote pools and only accepts inbound token releases routed through CCIP OffRamps.
+      unknownControl:
++        {"unaccountedFields":["arbitrumRemotePools","arbitrumRemoteToken","getToken"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x0d26BaE784c8986502E072F4e73B6168e2052045) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x0F254ECcC89219CEC945BCeA48A4681eb5a380d7) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x0f5552d17505dC8f70D6cd65BEADFE20f42bBE75) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x0f89C7c0586536B618e0469402e1c8234bc52959) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x10D5611D4E1fBB0Eb614C25f14ED6AfD6C945c75) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract ARM_Multisig4 (eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 8 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract RegistryModuleOwnerCustom (eth:0x13022e3e6C77524308BD56AEd716E88311b2E533) [transporter/RegistryModuleOwnerCustom] {
+    +++ description: Permissionless registry-module wrapper. Anyone can call it, but each entry-point succeeds only when msg.sender is the token's own admin/owner, assuming they implement the proper interfaces (e.g. `IOwner`).
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","tokenAdminRegistry"]}
+    }
+```
+
+```diff
+    contract TokenPoolFactory (eth:0x17D8a409fE2ceF2d3808bcB61F14aBEFfc28876e) [ccip/TokenPoolFactory] {
+    +++ description: Permissionless factory that deterministically deploys CCIP burn/mint or lock/release token pools, configures their remote peers and rate limits, and transfers pool ownership to the caller. When it also deploys the token, it registers the pool in the TokenAdminRegistry and starts transferring token ownership and registry administration to the caller.
+      unknownControl:
++        {"unaccountedFields":["ccipRouter","constructorArgs","rmnProxy","tokenAdminModule","tokenAdminRegistry"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x1807769Abe5133c9B41cA6746044b6a1d83F5633) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RMN_CurseCallProxy (eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      unknownControl:
++        {"unaccountedFields":["target"]}
+    }
+```
+
+```diff
+    contract CCTPVerifier_v2_1 (eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af) [ccip/CCTPVerifier] {
+    +++ description: USDC-specific CCV for CCIP 2.0. On the source chain it burns one USDC transfer through Circle CCTP v2 and binds the CCIP message identifier and verifier version into the attested hook data. On the destination chain it validates the attested CCTP fields against the CCIP message and configured domain before minting through a fixed transmitter proxy.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig","getStaticConfig","remoteChainConfigs"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x1A3D582d1aB9CF630b44B91C54CBD16Ca7e35a8d) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x1bddbA5DC2cd6ED3343A8E94D02023cC720533B9) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract FeeAggregatorTimelock (eth:0x266990f0f49D42ef854DB7319c1B5ebB9B347178) [transporter/RBACTimelock] {
+    +++ description: Role-based timelock that CCIP uses as a fee aggregator, collecting fee tokens withdrawn from its ramps.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract EthereumOffRamp_v1_6 (eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5) [transporter/OfframpV3] {
+    +++ description: OffRamp used to receive messages on its local chain from other chains. It stores the list and threshold of OCR signers that authorize crosschain message commitments and the transmitters that can relay those reports. Currently 16 signers are configured with F=5, so 5+1 signatures are required on every commit report. Committed messages are usually executed by permissioned execution transmitters. After 1h, anyone can execute them.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig","getStaticConfig","ocrCommit","ocrExecution","sourceChainConfigs"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x27A4E7ff4a6E28056Ac3e39445639876Ee9926FB) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract TokenMessengerV2 (eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","localMinter"]}
+    }
+```
+
+```diff
+    contract DeprecatedRouter (eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      unknownControl:
++        {"unaccountedFields":["getOffRamps","getWrappedNative","onRamps"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x38A806580D93c5B3e295F5181723C11f15c43271) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract FeeAggregator_ProposerMultisig (eth:0x3d54fF2Fd088bFB8aad30cC408273Ed641ABDA91) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 2-of-4 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x3f1c3541B7035dEd84E4502E41D5C919da4C4527) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RMN_CurseBypasserMultisig (eth:0x42e83F35E8f32056884311C07CB195547785Efa9) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 1-of-7 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract ARMTimelock (eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x459154447d3BD41392Ea3f49738a887dD3f1e5d0) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RegistryModuleOwnerCustom (eth:0x4855174E9479E211337832E109E7721d43A4CA64) [transporter/RegistryModuleOwnerCustom] {
+    +++ description: Permissionless registry-module wrapper. Anyone can call it, but each entry-point succeeds only when msg.sender is the token's own admin/owner, assuming they implement the proper interfaces (e.g. `IOwner`).
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","tokenAdminRegistry"]}
+    }
+```
+
+```diff
+    contract RMNCallProxy (eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      unknownControl:
++        {"unaccountedFields":["target"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x4B50Cd4637a8EA94729811201A699f4800ee3282) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x52275dC17f9eD92230C8C4d57fD36d128701f694) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x57b548C9c213EA2bcf60193E3D7fd2d2b53Fb9b3) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x57d6cD9CD44770C807b2763Dbe4CFDA0113dd114) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x5Fd81cF5734498467634Ed9432aad298022e15Ff) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x607c0979C55628680167260Ca68e0EF22e8f128C) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RMNTimelock (eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x67b972054152E6F4B7434D84439EE225e5a00b90) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x6818278a6e4DA0aD588ef4dd04b59bC4E6703248) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x6C8b9672B4482A876168b9415bF8bBEA574bF4B9) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x6f4AbCe0B22343e66C856F28e2d07074c5c5BF75) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x6fe6F73F7Cd11E34b6908cdC080683690229d0A4) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x700b6adcCfAa4c66638b1AD36BDeFE2038794E02) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x70Ac0F926a64D82f0cC69A3E505f0eE57E27006a) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract FeeAggregator_BypasserMultisig (eth:0x75FDCe0C6fABcaAa2B392010CE1C711dCf8AfADD) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 2-of-4 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract GatewayWallet (eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE) [tokens/circle/GatewayWallet] {
+    +++ description: Exit point or burner of USDC on this chain for the Gateway protocol.
+      unknownControl:
++        {"unaccountedFields":["contractSignersDisallowlister","feeRecipient"]}
+    }
+```
+
+```diff
+    contract RMN_Multisig1 (eth:0x79bC82F3931A7d017719146A822e4AD8152b157e) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract RMN_CurseProposerMultisig (eth:0x7a07a474D8c33E25327b4BEb659B9be65012e852) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 1-of-7 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract MainRouter (eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      unknownControl:
++        {"unaccountedFields":["arbitrumOffRamps","arbitrumOnRamp","getWrappedNative","onRamps"]}
+    }
+```
+
+```diff
+    contract RMN_Multisig2 (eth:0x806659842cFeEE3CBEF35F8ad2eA42460574b413) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x807dd69Bc9BC4e9411490f7b79Ff30c91E799A04) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x83F3DA5aa2C7534d694B0acde7624573c830250D) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x8705F734b7ac1FC0bb2d16F60c6eFac5Ed646159) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x8A1680fBbDb3Da1e0E7cA9078435631bEaf8a2cF) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RMN_Multisig3 (eth:0x8C00Cc7cC37396e88BbFe66371341a59D1b5771F) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 5 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract PriceRegistry (eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad) [transporter/PriceRegistry] {
+    +++ description: USD price oracle used by CCIP OnRamps and CommitStores to value gas and tokens for fee calculation. Maintains a set of fee tokens, a set of authorized price updaters, and per-token / per-destination-chain prices written by the updaters and consumed by OnRamps for fee quoting and CommitStores for piggybacked price updates.
+      unknownControl:
++        {"unaccountedFields":["getFeeTokens"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x8D846b1E9032827546B62160c32aDe293f77B1AB) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x8FC54E798eAC51353E160C9113682714F5e9E262) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract EthereumOnRamp_v1_6 (eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa) [transporter/OnRampV1_6] {
+    +++ description: OnRamp used to send messages from its local chain to other chains. It stores each destination route's authorized Router and optional sender allowlist, prices messages through the configured FeeQuoter, and advances outbound nonces through the NonceManager.
+      unknownControl:
++        {"unaccountedFields":["destChainConfigs","getDynamicConfig","staticConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x913A2AC13907F29EF2346E21368214B9b3dDc04B) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract RMN_CurseCancellerMultisig (eth:0x95176427A9555fCa942828F3d22b665bE36b718B) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 1-of-7 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x95deB0c4bB9168202d50E874865f9A1842b82D64) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract FeeAggregatorCallProxy (eth:0x981c2b5C5B3B479A6088a7B20A043373B2d69EA9) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      unknownControl:
++        {"unaccountedFields":["target"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x98d0f843AE9BA7c55F6e3941E6660a5947a67Ed9) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x9B9Ec8E26955c034828bBD78E22ab258d983dCdb) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x9D93D536Ced80871Bf3DA5Bb47bAedE62c794f8A) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x9f592c28590595F3F78a8881E8Dbb9984ed705cD) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CCTPVerifier_v2_0 (eth:0xa22606F055146f0eac2FBEd49253E779b781355D) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig","getStaticConfig","owner","remoteChainConfigs"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xA4755Cd68CA2092447c8c842659a2931f9110320) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xA48269e5c9A234daBfEBE98b82390Be705536d1c) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xa58818D1acD8D62ab077a1F79606fCb5CE3741b9) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract SeizureRegistry (eth:0xA669f564133A1612dbd6f5E579863aA0a34448Bd) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["TOKEN","addressManager","hashUpdater","rescuer","secondaryMarketBurner"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xA7E77BD47e2fDeE61df271E8b9206F3F1E804427) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xA9f9bF2b643348c0884f2eBA4F712E833DA9a2b8) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract ARM_Multisig3 (eth:0xAD97C0270a243270136E40278155C12ce7C7F87B) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract FeeAggregator_CancellerMultisig (eth:0xB747c1486D8aCa1d13018B574701F325F497D198) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. Flat 1-of-4 multisig: every signer belongs directly to the root group. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xb86C91861A7043fffC26C7740C3678eE09599234) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xbAf669bBe01882082C83F8B2d146057202fc4cB7) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract TokenMessenger (eth:0xBd3fa81B58Ba92a82136038B25aDec7066af3155) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      unknownControl:
++        {"unaccountedFields":["localMinter"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xc46890D248a389A40725dbd9fa5e13548B56Ad8d) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xc5164AF94Be6737fE21085eDDa4E43BcBf224F9f) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xd079265E929C845707e816E3855721D055d40235) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xd2428F8C62fBfEA4b44a703CF11e02D7B0a6Cd99) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xd8F93Aff87dC2AEEe0D0b0dF347baDA861BFf802) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract ARM_Multisig1 (eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 41 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract RMN_CurseTimelock (eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xD9d3d90D729F50794741Da7a2d54d8B12dC3Da72) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xDaC3A82Cc5e7C137bF28e6EF4F68f29D66205ffe) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xDb156E875Ef17dDe70c90a1529023fFf376e627c) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xdCF6F209d36d93A26B251D2CFE994bEF02954110) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xE41677500B425999cB4133950ca3aB79eA7470a6) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract ARM_Multisig2 (eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 42 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-18, parent=0, signers=18 | Group 3: 2-of-7, parent=0, signers=7]. The owner can rotate the entire signer tree.
+      unknownControl:
++        {"unaccountedFields":["config"]}
+    }
+```
+
+```diff
+    contract MasterMinter (eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17) [shared-circle/MasterMinter] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMinterManager"]}
+    }
+```
+
+```diff
+    contract SiloedUSDCTokenPool (eth:0xed37ecDcc2bb79ab310457702713626d5C07FC2D) [ccip/SiloedUSDCTokenPool] {
+    +++ description: CCIP 2.0 USDC lock/release pool. Each configured remote chain has a separate USDC lockbox, and authorized callers move liquidity into or out of that chain's lockbox. It also supports a staged migration of a lane from lock/release liquidity to canonical Circle CCTP.
+      unknownControl:
++        {"unaccountedFields":["getAllLockBoxConfigs","getDynamicConfig","getToken"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xF191733ea5be14E4a5f381a3c375A4F3F8fd4793) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract USDCTokenPoolCCTPV1 (eth:0xf38c74E599Ad1243D47b50D30b5C873B813ED7C1) [ccip/USDCTokenPool] {
+    +++ description: USDC pool that burns outgoing USDC through a fixed Circle TokenMessenger and forwards incoming Circle attestations through a fixed message-transmitter proxy. Its caller allowlist lets a routing proxy invoke it, and separate deployments handle Circle CCTP v1 and CCTP v2 messages.
+      unknownControl:
++        {"unaccountedFields":["getRouter","getToken","i_messageTransmitterProxy","i_tokenMessenger"]}
+    }
+```
+
+```diff
+    contract CallProxy (eth:0xF3E54a1FDA3d4351C8BD5065678c0F5DDD0D7BCB) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      unknownControl:
++        {"unaccountedFields":["target"]}
+    }
+```
+
+```diff
+    contract USDCTokenPoolProxy (eth:0xf70B4B6ec7AdB8822b23119c844729E9b1B1683D) [ccip/USDCTokenPoolProxy] {
+    +++ description: USDC routing pool for CCIP. After validating the Router-selected ramp, it forwards each transfer to the owner-selected CCTP v1, CCTP v2, CCTP-through-CCV, or siloed lock/release child pool.
+      unknownControl:
++        {"unaccountedFields":["getFeeAggregator","getPools","getStaticConfig","getToken"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xf7B343A17445F175f2Dd9f5CB29BAf0a8dE75ed3) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xf7D68CcC92B836316C40B24ea77F6805DcBb8F02) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xFa94e57b12b6C45A3aD3CBb9451ba99a997eb210) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xfacFe88fdf03Ab7D30d6CA45A070Df7C54551fd6) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xFE73BccC5b88D22969099EBb4E2eb5e19eFb0165) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      unknownControl:
++        {"unaccountedFields":["getDynamicConfig"]}
+    }
+```
+
 Generated with discovered.json: 0x28eed21c939e8eb936606251b5b4c5050372d62a
 
 # Diff at Wed, 18 Nov 2026 08:06:28 GMT:

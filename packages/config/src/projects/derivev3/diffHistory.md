@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x221a1ba6926ae8ab9abbbfe08098652a079f2ab3
+
+# Diff at Fri, 04 Dec 2026 11:27:54 GMT:
+
+- id: 76f4a4e7
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794850814
+- current timestamp: 1794850814
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794850814 (main branch discovery), not current.
+
+```diff
+    contract DeriveTimelock (eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 4h.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract SpotVault (eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42) [derivev3/SpotVault] {
+    +++ description: Escrow for the collateral deposited to Derive. It grants eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63 unlimited allowance for approved tokens.
+      unknownControl:
++        {"unaccountedFields":["OUTBOX"]}
+    }
+```
+
+```diff
+    contract WithdrawalOutbox (eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63) [derivev3/WithdrawalOutbox] {
+    +++ description: Pays out withdrawals committed to by batches proven in eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB from the registered asset vaults, subject to USD-denominated per-recipient and global rate limits.
+      unknownControl:
++        {"unaccountedFields":["NATIVE_ETH","VERIFIABLE_APP","WRAPPED_ETH_ASSET","assets"]}
+    }
+```
+
+```diff
+    contract VerifiableApp (eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB) [derivev3/VerifiableApp] {
+    +++ description: Holds the state root and verifies SP1 validity proofs for each batch through eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e. Each proof also commits to a Celestia header range and blob hash-chain, which this contract chains from a stored Celestia anchor and checks for freshness.
+      unknownControl:
++        {"unaccountedFields":["ACTION_MANAGER","WITHDRAWAL_OUTBOX","verifier"]}
+    }
+```
+
+```diff
+    contract OnchainActionManager (eth:0xE366CcA474968e33b777E13905829A3b800CFAD3) [derivev3/OnchainActionManager] {
+    +++ description: Entry point for L1 deposits and withdrawal requests. Every action is appended to an accumulator that batches consume in order.
+      unknownControl:
++        {"unaccountedFields":["WITHDRAWAL_OUTBOX"]}
+    }
+```
+
 Generated with discovered.json: 0x06c18e97bd457da7e7599b2014b16f1a61e455e5
 
 # Diff at Mon, 16 Nov 2026 17:41:17 GMT:

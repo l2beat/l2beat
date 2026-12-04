@@ -1283,9 +1283,9 @@
     "starkex/StarkPerpetual": "0x2c320b80005728ab66e5a80a93fb2a160ce7cd11e884bbe1e399562c8b0c52d6"
   },
   "usedBlockNumbers": { "ethereum": 24170019 },
-  "permissionsConfigHash": "0xb7a298d3d522ef540bcb9734c6d25c7d23f449a71851a4d55a8007ebd838cb53",
+  "permissionsConfigHash": "0xb0920a6081ce13ad243629e142b7662ada3cfc857e9bfbc1ea4851193ac39b94",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x55ea05f7815e6a5ee9fc317fca979b081994720f95bea922d0655ad38ba6618f"
+    "shared-sharp-verifier": "0x7efc8c2d60d2cd54bf69937d3923c103590feeeea5c563a0c9047cec26d48b49"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {
@@ -1315,6 +1315,18 @@
           "role": ".$admin"
         }
       ]
+    },
+    "eth:0x40e1e5Ece49A878062fA9F87eA6dc81281098B22": {
+      "unknownControl": { "unaccountedFields": ["gpsContract"] }
+    },
+    "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "StarkWareProxy_callImplementation",
+          "callProxyImplementation",
+          "customFactRegistryRoutes"
+        ]
+      }
     },
     "eth:0x53c6Ec9640761c669B800088F097E01A8207Ac8b": {
       "receivedPermissions": [
@@ -1408,6 +1420,15 @@
         }
       ]
     },
+    "eth:0xA1D5443F2FB80A5A55ac804C948B45ce4C52DCbb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "escapeVerifier",
+          "getRegisteredAvailabilityVerifiers",
+          "getRegisteredVerifiers"
+        ]
+      }
+    },
     "eth:0xC532d2976209A56DdF4a99B844130f7c0daCa7B6": {
       "receivedPermissions": [
         {
@@ -1435,6 +1456,18 @@
           "role": ".$admin"
         }
       ]
+    },
+    "eth:0xE741e26573782ae3C0ea9EC710FA99Fcd27fB953": {
+      "unknownControl": { "unaccountedFields": ["gpsContract"] }
+    },
+    "eth:0xe53A6eD882Eb3f90cCe0390DDB04c876C5482E6b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "escapeVerifier",
+          "getRegisteredAvailabilityVerifiers",
+          "getRegisteredVerifiers"
+        ]
+      }
     },
     "eth:0xef75e1199B0599BA823b7770AcE8eb34864a1D55": {
       "receivedPermissions": [

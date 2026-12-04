@@ -570,8 +570,33 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 24583056 },
-  "permissionsConfigHash": "0xec33773aa5b50f458d33e4d9d315ff422f88f06da9d9dc68539b3b7451c01cf1",
+  "permissionsConfigHash": "0xb39a04ca2ce1cbfa441c3c44a60977494d3d0e3ce00b808f01f5f2fd7914cb23",
   "permissions": {
+    "eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "gasService",
+          "gateway",
+          "initializerAddress",
+          "rootBridge"
+        ]
+      }
+    },
+    "eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "NATIVE_ETH",
+          "NATIVE_IMX",
+          "childETHToken",
+          "childTokenTemplate",
+          "initializerAddress",
+          "rootBridgeAdaptor",
+          "rootIMXToken",
+          "rootWETHToken"
+        ]
+      }
+    },
     "eth:0xD2C37fC6fD89563187f3679304975655e448D192": {
       "receivedPermissions": [
         {

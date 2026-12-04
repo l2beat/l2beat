@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x712b806d86743cb577a6337cf8d401820849ca60
+
+# Diff at Fri, 04 Dec 2026 11:27:58 GMT:
+
+- id: 57a909f5
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1786913047
+- current timestamp: 1786913047
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786913047 (main branch discovery), not current.
+
+```diff
+    contract GovernorBravo (eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3) [uniswapv3/GovernorBravoDelegate] {
+    +++ description: Upgradeable Governor Bravo governance proxy. Holders with more than the current proposal threshold of 1,000,000 UNI can create proposals. Voting begins 13,140 blocks after proposal creation and lasts 40,320 blocks; success requires more for-votes than against-votes and at least 40,000,000 UNI voting for. Successful proposals are queued in the configured timelock. The proxy admin can replace the implementation or nominate a new admin.
+      unknownControl:
++        {"unaccountedFields":["timelock","uni"]}
+    }
+```
+
+```diff
+    contract V3OpenFeeAdapter (eth:0xf2371551Fe3937Db7c750f4DfABe5c2fFFdcBf5A) [uniswapv3/V3OpenFeeAdapter] {
+    +++ description: Adapter for administering a configured Uniswap v3 factory. While it holds the factory owner role, anyone can ask it to apply configured protocol fees to pools or collect accrued fees to its fixed recipient. The fee setter controls global, per-tier, and per-pool fee settings; the owner can replace the fee setter, enable factory fee tiers, or transfer factory ownership.
+      unknownControl:
++        {"unaccountedFields":["FACTORY","TOKEN_JAR"]}
+    }
+```
+
 Generated with discovered.json: 0xb924fff62664c342f51cf52b76269ab7d79c17c6
 
 # Diff at Thu, 03 Dec 2026 12:03:45 GMT:
