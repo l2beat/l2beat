@@ -1,5 +1,5 @@
 import { Logger } from '@l2beat/backend-tools'
-import { HttpClient, RpcClient } from '@l2beat/shared'
+import { HttpClient, RpcClientCompat } from '@l2beat/shared'
 import { providers } from 'ethers'
 import { type EthereumDaTracking, matchDaTracking } from './daTracking'
 
@@ -131,7 +131,7 @@ export async function getBlobSenders(
 }
 
 // Topic-tracked projects are matched by the events their blob txs emit, so
-// the logs for those topics are fetched once for the whole range (RpcClient
+// the logs for those topics are fetched once for the whole range (the client
 // splits it only if the provider reports a range limit). Configured topics
 // are event signatures, hence the topic0 filter.
 async function getTrackedTopicsByTx(
@@ -145,7 +145,7 @@ async function getTrackedTopicsByTx(
   if (topics.length === 0) {
     return { topicsByTx, topicsChecked: true }
   }
-  const rpc = new RpcClient({
+  const rpc = RpcClientCompat.create({
     url: rpcUrl,
     chain: 'ethereum',
     http: new HttpClient(),

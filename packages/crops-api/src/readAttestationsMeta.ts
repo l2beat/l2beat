@@ -5,7 +5,7 @@ import {
 } from '@l2beat/config'
 import {
   HttpClient,
-  RpcClient,
+  RpcClientCompat,
   readCurrentCropAttestation,
 } from '@l2beat/shared'
 import type { CropsAttestationsMeta } from './api'
@@ -25,7 +25,7 @@ export async function readAttestationsMeta(
   if (!rpcUrl) {
     throw new Error('CROPS_ATTESTATIONS_RPC_URL is required')
   }
-  const rpc = new RpcClient({
+  const rpc = RpcClientCompat.create({
     chain: source.network,
     url: rpcUrl,
     http: new HttpClient(),
