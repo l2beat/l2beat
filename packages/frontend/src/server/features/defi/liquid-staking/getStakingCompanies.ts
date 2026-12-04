@@ -15,8 +15,8 @@ export interface StakingCompanies {
 export interface StakingCompanyShare {
   id: string
   name: string
-  /** What it is, such as "exchange" or "treasury company". */
-  kind: string
+  /** What it is, such as "exchange" or "treasury company", when known. */
+  kind?: string
   /** In ETH, at the dataset's own total. */
   eth: number
   /** Of all ETH staked on Ethereum. */
@@ -24,9 +24,6 @@ export interface StakingCompanyShare {
   /** Its token the page lists on its own, left out of this share. */
   withoutToken?: string
 }
-
-export const STAKALYTICS_URL = 'https://pintail.xyz/staking/'
-export const STAKALYTICS_CREDIT = 'Stakalytics (pintail.xyz/staking)'
 
 /** Below this part of all staked ETH, a company stays with the other stakers. */
 const MIN_SHARE = 0.005
@@ -85,7 +82,9 @@ export function toStakingCompanies(
       if (PROTOCOL_KINDS.has(company.kind)) return []
       const tokenId = TOKENS_BY_ISSUER[company.id]
       const token = entries.find((entry) => entry.id === tokenId)
-      const tokenShare = token?.stakedEthShare?.value ?? 0
+      const tokenShare = token ? token.stakedEthShare?.value : 0
+      // Without the token's share the company would count its ETH twice.
+      if (tokenShare === undefined) return []
       const eth = company.eth - tokenShare * snapshot.totalEth
       const share = eth / snapshot.totalEth
       if (share < MIN_SHARE) return []
@@ -93,7 +92,7 @@ export function toStakingCompanies(
         {
           id: company.id,
           name: company.name,
-          kind: company.kind.replaceAll('_', ' '),
+          ...(company.kind && { kind: company.kind.replaceAll('_', ' ') }),
           eth,
           stakedEthShare: share,
           ...(token &&

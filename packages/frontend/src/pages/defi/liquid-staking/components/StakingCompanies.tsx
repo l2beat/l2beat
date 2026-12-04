@@ -4,16 +4,19 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { CustomLink } from '~/components/link/CustomLink'
-import {
-  STAKALYTICS_URL,
-  type StakingCompanies,
-  type StakingCompanyShare,
+import type {
+  StakingCompanies,
+  StakingCompanyShare,
 } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import { formatEthStaked } from '../liquidStakingMetrics'
+import {
+  formatEthStaked,
+  STAKALYTICS_CREDIT,
+  STAKALYTICS_URL,
+} from '../liquidStakingMetrics'
 
 /** One neutral colour for every company: the protocols keep the colours. */
 export const COMPANY_COLOR = 'var(--secondary)'
@@ -43,10 +46,7 @@ export function StakingCompaniesSummary({
         {stakingCompanies.companies.map((company) => (
           <li key={company.id}>
             <Tooltip>
-              <TooltipTrigger
-                disabledOnTouch
-                className="flex items-center gap-1.5 text-left"
-              >
+              <TooltipTrigger className="flex items-center gap-1.5 text-left">
                 <span
                   className="size-2 shrink-0 rounded-[2px]"
                   style={{ backgroundColor: COMPANY_COLOR }}
@@ -55,13 +55,20 @@ export function StakingCompaniesSummary({
                   <span className="font-medium text-primary">
                     {company.name}
                   </span>{' '}
+                  {company.withoutToken && (
+                    <span className="text-primary">
+                      {getCompanyNote(company)}{' '}
+                    </span>
+                  )}
                   <span className="font-semibold text-primary tabular-nums">
                     {formatPercent(company.stakedEthShare)}
                   </span>
-                  <span className="text-secondary">
-                    {DOT_SEPARATOR}
-                    {company.kind}
-                  </span>
+                  {company.kind && (
+                    <span className="text-secondary">
+                      {DOT_SEPARATOR}
+                      {company.kind}
+                    </span>
+                  )}
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-72">
@@ -98,7 +105,9 @@ export function StakingCompanyDetails({
   return (
     <>
       <p className="font-medium">{company.name}</p>
-      <p className="text-secondary first-letter:uppercase">{company.kind}</p>
+      {company.kind && (
+        <p className="text-secondary first-letter:uppercase">{company.kind}</p>
+      )}
       <p className="mt-1">
         {showEth && `${formatEthStaked(company.eth)}: `}
         {formatPercent(share)} of staked ETH
@@ -125,10 +134,8 @@ export function StakingCompaniesCredit({
   return (
     <p className={cn('text-label-value-12 text-secondary', className)}>
       Companies:{' '}
-      <CustomLink href={STAKALYTICS_URL}>
-        Stakalytics (pintail.xyz/staking)
-      </CustomLink>
-      , CC BY 4.0, data to{' '}
+      <CustomLink href={STAKALYTICS_URL}>{STAKALYTICS_CREDIT}</CustomLink>, CC
+      BY 4.0, data to{' '}
       {formatTimestamp(stakingCompanies.timestamp, { mode: 'date' })}
     </p>
   )

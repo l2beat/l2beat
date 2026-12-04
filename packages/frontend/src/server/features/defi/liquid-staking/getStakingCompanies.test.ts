@@ -101,15 +101,43 @@ describe(toStakingCompanies.name, () => {
     expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
   })
 
-  it('keeps the whole share when the token is not listed or has no share', () => {
+  it('keeps the whole share when the token is not listed', () => {
     const result = toStakingCompanies(
       snapshot([company('coinbase', 'exchange', 88)]),
-      [entry('cbeth', 'cbETH', undefined)],
+      [],
       NOW,
     )
 
     expect(result?.companies[0]?.stakedEthShare).toEqual(0.088)
     expect(result?.companies[0]?.withoutToken).toEqual(undefined)
+  })
+
+  it('leaves out the issuer when its listed token has no share', () => {
+    const result = toStakingCompanies(
+      snapshot([
+        company('coinbase', 'exchange', 88),
+        company('okx', 'exchange', 30),
+      ]),
+      [entry('cbeth', 'cbETH', undefined)],
+      NOW,
+    )
+
+    expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
+  })
+
+  it('leaves the kind out when it is not known', () => {
+    const result = toStakingCompanies(
+      snapshot([company('okx', '', 30)]),
+      [],
+      NOW,
+    )
+
+    expect(result?.companies[0]).toEqual({
+      id: 'okx',
+      name: 'okx name',
+      eth: 30,
+      stakedEthShare: 0.03,
+    })
   })
 
   it('shows data up to 7 days old', () => {

@@ -6,11 +6,9 @@ import {
   formatLatestValue,
   formatStakedEthShare,
   LIQUID_STAKING_METRICS,
-} from '~/pages/defi/liquid-staking/liquidStakingMetrics'
-import {
   STAKALYTICS_CREDIT,
   STAKALYTICS_URL,
-} from '~/server/features/defi/liquid-staking/getStakingCompanies'
+} from '~/pages/defi/liquid-staking/liquidStakingMetrics'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import {
   formatUsd,
@@ -87,7 +85,7 @@ function renderCompanies(
     `Largest companies that stake, outside the protocols below, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}. Only stake tied to them by contracts or recorded evidence counts, so each is a floor:`,
     ...stakingCompanies.companies.map(
       (company) =>
-        `- ${company.name} (${company.kind}): ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.withoutToken ? `, without the ETH behind ${company.withoutToken}` : ''}`,
+        `- ${company.name}${company.kind ? ` (${company.kind})` : ''}: ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.withoutToken ? `, without the ETH behind ${company.withoutToken}` : ''}`,
     ),
   ].join('\n')
 }

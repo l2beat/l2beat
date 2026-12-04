@@ -194,6 +194,8 @@ export function LiquidStakingTvlRail({
             className={cn(
               ROW_GROUP,
               'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+              // In the two-column grid the companies stay under their row.
+              companies.length > 0 && 'md:max-lg:col-start-1 md:max-lg:flex',
             )}
           >
             {layers.filter((layer) => layer.role !== 'protocol').map(renderRow)}
@@ -330,7 +332,7 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
-      <TooltipTrigger disabledOnTouch className="truncate text-left">
+      <TooltipTrigger className="truncate text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
