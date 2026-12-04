@@ -414,6 +414,9 @@ function decodeCalldata(
 
     throw new Error('Kernel - Unknown call type')
   } catch {
+    // Unlike other rules this does not throw, so no later rule for
+    // execute(bytes32,bytes) is tried. Throwing would let the EIP-7821 rule
+    // read what this cannot, which changes counts.
     return [
       {
         type: 'static',

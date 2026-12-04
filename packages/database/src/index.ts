@@ -232,6 +232,10 @@ export type {
 } from './repositories/TvsCoverageDismissalRepository'
 export type { TvsEscrowValueRecord } from './repositories/TvsEscrowValueRepository'
 export type { TvsPriceRecord } from './repositories/TvsPriceRepository'
+export type {
+  UndecodedUopsFirstSeen,
+  UndecodedUopsRecord,
+} from './repositories/UndecodedUopsRepository'
 export type { UpdateDiffRecord } from './repositories/UpdateDiffRepository'
 export type { UpdateMessageRecord } from './repositories/UpdateMessageRepository'
 export type { UpdateMonitorRecord } from './repositories/UpdateMonitorRepository'

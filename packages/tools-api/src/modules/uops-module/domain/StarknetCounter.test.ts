@@ -39,58 +39,6 @@ describe(StarknetCounter.name, () => {
     })
   })
 
-  describe(StarknetCounter.prototype.countForBlocks.name, () => {
-    it('should return correct stats', () => {
-      const end = UnixTime.now()
-      const start = end - 1 * UnixTime.HOUR
-      const mockBlocks: Block[] = [
-        createBlock(1, start),
-        createBlock(2),
-        createBlock(3, end),
-      ]
-      const counter = new StarknetCounter()
-
-      counter.getOperationsCount = mockFn()
-        .returnsOnce(1)
-        .returnsOnce(2)
-        .returnsOnce(2)
-        .returnsOnce(3)
-        .returnsOnce(3)
-        .returnsOnce(4)
-
-      const result = counter.countForBlocks(mockBlocks)
-      expect(result).toEqual({
-        dateStart: UnixTime.toDate(start),
-        dateEnd: UnixTime.toDate(end),
-        numberOfTransactions: 6,
-        numberOfOperations: 15,
-        topBlocks: [
-          {
-            number: 3,
-            ratio: 3.5,
-          },
-          {
-            number: 2,
-            ratio: 2.5,
-          },
-          {
-            number: 1,
-            ratio: 1.5,
-          },
-        ],
-      })
-    })
-
-    it('gives an empty block a zero ratio, which survives JSON', () => {
-      const block: Block = { ...createBlock(1), transactions: [] }
-      const counter = new StarknetCounter()
-
-      const result = counter.countForBlocks([block])
-
-      expect(result.topBlocks).toEqual([{ number: 1, ratio: 0 }])
-    })
-  })
-
   describe(StarknetCounter.prototype.getOperationsCount.name, () => {
     it('should properly count user operations for block number lower than 3000', () => {
       const counter = new StarknetCounter()

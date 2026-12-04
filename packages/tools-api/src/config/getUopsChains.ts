@@ -24,6 +24,10 @@ export async function getUopsChains(): Promise<UopsChain[]> {
       blockchainApi,
       explorerUrl: project.chainConfig.explorerUrl,
       etherscanChainId: etherscanApi?.chainId,
+      adjustCount:
+        project.activityConfig.type === 'block'
+          ? project.activityConfig.adjustCount
+          : undefined,
     })
   }
   return chains.sort((a, b) => a.name.localeCompare(b.name))
