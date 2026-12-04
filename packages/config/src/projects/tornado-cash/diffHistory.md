@@ -24,6 +24,28 @@ Proposal 75: pays 200 TORN to the proposer of 73 and pins a new app build (`torn
 
 Generated with discovered.json: 0x242b537dcee78c932fd7a338b34880f986167670
 
+# Diff at Thu, 03 Dec 2026 12:03:45 GMT:
+
+- id: bececbb4
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299424
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     abdk-consulting/audits:tornado/TornadoCash_anonymity_mining_first_audit_ABDK.pdf: {"sha":"3f50ebd90da1e0f66afa26ffa80f6cbba93d0b7c","size":100167}
++     abdk-consulting/audits:tornado/Tornado_circuit_audit.pdf: {"sha":"02d2aa8a29c4935b95b2541fe87567cad91e698d","size":107923}
++     abdk-consulting/audits:tornado/Tornado_cryptographic_review.pdf: {"sha":"8841bbf960f8b7895c51a7fca7181bec6c460e46","size":261581}
++     abdk-consulting/audits:tornado/Tornado_solidity_audit.pdf: {"sha":"5c6d2a7506f2ad98cafcc653ce51b883d938723d","size":131096}
+    }
+```
+
 # Diff at Fri, 27 Nov 2026 15:21:53 GMT:
 
 - id: 45c41db8

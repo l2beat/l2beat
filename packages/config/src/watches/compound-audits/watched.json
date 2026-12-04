@@ -1,0 +1,12 @@
+{
+  "timestamp": 1796299413,
+  "configHash": "0x32f4dd06ce5a845c60e83a8795e4a707bcdf0f21d51dd130ee292e48005672e0",
+  "values": {
+    "audits": {
+      "compound-finance/compound-governance:audit/OZ-Sept-23.pdf": {
+        "sha": "67c3a3470fd9613f51b6be6c1c2d8644761e71e4",
+        "size": 292523
+      }
+    }
+  }
+}

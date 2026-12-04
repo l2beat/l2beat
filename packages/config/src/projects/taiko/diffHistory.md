@@ -1,5 +1,33 @@
 Generated with discovered.json: 0x80d4fcdf3d8fee852687c49fae6fae2458b6c3df
 
+# Diff at Thu, 03 Dec 2026 12:03:44 GMT:
+
+- id: 0292edc0
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299423
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     taikoxyz/taiko-mono:packages/protocol/audit/code4rena-2024-03-taiko-final-report.md: {"sha":"5075cecb3c2ac0264c2ea9eae1f0867b9fe10598","size":765963}
++     taikoxyz/taiko-mono:packages/protocol/audit/halborn-taiko-alethia-protocol-audit-for-pacaya-upgrade.pdf: {"sha":"ff72e2f84cbde7f2306ccf99e1911562d6da7bda","size":11294955}
++     taikoxyz/taiko-mono:packages/protocol/audit/halborn-taiko-dao-contract-audit.pdf: {"sha":"42d96ef0dacaa008832f974f1ba6193fa79aeb30","size":8418873}
++     taikoxyz/taiko-mono:packages/protocol/audit/kimi-k3-audit.md: {"sha":"b7b5b7bbf0ce8d6be88130178768db7b4db7fbca","size":8075}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_audit_june_2024.pdf: {"sha":"47a48d4791dc020f04aa4c34b85de282aac33109","size":610624}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_ontake_audit_nov_2024.pdf.pdf: {"sha":"ffa07e75c8724ea74f02bda2d871e4649c2a7ec2","size":165663}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_shasta_audit_jan_2026.pdf: {"sha":"8b9f3cf06d668924f496d4e041873c84697961bc","size":160782}
++     taikoxyz/taiko-mono:packages/protocol/audit/proposal0027-claude-audit.md: {"sha":"e9beb0348606cb0df245c54a43b1df486bee7e1b","size":39381}
++     taikoxyz/taiko-mono:packages/protocol/audit/quill_audits_taiko_smart_contract_audit_report.pdf: {"sha":"e2f2bff20a7b0babc38c06f1e78a32ee40aa066d","size":3529595}
++     taikoxyz/taiko-mono:packages/protocol/audit/sigma_prime_taiko_smart_contract_security_assessment_report_v2_0.pdf: {"sha":"ec6382909aa4aed4a8dea0facd81d9632947471b","size":532505}
+    }
+```
+
 # Diff at Mon, 23 Nov 2026 13:15:36 GMT:
 
 - id: 39150044

@@ -1,5 +1,74 @@
 Generated with discovered.json: 0xbcebf3585ad1797e24de9c66575018faf034325b
 
+# Diff at Thu, 03 Dec 2026 12:03:38 GMT:
+
+- id: 87fbf311
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299417
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     ethereum-optimism/optimism:docs/security-reviews/2020_10-Rollup-TrailOfBits.pdf: {"sha":"3bca4cfac18374d7e4fd044d7ff8ccbb93dd01f5","size":2218889}
++     ethereum-optimism/optimism:docs/security-reviews/2020_11-Dapphub-ECDSA_Wallet.pdf: {"sha":"4d82bd14753b13f93f98c353234f124e89daac19","size":459698}
++     ethereum-optimism/optimism:docs/security-reviews/2021_03-OVM_and_Rollup-OpenZeppelin.pdf: {"sha":"15990a1724902503349254ba25ba06754e4e20a9","size":696241}
++     ethereum-optimism/optimism:docs/security-reviews/2021_03-SafetyChecker-ConsenSysDiligence.pdf: {"sha":"50aa580f5a57aff692cd8e3873f4c5bf86ba2c6f","size":255493}
++     ethereum-optimism/optimism:docs/security-reviews/2022_05-Bedrock_Contracts-Zeppelin.pdf: {"sha":"1881887462aa99a715d440fe489f4f316b4b2ffb","size":422615}
++     ethereum-optimism/optimism:docs/security-reviews/2022_05-OpNode-TrailOfBits.pdf: {"sha":"ad424d08faf0edbd12a6471551475e6625687059","size":859889}
++     ethereum-optimism/optimism:docs/security-reviews/2022_08-Bedrock_GoLang-SigmaPrime.pdf: {"sha":"2076693d13173cf14c04c2efd7d9dae3d2bf8b0a","size":464946}
++     ethereum-optimism/optimism:docs/security-reviews/2022_09-Bedrock_and_Periphery-Zeppelin.pdf: {"sha":"39425807b32701dc730e441373377a7d4ad076e5","size":467635}
++     ethereum-optimism/optimism:docs/security-reviews/2022_10-Drippie-Spearbit.pdf: {"sha":"e6c3a5c4971b3401ec911f1d1c2661da6e6e5456","size":223757}
++     ethereum-optimism/optimism:docs/security-reviews/2022_11-Invariant_Testing-TrailOfBits.pdf: {"sha":"e99d3d4183b5b0883dfa54955c4e755dd96345d6","size":644901}
++     ethereum-optimism/optimism:docs/security-reviews/2022_12-DepositTransaction-RuntimeVerification.pdf: {"sha":"36d31dfb7f9c556c11c7cf64c53b53bb11a22bc6","size":703817}
++     ethereum-optimism/optimism:docs/security-reviews/2023_01-Bedrock_Updates-TrailOfBits.pdf: {"sha":"7ab5e375541e1a46bd73fda9c54775e1cabe5c01","size":903728}
++     ethereum-optimism/optimism:docs/security-reviews/2023_12_SuperchainConfigUpgrade_Trust.pdf: {"sha":"b03c4491621fe1788c73aafda4285a8600680ccb","size":1470418}
++     ethereum-optimism/optimism:docs/security-reviews/2024_02-MCP_L1-Cantina.pdf: {"sha":"69f4891dd7ffe78c3cf6b9b0cb15b516393527a2","size":533617}
++     ethereum-optimism/optimism:docs/security-reviews/2024_05-FaultProofs-Sherlock.pdf: {"sha":"ba6da27b4b26446123f40e618a0aba5f83cf7446","size":581753}
++     ethereum-optimism/optimism:docs/security-reviews/2024_05_SafeLivenessExtensions-Cantina.pdf: {"sha":"c1135ee4d8916dcf37466a5bc645c1ef013c4b74","size":535630}
++     ethereum-optimism/optimism:docs/security-reviews/2024_08_Fault-Proofs-MIPS_Cantina.pdf: {"sha":"2a60171307eaa1114d8e691b04f1813cf513b82c","size":509261}
++     ethereum-optimism/optimism:docs/security-reviews/2024_08_Fault-Proofs-No-MIPS_Spearbit.pdf: {"sha":"d9adce78d97be327174b21be23d6feb084852070","size":278261}
++     ethereum-optimism/optimism:docs/security-reviews/2024_10-Cannon-FGETFD-3DocSecurity.md: {"sha":"f157356e4905f7a3377deb1731373d3e3d98168d","size":6192}
++     ethereum-optimism/optimism:docs/security-reviews/2024_12-DPM-MiloTruck.pdf: {"sha":"7fc69ceaa43c7d626bee402542fd453041e9bacd","size":75406}
++     ethereum-optimism/optimism:docs/security-reviews/2024_12-DPM-RadiantLabs.pdf: {"sha":"fd222920133949c6996c0559ac9d17fd087c171f","size":258232}
++     ethereum-optimism/optimism:docs/security-reviews/2025_01-IRI-OffbeatLabs.pdf: {"sha":"e791d4ce84f30f1ab3f8af9311589762f48bcb9f","size":397118}
++     ethereum-optimism/optimism:docs/security-reviews/2025_01-MT-Cannon-Base.pdf: {"sha":"2c29f2bd8a28dc58e20e19d1dc7f943935de2cd9","size":68894}
++     ethereum-optimism/optimism:docs/security-reviews/2025_01-MT-Cannon-Spearbit.pdf: {"sha":"5048a3e1f4234a8ad8e30eb2e657c6756644e8ed","size":189715}
++     ethereum-optimism/optimism:docs/security-reviews/2025_02-Upgrade13-Spearbit.pdf: {"sha":"c838d48a979e4f6fe8ae8d116164108e027b3aa6","size":192762}
++     ethereum-optimism/optimism:docs/security-reviews/2025_03-Interop-Contracts-Spearbit.pdf: {"sha":"52319a645679f451bc465cfa5eb018e0aef7370c","size":207393}
++     ethereum-optimism/optimism:docs/security-reviews/2025_03-Interop-Portal-Wonderland.pdf: {"sha":"9525f74d7708b1df78506c6c4b5e91dd1428b65c","size":202917}
++     ethereum-optimism/optimism:docs/security-reviews/2025_04-Interop-Portal-Cantina.pdf: {"sha":"32d20fb0239c94646179a8313b441d2a4774d0e0","size":741381}
++     ethereum-optimism/optimism:docs/security-reviews/2025_04-op-program-blob-handling-aleph_v.pdf: {"sha":"710a863d819056d259a695384a9f1c4e0e18f18d","size":43204}
++     ethereum-optimism/optimism:docs/security-reviews/2025_05-Cannon-Go-Updates-Coinbase.pdf: {"sha":"883aad2bfc4a82979e45503aebf47132f831c0a9","size":43084}
++     ethereum-optimism/optimism:docs/security-reviews/2025_05-Interop-Portal-Spearbit.pdf: {"sha":"0929634d4f14589ffa5c2091e288923a87bfb148","size":186860}
++     ethereum-optimism/optimism:docs/security-reviews/2025_05-Upgrade16-Spearbit.pdf: {"sha":"871543a8609353c9d720d43b116a2fa356fad70e","size":187823}
++     ethereum-optimism/optimism:docs/security-reviews/2025_06-Cannon-3DOC.pdf: {"sha":"7251800fe6110f54e1cc665b40f0bed98da6048b","size":313588}
++     ethereum-optimism/optimism:docs/security-reviews/2025_06-Spearbit-Cannon-fix-review.pdf: {"sha":"2db9326a84e8ec56bd8fef3220d4783627c8ba7e","size":185786}
++     ethereum-optimism/optimism:docs/security-reviews/2025_07-VerifyOPCM-Spearbit.pdf: {"sha":"f275fccce9a2c008a598e77669ffb4d103cb203b","size":127500}
++     ethereum-optimism/optimism:docs/security-reviews/2025_09-U16a-Spearbit.pdf: {"sha":"1952120d83e895621d8c8fea0fa15e839d3e735f","size":180014}
++     ethereum-optimism/optimism:docs/security-reviews/2025_10-Rev-Sharing-Spearbit.pdf: {"sha":"8dd8acd6fd5f67ace35c572b3528fbc1ae5bc3fd","size":542389}
++     ethereum-optimism/optimism:docs/security-reviews/2025_10-U17-Spearbit.pdf: {"sha":"3418bfe2fa29bf88a3008f3a3289b319b19a467d","size":464069}
++     ethereum-optimism/optimism:docs/security-reviews/2025_11-Custom-Gas-Token-Spearbit.pdf: {"sha":"75a089e7289ea423ff85bd2ae2bb295db03a1d0e","size":534749}
++     ethereum-optimism/optimism:docs/security-reviews/2025_11-Rev-Sharing-Contracts-Upgrader.pdf: {"sha":"ca98c2c199a72bee16ff84e4d473b3b4c42a0423","size":457551}
++     ethereum-optimism/optimism:docs/security-reviews/2025_11-SaferSafes-Spearbit.pdf: {"sha":"6461ee5b80a75879a7e2e1e5820da812e6e148e8","size":163271}
++     ethereum-optimism/optimism:docs/security-reviews/2026_01-U18-Cantina.pdf: {"sha":"49d648750f568a2de1e1e439eaf06263a81f0508","size":490928}
++     ethereum-optimism/optimism:docs/security-reviews/2026_03-Kona-Cantina.pdf: {"sha":"8e4e79033886c2100e181730b288e4a11f0749ba","size":741446}
++     ethereum-optimism/optimism:docs/security-reviews/2026_03-PolicyEngineStaking-Cantina.pdf: {"sha":"a1f9f016d0517d6665e98372415b6974ccb83161","size":494477}
++     ethereum-optimism/optimism:docs/security-reviews/2026_05-U19-Cantina.pdf: {"sha":"c13b275672f0d8e0383b72708b47d7fe6fc528a9","size":515955}
++     ethereum-optimism/optimism:docs/security-reviews/2026_06-Interop-L2-Contracts.pdf: {"sha":"1c20e441f023c21d2b1c116e67dfe8f1ec854ff6","size":533467}
++     ethereum-optimism/optimism:docs/security-reviews/2026_06-OPCMv2-Cantina.pdf: {"sha":"f7e1340e6041ecb32187c8944b7cb6676adc1292","size":539995}
++     ethereum-optimism/optimism:docs/security-reviews/2026_08-U20-Cantina.pdf: {"sha":"dc23321f9434be33e2b0a5263fe1ac5c60b012fd","size":143332}
++     ethereum-optimism/optimism:docs/security-reviews/2026_11-U21-Cantina.pdf: {"sha":"7b3c6c97e2f75e8ccb0d7b21c4fd52969bca61eb","size":266555}
++     ethereum-optimism/optimism:docs/security-reviews/2026_11-U22-Cantina.pdf: {"sha":"483c006c40a0f3cfa3418131e2e343e545f18224","size":217334}
++     ethereum-optimism/optimism:docs/security-reviews/README.md: {"sha":"f3a05cbe97655be3903f54ce5818aebd428fc64b","size":28297}
+    }
+```
+
 # Diff at Wed, 18 Nov 2026 12:36:30 GMT:
 
 - id: 3555e1f2

@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/OffchainLabs/arbitrum-docs/tree/master/public/audit-reports
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "OffchainLabs/arbitrum-docs",
+        "branch": "master",
+        "path": "public/audit-reports",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

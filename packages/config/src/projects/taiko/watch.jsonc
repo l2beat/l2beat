@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/taikoxyz/taiko-mono/tree/main/packages/protocol/audit
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "taikoxyz/taiko-mono",
+        "branch": "main",
+        "path": "packages/protocol/audit",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

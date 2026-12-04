@@ -1,5 +1,24 @@
 Generated with discovered.json: 0x91156fc679826a4f5ebd4d8cfff691cfb1ca7259
 
+# Diff at Thu, 03 Dec 2026 12:03:39 GMT:
+
+- id: 5e81e4f7
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299419
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     {"0xbow-io/privacy-pools-v2-monorepo:audits/2026-08-auditware.md":{"sha":"6b3fced916fc622b37b1c4c7688127171fc2e5aa","size":10821},"0xbow-io/privacy-pools-v2-monorepo:audits/2026-09-consensys-diligence.md":{"sha":"733d08603c1b6731fbd10fd9151dfd3324586a7d","size":669321}}
+    }
+```
+
 # Diff at Fri, 13 Nov 2026 13:04:08 GMT:
 
 - id: c7307c41

@@ -108,6 +108,55 @@ discovery. Values are for block 1795177421 (main branch discovery), not current.
 
 Generated with discovered.json: 0xe7f88cfe94f31f16249bba27c68d86a452986563
 
+# Diff at Thu, 03 Dec 2026 12:03:42 GMT:
+
+- id: 6f1e689c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299422
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 1 Audit Report.pdf: {"sha":"a165c2852300cb0d2878eba223d93cbf61515b35","size":1068098}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 2 Audit Report.pdf: {"sha":"acbc3918980779d39424bae3dff84f7ce71be953","size":785904}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202308 Scroll GasSwap, Multiple Verifier, Wrapped Ether and Diff Final Audit Report.pdf: {"sha":"88f2dcb6f3f083df354276a78ae942ddb0b28362","size":1039849}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll Diff Audit Report.pdf: {"sha":"95c84bbe1625066ff9283ec37b99942fd2773618","size":254099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll USDC Gateway Audit Report.pdf: {"sha":"a0339e04ec9cda0850d23f80712ee9bc5b926bce","size":369835}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 ScrollOwner and Rate Limiter Audit.pdf: {"sha":"c10aebbca2de496ee7a5cab53b3b437ab2735ebd","size":479228}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202402 Bridge Gas Optimizations Audit Report.pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Batch Token Bridge Audit-open-access.pdf: {"sha":"59a09e41323ddd9c51705c0adbeacb7c87a52951","size":189099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/EIP-4844 Support Audit-open-access.pdf: {"sha":"4ba887bd8386837cc7679a9861852b7e46ea9a00","size":209396}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 05.26.23 Zellic Audit Report.pdf: {"sha":"04e326d16a93478a92678d08b6ec1f594571335d","size":1900136}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 09.27.23 Zellic Audit Report.pdf: {"sha":"1aee0fcf89e536d50260efee1b6947542554622d","size":1744892}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - Bridge Gas Optimizations Audit Report (Feb 2024).pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll Lido Gateway - Zellic Audit Report.pdf: {"sha":"441a5755e35d6f013baa9a285c7189593d0b921c","size":795328}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll ZKTrieVerifier Audit-open-access.pdf: {"sha":"52512bf4824df0eb6c7e45fd0ed3fdfe368b1b75","size":197244}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase1-letter-of-attestation.pdf: {"sha":"a0c7deccf5748b7906af2013501fe04eedc7d516","size":127986}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase2-letter-of-attestation.pdf: {"sha":"508179b1b82df841f4b4e2fc5162e55ac8f79f27","size":128277}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase1-securityreview.pdf: {"sha":"5dcf2e2fe314da88dda291ff7ec071d1c635239b","size":1174800}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase2-securityreview.pdf: {"sha":"91d4dcc60f79738ec133a5c92595de491db1ae7c","size":1087389}
++     scroll-tech/scroll-audits:Feynman Upgrade/Feynman-Upgrade-Trails-of-Bits.pdf: {"sha":"24b01131b85888860bc7270b4214b6fdbd67da60","size":1011217}
++     scroll-tech/scroll-audits:Feynman Upgrade/Internal-Audit-Scroll-Final-Report.pdf: {"sha":"7e0780dc44a92e569ca4b2eae1d948012925a27e","size":55377}
++     scroll-tech/scroll-audits:Galileo Upgrade/Galileo_Final_Report.pdf: {"sha":"21145511df24f0cd017b84b616be443c0ff1e2a8","size":52186}
++     scroll-tech/scroll-audits:Node implementation/2023-07-scroll-zktrie-securityreview.pdf: {"sha":"c7e72c461615be7d9e3a60f9237fe04896c09659","size":1149298}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-initial-securityreview.pdf: {"sha":"928d84cf4986a57c2a858a2aaf6398f77f1a0309","size":741217}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-securityreview.pdf: {"sha":"318445a684e539898c2e0e6ff8f958fabc21070d","size":884228}
++     scroll-tech/scroll-audits:README.md: {"sha":"c5762d877c63bfc65004bf513e5c0b288f67e25b","size":3184}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-04-scroll-zkEVM-wave1-securityreview (1).pdf: {"sha":"4fbd62f32b065d87d4b410244f7be2e2096c7f37","size":1582630}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-08-scroll-zkEVM-wave2-securityreview.pdf: {"sha":"3c3192c9ab8421f4cbb1961f745da672122d73e7","size":1274268}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-09-scroll-zkEVM-wave3-securityreview.pdf: {"sha":"9d39d6e129c9c057ae4e23834b0e8ef505ef0aa2","size":1911509}
++     scroll-tech/scroll-audits:zkEVM circuits/2024-04-scroll-4844-blob-securityreview.pdf: {"sha":"5e8c5c557db7089b31b6f5980a41503ccde6454f","size":747926}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 1 - Audit Report.pdf: {"sha":"4b6a9ca3dc60d2c42405501b942e1a763f2b60d6","size":1966725}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 2 - Audit Report.pdf: {"sha":"5ab91dfa20a14652f5521be5ddeb406214a9ed81","size":2057807}
+    }
+```
+
 # Diff at Fri, 20 Nov 2026 13:08:22 GMT:
 
 - id: 34833c9f
