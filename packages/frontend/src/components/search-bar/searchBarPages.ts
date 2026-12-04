@@ -136,7 +136,16 @@ export const searchBarPages = withIndex([
           category: 'other' as const,
           name: 'How much did I overpay?',
           href: '/gas-fees/overpay',
-          tags: ['pages', 'gas', 'fees', 'tips', 'overpay', 'address', 'ens'],
+          tags: [
+            'pages',
+            'gas',
+            'fees',
+            'tips',
+            'overpay',
+            'address',
+            'ens',
+            'gwei',
+          ],
         },
       ]
     : []),

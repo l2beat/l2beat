@@ -1,6 +1,7 @@
 import { v } from '@l2beat/validate'
 import { MAX_PAGES, MAX_TXS } from '../limits'
 import type { SentTx } from './compareTips'
+import { fetchWithTimeout } from './fetchWithTimeout'
 
 /**
  * Blockscout's public Ethereum API lists an address's transactions with each
@@ -11,12 +12,11 @@ import type { SentTx } from './compareTips'
 const BLOCKSCOUT = 'https://eth.blockscout.com/api/v2'
 /** Blockscout's name service: ENS names on chain 1 */
 const BENS = 'https://bens.services.blockscout.com/api/v1/1/domains'
-const TIMEOUT_MS = 10_000
 
 /** Any casing: unlike EthereumAddress, a mixed-case address isn't held to its checksum */
 const ADDRESS = /^0x[0-9a-fA-F]{40}$/
-/** An ENS name: labels and dots, ending in a top-level name. Not a pasted link. */
-const ENS_NAME = /^[^\s./:?#@]+(\.[^\s./:?#@]+)+$/
+/** An ENS or .gwei name: labels and dots, ending in a top-level name. Not a pasted link. */
+const NAME = /^[^\s./:?#@]+(\.[^\s./:?#@]+)+$/
 
 const Hash = v.object({ hash: v.string() })
 const EnsDomain = v.object({
@@ -57,9 +57,9 @@ export function isAddress(value: string): boolean {
   return ADDRESS.test(value)
 }
 
-/** What a check takes: an address, or an ENS name to resolve to one */
+/** What a check takes: an address, or an ENS or .gwei name to resolve to one */
 export function isAddressInput(value: string): boolean {
-  return isAddress(value) || ENS_NAME.test(value)
+  return isAddress(value) || NAME.test(value)
 }
 
 /** The address an ENS name resolves to, undefined when it resolves to nothing */
@@ -187,38 +187,24 @@ function toUnixSeconds(isoTime: string): number {
   return Math.floor(Date.parse(isoTime) / 1000)
 }
 
-/**
- * Undefined when Blockscout doesn't know what was asked for. `signal` stops
- * the read when the check it is for is no longer wanted.
- */
+/** Undefined when Blockscout doesn't know what was asked for */
 async function getJson(
   url: string,
   signal: AbortSignal,
   unknownStatuses: readonly number[] = [404],
 ): Promise<unknown> {
-  // By hand: Safari before 17.4 has no AbortSignal.any to join the two with
-  const controller = new AbortController()
-  const stop = () => controller.abort(signal.reason)
-  if (signal.aborted) stop()
-  signal.addEventListener('abort', stop)
-  const timeout = setTimeout(
-    () => controller.abort(new DOMException('Timed out', 'TimeoutError')),
-    TIMEOUT_MS,
+  return await fetchWithTimeout(
+    url,
+    signal,
+    { headers: { accept: 'application/json' } },
+    async (response) => {
+      if (unknownStatuses.includes(response.status)) return undefined
+      if (!response.ok) {
+        throw new Error(`Blockscout responded ${response.status}`)
+      }
+      return await response.json()
+    },
   )
-  try {
-    const response = await fetch(url, {
-      headers: { accept: 'application/json' },
-      signal: controller.signal,
-    })
-    if (unknownStatuses.includes(response.status)) return undefined
-    if (!response.ok) {
-      throw new Error(`Blockscout responded ${response.status}`)
-    }
-    return await response.json()
-  } finally {
-    clearTimeout(timeout)
-    signal.removeEventListener('abort', stop)
-  }
 }
 
 function toQuery(params: v.infer<typeof PageParams>): string {

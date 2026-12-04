@@ -42,9 +42,9 @@ export function OverpayPage({ walletIcons, ...props }: Props) {
                 {TITLE}
               </h1>
               <p>
-                Paste an Ethereum address or ENS name to see what its latest
-                transactions tipped above our estimated tip at the time: up to{' '}
-                {MAX_TXS}, from the past year.
+                Paste an Ethereum address, ENS name or .gwei name to see what
+                its latest transactions tipped above our estimated tip at the
+                time: up to {MAX_TXS}, from the past year.
               </p>
               <OverpaySection />
             </div>
