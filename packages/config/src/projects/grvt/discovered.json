@@ -3941,9 +3941,9 @@
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26499017 },
-  "permissionsConfigHash": "0x2c38ceda442823c801c9d76fc249bc3a0cb1095ec38c569074881e87d056a80e",
+  "permissionsConfigHash": "0xe190b39b546fc4d54405de4fdffe4363273d24189a2debeb503651d87e649a3d",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0xeffd2a2ab4e3e55e58ea04a048a7581ba9cadb542b679dfc653954109d406e96"
   },
   "permissions": {
     "eth:0x0516f36192d16D8EaeEED4a541810f50218E97f4": {
@@ -3983,6 +3983,50 @@
         }
       ]
     },
+    "eth:0x17CBac7631063d8A79ddb5c3fc7C2336F0161915": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridgeHub",
+          "grvtBridgeProxyFeeToken",
+          "vault",
+          "wrappedNativeToken"
+        ]
+      }
+    },
+    "eth:0x189b2c1CE2f4Cd8e535E98B005A2d7e798124B18": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "positionBreakdown",
+          "priceSources",
+          "receiptConfigs",
+          "receiptTokens",
+          "tvlTokens",
+          "vault",
+          "vaultToken"
+        ]
+      }
+    },
+    "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "sharedValidatorsMember"]
+      }
+    },
+    "eth:0x1adF137F59949c9081157D5de1e002D1C992071F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [
         {
@@ -3991,6 +4035,11 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x1ff873538e62BA19cd36CE97e48F6fC84D07a5E4": {
+      "unknownControl": {
+        "unaccountedFields": ["aToken", "aavePool", "underlying", "vault"]
+      }
     },
     "eth:0x257FC0c3EB02F7ba8C0fd3eD57692A9c1ee6D29B": {
       "directlyReceivedPermissions": [
@@ -4063,7 +4112,8 @@
           "description": "soft freeze, hard freeze (all chains of the Era and ZKsync OS ChainTypeManagers), approve a protocol upgrade.",
           "role": ".securityCouncil"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
     },
     "eth:0x2B19C664F7b1D389A6a9d483acd283098613D84A": {
       "directlyReceivedPermissions": [
@@ -4103,7 +4153,23 @@
           "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
           "role": ".validators"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
+    },
+    "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetRouter",
+          "chainAssetHandler",
+          "chainRegistrationSender",
+          "chainTypeManagers",
+          "chainsCreated",
+          "getAllZKChains",
+          "l1CtmDeployer",
+          "messageRoot",
+          "sharedBridge"
+        ]
+      }
     },
     "eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a": {
       "receivedPermissions": [
@@ -4113,7 +4179,8 @@
           "description": "define addresses that can send transactions from L1 to L2 (e.g. for deposits, withdrawals, queued transactions). This is enforced in the Mailbox Facet.",
           "role": ".getTransactionFilterer"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1": {
       "receivedPermissions": [
@@ -4385,7 +4452,8 @@
           "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
           "role": ".emergencyUpgradeBoard"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
     },
     "eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5": {
       "receivedPermissions": [
@@ -4627,6 +4695,9 @@
         }
       ]
     },
+    "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
+    },
     "eth:0x421a3f9b8665174B4FcF5fD4A9012B79be457f51": {
       "directlyReceivedPermissions": [
         {
@@ -4704,7 +4775,8 @@
           "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
       "receivedPermissions": [
@@ -4767,6 +4839,17 @@
         }
       ]
     },
+    "eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "bootstrap",
+          "bridgeProxy",
+          "compartments",
+          "upgradeAuthority"
+        ]
+      }
+    },
     "eth:0x5CC33778d3aFa0979e6C59efEE27b73496c1B65c": {
       "receivedPermissions": [
         {
@@ -4776,6 +4859,11 @@
           "role": ".acAdmin"
         }
       ]
+    },
+    "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "CHAIN_ASSET_HANDLER"]
+      }
     },
     "eth:0x5c8de5821dd9263F124E8ddbff11C3368Ff86a37": {
       "receivedPermissions": [
@@ -4787,6 +4875,11 @@
         }
       ]
     },
+    "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "L1_ASSET_ROUTER", "owner"]
+      }
+    },
     "eth:0x6308ee1Ebdb8D5E60bB88D3EA3b56CE326193e7D": {
       "directlyReceivedPermissions": [
         {
@@ -4796,6 +4889,18 @@
           "role": ".getAdmin"
         }
       ]
+    },
+    "eth:0x646123424BEcBF14a7542bc44340AdB241BA32b3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "aToken",
+          "aavePool",
+          "positionBreakdown",
+          "tvlTokens",
+          "vault",
+          "vaultToken"
+        ]
+      }
     },
     "eth:0x67fB799C70ee1Ecbc015AcB25F0BA8E77F20F251": {
       "receivedPermissions": [
@@ -4856,7 +4961,19 @@
           "from": "eth:0xf311e82885d51425cd6798eD44AF3b8FA7DF03F6",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["registry"] }
+    },
+    "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "MESSAGE_ROOT",
+          "NATIVE_TOKEN_VAULT",
+          "chainAssetHandler"
+        ]
+      }
     },
     "eth:0x8196Df3c158E67963021e869e972d2c2254Ed485": {
       "directlyReceivedPermissions": [
@@ -4875,7 +4992,32 @@
           "description": "address is part of the GRVTTransactionFilterer whitelist.",
           "role": ".whitelistedSender"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "ERA_DIAMOND_PROXY",
+          "L1_NULLIFIER",
+          "L1_WETH_TOKEN",
+          "legacyBridge",
+          "nativeTokenVault",
+          "owner"
+        ]
+      }
+    },
+    "eth:0x89D76f493AECaEe10caBbC1a67dbdC92E947b85E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ghoGsm",
+          "ghoToken",
+          "gsmStataToken",
+          "positionBreakdown",
+          "sGhoToken",
+          "tvlTokens",
+          "vault",
+          "vaultToken"
+        ]
+      }
     },
     "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172": {
       "directlyReceivedPermissions": [
@@ -4913,6 +5055,9 @@
           "role": ".pauser"
         }
       ]
+    },
+    "eth:0xBfaa733261500101996A10A231794263567d52ab": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1": {
       "directlyReceivedPermissions": [
@@ -4994,6 +5139,38 @@
         }
       ]
     },
+    "eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "bridgeHub",
+          "getSupportedVaultTokens",
+          "getTrackedTvlTokens",
+          "grvtBridgeProxyFeeToken",
+          "l2ExchangeRecipient",
+          "nativeBridgeGateway",
+          "strategiesUSDC",
+          "strategiesUSDT",
+          "trackedTvlTokenTotals",
+          "wrappedNativeToken",
+          "yieldRecipient",
+          "yieldRecipientTimelockController"
+        ]
+      }
+    },
+    "eth:0xD3A975f7dca47D7bDfA426BB7cD64F4145CcEc44": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "axcessVaultList",
+          "nestVaultList",
+          "registry",
+          "wildcatArchController",
+          "wildcatMarketList",
+          "wildcatV2Factory"
+        ]
+      }
+    },
     "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB": {
       "receivedPermissions": [
         {
@@ -5002,7 +5179,21 @@
           "description": "address is part of the GRVTTransactionFilterer whitelist.",
           "role": ".whitelistedSender"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "MESSAGE_ROOT",
+          "l1AssetRouter",
+          "l1NativeTokenVault",
+          "legacyBridge"
+        ]
+      }
+    },
+    "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076": {
+      "unknownControl": {
+        "unaccountedFields": ["ASSET_ROUTER", "BRIDGEHUB", "MESSAGE_ROOT"]
+      }
     },
     "eth:0xE17aeD2fC55f4A876315376ffA49FE6358113a65": {
       "receivedPermissions": [
@@ -5012,7 +5203,19 @@
           "description": "address is part of the GRVTTransactionFilterer whitelist.",
           "role": ".whitelistedSender"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ETH_TOKEN_ADDRESS",
+          "baseToken",
+          "bridgeHub",
+          "compartmentRegistry",
+          "getDepositApprover",
+          "l2DepositProxyAddressDerivationParams",
+          "owner",
+          "vaultDepositProxyBeacon"
+        ]
+      }
     },
     "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3": {
       "directlyReceivedPermissions": [
@@ -5108,7 +5311,33 @@
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "CHAIN_ASSET_HANDLER",
+          "CHAIN_TYPE_MANAGER",
+          "ERA_CHAIN_TYPE_MANAGER",
+          "L1_ASSET_ROUTER",
+          "L1_NATIVE_TOKEN_VAULT",
+          "L1_NULLIFIER",
+          "ZKSYNC_OS_CHAIN_TYPE_MANAGER"
+        ]
+      }
+    },
+    "eth:0xEC33298A3aC7A5F5B3f21A3218a5D8E862Da8a12": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "positionBreakdown",
+          "priceSources",
+          "receiptConfigs",
+          "receiptTokens",
+          "tvlTokens",
+          "vault",
+          "vaultToken"
+        ]
+      }
     },
     "eth:0xF29bFff344c7ef0186432fE30C39fda0cca0550b": {
       "receivedPermissions": [
@@ -5128,6 +5357,11 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xa9e3AE58880702e02513225BC911d51781C60938": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "axcessVaultList", "registry"]
+      }
     },
     "eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c": {
       "receivedPermissions": [
@@ -5177,6 +5411,33 @@
         }
       ]
     },
+    "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ASSET_ROUTER",
+          "L1_NULLIFIER",
+          "WETH_TOKEN",
+          "bridgedTokenBeacon",
+          "l1AssetTracker"
+        ]
+      }
+    },
+    "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelock",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0xcAc7375CaA2A8E3024Cd8FB44309ee3246e9B0d3": {
       "directlyReceivedPermissions": [
         {
@@ -5197,7 +5458,21 @@
           "description": "register receipt tokens with their price sources and caps, and whitelist price sources.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ROLLUP_DA_MANAGER",
+          "getBaseToken",
+          "getBridgehub",
+          "getChainTypeManager",
+          "getDAValidatorPair",
+          "getRollupDAManager",
+          "getVerifier"
+        ]
+      }
     },
     "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b": {
       "directlyReceivedPermissions": [
@@ -5216,7 +5491,8 @@
           "description": "address is part of the GRVTTransactionFilterer whitelist.",
           "role": ".whitelistedSender"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["owner"] }
     },
     "eth:0xf311e82885d51425cd6798eD44AF3b8FA7DF03F6": {
       "directlyReceivedPermissions": [
@@ -5226,6 +5502,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938": {
       "directlyReceivedPermissions": [
@@ -5260,7 +5539,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
@@ -5315,7 +5595,11 @@
           "delay": 259200,
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
+    },
+    "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
       "receivedPermissions": [
@@ -5362,7 +5646,8 @@
           "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
@@ -5404,7 +5689,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

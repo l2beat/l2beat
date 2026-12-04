@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x08199b57ec560c1c8d16c3cf1db303eb52e64baa
+
+# Diff at Fri, 04 Dec 2026 11:27:49 GMT:
+
+- id: e7f4bb1f
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1793703248
+- current timestamp: 1793703248
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703248 (main branch discovery), not current.
+
+```diff
+    contract PrivacyPoolsEntrypoint (eth:0x6818809EefCe719E480a7526D76bD3e561526b46) [privacy-pools/Entrypoint] {
+    +++ description: Main hub for Privacy Pools. Entrypoint for deposits, relayed withdrawals, pool registry/configuration, ASP root updates, fee withdrawal, and wind-down management.
+      unknownControl:
++        {"unaccountedFields":["accessControl","registeredPools"]}
+    }
+```
+
 Generated with discovered.json: 0x89f2b86ff7410174e0406260098653e4497c99c6
 
 # Diff at Thu, 03 Dec 2026 12:03:38 GMT:

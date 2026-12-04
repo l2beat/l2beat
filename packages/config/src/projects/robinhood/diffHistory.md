@@ -1,3 +1,142 @@
+Generated with discovered.json: 0x7c5f36d5cba7de3a72f3eee923bfd4112d95d317
+
+# Diff at Fri, 04 Dec 2026 11:27:50 GMT:
+
+- id: 006cd410
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract Inbox (eth:0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x23A19d23e89166adedbDcB432518AB01e4272D94) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","stakeToken","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0x552603b4bc1f5E896AF2854548D6380f45f1B4bf) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0x6a2E3a1e16FC29f27Ce61429746D558d656975bB) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract EdgeChallengeManager (eth:0x6f38FC91105Fc9a43931DcA33450ab3315E3D4Fa) [orbitstack/EdgeChallengeManager] {
+    +++ description: Contract that implements the main challenge protocol logic of the fraud proof system.
+      unknownControl:
++        {"unaccountedFields":["assertionChain","excessStakeReceiver","oneStepProofEntry","stakeToken"]}
+    }
+```
+
+```diff
+    contract L1ERC20Gateway (eth:0x85001CC4867C5e1C22dA4B79BB8852B9e2a06da0) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xBd0D173EEb87D57A09521c24388a12789F33ba96) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","reader4844","rollup"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0xc34f4907822d1cDC6aE3038Be22e6f12DEa35bd4) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0xE1e825D15192457d05a251715C3e2Cab0F8CF465) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 7d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Outbox (eth:0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract L1WethGateway (eth:0xF7e12b9614b509C747ab4423bC4ACF923759Cf1B) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l1Weth","l2Weth","router"]}
+    }
+```
+
+```diff
+    contract L2UpgradeExecutor (robinhood:0x2A153c6A1B66DBc930a8d7017230ab0253005C09) [orbitstack/UpgradeExecutor] {
+    +++ description: ArbOS chain owner (UpgradeExecutor). Manages the ArbOwner chain-owner set and the transaction-filterer set, and can upgrade ArbOS configuration without delay.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract TimelockController (robinhood:0x560C81fe78FcC276e460524428f1a62057Ca8173) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 7d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ResourceConstraintManager (robinhood:0x5Eb36FD3A11f3A123c046E3BF84195BB4f5A2690) [orbitstack/layer2/ResourceConstraintManager] {
+    +++ description: ArbOS chain owner that can only set the gas pricing constraints of the L2 base fee model within hardcoded bounds. Anyone can remove it from the chain owners after the expiry timestamp.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x3ee55019b11dd87611331a3445abbf4aea5e24a3
 
 # Diff at Tue, 01 Dec 2026 21:51:27 GMT:

@@ -1654,7 +1654,7 @@
     "intmax/Withdrawal": "0x75b4c1362cc72d9da892fea60e4d80cb34235523f8074a5ba537671b9cd474c7"
   },
   "usedBlockNumbers": { "ethereum": 25796469, "scroll": 34702306 },
-  "permissionsConfigHash": "0x7e731e0a36203f41439c20d9ccd5f4244a1cb290b16204a02ee213a8e8bf3781",
+  "permissionsConfigHash": "0x9491744eeed68d49b6a8788558cc42986bacfe07e4309d04a7b30c6ca8e58b43",
   "permissions": {
     "eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E": {
       "directlyReceivedPermissions": [
@@ -1664,7 +1664,8 @@
           "description": "approves deposits through AML checks.",
           "role": ".amlPermitter"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["liquidity"] }
     },
     "eth:0x1eB7d5898A9b3dCB8145e37B564ef00bC4cB794D": {
       "receivedPermissions": [
@@ -1691,6 +1692,9 @@
         }
       ],
       "eoaWithUpgradePermissions": true
+    },
+    "eth:0x41BCB335eB2f92E54F9577E7c3D6e172a5bfdD6B": {
+      "unknownControl": { "unaccountedFields": ["LIQUIDITY"] }
     },
     "eth:0x5C044174cC9bcA35b933a2B5107b494BAFf34Bb6": {
       "receivedPermissions": [
@@ -1762,6 +1766,11 @@
       ],
       "eoaWithUpgradePermissions": true
     },
+    "eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "contribution", "rollup"]
+      }
+    },
     "eth:0xe147e23753505e2C83b5f9ef229a9B7e7B3F50Ea": {
       "directlyReceivedPermissions": [
         {
@@ -1789,7 +1798,16 @@
           "from": "eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E",
           "role": ".getPredicateManager"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aggregator",
+          "avsDirectory",
+          "delegationManager",
+          "getRestakeableStrategies",
+          "stakeRegistry"
+        ]
+      }
     },
     "scr:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -1799,6 +1817,33 @@
           "role": "admin"
         }
       ]
+    },
+    "scr:0x1c88459D014e571c332BF9199aD2D35C93219A2e": {
+      "unknownControl": {
+        "unaccountedFields": ["contribution", "l2ScrollMessenger", "liquidity"]
+      }
+    },
+    "scr:0x22ac649b3229eC099C32D790e9e46FbA2CE6C9A5": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "claimVerifier",
+          "contribution",
+          "l2ScrollMessenger",
+          "liquidity",
+          "rollup"
+        ]
+      }
+    },
+    "scr:0x86B06D2604D9A6f9760E8f691F86d5B2a7C9c449": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "contribution",
+          "l2ScrollMessenger",
+          "liquidity",
+          "rollup",
+          "withdrawalVerifier"
+        ]
+      }
     },
     "scr:0xA3C2a579af4cF3853172058e5c76d273DC1542DD": {
       "receivedPermissions": [

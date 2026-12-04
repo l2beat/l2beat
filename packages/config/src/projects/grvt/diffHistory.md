@@ -1,3 +1,342 @@
+Generated with discovered.json: 0x26fa20704481a850cc4f81b82afc151650890856
+
+# Diff at Fri, 04 Dec 2026 11:27:55 GMT:
+
+- id: 77b8776b
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795691813
+- current timestamp: 1795691813
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795691813 (main branch discovery), not current.
+
+```diff
+    contract NativeBridgeGateway (eth:0x17CBac7631063d8A79ddb5c3fc7C2336F0161915) [grvt/NativeBridgeGateway] {
+    +++ description: Bridges ETH of the GRVTL1TreasuryVault to the exchange on GRVT and returns failed ETH deposits to the vault. Only the vault can bridge through it.
+      unknownControl:
++        {"unaccountedFields":["bridgeHub","grvtBridgeProxyFeeToken","vault","wrappedNativeToken"]}
+    }
+```
+
+```diff
+    contract GenericSwapStrategy (eth:0x189b2c1CE2f4Cd8e535E98B005A2d7e798124B18) [grvt/GenericSwapStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault for one vault token. Whitelisted operators swap registered receipt tokens (e.g. tokenized treasuries) with the strategy at the price of their price sources, within per-swap and per-token exposure caps. Only the vault can allocate to and withdraw from it.
+      unknownControl:
++        {"unaccountedFields":["accessControl","positionBreakdown","priceSources","receiptConfigs","receiptTokens","tvlTokens","vault","vaultToken"]}
+    }
+```
+
+```diff
+    contract AaveV3Strategy (eth:0x1ff873538e62BA19cd36CE97e48F6fC84D07a5E4) [grvt/AaveV3Strategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault that supplies the vault token to Aave V3. Only the vault can allocate to and withdraw from it.
+      unknownControl:
++        {"unaccountedFields":["aToken","aavePool","underlying","vault"]}
+    }
+```
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","owner"]}
+    }
+```
+
+```diff
+    external contract BridgeHub (eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["assetRouter","chainAssetHandler","chainRegistrationSender","chainTypeManagers","chainsCreated","getAllZKChains","l1CtmDeployer","messageRoot","sharedBridge"]}
+    }
+```
+
+```diff
+    contract GRVTTransactionFilterer (eth:0x3Cd52B238Ac856600b22756133eEb31ECb25109a) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x4e29715b7Ca2569678027c01627D936235eA36De) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 2d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract CompartmentRegistry (eth:0x55e271ae274BE015Fc46cdf43a2C7C96eF1dFB89) [grvt/CompartmentRegistry] {
+    +++ description: Registry of compartments: contracts on Ethereum that hold the capital of GRVT vaults withdrawn from L2, deploy it into external yield venues and bridge it back to the vaults on GRVT. The registry also holds the roles and the global pause for all compartments.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bootstrap","bridgeProxy","compartments","upgradeAuthority"]}
+    }
+```
+
+```diff
+    contract AaveV3StrategyV2 (eth:0x646123424BEcBF14a7542bc44340AdB241BA32b3) [grvt/AaveV3StrategyV2] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault that supplies the vault token to Aave V3. Only the vault can allocate to and withdraw from it.
+      unknownControl:
++        {"unaccountedFields":["aToken","aavePool","positionBreakdown","tvlTokens","vault","vaultToken"]}
+    }
+```
+
+```diff
+    contract UpgradeAuthority (eth:0x736258fdd7dc998A1180333AFec1C045868EAcdf) [grvt/UpgradeAuthority] {
+    +++ description: Owns the ProxyAdmins of the CompartmentRegistry and of every compartment. Accounts with the REGISTRY_ADMIN_ROLE in the CompartmentRegistry can use it to upgrade these contracts without delay.
+      unknownControl:
++        {"unaccountedFields":["registry"]}
+    }
+```
+
+```diff
+    external contract L1AssetRouter (eth:0x8829AD80E425C646DAB305381ff105169FeEcE56) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","ERA_DIAMOND_PROXY","L1_NULLIFIER","L1_WETH_TOKEN","legacyBridge","nativeTokenVault","owner"]}
+    }
+```
+
+```diff
+    contract SGHOStrategy (eth:0x89D76f493AECaEe10caBbC1a67dbdC92E947b85E) [grvt/SGHOStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault that converts the vault token to GHO through the Aave GHO Stability Module and deposits it into sGHO. Only the vault can allocate to and withdraw from it.
+      unknownControl:
++        {"unaccountedFields":["ghoGsm","ghoToken","gsmStataToken","positionBreakdown","sGhoToken","tvlTokens","vault","vaultToken"]}
+    }
+```
+
+```diff
+    contract AxcessCompartment (eth:0xa9e3AE58880702e02513225BC911d51781C60938) [grvt/AxcessCompartment] {
+    +++ description: Compartment of a GRVT vault. It holds vault capital withdrawn from GRVT and deploys it into venues that the REGISTRY_ADMIN_ROLE of the CompartmentRegistry lists as Axcess loan vaults. A listed venue only has to report an asset. Proceeds of venue exits return to the compartment. Apart from venue deposits, its code moves funds only to GRVT through the GRVTBridgeProxy, which derives the destination from the compartment's registered vault id and from parameters that the bridge owner sets.
+      unknownControl:
++        {"unaccountedFields":["accessControl","axcessVaultList","registry"]}
+    }
+```
+
+```diff
+    external contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelock","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    contract GRVTL1TreasuryVault (eth:0xC95Fedb8Bdc763e4ef093D14e8196afafBB48f45) [grvt/GRVTL1TreasuryVault] {
+    +++ description: Holds most of the exchange reserves of GRVT on Ethereum, which the exchange withdraws from GRVT to this vault. The funds can be allocated to whitelisted yield strategies, bridged back to the exchange on GRVT, and yield above the allocated principal is harvested to the yieldRecipient. Strategies and their allocation caps are whitelisted by the VAULT_ADMIN_ROLE.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgeHub","getSupportedVaultTokens","getTrackedTvlTokens","grvtBridgeProxyFeeToken","l2ExchangeRecipient","nativeBridgeGateway","strategiesUSDC","strategiesUSDT","trackedTvlTokenTotals","wrappedNativeToken","yieldRecipient","yieldRecipientTimelockController"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0xcAc7375CaA2A8E3024Cd8FB44309ee3246e9B0d3) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 3d.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract HighYieldEarnVaultCompartment (eth:0xD3A975f7dca47D7bDfA426BB7cD64F4145CcEc44) [grvt/HighYieldEarnVaultCompartment] {
+    +++ description: Compartment of a GRVT vault. It holds vault capital withdrawn from GRVT and deploys it into venues that the REGISTRY_ADMIN_ROLE of the CompartmentRegistry lists as Axcess loan vaults, Nest vaults or Wildcat V2 markets. Proceeds of venue exits return to the compartment. Apart from venue deposits, its code moves funds only to GRVT through the GRVTBridgeProxy, which derives the destination from the compartment's registered vault id and from parameters that the bridge owner sets.
+      unknownControl:
++        {"unaccountedFields":["accessControl","axcessVaultList","nestVaultList","registry","wildcatArchController","wildcatMarketList","wildcatV2Factory"]}
+    }
+```
+
+```diff
+    external contract L1Nullifier (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","MESSAGE_ROOT","l1AssetRouter","l1NativeTokenVault","legacyBridge"]}
+    }
+```
+
+```diff
+    contract GRVTBridgeProxy (eth:0xE17aeD2fC55f4A876315376ffA49FE6358113a65) [grvt/GRVTBridgeProxy] {
+    +++ description: Checks the signature of the DepositApprover for each user deposit and, on succeeding, forwards the user's funds and bridging request to the L1SharedBridge contract to deposit to GRVT. Compartments registered in the compartmentRegistry can deposit without a signature, but only to the L2 deposit proxy derived from their registered vault ID.
+      unknownControl:
++        {"unaccountedFields":["ETH_TOKEN_ADDRESS","baseToken","bridgeHub","compartmentRegistry","getDepositApprover","l2DepositProxyAddressDerivationParams","owner","vaultDepositProxyBeacon"]}
+    }
+```
+
+```diff
+    external contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER","CHAIN_TYPE_MANAGER","ERA_CHAIN_TYPE_MANAGER","L1_ASSET_ROUTER","L1_NATIVE_TOKEN_VAULT","L1_NULLIFIER","ZKSYNC_OS_CHAIN_TYPE_MANAGER"]}
+    }
+```
+
+```diff
+    contract Diamond (eth:0xe3e310cd8EE0C808794810AB50FE4BcCC5c7D89E) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions.
+      unknownControl:
++        {"unaccountedFields":["ROLLUP_DA_MANAGER","getBaseToken","getBridgehub","getChainTypeManager","getDAValidatorPair","getRollupDAManager","getVerifier"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0xe81d64195072e4d09639b31Abb257d0096FEa9d1) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract GenericSwapStrategy (eth:0xEC33298A3aC7A5F5B3f21A3218a5D8E862Da8a12) [grvt/GenericSwapStrategy] {
+    +++ description: Yield strategy of the GRVTL1TreasuryVault for one vault token. Whitelisted operators swap registered receipt tokens (e.g. tokenized treasuries) with the strategy at the price of their price sources, within per-swap and per-token exposure caps. Only the vault can allocate to and withdraw from it.
+      unknownControl:
++        {"unaccountedFields":["accessControl","positionBreakdown","priceSources","receiptConfigs","receiptTokens","tvlTokens","vault","vaultToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","sharedValidatorsMember"]}
+    }
+```
+
+```diff
+    external contract (eth:0x1adF137F59949c9081157D5de1e002D1C992071F) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    external contract (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x419A453e690CEac6E57C7798a375cbB2454dd919) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_ASSET_ROUTER","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_NULLIFIER","MESSAGE_ROOT","NATIVE_TOKEN_VAULT","chainAssetHandler"]}
+    }
+```
+
+```diff
+    external contract (eth:0xBfaa733261500101996A10A231794263567d52ab) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","BRIDGEHUB","MESSAGE_ROOT"]}
+    }
+```
+
+```diff
+    external contract (eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","L1_NULLIFIER","WETH_TOKEN","bridgedTokenBeacon","l1AssetTracker"]}
+    }
+```
+
+```diff
+    external contract (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x1c2ba143d2036dfc8ef3394b55f6b075f6c2c98f
 
 # Diff at Thu, 03 Dec 2026 11:19:54 GMT:

@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xffa69605a2e552e8b8c034ab9e31dc75e16dae0e
+
+# Diff at Fri, 04 Dec 2026 11:27:43 GMT:
+
+- id: c168dbed
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1784123940
+- current timestamp: 1784123940
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1784123940 (main branch discovery), not current.
+
+```diff
+    contract FuelERC20Gateway (eth:0xa4cA04d02bfdC3A2DF56B9b6994520E69dF43F67) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","fuelMessagePortal"]}
+    }
+```
+
+```diff
+    contract FuelMessagePortal (eth:0xAEB0c00D0125A8a788956ade4f4F12Ead9f65DDf) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","fuelChainStateContract"]}
+    }
+```
+
+```diff
+    contract FuelChainState (eth:0xf3D20Db1D16A4D0ad2f280A5e594FF3c7790f130) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x65ea7362e7ff74f58235e928c0fb21b1cd2c5128
 
 # Diff at Wed, 15 Jul 2026 14:00:21 GMT:

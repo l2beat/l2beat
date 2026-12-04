@@ -2016,8 +2016,38 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 25575012 },
-  "permissionsConfigHash": "0x2c018d697645ee50ed984dfa0a9641ab57ce3e2acfb6b30a2459b9d29749bc3f",
+  "permissionsConfigHash": "0xd60ab7e853dcd2275df4362005082bf6331a73d63199f8c909e7d474e029e3f4",
   "permissions": {
+    "eth:0x034cbb620d1e0e4C2E29845229bEAc57083b04eC": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x0df4Aa3C6CCCd0efdDC37324BC251511ff6034F8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "oracleFromVm",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig",
+          "vmFromGame",
+          "wethFromGame"
+        ]
+      }
+    },
     "eth:0x1b99D8a4CE6883FA9Fc3538Ea518a4628aaC6135": {
       "receivedPermissions": [
         {
@@ -2111,6 +2141,34 @@
       ],
       "eoaWithUpgradePermissions": true
     },
+    "eth:0x36725a5e0040deB7C697d46C0e24390702b202e0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x3Be64BF2b9C2dE637067C7AAb6baE5EDf9fEBA55": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x3c68b1d45f4faa4F028c3DC8910fA3247c7f0a1f": {
       "directlyReceivedPermissions": [
         {
@@ -2164,7 +2222,8 @@
           "from": "eth:0xe9394679d0f0676E4a2dE99F8ed6B4aCb16c5f0f",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -2203,6 +2262,25 @@
         }
       ]
     },
+    "eth:0x58b51fb9FeeD00DD846f91D265Eba3cdd855A413": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
     "eth:0x67a44CE38627F46F20b1293960559eD85Dd194F1": {
       "receivedPermissions": [
         {
@@ -2213,6 +2291,27 @@
         }
       ]
     },
+    "eth:0x6b18508c693b9c45A23eAf382E07ADd81D4d4819": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
+    },
+    "eth:0x994233366C8E11da5c525AB903c04e7AFB2915bD": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
+    },
+    "eth:0xD5890BBAFaFdce942597757385E55174569e8d1A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5": {
       "directlyReceivedPermissions": [
         {
@@ -2221,6 +2320,11 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xe9394679d0f0676E4a2dE99F8ed6B4aCb16c5f0f": {
+      "unknownControl": {
+        "unaccountedFields": ["gameImpls", "proxyAdminOwner"]
+      }
     }
   }
 }

@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xb5adcd57f8a1aa7e20a8690c23a5ed2229ec39ea
+
+# Diff at Fri, 04 Dec 2026 11:27:51 GMT:
+
+- id: e9b25e6c
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794568206
+- current timestamp: 1794568206
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568206 (main branch discovery), not current.
+
+```diff
+    contract TokenMessengerV2 (eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","localMinter"]}
+    }
+```
+
+```diff
+    contract GatewayWallet (eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE) [tokens/circle/GatewayWallet] {
+    +++ description: Exit point or burner of USDC on this chain for the Gateway protocol.
+      unknownControl:
++        {"unaccountedFields":["contractSignersDisallowlister","feeRecipient"]}
+    }
+```
+
+```diff
+    contract SeizureRegistry (eth:0xA669f564133A1612dbd6f5E579863aA0a34448Bd) [N/A] {
+    +++ description: USDC minter that re-mints seized balances: the secondary market burner records the balance of a blocklisted address once per address and CCTP domain and mints the same amount of USDC on Ethereum to an allowlisted recipient. The blocklisted balance stays frozen and is not burned, and the recorded amount is not verified onchain.
+      unknownControl:
++        {"unaccountedFields":["TOKEN","allowedRecipients","hashUpdater","rescuer"]}
+    }
+```
+
+```diff
+    contract TokenMessenger (eth:0xBd3fa81B58Ba92a82136038B25aDec7066af3155) [tokens/circle/TokenMessenger] {
+    +++ description: Part of CCTP
+      unknownControl:
++        {"unaccountedFields":["localMinter"]}
+    }
+```
+
+```diff
+    contract MasterMinter (eth:0xE982615d461DD5cD06575BbeA87624fda4e3de17) [shared-circle/MasterMinter] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMinterManager"]}
+    }
+```
+
 Generated with discovered.json: 0x2d2aeb6eaf3a7b6908955f2ffffac0565258c3dd
 
 # Diff at Fri, 13 Nov 2026 13:04:09 GMT:

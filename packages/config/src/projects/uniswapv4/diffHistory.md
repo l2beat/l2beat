@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xac9e66a6dab823cc6bb53402176cd94cae3d2347
+
+# Diff at Fri, 04 Dec 2026 11:27:58 GMT:
+
+- id: 529548a6
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1787836675
+- current timestamp: 1787836675
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787836675 (main branch discovery), not current.
+
+```diff
+    contract GovernorBravo (eth:0x408ED6354d4973f66138C91495F2f2FCbd8724C3) [uniswapv3/GovernorBravoDelegate] {
+    +++ description: Upgradeable Governor Bravo governance proxy. Holders with more than the current proposal threshold of 1,000,000 UNI can create proposals. Voting begins 13,140 blocks after proposal creation and lasts 40,320 blocks; success requires more for-votes than against-votes and at least 40,000,000 UNI voting for. Successful proposals are queued in the configured timelock. The proxy admin can replace the implementation or nominate a new admin.
+      unknownControl:
++        {"unaccountedFields":["timelock","uni"]}
+    }
+```
+
+```diff
+    contract V4FeeAdapter (eth:0x89A5D5bF00a27D55c02951E49078a5C5771051dB) [uniswapv4/V4FeeAdapter] {
+    +++ description: Protocol fee controller for a configured Uniswap v4 pool manager. Anyone can ask it to apply the protocol fee computed by the configured policy contract to a pool, and to collect accrued protocol fees to its fixed recipient. The fee setter can override the fee for individual pools; the owner can replace the policy contract and the fee setter.
+      unknownControl:
++        {"unaccountedFields":["POOL_MANAGER","TOKEN_JAR","policy"]}
+    }
+```
+
+```diff
+    contract PositionDescriptor (eth:0xd1428Ba554F4C8450b763a0B2040A4935c63f06C) [uniswapv4/PositionDescriptor] {
+    +++ description: Renders the metadata and SVG image (tokenURI) of Uniswap v4 position NFTs. It takes no part in pool accounting and cannot affect funds.
+      unknownControl:
++        {"unaccountedFields":["poolManager","wrappedNative"]}
+    }
+```
+
 Generated with discovered.json: 0xd1972639822f7dd6c4723ad51a82ebc67dfda67a
 
 # Diff at Fri, 16 Oct 2026 05:36:54 GMT:

@@ -1353,7 +1353,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "base": 42933723 },
-  "permissionsConfigHash": "0xb2340685fa356465ab9ed72df1ddbeff28e3b88f8f64c1fd3657ff813ee4db4e",
+  "permissionsConfigHash": "0x7099d8a8f26b5b4fe3f824d9752acd5d33197c7d1ba5fc3c8c09c380bca1f5a7",
   "permissions": {
     "base:0x01F010a5e001fe9d6940758EA5e8c777885E351e": {
       "receivedPermissions": [
@@ -1454,6 +1454,31 @@
         }
       ]
     },
+    "base:0x32AB85A3F0C702EbE74f73C5934b7Fb8452B492f": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "base:0x400f7c5DaC37aAEe3cE007e43Db54424414743f5": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
+    },
+    "base:0x58E3fe88b1E8a7e2D578000aCD9C6d5989FE9e09": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
+    },
+    "base:0x7cF0a5D0211AC30365bA8C1cB8CFD4caF64b2D60": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
     "base:0x871e290d5447b958131F6d44f915F10032436ee6": {
       "receivedPermissions": [
         {
@@ -1536,6 +1561,16 @@
         }
       ]
     },
+    "base:0x92BD2232110BEd46f1d65f1FA0916f52443DFCa3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "base:0x95E613a501a0AaB5a1C5Cbe682B29d4d300EAc3B": {
       "directlyReceivedPermissions": [
         {
@@ -1554,7 +1589,8 @@
           "from": "base:0x58E3fe88b1E8a7e2D578000aCD9C6d5989FE9e09",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "base:0x97B942C591C484bBdDBb1cd04560924cf8a8fe3f": {
       "receivedPermissions": [

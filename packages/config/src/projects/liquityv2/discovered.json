@@ -3367,9 +3367,9 @@
     "liquityv2/WSTETHPriceFeed": "0x2950a7e278e191e5814c929bfcb2492613a84ec4d4a443f43e2803988e695dcd"
   },
   "usedBlockNumbers": { "ethereum": 26291965 },
-  "permissionsConfigHash": "0x340f9759fc7e2f14ba010b35bbf0fe5c13945eecfc14e29bb1899b8d49e37f31",
+  "permissionsConfigHash": "0x6de6da876dd8ec50c49dac460dd67756b633a777cb2e47ab18b99c7a328431b5",
   "modelledAgainst": {
-    "chainlink": "0x620d5c59e86a365f7f8c6b74a86fd6a58980b1a9a8a6964247a1cf5d6adb278a"
+    "chainlink": "0xbde904f8a50c9d38cacf705c78a882089d7d4490d0cada7d898278b305210d6e"
   },
   "permissions": {
     "eth:0x05FD2a0Ce04700375e475a12d2708F1632992D32": {
@@ -3396,7 +3396,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x0C46Dc0BA85eAb5A515f819F1a705eD324dA687B": {
       "receivedPermissions": [
@@ -3412,7 +3415,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x1128DAC99D33De9Daf99f6F4505c1f1E286A9712": {
       "receivedPermissions": [
@@ -3466,7 +3472,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x1d36A4c2ab15CcD29B312991176D85622299cc11": {
       "receivedPermissions": [
@@ -3476,7 +3485,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x1d5804aE896c64ECc88E15379061CE6230F11895": {
       "receivedPermissions": [
@@ -3498,7 +3510,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x207dCc7519600F6459227168abe8e102CB99EB3e": {
       "receivedPermissions": [
@@ -3662,7 +3677,8 @@
           "description": "repoint this feed to a different aggregator, swapping the price source behind it to any contract of their choosing.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getModules"] }
     },
     "eth:0x243205E5c413534d0702ea981A35256E6853857F": {
       "receivedPermissions": [
@@ -3672,7 +3688,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x2AE63A74771Fc84Fe25a186E139c2A39FfCa3f7c": {
       "receivedPermissions": [
@@ -3692,7 +3711,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x2e1B5a40Edc922bCE489668b11749B8eAbd67f6b": {
       "receivedPermissions": [
@@ -3812,7 +3834,8 @@
           "from": "eth:0x21f73D42Eb58Ba49dDB685dc29D3bF5c0f0373CA",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["manager"] }
     },
     "eth:0x30B18F1c425123314C82b0236D7a349433755386": {
       "receivedPermissions": [
@@ -3822,7 +3845,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x30d872350Fe74f47C85847D6784B42f9b0816f04": {
       "receivedPermissions": [
@@ -3838,7 +3864,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x35a06994a99B335b700bB3c875408489a9F8BbeF": {
       "receivedPermissions": [
@@ -3848,7 +3877,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x37939AaA3E06F59C68c4002E98972b55cE9313fF": {
       "receivedPermissions": [
@@ -3880,7 +3912,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x43dC29Fe432733F239D8485d7DcdAA867B7175b8": {
       "receivedPermissions": [
@@ -3932,7 +3967,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x5213f6F0f0bC40B8db5FE9124984B82Ce00d6004": {
       "receivedPermissions": [
@@ -3958,7 +3996,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x52b6D55A50118914BF8B7DbE0225258F92C89C0B": {
       "receivedPermissions": [
@@ -3990,7 +4031,8 @@
           "description": "Supplies the rETH price this PriceFeed reads.",
           "role": ".rEthEthOracle"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["aggregator"] }
     },
     "eth:0x585B3e95EEdd03AF221F724557D03384864Da3ca": {
       "receivedPermissions": [
@@ -4006,7 +4048,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x58c56D3b37bdD568cE476Ee5ABe1D263F2615970": {
       "receivedPermissions": [
@@ -4032,7 +4077,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x5Dc428646BF9a29A4d623E0CDB57384E811f6F77": {
       "receivedPermissions": [
@@ -4042,7 +4090,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x5eA7eAe0EBC1f4256806C8bf234F672d410Fc988": {
       "receivedPermissions": [
@@ -4052,7 +4103,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419": {
       "directlyReceivedPermissions": [
@@ -4092,7 +4146,8 @@
           "description": "Supplies the ETH price this PriceFeed reads.",
           "role": ".ethUsdOracle"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["aggregator"] }
     },
     "eth:0x5fdf4ABaF24d8229deFBD28890cb01E0d8108e96": {
       "receivedPermissions": [
@@ -4114,7 +4169,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x65a43936d7e1295CcA6f30F6a0B25fe49cAb32c8": {
       "receivedPermissions": [
@@ -4130,7 +4188,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x6755F3DF25f4c1A6c3e768E286eAbc3413499D1B": {
       "receivedPermissions": [
@@ -4172,7 +4233,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x7714a555e35FC3Af77e272835E0C31b1Afef8813": {
       "receivedPermissions": [
@@ -4192,7 +4256,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x7B740d24396B09F992B655A590139D7Fbb5C73c8": {
       "receivedPermissions": [
@@ -4208,7 +4275,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x84456A715540D627dbc588b73f33b1246cfCFD7C": {
       "receivedPermissions": [
@@ -4244,7 +4314,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x88E66A3D292D4B7b4913A28333658A9F43772991": {
       "receivedPermissions": [
@@ -4276,7 +4349,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x8DCCa28d562157271b085632610d1Bd878690902": {
       "receivedPermissions": [
@@ -4340,7 +4416,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x97590710d86ba7D34965229700652Ed4E6B6E6B7": {
       "receivedPermissions": [
@@ -4372,7 +4451,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x9A5B545aA8B6289288E529c4099B0CcA62bcB708": {
       "receivedPermissions": [
@@ -4388,7 +4470,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0x9e51fa73404dfa9A38063E63bB8DAa796095Aa09": {
       "receivedPermissions": [
@@ -4414,7 +4499,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xBa4555a80E47477BBf23B721563D38B10eb65dFa": {
       "receivedPermissions": [
@@ -4424,7 +4512,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xC0C7eB4A39BAa77fD52715BD1dcE2246Df85E489": {
       "receivedPermissions": [
@@ -4446,7 +4537,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xC83ffb4282e3c4deEf834a10b82800E7b484FbC9": {
       "receivedPermissions": [
@@ -4494,7 +4588,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8": {
       "directlyReceivedPermissions": [
@@ -4510,7 +4607,8 @@
           "description": "Supplies the stETH price this PriceFeed reads.",
           "role": ".stEthUsdOracle"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["aggregator"] }
     },
     "eth:0xD953B28486a4Cd2668dbaFddbC4A3806A1B6Ae45": {
       "receivedPermissions": [
@@ -4542,7 +4640,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xE62Efa5462961055757C63931a15601545E4d273": {
       "receivedPermissions": [
@@ -4558,7 +4659,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xE808269B80F9AB230d95E088e6D6d9Ca7F59c811": {
       "receivedPermissions": [
@@ -4590,7 +4694,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xEb5D1116c0F687BaAD06758008852679cf4D8cEC": {
       "receivedPermissions": [
@@ -4628,7 +4735,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xFC78E810375eC72e9d3d194f3acAb896C7937611": {
       "receivedPermissions": [
@@ -4654,7 +4764,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xc90E040d0C2C07f166474891a7219da494B6ED62": {
       "receivedPermissions": [
@@ -4706,7 +4819,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xdfE90b926c7cA7913E94D481c92A0aE2d99a593e": {
       "receivedPermissions": [
@@ -4726,7 +4842,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xe9E4D87B0e7f97dd622439c26605b3b038c276C4": {
       "receivedPermissions": [
@@ -4736,7 +4855,10 @@
           "description": "relay signed price reports to this aggregator. Any single one of these forwarders can submit, but only a report already carrying a quorum of the signers' signatures is accepted.",
           "role": ".getTransmitters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getAuthorizedSenders", "linkToken", "owner"]
+      }
     },
     "eth:0xf18939edE35203f5361ff19c2BA65B5aefC985C2": {
       "receivedPermissions": [

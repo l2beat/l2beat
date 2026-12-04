@@ -997,7 +997,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26405657 },
-  "permissionsConfigHash": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53",
+  "permissionsConfigHash": "0x7d2f4efc8671cbd88681442e042520c76a864dcb53740eef282ade4868e2e674",
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
       "directlyReceivedPermissions": [
@@ -1007,7 +1007,8 @@
           "description": "mint AZTEC only through the CoinIssuer's capped issuance function. The CoinIssuer exposes no path to transfer or renounce ownership of the AZTEC token.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
       "receivedPermissions": [
@@ -1018,7 +1019,10 @@
           "role": ".governanceProposer",
           "condition": "the proposal payload passed the sequencer signalling round."
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["GSE", "REGISTRY", "getGovernance", "getInstance"]
+      }
     },
     "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
       "receivedPermissions": [
@@ -1067,7 +1071,8 @@
           "role": ".GOVERNANCE",
           "condition": "GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ASSET"] }
     },
     "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
       "directlyReceivedPermissions": [
@@ -1077,7 +1082,8 @@
           "description": "mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["ATP_REGISTRY", "owner"] }
     },
     "eth:0x92Ba0FD39658105FaC4dF2B9BADE998B5816b350": {
       "receivedPermissions": [

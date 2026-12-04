@@ -1460,9 +1460,9 @@
     "shared-zk-stack/ValidatorTimelock_post29": "0xe85d88e60922135d7ddda6e3c8d3105129f43fe9e3cc4c4d689a891bfeb14c8e"
   },
   "usedBlockNumbers": { "ethereum": 24419160, "gateway": 158294 },
-  "permissionsConfigHash": "0x8494c49a96fe7a7e343c6ab3791de23f84398049157bb81cbff389b4ace1fe72",
+  "permissionsConfigHash": "0xe4ec5ec00d1667b9a42fb73bf8f4709f3020c871f2e9e24a21febffed8b22e14",
   "modelledAgainst": {
-    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
+    "shared-zk-stack": "0xeffd2a2ab4e3e55e58ea04a048a7581ba9cadb542b679dfc653954109d406e96"
   },
   "permissions": {
     "eth:0x14F19299476664665eDa17DBb7dA7e62E3253aa8": {
@@ -1474,6 +1474,26 @@
           "role": ".validatorVTL"
         }
       ]
+    },
+    "eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "sharedValidatorsMember"]
+      }
+    },
+    "eth:0x1adF137F59949c9081157D5de1e002D1C992071F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelockPostV29"
+        ]
+      }
     },
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [
@@ -1507,7 +1527,8 @@
           "description": "soft freeze, hard freeze (all chains of the Era and ZKsync OS ChainTypeManagers), approve a protocol upgrade.",
           "role": ".securityCouncil"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
     },
     "eth:0x2cf3bD6a9056b39999F3883955E183F655345063": {
       "directlyReceivedPermissions": [
@@ -1538,7 +1559,23 @@
           "description": "commit, prove, execute, revert batches directly in the main Diamond contract. This role is typically held by a proxying ValidatorTimelock.",
           "role": ".validators"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
+    },
+    "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetRouter",
+          "chainAssetHandler",
+          "chainRegistrationSender",
+          "chainTypeManagers",
+          "chainsCreated",
+          "getAllZKChains",
+          "l1CtmDeployer",
+          "messageRoot",
+          "sharedBridge"
+        ]
+      }
     },
     "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1": {
       "receivedPermissions": [
@@ -1810,7 +1847,11 @@
           "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
           "role": ".emergencyUpgradeBoard"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["PROTOCOL_UPGRADE_HANDLER"] }
+    },
+    "eth:0x419A453e690CEac6E57C7798a375cbB2454dd919": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE_HUB", "owner"] }
     },
     "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
       "receivedPermissions": [
@@ -1913,7 +1954,25 @@
           "description": "define addresses that can send transactions from L1 to L2 (e.g. for deposits, withdrawals, queued transactions). This is enforced in the Mailbox Facet.",
           "role": ".getTransactionFilterer"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_ASSET_ROUTER",
+          "blacklistedContracts",
+          "whitelistedSenders"
+        ]
+      }
+    },
+    "eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "CHAIN_ASSET_HANDLER"]
+      }
+    },
+    "eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "L1_ASSET_ROUTER", "owner"]
+      }
     },
     "eth:0x6B0d492D08d436d3BBC7Cc873C03002686Aef734": {
       "directlyReceivedPermissions": [
@@ -1924,6 +1983,18 @@
         }
       ]
     },
+    "eth:0x6E96D1172a6593D5027Af3c2664C5112Ca75F2B9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getBaseToken",
+          "getBridgehub",
+          "getChainTypeManager",
+          "getDAValidatorPair",
+          "getRollupDAManager",
+          "getVerifier"
+        ]
+      }
+    },
     "eth:0x7d95f0B9D3383D58E39a75a67760aA2153D355A2": {
       "receivedPermissions": [
         {
@@ -1933,6 +2004,30 @@
           "role": ".validatorVTL"
         }
       ]
+    },
+    "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "L1_NULLIFIER",
+          "MESSAGE_ROOT",
+          "NATIVE_TOKEN_VAULT",
+          "chainAssetHandler"
+        ]
+      }
+    },
+    "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "ERA_DIAMOND_PROXY",
+          "L1_NULLIFIER",
+          "L1_WETH_TOKEN",
+          "legacyBridge",
+          "nativeTokenVault",
+          "owner"
+        ]
+      }
     },
     "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172": {
       "directlyReceivedPermissions": [
@@ -1948,6 +2043,9 @@
           "role": ".admin"
         }
       ]
+    },
+    "eth:0xBfaa733261500101996A10A231794263567d52ab": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1": {
       "directlyReceivedPermissions": [
@@ -2013,6 +2111,22 @@
         }
       ]
     },
+    "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "MESSAGE_ROOT",
+          "l1AssetRouter",
+          "l1NativeTokenVault",
+          "legacyBridge"
+        ]
+      }
+    },
+    "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076": {
+      "unknownControl": {
+        "unaccountedFields": ["ASSET_ROUTER", "BRIDGEHUB", "MESSAGE_ROOT"]
+      }
+    },
     "eth:0xE222D6354b49eaF8a7099fC4E7F9C0B4FE72d1E7": {
       "receivedPermissions": [
         {
@@ -2021,7 +2135,10 @@
           "description": "call the functions to commit, prove, execute and revert L2 batches through the ValidatorTimelock in the Gateway Diamond contract. Since this chain settles on the Gateway, the operator trust assumptions expand to these additional operators.",
           "role": ".validatorVTL"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE_HUB", "owner", "validatorTimelock"]
+      }
     },
     "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3": {
       "directlyReceivedPermissions": [
@@ -2117,7 +2234,19 @@
           "description": "control all roles in the ZkToken access control, including the minter roles.",
           "role": ".DefaultAdmin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "CHAIN_ASSET_HANDLER",
+          "CHAIN_TYPE_MANAGER",
+          "ERA_CHAIN_TYPE_MANAGER",
+          "L1_ASSET_ROUTER",
+          "L1_NATIVE_TOKEN_VAULT",
+          "L1_NULLIFIER",
+          "ZKSYNC_OS_CHAIN_TYPE_MANAGER"
+        ]
+      }
     },
     "eth:0xFC0cB5F27C8d27E9Ddf76b8A0adA9806227bA6a9": {
       "receivedPermissions": [
@@ -2172,6 +2301,33 @@
         }
       ]
     },
+    "eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ASSET_ROUTER",
+          "L1_NULLIFIER",
+          "WETH_TOKEN",
+          "bridgedTokenBeacon",
+          "l1AssetTracker"
+        ]
+      }
+    },
+    "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_HUB",
+          "INTEROP_CENTER",
+          "L1_BYTECODES_SUPPLIER",
+          "PERMISSIONLESS_VALIDATOR",
+          "currentProtocolVersionVerifier",
+          "l1GenesisUpgrade",
+          "protocolVersionVerifiers",
+          "serverNotifierAddress",
+          "validatorTimelock",
+          "validatorTimelockPostV29"
+        ]
+      }
+    },
     "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b": {
       "directlyReceivedPermissions": [
         {
@@ -2180,6 +2336,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31": {
+      "unknownControl": { "unaccountedFields": ["chainTypeManager", "owner"] }
     },
     "eth:0xff3582a0310916cd62442A4CA88Bf1C757D68938": {
       "directlyReceivedPermissions": [
@@ -2214,7 +2373,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf": {
       "receivedPermissions": [
@@ -2269,7 +2429,11 @@
           "delay": 259200,
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
+    },
+    "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
       "receivedPermissions": [
@@ -2316,7 +2480,8 @@
           "from": "zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714",
           "role": ".Executor"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock", "token"] }
     },
     "zksync:0xF197677d63BF6E2841F5108b8dFd2FD6eCEff74B": {
       "receivedPermissions": [
@@ -2358,7 +2523,8 @@
           "description": "manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

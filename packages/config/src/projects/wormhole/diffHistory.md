@@ -1,3 +1,38 @@
+Generated with discovered.json: 0xbc21a9c37a34d9b56ac2ca0b6630c9ac2a03c2b0
+
+# Diff at Fri, 04 Dec 2026 11:27:59 GMT:
+
+- id: 2a4a8633
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1783513675
+- current timestamp: 1783513675
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783513675 (main branch discovery), not current.
+
+```diff
+    contract TokenBridge (eth:0x3ee18B2214AFF97000D974cf647E7C347E8fa585) [wormhole/TokenBridge] {
+    +++ description: Wormhole Token Bridge on Ethereum. It escrows Ethereum-native tokens and mints or burns wrapped assets such as WSOL after Wormhole Core verifies Guardian-signed VAAs. WSOL has no Ethereum-side escrow because it is a wrapped asset on Ethereum.
+      unknownControl:
++        {"unaccountedFields":["WETH","implementation","tokenImplementation","wsolWrappedAsset"]}
+    }
+```
+
+```diff
+    contract WormholeCore (eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B) [wormhole/WormholeCore] {
+    +++ description: Wormhole Core Bridge on Ethereum. It verifies VAAs signed by the active Wormhole Guardian set and is the security root for Wormhole application contracts on Ethereum, including the Token Bridge by storing the active Guardian set.
+      unknownControl:
++        {"unaccountedFields":["guardianSet"]}
+    }
+```
+
 Generated with discovered.json: 0x20d2b808c3e78de2f5b8050c78bfce9380b2f179
 
 # Diff at Tue, 03 Nov 2026 11:22:34 GMT:

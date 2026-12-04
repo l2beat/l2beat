@@ -1,3 +1,94 @@
+Generated with discovered.json: 0x9bd7f5b2897ae19b6b47a1048390328f12375c04
+
+# Diff at Fri, 04 Dec 2026 11:27:38 GMT:
+
+- id: 0f4abcd4
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794568158
+- current timestamp: 1794568158
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568158 (main branch discovery), not current.
+
+```diff
+    contract ProposerV2 (eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC) [uma/ProposerV2] {
+    +++ description: Token governance contract allowing anyone to create a UMA governance proposal for a bond of 5,000 UMA tokens.
+      unknownControl:
++        {"unaccountedFields":["finder","governor","token"]}
+    }
+```
+
+```diff
+    contract Ethereum_SpokePool (eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5) [acrossv3/SpokePool] {
+    +++ description: The user-facing contract on each connected chain where funds are deposited to initiate a bridge transfer. It also receives settlement data from the HubPool to process refunds for the relayers who fulfilled those transfers. Since the V5 upgrade, deposits tagged with a special message prefix can only be filled through the Across V5 Gateway, which authenticates the fill and identifies the relayer paying for it.
+      unknownControl:
++        {"unaccountedFields":["wrappedNativeToken"]}
+    }
+```
+
+```diff
+    contract GovernorV2 (eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8) [uma/GovernorV2] {
+    +++ description: Central UMA governance contract. It executes administrative proposals that have been passed by UMA token holder votes.
+      unknownControl:
++        {"unaccountedFields":["finder","getMember"]}
+    }
+```
+
+```diff
+    contract OptimisticGovernor (eth:0x8692B776d1Ff0664177c90465038056Dc64f8991) [uma/OptimisticGovernor] {
+    +++ description: Optimistic Governance module allowing for proposals by anyone with a bond of 2 WETH. They become executable if not challenged within 2d. The rules for proposals can be read directly from the contract values.
+      unknownControl:
++        {"unaccountedFields":["ZodiacModule_avatar","ZodiacModule_target","avatar","collateral","finder","optimisticOracleV3","target"]}
+    }
+```
+
+```diff
+    contract EmergencyProposer (eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748) [uma/EmergencyProposer] {
+    +++ description: Token governance contract allowing anyone to create a UMA governance proposal for a bond of 5,000,000 UMA tokens. This circumvents the UMA optimistic oracle but can only be executed or removed after 10d, and only by eth:0x8180D59b7175d4064bDFA8138A58e9baBFFdA44a.
+      unknownControl:
++        {"unaccountedFields":["governor","token"]}
+    }
+```
+
+```diff
+    contract Gateway (eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707) [acrossv3/Gateway] {
+    +++ description: Entry point for Across V5 intent executions. Anyone can submit a user-signed execution path: the Gateway pulls the depositor's funds via standing token approvals or signed permits (Permit2 witness permits, EIP-3009, ERC-2612, EIP-712 transfer authorizations), then calls the committed executor. While executing, it exposes the execution context (submitter, executor, step commitment) that the SpokePool trusts to authenticate V5 fills.
+      unknownControl:
++        {"unaccountedFields":["multicall3","permit2"]}
+    }
+```
+
+```diff
+    contract HubPool (eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda) [acrossv3/HubPool] {
+    +++ description: The central L1 contract (hub) that manages liquidity from LPs and coordinates cross-chain settlements. It receives and secures settlement proposals (root bundles) using the UMA Optimistic Oracle, with a challenge period of 30m and a bond amount of 0.45 ABT.
+      unknownControl:
++        {"unaccountedFields":["Adapters","CrossChainContracts","bondToken","finder","lpTokenFactory","optimismSpokePool","poolRebalanceRoutes","pooledTokens","protocolFeeCaptureAddress","rootBundleProposal","spokePool","weth"]}
+    }
+```
+
+```diff
+    contract OP_SpokePool (oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281) [acrossv3/SpokePool] {
+    +++ description: The user-facing contract on each connected chain where funds are deposited to initiate a bridge transfer. It also receives settlement data from the HubPool to process refunds for the relayers who fulfilled those transfers. Since the V5 upgrade, deposits tagged with a special message prefix can only be filled through the Across V5 Gateway, which authenticates the fill and identifies the relayer paying for it.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","cctpTokenMessenger","l2Eth","usdcToken","withdrawalRecipient","wrappedNativeToken"]}
+    }
+```
+
+```diff
+    contract Gateway (oeth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707) [acrossv3/Gateway] {
+    +++ description: Entry point for Across V5 intent executions. Anyone can submit a user-signed execution path: the Gateway pulls the depositor's funds via standing token approvals or signed permits (Permit2 witness permits, EIP-3009, ERC-2612, EIP-712 transfer authorizations), then calls the committed executor. While executing, it exposes the execution context (submitter, executor, step commitment) that the SpokePool trusts to authenticate V5 fills.
+      unknownControl:
++        {"unaccountedFields":["multicall3","permit2"]}
+    }
+```
+
 Generated with discovered.json: 0x5ce7400dbe3a958ea3d87e0b8d01f7efd8cac1e1
 
 # Diff at Wed, 02 Dec 2026 09:17:38 GMT:

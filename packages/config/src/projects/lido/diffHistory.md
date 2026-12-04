@@ -1,3 +1,686 @@
+Generated with discovered.json: 0x991ea19fac11cda23f2d95235773b352938fd217
+
+# Diff at Fri, 04 Dec 2026 11:27:46 GMT:
+
+- id: 1dfa119c
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796160599
+- current timestamp: 1796160599
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796160599 (main branch discovery), not current.
+
+```diff
+    contract ExitPenalties (eth:0x004aFb7DAA7dEA20EbAaB75c9F4892C879FaCCe0) [lido/ExitPenalties] {
+    +++ description: Records delayed-exit, triggerable-withdrawal, and poor-performance penalties for a permissionless staking module.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","PARAMETERS_REGISTRY"]}
+    }
+```
+
+```diff
+    contract ExitPenalties (eth:0x06cd61045f958A209a0f8D746e103eCc625f4193) [lido/ExitPenalties] {
+    +++ description: Records delayed-exit, triggerable-withdrawal, and poor-performance penalties for a permissionless staking module.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","PARAMETERS_REGISTRY"]}
+    }
+```
+
+```diff
+    contract ValidatorsExitBusOracle (eth:0x0De4Ea0184c2ad0BacA7183356Aea5B8d5Bf5c6e) [lido/ValidatorsExitBusOracle] {
+    +++ description: Receives committee-consensus lists of validators that staking modules must exit and emits the exit requests. SRv3 accounts for the validators' effective-balance weights and key indices when applying per-report and replenishing exit limits.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getConsensusContract"]}
+    }
+```
+
+```diff
+    contract FeeOracle (eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311) [lido/FeeOracle] {
+    +++ description: Receives committee-consensus reports containing a staking module's reward-distribution Merkle root and forwards them to FeeDistributor and ValidatorStrikes.
+      unknownControl:
++        {"unaccountedFields":["FEE_DISTRIBUTOR","STRIKES","accessControl","getConsensusContract"]}
+    }
+```
+
+```diff
+    contract FeeDistributor (eth:0x122CdeDD0da630B555050976052C262EA25f8335) [lido/FeeDistributor] {
+    +++ description: Receives a staking module's stETH fee shares and distributes them to node operators according to a Merkle tree submitted by its FeeOracle. Claims are accounted in stETH shares.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","ORACLE","STETH"]}
+    }
+```
+
+```diff
+    contract ConsolidationGateway (eth:0x17be979344f2c2cC806229a532D92f8742C10462) [lido/ConsolidationGateway] {
+    +++ description: Validates validator ownership proofs and submits EIP-7251 consolidation requests through the protocol consolidation-request predeploy. It rate-limits the amount consolidated and preserves its ETH balance across requests.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","accessControl"]}
+    }
+```
+
+```diff
+    contract VaultHub (eth:0x1d201BE093d847f6446530Efb0E8Fb426d176709) [lido/VaultHub] {
+    +++ description: The central registry and lifecycle manager for stVaults connected to Lido. It enforces collateral and risk parameters, tracks vault reports and liabilities, mints and burns stETH shares, settles fees, rebalances unhealthy vaults, and manages bad debt.
+      unknownControl:
++        {"unaccountedFields":["CONSENSUS_CONTRACT","LIDO","LIDO_LOCATOR","accessControl","vaultByIndex"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x207798e6fD1aa7Ee8a63782A64c959cD6727b78C) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract Core Accounting (eth:0x23ED611be0e1a820978875C0122F92260804cdDf) [lido/CoreAccounting] {
+    +++ description: Calculates and applies a complete Lido oracle report: it reconciles validator balances, smooths the rebase, collects vault balances, finalizes withdrawals, burns shares, distributes module rewards, and updates stETH accounting.
+      unknownControl:
++        {"unaccountedFields":["LIDO","LIDO_LOCATOR"]}
+    }
+```
+
+```diff
+    contract VaultsAdapter (eth:0x28F9Ac198C4E0FA6A9Ad2c2f97CB38F1A3120f27) [lido/VaultsAdapter] {
+    +++ description: EasyTrack adapter for stVault administration. The EVMScriptExecutor may change vault fees and jail status, liability targets, socialize bad debt, and force validator exits; a separate trusted caller controls the maximum exit fee and ETH recovery.
+      unknownControl:
++        {"unaccountedFields":["WITHDRAWAL_REQUEST_PREDEPLOY_ADDRESS","lidoLocator"]}
+    }
+```
+
+```diff
+    contract Voting (eth:0x2e59A20f205bB85a89C53f1936454680651E618e) [lido/Voting] {
+    +++ description: Lido DAO's Aragon token voting application. LDO holders vote on executable DAO scripts, with configurable support, quorum, vote duration, and an objection phase.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","kernel","token"]}
+    }
+```
+
+```diff
+    contract Ejector (eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E) [lido/Ejector] {
+    +++ description: Submits triggerable full-withdrawal requests for validators. Node operators may voluntarily eject their own validators, while ValidatorStrikes can eject validators for poor performance.
+      unknownControl:
++        {"unaccountedFields":["MODULE","accessControl","triggerableWithdrawalsGateway"]}
+    }
+```
+
+```diff
+    contract Accounting (eth:0x2F91e3A8C5d6593bf4F8403fCfeCcd62dF59f6F6) [lido/Accounting] {
+    +++ description: Manages node-operator bonds for a permissionless staking module. It accepts ETH, stETH and wstETH bonds, applies bond curves, locks or penalizes bond, and lets eligible node-operator addresses claim rewards after the module's fee distribution.
+      unknownControl:
++        {"unaccountedFields":["BURNER","FEE_DISTRIBUTOR","LIDO","LIDO_LOCATOR","MODULE","WITHDRAWAL_QUEUE","WSTETH","accessControl"]}
+    }
+```
+
+```diff
+    contract FeeDistributor (eth:0x367d23c756599c20DCc8D6943F4976E8F88D60d7) [lido/FeeDistributor] {
+    +++ description: Receives a staking module's stETH fee shares and distributes them to node operators according to a Merkle tree submitted by its FeeOracle. Claims are accounted in stETH shares.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","ORACLE","STETH"]}
+    }
+```
+
+```diff
+    contract Accounting (eth:0x3696dDd942A9e156F5D4728505D1b9a32dCef900) [lido/Accounting] {
+    +++ description: Manages node-operator bonds for a permissionless staking module. It accepts ETH, stETH and wstETH bonds, applies bond curves, locks or penalizes bond, and lets eligible node-operator addresses claim rewards after the module's fee distribution.
+      unknownControl:
++        {"unaccountedFields":["BURNER","FEE_DISTRIBUTOR","LIDO","LIDO_LOCATOR","MODULE","WITHDRAWAL_QUEUE","WSTETH","accessControl"]}
+    }
+```
+
+```diff
+    contract DepositSecurityModule (eth:0x39BB5d491e98A44D1bfe8047A737a81E296a63E0) [lido/DepositSecurityModule] {
+    +++ description: Guardian-based circuit breaker for staking-module deposits. Buffered ETH can only be deposited into a module with attestations of the current deposit root and module nonce from a quorum of guardians, while any single guardian can pause all deposits or unvet node-operator signing keys. The owner configures guardians, quorum and pause parameters and resumes deposits. Version 5 only accepts ERC-1271 guardian contracts and binds every signed message to the signing guardian.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT","STAKING_ROUTER"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x3BbBb175f7F07954DE00052b20E1c5572223F24D) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract TiebreakerBuildersSubcommittee (eth:0x3D3ba54D54bbFF40F2Dfa2A8e27bD4dE3dab2951) [lido/TiebreakerSubCommittee] {
+    +++ description: A tiebreaker subcommittee whose members reach quorum on a proposal before forwarding it to the top-level tiebreaker committee.
+      unknownControl:
++        {"unaccountedFields":["TIEBREAKER_CORE_COMMITTEE"]}
+    }
+```
+
+```diff
+    contract Lido Dao Agent (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) [lido/LidoDaoAgent] {
+    +++ description: The Lido DAO's Aragon execution and treasury agent. It can transfer assets, execute arbitrary calls or scripts, and validate signatures according to granular ACL permissions.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","kernel"]}
+    }
+```
+
+```diff
+    contract StakingVault (eth:0x3eda1e756Ba9aC0217Ac8fc5db4C5E9a8486d9c4) [lido/StakingVault] {
+    +++ description: An isolated staking position that holds ETH for validators with 0x02 withdrawal credentials. The owner controls funds and validator operations, the depositor performs Beacon Chain deposits, and the node operator can force validator exits. Vaults normally use a beacon implementation but can irreversibly pin their current implementation.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT"]}
+    }
+```
+
+```diff
+    contract TopUpGateway (eth:0x3FC2C71579D80790Aaa3fc7Be8B66ac39dC57374) [lido/TopUpGateway] {
+    +++ description: Validates consensus-layer proofs and submits EIP-7251 validator top-ups for staking modules. It limits top-up batch size, proof age, and call frequency.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","accessControl"]}
+    }
+```
+
+```diff
+    contract FeeOracle (eth:0x4D4074628678Bd302921c20573EEa1ed38DdF7FB) [lido/FeeOracle] {
+    +++ description: Receives committee-consensus reports containing a staking module's reward-distribution Merkle root and forwards them to FeeDistributor and ValidatorStrikes.
+      unknownControl:
++        {"unaccountedFields":["FEE_DISTRIBUTOR","STRIKES","accessControl","getConsensusContract"]}
+    }
+```
+
+```diff
+    contract Accounting (eth:0x4d72BFF1BeaC69925F8Bd12526a39BAAb069e5Da) [lido/Accounting] {
+    +++ description: Manages node-operator bonds for a permissionless staking module. It accepts ETH, stETH and wstETH bonds, applies bond curves, locks or penalizes bond, and lets eligible node-operator addresses claim rewards after the module's fee distribution.
+      unknownControl:
++        {"unaccountedFields":["BURNER","FEE_DISTRIBUTOR","LIDO","LIDO_LOCATOR","MODULE","WITHDRAWAL_QUEUE","WSTETH","accessControl"]}
+    }
+```
+
+```diff
+    contract ParametersRegistry (eth:0x5352b3d8274933c72dC774DccCD12B7301EdBfD7) [lido/ParametersRegistry] {
+    +++ description: Stores configurable Community Staking Module parameters, including bond curves, operator rewards, penalties, key limits, queue policy, performance thresholds, and validator-exit rules.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract NodeOperatorsRegistry (eth:0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5) [lido/NodeOperatorsRegistry] {
+    +++ description: Legacy permissioned staking module for curated node operators. It stores validator keys, receives deposits from the StakingRouter, tracks exited and stuck validators, and distributes module rewards.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","getLocator","kernel"]}
+    }
+```
+
+```diff
+    contract LazyOracle (eth:0x5DB427080200c235F2Ae8Cd17A7be87921f7AD6c) [lido/LazyOracle] {
+    +++ description: Verifies cryptographic oracle reports for individual stVaults and forwards accepted total-value, fee, and liability updates to VaultHub. Reports outside configured rate, reward, or quarantine bounds are rejected or quarantined.
+      unknownControl:
++        {"unaccountedFields":["LIDO_LOCATOR"]}
+    }
+```
+
+```diff
+    contract CircuitBreaker (eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7) [lido/CircuitBreaker] {
+    +++ description: Emergency pause coordinator. The admin assigns one heartbeat-gated pauser to each registered protocol contract; a live pauser can trigger one time-bounded pause before its assignment is consumed.
+      unknownControl:
++        {"unaccountedFields":["$pausersByPausable","getPausables"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x6093EFA6B5E2FF3be54d1c895c9deA932805c49F) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract Ejector (eth:0x610B517D380f287c239C93F8eF6FfBd567AA4bA5) [lido/Ejector] {
+    +++ description: Submits triggerable full-withdrawal requests for validators. Node operators may voluntarily eject their own validators, while ValidatorStrikes can eject validators for poor performance.
+      unknownControl:
++        {"unaccountedFields":["MODULE","accessControl","triggerableWithdrawalsGateway"]}
+    }
+```
+
+```diff
+    contract StakingVault (eth:0x62e0D92cf7B8752b5292B9BCbbacE4cFa1633428) [lido/StakingVault] {
+    +++ description: An isolated staking position that holds ETH for validators with 0x02 withdrawal credentials. The owner controls funds and validator operations, the depositor performs Beacon Chain deposits, and the node operator can force validator exits. Vaults normally use a beacon implementation but can irreversibly pin their current implementation.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT"]}
+    }
+```
+
+```diff
+    contract Community Staking Module Verifier (eth:0x69b4C32a43565e768794D41b4A265F86dE61b861) [lido/CSVerifier] {
+    +++ description: Permissionless beacon-state proof verifier for a Community Staking Module. Valid proofs report validator balances, withdrawals and slashing to the connected module.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","MODULE","WITHDRAWAL_ADDRESS","accessControl"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x773933F9db8964A17d62fb808f2EC7A2de4247CC) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract PermissionlessGate (eth:0x78e36353FE904c3685585D9F3204D4aAcb3Ad506) [lido/PermissionlessGate] {
+    +++ description: Permissionless Community Staking Module onboarding contract. Any address can create a node operator using its fixed bond curve by depositing ETH, stETH or wstETH.
+      unknownControl:
++        {"unaccountedFields":["MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract ResealManager (eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24) [lido/ResealManager] {
+    +++ description: Adapter that lets the governance configured in the EmergencyProtectedTimelock indefinitely extend an existing pause or resume a supported sealable contract.
+      unknownControl:
++        {"unaccountedFields":["EMERGENCY_PROTECTED_TIMELOCK"]}
+    }
+```
+
+```diff
+    contract CSModule (eth:0x792Cd25e4aE3578375031FB55e048E163A804F7B) [lido/CSModule] {
+    +++ description: Lido's permissionless Community Staking Module. It manages node operators and validator keys, accepts router deposits and top-ups, processes validator exits, and applies bond-backed penalties.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","FEE_DISTRIBUTOR","LIDO_LOCATOR","PARAMETERS_REGISTRY","STETH","accessControl"]}
+    }
+```
+
+```diff
+    contract AccountingOracle (eth:0x852deD011285fe67063a08005c71a85690503Cee) [lido/AccountingOracle] {
+    +++ description: Receives committee-consensus reports of Lido's Beacon Chain balances, validator state, withdrawals, and staking-module accounting data, then drives the stETH accounting rebase and related protocol updates.
+      unknownControl:
++        {"unaccountedFields":["LOCATOR","getConsensusContract"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x86A8d4E0db5938D21d98047544668FCCB1A9ADc8) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract WithdrawalQueueERC721 (eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1) [lido/WithdrawalQueueERC721] {
+    +++ description: Queues stETH and wstETH withdrawal requests as transferable NFTs. Oracle reports can enter bunker mode and finalize batches by supplying ETH and a maximum share rate, after which NFT owners claim ETH.
+      unknownControl:
++        {"unaccountedFields":["STETH","WSTETH","accessControl"]}
+    }
+```
+
+```diff
+    contract ValidatorStrikes (eth:0x89bd84481F7679732EADDF7d99d02ABD8309df65) [lido/ValidatorStrikes] {
+    +++ description: Stores the oracle-provided Merkle root of validator performance strikes. Proven strike data can cause a poor-performing validator to be ejected and penalized.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","MODULE","PARAMETERS_REGISTRY","ejector"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0x8c002c6eE10cf8adb78D1F9EB2e134FdaF8A7C1a) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract CuratedVerifier (eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033) [N/A] {
+    +++ description: Permissionless beacon-state proof verifier for the Curated Staking Module. A valid proof that a non-slashed validator reached its withdrawable epoch reports it as withdrawn with its confirmed balance, without a withdrawal proof. It also reports validator balances and slashing.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","MODULE","WITHDRAWAL_ADDRESS","accessControl"]}
+    }
+```
+
+```diff
+    contract FeeOracle (eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5) [lido/FeeOracle] {
+    +++ description: Receives committee-consensus reports containing a staking module's reward-distribution Merkle root and forwards them to FeeDistributor and ValidatorStrikes.
+      unknownControl:
++        {"unaccountedFields":["FEE_DISTRIBUTOR","STRIKES","accessControl","getConsensusContract"]}
+    }
+```
+
+```diff
+    contract Lido DAO ACL (eth:0x9895F0F17cc1d1891b6f18ee0b483B6f221b37Bb) [lido/ACL] {
+    +++ description: The shared Aragon ACL that stores Lido DAO permission grants, optional permission parameters, and the manager allowed to grant or revoke each app role.
+      unknownControl:
++        {"unaccountedFields":["ANY_ENTITY","BURN_ENTITY","aragonPermissions","getEVMScriptRegistry","kernel"]}
+    }
+```
+
+```diff
+    contract ParametersRegistry (eth:0x9D28ad303C90DF524BA960d7a2DAC56DcC31e428) [lido/ParametersRegistry] {
+    +++ description: Stores configurable Community Staking Module parameters, including bond curves, operator rewards, penalties, key limits, queue policy, performance thresholds, and validator-exit rules.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ConsolidationMigrator (eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7) [lido/ConsolidationMigrator] {
+    +++ description: Coordinates the one-time migration of eligible Curated Module v1 validators into Curated Module v2 through the delayed ConsolidationBus pipeline.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getConsolidationBus","getStakingRouter"]}
+    }
+```
+
+```diff
+    contract VettedGate (eth:0xa12760721A72A7199aB38059DA6690b9Cd4ed7B8) [lido/VettedGate] {
+    +++ description: Merkle-gated node-operator onboarding contract. Eligible addresses can create an operator using the configured bond curve, or an existing operator owner can consume a proof to claim that curve.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract MetaRegistry (eth:0xA64b339eebD3dC3De848298B6a140955932901d8) [lido/MetaRegistry] {
+    +++ description: Stores metadata that groups permissionless staking-module node operators, describes their operators, and assigns bond-curve weights.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","MODULE","STAKING_ROUTER","accessControl"]}
+    }
+```
+
+```diff
+    contract ExitPenalties (eth:0xa96021Eff64E8FE927424C77902c56C4F17d10A5) [lido/ExitPenalties] {
+    +++ description: Records delayed-exit, triggerable-withdrawal, and poor-performance penalties for a permissionless staking module.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","PARAMETERS_REGISTRY"]}
+    }
+```
+
+```diff
+    contract ValidatorStrikes (eth:0xaa328816027F2D32B9F56d190BC9Fa4A5C07637f) [lido/ValidatorStrikes] {
+    +++ description: Stores the oracle-provided Merkle root of validator performance strikes. Proven strike data can cause a poor-performing validator to be ejected and penalized.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","MODULE","PARAMETERS_REGISTRY","ejector"]}
+    }
+```
+
+```diff
+    contract Liquid staked Ether 2.0 Token (eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84) [lido/stETH] {
+    +++ description: The rebasing stETH token and Lido protocol accounting entrypoint. It accepts stake, accounts for consensus- and execution-layer balances, mints and burns shares, and applies oracle reports. Version 3 adds external stake-backed shares and balance-based validator accounting.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEIP712StETH","getEVMScriptRegistry","getLidoLocator","getTreasury","kernel"]}
+    }
+```
+
+```diff
+    contract NodeOperatorsRegistry (eth:0xaE7B191A31f627b4eB1d4DaC64eaB9976995b433) [lido/NodeOperatorsRegistry] {
+    +++ description: Legacy permissioned staking module for curated node operators. It stores validator keys, receives deposits from the StakingRouter, tracks exited and stuck validators, and distributes module rewards.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","getLocator","kernel"]}
+    }
+```
+
+```diff
+    contract VettedGate (eth:0xB314D4A76C457c93150d308787939063F4Cc67E0) [lido/VettedGate] {
+    +++ description: Merkle-gated node-operator onboarding contract. Eligible addresses can create an operator using the configured bond curve, or an existing operator owner can consume a proof to claim that curve.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract PermissionlessGate (eth:0xb8cd8F059Ad7a5dB8CAfDe34aAb007317F7156C8) [lido/PermissionlessGate] {
+    +++ description: Permissionless Community Staking Module onboarding contract. Any address can create a node operator using its fixed bond curve by depositing ETH, stETH or wstETH.
+      unknownControl:
++        {"unaccountedFields":["MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract Lido DAO Kernel (eth:0xb8FFC3Cd6e7Cf5a098A1c92F48009765B24088Dc) [lido/Kernel] {
+    +++ description: The Lido DAO's Aragon Kernel. It registers DAO applications and their implementation bases and points them to the shared ACL.
+      unknownControl:
++        {"unaccountedFields":["acl","aragonPermissions"]}
+    }
+```
+
+```diff
+    contract WithdrawalVault (eth:0xB9D7934878B5FB9610B3fE8A5e441e8fad7E293f) [lido/WithdrawalVault] {
+    +++ description: Holds consensus-layer withdrawals and pays protocol predeploy fees. It lets stETH collect withdrawn ETH and lets the designated gateways submit EIP-7002 withdrawal and EIP-7251 consolidation requests.
+      unknownControl:
++        {"unaccountedFields":["CONSOLIDATION_REQUEST","WITHDRAWAL_REQUEST"]}
+    }
+```
+
+```diff
+    contract Finance (eth:0xB9E5CBB9CA5b0d659238807E84D0176930753d86) [lido/Finance] {
+    +++ description: Lido DAO's Aragon Finance application. ACL roles create and execute one-time or recurring treasury payments and change their budgets, recipients, amounts and accounting period.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","kernel","vault"]}
+    }
+```
+
+```diff
+    contract ValidatorExitDelayVerifier (eth:0xbDb567672c867DB533119C2dcD4FB9d8b44EC82f) [lido/ValidatorExitDelayVerifier] {
+    +++ description: Permissionless EIP-4788 proof verifier that detects validators which remained active after a ValidatorExitBus exit request and reports their exit delay to the StakingRouter.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","LOCATOR"]}
+    }
+```
+
+```diff
+    contract TiebreakerEthereumEcosystemSubcommittee (eth:0xBF048f2111497B6Df5E062811f5fC422804D4baE) [lido/TiebreakerSubCommittee] {
+    +++ description: A tiebreaker subcommittee whose members reach quorum on a proposal before forwarding it to the top-level tiebreaker committee.
+      unknownControl:
++        {"unaccountedFields":["TIEBREAKER_CORE_COMMITTEE"]}
+    }
+```
+
+```diff
+    contract LidoLocator (eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb) [lido/LidoLocator] {
+    +++ description: Canonical registry of the active Lido core, oracle, staking, withdrawal, top-up, consolidation, and StakingVault subsystem contract addresses.
+      unknownControl:
++        {"unaccountedFields":["accounting","accountingOracle","burner","consolidationGateway","coreComponents","depositSecurityModule","elRewardsVault","lazyOracle","lido","operatorGrid","oracleDaemonConfig","oracleReportComponents","oracleReportSanityChecker","postTokenRebaseReceiver","predepositGuarantee","stakingRouter","topUpGateway","triggerableWithdrawalsGateway","validatorExitDelayVerifier","validatorsExitBusOracle","vaultFactory","vaultHub","withdrawalQueue","withdrawalVault","wstETH"]}
+    }
+```
+
+```diff
+    contract DualGovernance (eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E) [lido/DualGovernance] {
+    +++ description: Lido Dual Governance state machine. Registered proposers submit calls through an associated executor, while stETH, wstETH and unstETH holders can lock assets in an escrow to delay or stop governance execution and enter Rage Quit.
+      unknownControl:
++        {"unaccountedFields":["TIMELOCK","getConfigProvider","getProposers","getResealManager","getTiebreakerDetails","getVetoSignallingEscrow"]}
+    }
+```
+
+```diff
+    contract OperatorGrid (eth:0xC69685E89Cefc327b43B7234AC646451B27c544d) [lido/OperatorGrid] {
+    +++ description: Registry of stVault node-operator groups and risk tiers. It defines per-tier share limits, reserve ratios, forced-rebalance thresholds and fees, coordinates two-party tier changes, and can jail vaults.
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_TIER_OPERATOR","LIDO_LOCATOR","accessControl"]}
+    }
+```
+
+```diff
+    contract ConsolidationMigrator (eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7) [lido/ConsolidationMigrator] {
+    +++ description: Coordinates validator consolidations between node operators inside Curated Module v2 through the delayed ConsolidationBus pipeline.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getConsolidationBus","getStakingRouter"]}
+    }
+```
+
+```diff
+    contract EmergencyProtectedTimelock (eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316) [lido/EmergencyProtectedTimelock] {
+    +++ description: Timelock used by Dual Governance. Governance submits and schedules batches, anyone may execute a ready batch, and time-bounded emergency committees can activate emergency mode and execute already submitted proposals without the ordinary schedule delay.
+      unknownControl:
++        {"unaccountedFields":["getEmergencyGovernance"]}
+    }
+```
+
+```diff
+    contract StakingVault (eth:0xd402937b3Ff3c187f727C1146a9E846275E9F711) [lido/StakingVault] {
+    +++ description: An isolated staking position that holds ETH for validators with 0x02 withdrawal credentials. The owner controls funds and validator operations, the depositor performs Beacon Chain deposits, and the node operator can force validator exits. Vaults normally use a beacon implementation but can irreversibly pin their current implementation.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT"]}
+    }
+```
+
+```diff
+    contract ConsolidationBus (eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8) [lido/ConsolidationBus] {
+    +++ description: Queues validator consolidation batches and, after an execution delay, forwards proven EIP-7251 requests to ConsolidationGateway.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getConsolidationGateway"]}
+    }
+```
+
+```diff
+    contract FeeDistributor (eth:0xD99CC66fEC647E68294C6477B40fC7E0F6F618D0) [lido/FeeDistributor] {
+    +++ description: Receives a staking module's stETH fee shares and distributes them to node operators according to a Merkle tree submitted by its FeeOracle. Claims are accounted in stETH shares.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","ORACLE","STETH"]}
+    }
+```
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","FEE_DISTRIBUTOR","LIDO_LOCATOR","META_REGISTRY","PARAMETERS_REGISTRY","STETH","accessControl"]}
+    }
+```
+
+```diff
+    contract CSModule (eth:0xdA7dE2ECdDfccC6c3AF10108Db212ACBBf9EA83F) [lido/CSModule] {
+    +++ description: Lido's permissionless Community Staking Module. It manages node operators and validator keys, accepts router deposits and top-ups, processes validator exits, and applies bond-backed penalties.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","FEE_DISTRIBUTOR","LIDO_LOCATOR","PARAMETERS_REGISTRY","STETH","accessControl"]}
+    }
+```
+
+```diff
+    contract TiebreakerNodeOperatorsSubcommittee (eth:0xDBfa0B8A15a503f25224fcA5F84a3853230A715C) [lido/TiebreakerSubCommittee] {
+    +++ description: A tiebreaker subcommittee whose members reach quorum on a proposal before forwarding it to the top-level tiebreaker committee.
+      unknownControl:
++        {"unaccountedFields":["TIEBREAKER_CORE_COMMITTEE"]}
+    }
+```
+
+```diff
+    contract TriggerableWithdrawalsGateway (eth:0xDC00116a0D3E064427dA2600449cfD2566B3037B) [lido/TriggerableWithdrawalsGateway] {
+    +++ description: The permissioned entrypoint for full EIP-7002 validator withdrawals. It charges the current request fee, applies a replenishing global exit limit, forwards requests to WithdrawalVault, and notifies StakingRouter.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Ejector (eth:0xe181A377A2d2BDE9A83f1474BC3DB7A412de091E) [lido/Ejector] {
+    +++ description: Submits triggerable full-withdrawal requests for validators. Node operators may voluntarily eject their own validators, while ValidatorStrikes can eject validators for poor performance.
+      unknownControl:
++        {"unaccountedFields":["MODULE","accessControl","triggerableWithdrawalsGateway"]}
+    }
+```
+
+```diff
+    contract StakingVault (eth:0xE2cC063DEc5685718Bd57aAC6AEE9941b25b7c37) [lido/StakingVault] {
+    +++ description: An isolated staking position that holds ETH for validators with 0x02 withdrawal credentials. The owner controls funds and validator operations, the depositor performs Beacon Chain deposits, and the node operator can force validator exits. Vaults normally use a beacon implementation but can irreversibly pin their current implementation.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT"]}
+    }
+```
+
+```diff
+    contract Burner (eth:0xE76c52750019b80B43E36DF30bf4060EB73F573a) [lido/Burner] {
+    +++ description: Escrows stETH shares requested for cover or non-cover burning and burns them during an oracle report. Excess stETH can be recovered into the Lido protocol during migration.
+      unknownControl:
++        {"unaccountedFields":["LIDO","LOCATOR","accessControl"]}
+    }
+```
+
+```diff
+    contract CuratedGate (eth:0xeF273Ca4A21Ba7B414Ae3C9f9b443038cb133F72) [lido/CuratedGate] {
+    +++ description: Merkle-gated onboarding contract for a curated Community Staking Module cohort. An eligible address consumes its proof to create a node operator with this gate's configured bond curve and metadata group.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","META_REGISTRY","MODULE","accessControl"]}
+    }
+```
+
+```diff
+    contract EasyTrack (eth:0xF0211b7660680B49De1A7E9f25C65660F0a13Fea) [lido/EasyTrack] {
+    +++ description: Optimistic Lido DAO motion system. Approved factories restrict the target and selector of each motion; LDO holders can object, and an unobstructed motion is executed through the EVMScriptExecutor after its delay.
+      unknownControl:
++        {"unaccountedFields":["accessControl","evmScriptExecutor","getEVMScriptFactories","governanceToken"]}
+    }
+```
+
+```diff
+    contract ValidatorStrikes (eth:0xf4618370a1fBf46905B16C10817c8CFaD924D6db) [lido/ValidatorStrikes] {
+    +++ description: Stores the oracle-provided Merkle root of validator performance strikes. Proven strike data can cause a poor-performing validator to be ejected and penalized.
+      unknownControl:
++        {"unaccountedFields":["ACCOUNTING","EXIT_PENALTIES","MODULE","PARAMETERS_REGISTRY","ejector"]}
+    }
+```
+
+```diff
+    contract PredepositGuarantee (eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3) [lido/PredepositGuarantee] {
+    +++ description: Protects StakingVault deposits by proving validator withdrawal credentials and requiring an initial predeposit before the remaining validator deposit is sent.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","accessControl"]}
+    }
+```
+
+```diff
+    contract TiebreakerCoreCommittee (eth:0xf65614d73952Be91ce0aE7Dd9cFf25Ba15bEE2f5) [lido/TiebreakerCoreCommittee] {
+    +++ description: Top-level Dual Governance tiebreaker committee. Its members reach quorum to schedule a delayed governance proposal or resume a paused sealable contract when Dual Governance is tied.
+      unknownControl:
++        {"unaccountedFields":["DUAL_GOVERNANCE"]}
+    }
+```
+
+```diff
+    contract TokenManager (eth:0xf73a1260d222f447210581DDf212D915c09a3249) [lido/TokenManager] {
+    +++ description: Aragon TokenManager for LDO. Its ACL roles can issue supply, mint or burn LDO, assign vested balances, and revoke vesting.
+      unknownControl:
++        {"unaccountedFields":["aragonPermissions","getEVMScriptRegistry","kernel","token"]}
+    }
+```
+
+```diff
+    contract Community Staking Module Verifier (eth:0xfce7aB839e55de77730716D05b3553e45ab3A5Ba) [lido/CSVerifier] {
+    +++ description: Permissionless beacon-state proof verifier for a Community Staking Module. Valid proofs report validator balances, withdrawals and slashing to the connected module.
+      unknownControl:
++        {"unaccountedFields":["BEACON_ROOTS","MODULE","WITHDRAWAL_ADDRESS","accessControl"]}
+    }
+```
+
+```diff
+    contract StakingRouter (eth:0xFdDf38947aFB03C621C71b06C9C70bce73f12999) [lido/StakingRouter] {
+    +++ description: Coordinates Lido staking modules, allocates deposits and top-ups, tracks validator balances and exit states, and distributes staking rewards. Version 3 uses validator balances instead of validator counts and supports EIP-7251 compounding validators.
+      unknownControl:
++        {"unaccountedFields":["DEPOSIT_CONTRACT","LIDO","LIDO_LOCATOR","accessControl","getAllStakingModuleDigests","getStakingModuleStateConfig","getStakingModules","getStakingRewardsDistribution"]}
+    }
+```
+
+```diff
+    contract EVMScriptExecutor (eth:0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977) [lido/EVMScriptExecutor] {
+    +++ description: EasyTrack execution adapter. It executes the Aragon CallsScript produced by an approved EasyTrack motion, making downstream calls from this contract's address.
+      unknownControl:
++        {"unaccountedFields":["callsScript"]}
+    }
+```
+
+```diff
+    contract ParametersRegistry (eth:0xffC1C5d59CeAC6F6c27E701F04a70cb50474607C) [lido/ParametersRegistry] {
+    +++ description: Stores configurable Community Staking Module parameters, including bond curves, operator rewards, penalties, key limits, queue policy, performance thresholds, and validator-exit rules.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x78e32679f69cfe52788e633fe88453bf5535a99f
 
 # Diff at Tue, 01 Dec 2026 21:51:26 GMT:

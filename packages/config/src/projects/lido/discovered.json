@@ -18928,8 +18928,13 @@
     "lido/WstETHReferralStaker": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26537960 },
-  "permissionsConfigHash": "0x15f0253ddb3a895446717412499b18f6c4fe61ff85c865833892788611a872f8",
+  "permissionsConfigHash": "0x632712e48ae384a82b90c98170f318c37b89710b215a59c7ccf6c5fc96417fe6",
   "permissions": {
+    "eth:0x004aFb7DAA7dEA20EbAaB75c9F4892C879FaCCe0": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "PARAMETERS_REGISTRY"]
+      }
+    },
     "eth:0x0194Ab59A22b6787ef7529954142B269824551d2": {
       "receivedPermissions": [
         {
@@ -18996,6 +19001,11 @@
         }
       ]
     },
+    "eth:0x06cd61045f958A209a0f8D746e103eCc625f4193": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "PARAMETERS_REGISTRY"]
+      }
+    },
     "eth:0x06d6c4F26354aA1426c0Abd79A5f18A5d5fF684f": {
       "receivedPermissions": [
         {
@@ -19024,7 +19034,10 @@
           "description": "trigger full EIP-7002 withdrawals for validator public keys, subject to fees and the global request limit.",
           "role": ".withdrawalRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "getConsensusContract"]
+      }
     },
     "eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311": {
       "directlyReceivedPermissions": [
@@ -19034,7 +19047,20 @@
           "description": "replace the validator-strikes Merkle root and its content identifier through an oracle report.",
           "role": ".ORACLE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "FEE_DISTRIBUTOR",
+          "STRIKES",
+          "accessControl",
+          "getConsensusContract"
+        ]
+      }
+    },
+    "eth:0x122CdeDD0da630B555050976052C262EA25f8335": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "ORACLE", "STETH"]
+      }
     },
     "eth:0x17be979344f2c2cC806229a532D92f8742C10462": {
       "directlyReceivedPermissions": [
@@ -19044,7 +19070,10 @@
           "description": "spend vault ETH on EIP-7251 validator consolidation requests.",
           "role": ".CONSOLIDATION_GATEWAY"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["BEACON_ROOTS", "accessControl"]
+      }
     },
     "eth:0x18A1065c81b0Cc356F1b1C843ddd5E14e4AefffF": {
       "receivedPermissions": [
@@ -19082,7 +19111,16 @@
           "description": "withdraw ETH and ERC-20 tokens, pause or resume Beacon Chain deposits, request or trigger validator withdrawals, choose the depositor, transfer vault ownership, and irreversibly pin the vault implementation.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "CONSENSUS_CONTRACT",
+          "LIDO",
+          "LIDO_LOCATOR",
+          "accessControl",
+          "vaultByIndex"
+        ]
+      }
     },
     "eth:0x207798e6fD1aa7Ee8a63782A64c959cD6727b78C": {
       "directlyReceivedPermissions": [
@@ -19104,7 +19142,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x20aB528Ba6c3323B5a54f0f146f9873aea7f0e96": {
       "receivedPermissions": [
@@ -19192,7 +19238,8 @@
           "description": "notify modules about newly minted staking rewards and advance their reward accounting.",
           "role": ".rewardsMintReporters"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["LIDO", "LIDO_LOCATOR"] }
     },
     "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91": {
       "receivedPermissions": [
@@ -19314,7 +19361,13 @@
           "description": "register node-operator groups, set their aggregate share limits, create or alter vault risk and fee tiers, change confirmation timing, and jail or unjail vaults.",
           "role": ".registryManagers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "WITHDRAWAL_REQUEST_PREDEPLOY_ADDRESS",
+          "lidoLocator"
+        ]
+      }
     },
     "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E": {
       "directlyReceivedPermissions": [
@@ -19324,7 +19377,14 @@
           "description": "trigger full EIP-7002 withdrawals for validator public keys, subject to fees and the global request limit.",
           "role": ".withdrawalRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "MODULE",
+          "accessControl",
+          "triggerableWithdrawalsGateway"
+        ]
+      }
     },
     "eth:0x2F91e3A8C5d6593bf4F8403fCfeCcd62dF59f6F6": {
       "directlyReceivedPermissions": [
@@ -19334,7 +19394,19 @@
           "description": "transfer their own stETH to Burner and queue its shares for cover or non-cover burning.",
           "role": ".selfBurnRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BURNER",
+          "FEE_DISTRIBUTOR",
+          "LIDO",
+          "LIDO_LOCATOR",
+          "MODULE",
+          "WITHDRAWAL_QUEUE",
+          "WSTETH",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x2aE828F10DfeE5b4c42f6E61D3d30033D4520753": {
       "receivedPermissions": [
@@ -22364,7 +22436,15 @@
           "from": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E",
           "role": ".proposers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "kernel",
+          "token"
+        ]
+      }
     },
     "eth:0x35506190Ca6df385aA6Bc4a970646dd4f49426c1": {
       "directlyReceivedPermissions": [
@@ -22376,6 +22456,11 @@
         }
       ]
     },
+    "eth:0x367d23c756599c20DCc8D6943F4976E8F88D60d7": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "ORACLE", "STETH"]
+      }
+    },
     "eth:0x3696dDd942A9e156F5D4728505D1b9a32dCef900": {
       "directlyReceivedPermissions": [
         {
@@ -22384,7 +22469,19 @@
           "description": "transfer their own stETH to Burner and queue its shares for cover or non-cover burning.",
           "role": ".selfBurnRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BURNER",
+          "FEE_DISTRIBUTOR",
+          "LIDO",
+          "LIDO_LOCATOR",
+          "MODULE",
+          "WITHDRAWAL_QUEUE",
+          "WSTETH",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x375ABa35EA2011Af97b51bd395494C827d1C39BD": {
       "receivedPermissions": [
@@ -22450,7 +22547,10 @@
           "description": "decrease the vetted-signing-key limit of a node operator.",
           "role": ".stakingModuleUnvetters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["DEPOSIT_CONTRACT", "STAKING_ROUTER"]
+      }
     },
     "eth:0x3BbBb175f7F07954DE00052b20E1c5572223F24D": {
       "directlyReceivedPermissions": [
@@ -22472,7 +22572,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x3D3ba54D54bbFF40F2Dfa2A8e27bD4dE3dab2951": {
       "receivedPermissions": [
@@ -22482,7 +22590,13 @@
           "description": "vote to schedule a governance proposal or resume a sealable contract through the Dual Governance tiebreaker.",
           "role": ".getMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["TIEBREAKER_CORE_COMMITTEE"] }
+    },
+    "eth:0x3FC2C71579D80790Aaa3fc7Be8B66ac39dC57374": {
+      "unknownControl": {
+        "unaccountedFields": ["BEACON_ROOTS", "accessControl"]
+      }
     },
     "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c": {
       "directlyReceivedPermissions": [
@@ -23287,7 +23401,17 @@
           "from": "eth:0xffC1C5d59CeAC6F6c27E701F04a70cb50474607C",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "kernel"
+        ]
+      }
+    },
+    "eth:0x3eda1e756Ba9aC0217Ac8fc5db4C5E9a8486d9c4": {
+      "unknownControl": { "unaccountedFields": ["DEPOSIT_CONTRACT"] }
     },
     "eth:0x3f0dAF0066533bE244dBeF17fDD21fb1F24F41e0": {
       "receivedPermissions": [
@@ -23419,7 +23543,15 @@
           "description": "replace the validator-strikes Merkle root and its content identifier through an oracle report.",
           "role": ".ORACLE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "FEE_DISTRIBUTOR",
+          "STRIKES",
+          "accessControl",
+          "getConsensusContract"
+        ]
+      }
     },
     "eth:0x4E3F2DEeb59eB9a205D82D17647b3e56422e0FEe": {
       "directlyReceivedPermissions": [
@@ -23463,7 +23595,22 @@
           "description": "transfer their own stETH to Burner and queue its shares for cover or non-cover burning.",
           "role": ".selfBurnRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BURNER",
+          "FEE_DISTRIBUTOR",
+          "LIDO",
+          "LIDO_LOCATOR",
+          "MODULE",
+          "WITHDRAWAL_QUEUE",
+          "WSTETH",
+          "accessControl"
+        ]
+      }
+    },
+    "eth:0x5352b3d8274933c72dC774DccCD12B7301EdBfD7": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x5416CAAb6f37BF81cb2dc7ce0a363AfB9DD92d57": {
       "receivedPermissions": [
@@ -23520,6 +23667,16 @@
           "role": ".getDelegate"
         }
       ]
+    },
+    "eth:0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "getLocator",
+          "kernel"
+        ]
+      }
     },
     "eth:0x5595033F304217aFDB8ffB35E42C22B72184730b": {
       "receivedPermissions": [
@@ -23610,6 +23767,9 @@
           "role": ".members"
         }
       ]
+    },
+    "eth:0x5DB427080200c235F2Ae8Cd17A7be87921f7AD6c": {
+      "unknownControl": { "unaccountedFields": ["LIDO_LOCATOR"] }
     },
     "eth:0x5d60F5d653Cc318d1f0ABacd83eD4feeAa6e5804": {
       "receivedPermissions": [
@@ -23821,7 +23981,10 @@
           "description": "pause processing of validator proofs.",
           "role": ".pausers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["$pausersByPausable", "getPausables"]
+      }
     },
     "eth:0x6093EFA6B5E2FF3be54d1c895c9deA932805c49F": {
       "directlyReceivedPermissions": [
@@ -23837,7 +24000,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x60BDa95a40d5536303BFcf84D679ca461A23398d": {
       "receivedPermissions": [
@@ -23857,7 +24028,17 @@
           "description": "trigger full EIP-7002 withdrawals for validator public keys, subject to fees and the global request limit.",
           "role": ".withdrawalRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "MODULE",
+          "accessControl",
+          "triggerableWithdrawalsGateway"
+        ]
+      }
+    },
+    "eth:0x62e0D92cf7B8752b5292B9BCbbacE4cFa1633428": {
+      "unknownControl": { "unaccountedFields": ["DEPOSIT_CONTRACT"] }
     },
     "eth:0x69b4C32a43565e768794D41b4A265F86dE61b861": {
       "directlyReceivedPermissions": [
@@ -23873,7 +24054,15 @@
           "description": "report validator balances, slashing, withdrawal, and exit-delay evidence used for operator accounting and penalties.",
           "role": ".verifiers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BEACON_ROOTS",
+          "MODULE",
+          "WITHDRAWAL_ADDRESS",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x6A22d74a816662078f2371A7138E7614874cd61d": {
       "directlyReceivedPermissions": [
@@ -23945,7 +24134,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x78e36353FE904c3685585D9F3204D4aAcb3Ad506": {
       "directlyReceivedPermissions": [
@@ -23955,7 +24152,8 @@
           "description": "create node operators on behalf of other addresses.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["MODULE", "accessControl"] }
     },
     "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24": {
       "directlyReceivedPermissions": [
@@ -24247,7 +24445,10 @@
           "description": "resume processing of validator proofs.",
           "role": ".resumers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["EMERGENCY_PROTECTED_TIMELOCK"]
+      }
     },
     "eth:0x792Cd25e4aE3578375031FB55e048E163A804F7B": {
       "directlyReceivedPermissions": [
@@ -24257,7 +24458,18 @@
           "description": "record validator exit-delay and triggerable-withdrawal fees and query whether an exit-delay penalty applies.",
           "role": ".MODULE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "FEE_DISTRIBUTOR",
+          "LIDO_LOCATOR",
+          "PARAMETERS_REGISTRY",
+          "STETH",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x7abC999C7E1f22a7E12b2A1024bC17676FE18b4b": {
       "receivedPermissions": [
@@ -24375,7 +24587,10 @@
           "description": "report exited-validator counts and balances for staking modules and node operators.",
           "role": ".exitedValidatorReporters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["LOCATOR", "getConsensusContract"]
+      }
     },
     "eth:0x86A8d4E0db5938D21d98047544668FCCB1A9ADc8": {
       "directlyReceivedPermissions": [
@@ -24397,7 +24612,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x8772E3a2D86B9347A2688f9bc1808A6d8917760C": {
       "receivedPermissions": [
@@ -24408,6 +24631,11 @@
           "role": ".activePausers"
         }
       ]
+    },
+    "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1": {
+      "unknownControl": {
+        "unaccountedFields": ["STETH", "WSTETH", "accessControl"]
+      }
     },
     "eth:0x89bd84481F7679732EADDF7d99d02ABD8309df65": {
       "directlyReceivedPermissions": [
@@ -24423,7 +24651,16 @@
           "description": "record the configured poor-performance penalty for a validator.",
           "role": ".STRIKES"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "MODULE",
+          "PARAMETERS_REGISTRY",
+          "ejector"
+        ]
+      }
     },
     "eth:0x8B7854488Fde088d686Ea672B6ba1A5242515f45": {
       "receivedPermissions": [
@@ -24443,7 +24680,15 @@
           "description": "replace the validator-strikes Merkle root and its content identifier through an oracle report.",
           "role": ".ORACLE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "FEE_DISTRIBUTOR",
+          "STRIKES",
+          "accessControl",
+          "getConsensusContract"
+        ]
+      }
     },
     "eth:0x8c002c6eE10cf8adb78D1F9EB2e134FdaF8A7C1a": {
       "directlyReceivedPermissions": [
@@ -24465,7 +24710,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033": {
       "directlyReceivedPermissions": [
@@ -24481,7 +24734,15 @@
           "description": "report validator balances, slashing, withdrawal, and exit-delay evidence used for operator accounting and penalties.",
           "role": ".verifiers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BEACON_ROOTS",
+          "MODULE",
+          "WITHDRAWAL_ADDRESS",
+          "accessControl"
+        ]
+      }
     },
     "eth:0x8ed4dfd3A610CCF1FB45e797bf5D8e0f93084F22": {
       "receivedPermissions": [
@@ -24512,6 +24773,17 @@
           "role": ".getMembers"
         }
       ]
+    },
+    "eth:0x9895F0F17cc1d1891b6f18ee0b483B6f221b37Bb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ANY_ENTITY",
+          "BURN_ENTITY",
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "kernel"
+        ]
+      }
     },
     "eth:0x99Cd2EF33040879D40BBC77Df81863D97f13C64d": {
       "directlyReceivedPermissions": [
@@ -24557,6 +24829,9 @@
         }
       ]
     },
+    "eth:0x9D28ad303C90DF524BA960d7a2DAC56DcC31e428": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
     "eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7": {
       "directlyReceivedPermissions": [
         {
@@ -24565,7 +24840,14 @@
           "description": "publish validator consolidation batches to the delayed queue.",
           "role": ".publishers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "getConsolidationBus",
+          "getStakingRouter"
+        ]
+      }
     },
     "eth:0xA4512893C5B8BCD8E7AE1cAa56b8402951720D14": {
       "receivedPermissions": [
@@ -24587,6 +24869,16 @@
         }
       ]
     },
+    "eth:0xA64b339eebD3dC3De848298B6a140955932901d8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "MODULE",
+          "STAKING_ROUTER",
+          "accessControl"
+        ]
+      }
+    },
     "eth:0xB314D4A76C457c93150d308787939063F4Cc67E0": {
       "directlyReceivedPermissions": [
         {
@@ -24601,7 +24893,15 @@
           "description": "create node operators on behalf of other addresses.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "MODULE", "accessControl"]
+      }
+    },
+    "eth:0xB9D7934878B5FB9610B3fE8A5e441e8fad7E293f": {
+      "unknownControl": {
+        "unaccountedFields": ["CONSOLIDATION_REQUEST", "WITHDRAWAL_REQUEST"]
+      }
     },
     "eth:0xB9E5CBB9CA5b0d659238807E84D0176930753d86": {
       "receivedPermissions": [
@@ -24611,7 +24911,15 @@
           "description": "transfer ETH and ERC-20 tokens held by the Agent.",
           "role": ".assetTransferers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "kernel",
+          "vault"
+        ]
+      }
     },
     "eth:0xBF048f2111497B6Df5E062811f5fC422804D4baE": {
       "receivedPermissions": [
@@ -24621,7 +24929,39 @@
           "description": "vote to schedule a governance proposal or resume a sealable contract through the Dual Governance tiebreaker.",
           "role": ".getMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["TIEBREAKER_CORE_COMMITTEE"] }
+    },
+    "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accounting",
+          "accountingOracle",
+          "burner",
+          "consolidationGateway",
+          "coreComponents",
+          "depositSecurityModule",
+          "elRewardsVault",
+          "lazyOracle",
+          "lido",
+          "operatorGrid",
+          "oracleDaemonConfig",
+          "oracleReportComponents",
+          "oracleReportSanityChecker",
+          "postTokenRebaseReceiver",
+          "predepositGuarantee",
+          "stakingRouter",
+          "topUpGateway",
+          "triggerableWithdrawalsGateway",
+          "validatorExitDelayVerifier",
+          "validatorsExitBusOracle",
+          "vaultFactory",
+          "vaultHub",
+          "withdrawalQueue",
+          "withdrawalVault",
+          "wstETH"
+        ]
+      }
     },
     "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E": {
       "directlyReceivedPermissions": [
@@ -24654,7 +24994,17 @@
           "description": "submit, schedule, and cancel timelocked proposals. Execution additionally waits 86400 after scheduling.",
           "role": ".getGovernance"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "TIMELOCK",
+          "getConfigProvider",
+          "getProposers",
+          "getResealManager",
+          "getTiebreakerDetails",
+          "getVetoSignallingEscrow"
+        ]
+      }
     },
     "eth:0xC4f2704273598d51A0ec76A31C12553ec8f5A891": {
       "directlyReceivedPermissions": [
@@ -24736,6 +25086,15 @@
         }
       ]
     },
+    "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DEFAULT_TIER_OPERATOR",
+          "LIDO_LOCATOR",
+          "accessControl"
+        ]
+      }
+    },
     "eth:0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF": {
       "receivedPermissions": [
         {
@@ -24759,7 +25118,8 @@
           "description": "make arbitrary calls through this executor and transfer its ownership.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getEmergencyGovernance"] }
     },
     "eth:0xD7cABE01709c7E36e9D1fb3248A19b525578a1Fc": {
       "receivedPermissions": [
@@ -24781,6 +25141,11 @@
         }
       ]
     },
+    "eth:0xD99CC66fEC647E68294C6477B40fC7E0F6F618D0": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "ORACLE", "STETH"]
+      }
+    },
     "eth:0xDBD124e898839ec8C829d806C0328f069d1bB810": {
       "receivedPermissions": [
         {
@@ -24799,7 +25164,8 @@
           "description": "vote to schedule a governance proposal or resume a sealable contract through the Dual Governance tiebreaker.",
           "role": ".getMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["TIEBREAKER_CORE_COMMITTEE"] }
     },
     "eth:0xDC00116a0D3E064427dA2600449cfD2566B3037B": {
       "directlyReceivedPermissions": [
@@ -24815,7 +25181,8 @@
           "description": "report that triggerable validator withdrawals have been submitted.",
           "role": ".validatorExitTriggerReporters"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1": {
       "directlyReceivedPermissions": [
@@ -24825,7 +25192,19 @@
           "description": "record validator exit-delay and triggerable-withdrawal fees and query whether an exit-delay penalty applies.",
           "role": ".MODULE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "FEE_DISTRIBUTOR",
+          "LIDO_LOCATOR",
+          "META_REGISTRY",
+          "PARAMETERS_REGISTRY",
+          "STETH",
+          "accessControl"
+        ]
+      }
     },
     "eth:0xDc1579636686C082fc3b00B9EB25259A110D0C44": {
       "directlyReceivedPermissions": [
@@ -24836,6 +25215,9 @@
           "role": ".getGuardians"
         }
       ]
+    },
+    "eth:0xE2cC063DEc5685718Bd57aAC6AEE9941b25b7c37": {
+      "unknownControl": { "unaccountedFields": ["DEPOSIT_CONTRACT"] }
     },
     "eth:0xE75A431A98487DC69A14Bdd13d858E3238e9C1b3": {
       "directlyReceivedPermissions": [
@@ -24870,6 +25252,11 @@
           "role": ".members"
         }
       ]
+    },
+    "eth:0xE76c52750019b80B43E36DF30bf4060EB73F573a": {
+      "unknownControl": {
+        "unaccountedFields": ["LIDO", "LOCATOR", "accessControl"]
+      }
     },
     "eth:0xEC7ABf73f339361ecCA951E1746C90a3e6205BFC": {
       "receivedPermissions": [
@@ -25166,7 +25553,15 @@
           "from": "eth:0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977",
           "role": ".easyTrack"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "evmScriptExecutor",
+          "getEVMScriptFactories",
+          "governanceToken"
+        ]
+      }
     },
     "eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3": {
       "directlyReceivedPermissions": [
@@ -25194,7 +25589,10 @@
           "description": "stage or unstage vault ETH and deposit it to validator keys on the Beacon Chain.",
           "role": ".depositor"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["BEACON_ROOTS", "accessControl"]
+      }
     },
     "eth:0xFCD02C040ceA45DC6CEC3E24F1D3946FCE7077b0": {
       "receivedPermissions": [
@@ -25388,7 +25786,8 @@
           "description": "change a staking module's target share and priority-exit share.",
           "role": ".stakingModuleShareManagers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["callsScript"] }
     },
     "eth:0xFFe21561251c49AdccFad065C94Fb4931dF49081": {
       "receivedPermissions": [
@@ -25432,7 +25831,19 @@
           "description": "submit validator deposits and top-ups, update validator and target limits, and finalize reward accounting.",
           "role": ".stakingRouters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "DEPOSIT_CONTRACT",
+          "LIDO",
+          "LIDO_LOCATOR",
+          "accessControl",
+          "getAllStakingModuleDigests",
+          "getStakingModuleStateConfig",
+          "getStakingModules",
+          "getStakingRewardsDistribution"
+        ]
+      }
     },
     "eth:0xa02FC823cCE0D016bD7e17ac684c9abAb2d6D647": {
       "receivedPermissions": [
@@ -25458,7 +25869,25 @@
           "description": "create node operators on behalf of other addresses.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "MODULE", "accessControl"]
+      }
+    },
+    "eth:0xa96021Eff64E8FE927424C77902c56C4F17d10A5": {
+      "unknownControl": {
+        "unaccountedFields": ["ACCOUNTING", "PARAMETERS_REGISTRY"]
+      }
+    },
+    "eth:0xaE7B191A31f627b4eB1d4DaC64eaB9976995b433": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "getLocator",
+          "kernel"
+        ]
+      }
     },
     "eth:0xaa328816027F2D32B9F56d190BC9Fa4A5C07637f": {
       "directlyReceivedPermissions": [
@@ -25474,7 +25903,16 @@
           "description": "request the full withdrawal of a validator identified as a poor performer.",
           "role": ".STRIKES"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "MODULE",
+          "PARAMETERS_REGISTRY",
+          "ejector"
+        ]
+      }
     },
     "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84": {
       "directlyReceivedPermissions": [
@@ -25496,7 +25934,17 @@
           "description": "withdraw accumulated consensus-layer withdrawals into the stETH accounting buffer.",
           "role": ".LIDO"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEIP712StETH",
+          "getEVMScriptRegistry",
+          "getLidoLocator",
+          "getTreasury",
+          "kernel"
+        ]
+      }
     },
     "eth:0xb04b6fB471E766D7F21A6AA0E4E25B2AEA0a75AB": {
       "receivedPermissions": [
@@ -25508,6 +25956,9 @@
         }
       ]
     },
+    "eth:0xb8FFC3Cd6e7Cf5a098A1c92F48009765B24088Dc": {
+      "unknownControl": { "unaccountedFields": ["acl", "aragonPermissions"] }
+    },
     "eth:0xb8cd8F059Ad7a5dB8CAfDe34aAb007317F7156C8": {
       "directlyReceivedPermissions": [
         {
@@ -25516,7 +25967,8 @@
           "description": "create node operators on behalf of other addresses.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["MODULE", "accessControl"] }
     },
     "eth:0xbDb567672c867DB533119C2dcD4FB9d8b44EC82f": {
       "directlyReceivedPermissions": [
@@ -25526,7 +25978,8 @@
           "description": "report that validator exits have been requested and update the module's exit state.",
           "role": ".validatorExitingStatusReporters"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["BEACON_ROOTS", "LOCATOR"] }
     },
     "eth:0xc04c1979e37e53FD21E40bd089D311EEfFdb4E00": {
       "receivedPermissions": [
@@ -25624,7 +26077,17 @@
           "description": "publish validator consolidation batches to the delayed queue.",
           "role": ".publishers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "getConsolidationBus",
+          "getStakingRouter"
+        ]
+      }
+    },
+    "eth:0xd402937b3Ff3c187f727C1146a9E846275E9F711": {
+      "unknownControl": { "unaccountedFields": ["DEPOSIT_CONTRACT"] }
     },
     "eth:0xd524101C3c40f71Fce7B9312D299603880a06Bdb": {
       "directlyReceivedPermissions": [
@@ -25668,7 +26131,10 @@
           "description": "submit consolidation requests after proving control of the source and target validators.",
           "role": ".consolidationRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "getConsolidationGateway"]
+      }
     },
     "eth:0xdA7dE2ECdDfccC6c3AF10108Db212ACBBf9EA83F": {
       "directlyReceivedPermissions": [
@@ -25678,7 +26144,18 @@
           "description": "record validator exit-delay and triggerable-withdrawal fees and query whether an exit-delay penalty applies.",
           "role": ".MODULE"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "FEE_DISTRIBUTOR",
+          "LIDO_LOCATOR",
+          "PARAMETERS_REGISTRY",
+          "STETH",
+          "accessControl"
+        ]
+      }
     },
     "eth:0xddD80BC94975C10A2f613511F80bd860FcB76818": {
       "receivedPermissions": [
@@ -25701,7 +26178,14 @@
           "description": "trigger full EIP-7002 withdrawals for validator public keys, subject to fees and the global request limit.",
           "role": ".withdrawalRequesters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "MODULE",
+          "accessControl",
+          "triggerableWithdrawalsGateway"
+        ]
+      }
     },
     "eth:0xe387Ba1d5C9f6306eCe9ac949C7fB6233dD5411E": {
       "directlyReceivedPermissions": [
@@ -25733,7 +26217,15 @@
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "META_REGISTRY",
+          "MODULE",
+          "accessControl"
+        ]
+      }
     },
     "eth:0xf4618370a1fBf46905B16C10817c8CFaD924D6db": {
       "directlyReceivedPermissions": [
@@ -25749,7 +26241,16 @@
           "description": "request the full withdrawal of a validator identified as a poor performer.",
           "role": ".STRIKES"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING",
+          "EXIT_PENALTIES",
+          "MODULE",
+          "PARAMETERS_REGISTRY",
+          "ejector"
+        ]
+      }
     },
     "eth:0xf65614d73952Be91ce0aE7Dd9cFf25Ba15bEE2f5": {
       "receivedPermissions": [
@@ -25759,7 +26260,8 @@
           "description": "schedule a proposal or resume a sealable contract when Dual Governance is in a tie state.",
           "role": ".tiebreakerCommittee"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["DUAL_GOVERNANCE"] }
     },
     "eth:0xf73a1260d222f447210581DDf212D915c09a3249": {
       "receivedPermissions": [
@@ -25769,7 +26271,15 @@
           "description": "create executable Lido DAO votes.",
           "role": ".voteCreators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "aragonPermissions",
+          "getEVMScriptRegistry",
+          "kernel",
+          "token"
+        ]
+      }
     },
     "eth:0xf8Bfa395744Cb25fa4368Ffe2344Dc35546092d9": {
       "directlyReceivedPermissions": [
@@ -25795,7 +26305,18 @@
           "description": "report validator balances, slashing, withdrawal, and exit-delay evidence used for operator accounting and penalties.",
           "role": ".verifiers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "BEACON_ROOTS",
+          "MODULE",
+          "WITHDRAWAL_ADDRESS",
+          "accessControl"
+        ]
+      }
+    },
+    "eth:0xffC1C5d59CeAC6F6c27E701F04a70cb50474607C": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     }
   }
 }

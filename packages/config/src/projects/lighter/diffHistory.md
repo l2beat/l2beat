@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xaeb6de4137428262703cc97d07d52d82fe742173
+
+# Diff at Fri, 04 Dec 2026 11:27:46 GMT:
+
+- id: cb026bb6
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796293778
+- current timestamp: 1796293778
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293778 (main branch discovery), not current.
+
+```diff
+    contract L1CoreMessaging (eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) [lighter/L1CoreMessaging] {
+    +++ description: Entry point for all non-deposit L1 priority requests: users force withdrawals, orders, order cancellations, pool share burns and API key changes through it, and the network governor registers and updates assets, markets and the system config. Requests are validated here and appended to the priority queue of eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7, which accepts them only from this contract.
+      unknownControl:
++        {"unaccountedFields":["governance","zkLighter"]}
+    }
+```
+
+```diff
+    contract Lighter (eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7) [lighter/ZkLighterWithCoreMessaging] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, keeps the priority queue (deposits are submitted here, all other L1 requests only through eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) and controls desert mode (escape hatch). Logic is split between two contracts because of code-size limits, many operations are delegated to AdditionalZKLighter.
+      unknownControl:
++        {"unaccountedFields":["assetConfigUSDC","coreMessaging","desertVerifier","governance","insuranceFundOperator","registeredAssets","treasury","verifier"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      unknownControl:
++        {"unaccountedFields":["managedContracts","zkLighterProxy"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1) [lighter/GovernancePausable] {
+    +++ description: Manages the list of validators, the network governor and the emergency pause guardians.
+      unknownControl:
++        {"unaccountedFields":["usdc"]}
+    }
+```
+
 Generated with discovered.json: 0x10a915b8b2f815242ea4f0788249d9b308f1f1f0
 
 # Diff at Thu, 03 Dec 2026 10:30:41 GMT:

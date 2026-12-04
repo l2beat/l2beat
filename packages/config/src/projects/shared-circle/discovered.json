@@ -1937,7 +1937,7 @@
     "tokens/circle/USDC": "0xc2ce8a8cab32d9d960c30279a87e8c3ed9354274306b76a5d27063e74b928ec6"
   },
   "usedBlockNumbers": { "ethereum": 26405652 },
-  "permissionsConfigHash": "0x4b1b6d862fafd640c111fc769af9acaf762081277beb01299abb198df9ea0d36",
+  "permissionsConfigHash": "0x59642089adbb0d98ccec59d63a04e1d00db0792d1cae045eee759f1d0d562e64",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -2244,7 +2244,8 @@
           "description": "mint and burn USDC through this TokenMinter.",
           "role": ".localTokenMessenger"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "localMinter"] }
     },
     "eth:0x2A6A86466F181721ec8ff946967b56f1AA4758c5": {
       "receivedPermissions": [
@@ -2731,7 +2732,10 @@
           "description": "mint the token in the bounds of a preset minting allowance",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["contractSignersDisallowlister", "feeRecipient"]
+      }
     },
     "eth:0x77C923526ec8B93fb8C645cC49a623ADe521377E": {
       "receivedPermissions": [
@@ -3100,7 +3104,15 @@
           "description": "mint the token in the bounds of a preset minting allowance",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "TOKEN",
+          "allowedRecipients",
+          "hashUpdater",
+          "rescuer"
+        ]
+      }
     },
     "eth:0xAF60Becd8f8042C1FcDE81D0FEcFC720099d24dF": {
       "receivedPermissions": [
@@ -3200,7 +3212,8 @@
           "description": "mint and burn USDC through this TokenMinter.",
           "role": ".localTokenMessenger"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["localMinter"] }
     },
     "eth:0xC1d9fe41D19Dd52cb3Ae5d1D3b0030B5D498c704": {
       "receivedPermissions": [
@@ -3383,7 +3396,8 @@
           "description": "manage minter addresses.",
           "role": ".masterMinter"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getMinterManager"] }
     },
     "eth:0xEc72B99254d5a407b6CaEd24C1e771377e8Eb70b": {
       "receivedPermissions": [

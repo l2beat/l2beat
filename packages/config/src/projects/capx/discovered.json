@@ -1400,7 +1400,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 25424195 },
-  "permissionsConfigHash": "0x9da7c6f61ad9b1cd23d945fba6d3322a09d7ccc45bc4c5597d79381bc757673a",
+  "permissionsConfigHash": "0x237d8e149a9f5ff0fa5faf2bf1c1510f833babfdfc34d3cb73adb5fc6b0dda65",
   "permissions": {
     "eth:0x1Dcca2fA11D53E85149d0Cf219848837aaD7b8D8": {
       "receivedPermissions": [
@@ -1513,6 +1513,21 @@
         }
       ]
     },
+    "eth:0x4967284E726eC01b26cc33c09486C0C2C0C35Efa": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
+    },
     "eth:0x51ee49Feff474B66136b4e4B112bA9c4e34842E0": {
       "receivedPermissions": [
         {
@@ -1522,6 +1537,9 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0x69Af72D5dc7D59DF2164E07dEBba95e6f720f69f": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "eth:0x7EA78566fD17a324460d02A74d0054186A0D8966": {
       "directlyReceivedPermissions": [
@@ -1541,7 +1559,24 @@
           "from": "eth:0x4967284E726eC01b26cc33c09486C0C2C0C35Efa",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x89AB6919680c66C60968B9c5f0614fC09Aab7EE1": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "eth:0xAAAA894f556D0eE585773190114CED3d491C0F72": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
     },
     "eth:0xCEe383Aa9287D349aa965DF9Ed6e0B582970B2c3": {
       "directlyReceivedPermissions": [
@@ -1581,6 +1616,24 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xEf06DEbcD295ACc3E65de85a741FA192565C3df2": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0xdF41d94e28AA0bB35471225121BDBA710DdaF068": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
+    },
+    "eth:0xe34ab1e33cfc114ede16212CaB41D64a379d6619": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
     }
   }
 }

@@ -5776,7 +5776,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23282254, "kinto": 919415 },
-  "permissionsConfigHash": "0xc68108a6302cb5728e36a2ee3b04f74d0506e5de3e6ba3bc6cef2a681d8ba0bf",
+  "permissionsConfigHash": "0x56e0d2cef841f01165f899b1bbdac5f7a2bdd4631656a8dc454cf689b69bc6fe",
   "permissions": {
     "eth:0x08E674c4538caE03B6c05405881dDCd95DcaF5a8": {
       "receivedPermissions": [
@@ -5787,6 +5787,29 @@
           "role": ".validators"
         }
       ]
+    },
+    "eth:0x0f1b7bd7762662B23486320AA91F30312184f70C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DAI",
+          "ETH",
+          "PERMIT2",
+          "SOLV_BTC",
+          "SOLV_SFT_WRAP_ROUTER",
+          "USDA",
+          "USDM",
+          "USDe",
+          "WBTC",
+          "WETH",
+          "angleSwapper",
+          "sUSDe",
+          "senderAccount",
+          "stUSD",
+          "swapRouter",
+          "wUSDM",
+          "wstETH"
+        ]
+      }
     },
     "eth:0x17Eb10e12a78f986C78F973Fc70eD88072B33B7d": {
       "receivedPermissions": [
@@ -5920,6 +5943,25 @@
         }
       ]
     },
+    "eth:0x5073dA9cA4810f3E0aA01c20c7d9d02C3f522e11": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "challenges",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
+    },
+    "eth:0x52EcE832AF3DF3125BbfD6423E0425dB3fA99D3F": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
     "eth:0x58028fFbc25aE2e12b96276bDB125955F41D41f3": {
       "receivedPermissions": [
         {
@@ -5948,7 +5990,8 @@
           "from": "eth:0x5073dA9cA4810f3E0aA01c20c7d9d02C3f522e11",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x5FB5040dfC5B8b9Ea40dFBd881188Ec85cDC0621": {
       "receivedPermissions": [
@@ -5960,6 +6003,16 @@
         }
       ]
     },
+    "eth:0x6228e2FB8C561f1a5A963039Bc38Eb6D539A1A7F": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x64Cf65036a76E3827e448cadbc53D31EefDCE04a": {
       "receivedPermissions": [
         {
@@ -5969,6 +6022,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "eth:0x655761AD5FC251F414D6993A73184B0669F278c8": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "eth:0x74C717C01425eb475A5fC55d2A4a9045fC9800df": {
       "directlyReceivedPermissions": [
@@ -6019,6 +6075,28 @@
         }
       ]
     },
+    "eth:0x7870D5398DB488c669B406fBE57b8d05b6A35e42": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
+    },
+    "eth:0x859a53Fe2C8DA961387030E7CB498D6D20d0B2DB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x8A577165f8ef813296043d5f75fF2F2F2349afFd": {
       "receivedPermissions": [
         {
@@ -6052,6 +6130,9 @@
         }
       ]
     },
+    "eth:0xBFfaA85c1756472fFC37e6D172A7eC0538C14474": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
     "eth:0xCb5BCC84741b379BFa0968b841C5de1fC9240CBd": {
       "receivedPermissions": [
         {
@@ -6064,6 +6145,16 @@
           ]
         }
       ]
+    },
+    "eth:0xD9041DeCaDcBA88844b373e7053B4AC7A3390D60": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
     },
     "eth:0xD98B32e5D0Dcb5853e498225a15447a59b7a40e1": {
       "directlyReceivedPermissions": [
@@ -6087,6 +6178,11 @@
           ]
         }
       ]
+    },
+    "eth:0xF4Ef823D57819AC7202a081A5B49376BD28E7b3a": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
     },
     "eth:0xad40f1440544475f4B70573a106F41dF1860598b": {
       "receivedPermissions": [
@@ -6129,6 +6225,19 @@
           "role": "admin"
         }
       ]
+    },
+    "kinto:0x0719D47A213149E2Ef8d3f5afDaDA8a8E22dfc03": {
+      "unknownControl": { "unaccountedFields": ["kintoID", "walletFactory"] }
+    },
+    "kinto:0x1842a4EFf3eFd24c50B63c3CF89cECEe245Fc2bd": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "appRegistry",
+          "entryPoint",
+          "kintoID",
+          "walletFactory"
+        ]
+      }
     },
     "kinto:0x28fC10E12A78f986c78F973Fc70ED88072b34c8e": {
       "receivedPermissions": [
@@ -6198,7 +6307,26 @@
           "from": "kinto:0x1842a4EFf3eFd24c50B63c3CF89cECEe245Fc2bd",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "appRegistry",
+          "entryPoint",
+          "getAccessPoint",
+          "kintoID",
+          "recoverer"
+        ]
+      }
+    },
+    "kinto:0x5A2b641b84b0230C8e75F55d5afd27f4Dbd59d5b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getReservedContracts",
+          "getSystemApps",
+          "getSystemContracts",
+          "systemApps"
+        ]
+      }
     },
     "kinto:0x6E09F8A68fB5278e0C33D239dC12B2Cec33F4aC7": {
       "receivedPermissions": [
@@ -6243,7 +6371,15 @@
           "from": "kinto:0x2e2B1c42E38f5af81771e65D87729E57ABD1337a",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "appRegistry",
+          "beacon",
+          "kintoID",
+          "rewardsDistributor"
+        ]
+      }
     },
     "kinto:0xacC000818e5Bbd911D5d449aA81CB5cA24024739": {
       "directlyReceivedPermissions": [
@@ -6292,7 +6428,16 @@
           "from": "kinto:0xf369f78E3A0492CC4e96a90dae0728A38498e9c7",
           "role": ".UPGRADERs"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "OperationScheduled",
+          "RolesGranted",
+          "RolesRevoked",
+          "accessControl",
+          "initialAdminRole"
+        ]
+      }
     },
     "kinto:0xb539019776eF803E89EC062Ad54cA24D1Fdb008a": {
       "receivedPermissions": [
@@ -6303,6 +6448,18 @@
           "role": ".KYC_PROVIDERs"
         }
       ]
+    },
+    "kinto:0xf369f78E3A0492CC4e96a90dae0728A38498e9c7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "confirmedSanctions",
+          "faucet",
+          "pendingSanctions",
+          "removedSanctions",
+          "walletFactory"
+        ]
+      }
     }
   }
 }

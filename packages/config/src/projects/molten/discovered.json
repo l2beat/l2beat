@@ -2631,11 +2631,36 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 478619686 },
-  "permissionsConfigHash": "0xd98c651843ad815f5be4250fb8b1e2b219ed21a0c87842d776ea5eae5685a4c1",
+  "permissionsConfigHash": "0xcbb62667e1224f23a32d4247a542a6c460ba63d9d24fc8411e580b111de3f4f5",
   "modelledAgainst": {
-    "shared-sp1": "0xed561151aa2d9072281a3657904e99ebbe79527c86fd4a127d2cf0581e691b66"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
+    "arb1:0x0f28D76Ec5c62b502625351726b4A3E3F54FF5F0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
+    },
+    "arb1:0x0fFe9ACC296ddd4De5F616Aa482C99fA4b41A3E2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BLOBSTREAM",
+          "bridge",
+          "espressoTEEVerifier",
+          "rollup"
+        ]
+      }
+    },
     "arb1:0x152FFeF04881BD1390D2A52009f42d56EaC7AA03": {
       "receivedPermissions": [
         {
@@ -2645,6 +2670,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "arb1:0x235000876bd58336C802B3546Fc0250f285fCc79": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
     },
     "arb1:0x2E5d207a4C0F7e7C52F6622DCC6EB44bC0fE1A13": {
       "receivedPermissions": [
@@ -2781,6 +2809,16 @@
           "role": ".relayers"
         }
       ]
+    },
+    "arb1:0x5a6f8ea5e1028C80CB98Fd8916afBBC4E6b23D80": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
     },
     "arb1:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5": {
       "receivedPermissions": [
@@ -2928,6 +2966,16 @@
         }
       ]
     },
+    "arb1:0x7BB97862CA342B5fbe2AE2cF2E954F6327f587b1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0x8Ab2f49A085490c1592325eE32B6e6a4DA35D238": {
       "directlyReceivedPermissions": [
         {
@@ -2995,7 +3043,11 @@
           "from": "arb1:0x0f28D76Ec5c62b502625351726b4A3E3F54FF5F0",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "arb1:0x9676D55Ccd46ce72235b16bA645008D1D3350B14": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0x9c0B0dBBAe8a976CEeA8C2A96F6D00c53839afDC": {
       "receivedPermissions": [
@@ -3007,6 +3059,19 @@
         }
       ]
     },
+    "arb1:0xA83ca7775Bc2889825BcDeDfFa5b758cf69e8794": {
+      "unknownControl": { "unaccountedFields": ["verifier"] }
+    },
+    "arb1:0xAeAe9616A02dA527FceA2AC444EC918C7BfB9CdF": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
+    },
     "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [
         {
@@ -3016,6 +3081,22 @@
           "role": ".owner"
         }
       ]
+    },
+    "arb1:0xE1d32C985825562edAa906fAC39295370Db72195": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
+    "arb1:0xb255de22d39a26D4CbcAFd6Cf660ccaCa047e95B": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0xf37831515e1ddf6bB30eE612545bf87047946602": {
       "receivedPermissions": [

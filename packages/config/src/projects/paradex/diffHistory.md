@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xe0b5d71604430e853773aad97931ebd98b818064
+
+# Diff at Fri, 04 Dec 2026 11:27:53 GMT:
+
+- id: 4eb3908b
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796293672
+- current timestamp: 1796293672
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293672 (main branch discovery), not current.
+
+```diff
+    contract StarkgateManager (eth:0x279b87139f2e89D7ce44c3056D2876fDEAB29BAE) [starknet/StarkgateManager] {
+    +++ description: Acts as a central contract to manage StarkGate bridge escrows (add new ones, deactivate existing, change configs) when given the Manager role from the respective escrows.
+      unknownControl:
++        {"unaccountedFields":["accessControl","getRegistry"]}
+    }
+```
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract USDC Bridge (eth:0xE3cbE3A636AB6A754e9e41B12b09d09Ce9E53Db3) [starknet/StarknetERC20Bridge] {
+    +++ description: Standard Starkware bridge escrow (single token). Withdrawals can be throttled to 0% of the locked funds per 24 hours.
+      unknownControl:
++        {"unaccountedFields":["accessControl","bridgedToken","l2TokenContract","messagingContract"]}
+    }
+```
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
+      unknownControl:
++        {"unaccountedFields":["verifier"]}
+    }
+```
+
 Generated with discovered.json: 0xd1931586f516c29fee1322150edfdd0fc33a298a
 
 # Diff at Thu, 03 Dec 2026 10:29:02 GMT:

@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xf9051b74afb57ef2e42bc8661f8d312ce3ded61d
+
+# Diff at Fri, 04 Dec 2026 11:27:53 GMT:
+
+- id: 48b9281d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1786964851
+- current timestamp: 1786964851
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786964851 (main branch discovery), not current.
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapter (eth:0x4abBc1826389aC0FEaA49E70c30a041b665e8562) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`2530337539466159944237001094809327283009177793361359619481044346150483328860`), which can be changed until the adapter is finalized.
+      unknownControl:
++        {"unaccountedFields":["gpsContract"]}
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xfAaE2946e846133af314d1Df13684c89fA7d83DD) [N/A] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      unknownControl:
++        {"unaccountedFields":["escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"]}
+    }
+```
+
 Generated with discovered.json: 0xae8c8528e07376728de67fd3c361425648d5ac60
 
 # Diff at Mon, 07 Sep 2026 08:37:45 GMT:

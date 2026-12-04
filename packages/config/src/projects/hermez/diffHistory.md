@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x9c8a43dd4c73087a43b44696e78c955ad9a00f74
+
+# Diff at Fri, 04 Dec 2026 11:27:44 GMT:
+
+- id: 93d17f5a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1765784148
+- current timestamp: 1765784148
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1765784148 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0x07a00a617e1DaB02Aa31887Eb5d521d4529a32E3) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract HermezAuctionProtocol (eth:0x15468b45eD46C8383F5c0b1b6Cf2EcF403C2AeC2) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getBootCoordinator","governanceAddress","hermezRollup","tokenHEZ"]}
+    }
+```
+
+```diff
+    contract Hermez (eth:0xA68D85dF56E733A06443306A095646317B5Fa633) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["hermezAuctionContract","hermezGovernanceAddress","rollupVerifiers","tokenHEZ","withdrawDelayerContract","withdrawVerifier"]}
+    }
+```
+
 Generated with discovered.json: 0x5bea5880af890f02d55d803c787a21a1a23dbda9
 
 # Diff at Mon, 15 Dec 2025 07:37:30 GMT:

@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x2e8e2fec850c098558232ba0fc04d9530d141a5b
+
+# Diff at Fri, 04 Dec 2026 11:28:00 GMT:
+
+- id: f2c7b9db
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1751872967
+- current timestamp: 1751872967
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751872967 (main branch discovery), not current.
+
+```diff
+    contract Governance (eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["networkGovernor","validators"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x714B2D10210f2A3a7AA614F949259C87613689aB) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkSync (eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["governance","pairManager","verifier","verifierExit","zkSyncCommitBlockAddress","zkSyncExitAddress"]}
+    }
+```
+
 Generated with discovered.json: 0xa81529c4a59aaf9b6b80bd30cef9d552697a813b
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

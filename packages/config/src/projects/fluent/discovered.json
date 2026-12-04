@@ -1640,11 +1640,21 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26254744 },
-  "permissionsConfigHash": "0x6d1e0b5b93a4a9bdb7db5b0af2b742a9a2a1b9000128d0b7b013b9f12057c213",
+  "permissionsConfigHash": "0x7f836a1755a0633e420fdfd8269275954baa41df430a9f8ae21ff5237328494b",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
+    "eth:0x1cF53Fd9CD0b713be29F2b41cA17A943f138727f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "bridge",
+          "nitroVerifiers",
+          "sp1Verifier"
+        ]
+      }
+    },
     "eth:0x33C0B99F3210a9578d81d5B13dEC03160F58ff11": {
       "receivedPermissions": [
         {
@@ -1709,6 +1719,19 @@
         }
       ]
     },
+    "eth:0x8976Ca4E0c8467097Da675399fB7DB454a1b56dd": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "NATIVE_LIMIT_KEY",
+          "getBlacklistRegistry",
+          "getBridgeContract",
+          "getFastWithdrawalList"
+        ]
+      }
+    },
+    "eth:0x9CAcf613fC29015893728563f423fD26dCdB8Ddc": {
+      "unknownControl": { "unaccountedFields": ["accessControl", "getRollup"] }
+    },
     "eth:0x9ec3f0d76A6d3847d86374c791C6E170CAd9518D": {
       "receivedPermissions": [
         {
@@ -1759,7 +1782,22 @@
           "description": "change the beacon implementation.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["beacon", "implementation", "paymentGateway"]
+      }
+    },
+    "eth:0xFD4C62647A34FF6d6802092F5fbe176099223B61": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getBlacklistRegistry",
+          "getBridgeContract",
+          "getFastWithdrawalList",
+          "getOtherSideFactory",
+          "getOtherSideTokenImplementation",
+          "getTokenFactory"
+        ]
+      }
     },
     "eth:0xFd58Bc438d910088C413b889Eaa0aded5C0d1c26": {
       "receivedPermissions": [

@@ -459,8 +459,13 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 22865800 },
-  "permissionsConfigHash": "0xa59768eb7e6bbd64bd0e6ffc1e40136a2c588a4d5619046e3f709014442167df",
+  "permissionsConfigHash": "0x832515c85730351bd829213d2b928c6ed64d48e4bd4c5427c6c7e8f3071f92e4",
   "permissions": {
+    "eth:0x02ecef526f806f06357659fFD14834fe82Ef4B04": {
+      "unknownControl": {
+        "unaccountedFields": ["networkGovernor", "validators"]
+      }
+    },
     "eth:0x714B2D10210f2A3a7AA614F949259C87613689aB": {
       "receivedPermissions": [
         {
@@ -488,7 +493,22 @@
           "from": "eth:0x961369d347EF7A6896BDD39cBE2B89e3911f521f",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"]
+      }
+    },
+    "eth:0x8ECa806Aecc86CE90Da803b080Ca4E3A9b8097ad": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "governance",
+          "pairManager",
+          "verifier",
+          "verifierExit",
+          "zkSyncCommitBlockAddress",
+          "zkSyncExitAddress"
+        ]
+      }
     }
   }
 }

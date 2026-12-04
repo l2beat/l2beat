@@ -1424,7 +1424,7 @@
     "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e"
   },
   "usedBlockNumbers": { "ethereum": 26478001 },
-  "permissionsConfigHash": "0xc6cf140b18ca91fa6ae5609999f05e0df9df78494926fcb9bf4c0ed468c9783e",
+  "permissionsConfigHash": "0xe3abc80451c5d5520952da5d8da432a1eee1edaaddb846becb6311ff56fad1f6",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [
@@ -1450,7 +1450,8 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["priceFeed", "workerFeeLib"] }
     },
     "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": {
       "receivedPermissions": [
@@ -1466,7 +1467,8 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["priceFeed", "workerFeeLib"] }
     },
     "eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5": {
       "receivedPermissions": [
@@ -1513,7 +1515,8 @@
           "description": "configure the settings of this library, affecting all OApps that have not set up a custom security config.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getExecutors"] }
     },
     "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
       "directlyReceivedPermissions": [
@@ -1538,7 +1541,10 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getSigners", "priceFeed", "workerFeeLib"]
+      }
     },
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
       "receivedPermissions": [
@@ -1554,7 +1560,8 @@
           "description": "verify rsETH OFT messages sent from Unichain through LayerZero.",
           "role": ".getUlnConfig"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["priceFeed", "workerFeeLib"] }
     },
     "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d": {
       "receivedPermissions": [

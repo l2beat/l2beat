@@ -64129,7 +64129,7 @@
     "optimism": 159693765,
     "polygonpos": 97520559
   },
-  "permissionsConfigHash": "0x315b315c4b06c6019533f406e6277142d932c8d66f0fbd1f8504fb8bcc5017a6",
+  "permissionsConfigHash": "0xd28813fe6611840c1cd76432d70da7ebbee31700304304a259edea925c2cd189",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [
@@ -64149,7 +64149,8 @@
           "description": "submit DON capability updates that create, revoke, or promote candidate and active Commit and Execution OCR configurations.",
           "role": ".getCapabilityRegistry"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getCapabilities"] }
     },
     "eth:0x01346721418045A6c07b71052e452eF8615e9084": {
       "directlyReceivedPermissions": [
@@ -64165,7 +64166,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x01430Aa44F14007c8d5Ddc011FA63dCcE7878dC8": {
       "receivedPermissions": [
@@ -64185,7 +64187,15 @@
           "description": "submit CCTP messages and attestations to the fixed Circle MessageTransmitter.",
           "role": ".getAllowedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getRmnProxy",
+          "getRouter",
+          "i_previousPool",
+          "owner"
+        ]
+      }
     },
     "eth:0x0428dF02c581E605AABF83005b427b1561b587De": {
       "directlyReceivedPermissions": [
@@ -64201,7 +64211,17 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
+    },
+    "eth:0x06179f7C1be40863405f374E7f5F8806c728660A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "arbitrumRemotePools",
+          "arbitrumRemoteToken",
+          "getToken"
+        ]
+      }
     },
     "eth:0x062f05CD6c835677B05a8658A351969476861316": {
       "receivedPermissions": [
@@ -64691,7 +64711,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x0F493479be830657ACa110199A70E826506A54d3": {
       "receivedPermissions": [
@@ -64772,7 +64793,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x0dE127A00242D8b7B477Df58656Ffbb127835468": {
       "receivedPermissions": [
@@ -64839,7 +64861,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x0f89C7c0586536B618e0469402e1c8234bc52959": {
       "directlyReceivedPermissions": [
@@ -64855,7 +64878,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x10D5611D4E1fBB0Eb614C25f14ED6AfD6C945c75": {
       "directlyReceivedPermissions": [
@@ -64871,7 +64895,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc": {
       "receivedPermissions": [
@@ -66208,7 +66233,8 @@
           "from": "eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
           "role": ".bypasserRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x119cc12CB823EB6Ee1d2Da2b5E5De645AF8F3E90": {
       "receivedPermissions": [
@@ -66258,7 +66284,10 @@
           "description": "claim administrator rights over any not-yet-registered token by calling proposeAdministrator().",
           "role": ".registryModules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "tokenAdminRegistry"]
+      }
     },
     "eth:0x130AA42C371d1dDB3cc41FBBA99273fA9150246c": {
       "receivedPermissions": [
@@ -66373,7 +66402,16 @@
           "description": "set or remove the TokenPool for an administered token and initiate transfer of that token's administrator role.",
           "role": ".administrators"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "ccipRouter",
+          "constructorArgs",
+          "rmnProxy",
+          "tokenAdminModule",
+          "tokenAdminRegistry"
+        ]
+      }
     },
     "eth:0x1807769Abe5133c9B41cA6746044b6a1d83F5633": {
       "directlyReceivedPermissions": [
@@ -66389,7 +66427,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B": {
       "receivedPermissions": [
@@ -66399,7 +66438,8 @@
           "description": "execute scheduled operations after the configured timelock delay has elapsed.",
           "role": ".executorRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["target"] }
     },
     "eth:0x1971773285A553C2100C97a3A3Ad04519F4e2186": {
       "receivedPermissions": [
@@ -66445,7 +66485,14 @@
           "description": "submit CCTP messages and attestations to the fixed Circle MessageTransmitter.",
           "role": ".getAllowedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDynamicConfig",
+          "getStaticConfig",
+          "remoteChainConfigs"
+        ]
+      }
     },
     "eth:0x1A3D582d1aB9CF630b44B91C54CBD16Ca7e35a8d": {
       "directlyReceivedPermissions": [
@@ -66461,7 +66508,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x1B60c7Ce79210d8cCCfF9E5bd128CDa33Ce0B3a7": {
       "directlyReceivedPermissions": [
@@ -66532,7 +66580,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x20B281a2b8400BE0FaA0de12C7AE68a6CECf74c6": {
       "directlyReceivedPermissions": [
@@ -66655,7 +66704,8 @@
           "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x26d3681DfC9E4c8C79cfbf461adec8A21d5d73C5": {
       "directlyReceivedPermissions": [
@@ -66671,7 +66721,16 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDynamicConfig",
+          "getStaticConfig",
+          "ocrCommit",
+          "ocrExecution",
+          "sourceChainConfigs"
+        ]
+      }
     },
     "eth:0x2728df4D22253004C017675bd609962cD641D797": {
       "receivedPermissions": [
@@ -66703,7 +66762,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d": {
       "directlyReceivedPermissions": [
@@ -66713,7 +66773,8 @@
           "description": "mint and burn USDC through this TokenMinter.",
           "role": ".localTokenMessenger"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["feeRecipient", "localMinter"] }
     },
     "eth:0x2A6A86466F181721ec8ff946967b56f1AA4758c5": {
       "receivedPermissions": [
@@ -67602,7 +67663,10 @@
           "description": "select the OnRamp and OffRamp addresses authorized to invoke this verifier for each configured remote chain.",
           "role": ".routeRouters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["getOffRamps", "getWrappedNative", "onRamps"]
+      }
     },
     "eth:0x355fa241a4848dec8dCf453a5cCb16ec9207bcad": {
       "receivedPermissions": [
@@ -67693,7 +67757,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x38d51f44B586b154159932F3681a30c54A6d25a9": {
       "receivedPermissions": [
@@ -67827,7 +67892,8 @@
           "from": "eth:0x266990f0f49D42ef854DB7319c1B5ebB9B347178",
           "role": ".proposerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x3f1c3541B7035dEd84E4502E41D5C919da4C4527": {
       "directlyReceivedPermissions": [
@@ -67843,7 +67909,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x4024071Fe3FAd805F922a9098630D09A2EC0F82C": {
       "receivedPermissions": [
@@ -68719,7 +68786,8 @@
           "from": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795",
           "role": ".bypasserRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x44036cE4ab4Bf87898f013A35d543F204e91b806": {
       "receivedPermissions": [
@@ -69619,7 +69687,8 @@
           "description": "pause or unpause commits and change OCR, dynamic config, minimum sequence, and price epoch parameters.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x459154447d3BD41392Ea3f49738a887dD3f1e5d0": {
       "directlyReceivedPermissions": [
@@ -69635,7 +69704,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x46544d6A546EF97d43a6Aaa783DB8CEFcDd6C202": {
       "receivedPermissions": [
@@ -70031,7 +70101,10 @@
           "description": "claim administrator rights over any not-yet-registered token by calling proposeAdministrator().",
           "role": ".registryModules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "tokenAdminRegistry"]
+      }
     },
     "eth:0x4914f61d25e5C567143774B76EdbF4D5109a8566": {
       "receivedPermissions": [
@@ -70051,7 +70124,8 @@
           "description": "execute scheduled operations after the configured timelock delay has elapsed.",
           "role": ".executorRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["target"] }
     },
     "eth:0x4B50Cd4637a8EA94729811201A699f4800ee3282": {
       "directlyReceivedPermissions": [
@@ -70067,7 +70141,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x4E898CEe7c5809A63de0eF745177A9BB82FeAC69": {
       "receivedPermissions": [
@@ -70103,7 +70178,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x52Ed4cBff8DcE6A19748043F3240ec03c834bCeF": {
       "receivedPermissions": [
@@ -70178,7 +70254,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x57d6cD9CD44770C807b2763Dbe4CFDA0113dd114": {
       "directlyReceivedPermissions": [
@@ -70194,7 +70271,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x58f94e05e34F9319627FAfdb64bB01E8D590878C": {
       "receivedPermissions": [
@@ -70626,7 +70704,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x607c0979C55628680167260Ca68e0EF22e8f128C": {
       "directlyReceivedPermissions": [
@@ -70642,7 +70721,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x63015E0Ab081680eC85E9b6E62Df5584BD48cEb7": {
       "receivedPermissions": [
@@ -70746,7 +70826,8 @@
           "description": "rotate the signer tree (signers, group memberships, group quorums, group parents) and optionally clear the active root.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x66ED924143d3a20382cd70bF73813070ffFE7d8c": {
       "receivedPermissions": [
@@ -70788,7 +70869,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x6818278a6e4DA0aD588ef4dd04b59bC4E6703248": {
       "directlyReceivedPermissions": [
@@ -70804,7 +70886,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x68ad36Ad55bc29eE5a4C4781d9640DD47c8675Bc": {
       "receivedPermissions": [
@@ -71238,7 +71321,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x6D955D32713AbAA10C34f27d9f5608bB73711984": {
       "receivedPermissions": [
@@ -71345,7 +71429,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x6fa314D4Dce1d49233c329a60fDBd96a6BCbe6Fb": {
       "receivedPermissions": [
@@ -71371,7 +71456,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x700b6adcCfAa4c66638b1AD36BDeFE2038794E02": {
       "directlyReceivedPermissions": [
@@ -71387,7 +71473,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x70Ac0F926a64D82f0cC69A3E505f0eE57E27006a": {
       "directlyReceivedPermissions": [
@@ -71403,7 +71490,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x725b06F73ff761eF5390e39315e2BfbF60d33F96": {
       "receivedPermissions": [
@@ -71570,7 +71658,8 @@
           "from": "eth:0x266990f0f49D42ef854DB7319c1B5ebB9B347178",
           "role": ".bypasserRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x75b9C2C35Ff9370D51960b506ff398ACcC57Edf2": {
       "directlyReceivedPermissions": [
@@ -71610,7 +71699,10 @@
           "description": "mint the token in the bounds of a preset minting allowance",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["contractSignersDisallowlister", "feeRecipient"]
+      }
     },
     "eth:0x77C923526ec8B93fb8C645cC49a623ADe521377E": {
       "receivedPermissions": [
@@ -71747,7 +71839,8 @@
           "delay": 10800,
           "role": ".proposerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x7A3c53356AE7797284B3C8daC27115015A8744BC": {
       "receivedPermissions": [
@@ -72209,7 +72302,8 @@
           "from": "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795",
           "role": ".proposerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x7ca4321170ede03dacf21cd2D57945226C93839a": {
       "receivedPermissions": [
@@ -72275,7 +72369,15 @@
           "description": "select the OnRamps and OffRamps authorized to invoke this proxy for each remote chain.",
           "role": ".router"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "arbitrumOffRamps",
+          "arbitrumOnRamp",
+          "getWrappedNative",
+          "onRamps"
+        ]
+      }
     },
     "eth:0x802D353C5D8B1865f73f6669e48E7c4B752853eB": {
       "receivedPermissions": [
@@ -72301,7 +72403,8 @@
           "description": "cancel scheduled operations before they are executed.",
           "role": ".cancellerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x807a96288A1A408dBC13DE2b1d087d10356395d2": {
       "receivedPermissions": [
@@ -72326,7 +72429,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x80e009Ff98cF56bb14d322F6D561e64CC0fB62e0": {
       "directlyReceivedPermissions": [
@@ -72372,7 +72476,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x86274d6Ed4301f40d5E28D5805cEa0E7DC4ee049": {
       "receivedPermissions": [
@@ -72408,7 +72513,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x895F07957B863f4AB6086035a6990d8366Bc3266": {
       "receivedPermissions": [
@@ -72454,7 +72560,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x8A35c83918a4E7A51Eac2b6A606a9ba2142E12Dd": {
       "directlyReceivedPermissions": [
@@ -72536,7 +72643,8 @@
           "from": "eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A",
           "role": ".bypasserRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x8C027D245d800f9887ADB0A0BF23Fb0816Fc3D83": {
       "receivedPermissions": [
@@ -72622,7 +72730,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x8E079873EFb4f3B76a4be111E8a55418bCe6e40d": {
       "receivedPermissions": [
@@ -72658,7 +72767,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x8a9A13A106cB89E15410B2AB4488135155032169": {
       "receivedPermissions": [
@@ -73044,7 +73154,8 @@
           "description": "provide gas and token price data used when committing CCIP state.",
           "role": ".priceRegistry"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getFeeTokens"] }
     },
     "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD": {
       "receivedPermissions": [
@@ -73468,7 +73579,14 @@
           "description": "increment outbound and inbound message nonces for arbitrary chain selectors and senders.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "destChainConfigs",
+          "getDynamicConfig",
+          "staticConfig"
+        ]
+      }
     },
     "eth:0x9138a70014749f7F3f9B7a5b5c159b14779EdB6d": {
       "receivedPermissions": [
@@ -73504,7 +73622,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x919f33bdbF59e92F9c87a5ddd4A9f1aADA3C04b3": {
       "receivedPermissions": [
@@ -73960,7 +74079,8 @@
           "description": "cancel scheduled operations before they are executed.",
           "role": ".cancellerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0x95deB0c4bB9168202d50E874865f9A1842b82D64": {
       "directlyReceivedPermissions": [
@@ -73976,7 +74096,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x96D16c491aDA31f609eC72Ae33018b8B7e80EB41": {
       "receivedPermissions": [
@@ -74392,7 +74513,8 @@
           "description": "execute scheduled operations after the configured timelock delay has elapsed.",
           "role": ".executorRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["target"] }
     },
     "eth:0x98d0f843AE9BA7c55F6e3941E6660a5947a67Ed9": {
       "directlyReceivedPermissions": [
@@ -74408,7 +74530,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x9B9Ec8E26955c034828bBD78E22ab258d983dCdb": {
       "directlyReceivedPermissions": [
@@ -74424,7 +74547,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x9CA9809476bE48b7A700D50B3d10A98D993dd8A5": {
       "receivedPermissions": [
@@ -74816,7 +74940,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0x9d5C50Ae9dC377b1fDE6786bcfE8a70854fAc5E4": {
       "receivedPermissions": [
@@ -74852,7 +74977,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xA2B7C82d2B90A4e94F0C3027c0999e4f44f4Cc9F": {
       "receivedPermissions": [
@@ -75620,7 +75746,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xA48269e5c9A234daBfEBE98b82390Be705536d1c": {
       "directlyReceivedPermissions": [
@@ -75636,7 +75763,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xA5827F373Aa4D1a8d3cfb92d29963Ee97133d5c7": {
       "receivedPermissions": [
@@ -75656,7 +75784,16 @@
           "description": "mint the token in the bounds of a preset minting allowance",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "TOKEN",
+          "addressManager",
+          "hashUpdater",
+          "rescuer",
+          "secondaryMarketBurner"
+        ]
+      }
     },
     "eth:0xA69d606205419F67a46d772c66cf685971d5ceed": {
       "receivedPermissions": [
@@ -76048,7 +76185,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xA9f9bF2b643348c0884f2eBA4F712E833DA9a2b8": {
       "directlyReceivedPermissions": [
@@ -76064,7 +76202,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xAD97C0270a243270136E40278155C12ce7C7F87B": {
       "receivedPermissions": [
@@ -76074,7 +76213,8 @@
           "description": "cancel scheduled operations before they are executed.",
           "role": ".cancellerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0xAF60Becd8f8042C1FcDE81D0FEcFC720099d24dF": {
       "receivedPermissions": [
@@ -76171,7 +76311,8 @@
           "description": "cancel scheduled operations before they are executed.",
           "role": ".cancellerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0xB7569E9eB64eaEd5C4166E510b4F6fF54ef42258": {
       "receivedPermissions": [
@@ -76200,7 +76341,8 @@
           "description": "mint and burn USDC through this TokenMinter.",
           "role": ".localTokenMessenger"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["localMinter"] }
     },
     "eth:0xC1d9fe41D19Dd52cb3Ae5d1D3b0030B5D498c704": {
       "receivedPermissions": [
@@ -81035,7 +81177,8 @@
           "delay": 10800,
           "role": ".proposerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795": {
       "directlyReceivedPermissions": [
@@ -81045,7 +81188,8 @@
           "description": "add global or route-specific curses, halting the affected CCIP paths; they cannot uncurse subjects.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0xD9d3d90D729F50794741Da7a2d54d8B12dC3Da72": {
       "directlyReceivedPermissions": [
@@ -81061,7 +81205,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xDaC3A82Cc5e7C137bF28e6EF4F68f29D66205ffe": {
       "directlyReceivedPermissions": [
@@ -81077,7 +81222,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xDb156E875Ef17dDe70c90a1529023fFf376e627c": {
       "directlyReceivedPermissions": [
@@ -81093,7 +81239,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xDe5983C50E3b06D6473d3E7C179b85b30bf32444": {
       "receivedPermissions": [
@@ -81548,7 +81695,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xE53289F32c8E690b7173aA33affE9B6B0CB0012F": {
       "receivedPermissions": [
@@ -83324,7 +83472,8 @@
           "delay": 10800,
           "role": ".proposerRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["config"] }
     },
     "eth:0xE83c0CE5e9c8E7b0CF7ec806ACC9154354331194": {
       "directlyReceivedPermissions": [
@@ -83344,7 +83493,8 @@
           "description": "manage minter addresses.",
           "role": ".masterMinter"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getMinterManager"] }
     },
     "eth:0xEc72B99254d5a407b6CaEd24C1e771377e8Eb70b": {
       "receivedPermissions": [
@@ -83400,7 +83550,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xF3E54a1FDA3d4351C8BD5065678c0F5DDD0D7BCB": {
       "receivedPermissions": [
@@ -83410,7 +83561,8 @@
           "description": "execute scheduled operations after the configured timelock delay has elapsed.",
           "role": ".executorRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["target"] }
     },
     "eth:0xF6Dd5a06148804E4f9cA6c74093c47947F8aF655": {
       "directlyReceivedPermissions": [
@@ -83436,7 +83588,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xFE8c6a384fD37BCc4E4f8c837A570e09EDd6bCEa": {
       "receivedPermissions": [
@@ -83472,7 +83625,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xFc52B2196a94D08fc9614b8039821bcE03bF58E8": {
       "receivedPermissions": [
@@ -83898,7 +84052,15 @@
           "description": "submit CCTP messages and attestations to the fixed Circle MessageTransmitter.",
           "role": ".getAllowedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDynamicConfig",
+          "getStaticConfig",
+          "owner",
+          "remoteChainConfigs"
+        ]
+      }
     },
     "eth:0xa2B7E6369A7A14C1b1D9d4E2E6039601aB6182d2": {
       "directlyReceivedPermissions": [
@@ -83934,7 +84096,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xa616AEEa440ECfb1AA8065a19E6E55652743B3FB": {
       "receivedPermissions": [
@@ -85165,7 +85328,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xbAf669bBe01882082C83F8B2d146057202fc4cB7": {
       "directlyReceivedPermissions": [
@@ -85181,7 +85345,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xbE004180112433dEb2f9CcB3Ed17920bD13Ca2Ba": {
       "receivedPermissions": [
@@ -85654,7 +85819,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xc4922d64a24675E16e1586e3e3Aa56C06fABe907": {
       "directlyReceivedPermissions": [
@@ -86091,7 +86257,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xc809b0216B149cc301Cb203EDD84FCdB8F15C4ed": {
       "receivedPermissions": [
@@ -86169,7 +86336,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xd2428F8C62fBfEA4b44a703CF11e02D7B0a6Cd99": {
       "directlyReceivedPermissions": [
@@ -86185,7 +86353,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xd285766FB23198087d781FbF22D8Ddbc8b0067a3": {
       "receivedPermissions": [
@@ -86632,7 +86801,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xdBEbB37e94984A249f8a514bE9e3120E13C18B85": {
       "receivedPermissions": [
@@ -86668,7 +86838,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xe24eD7652Ba5bFa1b3E8CAED4bf6065B93b734a6": {
       "receivedPermissions": [
@@ -87580,7 +87751,14 @@
           "description": "deposit the configured token and withdraw any amount held by this lockbox to an arbitrary recipient.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getAllLockBoxConfigs",
+          "getDynamicConfig",
+          "getToken"
+        ]
+      }
     },
     "eth:0xf1e017B4bEaFc26dd4A4A45488157b3d312Bd473": {
       "directlyReceivedPermissions": [
@@ -87976,7 +88154,15 @@
           "description": "submit CCTP messages and attestations to the fixed Circle MessageTransmitter.",
           "role": ".getAllowedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getRouter",
+          "getToken",
+          "i_messageTransmitterProxy",
+          "i_tokenMessenger"
+        ]
+      }
     },
     "eth:0xf4972D42e09B32856CFf21E95031396A62CC55EC": {
       "directlyReceivedPermissions": [
@@ -88390,7 +88576,15 @@
           "description": "invoke USDC transfers through this pool for its configured remote chains.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "getFeeAggregator",
+          "getPools",
+          "getStaticConfig",
+          "getToken"
+        ]
+      }
     },
     "eth:0xf7B343A17445F175f2Dd9f5CB29BAf0a8dE75ed3": {
       "directlyReceivedPermissions": [
@@ -88406,7 +88600,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xf7D68CcC92B836316C40B24ea77F6805DcBb8F02": {
       "directlyReceivedPermissions": [
@@ -88422,7 +88617,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xfB9a1Af976e70113b6879a70144cDECe1EA8C42c": {
       "receivedPermissions": [
@@ -88458,7 +88654,8 @@
           "description": "update token and destination-chain gas prices used for fee calculation and register new accepted fee tokens.",
           "role": ".getAllAuthorizedCallers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getDynamicConfig"] }
     },
     "eth:0xfc038715c79Ebcf7F9ee5723E466454B21434157": {
       "receivedPermissions": [

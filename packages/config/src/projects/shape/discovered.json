@@ -2759,7 +2759,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26441088 },
-  "permissionsConfigHash": "0x4e1cc09111703b61597efe40aea0f2282a9b01cd814a02f3d0001098bd2b440f",
+  "permissionsConfigHash": "0x9aa2784dd3379adfbfac330f18e56549f017d66c8d4f36b3b02c2b9717eb7beb",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -2768,7 +2768,8 @@
           "from": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["safe"] }
     },
     "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2": {
       "directlyReceivedPermissions": [
@@ -2843,7 +2844,8 @@
           "from": "eth:0xfF11e41D5C4F522E423Ff6C064Ff8D55AF8f7355",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
       "receivedPermissions": [
@@ -2853,7 +2855,33 @@
           "description": "can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.",
           "role": ".livenessGuard"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["safe"] }
+    },
+    "eth:0x2b18602877181C3cB72C687E2A771E123A3788E3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x2c03e8BF8b16Af89079852BE87f0e9eC674a5952": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistryFromDGF",
+          "game1",
+          "proxyAdminOwner",
+          "vmFromDGF",
+          "wethFromDGF"
+        ]
+      }
     },
     "eth:0x2fA150379bF32b6d79Eeb4ff9bD280E76049a87c": {
       "receivedPermissions": [
@@ -2880,6 +2908,11 @@
         }
       ]
     },
+    "eth:0x319322906beAdf69dF5d4607169c63D692B1aDC1": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
     "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": {
       "directlyReceivedPermissions": [
         {
@@ -2893,7 +2926,8 @@
           "from": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "receivedPermissions": [
@@ -2923,6 +2957,20 @@
         }
       ]
     },
+    "eth:0x62Edd5f4930Ea92dCa3fB81689bDD9b9d076b57B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754": {
       "directlyReceivedPermissions": [
         {
@@ -2930,7 +2978,14 @@
           "from": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "foundationSafe",
+          "guardianSafe",
+          "superchainConfig"
+        ]
+      }
     },
     "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": {
       "receivedPermissions": [
@@ -2958,6 +3013,9 @@
           "condition": "if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."
         }
       ]
+    },
+    "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
     },
     "eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d": {
       "receivedPermissions": [
@@ -3089,6 +3147,19 @@
         }
       ]
     },
+    "eth:0xEB06fFa16011B5628BaB98E29776361c83741dd3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xF7ca543d652E38692fD12f989eb55b5327eC9A20": {
       "receivedPermissions": [
         {
@@ -3098,6 +3169,11 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0xaEDCf9C230c67E0ce4f4E964b5B18805dAF28849": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
     },
     "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03": {
       "receivedPermissions": [
@@ -3112,6 +3188,30 @@
         }
       ]
     },
+    "eth:0xc55f722cF6e14907B844a8B8D3CFd0C04Cf3Ed9B": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0xe9d3E49b0636016c5fE9eaA2347948D0bA9f15Af": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xee1Af3f99AF8C5b93512FbE2A3f0dD5568CE087f": {
       "receivedPermissions": [
         {
@@ -3121,6 +3221,27 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xfF11e41D5C4F522E423Ff6C064Ff8D55AF8f7355": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
     }
   }
 }

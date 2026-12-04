@@ -2232,7 +2232,7 @@
     "phylax/StateOracle_singleDAVerifier": "0xc2880dacf692aac8cb84761ab851f88c15ae036fb9d4b0c79af0a93d3f42d969"
   },
   "usedBlockNumbers": { "ethereum": 26537960 },
-  "permissionsConfigHash": "0x92e8bd8496e263eb0bf9fb5d47cd0badf924b0316215ab62872993a212342bee",
+  "permissionsConfigHash": "0x17147d5138ec2fb3bf452bca05cd0d430031bcba97535dd7bded5e6b3280c84c",
   "permissions": {
     "eth:0x003C71246D92fae09ae3F3CAeFF234c8B8242F2E": {
       "directlyReceivedPermissions": [
@@ -2268,6 +2268,15 @@
           "role": ".builders"
         }
       ]
+    },
+    "eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "adminVerifiers",
+          "daVerifiers",
+          "registrationAllowlist"
+        ]
+      }
     },
     "eth:0x15766b20DDe232EAEbf14f03DE0F46bFed8C2E6d": {
       "receivedPermissions": [
@@ -2580,7 +2589,13 @@
           "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xB5E1b58638E05a69c853dEf16837D651B7EEeAA2": {
+      "unknownControl": {
+        "unaccountedFields": ["DA_VERIFIER", "adminVerifiers"]
+      }
     },
     "eth:0xD808cF91d30A99DCB8f6D8c3563475628863bdEE": {
       "directlyReceivedPermissions": [
@@ -2687,6 +2702,11 @@
         }
       ]
     },
+    "eth:0xbFBc833F12E973bd4A2cc46AAE959aD1B9531262": {
+      "unknownControl": {
+        "unaccountedFields": ["DA_VERIFIER", "adminVerifiers"]
+      }
+    },
     "eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70": {
       "receivedPermissions": [
         {
@@ -2707,7 +2727,8 @@
           "description": "propose transactions.",
           "role": ".Proposer"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["timelock"] }
     }
   }
 }

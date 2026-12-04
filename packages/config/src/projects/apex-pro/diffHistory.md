@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xece4e2c2aa03e45935bb66f522c9670655cad675
+
+# Diff at Fri, 04 Dec 2026 11:27:53 GMT:
+
+- id: 6517c1be
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1767634866
+- current timestamp: 1767634866
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767634866 (main branch discovery), not current.
+
+```diff
+    contract FinalizableGpsFactAdapterUSDT (eth:0x40e1e5Ece49A878062fA9F87eA6dc81281098B22) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`770346231394331402493200980986217737662224545740427952627288191358999988146`), which can be changed until the adapter is finalized.
+      unknownControl:
++        {"unaccountedFields":["gpsContract"]}
+    }
+```
+
+```diff
+    external contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["StarkWareProxy_callImplementation","callProxyImplementation","customFactRegistryRoutes"]}
+    }
+```
+
+```diff
+    contract StarkPerpetualUSDC (eth:0xA1D5443F2FB80A5A55ac804C948B45ce4C52DCbb) [starkex/StarkPerpetual] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      unknownControl:
++        {"unaccountedFields":["escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"]}
+    }
+```
+
+```diff
+    contract StarkPerpetualUSDT (eth:0xe53A6eD882Eb3f90cCe0390DDB04c876C5482E6b) [starkex/StarkPerpetual] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      unknownControl:
++        {"unaccountedFields":["escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"]}
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapterUSDC (eth:0xE741e26573782ae3C0ea9EC710FA99Fcd27fB953) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`2530337539466159944237001094809327283009177793361359619481044346150483328860`), which can be changed until the adapter is finalized.
+      unknownControl:
++        {"unaccountedFields":["gpsContract"]}
+    }
+```
+
 Generated with discovered.json: 0x001cb4c97cc1476e286e0053294bf038d45a155b
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

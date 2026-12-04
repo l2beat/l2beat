@@ -898,7 +898,7 @@
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
   "usedBlockNumbers": { "base": 65568271 },
-  "permissionsConfigHash": "0x324f82dd48efe10203f36024788f8d37fa80d8982912c0404d23659f3ad407c7",
+  "permissionsConfigHash": "0x352b5b7e8cb6935e451a6b847c69047a3e7018078cad5721d6bf383f21198420",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {
       "receivedPermissions": [
@@ -919,6 +919,15 @@
           "role": ".guardians"
         }
       ]
+    },
+    "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_VALIDATOR",
+          "CROSS_CHAIN_ERC20_FACTORY",
+          "TWIN_BEACON"
+        ]
+      }
     },
     "base:0x5cdd49FC6c34cA3075F3c959E99429eE2c8b83ad": {
       "receivedPermissions": [
@@ -964,7 +973,8 @@
           "description": "grant or revoke roles on this timelock.",
           "role": ".adminRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "base:0x994Ef538120DB2Ad4769a88A137C7D6F7c711509": {
       "receivedPermissions": [
@@ -976,6 +986,11 @@
         }
       ]
     },
+    "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "PARTNER_VALIDATORS"]
+      }
+    },
     "base:0xC2ea57E68D59bB32299Fd6902D06B70Ca84c5D48": {
       "receivedPermissions": [
         {
@@ -985,6 +1000,9 @@
           "role": ".signers"
         }
       ]
+    },
+    "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2": {
+      "unknownControl": { "unaccountedFields": ["BEACON"] }
     },
     "base:0xDD7D52578cf811aC63Ec3e0142315eCc633a8C93": {
       "receivedPermissions": [

@@ -380,7 +380,7 @@
     "shared-wrapped-tokens/ExchangeRateUpdater": "0x6c0385a2cde573ea7fa7d39dfb64644d8a553877f5abdaf55c2e0671bb5ac020"
   },
   "usedBlockNumbers": { "ethereum": 26233157 },
-  "permissionsConfigHash": "0xb9d3702303dc39852391502cca845a04d9af4d79c63363a79fa7e7acff950226",
+  "permissionsConfigHash": "0xa860c6f10b6b7d546ca933e1498fc878248e51e9ed754e1e5ed40b289834ec16",
   "permissions": {
     "eth:0x1812156465601d025A82e2eDC55175bd8D16Bbe6": {
       "receivedPermissions": [
@@ -420,7 +420,10 @@
           "description": "mint tokens to any address with no on-chain backing, up to its minter allowance, and burn its own balance.",
           "role": ".minters"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["callerLimits", "tokenContract"]
+      }
     },
     "eth:0x7Dd4aa646b2e2850f9D809F9299E8E87AC97b77a": {
       "receivedPermissions": [
@@ -450,7 +453,10 @@
           "description": "set the ETH-per-token exchange rate. Any bound beyond a non-zero check comes from the oracle contract.",
           "role": ".oracle"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["callerLimits", "tokenContract"]
+      }
     },
     "eth:0x9bf90191444f7E0C52da9A4D31C419B4c96BA372": {
       "receivedPermissions": [
@@ -491,6 +497,9 @@
           "role": ".blacklister"
         }
       ]
+    },
+    "eth:0xBe9895146f7AF43049ca1c1AE358B0541Ea49704": {
+      "unknownControl": { "unaccountedFields": ["minterAllowances"] }
     },
     "eth:0xEeE4Ac8A22a6b310c53d59a7d59b3E0336C19577": {
       "receivedPermissions": [

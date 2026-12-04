@@ -1667,10 +1667,10 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 25328619 },
-  "permissionsConfigHash": "0xa503513e710ed281e7f4a7f0c2a4b8109a45033f25b33294f09e2c8cc1b3d906",
+  "permissionsConfigHash": "0xad1001c3b0f95e5c8566e1963203a5d57fa60ce9db9752a611cdaca3137fa01c",
   "modelledAgainst": {
-    "shared-eigenda": "0x1666d662d36428e6c9cc77823b016e58fd3728a21fdf0cf004e089ccb7c5f8f3",
-    "shared-eigenlayer": "0x7d4dc86bbe2849d7de33af96e2466d994b8f5133949b99100967a503dd0d98a7"
+    "shared-eigenda": "0x8d46f3a941e41f88513313febac2c04d8f4ed987b3fd1d4a7466c9013a7b1960",
+    "shared-eigenlayer": "0x5789ceb705f3099db09a9951adfb994787623ddaadea1d5176da6867d9750cfd"
   },
   "permissions": {
     "eth:0x002721B4790d97dC140a049936aA710152Ba92D5": {
@@ -1804,6 +1804,41 @@
         }
       ]
     },
+    "eth:0x006124Ae7976137266feeBFb3F4D2BE4C073139D": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "delegation",
+          "quorumStrategies",
+          "registryCoordinator"
+        ]
+      }
+    },
+    "eth:0x00A5Fd09F6CeE6AE9C8b0E5e33287F7c82880505": {
+      "unknownControl": { "unaccountedFields": ["registryCoordinator"] }
+    },
+    "eth:0x0BAAc79acD45A023E19345c352d8a7a83C4e5656": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "blsApkRegistry",
+          "ejector",
+          "indexRegistry",
+          "pauserRegistry",
+          "registries",
+          "serviceManager",
+          "socketRegistry",
+          "stakeRegistry"
+        ]
+      }
+    },
+    "eth:0x0Fe4F44beE93503346A3Ac9EE5A26b130a5796d6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0x0c431C66F4dE941d089625E5B423D00707977060": {
       "directlyReceivedPermissions": [
         {
@@ -1812,7 +1847,48 @@
           "description": "can pause the DA bridge",
           "role": ".pauserRegistry"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["unpauser"] }
+    },
+    "eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchPosterManager",
+          "bridge",
+          "eigenDACertVerifier",
+          "reader4844",
+          "rollup"
+        ]
+      }
+    },
+    "eth:0x130d8EA0052B45554e4C99079B84df292149Bd5E": {
+      "unknownControl": {
+        "unaccountedFields": ["owner", "registryCoordinator", "stakeRegistry"]
+      }
+    },
+    "eth:0x132b466d9d5723531F68797519DfED701aC2C749": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BN254_CERTIFICATE_VERIFIER",
+          "ECDSA_CERTIFICATE_VERIFIER",
+          "feeSplitCollector",
+          "owner"
+        ]
+      }
+    },
+    "eth:0x135DDa560e946695d6f155dACaFC6f1F25C1F5AF": {
+      "unknownControl": {
+        "unaccountedFields": ["avs", "delegation", "owner", "pauserRegistry"]
+      }
+    },
+    "eth:0x13760F50a9d7377e4F20CB8CF9e4c26586c658ff": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
     },
     "eth:0x178eeeA9E0928dA2153A1d7951FBe30CF8371b8A": {
       "receivedPermissions": [
@@ -1824,6 +1900,15 @@
         }
       ]
     },
+    "eth:0x1BeE69b7dFFfA4E2d53C2a2Df135C388AD25dCD2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0x27a84740FdDed5B7D66d9bb6E5d1DEA6eb0C0129": {
       "directlyReceivedPermissions": [
         {
@@ -1831,7 +1916,17 @@
           "from": "eth:0xB8765ed72235d279c3Fb53936E4606db0Ef12806",
           "role": ".pausers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getAllDeployments"] }
+    },
+    "eth:0x298aFB19A105D59E74658C4C334Ff360BadE6dd2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
     },
     "eth:0x2E158da11961426E2A1Cc9e79f40244486b6845C": {
       "receivedPermissions": [
@@ -1896,6 +1991,32 @@
         }
       ]
     },
+    "eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allocationManager",
+          "beaconChainETHStrategy",
+          "eigenPodManager",
+          "pauserRegistry",
+          "permissionController",
+          "strategyManager"
+        ]
+      }
+    },
+    "eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "nativeToken",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
+    "eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A": {
+      "unknownControl": { "unaccountedFields": ["operatorTableUpdater"] }
+    },
     "eth:0x3f5Ab2D4418d38568705bFd6672630fCC3435CC9": {
       "directlyReceivedPermissions": [
         {
@@ -1904,6 +2025,20 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x451bD7813909B899DA6EbEC55E8fF823c057e14A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
     },
     "eth:0x454Ef2f69f91527856E06659f92a66f464C1ca4e": {
       "receivedPermissions": [
@@ -2465,6 +2600,25 @@
         }
       ]
     },
+    "eth:0x534Eb1F79C8df3aB1E507e408EeF4e99D53A1239": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
+    },
+    "eth:0x54945180dB7943c0ed0FEE7EdaB2Bd24620256bc": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0x54dD1659c232DEC31386C52507982a4983D9BCb8": {
       "receivedPermissions": [
         {
@@ -2474,6 +2628,22 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0x54f4bC6bDEbe479173a2bbDc31dD7178408A57A4": {
+      "unknownControl": {
+        "unaccountedFields": ["allocationManager", "permissionController"]
+      }
+    },
+    "eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bn254CertificateVerifier",
+          "ecdsaCertificateVerifier",
+          "getGenerator",
+          "owner",
+          "pauserRegistry"
+        ]
+      }
     },
     "eth:0x57af860e3a1C16641CDDDa92898266D2df7Dfa71": {
       "receivedPermissions": [
@@ -2489,6 +2659,15 @@
         }
       ]
     },
+    "eth:0x57ba429517c3473B6d34CA9aCd56c0e735b94c02": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0x5A49Bf6c5690E22dFff3eB37F7dd18254eC361ED": {
       "receivedPermissions": [
         {
@@ -2498,6 +2677,52 @@
           "role": ".batchConfirmers"
         }
       ]
+    },
+    "eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
+    "eth:0x5a3eD432f2De9645940333e4474bBAAB8cf64cf2": {
+      "unknownControl": { "unaccountedFields": ["registryCoordinator"] }
+    },
+    "eth:0x5e4C39Ad7A3E881585e383dB9827EB4811f6F647": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "EIGEN",
+          "bEIGEN",
+          "durationVaultBeacon",
+          "owner",
+          "pauserRegistry",
+          "strategyBeacon",
+          "strategyManager"
+        ]
+      }
+    },
+    "eth:0x619F988b4EA2f896ED068d84cE6F52550d6acE84": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ALLOCATION_MANAGER",
+          "BACKING_EIGEN",
+          "EIGEN",
+          "REWARDS_COORDINATOR",
+          "getDistribution",
+          "incentiveCouncil",
+          "owner",
+          "pauserRegistry"
+        ]
+      }
+    },
+    "eth:0x6CA109706c6EBe5379c45f20B3311441D50cb711": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
+    },
+    "eth:0x738130BC8eADe1Bc65A9c056DEa636835896bc53": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x7474E1D80E844e6EdB430841DeEF702a6B747863": {
       "receivedPermissions": [
@@ -2512,6 +2737,34 @@
           ]
         }
       ]
+    },
+    "eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allocationManager",
+          "beaconChainETHStrategy",
+          "delegationManager",
+          "emissionsController",
+          "feeRecipient",
+          "owner",
+          "pauserRegistry",
+          "permissionController",
+          "rewardsUpdater",
+          "strategyManager"
+        ]
+      }
+    },
+    "eth:0x78cb05379a3b66E5227f2C1496432D7FFE794Fad": {
+      "unknownControl": { "unaccountedFields": ["owner"] }
+    },
+    "eth:0x7CA911E83dabf90C90dD3De5411a10F1A6112184": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
     },
     "eth:0x817BE2d0f28b594D7023dAdf2b3Aa54327180c66": {
       "directlyReceivedPermissions": [
@@ -2586,6 +2839,24 @@
         }
       ]
     },
+    "eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75": {
+      "unknownControl": { "unaccountedFields": ["EIGEN", "Minters", "owner"] }
+    },
+    "eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "DEFAULT_BURN_ADDRESS",
+          "allocationManager",
+          "delegation",
+          "owner",
+          "pauserRegistry",
+          "strategyWhitelister"
+        ]
+      }
+    },
     "eth:0x85C2AE9B88baDf751228e307Ae9ab76B74d84f5c": {
       "receivedPermissions": [
         {
@@ -2621,6 +2892,31 @@
           "role": ".ejectors"
         }
       ]
+    },
+    "eth:0x870679E138bCdf293b7Ff14dD44b70FC97e12fc0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "avsDirectory",
+          "blsApkRegistry",
+          "delegation",
+          "eigenDADisperserRegistry",
+          "eigenDARelayRegistry",
+          "eigenDAThresholdRegistry",
+          "getRestakeableStrategies",
+          "paymentVault",
+          "registryCoordinator",
+          "stakeRegistry"
+        ]
+      }
+    },
+    "eth:0x8CA7A5d6f3acd3A7A8bC468a8CD0FB14B6BD28b6": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
     },
     "eth:0x8ED83c6Bb12E441Ca2C3a544F525d4a3Fb6484D8": {
       "receivedPermissions": [
@@ -2791,6 +3087,41 @@
         }
       ]
     },
+    "eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "beaconChainETHStrategy",
+          "delegationManager",
+          "eigenPodBeacon",
+          "ethPOS",
+          "owner",
+          "pauserRegistry",
+          "proofTimestampSetter"
+        ]
+      }
+    },
+    "eth:0x9376A5863F2193cdE13e1aB7c678F22554E2Ea2b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allocationManager",
+          "getActiveGenerationReservations",
+          "getSupportedChains",
+          "keyRegistrar",
+          "owner",
+          "pauserRegistry",
+          "permissionController"
+        ]
+      }
+    },
+    "eth:0x93c4b944D05dfe6df7645A86cd2206016c51564D": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0x942eaF324971440384e4cA0ffA39fC3bb369D67d": {
       "directlyReceivedPermissions": [
         {
@@ -2799,6 +3130,17 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "delegation",
+          "eigenStrategy",
+          "pauserRegistry",
+          "permissionController",
+          "viewImplementation"
+        ]
+      }
     },
     "eth:0x9A64b61bdfb2375d43A90e7BbF09EFe18bd6CADC": {
       "receivedPermissions": [
@@ -2834,6 +3176,15 @@
         }
       ]
     },
+    "eth:0x9d7eD45EE2E8FC5482fa2428f15C971e6369011d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
     "eth:0xA4fB12D15Eb85dc9284a7df0AdBC8B696EdbbF1d": {
       "receivedPermissions": [
         {
@@ -2852,6 +3203,25 @@
           "role": ".executors"
         }
       ]
+    },
+    "eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
+    "eth:0xAe60d8180437b5C34bB956822ac2710972584473": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
     },
     "eth:0xBE1685C81aA44FF9FB319dD389addd9374383e90": {
       "receivedPermissions": [
@@ -3345,6 +3715,15 @@
         }
       ]
     },
+    "eth:0xBd35a7a1CDeF403a6a99e4E8BA0974D198455030": {
+      "unknownControl": { "unaccountedFields": ["registryCoordinator"] }
+    },
+    "eth:0xC06Fd4F821eaC1fF1ae8067b36342899b57BAa2d": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xD160e6C1543f562fc2B0A5bf090aED32640Ec55B": {
+      "unknownControl": { "unaccountedFields": ["owner"] }
+    },
     "eth:0xD2Ee81Cf07B12140C793FcE5B26313CDd9d78eA8": {
       "receivedPermissions": [
         {
@@ -3372,7 +3751,8 @@
           "from": "eth:0x451bD7813909B899DA6EbEC55E8fF823c057e14A",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0xFEA47018D632A77bA579846c840d5706705Dc598": {
       "receivedPermissions": [
@@ -3685,6 +4065,27 @@
         }
       ]
     },
+    "eth:0xa4C637e0F704745D182e4D38cAb7E7485321d059": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
+    "eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "pauserRegistry",
+          "strategyManager",
+          "underlyingToken"
+        ]
+      }
+    },
+    "eth:0xb2e7ef419a2A399472ae22ef5cFcCb8bE97A4B05": {
+      "unknownControl": { "unaccountedFields": ["owner"] }
+    },
     "eth:0xb501068Ee205c6A9Eb2974B7D6459bcb3B7514A2": {
       "receivedPermissions": [
         {
@@ -3694,6 +4095,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25": {
+      "unknownControl": { "unaccountedFields": ["operatorTableUpdater"] }
     },
     "eth:0xe0550117Cb066D3b330eBd764B0d75D3BA378734": {
       "receivedPermissions": [
@@ -3714,6 +4118,15 @@
           "role": ".relayers"
         }
       ]
+    },
+    "eth:0xeDA3CAd031c0cf367cF3f517Ee0DC98F9bA80C8F": {
+      "unknownControl": { "unaccountedFields": ["permissionController"] }
+    },
+    "eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83": {
+      "unknownControl": { "unaccountedFields": ["bEIGEN", "owner"] }
+    },
+    "eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "eth:0xfD636E8EB3839cE82A58936b795043Da7DB0c734": {
       "receivedPermissions": [

@@ -1,3 +1,166 @@
+Generated with discovered.json: 0x1ae6dd3bc5c80fa28a0233d6c736c0ee433ce391
+
+# Diff at Fri, 04 Dec 2026 11:27:45 GMT:
+
+- id: fda330f9
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1756898514
+- current timestamp: 1756898514
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1756898514 (main branch discovery), not current.
+
+```diff
+    contract Bridger (eth:0x0f1b7bd7762662B23486320AA91F30312184f70C) [N/A] {
+    +++ description: Bridger gateway that can swap assets to 'L2 final assets' defined by the admin before bridging them to the L2. It does not have a function to bridge via the canonical bridge and uses the external socket bridge by default.
+      unknownControl:
++        {"unaccountedFields":["DAI","ETH","PERMIT2","SOLV_BTC","SOLV_SFT_WRAP_ROUTER","USDA","USDM","USDe","WBTC","WETH","angleSwapper","sUSDe","senderAccount","stUSD","swapRouter","wUSDM","wstETH"]}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x5073dA9cA4810f3E0aA01c20c7d9d02C3f522e11) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","challenges","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","validatorUtils","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0x52EcE832AF3DF3125BbfD6423E0425dB3fA99D3F) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0x59B851c8b1643e0735Ec3F2f0e528f3d89c3408a) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0x6228e2FB8C561f1a5A963039Bc38Eb6D539A1A7F) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      unknownControl:
++        {"unaccountedFields":["bridge","osp","resultReceiver","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract Outbox (eth:0x655761AD5FC251F414D6993A73184B0669F278c8) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract ERC20Gateway (eth:0x7870D5398DB488c669B406fBE57b8d05b6A35e42) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0x859a53Fe2C8DA961387030E7CB498D6D20d0B2DB) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract Inbox (eth:0xBFfaA85c1756472fFC37e6D172A7eC0538C14474) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract GatewayRouter (eth:0xD9041DeCaDcBA88844b373e7053B4AC7A3390D60) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xF4Ef823D57819AC7202a081A5B49376BD28E7b3a) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","reader4844","rollup"]}
+    }
+```
+
+```diff
+    contract Faucet (kinto:0x0719D47A213149E2Ef8d3f5afDaDA8a8E22dfc03) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["kintoID","walletFactory"]}
+    }
+```
+
+```diff
+    contract SponsorPaymaster (kinto:0x1842a4EFf3eFd24c50B63c3CF89cECEe245Fc2bd) [N/A] {
+    +++ description: Paymaster used for user transactions eligible for sponsorship.
+      unknownControl:
++        {"unaccountedFields":["appRegistry","entryPoint","kintoID","walletFactory"]}
+    }
+```
+
+```diff
+    contract Kinto Multisig 2 (kinto:0x2e2B1c42E38f5af81771e65D87729E57ABD1337a) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["appRegistry","entryPoint","getAccessPoint","kintoID","recoverer"]}
+    }
+```
+
+```diff
+    contract KintoAppRegistry (kinto:0x5A2b641b84b0230C8e75F55d5afd27f4Dbd59d5b) [kinto/KintoAppRegistry] {
+    +++ description: Central system contract defining addresses that are allowed to be called by EOAs. The modified Kinto node reads this configuration and drops all other transactions from EOAs (enforced by a modified state transition function). As a result, users can only transact using a canonical smart wallet.
+      unknownControl:
++        {"unaccountedFields":["getReservedContracts","getSystemApps","getSystemContracts","systemApps"]}
+    }
+```
+
+```diff
+    contract KintoWalletFactory (kinto:0x8a4720488CA32f1223ccFE5A087e250fE3BC5D75) [N/A] {
+    +++ description: Deploys new KintoWallet smartwallets for users upon passing KYC checks. Also manages the beacon implementation for all KintoWallets and their recovery logic. KintoWallets can be funded with ETH via this contract.
+      unknownControl:
++        {"unaccountedFields":["appRegistry","beacon","kintoID","rewardsDistributor"]}
+    }
+```
+
+```diff
+    contract AccessManager (kinto:0xacC000818e5Bbd911D5d449aA81CB5cA24024739) [kinto/AccessManager] {
+    +++ description: OpenZeppelin AccessManager contract: Serves as a proxy contract defining the roles, permissions and delays to call functions in target contracts.
+      unknownControl:
++        {"unaccountedFields":["OperationScheduled","RolesGranted","RolesRevoked","accessControl","initialAdminRole"]}
+    }
+```
+
+```diff
+    contract KintoID (kinto:0xf369f78E3A0492CC4e96a90dae0728A38498e9c7) [kinto/KintoID] {
+    +++ description: Manages Kinto's KYC system: The KYC_PROVIDER roles responsible for managing the KYC status and KYC metadata of user wallets. Each KintoWallet checks the KYC status of its user in this contract as part of the signature check.
+      unknownControl:
++        {"unaccountedFields":["accessControl","confirmedSanctions","faucet","pendingSanctions","removedSanctions","walletFactory"]}
+    }
+```
+
 Generated with discovered.json: 0x579f2aff700938872e170c76fc79862daee9a25b
 
 # Diff at Fri, 16 Oct 2026 09:37:47 GMT:

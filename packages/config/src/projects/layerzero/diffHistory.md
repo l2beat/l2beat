@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xcf4c6c95fc3b31e14daae23674ead295a9ec43a9
+
+# Diff at Fri, 04 Dec 2026 11:27:46 GMT:
+
+- id: 16f2c3ed
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795438904
+- current timestamp: 1795438904
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438904 (main branch discovery), not current.
+
+```diff
+    contract Horizen DVN (eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract LayerZero DVN (eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract Canary DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["getSigners","priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract Netherming DVN (eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      unknownControl:
++        {"unaccountedFields":["getExecutors"]}
+    }
+```
+
 Generated with discovered.json: 0x08012ff352376aff6d7eb30f7eb7101fcc480008
 
 # Diff at Mon, 23 Nov 2026 13:15:12 GMT:

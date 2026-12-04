@@ -1,3 +1,46 @@
+Generated with discovered.json: 0xdb96703b8f6163c6db565498240627fa222875fb
+
+# Diff at Fri, 04 Dec 2026 11:27:45 GMT:
+
+- id: 56b143b5
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1762443722
+- current timestamp: 1762443722
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762443722 (main branch discovery), not current.
+
+```diff
+    contract L1ETHBridge (eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1) [jovay/L1ETHBridge] {
+    +++ description: The L1ETHBridge contract is used to bridge ETH between the L1 and L2.
+      unknownControl:
++        {"unaccountedFields":["mailBox","owner","toBridge"]}
+    }
+```
+
+```diff
+    contract L1Mailbox (eth:0x9869A90FDAc287519E48aff4cCE329907a995162) [jovay/L1Mailbox] {
+    +++ description: The L1Mailbox contract is used to send messages to the L2.
+      unknownControl:
++        {"unaccountedFields":["owner","rollup"]}
+    }
+```
+
+```diff
+    contract Rollup (eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1) [jovay/Rollup] {
+    +++ description: The Rollup contract is used to submit and verify L2 batches.
+      unknownControl:
++        {"unaccountedFields":["l1_mail_box","owner","tee_verifier","zk_verifier"]}
+    }
+```
+
 Generated with discovered.json: 0xdd362e42bda31b240bf09c7cd958460a79870514
 
 # Diff at Fri, 16 Oct 2026 05:36:50 GMT:

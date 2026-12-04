@@ -758,7 +758,7 @@
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
   "usedBlockNumbers": { "ethereum": 26404846 },
-  "permissionsConfigHash": "0x6b7a294843f82845c15d0af9c22ca1437718177d28b900f0b5ae6ec20c051001",
+  "permissionsConfigHash": "0x99e3c7b93533a8f0bd68250628342d63d0fbef540d7fc168b1a5b90378951ad4",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
       "receivedPermissions": [
@@ -786,7 +786,10 @@
           "description": "replace the RPC URLs apps read from this list, effective at their next read.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["badges", "loot", "renderer", "shares"]
+      }
     }
   }
 }

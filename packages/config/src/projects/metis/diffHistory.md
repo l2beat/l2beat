@@ -1,3 +1,94 @@
+Generated with discovered.json: 0x392451986cb885a3b0271aa87dbf026b43d9c67d
+
+# Diff at Fri, 04 Dec 2026 11:27:47 GMT:
+
+- id: 85c07ea0
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1767796662
+- current timestamp: 1767796662
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["ResolvedDelegateProxy_addressManager","libAddressManager"]}
+    }
+```
+
+```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      unknownControl:
++        {"unaccountedFields":["bridge","l1Token","l2Token","manager","owner","rewardPayer"]}
+    }
+```
+
+```diff
+    contract DisputeGameFactory (eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3) [metis/DisputeGameFactory_Metis] {
+    +++ description: Factory contract for creating dispute games. Unlike in standard OP Stack chains, games are not created to propose state roots. Instead, games are created on demand by the permissioned `GameCreator` only should a dispute arise.
+      unknownControl:
++        {"unaccountedFields":["METIS","accessControl","gameImpls"]}
+    }
+```
+
+```diff
+    contract FaultProofLockingPool (eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb) [metis/FaultProofLockingPool] {
+    +++ description: The FaultProofLockingPool is a contract that allows sequencers to lock their funds for a certain period of time. The contract is used in the Metis protocol to ensure that sequencers have enough funds to cover the potential losses from disputes. It currently has a balance of 0 METIS.
+      unknownControl:
++        {"unaccountedFields":["addressManager","config","owner","token"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b) [metis/L1StandardBridge] {
+    +++ description: Main entry point for users depositing ERC20 tokens and ETH that do not require custom gateway.
+      unknownControl:
++        {"unaccountedFields":["addressmgr","l2TokenBridge","messenger","metis"]}
+    }
+```
+
+```diff
+    contract MVM_InboxSenderManager (eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0) [metis/MVM_InboxSenderManager] {
+    +++ description: Container contract for designated sequencer addresses.
+      unknownControl:
++        {"unaccountedFields":["libAddressManager"]}
+    }
+```
+
+```diff
+    contract StateCommitmentChain (eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6) [metis/MVM_StateCommitmentChain] {
+    +++ description: The State Commitment Chain (SCC) stores a list of proposed state roots in a linked ChainStorageContainer contract. Only a permissioned state root proposer (MVM_Proposer) can submit new state roots.
+      unknownControl:
++        {"unaccountedFields":["batches","libAddressManager"]}
+    }
+```
+
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      unknownControl:
++        {"unaccountedFields":["escrow","mpcAddress","owner","sequencers"]}
+    }
+```
+
+```diff
+    contract DelayedWMetis (eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738) [metis/DelayedWMetis] {
+    +++ description: Delayed wrapped Metis token contract.
+      unknownControl:
++        {"unaccountedFields":["config","metisToken","owner"]}
+    }
+```
+
 Generated with discovered.json: 0x49dc691de717846d4a0cb8da1049beb0adbb8256
 
 # Diff at Tue, 20 Oct 2026 07:51:36 GMT:

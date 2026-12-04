@@ -1,3 +1,126 @@
+Generated with discovered.json: 0x48552da9f8a763f155d8910a7a6241d67a5de8df
+
+# Diff at Fri, 04 Dec 2026 11:27:47 GMT:
+
+- id: fdba032a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1796304235
+- current timestamp: 1796304235
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304235 (main branch discovery), not current.
+
+```diff
+    contract L1Staking (eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7) [morph/L1Staking] {
+    +++ description: Staking registry of the L2 sequencer set. It relays staker additions and removals to the L2 Staking contract through the messenger, which determines the L2 block-producing sequencer set. The Rollup does not reference it: L1 batch submission and slashing are authorized through the Submitter contract, so the stake, challenge-deposit and reward parameters here are not enforced by the Rollup.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_STAKING","getStakersFromBitmap","messenger","rollupContract"]}
+    }
+```
+
+```diff
+    contract L1ETHGateway (eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68) [morph/L1ETHGateway] {
+    +++ description: Contract used to bridge ETH from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1USDCGateway (eth:0x2C8314f5AADa5D7a9D32eeFebFc43aCCAbe1b289) [morph/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2USDC","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1MessageQueueWithGasPriceOracle (eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF) [morph/L1MessageQueueWithGasPriceOracle] {
+    +++ description: Contains the array of queued L1 -> L2 messages, either appended using the L1Messenger or the EnforcedTxGateway.
+      unknownControl:
++        {"unaccountedFields":["ENFORCED_TX_GATEWAAY","MESSENGER","ROLLUP_CONTRACT","whitelistChecker"]}
+    }
+```
+
+```diff
+    contract L1StandardERC20Gateway (eth:0x44c28f61A5C2Dd24Fc71D7Df8E85e18af4ab2Bd8) [morph/L1StandardERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It uses a fixed token list.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2TokenFactory","l2TokenImplementation","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x542675E90E269F20ecbb9e0095d4751ac155B530) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 0s.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a) [morph/L1GatewayRouter] {
+    +++ description: Main entrypoint for depositing ETH and ERC20 tokens, which are then forwarded to the correct escrow.
+      unknownControl:
++        {"unaccountedFields":["defaultERC20Gateway","erc20Gateways","ethGateway","gateways"]}
+    }
+```
+
+```diff
+    contract Rollup (eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60) [morph/Rollup] {
+    +++ description: The main contract of the Morph rollup. Allows to post transaction data and state roots and implements the proof system. Sequencing and proposing are permissioned to the active submitters registered and staked in the Submitter contract. If the EnforcedTxGateway is not paused, any submitter must include at least one L1 -> L2 message in their proposal if the oldest message is > 7d old. If the submitters are censoring or down for more than 7d, users can permissionlessly propose and prove via `commitBatchWithProof()`.
+      unknownControl:
++        {"unaccountedFields":["messageQueue","submitterContract","verifier"]}
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xA534BAdd09b4C62B7B1C32C41dF310AA17b52ef1) [morph/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens with custom L2 representations from L1 to L2. It allows to change the token mappings.
+      unknownControl:
++        {"unaccountedFields":["counterpart","messenger","owner","router","tokenMapping"]}
+    }
+```
+
+```diff
+    contract EnforcedTxGateway (eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7) [morph/EnforcedTxGateway] {
+    +++ description: Contracts to force L1 -> L2 messages with the L1 sender. Currently paused: false.
+      unknownControl:
++        {"unaccountedFields":["feeVault","messageQueue"]}
+    }
+```
+
+```diff
+    contract L1USDCGatewayLegacy (eth:0xc9045350712A1DCC3A74Eca18Bc985424Bbe7535) [morph/L1USDCGateway] {
+    +++ description: Contract used to bridge USDC tokens from L1 to L2.
+      unknownControl:
++        {"unaccountedFields":["counterpart","l2USDC","messenger","owner","router"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304) [morph/L1CrossDomainMessenger] {
+    +++ description: Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.
+      unknownControl:
++        {"unaccountedFields":["counterpart","feeVault","messageQueue","rollup","xDomainMessageSender"]}
+    }
+```
+
+```diff
+    contract Submitter (eth:0xf2d50000C994565A4742059802fdbb0BEE1CBef6) [morph/Submitter] {
+    +++ description: Registry and ETH staking contract for the accounts allowed to commit transaction batches and propose state roots to the Rollup. The owner whitelists submitters, who are active only while registered, not withdrawing and staked at or above the minimum. When a submitter's batch is successfully challenged, the Rollup slashes the submitter's whole stake through this contract: the configured reward share is forwarded to the Rollup for the challenger and the remainder accrues to the owner. Stake withdrawals are claimable only once the batch committed at withdrawal time is finalized.
+      unknownControl:
++        {"unaccountedFields":["rollupContract"]}
+    }
+```
+
 Generated with discovered.json: 0x10b7caea6ceb4a8387b4d836b35aeaf30911b249
 
 # Diff at Thu, 03 Dec 2026 13:30:19 GMT:

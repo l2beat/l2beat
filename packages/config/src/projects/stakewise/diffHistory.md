@@ -1,3 +1,134 @@
+Generated with discovered.json: 0x97929b7560f0d9a85f20a55231e527ba3488e7a4
+
+# Diff at Fri, 04 Dec 2026 11:27:56 GMT:
+
+- id: 89ad4ec9
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1793883886
+- current timestamp: 1793883886
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793883886 (main branch discovery), not current.
+
+```diff
+    contract SubVaultsRegistry_3428 (eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7) [stakewise/SubVaultsRegistry] {
+    +++ description: Per-meta-vault list of sub-vaults and the curator that allocates among them. Only the meta vault's admin changes either, and adding a meta vault as a sub-vault needs the vault registry owner's acceptance.
+      unknownControl:
++        {"unaccountedFields":["getSubVaults","metaVault","subVaultsCurator"]}
+    }
+```
+
+```diff
+    contract MetaVault_1563 (eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3) [stakewise/EthMetaVault] {
+    +++ description: Vault holding shares of other vaults: deposits and exits are spread across the sub-vaults by a curator from the curators registry, the admin manages sub-vaults and curator through the vault's sub-vaults registry, and rewards, losses, exits and osToken minting pass through. Upgrades need the admin and a registry-approved implementation of the next version.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","subVaultsRegistry"]}
+    }
+```
+
+```diff
+    contract SubVaultsRegistry_1563 (eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4) [stakewise/SubVaultsRegistry] {
+    +++ description: Per-meta-vault list of sub-vaults and the curator that allocates among them. Only the meta vault's admin changes either, and adding a meta vault as a sub-vault needs the vault registry owner's acceptance.
+      unknownControl:
++        {"unaccountedFields":["getSubVaults","metaVault","subVaultsCurator"]}
+    }
+```
+
+```diff
+    contract MetaVault_3428 (eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039) [stakewise/EthMetaVault] {
+    +++ description: Vault holding shares of other vaults: deposits and exits are spread across the sub-vaults by a curator from the curators registry, the admin manages sub-vaults and curator through the vault's sub-vaults registry, and rewards, losses, exits and osToken minting pass through. Upgrades need the admin and a registry-approved implementation of the next version.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","subVaultsRegistry"]}
+    }
+```
+
+```diff
+    contract EthPrivVault_47fD (eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract EthVault_4aAf (eth:0x4AafdB911085dd7703e57951279744DD713f744d) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract FoxVault (eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df) [stakewise/EthFoxVault] {
+    +++ description: First-generation vault with a blocklist and no osToken minting: deposits are open to anyone not barred, the keys manager publishes the root of staking keys that anyone can register with oracle approval, withdrawals return to the vault, and every harvest applies the keeper's root, minting 1500 basis points of gains (fixed at creation) to the fee recipient. Upgrades need the admin and a registry-approved implementation of the next version.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract EthPrivVault_663a (eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract EthVault_A8cB (eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract GenesisVault (eth:0xAC0F906E433d58FA868F936E8A43230473652885) [stakewise/EthGenesisVault] {
+    +++ description: Staking vault with open deposits that absorbed the StakeWise V2 pool: V2 reward-token holders migrate by burning their tokens for shares, and the V2 pool escrow that still receives the legacy stakes' withdrawals is owned by the vault and counted in its assets. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract EthPrivErc20Vault_ccmETH (eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8) [stakewise/EthPrivErc20Vault] {
+    +++ description: Staking vault with ERC20 shares (ccmETH) that only whitelisted accounts can deposit, send or receive. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract EthPrivVault_B266 (eth:0xB266274F55e784689e97b7E363B0666d92e6305B) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
+```diff
+    contract StakeWise DAO RealityModule (eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0) [gnosisSafeModules/RealityModule] {
+    +++ description: Zodiac Reality module (SafeSnap): executes transactions from the Safe once a Reality.eth question confirming an off-chain vote resolves. A question needs a bond of at least 1,000,000 of the oracle's bond token, stays open for 1d after the last answer, can execute after a further 1d and expires 7d later.
+      unknownControl:
++        {"unaccountedFields":["ZodiacModule_avatar","ZodiacModule_target","avatar","oracle","questionArbitrator","target"]}
+    }
+```
+
+```diff
+    contract EthVault_e6d8 (eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      unknownControl:
++        {"unaccountedFields":["feeRecipient","mevEscrow"]}
+    }
+```
+
 Generated with discovered.json: 0xa1b0a5307785393a83543262a580a64e12aa00bb
 
 # Diff at Wed, 02 Dec 2026 09:18:28 GMT:

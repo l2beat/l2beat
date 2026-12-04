@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x31deda13a9addad1c938e01f0723c74b96f79e5e
+
+# Diff at Fri, 04 Dec 2026 11:27:41 GMT:
+
+- id: 630d2f41
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1751034767
+- current timestamp: 1751034767
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751034767 (main branch discovery), not current.
+
+```diff
+    contract TimeLock1 (eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["admin"]}
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0x54D7aE423Edb07282645e740C046B9373970a168) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["exchange","owner"]}
+    }
+```
+
+```diff
+    contract ExchangeV3 (eth:0x9C07A72177c5A05410cA338823e790876E79D73B) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getDepositContract","loopringV3","owner","state"]}
+    }
+```
+
+```diff
+    contract TimeLock2 (eth:0xf2991507952d9594E71A44A54fb19f3109D213A5) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["admin"]}
+    }
+```
+
 Generated with discovered.json: 0xcc4231a69248e30ca456dc52c89b6904331f8953
 
 # Diff at Wed, 05 Nov 2025 12:46:37 GMT:

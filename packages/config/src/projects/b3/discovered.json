@@ -1035,7 +1035,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "base": 47978546 },
-  "permissionsConfigHash": "0x167fbd9d9d5f6d8efecac1a25ecd70890f257b5a223049c4f773a09cfad1f737",
+  "permissionsConfigHash": "0x870c282c1867f06ea2df7cf035aa0bbc6bd610b0275d33aaff5142e9caadfe16",
   "permissions": {
     "base:0x102e24084a003feEbe57B536a3B4E29eD6AC855A": {
       "directlyReceivedPermissions": [
@@ -1085,7 +1085,8 @@
           "from": "base:0xe736142a3e957660cBae61AC4bD61e5b65635140",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "base:0x184d44C2DfB6d17C60B9Ca329b7B8630aea325Ce": {
       "receivedPermissions": [
@@ -1181,6 +1182,53 @@
         }
       ]
     },
+    "base:0x39d484F0FC1b3bfAed7D54934FF5C8e5d47A6867": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "base:0x3D748542A3bb90952d90f99F3fbfDAD8B6756B0A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
+    "base:0x3a314A6a3c1470Bf2854960D3Ce9D2435c7Ba794": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "l2Oracle",
+          "l2Sender",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "base:0x769547a723783FCA36BAaf1ECcf9dfdbF6d09F38": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "base:0x87Ef0aB1189F76eBCaEe736A5EB8F639a8cF156d": {
       "receivedPermissions": [
         {
@@ -1203,6 +1251,9 @@
         }
       ]
     },
+    "base:0x88Ac5Be224B0bA925A9CA73a4FAFbA171849ec06": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
+    },
     "base:0x9c9Db06722b3E33fa356C7347f7fBe328a26Dc7d": {
       "receivedPermissions": [
         {
@@ -1218,6 +1269,22 @@
           "role": ".PROPOSER"
         }
       ]
+    },
+    "base:0xA9Bc65Ff5A3106351fa92B04C91d505BcCd92Cad": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "disputeGameFactory",
+          "gasPayingToken",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "base:0xEAC870005Fe175eEc9365502eAEb2A6f50De1eff": {
       "receivedPermissions": [

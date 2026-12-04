@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x3c95a4ad675ca6436bef04610629cd417397c4cc
+
+# Diff at Fri, 04 Dec 2026 11:27:39 GMT:
+
+- id: bfc17d15
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["gasCollector"]}
+    }
+```
+
+```diff
+    contract Gateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["authModule","governance","mintLimiter","pauser","tokenDeployer"]}
+    }
+```
+
 Generated with discovered.json: 0xe228afcec719de4f294ef0e3ef1d5cab72c527fd
 
 # Diff at Fri, 13 Nov 2026 13:03:53 GMT:

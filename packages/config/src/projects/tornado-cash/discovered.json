@@ -4276,8 +4276,32 @@
     "tornado-cash/WithdrawVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26549013 },
-  "permissionsConfigHash": "0x4ca4fc10252df8783d9ae5608027868b159ef6e5592ef64ac2bb5a6a27b38e33",
+  "permissionsConfigHash": "0x8fdcd3e0b8f062ccfc4f30049d119ac8b6761a52b79139e69aa6921dea25f6bb",
   "permissions": {
+    "eth:0x527653eA119F3E6a1F5BD18fbF4714081D7B31ce": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "tornadoProxy",
+          "tornadoTreesV1",
+          "treeUpdateVerifier"
+        ]
+      }
+    },
+    "eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ens",
+          "feeManager",
+          "registeredRelayers",
+          "staking",
+          "torn",
+          "tornadoRouter"
+        ]
+      }
+    },
+    "eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29": {
+      "unknownControl": { "unaccountedFields": ["relayerRegistry", "torn"] }
+    },
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {
       "receivedPermissions": [
         {
@@ -4478,7 +4502,31 @@
           "description": "upgrade the registry implementation, changing how supported pool instances are tracked.",
           "role": ".$admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "Staking",
+          "appEnsResolver",
+          "gasCompensationVault",
+          "returnMultisigAddress",
+          "torn",
+          "userVault"
+        ]
+      }
+    },
+    "eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7": {
+      "unknownControl": {
+        "unaccountedFields": ["feeDeviations", "registry", "torn"]
+      }
+    },
+    "eth:0xB20c66C4DE72433F3cE747b58B86830c459CA911": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getAllInstanceAddresses",
+          "getAllInstances",
+          "router"
+        ]
+      }
     }
   }
 }

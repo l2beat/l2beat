@@ -1,3 +1,38 @@
+Generated with discovered.json: 0xa32d1f4aaecfef3426a16c7ddba3e864ee7594be
+
+# Diff at Fri, 04 Dec 2026 11:27:45 GMT:
+
+- id: 0c01c065
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1772614819
+- current timestamp: 1772614819
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1772614819 (main branch discovery), not current.
+
+```diff
+    contract RootAxelarBridgeAdaptor (eth:0x4f49B53928A71E553bB1B0F66a5BcB54Fd4E8932) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl","gasService","gateway","initializerAddress","rootBridge"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0xBa5E35E26Ae59c7aea6F029B68c6460De2d13eB6) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["NATIVE_ETH","NATIVE_IMX","childETHToken","childTokenTemplate","initializerAddress","rootBridgeAdaptor","rootIMXToken","rootWETHToken"]}
+    }
+```
+
 Generated with discovered.json: 0x471e8f1166827c752149c7365b67b0c4c9ab133d
 
 # Diff at Tue, 03 Nov 2026 11:23:05 GMT:

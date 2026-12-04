@@ -4327,7 +4327,7 @@
     "rocketpool/RocketVault": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0xf2e9c5ac03a2d89d268b61f5d6bb4c0e7ebfddf2d7c158a6d26e643eff96d919",
+  "permissionsConfigHash": "0x02dd9e298262870d0919ccf1d69ddf8f535d317669323154de8f40f6ae9336a6",
   "permissions": {
     "eth:0x0cCF14983364A7735d369879603930Afe10df21e": {
       "receivedPermissions": [
@@ -4344,6 +4344,85 @@
           "role": ".guardian"
         }
       ]
+    },
+    "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "addressQueueStorage",
+          "addressSetStorage",
+          "beaconStateVerifier",
+          "casperDeposit",
+          "linkedListStorage",
+          "rocketAuctionManager",
+          "rocketClaimDAO",
+          "rocketDAONodeTrusted",
+          "rocketDAONodeTrustedActions",
+          "rocketDAONodeTrustedProposals",
+          "rocketDAONodeTrustedSettingsMembers",
+          "rocketDAONodeTrustedSettingsMinipool",
+          "rocketDAONodeTrustedSettingsProposals",
+          "rocketDAONodeTrustedSettingsRewards",
+          "rocketDAOProposal",
+          "rocketDAOProtocol",
+          "rocketDAOProtocolActions",
+          "rocketDAOProtocolProposal",
+          "rocketDAOProtocolSettingsAuction",
+          "rocketDAOProtocolSettingsDeposit",
+          "rocketDAOProtocolSettingsInflation",
+          "rocketDAOProtocolSettingsMegapool",
+          "rocketDAOProtocolSettingsMinipool",
+          "rocketDAOProtocolSettingsNetwork",
+          "rocketDAOProtocolSettingsNode",
+          "rocketDAOProtocolSettingsProposals",
+          "rocketDAOProtocolSettingsRewards",
+          "rocketDAOProtocolSettingsSecurity",
+          "rocketDAOProtocolVerifier",
+          "rocketDAOSecurity",
+          "rocketDAOSecurityActions",
+          "rocketDAOSecurityUpgrade",
+          "rocketDepositPool",
+          "rocketHotfixNodeFee",
+          "rocketMegapoolDelegate",
+          "rocketMegapoolFactory",
+          "rocketMegapoolManager",
+          "rocketMegapoolPenalties",
+          "rocketMegapoolProxy",
+          "rocketMerkleDistributorMainnet",
+          "rocketMinipoolBase",
+          "rocketMinipoolBondReducer",
+          "rocketMinipoolDelegate",
+          "rocketMinipoolFactory",
+          "rocketMinipoolManager",
+          "rocketMinipoolPenalty",
+          "rocketMinipoolQueue",
+          "rocketMinipoolStatus",
+          "rocketNetworkBalances",
+          "rocketNetworkFees",
+          "rocketNetworkPenalties",
+          "rocketNetworkPrices",
+          "rocketNetworkRevenues",
+          "rocketNetworkSnapshots",
+          "rocketNetworkSnapshotsTime",
+          "rocketNetworkVoting",
+          "rocketNodeDeposit",
+          "rocketNodeDistributorDelegate",
+          "rocketNodeDistributorFactory",
+          "rocketNodeManager",
+          "rocketNodeStaking",
+          "rocketRewardsPool",
+          "rocketSmoothingPool",
+          "rocketTokenRETH",
+          "rocketTokenRPL",
+          "rocketTokenRPLFixedSupply",
+          "rocketUpgradeOneDotFour",
+          "rocketUpgradeOneDotFourDissolveHotfix",
+          "rocketUpgradeOneDotOne",
+          "rocketUpgradeOneDotThree",
+          "rocketUpgradeOneDotThreeDotOne",
+          "rocketUpgradeOneDotTwo",
+          "rocketVault"
+        ]
+      }
     },
     "eth:0x2354628919e1D53D2a69cF700Cc53C4093977B94": {
       "receivedPermissions": [
@@ -4383,7 +4462,10 @@
           "description": "a proposal that passes there is executed against this contract.",
           "role": ".tokenHolderVote"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "proposalSettings"]
+      }
     },
     "eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e": {
       "directlyReceivedPermissions": [
@@ -4393,7 +4475,8 @@
           "description": "can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.",
           "role": ".rocketDAOSecurityProposals"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["constructorArgs"] }
     },
     "eth:0x6C565aF34f15dE064b56afEdF7B0F59C15bB20FE": {
       "receivedPermissions": [
@@ -4480,7 +4563,14 @@
           "description": "can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.",
           "role": ".rocketDAONodeTrustedUpgrade"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "constructorArgs",
+          "pendingUpgradeAddresses",
+          "securitySettings"
+        ]
+      }
     },
     "eth:0x950BaF0358164339114914169BF16754789B5Dc4": {
       "directlyReceivedPermissions": [
@@ -4490,7 +4580,10 @@
           "description": "can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.",
           "role": ".councilVeto"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "securitySettings"]
+      }
     },
     "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb": {
       "receivedPermissions": [
@@ -4584,7 +4677,10 @@
           "description": "a passed proposal of this body is the only input this contract accepts, and one of its members applies the change once the waiting period has run.",
           "role": ".oracleSet"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "memberSettings"]
+      }
     },
     "eth:0xc5D291607600044348E5014404cc18394BD1D57d": {
       "receivedPermissions": [
@@ -4610,7 +4706,8 @@
           "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
           "role": ".governanceProposals"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["constructorArgs"] }
     }
   }
 }

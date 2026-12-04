@@ -1,3 +1,118 @@
+Generated with discovered.json: 0xc92ed08e4edca6a6e089c0be651afe95580741a3
+
+# Diff at Fri, 04 Dec 2026 11:27:41 GMT:
+
+- id: 65cdf748
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1733483111
+- current timestamp: 1733483111
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1733483111 (main branch discovery), not current.
+
+```diff
+    contract MerkleDistributor (eth:0x01d3348601968aB85b4bb028979006eac235a588) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["REWARDS_TOKEN","REWARDS_TREASURY","accessControl","getRewardsOracle"]}
+    }
+```
+
+```diff
+    contract TreasuryProxyAdmin (eth:0x40D6992cbd03E0DC1c2DE9606D29Cb245E737a5d) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract LiquidityStaking (eth:0x5Aa653A076c1dbB47cec8C1B4d152444CAD91941) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BORROWERS_LIST","REWARDS_TOKEN","REWARDS_TREASURY","STAKED_TOKEN","accessControl"]}
+    }
+```
+
+```diff
+    contract TreasuryBridge (eth:0x639192D54431F8c816368D3FB4107Bc168d0E871) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","BURN_ADDRESS","TREASURY_VESTER","owner"]}
+    }
+```
+
+```diff
+    contract SafetyModule (eth:0x65f7BA4Ec257AF7c55fd5854E5f6356bBd0fb8EC) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["REWARDS_TOKEN","REWARDS_TREASURY","STAKED_TOKEN","accessControl"]}
+    }
+```
+
+```diff
+    contract SafetyModuleProxyAdmin (eth:0x6aaD0BCfbD91963Cf2c8FB042091fd411FB05b3C) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract MerkleDistributorProxyAdmin (eth:0x6C5cd3aD7A16Ae207D221908E6b997d9B0DcD7b0) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract PriorityExecutor (eth:0xa306989BA6BcacdECCf3C0614FfF2B8C668e3CaE) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PRIORITY_CONTROLLERS","getAdmin"]}
+    }
+```
+
+```diff
+    contract LiquidityStakingProxyAdmin (eth:0xAc5D8bCD13da463bea96c75f9085c4e40037F790) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract StarkPerpetual (eth:0xD54f502e184B6B739d7D27a6410a67dc462D69c8) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["OPERATORS","escapeVerifier","getRegisteredAvailabilityVerifiers","getRegisteredVerifiers"]}
+    }
+```
+
+```diff
+    contract FinalizableGpsFactAdapter (eth:0xF23754231BC4cE8C8E92C3bADfB37d922d46053C) [starkex/FinalizableGpsFactAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x894c4a12548FB18EaA48cF34f9Cd874Fc08b7FC3. Stores the Cairo programHash (`3022993219738828102988654230098311570191704199468817569337520096526584973032`), which can be changed until the adapter is finalized.
+      unknownControl:
++        {"unaccountedFields":["gpsContract"]}
+    }
+```
+
+```diff
+    contract StarkExRemoverGovernorV2 (eth:0xFCAac0F14deA11eDe11Afcb875f29130e1ad5ec0) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MAIN_GOVERNORS_TO_REMOVE","PROXY_GOVERNORS_TO_REMOVE","STARK_PERPETUAL","owner"]}
+    }
+```
+
 Generated with discovered.json: 0x990568fa4bfd5c7fdef707f9588025d866294e36
 
 # Diff at Fri, 12 Jun 2026 12:07:46 GMT:

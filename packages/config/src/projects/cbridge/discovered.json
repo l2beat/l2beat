@@ -993,8 +993,21 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25142734 },
-  "permissionsConfigHash": "0xadf6091c30ab6735a878232e09129379bd7b1248c9646e1e0fd2b6237b96b400",
+  "permissionsConfigHash": "0xd645029399d8cb4332c8675ebfa6f7e5f411637807671948abbfd3b424baf37b",
   "permissions": {
+    "eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "liquidityBridge",
+          "owner",
+          "pegBridge",
+          "pegBridgeV2",
+          "pegVault",
+          "pegVaultV2",
+          "sigsVerifier"
+        ]
+      }
+    },
     "eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f": {
       "receivedPermissions": [
         {
@@ -1013,6 +1026,16 @@
         }
       ]
     },
+    "eth:0xF140024969F6c76494a78518D9a99c8776B55f70": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "governors",
+          "guards",
+          "owner",
+          "pausersPauseOnly"
+        ]
+      }
+    },
     "eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575": {
       "receivedPermissions": [
         {
@@ -1030,7 +1053,8 @@
           "from": "eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["getVoters"] }
     }
   }
 }

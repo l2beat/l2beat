@@ -19855,7 +19855,7 @@
     "uma/OptimisticOracleV2": "0xdb25a0cd206ef5646439b0ddbabcb9a6834c1c3c0f395b01803b7e38944859dc"
   },
   "usedBlockNumbers": { "polygonpos": 91186243 },
-  "permissionsConfigHash": "0x6b915222e9d344bf1cbd536765876dc51b125b8efe81f2cedd12cb28aa07a88f",
+  "permissionsConfigHash": "0x8c8e903b21590cd48e3d523fea086e2003525006373405951f9f6107e2a32f87",
   "permissions": {
     "matic:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -19877,6 +19877,55 @@
         }
       ]
     },
+    "matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BEACON",
+          "LEGACY_IMPL",
+          "implementation",
+          "roleHolders"
+        ]
+      }
+    },
+    "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF": {
+      "unknownControl": {
+        "unaccountedFields": ["COLLATERAL_TOKEN", "moduleById", "roleHolders"]
+      }
+    },
+    "matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "COLLATERAL_TOKEN",
+          "CONDITIONAL_TOKENS",
+          "POSITION_MANAGER",
+          "USDCE",
+          "roleHolders"
+        ]
+      }
+    },
+    "matic:0x200000900045e3B6259600682756002200028933": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "COLLATERAL_TOKEN",
+          "CONDITIONAL_TOKENS",
+          "NEG_RISK_ADAPTER",
+          "POSITION_MANAGER",
+          "USDCE",
+          "roleHolders"
+        ]
+      }
+    },
+    "matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "accessControl",
+          "defaultProposerWhitelist",
+          "finder",
+          "requesterWhitelist",
+          "umaFinder"
+        ]
+      }
+    },
     "matic:0x2bAaA41d155ad8a4126184950B31F50A1513cE25": {
       "receivedPermissions": [
         {
@@ -19886,6 +19935,15 @@
           "role": ".withdrawer"
         }
       ]
+    },
+    "matic:0x30000034706C7d8e12009DAB006Be20000c031A8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "COLLATERAL_TOKEN",
+          "POSITION_MANAGER",
+          "roleHolders"
+        ]
+      }
     },
     "matic:0x33965F7D08F61A62B86C1Ab9Be5d82C42F4c3081": {
       "receivedPermissions": [
@@ -20076,7 +20134,10 @@
           "description": "can upgrade the exchange implementation and manage all roles.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["OPEN_ROLE_HOLDER", "roleHolders"]
+      }
     },
     "matic:0x69c47De9D4D3Dad79590d61b9e05918E03775f24": {
       "receivedPermissions": [
@@ -20086,7 +20147,15 @@
           "description": "report the boolean outcome of any prepared question.",
           "role": ".oracle"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "adminsEverObserved",
+          "collateralWhitelist",
+          "ctf",
+          "optimisticOracle"
+        ]
+      }
     },
     "matic:0x6ee4D971142afadEa1828445124D6137080B4146": {
       "receivedPermissions": [
@@ -20124,6 +20193,11 @@
         }
       ]
     },
+    "matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a": {
+      "unknownControl": {
+        "unaccountedFields": ["defaultImplementation", "implementation"]
+      }
+    },
     "matic:0x7FB4492Ff58E4326a99D7d4F66aE1f47c8286Fc6": {
       "receivedPermissions": [
         {
@@ -20154,6 +20228,16 @@
         }
       ]
     },
+    "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB": {
+      "unknownControl": {
+        "unaccountedFields": ["USDC", "USDCE", "VAULT", "roleHolders"]
+      }
+    },
+    "matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1": {
+      "unknownControl": {
+        "unaccountedFields": ["ENTRY_POINT", "PLUGIN_MANAGER", "getEntryPoint"]
+      }
+    },
     "matic:0xDa64c7886E71D1bA1E1be0bd1546A16a289fFdE0": {
       "receivedPermissions": [
         {
@@ -20163,6 +20247,20 @@
           "role": ".admins"
         }
       ]
+    },
+    "matic:0xa1200000d0002264C9a1698e001292D00E1b00af": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "COLLATERAL_ONRAMP",
+          "COLLATERAL_TOKEN",
+          "CONDITIONAL_TOKENS",
+          "NEG_RISK_ADAPTER",
+          "POSITION_MANAGER",
+          "USDCE",
+          "WRAPPED_COLLATERAL",
+          "roleHolders"
+        ]
+      }
     },
     "matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376": {
       "receivedPermissions": [
@@ -20190,7 +20288,8 @@
           "description": "set fees for disputes and manage all roles in the contract.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["fxChild", "fxRootTunnel"] }
     },
     "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296": {
       "directlyReceivedPermissions": [
@@ -20200,7 +20299,28 @@
           "description": "can deposit underlying and mint wrapper units to any recipient, mint units to itself without depositing underlying, burn its own units, and release underlying held by the contract to any recipient. This owner is immutable and cannot be changed.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "NO_TOKEN_BURN_ADDRESS",
+          "adminsEverObserved",
+          "col",
+          "ctf",
+          "vault",
+          "wcol"
+        ]
+      }
+    },
+    "matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "COLLATERAL_TOKEN",
+          "COMBINATORIAL_MODULE",
+          "FEE_RECEIVER",
+          "POSITION_MANAGER",
+          "roleHolders"
+        ]
+      }
     },
     "matic:0xf4C89FCbeF0DBBa52bfe773BdAB56e8c2c9a7D41": {
       "receivedPermissions": [

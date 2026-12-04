@@ -1,3 +1,230 @@
+Generated with discovered.json: 0xa34c10942788ca5eee3ba90bc2a09434bc619af2
+
+# Diff at Fri, 04 Dec 2026 11:28:00 GMT:
+
+- id: f95baf64
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1784806565
+- current timestamp: 1784806565
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1784806565 (main branch discovery), not current.
+
+```diff
+    contract ZkSyncLiteSunsetClaimDistributorL1 (eth:0x0a14B696350546110a0D8acDb86226983af9D2a0) [N/A] {
+    +++ description: Distributor smart contract that holds tokens migrated from zksync lite rollup contract and allows users withdrawing them.
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0x34460C0EB5074C29A9F6FE13b8e7E23A0D08aF01) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["defaultFactory","networkGovernor","tokenGovernance","validators"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x38A43F4330f24fe920F943409709fc9A6084C939) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getMaster","mainContract","managedContracts"]}
+    }
+```
+
+```diff
+    contract ZkSync (eth:0xaBEA9132b05A70803a4E85094fD0e1800777fBEF) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["governance","l1ClaimDistributor","migratedTokens","securityCouncilMembers","verifier"]}
+    }
+```
+
+```diff
+    external contract (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","sharedValidatorsMember"]}
+    }
+```
+
+```diff
+    external contract (eth:0x1adF137F59949c9081157D5de1e002D1C992071F) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    external contract (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["assetRouter","chainAssetHandler","chainRegistrationSender","chainTypeManagers","chainsCreated","getAllZKChains","l1CtmDeployer","messageRoot","sharedBridge"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["PROTOCOL_UPGRADE_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x419A453e690CEac6E57C7798a375cbB2454dd919) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5Ce9257755391D1509cD4eC1899d3F88A57BB4aD) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER"]}
+    }
+```
+
+```diff
+    external contract (eth:0x6078F6B379f103de1Aa912dc46bb8Df0c8809860) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_ASSET_ROUTER","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","L1_NULLIFIER","MESSAGE_ROOT","NATIVE_TOKEN_VAULT","chainAssetHandler"]}
+    }
+```
+
+```diff
+    external contract (eth:0x8829AD80E425C646DAB305381ff105169FeEcE56) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","ERA_DIAMOND_PROXY","L1_NULLIFIER","L1_WETH_TOKEN","legacyBridge","nativeTokenVault","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xBfaa733261500101996A10A231794263567d52ab) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","MESSAGE_ROOT","l1AssetRouter","l1NativeTokenVault","legacyBridge"]}
+    }
+```
+
+```diff
+    external contract (eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","BRIDGEHUB","MESSAGE_ROOT"]}
+    }
+```
+
+```diff
+    external contract (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","CHAIN_ASSET_HANDLER","CHAIN_TYPE_MANAGER","ERA_CHAIN_TYPE_MANAGER","L1_ASSET_ROUTER","L1_NATIVE_TOKEN_VAULT","L1_NULLIFIER","ZKSYNC_OS_CHAIN_TYPE_MANAGER"]}
+    }
+```
+
+```diff
+    external contract (eth:0xbeD1EB542f9a5aA6419Ff3deb921A372681111f6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET_ROUTER","L1_NULLIFIER","WETH_TOKEN","bridgedTokenBeacon","l1AssetTracker"]}
+    }
+```
+
+```diff
+    external contract (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_HUB","INTEROP_CENTER","L1_BYTECODES_SUPPLIER","PERMISSIONLESS_VALIDATOR","currentProtocolVersionVerifier","l1GenesisUpgrade","protocolVersionVerifiers","serverNotifierAddress","validatorTimelock","validatorTimelockPostV29"]}
+    }
+```
+
+```diff
+    external contract (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["chainTypeManager","owner"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x085b8B6407f150D62adB1EF926F7f304600ec714) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x1C52A302314d78f0dC2aEEbF89851564d81DcaFf) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["timelock","token"]}
+    }
+```
+
+```diff
+    external contract (zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0x572a39bef1946c88d765f7af747c24ece93ff367
 
 # Diff at Fri, 20 Nov 2026 13:08:59 GMT:

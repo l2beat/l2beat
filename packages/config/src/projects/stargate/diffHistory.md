@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xf34248ec2bc8c11273e0aeb1c549cc6cbc08ea8e
+
+# Diff at Fri, 04 Dec 2026 11:27:56 GMT:
+
+- id: 8fbf4664
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@1592265b6835d314c7a8bab42453ffec48c63ba8 block: 1795438910
+- current timestamp: 1795438910
+
+## Description
+
+List address fields the permission model does not read (unknownControl.unaccountedFields).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438910 (main branch discovery), not current.
+
+```diff
+    contract LayerZero DVN (eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN] {
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+      unknownControl:
++        {"unaccountedFields":["getSigners","priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract Nethermind DVN (eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5) [layerzero/DVN] {
+    +++ description: One of the registered DVNs for the OApp acts through this smart contract. They are allowed to verify LayerZero messages for the Stargate bridge and enable their execution at the destination.
+      unknownControl:
++        {"unaccountedFields":["priceFeed","workerFeeLib"]}
+    }
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      unknownControl:
++        {"unaccountedFields":["getExecutors"]}
+    }
+```
+
+```diff
+    contract Stargate Multisig 2 (eth:0xBE634B030FEAaB661300667EaF82510a3a025413) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      unknownControl:
++        {"unaccountedFields":["getExecutors"]}
+    }
+```
+
 Generated with discovered.json: 0x4da74b5548929960e332b9bee509dd3b3bc75a2c
 
 # Diff at Mon, 23 Nov 2026 13:15:34 GMT:
