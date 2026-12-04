@@ -96,6 +96,7 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                       contracts={details.contracts}
                       verifiers={details.verifiers}
                       fullyCoveredContracts={details.fullyCoveredContracts}
+                      projectCode={details.projectCode}
                     />
                   </PrimaryCard>
                   <ProjectSection

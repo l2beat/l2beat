@@ -139,7 +139,7 @@ const columns = [
             </TwoRowCell>
           </TooltipTrigger>
           <TooltipContent>
-            <LineCoverageTooltipContent lines={lines} countsVendor />
+            <LineCoverageTooltipContent lines={lines} />
           </TooltipContent>
         </Tooltip>
       )

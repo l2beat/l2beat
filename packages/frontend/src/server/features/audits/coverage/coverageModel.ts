@@ -97,27 +97,27 @@ function isLibraryAudit(
 /**
  * Why a unit is listed and diffed but left out of every count, or undefined
  * when it counts. Interfaces declare no logic and OP-style reviews rarely
- * scope them. Vendor code (OpenZeppelin, Solady, ...) that differs from its
- * audited library version is usually a version bump or a local tweak of a
- * widely reviewed library, so it would mostly add noise to the differing side.
- * The strict and relaxed readings count it (`countVendor`): there the relaxed
- * reading is the only place where doubt is resolved in the project's favour.
+ * scope them. Library code is counted here; the numbers on the project's
+ * code only leave it out, see `unitLibrary`.
  */
 export function notCountedReason(
   unit: CoverageUnit,
-  coverage: ProjectAuditCoverage,
-  projectId: string,
-  countVendor = false,
 ): AuditNotCountedReason | undefined {
-  if (unit.kind === 'interface') return 'interface'
-  if (
-    !countVendor &&
-    unit.status === 'differs' &&
-    auditedByLibrariesOnly(unit, coverage, projectId)
-  ) {
-    return 'vendor'
-  }
-  return undefined
+  return unit.kind === 'interface' ? 'interface' : undefined
+}
+
+/**
+ * The well-known external library a deployed unit belongs to, going by the
+ * paths of the files that declare it. `l2b audit-coverage` decides this, see
+ * libraries.ts there; the code is not compared with the library's releases.
+ */
+export function unitLibrary(
+  unitId: string,
+  coverage: ProjectAuditCoverage,
+): { name: string; paths: string[] } | undefined {
+  const name = coverage.libraryUnits?.[unitId]
+  if (name === undefined) return undefined
+  return { name, paths: coverage.unitPaths?.[unitId] ?? [] }
 }
 
 export function unitCoveredLines(
@@ -177,6 +177,8 @@ export interface UnitSummaryInput {
   coveredLines: number
   /** Set when the unit is left out of every count, see notCountedReason. */
   notCounted?: AuditNotCountedReason
+  /** Set for library code, see unitLibrary. */
+  library?: unknown
 }
 
 export interface UnitsSummary {
@@ -209,6 +211,11 @@ export function summarizeUnits(units: UnitSummaryInput[]): UnitsSummary {
     uniqueUnits: unique,
     lines: { total, covered, uncovered: total - covered },
   }
+}
+
+/** The same numbers for the project's own code: library units left out. */
+export function summarizeProjectCode(units: UnitSummaryInput[]): UnitsSummary {
+  return summarizeUnits(units.filter((unit) => unit.library === undefined))
 }
 
 export function emptyCounts(): AuditStatusCounts {

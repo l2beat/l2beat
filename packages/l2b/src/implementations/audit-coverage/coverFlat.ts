@@ -37,13 +37,17 @@ export function coverFlat(
     const used = aliasesUsedBy(body, aliases.get(name))
     const deployed = { name, kind, body, aliases: used }
     const match = matchDeclaration(deployed, code, project)
-    const id = createHash('sha256').update(body).digest('hex')
     return {
-      id: id.slice(0, UNIT_ID_LENGTH),
+      id: unitIdOf(body),
       first: declaration.lines.first,
       ...toUnit(name, declaration, match, code),
     }
   })
+}
+
+export function unitIdOf(body: string): string {
+  const id = createHash('sha256').update(body).digest('hex')
+  return id.slice(0, UNIT_ID_LENGTH)
 }
 
 function aliasesUsedBy(

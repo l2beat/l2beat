@@ -22,8 +22,9 @@ import {
   type CoverageHistoryStats,
   coverageHistoryOfProject,
 } from './coverageHistory'
-import { type CoveredUnit, coverFlat } from './coverFlat'
-import type { GetDeployedSource } from './deployedSource'
+import { type CoveredUnit, coverFlat, unitIdOf } from './coverFlat'
+import type { DeployedDeclarations, GetDeployedSource } from './deployedSource'
+import { libraryOfUnit, type UnitPaths } from './libraries'
 import { isVerifierContract } from './verifiers'
 
 export interface AuditCoverageInputs {
@@ -59,6 +60,7 @@ export async function auditCoverageOfProject(
   const flats: Record<string, [string, number][]> = {}
   const contracts: Record<string, Contract> = {}
   const auditedFiles = new Map<string, Omit<AuditedFile, 'blob'>>()
+  const paths = new Map<string, UnitPaths>()
   const entries = discovered.entries.filter((e) => e.type === 'Contract')
   const count = entries.reduce(
     (sum, e) => sum + 1 + get$Implementations(e.values).length,
@@ -77,10 +79,7 @@ export async function auditCoverageOfProject(
       }
       const flat = createHash('sha256').update(source.flat).digest('hex')
       sources.push(flat)
-      if (flats[flat] !== undefined) {
-        continue
-      }
-      flats[flat] = coverFlat(
+      flats[flat] ??= coverFlat(
         source.flat,
         source.aliases,
         inputs.code,
@@ -90,6 +89,8 @@ export async function auditCoverageOfProject(
         addAuditedFile(auditedFiles, covered)
         return [covered.id, covered.first]
       })
+      // Two addresses can verify the same flat source from different files.
+      addPaths(paths, flats[flat], units, source.declarations?.())
     }
     contracts[entry.address] = toContract(
       entry,
@@ -139,9 +140,57 @@ export async function auditCoverageOfProject(
         }),
     ),
     units,
+    unitPaths: Object.fromEntries(
+      Object.keys(units).flatMap((id) => {
+        const declaredIn = paths.get(id)
+        if (declaredIn === undefined) return []
+        const all = new Set([...declaredIn.same, ...declaredIn.named])
+        return [[id, [...all].sort()]]
+      }),
+    ),
+    libraryUnits: Object.fromEntries(
+      Object.keys(units).flatMap((id) => {
+        const declaredIn = paths.get(id) ?? { same: [], named: [] }
+        const library = libraryOfUnit(declaredIn, project)
+        return library === undefined ? [] : [[id, library]]
+      }),
+    ),
     flats,
     contracts,
     ...(covered === undefined ? {} : { history: covered.history }),
+  }
+}
+
+/**
+ * The files of the verified source that declare each unit of a flat. Units
+ * are found by name; where several files declare the name, the ones whose
+ * declaration is the unit as flattened are taken, else all of them.
+ */
+function addPaths(
+  paths: Map<string, UnitPaths>,
+  flat: [string, number][],
+  units: Record<string, Unit>,
+  declarations: DeployedDeclarations | undefined,
+) {
+  if (declarations === undefined) {
+    return
+  }
+  for (const [id] of flat) {
+    const unit = units[id]
+    assert(unit !== undefined, `Unknown unit ${id}`)
+    const named = declarations.get(unit.name) ?? []
+    const same = named.filter((declared) => unitIdOf(declared.body) === id)
+    if (named.length === 0) {
+      continue
+    }
+    const declaredIn = paths.get(id) ?? { same: [], named: [] }
+    const group = same.length > 0 ? declaredIn.same : declaredIn.named
+    for (const { path } of same.length > 0 ? same : named) {
+      if (!group.includes(path)) {
+        group.push(path)
+      }
+    }
+    paths.set(id, declaredIn)
   }
 }
 

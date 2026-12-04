@@ -28,9 +28,13 @@ export const READING_META: Record<
   },
 }
 
+const HIDE_LIBRARIES_DESCRIPTION =
+  'Collapses the code of well-known external libraries (OpenZeppelin, Solady, solmate, Safe, forge-std), audited or not, and leaves it out of the coverage of each contract. What remains is the code of the project itself.'
+
 /**
  * The deployed contracts against audited code. Projects with a scope show it
- * under one of two readings of the audit reports, strict by default.
+ * under one of two readings of the audit reports, strict by default. Library
+ * code is shown and counted unless the reader hides it.
  */
 export function AuditsDiffSection({
   slug,
@@ -42,11 +46,40 @@ export function AuditsDiffSection({
   scope?: AuditsProjectScope
 }) {
   const [reading, setReading] = useState<AuditReading>('strict')
+  const [hideLibraries, setHideLibraries] = useState(false)
+  const librariesToggle = (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs">
+          <input
+            type="checkbox"
+            checked={hideLibraries}
+            onChange={(e) => setHideLibraries(e.target.checked)}
+            className="size-3.5 accent-brand"
+          />
+          <span className="font-medium">Hide libraries</span>
+        </label>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-[340px]">
+        {HIDE_LIBRARIES_DESCRIPTION}
+      </TooltipContent>
+    </Tooltip>
+  )
   if (!scope) {
-    return <ContractCoverageList slug={slug} contracts={contracts} />
+    return (
+      <div className="flex flex-col gap-3">
+        {librariesToggle}
+        <ContractCoverageList
+          slug={slug}
+          contracts={contracts}
+          hideLibraries={hideLibraries}
+        />
+      </div>
+    )
   }
   return (
     <div className="flex flex-col gap-3">
+      {librariesToggle}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="text-secondary">Reading of the audit reports</span>
         <div className="inline-flex rounded-md border border-divider p-0.5">
@@ -81,6 +114,7 @@ export function AuditsDiffSection({
         slug={slug}
         contracts={scope[reading].contractEntries}
         reading={reading}
+        hideLibraries={hideLibraries}
       />
     </div>
   )

@@ -78,7 +78,41 @@ describe(groupUnitsForDisplay.name, () => {
     expect(audited.map((u) => u.name)).toEqual(['X', 'W'])
   })
 
+  it('collapses interfaces whatever their status', () => {
+    const units = [
+      { ...unit('I', 'unaudited'), notCounted: 'interface' as const },
+      { ...unit('J', 'identical'), notCounted: 'interface' as const },
+      unit('A', 'unaudited'),
+    ]
+    const { rows, audited, notCounted } = groupUnitsForDisplay(units)
+    expect(rows.map((u) => u.name)).toEqual(['A'])
+    expect(audited).toEqual([])
+    expect(notCounted.map((u) => u.name)).toEqual(['I', 'J'])
+  })
+
+  it('collapses library code only while libraries are hidden', () => {
+    const library = { name: 'OpenZeppelin', paths: [] }
+    const units = [
+      { ...unit('L', 'unaudited'), library },
+      { ...unit('M', 'library'), library },
+      unit('A', 'identical'),
+    ]
+    const shown = groupUnitsForDisplay(units)
+    expect(shown.rows.map((u) => u.name)).toEqual(['L'])
+    expect(shown.audited.map((u) => u.name)).toEqual(['M', 'A'])
+    expect(shown.notCounted).toEqual([])
+
+    const hidden = groupUnitsForDisplay(units, true)
+    expect(hidden.rows).toEqual([])
+    expect(hidden.audited.map((u) => u.name)).toEqual(['A'])
+    expect(hidden.notCounted.map((u) => u.name)).toEqual(['L', 'M'])
+  })
+
   it('returns empty groups for no units', () => {
-    expect(groupUnitsForDisplay([])).toEqual({ rows: [], audited: [] })
+    expect(groupUnitsForDisplay([])).toEqual({
+      rows: [],
+      audited: [],
+      notCounted: [],
+    })
   })
 })

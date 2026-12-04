@@ -6342,6 +6342,689 @@
       ]
     }
   },
+  "unitPaths": {
+    "b61f946296f1": [
+      "interfaces/universal/ISemver.sol",
+      "src/universal/ISemver.sol"
+    ],
+    "48db7077d4ee": [
+      "contracts/common/EtherPaymentFallback.sol",
+      "lib/safe-contracts/contracts/common/EtherPaymentFallback.sol"
+    ],
+    "ded673ea29c4": [
+      "contracts/common/Singleton.sol",
+      "lib/safe-contracts/contracts/common/Singleton.sol"
+    ],
+    "16eb9f2e8752": [
+      "contracts/common/SelfAuthorized.sol",
+      "lib/safe-contracts/contracts/common/SelfAuthorized.sol"
+    ],
+    "40ce0b25499c": [
+      "contracts/common/Enum.sol",
+      "lib/safe-contracts/contracts/common/Enum.sol"
+    ],
+    "68dd4bd4433d": [
+      "contracts/base/Executor.sol",
+      "lib/safe-contracts/contracts/base/Executor.sol"
+    ],
+    "1d5fc2d9e00d": [
+      "contracts/base/ModuleManager.sol",
+      "lib/safe-contracts/contracts/base/ModuleManager.sol"
+    ],
+    "95294331afbc": [
+      "contracts/base/OwnerManager.sol",
+      "lib/safe-contracts/contracts/base/OwnerManager.sol"
+    ],
+    "2ec005ea16b3": [
+      "contracts/common/SignatureDecoder.sol",
+      "lib/safe-contracts/contracts/common/SignatureDecoder.sol"
+    ],
+    "fd10ad67f878": [
+      "contracts/common/SecuredTokenTransfer.sol",
+      "lib/safe-contracts/contracts/common/SecuredTokenTransfer.sol"
+    ],
+    "de59e343d914": [
+      "contracts/interfaces/ISignatureValidator.sol",
+      "lib/safe-contracts/contracts/interfaces/ISignatureValidator.sol"
+    ],
+    "37dc539ed622": [
+      "contracts/base/FallbackManager.sol",
+      "lib/safe-contracts/contracts/base/FallbackManager.sol"
+    ],
+    "bc18eb3148bc": [
+      "contracts/common/StorageAccessible.sol",
+      "lib/safe-contracts/contracts/common/StorageAccessible.sol"
+    ],
+    "bd90fb921f2d": [
+      "contracts/base/GuardManager.sol",
+      "lib/safe-contracts/contracts/base/GuardManager.sol"
+    ],
+    "c067b1aa9040": [
+      "contracts/external/GnosisSafeMath.sol",
+      "lib/safe-contracts/contracts/external/GnosisSafeMath.sol"
+    ],
+    "09399b61d7eb": [
+      "contracts/base/GuardManager.sol",
+      "lib/safe-contracts/contracts/base/GuardManager.sol"
+    ],
+    "b2400038371b": [
+      "contracts/interfaces/ISignatureValidator.sol",
+      "lib/safe-contracts/contracts/interfaces/ISignatureValidator.sol"
+    ],
+    "3e84ad780965": [
+      "contracts/GnosisSafe.sol",
+      "lib/safe-contracts/contracts/GnosisSafe.sol"
+    ],
+    "f223653d7e89": ["src/Safe/LivenessGuard.sol"],
+    "e87f8ddd95c3": ["src/Safe/LivenessModule.sol"],
+    "6b8b61778726": ["GnosisSafeProxy.sol"],
+    "867ac382a0ff": [
+      "@eth-optimism/contracts/iOVM/bridge/tokens/iOVM_L1ERC20Bridge.sol"
+    ],
+    "6907ed764fb7": [
+      "@eth-optimism/contracts/iOVM/bridge/messaging/iOVM_CrossDomainMessenger.sol"
+    ],
+    "5e5ea72f4af5": [
+      "@eth-optimism/contracts/libraries/bridge/OVM_CrossDomainEnabled.sol"
+    ],
+    "9f1625bb6f8b": ["@openzeppelin/contracts/utils/Address.sol"],
+    "3936fa48c10f": ["contracts/l1/L1DAITokenBridge.sol"],
+    "a467358836f7": [
+      "@eth-optimism/contracts/iOVM/bridge/tokens/iOVM_L2ERC20Bridge.sol"
+    ],
+    "370e99cf5cac": ["contracts/l1/L1DAITokenBridge.sol"],
+    "e565cfa17434": ["lib/solady/src/utils/Clone.sol"],
+    "28cc2b40fa61": ["src/dispute/lib/LibPosition.sol"],
+    "043c3c292b42": ["src/dispute/lib/LibUDT.sol"],
+    "401eb66867f1": ["src/dispute/lib/LibUDT.sol"],
+    "3a8d9764d8a4": ["src/dispute/lib/LibUDT.sol"],
+    "f596c9295bd4": ["src/dispute/lib/LibUDT.sol"],
+    "50f26d5b74f2": ["src/dispute/lib/LibUDT.sol"],
+    "e9aa0f101d68": ["src/libraries/Types.sol"],
+    "3e463bddb22c": ["src/libraries/Hashing.sol"],
+    "13d441dd1b0f": ["src/libraries/rlp/RLPWriter.sol"],
+    "4676b736bef2": ["src/libraries/Encoding.sol"],
+    "26ad7b61b37b": [
+      "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+    ],
+    "4185e87640c2": ["src/dispute/lib/LibUDT.sol"],
+    "dad13f394614": ["lib/lib-keccak/contracts/lib/LibKeccak.sol"],
+    "0900421b7dc4": ["src/cannon/libraries/CannonTypes.sol"],
+    "a8ac2aff9c48": ["interfaces/cannon/IPreimageOracle.sol"],
+    "722461548a39": ["src/dispute/lib/Types.sol"],
+    "6d4853d36d81": ["interfaces/dispute/IBigStepper.sol"],
+    "5fe8253cda76": ["interfaces/universal/IOwnable.sol"],
+    "ed326933a23e": ["interfaces/legacy/IAddressManager.sol"],
+    "e2b40f3d642c": ["interfaces/universal/IProxyAdmin.sol"],
+    "b5dcc6adafd5": [
+      "interfaces/L1/IProxyAdminOwnedBase.sol",
+      "interfaces/universal/IProxyAdminOwnedBase.sol"
+    ],
+    "28c2fba54f06": ["interfaces/dispute/IInitializable.sol"],
+    "b667763fb033": ["interfaces/dispute/IDisputeGame.sol"],
+    "803ad8f660e7": ["interfaces/universal/IReinitializableBase.sol"],
+    "7d1791449349": ["src/dispute/lib/LibUDT.sol"],
+    "c957ce169cf6": ["interfaces/dispute/IDisputeGameFactory.sol"],
+    "e60933e352ce": ["interfaces/L1/IResourceMetering.sol"],
+    "9e1f6b2ac65d": ["interfaces/L1/ISuperchainConfig.sol"],
+    "aeca468ac7c5": ["interfaces/L1/ISystemConfig.sol"],
+    "9f38f3086c8f": ["interfaces/dispute/IAnchorStateRegistry.sol"],
+    "3aa811a41203": ["interfaces/dispute/IDelayedWETH.sol"],
+    "59c1837f9107": ["lib/solady/src/utils/FixedPointMathLib.sol"],
+    "a2abc9923bbe": ["src/dispute/lib/LibUDT.sol"],
+    "e304276af8e0": ["src/dispute/lib/Types.sol"],
+    "26dfb415c242": ["src/dispute/SuperFaultDisputeGame.sol"],
+    "ecedf963bc64": ["lib/openzeppelin-contracts/contracts/utils/Address.sol"],
+    "b0006e2cedea": [
+      "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+    ],
+    "8f7da050ddb2": [
+      "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+    ],
+    "727591669b8c": ["lib/solmate/src/utils/FixedPointMathLib.sol"],
+    "7d6554b6cb64": ["src/libraries/Arithmetic.sol"],
+    "9b73a9b5c9f6": ["src/libraries/Burn.sol"],
+    "433c37b5a737": ["src/libraries/Burn.sol"],
+    "2d60ee7f3ed2": ["src/L1/ResourceMetering.sol"],
+    "d44c0cfb8c85": ["src/libraries/Constants.sol"],
+    "3f3d60f9e37d": ["src/universal/Proxy.sol"],
+    "e59a41a9002d": ["src/libraries/Storage.sol"],
+    "c7852b22a645": ["src/libraries/Constants.sol"],
+    "383d0a473e13": ["src/universal/ProxyAdminOwnedBase.sol"],
+    "498007571a41": ["src/universal/ReinitializableBase.sol"],
+    "34e3ca2fb900": ["src/universal/WETH98.sol"],
+    "1bc80c4939df": ["interfaces/L1/ISystemConfig.sol"],
+    "cb9cc7f64ae0": ["src/dispute/DelayedWETH.sol"],
+    "fe0a638f2551": ["src/cannon/PreimageKeyLib.sol"],
+    "f808e23cc55e": ["src/cannon/PreimageOracle.sol"],
+    "6d49c8c4c3a1": ["contracts/universal/Proxy.sol"],
+    "e8603e635ea4": ["src/libraries/Constants.sol"],
+    "21c9e76387ed": [
+      "lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol"
+    ],
+    "8d8dc0a58b96": [
+      "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+    ],
+    "9c557c702fdd": [
+      "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol"
+    ],
+    "a5d693e781e6": [
+      "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol"
+    ],
+    "83f950fd95a2": ["interfaces/L1/IETHLockbox.sol"],
+    "87b61868f828": ["interfaces/L1/IOptimismPortal2.sol"],
+    "b97eae6408cb": ["src/libraries/Features.sol"],
+    "328b481f7b93": ["src/L1/SystemConfig.sol"],
+    "0bfebde49e5b": ["src/dispute/AnchorStateRegistry.sol"],
+    "65bd70d23455": [
+      "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+    ],
+    "7e8bb2971986": ["src/Safe/SafeSigners.sol"],
+    "97a7d06803c9": ["src/Safe/LivenessGuard.sol"],
+    "f04119ddc474": ["@openzeppelin/contracts/utils/Context.sol"],
+    "64b6456f336a": ["@openzeppelin/contracts/access/Ownable.sol"],
+    "741ae7846536": [
+      "contracts/optimistic-ethereum/libraries/resolver/Lib_AddressManager.sol"
+    ],
+    "39829bd4c20d": [
+      "contracts/optimistic-ethereum/libraries/resolver/Lib_ResolvedDelegateProxy.sol"
+    ],
+    "4933ae177b35": ["src/universal/CrossDomainMessenger.sol"],
+    "2f8ca1cb8cb7": ["src/universal/CrossDomainMessenger.sol"],
+    "aeebc2fe3441": ["src/libraries/SafeCall.sol"],
+    "cf5fe7b9b37e": ["src/universal/CrossDomainMessenger.sol"],
+    "beef9d9054b0": ["interfaces/L1/IOptimismPortal2.sol"],
+    "700c3d5545e0": ["src/libraries/DevFeatures.sol"],
+    "1a109846495d": ["src/libraries/Predeploys.sol"],
+    "5b810932d460": ["src/L1/L1CrossDomainMessenger.sol"],
+    "3ad01e32ec6c": ["src/L1/ETHLockbox.sol"],
+    "e96550f77085": ["contracts/l1/L1Escrow.sol"],
+    "40319d181ecc": ["contracts/l1/L1Escrow.sol"],
+    "d768b8759414": [
+      "@openzeppelin/contracts/utils/Context.sol",
+      "GovernanceToken.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "node_modules/@openzeppelin/contracts/utils/Context.sol"
+    ],
+    "9b385480472b": [
+      "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "node_modules/@openzeppelin/contracts/access/Ownable.sol"
+    ],
+    "7ac9eb435da8": ["contracts/legacy/AddressManager.sol"],
+    "33c344e65c65": ["contracts/universal/ProxyAdmin.sol"],
+    "1bbdc9103ae0": ["contracts/universal/ProxyAdmin.sol"],
+    "d2fdb69068e3": ["contracts/universal/Proxy.sol"],
+    "a5d623f4f582": ["contracts/legacy/L1ChugSplashProxy.sol"],
+    "6fc12095da10": ["contracts/universal/ProxyAdmin.sol"],
+    "d41c6402f47d": [
+      "@eth-optimism/contracts-bedrock/contracts/universal/Proxy.sol",
+      "Proxy.sol"
+    ],
+    "39694e72167f": ["interfaces/universal/ICrossDomainMessenger.sol"],
+    "a4a11528bc42": ["src/libraries/EOA.sol"],
+    "0255f34a839a": ["src/universal/ERC721Bridge.sol"],
+    "f98775a7d0f9": [
+      "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+      "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+    ],
+    "6052ff08685e": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol"
+    ],
+    "d263e4b84ecd": ["interfaces/universal/IERC721Bridge.sol"],
+    "bf98f394dbe3": ["interfaces/L2/IL2ERC721Bridge.sol"],
+    "35b38a2e0c49": ["src/L1/L1ERC721Bridge.sol"],
+    "33ef007036da": ["src/dispute/SuperPermissionedDisputeGame.sol"],
+    "13057f5b2fd4": ["SynthetixBridgeEscrow.sol"],
+    "68bacae49ce6": ["SynthetixBridgeEscrow.sol"],
+    "bc46371ec2b6": ["SynthetixBridgeEscrow.sol"],
+    "f5e8d204f143": ["SynthetixBridgeEscrow.sol"],
+    "f8454c066f73": ["SynthetixBridgeEscrow.sol"],
+    "f4a609ef32bc": ["SynthetixBridgeEscrow.sol"],
+    "adbf3300ead7": ["SynthetixBridgeEscrow.sol"],
+    "30bf994f1153": ["interfaces/L2/IOptimismERC20Factory.sol"],
+    "809d3ad2bcb8": [
+      "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+    ],
+    "5cb0721f72f0": [
+      "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "GovernanceToken.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+    ],
+    "c6d0c3b96308": [
+      "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol"
+    ],
+    "5c1b98c91663": [
+      "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+      "GovernanceToken.sol",
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol"
+    ],
+    "0b07a9c1be22": [
+      "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+      "node_modules/@openzeppelin/contracts/utils/Strings.sol"
+    ],
+    "2b1640f289ea": [
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol"
+    ],
+    "86ab20534f15": [
+      "@openzeppelin/contracts/utils/cryptography/draft-EIP712.sol",
+      "GovernanceToken.sol",
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/draft-EIP712.sol"
+    ],
+    "e043a4dd253b": [
+      "@openzeppelin/contracts/utils/Counters.sol",
+      "GovernanceToken.sol",
+      "lib/openzeppelin-contracts/contracts/utils/Counters.sol"
+    ],
+    "38d1718b8fc3": [
+      "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-ERC20Permit.sol"
+    ],
+    "e91d703227c9": ["src/libraries/Preinstalls.sol"],
+    "197395080909": ["interfaces/legacy/ILegacyMintableERC20.sol"],
+    "efa75a106aeb": ["interfaces/universal/IOptimismMintableERC20.sol"],
+    "7be25136d99c": ["src/universal/OptimismMintableERC20.sol"],
+    "16a3c382b82e": ["src/universal/OptimismMintableERC20Factory.sol"],
+    "85cff3d52895": ["@openzeppelin/contracts/proxy/Proxy.sol"],
+    "0d3c0f868cae": ["@openzeppelin/contracts/utils/StorageSlot.sol"],
+    "aee6957dba32": ["@openzeppelin/contracts/utils/Address.sol"],
+    "d60656a5ad24": ["@openzeppelin/contracts/interfaces/draft-IERC1822.sol"],
+    "170545296a7e": ["@openzeppelin/contracts/proxy/beacon/IBeacon.sol"],
+    "a9f53b5b08f3": [
+      "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol"
+    ],
+    "b95eaa0c5979": ["@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"],
+    "b7be9deb7869": ["contracts/proxy/OssifiableProxy.sol"],
+    "0c98f555c1c4": ["contracts/optimism/interfaces/IL1ERC20Bridge.sol"],
+    "3f1c67a98ffa": ["@openzeppelin/contracts/access/IAccessControl.sol"],
+    "571e63d071b4": [
+      "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+      "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol"
+    ],
+    "d01239fbce9a": [
+      "@openzeppelin/contracts/utils/Strings.sol",
+      "GovernanceToken.sol"
+    ],
+    "d32b62f5fb94": ["@openzeppelin/contracts/access/AccessControl.sol"],
+    "63fb703dd87b": ["contracts/BridgingManager.sol"],
+    "11c43f7e67c2": ["contracts/optimism/RebasableAndNonRebasableTokens.sol"],
+    "f191c6cbdf50": ["contracts/optimism/interfaces/ICrossDomainMessenger.sol"],
+    "7f8590c5d414": ["contracts/optimism/CrossDomainEnabled.sol"],
+    "3b4df54a2b17": ["@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"],
+    "74f52e312a91": ["contracts/token/interfaces/IERC20Wrapper.sol"],
+    "e4e878ffbe36": ["contracts/optimism/interfaces/IL2ERC20Bridge.sol"],
+    "7f17a8399058": ["contracts/lib/DepositDataCodec.sol"],
+    "63fb95e83af2": ["contracts/optimism/L1ERC20ExtendedTokensBridge.sol"],
+    "8667d42afcfb": [
+      "contracts/optimism/TokenRateAndUpdateTimestampProvider.sol"
+    ],
+    "430479d47101": [
+      "contracts/optimism/TokenRateAndUpdateTimestampProvider.sol"
+    ],
+    "af271175d290": [
+      "contracts/optimism/TokenRateAndUpdateTimestampProvider.sol"
+    ],
+    "c1ab89cbad47": ["contracts/lib/UnstructuredStorage.sol"],
+    "943cab235362": ["contracts/utils/Versioned.sol"],
+    "07793c737340": ["contracts/optimism/L1LidoTokensBridge.sol"],
+    "4f1674fb5377": [
+      "lib/openzeppelin-contracts-v5/contracts/interfaces/IERC5267.sol"
+    ],
+    "0d73af18a3a5": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/StorageSlot.sol"
+    ],
+    "79806c93e81e": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/ShortStrings.sol"
+    ],
+    "c93f4cab4139": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/math/Math.sol"
+    ],
+    "adcc06043c13": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/math/SignedMath.sol"
+    ],
+    "efd380ee5f7b": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/Strings.sol"
+    ],
+    "1af23c5b7d79": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/cryptography/MessageHashUtils.sol"
+    ],
+    "70b8a1abd6c2": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/cryptography/EIP712.sol"
+    ],
+    "4a11931b7a86": ["interfaces/universal/IOwnable.sol"],
+    "05d01a350872": ["interfaces/L1/ISuperchainConfig.sol"],
+    "41d6f86c1979": [
+      "lib/openzeppelin-contracts-v5/contracts/utils/cryptography/ECDSA.sol"
+    ],
+    "a22d83f9e2f9": ["src/safe/DeputyPauseModule.sol"],
+    "150878a81f46": [
+      "contracts/common/Singleton.sol",
+      "lib/safe-contracts/contracts/common/Singleton.sol"
+    ],
+    "447d1057dc7c": [
+      "contracts/common/NativeCurrencyPaymentFallback.sol",
+      "lib/safe-contracts/contracts/common/NativeCurrencyPaymentFallback.sol"
+    ],
+    "aa97dd1bf3f1": [
+      "contracts/common/SelfAuthorized.sol",
+      "lib/safe-contracts/contracts/common/SelfAuthorized.sol"
+    ],
+    "06a60947381e": [
+      "contracts/base/Executor.sol",
+      "lib/safe-contracts/contracts/base/Executor.sol"
+    ],
+    "af0af37b8cfc": [
+      "contracts/base/ModuleManager.sol",
+      "lib/safe-contracts/contracts/base/ModuleManager.sol"
+    ],
+    "f1b466f7c6f6": [
+      "contracts/base/OwnerManager.sol",
+      "lib/safe-contracts/contracts/base/OwnerManager.sol"
+    ],
+    "13e5d12afa8b": [
+      "contracts/common/SignatureDecoder.sol",
+      "lib/safe-contracts/contracts/common/SignatureDecoder.sol"
+    ],
+    "844a8fe51e4f": [
+      "contracts/common/SecuredTokenTransfer.sol",
+      "lib/safe-contracts/contracts/common/SecuredTokenTransfer.sol"
+    ],
+    "f44a94390330": [
+      "contracts/base/FallbackManager.sol",
+      "lib/safe-contracts/contracts/base/FallbackManager.sol"
+    ],
+    "e213c56fc229": [
+      "contracts/common/StorageAccessible.sol",
+      "lib/safe-contracts/contracts/common/StorageAccessible.sol"
+    ],
+    "b3dc850565d8": [
+      "contracts/interfaces/IERC165.sol",
+      "lib/safe-contracts/contracts/interfaces/IERC165.sol"
+    ],
+    "051f4e0bd8fb": [
+      "contracts/base/GuardManager.sol",
+      "lib/safe-contracts/contracts/base/GuardManager.sol"
+    ],
+    "d63eef9ff914": [
+      "contracts/base/GuardManager.sol",
+      "lib/safe-contracts/contracts/base/GuardManager.sol"
+    ],
+    "6cd3fcc5ec00": [
+      "contracts/external/SafeMath.sol",
+      "lib/safe-contracts/contracts/external/SafeMath.sol"
+    ],
+    "d1308f86f627": [
+      "contracts/interfaces/ISignatureValidator.sol",
+      "lib/safe-contracts/contracts/interfaces/ISignatureValidator.sol"
+    ],
+    "268c431cb6b0": [
+      "contracts/Safe.sol",
+      "lib/safe-contracts/contracts/Safe.sol"
+    ],
+    "5c25b6316c9c": ["src/L1/SuperchainConfig.sol"],
+    "e1662a0992cc": [
+      "contracts/chugsplash/interfaces/iL1ChugSplashDeployer.sol"
+    ],
+    "b6143c042ec8": ["contracts/chugsplash/L1ChugSplashProxy.sol"],
+    "33c1bc98e249": [
+      "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+    ],
+    "e950fe694422": [
+      "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol"
+    ],
+    "c241e95f2bca": ["src/universal/StandardBridge.sol"],
+    "6a1ed4d6f29f": ["src/L1/L1StandardBridge.sol"],
+    "ebca5f58c1a4": ["TransferHelper.sol"],
+    "7c7ea8275882": ["Forwarder.sol"],
+    "cc04412bddca": ["WalletSimple.sol"],
+    "6042dafdc055": ["lib/solady/src/utils/LibString.sol"],
+    "73f31dfdee9f": ["lib/solady/src/utils/JSONParserLib.sol"],
+    "eddb29bfa8a6": ["src/libraries/SemverComp.sol"],
+    "dcae5a947391": ["src/safe/LivenessModule2.sol"],
+    "54337a866fb2": ["lib/safe-contracts/contracts/base/GuardManager.sol"],
+    "50d971b27034": ["src/libraries/Constants.sol"],
+    "9f650b1cc0bf": ["src/safe/TimelockGuard.sol"],
+    "68c7712c17e0": ["src/safe/SaferSafes.sol"],
+    "6180b8b53f35": ["src/cannon/libraries/MIPS64State.sol"],
+    "ae124b181c4d": ["src/cannon/libraries/MIPS64Arch.sol"],
+    "9da5a5b8c58c": ["src/cannon/libraries/MIPS64Memory.sol"],
+    "cea6f66bdc5c": ["src/cannon/libraries/MIPS64Syscalls.sol"],
+    "e88afc96f583": ["src/cannon/libraries/MIPS64Instructions.sol"],
+    "0ecfe6d600e6": ["src/cannon/MIPS64.sol"],
+    "4a4a709ef23b": ["src/libraries/Arithmetic.sol"],
+    "7768d7b8daff": ["src/L1/ResourceMetering.sol"],
+    "657a2ec12046": ["src/dispute/lib/Types.sol"],
+    "ee71dbd9b1d7": ["src/libraries/rlp/RLPReader.sol"],
+    "7eadf5cfd6c0": ["src/libraries/Bytes.sol"],
+    "6f6f5cc580d2": ["src/libraries/trie/MerkleTrie.sol"],
+    "1e116b431cf7": ["src/libraries/trie/SecureMerkleTrie.sol"],
+    "d0e269c9f6e8": ["src/vendor/AddressAliasHelper.sol"],
+    "aa62e8be9962": ["src/L1/OptimismPortal2.sol"],
+    "7f6263045100": ["lib/solady/src/utils/LibClone.sol"],
+    "f6f30e301f28": ["src/dispute/DisputeGameFactory.sol"],
+    "5d824c0b4563": ["contracts/GnosisSafeL2.sol"],
+    "477fadda0baa": ["contracts/proxies/SafeProxy.sol"],
+    "88d4a08d8eb5": ["contracts/SafeL2.sol"],
+    "0662e345678a": ["contracts/universal/Semver.sol"],
+    "1b07421e3b4d": ["contracts/legacy/DeployerWhitelist.sol"],
+    "040a1f47c4e5": ["interfaces/L2/IL2ToL1MessagePasser.sol"],
+    "308cbbef6c4b": ["src/L2/L2CrossDomainMessenger.sol"],
+    "a6df5b2b9c6d": ["src/libraries/Constants.sol"],
+    "c86d4c2e8313": ["interfaces/L2/IL1Block.sol"],
+    "bf312d30bb56": ["src/libraries/Predeploys.sol"],
+    "e18db2239a28": ["lib/solady/src/utils/LibZip.sol"],
+    "caa240e944a1": ["src/L2/GasPriceOracle.sol"],
+    "91977dc0c110": ["src/L2/L2StandardBridge.sol"],
+    "09c47e3ff486": [
+      "lib/openzeppelin-contracts-v5/contracts/proxy/utils/Initializable.sol"
+    ],
+    "9c9e958c3565": ["src/L2/FeeVault.sol"],
+    "d924c7d7e619": ["src/L2/SequencerFeeVault.sol"],
+    "a35d7df71745": ["contracts/L2/L1Block.sol"],
+    "1ab37e2aa976": ["contracts/libraries/Predeploys.sol"],
+    "84d046d54434": ["contracts/legacy/L1BlockNumber.sol"],
+    "3c88c316abd0": ["interfaces/L2/IOptimismMintableERC721.sol"],
+    "770c54379896": ["interfaces/L1/IL1ERC721Bridge.sol"],
+    "e155426d6c64": ["src/L2/L2ERC721Bridge.sol"],
+    "3358d3568f9e": ["src/L2/L1Block.sol"],
+    "489806367b40": ["src/L2/L2ToL1MessagePasser.sol"],
+    "151aedd16ae1": ["src/L2/OptimismMintableERC721Factory.sol"],
+    "0f375b69efdd": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol"
+    ],
+    "78781819f61c": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol"
+    ],
+    "6fcde4441d60": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol"
+    ],
+    "460b9c96c173": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Enumerable.sol"
+    ],
+    "1dfeefad82be": [
+      "lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721Enumerable.sol"
+    ],
+    "28a668ea2ddf": ["src/L2/OptimismMintableERC721.sol"],
+    "f1bdd43b1338": ["src/L2/OptimismMintableERC721Factory.sol"],
+    "684f0e81cf49": ["interfaces/universal/IStaticERC1967Proxy.sol"],
+    "cc08c6ff2ef8": ["interfaces/legacy/IL1ChugSplashProxy.sol"],
+    "40de3fd40246": ["interfaces/universal/IProxy.sol"],
+    "b277570179e1": ["interfaces/legacy/IL1ChugSplashProxy.sol"],
+    "f8d2ced2582b": ["src/universal/ProxyAdmin.sol"],
+    "80d20dd9cf4f": ["interfaces/universal/IStandardBridge.sol"],
+    "ebc961a8bd34": ["src/libraries/L2ContractsManagerTypes.sol"],
+    "30b1cd8a9829": ["interfaces/L2/IL2ContractsManager.sol"],
+    "92d04530ad32": ["src/L2/L2ProxyAdmin.sol"],
+    "c862a107c9f5": ["src/L2/BaseFeeVault.sol"],
+    "b3e368098e36": ["src/L2/OperatorFeeVault.sol"],
+    "17472ade1182": ["src/vendor/eas/resolver/ISchemaResolver.sol"],
+    "d4e728678634": ["src/vendor/eas/ISchemaRegistry.sol"],
+    "3de3646673a2": ["src/vendor/eas/SchemaRegistry.sol"],
+    "fc415185f728": ["src/vendor/eas/IEAS.sol"],
+    "f8d08e2a2acc": ["src/vendor/eas/Common.sol"],
+    "0ea216a02e21": ["src/vendor/eas/Common.sol"],
+    "18a42fa99a71": ["src/vendor/eas/Common.sol"],
+    "645eef60bab6": [
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol"
+    ],
+    "9f66c14db880": [
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/SignatureChecker.sol"
+    ],
+    "ab78d55912d7": ["src/vendor/eas/eip1271/EIP1271Verifier.sol"],
+    "0db4291c5a24": ["src/libraries/Predeploys.sol"],
+    "4edab668fbaf": ["src/vendor/eas/EAS.sol"],
+    "05412877935f": [
+      "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "GovernanceToken.sol"
+    ],
+    "66c8e899f2a8": [
+      "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "GovernanceToken.sol"
+    ],
+    "54de67b304e2": [
+      "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+      "GovernanceToken.sol"
+    ],
+    "3b4b82adad24": [
+      "@openzeppelin/contracts/governance/utils/IVotes.sol",
+      "GovernanceToken.sol"
+    ],
+    "b9095ff0faf0": [
+      "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+      "GovernanceToken.sol"
+    ],
+    "b19162021373": [
+      "@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol",
+      "GovernanceToken.sol"
+    ],
+    "68c74cd1ad35": [
+      "@openzeppelin/contracts/utils/math/SafeCast.sol",
+      "GovernanceToken.sol"
+    ],
+    "0a15e3746ee5": [
+      "@openzeppelin/contracts/utils/math/Math.sol",
+      "GovernanceToken.sol"
+    ],
+    "53bbf61e8723": [
+      "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol",
+      "GovernanceToken.sol"
+    ],
+    "e493be176894": [
+      "@openzeppelin/contracts/access/Ownable.sol",
+      "GovernanceToken.sol"
+    ],
+    "c4b238f2357a": ["GovernanceToken.sol"],
+    "b257a9431c17": ["contracts/GovernanceToken.sol"],
+    "37dc6f3193e5": ["contracts/MintManager.sol"],
+    "8d64f9dbf7b3": ["src/libraries/Constants.sol"]
+  },
+  "libraryUnits": {
+    "48db7077d4ee": "Safe",
+    "ded673ea29c4": "Safe",
+    "16eb9f2e8752": "Safe",
+    "68dd4bd4433d": "Safe",
+    "1d5fc2d9e00d": "Safe",
+    "95294331afbc": "Safe",
+    "2ec005ea16b3": "Safe",
+    "fd10ad67f878": "Safe",
+    "de59e343d914": "Safe",
+    "37dc539ed622": "Safe",
+    "bc18eb3148bc": "Safe",
+    "bd90fb921f2d": "Safe",
+    "c067b1aa9040": "Safe",
+    "09399b61d7eb": "Safe",
+    "b2400038371b": "Safe",
+    "3e84ad780965": "Safe",
+    "9f1625bb6f8b": "OpenZeppelin",
+    "e565cfa17434": "Solady",
+    "26ad7b61b37b": "OpenZeppelin",
+    "59c1837f9107": "Solady",
+    "ecedf963bc64": "OpenZeppelin",
+    "b0006e2cedea": "OpenZeppelin",
+    "8f7da050ddb2": "OpenZeppelin",
+    "727591669b8c": "solmate",
+    "21c9e76387ed": "OpenZeppelin",
+    "8d8dc0a58b96": "OpenZeppelin",
+    "9c557c702fdd": "OpenZeppelin",
+    "a5d693e781e6": "OpenZeppelin",
+    "65bd70d23455": "OpenZeppelin",
+    "f04119ddc474": "OpenZeppelin",
+    "64b6456f336a": "OpenZeppelin",
+    "d768b8759414": "OpenZeppelin",
+    "9b385480472b": "OpenZeppelin",
+    "f98775a7d0f9": "OpenZeppelin",
+    "6052ff08685e": "OpenZeppelin",
+    "809d3ad2bcb8": "OpenZeppelin",
+    "5cb0721f72f0": "OpenZeppelin",
+    "c6d0c3b96308": "OpenZeppelin",
+    "5c1b98c91663": "OpenZeppelin",
+    "0b07a9c1be22": "OpenZeppelin",
+    "2b1640f289ea": "OpenZeppelin",
+    "86ab20534f15": "OpenZeppelin",
+    "e043a4dd253b": "OpenZeppelin",
+    "38d1718b8fc3": "OpenZeppelin",
+    "85cff3d52895": "OpenZeppelin",
+    "0d3c0f868cae": "OpenZeppelin",
+    "aee6957dba32": "OpenZeppelin",
+    "d60656a5ad24": "OpenZeppelin",
+    "170545296a7e": "OpenZeppelin",
+    "a9f53b5b08f3": "OpenZeppelin",
+    "b95eaa0c5979": "OpenZeppelin",
+    "3f1c67a98ffa": "OpenZeppelin",
+    "571e63d071b4": "OpenZeppelin",
+    "d01239fbce9a": "OpenZeppelin",
+    "d32b62f5fb94": "OpenZeppelin",
+    "3b4df54a2b17": "OpenZeppelin",
+    "4f1674fb5377": "OpenZeppelin",
+    "0d73af18a3a5": "OpenZeppelin",
+    "79806c93e81e": "OpenZeppelin",
+    "c93f4cab4139": "OpenZeppelin",
+    "adcc06043c13": "OpenZeppelin",
+    "efd380ee5f7b": "OpenZeppelin",
+    "1af23c5b7d79": "OpenZeppelin",
+    "70b8a1abd6c2": "OpenZeppelin",
+    "41d6f86c1979": "OpenZeppelin",
+    "150878a81f46": "Safe",
+    "447d1057dc7c": "Safe",
+    "aa97dd1bf3f1": "Safe",
+    "06a60947381e": "Safe",
+    "af0af37b8cfc": "Safe",
+    "f1b466f7c6f6": "Safe",
+    "13e5d12afa8b": "Safe",
+    "844a8fe51e4f": "Safe",
+    "f44a94390330": "Safe",
+    "e213c56fc229": "Safe",
+    "b3dc850565d8": "Safe",
+    "051f4e0bd8fb": "Safe",
+    "d63eef9ff914": "Safe",
+    "6cd3fcc5ec00": "Safe",
+    "d1308f86f627": "Safe",
+    "268c431cb6b0": "Safe",
+    "33c1bc98e249": "OpenZeppelin",
+    "e950fe694422": "OpenZeppelin",
+    "6042dafdc055": "Solady",
+    "73f31dfdee9f": "Solady",
+    "54337a866fb2": "Safe",
+    "7f6263045100": "Solady",
+    "e18db2239a28": "Solady",
+    "09c47e3ff486": "OpenZeppelin",
+    "0f375b69efdd": "OpenZeppelin",
+    "78781819f61c": "OpenZeppelin",
+    "6fcde4441d60": "OpenZeppelin",
+    "460b9c96c173": "OpenZeppelin",
+    "1dfeefad82be": "OpenZeppelin",
+    "645eef60bab6": "OpenZeppelin",
+    "9f66c14db880": "OpenZeppelin",
+    "05412877935f": "OpenZeppelin",
+    "66c8e899f2a8": "OpenZeppelin",
+    "54de67b304e2": "OpenZeppelin",
+    "3b4b82adad24": "OpenZeppelin",
+    "b9095ff0faf0": "OpenZeppelin",
+    "b19162021373": "OpenZeppelin",
+    "68c74cd1ad35": "OpenZeppelin",
+    "0a15e3746ee5": "OpenZeppelin",
+    "53bbf61e8723": "OpenZeppelin",
+    "e493be176894": "OpenZeppelin"
+  },
   "flats": {
     "c71f25285aed5ddb957aee2e65e93cb0983e1b1d200209ad2b58a5235cee1fb9": [
       ["b61f946296f1", 4],

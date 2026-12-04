@@ -3867,6 +3867,520 @@
       "status": "none"
     }
   },
+  "unitPaths": {
+    "021b3f775c4c": ["src/interfaces/ISignatureTransfer.sol"],
+    "02f5dab37117": ["src/EIP712.sol"],
+    "bc141126526e": ["src/interfaces/IERC1271.sol"],
+    "8ba5ffb53834": ["src/libraries/SignatureVerification.sol"],
+    "bf1755ad67f4": ["lib/solmate/src/tokens/ERC20.sol"],
+    "69c2cb66c97f": [
+      "lib/solmate/src/utils/SafeTransferLib.sol",
+      "src/pkgs/universal-router/lib/solmate/src/utils/SafeTransferLib.sol"
+    ],
+    "c2890da6c757": ["src/interfaces/IAllowanceTransfer.sol"],
+    "d4f1bd62acde": ["src/libraries/PermitHash.sol"],
+    "7e6c70ae6d21": ["src/SignatureTransfer.sol"],
+    "808062d40b2a": ["src/libraries/Allowance.sol"],
+    "da4a539f3d95": ["src/AllowanceTransfer.sol"],
+    "5013355428bd": ["src/Permit2.sol"],
+    "05cbf499d954": ["lib/solmate/src/tokens/ERC20.sol"],
+    "34d45d344638": ["src/interfaces/base/IResourceManager.sol"],
+    "e70ddd29b335": ["src/interfaces/base/INonce.sol"],
+    "3496e84b22cc": [
+      "lib/v4-core/src/types/Currency.sol",
+      "src/pkgs/v4-core/src/types/Currency.sol"
+    ],
+    "38890f868cc8": [
+      "lib/v4-core/src/types/Currency.sol",
+      "src/pkgs/v4-core/src/types/Currency.sol"
+    ],
+    "b7db2c7e9a9c": [
+      "lib/v4-core/src/types/Currency.sol",
+      "src/pkgs/v4-core/src/types/Currency.sol"
+    ],
+    "6385a366db1d": [
+      "lib/v4-core/src/types/Currency.sol",
+      "src/pkgs/v4-core/src/types/Currency.sol"
+    ],
+    "ae9aec7381bc": [
+      "lib/v4-core/src/libraries/CustomRevert.sol",
+      "src/pkgs/v4-core/src/libraries/CustomRevert.sol"
+    ],
+    "1620362836e5": [
+      "lib/v4-core/src/interfaces/external/IERC20Minimal.sol",
+      "src/pkgs/v4-core/src/interfaces/external/IERC20Minimal.sol"
+    ],
+    "d868cebabdae": [
+      "lib/v4-core/src/types/Currency.sol",
+      "src/pkgs/v4-core/src/types/Currency.sol"
+    ],
+    "0c300b137a11": ["src/interfaces/ITokenJar.sol"],
+    "e0512e2dd648": ["src/interfaces/IReleaser.sol"],
+    "085378ba2edf": ["lib/solmate/src/auth/Owned.sol"],
+    "c2daa67da28d": ["src/base/ResourceManager.sol"],
+    "acdbeb9b9b53": ["src/base/Nonce.sol"],
+    "4c32fa5ed2a3": ["lib/solmate/src/utils/SafeTransferLib.sol"],
+    "1600ba6ede63": ["src/releasers/ExchangeReleaser.sol"],
+    "3a1ef8b63ef1": ["src/releasers/Firepit.sol"],
+    "3f9d0d854d9c": ["Timelock.sol", "Uni.sol"],
+    "db167b498ad1": ["Timelock.sol"],
+    "855689973a11": ["Uni.sol"],
+    "919501e6934f": [
+      "@uniswap/v3-core/contracts/interfaces/IUniswapV3Factory.sol",
+      "contracts/interfaces/IUniswapV3Factory.sol",
+      "lib/v3-core/contracts/interfaces/IUniswapV3Factory.sol"
+    ],
+    "3eeae8cd598f": ["contracts/interfaces/IUniswapV3PoolDeployer.sol"],
+    "8614d448ca1f": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol"
+    ],
+    "b107006c5152": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol"
+    ],
+    "e2bee84b0de1": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol"
+    ],
+    "86c679d97aab": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol"
+    ],
+    "df7bd0675943": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol"
+    ],
+    "e41c74af84d8": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "src/pkgs/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol"
+    ],
+    "455fbfba58ac": [
+      "@uniswap/v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+      "contracts/interfaces/IUniswapV3Pool.sol",
+      "lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+      "src/pkgs/v3-core/contracts/interfaces/IUniswapV3Pool.sol"
+    ],
+    "5103eec0044e": ["contracts/NoDelegateCall.sol"],
+    "aad491890f36": [
+      "@uniswap/v3-core/contracts/libraries/LowGasSafeMath.sol",
+      "contracts/libraries/LowGasSafeMath.sol"
+    ],
+    "05266917f0d5": [
+      "@uniswap/v3-core/contracts/libraries/SafeCast.sol",
+      "contracts/libraries/SafeCast.sol"
+    ],
+    "d4a2af7bfb0e": [
+      "@uniswap/v3-core/contracts/libraries/TickMath.sol",
+      "contracts/libraries/TickMath.sol"
+    ],
+    "ad44de351743": ["contracts/libraries/LiquidityMath.sol"],
+    "93d9cc12a404": ["contracts/libraries/Tick.sol"],
+    "de7dd3abbbce": ["contracts/libraries/BitMath.sol"],
+    "3f462feb886b": ["contracts/libraries/TickBitmap.sol"],
+    "c345fa76738b": [
+      "@uniswap/v3-core/contracts/libraries/FullMath.sol",
+      "contracts/libraries/FullMath.sol"
+    ],
+    "db4870aea40a": [
+      "@uniswap/v3-core/contracts/libraries/FixedPoint128.sol",
+      "contracts/libraries/FixedPoint128.sol"
+    ],
+    "71939b50b567": ["contracts/libraries/Position.sol"],
+    "ea9e8e52b91e": ["contracts/libraries/Oracle.sol"],
+    "4afb833fe729": ["contracts/interfaces/IERC20Minimal.sol"],
+    "31a8cc41b835": [
+      "@uniswap/v3-core/contracts/libraries/FixedPoint96.sol",
+      "contracts/libraries/FixedPoint96.sol"
+    ],
+    "5024ee9859f6": ["contracts/libraries/UnsafeMath.sol"],
+    "90ad2da4d98a": ["contracts/libraries/SqrtPriceMath.sol"],
+    "ce6036b55095": [
+      "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3MintCallback.sol",
+      "contracts/interfaces/callback/IUniswapV3MintCallback.sol"
+    ],
+    "9a01ec21b4fa": ["contracts/libraries/TransferHelper.sol"],
+    "b449550ce0af": ["contracts/libraries/SwapMath.sol"],
+    "60015c6fa2ba": [
+      "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+      "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+      "src/pkgs/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol"
+    ],
+    "a724e854e1b5": [
+      "contracts/interfaces/callback/IUniswapV3FlashCallback.sol"
+    ],
+    "0899f3769dd6": ["contracts/UniswapV3Pool.sol"],
+    "012c0ce9dbfd": ["contracts/UniswapV3PoolDeployer.sol"],
+    "79a488dde187": ["contracts/UniswapV3Factory.sol"],
+    "752560edce43": ["contracts/GovernorBravoInterfaces.sol"],
+    "1a7a08a41f9f": ["contracts/GovernorBravoInterfaces.sol"],
+    "0f2a047e34f1": ["contracts/GovernorBravoDelegator.sol"],
+    "87c8ad0dab2a": ["contracts/GovernorBravoInterfaces.sol"],
+    "d880642aaa86": ["contracts/GovernorBravoInterfaces.sol"],
+    "efdedd2ccbb6": ["contracts/GovernorBravoInterfaces.sol"],
+    "c09741b22c51": ["contracts/GovernorBravoDelegate.sol"],
+    "717995f719a1": [
+      "src/pkgs/universal-router/contracts/interfaces/IUniversalRouter.sol"
+    ],
+    "e730ab060eed": [
+      "src/pkgs/universal-router/lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+    ],
+    "cfd9b1798641": [
+      "@uniswap/v3-periphery/contracts/interfaces/external/IWETH9.sol",
+      "contracts/interfaces/external/IWETH9.sol",
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/external/IWETH9.sol"
+    ],
+    "ef0267624314": ["src/pkgs/permit2/src/interfaces/IEIP712.sol"],
+    "7cf036119eef": ["src/pkgs/permit2/src/interfaces/ISignatureTransfer.sol"],
+    "1808a305639e": ["src/pkgs/permit2/src/interfaces/IAllowanceTransfer.sol"],
+    "082aef68ad3f": ["src/pkgs/permit2/src/interfaces/IPermit2.sol"],
+    "9c14998efdbd": [
+      "src/pkgs/universal-router/contracts/modules/PaymentsImmutables.sol"
+    ],
+    "eeddebe4e52a": [
+      "src/pkgs/universal-router/lib/solmate/src/tokens/ERC20.sol"
+    ],
+    "e51fe52c3c9f": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/BipsLibrary.sol"
+    ],
+    "6cdf180828d9": [
+      "src/pkgs/universal-router/contracts/libraries/Constants.sol"
+    ],
+    "ff4da44d17a2": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/ActionConstants.sol"
+    ],
+    "6c5b39353cbf": [
+      "src/pkgs/universal-router/contracts/modules/Payments.sol"
+    ],
+    "e7ea5a3a68e8": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/UniswapImmutables.sol"
+    ],
+    "e8029bc16123": ["src/pkgs/permit2/src/libraries/SafeCast160.sol"],
+    "89c7b467ce40": [
+      "src/pkgs/universal-router/contracts/modules/Permit2Payments.sol"
+    ],
+    "338dd97e6505": [
+      "@uniswap/v2-core/contracts/interfaces/IUniswapV2Pair.sol",
+      "src/pkgs/v2-core/contracts/interfaces/IUniswapV2Pair.sol"
+    ],
+    "171dfeda963d": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v2/UniswapV2Library.sol"
+    ],
+    "a3f9a421d7eb": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v2/V2SwapRouter.sol"
+    ],
+    "d9779b26ea7d": ["src/pkgs/v4-core/src/types/PoolId.sol"],
+    "f8d7c3cdea7f": ["src/pkgs/v4-core/src/interfaces/IProtocolFees.sol"],
+    "f3da1b39a64b": [
+      "src/pkgs/v4-core/src/interfaces/external/IERC6909Claims.sol"
+    ],
+    "32868b9d1646": ["src/pkgs/v4-core/src/interfaces/IExtsload.sol"],
+    "6880a34d96c3": ["src/pkgs/v4-core/src/interfaces/IExttload.sol"],
+    "e08d1c1a2eed": ["src/pkgs/v4-core/src/libraries/SafeCast.sol"],
+    "3653bab5b572": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "3ff805bb4450": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "3e6f203efb69": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "c1f0dd571ba0": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "3976db5a24b9": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "87ab0f8757e3": ["src/pkgs/v4-core/src/types/BalanceDelta.sol"],
+    "20d1f7902155": ["src/pkgs/v4-core/src/interfaces/IPoolManager.sol"],
+    "2838410a2c2d": ["src/pkgs/v4-core/src/interfaces/IHooks.sol"],
+    "bf71df1a681b": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IImmutableState.sol"
+    ],
+    "2333fc833fd1": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/PathKey.sol"
+    ],
+    "f9d502f7c84e": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IV4Router.sol"
+    ],
+    "f9bcb55705ab": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/CalldataDecoder.sol"
+    ],
+    "6b6e8555eaca": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v3/BytesLib.sol"
+    ],
+    "a857511a6247": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v3/V3Path.sol"
+    ],
+    "bb75b7252f4e": [
+      "src/pkgs/universal-router/contracts/libraries/MaxInputAmount.sol"
+    ],
+    "e246596addd0": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v3/V3SwapRouter.sol"
+    ],
+    "d65413113711": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/base/ImmutableState.sol"
+    ],
+    "e9845d254956": [
+      "src/pkgs/v4-core/src/interfaces/callback/IUnlockCallback.sol"
+    ],
+    "ec680b890986": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/base/SafeCallback.sol"
+    ],
+    "a402a28fc346": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/base/BaseActionsRouter.sol"
+    ],
+    "f35e7b53d478": ["src/pkgs/v4-core/src/libraries/CurrencyReserves.sol"],
+    "38968a362cab": ["src/pkgs/v4-core/src/libraries/NonzeroDeltaCount.sol"],
+    "0d61da2b0589": ["src/pkgs/v4-core/src/libraries/Lock.sol"],
+    "9fbc0d4be25f": [
+      "src/pkgs/v4-core/src/libraries/TransientStateLibrary.sol"
+    ],
+    "8b13b9919bdf": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/base/DeltaResolver.sol"
+    ],
+    "07c990bd2f42": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/Actions.sol"
+    ],
+    "98cad1a20c89": ["src/pkgs/v4-core/src/libraries/BitMath.sol"],
+    "55a53b12b5d9": ["src/pkgs/v4-core/src/libraries/TickMath.sol"],
+    "65a282ac4b54": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/V4Router.sol"
+    ],
+    "3dd14e2e90fd": [
+      "src/pkgs/universal-router/contracts/modules/uniswap/v4/V4SwapRouter.sol"
+    ],
+    "beaa3f82e068": [
+      "@uniswap/v3-periphery/contracts/interfaces/IPoolInitializer.sol",
+      "contracts/interfaces/IPoolInitializer.sol",
+      "src/pkgs/universal-router/lib/v3-periphery/contracts/interfaces/IPoolInitializer.sol"
+    ],
+    "fcf64d744ef9": [
+      "@uniswap/v3-periphery/contracts/interfaces/IPeripheryPayments.sol",
+      "contracts/interfaces/IPeripheryPayments.sol",
+      "src/pkgs/universal-router/lib/v3-periphery/contracts/interfaces/IPeripheryPayments.sol"
+    ],
+    "2bd97b603d69": [
+      "@uniswap/v3-periphery/contracts/interfaces/IPeripheryImmutableState.sol",
+      "contracts/interfaces/IPeripheryImmutableState.sol",
+      "src/pkgs/universal-router/lib/v3-periphery/contracts/interfaces/IPeripheryImmutableState.sol"
+    ],
+    "f98775a7d0f9": [
+      "@openzeppelin/contracts/introspection/IERC165.sol",
+      "lib/oz-v4.7.0/contracts/utils/introspection/IERC165.sol"
+    ],
+    "6052ff08685e": ["lib/oz-v4.7.0/contracts/token/ERC721/IERC721.sol"],
+    "0f375b69efdd": [
+      "lib/oz-v4.7.0/contracts/token/ERC721/extensions/IERC721Metadata.sol"
+    ],
+    "460b9c96c173": [
+      "lib/oz-v4.7.0/contracts/token/ERC721/extensions/IERC721Enumerable.sol"
+    ],
+    "9e8c542ee11f": [
+      "@uniswap/v3-periphery/contracts/interfaces/IERC721Permit.sol",
+      "contracts/interfaces/IERC721Permit.sol",
+      "src/pkgs/universal-router/lib/v3-periphery/contracts/interfaces/IERC721Permit.sol"
+    ],
+    "cd23b102fb09": [
+      "@uniswap/v3-periphery/contracts/interfaces/INonfungiblePositionManager.sol",
+      "contracts/interfaces/INonfungiblePositionManager.sol",
+      "src/pkgs/universal-router/lib/v3-periphery/contracts/interfaces/INonfungiblePositionManager.sol"
+    ],
+    "e15413b9a9e5": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/libraries/PositionInfoLibrary.sol"
+    ],
+    "8d85cdcb2ea7": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/ISubscriber.sol"
+    ],
+    "12a17b2f1668": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/INotifier.sol"
+    ],
+    "c607e24006d3": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IERC721Permit_v4.sol"
+    ],
+    "728213b4631e": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IEIP712_v4.sol"
+    ],
+    "0213f0b7e63d": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IMulticall_v4.sol"
+    ],
+    "b2fe25f717a3": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IPoolInitializer_v4.sol"
+    ],
+    "18053efa55e8": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IUnorderedNonce.sol"
+    ],
+    "73d5e7c743d1": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IPermit2Forwarder.sol"
+    ],
+    "e32bc09ce39e": [
+      "src/pkgs/universal-router/lib/v4-periphery/src/interfaces/IPositionManager.sol"
+    ],
+    "e643ceec65cf": [
+      "src/pkgs/universal-router/contracts/modules/MigratorImmutables.sol"
+    ],
+    "f54a78682038": [
+      "src/pkgs/universal-router/contracts/modules/V3ToV4Migrator.sol"
+    ],
+    "2a0f525eed5e": [
+      "src/pkgs/universal-router/contracts/libraries/Locker.sol"
+    ],
+    "1384be80bdf1": [
+      "src/pkgs/universal-router/contracts/libraries/Commands.sol"
+    ],
+    "1702238ec5a9": ["src/pkgs/universal-router/contracts/base/Dispatcher.sol"],
+    "ea3ce8b03b3d": ["src/pkgs/universal-router/contracts/UniversalRouter.sol"],
+    "9e776d7c8a79": ["contracts/interfaces/IV2SwapRouter.sol"],
+    "fa28dce21142": ["contracts/interfaces/IV3SwapRouter.sol"],
+    "6220cc78f8a2": ["contracts/interfaces/IApproveAndCall.sol"],
+    "d3ea30662807": [
+      "@uniswap/v3-periphery/contracts/interfaces/IMulticall.sol",
+      "contracts/interfaces/IMulticall.sol"
+    ],
+    "804ae9f8790a": ["contracts/interfaces/IMulticallExtended.sol"],
+    "ed9bc2986afc": [
+      "@uniswap/v3-periphery/contracts/interfaces/ISelfPermit.sol",
+      "contracts/interfaces/ISelfPermit.sol"
+    ],
+    "62aeef498c71": ["contracts/interfaces/ISwapRouter02.sol"],
+    "2d3ff1843615": ["contracts/interfaces/IImmutableState.sol"],
+    "960bb881fcdb": ["contracts/base/ImmutableState.sol"],
+    "22b6bc34f5ca": ["contracts/interfaces/IPeripheryPaymentsExtended.sol"],
+    "9c1f332f77a3": [
+      "@uniswap/v3-periphery/contracts/interfaces/IPeripheryPaymentsWithFee.sol",
+      "contracts/interfaces/IPeripheryPaymentsWithFee.sol"
+    ],
+    "6885cfb89df9": [
+      "contracts/interfaces/IPeripheryPaymentsWithFeeExtended.sol"
+    ],
+    "95ecd4eddd10": [
+      "@uniswap/v3-periphery/contracts/base/PeripheryImmutableState.sol",
+      "contracts/base/PeripheryImmutableState.sol"
+    ],
+    "756a24936234": ["@openzeppelin/contracts/token/ERC20/IERC20.sol"],
+    "87f8d353251c": [
+      "@uniswap/v3-periphery/contracts/libraries/TransferHelper.sol",
+      "contracts/libraries/TransferHelper.sol"
+    ],
+    "5c7491e76d37": [
+      "@uniswap/v3-periphery/contracts/base/PeripheryPayments.sol"
+    ],
+    "4a63bde82807": ["contracts/base/PeripheryPaymentsExtended.sol"],
+    "4ff8e576728b": [
+      "@uniswap/v3-periphery/contracts/base/PeripheryPaymentsWithFee.sol",
+      "contracts/base/PeripheryPaymentsWithFee.sol"
+    ],
+    "6a461f8ca403": ["contracts/base/PeripheryPaymentsWithFeeExtended.sol"],
+    "dc9af2a56ce9": ["contracts/libraries/UniswapV2Library.sol"],
+    "0441ac0ae45a": ["contracts/libraries/Constants.sol"],
+    "71d1cc0b672c": ["contracts/V2SwapRouter.sol"],
+    "1b79f24492ce": ["contracts/interfaces/IOracleSlippage.sol"],
+    "7282fbe2833b": [
+      "@uniswap/v3-periphery/contracts/base/BlockTimestamp.sol",
+      "contracts/base/BlockTimestamp.sol"
+    ],
+    "e400903a5742": [
+      "@uniswap/v3-periphery/contracts/libraries/BytesLib.sol",
+      "contracts/libraries/BytesLib.sol"
+    ],
+    "e8885accd552": ["@uniswap/v3-periphery/contracts/libraries/Path.sol"],
+    "a4124bbf80de": [
+      "@uniswap/v3-periphery/contracts/libraries/PoolAddress.sol",
+      "contracts/libraries/PoolAddress.sol"
+    ],
+    "ecdf747798ff": [
+      "@uniswap/v3-periphery/contracts/libraries/OracleLibrary.sol"
+    ],
+    "37b0dbb1441d": ["contracts/base/OracleSlippage.sol"],
+    "7e790b9034c2": [
+      "@uniswap/v3-periphery/contracts/libraries/CallbackValidation.sol",
+      "contracts/libraries/CallbackValidation.sol"
+    ],
+    "52c595b90978": ["contracts/V3SwapRouter.sol"],
+    "940c8fe1ca43": ["@openzeppelin/contracts/token/ERC721/IERC721.sol"],
+    "f2e49a145e0d": [
+      "@openzeppelin/contracts/token/ERC721/IERC721Metadata.sol"
+    ],
+    "66b998e3b888": [
+      "@openzeppelin/contracts/token/ERC721/IERC721Enumerable.sol"
+    ],
+    "31e62c3700db": ["contracts/base/ApproveAndCall.sol"],
+    "035bd6b5e1ee": ["@uniswap/v3-periphery/contracts/base/Multicall.sol"],
+    "e36328dffc44": [
+      "@uniswap/v3-periphery/contracts/base/PeripheryValidation.sol",
+      "contracts/base/PeripheryValidation.sol"
+    ],
+    "922dc01600fd": ["contracts/base/PeripheryValidationExtended.sol"],
+    "9d08207c2552": ["contracts/base/MulticallExtended.sol"],
+    "8bbdc5d6ef3d": ["@openzeppelin/contracts/drafts/IERC20Permit.sol"],
+    "48441324a717": [
+      "@uniswap/v3-periphery/contracts/interfaces/external/IERC20PermitAllowed.sol",
+      "contracts/interfaces/external/IERC20PermitAllowed.sol"
+    ],
+    "4664291b7820": [
+      "@uniswap/v3-periphery/contracts/base/SelfPermit.sol",
+      "contracts/base/SelfPermit.sol"
+    ],
+    "36ee06c092a7": ["contracts/SwapRouter02.sol"],
+    "0231771c1ce5": ["contracts/base/Multicall.sol"],
+    "f04119ddc474": ["@openzeppelin/contracts/utils/Context.sol"],
+    "b0c2d6c6c5ad": ["@openzeppelin/contracts/introspection/ERC165.sol"],
+    "724791df245a": ["@openzeppelin/contracts/math/SafeMath.sol"],
+    "9f1625bb6f8b": ["@openzeppelin/contracts/utils/Address.sol"],
+    "3db0a87d5ccf": ["@openzeppelin/contracts/utils/EnumerableSet.sol"],
+    "58b33abca503": ["@openzeppelin/contracts/utils/EnumerableMap.sol"],
+    "06313a041463": ["@openzeppelin/contracts/utils/Strings.sol"],
+    "4af1c95664fc": [
+      "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+    ],
+    "d1212597348d": ["@openzeppelin/contracts/token/ERC721/ERC721.sol"],
+    "1c61dc9bf092": ["contracts/libraries/ChainId.sol"],
+    "b0a377b19c85": ["contracts/interfaces/external/IERC1271.sol"],
+    "aaba7035c139": ["contracts/base/ERC721Permit.sol"],
+    "e8895f6d2b4b": ["contracts/base/PoolInitializer.sol"],
+    "fe33a7eef35b": ["contracts/base/PeripheryPayments.sol"],
+    "e53bc1dc3e2c": ["contracts/libraries/LiquidityAmounts.sol"],
+    "a6a54bdc01b1": ["contracts/base/LiquidityManagement.sol"],
+    "4a8615d13939": ["contracts/libraries/PositionKey.sol"],
+    "1c9e6d49832e": [
+      "contracts/interfaces/INonfungibleTokenPositionDescriptor.sol"
+    ],
+    "94298f0647be": ["contracts/NonfungiblePositionManager.sol"],
+    "acbe97526d13": ["contracts/interfaces/ISwapRouter.sol"],
+    "68a1ec830a52": ["contracts/libraries/Path.sol"],
+    "51d2bec1333b": ["contracts/SwapRouter.sol"],
+    "31847c866d87": ["src/interfaces/IV3OpenFeeAdapter.sol"],
+    "063095b611fd": ["src/libraries/ArrayLib.sol"],
+    "ab3346991935": ["src/feeAdapters/V3OpenFeeAdapter.sol"],
+    "b1b74e1f9c50": ["src/TokenJar.sol"]
+  },
+  "libraryUnits": {
+    "bf1755ad67f4": "solmate",
+    "69c2cb66c97f": "solmate",
+    "05cbf499d954": "solmate",
+    "085378ba2edf": "solmate",
+    "4c32fa5ed2a3": "solmate",
+    "e730ab060eed": "OpenZeppelin",
+    "eeddebe4e52a": "solmate",
+    "f98775a7d0f9": "OpenZeppelin",
+    "756a24936234": "OpenZeppelin",
+    "940c8fe1ca43": "OpenZeppelin",
+    "f2e49a145e0d": "OpenZeppelin",
+    "66b998e3b888": "OpenZeppelin",
+    "8bbdc5d6ef3d": "OpenZeppelin",
+    "f04119ddc474": "OpenZeppelin",
+    "b0c2d6c6c5ad": "OpenZeppelin",
+    "724791df245a": "OpenZeppelin",
+    "9f1625bb6f8b": "OpenZeppelin",
+    "3db0a87d5ccf": "OpenZeppelin",
+    "58b33abca503": "OpenZeppelin",
+    "06313a041463": "OpenZeppelin",
+    "4af1c95664fc": "OpenZeppelin",
+    "d1212597348d": "OpenZeppelin"
+  },
   "flats": {
     "0b9cfea2e127e1512df791e555a0395d7c21d800c5eb5a5e26a5e73c5812f199": [
       ["021b3f775c4c", 4],

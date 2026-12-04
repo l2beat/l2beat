@@ -24,6 +24,7 @@ import type {
 } from '~/server/features/audits/types'
 import { cn } from '~/utils/cn'
 import { AuditedUnitsLine } from './AuditedUnitsLine'
+import { NotCountedUnitsLine } from './NotCountedUnitsLine'
 import { UnitRow } from './UnitRow'
 
 interface Props {
@@ -31,19 +32,27 @@ interface Props {
   contracts: AuditsContractEntry[]
   /** How the reports are read; only for projects with a scope. */
   reading?: AuditReading
+  /** Collapse library code and leave it out of each contract's coverage. */
+  hideLibraries?: boolean
 }
 
 /**
  * One collapsible row per deployed contract, expanding to its verified
  * sources (proxy and implementations) and their units. Unaudited and
  * differing units come first as full rows; units identical to audited code
- * are listed compactly by name. Filtering by unit name is local state.
+ * are listed compactly by name; units that are not counted are collapsed
+ * into one line. Filtering by unit name is local state.
  */
 function anchorOf(contract: AuditsContractEntry): string {
   return contractAnchorId(contract.chain, contract.shortAddress)
 }
 
-export function ContractCoverageList({ slug, contracts, reading }: Props) {
+export function ContractCoverageList({
+  slug,
+  contracts,
+  reading,
+  hideLibraries = false,
+}: Props) {
   const [search, setSearch] = useState('')
   const [open, setOpen] = useState<Set<string>>(() => new Set())
   const needle = search.trim().toLowerCase()
@@ -136,6 +145,10 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
           ).length
           const findingIds = collectFindingIds(allUnits)
           const isProxy = contract.sources.some((s) => s.role === 'proxy')
+          const { lines } = hideLibraries
+            ? contract.projectCodeCoverage
+            : contract.coverage
+          const noCountedCode = hideLibraries && contract.libraryOnly
           return (
             <div
               key={key}
@@ -171,6 +184,20 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
                         no source
                       </span>
                     )}
+                    {contract.libraryOnly && (
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span className="whitespace-nowrap rounded border border-divider px-1 font-medium text-[10px] text-secondary uppercase">
+                            library only
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent className="max-w-[320px]">
+                          Every counted unit of this contract is code of a
+                          well-known external library. It is left out of the
+                          numbers on the project's code only.
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
                     {majorFindingUnits > 0 && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -198,17 +225,17 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
                   </div>
                 </div>
                 <div className="max-md:hidden">
-                  {!contract.noSource && (
+                  {!contract.noSource && !noCountedCode && (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div>
-                          <LineCoverageBar lines={contract.coverage.lines} />
+                          <LineCoverageBar lines={lines} />
                         </div>
                       </TooltipTrigger>
                       <TooltipContent>
                         <LineCoverageTooltipContent
-                          lines={contract.coverage.lines}
-                          countsVendor={reading !== undefined}
+                          lines={lines}
+                          projectCodeOnly={hideLibraries}
                         />
                       </TooltipContent>
                     </Tooltip>
@@ -217,18 +244,16 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
                 <div className="text-right text-xs max-md:hidden">
                   {contract.noSource ? (
                     <span className="text-secondary">unverified bytecode</span>
+                  ) : noCountedCode ? (
+                    <span className="text-secondary">library code only</span>
                   ) : (
                     <>
                       <span className="font-medium">
-                        {formatShare(
-                          contract.coverage.lines.covered,
-                          contract.coverage.lines.total,
-                        )}{' '}
-                        covered
+                        {formatShare(lines.covered, lines.total)} covered
                       </span>
                       <span className="ml-2 text-secondary">
-                        {formatInteger(contract.coverage.lines.covered)}/
-                        {formatInteger(contract.coverage.lines.total)} lines
+                        {formatInteger(lines.covered)}/
+                        {formatInteger(lines.total)} lines
                       </span>
                     </>
                   )}
@@ -245,7 +270,10 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
                   )}
                   {sources.map(({ source, units }) => {
                     if (units.length === 0) return null
-                    const { rows, audited } = groupUnitsForDisplay(units)
+                    const { rows, audited, notCounted } = groupUnitsForDisplay(
+                      units,
+                      hideLibraries,
+                    )
                     return (
                       <div key={source.address}>
                         <div className="flex flex-wrap items-baseline gap-x-3 bg-surface-secondary px-3 py-1.5 text-xs">
@@ -275,6 +303,11 @@ export function ContractCoverageList({ slug, contracts, reading }: Props) {
                           />
                         ))}
                         <AuditedUnitsLine units={audited} />
+                        <NotCountedUnitsLine
+                          slug={slug}
+                          units={notCounted}
+                          reading={reading}
+                        />
                       </div>
                     )
                   })}

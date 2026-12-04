@@ -3951,6 +3951,453 @@
       "covered": 648
     }
   },
+  "unitPaths": {
+    "60ede42d4490": ["script/deploy/HonkVerifier.sol"],
+    "22fb8ae5b1ae": ["script/deploy/HonkVerifier.sol"],
+    "a71c051041d9": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/reward-boost/RewardBooster.sol",
+      "src/core/reward-boost/RewardBooster.sol"
+    ],
+    "f870caca1701": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "7e1fa856bc5f": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "13ba900d72e0": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "eefe898dbc7d": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "1991df21f4be": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "7ce5410e6b9b": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "9ad1495848b6": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "53bd2864a5a8": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "42fb3a072cf5": ["src/core/reward-boost/RewardBooster.sol"],
+    "a1ed768de02b": [
+      "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol"
+    ],
+    "64fecd329377": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "8d11a696cbf8": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "892246b03e79": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "5238708147b3": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "7b188f7e6a79": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "8cc2a5795b58": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "eb515a898ac2": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "1fa3a0900a64": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "2110e29aba10": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "263d383b45ae": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "d1cd285da94b": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "c12c1b03d1eb": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "ca2b9400e554": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "241c29092124": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "df4e899bb231": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "e0b508d99109": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/shared/libraries/TimeMath.sol",
+      "src/shared/libraries/TimeMath.sol"
+    ],
+    "f1b786366047": ["src/shared/libraries/CompressedTimeMath.sol"],
+    "62a1e2badf10": ["src/core/interfaces/IValidatorSelection.sol"],
+    "165074b2dcaf": ["src/governance/interfaces/IEmpire.sol"],
+    "a06a97752192": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/HatchMath.sol",
+      "src/core/libraries/HatchMath.sol"
+    ],
+    "3331c6c632ca": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/HatchMath.sol",
+      "src/core/libraries/HatchMath.sol"
+    ],
+    "32112fc74f3b": ["src/core/interfaces/IEscapeHatch.sol"],
+    "dd4a1f28d9c8": ["src/core/interfaces/IEscapeHatch.sol"],
+    "1b18b17b7de0": ["src/core/interfaces/IValidatorSelection.sol"],
+    "a9c82fbc73d8": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "da302801fe67": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "dc5a287f86ab": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "9005ac959bda": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "e996358fa881": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "951f791a4bc2": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "974d17ba61c9": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "f2933da2f16b": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/SlashRoundLib.sol",
+      "src/core/libraries/SlashRoundLib.sol"
+    ],
+    "0c3db8e8788b": ["src/core/libraries/Errors.sol"],
+    "eb9e54433d2a": [
+      "lib/openzeppelin-contracts/contracts/utils/Panic.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/Panic.sol"
+    ],
+    "e452e90ca218": [
+      "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+    ],
+    "5801f970036e": ["src/core/reward-boost/RewardBooster.sol"],
+    "11a266636eff": ["src/core/libraries/TimeLib.sol"],
+    "f4f354424b7c": [
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol"
+    ],
+    "b7e470aa4499": ["src/shared/libraries/SignatureLib.sol"],
+    "978c3451ca8d": ["src/core/libraries/rollup/CoordinationSignatureLib.sol"],
+    "a3b6f777c5ad": ["src/core/libraries/rollup/AttestationLib.sol"],
+    "d79e5038d2f3": ["src/core/libraries/compressed-data/fees/FeeStructs.sol"],
+    "efc06fb4d1f1": ["src/core/libraries/compressed-data/Tips.sol"],
+    "96e217d9b9c0": ["src/core/libraries/compressed-data/CheckpointLog.sol"],
+    "e730ab060eed": [
+      "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+    ],
+    "bf1e6b11fc8d": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/DataStructures.sol",
+      "src/core/libraries/DataStructures.sol"
+    ],
+    "bfa0b41d1854": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/messagebridge/IInbox.sol",
+      "src/core/interfaces/messagebridge/IInbox.sol"
+    ],
+    "ed7f1e682c82": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/compressed-data/fees/FeeConfig.sol",
+      "src/core/libraries/compressed-data/fees/FeeConfig.sol"
+    ],
+    "d935d55ad8d5": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/compressed-data/fees/FeeConfig.sol",
+      "src/core/libraries/compressed-data/fees/FeeConfig.sol"
+    ],
+    "68779d2b7dce": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/IRollup.sol",
+      "src/core/interfaces/IRollup.sol"
+    ],
+    "99c720498edf": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/governance/interfaces/IRegistry.sol",
+      "src/governance/interfaces/IRegistry.sol"
+    ],
+    "8c93ac3dc245": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/governance/interfaces/IRewardDistributor.sol",
+      "src/governance/interfaces/IRewardDistributor.sol"
+    ],
+    "e02e162c77e9": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/messagebridge/IOutbox.sol",
+      "src/core/interfaces/messagebridge/IOutbox.sol"
+    ],
+    "77c91093cc8b": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/IVerifier.sol",
+      "src/core/interfaces/IVerifier.sol"
+    ],
+    "ca9ed2069da5": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/IRollup.sol",
+      "src/core/interfaces/IRollup.sol"
+    ],
+    "e6c4061572a5": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/interfaces/IFeeJuicePortal.sol",
+      "src/core/interfaces/IFeeJuicePortal.sol"
+    ],
+    "009e77a9cf32": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/ConstantsGen.sol",
+      "src/core/libraries/ConstantsGen.sol"
+    ],
+    "4c76a9ff8e4c": ["src/core/libraries/rollup/FieldLib.sol"],
+    "6c520d43cfa7": ["src/core/libraries/rollup/STFLib.sol"],
+    "684cb89721da": [
+      "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+    ],
+    "ba18d750e681": [
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol"
+    ],
+    "f555a7706b9d": [
+      "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+    ],
+    "2596672c34cf": [
+      "lib/openzeppelin-contracts/contracts/utils/structs/BitMaps.sol"
+    ],
+    "b51d1eddb3e3": ["src/core/libraries/rollup/RewardLib.sol"],
+    "f8f04fd651e0": ["src/core/libraries/rollup/RewardLib.sol"],
+    "a6d7568d470d": [
+      "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+    ],
+    "15bb2ebdffb9": [
+      "lib/openzeppelin-contracts/contracts/utils/structs/Checkpoints.sol"
+    ],
+    "e15fae7e3a24": [
+      "lib/openzeppelin-contracts/contracts/utils/TransientSlot.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/TransientSlot.sol"
+    ],
+    "243ba84ebc5a": [
+      "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+    ],
+    "17b2fa77c49d": ["src/core/libraries/StakingQueue.sol"],
+    "7b8f1bb1765a": ["src/governance/libraries/compressed-data/Ballot.sol"],
+    "eb89808c392d": ["src/governance/interfaces/IPayload.sol"],
+    "cdcfb0473aee": ["src/governance/libraries/compressed-data/Proposal.sol"],
+    "023c99ea7c6b": ["src/governance/libraries/ProposalLib.sol"],
+    "a2ad74296a0d": [
+      "src/core/libraries/compressed-data/StakingQueueConfig.sol"
+    ],
+    "6d944e2ce127": ["src/governance/interfaces/IGovernance.sol"],
+    "bd8af08caf35": ["src/governance/libraries/CheckpointedUintLib.sol"],
+    "f02ca608c7c9": ["src/governance/Governance.sol"],
+    "d78b3ed7ec73": ["src/governance/GSE.sol"],
+    "77ea4f2839c5": ["src/governance/GSE.sol"],
+    "bb24b365b687": [
+      "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+    ],
+    "31e42eba5b0a": [
+      "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+    ],
+    "6ea232651c72": ["src/governance/interfaces/IBn254LibWrapper.sol"],
+    "b4a0691d8abe": ["src/shared/libraries/BN254Lib.sol"],
+    "171d5461997b": ["src/governance/Bn254LibWrapper.sol"],
+    "2d98fe65ac00": ["src/governance/libraries/AddressSnapshotLib.sol"],
+    "534921f91550": ["src/governance/libraries/DepositDelegationLib.sol"],
+    "647dde5b3f58": ["src/governance/GSE.sol"],
+    "5adeaf508ac8": ["src/governance/GSE.sol"],
+    "e43243b77c2b": ["src/core/interfaces/ISlasher.sol"],
+    "598e0407bba6": ["src/core/slashing/Slasher.sol"],
+    "5e6ccb107f0c": ["src/core/interfaces/IStaking.sol"],
+    "9a482ed87104": ["src/governance/interfaces/IEmpire.sol"],
+    "436f5cdc2d52": ["src/governance/interfaces/IGovernanceProposer.sol"],
+    "4f1674fb5377": [
+      "lib/openzeppelin-contracts/contracts/interfaces/IERC5267.sol"
+    ],
+    "ed25952f120e": [
+      "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+    ],
+    "4bcc576af38c": [
+      "lib/openzeppelin-contracts/contracts/utils/ShortStrings.sol"
+    ],
+    "ecccefa39d54": [
+      "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+    ],
+    "136bafeaf3ca": ["lib/openzeppelin-contracts/contracts/utils/Strings.sol"],
+    "30dfd0bf4e73": [
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/MessageHashUtils.sol"
+    ],
+    "84e56c4762be": [
+      "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol"
+    ],
+    "3d3f3d908f1e": ["src/governance/proposer/EmpireBase.sol"],
+    "e7524af4fcb0": ["src/governance/interfaces/IProposerPayload.sol"],
+    "c6cdf6f948c8": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/governance/interfaces/IRegistry.sol",
+      "src/governance/interfaces/IRegistry.sol"
+    ],
+    "644b84d03028": ["src/governance/GSEPayload.sol"],
+    "db88cb191641": ["src/governance/proposer/GovernanceProposer.sol"],
+    "a5ada04a2ce7": ["src/core/libraries/rollup/StakingLib.sol"],
+    "80a31804f0df": ["src/core/libraries/crypto/SampleLib.sol"],
+    "940020c39208": ["src/core/libraries/rollup/ValidatorSelectionLib.sol"],
+    "598fd7a47f3d": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/crypto/Hash.sol",
+      "src/core/libraries/crypto/Hash.sol"
+    ],
+    "2584d9fd6f30": ["src/core/libraries/rollup/ProposedHeaderLib.sol"],
+    "b3ad43537d50": ["src/core/libraries/rollup/BlobLib.sol"],
+    "4abfcc206cd4": ["src/core/libraries/rollup/EpochProofLib.sol"],
+    "a6dcbe54d9bc": ["src/core/libraries/compressed-data/fees/FeeConfig.sol"],
+    "17e415aa156e": ["src/core/libraries/compressed-data/fees/FeeStructs.sol"],
+    "13198b23ab88": ["src/core/libraries/compressed-data/fees/FeeConfig.sol"],
+    "667143727f68": ["src/core/libraries/rollup/FeeLib.sol"],
+    "85eb0004d833": ["src/core/libraries/rollup/ProposeLib.sol"],
+    "fa9cc4c257a0": ["src/core/libraries/rollup/RollupOperationsExtLib.sol"],
+    "ddf0e3817b55": ["lib/openzeppelin-contracts/contracts/utils/Errors.sol"],
+    "ed45c021b6bb": ["lib/openzeppelin-contracts/contracts/utils/Create2.sol"],
+    "eaafae4a5d71": ["lib/openzeppelin-contracts/contracts/proxy/Clones.sol"],
+    "86d8d3b84fb4": ["src/periphery/SlashPayloadCloneable.sol"],
+    "6c2039de365e": ["src/core/libraries/crypto/MerkleLib.sol"],
+    "216630140d41": ["src/core/messagebridge/Outbox.sol"],
+    "5afadb22e226": ["src/core/messagebridge/FeeJuicePortal.sol"],
+    "31b74aff65b6": ["src/core/libraries/crypto/FrontierLib.sol"],
+    "9186d354b480": ["src/core/messagebridge/Inbox.sol"],
+    "abbd7aac31d7": ["src/core/libraries/SlashRoundLib.sol"],
+    "773ab2e838bf": ["src/core/libraries/SlashPayloadLib.sol"],
+    "479186b328cd": ["src/core/slashing/SlashingProposer.sol"],
+    "620ceb6953e3": ["src/governance/libraries/Errors.sol"],
+    "db1a97ec3267": ["src/governance/libraries/CheckpointedUintLib.sol"],
+    "93049fc2b900": ["src/governance/libraries/DepositDelegationLib.sol"],
+    "1c8b0bed2165": ["src/governance/GSE.sol"],
+    "a6a375dd83bb": ["src/governance/GSE.sol"],
+    "e7d982b63910": ["src/core/interfaces/IStaking.sol"],
+    "728ceae930e4": ["src/core/messagebridge/FeeJuicePortal.sol"],
+    "b7a055a249a5": ["src/core/messagebridge/Inbox.sol"],
+    "f5953f41b0a8": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/crypto/MerkleLib.sol",
+      "src/core/libraries/crypto/MerkleLib.sol"
+    ],
+    "2baf645d3da6": ["src/core/messagebridge/Outbox.sol"],
+    "7f21f51746eb": ["src/core/libraries/StakingQueue.sol"],
+    "1efac07af271": ["src/core/slashing/Slasher.sol"],
+    "c7eabe65ba33": ["src/governance/proposer/EmpireBase.sol"],
+    "41efa614f0df": ["src/governance/GSEPayload.sol"],
+    "a303a5122915": ["src/core/libraries/rollup/StakingLib.sol"],
+    "41b904128f29": ["src/core/libraries/rollup/AttestationLib.sol"],
+    "ce6895a99054": ["src/core/libraries/rollup/FieldLib.sol"],
+    "f9591884bf51": ["src/core/libraries/rollup/STFLib.sol"],
+    "1fba7fd40ecc": ["src/core/libraries/crypto/SampleLib.sol"],
+    "79117ac7fb1d": ["src/core/libraries/rollup/ValidatorSelectionLib.sol"],
+    "506d4fb5cfa3": ["src/core/libraries/rollup/InvalidateLib.sol"],
+    "7f703a857e17": ["src/core/libraries/rollup/ValidatorOperationsExtLib.sol"],
+    "51022833b47b": [
+      "src/core/libraries/rollup/BlobLib.sol",
+      "src/mock/libraries/BlobLib.sol"
+    ],
+    "d37bd018027f": ["src/core/libraries/rollup/FeeLib.sol"],
+    "0f4c3d62e2fe": ["src/core/reward-boost/RewardBooster.sol"],
+    "c1288a3781f3": ["src/core/libraries/rollup/RewardLib.sol"],
+    "dde6d1f7f4de": ["src/core/libraries/rollup/ProposeLib.sol"],
+    "8ee162f515fd": ["src/core/libraries/rollup/RewardExtLib.sol"],
+    "25b9ec08493f": ["src/core/libraries/rollup/EpochProofLib.sol"],
+    "9d6217743ef1": ["src/core/libraries/rollup/RollupOperationsExtLib.sol"],
+    "5fd2958faea4": ["lib/openzeppelin-contracts/contracts/utils/Create2.sol"],
+    "aaca6a24d299": ["lib/openzeppelin-contracts/contracts/proxy/Clones.sol"],
+    "d326bf3960a4": ["src/core/libraries/rollup/SlasherDeploymentExtLib.sol"],
+    "7fa3b7df4b78": ["src/core/RollupCore.sol"],
+    "61e623168ab5": ["src/core/Rollup.sol"],
+    "67aa18e10ea9": ["src/generated/OxideConstants.gen.sol"],
+    "77c7ed94c5d9": ["src/core/lib/Errors.sol"],
+    "01bf0cca6c4e": ["src/core/Caps.sol"],
+    "f1a8d5f28349": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/lib/openzeppelin-contracts/contracts/utils/ReentrancyGuardTransient.sol"
+    ],
+    "19baa7e01ff0": ["src/core/lib/ProverClaimLib.sol"],
+    "77253d45b75e": ["src/core/interfaces/IProverSubsidy.sol"],
+    "89458595fdd3": ["src/core/interfaces/IOxidePortal.sol"],
+    "dd81e0c03a74": [
+      ".deps/nitro-validator/src/ICertManager.sol",
+      "lib/nitro-validator/src/ICertManager.sol"
+    ],
+    "fe4101bce7a3": [
+      ".deps/nitro-validator/src/CborDecode.sol",
+      "lib/nitro-validator/src/CborDecode.sol"
+    ],
+    "774dca79c899": ["src/core/lib/TEERegistrationLib.sol"],
+    "36fa7b3d28e0": ["src/core/lib/TEERegistrationLib.sol"],
+    "284e6de4631d": ["src/core/interfaces/IExecutor.sol"],
+    "dfefe93afc3e": ["src/core/OxidePortal.sol"],
+    "f7e7cba2d0c1": ["src/generated/OxideConstants.gen.sol"],
+    "9d4d8dc12026": ["src/core/libraries/rollup/InvalidateLib.sol"],
+    "c5c188fa9c2b": ["src/core/libraries/rollup/ValidatorOperationsExtLib.sol"],
+    "2063238985a8": ["src/governance/Governance.sol"],
+    "ac9dbbf01ac8": ["src/core/interfaces/IStaking.sol"],
+    "f76b8aaafe82": ["src/core/interfaces/IInstance.sol"],
+    "19e90eda3f82": ["src/core/EscapeHatch.sol"]
+  },
+  "libraryUnits": {
+    "a1ed768de02b": "OpenZeppelin",
+    "eb9e54433d2a": "OpenZeppelin",
+    "e452e90ca218": "OpenZeppelin",
+    "f4f354424b7c": "OpenZeppelin",
+    "e730ab060eed": "OpenZeppelin",
+    "684cb89721da": "OpenZeppelin",
+    "ba18d750e681": "OpenZeppelin",
+    "f555a7706b9d": "OpenZeppelin",
+    "2596672c34cf": "OpenZeppelin",
+    "a6d7568d470d": "OpenZeppelin",
+    "15bb2ebdffb9": "OpenZeppelin",
+    "e15fae7e3a24": "OpenZeppelin",
+    "243ba84ebc5a": "OpenZeppelin",
+    "bb24b365b687": "OpenZeppelin",
+    "31e42eba5b0a": "OpenZeppelin",
+    "4f1674fb5377": "OpenZeppelin",
+    "ed25952f120e": "OpenZeppelin",
+    "4bcc576af38c": "OpenZeppelin",
+    "ecccefa39d54": "OpenZeppelin",
+    "136bafeaf3ca": "OpenZeppelin",
+    "30dfd0bf4e73": "OpenZeppelin",
+    "84e56c4762be": "OpenZeppelin",
+    "ddf0e3817b55": "OpenZeppelin",
+    "ed45c021b6bb": "OpenZeppelin",
+    "eaafae4a5d71": "OpenZeppelin",
+    "5fd2958faea4": "OpenZeppelin",
+    "aaca6a24d299": "OpenZeppelin",
+    "f1a8d5f28349": "OpenZeppelin"
+  },
   "flats": {
     "3e0cbb7f3634d344c58d185ce5d6e537c20e6e4bdf441fbe28fe1e5759661673": [
       ["60ede42d4490", 3],

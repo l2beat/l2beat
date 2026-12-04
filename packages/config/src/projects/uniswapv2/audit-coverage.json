@@ -713,6 +713,75 @@
       "status": "none"
     }
   },
+  "unitPaths": {
+    "338dd97e6505": [
+      "UniswapV2Factory.sol",
+      "UniswapV2Pair.sol",
+      "UniswapV2Router02.sol"
+    ],
+    "3382aa985d0a": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "87d0c9824d32": [
+      "UniswapV2Factory.sol",
+      "UniswapV2Pair.sol",
+      "UniswapV2Router02.sol"
+    ],
+    "64454eef3b18": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "2836258e55f3": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "226b7c9a3ccc": [
+      "UniswapV2Factory.sol",
+      "UniswapV2Pair.sol",
+      "UniswapV2Router02.sol"
+    ],
+    "5a22afd309d6": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "69fd716f32d7": [
+      "UniswapV2Factory.sol",
+      "UniswapV2Pair.sol",
+      "UniswapV2Router02.sol"
+    ],
+    "7085aaf4732b": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "da40d0634b58": ["UniswapV2Factory.sol", "UniswapV2Pair.sol"],
+    "05cbf499d954": ["lib/solmate/src/tokens/ERC20.sol"],
+    "34d45d344638": ["src/interfaces/base/IResourceManager.sol"],
+    "e70ddd29b335": ["src/interfaces/base/INonce.sol"],
+    "3496e84b22cc": ["lib/v4-core/src/types/Currency.sol"],
+    "38890f868cc8": ["lib/v4-core/src/types/Currency.sol"],
+    "b7db2c7e9a9c": ["lib/v4-core/src/types/Currency.sol"],
+    "6385a366db1d": ["lib/v4-core/src/types/Currency.sol"],
+    "ae9aec7381bc": ["lib/v4-core/src/libraries/CustomRevert.sol"],
+    "1620362836e5": ["lib/v4-core/src/interfaces/external/IERC20Minimal.sol"],
+    "d868cebabdae": ["lib/v4-core/src/types/Currency.sol"],
+    "0c300b137a11": ["src/interfaces/ITokenJar.sol"],
+    "e0512e2dd648": ["src/interfaces/IReleaser.sol"],
+    "085378ba2edf": ["lib/solmate/src/auth/Owned.sol"],
+    "c2daa67da28d": ["src/base/ResourceManager.sol"],
+    "acdbeb9b9b53": ["src/base/Nonce.sol"],
+    "4c32fa5ed2a3": ["lib/solmate/src/utils/SafeTransferLib.sol"],
+    "1600ba6ede63": ["src/releasers/ExchangeReleaser.sol"],
+    "3a1ef8b63ef1": ["src/releasers/Firepit.sol"],
+    "3f9d0d854d9c": ["Timelock.sol", "Uni.sol"],
+    "db167b498ad1": ["Timelock.sol"],
+    "855689973a11": ["Uni.sol"],
+    "752560edce43": ["contracts/GovernorBravoInterfaces.sol"],
+    "1a7a08a41f9f": ["contracts/GovernorBravoInterfaces.sol"],
+    "0f2a047e34f1": ["contracts/GovernorBravoDelegator.sol"],
+    "87c8ad0dab2a": ["contracts/GovernorBravoInterfaces.sol"],
+    "d880642aaa86": ["contracts/GovernorBravoInterfaces.sol"],
+    "efdedd2ccbb6": ["contracts/GovernorBravoInterfaces.sol"],
+    "c09741b22c51": ["contracts/GovernorBravoDelegate.sol"],
+    "41f6c409ac3a": ["UniswapV2Factory.sol"],
+    "9f509bc47fa3": ["UniswapV2Router02.sol"],
+    "213d6a7a00c8": ["UniswapV2Router02.sol"],
+    "efa961f61c32": ["UniswapV2Router02.sol"],
+    "abf60476f654": ["UniswapV2Router02.sol"],
+    "0d461ecceaf0": ["UniswapV2Router02.sol"],
+    "0b2f577b18e5": ["UniswapV2Router02.sol"],
+    "b1b74e1f9c50": ["src/TokenJar.sol"]
+  },
+  "libraryUnits": {
+    "05cbf499d954": "solmate",
+    "085378ba2edf": "solmate",
+    "4c32fa5ed2a3": "solmate"
+  },
   "flats": {
     "fb8b6b5225ffd6b46b3609464ef12383fdbab69d9f869522a640f92d63823922": [
       ["338dd97e6505", 1],

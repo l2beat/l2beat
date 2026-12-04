@@ -9,8 +9,6 @@ import { cn } from '~/utils/cn'
 const REASON: Record<AuditNotCountedReason, string> = {
   interface:
     'An interface declares no logic, so its status and diff are shown here but left out of the unit counts and the line coverage.',
-  vendor:
-    'Vendor code that differs from its audited library version, usually a version bump or a small local change of a widely reviewed library. Its status and diff are shown here but left out of the unit counts and the line coverage.',
 }
 
 /** Marks a unit that is listed and diffed but left out of every count. */

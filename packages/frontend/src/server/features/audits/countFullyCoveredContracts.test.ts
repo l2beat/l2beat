@@ -2,6 +2,7 @@ import { expect } from 'earl'
 import {
   countFullyCoveredContracts,
   fullyCoveredShare,
+  projectCodeContracts,
 } from './countFullyCoveredContracts'
 
 describe(countFullyCoveredContracts.name, () => {
@@ -63,5 +64,37 @@ describe(fullyCoveredShare.name, () => {
     expect(
       fullyCoveredShare({ fullyCoveredContracts: 0, contracts: 0 }),
     ).toEqual(0)
+  })
+})
+
+describe(projectCodeContracts.name, () => {
+  const numbers = (identical: number, unaudited: number) => ({
+    units: { identical, library: 0, differs: 0, unaudited },
+    lines: { total: 0, covered: 0, uncovered: 0 },
+  })
+
+  it('drops library-only contracts and reads the rest without libraries', () => {
+    const contracts = projectCodeContracts([
+      {
+        noSource: false,
+        libraryOnly: true,
+        projectCodeCoverage: numbers(0, 0),
+      },
+      {
+        noSource: false,
+        libraryOnly: false,
+        projectCodeCoverage: numbers(2, 0),
+      },
+      {
+        noSource: true,
+        libraryOnly: false,
+        projectCodeCoverage: numbers(0, 0),
+      },
+    ])
+    expect(contracts).toEqual([
+      { noSource: false, coverage: numbers(2, 0) },
+      { noSource: true, coverage: numbers(0, 0) },
+    ])
+    expect(countFullyCoveredContracts(contracts)).toEqual(1)
   })
 })

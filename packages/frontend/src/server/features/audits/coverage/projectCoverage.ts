@@ -12,9 +12,11 @@ import {
   contractSources,
   notCountedReason,
   selectContracts,
+  summarizeProjectCode,
   summarizeUnits,
   type UnitsSummary,
   unitCoveredLines,
+  unitLibrary,
   unitStatus,
 } from './coverageModel'
 import {
@@ -38,6 +40,8 @@ export interface ProjectCoverage {
   /** ZK verifiers left out of `contracts`, see selectContracts. */
   verifiers: number
   summary: UnitsSummary
+  /** The summary of the project's own code, library units left out. */
+  projectCodeSummary: UnitsSummary
   /** Reports referenced by a unit of a shown contract. */
   matched: Set<string>
 }
@@ -81,12 +85,8 @@ export function buildProjectCoverage(
               removed: groupLines(unit.removed ?? []),
             }
           : undefined,
-      notCounted: notCountedReason(
-        unit,
-        coverage,
-        projectId,
-        reading !== undefined,
-      ),
+      notCounted: notCountedReason(unit),
+      library: unitLibrary(unitId, coverage),
       impliedBy: reading?.impliedBy.get(unitId)?.map(toRef),
     }
   }
@@ -143,6 +143,7 @@ export function buildProjectCoverage(
     )
     const units = sources.flatMap((s) => s.units)
     const summary = summarizeUnits(units)
+    const projectCode = summarizeProjectCode(units)
     const chainSpecific = ChainSpecificAddress(address)
     return {
       name: contract.name,
@@ -151,9 +152,15 @@ export function buildProjectCoverage(
       shortAddress: ChainSpecificAddress.address(chainSpecific),
       noSource: sources.every((s) => s.flat === undefined),
       coverage: { units: summary.units, lines: summary.lines },
+      projectCodeCoverage: {
+        units: projectCode.units,
+        lines: projectCode.lines,
+      },
+      libraryOnly: summary.lines.total > 0 && projectCode.lines.total === 0,
       sources,
     }
   })
+  const units = contracts.flatMap((c) => c.sources.flatMap((s) => s.units))
 
   const shownFlats = contracts.flatMap((c) =>
     c.sources.flatMap((s) => (s.flat ? [s.flat] : [])),
@@ -166,9 +173,8 @@ export function buildProjectCoverage(
     contracts,
     contractsWithoutSource: contracts.filter((c) => c.noSource).length,
     verifiers,
-    summary: summarizeUnits(
-      contracts.flatMap((c) => c.sources.flatMap((s) => s.units)),
-    ),
+    summary: summarizeUnits(units),
+    projectCodeSummary: summarizeProjectCode(units),
     matched: matchedReportIds(coverage, shownFlats),
   }
 }

@@ -23,11 +23,10 @@ export type AuditReportOrigin = 'own' | 'stack' | 'library' | 'other'
 export type AuditStatusCounts = Record<AuditUnitStatus, number>
 
 /**
- * Why a unit is listed and diffed but never counted: it is an interface, or
- * vendor code that differs from its audited library version. See
+ * Why a unit is listed and diffed but never counted: it is an interface. See
  * `notCountedReason` in coverageModel.
  */
-export type AuditNotCountedReason = 'interface' | 'vendor'
+export type AuditNotCountedReason = 'interface'
 
 /**
  * How audit reports are read. Strict: only code a report explicitly includes
@@ -40,6 +39,19 @@ export type AuditReading = 'strict' | 'relaxed'
 export interface AuditCoverageNumbers {
   units: AuditStatusCounts
   lines: { total: number; covered: number; uncovered: number }
+}
+
+/**
+ * The numbers of the project's own code: units of well-known external
+ * libraries are left out, audited or not, and so are contracts made of
+ * library code alone. Libraries are recognised by file path only, see
+ * `unitLibrary` in coverageModel.
+ */
+export interface AuditsProjectCodeNumbers {
+  /** Contracts that have code of the project, or no verified source. */
+  contracts: number
+  fullyCoveredContracts: number
+  coverage: AuditCoverageNumbers
 }
 
 /**
@@ -186,6 +198,11 @@ export interface AuditsUnitEntry {
   /** Set when the unit is shown but left out of every count. */
   notCounted?: AuditNotCountedReason
   /**
+   * Set for code of a well-known external library, with the paths of the
+   * verified source files that declare the unit.
+   */
+  library?: { name: string; paths: string[] }
+  /**
    * Relaxed reading only: reports that never name the matched code and only
    * imply it, as a dependency of code they do name.
    */
@@ -211,6 +228,10 @@ export interface AuditsContractEntry {
   shortAddress: string
   noSource: boolean
   coverage: AuditCoverageNumbers
+  /** The same with library units left out. */
+  projectCodeCoverage: AuditCoverageNumbers
+  /** Every counted unit is library code. */
+  libraryOnly: boolean
   sources: AuditsSourceEntry[]
 }
 
@@ -288,6 +309,7 @@ export interface AuditsProjectTimeline {
 export interface AuditsReadingDetails {
   fullyCoveredContracts: number
   coverage: AuditCoverageNumbers
+  projectCode: AuditsProjectCodeNumbers
   uniqueUnits: AuditStatusCounts
   contractEntries: AuditsContractEntry[]
 }
@@ -365,6 +387,7 @@ export interface AuditsProjectDetails {
   /** Contracts whose every counted unit is identical to audited code. */
   fullyCoveredContracts: number
   coverage: AuditCoverageNumbers
+  projectCode: AuditsProjectCodeNumbers
   uniqueUnits: AuditStatusCounts
   reports: AuditsReportEntry[]
   /** The stack collection whose matched audits count as project audits. */

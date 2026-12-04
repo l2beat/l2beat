@@ -87,6 +87,8 @@ type AuditCoverage = {
   reports: Record<ReportId, { collections: CollectionId[]; title: string; auditor: string; date?: string; document: string }> // used by a unit, plus every report of the project's own collection
   auditedFiles: Record<ObjectId, { repository: string; commit: string; path: string; blob: string }> // blob: full git blob id of the object in the dataset repository
   units: Record<UnitId, Unit> // UnitId: first 12 hex characters of sha256 of the deployed body
+  unitPaths: Record<UnitId, string[]> // files of the verified sources that declare the unit; none for a unit found in no file by name
+  libraryUnits: Record<UnitId, string> // units of a well-known external library and its name, see below
   flats: Record<FlatSha256, [UnitId, number][]> // units of a flat source and their first line
   contracts: Record<ChainSpecificAddress, Contract> // every contract discovery found
 }
@@ -113,5 +115,7 @@ type Unit = {
   covered?: number // when status is differs: lines minus added lines that hold code, not only comments
 }
 ```
+
+A unit belongs to a well-known external library when a file that declares it is at a path of that library in `libraries.ts` (`@openzeppelin/contracts`, `lib/solady`, ...), found anywhere in the path so that nested dependencies count. One such file is enough when it declares the unit's very body, because every other file with that body is then the same code; where the unit is only found by name, every file in `unitPaths` has to be a library file. Only the path is checked: the code is not compared with the library's releases. Code copied into the project's own tree and sources flattened before verification have no library path and stay the project's own unless the same body is also declared at a library path, and a project's own code is never a library on its own page (`lib/safe-contracts` for Safe). The frontend uses `libraryUnits` for the numbers on the project's code only and for hiding libraries in the diff section; `history` does not use it.
 
 No source text is stored. The deployed source is the flat source of the address, checked against its sha256; the audited source is the object's contents in the bundle of the dataset commit. Audited line numbers point into those formatted contents, not into the upstream file at `<repository>/<commit>/<path>`. A diff is drawn by walking the unit's deployed lines in order, marking those inside `added`, and placing each `removed` group of audited lines before its deployed line.

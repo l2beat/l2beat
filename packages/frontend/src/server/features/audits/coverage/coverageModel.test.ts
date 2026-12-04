@@ -5,8 +5,10 @@ import {
   isFlatHash,
   notCountedReason,
   selectContracts,
+  summarizeProjectCode,
   summarizeUnits,
   unitCoveredLines,
+  unitLibrary,
   unitStatus,
 } from './coverageModel'
 
@@ -171,61 +173,44 @@ describe('coverageModel', () => {
   })
 
   describe(notCountedReason.name, () => {
-    const c = coverage()
-
     it('leaves out interfaces whatever their status', () => {
       expect(
-        notCountedReason(unit({ kind: 'interface', status: 'none' }), c, 'p'),
+        notCountedReason(unit({ kind: 'interface', status: 'none' })),
       ).toEqual('interface')
       expect(
         notCountedReason(
           unit({ kind: 'interface', status: 'identical', reports: ['own'] }),
-          c,
-          'p',
         ),
       ).toEqual('interface')
     })
 
-    it('leaves out differing code audited in library collections only', () => {
-      for (const kind of ['library', 'abstract', 'contract'] as const) {
+    it('counts library code, differing from its audited version or not', () => {
+      for (const status of ['identical', 'differs', 'none'] as const) {
         expect(
-          notCountedReason(
-            unit({ kind, status: 'differs', reports: ['oz'] }),
-            c,
-            'p',
-          ),
-        ).toEqual('vendor')
+          notCountedReason(unit({ kind: 'library', status, reports: ['oz'] })),
+        ).toEqual(undefined)
       }
     })
+  })
 
-    it('counts vendor code that is identical, and code audited by a project', () => {
-      expect(
-        notCountedReason(
-          unit({ kind: 'library', status: 'identical', reports: ['oz'] }),
-          c,
-          'p',
-        ),
-      ).toEqual(undefined)
-      expect(
-        notCountedReason(
-          unit({ kind: 'library', status: 'differs', reports: ['oz', 'op'] }),
-          c,
-          'p',
-        ),
-      ).toEqual(undefined)
-      expect(
-        notCountedReason(unit({ kind: 'library', status: 'none' }), c, 'p'),
-      ).toEqual(undefined)
+  describe(unitLibrary.name, () => {
+    it('reads the library and the paths the coverage recorded', () => {
+      const c = coverage({
+        libraryUnits: { x: 'OpenZeppelin' },
+        unitPaths: {
+          x: ['@openzeppelin/contracts/proxy/Proxy.sol'],
+          y: ['src/Rollup.sol'],
+        },
+      })
+      expect(unitLibrary('x', c)).toEqual({
+        name: 'OpenZeppelin',
+        paths: ['@openzeppelin/contracts/proxy/Proxy.sol'],
+      })
+      expect(unitLibrary('y', c)).toEqual(undefined)
     })
 
-    it('leaves out differing code whose audits are a library for other projects', () => {
-      const vendor = unit({
-        kind: 'contract',
-        status: 'differs',
-        reports: ['safe'],
-      })
-      expect(notCountedReason(vendor, c, 'p')).toEqual('vendor')
-      expect(notCountedReason(vendor, c, 'safe')).toEqual(undefined)
+    it('knows no library in a coverage generated without paths', () => {
+      expect(unitLibrary('x', coverage())).toEqual(undefined)
     })
   })
 
@@ -330,6 +315,35 @@ describe('coverageModel', () => {
         units: { identical: 1, library: 0, differs: 0, unaudited: 0 },
         uniqueUnits: { identical: 1, library: 0, differs: 0, unaudited: 0 },
         lines: { total: 10, covered: 10, uncovered: 0 },
+      })
+    })
+  })
+
+  describe(summarizeProjectCode.name, () => {
+    it('leaves library units out, audited or not', () => {
+      const library = { name: 'OpenZeppelin', paths: [] }
+      const summary = summarizeProjectCode([
+        { unitId: 'x', status: 'identical', lines: 10, coveredLines: 10 },
+        { unitId: 'y', status: 'unaudited', lines: 5, coveredLines: 0 },
+        {
+          unitId: 'a',
+          library,
+          status: 'library',
+          lines: 40,
+          coveredLines: 40,
+        },
+        {
+          unitId: 'b',
+          library,
+          status: 'unaudited',
+          lines: 20,
+          coveredLines: 0,
+        },
+      ])
+      expect(summary).toEqual({
+        units: { identical: 1, library: 0, differs: 0, unaudited: 1 },
+        uniqueUnits: { identical: 1, library: 0, differs: 0, unaudited: 1 },
+        lines: { total: 15, covered: 10, uncovered: 5 },
       })
     })
   })

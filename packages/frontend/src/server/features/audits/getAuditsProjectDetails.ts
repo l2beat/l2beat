@@ -2,14 +2,20 @@ import { parseReportDate } from '@l2beat/shared/frontend'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { manifest } from '~/utils/Manifest'
-import { countFullyCoveredContracts } from './countFullyCoveredContracts'
+import {
+  countFullyCoveredContracts,
+  projectCodeContracts,
+} from './countFullyCoveredContracts'
 import {
   ORIGIN_RANK,
   reportCollection,
   reportOrigin,
   reportUrl,
 } from './coverage/coverageReports'
-import { buildProjectCoverage } from './coverage/projectCoverage'
+import {
+  buildProjectCoverage,
+  type ProjectCoverage,
+} from './coverage/projectCoverage'
 import { coverageUnderReading } from './coverage/scopeReading'
 import { getAuditsCoverageHistory } from './getAuditsCoverageHistory'
 import { getAuditsProjectReports } from './getAuditsProjectReports'
@@ -21,6 +27,7 @@ import {
 import type {
   AuditReading,
   AuditsOtherReport,
+  AuditsProjectCodeNumbers,
   AuditsProjectDetails,
   AuditsProjectScope,
   AuditsReadingDetails,
@@ -114,6 +121,7 @@ export async function getAuditsProjectDetails(
     verifiers: model.verifiers,
     fullyCoveredContracts: countFullyCoveredContracts(model.contracts),
     coverage: { units: model.summary.units, lines: model.summary.lines },
+    projectCode: projectCodeNumbers(model),
     uniqueUnits: model.summary.uniqueUnits,
     reports,
     stackCollectionName:
@@ -127,6 +135,16 @@ export async function getAuditsProjectDetails(
       : undefined,
     timeline,
     scope: getScope(project),
+  }
+}
+
+function projectCodeNumbers(model: ProjectCoverage): AuditsProjectCodeNumbers {
+  const contracts = projectCodeContracts(model.contracts)
+  const { units, lines } = model.projectCodeSummary
+  return {
+    contracts: contracts.length,
+    fullyCoveredContracts: countFullyCoveredContracts(contracts),
+    coverage: { units, lines },
   }
 }
 
@@ -151,6 +169,7 @@ function getScope(project: AuditsProject): AuditsProjectScope | undefined {
     return {
       fullyCoveredContracts: countFullyCoveredContracts(model.contracts),
       coverage: { units: model.summary.units, lines: model.summary.lines },
+      projectCode: projectCodeNumbers(model),
       uniqueUnits: model.summary.uniqueUnits,
       contractEntries: model.contracts,
     }

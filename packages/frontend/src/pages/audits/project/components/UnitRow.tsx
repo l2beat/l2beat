@@ -150,6 +150,7 @@ export function UnitRow({
               <span className="text-secondary"> · as {match.auditedName}</span>
             )}
             {unit.impliedBy && <ImpliedBadge reports={unit.impliedBy} />}
+            {unit.library && <LibraryBadge library={unit.library} />}
           </span>
         </span>
         <span className="min-w-0 truncate text-secondary max-md:col-span-2">
@@ -277,6 +278,31 @@ export function UnitRow({
         <UnitDetails slug={slug} unit={unit} view={view} reading={reading} />
       )}
     </div>
+  )
+}
+
+/** Marks code of a well-known external library, with where it was declared. */
+function LibraryBadge({
+  library,
+}: {
+  library: NonNullable<AuditsUnitEntry['library']>
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span className="ml-1.5 inline-flex cursor-default items-center rounded-full px-1.5 py-px font-semibold text-[10px] text-secondary leading-[14px] ring-1 ring-divider ring-inset">
+          {library.name} library
+        </span>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-[420px] space-y-1">
+        <div>Declared in the verified source at</div>
+        {library.paths.map((path) => (
+          <div key={path} className="break-all font-mono text-2xs">
+            {path}
+          </div>
+        ))}
+      </TooltipContent>
+    </Tooltip>
   )
 }
 

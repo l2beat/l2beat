@@ -4157,6 +4157,512 @@
       "covered": 53
     }
   },
+  "unitPaths": {
+    "bb24b365b687": [
+      "lib/openzeppelin-contracts-v4/contracts/utils/Context.sol"
+    ],
+    "1708e271bb9b": [
+      "lib/openzeppelin-contracts-v4/contracts/access/Ownable.sol"
+    ],
+    "6d1baf30b633": [
+      "lib/openzeppelin-contracts-v4/contracts/interfaces/IERC1967.sol"
+    ],
+    "8a878a2a7e5a": [
+      "lib/openzeppelin-contracts-v4/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+    ],
+    "75f4d2615c1f": [
+      "lib/openzeppelin-contracts-v4/contracts/proxy/transparent/ProxyAdmin.sol"
+    ],
+    "85cff3d52895": [
+      "@openzeppelin/contracts/proxy/Proxy.sol",
+      "lib/openzeppelin-contracts-v4/contracts/proxy/Proxy.sol"
+    ],
+    "0d73af18a3a5": [
+      "lib/openzeppelin-contracts-v4/contracts/utils/StorageSlot.sol"
+    ],
+    "0d6715927318": [
+      "lib/openzeppelin-contracts-v4/contracts/utils/Address.sol"
+    ],
+    "d60656a5ad24": [
+      "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+      "lib/openzeppelin-contracts-v4/contracts/interfaces/draft-IERC1822.sol"
+    ],
+    "170545296a7e": [
+      "@openzeppelin/contracts/proxy/beacon/IBeacon.sol",
+      "lib/openzeppelin-contracts-v4/contracts/proxy/beacon/IBeacon.sol"
+    ],
+    "3d41b723f17e": [
+      "lib/openzeppelin-contracts-v4/contracts/proxy/ERC1967/ERC1967Upgrade.sol"
+    ],
+    "2757cbfcdaa8": [
+      "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+      "lib/openzeppelin-contracts-v4/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+    ],
+    "d09f884ed6bb": [
+      "lib/openzeppelin-contracts-v4/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+    ],
+    "5d262ab09142": [
+      "contracts/state-transition/chain-interfaces/IZKChainBase.sol"
+    ],
+    "10d7c33a5fab": [
+      "contracts/state-transition/chain-interfaces/IExecutor.sol"
+    ],
+    "9aa7e3bb837a": [
+      "contracts/state-transition/chain-interfaces/ICommitter.sol"
+    ],
+    "f92b23db0971": [
+      "cache/solpp-generated-contracts/common/libraries/UncheckedMath.sol",
+      "contracts/common/libraries/UncheckedMath.sol",
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/libraries/UncheckedMath.sol"
+    ],
+    "809218611de5": [
+      "@openzeppelin/contracts/utils/math/SafeCast.sol",
+      "lib/openzeppelin-contracts-v4/contracts/utils/math/SafeCast.sol"
+    ],
+    "a6295496033b": ["contracts/state-transition/libraries/Diamond.sol"],
+    "819ca83a93bd": [
+      "contracts/state-transition/chain-interfaces/IChainUpgrader.sol"
+    ],
+    "d0d26acee37e": ["contracts/common/interfaces/IMessageVerification.sol"],
+    "1731a6614bd4": ["contracts/core/message-root/IMessageRoot.sol"],
+    "1cfb4385324b": ["contracts/bridge/asset-router/IAssetRouterBase.sol"],
+    "3688e9eb52cf": [
+      "contracts/bridge/interfaces/IL1AssetDeploymentTracker.sol"
+    ],
+    "1d87996f0159": ["contracts/core/ctm-deployment/ICTMDeploymentTracker.sol"],
+    "60788b516b2d": ["contracts/core/bridgehub/IBridgehubBase.sol"],
+    "e1aaf5b17677": ["contracts/core/bridgehub/IL1Bridgehub.sol"],
+    "ac247b3faaaa": [
+      "contracts/state-transition/validators/interfaces/IValidatorTimelock.sol"
+    ],
+    "cd869541fe64": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/AddressUpgradeable.sol",
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol"
+    ],
+    "b6997299f381": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/proxy/utils/Initializable.sol",
+      "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+    ],
+    "91480ff4045f": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/ContextUpgradeable.sol"
+    ],
+    "6dd3f0f9ae37": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/access/OwnableUpgradeable.sol"
+    ],
+    "f9da899d28fb": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/access/Ownable2StepUpgradeable.sol"
+    ],
+    "b7823e9fe6f6": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/structs/EnumerableSetUpgradeable.sol"
+    ],
+    "5e6a8378944a": [
+      "contracts/state-transition/AccessControlEnumerablePerChainAddressUpgradeable.sol"
+    ],
+    "94fcd9377e77": ["contracts/state-transition/libraries/LibMap.sol"],
+    "2dc61b97c209": ["contracts/state-transition/chain-interfaces/IAdmin.sol"],
+    "dee26ac7b4b8": [
+      "contracts/state-transition/chain-interfaces/IGetters.sol"
+    ],
+    "3adce2283bf8": [
+      "contracts/state-transition/chain-interfaces/IMailboxImpl.sol"
+    ],
+    "b0851582f3ba": [
+      "contracts/state-transition/chain-interfaces/IMailboxLegacy.sol"
+    ],
+    "125986fb2e6d": [
+      "contracts/state-transition/chain-interfaces/IMailbox.sol"
+    ],
+    "56c6af183a58": [
+      "contracts/state-transition/chain-interfaces/IMigrator.sol"
+    ],
+    "2b216920d4fd": [
+      "contracts/state-transition/chain-interfaces/IZKChain.sol"
+    ],
+    "156ebbf5758c": [
+      "contracts/state-transition/validators/ValidatorTimelock.sol"
+    ],
+    "350a4da4eadf": [
+      "cache/solpp-generated-contracts/zksync/libraries/Diamond.sol",
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/libraries/Diamond.sol"
+    ],
+    "92301c660615": ["cache/solpp-generated-contracts/zksync/DiamondProxy.sol"],
+    "bfe0a64bce52": ["contracts/common/ReentrancyGuard.sol"],
+    "28210b5fc179": ["contracts/state-transition/libraries/PriorityQueue.sol"],
+    "5a8ac20711e9": ["contracts/common/libraries/Merkle.sol"],
+    "c3447affdd2d": [
+      "lib/openzeppelin-contracts-v4/contracts/utils/math/Math.sol"
+    ],
+    "ef3b34fd0084": [
+      "lib/openzeppelin-contracts-v4/contracts/utils/Arrays.sol"
+    ],
+    "9a6af35dda87": ["contracts/common/libraries/DynamicIncrementalMerkle.sol"],
+    "3e57af276d41": ["contracts/state-transition/libraries/PriorityTree.sol"],
+    "565d82180638": [
+      "contracts/state-transition/chain-interfaces/IVerifier.sol"
+    ],
+    "1908c335dd37": [
+      "contracts/state-transition/chain-deps/StoredBatchHashing.sol"
+    ],
+    "721d87957db6": [
+      "contracts/state-transition/chain-deps/facets/ZKChainBase.sol"
+    ],
+    "a95544899c70": [
+      "lib/openzeppelin-contracts-v4/contracts/access/Ownable2Step.sol"
+    ],
+    "70c19186e72c": [
+      "contracts/state-transition/data-availability/RollupDAManager.sol"
+    ],
+    "80392d90768d": ["contracts/common/interfaces/IL2ContractDeployer.sol"],
+    "0d23fac7d70a": ["contracts/l2-system/interfaces/IL2BaseTokenBase.sol"],
+    "23c74b1c9510": [
+      "contracts/l2-system/zksync-os/interfaces/IL2BaseTokenZKOS.sol"
+    ],
+    "3a311adb0330": ["contracts/state-transition/IChainTypeManager.sol"],
+    "bf6a605c030c": ["contracts/governance/IServerNotifier.sol"],
+    "ee0847d9a940": ["contracts/upgrades/IL1GenesisUpgrade.sol"],
+    "60e3f9038fee": ["contracts/state-transition/chain-deps/facets/Admin.sol"],
+    "9cbfaae354a4": [
+      "contracts/state-transition/chain-interfaces/ILegacyGetters.sol"
+    ],
+    "0c8e4375b43f": ["contracts/common/libraries/SemVer.sol"],
+    "a0b3e6b0c3df": [
+      "contracts/state-transition/chain-deps/facets/Getters.sol"
+    ],
+    "8785b2876e1b": ["contracts/common/libraries/MessageHashing.sol"],
+    "da529e5f18ad": ["contracts/common/MessageVerification.sol"],
+    "15a7cceb4a84": [
+      "contracts/state-transition/chain-interfaces/IEIP7702Checker.sol"
+    ],
+    "eb9c2bb3c686": ["contracts/bridge/asset-tracker/IL1AssetTracker.sol"],
+    "dd545a9123e3": ["contracts/bridge/ntv/INativeTokenVaultBase.sol"],
+    "99abd89835c9": [
+      "lib/openzeppelin-contracts-v4/contracts/token/ERC20/IERC20.sol"
+    ],
+    "650615de6675": ["contracts/interop/IInteropCenter.sol"],
+    "7079691a1e2a": [
+      "contracts/state-transition/chain-interfaces/ITransactionFilterer.sol"
+    ],
+    "9dabc38503c5": ["contracts/vendor/AddressAliasHelper.sol"],
+    "65abcf915170": ["contracts/common/l2-helpers/IL2ToL1MessengerEra.sol"],
+    "3bc2d43e4aaf": ["contracts/common/l2-helpers/L2ContractHelper.sol"],
+    "8c8c0309f6e2": [
+      "contracts/state-transition/libraries/TransactionValidator.sol"
+    ],
+    "2227d930b05f": [
+      "contracts/core/chain-asset-handler/IL1ChainAssetHandler.sol"
+    ],
+    "9c527be5cd5c": ["contracts/bridge/interfaces/IL1SharedBridgeLegacy.sol"],
+    "546d95fca586": ["contracts/bridge/interfaces/IL1CrossChainSender.sol"],
+    "85ff7a74ab71": ["contracts/bridge/ntv/IL1NativeTokenVault.sol"],
+    "bc931186dbf5": ["contracts/bridge/interfaces/IL1ERC20Bridge.sol"],
+    "76b6c7b62be1": ["contracts/bridge/interfaces/IL1Nullifier.sol"],
+    "2d149b62776e": ["contracts/bridge/asset-router/IL1AssetRouter.sol"],
+    "e137dc5b7d71": ["contracts/bridge/asset-router/IAssetRouterShared.sol"],
+    "6e4347cb3866": [
+      "contracts/state-transition/chain-deps/facets/Mailbox.sol"
+    ],
+    "e0a3cbdb5454": ["contracts/state-transition/libraries/BatchDecoder.sol"],
+    "c6a8d1599e24": ["contracts/bridge/asset-tracker/IGWAssetTracker.sol"],
+    "e55a84c6b3f9": [
+      "contracts/state-transition/chain-deps/facets/Executor.sol"
+    ],
+    "bd41a31c5a45": [
+      "contracts/state-transition/chain-deps/facets/Migrator.sol"
+    ],
+    "c69071891ccc": [
+      "contracts/state-transition/chain-interfaces/IL1DAValidator.sol"
+    ],
+    "9280f77fb4f8": ["contracts/common/libraries/UnsafeBytes.sol"],
+    "263b881ddbb1": [
+      "contracts/state-transition/chain-deps/facets/Committer.sol"
+    ],
+    "0d3c0f868cae": ["@openzeppelin/contracts/utils/StorageSlot.sol"],
+    "aee6957dba32": [
+      "@openzeppelin/contracts/utils/Address.sol",
+      "node_modules/@openzeppelin/contracts/utils/Address.sol"
+    ],
+    "a9f53b5b08f3": [
+      "@openzeppelin/contracts/proxy/ERC1967/ERC1967Upgrade.sol"
+    ],
+    "b95eaa0c5979": ["@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"],
+    "b7be9deb7869": ["common/proxy/OssifiableProxy.sol"],
+    "3e43dad130c1": ["zksync/l1/contracts/interfaces/IL1ERC20Bridge.sol"],
+    "1aea988bd377": ["zksync/common/BridgeableTokensUpgradable.sol"],
+    "9c557c702fdd": [
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol"
+    ],
+    "765f0f8c23ce": [
+      "node_modules/@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol"
+    ],
+    "888814669f8e": [
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/IERC165Upgradeable.sol"
+    ],
+    "cc08da6f007f": [
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol"
+    ],
+    "21aee027a15d": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/math/MathUpgradeable.sol",
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol"
+    ],
+    "08d06b6100f8": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/math/SignedMathUpgradeable.sol",
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/math/SignedMathUpgradeable.sol"
+    ],
+    "b70479da8be4": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/StringsUpgradeable.sol",
+      "node_modules/@openzeppelin/contracts-upgradeable/utils/StringsUpgradeable.sol"
+    ],
+    "c0662e6fc2ef": [
+      "node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol"
+    ],
+    "4607d9cd6e31": ["zksync/common/BridgingManager.sol"],
+    "add22bdb637f": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/ReentrancyGuard.sol"
+    ],
+    "809d3ad2bcb8": [
+      "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol"
+    ],
+    "3b4df54a2b17": [
+      "node_modules/@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+    ],
+    "578feb644fb6": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IBase.sol"
+    ],
+    "5436df983547": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IMailbox.sol"
+    ],
+    "b18d878b8e4c": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/libraries/PairingsBn254.sol"
+    ],
+    "3f953f74a4c5": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/libraries/TranscriptLib.sol"
+    ],
+    "041d3ee92066": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/Plonk4VerifierWithAccessToDNext.sol"
+    ],
+    "c5ed93dbb77e": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/Verifier.sol"
+    ],
+    "0934d05f8666": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/interfaces/IAllowList.sol"
+    ],
+    "5b613c67fb85": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IGovernance.sol"
+    ],
+    "9e19b4f53f68": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IExecutor.sol"
+    ],
+    "68c74cd1ad35": [
+      "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol"
+    ],
+    "82620808520e": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IDiamondCut.sol"
+    ],
+    "c7456b45bd67": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IGetters.sol"
+    ],
+    "cb7489c03552": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/zksync/interfaces/IZkSync.sol"
+    ],
+    "cd80627a56cd": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/libraries/L2ContractHelper.sol"
+    ],
+    "49278c78c157": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/interfaces/IL2ContractDeployer.sol"
+    ],
+    "619cfbd09520": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/vendor/AddressAliasHelper.sol"
+    ],
+    "eb23371e0598": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/bridge/libraries/BridgeInitializationHelper.sol"
+    ],
+    "f7f0a857b09e": ["zksync/l1/contracts/interfaces/IL2ERC20Bridge.sol"],
+    "24390591ba0c": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/bridge/interfaces/IL2Bridge.sol"
+    ],
+    "7089e6cc6907": [
+      "node_modules/@matterlabs/zksync-contracts/l1/contracts/common/libraries/UnsafeBytes.sol"
+    ],
+    "916f9bbbabe5": ["zksync/l1/contracts/L1ERC20Bridge.sol"],
+    "2e1a05d27f95": ["@openzeppelin/contracts/utils/StorageSlot.sol"],
+    "1c1076615bc6": ["@openzeppelin/contracts/utils/Address.sol"],
+    "e06633f993a0": [
+      "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+    ],
+    "5da391a7a1e6": ["contracts/bridgehub/IMessageRoot.sol"],
+    "47e72ffb71f4": ["contracts/bridge/asset-router/IAssetRouterBase.sol"],
+    "bcbf4d10839c": ["contracts/bridgehub/ICTMDeploymentTracker.sol"],
+    "c2ef957894dd": ["contracts/bridgehub/IBridgehub.sol"],
+    "87d2455af393": ["contracts/bridge/ntv/INativeTokenVault.sol"],
+    "3c6f4480bcda": ["contracts/bridge/ntv/IL1NativeTokenVault.sol"],
+    "f6a68bfc5c86": ["contracts/bridge/interfaces/IL1Nullifier.sol"],
+    "557a1640095b": ["contracts/bridge/asset-router/IL1AssetRouter.sol"],
+    "b944dddd4a47": ["contracts/bridge/interfaces/IL1ERC20Bridge.sol"],
+    "0fa247bb04ae": [
+      "lib/openzeppelin-contracts-v4/contracts/token/ERC20/extensions/IERC20Permit.sol"
+    ],
+    "eadfe647538c": [
+      "lib/openzeppelin-contracts-v4/contracts/token/ERC20/utils/SafeERC20.sol"
+    ],
+    "2d24850605fd": ["contracts/common/l2-helpers/IL2ToL1Messenger.sol"],
+    "3ef2bbfd74df": ["contracts/common/l2-helpers/L2ContractHelper.sol"],
+    "3c24366afa99": ["contracts/bridge/L1ERC20Bridge.sol"],
+    "0bd86d5317f4": ["contracts/core/message-root/IMessageRoot.sol"],
+    "cdc3e1e9c0ca": [
+      "contracts/state-transition/validators/interfaces/IValidatorTimelock.sol"
+    ],
+    "7f684370824d": [
+      "contracts/state-transition/validators/interfaces/IEraMultisigValidator.sol"
+    ],
+    "12d487668e07": [
+      "contracts/state-transition/chain-interfaces/IGetters.sol"
+    ],
+    "0aec326d43b6": [
+      "contracts/state-transition/chain-interfaces/IMigrator.sol"
+    ],
+    "51f18ef6b968": [
+      "contracts/state-transition/validators/ValidatorTimelock.sol"
+    ],
+    "102e2e2edda4": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/interfaces/IERC5267Upgradeable.sol"
+    ],
+    "a5c864597862": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/cryptography/ECDSAUpgradeable.sol"
+    ],
+    "a6279a7d155b": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/cryptography/EIP712Upgradeable.sol"
+    ],
+    "22c3120469a1": [
+      "contracts/state-transition/validators/EraMultisigValidator.sol"
+    ],
+    "060d757e67f2": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/IERC20Upgradeable.sol"
+    ],
+    "d8b60b8e9606": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/extensions/IERC20MetadataUpgradeable.sol"
+    ],
+    "187373bd5756": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/ERC20Upgradeable.sol"
+    ],
+    "d718057461df": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/extensions/IERC20PermitUpgradeable.sol"
+    ],
+    "3f734fa88e47": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/CountersUpgradeable.sol"
+    ],
+    "1c906f89b9c0": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol"
+    ],
+    "6016367721eb": ["contracts/bridge/interfaces/IBridgedStandardToken.sol"],
+    "847657ddfb3c": ["contracts/bridge/interfaces/IAssetHandler.sol"],
+    "da7747c2b35d": ["contracts/bridge/interfaces/IL1AssetHandler.sol"],
+    "f1c7842d7517": ["contracts/bridgehub/IMessageRoot.sol"],
+    "ed98194cc068": ["contracts/bridgehub/IBridgehub.sol"],
+    "be1c8393d38c": ["contracts/bridge/asset-router/IAssetRouterBase.sol"],
+    "38b00016a052": ["contracts/common/libraries/DataEncoding.sol"],
+    "da988b721cc7": [
+      "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+      "lib/openzeppelin-contracts-v4/contracts/proxy/beacon/UpgradeableBeacon.sol"
+    ],
+    "b33663b003fc": ["contracts/bridge/BridgedStandardERC20.sol"],
+    "9ab38d094c92": [
+      "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+    ],
+    "f07ba3fdb1da": ["contracts/bridge/interfaces/IL2SharedBridgeLegacy.sol"],
+    "25b946af5352": [
+      "lib/openzeppelin-contracts-v4/contracts/proxy/utils/Initializable.sol"
+    ],
+    "031695dafc79": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/ContextUpgradeable.sol"
+    ],
+    "d02495f25c3a": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/ERC20Upgradeable.sol"
+    ],
+    "a2bfd2bb73d6": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/utils/cryptography/EIP712Upgradeable.sol"
+    ],
+    "f4d308ede3e5": [
+      "lib/openzeppelin-contracts-upgradeable-v4/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol"
+    ],
+    "e6383b4390a4": ["contracts/bridgehub/IBridgehub.sol"],
+    "974e54205c29": ["contracts/bridge/ntv/INativeTokenVault.sol"],
+    "28e8abdd45df": ["contracts/common/libraries/DataEncoding.sol"],
+    "a6b832b07ace": ["contracts/bridge/asset-router/IL2AssetRouter.sol"],
+    "faf88d7a9808": ["contracts/vendor/AddressAliasHelper.sol"],
+    "1491f827df40": ["contracts/bridge/ntv/IL2NativeTokenVault.sol"],
+    "52bc4a226d3c": ["contracts/common/L2ContractAddresses.sol"],
+    "79e48b731e6e": ["contracts/common/libraries/L2ContractHelper.sol"],
+    "aec8791f8a6b": ["contracts/common/libraries/SystemContractsCaller.sol"],
+    "a8a78b2a1122": ["contracts/common/libraries/SystemContractsCaller.sol"],
+    "d299cb6b3a83": ["contracts/common/libraries/L2ContractHelper.sol"],
+    "22b2cc02f464": ["contracts/bridge/L2SharedBridgeLegacy.sol"],
+    "d768b8759414": ["@openzeppelin/contracts/utils/Context.sol"],
+    "e493be176894": ["@openzeppelin/contracts/access/Ownable.sol"]
+  },
+  "libraryUnits": {
+    "bb24b365b687": "OpenZeppelin",
+    "1708e271bb9b": "OpenZeppelin",
+    "6d1baf30b633": "OpenZeppelin",
+    "8a878a2a7e5a": "OpenZeppelin",
+    "75f4d2615c1f": "OpenZeppelin",
+    "85cff3d52895": "OpenZeppelin",
+    "0d73af18a3a5": "OpenZeppelin",
+    "0d6715927318": "OpenZeppelin",
+    "d60656a5ad24": "OpenZeppelin",
+    "170545296a7e": "OpenZeppelin",
+    "3d41b723f17e": "OpenZeppelin",
+    "2757cbfcdaa8": "OpenZeppelin",
+    "d09f884ed6bb": "OpenZeppelin",
+    "809218611de5": "OpenZeppelin",
+    "cd869541fe64": "OpenZeppelin",
+    "b6997299f381": "OpenZeppelin",
+    "91480ff4045f": "OpenZeppelin",
+    "6dd3f0f9ae37": "OpenZeppelin",
+    "f9da899d28fb": "OpenZeppelin",
+    "b7823e9fe6f6": "OpenZeppelin",
+    "c3447affdd2d": "OpenZeppelin",
+    "ef3b34fd0084": "OpenZeppelin",
+    "a95544899c70": "OpenZeppelin",
+    "99abd89835c9": "OpenZeppelin",
+    "0d3c0f868cae": "OpenZeppelin",
+    "aee6957dba32": "OpenZeppelin",
+    "a9f53b5b08f3": "OpenZeppelin",
+    "b95eaa0c5979": "OpenZeppelin",
+    "9c557c702fdd": "OpenZeppelin",
+    "765f0f8c23ce": "OpenZeppelin",
+    "888814669f8e": "OpenZeppelin",
+    "cc08da6f007f": "OpenZeppelin",
+    "21aee027a15d": "OpenZeppelin",
+    "08d06b6100f8": "OpenZeppelin",
+    "b70479da8be4": "OpenZeppelin",
+    "c0662e6fc2ef": "OpenZeppelin",
+    "809d3ad2bcb8": "OpenZeppelin",
+    "3b4df54a2b17": "OpenZeppelin",
+    "68c74cd1ad35": "OpenZeppelin",
+    "2e1a05d27f95": "OpenZeppelin",
+    "1c1076615bc6": "OpenZeppelin",
+    "e06633f993a0": "OpenZeppelin",
+    "0fa247bb04ae": "OpenZeppelin",
+    "eadfe647538c": "OpenZeppelin",
+    "102e2e2edda4": "OpenZeppelin",
+    "a5c864597862": "OpenZeppelin",
+    "a6279a7d155b": "OpenZeppelin",
+    "060d757e67f2": "OpenZeppelin",
+    "d8b60b8e9606": "OpenZeppelin",
+    "187373bd5756": "OpenZeppelin",
+    "d718057461df": "OpenZeppelin",
+    "3f734fa88e47": "OpenZeppelin",
+    "1c906f89b9c0": "OpenZeppelin",
+    "da988b721cc7": "OpenZeppelin",
+    "9ab38d094c92": "OpenZeppelin",
+    "25b946af5352": "OpenZeppelin",
+    "031695dafc79": "OpenZeppelin",
+    "d02495f25c3a": "OpenZeppelin",
+    "a2bfd2bb73d6": "OpenZeppelin",
+    "f4d308ede3e5": "OpenZeppelin",
+    "d768b8759414": "OpenZeppelin",
+    "e493be176894": "OpenZeppelin"
+  },
   "flats": {
     "6442bf951bb708b79643bc261cc8ac5c5153c185a6edc5f2d7914e8b883b63a2": [
       ["bb24b365b687", 11],

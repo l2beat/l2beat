@@ -2391,6 +2391,339 @@
       "status": "none"
     }
   },
+  "unitPaths": {
+    "f2c4908fe7fd": ["ERC20Tornado.sol", "cTornado.sol"],
+    "38f84edd13b6": ["ERC20Tornado.sol", "cTornado.sol"],
+    "a49ada592f77": ["ERC20Tornado.sol", "cTornado.sol"],
+    "dfc09577523e": ["ERC20Tornado.sol", "cTornado.sol"],
+    "ba34a476e1c9": ["ERC20Tornado.sol", "cTornado.sol"],
+    "724791df245a": [
+      "@openzeppelin/contracts/math/SafeMath.sol",
+      "ERC20Tornado.sol",
+      "cTornado.sol",
+      "node_modules/@openzeppelin/contracts/math/SafeMath.sol"
+    ],
+    "9f1625bb6f8b": [
+      "@openzeppelin/contracts/utils/Address.sol",
+      "ERC20Tornado.sol",
+      "cTornado.sol",
+      "node_modules/@openzeppelin/contracts/utils/Address.sol"
+    ],
+    "756a24936234": [
+      "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "ERC20Tornado.sol",
+      "RewardSwap.sol",
+      "TORN.sol",
+      "TornadoProxy.sol",
+      "cTornado.sol",
+      "node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol"
+    ],
+    "bc4b0b976969": [
+      "@openzeppelin/contracts/token/ERC20/SafeERC20.sol",
+      "ERC20Tornado.sol",
+      "TORN.sol",
+      "TornadoProxy.sol",
+      "cTornado.sol",
+      "node_modules/@openzeppelin/contracts/token/ERC20/SafeERC20.sol"
+    ],
+    "bc01ee42ee1d": ["ERC20Tornado.sol", "cTornado.sol"],
+    "94fd2bd0d563": ["cTornado.sol"],
+    "5d476d3ad988": [
+      "TornadoCash_Eth_01.sol",
+      "TornadoCash_erc20.sol",
+      "TornadoCash_eth.sol"
+    ],
+    "f28b0830c3e4": [
+      "TornadoCash_Eth_01.sol",
+      "TornadoCash_erc20.sol",
+      "TornadoCash_eth.sol"
+    ],
+    "ff57702e7abb": [
+      "TornadoCash_Eth_01.sol",
+      "TornadoCash_erc20.sol",
+      "TornadoCash_eth.sol"
+    ],
+    "e48efb02ef56": [
+      "TornadoCash_Eth_01.sol",
+      "TornadoCash_erc20.sol",
+      "TornadoCash_eth.sol"
+    ],
+    "bc29437166d5": [
+      "TornadoCash_Eth_01.sol",
+      "TornadoCash_erc20.sol",
+      "TornadoCash_eth.sol"
+    ],
+    "bc05b0e48ee7": ["TornadoCash_erc20.sol"],
+    "db05ffa9d94b": [
+      "RewardVerifier.sol",
+      "TreeUpdateVerifier.sol",
+      "WithdrawVerifier.sol",
+      "contracts/verifiers/BatchTreeUpdateVerifier.sol"
+    ],
+    "75b8a74eb76f": ["WithdrawVerifier.sol"],
+    "944651b43306": ["TornadoCash_Eth_01.sol"],
+    "587043eef4f9": ["TornadoCash_Eth_01.sol"],
+    "c1fb64e30b68": [
+      "@openzeppelin/contracts/math/SafeMath.sol",
+      "Miner.sol",
+      "RewardSwap.sol",
+      "TORN.sol",
+      "TornadoProxy.sol"
+    ],
+    "5ac09056a6c2": [
+      "@openzeppelin/contracts/utils/Address.sol",
+      "LoopbackProxy.sol"
+    ],
+    "d4565328eab4": ["contracts/vault/TornadoVault.sol"],
+    "7c20bed15994": [
+      "ITornadoTrees.sol",
+      "Miner.sol",
+      "TornadoProxy.sol",
+      "tornado-anonymity-mining/contracts/interfaces/ITornadoTrees.sol"
+    ],
+    "9bdc35ad4a0b": [
+      "ENS.sol",
+      "LoopbackProxy.sol",
+      "Miner.sol",
+      "RewardSwap.sol",
+      "TORN.sol",
+      "TornadoProxy.sol",
+      "node_modules/torn-token/contracts/ENS.sol",
+      "torn-token/contracts/ENS.sol"
+    ],
+    "5967822069e2": [
+      "ENS.sol",
+      "LoopbackProxy.sol",
+      "Miner.sol",
+      "RewardSwap.sol",
+      "TORN.sol",
+      "TornadoProxy.sol",
+      "node_modules/torn-token/contracts/ENS.sol",
+      "torn-token/contracts/ENS.sol"
+    ],
+    "dd65e156fc53": [
+      "ENS.sol",
+      "LoopbackProxy.sol",
+      "Miner.sol",
+      "RewardSwap.sol",
+      "TORN.sol",
+      "TornadoProxy.sol",
+      "node_modules/torn-token/contracts/ENS.sol",
+      "torn-token/contracts/ENS.sol"
+    ],
+    "f04119ddc474": [
+      "@openzeppelin/contracts/GSN/Context.sol",
+      "@openzeppelin/contracts/utils/Context.sol",
+      "Context.sol",
+      "Miner.sol",
+      "TORN.sol"
+    ],
+    "417cfc3a9ace": ["Miner.sol", "Ownable.sol"],
+    "a7a40b94801c": ["IHasher.sol", "Miner.sol"],
+    "19aae6b7bf2d": ["MerkleTreeWithHistory.sol"],
+    "b9385547aea2": ["Miner.sol", "OwnableMerkleTree.sol"],
+    "c912c24c093b": ["Miner.sol", "TornadoTrees.sol"],
+    "f7b513d31f48": ["TornadoCash_eth.sol"],
+    "5ee6595c0908": ["@openzeppelin/upgrades-core/contracts/Initializable.sol"],
+    "ad7ee0d6ee15": [
+      "tornado-trees/contracts/interfaces/IBatchTreeUpdateVerifier.sol"
+    ],
+    "ab37203ba95c": ["tornado-trees/contracts/interfaces/ITornadoTreesV1.sol"],
+    "7dfb8e83f672": ["tornado-trees/contracts/TornadoTrees.sol"],
+    "d04be6c89737": ["@openzeppelin/contracts/proxy/Proxy.sol"],
+    "88540d98b2c6": ["@openzeppelin/contracts/utils/Address.sol"],
+    "902996423f91": [
+      "@openzeppelin/contracts/proxy/UpgradeableProxy.sol",
+      "LoopbackProxy.sol"
+    ],
+    "ac60402eb63d": [
+      "@openzeppelin/contracts/proxy/TransparentUpgradeableProxy.sol"
+    ],
+    "c1ccc25055ba": [
+      "contracts/utils/AdminUpgradeableProxy.sol",
+      "tornado-trees/contracts/AdminUpgradeableProxy.sol"
+    ],
+    "89703fd079c2": [
+      "tornado-anonymity-mining/contracts/interfaces/ITornadoInstance.sol"
+    ],
+    "f0554d9428f6": [
+      "@openzeppelin/contracts/math/Math.sol",
+      "TORN.sol",
+      "TornadoProxy.sol"
+    ],
+    "61f307eb62e4": ["tornado-anonymity-mining/contracts/TornadoProxy.sol"],
+    "eddfd1ec9e89": ["contracts/interfaces/ITornadoProxyV1.sol"],
+    "c82c5e87a6bc": ["contracts/interfaces/IMiner.sol"],
+    "70720a8f110c": ["contracts/Proposal.sol"],
+    "c2fda6873661": [
+      "@openzeppelin/contracts/proxy/Proxy.sol",
+      "LoopbackProxy.sol"
+    ],
+    "3022bd397900": [
+      "@openzeppelin/contracts/proxy/TransparentUpgradeableProxy.sol",
+      "LoopbackProxy.sol"
+    ],
+    "2ec021f20088": [
+      "@openzeppelin/contracts/proxy/Initializable.sol",
+      "node_modules/@openzeppelin/contracts/proxy/Initializable.sol"
+    ],
+    "b9c4d48812e2": ["@openzeppelin/contracts/token/ERC20/ERC20.sol"],
+    "19ad75b2e8c8": ["@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol"],
+    "f5633cff5796": ["TORN.sol", "torn-token/contracts/ECDSA.sol"],
+    "1eaae1c85021": ["TORN.sol", "torn-token/contracts/ERC20Permit.sol"],
+    "7c32f7a42266": ["@openzeppelin/contracts/utils/Pausable.sol"],
+    "7962e9765f3f": ["TORN.sol", "torn-token/contracts/TORN.sol"],
+    "a12d0be3ff07": ["contracts/libraries/EnsNamehash.sol"],
+    "cf27342cb2fb": ["contracts/interfaces/ENS.sol"],
+    "539ac45068e4": ["contracts/interfaces/TornadoStakingRewards.sol"],
+    "674a8775414f": ["contracts/interfaces/TornadoInstance.sol"],
+    "5b2d2b86b68e": ["contracts/interfaces/FeeManager.sol"],
+    "4909ba064465": ["contracts/RelayerRegistry.sol"],
+    "208cacb51131": ["node_modules/@openzeppelin/contracts/proxy/Proxy.sol"],
+    "991ae179185d": [
+      "node_modules/@openzeppelin/contracts/proxy/UpgradeableProxy.sol"
+    ],
+    "d56a4e0545a4": [
+      "node_modules/@openzeppelin/contracts/proxy/TransparentUpgradeableProxy.sol"
+    ],
+    "60e23f2d55b9": ["src/v4-patch/AdminUpgradeableProxy.sol"],
+    "31950cafc964": [
+      "contracts/v2-vault-and-gas/interfaces/ITornadoVault.sol",
+      "src/TornadoStakingRewards.sol"
+    ],
+    "615f3410dd6f": ["src/TornadoStakingRewards.sol"],
+    "7fddffd68462": ["src/TornadoStakingRewards.sol"],
+    "18fe55ac4e85": ["RewardSwap.sol"],
+    "5a2d1c0ee6bf": ["RewardSwap.sol"],
+    "8a7d60c08052": ["LoopbackProxy.sol"],
+    "16dc3c9a2b75": ["contracts/v1/Configuration.sol"],
+    "692a4a77f3ea": ["contracts/v1/Core.sol"],
+    "866164253f59": ["contracts/v1/Delegation.sol"],
+    "87717775f550": ["contracts/v1/Governance.sol"],
+    "c944cd2e44ca": ["contracts/v2-vault-and-gas/GovernanceVaultUpgrade.sol"],
+    "df81b1e25820": ["contracts/v2-vault-and-gas/GasCompensator.sol"],
+    "dbd761553777": ["contracts/v2-vault-and-gas/GasCompensator.sol"],
+    "f1137ba4a684": ["contracts/v2-vault-and-gas/GovernanceGasUpgrade.sol"],
+    "e47626435ea0": [
+      "contracts/v3-relayer-registry/interfaces/ITornadoStakingRewards.sol"
+    ],
+    "4280b9014b30": [
+      "contracts/v3-relayer-registry/GovernanceStakingUpgrade.sol"
+    ],
+    "7ce7fc15e0b7": [
+      "contracts/v4-exploit-patch/GovernanceExploitPatchUpgrade.sol"
+    ],
+    "14f471a5c70d": [
+      "contracts/v5-proposal-state-patch/GovernanceProposalStateUpgrade.sol"
+    ],
+    "f2cd37c21003": ["@openzeppelin/contracts/proxy/Initializable.sol"],
+    "84bed51ac1a4": ["@openzeppelin/contracts/token/ERC20/ERC20.sol"],
+    "fcf070128481": [
+      "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+      "TORN.sol"
+    ],
+    "c75072895f89": ["@openzeppelin/contracts/utils/Pausable.sol", "TORN.sol"],
+    "bbb21fbaaa11": ["contracts/utils/ENSNamehash.sol"],
+    "d968375f21a1": ["contracts/interfaces/IENS.sol"],
+    "fe1879dd7986": [
+      "tornado-governance/contracts/v2-vault-and-gas/interfaces/ITornadoVault.sol"
+    ],
+    "92264b3dd15e": ["contracts/interfaces/ITornadoGovernance.sol"],
+    "567bd39e0ac0": ["contracts/staking/TornadoStakingRewards.sol"],
+    "e3e00514147a": ["contracts/RelayerRegistry.sol"],
+    "05bb4acd5583": ["contracts/tornado-proxy/TornadoRouter.sol"],
+    "27e406f5e8b3": ["contracts/tornado-proxy/InstanceRegistry.sol"],
+    "aad491890f36": ["@uniswap/v3-core/contracts/libraries/LowGasSafeMath.sol"],
+    "919501e6934f": [
+      "@uniswap/v3-core/contracts/interfaces/IUniswapV3Factory.sol"
+    ],
+    "ae887499d3bd": ["contracts/libraries/UniswapV3OracleHelper.sol"],
+    "8614d448ca1f": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol"
+    ],
+    "b107006c5152": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol"
+    ],
+    "e2bee84b0de1": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol"
+    ],
+    "86c679d97aab": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol"
+    ],
+    "df7bd0675943": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol"
+    ],
+    "e41c74af84d8": [
+      "@uniswap/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol"
+    ],
+    "455fbfba58ac": [
+      "@uniswap/v3-core/contracts/interfaces/IUniswapV3Pool.sol"
+    ],
+    "ca327c6eb2b1": ["@uniswap/v3-core/contracts/libraries/TickMath.sol"],
+    "201e1a63f108": ["@uniswap/v3-core/contracts/libraries/FullMath.sol"],
+    "7ac0f677558b": [
+      "@uniswap/v3-periphery/contracts/libraries/OracleLibrary.sol"
+    ],
+    "bb299519e2e1": ["contracts/libraries/UniswapV3OracleHelper.sol"],
+    "fd7bd4470df9": ["contracts/tornado-proxy/FeeManager.sol"],
+    "2c183e1c16e8": ["TreeUpdateVerifier.sol"],
+    "6cee71cd198c": ["Miner.sol"],
+    "1637bd26fb89": ["Miner.sol"],
+    "114736fa4e7b": ["Miner.sol"],
+    "7d38d02bfd2e": ["Miner.sol"],
+    "1aee25dd5b38": ["TORN.sol", "TornadoProxy.sol"],
+    "5cab4be2bd95": ["TORN.sol"],
+    "0a545f67c576": ["RewardVerifier.sol"],
+    "bfa92aee5792": ["TornadoProxy.sol"],
+    "c3e11e676054": ["TornadoProxy.sol"],
+    "e8010319ebd8": ["Proxy.sol"],
+    "a41e337a7fac": ["GnosisSafe.sol"],
+    "e56d6ef756e9": ["GnosisSafe.sol"],
+    "40ce0b25499c": ["GnosisSafe.sol"],
+    "b9eed8957aec": ["GnosisSafe.sol"],
+    "f74001a5f0f6": ["GnosisSafe.sol"],
+    "2de054eabcd9": ["GnosisSafe.sol"],
+    "c5fc14b4d8d0": ["GnosisSafe.sol"],
+    "02d4b3fb548f": ["GnosisSafe.sol"],
+    "bbad07bdeac7": ["GnosisSafe.sol"],
+    "0b4b9881f1e4": ["GnosisSafe.sol"],
+    "a926f8c7d8a3": ["GnosisSafe.sol"],
+    "c4c859859cd4": ["GnosisSafe.sol"],
+    "374c0687a6ae": ["GnosisSafe.sol"],
+    "a6e47efab063": ["GnosisSafe.sol"],
+    "ab283de73cd7": ["Verifier.sol"],
+    "96d4c4813484": ["Verifier.sol"],
+    "6ca6d3024bd6": ["contracts/verifiers/BatchTreeUpdateVerifier.sol"],
+    "a64ff3ae39c7": ["contracts/libraries/EtherSend.sol"],
+    "9d112b8c39bb": ["contracts/gas/GasCompensationVault.sol"]
+  },
+  "libraryUnits": {
+    "724791df245a": "OpenZeppelin",
+    "9f1625bb6f8b": "OpenZeppelin",
+    "756a24936234": "OpenZeppelin",
+    "bc4b0b976969": "OpenZeppelin",
+    "c1fb64e30b68": "OpenZeppelin",
+    "5ac09056a6c2": "OpenZeppelin",
+    "f04119ddc474": "OpenZeppelin",
+    "d04be6c89737": "OpenZeppelin",
+    "88540d98b2c6": "OpenZeppelin",
+    "902996423f91": "OpenZeppelin",
+    "ac60402eb63d": "OpenZeppelin",
+    "f0554d9428f6": "OpenZeppelin",
+    "c2fda6873661": "OpenZeppelin",
+    "3022bd397900": "OpenZeppelin",
+    "2ec021f20088": "OpenZeppelin",
+    "b9c4d48812e2": "OpenZeppelin",
+    "19ad75b2e8c8": "OpenZeppelin",
+    "7c32f7a42266": "OpenZeppelin",
+    "208cacb51131": "OpenZeppelin",
+    "991ae179185d": "OpenZeppelin",
+    "d56a4e0545a4": "OpenZeppelin",
+    "f2cd37c21003": "OpenZeppelin",
+    "84bed51ac1a4": "OpenZeppelin",
+    "fcf070128481": "OpenZeppelin",
+    "c75072895f89": "OpenZeppelin"
+  },
   "flats": {
     "ec84d5d144422d18e979ff6222f117536b75c950c83333113a582a24f739e5e0": [
       ["f2c4908fe7fd", 1],

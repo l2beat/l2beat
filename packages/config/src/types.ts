@@ -2798,6 +2798,13 @@ export const ProjectAuditCoverageSchema = v.object({
     }),
   ),
   units: v.record(v.string(), AuditCoverageUnit),
+  /** Unit id to the files of the verified sources that declare the unit. */
+  unitPaths: v.record(v.string(), v.array(v.string())).optional(),
+  /**
+   * Unit id to the well-known external library the unit belongs to, going by
+   * `unitPaths` alone, see libraries.ts in l2b.
+   */
+  libraryUnits: v.record(v.string(), v.string()).optional(),
   flats: v.record(v.string(), v.array(v.tuple([v.string(), v.number()]))),
   contracts: v.record(v.string(), AuditCoverageContract),
   /** Coverage of the perimeter over time, see the l2b README. */
