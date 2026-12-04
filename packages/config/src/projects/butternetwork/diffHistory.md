@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x502da210efbc570ede0e45601dce3f57069e082d
+
+# Diff at Thu, 03 Dec 2026 13:04:20 GMT:
+
+- id: c75ba408
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794824811
+- current timestamp: 1794824811
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794824811 (main branch discovery), not current.
+
+```diff
+    contract Butter Bridge (base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
+      unknownControl:
++        {"unaccountedFields":["failedReceiver","reserve","verifier","wToken"]}
+    }
+```
+
+```diff
+    contract Butter Verifier (base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4) [N/A] {
+    +++ description: Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract Butter Bridge (eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56) [butternetwork/Bridge] {
+    +++ description: Butter's bridge endpoint. Inbound messages from the MAP relay chain need a proof that the verifier accepts and become pending payments. After the release delay, a payment that is not frozen is released from the reserve with release signatures for the reserve to check. Relaying, releasing, freezing and all configuration are restricted by the authority.
+      unknownControl:
++        {"unaccountedFields":["failedReceiver","reserve","verifier","wToken"]}
+    }
+```
+
+```diff
+    contract Butter Verifier (eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B) [N/A] {
+    +++ description: Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.
+      unknownControl:
++        {"reasons":["unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x9ee1550c6d026f9b851993d33a216c3d8723e023
 
 # Diff at Mon, 16 Nov 2026 10:28:08 GMT:

@@ -997,5 +997,32 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 20469346 },
-  "permissionsConfigHash": "0x0d98486c6a9df18ceb9e4afbb0950bd3498e495ccdb3fc7ea780bf1aab5b68f7"
+  "permissionsConfigHash": "0xfd73f8847b82f43402cb4efcd515be8853a54274b51bf52f620fede147b11cfe",
+  "permissions": {
+    "eth:0x09E01425780094a9754B2bd8A3298f73ce837CF9": {
+      "unknownControl": {
+        "reasons": ["no_upgrade_permission"],
+        "unaccountedFields": [
+          "accessControl",
+          "getAaveV3Pool",
+          "getEvacuVerifier",
+          "getInsuranceAddr",
+          "getPoseidonUnit2",
+          "getTreasuryAddr",
+          "getVaultAddr",
+          "getVerifier",
+          "getWETH",
+          "owner"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x09E01425780094a9754B2bd8A3298f73ce837CF9",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
+    }
+  }
 }

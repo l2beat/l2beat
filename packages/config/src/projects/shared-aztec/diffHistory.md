@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x107e0da8267301307ecae8c68c8ca4bdace387c8
+
+# Diff at Thu, 03 Dec 2026 13:04:34 GMT:
+
+- id: bb79b6f2
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794568266
+- current timestamp: 1794568266
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568266 (main branch discovery), not current.
+
+```diff
+    contract CoinIssuer (eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6) [aztecnetwork/CoinIssuer] {
+    +++ description: Manages the inflation and minting schedule of the Aztec token. It enforces an annual percentage cap and mints new tokens for the budget.
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    contract GovernanceProposer (eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef) [aztecnetwork/GovernanceProposer] {
+    +++ description: Intermediary contract through which the designated proposer for each L2 slot can signal support for an L1 payload. A signalling round comprises 1000 slots. A payload that receives at least 600 signals can be submitted to the L1 Governance contract within the configured lifetime.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round."}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round."}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["GSE","REGISTRY","getGovernance","getInstance"],"receivedPermissions":[{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round.","via":[{"address":"eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"}]}]}
+    }
+```
+
+```diff
+    contract Governance (eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e) [aztecnetwork/Governance] {
+    +++ description: DAO contract used for proposals and token voting. Heavily interdependent with the GSE for voting power snapshots.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6","description":"mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.","role":".owner","via":[{"address":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."}]},{"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner"},{"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner"},{"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."},{"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner"}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner"}
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner"}
+      directlyReceivedPermissions.3:
++        {"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."}
+      directlyReceivedPermissions.4:
++        {"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["ASSET"],"receivedPermissions":[{"permission":"interact","from":"eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6","description":"mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.","role":".owner","via":[{"address":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."},{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block.","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]}]}
+    }
+```
+
+```diff
+    contract ProtocolTreasury (eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a) [aztecnetwork/ProtocolTreasury] {
+    +++ description: Holds the protocol's funds controlled by Governance. It acts as a timelocked executor for spending or relaying transactions approved by the DAO.
+      unknownControl:
++        {"unaccountedFields":["ATP_REGISTRY","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"claim protocol reward funds and direct them to sequencers and provers.","role":".canonicalRollup"},{"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"deposit and withdraw validator stake for its own GSE instance and, while it is the latest Rollup, for the bonus instance; cast all available own-instance and applicable bonus-instance power as yea on qualifying sequencer-signalled proposals.","role":".getLatestRollup"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0xc925cc895047a84bc551f5b30fcf1a66753befcc
 
 # Diff at Mon, 16 Nov 2026 10:54:13 GMT:

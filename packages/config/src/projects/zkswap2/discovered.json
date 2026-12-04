@@ -597,10 +597,10 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 16767881 },
-  "permissionsConfigHash": "0x888899b3b2226fdfb58e44b85d70bc4a522d27fb1a96f49c23995b80cf8800ac",
+  "permissionsConfigHash": "0xf07b3ccbf7d5d1558b744e2ae61a39f1c215edcb379e8728deeda77de7b34cd8",
   "permissions": {
     "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x42F15EFE22993C88441EF3467f2E6Fa8FFA9ADef",
@@ -626,7 +626,87 @@
           "from": "eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x42F15EFE22993C88441EF3467f2E6Fa8FFA9ADef",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x0DCCe462ddEA102D3ecf84A991d3ecFC251e02C7" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x6dE5bDC580f55Bc9dAcaFCB67b91674040A247e3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "governance",
+          "pairManager",
+          "verifier",
+          "verifierExit",
+          "zkSyncCommitBlockAddress",
+          "zkSyncExitAddress"
+        ]
+      }
+    },
+    "eth:0x86E527BC3C43E6Ba3eFf3A8CAd54A7Ed09cD8E8B": {
+      "unknownControl": {
+        "unaccountedFields": ["networkGovernor", "tokenLister", "validators"]
+      }
+    },
+    "eth:0xD2cbDcd7C6b3152BdFf6549C208052E4DBcd575D": {
+      "unknownControl": { "unaccountedFields": ["zkSyncAddress"] }
+    },
+    "eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513": {
+      "unknownControl": {
+        "reasons": ["unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0xb56878d21F6b101f48bb55f1AA9D3F624f04E513",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     }
   }
 }

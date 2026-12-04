@@ -1,3 +1,42 @@
+Generated with discovered.json: 0x0a9e9f7959013187ce13c65361ce5bbe976e6a38
+
+# Diff at Thu, 03 Dec 2026 13:16:44 GMT:
+
+- id: 73e29332
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1729849619
+- current timestamp: 1729849619
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1729849619 (main branch discovery), not current.
+
+```diff
+    contract ProxyAdmin (eth:0xC5b735d05c26579B701Be9bED253Bb588503B26B) [global/ProxyAdmin] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455","role":"admin","via":[{"address":"eth:0xC5b735d05c26579B701Be9bED253Bb588503B26B"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract RollupProcessorV3 (eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["defiBridgeProxy","getSupportedAsset","getSupportedBridge","rollupProviders","verifier"]}
+    }
+```
+
 Generated with discovered.json: 0x997907eec16e4396c95410d2b410a9237eb77891
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

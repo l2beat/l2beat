@@ -1,3 +1,66 @@
+Generated with discovered.json: 0xdb0dfcefb96b36c425a5317d3daed472b9612a64
+
+# Diff at Thu, 03 Dec 2026 13:04:23 GMT:
+
+- id: b1cba5e1
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1769601454
+- current timestamp: 1769601454
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1769601454 (main branch discovery), not current.
+
+```diff
+    contract Ethscriptions (ethscr:0x3300000000000000000000000000000000000001) [N/A] {
+    +++ description: Core Ethscriptions NFT contract that manages ethscription ownership and metadata on L2.
+      unknownControl:
++        {"unaccountedFields":["prover"]}
+    }
+```
+
+```diff
+    contract Proxy (ethscr:0x4200000000000000000000000000000000000018) [N/A] {
+    +++ description: ProxyAdmin predeploy that manages proxy upgrades for L2 predeploys.
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000001","role":"admin"},{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000003","role":"admin"},{"permission":"upgrade","from":"ethscr:0x4200000000000000000000000000000000000016","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000001","role":"admin"},{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000003","role":"admin"},{"permission":"upgrade","from":"ethscr:0x4200000000000000000000000000000000000016","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"receivedPermissions":[{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000001","role":"admin","via":[{"address":"ethscr:0x4200000000000000000000000000000000000018"}]},{"permission":"upgrade","from":"ethscr:0x3300000000000000000000000000000000000003","role":"admin","via":[{"address":"ethscr:0x4200000000000000000000000000000000000018"}]},{"permission":"upgrade","from":"ethscr:0x4200000000000000000000000000000000000016","role":"admin","via":[{"address":"ethscr:0x4200000000000000000000000000000000000018"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xA9Bbcad27E1571AAFAD89F953c81c8A1440A0b8b","description":"can set the whitelisted proposers.","role":".owner","via":[{"address":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525","role":".GnosisSafe_modules"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0xDB866fD9241cd32851Df760c1Ec536f3199B22cE) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xA9Bbcad27E1571AAFAD89F953c81c8A1440A0b8b","description":"can set the whitelisted proposers.","role":".owner","via":[{"address":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525","role":".GnosisSafe_modules"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0x3240102c12469192e715ac5c07fa541b3793a835
 
 # Diff at Fri, 16 Oct 2026 05:36:49 GMT:

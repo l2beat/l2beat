@@ -3,6 +3,7 @@ import { expect } from 'earl'
 import type { StructureEntry } from '../output/types'
 import { buildAddressToNameMap } from './buildAddressToNameMap'
 import { DescriptionTable } from './DescriptionTable'
+import { extractModelLpFields } from './generateClingo'
 import { buildPermissionsModel } from './relations'
 
 const TIMELOCK = address('0x111')
@@ -35,15 +36,116 @@ describe(buildPermissionsModel.name, () => {
     expect(model ?? '').toInclude('"upgrade"')
   })
 
-  it('skips a target that no discovery of the cluster knows', () => {
+  it('emits an undiscovered target instead of dropping the permission', () => {
+    const checksummedTarget = ChainSpecificAddress(
+      'eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c',
+    )
     const model = buildPermissionsModel(
       { fields: {} },
-      proxyAdministeredBy(PROXY_ADMIN),
+      proxyAdministeredBy(checksummedTarget),
       OWN_MAP,
       new DescriptionTable(),
     )
 
-    expect(model ?? '').not.toInclude('permission(')
+    expect(model ?? '').toInclude(
+      'address(eth_0x3e40d73eb977dc6a537af587d48316fee66e9c8c,"eth","eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c").',
+    )
+    expect(model ?? '').toInclude(
+      'undiscovered(eth_0x3e40d73eb977dc6a537af587d48316fee66e9c8c).',
+    )
+    expect(model ?? '').toInclude('permission(')
+    expect(model ?? '').toInclude('"upgrade"')
+  })
+
+  it('collapses large groups of undiscovered targets into one undiscoveredTargetPermission fact', () => {
+    const operators = [
+      address('0x301'),
+      address('0x302'),
+      address('0x303'),
+      address('0x304'),
+      address('0x305'),
+      address('0x306'),
+    ]
+    const model = buildPermissionsModel(
+      {
+        fields: {
+          operators: {
+            permissions: [
+              { type: 'interact', delay: 100, condition: 'if paused' },
+            ],
+          },
+        },
+      },
+      {
+        type: 'Contract',
+        address: TIMELOCK,
+        name: 'Exchange',
+        values: { operators: operators.map((a) => a.toString()) },
+      },
+      OWN_MAP,
+      new DescriptionTable(),
+    )
+
+    expect(model ?? '').toInclude(
+      'undiscoveredTargetPermission(eth_0x0000000000000000000000000000000000000111,"interact",100,nil,".operators","if paused").',
+    )
+    expect(model ?? '').not.toInclude('undiscovered(')
+  })
+
+  it('emits zeroAddress instead of undiscovered for a renounced zero admin', () => {
+    const zero = ChainSpecificAddress.from('eth', EthereumAddress.ZERO)
+    const model = buildPermissionsModel(
+      { fields: {} },
+      proxyAdministeredBy(zero),
+      OWN_MAP,
+      new DescriptionTable(),
+    )
+
+    expect(model ?? '').toInclude(
+      'zeroAddress(eth_0x0000000000000000000000000000000000000000).',
+    )
+    expect(model ?? '').not.toInclude('undiscovered(')
+  })
+
+  it('emits unaccountedField for address fields without a permissions entry', () => {
+    const model = buildPermissionsModel(
+      {
+        fields: {
+          owner: { permissions: [{ type: 'act', delay: 0 }] },
+          reviewedNonPrivileged: { permissions: [] },
+        },
+      },
+      {
+        type: 'Contract',
+        address: TIMELOCK,
+        name: 'ValidatorTimelock',
+        values: {
+          $implementation: PROXY_ADMIN.toString(),
+          $admin: PROXY_ADMIN.toString(),
+          duplicateAdmin: PROXY_ADMIN.toString(),
+          owner: PROXY_ADMIN.toString(),
+          reviewedNonPrivileged: PROXY_ADMIN.toString(),
+          emergencyAdmin: address('0x333').toString(),
+          zeroSlot: ChainSpecificAddress.from(
+            'eth',
+            EthereumAddress.ZERO,
+          ).toString(),
+          selfRef: TIMELOCK.toString(),
+        },
+      },
+      CLUSTER_MAP,
+      new DescriptionTable(),
+    )
+
+    expect(model ?? '').toInclude(
+      'unaccountedField(eth_0x0000000000000000000000000000000000000111,"emergencyAdmin").',
+    )
+    expect(model ?? '').not.toInclude('"owner"')
+    expect(model ?? '').not.toInclude('"reviewedNonPrivileged"')
+    expect(model ?? '').not.toInclude('"$implementation"')
+    expect(model ?? '').not.toInclude('"duplicateAdmin"')
+    expect(model ?? '').not.toInclude('"zeroSlot"')
+    expect(model ?? '').not.toInclude('"selfRef"')
   })
 
   it('replaces the description with an id the table resolves', () => {
@@ -112,6 +214,22 @@ describe(buildPermissionsModel.name, () => {
     )
 
     expect(model).toEqual(undefined)
+  })
+})
+
+describe(extractModelLpFields.name, () => {
+  it('ignores placeholders inside Clingo line and block comments', () => {
+    const lp = [
+      '% TODO: model &commentedField',
+      '%* block &blockCommented *%',
+      'l2Entrypoint(X) :- address(X, "arb1", "&l2Timelock|lower"). % trailing &trailing',
+      'str("keep % inside string &quotedField").',
+    ].join('\n')
+
+    expect([...extractModelLpFields(lp)].sort()).toEqual([
+      'l2Timelock',
+      'quotedField',
+    ])
   })
 })
 

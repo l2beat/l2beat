@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x2457ffa9751047adce7735acd67f4e664d04c954
+
+# Diff at Thu, 03 Dec 2026 13:04:30 GMT:
+
+- id: 68828080
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1768569941
+- current timestamp: 1768569941
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1768569941 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x03D5bc58E7b7E13ba785F67AFA2d2fC49cB2BdF3) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager","otherMessenger","portal","superchainConfig"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x161aF05fA6BdA1c6E7Ee12839d470931bA796948) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x1adE86B9cc8a50Db747b7aaC32E8527d42c71fC1) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","guardian","l2TokenBridge","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0x39A90926306E11497EC5FE1C459910258B620edD) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["GUARDIAN","L2_ORACLE","SYSTEM_CONFIG","guardian","l2Oracle","l2Sender","superchainConfig","systemConfig"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x94118F86eE37Fa4Fdb266CDab1e55B8F0D6959D9) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["batchInbox","l1CrossDomainMessenger","l1ERC721Bridge","l1StandardBridge","l2OutputOracle","optimismMintableERC20Factory","optimismPortal","sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xAFc9946b25e3e93208b7E2D477680C5B6e2952be) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","messenger","otherBridge","superchainConfig"]}
+    }
+```
+
 Generated with discovered.json: 0x43a76e9a967540c815a342fc9c709608ff896ea3
 
 # Diff at Fri, 16 Oct 2026 09:37:49 GMT:

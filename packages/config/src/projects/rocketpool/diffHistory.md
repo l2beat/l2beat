@@ -1,3 +1,98 @@
+Generated with discovered.json: 0x9681fce80b6e9ab9cca865027eb54dd6ef029d88
+
+# Diff at Thu, 03 Dec 2026 13:04:33 GMT:
+
+- id: b237548f
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1795457619
+- current timestamp: 1795457619
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795457619 (main branch discovery), not current.
+
+```diff
+    contract RocketDAOProtocolProposal (eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25) [rocketpool/RocketDAOProtocolProposal] {
+    +++ description: Voting machine for token-holder governance. Voting power is proven optimistically: a proposer posts a bond and a claimed voting-power tree, which anyone can challenge within a challenge window by posting their own bond, and an unanswered challenge defeats the proposal and forfeits the proposer's bond. Voting runs in two phases; a proposal needs 15% support to pass and can be blocked by 20% of voting power voting against it outright. A passed proposal has 28d to execute.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","description":"can change any protocol setting kept here and can split the token issuance between claimant groups. It cannot repoint a registered name, so it cannot change which code runs.","role":".rocketDAOProtocolProposals","via":[{"address":"eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b"}]},{"permission":"interact","from":"eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa","description":"can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.","role":".governanceProposals","via":[{"address":"eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["constructorArgs","proposalSettings"],"receivedPermissions":[{"permission":"interact","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","description":"can change any protocol setting kept here and can split the token issuance between claimant groups. It cannot repoint a registered name, so it cannot change which code runs.","role":".rocketDAOProtocolProposals","via":[{"address":"eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b"},{"address":"eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25"}]},{"permission":"interact","from":"eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa","description":"can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.","role":".governanceProposals","via":[{"address":"eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b"},{"address":"eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25"}]}]}
+    }
+```
+
+```diff
+    contract RocketDAOSecurityProposals (eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e) [rocketpool/RocketDAOSecurityProposals] {
+    +++ description: Proposal front end for the security council, limited to an explicit allowlist of settings. Every write checks a per-setting allow flag in the registry and reverts if it is not set, so the council can only touch keys that token-holder governance has opened to it; which keys are open is registry state, read from the chain at discovery time as one flag per setting. A numeric setting on the list is additionally capped by the executing code. A proposal here becomes executable the moment it reaches quorum, with no delay of its own.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
+```diff
+    contract RocketDAOSecurity (eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37) [rocketpool/RocketDAOSecurity] {
+    +++ description: Membership register for the security council. Seats currently filled: 1. Each seat carries one vote and a proposal passes once votes for it reach 0.51. Members post no bond. Membership is set by RPL governance, not by the council itself.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","description":"can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.","role":".rocketDAOSecurityProposals","via":[{"address":"eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e"}]},{"permission":"interact","from":"eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10","description":"can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.","role":".councilVeto","via":[{"address":"eth:0x950BaF0358164339114914169BF16754789B5Dc4"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"receivedPermissions":[{"permission":"interact","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","description":"can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.","role":".rocketDAOSecurityProposals","via":[{"address":"eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e"},{"address":"eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37"}]},{"permission":"interact","from":"eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10","description":"can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.","role":".councilVeto","via":[{"address":"eth:0x950BaF0358164339114914169BF16754789B5Dc4"},{"address":"eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37"}]}]}
+    }
+```
+
+```diff
+    contract RocketDAONodeTrustedUpgrade (eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10) [rocketpool/RocketDAONodeTrustedUpgrade] {
+    +++ description: The only path that changes which code the protocol runs. A passed oracle-set proposal records a pending change here rather than applying it; the change becomes applicable after 7d and, until then, the security council can cancel it. Once the delay has run and the change was not cancelled, any oracle-set member applies it. A fixed list of names is refused outright: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract. Registering an entirely new name is allowed and grants that address write access to the registry, which is how the exclusion list is worked around. The bootstrap account had an immediate path here; it is permanently closed.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","pendingUpgradeAddresses","securitySettings"]}
+    }
+```
+
+```diff
+    contract RocketDAOSecurityUpgrade (eth:0x950BaF0358164339114914169BF16754789B5Dc4) [rocketpool/RocketDAOSecurityUpgrade] {
+    +++ description: Veto lever over pending contract changes. A council member proposes a veto against a change that is still inside its waiting period; the veto passes at 33% of the council's seats and takes effect as soon as it reaches that threshold, so it always lands inside the window. A vetoed change can never be applied. This contract can only cancel changes; it cannot make one.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","securitySettings"]}
+    }
+```
+
+```diff
+    contract RocketDAONodeTrusted (eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9) [rocketpool/RocketDAONodeTrusted] {
+    +++ description: Membership register for the oracle set: the permissioned group that reports the network balances, the collateral price, and the rewards tree, votes on penalties, and is the only body that can approve a contract upgrade. Seats currently filled: 8. Each seat carries one vote and a proposal passes once votes for it reach 4.08. Membership is bonded: joining locks 1,750 collateral tokens, which a passed kick proposal can fine. The bootstrap account could once seat members directly; that path is permanently closed.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x1D9F14C6Bfd8358b589964baD8665AdD248E9473","description":"can write the total ETH balance and the liquid staking token supply this contract reports, once submissions from its members reach 51% of the set. Those two numbers are the redemption price, and a single report can move it by at most 2%.","role":".oracleSet"},{"permission":"interact","from":"eth:0x25E54Bf48369b8FB25bB79d3a3Ff7F3BA448E382","description":"can write the collateral-token price this contract reports, once submissions from its members reach the network consensus share.","role":".oracleSet"},{"permission":"interact","from":"eth:0xa2afC3C2d8ea4eBdbE925cADe17c29517630e6aB","description":"can charge an ETH penalty against one node operator, once submissions from its members reach 51% of the set, capped at 612 ETH per penalty and at the same figure across a rolling window fixed in the contract's code.","role":".oracleSet"},{"permission":"interact","from":"eth:0xa52451b9d25EEf02BE42B3A8161A18f947F8A6a5","description":"can mark a legacy validator contract withdrawable, and can scrub one whose withdrawal credentials do not match before it is funded.","role":".oracleSet"},{"permission":"interact","from":"eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD","description":"can write the Merkle root that assigns each reward period, once submissions from its members reach the network consensus share.","role":".oracleSet"},{"permission":"interact","from":"eth:0xDe8Ab526b19FCA2D5a57c4A78b698041717BE591","description":"can cancel a pending bond reduction inside the governed window.","role":".oracleSet"},{"permission":"interact","from":"eth:0xeD0493DE30e82bE7C16C8925C7204CE9D1136B3a","description":"can vote a penalty rate against a legacy validator contract; how much of the rewards that actually diverts is bounded by the separate penalty-cap contract.","role":".oracleSet"},{"permission":"upgrade","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","delay":604800,"description":"can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.","role":".rocketDAONodeTrustedUpgrade","via":[{"address":"eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10"}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x1D9F14C6Bfd8358b589964baD8665AdD248E9473","description":"can write the total ETH balance and the liquid staking token supply this contract reports, once submissions from its members reach 51% of the set. Those two numbers are the redemption price, and a single report can move it by at most 2%.","role":".oracleSet"}
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"eth:0x25E54Bf48369b8FB25bB79d3a3Ff7F3BA448E382","description":"can write the collateral-token price this contract reports, once submissions from its members reach the network consensus share.","role":".oracleSet"}
+      directlyReceivedPermissions.3:
++        {"permission":"interact","from":"eth:0xa2afC3C2d8ea4eBdbE925cADe17c29517630e6aB","description":"can charge an ETH penalty against one node operator, once submissions from its members reach 51% of the set, capped at 612 ETH per penalty and at the same figure across a rolling window fixed in the contract's code.","role":".oracleSet"}
+      directlyReceivedPermissions.4:
++        {"permission":"interact","from":"eth:0xa52451b9d25EEf02BE42B3A8161A18f947F8A6a5","description":"can mark a legacy validator contract withdrawable, and can scrub one whose withdrawal credentials do not match before it is funded.","role":".oracleSet"}
+      directlyReceivedPermissions.5:
++        {"permission":"interact","from":"eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD","description":"can write the Merkle root that assigns each reward period, once submissions from its members reach the network consensus share.","role":".oracleSet"}
+      directlyReceivedPermissions.6:
++        {"permission":"interact","from":"eth:0xDe8Ab526b19FCA2D5a57c4A78b698041717BE591","description":"can cancel a pending bond reduction inside the governed window.","role":".oracleSet"}
+      directlyReceivedPermissions.7:
++        {"permission":"interact","from":"eth:0xeD0493DE30e82bE7C16C8925C7204CE9D1136B3a","description":"can vote a penalty rate against a legacy validator contract; how much of the rewards that actually diverts is bounded by the separate penalty-cap contract.","role":".oracleSet"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["constructorArgs","memberSettings"],"receivedPermissions":[{"permission":"interact","from":"eth:0x1D9F14C6Bfd8358b589964baD8665AdD248E9473","description":"can write the total ETH balance and the liquid staking token supply this contract reports, once submissions from its members reach 51% of the set. Those two numbers are the redemption price, and a single report can move it by at most 2%.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0x25E54Bf48369b8FB25bB79d3a3Ff7F3BA448E382","description":"can write the collateral-token price this contract reports, once submissions from its members reach the network consensus share.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0xa2afC3C2d8ea4eBdbE925cADe17c29517630e6aB","description":"can charge an ETH penalty against one node operator, once submissions from its members reach 51% of the set, capped at 612 ETH per penalty and at the same figure across a rolling window fixed in the contract's code.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0xa52451b9d25EEf02BE42B3A8161A18f947F8A6a5","description":"can mark a legacy validator contract withdrawable, and can scrub one whose withdrawal credentials do not match before it is funded.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD","description":"can write the Merkle root that assigns each reward period, once submissions from its members reach the network consensus share.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0xDe8Ab526b19FCA2D5a57c4A78b698041717BE591","description":"can cancel a pending bond reduction inside the governed window.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"interact","from":"eth:0xeD0493DE30e82bE7C16C8925C7204CE9D1136B3a","description":"can vote a penalty rate against a legacy validator contract; how much of the rewards that actually diverts is bounded by the separate penalty-cap contract.","role":".oracleSet","via":[{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]},{"permission":"upgrade","from":"eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46","delay":604800,"description":"can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.","role":".rocketDAONodeTrustedUpgrade","via":[{"address":"eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10"},{"address":"eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract RocketDAOProtocolProposals (eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b) [rocketpool/RocketDAOProtocolProposals] {
+    +++ description: Executes what token-holder governance has voted for: setting any protocol parameter, splitting the reward inflation between claimant groups, spending the treasury as a one-off or as a recurring payment stream, and seating, removing, or replacing security-council members. It has no upgrade entry point, so token holders cannot change which code the protocol runs.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs"]}
+    }
+```
+
 Generated with discovered.json: 0xa0f7ce3bfee6a3b89fd65da9ca3c56858288839a
 
 # Diff at Mon, 23 Nov 2026 18:14:54 GMT:

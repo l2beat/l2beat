@@ -665,9 +665,9 @@
     "starkex/StarkExchange": "0x27c9aa7e5669180c5228a095027bfb8426029450cd708a9277ac4bee945f699c"
   },
   "usedBlockNumbers": { "ethereum": 25121451 },
-  "permissionsConfigHash": "0xcd909ff41c6083e61697c357dc30f5d7377bc01cb79a7906cebd0096214f1379",
+  "permissionsConfigHash": "0x34a4d7d27dd2f62f2f6ed5b24594054e751524893aae85de62e1095363188eaf",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x55ea05f7815e6a5ee9fc317fca979b081994720f95bea922d0655ad38ba6618f"
+    "shared-sharp-verifier": "0x7efc8c2d60d2cd54bf69937d3923c103590feeeea5c563a0c9047cec26d48b49"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {
@@ -697,6 +697,24 @@
           "role": ".$admin"
         }
       ]
+    },
+    "eth:0x3071BE11F9e92A9eb28F305e1Fa033cD102714e7": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getRegisteredAvailabilityVerifiers",
+          "getRegisteredVerifiers",
+          "orderRegistryAddress"
+        ]
+      }
+    },
+    "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "StarkWareProxy_callImplementation",
+          "callProxyImplementation",
+          "customFactRegistryRoutes"
+        ]
+      }
     },
     "eth:0x86ED881374a81efcc1Aa9f82cA9740B40F0FCbfe": {
       "receivedPermissions": [

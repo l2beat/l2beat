@@ -3026,7 +3026,7 @@
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
   "usedBlockNumbers": { "base": 55983611 },
-  "permissionsConfigHash": "0x3b93d53f79aabf8ef4ffe4c49d657c059d1d5fb2e157be3c5f3f6abbdfe63a8e",
+  "permissionsConfigHash": "0x7ad28e5c0dc141c3dcfc71837a468bca436e1e87661e52548795633f049cc81c",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {
       "directlyReceivedPermissions": [
@@ -3045,6 +3045,9 @@
           "role": "admin"
         }
       ]
+    },
+    "base:0x3A0bea3a715881793cFD698dDEBcF03784f0bE03": {
+      "unknownControl": { "unaccountedFields": ["tokens"] }
     },
     "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95": {
       "receivedPermissions": [
@@ -3074,6 +3077,9 @@
         }
       ]
     },
+    "base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3": {
+      "unknownControl": { "unaccountedFields": ["authPoseidon"] }
+    },
     "base:0x6Bd37032571F47e50f312542ae05D548B69DC9B0": {
       "receivedPermissions": [
         {
@@ -3089,6 +3095,21 @@
           "role": ".allowedRelays"
         }
       ]
+    },
+    "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "authRegistry",
+          "depositVerifier",
+          "epochVerifier",
+          "forcedVerifier",
+          "gateways",
+          "giftClaimVerifier",
+          "portalDepositVerifier",
+          "tokenRegistry",
+          "treasury"
+        ]
+      }
     },
     "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7": {
       "receivedPermissions": [

@@ -1,3 +1,466 @@
+Generated with discovered.json: 0xd6a87d400e7dd8ca406231568af2761291792ca0
+
+# Diff at Thu, 03 Dec 2026 13:04:41 GMT:
+
+- id: 11eff32d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1781595301
+- current timestamp: 1781595301
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1781595301 (main branch discovery), not current.
+
+```diff
+    contract SequencerInbox (eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["batchPosterManager","bridge","eigenDACertVerifier","reader4844","rollup"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract Bridge (eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","nativeToken","rollup","sequencerInbox"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x451bD7813909B899DA6EbEC55E8fF823c057e14A) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["bridge","challengeManager","inbox","outbox","rollupEventInbox","sequencerInbox","validatorUtils","validatorWalletCreator"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x451bD7813909B899DA6EbEC55E8fF823c057e14A","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract  (eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4","role":"admin"},{"permission":"upgrade","from":"eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277","role":"admin"},{"permission":"upgrade","from":"eth:0x534Eb1F79C8df3aB1E507e408EeF4e99D53A1239","role":"admin"},{"permission":"upgrade","from":"eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13","role":"admin"},{"permission":"upgrade","from":"eth:0x6CA109706c6EBe5379c45f20B3311441D50cb711","role":"admin"},{"permission":"upgrade","from":"eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB","role":"admin"},{"permission":"upgrade","from":"eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d","role":"admin"},{"permission":"upgrade","from":"eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C","role":"admin"},{"permission":"upgrade","from":"eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4","role":"admin"},{"permission":"upgrade","from":"eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277","role":"admin"},{"permission":"upgrade","from":"eth:0x534Eb1F79C8df3aB1E507e408EeF4e99D53A1239","role":"admin"},{"permission":"upgrade","from":"eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13","role":"admin"},{"permission":"upgrade","from":"eth:0x6CA109706c6EBe5379c45f20B3311441D50cb711","role":"admin"},{"permission":"upgrade","from":"eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB","role":"admin"},{"permission":"upgrade","from":"eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d","role":"admin"},{"permission":"upgrade","from":"eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C","role":"admin"},{"permission":"upgrade","from":"eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x12ad349e5d72B582856290736e0f13FE5fA57Aa4","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0x3C8cF0ae6E89AC0796f29B3a58e7dEa1cD072277","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0x534Eb1F79C8df3aB1E507e408EeF4e99D53A1239","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0x6CA109706c6EBe5379c45f20B3311441D50cb711","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]},{"permission":"upgrade","from":"eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c","role":"admin","via":[{"address":"eth:0x481D290473e4f6929AA45CFb7Ef7c7847aBeD007"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract GatewayRouter (eth:0x534Eb1F79C8df3aB1E507e408EeF4e99D53A1239) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract Inbox (eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["bridge","sequencerInbox"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x5EA55Fd41D42Eb307D281bdE78E4e7572A35ea13","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ERC20Gateway (eth:0x6CA109706c6EBe5379c45f20B3311441D50cb711) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["bridge","rollup"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x82E761873714cDe47C594aA6F23E6b1844CD98dB","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract EigenDAServiceManager (eth:0x870679E138bCdf293b7Ff14dD44b70FC97e12fc0) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["avsDirectory","blsApkRegistry","delegation","eigenDADisperserRegistry","eigenDARelayRegistry","eigenDAThresholdRegistry","getRestakeableStrategies","paymentVault","registryCoordinator","stakeRegistry"]}
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["bridge","osp","resultReceiver","sequencerInbox"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xABf2988264170a7f94E6Fa76ECA5965B906E229d","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract Outbox (eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["bridge","rollup"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xf555Bc86D1C953414F676479Bf7C979b1A737E8C","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"reasons":["unverified"],"unaccountedFields":["accessControl"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x451bD7813909B899DA6EbEC55E8fF823c057e14A","role":"admin","via":[{"address":"eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c"}]},{"permission":"upgrade","from":"eth:0xFA4d1D308f4B4f6E6F836Db2B77Db549606A460c","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    external contract (eth:0x006124Ae7976137266feeBFb3F4D2BE4C073139D) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["delegation","quorumStrategies","registryCoordinator"]}
+    }
+```
+
+```diff
+    external contract (eth:0x00A5Fd09F6CeE6AE9C8b0E5e33287F7c82880505) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["registryCoordinator"]}
+    }
+```
+
+```diff
+    external contract (eth:0x0BAAc79acD45A023E19345c352d8a7a83C4e5656) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["blsApkRegistry","ejector","indexRegistry","pauserRegistry","registries","serviceManager","socketRegistry","stakeRegistry"]}
+    }
+```
+
+```diff
+    external contract (eth:0x0Fe4F44beE93503346A3Ac9EE5A26b130a5796d6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x0c431C66F4dE941d089625E5B423D00707977060) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["unpauser"]}
+    }
+```
+
+```diff
+    external contract (eth:0x130d8EA0052B45554e4C99079B84df292149Bd5E) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner","registryCoordinator","stakeRegistry"]}
+    }
+```
+
+```diff
+    external contract (eth:0x132b466d9d5723531F68797519DfED701aC2C749) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["BN254_CERTIFICATE_VERIFIER","ECDSA_CERTIFICATE_VERIFIER","feeSplitCollector","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x135DDa560e946695d6f155dACaFC6f1F25C1F5AF) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["avs","delegation","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    external contract (eth:0x13760F50a9d7377e4F20CB8CF9e4c26586c658ff) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x1BeE69b7dFFfA4E2d53C2a2Df135C388AD25dCD2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x27a84740FdDed5B7D66d9bb6E5d1DEA6eb0C0129) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getAllDeployments"]}
+    }
+```
+
+```diff
+    external contract (eth:0x298aFB19A105D59E74658C4C334Ff360BadE6dd2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["allocationManager","beaconChainETHStrategy","eigenPodManager","pauserRegistry","permissionController","strategyManager"]}
+    }
+```
+
+```diff
+    external contract (eth:0x3F55654b2b2b86bB11bE2f72657f9C33bf88120A) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["operatorTableUpdater"]}
+    }
+```
+
+```diff
+    external contract (eth:0x54945180dB7943c0ed0FEE7EdaB2Bd24620256bc) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x54f4bC6bDEbe479173a2bbDc31dD7178408A57A4) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["allocationManager","permissionController"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5557E1fE3068A1e823cE5Dcd052c6C352E2617B5) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bn254CertificateVerifier","ecdsaCertificateVerifier","getGenerator","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    external contract (eth:0x57ba429517c3473B6d34CA9aCd56c0e735b94c02) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5a3eD432f2De9645940333e4474bBAAB8cf64cf2) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["registryCoordinator"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5e4C39Ad7A3E881585e383dB9827EB4811f6F647) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["EIGEN","bEIGEN","durationVaultBeacon","owner","pauserRegistry","strategyBeacon","strategyManager"]}
+    }
+```
+
+```diff
+    external contract (eth:0x619F988b4EA2f896ED068d84cE6F52550d6acE84) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ALLOCATION_MANAGER","BACKING_EIGEN","EIGEN","REWARDS_COORDINATOR","getDistribution","incentiveCouncil","owner","pauserRegistry"]}
+    }
+```
+
+```diff
+    external contract (eth:0x738130BC8eADe1Bc65A9c056DEa636835896bc53) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["allocationManager","beaconChainETHStrategy","delegationManager","emissionsController","feeRecipient","owner","pauserRegistry","permissionController","rewardsUpdater","strategyManager"]}
+    }
+```
+
+```diff
+    external contract (eth:0x78cb05379a3b66E5227f2C1496432D7FFE794Fad) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x7CA911E83dabf90C90dD3De5411a10F1A6112184) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x83E9115d334D248Ce39a6f36144aEaB5b3456e75) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["EIGEN","Minters","owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["DEFAULT_BURN_ADDRESS","allocationManager","delegation","owner","pauserRegistry","strategyWhitelister"]}
+    }
+```
+
+```diff
+    external contract (eth:0x8CA7A5d6f3acd3A7A8bC468a8CD0FB14B6BD28b6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["beaconChainETHStrategy","delegationManager","eigenPodBeacon","ethPOS","owner","pauserRegistry","proofTimestampSetter"]}
+    }
+```
+
+```diff
+    external contract (eth:0x9376A5863F2193cdE13e1aB7c678F22554E2Ea2b) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["allocationManager","getActiveGenerationReservations","getSupportedChains","keyRegistrar","owner","pauserRegistry","permissionController"]}
+    }
+```
+
+```diff
+    external contract (eth:0x93c4b944D05dfe6df7645A86cd2206016c51564D) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0x948a420b8CC1d6BFd0B6087C2E7c344a2CD0bc39) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["delegation","eigenStrategy","pauserRegistry","permissionController","viewImplementation"]}
+    }
+```
+
+```diff
+    external contract (eth:0x9d7eD45EE2E8FC5482fa2428f15C971e6369011d) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0xAe60d8180437b5C34bB956822ac2710972584473) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0xBd35a7a1CDeF403a6a99e4E8BA0974D198455030) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["registryCoordinator"]}
+    }
+```
+
+```diff
+    external contract (eth:0xC06Fd4F821eaC1fF1ae8067b36342899b57BAa2d) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    external contract (eth:0xD160e6C1543f562fc2B0A5bf090aED32640Ec55B) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xa4C637e0F704745D182e4D38cAb7E7485321d059) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["pauserRegistry","strategyManager","underlyingToken"]}
+    }
+```
+
+```diff
+    external contract (eth:0xb2e7ef419a2A399472ae22ef5cFcCb8bE97A4B05) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner"]}
+    }
+```
+
+```diff
+    external contract (eth:0xd0930ee96D07de4F9d493c259232222e46B6EC25) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["operatorTableUpdater"]}
+    }
+```
+
+```diff
+    external contract (eth:0xeDA3CAd031c0cf367cF3f517Ee0DC98F9bA80C8F) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["permissionController"]}
+    }
+```
+
+```diff
+    external contract (eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["bEIGEN","owner"]}
+    }
+```
+
 Generated with discovered.json: 0x248307a267c8f06957880c6743aa4a3a525c9013
 
 # Diff at Tue, 20 Oct 2026 08:59:40 GMT:

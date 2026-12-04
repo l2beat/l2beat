@@ -1217,7 +1217,7 @@
     "lighter/ZkLighterWithSpotQuoteAsset": "0x42d391212d98aa324723c3786b3559f6bd6cdaac8142294ab23776e35a0438a4"
   },
   "usedBlockNumbers": { "robinhood": 122188412 },
-  "permissionsConfigHash": "0x96265481630af53d5842131822e903fb866cbd3f2b627c664f1d215640ed4165",
+  "permissionsConfigHash": "0xeba5a89a3d43a5e1d5bfb52e4fdb20a2d35b4d5d01cd2bf1762477ac5dc42f09",
   "permissions": {
     "robinhood:0x114E0f5a71D169DdfBAef41160A0Ac789f7015cA": {
       "receivedPermissions": [
@@ -1256,7 +1256,10 @@
           "from": "robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["managedContracts", "zkLighterProxy"]
+      }
     },
     "robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb": {
       "receivedPermissions": [
@@ -1328,6 +1331,22 @@
           "role": ".validators"
         }
       ]
+    },
+    "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assetConfigQuote",
+          "desertVerifier",
+          "governance",
+          "insuranceFundOperator",
+          "registeredAssets",
+          "treasury",
+          "verifier"
+        ]
+      }
+    },
+    "robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7": {
+      "unknownControl": { "unaccountedFields": ["quoteAsset"] }
     }
   }
 }

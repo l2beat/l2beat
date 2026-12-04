@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x5e6d0eda90c29edd1d9e764ce27d2f5139867887
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: 25242f84
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794387097
+- current timestamp: 1794387097
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794387097 (main branch discovery), not current.
+
+```diff
+    contract TokenRegistry (base:0x3A0bea3a715881793cFD698dDEBcF03784f0bE03) [privacy-boost/TokenRegistry] {
+    +++ description: Registry mapping compact token IDs to the ERC-20 tokens accepted by the PrivacyBoost pool.
+      unknownControl:
++        {"unaccountedFields":["tokens"]}
+    }
+```
+
+```diff
+    contract AuthRegistry (base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3) [privacy-boost/AuthRegistry_v2] {
+    +++ description: Registry of PrivacyBoost account authorization keys and onchain spend approvals. Supports BabyJubJub keys authorized by account-owner signatures, approval-only accounts and revocable batches of spend approvals. Tracks current and recently superseded auth roots; forced withdrawals validate live auth records directly.
+      unknownControl:
++        {"unaccountedFields":["authPoseidon"]}
+    }
+```
+
+```diff
+    contract PrivacyBoost (base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) [privacy-boost/PrivacyBoost_v2] {
+    +++ description: Main contract of the PrivacyBoost pool. Escrows ERC-20 tokens and verifies relay-submitted private transfer, withdrawal, deposit, portal deposit and gift settlement proofs. Supports approved external gateway calls and permissionless exits through delayed forced withdrawals or public gift exits.
+      unknownControl:
++        {"unaccountedFields":["authRegistry","depositVerifier","epochVerifier","forcedVerifier","gateways","giftClaimVerifier","portalDepositVerifier","tokenRegistry","treasury"]}
+    }
+```
+
 Generated with discovered.json: 0x545ff6ff78dfcede9600bfd88f72e33babab3041
 
 # Diff at Wed, 11 Nov 2026 08:53:11 GMT:

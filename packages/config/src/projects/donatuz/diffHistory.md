@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x3e87d1868f024d490b2b2c56580c62b95a9d5390
+
+# Diff at Thu, 03 Dec 2026 13:04:22 GMT:
+
+- id: 9c81930a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1765381169
+- current timestamp: 1765381169
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1765381169 (main branch discovery), not current.
+
+```diff
+    contract L1CrossDomainMessenger (base:0x4A2b7478B9646c06C3517E6f06e1232684143C00) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL","ResolvedDelegateProxy_addressManager"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (base:0x85519ecD4E4c59E62B68dB2082dB1F5c75da1E15) [global/ProxyAdmin] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["addressManager"]}
+    }
+```
+
+```diff
+    contract SystemConfig (base:0xa096dD38362bd2cE3C696474329989960722A7Fd) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract OptimismPortal (base:0xb765Df9d2925a82678F4B7bc60eF5294c1604514) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","SYSTEM_CONFIG","l2Sender"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (base:0xBbea8Cc549702F67cc082d2cAA9842Ba3767536B) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE","l2TokenBridge","messenger"]}
+    }
+```
+
 Generated with discovered.json: 0xe8758201e87ffecaf0b421f3236b8bc40cbce8e0
 
 # Diff at Fri, 16 Oct 2026 09:37:45 GMT:

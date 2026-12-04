@@ -758,10 +758,10 @@
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
   "usedBlockNumbers": { "ethereum": 26404846 },
-  "permissionsConfigHash": "0x6b7a294843f82845c15d0af9c22ca1437718177d28b900f0b5ae6ec20c051001",
+  "permissionsConfigHash": "0x99e3c7b93533a8f0bd68250628342d63d0fbef540d7fc168b1a5b90378951ad4",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x0000000d42137547140b0812E1178F025e08bc49",
@@ -786,7 +786,49 @@
           "description": "replace the RPC URLs apps read from this list, effective at their next read.",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["badges", "loot", "renderer", "shares"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x0000000d42137547140b0812E1178F025e08bc49",
+            "description": "append the successor version of the app, which latest() then returns.",
+            "role": ".steward",
+            "via": [
+              { "address": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x0000000d42137547140b0812E1178F025e08bc49",
+            "description": "point the name anon.wei at any contract, which anon.wei.limo then serves.",
+            "role": ".anonWeiOwner",
+            "via": [
+              { "address": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x00000051F365d898132f4ebF345Cd3968e02F288",
+            "description": "replace the URLs apps read from this registry, such as their RPC nodes, relay host and file mirrors, effective at their next read.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12",
+            "description": "replace the RPC URLs apps read from this list, effective at their next read.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E" }
+            ]
+          }
+        ]
+      }
     }
   }
 }

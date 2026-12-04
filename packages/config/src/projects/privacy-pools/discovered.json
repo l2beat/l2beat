@@ -2125,7 +2125,7 @@
     "privacy-pools/WithdrawalVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26333804 },
-  "permissionsConfigHash": "0xd11ec2bf6ab3df00943720f72b31f82fa6a5639c0669e6f25097f975d24cbc60",
+  "permissionsConfigHash": "0x47ea72150f525291a339dd88786ed2848ff1991cc3b531e287404ec67938af9f",
   "permissions": {
     "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187": {
       "receivedPermissions": [
@@ -2136,6 +2136,11 @@
           "role": ".aspPostmen"
         }
       ]
+    },
+    "eth:0x6818809EefCe719E480a7526D76bD3e561526b46": {
+      "unknownControl": {
+        "unaccountedFields": ["accessControl", "registeredPools"]
+      }
     },
     "eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159": {
       "receivedPermissions": [

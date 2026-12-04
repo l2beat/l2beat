@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x7357dd58d9fefe798fd1bffdf9b747cedd847268
+
+# Diff at Thu, 03 Dec 2026 13:04:23 GMT:
+
+- id: 740c4476
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1794986370
+- current timestamp: 1794986370
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986370 (main branch discovery), not current.
+
+```diff
+    contract CanonicalBridgeV3 (eth:0x504392F02ee64D6B51aD3bCf7999E69EBe28b30a) [eclipse/CanonicalBridge] {
+    +++ description: Entry point to deposit and withdraw ETH. There is no canonical messaging system. Deposited funds are sent to a Treasury contract and withdrawals must be authorized by a permissioned actor.
+      unknownControl:
++        {"unaccountedFields":["TREASURY","accessControl"]}
+    }
+```
+
+```diff
+    contract EtherBridge (eth:0x83cB71D80078bf670b3EfeC6AD9E5E6407cD0fd1) [eclipse/EtherBridge] {
+    +++ description: (Deprecated) Entrypoint for depositing assets. This contract calls the Mailbox contract for each deposit. In practice this path is not used for deposits.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Mailbox (eth:0xb23B2492f7A9631104A5877F7FFA00633660968d) [eclipse/Mailbox] {
+    +++ description: (Deprecated) Mailbox contract for L1 -> L2 messaging. There is no canonical way to send messages back.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Upgrader0to1 (eth:0xD02f545d57536BC1E8F12D867731F006AacE71E3) [eclipse/Upgrader0to1] {
+    +++ description: This contract was used for an upgrade an still retains its permissions and permissioned actors.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract Treasury (eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644) [eclipse/Treasury] {
+    +++ description: Permissioned escrow for assets bridged to Eclipse. There is no canonical messaging and users need to trust the bridge operators to process deposits and authorize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
 Generated with discovered.json: 0xe18a8726d592d3b39efd10699aad9256f2e5d33d
 
 # Diff at Wed, 18 Nov 2026 08:06:29 GMT:

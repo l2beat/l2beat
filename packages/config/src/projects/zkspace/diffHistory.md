@@ -1,3 +1,66 @@
+Generated with discovered.json: 0xf9950e7afe0254540f56d6f142adbac54d7d707c
+
+# Diff at Thu, 03 Dec 2026 13:04:45 GMT:
+
+- id: 9f10044a
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1722503255
+- current timestamp: 1722503255
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1722503255 (main branch discovery), not current.
+
+```diff
+    contract ZkSync (eth:0x5CDAF83E077DBaC2692b5864CA18b61d67453Be8) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["governance","pairManager","verifier","verifierExit","zkSeaNFT"]}
+    }
+```
+
+```diff
+    contract Governance (eth:0x83Cb1531Ec8447366501aE440478da245EcffB89) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["networkGovernor","tokenLister","validators"]}
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x1d8d584F1aef51ad5E2f436F057E43e0d788Be81","role":"admin"},{"permission":"upgrade","from":"eth:0x5CDAF83E077DBaC2692b5864CA18b61d67453Be8","role":"admin"},{"permission":"upgrade","from":"eth:0x83Cb1531Ec8447366501aE440478da245EcffB89","role":"admin"},{"permission":"upgrade","from":"eth:0xB7A4f3eFBe8e2B2FC973FfDb1b1D7F19F012A7af","role":"admin"},{"permission":"upgrade","from":"eth:0xc07f850b60E0EEd49a09E455b01a869C25963735","role":"admin"},{"permission":"upgrade","from":"eth:0xc632347cc96A4400653E3514eA148630455295b5","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x1d8d584F1aef51ad5E2f436F057E43e0d788Be81","role":"admin"},{"permission":"upgrade","from":"eth:0x5CDAF83E077DBaC2692b5864CA18b61d67453Be8","role":"admin"},{"permission":"upgrade","from":"eth:0x83Cb1531Ec8447366501aE440478da245EcffB89","role":"admin"},{"permission":"upgrade","from":"eth:0xB7A4f3eFBe8e2B2FC973FfDb1b1D7F19F012A7af","role":"admin"},{"permission":"upgrade","from":"eth:0xc07f850b60E0EEd49a09E455b01a869C25963735","role":"admin"},{"permission":"upgrade","from":"eth:0xc632347cc96A4400653E3514eA148630455295b5","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getMaster","mainContract","managedContracts"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x1d8d584F1aef51ad5E2f436F057E43e0d788Be81","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]},{"permission":"upgrade","from":"eth:0x5CDAF83E077DBaC2692b5864CA18b61d67453Be8","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]},{"permission":"upgrade","from":"eth:0x83Cb1531Ec8447366501aE440478da245EcffB89","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]},{"permission":"upgrade","from":"eth:0xB7A4f3eFBe8e2B2FC973FfDb1b1D7F19F012A7af","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]},{"permission":"upgrade","from":"eth:0xc07f850b60E0EEd49a09E455b01a869C25963735","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]},{"permission":"upgrade","from":"eth:0xc632347cc96A4400653E3514eA148630455295b5","role":"admin","via":[{"address":"eth:0xB0C7E781f70C0B8E3e62F1766a4Be6e435431390"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract UniswapV2Factory (eth:0xc07f850b60E0EEd49a09E455b01a869C25963735) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["zkSyncAddress"]}
+    }
+```
+
+```diff
+    contract ZkSeaNFT (eth:0xc632347cc96A4400653E3514eA148630455295b5) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["owner","zksCore"]}
+    }
+```
+
 Generated with discovered.json: 0x496e5ec9fde2b110cd9aea264bfde9638f00c100
 
 # Diff at Mon, 01 Sep 2025 10:01:10 GMT:

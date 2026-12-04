@@ -504,16 +504,41 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 21041827 },
-  "permissionsConfigHash": "0x362c1c245d1a27c39462e6fb2d89b517906b21f2b41ac9b677acc9f951ca6bce",
+  "permissionsConfigHash": "0x2c478ca5fc75816a8ab8e78809128269c9a0f8644e0afadebf07ff710a2d13e1",
   "permissions": {
     "eth:0xC5b735d05c26579B701Be9bED253Bb588503B26B": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xC5b735d05c26579B701Be9bED253Bb588503B26B" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "defiBridgeProxy",
+          "getSupportedAsset",
+          "getSupportedBridge",
+          "rollupProviders",
+          "verifier"
+        ]
+      }
     }
   }
 }

@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x130521daf0e2062121edcd3695b09af3043b7c4e
+
+# Diff at Thu, 03 Dec 2026 13:04:26 GMT:
+
+- id: c08f2181
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1786097827
+- current timestamp: 1786097827
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1786097827 (main branch discovery), not current.
+
+```diff
+    contract CoreDepositWallet (hyperevm:0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24) [hyperliquid/CoreDepositWallet] {
+    +++ description: Manages USDC transfers between HyperEVM and HyperCore. It handles user deposits, optionally deducts a fee for new HyperCore accounts, and routes assets to specific DEXs. It also processes cross-chain withdrawals from HyperCore to external chains via Circle CCTP.
+      unknownControl:
++        {"unaccountedFields":["getCoreProtocolConstants","owner","pauser","rescuer","token","tokenMessenger","tokenSystemAddress"]}
+    }
+```
+
 Generated with discovered.json: 0xee46ac5e8fdba59ba75e21ace048355280569400
 
 # Diff at Fri, 12 Jun 2026 10:18:50 GMT:

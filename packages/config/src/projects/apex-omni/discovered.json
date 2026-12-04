@@ -2959,10 +2959,10 @@
     "ethereum": 26096904,
     "mantle": 101360296
   },
-  "permissionsConfigHash": "0x30bf35d1bfbf0698a1732703d396ae60fa76ccdee6be6b114265fe97072745d4",
+  "permissionsConfigHash": "0x5644b9756c90c9457bb4b7a0f189afeeba370e1b844446a16c8948eaa7e4cd52",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
@@ -2979,7 +2979,44 @@
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+            "description": "transfer mastership.",
+            "role": ".getMaster",
+            "via": [
+              { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
+            "role": "admin",
+            "via": [
+              { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+            "role": ".getMaster",
+            "via": [
+              { "address": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "arb1:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
@@ -3024,7 +3061,7 @@
       ]
     },
     "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
@@ -3041,7 +3078,39 @@
           "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
+            "description": "transfer mastership.",
+            "role": ".getMaster",
+            "via": [
+              { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "base:0x4c5629AEA0B419d26C780dD78d5671e2Ce27c563",
+            "role": "admin",
+            "via": [
+              { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7",
+            "role": ".getMaster",
+            "via": [
+              { "address": "base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "base:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
@@ -3065,6 +3134,11 @@
         }
       ]
     },
+    "base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
+    },
     "bnb:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
         {
@@ -3076,7 +3150,7 @@
       ]
     },
     "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
@@ -3093,7 +3167,44 @@
           "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
+            "description": "transfer mastership.",
+            "role": ".getMaster",
+            "via": [
+              { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "bnb:0x1202e0557A23531D09015C802e993d6423685FfB",
+            "role": "admin",
+            "via": [
+              { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9",
+            "role": ".getMaster",
+            "via": [
+              { "address": "bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "bnb:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": {
       "receivedPermissions": [
@@ -3116,6 +3227,11 @@
           "role": ".governor"
         }
       ]
+    },
+    "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "eth:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [
@@ -3150,7 +3266,7 @@
       ]
     },
     "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
@@ -3167,10 +3283,42 @@
           "from": "eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
+            "description": "transfer mastership.",
+            "role": ".getMaster",
+            "via": [
+              { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82",
+            "role": ".getMaster",
+            "via": [
+              { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xe38f8bc093a1f76f0A444bA6B75F46d6dC686dba",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
@@ -3187,7 +3335,44 @@
           "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
           "role": ".getMaster"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["getMaster", "mainContract", "managedContracts"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
+            "description": "transfer mastership.",
+            "role": ".getMaster",
+            "via": [
+              { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "mantle:0x0c0F729c74c9AC41F9C702dAd11011F40D4190B0",
+            "role": "admin",
+            "via": [
+              { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c",
+            "role": ".getMaster",
+            "via": [
+              { "address": "mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c": {
+      "unknownControl": {
+        "unaccountedFields": ["DEFAULT_FEE_ADDRESS", "syncServices", "verifier"]
+      }
     },
     "mantle:0x48184910dA6765111F2ea02D0182Fc95Be17E52d": {
       "receivedPermissions": [

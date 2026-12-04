@@ -1870,9 +1870,9 @@
     "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
   "usedBlockNumbers": { "ethereum": 26427361, "mantle": 103349512 },
-  "permissionsConfigHash": "0x035919e449f95aab69a7d73eb53524bc461a100a78f28b35a404b0914742ef98",
+  "permissionsConfigHash": "0x78408b843b2f9b0d06ee437fba0b535f7796ff63d2f745302082131481280970",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
     "eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd": {
@@ -1909,6 +1909,14 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x31d543e7BE1dA6eFDc2206Ef7822879045B9f481": {
+      "unknownControl": { "unaccountedFields": ["CHALLENGER", "verifier"] }
+    },
+    "eth:0x427Ea0710FA5252057F0D88274f7aeb308386cAf": {
+      "unknownControl": {
+        "unaccountedFields": ["sequencerInbox", "unsafeBlockSigner"]
+      }
     },
     "eth:0x4e59e778a0fb77fBb305637435C62FaeD9aED40f": {
       "receivedPermissions": [
@@ -2055,7 +2063,8 @@
           "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x6667961f5e9C98A76a48767522150889703Ed77D": {
       "receivedPermissions": [
@@ -2066,6 +2075,27 @@
           "role": ".initialProposer"
         }
       ]
+    },
+    "eth:0x676A795fe6E43C17c668de16730c3F690FEB7120": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MNT_ADDRESS",
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager"
+        ]
+      }
+    },
+    "eth:0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MNT_ADDRESS",
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger"
+        ]
+      }
     },
     "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [
@@ -2082,6 +2112,16 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MNT_ADDRESS",
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Sender"
+        ]
+      }
     },
     "eth:0xca35F8338054739D138884685e08b39EE2217794": {
       "directlyReceivedPermissions": [
@@ -2116,7 +2156,8 @@
           "from": "eth:0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     },
     "mantle:0x09734bB3980906Bb217305EA6Bd34256feEAB105": {
       "receivedPermissions": [
@@ -2193,6 +2234,32 @@
         }
       ]
     },
+    "mantle:0x4200000000000000000000000000000000000007": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MNT_ADDRESS",
+          "OTHER_MESSENGER",
+          "l1CrossDomainMessenger"
+        ]
+      }
+    },
+    "mantle:0x4200000000000000000000000000000000000010": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L1_MNT_ADDRESS",
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l1TokenBridge",
+          "messenger"
+        ]
+      }
+    },
+    "mantle:0x4200000000000000000000000000000000000011": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
+    },
+    "mantle:0x4200000000000000000000000000000000000016": {
+      "unknownControl": { "unaccountedFields": ["L1_MNT_ADDRESS"] }
+    },
     "mantle:0x4200000000000000000000000000000000000018": {
       "directlyReceivedPermissions": [
         {
@@ -2236,6 +2303,15 @@
           "role": "admin"
         }
       ]
+    },
+    "mantle:0x4200000000000000000000000000000000000019": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
+    },
+    "mantle:0x420000000000000000000000000000000000001A": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
+    },
+    "mantle:0x420000000000000000000000000000000000001b": {
+      "unknownControl": { "unaccountedFields": ["RECIPIENT"] }
     }
   }
 }

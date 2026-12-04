@@ -1,3 +1,60 @@
+Generated with discovered.json: 0x707a296bf81d99153934b2ea0c489f28943523d2
+
+# Diff at Thu, 03 Dec 2026 13:04:20 GMT:
+
+- id: a81ebd76
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1779355836
+- current timestamp: 1779355836
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1779355836 (main branch discovery), not current.
+
+```diff
+    contract MessageBus (eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["liquidityBridge","owner","pegBridge","pegBridgeV2","pegVault","pegVaultV2","sigsVerifier"]}
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x4066D196A423b2b3B8B054f4F40efB47a74E200C","role":"admin","via":[{"address":"eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract Sentinel (eth:0xF140024969F6c76494a78518D9a99c8776B55f70) [N/A] {
+    +++ description: The Sentinel is itself a Governor and Pauser in the bridge contracts. It allows additional Sentinel-Governors to make changes in its name that can be restricted by Guards changing the Sentinel's relaxed state.
+      unknownControl:
++        {"unaccountedFields":["governors","guards","owner","pausersPauseOnly"]}
+    }
+```
+
+```diff
+    contract SimpleGovernance (eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0xF140024969F6c76494a78518D9a99c8776B55f70","role":"admin","via":[{"address":"eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["getVoters"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0xF140024969F6c76494a78518D9a99c8776B55f70","role":"admin","via":[{"address":"eth:0x8E339115b295DeD49880eA62C1F06d1dbec3496b"},{"address":"eth:0xF380166F8490F24AF32Bf47D1aA217FBA62B6575"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0x00ee859d143454f55623b99deaf361973e8ccb3d
 
 # Diff at Fri, 16 Oct 2026 05:36:48 GMT:

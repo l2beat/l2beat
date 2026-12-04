@@ -3174,7 +3174,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0x3ded3012ddac8456a2c28877b3f4c3a0378ccc66d2b01ad984db499ea52cdfe1",
+  "permissionsConfigHash": "0xa74d8994fc607bbcf20034c5c650dc9c3c81679349f0cb32ff4503ae01ac9d8c",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -3183,7 +3183,8 @@
           "from": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["safe"] }
     },
     "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2": {
       "directlyReceivedPermissions": [
@@ -3194,6 +3195,11 @@
           "role": ".guardian"
         }
       ]
+    },
+    "eth:0x18fBb58C366e21F395DdEc7cBa0510a2D9116B47": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "ethLockbox", "proxyAdminOwner"]
+      }
     },
     "eth:0x1C7566fE8FAe38a93BDCb1fBF7D746FD08C11545": {
       "receivedPermissions": [
@@ -3206,14 +3212,44 @@
       ]
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
           "description": "can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.",
           "role": ".livenessGuard"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["safe"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
+            "description": "can remove members of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 inactive for 3mo 8d.",
+            "role": ".livenessGuard",
+            "via": [
+              { "address": "eth:0x24424336F04440b1c28685a38303aC33C9D14a25" }
+            ]
+          }
+        ]
+      }
+    },
+    "eth:0x2F543A7C9cc80Cc2427c892B96263098d23ee55a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ACCOUNTING_ORACLE",
+          "L1_TOKEN_NON_REBASABLE",
+          "L1_TOKEN_REBASABLE",
+          "L2_TOKEN_NON_REBASABLE",
+          "L2_TOKEN_REBASABLE",
+          "MESSENGER",
+          "WSTETH",
+          "accesscontrol",
+          "l2TokenBridge"
+        ]
+      }
     },
     "eth:0x2fA150379bF32b6d79Eeb4ff9bD280E76049a87c": {
       "receivedPermissions": [
@@ -3240,6 +3276,37 @@
         }
       ]
     },
+    "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x2F543A7C9cc80Cc2427c892B96263098d23ee55a",
+          "role": "admin"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
+    },
+    "eth:0x4890928941e62e273dA359374b105F803329F473": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorGame",
+          "disputeGameFactory",
+          "ethLockbox",
+          "proxyAdminOwner",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x512A3d2c7a43BD9261d2B8E8C9c70D4bd4D503C0": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "game5",
+          "game5AnchorStateRegistry",
+          "game5Proposer",
+          "proxyAdminOwner"
+        ]
+      }
+    },
     "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04": {
       "directlyReceivedPermissions": [
         {
@@ -3253,7 +3320,21 @@
           "from": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x5933e323bE8896DfaCd1cD671442F27dAA10a053": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {
       "receivedPermissions": [
@@ -3383,6 +3464,16 @@
         }
       ]
     },
+    "eth:0x67B4de6FfA66EF201Ea6099A89cA397D56622E31": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "authorizedPortals",
+          "guardian",
+          "proxyAdminOwner",
+          "superchainConfig"
+        ]
+      }
+    },
     "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754": {
       "directlyReceivedPermissions": [
         {
@@ -3390,7 +3481,34 @@
           "from": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "foundationSafe",
+          "guardianSafe",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x7A8Ed66B319911A0F3E7288BDdAB30d9c0C875c3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92": {
       "receivedPermissions": [
@@ -3424,6 +3542,20 @@
           "condition": "if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."
         }
       ]
+    },
+    "eth:0x88e529A6ccd302c948689Cd5156C83D4614FAE92": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "ethLockbox",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x89889B569c3a505f3640ee1Bd0ac1D557f436D2a": {
       "directlyReceivedPermissions": [
@@ -3483,42 +3615,85 @@
           "from": "eth:0xeb9bf100225c214Efc3E7C651ebbaDcF85177607",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
+    },
+    "eth:0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x7A8Ed66B319911A0F3E7288BDdAB30d9c0C875c3",
-          "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
-          "role": ".owner",
-          "via": [
-            { "address": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
-          "description": "Allowed to pause withdrawals. In op stack systems with a proof system, the Guardian can also blacklist dispute games and set the respected game type (permissioned / permissionless).",
-          "role": ".guardian",
-          "via": [
-            { "address": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2" },
-            { "address": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03" },
-            {
-              "address": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
-              "condition": "if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."
-            },
-            { "address": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92",
           "role": ".GnosisSafe_modules"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x7A8Ed66B319911A0F3E7288BDdAB30d9c0C875c3",
+            "description": "it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.",
+            "role": ".owner",
+            "via": [
+              { "address": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92" },
+              { "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+            "description": "Allowed to pause withdrawals. In op stack systems with a proof system, the Guardian can also blacklist dispute games and set the respected game type (permissioned / permissionless).",
+            "role": ".guardian",
+            "via": [
+              { "address": "eth:0x09f7150D8c019BeF34450d6920f6B3608ceFdAf2" },
+              { "address": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03" },
+              {
+                "address": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
+                "condition": "if the number of eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03 members falls below 8."
+              },
+              { "address": "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92" },
+              { "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a" }
+            ]
+          }
+        ]
+      }
+    },
+    "eth:0xC67A8c5f22b40274Ca7C4A56Db89569Ee2AD3FAb": {
+      "unknownControl": {
+        "unaccountedFields": ["LINKED_ADAPTER", "MESSENGER", "USDC"]
+      }
+    },
+    "eth:0xE7c9a9DddAb8a384c38D721DE64E4222Fe76DF75": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0xC67A8c5f22b40274Ca7C4A56Db89569Ee2AD3FAb",
+          "role": "admin"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"], "canUpgrade": true }
+    },
+    "eth:0xc1047e30EFC9E172cFe7aa0219895B6a43fC415F": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
     },
     "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03": {
       "receivedPermissions": [
@@ -3532,6 +3707,20 @@
           ]
         }
       ]
+    },
+    "eth:0xeb9bf100225c214Efc3E7C651ebbaDcF85177607": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     }
   }
 }

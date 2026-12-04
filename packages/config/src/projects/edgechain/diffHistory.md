@@ -1,3 +1,138 @@
+Generated with discovered.json: 0x31abe7b4c6908f77ca86fd7ffbc6464458f54efe
+
+# Diff at Thu, 03 Dec 2026 13:04:23 GMT:
+
+- id: 9fe4f4ea
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1793982767
+- current timestamp: 1793982767
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793982767 (main branch discovery), not current.
+
+```diff
+    contract RollupProxy (arb1:0x0D9cCeB5Cd108CC9B0b7Ac3aACe3d85c28243c9e) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","stakeToken","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract ERC20Gateway (arb1:0x107695630130919cb040B095b9b20511D6e211bB) [orbitstack/ERC20Gateway] {
+    +++ description: Escrows deposited ERC-20 assets for the canonical Bridge. Upon depositing, a generic token representation will be minted at the destination. Withdrawals are initiated by the Outbox contract.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","inbox","l2BeaconProxyFactory","router"]}
+    }
+```
+
+```diff
+    contract GatewayRouter (arb1:0x3616995dF5D07B28f2B186F1386cace9EB9Bbd20) [orbitstack/GatewayRouter] {
+    +++ description: This routing contract maps tokens to the correct escrow (gateway) to be then bridged with canonical messaging.
+      unknownControl:
++        {"unaccountedFields":["counterpartGateway","defaultGateway","inbox","owner"]}
+    }
+```
+
+```diff
+    contract Bridge (arb1:0x6F4836aFD5e21EDcee9b838C5a4125829EC198d0) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract Outbox (arb1:0x9f427c80C4DF962726808d4c876fc2c55474a764) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (arb1:0xabf2650D259213d6b3E1bC46Fc1eDb7405d48Fdf) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl","transactionFilteringPrecompile"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (arb1:0xdA3102d2f80CaD9571a9Eb3656e808e973620dBD) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (arb1:0xe44B83D8a3A86994043C809E29B723a44FAEE479) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Inbox (arb1:0xeB88b89e085D6B747Dd6b9CEaf2716bdd89F1E7c) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract EdgeChallengeManager (arb1:0xedC476079a899382ff54790e943315bcBb3de7f7) [orbitstack/EdgeChallengeManager] {
+    +++ description: Contract that implements the main challenge protocol logic of the fraud proof system.
+      unknownControl:
++        {"unaccountedFields":["assertionChain","excessStakeReceiver","oneStepProofEntry","stakeToken"]}
+    }
+```
+
+```diff
+    contract  (edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners","via":[{"address":"edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9"}]},{"permission":"upgrade","from":"edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9","role":"unknown"}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract  (edge:0x9bf1C25C42c8Dd3d8229053df037cF2871047443) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"upgrade","from":"edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9","role":"admin","via":[{"address":"edge:0x9bf1C25C42c8Dd3d8229053df037cF2871047443"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract  (edge:0xD11411b0486B344D868752d44f5B871Dd3623d31) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners"}]
+      unknownControl:
++        {"reasons":["unmodelled","unverified"],"receivedPermissions":[{"permission":"interact","from":"edge:0x0000000000000000000000000000000000000074","description":"ArbOS chain owner: can change any ArbOS chain parameter, add chain owners and add transaction filterers, which can forcibly fail any transaction, including force-included ones.","role":".chainOwners","via":[{"address":"edge:0xD11411b0486B344D868752d44f5B871Dd3623d31"}]}]}
+    }
+```
+
 Generated with discovered.json: 0x1c38a6fb1ca1ca779616eabd3f78226fdd060b6a
 
 # Diff at Fri, 06 Nov 2026 16:34:57 GMT:

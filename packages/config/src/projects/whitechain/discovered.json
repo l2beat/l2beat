@@ -1747,7 +1747,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26291399 },
-  "permissionsConfigHash": "0xba2e857263e2ca432b9e34b2c7177c27738e58aee702068c0245a0d182ff7a0e",
+  "permissionsConfigHash": "0x66174d839594b2f87eef41f4baf396156d00fee4d4e9bae2ece34c2000ac9532",
   "permissions": {
     "eth:0x0390F00fD57E771Afa19630B4ad8CE68ddA73506": {
       "directlyReceivedPermissions": [
@@ -1758,6 +1758,19 @@
         }
       ]
     },
+    "eth:0x0665f74e013b7FCcfDa6dAF8951bAf3C982a3864": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "anchorStateRegistry",
+          "disputeGameFactory",
+          "guardian",
+          "l2Sender",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x077843C51bC1c464899879F77fa02B98ee5A00d9": {
       "receivedPermissions": [
         {
@@ -1767,6 +1780,43 @@
           "role": ".game5Proposer"
         }
       ]
+    },
+    "eth:0x149a093e8Fe94610586e068739E929723Ac0Cd1A": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "bridge", "proxyAdminOwner"]
+      }
+    },
+    "eth:0x1D761826ad3098D10f6dDfbd143957Aaf2b6e50C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "delayedWETH",
+          "disputeGameFactory",
+          "getAddresses",
+          "guardian",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "lastUsedOPCM",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "proxyAdminOwner",
+          "sequencerInbox",
+          "superchainConfig",
+          "unsafeBlockSigner"
+        ]
+      }
+    },
+    "eth:0x1De4f415Dc5bF6e458Cf32d13452c24A35Ec90e3": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "game5",
+          "game5AnchorStateRegistry",
+          "proxyAdminOwner"
+        ]
+      }
+    },
+    "eth:0x35aB61eE5D1C2319d1822A7bE1b6B3FaE98AD886": {
+      "unknownControl": { "unaccountedFields": ["proxyAdminOwner"] }
     },
     "eth:0x568440132075d4E1c3E42111EF561636f4956eAd": {
       "receivedPermissions": [
@@ -1879,6 +1929,20 @@
         }
       ]
     },
+    "eth:0x589cD6dEd71Cf4867351E86507A1Ce81Bde0Bc9C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0x5918870d5391e0610d7624837cABEd9d4AbEeeE0": {
       "receivedPermissions": [
         {
@@ -1898,6 +1962,43 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0x7b854CBa91d3B788bc311e2326E203C0f46dB3Fe": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x7e954f20F24b7988EA966C4E7880fe6D21dCc2D9": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
+    "eth:0x860801a7766859B82b0B572f75a56d4D3903B23a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "disputeGameFactory",
+          "proxyAdminOwner",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
     },
     "eth:0x8da4Ce0f49E472fb6F892c779b3E63C7a55B23aF": {
       "receivedPermissions": [
@@ -1962,7 +2063,13 @@
           "from": "eth:0x99BbebAea69666405A8e19dF5d185fecC6BF46Fe",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0x99BbebAea69666405A8e19dF5d185fecC6BF46Fe": {
+      "unknownControl": {
+        "unaccountedFields": ["config", "proxyAdminOwner", "systemConfig"]
+      }
     }
   }
 }

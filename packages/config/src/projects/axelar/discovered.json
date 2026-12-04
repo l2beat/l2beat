@@ -583,8 +583,31 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x1948b872eafe8d689acf750ca6091b39d59f477676be5de7cb29147c823d4e18",
+  "permissionsConfigHash": "0xb974f181254228d6dd13dbf081aa10b0df3e101fa68f0cf62bc73df60f0d45c6",
   "permissions": {
+    "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
+      "unknownControl": { "unaccountedFields": ["gasCollector"] }
+    },
+    "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": {
+      "unknownControl": {
+        "reasons": ["no_upgrade_permission"],
+        "unaccountedFields": [
+          "authModule",
+          "governance",
+          "mintLimiter",
+          "pauser",
+          "tokenDeployer"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
         {

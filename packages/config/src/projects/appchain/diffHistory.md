@@ -1,3 +1,98 @@
+Generated with discovered.json: 0xfde82038ba1a925b1b79abf605fdb46a7377682e
+
+# Diff at Thu, 03 Dec 2026 13:04:18 GMT:
+
+- id: afe06c0b
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract Inbox (eth:0x010aDE5d8F9DC340531140802438798C189c36E0) [orbitstack/Inbox] {
+    +++ description: Facilitates sending L1 to L2 messages like depositing ETH, but does not escrow funds.
+      unknownControl:
++        {"unaccountedFields":["bridge","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract Outbox (eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd) [orbitstack/Outbox] {
+    +++ description: Facilitates L2 to L1 contract calls: Messages initiated from L2 (for example withdrawal messages) eventually resolve in execution on L1.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract Bridge (eth:0x19df42E085e2c3fC4497172E412057F54D9f013E) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      unknownControl:
++        {"unaccountedFields":["allowedDelayedInboxList","allowedOutboxList","inboxHistory","outboxHistory","rollup","sequencerInbox"]}
+    }
+```
+
+```diff
+    contract RollupEventInbox (eth:0x269F6f6FC8177a5A8c475AE0e2487508634EC8Ed) [orbitstack/RollupEventInbox] {
+    +++ description: Helper contract sending configuration data over the bridge during the systems initialization.
+      unknownControl:
++        {"unaccountedFields":["bridge","rollup"]}
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x28293c7855797B0441000EF144119727f3cBCA9B) [orbitstack/RollupProxy_fastConfirm] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new Rollup Nodes (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both held by the Validators).
+      unknownControl:
++        {"unaccountedFields":["bridge","challengeManager","inbox","loserStakeEscrow","outbox","rollupEventInbox","sequencerInbox","validatorUtils","validatorWalletCreator"]}
+    }
+```
+
+```diff
+    contract UpgradeExecutor (eth:0x7c4e8195FB560D1557C52f051dCdA4724a2894b3) [orbitstack/UpgradeExecutor] {
+    +++ description: Central contract defining the access control permissions for upgrading the system contract implementations.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473) [orbitstack/SequencerInbox_Espresso_CAS] {
+    +++ description: Batch posters registered in this contract submit transaction batches or commitments here. While `espressoTEEVerifier` is set, each non-empty batch from a batch poster must be signed by a signer valid in that verifier, either as a CAS certificate in front of the batch data or as a signature passed with the batch.
+      unknownControl:
++        {"unaccountedFields":["bridge","espressoTEEVerifier","reader4844","rollup"]}
+    }
+```
+
+```diff
+    contract EspressoTEEVerifier (eth:0x809375C1e76653De11AdDE7E7bB59885af89b896) [espresso/Sequencing/EspressoTEEVerifier_onlyNitro_v2] {
+    +++ description: TEE gateway contract that can be used to 1) register signers that were generated inside a TEE and 2) verify the signatures of such signers. It supports AWS Nitro TEEs through modular contracts.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699","description":"set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.","role":".teeVerifier"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699","description":"set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.","role":".teeVerifier"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["espressoNitroTEEVerifier"],"receivedPermissions":[{"permission":"interact","from":"eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699","description":"set the enclaveHash (hash of enclave's code and initial data) and delete all registered signers.","role":".teeVerifier","via":[{"address":"eth:0x809375C1e76653De11AdDE7E7bB59885af89b896"}]}]}
+    }
+```
+
+```diff
+    contract ChallengeManager (eth:0xB9B007aE55B81dd1498Bc500a54ad9Ae53234c9C) [orbitstack/ChallengeManager] {
+    +++ description: Contract that allows challenging state roots. Can be called through the RollupProxy by Validators or the UpgradeExecutor.
+      unknownControl:
++        {"unaccountedFields":["bridge","osp","resultReceiver","sequencerInbox"]}
+    }
+```
+
 Generated with discovered.json: 0xccda1d9284156201af8cca176a92dd2c8f1fbea8
 
 # Diff at Tue, 01 Dec 2026 21:51:21 GMT:

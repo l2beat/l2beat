@@ -1,3 +1,94 @@
+Generated with discovered.json: 0xcd8fb86733c533833de370015f8065ffcb61f357
+
+# Diff at Thu, 03 Dec 2026 13:04:34 GMT:
+
+- id: 9c93c3fd
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    external contract Governance (eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6","description":"mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.","role":".owner","via":[{"address":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."}]},{"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute arbitrary payload actions through the Slasher, bypassing all proposer validation including ballots, quorum, target construction, delay, and lifetime.","role":".GOVERNANCE","condition":"slashing is enabled and the payload has not been vetoed."},{"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner"},{"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner"},{"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."},{"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner"},{"permission":"interact","from":"eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D","description":"set or remove the reduced sequencer reward of validators staked through token positions of a registry.","role":".owner"},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"change the sequencer reward share and checkpoint reward, set a sequencer reward calculator that splits checkpoint rewards among proposers, only increase the mana target, update proving cost within its step and cooldown bounds, lower the protocol fee margin or raise it within its step and cooldown bounds, set the protocol fee recipient, update validator entry-queue limits subject to nonzero normal-phase limits and bounded bootstrap settings, queue or cancel a Slasher replacement subject to the replacement delay, set the EscapeHatch once if still unset, and transfer or renounce ownership.","role":".owner"},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"slash and eject validators while this contract is configured as the active Slasher.","role":".getSlasher","condition":"the active Slasher authorizes the call under its own execution rules.","via":[{"address":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","condition":"slashing is enabled and the payload has not been vetoed."}]}]
+      directlyReceivedPermissions.2:
++        {"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute arbitrary payload actions through the Slasher, bypassing all proposer validation including ballots, quorum, target construction, delay, and lifetime.","role":".GOVERNANCE","condition":"slashing is enabled and the payload has not been vetoed."}
+      directlyReceivedPermissions.3:
++        {"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner"}
+      directlyReceivedPermissions.4:
++        {"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner"}
+      directlyReceivedPermissions.5:
++        {"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."}
+      directlyReceivedPermissions.6:
++        {"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner"}
+      directlyReceivedPermissions.7:
++        {"permission":"interact","from":"eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D","description":"set or remove the reduced sequencer reward of validators staked through token positions of a registry.","role":".owner"}
+      directlyReceivedPermissions.8:
++        {"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"change the sequencer reward share and checkpoint reward, set a sequencer reward calculator that splits checkpoint rewards among proposers, only increase the mana target, update proving cost within its step and cooldown bounds, lower the protocol fee margin or raise it within its step and cooldown bounds, set the protocol fee recipient, update validator entry-queue limits subject to nonzero normal-phase limits and bounded bootstrap settings, queue or cancel a Slasher replacement subject to the replacement delay, set the EscapeHatch once if still unset, and transfer or renounce ownership.","role":".owner"}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["ASSET"],"receivedPermissions":[{"permission":"interact","from":"eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6","description":"mint new AZTEC within the annual cap, accept ownership of the AZTEC token when pending, and transfer or renounce CoinIssuer ownership.","role":".owner","via":[{"address":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block."},{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute arbitrary payload actions through the Slasher, bypassing all proposer validation including ballots, quorum, target construction, delay, and lifetime.","role":".GOVERNANCE","condition":"slashing is enabled and the payload has not been vetoed.","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298","description":"register a new canonical rollup version, update the Registry-selected reward distributor pointer, and transfer or renounce Registry ownership. Updating the pointer does not change a distributor fixed in an already deployed Rollup.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3","description":"recover AZTEC from any implicit or earmarked accounting bucket and recover any non-AZTEC token held by the distributor.","role":".registryOwner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a","description":"relay arbitrary calls and ETH from the ProtocolTreasury.","role":".GOVERNANCE","condition":"GATED_UNTIL has passed, the oldest unmarked Governance proposal was created after the ATP-derived activation timestamp, and markNext was not called in the same block.","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f","description":"set Governance once if still unset, change the proof-of-possession gas limit (including to a value that prevents new deposits), add a new latest rollup that controls bonus-instance validators, and transfer or renounce ownership.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D","description":"set or remove the reduced sequencer reward of validators staked through token positions of a registry.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"change the sequencer reward share and checkpoint reward, set a sequencer reward calculator that splits checkpoint rewards among proposers, only increase the mana target, update proving cost within its step and cooldown bounds, lower the protocol fee margin or raise it within its step and cooldown bounds, set the protocol fee recipient, update validator entry-queue limits subject to nonzero normal-phase limits and bounded bootstrap settings, queue or cancel a Slasher replacement subject to the replacement delay, set the EscapeHatch once if still unset, and transfer or renounce ownership.","role":".owner","via":[{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"slash and eject validators while this contract is configured as the active Slasher.","role":".getSlasher","condition":"the active Slasher authorizes the call under its own execution rules.","via":[{"address":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","condition":"slashing is enabled and the payload has not been vetoed."},{"address":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"}]}]}
+    }
+```
+
+```diff
+    contract SlashingProposer (eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295) [aztecnetwork/SlashingProposer] {
+    +++ description: Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute payload actions accepted by its validator-ballot tally after the proposer-enforced delay.","role":".PROPOSER","condition":"matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"slash and eject validators while this contract is configured as the active Slasher.","role":".getSlasher","condition":"the active Slasher authorizes the call under its own execution rules.","via":[{"address":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","condition":"matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."}]}]
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute payload actions accepted by its validator-ballot tally after the proposer-enforced delay.","role":".PROPOSER","condition":"matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."}
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["INSTANCE","SLASHER","SLASH_PAYLOAD_IMPLEMENTATION"],"receivedPermissions":[{"permission":"interact","from":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","description":"execute payload actions accepted by its validator-ballot tally after the proposer-enforced delay.","role":".PROPOSER","condition":"matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed.","via":[{"address":"eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295"}]},{"permission":"interact","from":"eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f","description":"slash and eject validators while this contract is configured as the active Slasher.","role":".getSlasher","condition":"the active Slasher authorizes the call under its own execution rules.","via":[{"address":"eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7","condition":"matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."},{"address":"eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295"}]}]}
+    }
+```
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      unknownControl:
++        {"unaccountedFields":["constructorArgs","getEpochProofVerifier","getEscapeHatch","getFeeAsset","getFeeAssetPortal","getGSE","getInbox","getOutbox","getProtocolFeeRecipient","getRewardBooster","getRewardConfig","getRewardDistributor","getSequencerRewardCalculator","getStakingAsset"]}
+    }
+```
+
+```diff
+    external contract (eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ASSET"]}
+    }
+```
+
+```diff
+    external contract (eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round."}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round."}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["GSE","REGISTRY","getGovernance","getInstance"],"receivedPermissions":[{"permission":"interact","from":"eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e","description":"create proposals.","role":".governanceProposer","condition":"the proposal payload passed the sequencer signalling round.","via":[{"address":"eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"}]}]}
+    }
+```
+
+```diff
+    external contract (eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a) {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["ATP_REGISTRY","owner"]}
+    }
+```
+
 Generated with discovered.json: 0x5b87b7fc65a474c3ddf018f7bcd7aca830482513
 
 # Diff at Mon, 23 Nov 2026 13:15:02 GMT:

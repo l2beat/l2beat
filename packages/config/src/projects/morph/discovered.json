@@ -2244,7 +2244,7 @@
     "morph/ZkEvmVerifierV1": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26333802 },
-  "permissionsConfigHash": "0x9c415114bd37ef899934ccfa5d013dfa36444d5bc2826f914c79c802994afdd7",
+  "permissionsConfigHash": "0xa01918cf8461a578198e5986d078838e557a4b53f6fb9eecdc9fdd4df5edf143",
   "permissions": {
     "eth:0x0092bC49078f130D27e70dBeee441E227280B97D": {
       "receivedPermissions": [
@@ -2267,14 +2267,35 @@
       ]
     },
     "eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984",
           "description": "can send gasless transactions to L2 (L2 gas fee waived).",
           "role": ".whitelisted"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_STAKING",
+          "getStakersFromBitmap",
+          "messenger",
+          "rollupContract"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984",
+            "description": "can send gasless transactions to L2 (L2 gas fee waived).",
+            "role": ".whitelisted",
+            "via": [
+              { "address": "eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x111BC31F5cfE920004FD17449BDb5e476C02AEC5": {
       "receivedPermissions": [
@@ -2296,6 +2317,11 @@
         }
       ]
     },
+    "eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68": {
+      "unknownControl": {
+        "unaccountedFields": ["counterpart", "messenger", "owner", "router"]
+      }
+    },
     "eth:0x234aCb24b1DeeA7f6c7530b8c29a6378bA21e1D0": {
       "receivedPermissions": [
         {
@@ -2305,6 +2331,17 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0x2C8314f5AADa5D7a9D32eeFebFc43aCCAbe1b289": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2USDC",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0x31110622D6CA24c9FF307d6ae1715F16E47F16A0": {
       "directlyReceivedPermissions": [
@@ -2396,6 +2433,16 @@
         }
       ]
     },
+    "eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "ENFORCED_TX_GATEWAAY",
+          "MESSENGER",
+          "ROLLUP_CONTRACT",
+          "whitelistChecker"
+        ]
+      }
+    },
     "eth:0x3b065B18EdFFC7cf3D751E33d45C1FB4fD78d57b": {
       "receivedPermissions": [
         {
@@ -2405,6 +2452,18 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0x44c28f61A5C2Dd24Fc71D7Df8E85e18af4ab2Bd8": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2TokenFactory",
+          "l2TokenImplementation",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0x4Ee3690901157bE86A33371bEc1e5021A10Ba47C": {
       "receivedPermissions": [
@@ -2429,7 +2488,8 @@
           "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x5c6E1011cd3b5d7D2937c098b8F61d6B3d1aee7e": {
       "receivedPermissions": [
@@ -2506,6 +2566,21 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "defaultERC20Gateway",
+          "erc20Gateways",
+          "ethGateway",
+          "gateways"
+        ]
+      }
+    },
+    "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60": {
+      "unknownControl": {
+        "unaccountedFields": ["messageQueue", "submitterContract", "verifier"]
+      }
     },
     "eth:0x76F91869161dC4348230D5F60883Dd17462035f4": {
       "receivedPermissions": [
@@ -2595,6 +2670,17 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0xA534BAdd09b4C62B7B1C32C41dF310AA17b52ef1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "messenger",
+          "owner",
+          "router",
+          "tokenMapping"
+        ]
+      }
     },
     "eth:0xAa54d89A2B420F286Db0C19732D07abe08E6b442": {
       "receivedPermissions": [
@@ -2707,6 +2793,17 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "feeVault",
+          "messageQueue",
+          "rollup",
+          "xDomainMessageSender"
+        ]
+      }
     },
     "eth:0xE48eA86dCdE15E28624E5De9d6D3738fc52B6bFe": {
       "receivedPermissions": [
@@ -2961,6 +3058,9 @@
         }
       ]
     },
+    "eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7": {
+      "unknownControl": { "unaccountedFields": ["feeVault", "messageQueue"] }
+    },
     "eth:0xc8F7DaeF4b49c1593cC3996aB2afa8B56e00fcF8": {
       "receivedPermissions": [
         {
@@ -2970,6 +3070,17 @@
           "role": ".challengers"
         }
       ]
+    },
+    "eth:0xc9045350712A1DCC3A74Eca18Bc985424Bbe7535": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpart",
+          "l2USDC",
+          "messenger",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0xcA00091a35d0b546A15d000F8bCeDA56255EE4D0": {
       "receivedPermissions": [
@@ -3000,6 +3111,9 @@
           "role": ".getActiveStakers"
         }
       ]
+    },
+    "eth:0xf2d50000C994565A4742059802fdbb0BEE1CBef6": {
+      "unknownControl": { "unaccountedFields": ["rollupContract"] }
     },
     "eth:0xf50A81C771AD3237aeA2FD18E4ee8055CC4Cd2B9": {
       "receivedPermissions": [

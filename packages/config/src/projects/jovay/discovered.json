@@ -767,51 +767,111 @@
     "jovay/TEEVerifierProxy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23741202 },
-  "permissionsConfigHash": "0x587a03aa01370151a0efc7315645ae10e12a2d8704e15508125cb91cda96c7fa",
+  "permissionsConfigHash": "0x83257ca7049816b0d882053c733929d962920005f5581d0e5449b46e0f8c58f6",
   "permissions": {
     "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77": {
-      "receivedPermissions": [
-        {
-          "permission": "upgrade",
-          "from": "eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x9869A90FDAc287519E48aff4cCE329907a995162",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
           "from": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b",
           "role": ".owner"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77",
+            "role": "unknown"
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" },
+              { "address": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x9869A90FDAc287519E48aff4cCE329907a995162",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" },
+              { "address": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b" },
+              { "address": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x783377992FCA09009eaD952D4fBa6519e25726b4": {
+      "unknownControl": {
+        "reasons": ["no_upgrade_permission"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x783377992FCA09009eaD952D4fBa6519e25726b4",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x79241BbE3646d8405849Cbe8608e77b82c402892": {
+      "unknownControl": {
+        "reasons": ["unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x79241BbE3646d8405849Cbe8608e77b82c402892",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0x83088c8Dd196a83f43140ddBD7B4727bD1d43AD4": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0x83088c8Dd196a83f43140ddBD7B4727bD1d43AD4" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
+    "eth:0x922248Db4A99bB542539ae7165FB9D7A546FB9F1": {
+      "unknownControl": {
+        "unaccountedFields": ["mailBox", "owner", "toBridge"]
+      }
+    },
+    "eth:0x9869A90FDAc287519E48aff4cCE329907a995162": {
+      "unknownControl": { "unaccountedFields": ["owner", "rollup"] }
     },
     "eth:0xA217ee134CB95B1ab56eF83a33956E5A979bf6e7": {
       "receivedPermissions": [
@@ -845,6 +905,16 @@
         }
       ]
     },
+    "eth:0xe0a28B8918a62edB825055221a1dF12c7C81Bac1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "l1_mail_box",
+          "owner",
+          "tee_verifier",
+          "zk_verifier"
+        ]
+      }
+    },
     "eth:0xe2f33Bd70B301F53f61CB7b22D852bC8e3D95E2b": {
       "directlyReceivedPermissions": [
         {
@@ -865,13 +935,27 @@
       ]
     },
     "eth:0xf2A2Bee383C2e4d75d9aE5953b3A6cFABb661a47": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "upgrade",
           "from": "eth:0x79241BbE3646d8405849Cbe8608e77b82c402892",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled", "unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0x79241BbE3646d8405849Cbe8608e77b82c402892",
+            "role": "admin",
+            "via": [
+              { "address": "eth:0xf2A2Bee383C2e4d75d9aE5953b3A6cFABb661a47" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     }
   }
 }

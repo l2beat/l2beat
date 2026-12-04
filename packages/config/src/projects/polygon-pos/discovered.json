@@ -5687,8 +5687,31 @@
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
   "usedBlockNumbers": { "ethereum": 26478005 },
-  "permissionsConfigHash": "0x09614c60c3191e16ece3769d5b788b7f618ac2c09e80aaab97e97ad63c2ef4e2",
+  "permissionsConfigHash": "0xc97624e4b4512cef9251c460a4270491c222fdbc9cc893aec911fe68e4b95fbe",
   "permissions": {
+    "eth:0x0B9020d4E32990D67559b1317c7BF0C15D6EB88f": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x2A88696e0fFA76bAA1338F2C74497cC013495922": {
+      "unknownControl": { "unaccountedFields": ["exitNft"] }
+    },
+    "eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x401F6c983eA34274ec46f84D70b31C151321188b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "childChain",
+          "governance",
+          "registry",
+          "rootChain",
+          "stateSender"
+        ]
+      }
+    },
+    "eth:0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [
         {
@@ -5709,6 +5732,25 @@
         }
       ]
     },
+    "eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "NFTContract",
+          "eventsHub",
+          "getRegistry",
+          "governance",
+          "logger",
+          "migration",
+          "ownerOf",
+          "registry",
+          "rootChain",
+          "token",
+          "tokenMatic",
+          "validatorPass",
+          "validatorShareFactory"
+        ]
+      }
+    },
     "eth:0x63ec5767F54F6943750A70eB6117EA2D9Ca77313": {
       "receivedPermissions": [
         {
@@ -5724,6 +5766,9 @@
           "role": ".managersAC"
         }
       ]
+    },
+    "eth:0x6dF5CB08d3f0193C768C8A01f42ac4424DC5086b": {
+      "unknownControl": { "unaccountedFields": ["registry"] }
     },
     "eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48": {
       "directlyReceivedPermissions": [
@@ -5741,8 +5786,20 @@
         }
       ]
     },
+    "eth:0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x86E4Dc95c7FBdBf52e33D563BbDB00823894C287": {
+      "unknownControl": { "unaccountedFields": ["constructorArgs"] }
+    },
+    "eth:0x932532aA4c0174b8453839A6E44eE09Cc615F2b7": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0x9923263fA127b3d1484cFD649df8f1831c2A74e4": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
     "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x0B9020d4E32990D67559b1317c7BF0C15D6EB88f",
@@ -5797,7 +5854,103 @@
           "description": "move any tokens to or from the escrow.",
           "role": ".managersAC"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "ETHER_ADDRESS",
+          "PREDICATES",
+          "USDT_ADDRESS",
+          "accessControl",
+          "checkpointManagerAddress",
+          "childChainManagerAddress",
+          "stateSenderAddress",
+          "tokensMapped"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x0B9020d4E32990D67559b1317c7BF0C15D6EB88f",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x10ebE6EC94922F1c213E4C363C3BB66D4A9E9d35",
+            "description": "forward exit data to root contracts.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x932532aA4c0174b8453839A6E44eE09Cc615F2b7",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x9923263fA127b3d1484cFD649df8f1831c2A74e4",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xDB2382413bCb9c2F1B6b62B52238558266361D68",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD",
+            "description": "move any tokens to or from the escrow.",
+            "role": ".managersAC",
+            "via": [
+              { "address": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf": {
       "directlyReceivedPermissions": [
@@ -5894,7 +6047,14 @@
           "from": "eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xDB2382413bCb9c2F1B6b62B52238558266361D68": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
+    },
+    "eth:0xE6F45376f64e1F568BD1404C155e5fFD2F80F7AD": {
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c": {
       "receivedPermissions": [

@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xbca3843f39317b29ad9676c14263652e4ea01f5c
+
+# Diff at Thu, 03 Dec 2026 13:04:22 GMT:
+
+- id: 711250ac
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1751034767
+- current timestamp: 1751034767
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1751034767 (main branch discovery), not current.
+
+```diff
+    contract TimeLock1 (eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x9C07A72177c5A05410cA338823e790876E79D73B","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x9C07A72177c5A05410cA338823e790876E79D73B","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["admin"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x9C07A72177c5A05410cA338823e790876E79D73B","role":"admin","via":[{"address":"eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0x54D7aE423Edb07282645e740C046B9373970a168) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["exchange","owner"]}
+    }
+```
+
+```diff
+    contract ExchangeV3 (eth:0x9C07A72177c5A05410cA338823e790876E79D73B) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["getDepositContract","loopringV3","owner","state"]}
+    }
+```
+
+```diff
+    contract TimeLock2 (eth:0xf2991507952d9594E71A44A54fb19f3109D213A5) [N/A] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x54D7aE423Edb07282645e740C046B9373970a168","role":"admin"}]
+      directlyReceivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x54D7aE423Edb07282645e740C046B9373970a168","role":"admin"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["admin"],"receivedPermissions":[{"permission":"upgrade","from":"eth:0x54D7aE423Edb07282645e740C046B9373970a168","role":"admin","via":[{"address":"eth:0xf2991507952d9594E71A44A54fb19f3109D213A5"}]}],"canUpgrade":true}
+    }
+```
+
 Generated with discovered.json: 0xcc4231a69248e30ca456dc52c89b6904331f8953
 
 # Diff at Wed, 05 Nov 2025 12:46:37 GMT:

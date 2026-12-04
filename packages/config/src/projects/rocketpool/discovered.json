@@ -4327,7 +4327,7 @@
     "rocketpool/RocketVault": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0xf2e9c5ac03a2d89d268b61f5d6bb4c0e7ebfddf2d7c158a6d26e643eff96d919",
+  "permissionsConfigHash": "0x02dd9e298262870d0919ccf1d69ddf8f535d317669323154de8f40f6ae9336a6",
   "permissions": {
     "eth:0x0cCF14983364A7735d369879603930Afe10df21e": {
       "receivedPermissions": [
@@ -4356,26 +4356,6 @@
       ]
     },
     "eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
-          "description": "can change any protocol setting kept here and can split the token issuance between claimant groups. It cannot repoint a registered name, so it cannot change which code runs.",
-          "role": ".rocketDAOProtocolProposals",
-          "via": [
-            { "address": "eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa",
-          "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
-          "role": ".governanceProposals",
-          "via": [
-            { "address": "eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
@@ -4383,7 +4363,33 @@
           "description": "a proposal that passes there is executed against this contract.",
           "role": ".tokenHolderVote"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["constructorArgs", "proposalSettings"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
+            "description": "can change any protocol setting kept here and can split the token issuance between claimant groups. It cannot repoint a registered name, so it cannot change which code runs.",
+            "role": ".rocketDAOProtocolProposals",
+            "via": [
+              { "address": "eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b" },
+              { "address": "eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xfB2F2Ab63DCf412ced6cdE5f4f809215ed0c81aa",
+            "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
+            "role": ".governanceProposals",
+            "via": [
+              { "address": "eth:0xcf7F6E23cD8189B7F56b14F66e11241C8ac0F03b" },
+              { "address": "eth:0x2D627A50Dc1C4EDa73E42858E8460b0eCF300b25" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e": {
       "directlyReceivedPermissions": [
@@ -4393,7 +4399,8 @@
           "description": "can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.",
           "role": ".rocketDAOSecurityProposals"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["constructorArgs"] }
     },
     "eth:0x6C565aF34f15dE064b56afEdF7B0F59C15bB20FE": {
       "receivedPermissions": [
@@ -4416,26 +4423,6 @@
       ]
     },
     "eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
-          "description": "can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.",
-          "role": ".rocketDAOSecurityProposals",
-          "via": [
-            { "address": "eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10",
-          "description": "can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.",
-          "role": ".councilVeto",
-          "via": [
-            { "address": "eth:0x950BaF0358164339114914169BF16754789B5Dc4" }
-          ]
-        }
-      ],
       "directlyReceivedPermissions": [
         {
           "permission": "act",
@@ -4449,7 +4436,32 @@
           "description": "only its members can propose and pass a veto here.",
           "role": ".securityCouncil"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
+            "description": "can change the protocol settings kept here whose allow flag is set, a list that token-holder governance controls and that discovery reads from the chain. A change takes effect as soon as the council reaches quorum.",
+            "role": ".rocketDAOSecurityProposals",
+            "via": [
+              { "address": "eth:0x334B9B1a6F9d7531efb13746482ff40f1c2a0c4e" },
+              { "address": "eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10",
+            "description": "can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.",
+            "role": ".councilVeto",
+            "via": [
+              { "address": "eth:0x950BaF0358164339114914169BF16754789B5Dc4" },
+              { "address": "eth:0x84aE6D61Df5c6ba7196b5C76Bcb112B8a689aD37" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x8d074ad69b55dD57dA2708306f1c200ae1803359": {
       "receivedPermissions": [
@@ -4480,7 +4492,14 @@
           "description": "can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.",
           "role": ".rocketDAONodeTrustedUpgrade"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": [
+          "constructorArgs",
+          "pendingUpgradeAddresses",
+          "securitySettings"
+        ]
+      }
     },
     "eth:0x950BaF0358164339114914169BF16754789B5Dc4": {
       "directlyReceivedPermissions": [
@@ -4490,7 +4509,10 @@
           "description": "can cancel a pending change while it is still inside its waiting period; a cancelled change can never be applied.",
           "role": ".councilVeto"
         }
-      ]
+      ],
+      "unknownControl": {
+        "unaccountedFields": ["constructorArgs", "securitySettings"]
+      }
     },
     "eth:0x9c69e7FCe961FD837F99c808aD75ED39a2c549Cb": {
       "receivedPermissions": [
@@ -4523,7 +4545,13 @@
       ]
     },
     "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10",
+          "description": "a passed proposal of this body is the only input this contract accepts, and one of its members applies the change once the waiting period has run.",
+          "role": ".oracleSet"
+        },
         {
           "permission": "interact",
           "from": "eth:0x1D9F14C6Bfd8358b589964baD8665AdD248E9473",
@@ -4565,26 +4593,89 @@
           "from": "eth:0xeD0493DE30e82bE7C16C8925C7204CE9D1136B3a",
           "description": "can vote a penalty rate against a legacy validator contract; how much of the rewards that actually diverts is bounded by the separate penalty-cap contract.",
           "role": ".oracleSet"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
-          "delay": 604800,
-          "description": "can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.",
-          "role": ".rocketDAONodeTrustedUpgrade",
-          "via": [
-            { "address": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10" }
-          ]
         }
       ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10",
-          "description": "a passed proposal of this body is the only input this contract accepts, and one of its members applies the change once the waiting period has run.",
-          "role": ".oracleSet"
-        }
-      ]
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": ["constructorArgs", "memberSettings"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0x1D9F14C6Bfd8358b589964baD8665AdD248E9473",
+            "description": "can write the total ETH balance and the liquid staking token supply this contract reports, once submissions from its members reach 51% of the set. Those two numbers are the redemption price, and a single report can move it by at most 2%.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0x25E54Bf48369b8FB25bB79d3a3Ff7F3BA448E382",
+            "description": "can write the collateral-token price this contract reports, once submissions from its members reach the network consensus share.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xa2afC3C2d8ea4eBdbE925cADe17c29517630e6aB",
+            "description": "can charge an ETH penalty against one node operator, once submissions from its members reach 51% of the set, capped at 612 ETH per penalty and at the same figure across a rolling window fixed in the contract's code.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xa52451b9d25EEf02BE42B3A8161A18f947F8A6a5",
+            "description": "can mark a legacy validator contract withdrawable, and can scrub one whose withdrawal credentials do not match before it is funded.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xCba5951fc706Fc783b7C142DaE8576Ebe29c41FD",
+            "description": "can write the Merkle root that assigns each reward period, once submissions from its members reach the network consensus share.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xDe8Ab526b19FCA2D5a57c4A78b698041717BE591",
+            "description": "can cancel a pending bond reduction inside the governed window.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xeD0493DE30e82bE7C16C8925C7204CE9D1136B3a",
+            "description": "can vote a penalty rate against a legacy validator contract; how much of the rewards that actually diverts is bounded by the separate penalty-cap contract.",
+            "role": ".oracleSet",
+            "via": [
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          },
+          {
+            "permission": "upgrade",
+            "from": "eth:0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46",
+            "delay": 604800,
+            "description": "can repoint any upgradeable name in this registry to a new address, which replaces the code every other contract calls. The change is scheduled by a passed oracle-set proposal, waits 7d, and can be cancelled by the security council in that window. A fixed list of names is refused by the code: the custody contract, the token contracts, the beacon-chain deposit contract, and the penalty-cap contract.",
+            "role": ".rocketDAONodeTrustedUpgrade",
+            "via": [
+              { "address": "eth:0x9290AA076a2F1418a4E414E3D83AE03cA8E1ad10" },
+              { "address": "eth:0xb8e783882b11Ff4f6Cef3C501EA0f4b960152cc9" }
+            ]
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0xc5D291607600044348E5014404cc18394BD1D57d": {
       "receivedPermissions": [
@@ -4610,7 +4701,8 @@
           "description": "can pay out the treasury balance, as a one-off transfer or as a recurring payment stream to a named recipient.",
           "role": ".governanceProposals"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["constructorArgs"] }
     }
   }
 }

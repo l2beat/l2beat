@@ -564,8 +564,19 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26385012 },
-  "permissionsConfigHash": "0xf776191904a655b09eba0a3445e8d622e0d2f9f186c49f07c7b1c6d5b2dfa049",
+  "permissionsConfigHash": "0x9b4219e22f9948f779b56cf77db3b4b04e62a60b23a534f2e727c1332465deef",
   "permissions": {
+    "eth:0x111111125421cA6dc452d289314280a0f8842A65": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",
+          "description": "call the factory's protected order-interaction hooks, including the hook that validates resolver eligibility and deploys source escrows after a maker's signed order is filled.",
+          "role": ".limitOrderProtocol"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "eth:0x89C8eeC57bD474816d407fe38354B8410B567Da3": {
       "receivedPermissions": [
         {
@@ -585,6 +596,19 @@
           "role": ".owner"
         }
       ]
+    },
+    "eth:0xACCe550000159e70908C0499a1119D04e7039C28": {
+      "unknownControl": {
+        "reasons": ["undiscovered"],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+            "description": "after order-specific or escrow-specific timelocks, fill orders outside their resolver whitelist and execute public escrow withdrawals or source-chain cancellations to the recipient fixed in the swap parameters.",
+            "role": ".tokenOwners"
+          }
+        ]
+      }
     }
   }
 }

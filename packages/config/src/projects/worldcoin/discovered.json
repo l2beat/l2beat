@@ -1975,7 +1975,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25638270, "optimism": 154863342 },
-  "permissionsConfigHash": "0xe6aa4308bc4410cc985b6cb5d11e61e054b8166994bc55ab48f5f7119e39d7a6",
+  "permissionsConfigHash": "0xf391cdefc0f30db3031c42386ab9b320ec5b17261d6256d6308b34d22ba9a4af",
   "permissions": {
     "eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
       "receivedPermissions": [
@@ -1985,6 +1985,29 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xf7134CE138832c1456F2a91D64621eE90c2bddEa": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDeleteIdentitiesVerifierLookupTableAddress",
+          "getRegisterIdentitiesVerifierLookupTableAddress",
+          "getSemaphoreVerifierAddress",
+          "identityOperator"
+        ]
+      }
+    },
+    "oeth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611": {
+      "unknownControl": { "unaccountedFields": ["routeFor"] }
+    },
+    "oeth:0x86D26Ed31556EA7694BD0cC4e674D7526f70511a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "getDeleteIdentitiesVerifierLookupTableAddress",
+          "getRegisterIdentitiesVerifierLookupTableAddress",
+          "getSemaphoreVerifierAddress",
+          "identityOperator"
+        ]
+      }
     },
     "oeth:0x96d55BD9c8C4706FED243c1e15825FF7854920fA": {
       "receivedPermissions": [

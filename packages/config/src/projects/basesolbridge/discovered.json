@@ -902,7 +902,7 @@
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
   "usedBlockNumbers": { "base": 50513643 },
-  "permissionsConfigHash": "0x324f82dd48efe10203f36024788f8d37fa80d8982912c0404d23659f3ad407c7",
+  "permissionsConfigHash": "0x3ec7a9c4141fdce6a2a1944621b718dca9a660ca94f249aef5b2e0e68514e637",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {
       "receivedPermissions": [
@@ -924,6 +924,26 @@
         }
       ]
     },
+    "base:0x29adcaFEdB612cBDDAfAddB676b72e9Ac80682F2": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "cancel scheduled operations before they are executed.",
+          "role": ".cancellerRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "BRIDGE_VALIDATOR",
+          "CROSS_CHAIN_ERC20_FACTORY",
+          "TWIN_BEACON"
+        ]
+      }
+    },
     "base:0x5cdd49FC6c34cA3075F3c959E99429eE2c8b83ad": {
       "receivedPermissions": [
         {
@@ -944,6 +964,48 @@
         }
       ]
     },
+    "base:0x68c38b653535daAF7E067CBC814cD34E88280CfE": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
+          "description": "add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.",
+          "role": ".owner",
+          "via": [
+            { "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "cancel scheduled operations before they are executed.",
+          "role": ".cancellerRoleMembers"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "execute calls through this timelock without waiting for the configured delay.",
+          "role": ".bypasserRoleMembers"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "grant or revoke roles on this timelock.",
+          "role": ".adminRoleMembers",
+          "via": [
+            { "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "role": ".bypasserRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
     "base:0x77a7d8B04DB676496899a339c5D437b7711CFE02": {
       "receivedPermissions": [
         {
@@ -955,7 +1017,7 @@
       ]
     },
     "base:0x7B0328745A01634c32eFAf041d91432a075B308D": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
@@ -968,7 +1030,8 @@
           "description": "grant or revoke roles on this timelock.",
           "role": ".adminRoleMembers"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "base:0x994Ef538120DB2Ad4769a88A137C7D6F7c711509": {
       "receivedPermissions": [
@@ -980,6 +1043,60 @@
         }
       ]
     },
+    "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
+          "description": "add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "cancel scheduled operations before they are executed.",
+          "role": ".cancellerRoleMembers"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "grant or revoke roles on this timelock.",
+          "role": ".adminRoleMembers",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "schedule operations that can be executed after the configured timelock delay.",
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "delay": 10800,
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B": {
+      "unknownControl": {
+        "unaccountedFields": ["BRIDGE", "PARTNER_VALIDATORS"]
+      }
+    },
     "base:0xC2ea57E68D59bB32299Fd6902D06B70Ca84c5D48": {
       "receivedPermissions": [
         {
@@ -990,6 +1107,9 @@
         }
       ]
     },
+    "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2": {
+      "unknownControl": { "unaccountedFields": ["BEACON"] }
+    },
     "base:0xDD7D52578cf811aC63Ec3e0142315eCc633a8C93": {
       "receivedPermissions": [
         {
@@ -999,6 +1119,66 @@
           "role": ".signers"
         }
       ]
+    },
+    "base:0xEeE2b71c85Db5c919963Aab330f62AE4a76aC5b1": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "execute scheduled operations after the configured timelock delay has elapsed.",
+          "role": ".executorRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
+    },
+    "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
+          "description": "add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "cancel scheduled operations before they are executed.",
+          "role": ".cancellerRoleMembers"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "grant or revoke roles on this timelock.",
+          "role": ".adminRoleMembers",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "schedule operations that can be executed after the configured timelock delay.",
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "delay": 10800,
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "base:0xa0F80e237Be74A580cCAEd06236075C17f1fEc69": {
       "receivedPermissions": [
@@ -1067,6 +1247,55 @@
           "role": ".signers"
         }
       ]
+    },
+    "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
+          "description": "add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.",
+          "role": ".owner",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "cancel scheduled operations before they are executed.",
+          "role": ".cancellerRoleMembers"
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "grant or revoke roles on this timelock.",
+          "role": ".adminRoleMembers",
+          "via": [
+            {
+              "address": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+              "delay": 10800
+            }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "description": "schedule operations that can be executed after the configured timelock delay.",
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "base:0x7B0328745A01634c32eFAf041d91432a075B308D",
+          "delay": 10800,
+          "role": ".proposerRoleMembers"
+        }
+      ],
+      "unknownControl": { "reasons": ["undiscovered"] }
     },
     "base:0xe018748703F74b806399dd1ECe608453578DDE79": {
       "receivedPermissions": [

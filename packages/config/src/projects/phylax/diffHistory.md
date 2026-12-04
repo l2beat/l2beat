@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x51750433bc1b5974dc8337c062a364753e1574ae
+
+# Diff at Thu, 03 Dec 2026 13:04:31 GMT:
+
+- id: 026ebf3c
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1796160599
+- current timestamp: 1796160599
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796160599 (main branch discovery), not current.
+
+```diff
+    contract StateOracle (eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D) [phylax/StateOracle] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 75 blocks later, and a new assertion needs a proof that a registered DA verifier accepts.
+      unknownControl:
++        {"unaccountedFields":["adminVerifiers","daVerifiers","registrationAllowlist"]}
+    }
+```
+
+```diff
+    contract TimelockController (eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757) [global/TimelockController] {
+    +++ description: A timelock with access control. The current minimum delay is 3d.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"manage all access control roles.","role":".defaultAdminAC"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"manage all access control roles.","role":".defaultAdminAC"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["accessControl"],"receivedPermissions":[{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757"}]}]}
+    }
+```
+
+```diff
+    contract StateOracle (eth:0xB5E1b58638E05a69c853dEf16837D651B7EEeAA2) [phylax/StateOracle_singleDAVerifier] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 10 blocks later, a new assertion needs a proof that DA_VERIFIER accepts, and a removed assertion cannot be added again.
+      unknownControl:
++        {"unaccountedFields":["DA_VERIFIER","adminVerifiers"]}
+    }
+```
+
+```diff
+    contract CredibleRegistry (eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70) [phylax/CredibleRegistry] {
+    +++ description: Records the last block a whitelisted builder marked as credible. isCredibleBlock() returns true from the marker to the end of that block and in calls with a zero gas price. Changes to the builder set and to the delay are timelocked for at least 3d.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"propose transactions.","role":".Proposer"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"cancel queued transactions.","role":".Canceller"},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"execute transactions that are ready.","role":".Executor"},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"propose transactions.","role":".Proposer"}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["timelock"],"receivedPermissions":[{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"cancel queued transactions.","role":".Canceller","via":[{"address":"eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70"}]},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"execute transactions that are ready.","role":".Executor","via":[{"address":"eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70"}]},{"permission":"interact","from":"eth:0x9F66A1A08a3f9f9De7a95DfBAD572970bF1D9757","description":"propose transactions.","role":".Proposer","via":[{"address":"eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70"}]}]}
+    }
+```
+
+```diff
+    contract StateOracle (eth:0xbFBc833F12E973bd4A2cc46AAE959aD1B9531262) [phylax/StateOracle_singleDAVerifier] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 10 blocks later, a new assertion needs a proof that DA_VERIFIER accepts, and a removed assertion cannot be added again.
+      unknownControl:
++        {"unaccountedFields":["DA_VERIFIER","adminVerifiers"]}
+    }
+```
+
 Generated with discovered.json: 0xca95542b51f8851d7e01627332b7bef01c491905
 
 # Diff at Tue, 01 Dec 2026 21:47:46 GMT:

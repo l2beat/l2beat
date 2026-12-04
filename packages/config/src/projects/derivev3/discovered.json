@@ -1414,9 +1414,9 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26429143 },
-  "permissionsConfigHash": "0xbb62609efb6774af2a6565cf14a6669a8e1062908be5bb22586ecd618316ccae",
+  "permissionsConfigHash": "0x267d0f318a6b8e3e0a5e0a9239b56dcfd6e0f612e293bd0f827ba5f207bfac41",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
     "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E": {
@@ -1459,7 +1459,8 @@
           "description": "manage all access control roles.",
           "role": ".defaultAdminAC"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x169a99B9958386a5D91E732Ed08B344946A92391": {
       "receivedPermissions": [
@@ -1644,6 +1645,9 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42": {
+      "unknownControl": { "unaccountedFields": ["OUTBOX"] }
     },
     "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D": {
       "directlyReceivedPermissions": [
@@ -1871,6 +1875,16 @@
         }
       ]
     },
+    "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "NATIVE_ETH",
+          "VERIFIABLE_APP",
+          "WRAPPED_ETH_ASSET",
+          "assets"
+        ]
+      }
+    },
     "eth:0x87327f19d857ae3530169acEa0EDd4ab1064229E": {
       "receivedPermissions": [
         {
@@ -1937,6 +1951,14 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3": {
+      "unknownControl": { "unaccountedFields": ["WITHDRAWAL_OUTBOX"] }
+    },
+    "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB": {
+      "unknownControl": {
+        "unaccountedFields": ["ACTION_MANAGER", "WITHDRAWAL_OUTBOX", "verifier"]
+      }
     },
     "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811": {
       "directlyReceivedPermissions": [

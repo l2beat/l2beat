@@ -1,3 +1,126 @@
+Generated with discovered.json: 0x5c62c4552ff2d21f54e443d949ebe79b65721546
+
+# Diff at Thu, 03 Dec 2026 13:04:19 GMT:
+
+- id: bd94ccdd
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1787816633
+- current timestamp: 1787816633
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787816633 (main branch discovery), not current.
+
+```diff
+    contract Bridge (base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188) [basesolbridge/Bridge] {
+    +++ description: Core contract of the Base <> Solana bridge on the Base side. Outgoing messages (token transfers and arbitrary Solana instructions) are appended to an onchain merkle mountain range accumulator that is consumed by offchain infrastructure and the bridge program on Solana. Incoming messages from Solana must first be attested in the BridgeValidator and can then be relayed permissionlessly: they mint CrossChainERC20 tokens, release escrowed Base-native assets or execute arbitrary calls through per-user Twin contracts. Base-native assets (ETH, ERC20s) that are bridged to Solana are escrowed in this contract.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE_VALIDATOR","CROSS_CHAIN_ERC20_FACTORY","TWIN_BEACON"]}
+    }
+```
+
+```diff
+    contract RBACTimelock (base:0x7B0328745A01634c32eFAf041d91432a075B308D) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      receivedPermissions:
+-        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers"}]
+      directlyReceivedPermissions:
++        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers"}]
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract BridgeValidator (base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B) [basesolbridge/BridgeValidator] {
+    +++ description: Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least 2 of 2 Base validators and 3 partner validators listed in the SignerRegistry. The validator set and thresholds are fixed at initialization: the contract exposes no functions to change them and its proxy has no admin.
+      unknownControl:
++        {"unaccountedFields":["BRIDGE","PARTNER_VALIDATORS"]}
+    }
+```
+
+```diff
+    contract CrossChainERC20Factory (base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2) [basesolbridge/CrossChainERC20Factory] {
+    +++ description: Factory that permissionlessly deploys CrossChainERC20 token contracts (beacon proxies) representing Solana-native assets (SOL and SPL tokens) on Base. The deployed tokens are minted and burned by the Bridge.
+      unknownControl:
++        {"unaccountedFields":["BEACON"]}
+    }
+```
+
+```diff
+    external contract (base:0x29adcaFEdB612cBDDAfAddB676b72e9Ac80682F2) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"cancel scheduled operations before they are executed.","role":".cancellerRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (base:0x68c38b653535daAF7E067CBC814cD34E88280CfE) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D"}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"cancel scheduled operations before they are executed.","role":".cancellerRoleMembers"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"execute calls through this timelock without waiting for the configured delay.","role":".bypasserRoleMembers"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","role":".bypasserRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"cancel scheduled operations before they are executed.","role":".cancellerRoleMembers"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"schedule operations that can be executed after the configured timelock delay.","role":".proposerRoleMembers"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800,"role":".proposerRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (base:0xEeE2b71c85Db5c919963Aab330f62AE4a76aC5b1) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"execute scheduled operations after the configured timelock delay has elapsed.","role":".executorRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"cancel scheduled operations before they are executed.","role":".cancellerRoleMembers"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"schedule operations that can be executed after the configured timelock delay.","role":".proposerRoleMembers"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800,"role":".proposerRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a","description":"add, remove and rotate the partner validator signers (up to 20) that attest Solana -> Base messages in the BridgeValidator.","role":".owner","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"cancel scheduled operations before they are executed.","role":".cancellerRoleMembers"},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"grant or revoke roles on this timelock.","role":".adminRoleMembers","via":[{"address":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800}]},{"permission":"interact","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","description":"schedule operations that can be executed after the configured timelock delay.","role":".proposerRoleMembers"}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"base:0x7B0328745A01634c32eFAf041d91432a075B308D","delay":10800,"role":".proposerRoleMembers"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0x515e9f9c0cd81c649cbdba5f9b9cf04d6e495326
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

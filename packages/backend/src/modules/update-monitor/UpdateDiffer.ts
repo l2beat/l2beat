@@ -159,17 +159,33 @@ export class UpdateDiffer {
 
     const upgradeChanges = diff.filter((discoveryDiff) =>
       discoveryDiff.diff?.some((f) => {
-        if (!f.key.startsWith('receivedPermissions')) {
-          return false
+        if (f.key.startsWith('receivedPermissions')) {
+          const permissionsOn = (contracts: EntryParameters[]) =>
+            contracts.find((e) => e.address === discoveryDiff.address)
+              ?.receivedPermissions ?? []
+          return involvesUpgrade(
+            f,
+            permissionsOn(previousContracts),
+            permissionsOn(latestContracts),
+          )
         }
-        const permissionsOn = (contracts: EntryParameters[]) =>
-          contracts.find((e) => e.address === discoveryDiff.address)
-            ?.receivedPermissions ?? []
-        return involvesUpgrade(
-          f,
-          permissionsOn(previousContracts),
-          permissionsOn(latestContracts),
-        )
+        if (f.key === 'unknownControl') {
+          return (
+            holdsUnknownControlUpgrade(f.before) ||
+            holdsUnknownControlUpgrade(f.after)
+          )
+        }
+        if (f.key.startsWith('unknownControl.receivedPermissions')) {
+          const permissionsOn = (contracts: EntryParameters[]) =>
+            contracts.find((e) => e.address === discoveryDiff.address)
+              ?.unknownControl?.receivedPermissions ?? []
+          return involvesUpgrade(
+            { ...f, key: f.key.slice('unknownControl.'.length) },
+            permissionsOn(previousContracts),
+            permissionsOn(latestContracts),
+          )
+        }
+        return false
       }),
     )
 
@@ -280,6 +296,16 @@ function holdsUpgrade(serialized: string | undefined): boolean {
     (element) =>
       (element as { permission?: string } | null | undefined)?.permission ===
       UPGRADE,
+  )
+}
+
+function holdsUnknownControlUpgrade(serialized: string | undefined): boolean {
+  const parsed = parseJson(serialized) as
+    | { receivedPermissions?: { permission?: string }[] }
+    | null
+    | undefined
+  return (parsed?.receivedPermissions ?? []).some(
+    (p) => p.permission === UPGRADE,
   )
 }
 

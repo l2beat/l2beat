@@ -1,3 +1,116 @@
+Generated with discovered.json: 0x56082106d3e93c74e4ca5e44c87b92c032d472b6
+
+# Diff at Thu, 03 Dec 2026 13:04:26 GMT:
+
+- id: 798b606d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1787230588
+- current timestamp: 1787230588
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787230588 (main branch discovery), not current.
+
+```diff
+    contract PredicatePermitter (eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E) [intmax/PredicatePermitter] {
+    +++ description: Contract that connects INTMAX deposits to the Predicate AVS that ultimately checks AML requirements. It stores a policy ID to be then referenced by the Predicate AVS.
+      unknownControl:
++        {"unaccountedFields":["liquidity"]}
+    }
+```
+
+```diff
+    contract Exit (eth:0x41BCB335eB2f92E54F9577E7c3D6e172a5bfdD6B) [N/A] {
+    +++ description: Timelocked exit mechanism. SUBMITTER_ROLE queues withdrawal requests with a 24-hour timelock, after which anyone can execute them permissionlessly. GUARDIAN_ROLE can cancel pending requests and pause the contract.
+      unknownControl:
++        {"unaccountedFields":["LIQUIDITY"]}
+    }
+```
+
+```diff
+    contract LiquidityV2 (eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3) [intmax/Liquidity] {
+    +++ description: Entry point of the project. Handles deposits, withdrawals, and the communication from and to the main rollup contract on Scroll. Deposits are gated by an AML check. The V2 upgrade adds an exitTransfer function, gated by an EXIT_ROLE, that can transfer any token type from the contract.
+      unknownControl:
++        {"unaccountedFields":["accessControl","contribution","rollup"]}
+    }
+```
+
+```diff
+    contract PredicateServiceManager (eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2) [eigenlayer/PredicateServiceManager] {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3","description":"approves deposits through AML checks.","role":".amlPermitter","via":[{"address":"eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E"}]}]
+      unknownControl:
++        {"unaccountedFields":["aggregator","avsDirectory","delegationManager","getRestakeableStrategies","stakeRegistry"]}
+    }
+```
+
+```diff
+    contract Rollup (scr:0x1c88459D014e571c332BF9199aD2D35C93219A2e) [intmax/Rollup] {
+    +++ description: Main rollup contract used to submit blocks and process deposits. It saves block hashes to be then referenced by the Withdrawal contract.
+      unknownControl:
++        {"unaccountedFields":["contribution","l2ScrollMessenger","liquidity"]}
+    }
+```
+
+```diff
+    contract Claim (scr:0x22ac649b3229eC099C32D790e9e46FbA2CE6C9A5) [intmax/Claim] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["claimVerifier","contribution","l2ScrollMessenger","liquidity","rollup"]}
+    }
+```
+
+```diff
+    contract Withdrawal (scr:0x86B06D2604D9A6f9760E8f691F86d5B2a7C9c449) [intmax/Withdrawal] {
+    +++ description: Contract handling withdrawal requests, which require a validity proof of sufficient balance. It tracks amount of funds already withdrawn to prevent double withdrawals.
+      unknownControl:
++        {"unaccountedFields":["contribution","l2ScrollMessenger","liquidity","rollup","withdrawalVerifier"]}
+    }
+```
+
+```diff
+    external contract (eth:0x28c4E42b2A0F3Daa4bfd1dC8A2CEDaE99C567b1E) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3","description":"approves deposits through AML checks.","role":".amlPermitter","via":[{"address":"eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E"},{"address":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2","role":".operators"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0x5f936C12E43181662e85814b0cFd10334A33E5A1) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3","description":"approves deposits through AML checks.","role":".amlPermitter","via":[{"address":"eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E"},{"address":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2","role":".operators"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
+```diff
+    external contract (eth:0x6BD4b34e9eD84c8178E995628Bf1b14cAf47a529) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3","description":"approves deposits through AML checks.","role":".amlPermitter","via":[{"address":"eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E"},{"address":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2"}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2","role":".operators"}]
+      unknownControl:
++        {"reasons":["undiscovered"]}
+    }
+```
+
 Generated with discovered.json: 0xa8bf6407909d8f72b842a637c7f0df353b2855b6
 
 # Diff at Tue, 20 Oct 2026 07:51:31 GMT:

@@ -118,7 +118,11 @@ describe('discovery entrypoints.json', () => {
       for (const [holder, permissions] of Object.entries(
         discoveryOf(c.name).permissions ?? {},
       )) {
-        const mentioned = [ChainSpecificAddress(holder)]
+        const isUndiscoveredHolder =
+          permissions.unknownControl?.reasons?.includes('undiscovered') === true
+        const mentioned = isUndiscoveredHolder
+          ? []
+          : [ChainSpecificAddress(holder)]
         for (const permission of [
           ...(permissions.receivedPermissions ?? []),
           ...(permissions.directlyReceivedPermissions ?? []),

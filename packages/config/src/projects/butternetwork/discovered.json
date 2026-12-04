@@ -1822,8 +1822,13 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "base": 58172181, "ethereum": 26426985 },
-  "permissionsConfigHash": "0xdf55333aedda3f901b3ffade5de1753f5c72d30cc5880a45c11b00eaa5d687f9",
+  "permissionsConfigHash": "0x2cd49c4a0beabecb6d44ce90326f65c93f49fd8ccb2137893306cae628031553",
   "permissions": {
+    "base:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": {
+      "unknownControl": {
+        "unaccountedFields": ["failedReceiver", "reserve", "verifier", "wToken"]
+      }
+    },
     "base:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [
         {
@@ -1939,6 +1944,19 @@
         }
       ]
     },
+    "base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4": {
+      "unknownControl": {
+        "reasons": ["unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
+    },
     "base:0xDB3fF8ab8C1B853B0fA6B56f53b6bB181F51828B": {
       "receivedPermissions": [
         {
@@ -1977,6 +1995,11 @@
           "role": ".adminRole"
         }
       ]
+    },
+    "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56": {
+      "unknownControl": {
+        "unaccountedFields": ["failedReceiver", "reserve", "verifier", "wToken"]
+      }
     },
     "eth:0x369CE683d79bEE60806fb1D06eC5eAb536Befd2c": {
       "receivedPermissions": [
@@ -2047,6 +2070,19 @@
           "role": ".adminRole"
         }
       ]
+    },
+    "eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B": {
+      "unknownControl": {
+        "reasons": ["unverified"],
+        "receivedPermissions": [
+          {
+            "permission": "upgrade",
+            "from": "eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B",
+            "role": "unknown"
+          }
+        ],
+        "canUpgrade": true
+      }
     },
     "eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA": {
       "receivedPermissions": [

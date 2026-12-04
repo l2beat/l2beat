@@ -848,10 +848,10 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 24281997 },
-  "permissionsConfigHash": "0xaff344f60e0c89b7de378fac784693b07118e736706658e0d20e332b4f98e1a2",
+  "permissionsConfigHash": "0x505dff0c826693dec3da4516d7cf570569bcbbb702bb0dcf8a559218174ab3e7",
   "permissions": {
     "eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21": {
-      "receivedPermissions": [
+      "directlyReceivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c",
@@ -864,7 +864,34 @@
           "description": "withdraw ERC-20 tokens escrowed in the bridge.",
           "role": ".BALANCE_CLAIMER"
         }
-      ]
+      ],
+      "unknownControl": {
+        "reasons": ["unmodelled"],
+        "unaccountedFields": [
+          "ERC20_BALANCE_WITHDRAWER",
+          "ETH_BALANCE_WITHDRAWER"
+        ],
+        "receivedPermissions": [
+          {
+            "permission": "interact",
+            "from": "eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c",
+            "description": "withdraw ETH escrowed in the OptimismPortal.",
+            "role": ".BALANCE_CLAIMER",
+            "via": [
+              { "address": "eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21" }
+            ]
+          },
+          {
+            "permission": "interact",
+            "from": "eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b",
+            "description": "withdraw ERC-20 tokens escrowed in the bridge.",
+            "role": ".BALANCE_CLAIMER",
+            "via": [
+              { "address": "eth:0x0Ca4C7A370E0155c77a33e78443a54D749E0BC21" }
+            ]
+          }
+        ]
+      }
     },
     "eth:0x39E13D1AB040F6EA58CE19998edCe01B3C365f84": {
       "receivedPermissions": [
@@ -967,6 +994,20 @@
         }
       ]
     },
+    "eth:0x7Df716EAD1d83a2BF35B416B7BC84bd0700357C9": {
+      "unknownControl": {
+        "unaccountedFields": ["sequencerInbox", "unsafeBlockSigner"]
+      }
+    },
+    "eth:0x97BAf688E5d0465E149d1d5B497Ca99392a6760e": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager"
+        ]
+      }
+    },
     "eth:0x99526b0e49A95833E734EB556A6aBaFFAb0Ee167": {
       "receivedPermissions": [
         {
@@ -976,6 +1017,21 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0xD0204B9527C1bA7bD765Fa5CCD9355d38338272b": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger"
+        ]
+      }
+    },
+    "eth:0xb26Fd985c5959bBB382BAFdD0b879E149e48116c": {
+      "unknownControl": {
+        "unaccountedFields": ["L2_ORACLE", "SYSTEM_CONFIG", "l2Sender"]
+      }
     },
     "eth:0xc6A8d2c5d0F068BE745f6A770378F01ca1714cc4": {
       "directlyReceivedPermissions": [
@@ -1016,7 +1072,8 @@
           "description": "upgrading the bridge implementation can give access to all funds escrowed therein.",
           "role": ".$admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
     }
   }
 }

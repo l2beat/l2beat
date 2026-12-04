@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x7beb5c6c27ac68d60fffc6dc6c002d558dbbfecc
+
+# Diff at Thu, 03 Dec 2026 13:04:32 GMT:
+
+- id: 81371b99
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1793703248
+- current timestamp: 1793703248
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703248 (main branch discovery), not current.
+
+```diff
+    contract PrivacyPoolsEntrypoint (eth:0x6818809EefCe719E480a7526D76bD3e561526b46) [privacy-pools/Entrypoint] {
+    +++ description: Main hub for Privacy Pools. Entrypoint for deposits, relayed withdrawals, pool registry/configuration, ASP root updates, fee withdrawal, and wind-down management.
+      unknownControl:
++        {"unaccountedFields":["accessControl","registeredPools"]}
+    }
+```
+
 Generated with discovered.json: 0x89f2b86ff7410174e0406260098653e4497c99c6
 
 # Diff at Thu, 03 Dec 2026 12:03:38 GMT:

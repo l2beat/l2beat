@@ -1970,8 +1970,11 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 25293909 },
-  "permissionsConfigHash": "0x4b05cde50ff5397fa968c14981f05683b7919b74d11550566c8308afcc19350b",
+  "permissionsConfigHash": "0xaaa74d6f1313dacdaef1a9a7d1685b01dc524434957548c27f843f99ffd8c690",
   "permissions": {
+    "eth:0x02f3a60D25abF1844740a39cd9679227309a1Fa6": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
     "eth:0x17F187D978664C96ffD655996a45e085c403AD8b": {
       "receivedPermissions": [
         {
@@ -1981,6 +1984,18 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0x23593421341152D5322F8869c0638DAAc4aED57C": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l1USDC",
+          "l2USDC",
+          "owner",
+          "router"
+        ]
+      }
     },
     "eth:0x256bBeDabDBa636a9Cd17890841C941a28e9437e": {
       "directlyReceivedPermissions": [
@@ -2068,6 +2083,16 @@
           "role": ".getValidators"
         }
       ]
+    },
+    "eth:0x46D9ff7ED3049798B406be811FE68b75B208f81A": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "inbox",
+          "l2BeaconProxyFactory",
+          "router"
+        ]
+      }
     },
     "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
       "receivedPermissions": [
@@ -2201,6 +2226,19 @@
         }
       ]
     },
+    "eth:0x53b168016aA2E3469B5D76315311aAC4Ce0020DB": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "eth:0x6a23390d8a086c1091188f8Db702E91DCA38805F": {
       "directlyReceivedPermissions": [
         {
@@ -2219,7 +2257,8 @@
           "from": "eth:0xc3196FEE2b194bf699076865060d566c7Cb02892",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "eth:0x74a0d46BA4F69cAB77A459f8B12dc531c7DaBf3C": {
       "receivedPermissions": [
@@ -2231,6 +2270,9 @@
         }
       ]
     },
+    "eth:0x7d4509336b154C17Df80D03A19C051ddAcdA2e7f": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
+    },
     "eth:0x85e70D857F6Fad7AD4ffc3fC95FD0fd8C396A09D": {
       "receivedPermissions": [
         {
@@ -2240,6 +2282,21 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0x8b4b4328455615fCb7aaE14460cfa90767B1df55": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "counterpartGateway",
+          "defaultGateway",
+          "inbox",
+          "owner"
+        ]
+      }
+    },
+    "eth:0x903Af716AA8C7C27Fd785F453D5a59C20E06bDeC": {
+      "unknownControl": {
+        "unaccountedFields": ["bridge", "reader4844", "rollup"]
+      }
     },
     "eth:0xA4f98Ac0E083C79BAB53A3895082e8a4fbf12CDe": {
       "receivedPermissions": [
@@ -2281,6 +2338,24 @@
         }
       ]
     },
+    "eth:0xc0dd0a059a8a948B7737D00bfC9024475C791259": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
+    "eth:0xc3196FEE2b194bf699076865060d566c7Cb02892": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "loserStakeEscrow",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "stakeToken",
+          "validatorWalletCreator"
+        ]
+      }
+    },
     "eth:0xc7ef93FE91D4658bb422B11C5f8Ae17ae3B86D36": {
       "receivedPermissions": [
         {
@@ -2290,6 +2365,16 @@
           "role": ".batchPosters"
         }
       ]
+    },
+    "eth:0xfFfEB1c8C3ec3c45c17E4E1EB547452DF9FF1A76": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "assertionChain",
+          "excessStakeReceiver",
+          "oneStepProofEntry",
+          "stakeToken"
+        ]
+      }
     }
   }
 }

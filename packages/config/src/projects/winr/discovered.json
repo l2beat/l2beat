@@ -1965,9 +1965,9 @@
     "succinct/SP1Blobstream": "0x3660212a9fcb00242154458e4a67cfeada6645ad8cefe00e557c1f624ac8ec71"
   },
   "usedBlockNumbers": { "arbitrum": 423633475 },
-  "permissionsConfigHash": "0xd8b8b8b3873dc03b0baa0d552bb6ff6183a4669465e8562e334b1e22eadec6f3",
+  "permissionsConfigHash": "0x300a4b0c8a0d80158c66eba44dc684dc1bfa1472ce819c93ae52f7d0403b21fd",
   "modelledAgainst": {
-    "shared-sp1": "0xed561151aa2d9072281a3657904e99ebbe79527c86fd4a127d2cf0581e691b66"
+    "shared-sp1": "0x98e3156644e62816bd6c601c1d04f6aa719916e5574fb651d270da142ccbc257"
   },
   "permissions": {
     "arb1:0x026919DbCFab70a2A45775088C933331A7B25Ac6": {
@@ -2018,6 +2018,16 @@
         }
       ]
     },
+    "arb1:0x0E40E41E6095A4f0607144a52d31C2F11a3FF1a1": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "osp",
+          "resultReceiver",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0x1B15bb40898Ca818E28C0448Ebac4165d5Dd0b5E": {
       "receivedPermissions": [
         {
@@ -2027,6 +2037,20 @@
           "role": ".validators"
         }
       ]
+    },
+    "arb1:0x2633ea91d15BeE85105C9b27E068f406F2F36a4a": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "bridge",
+          "challengeManager",
+          "inbox",
+          "outbox",
+          "rollupEventInbox",
+          "sequencerInbox",
+          "validatorUtils",
+          "validatorWalletCreator"
+        ]
+      }
     },
     "arb1:0x3243552F3BcbcE720Db6f5ad0C1B7cd15458392D": {
       "receivedPermissions": [
@@ -2139,6 +2163,9 @@
         }
       ],
       "eoaWithUpgradePermissions": true
+    },
+    "arb1:0x4FeBaEF286Ca477402dafCEeB17C64de481aFB42": {
+      "unknownControl": { "unaccountedFields": ["bridge", "sequencerInbox"] }
     },
     "arb1:0x4e597125DB0aDC355F084d09B945DBfc6B8e9BE5": {
       "receivedPermissions": [
@@ -2375,6 +2402,9 @@
         }
       ]
     },
+    "arb1:0x8AeDdE55Cb361e73a0B0c0cF2A5bB35E97a20456": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
+    },
     "arb1:0x8E4d378F7FB7CA940d88682B6f057b81D0495Cf4": {
       "directlyReceivedPermissions": [
         {
@@ -2411,6 +2441,9 @@
         }
       ]
     },
+    "arb1:0xA83ca7775Bc2889825BcDeDfFa5b758cf69e8794": {
+      "unknownControl": { "unaccountedFields": ["verifier"] }
+    },
     "arb1:0xB180d28c01D3248C3fa88d67154a5070e5039135": {
       "receivedPermissions": [
         {
@@ -2420,6 +2453,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "arb1:0xBA99217992620b76aae0D574c70bD313B30D3D1d": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0xC929c820dC03C2a22e44F440721Af3c835e071fc": {
       "receivedPermissions": [
@@ -2501,6 +2537,19 @@
         }
       ]
     },
+    "arb1:0xF3f01622Ac969156760c32190995F9dC5b3eb7FA": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "allowedDelayedInboxList",
+          "allowedOutboxList",
+          "inboxHistory",
+          "nativeToken",
+          "outboxHistory",
+          "rollup",
+          "sequencerInbox"
+        ]
+      }
+    },
     "arb1:0xa65100caA20c06Bd278D83C60475ec4F69b23dc1": {
       "receivedPermissions": [
         {
@@ -2539,7 +2588,8 @@
           "from": "arb1:0x2633ea91d15BeE85105C9b27E068f406F2F36a4a",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["accessControl"] }
     },
     "arb1:0xd76a3aCEd4115B017301C54C211EC36aA5E37e05": {
       "receivedPermissions": [
@@ -2560,6 +2610,9 @@
           "role": ".validators"
         }
       ]
+    },
+    "arb1:0xe966442c0E8F28C48eF4F02BfF7a29876Dcd30CC": {
+      "unknownControl": { "unaccountedFields": ["bridge", "rollup"] }
     },
     "arb1:0xf8b74E847cCa2EfF5E939B9B948Bf889F3DC0822": {
       "receivedPermissions": [

@@ -923,8 +923,31 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 20413034 },
-  "permissionsConfigHash": "0x82287e8764cadc9d2a0cf9d05e516a80b4fa6e0162a628408ef2a8343a514f77",
+  "permissionsConfigHash": "0x5017b9995899d2f760b65f2f85d880dcd20e0d04a9eea74b070e6f4ef5e7532f",
   "permissions": {
+    "eth:0x15567C4FfD9109795dFf1D9A5233D10aef0738D2": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "OTHER_MESSENGER",
+          "PORTAL",
+          "ResolvedDelegateProxy_addressManager",
+          "otherMessenger",
+          "portal",
+          "superchainConfig"
+        ]
+      }
+    },
+    "eth:0x1Ccf7e62889E6A93413DEAFC4e390Bd4047bDC32": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
+    },
     "eth:0x3FcB6E08A960EF52Ec3101A444f71A2Fd964b248": {
       "receivedPermissions": [
         {
@@ -964,6 +987,21 @@
           "role": ".GUARDIAN"
         }
       ]
+    },
+    "eth:0x504D56cf68f791B45E3A2e895B0e1562f3431328": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "batchInbox",
+          "l1CrossDomainMessenger",
+          "l1ERC721Bridge",
+          "l1StandardBridge",
+          "l2OutputOracle",
+          "optimismMintableERC20Factory",
+          "optimismPortal",
+          "sequencerInbox",
+          "unsafeBlockSigner"
+        ]
+      }
     },
     "eth:0x6197f64902b9275e6815F9A5b641Ed2291A5d39c": {
       "receivedPermissions": [
@@ -1049,6 +1087,18 @@
         }
       ]
     },
+    "eth:0xBa50434BC5fCC07406b1baD9AC72a4CDf776db15": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "L2_ORACLE",
+          "SYSTEM_CONFIG",
+          "l2Oracle",
+          "l2Sender",
+          "superchainConfig",
+          "systemConfig"
+        ]
+      }
+    },
     "eth:0xCc8c55Ec2Ea3F3001C049eC934e72b55cf52fBf3": {
       "directlyReceivedPermissions": [
         {
@@ -1097,7 +1147,11 @@
           "from": "eth:0xed7525946A09056C6AaE29941b8323017382050e",
           "role": "admin"
         }
-      ]
+      ],
+      "unknownControl": { "unaccountedFields": ["addressManager"] }
+    },
+    "eth:0xE9614162C6128ABD7790C65D711CfC43ea842153": {
+      "unknownControl": { "unaccountedFields": ["BRIDGE", "bridge"] }
     },
     "eth:0xb2a5571C23d13Ce16EF3e993FbE8d225D3f67366": {
       "receivedPermissions": [
@@ -1124,6 +1178,18 @@
           "role": ".batcherHash"
         }
       ]
+    },
+    "eth:0xed7525946A09056C6AaE29941b8323017382050e": {
+      "unknownControl": {
+        "unaccountedFields": [
+          "MESSENGER",
+          "OTHER_BRIDGE",
+          "l2TokenBridge",
+          "messenger",
+          "otherBridge",
+          "superchainConfig"
+        ]
+      }
     }
   }
 }

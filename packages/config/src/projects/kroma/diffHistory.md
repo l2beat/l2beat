@@ -1,3 +1,152 @@
+Generated with discovered.json: 0x3240a185cb2add1d56398928fbea7e535782e06d
+
+# Diff at Thu, 03 Dec 2026 13:04:37 GMT:
+
+- id: b0b31737
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@4c3c48fc5436e7a5f4cd55c28d37825518a5f00a block: 1752575723
+- current timestamp: 1752575723
+
+## Description
+
+Remodel permissions with fail-closed Clingo rules
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1752575723 (main branch discovery), not current.
+
+```diff
+    contract ZKProofVerifier (eth:0x005DDC466C804c79adB079c120347dDE48132105) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["sp1Verifier","zkMerkleTrie","zkVerifier"]}
+    }
+```
+
+```diff
+    contract L2OutputOracle (eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6) [N/A] {
+    +++ description: The L2OutputOracle contract contains a list of proposed state roots which Proposers assert to be a result of block execution. Anyone can participate as a Proposer by depositing in the ValidatorPool. A root can be proposed every 1800 blocks (2s block time).
+      unknownControl:
++        {"unaccountedFields":["COLOSSEUM","VALIDATOR_MANAGER","VALIDATOR_POOL"]}
+    }
+```
+
+```diff
+    contract Timelock (eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1) [global/Timelock] {
+    +++ description: A standard timelock with access control. The current minimum delay is 0s.
+      unknownControl:
++        {"unaccountedFields":["accessControl"]}
+    }
+```
+
+```diff
+    contract ValidatorManager (eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363) [N/A] {
+    +++ description: Manages the set of Proposers (Validators in Kroma) and selects the next proposer with the window to submit the output root within 30m, after which anyone can propose for them. It is also the entry point for other contracts, such as the L2OutputOracle and the Colosseum, which distribute output rewards and slash challenge losers. It makes successive calls to the AssetManager to apply changes to the proposers' assets.
+      unknownControl:
++        {"unaccountedFields":["ASSET_MANAGER","L2_ORACLE","TRUSTED_VALIDATOR","nextValidator"]}
+    }
+```
+
+```diff
+    contract KromaPortal (eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de) [N/A] {
+    +++ description: This is a fork of the standard OP stack OptimismPortal contract, the main entry point to deposit funds from L1 to L2. It also allows to prove and finalize withdrawals.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","SYSTEM_CONFIG","VALIDATOR_POOL","ZK_MERKLE_TRIE","l2Sender"]}
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      unknownControl:
++        {"unaccountedFields":["sequencerInbox","unsafeBlockSigner"]}
+    }
+```
+
+```diff
+    contract KromaSecurityCouncil (eth:0x3de211088dF516da72efe68D386b561BEE256Ec4) [N/A] {
+    +++ description: Custom Multisig contract in which each signer is identified by a token. The threshold is 8 and the token contract is called SecurityCouncilToken.
+      unknownControl:
++        {"unaccountedFields":["COLOSSEUM","GOVERNOR"]}
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      unknownControl:
++        {"unaccountedFields":["OTHER_MESSENGER","PORTAL"]}
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0x46d07221dfC313afe1BF104F4bB1f185301D65B9) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE"]}
+    }
+```
+
+```diff
+    contract Colosseum (eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a) [N/A] {
+    +++ description: Contract used to challenge state roots and prove fraud. If successful, the wrong state root in the eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6 is replaced.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","ZK_PROOF_VERIFIER"]}
+    }
+```
+
+```diff
+    contract USDCBridge (eth:0x7e1Bdb9ee75B6ef1BCAAE3B1De1c616C7B11ef6e) [N/A] {
+    +++ description: None
+      unknownControl:
++        {"unaccountedFields":["MESSENGER"]}
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x827962404D7104202C5aaa6b929115C8211d9596) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      unknownControl:
++        {"unaccountedFields":["MESSENGER","OTHER_BRIDGE"]}
+    }
+```
+
+```diff
+    contract AssetManager (eth:0xa295310DE52b86F236A815AFb2f518F3C0F5A6D3) [N/A] {
+    +++ description: Manages the delegation and undelegation of KRO tokens and Kroma Guardian House (KGH) NFTs for Proposers (Kroma Validators) and distributes rewards.
+      unknownControl:
++        {"unaccountedFields":["ASSET_TOKEN","KGH","SECURITY_COUNCIL","VALIDATOR_MANAGER","VALIDATOR_REWARD_VAULT"]}
+    }
+```
+
+```diff
+    contract UpgradeGovernor (eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537) [N/A] {
+    +++ description: A governance proxy contract using token voting with eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c as identification of actors allowed to vote/sign a proposal which is passed to the eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1 afterwards.
+      unknownControl:
++        {"unaccountedFields":["timelock"]}
+    }
+```
+
+```diff
+    contract SecurityCouncilTokenOwners (eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c) [N/A] {
+    +++ description: A soulbound token implementation to identify participants of the KromaSecurityCouncil. Owners of the token are members of the council. There are currently 10 members.
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"cancel queued transactions.","role":".cancellerAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"execute transactions that are ready.","role":".executorAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"propose transactions.","role":".proposerAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"interact","from":"eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35","description":"it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.","role":".owner","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x005DDC466C804c79adB079c120347dDE48132105","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x3de211088dF516da72efe68D386b561BEE256Ec4","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x46d07221dfC313afe1BF104F4bB1f185301D65B9","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x6deb6a630D7b486c1C08d4016AEe3835a2F52Fa7","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x7e1Bdb9ee75B6ef1BCAAE3B1De1c616C7B11ef6e","role":"admin","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0x827962404D7104202C5aaa6b929115C8211d9596","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0xa295310DE52b86F236A815AFb2f518F3C0F5A6D3","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]},{"permission":"upgrade","from":"eth:0xFdFF462845953D90719A78Fd12a2d103541d2103","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"}]}]
+      unknownControl:
++        {"reasons":["unmodelled"],"unaccountedFields":["owner","ownerOf"],"receivedPermissions":[{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"cancel queued transactions.","role":".cancellerAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"execute transactions that are ready.","role":".executorAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"manage all access control roles and change the minimum delay.","role":".timelockAdminAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"interact","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","description":"propose transactions.","role":".proposerAC","via":[{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"interact","from":"eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35","description":"it can update the preconfer address, the batch submitter (Sequencer) address and the gas configuration of the system.","role":".owner","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x005DDC466C804c79adB079c120347dDE48132105","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x180c77aE51a9c505a43A2C7D81f8CE70cacb93A6","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x232277d9672eEdd53c4B26C0F386C2Eb88DC7363","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x31F648572b67e60Ec6eb8E197E1848CC5F5558de","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x3971EB866AA9b2b8aFEa8a7C816F3b7e8b195a35","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x3de211088dF516da72efe68D386b561BEE256Ec4","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x46B8bB4C5dd27bB42807Db477af4d1a7C8A5B746","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x46d07221dfC313afe1BF104F4bB1f185301D65B9","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x6deb6a630D7b486c1C08d4016AEe3835a2F52Fa7","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x713C2BEd44eB45D490afB8D4d1aA6F12290B829a","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x7e1Bdb9ee75B6ef1BCAAE3B1De1c616C7B11ef6e","role":"admin","via":[{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0x827962404D7104202C5aaa6b929115C8211d9596","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0xa295310DE52b86F236A815AFb2f518F3C0F5A6D3","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]},{"permission":"upgrade","from":"eth:0xFdFF462845953D90719A78Fd12a2d103541d2103","role":"admin","via":[{"address":"eth:0x665c23A5722B6A237fa6Be2B49c0A94504db1edd"},{"address":"eth:0x22605A12cB77Fe420B0cC1263cEb58a77352FDc1"},{"address":"eth:0xb3c415c2Aad428D5570208e1772cb68e7D06a537"},{"address":"eth:0xe4D08346609055c091D3DEECdAAd3Bf83119B08c"}]}],"canUpgrade":true}
+    }
+```
+
+```diff
+    contract ValidatorPool (eth:0xFdFF462845953D90719A78Fd12a2d103541d2103) [N/A] {
+    +++ description: Contract used to manage the Proposers. Anyone can submit a deposit and bond to a state root, or create a challenge. It also manages the Proposer rotation for each submittable block using a random selection. If the selected proposer fails to publish a root within 30m then the submission becomes open to everyone.
+      unknownControl:
++        {"unaccountedFields":["L2_ORACLE","PORTAL","TRUSTED_VALIDATOR","nextValidator"]}
+    }
+```
+
 Generated with discovered.json: 0x31065d6a89b26e1e0ce9712ff6f2d5abd010bd69
 
 # Diff at Fri, 27 Nov 2026 15:22:21 GMT:
