@@ -179,9 +179,9 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography can decrypt the notes and events published to Ethereum, since each Aztec address is its owner's encryption key.",
+        "Notes and events sent to any known Aztec address can be decrypted, since each address is its owner's encryption key.",
       exposureContinued:
-        "Each withdrawal publishes a record encrypted to its account, so it links to the account's registration deposit and to deposits paid through its name.",
+        "The name registry publishes named accounts' addresses, and each decrypted payment names both sides. Each withdrawal and each sweep of a deposit address publishes a record encrypted to the account, so all its deposits and withdrawals link.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -205,8 +205,8 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
           url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L317-L330`,
         },
         {
-          title: 'Deposits paid through a name are announced to the recipient',
-          url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L241-L252`,
+          title: "Each sweep announces the deposit's secret to its recipient",
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L419-L439`,
         },
       ],
     },

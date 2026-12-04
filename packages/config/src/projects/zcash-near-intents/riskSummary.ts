@@ -22,7 +22,7 @@ export const zcashNearIntentsRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "elliptic-curve cryptography is broken, which recovers each account's viewing key from its payout addresses on NEAR.",
+      text: "elliptic-curve cryptography is broken, which recovers each account's incoming viewing key from its payout and refund addresses on NEAR.",
       see: ['futureAdversary'],
     },
   ],

@@ -101,8 +101,8 @@ export const cloakedAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        'No announcement is published, so address derivations cannot be replayed from the chain alone.',
-      exposureContinued: `${S.walletSignatureAccounts('plus a four-digit PIN')} Passkey secrets do not follow from breaking the passkey.`,
+        "No announcement is published to replay, and a passkey account's secrets do not follow from its passkey.",
+      exposureContinued: `Web3Auth returns an email account's public key to anyone who names the email, so that account opens while Web3Auth answers. ${S.walletSignatureAccounts('plus a four-digit PIN')}`,
       sources: [
         {
           title:
@@ -118,7 +118,11 @@ export const cloakedAdversaries = definePrivacyAdversaries({
           title: 'Independent secrets, including two WebAuthn PRF outputs',
           url: STEALTH + 'client/genKeys.ts#L7-L67',
         },
-        { title: 'Operator data and retention', url: PRIVACY },
+        {
+          title: "Web3Auth returns an email's public key without a login",
+          url: 'https://unpkg.com/@toruslabs/torus.js@19.0.0/dist/lib.esm/index.js',
+          checked: '2026-12-04',
+        },
       ],
     },
   },

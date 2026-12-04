@@ -176,13 +176,13 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography recovers an account's incoming viewing key from any of its payout addresses, which are public on NEAR.",
+        "An account's incoming viewing key can be recovered from any of its payout or refund addresses, which are public on NEAR.",
       exposureContinued:
-        "All of the account's rotated addresses share that key, so it decrypts every note the account ever received. Those include the change notes of its exits, which join both legs of every round trip. ZIP 2005's quantum recoverability protects only funds.",
+        "All of the account's rotated addresses share that key, which decrypts every payment to them and ties each exit's refund address to the payouts. ZIP 2005's quantum recoverability protects only funds.",
       interior: {
         sender: {
           verdict: 'atRisk',
-          note: 'Spends are found through the change notes they pay back to the same account.',
+          note: 'Exits show through their refund address, and other spends stay hidden.',
         },
         recipient: 'exposed',
         amount: 'exposed',
@@ -199,8 +199,14 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
           url: 'https://zips.z.cash/zip-2005',
         },
         {
-          title: 'Payouts are encrypted to an all-zero outgoing viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
+          title: "Each exit's refund goes to a wallet address",
+          url:
+            VIZOR +
+            'lib/src/features/swap/domain/swap_address_plan.dart#L43-L44',
+        },
+        {
+          title: 'The deposit message carries the refund address',
+          url: BRIDGE + 'deposit_msg.rs#L26-L28',
         },
       ],
     },

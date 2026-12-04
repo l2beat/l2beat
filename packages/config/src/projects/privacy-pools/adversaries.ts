@@ -107,7 +107,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        'Nothing encrypted is written onchain and commitments are Poseidon hashes, so whoever breaks elliptic-curve cryptography recovers nothing from the chain.',
+        'A recovery-phrase account leaves nothing to recover onchain, since commitments are Poseidon hashes and nothing is encrypted.',
       exposureContinued: S.walletSignatureAccounts(),
       sources: [
         {

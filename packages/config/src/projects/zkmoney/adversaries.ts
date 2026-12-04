@@ -176,7 +176,7 @@ export const zkMoneyAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography can decrypt historical notes and payment events published to Ethereum.',
+        'Historical notes and payment events published to Ethereum can be decrypted.',
       exposureContinued:
         'Registered Aztec addresses identify the accounts. Deposit addresses paid through a name and enclave communication use the same class of cryptography.',
       interior: {

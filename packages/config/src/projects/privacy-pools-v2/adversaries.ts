@@ -203,8 +203,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Every registered account's viewing public key sits in the Keystore, so whoever breaks elliptic-curve cryptography decrypts every note ever sent to it from the chain.",
-      exposureContinued: `A decrypted note holds value, token and deposit lineage, which pairs each transfer's commitments with their deposit and recipient. ${S.walletSignatureAccounts()} Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.`,
+        "Every note to a registered account opens with its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+      exposureContinued: `Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. ${S.walletSignatureAccounts()}`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -224,12 +224,17 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
             'packages/core-sdk/src/services/NoteComputationService.ts#L242-L260',
         },
         {
-          title: 'Three keys from one wallet signature',
+          title: "Change notes go to the sender's own viewing key",
           url:
             MONOREPO +
-            'packages/core-sdk/src/services/AbstractCryptoService.ts#L147-L195',
+            'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L439-L462',
         },
-        { section: 'trusted-setups' },
+        {
+          title: 'Account keys come from a wallet signature',
+          url:
+            MONOREPO +
+            'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+        },
       ],
     },
   },

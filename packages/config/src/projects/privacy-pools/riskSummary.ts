@@ -28,6 +28,14 @@ export const privacyPoolsRiskSummary = definePrivacyRisks({
       see: ['chainAnalyst'],
     },
     {
+      // Draft 2026-12-04 for basti's review. SDK up to 1.1.1 cast each master
+      // key through a JS number (53 bits). One plain C core tests ~10,400
+      // candidates/s, so one pass over 2^53 costs ~27,000 core-years and finds
+      // about 3/4 of legacy accounts at once. Evidence in the research ledger.
+      text: 'a user withdrew from an account created before 2026-03-19, whose 53-bit keys a large search can recover to link its withdrawals.',
+      see: ['chainAnalyst'],
+    },
+    {
       text: 'a user withdraws signed in with a wallet on the default RPC, so Alchemy ties the wallet to the withdrawal by timing.',
       see: ['networkObserver'],
     },

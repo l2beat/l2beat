@@ -106,9 +106,9 @@ export function interfoldAdversaries(
       futureAdversary: {
         sentiment: 'warning',
         exposureShort:
-          'Whoever breaks elliptic-curve cryptography learns at least what the chain analyst sees: the totals can show how a voter with outsized weight voted.',
+          'An elliptic-curve break reveals no more than the chain analyst sees: the totals can show how a voter with outsized weight voted.',
         exposureContinued:
-          'Ballots and key shares rest on lattice assumptions with no known quantum attack, and a recovered wallet key opens no past ballot. Whether the zero-knowledge ballot proofs still hide the vote after such a break is unverified.',
+          'Ballots, committee key shares and the archived ballot proofs rest on lattice encryption with no known quantum attack. A recovered wallet key opens no past ballot.',
         sources: [
           {
             title: 'Key shares are BFV-encrypted to each recipient',
@@ -117,6 +117,14 @@ export function interfoldAdversaries(
           {
             title: 'The ballot verifier is a zero-knowledge Honk verifier',
             url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2485`,
+          },
+          {
+            title: 'The prover masks each witness with three random rows',
+            url: 'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/barretenberg/cpp/src/barretenberg/constants.hpp#L39-L43',
+          },
+          {
+            title: 'Each ballot is encrypted with fresh randomness',
+            url: `${CRISP}crates/zk-inputs/src/lib.rs#L243-L254`,
           },
         ],
       },

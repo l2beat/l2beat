@@ -127,9 +127,9 @@ export function umbraAdversaries(registrants: number) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          'Whoever breaks elliptic-curve cryptography matches every past payment to its registered recipient from chain data alone.',
+          'Every past payment can be matched to its recipient from chain data alone.',
         exposureContinued:
-          "The registry holds each recipient's public keys, and each announcement the payer's one-time key and the encrypted secret. Recovering the private keys decrypts the secret and confirms the stealth address.",
+          "Each announcement's secret is encrypted to a viewing public key from the registry, or from the recipient's last transaction for an unregistered address. A recovered viewing key decrypts it, which ties the payment's payer and withdrawal address to the recipient.",
         sources: [
           {
             contract: 'Umbra',
@@ -143,6 +143,11 @@ export function umbraAdversaries(registrants: number) {
             title:
               'A shared secret from elliptic-curve keys encrypts the secret',
             url: UMBRA + 'umbra-js/src/classes/KeyPair.ts#L121-L157',
+          },
+          {
+            title:
+              "An unregistered recipient's key comes from its last transaction",
+            url: UMBRA + 'umbra-js/src/utils/utils.ts#L328-L333',
           },
         ],
       },

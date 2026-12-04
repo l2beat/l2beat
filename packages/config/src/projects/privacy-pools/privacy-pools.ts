@@ -103,6 +103,16 @@ export const privacyPools: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // Draft 2026-12-04 for basti's review. Website 2.12.0 ships SDK 1.2.0,
+      // which replaces bytesToNumber with bytesToBigInt for both master keys.
+      title: 'Account keys regain full entropy',
+      url: 'https://github.com/0xbow-io/privacy-pools-website/blob/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76/CHANGELOG.md#L189-L209',
+      date: '2026-03-19T00:00:00Z',
+      description:
+        'Accounts created before this release keep 53-bit keys, which a large search can recover.',
+      type: 'incident',
+    },
     // Both incidents fall on the day 0xbow fixed a key-entropy bug in its v1
     // SDK (bounty to z0r0zzz on @0xprivacypools, fix in website v2.12.0 on
     // 2026-03-19). 0xbow has not explained either root, so the texts stay
