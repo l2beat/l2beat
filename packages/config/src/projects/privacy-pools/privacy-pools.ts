@@ -103,6 +103,19 @@ export const privacyPools: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // Up to SDK 1.1.1 both master keys passed through a JS number, which
+      // keeps 53 bits. 0xbow-io/privacy-pools-core 381a6f49 replaces
+      // bytesToNumber with bytesToBigInt, and website 2.12.0 ships that SDK
+      // with an upgrade flow for existing accounts. Its changelog says
+      // 2026-03-19 and its git tag 2026-03-23.
+      title: 'Website fixes 53-bit account keys',
+      url: 'https://github.com/0xbow-io/privacy-pools-website/blob/8b3fbf0ce8cf00fbb7461df218dbea3b71a84c76/CHANGELOG.md?plain=1#L189-L209',
+      date: '2026-03-19T00:00:00Z',
+      description:
+        'Withdrawals made with the earlier 53-bit keys stay linkable by a large search.',
+      type: 'incident',
+    },
     // Both incidents fall on the day 0xbow fixed a key-entropy bug in its v1
     // SDK (bounty to z0r0zzz on @0xprivacypools, fix in website v2.12.0 on
     // 2026-03-19). 0xbow has not explained either root, so the texts stay
