@@ -55,6 +55,33 @@ export function parseEoaWithUpgradePermissionsFacts(
   return result.length === 0 ? undefined : result
 }
 
+export function parseUnaccountedFieldsFacts(
+  facts: ClingoFact[],
+  modelIdRegistry: ModelIdRegistry,
+): Record<ChainSpecificAddress, string[]> | undefined {
+  const fieldsByAddress = new Map<ChainSpecificAddress, Set<string>>()
+  for (const fact of facts) {
+    assert(fact.atom === 'activeUnaccountedField')
+    assert(fact.params.length === 2)
+    const address = modelIdRegistry.idToChainSpecificAddress(
+      String(fact.params[0]),
+    )
+    const fields = fieldsByAddress.get(address) ?? new Set<string>()
+    fields.add(String(fact.params[1]))
+    fieldsByAddress.set(address, fields)
+  }
+  if (fieldsByAddress.size === 0) {
+    return undefined
+  }
+  const result: Record<ChainSpecificAddress, string[]> = {}
+  for (const address of [...fieldsByAddress.keys()].sort()) {
+    const fields = fieldsByAddress.get(address)
+    assert(fields !== undefined)
+    result[address] = [...fields].sort()
+  }
+  return result
+}
+
 export function orUndefined<V, C>(
   caster: (value: V) => C,
   value: V | undefined,

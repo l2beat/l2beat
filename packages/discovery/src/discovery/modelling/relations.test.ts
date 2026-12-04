@@ -3,6 +3,7 @@ import { expect } from 'earl'
 import type { StructureEntry } from '../output/types'
 import { buildAddressToNameMap } from './buildAddressToNameMap'
 import { DescriptionTable } from './DescriptionTable'
+import { extractModelLpFields } from './generateClingo'
 import { buildPermissionsModel } from './relations'
 
 const TIMELOCK = address('0x111')
@@ -112,6 +113,84 @@ describe(buildPermissionsModel.name, () => {
     )
 
     expect(model).toEqual(undefined)
+  })
+})
+
+describe('unaccounted address fields', () => {
+  // Each value below is an address field without a permission annotation.
+  // Only `emergencyAdmin` points somewhere discovery has not modelled: the
+  // others are built-ins, repeat a built-in, are reviewed with `permissions:
+  // []`, or point at nobody (0x0, the contract itself).
+  it('lists only address fields nothing models', () => {
+    const model = buildPermissionsModel(
+      {
+        fields: {
+          owner: { permissions: [{ type: 'act', delay: 0 }] },
+          reviewedNonPrivileged: { permissions: [] },
+        },
+      },
+      {
+        type: 'Contract',
+        address: TIMELOCK,
+        name: 'ValidatorTimelock',
+        values: {
+          $implementation: PROXY_ADMIN.toString(),
+          $admin: PROXY_ADMIN.toString(),
+          duplicateAdmin: PROXY_ADMIN.toString(),
+          owner: PROXY_ADMIN.toString(),
+          reviewedNonPrivileged: PROXY_ADMIN.toString(),
+          modelledByTemplate: address('0x444').toString(),
+          emergencyAdmin: address('0x333').toString(),
+          zeroSlot: ChainSpecificAddress.from(
+            'eth',
+            EthereumAddress.ZERO,
+          ).toString(),
+          selfRef: TIMELOCK.toString(),
+        },
+      },
+      CLUSTER_MAP,
+      new DescriptionTable(),
+      new Set(['modelledByTemplate']),
+    )
+
+    const facts = (model ?? '')
+      .split('\n')
+      .filter((fact) => fact.startsWith('unaccountedField('))
+    expect(facts).toEqual([
+      'unaccountedField(eth_0x0000000000000000000000000000000000000111,"emergencyAdmin").',
+    ])
+  })
+
+  it('emits nothing for an EOA', () => {
+    const model = buildPermissionsModel(
+      { fields: {} },
+      {
+        type: 'EOA',
+        address: TIMELOCK,
+        values: { emergencyAdmin: address('0x333').toString() },
+      },
+      CLUSTER_MAP,
+      new DescriptionTable(),
+    )
+
+    expect(model ?? '').not.toInclude('unaccountedField(')
+  })
+})
+
+describe(extractModelLpFields.name, () => {
+  it('ignores placeholders inside Clingo line and block comments', () => {
+    const lp = [
+      '% TODO: model &commentedField',
+      '%* block &blockCommented *%',
+      'l2Entrypoint(X) :- address(X, "arb1", "&l2Timelock|lower"). % trailing &trailing',
+      'str("keep % inside string &quotedField").',
+      'self(&$.address).',
+    ].join('\n')
+
+    expect([...extractModelLpFields(lp)].sort()).toEqual([
+      'l2Timelock',
+      'quotedField',
+    ])
   })
 })
 
