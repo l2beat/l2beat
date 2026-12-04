@@ -9,6 +9,10 @@ const FORCE_LOCK = {
   title: 'Accounts holding a swap can be locked by the multisig or a locker',
   url: 'https://github.com/near/intents/blob/fa44ede9e874931c39a6c4246de82bc40f4f8d99/defuse/src/contract/accounts/force.rs#L19-L33',
 }
+const FORCE_WITHDRAW = {
+  title: 'The multisig can withdraw from any account to any receiver',
+  url: 'https://github.com/near/intents/blob/fa44ede9e874931c39a6c4246de82bc40f4f8d99/defuse/src/contract/tokens/nep141/withdraw.rs#L200-L229',
+}
 
 export const zcashNearIntentsCompliance = definePrivacyCompliance({
   description:
@@ -30,9 +34,14 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
   powers: [
     {
       ladder: 'funds',
-      rung: 3,
-      text: 'The operator, Intents Technology, can hold the funds in a swap indefinitely, never shielded ZEC in the wallet.',
-      sources: [TERMS, FORCE_LOCK, { section: 'upgrades-and-governance' }],
+      rung: 4,
+      text: "The NEAR Intents multisig can move the funds in a swap to any account without the user's signature, never shielded ZEC in the wallet.",
+      sources: [
+        TERMS,
+        FORCE_LOCK,
+        FORCE_WITHDRAW,
+        { section: 'upgrades-and-governance' },
+      ],
     },
   ],
 })
