@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xb1fd955efcbbebf7f216e3f8c6e2a3bb97ac1a05
+
+# Diff at Fri, 04 Dec 2026 16:10:20 GMT:
+
+- id: c7e8507f
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1793703248
+- current timestamp: 1793703248
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793703248 (main branch discovery), not current.
+
+```diff
+    contract WithdrawalVerifier (eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d) [privacy-pools/WithdrawalVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify withdrawal proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract PrivacyPoolsEntrypoint (eth:0x6818809EefCe719E480a7526D76bD3e561526b46) [privacy-pools/Entrypoint] {
+    +++ description: Main hub for Privacy Pools. Entrypoint for deposits, relayed withdrawals, pool registry/configuration, ASP root updates, fee withdrawal, and wind-down management.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract RagequitVerifier (eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6) [privacy-pools/CommitmentVerifier] {
+    +++ description: Stateless Groth16 verifier used by Privacy Pool contracts to verify ragequit proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Privacy Pools Multisig (eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x89f2b86ff7410174e0406260098653e4497c99c6
 
 # Diff at Thu, 03 Dec 2026 12:03:38 GMT:

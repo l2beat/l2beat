@@ -1,3 +1,86 @@
+Generated with discovered.json: 0xbd941b276343c760fcc44a7011230236183be715
+
+# Diff at Fri, 04 Dec 2026 15:21:15 GMT:
+
+- id: c42dfbac
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795442290
+- current timestamp: 1795442290
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795442290 (main branch discovery), not current.
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 2.0.0-rc.3).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 3.0.0).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 2.0.3).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x70A3e3112467E177585eF070B63521c9368F9aA1) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 2.2.0).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract Bob Multisig 1 (eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract KailuaGame (eth:0xD37b0BEdD9094988a31dBbB6BF77dC97269E742b) [risc0/KailuaGame] {
+    +++ description: Implementation of the KailuaGame with type 1337. Based on this implementation, new KailuaGames are created with every new state root proposal.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C) [taiko/RiscZeroGroth16VerifierLegacy] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs. This older implementation exposes control-root and selector constants but does not expose a VERSION getter.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x09f5c3edd868134ae1f1b51355b2a3b8a6c1d148
 
 # Diff at Mon, 23 Nov 2026 13:59:18 GMT:

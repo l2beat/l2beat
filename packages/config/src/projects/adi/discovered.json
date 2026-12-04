@@ -970,6 +970,7 @@
             ["eth:0x5fB88f6B97A50Ef08c9aB148C568AfF681badD2D"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
         "l1AssetRouter": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
@@ -1014,6 +1015,7 @@
       "sinceBlock": 26486912,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0xfe26bcecbb6472b26a2bd14ef114111d5f0d9084e6ef2eb2b55055aa18669ae7"
       },
       "fieldMeta": {
@@ -1345,6 +1347,7 @@
           "eth:0x2e48bd8536b3756D95B44312dBD5BE0e56c29Dc9",
           "eth:0xA1B9199081E5B849b998b1148a1d4921adb2A1b1"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xfa5283645fb52367f11c834b71ac01e094dd4855edffc74219f007983e0a29d0",
         "getChainId": 1,
@@ -1427,6 +1430,7 @@
           "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
           "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xff0f21f1d4e54623674deebba268dd2240bf5e9954e2b33108847c3e6cca5e32",
         "getChainId": 1,
@@ -1461,6 +1465,7 @@
       "sinceBlock": 26486911,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x6f36a08c517b060fa97308cdb3e23b04842ff839d451a753ec8fae1a5408304a"
       },
       "fieldMeta": {
@@ -1565,6 +1570,7 @@
             ["eth:0x351e7a12107e43d4D893B4534B192bea14e95C36"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 3,
         "BRIDGE_HUB": "eth:0x7a38c18a229Ef8a0AE7104Ba272A46280f2d59Cb",
         "COMMIT_VALIDATOR_ROLE": "0xb3f13bdb4939e3cad9f8c67113ca59cd8749168573a363bc6f489d651096a93f",
@@ -1731,6 +1737,7 @@
           "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
           "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x5469e02fce6511dbe7b1de45a128e714e41aba9960aa194baade5f0cf9750fc1",
         "getChainId": 1,

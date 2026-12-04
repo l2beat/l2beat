@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x88469395157127c786ade0876d890b377266d041
+
+# Diff at Fri, 04 Dec 2026 16:17:35 GMT:
+
+- id: b56318f3
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1796379533
+- current timestamp: 1796379533
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796379533 (main branch discovery), not current.
+
+```diff
+    contract L1Nullifier (eth:0x5E5a72077dFB354Dfe61200b8f31fa491F9B9Cea) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk (eth:0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x95f0c748f60624ddAd536d979993fA23FD86021a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1VerifierFflonk (eth:0xc880bf4D956e2c567744D9Dc874007190647099D) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract MultisigCommitter (eth:0xE28cAc160C2a79dFA1fbd2169AC5fa5d061cf186) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 0 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xb4009207645cccf1b1a96dccacdcb2a1ebf65d4b
 
 # Diff at Fri, 04 Dec 2026 10:20:03 GMT:

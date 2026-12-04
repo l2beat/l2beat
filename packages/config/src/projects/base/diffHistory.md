@@ -1,3 +1,102 @@
+Generated with discovered.json: 0x703284350fa34d1482c17b0ea70428f1d1b310c1
+
+# Diff at Fri, 04 Dec 2026 16:13:05 GMT:
+
+- id: c3535f72
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@841a91f6f363012d460f222fd2d18ab70378847f block: 1793954518
+- current timestamp: 1793954518
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793954518 (main branch discovery), not current.
+
+```diff
+    contract Base Multisig 1 (eth:0x14536667Cd30e52C0b458BaACcB9faDA7046E056) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x1fb8cdFc6831fc866Ed9C51aF8817Da5c287aDD3) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract TEEVerifier (eth:0x1FbA0C57b07Af804A9717e51dec9CC27FBC12228) [base/TEEVerifier] {
+    +++ description: Stateless verifier of TEE proofs. Recovers an ECDSA signature over the journal and checks that the signer is registered in the eth:0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA with the expected enclave image hash. Can be permanently nullified.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Base Security Council (eth:0x20AcF55A3DCfe07fC4cecaCFa1628F788EC8A4Dd) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract NitroValidator (eth:0x47C1ab20fac92c789d9e5708D06641c79b03C460) [base/NitroValidator] {
+    +++ description: Onchain validator of AWS Nitro Enclave attestation documents.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Base Governance Multisig (eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Base Coordinator Multisig (eth:0x9855054731540A48b28990B63DcF4f33d8AE46A1) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SkyLink Bridge (eth:0xA5874756416Fa632257eEA380CAbd2E87cED352A) [maker/SkyLinkBridge] {
+    +++ description: Custom bridge for USDS and sUSDS managed by Sky governance.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v6.1.0).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract P384Verifier (eth:0xe0aa6868e14300355001130C6DC29f2f4467D86c) [base/P384Verifier] {
+    +++ description: Stateless verifier of P-384 ECDSA signatures.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
 Generated with discovered.json: 0x9288384fcb3f168921d8cd0b327f6a8023eaa99d
 
 # Diff at Thu, 03 Dec 2026 12:03:35 GMT:

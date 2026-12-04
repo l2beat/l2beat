@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x8410e5b358b0a8cc94bca9b152a7fc4b6b3b47dd
+
+# Diff at Fri, 04 Dec 2026 16:02:51 GMT:
+
+- id: 6f4083ae
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract Bridge (eth:0x35381f63091926750F43b2A7401B083263aDEF83) [orbitstack/Bridge] {
+    +++ description: Escrow contract for the project's gas token (can be different from ETH). Keeps a list of allowed Inboxes and Outboxes for canonical bridge messaging.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x4eD3F488a5a4417839BbC39712EB76D8Aaee6eE8) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0x85eC1b9138a8b9659A51e2b51bb0861901040b59) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0xDdaD5E59D056078A4E67a9d42e21Ce8057F22D60) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
 Generated with discovered.json: 0xa32f10d1076a0ee39b6622cb12a62c8271a49d46
 
 # Diff at Tue, 01 Dec 2026 21:50:45 GMT:

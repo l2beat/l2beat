@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xeab8ba038b2e861307f72f4637b5fbe9c0af4f7a
+
+# Diff at Fri, 04 Dec 2026 16:01:48 GMT:
+
+- id: 072e68a4
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1794828337
+- current timestamp: 1794828337
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794828337 (main branch discovery), not current.
+
+```diff
+    contract PlonkVerifierFull (eth:0x0B3943f4B1397C7a9f268D8b84f127A78C66414C) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract PlonkVerifierFull (eth:0x1d930e3Fac9fbc7026eC17962d2F57d558d37532) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract BridgedToken (eth:0x36f274C1C197F277EA3C57859729398FCc8a3763) [linea/BridgedToken] {
+    +++ description: Standard implementation used for assets that are native to the other layer and are bridged to this layer.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Linea Security Council (eth:0x892bb7EeD71efB060ab90140e7825d8127991DD3) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Linea Multisig 2 (eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract LineaRollup (eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F) [linea/LineaRollup_ForcedTrx_v8_0] {
+    +++ description: The main contract of the Linea zkEVM rollup. Contains state roots, the verifier addresses and manages messages between L1 and the L2. ETH deployed to the rollup contract can be transfered to a yield protocol.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xD6481cC92eD746EbC679788654723Ce49D45EbeA) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xd770556fb7e829f11ac02f9b5230ffe8de58294b
 
 # Diff at Wed, 02 Dec 2026 09:16:49 GMT:

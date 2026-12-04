@@ -1,3 +1,82 @@
+Generated with discovered.json: 0xc1aa09681e3fc71f8b5ea5392570ac8e8ce24834
+
+# Diff at Fri, 04 Dec 2026 15:21:14 GMT:
+
+- id: 22a12fbe
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795438939
+- current timestamp: 1795438939
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795438939 (main branch discovery), not current.
+
+```diff
+    contract HonkVerifier (eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db) [aztecnetwork/HonkVerifier_v6] {
+    +++ description: UltraHonk verifier for Aztec v6 epoch proofs with an immutable verification key.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract AttesterExitExtLib (eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E) [aztecnetwork/AttesterExitExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator exits started by the attester key instead of the withdrawer. The stake still goes to the withdrawer. Such exits are limited to about 5% of the validator set per Governance withdrawal delay, and only the canonical Rollup accepts them. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupOperationsExtLib (eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e) [aztecnetwork/RollupOperationsExtLib_v6] {
+    +++ description: Library immutably linked into the Rollup for checkpoint proposal, header, Inbox and blob validation, and pruning. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ValidatorOperationsExtLib (eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69) [aztecnetwork/ValidatorOperationsExtLib] {
+    +++ description: Library immutably linked into the Rollup for validator entry, exits, slashing, and Slasher rotation. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SlashingProposer (eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295) [aztecnetwork/SlashingProposer] {
+    +++ description: Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract EpochProofExtLib (eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d) [aztecnetwork/EpochProofExtLib] {
+    +++ description: Library immutably linked into the Rollup for epoch proof verification, proven chain-tip advancement and Outbox root insertion. Its functions operate on the calling Rollup's storage through DELEGATECALL, so direct getter calls on the library are ignored.
+      values.$precompiles:
++        ["ecrecover","kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Rollup (eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f) [aztecnetwork/Rollup_v6] {
+    +++ description: Core rollup logic contract. It processes checkpoint proposals, verifies ZK proofs for state transitions, manages data availability, and coordinates validator selection and chain tip updates.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0x5b87b7fc65a474c3ddf018f7bcd7aca830482513
 
 # Diff at Mon, 23 Nov 2026 13:15:02 GMT:

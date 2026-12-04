@@ -1,3 +1,38 @@
+Generated with discovered.json: 0xb50bb6f353ddcdf5937014c15ab2cceedb073d0c
+
+# Diff at Fri, 04 Dec 2026 15:21:09 GMT:
+
+- id: 04f2f6e5
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1795716090
+- current timestamp: 1795716090
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795716090 (main branch discovery), not current.
+
+```diff
+    contract Conduit Multisig 1 (eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x9AaB4A24a5C3073c3B88e5F5181A647004B0A42b) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
 Generated with discovered.json: 0xb2270133458a47a7239e03f50d9131259adba173
 
 # Diff at Thu, 26 Nov 2026 18:05:55 GMT:

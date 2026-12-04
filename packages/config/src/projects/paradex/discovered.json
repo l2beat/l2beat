@@ -38,6 +38,7 @@
           "eth:0xBF6aAc7Ae78B351180AD42b3dc5087eAd886B4A6",
           "eth:0x59232aC80E6d403b6381393e52f4665ECA328558"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x9bbbe1c3f31b5879894b5efd7e825b6185426f8e8859a7ad70d4d0c32cdde81b",
         "getChainId": 1,
@@ -319,6 +320,7 @@
             ["eth:0xDcbD52FFaF81BF0aA5bD38B0c15F60345e8Eec86"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -500,6 +502,7 @@
             ["eth:0x9961D34D3baE6914635c882e8FE382e14E0F172A"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 5,
         "aggregatorHashMapped": "2154850070971689496993993857683666895385615703841223453237288966161254412130",
         "aggregatorProgramHash": "2154850070971689496993993857683666895385615703841223453237288966161254412130",
@@ -681,6 +684,7 @@
           "eth:0x3552F50fFe9517d8c6913992F3d4bA8030Ca1512",
           "eth:0x6f52712Ae102e6B7970F1e24c83d22e5fF5E8950"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x79153287c895edf58c6e5294023273405c02b4865dae9e64742d80f476d9b88d",
         "GnosisSafe_modules": [],

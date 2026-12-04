@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x36589d53d215192c97ce9ffbc193ce2edc3dd025
+
+# Diff at Fri, 04 Dec 2026 16:07:44 GMT:
+
+- id: 431cc0f6
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1783513675
+- current timestamp: 1783513675
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1783513675 (main branch discovery), not current.
+
+```diff
+    contract TokenImplementation (eth:0x0fD04a68d3c3A692d6Fa30384D1A87Ef93554eE6) [wormhole/BridgeToken] {
+    +++ description: Wormhole wrapped ERC20 token implementation. When initialized as a wrapped asset, the Token Bridge is the token owner and can mint, burn, and update metadata after accepting valid Token Bridge VAAs. This makes the tokens bridge-owned by default.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract WormholeCore (eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B) [wormhole/WormholeCore] {
+    +++ description: Wormhole Core Bridge on Ethereum. It verifies VAAs signed by the active Wormhole Guardian set and is the security root for Wormhole application contracts on Ethereum, including the Token Bridge by storing the active Guardian set.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract WSOL (eth:0xD31a59c85aE9D8edEFeC411D448f90841571b89c) [wormhole/BridgeToken] {
+    +++ description: WSOL is the Wormhole-wrapped ERC20 representation of native SOL on Ethereum. The Token Bridge owns this token and mints or burns it after accepting valid Token Bridge VAAs for the Solana route. The native SOL backing is escrowed on Solana, not Ethereum.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x20d2b808c3e78de2f5b8050c78bfce9380b2f179
 
 # Diff at Tue, 03 Nov 2026 11:22:34 GMT:

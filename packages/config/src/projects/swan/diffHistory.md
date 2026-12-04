@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x86f4b355cf5838984b03672fb5d89504bb8e5056
+
+# Diff at Fri, 04 Dec 2026 16:07:05 GMT:
+
+- id: a937f17c
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1722265907
+- current timestamp: 1722265907
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1722265907 (main branch discovery), not current.
+
+```diff
+    contract Swan Network Multisig (eth:0x6197f64902b9275e6815F9A5b641Ed2291A5d39c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x7ad5a4c088c4a3b69be7b7b43654f126208cd30d
 
 # Diff at Fri, 16 Oct 2026 09:37:51 GMT:

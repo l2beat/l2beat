@@ -43,6 +43,7 @@
             ["eth:0x4Fc6a6A2e3864709ae6AdCf29280dA01c95Aa10B"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "chain": "eth:0x65E325A22c0F519041db69F5693EbAc3b4AE71bE",
         "chainOracle": "eth:0x2fbD45A4B57379492450c3D5a8fdcaD68336DB04",
@@ -94,6 +95,7 @@
             ["eth:0x79B3E839333a74137e78b0DaF84FC12512a8c704"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "canonicalStateChain": "eth:0x65E325A22c0F519041db69F5693EbAc3b4AE71bE",
         "daOracle": "eth:0x0000000000000000000000000000000000000000",
@@ -167,6 +169,7 @@
             ["eth:0xC48F0e7C3c4E385ae84B4f678A0482E00208cf3E"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "consensusPowerThreshold": 80,
         "getMultisig": "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8",
@@ -226,6 +229,8 @@
             ["eth:0xa8372d6FF00d48A25BaA1AF16d6a86C936708f4E"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "bridgeRegistry": "eth:0x624631881655a310adcF0d1336658Cc977609b72",
         "isPaused": false,
@@ -382,6 +387,7 @@
           "eth:0xdE2552948aacb82dCa7a04AffbcB1B8e3C97D590",
           "eth:0x6F17201F241231f183CE52212e4C47B009036421"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xfc26165dd2190870ea8f65dffadcf120d5820ce42cb7de2f7a3a1b595f28ef64",
         "getChainId": 1,

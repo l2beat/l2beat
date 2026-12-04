@@ -272,6 +272,7 @@
             ["eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 27,
         "additionalZkLighter": "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6",
         "assetConfigETH": {
@@ -636,6 +637,7 @@
           "eth:0x6FEe6cdD595D12Ec6cD1803474B3615f1D2fb9ed",
           "eth:0xAeD34Fa09DCdd340f81991FfDa368F21e79922D0"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x2be97871a97abc8daff7beab57140b776b2b7b475554d400f8de123313f1760d",
         "getChainId": 1,
@@ -715,6 +717,7 @@
           "eth:0x8B0190046D7b366642D4ff091C100d84ec4AB6f6",
           "eth:0x6e889Ad7803F9Bd2537710250D046675E9Ea2D79"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xa285fb69ffea3ae8ae62ec3a2e6063b7953d6bc001d8955b93911c0907f7636b",
         "getChainId": 1,
@@ -805,6 +808,7 @@
           "eth:0x6FEe6cdD595D12Ec6cD1803474B3615f1D2fb9ed",
           "eth:0xF65F409d8f3fa3635287783256394D7eB7aD7835"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x82a99693c24b4f1e92f83904e0d75d68ca8bcf7654ae5ad10db6a8f7e2c8959c",
         "getChainId": 1,
@@ -842,6 +846,7 @@
           "eth:0x6FEe6cdD595D12Ec6cD1803474B3615f1D2fb9ed",
           "eth:0xf711cFb0368a62ec06A0cfD1880e9AD5d9FEA23a"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xced7325bc78db653192a8704abdde3d320711fb6c871969e4252d0263288451c",
         "getChainId": 1,
@@ -1355,6 +1360,7 @@
             ["eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"]
           ]
         ],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "$upgradeCount": 72,
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
         "getTarget": "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"
@@ -1405,7 +1411,10 @@
       "deployerAddress": "eth:0xfDb36C132fA19f7774d72fA39c89272D1B954A41",
       "sinceTimestamp": 1795361951,
       "sinceBlock": 26471608,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
+      },
       "implementationNames": {
         "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc": "DesertVerifier"
       }
