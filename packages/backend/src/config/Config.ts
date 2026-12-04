@@ -159,6 +159,7 @@ export interface ActivityConfigProject {
   activityConfig: ProjectActivityConfig
   /** Stores the blocks at the head of its EVM chain as they come, for live views */
   followHead: boolean
+  explorerUrl: string | undefined
 }
 
 export interface MetricsAuthConfig {
@@ -221,6 +222,13 @@ export interface NotificationsConfig {
   readonly ethereumBlobs:
     | {
         discordWebhookUrl: string
+      }
+    | false
+  /** Checked hourly, about the standards the UOPS counter does not read */
+  readonly uops:
+    | {
+        discordWebhookUrl: string
+        backofficeEnvironment: DeploymentEnvironment
       }
     | false
 }
