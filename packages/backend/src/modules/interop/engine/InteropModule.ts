@@ -89,6 +89,7 @@ export function createInteropModule({
     apiUrl: config.interop.financials.tokenDbApiUrl,
     authToken: config.interop.financials.tokenDbAuthToken,
     callSource: 'interop',
+    retry: { logger },
   })
   const plugins = createInteropPlugins({
     configs: configStore,
