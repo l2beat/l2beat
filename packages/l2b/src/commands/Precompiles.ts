@@ -2,6 +2,7 @@ import { Logger } from '@l2beat/backend-tools'
 import {
   AllProviders,
   ConfigReader,
+  type DiscoveryOutput,
   type EntryParameters,
   findPrecompileCalls,
   get$Implementations,
@@ -26,55 +27,67 @@ export const Precompiles = command({
   },
   handler: async ({ project }) => {
     const paths = getDiscoveryPaths()
-    const discovery = new ConfigReader(paths.discovery).readDiscovery(project)
-    const blockNumber = discovery.usedBlockNumbers[SUPPORTED_CHAIN]
-    if (blockNumber === undefined) {
-      console.log(`${project} has no ${SUPPORTED_CHAIN} contracts`)
-      return
-    }
+    const discoveries = new ConfigReader(
+      paths.discovery,
+    ).readDiscoveryWithReferences(project)
     const allProviders = new AllProviders(
       getChainConfigs(),
       new HttpClient(),
       new SQLiteCache(paths.cache),
       Logger.SILENT,
     )
-    const provider = await allProviders.getByBlockNumber(
-      SUPPORTED_CHAIN,
-      blockNumber,
-    )
-
-    const contracts = discovery.entries.filter((e) => e.type === 'Contract')
-    const scanned = contracts.filter(isOnSupportedChain)
-    console.log(`${project} at ${SUPPORTED_CHAIN} block ${blockNumber}`)
-    let calling = 0
-    let incomplete = 0
-    for (const entry of scanned) {
-      const report = await reportEntry(provider, entry)
-      if (report.hasCalls) {
-        calling++
-      }
-      if (!report.complete) {
-        incomplete++
-      }
-      if (report.lines.length > 0) {
-        console.log(`\n${entry.name ?? entry.address} ${entry.address}`)
-        console.log(report.lines.join('\n'))
-      }
-    }
-    console.log(
-      `\n${calling} of ${scanned.length} ${SUPPORTED_CHAIN} contracts call these precompiles.`,
-    )
-    if (incomplete > 0) {
-      console.log(
-        `${incomplete} contracts were scanned incompletely and may miss calls.`,
-      )
-    }
-    const skipped = contracts.length - scanned.length
-    if (skipped > 0) {
-      console.log(`${skipped} contracts on other chains were not scanned.`)
+    for (const discovery of discoveries) {
+      await reportDiscovery(allProviders, discovery)
     }
   },
 })
+
+async function reportDiscovery(
+  allProviders: AllProviders,
+  discovery: DiscoveryOutput,
+): Promise<void> {
+  const blockNumber = discovery.usedBlockNumbers[SUPPORTED_CHAIN]
+  if (blockNumber === undefined) {
+    console.log(`${discovery.name} has no ${SUPPORTED_CHAIN} contracts\n`)
+    return
+  }
+  const provider = await allProviders.getByBlockNumber(
+    SUPPORTED_CHAIN,
+    blockNumber,
+  )
+
+  const contracts = discovery.entries.filter((e) => e.type === 'Contract')
+  const scanned = contracts.filter(isOnSupportedChain)
+  console.log(`${discovery.name} at ${SUPPORTED_CHAIN} block ${blockNumber}`)
+  let calling = 0
+  let incomplete = 0
+  for (const entry of scanned) {
+    const report = await reportEntry(provider, entry)
+    if (report.hasCalls) {
+      calling++
+    }
+    if (!report.complete) {
+      incomplete++
+    }
+    if (report.lines.length > 0) {
+      console.log(`\n${entry.name ?? entry.address} ${entry.address}`)
+      console.log(report.lines.join('\n'))
+    }
+  }
+  console.log(
+    `\n${calling} of ${scanned.length} ${SUPPORTED_CHAIN} contracts call these precompiles.`,
+  )
+  if (incomplete > 0) {
+    console.log(
+      `${incomplete} contracts were scanned incompletely and may miss calls.`,
+    )
+  }
+  const skipped = contracts.length - scanned.length
+  if (skipped > 0) {
+    console.log(`${skipped} contracts on other chains were not scanned.`)
+  }
+  console.log('')
+}
 
 function isOnSupportedChain(entry: EntryParameters): boolean {
   return ChainSpecificAddress.longChain(entry.address) === SUPPORTED_CHAIN
