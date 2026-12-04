@@ -2,6 +2,7 @@ import type {
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
+  PermissionEntry,
   ResolvedPermissionPath,
 } from '@l2beat/discovery'
 import {
@@ -43,7 +44,11 @@ import type {
 } from '../types'
 import { pastUpgradesSchema } from './models'
 import type { PermissionRegistry } from './PermissionRegistry'
-import { PermissionsFromDiscovery } from './PermissionsFromDiscovery'
+import {
+  hasUnknownTerminalPermissions,
+  isPermissionedContract,
+  PermissionsFromDiscovery,
+} from './PermissionsFromDiscovery'
 import {
   formatPermissionCondition,
   formatPermissionDelay,
@@ -726,6 +731,25 @@ export class ProjectDiscovery {
     return this.entries
   }
 
+  getUndiscoveredPermissions(): {
+    address: ChainSpecificAddress
+    entry: PermissionEntry
+  }[] {
+    const permissions = this.discoveries.at(0)?.permissions
+    if (permissions === undefined) {
+      return []
+    }
+    const result: { address: ChainSpecificAddress; entry: PermissionEntry }[] =
+      []
+    for (const [address, entry] of Object.entries(permissions)) {
+      const chainAddress = ChainSpecificAddress(address)
+      if (!this.entryByAddress.has(chainAddress)) {
+        result.push({ address: chainAddress, entry })
+      }
+    }
+    return result
+  }
+
   getReachableEntries(): EntryParameters[] {
     return this.reachableEntries
   }
@@ -830,11 +854,13 @@ export class ProjectDiscovery {
   }
 
   getPermissionPriority(entry: EntryParameters): number {
-    if (entry.receivedPermissions === undefined) {
+    const received =
+      entry.receivedPermissions ?? entry.unknownControl?.receivedPermissions
+    if (received === undefined) {
       return 0
     }
 
-    const permissions = entry.receivedPermissions.map((p) => p.from)
+    const permissions = received.map((p) => p.from)
     const priority = permissions.reduce((acc, permission) => {
       return acc + (this.getEntryByAddress(permission)?.category?.priority ?? 0)
     }, 0)
@@ -934,7 +960,10 @@ export class ProjectDiscovery {
 
     const contractActors: ProjectPermission[] = []
     for (const contract of permissionedContracts) {
-      const descriptions = this.describeContractOrEoa(contract, false)
+      const descriptions = this.describeContractOrEoa(
+        contract,
+        hasUnknownTerminalPermissions(contract),
+      )
       if (isMultisigLike(contract)) {
         contractActors.push(
           this.getMultisigPermission(
@@ -1059,7 +1088,7 @@ export class ProjectDiscovery {
       })
 
     const all = contracts
-      .filter((contract) => contract.receivedPermissions === undefined)
+      .filter((contract) => !isPermissionedContract(contract))
       .filter((contract) => !isMultisigLike(contract))
       .map((contract) => {
         const upgradableBy = this.permissionRegistry.getUpgradableBy(contract)
