@@ -79,6 +79,7 @@ export function findPrecompileCalls(
       continue
     }
     if (isDeepRecursion(program, state.stack)) {
+      complete = false
       continue
     }
     const key = stateKey(program, state)

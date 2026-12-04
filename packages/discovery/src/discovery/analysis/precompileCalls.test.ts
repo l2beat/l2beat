@@ -83,9 +83,9 @@ describe(findPrecompileCalls.name, () => {
     expect(findPrecompileCalls(code).calls).toEqual([])
   })
 
-  it('stays complete when it stops following recursion', () => {
+  it('is incomplete when it stops following recursion', () => {
     const code = Bytes.fromHex('0x5b6000600056')
-    expect(findPrecompileCalls(code)).toEqual({ calls: [], complete: true })
+    expect(findPrecompileCalls(code)).toEqual({ calls: [], complete: false })
   })
 
   it('is incomplete when it runs out of states', () => {
