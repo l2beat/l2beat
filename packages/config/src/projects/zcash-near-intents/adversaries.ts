@@ -249,7 +249,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Swap in',
-      text: 'Turn on Enhance swap privacy in Vizor before the first swap, which gives each swap a one-time Zcash address. Hardware wallet accounts cannot use it.',
+      text: 'Turn on Enhance swap privacy in Vizor before the first swap, which gives each swap a one-time Zcash address. Its key derivation still awaits cryptographic review. Hardware wallet accounts cannot use it.',
       against: ['futureAdversary'],
     },
     {

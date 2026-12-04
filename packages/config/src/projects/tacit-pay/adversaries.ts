@@ -203,7 +203,7 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
         sender: 'atRisk',
         recipient: {
           verdict: 'atRisk',
-          note: 'Private only for a recipient who signs in with a pasted key and whose Tacit address stays unshared.',
+          note: "Private only while the recipient's Tacit address stays unshared and their sign-in wallet, if any, has sent no transaction.",
         },
         amount: 'atRisk',
         asset: 'exposed',
