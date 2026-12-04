@@ -197,7 +197,7 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'warning',
       exposureShort:
-        'The key of each wallet that signed in and sent a transaction can be recovered, which opens its notes and links.',
+        'An elliptic-curve break recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
       exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record holds the public key of the signature-derived key, which opens the account the same way.`,
       interior: {
         sender: 'atRisk',

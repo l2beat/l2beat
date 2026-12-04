@@ -52,7 +52,7 @@ export function zamaCwRiskSummary({
         see: ['publicObserver', 'chainAnalyst'],
       },
       {
-        text: 'elliptic-curve cryptography is broken, which exposes wallet and token-owner keys that let the KMS decrypt every past balance and transfer.',
+        text: 'elliptic-curve cryptography is broken, which exposes wallet and governance signer keys that let the KMS decrypt every past balance and transfer.',
         see: ['futureAdversary'],
       },
     ],

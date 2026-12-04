@@ -106,9 +106,9 @@ export function interfoldAdversaries(
       futureAdversary: {
         sentiment: 'warning',
         exposureShort:
-          'An elliptic-curve break reveals no more than the chain analyst sees: the totals can show how a voter with outsized weight voted.',
+          'An elliptic-curve break opens no past ballot, but the public totals can still show how a voter with outsized weight voted.',
         exposureContinued:
-          'Ballots, committee key shares and the archived ballot proofs rest on lattice encryption with no known quantum attack. A recovered wallet key opens no past ballot.',
+          'Ballots and committee key shares rest on lattice encryption with no known quantum attack. The archived ballot proofs hide the vote with random masking that does not depend on elliptic curves. A recovered wallet key decrypts nothing, since each ballot is encrypted with fresh randomness.',
         sources: [
           {
             title: 'Key shares are BFV-encrypted to each recipient',
@@ -124,7 +124,7 @@ export function interfoldAdversaries(
           },
           {
             title: 'Each ballot is encrypted with fresh randomness',
-            url: `${CRISP}crates/zk-inputs/src/lib.rs#L243-L254`,
+            url: `${INTERFOLD}crates/zk-helpers/src/circuits/threshold/user_data_encryption/computation.rs#L315-L317`,
           },
         ],
       },

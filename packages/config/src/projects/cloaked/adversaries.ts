@@ -101,7 +101,7 @@ export const cloakedAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        "No announcement is published to replay, and a passkey account's secrets do not follow from its passkey.",
+        "No announcement is published to replay, and a passkey account's secrets do not follow from breaking its passkey.",
       exposureContinued: `Web3Auth returns an email account's public key to anyone who names the email, so that account opens while Web3Auth answers. ${S.walletSignatureAccounts('plus a four-digit PIN')}`,
       sources: [
         {

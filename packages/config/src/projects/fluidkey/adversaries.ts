@@ -144,6 +144,11 @@ export function fluidkeyAdversaries(accounts: number) {
             title: 'Recovery supports a four-digit PIN, defaulting to 0000',
             url: SARA + '/src/components/GenerateKeysJourneyStep.tsx#L28-L90',
           },
+          {
+            title:
+              'A Farcaster account is registered with a signature from its custody address',
+            url: 'https://github.com/farcasterxyz/contracts/blob/98945092577e4bce9dcdfd0b961b12c41db326ce/src/IdGateway.sol#L112-L143',
+          },
         ],
       },
     },

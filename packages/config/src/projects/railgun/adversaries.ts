@@ -123,7 +123,7 @@ export function railgunAdversaries(upgradeDelay: string) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          "Every user's viewing key can be recovered from onchain data, which decrypts all their notes.",
+          "An elliptic-curve break recovers every user's viewing key from onchain data, which decrypts all their notes.",
         exposureContinued:
           "Each shield publishes the recipient's viewing public key, encrypted under a key derived from the depositing wallet's key. Each transfer note publishes both parties' viewing public keys, blinded by one factor, so a recovered key unblinds its counterparties' keys.",
         interior: {

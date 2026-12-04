@@ -203,8 +203,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Every note to a registered account opens with its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
-      exposureContinued: `Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. ${S.walletSignatureAccounts()}`,
+        "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+      exposureContinued: `Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. ${S.walletSignatureAccounts()} Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -234,6 +234,12 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
           url:
             MONOREPO +
             'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+        },
+        {
+          title: "Each deposit encrypts its note data to the ASP's public key",
+          url:
+            MONOREPO +
+            'packages/core-sdk/src/services/poolSessions/PoolSessionDeposit.ts#L656-L674',
         },
       ],
     },

@@ -159,9 +159,9 @@ export function zamaCwAdversaries(
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          'Wallet and token-owner keys can be recovered from public signatures, and with them the KMS decrypts every past balance and transfer.',
+          'An elliptic-curve break recovers wallet and governance signer keys from public signatures, and with them the KMS decrypts every past balance and transfer.',
         exposureContinued:
-          "Permissions on past ciphertexts never expire, and a token owner's key appoints an observer that opens every account while the KMS answers. Archived ciphertexts and KMS replies rest on lattice schemes with no known quantum attack.",
+          "Permissions on past ciphertexts never expire, and the signer keys of the multisigs behind a token's owner appoint an observer that opens every account while the KMS answers. Archived ciphertexts and KMS replies rest on lattice schemes with no known quantum attack.",
         interior: ALL_EXPOSED,
         sources: [
           {

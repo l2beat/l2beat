@@ -179,7 +179,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Notes and events sent to any known Aztec address can be decrypted, since each address is its owner's encryption key.",
+        "An elliptic-curve break decrypts the notes and events sent to any known Aztec address, since each address is its owner's encryption key.",
       exposureContinued:
         "The name registry publishes named accounts' addresses, and each decrypted payment names both sides. Each withdrawal and each sweep of a deposit address publishes a record encrypted to the account, so all its deposits and withdrawals link.",
       interior: {
