@@ -15,10 +15,8 @@ import {
 } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type { providers } from 'ethers'
-import type {
-  ContractSource,
-  IEtherscanClient,
-} from '../../utils/IEtherscanClient'
+import type { CombiningEtherscanClient } from '../../utils/CombiningEtherscanClient'
+import type { ContractSource } from '../../utils/IEtherscanClient'
 import {
   batchReadStorageViaOverride,
   type StorageSlot,
@@ -53,7 +51,7 @@ export class LowLevelProvider {
   constructor(
     private readonly provider: providers.JsonRpcProvider,
     private readonly eventProvider: providers.JsonRpcProvider,
-    private readonly etherscanClient: IEtherscanClient,
+    private readonly etherscanClient: CombiningEtherscanClient,
     private readonly coingeckoClient: CoingeckoClient,
     private readonly celestiaApiClient?: CelestiaApiClient,
     private readonly blobClient?: BlobClient,
@@ -233,6 +231,13 @@ export class LowLevelProvider {
     return this.measure(() => {
       return this.etherscanClient.getContractSource(address)
     }, ProviderMeasurement.GET_SOURCE)
+  }
+
+  getSourceRankedAbove(
+    address: EthereumAddress,
+    explorer: string | undefined,
+  ): Promise<ContractSource | undefined> {
+    return this.etherscanClient.getContractSourceRankedAbove(address, explorer)
   }
 
   getDeployment(

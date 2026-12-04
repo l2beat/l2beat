@@ -13,6 +13,7 @@ import {
 } from './EtherscanModels'
 import type {
   ContractSource,
+  ContractSourceOptions,
   EtherscanUnsupportedMethods,
   IEtherscanClient,
 } from './IEtherscanClient'
@@ -120,10 +121,16 @@ export class EtherscanClient implements IEtherscanClient {
     return name
   }
 
-  async getContractSource(address: EthereumAddress): Promise<ContractSource> {
-    const response = await this.callWithRetries('contract', 'getsourcecode', {
-      address: address.toString(),
-    })
+  async getContractSource(
+    address: EthereumAddress,
+    options?: ContractSourceOptions,
+  ): Promise<ContractSource> {
+    const response = await this.callWithRetries(
+      'contract',
+      'getsourcecode',
+      { address: address.toString() },
+      options?.maxAttempts,
+    )
 
     const sourceResponse = ContractSourceResult.parse(response)
 
@@ -243,8 +250,10 @@ export class EtherscanClient implements IEtherscanClient {
     module: string,
     action: string,
     params: Record<string, string>,
+    maxAttempts?: number,
   ): Promise<unknown> {
     return await callWithBackoff(() => this.callRaw(module, action, params), {
+      maxAttempts,
       random: Math.random,
       isPermanentError: isPermanentHttpError,
       retryCallback: (attempts, error) => {
