@@ -4,5 +4,11 @@
     "address": "eth:0xA66CAb7AE230698b2a9ee1E0E967BaD4651FeEa7",
     "chain": "ethereum",
     "blockNumber": 25998927
+  },
+  "BfvDecryptionVerifierRouter_2026-11-30": {
+    "hash": "0xcba6ffe77c63d8519c345324891944777ce28315debb6435d32d39531268c98c",
+    "address": "eth:0x3718f9358aA8a7017B59E2C56df43dfB1F797702",
+    "chain": "ethereum",
+    "blockNumber": 26541519
   }
 }

@@ -17,7 +17,8 @@
         "address": "0x2450e3153137c14ce4C113d63C427070e85BedeC",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -35,7 +36,8 @@
         "address": "0x68791CFE079814c46e0E25C19Bcc5BFC71A744f7",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -53,7 +55,8 @@
         "address": "0xa9F2988D152f193b1B36bCeDDECC9C4f622E0904",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -71,7 +74,8 @@
         "address": "0x5B87eD163b950A9F3064B4cDCA59f9C407eE50D6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -89,7 +93,8 @@
         "address": "0x120eF59b80774F02211563834d8E3b72cb1649d6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -107,7 +112,8 @@
         "address": "0xb020b584628cc5a1b4312a688eDF5FC2AAfc5cd6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1690387679
+        "sinceTimestamp": 1690387679,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -125,7 +131,8 @@
         "address": "0xf1779B7aC59ae14eDcAB1B284823Bc5d1C3F7DD3",
         "chain": "polygonzkevm",
         "decimals": 8,
-        "sinceTimestamp": 1684108800
+        "sinceTimestamp": 1684108800,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -143,7 +150,8 @@
         "address": "0x4cb38C7E21934B9f8b8f97f61ef4C821AF6FadE5",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -161,7 +169,8 @@
         "address": "0x3ec5D3873eABBB312316B2E3eb8950fe743a9B39",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -179,7 +188,8 @@
         "address": "0x1ba37FA8CDB8FFD4F2E04A946D81289B74de786b",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -197,7 +207,8 @@
         "address": "0x4958914AdfBFf9a28f687927C77C0b3474d69546",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -215,7 +226,8 @@
         "address": "0x3d5320821BfCa19fb0B5428F2c79d63bd5246f89",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -233,7 +245,8 @@
         "address": "0xC5015b9d9161Dca7e18e32f6f25C4aD850731Fd4",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -270,7 +283,8 @@
         "address": "0xa85f43190f29E7d27A37C98cFd6d9bAb7440075a",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -288,7 +302,8 @@
         "address": "0x88f41feDf1683eA36c50e39687b78027f4110d7c",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -306,7 +321,8 @@
         "address": "0xEe2f24C6103663c0e289176AaE748f969618D57B",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -324,7 +340,8 @@
         "address": "0xEe65BB53eE40F3De3286cbC0E74dc88385BaDad8",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -342,7 +359,8 @@
         "address": "0xa5994FE902b9500706d3B40311c3B1bAD6f4C68b",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -362,7 +380,8 @@
             "type": "const",
             "value": "200000000000000000000000000",
             "decimals": 18,
-            "sinceTimestamp": 1679679015
+            "sinceTimestamp": 1679679015,
+            "untilTimestamp": 1783094144
           },
           {
             "type": "balanceOfEscrow",
@@ -370,7 +389,8 @@
             "decimals": 18,
             "address": "native",
             "escrowAddress": "0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
-            "sinceTimestamp": 1679679015
+            "sinceTimestamp": 1679679015,
+            "untilTimestamp": 1783094144
           }
         ]
       },
@@ -391,7 +411,8 @@
         "address": "0x7099b0b0fb08CBD284F2cf3745fA26a7bad70051",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1688688000
+        "sinceTimestamp": 1688688000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -409,7 +430,8 @@
         "address": "0x8281A0540cc00cA0D5D20f18a67246165276896d",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -427,7 +449,8 @@
         "address": "0xFA7a483e43701E76fE96e6A24b402Ee77d0bC9ff",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -445,7 +468,8 @@
         "address": "0x121f24Eb74D871E46E2494F054b2822905c5D78D",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1692316800
+        "sinceTimestamp": 1692316800,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -463,7 +487,8 @@
         "address": "0x51ce7ba9ac1c93c0Dc4f2a196faE23FDc8fb6e6b",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -481,7 +506,8 @@
         "address": "0xC9055F4E9F4dbd16e35156C968EEd54983637522",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -496,7 +522,8 @@
         "address": "0x7E5845b1bFc9e6620893e48346bdB8541995a8D9",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "other",
       "source": "external",
@@ -522,7 +549,8 @@
         "address": "0xdE7df9036801676aF0cB73661d93a098c0085fba",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "other",
       "source": "external",
@@ -548,7 +576,8 @@
         "address": "0xFf8544feD5379D9ffa8D47a74cE6b91e632AC44D",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "stablecoin",
       "source": "external",
@@ -578,7 +607,7 @@
         "chain": "polygonzkevm",
         "decimals": 18,
         "sinceTimestamp": 1679679015,
-        "untilTimestamp": 1682208000
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -596,7 +625,8 @@
         "address": "0x95e4e1554a3F20932b559470eb57C56B7A26d10E",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -611,7 +641,8 @@
         "address": "0xCf7eceE185f19e2E970a301eE37F93536ed66179",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "ether",
       "source": "external",
@@ -640,7 +671,8 @@
         "address": "0x1F5594C2bED2AAeC3B3A03C292e20dC073AE116a",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -655,7 +687,8 @@
         "address": "0x6b856a14CeA1d7dCfaF80fA6936c0b75972cCacE",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "other",
       "source": "external",
@@ -684,7 +717,8 @@
         "address": "0x04474952FB4F60d43f75405411A596E32dFEcd3d",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -702,7 +736,8 @@
         "address": "0xbb7835CeFEc0706829842927a645E64CF0A51bDF",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -720,7 +755,8 @@
         "address": "0xbc50659Bf39Ecf4C23b4b996Ad014e6D09206030",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -738,7 +774,8 @@
         "address": "0xAC046f5180003e2052085fd7f9edd53fC53bb9DA",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -756,7 +793,8 @@
         "address": "0x75303D1e38e5DA5892698d09A84e5bBDCb440683",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -774,7 +812,8 @@
         "address": "0x9C0ca87Eca993eA9434a6A0758AC10912353eb44",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -792,7 +831,8 @@
         "address": "0xA1268649070277FCF0081abB38897257383b855c",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -810,7 +850,8 @@
         "address": "0xAD209C28352D3b7e3190170F2658f9aFAaeb482D",
         "chain": "polygonzkevm",
         "decimals": 6,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -828,7 +869,8 @@
         "address": "0x6A80A465409ce8D36C513129C0FEEa61BEd579ba",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -846,7 +888,8 @@
         "address": "0x7e2feEa957b7D1606335e339754F4e52b452B792",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -864,7 +907,8 @@
         "address": "0x4B16e4752711A7ABEc32799C976F3CeFc0111f2B",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -882,7 +926,8 @@
         "address": "0xAa26786c9b62Afa8fFe3Db8d08ea40D56Fd3aC25",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -900,7 +945,8 @@
         "address": "0x23D559B5E2d2ba2De97E0868b2b9C64A2C668B15",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1729296000
+        "sinceTimestamp": 1729296000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -918,7 +964,8 @@
         "address": "0x01E9A866c361eAd20Ab4e838287DD464dc67A50e",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -936,7 +983,8 @@
         "address": "0xa5d8eB3eE1C35288e9F4432fAF343510035dE47B",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -954,7 +1002,8 @@
         "address": "0xa2036f0538221a77A3937F1379699f44945018d0",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -972,7 +1021,8 @@
         "address": "0x2064d37a31D5f947458CA696b2F42a627Ecf8270",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -990,7 +1040,8 @@
         "address": "0xc63cD13f61a3B0c7527B60654a860f39c24cAd33",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1008,7 +1059,8 @@
         "address": "0xA23390ab60fE5482e9230245eb817a8117528b38",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1026,7 +1078,8 @@
         "address": "0x7fC3F5EaD5A5b74D3094D46Df8bbAA60e223aB43",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1044,7 +1097,8 @@
         "address": "0xd2B36b566F260B9e290db91B002E2849f170457b",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1062,7 +1116,8 @@
         "address": "0x591C7115555D76D2790aa679673217Df33683780",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1080,7 +1135,8 @@
         "address": "0xb9A729Aff228c28d7eB0548c8C0E4a3FFf0083A1",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1750032000
+        "sinceTimestamp": 1750032000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1098,7 +1154,8 @@
         "address": "0xc291B0753da6Fbf8d848374e1Bb1588dCAD3559a",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1681776000
+        "sinceTimestamp": 1681776000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1116,7 +1173,8 @@
         "address": "0x22B21BedDef74FE62F031D2c5c8F7a9F8a4b304D",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1698224783
+        "sinceTimestamp": 1698224783,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1134,7 +1192,8 @@
         "address": "0xC98D35aE65171aa38c0d6afD5416E4bA856afB86",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1152,7 +1211,8 @@
         "address": "0xdcB8125a0fA9AD694cEd4bA482A9FbeF14C6c26F",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1170,7 +1230,8 @@
         "address": "0xb23C20EFcE6e24Acca0Cef9B7B7aA196b84EC942",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1188,7 +1249,8 @@
         "address": "0x31FAA1A7fc42510D846736e8fC2aF9D76aab9bC6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1206,7 +1268,8 @@
         "address": "0x70d35152fBf63FB312709b11a9Bac87519de0019",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1224,7 +1287,8 @@
         "address": "0x8C7D118B5c47a5BCBD47cc51789558B98dAD17c5",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1705017600
+        "sinceTimestamp": 1705017600,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1242,7 +1306,8 @@
         "address": "0x2e28B04Bed55F89d867c0966Dcd5dD2C61236349",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1260,7 +1325,8 @@
         "address": "0xd6B9A0B261DDA05ba06DC51821C3Ba12318d9Ae1",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1696982400
+        "sinceTimestamp": 1696982400,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1294,7 +1360,8 @@
         "address": "0x2C37fb628b35dfdFD515d41B0cAAe11B542773C3",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1708387200
+        "sinceTimestamp": 1708387200,
+        "untilTimestamp": 1783094144
       },
       "category": "stablecoin",
       "source": "external",
@@ -1320,7 +1387,8 @@
         "address": "0x7c2aF1Fb79D0b1c67d4eb802d44C673D0A1D2C04",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1680642322
+        "sinceTimestamp": 1680642322,
+        "untilTimestamp": 1783094144
       },
       "category": "ether",
       "source": "external",
@@ -1349,7 +1417,8 @@
         "address": "0xd3600053aA0055542cFCd78429469A48487E7E63",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1367,7 +1436,8 @@
         "address": "0x90c6a9befa477ab3c3eC3b8be8dbc7a3e6EF1415",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1385,7 +1455,8 @@
         "address": "0x99bD591703721D7C4E0413c91902BC2418E4e598",
         "chain": "polygonzkevm",
         "decimals": 9,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1403,7 +1474,8 @@
         "address": "0x3dacbd6E7767a4F185Fa8A7C26a85C87880013C6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1421,7 +1493,8 @@
         "address": "0x4a1f5208821498642061cD35f18a48eE1CA7Ecb7",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1439,7 +1512,8 @@
         "address": "0x42a4Ab13B8c2cF350f35b0FB68484042480Ed521",
         "chain": "polygonzkevm",
         "decimals": 2,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1457,7 +1531,8 @@
         "address": "0x7A61D9E1D0da07747a81C599F48777c5A500F657",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1475,7 +1550,8 @@
         "address": "0x03346b2F4BC23fd7f4935f74E70c7a7FebC45313",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1493,7 +1569,8 @@
         "address": "0xd80d233Cc78113a4488945B5d6ae34830EF4b192",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1511,7 +1588,8 @@
         "address": "0x2548C94A3092494dB3aF864cc2cF781a72f55678",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1529,7 +1607,8 @@
         "address": "0x8bFB2223b87E03aD701Ce5D00C2817637BdE2845",
         "chain": "polygonzkevm",
         "decimals": 4,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1547,7 +1626,8 @@
         "address": "0xA8CE8aee21bC2A48a5EF670afCc9274C7bbbC035",
         "chain": "polygonzkevm",
         "decimals": 6,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1584,7 +1664,8 @@
         "address": "0x9F171f7d8445a2ab62747C3f3115362a1D51FC50",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1602,7 +1683,8 @@
         "address": "0xBfE55a77Cb773229610830226b6c54bDCf36761E",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1727136000
+        "sinceTimestamp": 1727136000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1620,7 +1702,8 @@
         "address": "0x1E4a5963aBFD975d8c9021ce480b42188849D41d",
         "chain": "polygonzkevm",
         "decimals": 6,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1638,7 +1721,8 @@
         "address": "0xEA034fb02eB1808C2cc3adbC15f447B93CbE08e1",
         "chain": "polygonzkevm",
         "decimals": 8,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1656,7 +1740,8 @@
         "address": "0xcD68DFf4415358c35a28f96Fd5bF7083B22De1D6",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1701648000
+        "sinceTimestamp": 1701648000,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1674,7 +1759,8 @@
         "address": "0xb584516c8d90f133A48af5cC445cc5d924cf9863",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1692,7 +1778,8 @@
         "address": "0x5D8cfF95D7A57c0BF50B30b43c7CC0D52825D4a9",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1729,7 +1816,8 @@
         "address": "0xa7Bd526e698a7EE6261982607D7B64cc8e7be0ef",
         "chain": "polygonzkevm",
         "decimals": 6,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     },
     {
@@ -1747,7 +1835,8 @@
         "address": "0x5abe6552F0DF9485609CB148Edc80e90E4229f78",
         "chain": "polygonzkevm",
         "decimals": 18,
-        "sinceTimestamp": 1679679015
+        "sinceTimestamp": 1679679015,
+        "untilTimestamp": 1783094144
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "lens",
-  "timestamp": 1794568059,
+  "timestamp": 1796026846,
   "configHash": "0x188896c427e1636acfbd07e0bf6f8f403965df6bee0e074fa8a4517d4997c423",
   "entries": [
     {
@@ -69,7 +69,12 @@
         "revertedBlocks": [],
         "REVERTER_ROLE": "0x30085792330f3f9ee2ee216aea0321c55a0909b87c51ee9ab49d05ca4a4c2ecb",
         "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3",
-        "upgraderVTL": {},
+        "upgraderVTL": {
+          "UPGRADER_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x9971903268BAED330DA9DD533D97924c725AB593"]
+          }
+        },
         "validatorsVTL": [
           "eth:0xBf02Dc815BA63140Bfc170cFcF97987B504d36Bc",
           "eth:0x9971903268BAED330DA9DD533D97924c725AB593"
@@ -165,7 +170,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 34,
+        "nonce": 35,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -602,7 +607,7 @@
           "eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd",
           3
         ],
-        "getFirstUnprocessedPriorityTx": 7354,
+        "getFirstUnprocessedPriorityTx": 7364,
         "getL2BootloaderBytecodeHash": "0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37",
         "getL2DefaultAccountBytecodeHash": "0x010005d9ae0fb8ab4bc73a1b9934c344139a2ea02894394fe79633cdd0463f29",
         "getL2EvmEmulatorBytecodeHash": "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60",
@@ -610,8 +615,8 @@
         "getL2SystemContractsUpgradeBlockNumber": 0,
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
-        "getPriorityQueueSize": 1,
-        "getPriorityTreeRoot": "0x10ab681796656f8c39e3d6e7bc09e46eb18c945e6fc77bd35fd3d2a5403de5be",
+        "getPriorityQueueSize": 0,
+        "getPriorityTreeRoot": "0x4401ac43e00cd676c1bf0ee1a6a3009c51e8f02482d5e7dbe293bfaf9d0ef188",
         "getPriorityTreeStartIndex": 25,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 141733920768,
@@ -619,13 +624,13 @@
         "getRollupDAManager": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
         "getSemverProtocolVersion": [0, 33, 0],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 9282,
-        "getTotalBatchesExecuted": 9278,
-        "getTotalBatchesVerified": 9282,
-        "getTotalBlocksCommitted": 9282,
-        "getTotalBlocksExecuted": 9278,
-        "getTotalBlocksVerified": 9282,
-        "getTotalPriorityTxs": 7355,
+        "getTotalBatchesCommitted": 9333,
+        "getTotalBatchesExecuted": 9330,
+        "getTotalBatchesVerified": 9333,
+        "getTotalBlocksCommitted": 9333,
+        "getTotalBlocksExecuted": 9330,
+        "getTotalBlocksVerified": 9333,
+        "getTotalPriorityTxs": 7364,
         "getTransactionFilterer": "eth:0x0000000000000000000000000000000000000000",
         "getVerifier": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
         "getVerifierParams": {
@@ -1413,10 +1418,10 @@
     "shared-zk-stack/L1USDCBridge": "0x061dba0e24ed75235f2eb19caf0c4adfa7896c607bd4b2400c7af30c3bc614ae",
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f"
   },
-  "usedBlockNumbers": { "ethereum": 26405640 },
-  "permissionsConfigHash": "0x6ce2e3696f1fa29fbf21cc6b8b24e36a519c869463a27940aea02d44548603f4",
+  "usedBlockNumbers": { "ethereum": 26526856 },
+  "permissionsConfigHash": "0xc3dc06f4bdab8fc7aadada5d0b002d3242f1525522f0c74d3bd52b3a1f50f913",
   "modelledAgainst": {
-    "shared-zk-stack": "0x80404a6ca1d69bd1fea0595d0a9f17b6210f4a54ffe33b4bad208e7eca37d732"
+    "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
@@ -1441,8 +1446,8 @@
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C",
-          "description": "one of its 3/3 signers.",
+          "from": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1",
+          "description": "one of its 2/2 signers.",
           "role": ".SECURITY_COUNCIL"
         },
         {
@@ -1484,114 +1489,7 @@
         }
       ]
     },
-    "eth:0x4968A0E4b025eD7d095753E54058377969b41abC": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xc29d04A93F893700015138E3E334eB828dAC3cef",
-          "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role).",
-          "role": ".getAdmin",
-          "via": [
-            { "address": "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433",
-          "role": ".owner"
-        }
-      ]
-    },
-    "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
-          "description": "set the pending admin of this contract and the ServerNotifier contract address (ZK cluster Admin role).",
-          "role": ".admin",
-          "via": [
-            { "address": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
-          "description": "create new zk chains (based on the current version), register tokens (ZK cluster Admin role).",
-          "role": ".admin",
-          "via": [
-            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
-          "description": "set the pending admin of this contract and the ServerNotifier contract address (ZK cluster Admin role).",
-          "role": ".admin",
-          "via": [
-            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xBfaa733261500101996A10A231794263567d52ab",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b" },
-            { "address": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x257FC0c3EB02F7ba8C0fd3eD57692A9c1ee6D29B" },
-            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063",
-          "role": ".owner"
-        },
-        {
-          "permission": "act",
-          "from": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172",
-          "role": ".owner"
-        }
-      ]
-    },
-    "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433": {
-      "directlyReceivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xc29d04A93F893700015138E3E334eB828dAC3cef",
-          "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role).",
-          "role": ".getAdmin"
-        }
-      ]
-    },
-    "eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C",
-          "description": "one of its 3/3 signers.",
-          "role": ".GUARDIANS"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
-          "description": "extend the legal veto period, approve a protocol upgrade.",
-          "role": ".guardians"
-        }
-      ]
-    },
-    "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C": {
+    "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1": {
       "receivedPermissions": [
         {
           "permission": "interact",
@@ -1872,6 +1770,97 @@
         }
       ]
     },
+    "eth:0x4968A0E4b025eD7d095753E54058377969b41abC": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xc29d04A93F893700015138E3E334eB828dAC3cef",
+          "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role).",
+          "role": ".getAdmin",
+          "via": [
+            { "address": "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433",
+          "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x1adF137F59949c9081157D5de1e002D1C992071F",
+          "description": "set the pending admin of this contract and the ServerNotifier contract address (ZK cluster Admin role).",
+          "role": ".admin",
+          "via": [
+            { "address": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+          "description": "create new zk chains (based on the current version), register tokens (ZK cluster Admin role).",
+          "role": ".admin",
+          "via": [
+            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C",
+          "description": "set the pending admin of this contract and the ServerNotifier contract address (ZK cluster Admin role).",
+          "role": ".admin",
+          "via": [
+            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xBfaa733261500101996A10A231794263567d52ab",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xe5f57E8791281920C1E1FFBb0Bd70e3Bd4c18a4b" },
+            { "address": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172" }
+          ]
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x257FC0c3EB02F7ba8C0fd3eD57692A9c1ee6D29B" },
+            { "address": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0x2cf3bD6a9056b39999F3883955E183F655345063",
+          "role": ".owner"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172",
+          "role": ".owner"
+        }
+      ]
+    },
+    "eth:0x6bd8d33551077Ed281Cb047835a2aE4033eEc433": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xc29d04A93F893700015138E3E334eB828dAC3cef",
+          "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role).",
+          "role": ".getAdmin"
+        }
+      ]
+    },
     "eth:0x933dEA2C4241B1537fDD6da277eA62841B490172": {
       "directlyReceivedPermissions": [
         {
@@ -1889,6 +1878,12 @@
     },
     "eth:0x9971903268BAED330DA9DD533D97924c725AB593": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+          "description": "Permissioned to call `upgradeChainFromVersion()` through the ValidatorTimelock, executing the protocol upgrade (diamond cut) of the main Diamond contract that is pre-approved for its current protocol version in the ChainTypeManager.",
+          "role": ".upgraderVTL"
+        },
         {
           "permission": "interact",
           "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
@@ -2076,9 +2071,15 @@
       "receivedPermissions": [
         {
           "permission": "interact",
-          "from": "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C",
-          "description": "one of its 3/3 signers.",
+          "from": "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1",
+          "description": "one of its 2/2 signers.",
           "role": ".ZK_FOUNDATION_SAFE"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "description": "extend the legal veto period, approve a protocol upgrade (executable only after the full waiting period).",
+          "role": ".zkFoundation"
         },
         {
           "permission": "interact",

@@ -1,3 +1,8 @@
+import type {
+  ApiContractAtResponse,
+  ApiDefinitionResponse,
+  ApiReferencesResponse,
+} from '@l2beat/discoui/api-types'
 import { assert, type ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { BaseASTNode } from '@mradomski/fast-solidity-parser'
 import { compareFiles } from '../../discovery/getCodePaths'
@@ -10,11 +15,6 @@ import {
 } from '../../xref/resolveDefinition'
 import type { SourceIndex } from '../../xref/SourceIndex'
 import { addFlattenerNote } from '../getCode'
-import type {
-  ApiContractAtResponse,
-  ApiDefinitionResponse,
-  ApiReferencesResponse,
-} from '../types'
 
 type ApiDefinition = ApiDefinitionResponse['definitions'][number]
 

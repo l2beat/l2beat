@@ -66,12 +66,14 @@ export const privacyBoostAdversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'Address behind 2,638 of 2,677 WETH deposits (2026-10-30)',
+          title: 'Address behind 2,638 of 2,677 WETH deposits',
+          checked: '2026-10-30',
           url: 'https://basescan.org/address/0xf977237b7d978dde922ee4909619740c73d8a49b',
         },
         {
           title:
-            'Pool transfers: 54 other depositors since 2026-09-02, 25 in WETH and 26 in USDC (2026-10-30)',
+            'Pool transfers: 54 other depositors since 2026-09-02, 25 in WETH and 26 in USDC',
+          checked: '2026-10-30',
           url: 'https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40#tokentxns',
         },
       ],
@@ -128,8 +130,9 @@ export const privacyBoostAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography decrypts every note, since each one also wraps its key to the enclave's long-lived public key.",
-      exposureContinued: 'That one key opens the entire history.',
+        "An elliptic-curve break recovers the enclave's long-lived key, which unwraps the key of every transfer and direct-deposit note.",
+      exposureContinued:
+        "Those notes name sender and recipient accounts, token and amount, while spends publish only nullifiers and portal deposits carry no ciphertext. Each registration by an EOA publishes its wallet's signature, and the recovered wallet key signs in to the operator, which serves the account's history and backup.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -141,6 +144,15 @@ export const privacyBoostAdversaries = definePrivacyAdversaries({
         {
           title: 'Every output and deposit ciphertext carries an enclave key',
           url: `${PROTOCOL}interfaces/IStructs.sol#L36-L125`,
+        },
+        {
+          title: "Registration carries the owner's wallet signature",
+          url: `${PROTOCOL}interfaces/IAuthRegistry.sol#L300-L313`,
+        },
+        {
+          title: 'One wallet signature signs in and reads the account',
+          url: 'https://unpkg.com/@sunnyside-io/privacy-boost@1.2.5/dist/resources/Auth.js',
+          checked: '2026-12-04',
         },
       ],
     },

@@ -1,8 +1,13 @@
 {
   "name": "reya",
-  "timestamp": 1794868441,
+  "timestamp": 1796161680,
   "configHash": "0x1791bfaca56b9da5cfd0a00beefc231661597f8552ab078d9d3be18bbef8d06a",
   "entries": [
+    {
+      "address": "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
     {
       "name": "UpgradeExecutor",
       "address": "eth:0x07390626b8Bc2C04b1D93c7D246A0629198D7868",
@@ -130,7 +135,7 @@
           "eth:0xFd9f59554351122b231F832a0e0A1aBb0604D7fd"
         ],
         "allowedOutboxList": ["eth:0x3f373b0A7DcEe7b7bCfC16DF85CfAE18388542c9"],
-        "delayedMessageCount": 134859,
+        "delayedMessageCount": 137416,
         "inboxHistory": [
           "eth:0x672109752635177ebcb17F2C7e04575A709014BD",
           "eth:0xFd9f59554351122b231F832a0e0A1aBb0604D7fd"
@@ -138,8 +143,8 @@
         "outboxHistory": ["eth:0x3f373b0A7DcEe7b7bCfC16DF85CfAE18388542c9"],
         "rollup": "eth:0xB55002d2795217Fd3B91EcBb3385ba9A231E5327",
         "sequencerInbox": "eth:0x6CA2A628fb690Bd431F4aA608655ce37c66aff9d",
-        "sequencerMessageCount": 132959,
-        "sequencerReportedSubMessageCount": 252537881
+        "sequencerMessageCount": 135508,
+        "sequencerReportedSubMessageCount": 254915417
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -243,6 +248,7 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
+          "eth:0x0653A0Cc6D1Bca2d33dC5278cFEfEE7Cb2d764e7",
           "eth:0x9402c42dB162d5a0927c032136f40Cc9C71853F2",
           "eth:0xcdC931935768c0562AfE989A366a3Dc4d52F4853",
           "eth:0xA9FCCc53F1c9095DA867Bd648683F8bdCcc78d09",
@@ -258,8 +264,8 @@
         "domainSeparator": "0x0f634ad56005ddbd68dc52233931a858f740b8ab706671c42b055efef561257e",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "4 of 10 (40%)",
-        "nonce": 378,
+        "multisigThreshold": "4 of 11 (36%)",
+        "nonce": 403,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -380,7 +386,7 @@
           ]
         ],
         "$upgradeCount": 4,
-        "batchCount": 132959,
+        "batchCount": 135508,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
         "batchPosters": ["eth:0x312F51C032ea949b824381acb7B3f2C712593802"],
         "bridge": "eth:0x383c03c4EfF819E73409DbC690755a9992393814",
@@ -420,7 +426,7 @@
         "rollup": "eth:0xB55002d2795217Fd3B91EcBb3385ba9A231E5327",
         "sequencerVersion": "0x88",
         "setIsBatchPosterCount": 5,
-        "totalDelayedMessagesRead": 134856,
+        "totalDelayedMessagesRead": 137413,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -588,7 +594,7 @@
         "getValidators": ["eth:0x3ec947F2A6690a4a82E0AC59Ff0837474572CEE5"],
         "inbox": "eth:0x672109752635177ebcb17F2C7e04575A709014BD",
         "isPostBoLD": true,
-        "latestConfirmed": "0x32b951efad825f36a8c54671fe9bae6279007aec98967f4c3fde4774b3d1cb01",
+        "latestConfirmed": "0x1d2cef8c66bd107dffc0f7dd2f2c001c64a41de0ed5a3d17441e7ec92dcd71bc",
         "loserStakeEscrow": "eth:0x3ec947F2A6690a4a82E0AC59Ff0837474572CEE5",
         "minimumAssertionPeriod": 75,
         "outbox": "eth:0x3f373b0A7DcEe7b7bCfC16DF85CfAE18388542c9",
@@ -1609,8 +1615,8 @@
     "orbitstack/SequencerInbox": "0x242c266139c0b675ee453744a901bca264036da90f68204820c26babc7888e1f",
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
-  "usedBlockNumbers": { "ethereum": 26430609 },
-  "permissionsConfigHash": "0x9222137c8419ff68d4b55d5db99504c443c740a95b83fe88a3297e4d1618b55f",
+  "usedBlockNumbers": { "ethereum": 26538050 },
+  "permissionsConfigHash": "0x63925556055c6c9834c9ddfcb2da1261286047d7e6f250597c3c8be3765f0116",
   "permissions": {
     "eth:0x07390626b8Bc2C04b1D93c7D246A0629198D7868": {
       "directlyReceivedPermissions": [

@@ -1,14 +1,11 @@
 import type { Logger } from '@l2beat/backend-tools'
 import { assert } from '@l2beat/shared-pure'
-import {
-  ChildIndexer,
-  type Indexer,
-  type IndexerOptions,
-  type RetryStrategy,
-} from '@l2beat/uif'
+import type { Indexer, IndexerOptions } from './Indexer'
 import type { IndexerService } from './IndexerService'
 import { assertUniqueIndexerId } from './ids'
 import { createIndexerId } from './indexerIdentity'
+import { ChildIndexer } from './indexers/ChildIndexer'
+import type { RetryStrategy } from './Retries'
 import type { IndexerTags } from './types'
 
 export interface ManagedChildIndexerOptions extends IndexerOptions {

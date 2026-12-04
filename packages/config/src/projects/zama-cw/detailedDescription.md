@@ -16,7 +16,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every write, the app checks the address with Zama's screening service, which refuses fresh addresses. A client built on Zama's open SDK, such as its [example app](https://github.com/zama-ai/sdk/tree/c908f7709007fd501fa0afb50c43bbeabbc96266/examples/react-wagmi), needs a Zama [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) or a [self-run relayer](https://github.com/zama-ai/fhevm/blob/4bf50a083e65f0a53997292ca5848010faf98b79/relayer/docs/SELF_HOSTING.md). A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares the user's vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every write, the app checks the address with Zama's screening service, which refuses fresh addresses. A client built on Zama's open SDK, such as its [example app](https://github.com/zama-ai/sdk/tree/c908f7709007fd501fa0afb50c43bbeabbc96266/examples/react-wagmi), needs a Zama API key or a self-run relayer, and Zama [hands out both on request](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys). A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares the user's vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
@@ -28,7 +28,7 @@ A swap is a sealed-bid auction on ConfidentialSwap. It locks the user's tokens i
 
 ### KMS
 
-The [KMS operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. They decrypt an amount only for accounts that the ACL, an onchain access list, allows. [Zama states](https://github.com/zama-ai/fhevm/blob/e3a7d1e263655f2b0dbd6230c3b00a7693fb8609/docs/protocol/architecture/kms.md#L58) that they run in AWS Nitro enclaves, but Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+The [KMS operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. They decrypt an amount only for accounts that the ACL, an onchain access list, allows. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that they run in AWS Nitro enclaves, but Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
 
 ### Coprocessors
 

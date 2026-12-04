@@ -1,4 +1,15 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
-  "description": "A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations."
+  "description": "A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.",
+  "fields": {
+    "upgradeTimestamps": {
+      "description": "Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.",
+      "severity": "HIGH",
+      "handler": {
+        "type": "event",
+        "select": ["chainId", "protocolVersion", "upgradeTimestamp"],
+        "add": { "event": "UpgradeTimestampUpdated" }
+      }
+    }
+  }
 }

@@ -4,6 +4,7 @@ import { auditsRouter } from './routers/audits'
 import { costsRouter } from './routers/costs'
 import { daRouter } from './routers/da'
 import { defiRouter } from './routers/defi'
+import { gasFeesRouter } from './routers/gasFees'
 import { interopRouter } from './routers/interop'
 import { livenessRouter } from './routers/liveness'
 import { privacyRouter } from './routers/privacy'
@@ -23,6 +24,7 @@ export const appRouter = router({
   tvs: tvsRouter,
   da: daRouter,
   defi: defiRouter,
+  gasFees: gasFeesRouter,
   liveness: livenessRouter,
   projects: projectsRouter,
   searchBar: searchBarRouter,

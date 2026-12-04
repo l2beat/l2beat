@@ -1,3 +1,4 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ApiAgentShowEvent } from '../../../api/types'
 import { useAgentStore } from './store'
@@ -8,7 +9,7 @@ const SHOW: ApiAgentShowEvent = {
   project: 'linea',
   steps: [
     { note: 'One', select: [] },
-    { note: 'Two', select: ['eth:0x1'] },
+    { note: 'Two', select: [ChainSpecificAddress.random()] },
   ],
 }
 

@@ -186,7 +186,7 @@
         "address": "0x04E4fb1a9Ca7E84bAe609B9Dc0078ad7719E49187Ae7e425bB47D131710Eddac",
         "chain": "starknet",
         "decimals": 18,
-        "sinceTimestamp": 1758799398
+        "sinceTimestamp": 1762214400
       },
       "category": "rwaPublic",
       "source": "native",

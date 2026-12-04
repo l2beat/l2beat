@@ -11,6 +11,11 @@ import { utils } from 'ethers'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
+import {
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_WINDOW,
+  PRIVACY_REPRODUCIBILITY,
+} from '../../common/privacySummaryValues'
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -21,6 +26,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { RECIPE, tornadoCashAdversaries } from './adversaries'
+import { tornadoCashRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('tornado-cash')
 
@@ -28,6 +34,22 @@ const TORNADO_DEPOSIT_EVENT =
   '0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196'
 const TORNADO_WITHDRAWAL_EVENT =
   '0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931'
+
+// BabyJubjub prime-order subgroup order r used by Tornado Cash's Pedersen hash
+// commitments (248-bit nullifier + 248-bit secret). Subtracting the withdrawal's
+// nullifier point from a deposit commitment leaves a point that must lie in the
+// image of the 2^248 Pedersen secret encodings (signed-digit windows across two
+// bases). Breaking elliptic-curve DLP lets an attacker test membership. The
+// encodings land on the r points like random throws and collide, so they cover
+// a share 1 - e^(-2^248 / r) ≈ 0.152 of them. An unrelated deposit passes with
+// that probability, below the bound 2^248 / r ≈ 0.165.
+const BABYJUBJUB_SUBGROUP_ORDER =
+  2736030358979909402780800718157159386076813972158567259200215660948447373041n
+const ELLIPTIC_CURVE_BREAK_PASS_RATE =
+  1 - Math.exp(-Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER))
+const ELLIPTIC_CURVE_BREAK_PASS_PERCENT = `${Math.round(
+  ELLIPTIC_CURVE_BREAK_PASS_RATE * 100,
+)}%`
 
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
@@ -71,10 +93,9 @@ const tornStaked = discovery.getContractValueBigInt(
   'TORNStaked',
 )
 
-const upgradeDelay = formatSeconds(
-  votingDelay + votingPeriod + executionDelay,
-  { fullUnit: true },
-)
+// From proposal to execution, the shortest time any governance change takes.
+const governanceDelay = votingDelay + votingPeriod + executionDelay
+const upgradeDelay = formatSeconds(governanceDelay, { fullUnit: true })
 
 const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
@@ -138,6 +159,17 @@ interface TornadoBucket {
   depositEvent: string
   withdrawalEvent: string
 }
+
+// ETH pools with the classic pool code, deployed on 2026-10-15 by an EOA
+// without a governance vote. The InstanceRegistry does not list them, so the
+// router and the pinned app do not offer them.
+const UNREGISTERED_POOLS = [
+  'Pool_0.01_ETH',
+  'Pool_0.03_ETH',
+  'Pool_0.3_ETH',
+  'Pool_3_ETH',
+  'Pool_30_ETH',
+]
 
 const BUCKETS = getTornadoBuckets()
 const TORNADO_CASH_SINCE_TIMESTAMP = UnixTime(
@@ -221,11 +253,27 @@ export const tornadoCash: BaseProject = {
       type: 'incident',
     },
     {
+      title: 'Developer convicted in the Netherlands',
+      url: 'https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBOBR:2024:2069',
+      date: '2024-05-14T00:00:00Z',
+      description:
+        'A Dutch court convicts a developer of habitual money laundering and imposes 64 months in prison.',
+      type: 'general',
+    },
+    {
       title: 'Removed from the OFAC sanctions list',
       url: 'https://home.treasury.gov/news/press-releases/sb0057',
       date: '2025-03-21T00:00:00Z',
       description:
         "OFAC removes Tornado Cash and the pools' addresses from its sanctions list.",
+      type: 'general',
+    },
+    {
+      title: 'Developer convicted in the US',
+      url: 'https://www.justice.gov/usao-sdny/pr/founder-tornado-cash-crypto-mixing-service-convicted-knowingly-transmitting-criminal',
+      date: '2025-08-06T00:00:00Z',
+      description:
+        'A US jury convicts a developer of conspiracy to run an unlicensed money transmitting business.',
       type: 'general',
     },
   ],
@@ -283,6 +331,10 @@ export const tornadoCash: BaseProject = {
   },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
+    anonymitySetEllipticCurveBreak: {
+      passRate: ELLIPTIC_CURVE_BREAK_PASS_RATE,
+      note: 'If elliptic-curve cryptography breaks, an attacker can rule out most unrelated deposits per withdrawal. The chart shows the expected remaining set for a random deposit withdrawn in isolation, before heuristics, note backups or matching across withdrawals narrow it further.',
+    },
     referenceApp: {
       name: 'Tornado Cash classic app',
       url: 'https://explorer.ens.domains/tornadocash.eth/records',
@@ -300,11 +352,23 @@ export const tornadoCash: BaseProject = {
         {
           name: 'Tornado CLI',
           icon: 'tornado-cash',
+          // Also uses @tornado/websnark 0.0.4 in Node (cli.js#L511-L514), where
+          // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
+          // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
-            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal.",
-          fix: 'Send the fee checks through the Tor proxy like every other request.',
+            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
+          fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
             'https://github.com/tornado-dao/tornado-cli/blob/662dc0ea769bc72a785c29faa0269c866d34757f/cli.js#L1726',
+        },
+        {
+          name: 'kohaku-cli',
+          icon: 'kohaku-cli',
+          finding:
+            'Withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app, among few others.',
+          fix: 'Offer the registered relayers as a withdrawal path, as the classic app does.',
+          source:
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L408-L441',
         },
       ],
     },
@@ -325,23 +389,37 @@ export const tornadoCash: BaseProject = {
         extractor: 'tornadoCashWithdrawal',
       })),
     },
-    exitWindow: {
-      value: 'Infinite',
-      sentiment: 'good',
-      orderHint: Number.MAX_SAFE_INTEGER,
-      description:
-        'The core Tornado Cash contracts are immutable, so users can always withdraw with a valid note and proof.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
+          description: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
-      value: 'Reproducible',
-      sentiment: 'good',
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
         'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
-    adversaries: tornadoCashAdversaries(upgradeDelay, REBUILT_APP_CID),
-    riskSummary: readProjectMarkdown('tornado-cash', 'riskSummary', {
+    adversaries: tornadoCashAdversaries(
+      upgradeDelay,
+      REBUILT_APP_CID,
+      ELLIPTIC_CURVE_BREAK_PASS_PERCENT,
+    ),
+    riskSummary: tornadoCashRiskSummary({
       upgradeDelay,
     }),
     upgradesAndGovernance: {
@@ -395,7 +473,7 @@ export const tornadoCash: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'CR based on Ethereum L1 inclusion.',
         CROP_NOTES.passesWalkawayTest(),
         'Multiple active relayers; users can self-relay withdrawals.',
@@ -504,8 +582,20 @@ function getTornadoBuckets(): TornadoBucket[] {
     'InstanceRegistry',
     'getAllInstanceAddresses',
   )
+  const unregistered = UNREGISTERED_POOLS.map((name) =>
+    discovery.getContract(name),
+  )
+  for (const pool of unregistered) {
+    assert(
+      !poolAddresses.includes(pool.address),
+      `${pool.name} is in the InstanceRegistry now, recheck the texts that call it unregistered`,
+    )
+  }
 
-  const pools = poolAddresses.map((address) => discovery.getContract(address))
+  const pools = [
+    ...poolAddresses.map((address) => discovery.getContract(address)),
+    ...unregistered,
+  ]
 
   return pools.map((pool) => {
     const token = pool.values?.token?.toString()

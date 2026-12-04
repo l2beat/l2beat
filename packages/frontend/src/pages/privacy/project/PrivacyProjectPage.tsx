@@ -139,6 +139,8 @@ export function PrivacyProjectPage({
                             assetsCount={entry.assetsCount}
                             bucketsCount={entry.bucketCount}
                             deposits={entry.summary.deposits}
+                            anonymitySet={entry.summary.anonymitySet}
+                            anonymitySetType={entry.summary.anonymitySetType}
                             relayerStat={entry.summary.relayerStat}
                           />
 

@@ -18,7 +18,7 @@ export function fluidkeyAdversaries(accounts: number) {
   return definePrivacyAdversaries({
     promise: {
       protects: 'recipient',
-      text: `Hides which account a receiving Safe belongs to. ${S.stealthPromiseTail}`,
+      text: 'Hides which account a receiving Safe belongs to. The payer knows the address it was given; sender, asset, amount and where the funds go next are public.',
     },
     cells: {
       publicObserver: {
@@ -85,7 +85,8 @@ export function fluidkeyAdversaries(accounts: number) {
           "Without Tor, the proxy can also pass it the user's IP. A payer who looks up the user's name gives their RPC the name and the new Safe. A Google, Apple, email or Farcaster login hands the identity to Privy, whose code then creates the signature the user's keys come from.",
         sources: [
           {
-            title: 'Served app, build entrypoint-4e96d22b (checked 2026-11-11)',
+            title: 'Served app, build entrypoint-4e96d22b',
+            checked: '2026-11-11',
             url: 'https://app.fluidkey.com',
           },
           {
@@ -101,7 +102,8 @@ export function fluidkeyAdversaries(accounts: number) {
       },
       privilegedInsider: {
         sentiment: 'bad',
-        exposureShort: S.operatorViewingKey('Fluidkey'),
+        exposureShort:
+          "Fluidkey holds the viewing key, so it can regenerate every address and tie its activity to the user's account.",
         exposureContinued:
           "Its closed-source app handles the user's keys. Bank transfers add the user's verified identity, and Hide Trail shows the user's route to Houdini and two exchanges.",
         sources: [
@@ -121,8 +123,9 @@ export function fluidkeyAdversaries(accounts: number) {
       },
       futureAdversary: {
         sentiment: 'good',
-        exposureShort: S.noAnnouncement,
-        exposureContinued: S.walletSignatureAccounts('plus a four-digit PIN'),
+        exposureShort:
+          'No announcement is published, so address derivations cannot be rebuilt from the chain alone.',
+        exposureContinued: `${S.walletSignatureAccounts('plus a four-digit PIN')} A Farcaster login falls with its custody key, whose signatures are onchain, so that account opens while Privy answers.`,
         sources: [
           {
             title: 'Stealth signer depends on a hashed shared secret',
@@ -141,13 +144,18 @@ export function fluidkeyAdversaries(accounts: number) {
             title: 'Recovery supports a four-digit PIN, defaulting to 0000',
             url: SARA + '/src/components/GenerateKeysJourneyStep.tsx#L28-L90',
           },
+          {
+            title:
+              'A Farcaster account is registered with a signature from its custody address',
+            url: 'https://github.com/farcasterxyz/contracts/blob/98945092577e4bce9dcdfd0b961b12c41db326ce/src/IdGateway.sol#L112-L143',
+          },
         ],
       },
     },
     advice: [
       {
         name: 'Sign in',
-        text: `${A.torBrowser} Connect a new wallet that has never sent a transaction, not a Google, Apple, email or Farcaster login.`,
+        text: `${A.torBrowser} Connect a new wallet that has never sent a transaction, not a Google, Apple, email or Farcaster login. To recover funds with SARA, deploy from another wallet.`,
         against: ['networkObserver', 'futureAdversary'],
         outside: true,
       },

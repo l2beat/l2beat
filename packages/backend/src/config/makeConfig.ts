@@ -9,13 +9,16 @@ import { getBackofficeConfig } from './features/backoffice'
 import { getDaTrackingConfig } from './features/da'
 import { getDaBeatConfig } from './features/dabeat'
 import { getDefiTvlConfig } from './features/defiTvl'
+import { getGasFeesConfig } from './features/gasFees'
 import { getInteropFeatureConfig } from './features/interop'
 import { getLiquidStakingConfig } from './features/liquidStaking'
 import { getPrivacyConfig } from './features/privacy'
 import { getTrackedTxsConfig } from './features/trackedTxs'
 import { getTvsConfig } from './features/tvs'
 import { getUpdateMonitorConfig } from './features/updateMonitor'
+import { getWatchMonitorConfig } from './features/watchMonitor'
 import { getGitCommitHash } from './getGitCommitHash'
+import { getRpcStepDownOnThrottle } from './getRpcStepDownOnThrottle'
 
 interface MakeConfigOptions {
   name: string
@@ -127,6 +130,7 @@ export async function makeConfig(
     liquidStaking:
       flags.isEnabled('liquid-staking') &&
       (await getLiquidStakingConfig(ps, flags)),
+    gasFees: flags.isEnabled('gas-fees') && getGasFeesConfig(env),
     trackedTxsConfig:
       flags.isEnabled('tracked-txs') && (await getTrackedTxsConfig(ps, flags)),
 
@@ -137,6 +141,9 @@ export async function makeConfig(
     updateMonitor:
       flags.isEnabled('updateMonitor') &&
       getUpdateMonitorConfig(env, flags, chains, isLocal),
+    watchMonitor:
+      flags.isEnabled('watchMonitor') &&
+      getWatchMonitorConfig(env, flags, isLocal),
     implementationChangeReporterEnabled: flags.isEnabled(
       'implementationChangeReporter',
     ),
@@ -181,6 +188,7 @@ export async function makeConfig(
       (await getPrivacyConfig(ps, env, flags, chains)),
     backoffice: getBackofficeConfig(env, flags, isLocal),
     newClientsEnabled: env.boolean('NEW_CLIENTS_ENABLED', false),
+    rpcStepDownOnThrottle: getRpcStepDownOnThrottle(env),
     // Must be last
     flags: flags.getResolved(),
   }

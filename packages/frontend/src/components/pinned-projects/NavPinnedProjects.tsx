@@ -144,11 +144,13 @@ function PinnedProjectsGroup({
   children: ReactNode
 }) {
   return (
-    <SidebarGroup className="mt-5" data-nav-group={label}>
+    <SidebarGroup className="mt-5 max-lg:mt-4" data-nav-group={label}>
       <SidebarGroupLabel data-pin-label={label}>{label}</SidebarGroupLabel>
       <ul className="flex flex-col">{children}</ul>
       {withPinningHint && (
-        <p className="mt-1 pl-1.5 text-2xs text-secondary leading-snug">
+        // Rows pad their text and this line doesn't: the margin keeps the
+        // next section as far below it as below a row.
+        <p className="mt-1 mb-1 pl-1.5 text-2xs text-secondary leading-snug">
           Pin a project to keep it here. Saved only in this browser.
         </p>
       )}
@@ -176,7 +178,9 @@ function ProjectRow({
         href={project.href}
         onClick={onNavigate}
         data-active={isActive}
-        className="flex min-w-0 flex-1 items-center gap-2 pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
+        // Lines the name up with the section names above, whose icons are
+        // wider.
+        className="flex min-w-0 flex-1 items-center gap-3 self-stretch pl-1.5 text-sm hover:text-primary data-[active=true]:text-brand-deep"
       >
         <img
           src={project.iconUrl}
@@ -206,7 +210,7 @@ function ProjectRow({
         aria-label={`${pinned ? 'Unpin' : 'Pin'} ${project.name}`}
         title={pinned ? 'Unpin' : 'Pin'}
         className={cn(
-          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary',
+          'flex size-6 shrink-0 items-center justify-center text-secondary hover:text-primary max-lg:h-7',
           // Recent rows show it on hover, on screens that have one: a
           // landscape tablet is wide enough for the desktop nav.
           !pinned &&

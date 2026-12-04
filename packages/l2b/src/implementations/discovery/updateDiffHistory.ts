@@ -6,6 +6,7 @@
 
 import type { Logger } from '@l2beat/backend-tools'
 import {
+  type AllProviders,
   addReferencedDiscoveries,
   ConfigReader,
   clusterEntries,
@@ -25,6 +26,7 @@ import { hashJson } from '@l2beat/shared'
 import {
   assert,
   formatAsciiBorder,
+  type UnixTime,
   withoutUndefinedKeys,
 } from '@l2beat/shared-pure'
 import chalk from 'chalk'
@@ -33,19 +35,122 @@ import { existsSync, readFileSync, statSync, writeFileSync } from 'fs'
 import { rm } from 'fs/promises'
 import path, { relative } from 'path'
 import { getPlainLogger } from '../common/getPlainLogger'
-import { updateDiffHistoryHash } from './hashing'
 import {
-  rediscoverStructureOnBlock,
-  type Timing,
-} from './rediscoverStructureOnBlock'
+  getFileVersionOnMainBranch,
+  getGitUser,
+  shellQuote,
+} from '../common/git'
+import { updateDiffHistoryHash } from './hashing'
+import { rediscoverStructureOnBlock } from './rediscoverStructureOnBlock'
 
 const FIRST_SECTION_PREFIX = '# Diff at'
+
+export function assertProjectCanUpdateDiffHistory(
+  projectName: string,
+  configReader: ConfigReader,
+  logger: Logger = getPlainLogger(),
+): void {
+  const discoveryFolder =
+    '.' +
+    path.sep +
+    relative(process.cwd(), configReader.getProjectPath(projectName))
+  const diffHistoryPath = `${discoveryFolder}/diffHistory.md`
+  if (!existsSync(diffHistoryPath) || !statSync(diffHistoryPath).isFile()) {
+    return
+  }
+  const { content: historyFileFromMainBranch } = getFileVersionOnMainBranch(
+    diffHistoryPath,
+    logger,
+  )
+  const diskDiffHistory = readFileSync(diffHistoryPath, 'utf-8')
+  assertNoUnmergedWatchEntry(
+    diffHistoryPath,
+    diskDiffHistory,
+    historyFileFromMainBranch,
+  )
+}
+
+/**
+ * The discovery on the block of main's discovered.json, with the current
+ * configs, that `updateDiffHistory` compares against. It reads other blocks
+ * than the discovery it follows, so it can run while that one runs.
+ */
+export interface PreviousDiscovery {
+  timestamp: UnixTime
+  structure: Promise<DiscoveryOutput>
+  /** Main's discovery as read when this one started, read only once. */
+  mainBranch: MainBranchDiscovery
+}
+
+interface MainBranchDiscovery {
+  discoveryFolder: string
+  discoveryFromMainBranch: DiscoveryOutput | undefined
+  mainBranchHash: string
+}
+
+/**
+ * Runs `work`, and when it fails, waits for the previous discovery before
+ * rethrowing. Nothing else owns it, and it would otherwise keep using the
+ * RPC and writing into the project's folder while what comes next runs.
+ */
+export async function settlePreviousDiscoveryOnFailure<T>(
+  previousDiscovery: PreviousDiscovery | undefined,
+  work: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await work()
+  } catch (error) {
+    await previousDiscovery?.structure.catch(() => undefined)
+    throw error
+  }
+}
+
+/**
+ * Starts the previous discovery that `updateDiffHistory` will need after a
+ * discovery at `currentTimestamp`, or returns undefined when it will need
+ * none.
+ */
+export function startPreviousDiscovery(
+  projectName: string,
+  currentTimestamp: UnixTime,
+  overwriteCache: boolean,
+  configReader: ConfigReader,
+  logger: Logger,
+  sharedProviders: AllProviders,
+): PreviousDiscovery | undefined {
+  const mainBranch = readDiscoveryFromMainBranch(
+    configReader,
+    projectName,
+    logger,
+  )
+  const { discoveryFromMainBranch } = mainBranch
+  if (discoveryFromMainBranch === undefined) {
+    return undefined
+  }
+  if (discoveryFromMainBranch.timestamp >= currentTimestamp) {
+    return undefined
+  }
+  const timestamp = discoveryFromMainBranch.timestamp
+  const structure = rediscoverStructureOnBlock(
+    projectName,
+    { timestamp },
+    saveSourcesRequested(),
+    overwriteCache,
+    logger,
+    sharedProviders,
+  )
+  // A failure surfaces where `updateDiffHistory` awaits it. Until then it
+  // must not end the process as an unhandled rejection.
+  structure.catch(() => undefined)
+  return { timestamp, structure, mainBranch }
+}
 
 export async function updateDiffHistory(
   projectName: string,
   description?: string,
   overwriteCache = false,
   logger: Logger = getPlainLogger(),
+  previousDiscovery?: PreviousDiscovery,
 ) {
   const paths = getDiscoveryPaths()
   const configReader = new ConfigReader(paths.discovery)
@@ -55,19 +160,15 @@ export async function updateDiffHistory(
     description,
     overwriteCache,
     logger,
+    previousDiscovery,
   )
 }
 
-export async function updateDiffHistoryForChain(
+function readDiscoveryFromMainBranch(
   configReader: ConfigReader,
   projectName: string,
-  description?: string,
-  overwriteCache = false,
-  logger: Logger = getPlainLogger(),
-) {
-  // Get discovered.json from main branch and compare to current
-  logger.info(`Updating diffHistory for: ${projectName}`)
-  const curDiscovery = configReader.readDiscovery(projectName)
+  logger: Logger,
+): MainBranchDiscovery {
   const discoveryFolder =
     '.' +
     path.sep +
@@ -79,8 +180,29 @@ export async function updateDiffHistoryForChain(
     discoveryJsonFromMainBranch === ''
       ? undefined
       : (JSON.parse(discoveryJsonFromMainBranch) as DiscoveryOutput)
+  return { discoveryFolder, discoveryFromMainBranch, mainBranchHash }
+}
 
-  const saveSources = process.argv.some((a) => a === '--save-sources')
+function saveSourcesRequested(): boolean {
+  return process.argv.some((a) => a === '--save-sources')
+}
+
+export async function updateDiffHistoryForChain(
+  configReader: ConfigReader,
+  projectName: string,
+  description?: string,
+  overwriteCache = false,
+  logger: Logger = getPlainLogger(),
+  previousDiscovery?: PreviousDiscovery,
+) {
+  // Get discovered.json from main branch and compare to current
+  logger.info(`Updating diffHistory for: ${projectName}`)
+  const curDiscovery = configReader.readDiscovery(projectName)
+  const { discoveryFolder, discoveryFromMainBranch, mainBranchHash } =
+    previousDiscovery?.mainBranch ??
+    readDiscoveryFromMainBranch(configReader, projectName, logger)
+
+  const saveSources = saveSourcesRequested()
 
   let diff: DiscoveryDiff[] = []
   let codeDiff
@@ -103,6 +225,7 @@ export async function updateDiffHistoryForChain(
       overwriteCache,
       configReader,
       logger,
+      previousDiscovery,
     )
     codeDiff = rerun.codeDiff
 
@@ -113,6 +236,10 @@ export async function updateDiffHistoryForChain(
       ...entriesForDiffPair(discoveryFromMainBranch, rerun.prevDiscovery),
     )
   } else {
+    assert(
+      previousDiscovery === undefined,
+      'A previous discovery was started for a diff that needs none',
+    )
     logger.info(
       'Discovery was run on the same block as main branch, skipping rerun.',
     )
@@ -136,6 +263,11 @@ export async function updateDiffHistoryForChain(
     existsSync(diffHistoryPath) && statSync(diffHistoryPath).isFile()
   if (diffHistoryExists) {
     const diskDiffHistory = readFileSync(diffHistoryPath, 'utf-8')
+    assertNoUnmergedWatchEntry(
+      diffHistoryPath,
+      diskDiffHistory,
+      historyFileFromMainBranch,
+    )
     const unmerged = findUnmergedEntry(
       diffHistoryPath,
       diskDiffHistory,
@@ -196,7 +328,7 @@ function filterOutEmptyDiffs(diffs: DiscoveryDiff[]): DiscoveryDiff[] {
   )
 }
 
-async function revertDiffHistory(
+export async function revertDiffHistory(
   diffHistoryPath: string,
   historyFileFromMainBranch: string,
 ) {
@@ -215,23 +347,26 @@ async function performDiscoveryOnPreviousBlockButWithCurrentConfigs(
   overwriteCache: boolean,
   configReader: ConfigReader,
   logger: Logger,
+  previousDiscovery: PreviousDiscovery | undefined,
 ) {
   if (discoveryFromMainBranch === undefined) {
+    assert(
+      previousDiscovery === undefined,
+      'A previous discovery was started without one on main',
+    )
     logger.info(`No previous discovery found for ${projectName}`)
     return { prevDiscovery: undefined, codeDiff: undefined }
   }
 
   const discoveries = new DiscoveryRegistry()
   // We rediscover on the past block number, but with current configs and dependencies
-  const prevStructure = await rediscoverStructureOnBlock(
+  const prevStructure = await previousStructure(
     projectName,
-    {
-      blockNumber: undefined,
-      timestamp: discoveryFromMainBranch.timestamp,
-    } as Timing,
+    discoveryFromMainBranch.timestamp,
     saveSources,
     overwriteCache,
     logger,
+    previousDiscovery,
   )
   discoveries.set(prevStructure.name, prevStructure)
   // Without this the previous model spans one project while the current one
@@ -269,8 +404,28 @@ async function performDiscoveryOnPreviousBlockButWithCurrentConfigs(
   return { prevDiscovery, codeDiff: flatDiff === '' ? undefined : flatDiff }
 }
 
-function shellQuote(p: string): string {
-  return `'${p.replaceAll("'", "'\\''")}'`
+function previousStructure(
+  projectName: string,
+  timestamp: UnixTime,
+  saveSources: boolean,
+  overwriteCache: boolean,
+  logger: Logger,
+  previousDiscovery: PreviousDiscovery | undefined,
+): Promise<DiscoveryOutput> {
+  if (previousDiscovery === undefined) {
+    return rediscoverStructureOnBlock(
+      projectName,
+      { timestamp },
+      saveSources,
+      overwriteCache,
+      logger,
+    )
+  }
+  assert(
+    previousDiscovery.timestamp === timestamp,
+    `The previous discovery started at ${previousDiscovery.timestamp}, main's is at ${timestamp}`,
+  )
+  return previousDiscovery.structure
 }
 
 function compareFolders(path1: string, path2: string, logger: Logger): string {
@@ -297,50 +452,6 @@ function compareFolders(path1: string, path2: string, logger: Logger): string {
       return execSyncError.stdout.toString().trim()
     }
     return 'Error with git diff: no stderr or stdout found'
-  }
-}
-
-function getFileVersionOnMainBranch(
-  filePath: string,
-  logger: Logger,
-): {
-  content: string
-  mainBranchHash: string
-} {
-  try {
-    // NOTE(radomski): Node when starting a process reserves a buffer of around
-    // 200KB for STDIO output. This is not enough in cases where the
-    // discovered.json is really big (e.g. transporter). In that case the git
-    // command fails with "ENOBUFS" and we assume that there no old
-    // discovered.json. Which in turn always causes the diffHistory.md to
-    // include "all" the contracts as being created. To solve this problem we
-    // allocate a 10MB buffer upfront so all the data can be stored. At the
-    // time of writing this (21.10.2024) discovered.json of transporter is
-    // around 1.2MB.
-    const BUFFER_SIZE = 10 * 1024 * 1024
-    // Wrap the path in single quotes to avoid the shell interpreting
-    // characters like parentheses or spaces. We also escape any single quotes
-    // inside the path (extremely unlikely in our repo layout).
-    const quotedPath = shellQuote(filePath)
-    const content = execSync(`git show main:${quotedPath} 2>/dev/null`, {
-      maxBuffer: BUFFER_SIZE,
-    }).toString()
-    const mainBranchHash = execSync('git rev-parse main').toString().trim()
-    return { content, mainBranchHash }
-  } catch {
-    logger.info(`No previous version of ${filePath} found`)
-    return { content: '', mainBranchHash: '' }
-  }
-}
-
-function getGitUser(logger: Logger): { name: string; email: string } {
-  try {
-    const name = execSync('git config user.name').toString().trim()
-    const email = execSync('git config user.email').toString().trim()
-    return { name, email }
-  } catch {
-    logger.info('No git user found')
-    return { name: 'unknown', email: 'unknown' }
   }
 }
 
@@ -425,6 +536,27 @@ discovery. Values are for block ${timestampFromMainBranchDiscovery} (main branch
   }
 
   return result.join('\n')
+}
+
+// `l2b discover` rebuilds diffHistory.md from main, which would drop an
+// unmerged offchain watch entry on the same branch. Refuse instead.
+export function assertNoUnmergedWatchEntry(
+  diffHistoryPath: string,
+  diskDiffHistory: string,
+  masterDiffHistory: string,
+): void {
+  const parser = new DiffHistoryParser()
+  const mainIds = new Set(parser.parse(masterDiffHistory).map((e) => e.id))
+  for (const entry of parser.parse(diskDiffHistory)) {
+    if (mainIds.has(entry.id)) {
+      continue
+    }
+    if (entry.sections.some((section) => section.kind === 'offchain-changes')) {
+      throw new Error('Unmerged watch entry in diffHistory.md', {
+        cause: { diffHistoryPath, id: entry.id },
+      })
+    }
+  }
 }
 
 export function findUnmergedEntry(

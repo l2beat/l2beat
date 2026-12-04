@@ -199,6 +199,115 @@ describe(ElasticSearchTransport.name, () => {
     expect(ecs.message).toMatchRegex(/not valid JSON|Unexpected token/i)
   })
 
+  // Method: the timer flush takes log 1 and its bulk hangs, as it does while
+  // the client sleeps between retries. The crash line logged after that must
+  // go out at once, and flush() must still wait for log 1, so a caller that
+  // exits when it resolves doesn't cut that send off.
+  it('flush() sends its own batch at once and waits for running flushes', async () => {
+    const releaseFirstBulk = deferred()
+    const shipped: unknown[] = []
+    let bulkCalls = 0
+    const clientMock = mockObject<ElasticSearchClient>({
+      indexExist: mockFn(async (): Promise<boolean> => true),
+      indexCreate: mockFn(async (): Promise<void> => {}),
+      bulk: mockFn(async (documents: object[]) => {
+        bulkCalls++
+        if (bulkCalls === 1) {
+          await releaseFirstBulk.promise
+        }
+        shipped.push(...documents.map((document) => ({ ...document })))
+        return { isSuccess: true as const }
+      }),
+    })
+    const transportMock = createTransportMock(clientMock)
+    transportMock.push(ecsSerializedLog(1))
+    await clock.tickAsync(flushInterval)
+    expect(bulkCalls).toEqual(1)
+
+    transportMock.push(ecsSerializedLog(2))
+    let flushed = false
+    const flush = transportMock.flush().then(() => {
+      flushed = true
+    })
+    await clock.tickAsync(0)
+    expect(shipped).toEqual([{ id, ...JSON.parse(ecsSerializedLog(2)) }])
+    expect(flushed).toEqual(false)
+
+    releaseFirstBulk.resolve()
+    await flush
+    expect(shipped).toEqual([
+      { id, ...JSON.parse(ecsSerializedLog(2)) },
+      { id, ...JSON.parse(ecsSerializedLog(1)) },
+    ])
+  })
+
+  // Method: hold the first flush's index lookup, then let a second flush
+  // run to the end. The second must not take the first one's line, or the
+  // first would resolve before that line is in Elastic Search.
+  it('flush() takes its batch before its first await', async () => {
+    const releaseFirstIndexLookup = deferred()
+    const bulkBatches: unknown[][] = []
+    let indexLookups = 0
+    const clientMock = mockObject<ElasticSearchClient>({
+      indexExist: mockFn(async (): Promise<boolean> => {
+        indexLookups++
+        if (indexLookups === 1) {
+          await releaseFirstIndexLookup.promise
+        }
+        return true
+      }),
+      indexCreate: mockFn(async (): Promise<void> => {}),
+      bulk: mockFn(async (documents: object[]) => {
+        bulkBatches.push(documents.map((document) => ({ ...document })))
+        return { isSuccess: true as const }
+      }),
+    })
+    const transportMock = createTransportMock(clientMock)
+
+    transportMock.push(ecsSerializedLog(1))
+    const first = transportMock.flush()
+    transportMock.push(ecsSerializedLog(2))
+    const second = transportMock.flush()
+    await clock.tickAsync(0)
+    expect(bulkBatches).toEqual([[{ id, ...JSON.parse(ecsSerializedLog(2)) }]])
+
+    releaseFirstIndexLookup.resolve()
+    await Promise.all([first, second])
+    expect(bulkBatches).toEqual([
+      [{ id, ...JSON.parse(ecsSerializedLog(2)) }],
+      [{ id, ...JSON.parse(ecsSerializedLog(1)) }],
+    ])
+  })
+
+  it('keeps the batch for the next flush when the index lookup fails', async () => {
+    let indexLookups = 0
+    const clientMock = mockObject<ElasticSearchClient>({
+      indexExist: mockFn(async (): Promise<boolean> => {
+        indexLookups++
+        if (indexLookups === 1) {
+          throw new Error('connection refused')
+        }
+        return true
+      }),
+      indexCreate: mockFn(async (): Promise<void> => {}),
+      bulk: mockFn(async () => ({ isSuccess: true as const })),
+    })
+    const transportMock = createTransportMock(clientMock)
+
+    transportMock.push(ecsSerializedLog(1))
+    await transportMock.flush()
+    transportMock.push(ecsSerializedLog(2))
+    await transportMock.flush()
+
+    expect(clientMock.bulk).toHaveBeenLastCalledWith(
+      [
+        { id, ...JSON.parse(ecsSerializedLog(1)) },
+        { id, ...JSON.parse(ecsSerializedLog(2)) },
+      ],
+      expectedIndexName,
+    )
+  })
+
   it('swallows errors from recovery bulk after primary bulk failure', async () => {
     let bulkCalls = 0
     const clientMock = mockObject<ElasticSearchClient>({
@@ -297,4 +406,12 @@ function createTransportMock(
   }
 
   return new ElasticSearchTransport(options, clientMock, uuidProviderMock)
+}
+
+function deferred() {
+  let resolve: () => void = () => {}
+  const promise = new Promise<void>((r) => {
+    resolve = r
+  })
+  return { promise, resolve }
 }

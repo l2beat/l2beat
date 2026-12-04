@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/abdk-consulting/audits/tree/main/tornado
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "abdk-consulting/audits",
+        "branch": "main",
+        "path": "tornado",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

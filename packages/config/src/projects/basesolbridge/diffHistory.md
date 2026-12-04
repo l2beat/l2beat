@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xbc152a0fb7f218fbc4d1b5d58f38f92fa8b97ddd
+
+# Diff at Thu, 03 Dec 2026 13:30:13 GMT:
+
+- id: 29fa2d08
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1787816633
+- current timestamp: 1796304029
+
+## Description
+
+The RBACTimelock that manages the partner signer set lost one of its three proposers, `base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F`, which was also a canceller. Its delay is unchanged.
+
+## Watched changes
+
+```diff
+    contract RBACTimelock (base:0x7B0328745A01634c32eFAf041d91432a075B308D) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.PROPOSER_ROLE.members.1:
+-        "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F"
+      values.accessControl.CANCELLER_ROLE.members.2:
+-        "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F"
++++ description: Current accounts granted permission to cancel scheduled operations.
+      values.cancellerRoleMembers.2:
+-        "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F"
++++ description: Current accounts granted permission to schedule operations.
+      values.proposerRoleMembers.1:
+-        "base:0xdbE2d99519E9C70669129Dfa9387E51E443fb48F"
+    }
+```
+
 Generated with discovered.json: 0x515e9f9c0cd81c649cbdba5f9b9cf04d6e495326
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

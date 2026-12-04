@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/safe-fndn/safe-smart-account/tree/main/docs
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "safe-fndn/safe-smart-account",
+        "branch": "main",
+        "path": "docs",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

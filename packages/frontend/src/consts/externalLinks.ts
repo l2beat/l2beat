@@ -6,7 +6,6 @@ export const externalLinks = {
   medium: 'https://medium.com/l2beat',
   forum: 'https://forum.ethbeat.org/',
   tools: 'https://tools.ethbeat.org/',
-  substackSubscribe: 'https://l2beatgov.substack.com/subscribe',
   multisigReport:
     'https://drive.google.com/file/d/182ycEW8C2wk5tGd3X1tG8oQfUy9WmSJk/view',
   tokenRequest: 'https://forms.gle/fQFsC5g1LgG5z12T7',

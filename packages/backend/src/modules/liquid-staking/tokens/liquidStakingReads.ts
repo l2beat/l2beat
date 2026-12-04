@@ -2,10 +2,11 @@ import type { CallParameters, MulticallV3Response } from '@l2beat/shared'
 import { assert, type UnixTime } from '@l2beat/shared-pure'
 import type { LiquidStakingProjectConfig } from '../types'
 import { returnData } from './calls'
-import { getMarketQuote } from './marketQuotes'
+import { bestOf, getMarketQuote } from './marketQuotes'
 import { getCbethReads } from './protocols/cbeth'
 import { getEtherFiReads } from './protocols/etherfi'
 import { getLidoReads } from './protocols/lido'
+import { getRateReads } from './protocols/rate'
 import { getRocketPoolReads } from './protocols/rocketpool'
 import { getStakeWiseReads } from './protocols/stakewise'
 import type { LiquidStakingState, ProtocolReads } from './protocols/types'
@@ -27,20 +28,19 @@ export function getLiquidStakingReads(
 ): LiquidStakingReads {
   const protocol = getProtocolReads(project.contracts, blockNumber)
   const reads = Object.entries(protocol.calls)
-  const quotes = project.marketQuotes
-    .filter(
-      (quote) =>
-        !(
-          quote.type === 'balancerV2' &&
-          quote.untilBlock !== undefined &&
-          blockNumber >= quote.untilBlock
-        ),
-    )
-    .map((quote) => getMarketQuote(protocol.token, quote))
-  const calls = [
-    ...reads.map(([_, call]) => call),
-    ...quotes.flatMap((quote) => quote.calls),
-  ]
+  const market = bestOf(
+    project.marketQuotes
+      .filter(
+        (quote) =>
+          !(
+            quote.type === 'balancerV2' &&
+            quote.untilBlock !== undefined &&
+            blockNumber >= quote.untilBlock
+          ),
+      )
+      .map((quote) => getMarketQuote(protocol.token, quote)),
+  )
+  const calls = [...reads.map(([_, call]) => call), ...market.calls]
 
   return {
     calls,
@@ -62,21 +62,7 @@ export function getLiquidStakingReads(
       )
       const state = protocol.toState(results, timestamp)
 
-      let next = reads.length
-      const best = quotes
-        .map((quote) => {
-          const own = responses.slice(next, next + quote.calls.length)
-          next += quote.calls.length
-          return quote.decode(own)
-        })
-        .reduce<bigint | undefined>(
-          // A sale that pays nothing wasn't filled.
-          (best, out) =>
-            out !== undefined && out > 0n && (best === undefined || out > best)
-              ? out
-              : best,
-          undefined,
-        )
+      const best = market.decode(responses.slice(reads.length))
       return {
         ...state,
         marketExitEth: best ?? null,
@@ -104,5 +90,7 @@ function getProtocolReads(
       return getCbethReads(contracts)
     case 'stakewise':
       return getStakeWiseReads(contracts, blockNumber)
+    case 'rate':
+      return getRateReads(contracts)
   }
 }

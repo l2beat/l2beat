@@ -1,3 +1,65 @@
+Generated with discovered.json: 0xaec18b56e05cd848b07ae2055fed46ad626e70d7
+
+# Diff at Thu, 03 Dec 2026 12:03:41 GMT:
+
+- id: ef46c77c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299420
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     axieinfinity/audit-reports:README.md: {"sha":"865114f647ce12036c514b3908d9b930fc96c9fa","size":111}
++     axieinfinity/audit-reports:axie-infinity/OpenZeppelin_Axie_Infinity_Staking_Audit_Report-finalized.pdf: {"sha":"243c0479af5b46374728dcb51e7c7fc5d15ba1db","size":488556}
++     axieinfinity/audit-reports:axie-infinity/Quantstamp_AXS_Audit_Report.pdf: {"sha":"bcf3e907dadde39f975328912713e372eb347b61","size":347150}
++     axieinfinity/audit-reports:ronin-bridge/CertiK-Audit-for-Axie-Infinity---Audit-v8.pdf: {"sha":"ef8e5a930582fce99f34fa492eb536694b2672a9","size":2936411}
++     axieinfinity/audit-reports:ronin-bridge/Verichains Public Audit Report - Ronin Bridge - v1.1.pdf: {"sha":"f026ec1cb378d9d379f58f3b8e470bf8667ce2e3","size":1476376}
++     axieinfinity/audit-reports:ronin-wallet/Verichains Public Audit Report - Ronin Mobile Wallet - v1.1.pdf: {"sha":"f607fbf3471d6f5a645b39bc38bd297987bf5ccb","size":425623}
++     axieinfinity/audit-reports:ronin-wallet/Verichains Public Audit Report - Ronin Wallet Extension - v1.1.pdf: {"sha":"d278798b6567e89c07b56e0e581cb4202317f8bf","size":443323}
+    }
+```
+
+# Diff at Mon, 23 Nov 2026 13:59:29 GMT:
+
+- id: 02938b4c
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@cbbd6f48aaf404a6ee31dd19d75c5784adc4ae84 block: 1794868331
+- current timestamp: 1795442299
+
+## Description
+
+RISC Zero emergency-stopped the Groth16 verifier routes 0xbb001d44 (v2.2.0) and 0x73c457ba (v3.0.0) on its shared router after the critical advisory [GHSA-mm6c-35cm-g4x2](https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-mm6c-35cm-g4x2). Ronin's respected game is the PermissionedDisputeGame, so only its retired Kailua path used these routes.
+
+## Watched changes
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x1efDd13f831ceeEa14940806705A53D3211CD698) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9 that allows pausing (emergency stop) the verifier by its owner.
++++ description: verifier is stopped, cannot be used to verify new proofs or verify the integrity of receipts.
++++ severity: MEDIUM
+      values.paused:
+-        false
++        true
+    }
+```
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D that allows pausing (emergency stop) the verifier by its owner.
++++ description: verifier is stopped, cannot be used to verify new proofs or verify the integrity of receipts.
++++ severity: MEDIUM
+      values.paused:
+-        false
++        true
+    }
+```
+
 Generated with discovered.json: 0x0fd3f405e9ccf430129a0bd0c3b500eb7145baa1
 
 # Diff at Mon, 16 Nov 2026 22:33:51 GMT:

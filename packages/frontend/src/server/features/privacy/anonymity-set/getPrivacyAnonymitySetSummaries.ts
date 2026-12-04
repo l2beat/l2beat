@@ -55,8 +55,17 @@ export async function getPrivacyAnonymitySetSummaries(
   )
   if (env.MOCK) return getMockSummaries(projects, seriesByProject)
 
-  const db = getDb()
   const allSeries = [...seriesByProject.values()].flat()
+  if (allSeries.length === 0) {
+    return new Map(
+      projects.map((project) => [
+        project.id,
+        getPrivacyAnonymitySetSummary(project, [], [], [], currentDay),
+      ]),
+    )
+  }
+
+  const db = getDb()
   const trackedProjectIds = unique(allSeries.map((item) => item.projectId))
   const cutoff = currentDay - ANONYMITY_SET_WINDOW_DAYS * UnixTime.DAY
 

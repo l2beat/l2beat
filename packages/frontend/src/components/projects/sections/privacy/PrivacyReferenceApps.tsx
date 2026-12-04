@@ -6,6 +6,7 @@ import {
   PRIVACY_EXPOSURE_CHIP_CLASS_NAME,
 } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import {
+  type DeliveryPart,
   getCheckedAppSourceLabel,
   getReferenceAppDelivery,
   getReferenceAppSince,
@@ -15,7 +16,8 @@ import {
 import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPrivacyReferenceApp'
 import { cn } from '~/utils/cn'
 import { formatDate } from '~/utils/dates'
-import { DeliveryIcon, type DeliveryPart } from './PrivacyDelivery'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { DeliveryIcon } from './PrivacyDelivery'
 
 const CHIPS = {
   // Blue-grey, since green would read as a privacy verdict the app may not earn.
@@ -72,23 +74,19 @@ export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
             ]}
           />
           <dl className="mt-2 grid grid-cols-1 gap-y-2 text-paragraph-13 sm:grid-cols-[auto_1fr] sm:gap-x-4 sm:gap-y-1.5 md:text-paragraph-14">
-            <DeliveryLine part={delivery.kind}>
-              {delivery.kind.description}
-            </DeliveryLine>
-            <DeliveryLine part={delivery.source}>
-              {delivery.source.description}
-              {delivery.rebuild && (
-                <>
-                  {' '}
-                  <CustomLink
-                    href={delivery.rebuild}
-                    className="whitespace-nowrap"
-                  >
-                    {REFERENCE_APP.rebuildLink}
-                  </CustomLink>
-                </>
-              )}
-            </DeliveryLine>
+            {delivery.parts.map((part) => (
+              <DeliveryLine key={part.id} part={part}>
+                {part.description}
+                {part.href && (
+                  <>
+                    {' '}
+                    <CustomLink href={part.href} className="whitespace-nowrap">
+                      {REFERENCE_APP.rebuildLink}
+                    </CustomLink>
+                  </>
+                )}
+              </DeliveryLine>
+            ))}
           </dl>
           {delivery.check && (
             <p className="mt-1 pl-5.5 text-paragraph-13 text-secondary md:text-paragraph-14">
@@ -217,7 +215,7 @@ function Meta({ parts }: { parts: ReactNode[] }) {
     <p className="text-paragraph-13 text-secondary md:text-paragraph-14">
       {parts.filter(Boolean).map((part, i) => (
         <Fragment key={i}>
-          {i > 0 && ' · '}
+          {i > 0 && DOT_SEPARATOR}
           {part}
         </Fragment>
       ))}

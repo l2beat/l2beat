@@ -3,6 +3,7 @@ import { HttpClient, readCurrentCropAttestation } from '@l2beat/shared'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { CropAttestationSync } from './CropAttestationSync'
 import { CropsApiDeployer } from './CropsApiDeployer'
+import { CropsApiProbe, PUBLISHED_CROPS_URL } from './CropsApiProbe'
 
 const INTERVAL_MS = 5 * 60 * 1000
 
@@ -29,10 +30,11 @@ export function createCropAttestationsModule({
   })
   const rpc = providers.clients.getRpcClient(source.network)
 
+  const http = new HttpClient()
   const { githubToken } = config.cropAttestations
   let deployer: CropsApiDeployer | undefined
   if (githubToken) {
-    deployer = new CropsApiDeployer(db, new HttpClient(), githubToken, logger)
+    deployer = new CropsApiDeployer(db, http, githubToken, logger)
   } else {
     logger.info('CROPS API deploys disabled: no GitHub token is set')
   }
@@ -55,9 +57,19 @@ export function createCropAttestationsModule({
     logger,
   )
 
+  // Its own loop, so a failing RPC read in the sync does not stop the probe
+  const probe = new CropsApiProbe(
+    db,
+    http,
+    PUBLISHED_CROPS_URL,
+    INTERVAL_MS,
+    logger,
+  )
+
   return {
     start: () => {
       sync.start()
+      probe.start()
     },
   }
 }

@@ -23,6 +23,7 @@ export interface PrivacyAnonymitySetSenderDayRecord {
   timestamp: UnixTime
   sender: string
   maximumAmount: bigint
+  depositCount: number
 }
 
 function toRecord(
@@ -89,6 +90,7 @@ export class PrivacyAnonymitySetEventRepository extends BaseRepository {
         'sender',
         day.as('timestamp'),
         eb.fn.max('amount').as('maximumAmount'),
+        eb.fn.countAll().as('depositCount'),
       ])
       .where('projectId', 'in', projectIds)
       .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
@@ -103,6 +105,7 @@ export class PrivacyAnonymitySetEventRepository extends BaseRepository {
       timestamp: UnixTime.fromDate(row.timestamp),
       sender: row.sender,
       maximumAmount: BigInt(row.maximumAmount),
+      depositCount: Number(row.depositCount),
     }))
   }
 

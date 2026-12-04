@@ -1,3 +1,203 @@
+Generated with discovered.json: 0xcb6f79972f1d2753ef05fef6421886249f0a34fe
+
+# Diff at Thu, 03 Dec 2026 12:34:10 GMT:
+
+- id: 874e0061
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8 block: 1795177421
+- current timestamp: 1796294009
+
+## Description
+
+Added gateways to withdraw L2-native SCR and USX tokens to L1: https://forum.scroll.io/t/scroll-dao-monthly-update-september-2026/1500. Currently only Scroll -> Ethereum direction works.
+
+## Watched changes
+
+```diff
+    contract ProxyAdmin (eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"eth:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.1:
++        {"permission":"upgrade","from":"eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
+    contract L1GatewayRouter (eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6) [scroll/L1GatewayRouter] {
+    +++ description: Main entry point for depositing ETH and ERC20 tokens, which are then forwarded to the correct gateway.
+      values.gateways.eth:0xD26426393d9ccE416D36b3310F6D02eefF2796fB:
++        "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703"
+      values.gateways.eth:0x9dB97b5451780536dFA18C596E0ade8611e3346B:
++        "eth:0x0353A725651535B4dE7a89893e4195470Dd31227"
+    }
+```
+
+```diff
+    contract ProxyAdmin (scr:0xA76acF000C890b0DD7AEEf57627d9899F955d026) [global/ProxyAdmin] {
+    +++ description: None
+      directlyReceivedPermissions.0:
++        {"permission":"upgrade","from":"scr:0x0353A725651535B4dE7a89893e4195470Dd31227","role":"admin"}
+      directlyReceivedPermissions.3:
++        {"permission":"upgrade","from":"scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703","role":"admin"}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract L1USXGateway (eth:0x0353A725651535B4dE7a89893e4195470Dd31227) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L1SCRGateway (eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [scroll/L1CustomERC20Gateway]
+    +++ description: Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll.
+```
+
+```diff
++   Status: CREATED
+    contract L2ReverseCustomERC20Gateway (scr:0x0353A725651535B4dE7a89893e4195470Dd31227) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract L2SCRGateway (scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703) [N/A]
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../.flat/L1SCRGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../.flat/L1USXGateway/L1CustomERC20Gateway.sol    | 1814 ++++++++++++++++++++
+ .../L1USXGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ .../L2ReverseCustomERC20Gateway.sol                | 1698 ++++++++++++++++++
+ .../TransparentUpgradeableProxy.p.sol              |  864 ++++++++++
+ .../.flat/L2SCRGateway/L2CustomERC20Gateway.sol    | 1455 ++++++++++++++++
+ .../L2SCRGateway/TransparentUpgradeableProxy.p.sol |  864 ++++++++++
+ 8 files changed, 10237 insertions(+)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177421 (main branch discovery), not current.
+
+```diff
+    contract pufETHEscrow (eth:0xA033Ff09f2da45f0e9ae495f525363722Df42b2a) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      values.tokenMapping.eth:0xD9A442856C234a39a81a089C06451EBAa4306a72:
+-        "eth:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
++        "scr:0xc4d46E8402F476F269c379677C99F18E22Ea030e"
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
+```diff
+    contract L1CustomERC20Gateway (eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff) [scroll/L1CustomERC20Gateway] {
+    +++ description: Contract used to bridge ERC20 tokens from L1 to L2. It allows to change the token mappings.
+      fieldMeta.depositPaused:
++        {"severity":"MEDIUM"}
+    }
+```
+
+Generated with discovered.json: 0xe7f88cfe94f31f16249bba27c68d86a452986563
+
+# Diff at Thu, 03 Dec 2026 12:03:42 GMT:
+
+- id: 6f1e689c
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299422
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 1 Audit Report.pdf: {"sha":"a165c2852300cb0d2878eba223d93cbf61515b35","size":1068098}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202307 Scroll Layer 2 Audit Report.pdf: {"sha":"acbc3918980779d39424bae3dff84f7ce71be953","size":785904}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202308 Scroll GasSwap, Multiple Verifier, Wrapped Ether and Diff Final Audit Report.pdf: {"sha":"88f2dcb6f3f083df354276a78ae942ddb0b28362","size":1039849}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll Diff Audit Report.pdf: {"sha":"95c84bbe1625066ff9283ec37b99942fd2773618","size":254099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 Scroll USDC Gateway Audit Report.pdf: {"sha":"a0339e04ec9cda0850d23f80712ee9bc5b926bce","size":369835}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202309 ScrollOwner and Rate Limiter Audit.pdf: {"sha":"c10aebbca2de496ee7a5cab53b3b437ab2735ebd","size":479228}
++     scroll-tech/scroll-audits:Bridge and rollup contract/202402 Bridge Gas Optimizations Audit Report.pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Batch Token Bridge Audit-open-access.pdf: {"sha":"59a09e41323ddd9c51705c0adbeacb7c87a52951","size":189099}
++     scroll-tech/scroll-audits:Bridge and rollup contract/EIP-4844 Support Audit-open-access.pdf: {"sha":"4ba887bd8386837cc7679a9861852b7e46ea9a00","size":209396}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 05.26.23 Zellic Audit Report.pdf: {"sha":"04e326d16a93478a92678d08b6ec1f594571335d","size":1900136}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - 09.27.23 Zellic Audit Report.pdf: {"sha":"1aee0fcf89e536d50260efee1b6947542554622d","size":1744892}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll - Bridge Gas Optimizations Audit Report (Feb 2024).pdf: {"sha":"a3330c848b2058256dbdeba7132cd00394d1ad99","size":425473}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll Lido Gateway - Zellic Audit Report.pdf: {"sha":"441a5755e35d6f013baa9a285c7189593d0b921c","size":795328}
++     scroll-tech/scroll-audits:Bridge and rollup contract/Scroll ZKTrieVerifier Audit-open-access.pdf: {"sha":"52512bf4824df0eb6c7e45fd0ed3fdfe368b1b75","size":197244}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase1-letter-of-attestation.pdf: {"sha":"a0c7deccf5748b7906af2013501fe04eedc7d516","size":127986}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-03-trailofbits-euclid-phase2-letter-of-attestation.pdf: {"sha":"508179b1b82df841f4b4e2fc5162e55ac8f79f27","size":128277}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase1-securityreview.pdf: {"sha":"5dcf2e2fe314da88dda291ff7ec071d1c635239b","size":1174800}
++     scroll-tech/scroll-audits:Euclid Upgrade/2025-04-scroll-euclid-phase2-securityreview.pdf: {"sha":"91d4dcc60f79738ec133a5c92595de491db1ae7c","size":1087389}
++     scroll-tech/scroll-audits:Feynman Upgrade/Feynman-Upgrade-Trails-of-Bits.pdf: {"sha":"24b01131b85888860bc7270b4214b6fdbd67da60","size":1011217}
++     scroll-tech/scroll-audits:Feynman Upgrade/Internal-Audit-Scroll-Final-Report.pdf: {"sha":"7e0780dc44a92e569ca4b2eae1d948012925a27e","size":55377}
++     scroll-tech/scroll-audits:Galileo Upgrade/Galileo_Final_Report.pdf: {"sha":"21145511df24f0cd017b84b616be443c0ff1e2a8","size":52186}
++     scroll-tech/scroll-audits:Node implementation/2023-07-scroll-zktrie-securityreview.pdf: {"sha":"c7e72c461615be7d9e3a60f9237fe04896c09659","size":1149298}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-initial-securityreview.pdf: {"sha":"928d84cf4986a57c2a858a2aaf6398f77f1a0309","size":741217}
++     scroll-tech/scroll-audits:Node implementation/2023-08-scrollL2geth-securityreview.pdf: {"sha":"318445a684e539898c2e0e6ff8f958fabc21070d","size":884228}
++     scroll-tech/scroll-audits:README.md: {"sha":"c5762d877c63bfc65004bf513e5c0b288f67e25b","size":3184}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-04-scroll-zkEVM-wave1-securityreview (1).pdf: {"sha":"4fbd62f32b065d87d4b410244f7be2e2096c7f37","size":1582630}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-08-scroll-zkEVM-wave2-securityreview.pdf: {"sha":"3c3192c9ab8421f4cbb1961f745da672122d73e7","size":1274268}
++     scroll-tech/scroll-audits:zkEVM circuits/2023-09-scroll-zkEVM-wave3-securityreview.pdf: {"sha":"9d39d6e129c9c057ae4e23834b0e8ef505ef0aa2","size":1911509}
++     scroll-tech/scroll-audits:zkEVM circuits/2024-04-scroll-4844-blob-securityreview.pdf: {"sha":"5e8c5c557db7089b31b6f5980a41503ccde6454f","size":747926}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 1 - Audit Report.pdf: {"sha":"4b6a9ca3dc60d2c42405501b942e1a763f2b60d6","size":1966725}
++     scroll-tech/scroll-audits:zkEVM circuits/Scroll zkEVM - Part 2 - Audit Report.pdf: {"sha":"5ab91dfa20a14652f5521be5ddeb406214a9ed81","size":2057807}
+    }
+```
+
+# Diff at Fri, 20 Nov 2026 13:08:22 GMT:
+
+- id: 34833c9f
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@70eb482e73c71d6052a8738548d44b628a0ca452 block: 1794828230
+- current timestamp: 1795177421
+
+## Description
+
+Added two ms members (2/2 -> 2/4). Also changed contract verification from flaky scrollscan to sourcify, scrollscan inconsistency in library version lead to changed source hash of `L2PauseController`. No real code change.
+
+## Watched changes
+
+```diff
+    contract GnosisSafeL2 (scr:0x2B2A8546Df3B23535fffd75B4e312f3C5c7B4351) [GnosisSafe] {
+    +++ description: None
+      values.$members.0:
++        "scr:0xB213Ff1FAFFd8bC62492B0a68B5E58979E45e8A6"
+      values.$members.1:
++        "scr:0x15fC51143Ef108093AfFB37cCD3cB5F01886B194"
+      values.multisigThreshold:
+-        "2 of 2 (100%)"
++        "2 of 4 (50%)"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794828230 (main branch discovery), not current.
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
++        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
+    }
+```
+
 Generated with discovered.json: 0xbc05606a288f467021152abaf8cb4cb616f359ee
 
 # Diff at Mon, 16 Nov 2026 12:27:37 GMT:

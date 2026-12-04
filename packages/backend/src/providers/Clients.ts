@@ -65,10 +65,16 @@ export function initClients(config: Config, logger: Logger): Clients {
     maxBatchSize?: number
   }): IRpcClient {
     return config.newClientsEnabled
-      ? RpcClientCompat.create({ ...options, http, rpcMetricsAggregator })
+      ? RpcClientCompat.create({
+          ...options,
+          http,
+          stepDownOnThrottle: config.rpcStepDownOnThrottle,
+          rpcMetricsAggregator,
+        })
       : new RpcClient({
           ...options,
           http,
+          stepDownOnThrottle: config.rpcStepDownOnThrottle,
           rpcMetrics: rpcMetricsAggregator.createRecorder({
             rpcChain: options.chain,
             rpcClient: RpcClient.name,
@@ -153,6 +159,7 @@ export function initClients(config: Config, logger: Logger): Clients {
             url: blockApi.url,
             http,
             callsPerMinute: blockApi.callsPerMinute,
+            stepDownOnThrottle: config.rpcStepDownOnThrottle,
             retryStrategy: blockApi.retryStrategy,
             logger: chainLogger,
           })

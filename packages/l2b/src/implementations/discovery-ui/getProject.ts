@@ -1,3 +1,14 @@
+import type {
+  ApiAbiEntry,
+  ApiAddressEntry,
+  ApiAddressReference,
+  ApiAddressType,
+  ApiProjectChain,
+  ApiProjectContract,
+  ApiProjectResponse,
+  Field,
+  FieldValue,
+} from '@l2beat/discoui/api-types'
 import {
   attachPermissions,
   type ColorContract,
@@ -22,17 +33,6 @@ import { getContractName } from './getContractName'
 import { getContractType } from './getContractType'
 import { getMeta } from './getMeta'
 import { parseFieldValue } from './parseFieldValue'
-import type {
-  ApiAbiEntry,
-  ApiAddressEntry,
-  ApiAddressReference,
-  ApiAddressType,
-  ApiProjectChain,
-  ApiProjectContract,
-  ApiProjectResponse,
-  Field,
-  FieldValue,
-} from './types'
 
 export function getProject(
   configReader: ConfigReader,
@@ -297,6 +297,7 @@ function contractFromDiscovery(
     roles: getRoles(contract),
     template: template,
     proxyType: contract.proxyType,
+    critical: contractColorConfig.critical,
     description: contract.description,
     referencedBy: [],
     address: contract.address,

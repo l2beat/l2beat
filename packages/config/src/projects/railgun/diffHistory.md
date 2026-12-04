@@ -1,3 +1,82 @@
+Generated with discovered.json: 0x5e9564ea9e869d2a38560309474acb74740d886e
+
+# Diff at Thu, 03 Dec 2026 12:03:40 GMT:
+
+- id: 96d14597
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299419
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     zokyo-sec/audit-reports:RAILGUN/RAILGUN_Zokyo_audit_report_April20_2022.pdf: {"sha":"600a688aabc28298c4a8b8ffb4f1e5f37410e34d","size":12096344}
++     zokyo-sec/audit-reports:RAILGUN/RAILGUN_Zokyo_audit_report_Nov23_2021.pdf: {"sha":"13007b78f3f85a986101cc4c8fd1048723e08754","size":12284526}
++     zokyo-sec/audit-reports:RAILGUN/RAILGUN_Zokyo_audit_report_Nov3_2021.pdf: {"sha":"70e0a3df4aac1aa2d2eca01a9c4a4be7672ee34d","size":20305585}
++     zokyo-sec/audit-reports:RAILGUN/RAILGUN_Zokyo_audit_report_Sep14_2022.pdf: {"sha":"8ad0084cb55bd47a6bc8bb3914adfa7c29708e65","size":15963544}
++     zokyo-sec/audit-reports:RAILGUN/Railgun_Zokyo_audit_report_Dec21_2022.pdf: {"sha":"f603ff01179921604f081b25579a799f2895325a","size":13305520}
++     zokyo-sec/audit-reports:RAILGUN/Railgun_Zokyo_audit_report_Feb3_2023.pdf: {"sha":"edfcd2c8df7fcff67f42cdf863e3c6621828805f","size":16194718}
+    }
+```
+
+# Diff at Thu, 26 Nov 2026 12:52:25 GMT:
+
+- id: bda5c5ea
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@51a89338cb38dec6fd744e915f723cd06823f851 block: 1795691822
+- current timestamp: 1795691822
+
+## Description
+
+The new `voteCalls` field lists the proposals called to a vote, so a proposal that reaches the sponsor threshold shows up before it can execute. Proposal 33 is not among them.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795691822 (main branch discovery), not current.
+
+```diff
+    contract Voting (eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) [railgun/Voting] {
+    +++ description: Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.
++++ description: Ids of the proposals called to a vote. A vote can be called once a proposal's sponsorship reaches PROPOSAL_SPONSOR_THRESHOLD.
+      values.voteCalls:
++        [0,1,3,4,5,7,10,13,14,15,16,17,21,24,25,26,27]
+      fieldMeta.voteCalls:
++        {"description":"Ids of the proposals called to a vote. A vote can be called once a proposal's sponsorship reaches PROPOSAL_SPONSOR_THRESHOLD."}
+    }
+```
+
+Generated with discovered.json: 0x43a18c81fb35866d1c8e955bf819c212e54426f3
+
+# Diff at Thu, 26 Nov 2026 11:18:51 GMT:
+
+- id: 5b13adee
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@3b475876fb5d8d57231ef4725c99e8ee6d056615 block: 1792756093
+- current timestamp: 1795691822
+
+## Description
+
+New malicious proposal 33 (not sponsored, proposer has no voting power). It would upgrade RailgunSmartWallet and Treasury to an unverified drainer (eth:0xb4f66b9a17ecd409502b1c029a3555deee9eed53) that sends all funds to the proposer, mint 2.5M RAIL to the proposer and transfer Delegator ownership to them.
+
+## Watched changes
+
+```diff
+    contract Voting (eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) [railgun/Voting] {
+    +++ description: Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.
++++ description: Number of governance proposals published. Proposals are updates, but do not change the system until executed.
+      values.proposalCount:
+-        33
++        34
+    }
+```
+
 Generated with discovered.json: 0x037d8f0d34e1ca4c2e88637bf5ac5d7dc4053ef0
 
 # Diff at Sat, 24 Oct 2026 16:41:07 GMT:

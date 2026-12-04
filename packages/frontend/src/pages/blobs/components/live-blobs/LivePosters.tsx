@@ -2,6 +2,7 @@ import { formatSeconds, SLOT_SECONDS } from '@l2beat/shared-pure'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Button } from '~/components/core/Button'
 import { Skeleton } from '~/components/core/Skeleton'
+import { RollingNumber } from '~/components/RollingNumber'
 import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
@@ -19,6 +20,7 @@ import {
   PINNED_CELL_ATTRIBUTE,
 } from '~/components/table/utils/commonPinningStyles'
 import { getRowClassNamesWithoutOpacity } from '~/components/table/utils/rowType'
+import { EM_DASH } from '~/consts/characters'
 import { useThemeTokens } from '~/hooks/useThemeTokens'
 import { ChevronIcon } from '~/icons/Chevron'
 import type { LiveBlobs } from '~/server/features/data-availability/live-blobs/LiveBlobsFeed'
@@ -30,17 +32,12 @@ import { Activity } from './Activity'
 import {
   BLOB_KIB,
   formatAverage,
+  formatEthValue,
   formatKib,
   formatWhole,
 } from './blocks/format'
 import { anyLanding, type Landing, useLandedTotal } from './landings'
-import {
-  FLASH_CLASS_NAME,
-  Pop,
-  RollingNumber,
-  useFlash,
-  useReorder,
-} from './liveMotion'
+import { FLASH_CLASS_NAME, Pop, useFlash, useReorder } from './liveMotion'
 import {
   inRanking,
   type LivePoster,
@@ -96,6 +93,12 @@ const COLUMNS: {
     align: 'right',
     tooltip:
       'Data posted in the window, counting every blob as its full 128 KiB',
+  },
+  {
+    label: 'Paid',
+    align: 'right',
+    tooltip:
+      'What the blobs cost at the blob base fee of their blocks: the blob gas alone, not the batch transactions',
   },
   { label: 'Batches', align: 'right', tooltip: 'Blob transactions sent' },
   {
@@ -197,6 +200,7 @@ export function LivePosters({ live: data, totals }: Props) {
                 head={head}
                 firstBucket={postedWindow.firstBucket}
                 newestBlobs={postedWindow.newestBlobs}
+                ethPriceUsd={data?.ethPriceUsd}
               />
             ))}
           </TableBody>
@@ -258,6 +262,7 @@ const PosterRow = memo(function PosterRow({
   head,
   firstBucket,
   newestBlobs,
+  ethPriceUsd,
 }: {
   row: PosterTotal
   color: string
@@ -268,6 +273,7 @@ const PosterRow = memo(function PosterRow({
   head: number | undefined
   firstBucket: number
   newestBlobs: number
+  ethPriceUsd: number | undefined
 }) {
   const ref = useRef<HTMLTableRowElement>(null)
   const posterId = row.poster.id
@@ -286,8 +292,9 @@ const PosterRow = memo(function PosterRow({
     newestBlobs,
     isPosters,
   )
-  // the batches wait with the blobs, so no column runs ahead of the belt
+  // batches and fee wait with the blobs, so no column runs ahead of the belt
   const batches = useHeldWhile(landing, row.batches)
+  const feeEth = useHeldWhile(landing, row.feeEth)
   useFlash(ref, arrival, color)
 
   return (
@@ -354,6 +361,9 @@ const PosterRow = memo(function PosterRow({
       </TableCell>
       <TableCell align="right">
         <RollingNumber value={blobs * BLOB_KIB} format={formatKib} />
+      </TableCell>
+      <TableCell align="right" className="tabular-nums">
+        {feeEth === null ? EM_DASH : formatEthValue(feeEth, ethPriceUsd)}
       </TableCell>
       <TableCell align="right">
         <RollingNumber value={batches} format={formatWhole} />

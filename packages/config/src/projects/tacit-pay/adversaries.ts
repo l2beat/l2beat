@@ -91,18 +91,36 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
       ],
     },
     chainAnalyst: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       exposureShort:
-        'About 50 wallets deposited into the Ethereum pool, besides wallets that only cycle funds back, so timing and amounts can pair the two ends.',
+        'anon.wei fills every unused output with a dummy note, which other apps leave empty, so its withdrawals hide only among its own deposits and sweeps of deposit addresses, from fewer than 1,000 wallets.',
       exposureContinued: `Any amount is allowed, so an unusual amount pairs the two ends. ${S.walletFingerprint('relay')}`,
       interior: {
         ...INTERIOR,
-        linkage: 'exposed',
+        linkage: {
+          verdict: 'atRisk',
+          note: 'Private only with a common amount and a wait, among few candidate deposits.',
+        },
       },
       sources: [
         {
+          title: 'anon.wei fills an unused output with a zero-value note',
+          url: PAGE + '#L2685-L2691',
+        },
+        {
           title:
-            'Pool deposits: 44 direct depositors and at most 13 more through deposit addresses and zaps, self-cycling wallets excluded (counted 2026-11-13)',
+            "anon.wei's sweep of a deposit address fills one output and leaves the other empty",
+          url: PAGE + '#L3098-L3110',
+        },
+        {
+          title:
+            "Tacit's wallet library, which tacit.finance uses, leaves an unused output empty",
+          url: TACIT + 'dapp/evm-pool-wallet.js#L933',
+        },
+        {
+          title:
+            'Two-output transactions: 139 of 581 withdrawals, and 109 of 653 deposits from 40 wallets. 22 sweeps of deposit addresses add 11 wallets',
+          checked: '2026-11-26',
           url: 'https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9',
         },
         {
@@ -177,16 +195,22 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
       ],
     },
     futureAdversary: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
-      exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record yields its view and nullifier keys the same way, exposing its incoming notes and their spends.`,
+        'An elliptic-curve break recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
+      exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record holds the public key of the signature-derived key, which opens the account the same way.`,
       interior: {
-        sender: 'exposed',
-        recipient: 'exposed',
-        amount: 'exposed',
+        sender: 'atRisk',
+        recipient: {
+          verdict: 'atRisk',
+          note: "Private only while the recipient's Tacit address stays unshared and their sign-in wallet, if any, has sent no transaction.",
+        },
+        amount: 'atRisk',
         asset: 'exposed',
-        linkage: 'exposed',
+        linkage: {
+          verdict: 'atRisk',
+          note: 'Private only for a user who signs in with a pasted key and whose Tacit address stays unshared.',
+        },
       },
       sources: [
         {
@@ -194,14 +218,18 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
           url: TACIT + 'dapp/identity-message.js',
         },
         {
-          title: 'Note keys tweak the address keys by an ECDH secret',
-          url: TACIT + 'dapp/btc-pool-zk.js#L126-L160',
+          title:
+            'A Tacit address holds the public key of the signature-derived key',
+          url: PAGE + '#L1479-L1485',
         },
         {
           title: 'Names publish a Tacit address in a text record',
           url: TACIT + 'docs/EVM-POOL.md#names',
         },
-        { section: 'trusted-setups' },
+        {
+          title: 'Sign-in also takes a 64-character key',
+          url: PAGE + '#L4447-L4451',
+        },
       ],
     },
   },
@@ -219,14 +247,26 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
       outside: true,
     },
     {
+      name: 'Key',
+      text: 'Sign in with a random 64-character key of your own in place of the wallet signature. Keep your Tacit address out of name records and payment links.',
+      against: ['futureAdversary'],
+      outside: true,
+    },
+    {
       name: 'Shield',
       text: 'Shield your own funds from that wallet, not through a deposit address. Give each payer their own deposit address.',
       against: ['networkObserver', 'publicObserver'],
     },
     {
+      name: 'Wait',
+      text: A.wait,
+      against: ['chainAnalyst'],
+      randomWait: true,
+    },
+    {
       name: 'Withdraw',
-      text: A.relayer('relay'),
-      against: ['publicObserver'],
+      text: `${A.relayer('relay')} ${A.commonAmounts}`,
+      against: ['publicObserver', 'chainAnalyst'],
     },
   ],
 })

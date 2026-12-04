@@ -4,6 +4,7 @@ import { env } from '~/env'
 import { BlobsIcon } from '~/icons/pages/Blobs'
 import { BridgesIcon } from '~/icons/pages/Bridges'
 import { CropsIcon } from '~/icons/pages/Crops'
+import { GasFeesIcon } from '~/icons/pages/GasFees'
 import { HomeIcon } from '~/icons/pages/Home'
 import { L2Icon } from '~/icons/pages/L2'
 import { LiquidStakingIcon } from '~/icons/pages/LiquidStaking'
@@ -227,5 +228,24 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     icon: (
       <BlobsIcon className="transition-colors duration-300 group-data-[active=true]:fill-nav-active" />
     ),
+  },
+  env.CLIENT_SIDE_GAS_FEES_PAGE && {
+    type: 'single',
+    section: 'more',
+    title: 'Gas fees',
+    match: 'gas-fees',
+    href: '/gas-fees',
+    icon: (
+      <GasFeesIcon className="transition-colors duration-300 group-data-[active=true]:fill-nav-active" />
+    ),
+  },
+  {
+    type: 'single',
+    section: 'more',
+    title: 'Publications',
+    match: 'publications',
+    href: '/publications',
+    // "And more" rows draw no icon.
+    icon: null,
   },
 ])

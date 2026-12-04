@@ -14,7 +14,6 @@ import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import { getLatestTvsTimestamp } from '../utils/getLatestTvsTimestamp'
 import { getTvsTargetTimestamp } from '../utils/getTvsTargetTimestamp'
 import { sourceToLabel } from '../utils/sourceToLabel'
-import { extractAddressesFromTokenConfig } from './extractAddressesFromTokenConfig'
 import {
   type AddressData,
   type FormulaWithMeta,
@@ -56,7 +55,10 @@ export interface ProjectTvsBreakdownTokenEntry extends FilterableEntry {
 }
 
 export async function getProjectTokensEntries(
-  project: Project<'tvsConfig', 'chainConfig' | 'contracts'>,
+  project: Project<
+    'tvsConfig',
+    'chainConfig' | 'contracts' | 'tvsTokenAddresses'
+  >,
 ): Promise<ProjectTvsBreakdownTokenEntry[]> {
   if (env.MOCK) {
     return getMockTvsBreakdownForProjectData(project)
@@ -101,7 +103,10 @@ export async function getProjectTokensEntries(
 }
 
 function getEntries(
-  project: Project<'tvsConfig', 'chainConfig' | 'contracts'>,
+  project: Project<
+    'tvsConfig',
+    'chainConfig' | 'contracts' | 'tvsTokenAddresses'
+  >,
   tokenValuesMap: Map<TokenId, TokenValueRecord>,
   sevenDaysAgoTokenValuesMap: Map<TokenId, TokenValueRecord>,
   chains: ChainConfig[],
@@ -110,13 +115,15 @@ function getEntries(
   const breakdown: ProjectTvsBreakdownTokenEntry[] = []
 
   const projectTokens = project.tvsConfig
-  const gasTokens = project.chainConfig?.gasTokens
+  const gasTokens = project.chainConfig?.gasTokens?.map((symbol) =>
+    symbol.toUpperCase(),
+  )
 
   for (const token of projectTokens) {
     const tokenValue = tokenValuesMap.get(token.id)
     if (!tokenValue) continue
 
-    const addresses = extractAddressesFromTokenConfig(token)
+    const addresses = project.tvsTokenAddresses?.[token.id] ?? []
     const address = processAddresses(
       addresses,
       chains,
@@ -199,7 +206,10 @@ function getEntries(
 }
 
 async function getMockTvsBreakdownForProjectData(
-  project: Project<'tvsConfig', 'chainConfig' | 'contracts'>,
+  project: Project<
+    'tvsConfig',
+    'chainConfig' | 'contracts' | 'tvsTokenAddresses'
+  >,
 ): Promise<ProjectTvsBreakdownTokenEntry[]> {
   const projects = await ps.getProjects({
     select: ['chainConfig'],

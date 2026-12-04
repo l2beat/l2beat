@@ -1,7 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { PriceProvider } from '@l2beat/shared'
 import { assert, type CoingeckoId } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
+import { Indexer } from '../../tools/uif/Indexer'
 import { ManagedMultiIndexer } from '../../tools/uif/multi/ManagedMultiIndexer'
 import type {
   Configuration,

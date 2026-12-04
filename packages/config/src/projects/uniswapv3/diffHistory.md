@@ -1,5 +1,24 @@
 Generated with discovered.json: 0xb924fff62664c342f51cf52b76269ab7d79c17c6
 
+# Diff at Thu, 03 Dec 2026 12:03:45 GMT:
+
+- id: 1621655d
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299425
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     {"Uniswap/v3-core:audits/abdk/audit.pdf":{"sha":"d851413d0d76e3dee9559ebad2837f438bbd9858","size":1149996},"Uniswap/v3-core:audits/tob/README.md":{"sha":"5e4b55e125fa0b1d517e5c2839a85aefb76cb3ad","size":7732},"Uniswap/v3-core:audits/tob/audit.pdf":{"sha":"7a7f0dc49436abdd9f8966ba2e274aa9dade6335","size":573061}}
+    }
+```
+
 # Diff at Fri, 16 Oct 2026 05:36:54 GMT:
 
 - id: af276260

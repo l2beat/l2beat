@@ -12,8 +12,12 @@ import type { PrivacyExposureMap } from '../../types'
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/'
 const OXIDE = `${ZKMONEY_REPO}vendor/oxide/`
+// v6.0.0
+const AZTEC_NODE =
+  'https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/'
 const HANDSHAKE_REGISTRY =
-  'https://github.com/aztec-labs-eng/aztec-node/blob/v6.0.0/noir-projects/noir-contracts/contracts/standard/handshake_registry_contract/src/main.nr#L75-L94'
+  AZTEC_NODE +
+  'noir-projects/noir-contracts/contracts/standard/handshake_registry_contract/src/main.nr#L75-L94'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -175,9 +179,9 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography can decrypt the notes and events published to Ethereum, since each Aztec address is its owner's encryption key.",
+        "An elliptic-curve break decrypts the notes and events sent to any known Aztec address, since each address is its owner's encryption key.",
       exposureContinued:
-        "Each withdrawal publishes a record encrypted to its account, so it links to the account's registration deposit and to deposits paid through its name.",
+        "The name registry publishes named accounts' addresses, and each decrypted payment names both sides. Each withdrawal and each sweep of a deposit address publishes a record encrypted to the account, so all its deposits and withdrawals link.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -188,7 +192,9 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
       sources: [
         {
           title: "Messages are encrypted to the recipient's address",
-          url: 'https://github.com/aztec-labs-eng/aztec-node/blob/v6.0.0/noir-projects/aztec-nr/aztec/src/messages/encryption/aes128.nr#L235-L266',
+          url:
+            AZTEC_NODE +
+            'noir-projects/aztec-nr/aztec/src/messages/encryption/aes128.nr#L235-L266',
         },
         {
           contract: 'AccountMetadataRegistry',
@@ -199,8 +205,8 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
           url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L317-L330`,
         },
         {
-          title: 'Deposits paid through a name are announced to the recipient',
-          url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L241-L252`,
+          title: "Each sweep announces the deposit's secret to its recipient",
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L419-L439`,
         },
       ],
     },

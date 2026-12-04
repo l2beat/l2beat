@@ -1,7 +1,8 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { BlockHeader, BlockProvider } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
-import { Indexer, RootIndexer } from '@l2beat/uif'
+import { Indexer } from '../../tools/uif/Indexer'
+import { RootIndexer } from '../../tools/uif/indexers/RootIndexer'
 import { withBlockSyncRpcMetricsContext } from './blockSyncRpcMetrics'
 
 /** Heads stop piling up once they are a delay old, so this limit only matters

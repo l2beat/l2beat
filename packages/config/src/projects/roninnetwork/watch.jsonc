@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/axieinfinity/audit-reports/tree/main
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "axieinfinity/audit-reports",
+        "branch": "main",
+        "path": "",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

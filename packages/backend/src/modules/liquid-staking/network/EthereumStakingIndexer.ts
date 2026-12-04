@@ -2,8 +2,8 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { Database, EthereumStakingDailyRecord } from '@l2beat/database'
 import type { BeaconChainClient } from '@l2beat/shared'
 import { slotAt, UnixTime } from '@l2beat/shared-pure'
-import { Indexer } from '@l2beat/uif'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
+import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import {
   ManagedChildIndexer,

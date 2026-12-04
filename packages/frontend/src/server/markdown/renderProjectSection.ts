@@ -40,6 +40,7 @@ import {
   renderPrivacyAdversaries,
   renderPrivacyAdvice,
   renderPrivacyAssetsBreakdown,
+  renderPrivacyExitWindow,
 } from './renderPrivacySections'
 import {
   pointToHtmlPage,
@@ -330,6 +331,7 @@ const SECTION_BODIES: { [T in SectionType]: SectionBody<SectionProps<T>> } = {
   PrivacyAssetsBreakdownSection: renderPrivacyAssetsBreakdown,
   PrivacyFlowsSection: pointToHtmlPage('The interactive flows chart is shown'),
   PrivacyAdviceSection: renderPrivacyAdvice,
+  PrivacyExitWindowSection: renderPrivacyExitWindow,
   ProgramHashesSection: renderProgramHashes,
   ThroughputSection: renderThroughputSection,
   TrustedSetupSection: renderTrustedSetups,

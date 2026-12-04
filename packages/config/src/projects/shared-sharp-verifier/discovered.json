@@ -1,6 +1,6 @@
 {
   "name": "shared-sharp-verifier",
-  "timestamp": 1794320603,
+  "timestamp": 1796030873,
   "configHash": "0xaa8e8cdceef80258131a6f103347c880384ca89ff0301baf3347b279233f1253",
   "entries": [
     {
@@ -7673,7 +7673,7 @@
         "PAGE_INFO_SIZE_OFFSET": 1,
         "referenceFactRegistry": "eth:0x4956bda1d23F75B988644329c5B06BD1494a72b6",
         "referralExpirationTime": 1795855307,
-        "referralHasExpired": false
+        "referralHasExpired": true
       },
       "fieldMeta": {
         "bootloaderProgramContractAddress": {
@@ -12453,7 +12453,7 @@
     "shared-sharp-verifier/SHARPVerifier": "0x7db672aeec5c6fb61f1f15f2fc93d9f55fae209b742d6dae8ddcb9ec8a669237",
     "shared-sharp-verifier/SHARPVerifierCallProxy": "0xd6abe3c01cd750925365115c44550fef728ff685bfa5f1c7971181b2e375a918"
   },
-  "usedBlockNumbers": { "ethereum": 26385083 },
+  "usedBlockNumbers": { "ethereum": 26527192 },
   "permissionsConfigHash": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056",
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

@@ -77,6 +77,20 @@ const submitters = discovery.getContractValue<ChainSpecificAddress[]>(
   'submitters',
 )
 
+const ethRateLimiter = discovery.getContractValue<{
+  isEnabled: boolean
+  capacity: string
+  rate: string | number
+}>('L1CrossDomainMessenger', 'currentETHRateLimiterState')
+assert(
+  ethRateLimiter.isEnabled,
+  'The ETH rate limit is disabled, update the exit mechanism in morph.ts',
+)
+const ethRateLimitCapacity = Number(formatEther(ethRateLimiter.capacity))
+const ethRateLimitPerDay = Math.round(
+  Number(formatEther(BigInt(ethRateLimiter.rate) * 86400n)),
+)
+
 export const morph: ScalingProject = {
   type: 'layer2',
   id: ProjectId('morph'),
@@ -365,12 +379,25 @@ export const morph: ScalingProject = {
     exitMechanisms: [
       {
         ...EXITS.REGULAR_MESSAGING('optimistic', challengeWindow),
-        risks: [],
+        description:
+          EXITS.REGULAR_MESSAGING('optimistic', challengeWindow).description +
+          ` ETH withdrawals are rate limited on L1. All of them share one allowance of ${ethRateLimitCapacity} ETH, which refills at ${ethRateLimitPerDay} ETH per day. A withdrawal waits on L1 until the allowance covers it. A single withdrawal above ${ethRateLimitCapacity} ETH cannot be finalized.`,
+        risks: [
+          {
+            category: 'Funds can be frozen if',
+            text: 'the rate limit admin lowers the ETH rate limit to zero, which blocks all ETH withdrawals.',
+          },
+        ],
         references: [
           {
             title:
               'L1ETHGateway.sol - Etherscan source code, finalizeWithdrawETH function',
             url: 'https://etherscan.io/address/0x63eeCb6bE6087B094c2CBAA34f2902593eAE979c#code',
+          },
+          {
+            title:
+              'L1CrossDomainMessenger.sol - Etherscan source code, proveAndRelayMessage() and setETHRateLimiterConfig() functions',
+            url: 'https://etherscan.io/address/0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B#code',
           },
         ],
       },
@@ -385,6 +412,14 @@ export const morph: ScalingProject = {
   permissions: generateDiscoveryDrivenPermissions([discovery]),
   discoveryInfo: getDiscoveryInfo([discovery]),
   milestones: [
+    {
+      title: 'ETH withdrawals are rate limited',
+      url: 'https://etherscan.io/tx/0xa11511ed59457c703470791d81933949c5c7a8177832c58173ee2c77c61dbc22',
+      date: '2026-12-03T00:00:00Z',
+      description:
+        'All ETH withdrawals share an allowance of 200 ETH that refills at 200 ETH per day.',
+      type: 'general',
+    },
     {
       title: 'Fully centralized sequencing',
       url: 'https://etherscan.io/tx/0xdeb5268cbec1b47c77ad46cb8dd29491833e45ae374d2905f94f4e0499e8110e',

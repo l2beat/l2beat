@@ -172,7 +172,11 @@ export class BlipRuntime {
           this.usedTypesSet.add(typeDefinition)
         }
 
-        return getCustomTypeCaster(typeCasterName).cast(typeCasterArg, v)
+        return getCustomTypeCaster(typeCasterName).cast(
+          typeCasterArg,
+          v,
+          this.env,
+        )
       }
       case 'if': {
         const [_, condition, ifTrue, ifFalse] = blip

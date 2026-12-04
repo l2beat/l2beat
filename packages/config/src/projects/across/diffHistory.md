@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x5ce7400dbe3a958ea3d87e0b8d01f7efd8cac1e1
+
+# Diff at Wed, 02 Dec 2026 09:17:38 GMT:
+
+- id: 1d3eda19
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@6bac0aec45e5c9becf8d39b72957a714c419afac block: 1794568158
+- current timestamp: 1794568158
+
+## Description
+
+Zodiac modules deployed as EIP-1167 clones now report their implementation, so its code is discovered too.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568158 (main branch discovery), not current.
+
+```diff
+    contract OptimisticGovernor (eth:0x8692B776d1Ff0664177c90465038056Dc64f8991) [uma/OptimisticGovernor] {
+    +++ description: Optimistic Governance module allowing for proposals by anyone with a bond of 2 WETH. They become executable if not challenged within 2d. The rules for proposals can be read directly from the contract values.
+      sourceHashes.0:
++        "0xff0641accc9447247f5ac1710b7b0d51e1441fabce1ca46f56f3654e6a13c4a2"
+      values.$implementation:
++        "eth:0x28CeBFE94a03DbCA9d17143e9d2Bd1155DC26D5d"
+      implementationNames.eth:0x28CeBFE94a03DbCA9d17143e9d2Bd1155DC26D5d:
++        "OptimisticGovernor"
+    }
+```
+
 Generated with discovered.json: 0x060cf2b8f5eff02a2a791bd443384424784a216e
 
 # Diff at Fri, 13 Nov 2026 13:03:51 GMT:

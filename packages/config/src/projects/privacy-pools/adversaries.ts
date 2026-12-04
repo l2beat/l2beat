@@ -107,7 +107,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        'Nothing encrypted is written onchain and commitments are Poseidon hashes, so whoever breaks elliptic-curve cryptography recovers nothing from the chain.',
+        'An elliptic-curve break recovers nothing about a recovery-phrase account, since commitments are Poseidon hashes and nothing is encrypted onchain.',
       exposureContinued: S.walletSignatureAccounts(),
       sources: [
         {
@@ -129,7 +129,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Deposit',
-      text: `${A.notWalletSignature('from a recovery phrase')} ${A.largestPool} Your usual browser and wallet will do, since the deposit is public.`,
+      text: `Create your account from a recovery phrase, not from a wallet signature. ${A.largestPool} Your usual browser and wallet will do, since the deposit is public.`,
       against: ['futureAdversary', 'chainAnalyst'],
     },
     {

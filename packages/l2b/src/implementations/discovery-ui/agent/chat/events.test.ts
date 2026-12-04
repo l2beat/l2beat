@@ -1,5 +1,5 @@
+import type { ApiChatEvent } from '@l2beat/discoui/api-types'
 import { expect } from 'earl'
-import type { ApiChatEvent } from '../../types'
 import { appendToLog, clipEvent, toChatEvents } from './events'
 
 describe(toChatEvents.name, () => {

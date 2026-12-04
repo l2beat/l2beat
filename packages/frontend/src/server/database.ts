@@ -1,4 +1,8 @@
-import type { Database, KyselyLogEvent } from '@l2beat/database'
+import type {
+  Database,
+  IdleConnectionError,
+  KyselyLogEvent,
+} from '@l2beat/database'
 import { compiledToSqlQuery, createDatabase } from '@l2beat/database'
 import { env } from '~/env'
 import { getLogger } from './utils/logger'
@@ -39,6 +43,7 @@ function connect(
         ...poolConfig,
         ...statementTimeout(),
         log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
+        onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
       })
     : createThrowingProxy()
 }
@@ -112,6 +117,32 @@ export function pool() {
  */
 export function statementTimeout() {
   return { statement_timeout: env.DATABASE_STATEMENT_TIMEOUT_MS }
+}
+
+/**
+ * Without this, pg-pool rethrows the error as uncaught and the process exits.
+ * The pool has already dropped the connection and opens a new one on demand.
+ */
+export function makeIdleConnectionErrorLogger(tag: string) {
+  const logger = getLogger().for(tag)
+
+  return (event: IdleConnectionError) => {
+    logger.warn('Idle database connection closed', {
+      error: event.error,
+      code: readErrorCode(event.error),
+      ageMs: event.ageMs,
+      idleMs: event.idleMs,
+      poolTotalCount: event.poolTotalCount,
+      poolIdleCount: event.poolIdleCount,
+    })
+  }
+}
+
+// Postgres SQLSTATE, e.g. 57P05 for idle_session_timeout. Absent when the
+// socket closed without a Postgres error.
+function readErrorCode(error: Error): string | undefined {
+  const code = (error as { code?: unknown }).code
+  return typeof code === 'string' ? code : undefined
 }
 
 export function makeDbLogger(tag: string) {

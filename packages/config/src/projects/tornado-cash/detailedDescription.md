@@ -17,7 +17,7 @@ The app is pinned on tornadocash.eth. Each proposal that changes it names the [s
 
 ### Compliance
 
-Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/torndao777-eng/classic-ui/blob/8af0abd14d7eeb734f943b968ce687cb5946eac6/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share. On 2025-03-21 OFAC [removed Tornado Cash from its sanctions list](https://home.treasury.gov/news/press-releases/sb0057).
+Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/torndao777-eng/classic-ui/blob/8af0abd14d7eeb734f943b968ce687cb5946eac6/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share.
 
 ### Fees
 
@@ -25,4 +25,4 @@ The pools charge no fee. Relayers take their fee from the withdrawal. Registered
 
 ### Anonymity set
 
-Each pool has its own set: the deposits of that token and amount not yet withdrawn. Pools differ widely in size, and the ETH pools on Ethereum are by far the largest.
+Each pool has its own set: the deposits of that token and amount not yet withdrawn. Pools differ widely in size, and the ETH pools on Ethereum are by far the largest. Five ETH pools from 0.01 to 30 ETH run the same code outside the router's list. They were deployed in 2026 without a governance vote, the pinned app does not offer them, and few deposits use them.

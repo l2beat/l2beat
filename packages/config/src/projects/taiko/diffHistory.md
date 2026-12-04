@@ -1,3 +1,201 @@
+Generated with discovered.json: 0xbeb59bade8c8d4567dc60484f9de669e33be0efb
+
+# Diff at Thu, 03 Dec 2026 13:30:39 GMT:
+
+- id: 2e18e922
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1795438918
+- current timestamp: 1796304487
+
+## Description
+
+- prop27: https://gist.github.com/sekuba/1e8eb80f7f9a6b5207ac51f607b37610
+- prop28: https://gist.github.com/sekuba/d9a45a6b798b389d32e4f571b63396b4
+- prop29: https://gist.github.com/sekuba/8c8f4777b681e04238c3c7dfbc610f60
+
+Standard proposal 43 is in its veto period. It upgrades the L1 and L2 Bridge to the same new code ([L1 diff](https://disco.l2beat.com/diff/eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6/eth:0x56438dc221456de95fbfae0161aadf0384690882), [L2 diff](https://disco.l2beat.com/diff/taiko:0xF372Db3F06AcaB3347697866d2047a54D1BA8eB3/taiko:0xdb627bfd79e81fe42138eb875287f94fad5bbc64)). The Bridge stops writing the SignalService signal cache and verifies signals read-only, with a control call that rejects a signal service without code. The forwarded gas check moves before the message call and the message status is written before the fee payout. No change to trust assumptions. Executable from 2026-12-19 if not vetoed.
+
+Two more Security Council proposals have 1 of 3 approvals. Proposal 28 rotates the trusted RISC0 image ids, SP1 program vkeys and SGX enclave measurements. Proposal 29 upgrades the TAIKO token and the L1 and L2 token vaults and unregisters the bridged token implementations.
+
+Taiko Multisig moved to the Safe 1.5.0 singleton ([diff](https://disco.l2beat.com/diff/eth:0x41675C099F32341bf84BFc5382aF534df5C7461a/eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b)). Signers and threshold are unchanged.
+
+PreconfWhitelist: both operators were replaced, and one new EOA replaces the two ejecters. ProverWhitelist: one of the two provers was replaced.
+
+The anchor transaction sender on L2, whose private key is public, got an EIP-7702 delegation to an unverified contract that sweeps its ETH and tokens to a fixed address. The delegate exposes no call that reaches the Anchor. Anyone can change this delegation, so discovery no longer follows the address.
+
+## Watched changes
+
+```diff
+    contract OptimisticTokenVotingPlugin (eth:0x989E348275b659d36f8751ea1c10D146211650BE) [taiko/OptimisticTokenVotingPlugin] {
+    +++ description: An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay.
+      values.proposalCount:
+-        42
++        43
+      values.proposalIds.42:
++        "611224071215142873046529569471042596590483144746"
+    }
+```
+
+```diff
+    contract Taiko Multisig (eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F) [GnosisSafe] {
+    +++ description: None
+      sourceHashes.1:
+-        "0xe23c519b7324d6dc9132c8567ac55ae72bdf168c914d22825c7614d822364b0f"
++        "0xb66849da6643e8cd188f73efe4edb32704a1540eda5b1aef77a2217ad2d81f78"
+      values.$implementation:
+-        "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a"
++        "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b"
+      values.getChainId:
+-        1
+      values.VERSION:
+-        "1.4.1"
++        "1.5.0"
+      implementationNames.eth:0x41675C099F32341bf84BFc5382aF534df5C7461a:
+-        "Safe"
+      implementationNames.eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b:
++        "Safe"
+    }
+```
+
+```diff
+    contract Multisig (eth:0xD7dA1C25E915438720692bC55eb3a7170cA90321) [taiko/Multisig] {
+    +++ description: Modular Governance contract allowing for proposing, voting on and executing proposals (e.g. for Security Council standard proposals).
++++ description: total standard proposal count.
+      values.proposalCount:
+-        27
++        30
+    }
+```
+
+```diff
+    contract PreconfWhitelist (eth:0xFD019460881e6EeC632258222393d5821029b2ac) [taiko/PreconfWhitelist] {
+    +++ description: Contains the whitelist of addresses eligible to propose batches on L1 and issue preconfirmations. It dynamically selects a single active operator for each epoch using a delayed Ethereum beacon block root as randomness. There is no fallback proposer path in this contract: non-selected operators cannot propose for the current epoch.
+      values.ejecters.0:
+-        "eth:0x45D4403351Bc34283CE6450D91c099f40D06dA4e"
+      values.ejecters.1:
+-        "eth:0x0F026a3efE44E0Fe34B87375EFe69b16c05D0438"
++        "eth:0xe3229657e202185A09D7C1EF962b78531c733815"
+      values.operatorMapping.0:
+-        "eth:0x35376dD47C061Bc3b8c8e8d61987019e7ED58f06"
++        "eth:0xA9A8Dd50310f61cEF721A839afc9959Ec19e1768"
+      values.operatorMapping.1:
+-        "eth:0x5F62d006C10C009ff50C878Cd6157aC861C99990"
++        "eth:0xAD4177e51C84A1D87ea061E569bE8a5D7C3cab1F"
+    }
+```
+
+## Source code changes
+
+```diff
+.../Taiko Multisig/Safe.sol                        | 1537 ++++++++++++++------
+ 1 file changed, 1059 insertions(+), 478 deletions(-)
+```
+
+Generated with discovered.json: 0x80d4fcdf3d8fee852687c49fae6fae2458b6c3df
+
+# Diff at Thu, 03 Dec 2026 12:03:44 GMT:
+
+- id: 0292edc0
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299423
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     taikoxyz/taiko-mono:packages/protocol/audit/code4rena-2024-03-taiko-final-report.md: {"sha":"5075cecb3c2ac0264c2ea9eae1f0867b9fe10598","size":765963}
++     taikoxyz/taiko-mono:packages/protocol/audit/halborn-taiko-alethia-protocol-audit-for-pacaya-upgrade.pdf: {"sha":"ff72e2f84cbde7f2306ccf99e1911562d6da7bda","size":11294955}
++     taikoxyz/taiko-mono:packages/protocol/audit/halborn-taiko-dao-contract-audit.pdf: {"sha":"42d96ef0dacaa008832f974f1ba6193fa79aeb30","size":8418873}
++     taikoxyz/taiko-mono:packages/protocol/audit/kimi-k3-audit.md: {"sha":"b7b5b7bbf0ce8d6be88130178768db7b4db7fbca","size":8075}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_audit_june_2024.pdf: {"sha":"47a48d4791dc020f04aa4c34b85de282aac33109","size":610624}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_ontake_audit_nov_2024.pdf.pdf: {"sha":"ffa07e75c8724ea74f02bda2d871e4649c2a7ec2","size":165663}
++     taikoxyz/taiko-mono:packages/protocol/audit/open_zeppelin_taiko_protocol_shasta_audit_jan_2026.pdf: {"sha":"8b9f3cf06d668924f496d4e041873c84697961bc","size":160782}
++     taikoxyz/taiko-mono:packages/protocol/audit/proposal0027-claude-audit.md: {"sha":"e9beb0348606cb0df245c54a43b1df486bee7e1b","size":39381}
++     taikoxyz/taiko-mono:packages/protocol/audit/quill_audits_taiko_smart_contract_audit_report.pdf: {"sha":"e2f2bff20a7b0babc38c06f1e78a32ee40aa066d","size":3529595}
++     taikoxyz/taiko-mono:packages/protocol/audit/sigma_prime_taiko_smart_contract_security_assessment_report_v2_0.pdf: {"sha":"ec6382909aa4aed4a8dea0facd81d9632947471b","size":532505}
+    }
+```
+
+# Diff at Mon, 23 Nov 2026 13:15:36 GMT:
+
+- id: 39150044
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@cbbd6f48aaf404a6ee31dd19d75c5784adc4ae84 block: 1794569384
+- current timestamp: 1795438918
+
+## Description
+
+RISC Zero's owner EOA eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412 emergency-stopped the RISC0 Groth16 verifier routes 0xbb001d44 (v2.2.0) and 0x73c457ba (v3.0.0). This follows the critical advisory [GHSA-mm6c-35cm-g4x2](https://github.com/risc0/risc0-ethereum/security/advisories/GHSA-mm6c-35cm-g4x2): verifiers up to v3.0.0 accept an attacker-chosen claim from any one valid Groth16 receipt. Both routes stayed live for over a week after the advisory.
+
+Taiko's RISC0 proofs now verify only through route 0xe71e6620 (v3.1.0, fixed circuits and a new Groth16 trusted setup). Every proven range also needs a second proof from SGX or SP1, so the bug alone could not finalize invalid state.
+
+## Watched changes
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x1efDd13f831ceeEa14940806705A53D3211CD698) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9 that allows pausing (emergency stop) the verifier by its owner.
++++ description: verifier is stopped, cannot be used to verify new proofs or verify the integrity of receipts.
++++ severity: MEDIUM
+      values.paused:
+-        false
++        true
+    }
+```
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D that allows pausing (emergency stop) the verifier by its owner.
++++ description: verifier is stopped, cannot be used to verify new proofs or verify the integrity of receipts.
++++ severity: MEDIUM
+      values.paused:
+-        false
++        true
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569384 (main branch discovery), not current.
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x1efDd13f831ceeEa14940806705A53D3211CD698) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9 that allows pausing (emergency stop) the verifier by its owner.
+      critical.untilTimestamp:
++        1795126451
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 3.0.0).
+      critical.untilTimestamp:
++        1795126871
+    }
+```
+
+```diff
+    contract RiscZeroVerifierEmergencyStop (eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696) [risc0/RiscZeroVerifierEmergencyStop] {
+    +++ description: A verifier wrapper for the eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D that allows pausing (emergency stop) the verifier by its owner.
+      critical.untilTimestamp:
++        1795126871
+    }
+```
+
+```diff
+    contract RiscZeroGroth16Verifier (eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9) [taiko/RiscZeroGroth16Verifier] {
+    +++ description: Verifier contract for RISC Zero Groth16 proofs (version 2.2.0).
+      critical.untilTimestamp:
++        1795126451
+    }
+```
+
 Generated with discovered.json: 0xe6d9edc597a7c8d8381cbe72382ea5ef90a82240
 
 # Diff at Wed, 18 Nov 2026 08:06:37 GMT:

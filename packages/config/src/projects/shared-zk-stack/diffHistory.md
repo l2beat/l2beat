@@ -1,3 +1,362 @@
+Generated with discovered.json: 0x97c5c7ca970cac6ec06f8689757611a7f03bcec4
+
+# Diff at Thu, 03 Dec 2026 10:28:41 GMT:
+
+- id: 9b23dfdb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026858
+- current timestamp: 1796293655
+
+## Description
+
+Cronos zkevm upgrade announced.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.28:
++        {"chainId":388,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
+Generated with discovered.json: 0x6041b64b76c139b207c0dad759543b520a330e0a
+
+# Diff at Mon, 30 Nov 2026 09:27:03 GMT:
+
+- id: 01684825
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1795177406
+- current timestamp: 1796026858
+
+## Description
+
+Proposed v34 ZK Stack upgrade that introduces double-proving with airbender and boojum: https://cactushq.xyz/gov/zksync/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f.
+
+Changed ServerNotifier config to monitor announced upcoming upgrades.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.27:
++        {"chainId":325,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.
+      values.proposalCreatedCount:
+-        20
++        21
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177406 (main branch discovery), not current.
+
+```diff
+    contract ZKsyncOSServerNotifier (eth:0xBfaa733261500101996A10A231794263567d52ab) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        []
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        [{"chainId":324,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":320,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":543210,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018881,"upgradeTimestamp":1}]
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
+Generated with discovered.json: 0xb2df7a2e3c5d07ccb1af182dcef95491c71fbbe0
+
+# Diff at Fri, 20 Nov 2026 12:39:08 GMT:
+
+- id: f90c17fb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@70eb482e73c71d6052a8738548d44b628a0ca452 block: 1794996848
+- current timestamp: 1795177406
+
+## Description
+
+L1 part of Guardian dissolution (ZIP-19) is executed and the process is finalized. ZKSync Foundation multisig takes over the powers of the Guardians:
+
+- Veto and upgrade powers over `ProtocolUpgradeHandler`.
+- `EmergencyUpgradeBoard` now needs sigs only from the security council and the foundation (3/3 -> 2/2).
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x015318c16AE443a20DE0A776dB06a59F0D279057) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x178D8Eb1A1fb81B5102808A83318Bb04C6a9fC6D) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+    contract SecurityCouncil (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) [shared-zk-stack/SecurityCouncil] {
+    +++ description: Custom Multisig implementation that has a general threshold of 6 but also specific thresholds for upgrade approvals (4) or soft freezes (3).
+      receivedPermissions.0.description:
+-        "one of its 3/3 signers."
++        "one of its 2/2 signers."
+      receivedPermissions.0.from:
+-        "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C"
++        "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x2A90830083C5Ca1f18d7AA7fCDC2998f93475384) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x538612F6eba6ff80FBD95D60dCDee16b8FfF2c0f) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x55c671BcE13120387Ded710A1d1b80C0e3d8E857) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x590926dBCDfD19627c3BbD2A6Eb96DeC7a3AbF69) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0x6D26874130A174839b9cd8CB87Ed4E09D0c1a5f0) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+-   Status: DELETED
+    contract Guardians (eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F) [shared-zk-stack/Guardians]
+    +++ description: Custom Multisig implementation that has a general threshold of 5 and a specific threshold for extending the legal voting period of 2.
+```
+
+```diff
+-   Status: DELETED
+    contract EmergencyUpgradeBoard (eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C) [shared-zk-stack/old/EmergencyUpgradeBoard]
+    +++ description: A custom contract allowing a 3/3 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08, eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c and eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+```
+
+```diff
+    contract ZK Foundation Multisig (eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1","description":"one of its 2/2 signers.","role":".ZK_FOUNDATION_SAFE"}
+      receivedPermissions.0.role:
+-        ".ZK_FOUNDATION_SAFE"
++        ".zkFoundation"
+      receivedPermissions.0.description:
+-        "one of its 3/3 signers."
++        "extend the legal veto period, approve a protocol upgrade (executable only after the full waiting period)."
+      receivedPermissions.0.from:
+-        "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C"
++        "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0xCe7a3dFcc35602155809920Ff65e093aa726f6cf) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      sourceHashes.1:
+-        "0x94736426ab1ce890a3dc2ff8465aadec6e85a38613ef011bd5c755c3a556ecc0"
++        "0xac99f73391e8d8423a346e6ae9fd96045e039113d173e2996496a6c9b51c4504"
+      values.$implementation:
+-        "eth:0x76C4c9897c610C554C948Ece32BEF1257ddE3811"
++        "eth:0xaD417a02cD56e535703404DEd7C8c5BaFE088DEE"
+      values.$pastUpgrades.4:
++        ["2026-11-20T10:50:47.000Z","0x60cdf65cb68b7c7c77cf51b4e9db88132e2a850fe735f7c07d2eb4c659a6d018",["eth:0xaD417a02cD56e535703404DEd7C8c5BaFE088DEE"]]
+      values.$upgradeCount:
+-        4
++        5
++++ severity: HIGH
+      values.emergencyUpgradeBoard:
+-        "eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C"
++        "eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1"
+      values.guardians:
+-        "eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F"
++++ severity: HIGH
+      values.zkFoundation:
++        "eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c"
+      implementationNames.eth:0x76C4c9897c610C554C948Ece32BEF1257ddE3811:
+-        "ProtocolUpgradeHandler"
+      implementationNames.eth:0xaD417a02cD56e535703404DEd7C8c5BaFE088DEE:
++        "ProtocolUpgradeHandler"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard]
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+```
+
+## Source code changes
+
+```diff
+.../EmergencyUpgradeBoard.sol                      |  425 +++--
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../GnosisSafe.sol => /dev/null                    | 1026 -----------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../.flat@1794996848/Guardians.sol => /dev/null    | 1823 --------------------
+ .../ProtocolUpgradeHandler.sol                     |  116 +-
+ 19 files changed, 266 insertions(+), 10610 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794996848 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x015318c16AE443a20DE0A776dB06a59F0D279057) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x178D8Eb1A1fb81B5102808A83318Bb04C6a9fC6D) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x2A90830083C5Ca1f18d7AA7fCDC2998f93475384) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x538612F6eba6ff80FBD95D60dCDee16b8FfF2c0f) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x55c671BcE13120387Ded710A1d1b80C0e3d8E857) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x590926dBCDfD19627c3BbD2A6Eb96DeC7a3AbF69) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x6D26874130A174839b9cd8CB87Ed4E09D0c1a5f0) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract Guardians (eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F) [shared-zk-stack/Guardians] {
+    +++ description: Custom Multisig implementation that has a general threshold of 5 and a specific threshold for extending the legal voting period of 2.
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3","description":"extend the legal veto period, approve a protocol upgrade.","role":".guardians"}
+    }
+```
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x91989F9BB8391D3471D2672Ec001921cB14C4b7C) [shared-zk-stack/old/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 3/3 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08, eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c and eth:0x8f525e55F76050d8dFdDa4870DA1b3ede54E908F to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      template:
+-        "shared-zk-stack/EmergencyUpgradeBoard"
++        "shared-zk-stack/old/EmergencyUpgradeBoard"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xCe7a3dFcc35602155809920Ff65e093aa726f6cf) [GnosisSafe] {
+    +++ description: None
+      category:
+-        {"name":"Spam","priority":-1}
+    }
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      description:
+-        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The three members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
++        "The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts successful DAO proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract."
+      fieldMeta.guardians:
+-        {"severity":"HIGH"}
+      fieldMeta.zkFoundation:
++        {"severity":"HIGH"}
+    }
+```
+
 Generated with discovered.json: 0x318568c4d17e1d19f863d7f9380ef89f40f50302
 
 # Diff at Wed, 18 Nov 2026 10:15:44 GMT:

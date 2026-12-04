@@ -6,7 +6,9 @@ import {
 
 const CAKE =
   'https://github.com/cake-tech/cake_wallet/blob/ae2765659afce6b353d20504830b81198b2fc5e2/'
-const MONERO = 'https://github.com/monero-project/monero/blob/v0.18.5.1/'
+// v0.18.5.1
+const MONERO =
+  'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
 
 export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
   promise: {
@@ -140,7 +142,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers every Monero output key from public chain data, so every ring shows its real spend.',
+        'An elliptic-curve break recovers the private key of every Monero output from public chain data, so every ring shows its real spend.',
       exposureContinued:
         "A known address also yields its view key, and anyone learns a service's address by starting a trade. The user's XMR can then be followed from the entry service to the exit service, where amounts and timing pair it with both Ethereum legs.",
       interior: {
@@ -173,7 +175,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: A.ipHidingRoute('Cake'),
+      text: `Install the APK of the [6.5.4 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.5.4) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
       against: ['networkObserver'],
       outside: true,
     },

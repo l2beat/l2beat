@@ -335,9 +335,41 @@ export interface InteropSuspiciousTransferRecord extends InteropTransferRecord {
   valueDifferencePercent: number
 }
 
+/**
+ * Transfers without a value come last in both directions. Rows equal on
+ * `by` are ordered by timestamp, then transferId, in the same direction.
+ */
+export interface InteropTransferSort {
+  by: 'timestamp' | 'valueUsd'
+  desc: boolean
+}
+
+/** The last row of a page. Build it with `toInteropTransferCursor`. */
 export interface InteropTransferCursor {
   timestamp: UnixTime
   transferId: string
+  valueUsd: number | null
+}
+
+/**
+ * The value a transfer is listed and sorted by: what was sent, or what was
+ * received when the sent side has no price. `getProjectTransfersPage` sorts
+ * by the same rule in SQL.
+ */
+export function getInteropTransferValueUsd(
+  transfer: Pick<InteropTransferRecord, 'srcValueUsd' | 'dstValueUsd'>,
+): number | undefined {
+  return transfer.srcValueUsd ?? transfer.dstValueUsd
+}
+
+export function toInteropTransferCursor(
+  transfer: InteropTransferRecord,
+): InteropTransferCursor {
+  return {
+    timestamp: transfer.timestamp,
+    transferId: transfer.transferId,
+    valueUsd: getInteropTransferValueUsd(transfer) ?? null,
+  }
 }
 
 export class InteropTransferRepository extends BaseRepository {
@@ -393,8 +425,12 @@ export class InteropTransferRepository extends BaseRepository {
         sql<string>`COUNT(*) FILTER (WHERE "dstValueUsd" IS NULL)`.as(
           'missingDstValueCount',
         ),
-        eb.fn.sum('srcValueUsd').as('srcValueUsdSum'),
-        eb.fn.sum('dstValueUsd').as('dstValueUsdSum'),
+        eb.fn
+          .sum(eb.cast<number>('srcValueUsd', 'double precision'))
+          .as('srcValueUsdSum'),
+        eb.fn
+          .sum(eb.cast<number>('dstValueUsd', 'double precision'))
+          .as('dstValueUsdSum'),
       ])
       .where((eb) => this.financialsFilterExpression(eb, filter))
       .executeTakeFirst()
@@ -653,6 +689,9 @@ export class InteropTransferRepository extends BaseRepository {
     sourceChains: string[]
     destinationChains: string[]
     abstractTokenId?: string
+    /** Newest first when omitted. */
+    sort?: InteropTransferSort
+    /** The last row of the previous page, read under the same `sort`. */
     cursor?: InteropTransferCursor
     limit: number
   }): Promise<InteropTransferRecord[]> {
@@ -686,23 +725,41 @@ export class InteropTransferRepository extends BaseRepository {
       )
     }
 
+    const sort = options.sort ?? { by: 'timestamp', desc: true }
+    const direction = sort.desc ? 'desc' : 'asc'
+    // A transfer without a value sorts as the lowest value when the highest
+    // come first, and as the highest when the lowest do: last either way.
+    const noValue = sort.desc ? '-Infinity' : 'Infinity'
+    const valueUsd = sql<number>`coalesce("srcValueUsd", "dstValueUsd", ${noValue}::real)`
+
     const cursor = options.cursor
     if (cursor) {
-      const cursorDate = UnixTime.toDate(cursor.timestamp)
+      const after = sort.desc ? '<' : '>'
+      const timestamp = UnixTime.toDate(cursor.timestamp)
+      // Compared as `real`, the column's type: as a double the value read
+      // from a row would not equal that row's own value.
+      const cursorValueUsd = sql<number>`${cursor.valueUsd ?? noValue}::real`
       query = query.where((eb) =>
-        eb.or([
-          eb('timestamp', '<', cursorDate),
-          eb.and([
-            eb('timestamp', '=', cursorDate),
-            eb('transferId', '<', cursor.transferId),
-          ]),
-        ]),
+        sort.by === 'valueUsd'
+          ? eb(
+              eb.refTuple(valueUsd, 'timestamp', 'transferId'),
+              after,
+              eb.tuple(cursorValueUsd, timestamp, cursor.transferId),
+            )
+          : eb(
+              eb.refTuple('timestamp', 'transferId'),
+              after,
+              eb.tuple(timestamp, cursor.transferId),
+            ),
       )
     }
 
+    if (sort.by === 'valueUsd') {
+      query = query.orderBy(valueUsd, direction)
+    }
     const rows = await query
-      .orderBy('timestamp', 'desc')
-      .orderBy('transferId', 'desc')
+      .orderBy('timestamp', direction)
+      .orderBy('transferId', direction)
       .limit(options.limit)
       .execute()
 
@@ -1010,8 +1067,12 @@ export class InteropTransferRepository extends BaseRepository {
         'type',
         eb.fn.countAll().as('count'),
         eb.fn.avg('duration').as('avgDuration'),
-        eb.fn.sum('srcValueUsd').as('srcValueSum'),
-        eb.fn.sum('dstValueUsd').as('dstValueSum'),
+        eb.fn
+          .sum(eb.cast<number>('srcValueUsd', 'double precision'))
+          .as('srcValueSum'),
+        eb.fn
+          .sum(eb.cast<number>('dstValueUsd', 'double precision'))
+          .as('dstValueSum'),
       ])
 
     if (timeRange !== undefined) {
@@ -1044,7 +1105,9 @@ export class InteropTransferRepository extends BaseRepository {
       .select((eb) => [
         'plugin',
         eb.fn.countAll().as('count'),
-        sql<number | null>`SUM(GREATEST("srcValueUsd", "dstValueUsd"))`.as(
+        sql<
+          number | null
+        >`SUM(GREATEST("srcValueUsd", "dstValueUsd")::double precision)`.as(
           'volumeUsd',
         ),
       ])
@@ -1072,8 +1135,12 @@ export class InteropTransferRepository extends BaseRepository {
         'dstChain',
         eb.fn.countAll().as('count'),
         eb.fn.avg('duration').as('avgDuration'),
-        eb.fn.sum('srcValueUsd').as('srcValueSum'),
-        eb.fn.sum('dstValueUsd').as('dstValueSum'),
+        eb.fn
+          .sum(eb.cast<number>('srcValueUsd', 'double precision'))
+          .as('srcValueSum'),
+        eb.fn
+          .sum(eb.cast<number>('dstValueUsd', 'double precision'))
+          .as('dstValueSum'),
       ])
       .where('srcChain', 'is not', null)
       .where('dstChain', 'is not', null)
@@ -1144,7 +1211,7 @@ export class InteropTransferRepository extends BaseRepository {
         eb.fn.countAll().as('transferCount'),
         eb.fn.count('duration').as('transfersWithDurationCount'),
         eb.fn.sum('duration').as('totalDurationSum'),
-        sql<number>`COALESCE(SUM(GREATEST("srcValueUsd", "dstValueUsd")), 0)`.as(
+        sql<number>`COALESCE(SUM(GREATEST("srcValueUsd", "dstValueUsd")::double precision), 0)`.as(
           'volume',
         ),
       ])
@@ -1268,7 +1335,7 @@ export class InteropTransferRepository extends BaseRepository {
               COALESCE(t."srcTime", t."timestamp"),
               -t."srcRawAmount",
               t."srcWasBurned",
-              t."srcValueUsd"
+              t."srcValueUsd"::double precision
             ),
             (
               t."dstChain",
@@ -1276,7 +1343,7 @@ export class InteropTransferRepository extends BaseRepository {
               COALESCE(t."dstTime", t."timestamp"),
               t."dstRawAmount",
               t."dstWasMinted",
-              t."dstValueUsd"
+              t."dstValueUsd"::double precision
             )
         ) AS side("chain", "tokenAddress", "time", "change", "changed", "valueUsd")
         WHERE t."timestamp" >= ${from}

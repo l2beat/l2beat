@@ -131,6 +131,38 @@ Verify:
 5. From the repo root run \`cargo run --release --bin config\` to print the Ethereum DA range verification key hash and aggregation verification key hash.
 `
 
+const OP_SUCCINCT_V3143_STEPS = `
+Prepare:
+
+1. Install sp1 toolchain version \`v6.10.0\`: \`curl -L https://sp1up.succinct.xyz/ | bash\`, then \`sp1up -v v6.10.0\`.
+2. Install docker https://docs.docker.com/get-started/get-docker/.
+3. Install \`clang\` / \`libclang\`, \`make\` and Go, required by the host-side vkey printing command.
+
+Verify:
+
+1. Checkout the correct tag in [succinctlabs/op-succinct](https://github.com/succinctlabs/op-succinct) repo: \`git checkout v3.14.3\`. Commit hash should be \`ed2c54d901c95f5a9cefa9ca7927941b1726f2af\`.
+2. Make sure docker is running: \`docker ps\`.
+3. Reproducibly rebuild the Ethereum DA range ELF from source: from \`programs/range/ethereum\` run \`cargo prove build --elf-name range-elf-embedded --docker --tag v6.10.0 --output-directory ../../../elf\`. Its SHA-256 should be \`5cdc0d15f52a4674d5ef1e41cae5258ed250fd2603c672069bdc45ac98a68c50\`.
+4. Reproducibly rebuild the aggregation ELF from source: from \`programs/aggregation\` run \`cargo prove build --elf-name aggregation-elf --docker --tag v6.10.0 --output-directory ../../elf\`. Its SHA-256 should be \`19c6b75efc0ee368a28dcb28bf85a3dd9feba133041b89e4c3d6b2d93d932b02\`.
+5. From the repo root run \`cargo run --release --bin config\` to print the Ethereum DA range verification key hash and aggregation verification key hash.
+`
+
+const CELO_OP_SUCCINCT_V220_STEPS = `
+Prepare:
+
+1. Install sp1 toolchain version \`v6.10.0\`: \`curl -L https://sp1up.succinct.xyz/ | bash\`, then \`sp1up -v v6.10.0\`.
+2. Install docker https://docs.docker.com/get-started/get-docker/.
+3. Install \`clang\` / \`libclang\`, \`make\` and Go, required by the host-side vkey printing command.
+
+Verify:
+
+1. Checkout the correct tag in [celo-org/op-succinct](https://github.com/celo-org/op-succinct) repo: \`git checkout celo/v2.2.0\`. Commit hash should be \`0da183b0d69207af19cfb2214554d53be1c9b5f2\`.
+2. Make sure docker is running: \`docker ps\`.
+3. Reproducibly rebuild the EigenDA range ELF from source: from \`programs/range/eigenda\` run \`cargo prove build --elf-name eigenda-range-elf-embedded --docker --tag v6.10.0 --output-directory ../../../elf\`. Its SHA-256 should be \`0fb3b74c2bbe4d5b2d2f9bb6062c1a05283d8d7a4bbfe648f406dc13ddfbadd6\`, the same as the ELF committed in the release.
+4. Reproducibly rebuild the aggregation ELF from source: from \`programs/aggregation\` run \`cargo prove build --elf-name aggregation-elf --docker --tag v6.10.0 --output-directory ../../elf\`. Its SHA-256 should be \`39c255f50f0e91f5199347c3549df4b292793d8d669f9c55c5b3b91a3b38a9fd\`, the same as the ELF committed in the release.
+5. From the repo root run \`cargo run --bin config --release --features eigenda\` to print the range verification key hash and the aggregation verification key hash.
+`
+
 const PESSIMISTIC_PROG = (version: string) => ({
   title: `Pessimistic program of agglayer ${version}`,
   description:
@@ -459,6 +491,20 @@ Verify:
 4. From the \`op-succinct\` dir run \`cargo run --bin config --release --features eigenda\` to print the verification key hashes.
     `,
   },
+  '0x006e44fdc80f40316d3ac6d7b09a8675996a9f54c18fd1d290c5026d86544850': {
+    ...OP_SUCCINCT_FDP_AGG_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/aggregation',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
+  },
+  '0x543e17e82c4bf2064558a6c56d7e373e6fcb824900c9816d53272ca32b321746': {
+    ...OP_SUCCINCT_FDP_RANGE_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/range/eigenda',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
+  },
   '0x0061b26157718f96a20ea50c52a485dea3b6967139328dc7e07fece56f557bda': {
     ...OP_SUCCINCT_FDP_AGG_EIGENDA('v3.4.1-rise.7'), // Rise
     programUrl:
@@ -527,6 +573,14 @@ Verify:
     verificationStatus: 'successful',
     verificationSteps: OP_SUCCINCT_V3141_STEPS,
   },
+  '0x0014f8323d9960173711ccef45d3b3aeddc7aa3fc1db9cdb978625bd5bbaf127': {
+    ...OP_SUCCINCT_AGG_BLOBS,
+    proverSystemProject: ProjectId('sp1hypercube'),
+    programUrl:
+      'https://github.com/succinctlabs/op-succinct/tree/v3.14.3/programs/aggregation',
+    verificationStatus: 'successful',
+    verificationSteps: OP_SUCCINCT_V3143_STEPS,
+  },
   '0x490685ea27adbbb83301073734f40a5656c984fe352359d54dd637e828e66872': {
     ...OP_SUCCINCT_RANGE_BLOBS,
     programUrl:
@@ -577,6 +631,14 @@ Verify:
     proverSystemProject: ProjectId('sp1hypercube'),
     verificationStatus: 'successful',
     verificationSteps: OP_SUCCINCT_V3141_STEPS,
+  },
+  '0x6b44a1ac3684125e6912a8025753526067d4d7524da7400141b8d61c79d1eb1d': {
+    ...OP_SUCCINCT_RANGE_BLOBS,
+    programUrl:
+      'https://github.com/succinctlabs/op-succinct/tree/v3.14.3/programs/range/ethereum',
+    proverSystemProject: ProjectId('sp1hypercube'),
+    verificationStatus: 'successful',
+    verificationSteps: OP_SUCCINCT_V3143_STEPS,
   },
   '0x00d9be2980d484ba29aaa1e0d27648b8182df8616a4ec85c3c2b528b29d1a085': {
     ...OP_SUCCINCT_LITE_AGG_BLOBS,
@@ -2160,6 +2222,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
         'common/programHashes/2571508110958925737463010241874806654058743535666147712534445437599630018294.md',
       ),
     },
+  '2154850070971689496993993857683666895385615703841223453237288966161254412130':
+    {
+      ...SHARP_AGG('stwo'),
+      verificationStatus: 'notVerified',
+    },
   '1701025211190912681772481128523426351562426117847395998223683709327746845867':
     {
       ...SHARP_AGG('stwo'),
@@ -2235,6 +2302,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       verificationSteps: readMarkdown(
         'common/programHashes/2733003247060056328192560178934419513655729851806095615814023997114795707702.md',
       ),
+    },
+  '1126902664320542508177912213368247992055704214727318109842834788788517774212':
+    {
+      ...STARKNET_OS,
+      verificationStatus: 'notVerified',
     },
   '918745833886511857768061986591752808672496300091957204265383861063635175685':
     {
@@ -2679,6 +2751,19 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       'common/programHashes/0x031ac6f15c19010da258f5cb633ef6ca9318c2d0f244bea6b2045ce6b790e1df.md',
     ),
   },
+  // SUPER_CANNON_KONA (game type 9) prestate set by Upgrade 21 (OPCM 9.0.3).
+  // Reproduced via kona Docker build, tag kona-client/v1.9.0 (commit 1286a886).
+  '0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9': {
+    title: 'OP Kona interop absolute prestate v1.9.0 (cannon64-kona-interop)',
+    description:
+      'A commitment to the initial state of the OP stack fault proof program of Kona client, in the interop variant run by the super fault dispute game (respected game type 9).',
+    programUrl:
+      'https://github.com/ethereum-optimism/optimism/tree/kona-client/v1.9.0/rust/kona',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x03e5a54835d39c1d83b198314473e1f111c3539c04f65c3e8a9b8ccebe3737c9.md',
+    ),
+  },
   '0x0337ecb3604c0b40c352e0c7711beb17a212d583f4fe956fd8d66e29ad5f9025': {
     title: 'OP Kona absolute prestate v1.6.0-rc.2 (cannon64)',
     description:
@@ -2762,6 +2847,10 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   },
   '0xe01fc6daa6f80128ffd381ffef639c7b1531b21406e3f3bfbbd09f3920f63f98': {
     title: 'Appchain TEE Enclave hash',
+    verificationStatus: 'notVerified',
+  },
+  '0xd43fd2303ff1b4f3a5089cab49482b6ace29c16b5830943828f531d533b5844e': {
+    title: 'Appchain CAS TEE Enclave hash',
     verificationStatus: 'notVerified',
   },
   '0x583e7aa038d9dbd6ac02ff85270ad47c76b68899886f63563c59e7e1589d2145': {

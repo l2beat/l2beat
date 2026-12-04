@@ -1,8 +1,16 @@
 import { expect } from 'earl'
 
-import { unifyPercentagesAsIntegers } from './math'
+import { median, unifyPercentagesAsIntegers } from './math'
 
 describe('math', () => {
+  describe(median.name, () => {
+    it('takes the middle value, or the mean of the middle two', () => {
+      expect(median([3, 1, 2])).toEqual(2)
+      expect(median([4, 1, 3, 2])).toEqual(2.5)
+      expect(median([])).toEqual(undefined)
+    })
+  })
+
   describe(unifyPercentagesAsIntegers.name, () => {
     it('works for four parts', () => {
       expect(

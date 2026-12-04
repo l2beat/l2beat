@@ -1,7 +1,7 @@
 import { assert, UnixTime } from '@l2beat/shared-pure'
-import type { Indexer } from '@l2beat/uif'
 import { DailyIndexer } from '../../tools/DailyIndexer'
 import { HourlyIndexer } from '../../tools/HourlyIndexer'
+import type { Indexer } from '../../tools/uif/Indexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { PrivacyAnonymitySetIndexer } from './indexers/PrivacyAnonymitySetIndexer'

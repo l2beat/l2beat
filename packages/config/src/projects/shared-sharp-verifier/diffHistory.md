@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xaf90b99d2a542ee9e2164ebd90f8188ac2a12e62
+
+# Diff at Mon, 30 Nov 2026 09:31:14 GMT:
+
+- id: 950c57fb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1794320603
+- current timestamp: 1796030873
+
+## Description
+
+Old referenced sharp verifier expired and cannot be used anymore.
+
+## Watched changes
+
+```diff
+    contract SHARPVerifier (eth:0x91C57B64738b80f4494d83b485AD3f9C0f95E2A3) [shared-sharp-verifier/SHARPVerifier] {
+    +++ description: Immutable GPS statement verifier shared by Starknet and other StarkWare systems. It verifies a STARK proof of the exact Cairo bootloader stored onchain, forces the bootloader configuration into public memory, and registers a fact for every bootloader task. A fact is also considered valid when it exists in the time-limited reference fact registry.
++++ description: Once a referral to a verifier expires, its entry has to be removed from the all Starkware verifiers' zk catalog pages. Note that if an upstream verifier is already expired, then the current one is not reachable and could be ignored.
++++ severity: MEDIUM
+      values.referralHasExpired:
+-        false
++        true
+    }
+```
+
 Generated with discovered.json: 0x116544875489a61f1dd1306f08ae359095b11770
 
 # Diff at Tue, 10 Nov 2026 14:27:08 GMT:

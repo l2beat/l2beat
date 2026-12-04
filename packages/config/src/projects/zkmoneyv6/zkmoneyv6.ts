@@ -11,6 +11,11 @@ import { utils } from 'ethers'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
+import {
+  definePrivacyExitWindow,
+  PRIVACY_EXIT_WINDOW,
+  PRIVACY_REPRODUCIBILITY,
+} from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -23,6 +28,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyV6Adversaries } from './adversaries'
+import { zkMoneyV6RiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zkmoneyv6')
 
@@ -448,22 +454,34 @@ export const zkmoneyv6: BaseProject = {
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: {
-      value: 'Infinite',
-      sentiment: 'good',
-      orderHint: Number.MAX_SAFE_INTEGER,
-      description: 'The escrow and the approved enclave image are immutable.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "Aztec Labs' deployer EOA can bless new code for future deposit addresses at once, which reaches only deposits made after it.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The Desktop release has no updater, so its code changes only when the user installs another.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. With Aztec Labs gone, a user has to host and register one themselves.',
       },
-    },
+    }),
     reproducibility: {
-      value: 'Partially reproducible',
-      sentiment: 'warning',
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them. The resolver and account services are unpublished. The hosted wallet runs a build absent from the public source.',
+        'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
@@ -472,7 +490,7 @@ export const zkmoneyv6: BaseProject = {
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
     adversaries: zkMoneyV6Adversaries,
-    riskSummary: readProjectMarkdown('zkmoneyv6', 'riskSummary'),
+    riskSummary: zkMoneyV6RiskSummary,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'zkmoneyv6',

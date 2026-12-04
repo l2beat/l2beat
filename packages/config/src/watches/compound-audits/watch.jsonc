@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/compound-finance/compound-governance/tree/main/audit
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "compound-finance/compound-governance",
+        "branch": "main",
+        "path": "audit",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

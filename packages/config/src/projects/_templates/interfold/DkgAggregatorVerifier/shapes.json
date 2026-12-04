@@ -40,5 +40,23 @@
     "address": "eth:0xBb643dC305794364E435C883B6DC1E7666dA4fEc",
     "chain": "ethereum",
     "blockNumber": 26204316
+  },
+  "DkgAggregatorVerifier_2026-11-30_1401": {
+    "hash": "0x63cc26ed041e145fc54738c163f76b79a15dbc8351d2ffba6926bd1f19c56789",
+    "address": "eth:0x1401edcD846d173822E007404F880d91F898FE53",
+    "chain": "ethereum",
+    "blockNumber": 26541519
+  },
+  "DkgAggregatorVerifier_2026-11-30_52D8": {
+    "hash": "0xfb3500de6670fa7946c2b4e830df2fc4c41dda196e3b9b5c6d5d1a9931598e2f",
+    "address": "eth:0x52D8D0Aa6934363750C8eE31F882bfEC84878564",
+    "chain": "ethereum",
+    "blockNumber": 26541519
+  },
+  "DkgAggregatorVerifier_2026-11-30_0C2D": {
+    "hash": "0xf032e4172b8a683af6ec02e24f75b129ee85cd87a88f0d676a0e808c82b027e4",
+    "address": "eth:0x0C2DAd644A1648a9BB68C5aeA2d030A6Cd14A7F3",
+    "chain": "ethereum",
+    "blockNumber": 26541519
   }
 }

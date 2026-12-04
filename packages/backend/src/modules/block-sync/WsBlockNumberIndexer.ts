@@ -1,7 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
-import { RootIndexer } from '@l2beat/uif'
 import { type RawData, WebSocket } from 'ws'
 import { NewHeadsEvent } from '../../tools/types'
+import { RootIndexer } from '../../tools/uif/indexers/RootIndexer'
 
 export class WsBlockNumberIndexer extends RootIndexer {
   private blockNumber = 0

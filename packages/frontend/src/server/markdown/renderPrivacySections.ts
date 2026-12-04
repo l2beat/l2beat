@@ -1,3 +1,4 @@
+// biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
 import type {
   PrivacyAdversary,
   PrivacyAdversaryCell,
@@ -10,10 +11,12 @@ import isEqual from 'lodash/isEqual'
 import type { PrivacyAdversariesSectionProps } from '~/components/projects/sections/privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyExitWindowSectionProps } from '~/components/projects/sections/privacy/PrivacyExitWindowSection'
 import {
   getExposure,
   getExposureNote,
   getPrivacyAdversaryDescription,
+  getPrivacyAdversaryWho,
   PRIVACY_ADVERSARIES_TOOLTIP,
   PRIVACY_EXPOSURE_LABEL,
   PRIVACY_INTERIOR_LABEL,
@@ -25,6 +28,7 @@ import {
   getUncoveredAdversaries,
   getWaitInstruction,
 } from '~/pages/privacy/adviceUi'
+import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
   formatBucketLabel,
   getPrivacyAssetsTotals,
@@ -95,9 +99,10 @@ function renderReferenceApps(app: PrivacyReferenceApp) {
       ? `${delivery.check.label}: ${delivery.check.value}`
       : delivery.check.label)
   const deliveryMeta = [
-    `${delivery.kind.label}: ${delivery.kind.description}`,
-    `${delivery.source.label}: ${delivery.source.description}`,
-    delivery.rebuild && link(REFERENCE_APP.rebuildLink, delivery.rebuild),
+    ...delivery.parts.flatMap((part) => [
+      `${part.label}: ${part.description}`,
+      part.href && link(REFERENCE_APP.rebuildLink, part.href),
+    ]),
     check,
   ]
   return joinBlocks([
@@ -140,7 +145,7 @@ function renderAdversary(
   return joinBlocks([
     heading(level, adversary.label),
     withSentiment(cell.value, cell.sentiment),
-    `**Who:** ${adversary.description} Examples: ${adversary.examples}`,
+    `**Who:** ${getPrivacyAdversaryWho(adversary)}`,
     getPrivacyAdversaryDescription(cell),
     cell.interior
       ? baseline?.interior
@@ -184,6 +189,24 @@ export function renderPrivacyAdvice({
     uncovered.length > 0
       ? `**${ADVICE.uncoveredLabel}:** ${uncovered.map((adversary) => adversary.label).join(', ')}.`
       : '',
+  ])
+}
+
+/**
+ * Each channel's window. The walkaway test stays with the summary, which
+ * already explains it.
+ */
+export function renderPrivacyExitWindow({
+  exitWindow,
+}: Pick<PrivacyExitWindowSectionProps, 'exitWindow'>) {
+  return joinBlocks([
+    `${EXIT_WINDOW.intro} ${link(EXIT_WINDOW.methodologyLink, EXIT_WINDOW.methodologyHref)}`,
+    bulletList(
+      EXIT_WINDOW.channels.map(({ id, label }) => {
+        const channel = exitWindow.channels[id]
+        return `**${label}:** ${withSentiment(channel.value, channel.sentiment)}. ${channel.description}`
+      }),
+    ),
   ])
 }
 

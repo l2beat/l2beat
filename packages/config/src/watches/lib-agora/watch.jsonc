@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/voteagora/agora-governor/tree/master/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "voteagora/agora-governor",
+        "branch": "master",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

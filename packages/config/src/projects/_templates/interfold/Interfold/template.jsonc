@@ -85,7 +85,7 @@
       "severity": "HIGH"
     },
     "MAX_COMMITTEE_SIZE": {
-      "description": "Committee size of the compiled-in active BFV configuration; the matching decryption threshold is a constant of the ActiveCryptoConfig library in the verified source and is not readable onchain.",
+      "description": "Members of the largest committee size the compiled-in BFV configurations support. Governance enables each size by setting its threshold.",
       "type": "RISK_PARAMETER"
     },
     "committeeMembersMinimum": {
@@ -115,10 +115,19 @@
         "args": [2, 1]
       }
     },
+    "committeeMembersLarge": {
+      "description": "Members of a Large committee (CommitteeSize 3), 0 while governance has not enabled it. The compiled-in key-reconstruction threshold for this size is 23.",
+      "type": "RISK_PARAMETER",
+      "handler": {
+        "type": "call",
+        "method": "function committeeThresholds(uint8 size, uint256 index) view returns (uint32)",
+        "args": [3, 1]
+      }
+    },
     "committeeCapacityAlertSupported": {
-      "description": "Whether the compiled-in committee size matches the capacity alert's threshold. A false value requires reviewing that alert.",
-      "copy": "MAX_COMMITTEE_SIZE",
-      "edit": ["=", 19],
+      "description": "Whether the largest enabled committee has 19 members, the capacity alert's threshold. A false value requires reviewing that alert.",
+      "copy": "committeeMembersLarge",
+      "edit": ["=", 0],
       "type": "RISK_PARAMETER",
       "severity": "MEDIUM"
     },
@@ -130,8 +139,8 @@
         "method": "function committeeOwnerCapacity(uint256 timepoint) view returns (uint256)",
         "args": [281474976710655]
       },
-      // ActiveCryptoConfig fixes the current committee size at 19. The watched
-      // committeeCapacityAlertSupported field flags upgrades requiring a new threshold.
+      // Small (19 members) is the largest committee governance enabled. The watched
+      // committeeCapacityAlertSupported field flags a Large committee being enabled.
       "edit": ["<", 19],
       "type": "RISK_PARAMETER",
       "severity": "MEDIUM"
