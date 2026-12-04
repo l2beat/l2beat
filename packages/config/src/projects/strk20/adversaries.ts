@@ -154,7 +154,7 @@ export const strk20Adversaries = definePrivacyAdversaries({
       sentiment: 'bad',
       exposureShort:
         "The pool stores every user's viewing public key next to their address, so whoever breaks elliptic-curve cryptography recovers each viewing key and with it that user's whole history.",
-      exposureContinued: `The auditor key falls the same way from its onchain public key and opens every escrowed viewing key. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
+      exposureContinued: `Each auditor key falls the same way from its onchain public key and opens the viewing keys escrowed under it. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
