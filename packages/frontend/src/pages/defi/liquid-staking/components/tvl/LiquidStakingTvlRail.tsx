@@ -2,11 +2,27 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
 import { trackScrollFades } from '~/components/ScrollWithGradient'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CheckIcon } from '~/icons/Check'
+import type {
+  StakingCompanies,
+  StakingCompanyShare,
+} from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
+import {
+  COMPANY_COLOR,
+  getCompanyNote,
+  StakingCompaniesCredit,
+  StakingCompanyDetails,
+} from '../StakingCompanies'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -23,6 +39,7 @@ const ROW_GROUP =
 export function LiquidStakingTvlRail({
   layers,
   latest,
+  stakingCompanies,
   unit,
   visibleKeys,
   showAllSelected,
@@ -33,6 +50,8 @@ export function LiquidStakingTvlRail({
   layers: TvlLayer[]
   /** In ETH. */
   latest: CompleteTvlBreakdown | undefined
+  /** The largest stakers outside the protocols, part of Other stakers. */
+  stakingCompanies: StakingCompanies | undefined
   unit: ChartUnit
   visibleKeys: string[]
   showAllSelected: boolean
@@ -47,6 +66,13 @@ export function LiquidStakingTvlRail({
   const inChosenUnit = latest && inUnit(latest, unit)
   const protocolLayers = layers.filter((layer) => layer.role === 'protocol')
   const liquidColors = protocolLayers.slice(0, 3).map((layer) => layer.fill)
+  const companies =
+    latest && stakingCompanies
+      ? fitCompanies(
+          stakingCompanies.companies,
+          shareOf(latest.others, latest.staked) ?? 0,
+        )
+      : []
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
@@ -141,8 +167,9 @@ export function LiquidStakingTvlRail({
 
         {latest && (
           <ShareBar
-            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers`}
+            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companies.length > 0 ? `, of which ${companies.map((company) => `${company.name} ${formatPercent(company.share)}`).join(', ')}` : ''}`}
             layers={protocolLayers}
+            companies={companies}
             latest={latest}
             total={latest.staked}
           />
@@ -153,7 +180,13 @@ export function LiquidStakingTvlRail({
               no height of their own (basis 0), they never set it. */}
           <div
             ref={trackScrollFades}
-            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
+            className={cn(
+              ROW_GROUP,
+              'lg:flex-1 lg:basis-0',
+              // The companies under Other stakers take room the chart's
+              // height doesn't add, so the card grows to keep six rows.
+              companies.length > 0 ? 'lg:min-h-36' : 'lg:min-h-24',
+            )}
           >
             {protocolLayers.map(renderRow)}
           </div>
@@ -161,11 +194,42 @@ export function LiquidStakingTvlRail({
             className={cn(
               ROW_GROUP,
               'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
+              // In the two-column grid the companies stay under their row.
+              companies.length > 0 && 'md:max-lg:col-start-1 md:max-lg:flex',
             )}
           >
             {layers.filter((layer) => layer.role !== 'protocol').map(renderRow)}
+            {companies.length > 0 && (
+              <div
+                className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
+                aria-label="Largest companies among other stakers"
+              >
+                {companies.map((company) => (
+                  <ShareRow
+                    key={company.id}
+                    swatch={
+                      <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
+                    }
+                    label={<CompanyLabel company={company} />}
+                    value={
+                      inChosenUnit?.staked != null
+                        ? company.share * inChosenUnit.staked
+                        : null
+                    }
+                    unit={unit}
+                    share={formatPercent(company.share)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
+        {stakingCompanies && companies.length > 0 && (
+          <StakingCompaniesCredit
+            stakingCompanies={stakingCompanies}
+            className="mt-2"
+          />
+        )}
       </div>
     </div>
   )
@@ -190,18 +254,29 @@ function Heading({
   )
 }
 
-/** The protocols, then the other stakers, as shares of `total`. */
+/**
+ * The protocols, then the companies among the other stakers, then the rest
+ * of them, as shares of `total`.
+ */
 function ShareBar({
   label,
   layers,
+  companies = [],
   latest,
   total,
 }: {
   label: string
   layers: TvlLayer[]
+  /** As shares of `total`. */
+  companies?: CompanyShare[]
   latest: CompleteTvlBreakdown
   total: number
 }) {
+  const othersShare = shareOf(latest.others, total)
+  const companiesShare = companies.reduce(
+    (sum, company) => sum + company.share,
+    0,
+  )
   return (
     <div
       className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-surface-secondary"
@@ -215,11 +290,56 @@ function ShareBar({
           color={layer.fill}
         />
       ))}
+      {companies.map((company) => (
+        <Segment key={company.id} share={company.share} color={COMPANY_COLOR} />
+      ))}
       <Segment
-        share={shareOf(latest.others, total)}
+        share={
+          othersShare !== undefined ? othersShare - companiesShare : undefined
+        }
         color={OTHER_STAKED_COLOR}
       />
     </div>
+  )
+}
+
+interface CompanyShare extends StakingCompanyShare {
+  /** Of the ETH staked, cut to the room the other stakers leave. */
+  share: number
+}
+
+/**
+ * The largest first, each cut to the room still left among the other
+ * stakers, as their data and ours are not read at the same moment.
+ */
+function fitCompanies(
+  companies: StakingCompanyShare[],
+  room: number,
+): CompanyShare[] {
+  const fitted: CompanyShare[] = []
+  let left = room
+  for (const company of companies) {
+    if (left <= 0) break
+    const share = Math.min(company.stakedEthShare, left)
+    fitted.push({ ...company, share })
+    left -= share
+  }
+  return fitted
+}
+
+/** The name, with what it is and how it is counted in a tooltip. */
+function CompanyLabel({ company }: { company: CompanyShare }) {
+  const note = getCompanyNote(company)
+  return (
+    <Tooltip>
+      <TooltipTrigger className="truncate text-left">
+        {company.name}
+        {note && <span className="font-normal"> {note}</span>}
+      </TooltipTrigger>
+      <TooltipContent className="max-w-72">
+        <StakingCompanyDetails company={company} share={company.share} />
+      </TooltipContent>
+    </Tooltip>
   )
 }
 

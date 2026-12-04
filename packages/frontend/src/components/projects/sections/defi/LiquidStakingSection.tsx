@@ -22,6 +22,7 @@ import {
   getLiquidStakingStatColumns,
   TVL_COLUMN_ID,
 } from '~/pages/defi/liquid-staking/components/liquidStakingColumns'
+import { StakingCompaniesSummary } from '~/pages/defi/liquid-staking/components/StakingCompanies'
 import {
   ETH_STAKED_TOOLTIP,
   formatEthStaked,
@@ -96,6 +97,7 @@ const initialSorting: SortingState = [{ id: TVL_COLUMN_ID, desc: true }]
 export function LiquidStakingSection({
   entries,
   ethStaked,
+  stakingCompanies,
   ...sectionProps
 }: LiquidStakingSectionProps) {
   const [sorting, setSorting] = useState<SortingState>(initialSorting)
@@ -150,6 +152,12 @@ export function LiquidStakingSection({
             </Tooltip>
           </span>
         </div>
+      )}
+      {stakingCompanies && (
+        <StakingCompaniesSummary
+          stakingCompanies={stakingCompanies}
+          className="mb-4"
+        />
       )}
       <BasicTable table={table} compact />
       <CompareProjectsLink
