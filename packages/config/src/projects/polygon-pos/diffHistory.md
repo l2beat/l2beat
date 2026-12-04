@@ -1,3 +1,40 @@
+Generated with discovered.json: 0xe314ba4b277a1b8097f19c319911a83df30c3f37
+
+# Diff at Thu, 03 Dec 2026 13:30:21 GMT:
+
+- id: f8e05a7e
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1795438946
+- current timestamp: 1796304023
+
+## Description
+
+PolygonMultisig2, which maps root tokens to child tokens, lost a signer and is now 4 of 12.
+
+Governance lowered the StakeManager checkpoint reward from 64,500 to 35,000 POL.
+
+## Watched changes
+
+```diff
+    contract PolygonMultisig2 (eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4) [GnosisSafe] {
+    +++ description: None
+      values.$members.10:
+-        "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277"
+      values.multisigThreshold:
+-        "4 of 13 (31%)"
++        "4 of 12 (33%)"
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x5e3Ef299fDDf15eAa0432E6e66473ace8c13D908) [polygon-pos/StakeManager] {
+    +++ description: Manages the validator set, stakes and rewards. The RootChain uses it to check that each checkpoint is signed by more than 2/3 of the stake.
+      values.CHECKPOINT_REWARD:
+-        "64500000000000000000000"
++        "35000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0xa7ce0d2568266968e6dedb83532ccbd6e7fdf19e
 
 # Diff at Mon, 23 Nov 2026 13:15:15 GMT:

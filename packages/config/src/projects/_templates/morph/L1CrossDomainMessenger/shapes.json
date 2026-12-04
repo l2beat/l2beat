@@ -3,5 +3,11 @@
     "hash": "0xa9970d78ff281a8a07d08c5be88cdd0c2ec926c46e6f34509a67a27df762ffdf",
     "address": "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9",
     "blockNumber": 24147273
+  },
+  "L1CrossDomainMessenger_rateLimit": {
+    "hash": "0x71cc358742162069e05184710bc9770b5c466597c285af28d957be8bda2edc60",
+    "address": "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B",
+    "chain": "ethereum",
+    "blockNumber": 26549858
   }
 }

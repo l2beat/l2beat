@@ -1,6 +1,6 @@
 {
   "name": "polygon-pos",
-  "timestamp": 1795438946,
+  "timestamp": 1796304023,
   "configHash": "0x1b28d8b3c1c0a90ff0ab1bb0a4d07259a315677d494d34d84e6081ac2d0b38d9",
   "entries": [
     {
@@ -189,7 +189,7 @@
       "sinceBlock": 10167763,
       "values": {
         "$immutable": true,
-        "counter": 3218731,
+        "counter": 3221805,
         "isOwner": false,
         "owner": "eth:0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
         "REGISTRATIONS": [
@@ -539,7 +539,6 @@
           "eth:0xFAc88BB6229F47A31A78F0Ba91E5a541Cb1866a3",
           "eth:0xb20d2bA1C74744a0Df7852f62BF802AbC8e4d91E",
           "eth:0xc1bb11e60Dbd9817F34b5E7AfE39F2B3adDfA83E",
-          "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277",
           "eth:0x10cb290Fc4a5473460572ECF67B4C0cf06Da99A3",
           "eth:0x803B74766D8f79195D4DaeCF6f2aac31Dba78F25"
         ],
@@ -547,8 +546,8 @@
         "domainSeparator": "0x9fb8e0882de32a1835200cbaef3ed35f229a6bc7877fba2e41395056ca241987",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "4 of 13 (31%)",
-        "nonce": 844,
+        "multisigThreshold": "4 of 12 (33%)",
+        "nonce": 847,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -687,11 +686,6 @@
       "proxyType": "EOA"
     },
     {
-      "address": "eth:0x54DFA4B635E7eB98515fEBA81d360A3871739277",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "address": "eth:0x573D7a729cfcF20B81D70732d625Ae31549B8b91",
       "type": "EOA",
       "proxyType": "EOA"
@@ -782,16 +776,16 @@
           ]
         ],
         "$upgradeCount": 11,
-        "CHECKPOINT_REWARD": "64500000000000000000000",
+        "CHECKPOINT_REWARD": "35000000000000000000000",
         "checkPointBlockInterval": 5120,
         "checkpointRewardDelta": 10,
-        "currentEpoch": 117721,
+        "currentEpoch": 118683,
         "currentValidatorSetSize": 100,
-        "currentValidatorSetTotalStake": "3812742580983339762657290377",
+        "currentValidatorSetTotalStake": "3804354860906160973627149213",
         "delegationEnabled": true,
         "delegatorsReward": [0, 0, 0, 0],
         "dynasty": 80,
-        "epoch": 117721,
+        "epoch": 118683,
         "eventsHub": "eth:0x6dF5CB08d3f0193C768C8A01f42ac4424DC5086b",
         "getRegistry": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
         "governance": "eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48",
@@ -817,20 +811,20 @@
         "proxyType": 2,
         "registry": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
         "rewardDecreasePerCheckpoint": 30,
-        "rewardPerStake": "3659959256537363123260170",
+        "rewardPerStake": "3675102288493919208830793",
         "rootChain": "eth:0x86E4Dc95c7FBdBf52e33D563BbDB00823894C287",
         "signerUpdateLimit": 100,
         "token": "eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
         "tokenMatic": "eth:0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0",
         "totalHeimdallFee": "18541720449428901681108",
         "totalRewards": "201179489204211582010647007",
-        "totalRewardsLiquidated": "174172543106353904434935380",
+        "totalRewardsLiquidated": "176461998869762313767784498",
         "totalStaked": "11779586975385697569302547",
         "validatorPass": "eth:0x938529C189525e9a03c66C417D337BE9B5762bA4",
         "validatorReward": [0, 0, "1081182134824116177126", 0],
         "validatorShareFactory": "eth:0xc4FA447A0e77Eff9717b09C057B40570813bb642",
         "validatorState": {
-          "amount": "3812742580983339762657290377",
+          "amount": "3804354860906160973627149213",
           "stakerCount": 100
         },
         "validatorThreshold": 105,
@@ -1042,7 +1036,7 @@
       "sinceTimestamp": 1590849960,
       "sinceBlock": 10167725,
       "values": {
-        "_nextHeaderBlock": 1177210000,
+        "_nextHeaderBlock": 1186830000,
         "$immutable": false,
         "$implementation": "eth:0x536c55cFe4892E581806e10b38dFE8083551bd03",
         "CHAINID": 137,
@@ -1051,8 +1045,8 @@
           "_registry": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
           "_heimdallId": "heimdall-137"
         },
-        "currentHeaderBlock": 1177200000,
-        "getLastChildBlock": 97821605,
+        "currentHeaderBlock": 1186820000,
+        "getLastChildBlock": 98397861,
         "heimdallId": "0xd982b078cdb2c4f7afb14b52c5127dd9206472cebd6e13a45f50c113cb9401af",
         "implementation": "eth:0x536c55cFe4892E581806e10b38dFE8083551bd03",
         "isOwner": false,
@@ -1302,7 +1296,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 8 (25%)",
-        "nonce": 55,
+        "nonce": 56,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -4482,7 +4476,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "5 of 9 (56%)",
-        "nonce": 245,
+        "nonce": 246,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -5686,8 +5680,8 @@
     "polygonposbridge/ValidatorShareFactory": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
-  "usedBlockNumbers": { "ethereum": 26478005 },
-  "permissionsConfigHash": "0x09614c60c3191e16ece3769d5b788b7f618ac2c09e80aaab97e97ad63c2ef4e2",
+  "usedBlockNumbers": { "ethereum": 26549874 },
+  "permissionsConfigHash": "0x0c071ad59b4645b8491ad84f035ceaa7c2944e811ce669862c230250fecd5773",
   "permissions": {
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [
