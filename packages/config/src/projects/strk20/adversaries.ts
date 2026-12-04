@@ -153,8 +153,9 @@ export const strk20Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the auditor key from its onchain public key, and with it every escrowed viewing key and the whole history.',
-      exposureContinued: `Channel keys and note contents use the same elliptic-curve encryption. ${S.walletSignatureAccounts()}`,
+        "Whoever breaks elliptic-curve cryptography recovers each user's viewing key from the public key the pool stores beside their address, which opens their whole history.",
+      exposureContinued:
+        "The viewing key decrypts incoming channels and recomputes outgoing channels and nullifiers, which reveal counterparties, amounts, tokens and spends. It also recomputes each shadow account's commitment, which ties that account to the user's address.",
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -164,14 +165,22 @@ export const strk20Adversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'Stark-curve ECDH encryption of channel and note data',
-          url: SDK + 'utils/encryptions.ts',
+          title: 'A viewing public key is stored for each user address',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L315-L357',
         },
         {
-          title: 'Viewing key escrowed under the onchain auditor public key',
-          url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
+          title:
+            "The channel key is encrypted to the recipient's viewing public key",
+          url: SNP + 'packages/privacy/src/utils.cairo#L187-L200',
         },
-        { title: 'Auditor public key in pool storage', url: POOL },
+        {
+          title: 'Channel keys and outgoing channels hash the viewing key',
+          url: SNP + 'packages/privacy/src/hashes.cairo#L119-L148',
+        },
+        {
+          title: 'Nullifiers hash the owner viewing key',
+          url: SNP + 'packages/privacy/src/hashes.cairo#L229-L236',
+        },
       ],
     },
   },
