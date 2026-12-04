@@ -153,8 +153,8 @@ export const strk20Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the auditor key from its onchain public key, and with it every escrowed viewing key and the whole history.',
-      exposureContinued: `The pool also stores each user's viewing public key next to their address, so every viewing key can be recovered without the auditor key. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
+        "The pool stores every user's viewing public key next to their address, so whoever breaks elliptic-curve cryptography recovers each viewing key and with it that user's whole history.",
+      exposureContinued: `The auditor key falls the same way from its onchain public key and opens every escrowed viewing key. Amounts and tokens are hidden under channel keys, which are encrypted to the recipient's viewing public key. ${S.walletSignatureAccounts()}`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -164,12 +164,12 @@ export const strk20Adversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'Viewing key escrowed under the onchain auditor public key',
-          url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
-        },
-        {
           title: 'A viewing public key is stored for each user address',
           url: SNP + 'packages/privacy/src/privacy.cairo#L315-L357',
+        },
+        {
+          title: 'Viewing key escrowed under the onchain auditor public key',
+          url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
         },
         {
           title:
