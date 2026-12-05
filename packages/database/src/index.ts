@@ -43,6 +43,8 @@ export {
 export type { BlobFeeHourlyRecord } from './repositories/BlobFeeHourlyRepository'
 export type { BlobFeeRecord } from './repositories/BlobFeeRepository'
 export type { BlobRecord } from './repositories/BlobsRepository'
+export type { ChainBlockRecord } from './repositories/ChainBlockRepository'
+export type { ChainHeadRecord } from './repositories/ChainHeadRepository'
 export type {
   ChainApi,
   ChainRecord,
