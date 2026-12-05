@@ -7,6 +7,7 @@ import type {
 import type { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import mapValues from 'lodash/mapValues'
 import type { ProjectIconListItem } from '~/components/ProjectIconList'
+import { PARTIES } from '~/components/parties/partiesUi'
 import type { ProjectLink } from '~/components/projects/links/types'
 import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
@@ -384,6 +385,18 @@ export async function getPrivacyProjectEntry(
       referenceApp,
     },
   })
+
+  // Prototype: the five parties of the rosette proposal, above today's adversaries.
+  if (details.parties) {
+    sections.splice(adversariesSectionIndex, 0, {
+      type: 'PartiesSection',
+      props: {
+        id: PARTIES.sectionId,
+        title: PARTIES.title,
+        parties: details.parties,
+      },
+    })
+  }
 
   return {
     id: details.id,

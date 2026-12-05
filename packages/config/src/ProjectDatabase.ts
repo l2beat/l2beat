@@ -56,6 +56,7 @@ const schema = {
 
   interopConfig: 'TEXT',
   privacyInfo: 'TEXT',
+  parties: 'TEXT',
   defiInfo: 'TEXT',
   liquidStaking: 'TEXT',
   externalDependencies: 'TEXT',

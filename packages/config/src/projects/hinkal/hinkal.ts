@@ -25,6 +25,7 @@ import {
   hinkalAdversaries,
   REFERENCE_APP,
 } from './adversaries'
+import { hinkalParties } from './parties'
 import { hinkalRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('hinkal')
@@ -231,6 +232,9 @@ export const hinkal: BaseProject = {
       },
     ],
   },
+  parties: hinkalParties({
+    upgradeDelay: formatSeconds(timelockDelay, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,

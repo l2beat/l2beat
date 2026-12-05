@@ -23,6 +23,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { privacyBoostAdversaries } from './adversaries'
+import { privacyBoostParties } from './parties'
 import { privacyBoostRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('privacy-boost')
@@ -367,6 +368,7 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
+  parties: privacyBoostParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

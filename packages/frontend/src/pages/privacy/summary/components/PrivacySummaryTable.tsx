@@ -7,6 +7,8 @@ import {
 import { useMemo } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
+import { PartiesCell } from '~/components/parties/PartiesCell'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { BasicTable } from '~/components/table/BasicTable'
 import {
   ProjectNameCell,
@@ -139,6 +141,24 @@ function getColumns(anonymitySetTooltip: string | undefined) {
         },
       },
     ),
+    // Prototype of the rosette proposal, beside today's rosette for comparison.
+    columnHelper.display({
+      id: 'parties',
+      header: PARTIES.rosetteTitle,
+      cell: (ctx) =>
+        ctx.row.original.parties ? (
+          <PartiesCell
+            parties={ctx.row.original.parties}
+            href={ctx.row.original.href}
+          />
+        ) : (
+          <NoDataBadge />
+        ),
+      meta: {
+        align: 'center',
+        tooltip: PARTIES.tooltip,
+      },
+    }),
     ...withChangeSort(
       columnHelper,
       columnHelper.accessor('totalValueLockedUsd', {

@@ -28,6 +28,7 @@ import type { ScalingProject } from '../../internalTypes'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { payyAdversaries } from './adversaries'
+import { payyParties } from './parties'
 import { payyRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('payy')
@@ -256,6 +257,7 @@ export const payy: ScalingProject = {
       multisigStats: discovery.getMultisigStats('PayyMultisig'),
     }),
   },
+  parties: payyParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

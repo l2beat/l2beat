@@ -8,6 +8,8 @@ import type {
 } from '@l2beat/config'
 import compact from 'lodash/compact'
 import isEqual from 'lodash/isEqual'
+import { PARTIES } from '~/components/parties/partiesUi'
+import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdversariesSectionProps } from '~/components/projects/sections/privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
@@ -206,6 +208,26 @@ export function renderPrivacyExitWindow({
         const channel = exitWindow.channels[id]
         return `**${label}:** ${withSentiment(channel.value, channel.sentiment)}. ${channel.description}`
       }),
+    ),
+  ])
+}
+
+/** Each party with its verdict, then one line per verb. */
+export function renderParties({
+  parties,
+}: Pick<PartiesSectionProps, 'parties'>) {
+  return joinBlocks([
+    PARTIES.intro,
+    bulletList(
+      parties.slices.map((slice) =>
+        [
+          `**${slice.label}:** ${withSentiment(slice.value, slice.sentiment)}.`,
+          ...slice.cells.map(
+            (cell) =>
+              `${PARTIES.verbs[cell.verb]}: ${withSentiment(cell.text, cell.sentiment)}`,
+          ),
+        ].join(' '),
+      ),
     ),
   ])
 }

@@ -28,6 +28,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyV6Adversaries } from './adversaries'
+import { zkmoneyv6Parties } from './parties'
 import { zkMoneyV6RiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zkmoneyv6')
@@ -391,6 +392,7 @@ export const zkmoneyv6: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zkmoneyv6Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
