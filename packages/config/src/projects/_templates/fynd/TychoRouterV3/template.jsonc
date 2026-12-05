@@ -1,0 +1,57 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TychoRouterV3",
+  "description": "Swap router with no upgrade path. It pulls the input token, runs one approved executor per hop by delegatecall, takes fees from the output and reverts below the minimum output set in the call.",
+  "category": "core",
+  "ignoreMethods": ["eip712Domain"],
+  "fields": {
+    "accessControl": { "handler": { "type": "accessControl" } },
+    "executorSetters": {
+      "handler": {
+        "type": "accessControl",
+        "pickRoleMembers": "EXECUTOR_SETTER_ROLE"
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "delay": "{{DELAY_EXECUTOR_ACTIVATION}}",
+          "description": "approve executors, which the router runs by delegatecall with its own token allowances, and remove them."
+        }
+      ]
+    },
+    "feeCalculatorSetters": {
+      "handler": {
+        "type": "accessControl",
+        "pickRoleMembers": "ROUTER_FEE_SETTER_ROLE"
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "delay": "{{DELAY_FEE_CALCULATOR_ACTIVATION}}",
+          "description": "replace the fee calculator."
+        }
+      ]
+    },
+    "pausers": {
+      "handler": { "type": "accessControl", "pickRoleMembers": "PAUSER_ROLE" },
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "pause the router and its vault."
+        }
+      ]
+    },
+    "unpausers": {
+      "handler": {
+        "type": "accessControl",
+        "pickRoleMembers": "UNPAUSER_ROLE"
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "unpause the router and its vault, and grant or revoke the pauser role."
+        }
+      ]
+    }
+  }
+}

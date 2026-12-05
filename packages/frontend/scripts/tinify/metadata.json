@@ -1646,5 +1646,7 @@
   "static/icons/metamask.png": "e0df92e93330c8adf083af450e025786",
   "static/icons/rabby.png": "d65ca9aed37561f5923572a851ac028a",
   "static/meta-images/gas-fees/opengraph-image.png": "3f2203988358090cf86bec583dd9ebcc",
-  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c"
+  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c",
+  "static/icons/fynd.png": "98ae1bb446d692269eaca7f039197636",
+  "static/meta-images/defi/projects/fynd/opengraph-image.png": "36365fa7f9a594f5e31137c5ddcc0165"
 }
