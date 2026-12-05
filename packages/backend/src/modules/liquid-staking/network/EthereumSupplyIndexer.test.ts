@@ -1,5 +1,9 @@
 import { Logger } from '@l2beat/backend-tools'
-import type { Database, EthereumStakingDailyRecord } from '@l2beat/database'
+import type {
+  Database,
+  EthereumStakingDailyRecord,
+  EthereumSupplyDailyRecord,
+} from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import { mockDatabase } from '../../../test/database'
@@ -22,7 +26,7 @@ describe(EthereumSupplyIndexer.name, () => {
     _TEST_ONLY_resetUniqueIds()
   })
 
-  it('stores the anchor, then adds each day its issuance less its burn', async () => {
+  it('stores the anchor, then adds each day its issuance less its burn, with both', async () => {
     const { indexer, supplyDaily, readBurns } = createIndexer({
       // Issuance: 4 ETH on day 0, 3 ETH on day 1
       staking: [staking(0, 100n), staking(1, 104n), staking(2, 107n)],
@@ -34,8 +38,18 @@ describe(EthereumSupplyIndexer.name, () => {
     expect(readBurns).toHaveBeenOnlyCalledWith(day(0), day(1))
     expect(supplyDaily.upsertMany).toHaveBeenOnlyCalledWith([
       SUPPLY_ANCHOR,
-      { timestamp: day(1), supply: SUPPLY_ANCHOR.supply + 3 },
-      { timestamp: day(2), supply: SUPPLY_ANCHOR.supply + 1 },
+      {
+        timestamp: day(1),
+        supply: SUPPLY_ANCHOR.supply + 3,
+        previousDayIssuance: 4,
+        previousDayBurn: 1,
+      },
+      {
+        timestamp: day(2),
+        supply: SUPPLY_ANCHOR.supply + 1,
+        previousDayIssuance: 3,
+        previousDayBurn: 5,
+      },
     ])
   })
 
@@ -50,7 +64,12 @@ describe(EthereumSupplyIndexer.name, () => {
 
   it('continues from the stored day before', async () => {
     const { indexer, supplyDaily } = createIndexer({
-      stored: { timestamp: day(4), supply: 1_000 },
+      stored: {
+        timestamp: day(4),
+        supply: 1_000,
+        previousDayIssuance: 2,
+        previousDayBurn: 1,
+      },
       staking: [staking(4, 100n), staking(5, 102n)],
       burns: [burn(4, 1n)],
     })
@@ -58,7 +77,12 @@ describe(EthereumSupplyIndexer.name, () => {
     expect(await indexer.update(day(5) + 1, day(6))).toEqual(day(6))
 
     expect(supplyDaily.upsertMany).toHaveBeenOnlyCalledWith([
-      { timestamp: day(5), supply: 1_001 },
+      {
+        timestamp: day(5),
+        supply: 1_001,
+        previousDayIssuance: 2,
+        previousDayBurn: 1,
+      },
     ])
   })
 
@@ -150,7 +174,7 @@ function createIndexer({
   burns = [],
 }: {
   firstDay?: UnixTime
-  stored?: { timestamp: UnixTime; supply: number }
+  stored?: EthereumSupplyDailyRecord
   staking?: EthereumStakingDailyRecord[]
   burns?: [UnixTime, BurnDay][]
 }) {
