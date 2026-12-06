@@ -45,6 +45,14 @@ export function getFreshnessNote({
     )
     const withoutValue = names((p) => p.tvs.current === undefined)
     if (withoutValue) parts.push(`Value leaves out ${withoutValue}: no data.`)
+    const withoutBaseline = names(
+      (p) => p.tvs.current !== undefined && p.tvs.atAdvisory === undefined,
+    )
+    if (withoutBaseline) {
+      parts.push(
+        `The change leaves out ${withoutBaseline}: no data at the advisory.`,
+      )
+    }
   }
   if (flowsUntil !== undefined) {
     if (flowsUntil !== tvsTimestamp) {
