@@ -38,7 +38,10 @@ export type PrivacyAnonymitySetChartParams = v.infer<
 >
 
 export interface PrivacyAnonymitySetChartResponse {
-  series: Pick<PrivacyAnonymitySetSeries, 'id' | 'label' | 'minimumAmount'>[]
+  series: Pick<
+    PrivacyAnonymitySetSeries,
+    'id' | 'label' | 'iconUrl' | 'minimumAmount'
+  >[]
   history: PrivacyAnonymitySetHistoryPoint[]
   holdingDuration: PrivacyAnonymitySetHoldingDurationPoint[]
   /** Expected remaining depositors per series if elliptic curves break. */
@@ -228,9 +231,10 @@ export function selectPrivacyAnonymitySetChartRange(
 }
 
 function toResponseSeries(series: PrivacyAnonymitySetSeries[]) {
-  return series.map(({ id, label, minimumAmount }) => ({
+  return series.map(({ id, label, iconUrl, minimumAmount }) => ({
     id,
     label,
+    iconUrl,
     minimumAmount,
   }))
 }
