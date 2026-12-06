@@ -22,7 +22,7 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The charts always show hourly data.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The 24H and 7D charts are live too, and their newest hours leave out protocols marked “Hourly data” until those hours are indexed. Longer ranges show indexed data only.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while

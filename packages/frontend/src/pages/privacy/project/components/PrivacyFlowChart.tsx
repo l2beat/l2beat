@@ -30,6 +30,8 @@ interface Props {
   metric: 'count' | 'value'
   /** Of the data on screen: each point sums one period of this length. */
   resolution: ChartResolution
+  /** Where the last point's period ends so far, while it is still running. */
+  countedTo?: number
   scale?: ChartScale
   project?: ChartProject
   milestones?: Milestone[]
@@ -57,6 +59,7 @@ export function PrivacyFlowChart({
   isPlaceholderData,
   metric,
   resolution,
+  countedTo,
   scale = 'linear',
   project,
   milestones,
@@ -126,6 +129,7 @@ export function PrivacyFlowChart({
             keys={keys}
             metric={metric}
             resolution={resolution}
+            countedTo={countedTo}
           />
         )}
       />
@@ -138,18 +142,21 @@ function PrivacyFlowChartTooltip({
   keys,
   metric,
   resolution,
+  countedTo,
 }: {
   row: { timestamp: number } & Record<SeriesKey, number | null>
   keys: SeriesKey[]
   metric: 'count' | 'value'
   resolution: ChartResolution
+  countedTo: number | undefined
 }) {
   const label = row.timestamp
+  const end = label + UnixTime.periodToSeconds(resolution)
 
   return (
     <ChartTooltipWrapper>
       <ChartTooltipTitle>
-        {formatRange(label, label + UnixTime.periodToSeconds(resolution))}
+        {formatRange(label, Math.min(end, countedTo ?? end))}
       </ChartTooltipTitle>
       <HorizontalSeparator className="my-2" />
       <div className="flex flex-col gap-2">

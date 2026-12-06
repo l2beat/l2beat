@@ -19,6 +19,7 @@ import {
   type Bn254Totals,
   getBn254Totals,
   getLatestCommonValues,
+  NO_FLOWS,
   usesBn254,
 } from './bn254Stats'
 
@@ -193,13 +194,6 @@ async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
     )
   }
   return { until, byProject }
-}
-
-const NO_FLOWS: Bn254Flows = {
-  depositsUsd: 0,
-  depositsCount: 0,
-  withdrawalsUsd: 0,
-  withdrawalsCount: 0,
 }
 
 function getMockFlows(): Bn254Flows {

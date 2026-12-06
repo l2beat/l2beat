@@ -1,7 +1,17 @@
 import type { LivePrivacyFlows } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
-import { addFlows, getBn254Totals } from './bn254Stats'
+import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
+import {
+  addFlows,
+  type Bn254Flows,
+  getBn254Totals,
+  NO_FLOWS,
+} from './bn254Stats'
 import type { Bn254Protocol, Bn254Tracker } from './getBn254Tracker'
+
+export interface LiveBn254Hour extends Bn254Flows {
+  hour: number
+}
 
 export interface LiveBn254Tracker extends Bn254Tracker {
   /** The newest Ethereum block the live figures include. */
@@ -10,6 +20,11 @@ export interface LiveBn254Tracker extends Bn254Tracker {
   tvsTimestamp: number
   /** The protocols that could not be brought up to `head`. */
   hourlyProtocolIds: string[]
+  /**
+   * The live protocols' flows in each hour of the snapshot, quiet hours
+   * included, for the charts. The last hour is still running.
+   */
+  flowHours: LiveBn254Hour[]
 }
 
 /**
@@ -76,7 +91,27 @@ export function addLiveFlows(
     head: snapshot.head,
     tvsTimestamp,
     hourlyProtocolIds,
+    flowHours: getFlowHours(
+      snapshot,
+      protocols
+        .map((p) => p.id)
+        .filter((id) => !hourlyProtocolIds.includes(id)),
+    ),
   }
+}
+
+function getFlowHours(
+  { from, head, hours }: LivePrivacyFlows,
+  protocolIds: string[],
+): LiveBn254Hour[] {
+  const counted = hours.filter((h) => protocolIds.includes(h.projectId))
+  return generateTimestamps(
+    [from, UnixTime.toStartOf(head.timestamp, 'hour')],
+    'hour',
+  ).map((hour) => ({
+    hour,
+    ...counted.filter((h) => h.hour === hour).reduce(addFlows, NO_FLOWS),
+  }))
 }
 
 /** Whether the sums from `timestamp` on are all there, with no part of an hour. */
