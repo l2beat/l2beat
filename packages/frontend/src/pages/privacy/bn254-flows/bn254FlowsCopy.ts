@@ -22,7 +22,7 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value plus the deposits and minus the withdrawals since, for the tokens we index. It leaves out price moves and anything else that changed a balance since that hour. Protocols marked “Hourly data” stay at their last hourly figures, and the totals add those to the live ones. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The charts always show hourly data.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum and Base as blocks arrive. Value secured is then the last hourly value plus the deposits and minus the withdrawals since, for the tokens we index. It leaves out price moves and anything else that changed a balance since that hour. Protocols we cannot follow live stay at their last hourly figures, and the totals add those to the live ones. The note under the totals names them. The newest figures can still change when a chain replaces a block or an hour gets its final price. The charts always show hourly data.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while
@@ -55,11 +55,16 @@ export function getLiveFreshnessNote({
   protocols,
   tvsTimestamp,
   head,
+  baseHead,
   hourlyProtocolIds,
 }: LiveBn254Tracker) {
   const hourly = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
+  const countedTo = Math.min(
+    head.timestamp,
+    baseHead?.timestamp ?? head.timestamp,
+  )
   return [
-    `Deposits and withdrawals counted to ${at(head.timestamp)} and added to the value of ${at(tvsTimestamp)}. Price moves since then are not included.`,
+    `Deposits and withdrawals counted to ${at(countedTo)} and added to the value of ${at(tvsTimestamp)}. Price moves since then are not included.`,
     ...(hourly ? [`Hourly data only: ${hourly}.`] : []),
     ...getMissingValueNote(protocols),
     ...getAwaitingFlowsNote(protocols),

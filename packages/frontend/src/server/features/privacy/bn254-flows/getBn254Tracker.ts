@@ -132,17 +132,8 @@ async function getCurrentValues(projectIds: string[]) {
   return getLatestCommonValues(rows)
 }
 
-/**
- * zk.money v5 pays out through refunds, which its buckets do not index, so its
- * withdrawals would read as none.
- */
-const PARTLY_INDEXED = ['zkmoney']
-
 function hasIndexedFlows(project: PrivacyProject) {
-  return (
-    !PARTLY_INDEXED.includes(project.id) &&
-    getPrivacyFlowBuckets([project]).length > 0
-  )
+  return getPrivacyFlowBuckets([project]).length > 0
 }
 
 /**

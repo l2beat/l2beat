@@ -1,11 +1,19 @@
 import { v } from '@l2beat/validate'
 
+/** The app state of each chain we read live. One each, so one can fail alone. */
+export const LIVE_PRIVACY_FLOWS_KEYS = {
+  ethereum: 'livePrivacyFlows',
+  base: 'livePrivacyFlowsBase',
+} as const
+
+export type LivePrivacyFlowsChain = keyof typeof LIVE_PRIVACY_FLOWS_KEYS
+
 /**
- * What is in the `livePrivacyFlows` app state, as JSON: the deposits and
- * withdrawals of Ethereum's newest blocks, summed per hour. They overlap with
- * the hourly `PrivacyFlowEvent` rows on purpose. A reader takes the rows up to
- * the hour they have synced to and these sums from that hour on, so whatever
- * hour that is, nothing is counted twice or lost.
+ * What is in those app states, as JSON: the deposits and withdrawals of the
+ * chain's newest blocks, summed per hour. They overlap with the hourly
+ * `PrivacyFlowEvent` rows on purpose. A reader takes the rows up to the hour
+ * they have synced to and these sums from that hour on, so whatever hour that
+ * is, nothing is counted twice or lost.
  */
 export type LivePrivacyFlows = v.infer<typeof LivePrivacyFlows>
 export const LivePrivacyFlows = v.object({

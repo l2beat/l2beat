@@ -21,7 +21,7 @@ describe(addLiveFlows.name, () => {
       for (const valueHours of [0, 1, 2, 3]) {
         const result = addLiveFlows(
           tracker(['a'], { flowsHours, valueHours }),
-          snapshot(),
+          { ethereum: snapshot(), base: undefined },
           { a: ['ethereum'] },
         )
 
@@ -48,7 +48,13 @@ describe(addLiveFlows.name, () => {
 
     const result = addLiveFlows(
       hourly,
-      { ...snapshot(), projectIds: ['a', 'notIndexed', 'noValue'] },
+      {
+        ethereum: {
+          ...snapshot(),
+          projectIds: ['a', 'notIndexed', 'noValue'],
+        },
+        base: undefined,
+      },
       { a: ['ethereum'] },
     )
 
@@ -60,14 +66,46 @@ describe(addLiveFlows.name, () => {
     expect(result?.protocols.slice(1)).toEqual([uncovered, notIndexed, noValue])
   })
 
-  it('is undefined when the snapshot starts after the hourly flows or value end', () => {
+  it('brings each protocol up to the head of its own chain', () => {
+    const baseHead = { number: 900, timestamp: HEAD.timestamp + 20 }
+    const result = addLiveFlows(
+      tracker(['a', 'b']),
+      { ethereum: snapshot(), base: baseSnapshot({ head: baseHead }) },
+      { a: ['ethereum'], b: ['ethereum'] },
+    )
+
+    expect(result?.hourlyProtocolIds).toEqual([])
+    expect(result?.head).toEqual(HEAD)
+    expect(result?.baseHead).toEqual(baseHead)
+    expect(result?.protocols.map((p) => p.valueSecured)).toEqual([
+      VALUE_AT_BASE - 150,
+      VALUE_AT_BASE - 150,
+    ])
+    expect(result?.totals.flows?.withdrawalsUsd).toEqual(300)
+  })
+
+  it('keeps only the protocols on Base hourly when its snapshot leaves a gap', () => {
+    const hourly = tracker(['a', 'b'])
+    const result = addLiveFlows(
+      hourly,
+      { ethereum: snapshot(), base: baseSnapshot({ from: hourAt(3) }) },
+      { a: ['ethereum'], b: ['ethereum'] },
+    )
+
+    expect(result?.baseHead).toEqual(undefined)
+    expect(result?.hourlyProtocolIds).toEqual(['b'])
+    expect(result?.protocols[0]?.valueSecured).toEqual(VALUE_AT_BASE - 150)
+    expect(result?.protocols[1]).toEqual(hourly.protocols[1])
+  })
+
+  it('is undefined when the Ethereum snapshot starts after the hourly flows or value end', () => {
     for (const synced of [
       { flowsHours: 0, valueHours: 2 },
       { flowsHours: 2, valueHours: 0 },
     ]) {
       const result = addLiveFlows(
         tracker(['a'], synced),
-        { ...snapshot(), from: hourAt(1) },
+        { ethereum: { ...snapshot(), from: hourAt(1) }, base: undefined },
         { a: ['ethereum'] },
       )
 
@@ -76,9 +114,11 @@ describe(addLiveFlows.name, () => {
   })
 
   it('moves the value only by tokens it counts', () => {
-    const result = addLiveFlows(tracker(['a']), snapshot('not-in-value'), {
-      a: ['ethereum'],
-    })
+    const result = addLiveFlows(
+      tracker(['a']),
+      { ethereum: snapshot('not-in-value'), base: undefined },
+      { a: ['ethereum'] },
+    )
 
     expect(result?.totals.flows?.withdrawalsUsd).toEqual(150)
     expect(result?.protocols[0]?.valueSecured).toEqual(VALUE_AT_BASE - 30)
@@ -89,7 +129,11 @@ describe(addLiveFlows.name, () => {
     assert(hourly.protocols[0])
     hourly.protocols[0].valueSecured = 100
 
-    const result = addLiveFlows(hourly, snapshot(), { a: ['ethereum'] })
+    const result = addLiveFlows(
+      hourly,
+      { ethereum: snapshot(), base: undefined },
+      { a: ['ethereum'] },
+    )
 
     expect(result?.protocols[0]?.valueSecured).toEqual(0)
   })
@@ -138,6 +182,16 @@ function snapshot(priceId = 'ethereum'): LivePrivacyFlows {
       withdrawalsUsd,
       withdrawalsCount: 1,
     })),
+  }
+}
+
+function baseSnapshot(overrides: Partial<LivePrivacyFlows>): LivePrivacyFlows {
+  const { hours, ...rest } = snapshot()
+  return {
+    ...rest,
+    projectIds: ['b'],
+    hours: hours.map((hour) => ({ ...hour, projectId: 'b' })),
+    ...overrides,
   }
 }
 

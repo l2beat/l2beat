@@ -8,6 +8,7 @@ const KEYS = [
   'interopAggregatesTimestampOverride',
   'cropsApiDispatchedUid',
   'livePrivacyFlows',
+  'livePrivacyFlowsBase',
   'example',
 ] as const
 
@@ -28,6 +29,10 @@ export const AppStatePair = v.union([
   // `LivePrivacyFlows` as JSON, for the BN254 flows page.
   v.object({
     key: v.literal('livePrivacyFlows'),
+    value: v.string(),
+  }),
+  v.object({
+    key: v.literal('livePrivacyFlowsBase'),
     value: v.string(),
   }),
   v.object({

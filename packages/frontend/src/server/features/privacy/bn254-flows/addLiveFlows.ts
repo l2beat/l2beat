@@ -5,16 +5,19 @@ import type { Bn254Protocol, Bn254Tracker } from './getBn254Tracker'
 
 export interface LiveBn254Tracker extends Bn254Tracker {
   /** The newest Ethereum block the live figures include. */
-  head: { number: number; timestamp: number }
+  head: LivePrivacyFlows['head']
+  /** Undefined while the protocols on Base are on hourly figures. */
+  baseHead: LivePrivacyFlows['head'] | undefined
   /** The value secured the live flows were added to. */
   tvsTimestamp: number
-  /** The protocols that could not be brought up to `head`. */
+  /** The protocols that could not be brought up to their chain's head. */
   hourlyProtocolIds: string[]
 }
 
 /**
  * The hourly figures with the flows of the newest blocks on top. Undefined when
- * the snapshot does not continue them without a gap.
+ * the Ethereum snapshot does not continue them without a gap. Without a Base
+ * snapshot that does, only the protocols on Base stay hourly.
  *
  * The live sums reach hours back into what the hourly data already has, so only
  * the hours it has not reached are added. Its flows and its values can end at
@@ -26,28 +29,29 @@ export interface LiveBn254Tracker extends Bn254Tracker {
  */
 export function addLiveFlows(
   hourly: Bn254Tracker,
-  snapshot: LivePrivacyFlows,
+  snapshots: {
+    ethereum: LivePrivacyFlows
+    base: LivePrivacyFlows | undefined
+  },
   /** The prices of the tokens counted in each protocol's value secured. */
   valuePriceIds: Record<string, string[]>,
 ): LiveBn254Tracker | undefined {
   const { tvsTimestamp, flowsUntil } = hourly
-  if (
-    tvsTimestamp === undefined ||
-    flowsUntil === undefined ||
-    !continuesFrom(snapshot, tvsTimestamp) ||
-    !continuesFrom(snapshot, flowsUntil)
-  ) {
-    return undefined
-  }
+  if (tvsTimestamp === undefined || flowsUntil === undefined) return undefined
+  const [ethereum, base] = [snapshots.ethereum, snapshots.base].map((s) =>
+    s && continuesFrom(s, tvsTimestamp) && continuesFrom(s, flowsUntil)
+      ? s
+      : undefined,
+  )
+  if (!ethereum) return undefined
 
   const hourlyProtocolIds: string[] = []
   const protocols = hourly.protocols.map((protocol): Bn254Protocol => {
     const { valueSecured, flows } = protocol
-    if (
-      !snapshot.projectIds.includes(protocol.id) ||
-      valueSecured === undefined ||
-      typeof flows === 'string'
-    ) {
+    const snapshot = [ethereum, base].find((s) =>
+      s?.projectIds.includes(protocol.id),
+    )
+    if (!snapshot || valueSecured === undefined || typeof flows === 'string') {
       hourlyProtocolIds.push(protocol.id)
       return protocol
     }
@@ -73,7 +77,8 @@ export function addLiveFlows(
     ...hourly,
     protocols,
     totals: getBn254Totals(protocols),
-    head: snapshot.head,
+    head: ethereum.head,
+    baseHead: base?.head,
     tvsTimestamp,
     hourlyProtocolIds,
   }

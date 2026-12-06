@@ -1,4 +1,8 @@
-import { LivePrivacyFlows } from '@l2beat/database'
+import {
+  LIVE_PRIVACY_FLOWS_KEYS,
+  LivePrivacyFlows,
+  type LivePrivacyFlowsChain,
+} from '@l2beat/database'
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_LIVE_FOR_SECONDS } from '~/pages/privacy/bn254-flows/bn254Advisory'
@@ -17,7 +21,7 @@ const cache = new FrontendInMemoryCache('getLiveBn254Tracker')
 export interface LiveBn254Response {
   /** The server's clock at the read, to age the head by: a device's may be off. */
   readAt: number
-  /** Undefined without a recent block, or one that continues the hourly data. */
+  /** Undefined without a recent Ethereum block that continues the hourly data. */
   live: LiveBn254Tracker | undefined
   /** What to fall back to: a page open for hours has old ones. */
   hourly: Bn254Tracker | undefined
@@ -34,7 +38,7 @@ export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
   try {
     const { hourly, live, snapshot } = await readLive()
     const readAt = UnixTime.now()
-    if (live && readAt - live.head.timestamp <= BN254_LIVE_FOR_SECONDS) {
+    if (live && isRecent(live, readAt)) {
       return { readAt, live, hourly }
     }
     warnUnavailable(
@@ -52,21 +56,33 @@ export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
 }
 
 async function readLive() {
-  const [{ tracker, valuePriceIds }, snapshot] = await Promise.all([
+  const [{ tracker, valuePriceIds }, ethereum, base] = await Promise.all([
     cache.get(
       { key: ['hourly'], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
       getHourly,
     ),
-    cache.get(
-      { key: ['snapshot'], ttl: SHARED_READ_SECONDS, cacheNullish: true },
-      readSnapshot,
-    ),
+    readSnapshot('ethereum'),
+    // It has 0.1% of the value, so a failed read must not take the rest down.
+    readSnapshot('base').catch(() => undefined),
   ])
   return {
     hourly: tracker,
-    live: snapshot && addLiveFlows(tracker, snapshot, valuePriceIds),
-    snapshot,
+    live:
+      ethereum &&
+      addLiveFlows(
+        tracker,
+        {
+          ethereum,
+          base: base && isRecent(base, UnixTime.now()) ? base : undefined,
+        },
+        valuePriceIds,
+      ),
+    snapshot: ethereum,
   }
+}
+
+function isRecent({ head }: Pick<LivePrivacyFlows, 'head'>, now: UnixTime) {
+  return now - head.timestamp <= BN254_LIVE_FOR_SECONDS
 }
 
 let lastWarning = 0
@@ -93,7 +109,16 @@ async function getHourly() {
   return { tracker, valuePriceIds }
 }
 
-async function readSnapshot(): Promise<LivePrivacyFlows | undefined> {
-  const row = await getDb().appState.findByKey('livePrivacyFlows')
-  return row && LivePrivacyFlows.parse(JSON.parse(row.value))
+function readSnapshot(
+  chain: LivePrivacyFlowsChain,
+): Promise<LivePrivacyFlows | undefined> {
+  return cache.get(
+    { key: ['snapshot', chain], ttl: SHARED_READ_SECONDS, cacheNullish: true },
+    async () => {
+      const row = await getDb().appState.findByKey(
+        LIVE_PRIVACY_FLOWS_KEYS[chain],
+      )
+      return row && LivePrivacyFlows.parse(JSON.parse(row.value))
+    },
+  )
 }

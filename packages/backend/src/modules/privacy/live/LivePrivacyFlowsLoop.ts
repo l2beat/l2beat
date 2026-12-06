@@ -1,5 +1,10 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { Database, LivePrivacyFlows } from '@l2beat/database'
+import {
+  type Database,
+  LIVE_PRIVACY_FLOWS_KEYS,
+  type LivePrivacyFlows,
+  type LivePrivacyFlowsChain,
+} from '@l2beat/database'
 import type { BlockProvider, IRpcClient, LogsProvider } from '@l2beat/shared'
 import { assert, UnixTime, unique } from '@l2beat/shared-pure'
 import { TimeLoop } from '../../../tools/TimeLoop'
@@ -16,24 +21,22 @@ import {
 } from '../utils/privacyLogIndexerUtils'
 
 /**
- * Ethereum only. Its blocks never fall on a full hour (their timestamps are 11
- * modulo 12), so a sum per hour splits exactly where the hourly data ends.
- */
-export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
-
-/**
  * The hourly data is usually one to two hours behind. The rest is room for it
  * to lag, as the page shows nothing live when the two do not meet.
  */
 const HOURS_READ = 12
 
 /**
- * Keeps the deposits and withdrawals of the newest blocks in one app state row,
- * for the BN254 flows page. Short-lived: delete it with the page, or once
+ * Keeps the deposits and withdrawals of a chain's newest blocks in one app state
+ * row, for the BN254 flows page. Short-lived: delete it with the page, or once
  * live data has a home in the backend.
  *
  * Each run reads the logs of all the hours again and replaces the row. So there
  * is no progress to keep, and a reorg is gone with the next run.
+ *
+ * Flows split exactly where the hourly ones end. Value can be off until its next
+ * hour on Base: the value of an hour already has the blocks on the full hour,
+ * and so do the sums from that hour on. Ethereum has no blocks on a full hour.
  */
 export class LivePrivacyFlowsLoop extends TimeLoop {
   /**
@@ -44,6 +47,7 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
 
   constructor(
     private readonly $: {
+      chain: LivePrivacyFlowsChain
       db: Database
       blockProvider: BlockProvider
       logsProvider: LogsProvider
@@ -55,7 +59,7 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
     protected logger: Logger,
   ) {
     super({ intervalMs: $.intervalMs })
-    this.logger = logger.for(this)
+    this.logger = logger.for(this).tag({ tag: $.chain, chain: $.chain })
   }
 
   async run(): Promise<void> {
@@ -65,7 +69,7 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       UnixTime.toStartOf(UnixTime.now(), 'hour') - HOURS_READ * UnixTime.HOUR
     const [blockFrom, { timestamp }] = await Promise.all([
       this.$.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
-        LIVE_PRIVACY_FLOWS_CHAIN,
+        this.$.chain,
         from,
       ),
       this.$.blockProvider.getBlockHeader(head),
@@ -87,11 +91,11 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       hours: await this.sumPerHour(flows.filter((f) => f.timestamp >= from)),
     }
     await this.$.db.appState.insert({
-      key: 'livePrivacyFlows',
+      key: LIVE_PRIVACY_FLOWS_KEYS[this.$.chain],
       value: JSON.stringify(snapshot),
       updatedBy: LivePrivacyFlowsLoop.name,
     })
-    // A Kibana rule watches for these to stop or fall behind.
+    // Kibana rules watch for these to stop or fall behind, per service name.
     this.logger.info('Stored live flows', {
       head,
       delaySeconds: UnixTime.now() - timestamp,

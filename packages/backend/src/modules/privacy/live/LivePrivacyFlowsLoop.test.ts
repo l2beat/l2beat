@@ -1,5 +1,9 @@
 import { Logger } from '@l2beat/backend-tools'
-import { type Database, LivePrivacyFlows } from '@l2beat/database'
+import {
+  type Database,
+  LivePrivacyFlows,
+  type LivePrivacyFlowsChain,
+} from '@l2beat/database'
 import type { BlockProvider, IRpcClient, LogsProvider } from '@l2beat/shared'
 import { EthereumAddress, type Log, UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
@@ -98,6 +102,22 @@ describe(LivePrivacyFlowsLoop.name, () => {
     ])
   })
 
+  it('keeps the flows of each chain in a row of its own', async () => {
+    const ethereum = createLoop({ logs: [] })
+    const base = createLoop({ logs: [], chain: 'base' })
+
+    await ethereum.loop.run()
+    await base.loop.run()
+
+    expect(ethereum.appState.insert.calls[0]?.args[0].key).toEqual(
+      'livePrivacyFlows',
+    )
+    expect(base.appState.insert.calls[0]?.args[0].key).toEqual(
+      'livePrivacyFlowsBase',
+    )
+    expect(base.findBlockNumber).toHaveBeenOnlyCalledWith('base', FROM)
+  })
+
   it('leaves the last snapshot alone when a read fails', async () => {
     const { loop, appState, logsProvider } = createLoop({ logs: [] })
     logsProvider.getLogs.rejectsWithOnce(new Error('above indexed height'))
@@ -110,7 +130,16 @@ describe(LivePrivacyFlowsLoop.name, () => {
   })
 })
 
-function createLoop({ logs }: { logs: Log[] }) {
+function createLoop({
+  logs,
+  chain = 'ethereum',
+}: {
+  logs: Log[]
+  chain?: LivePrivacyFlowsChain
+}) {
+  const findBlockNumber = mockFn(async (_chain: string, timestamp: number) =>
+    timestamp === FROM ? FROM_BLOCK : undefined,
+  )
   const blockProvider = mockObject<BlockProvider>({
     getLatestBlockNumber: mockFn().resolvesTo(1000),
     getBlockHeader: mockFn(async (number: number | 'latest') => ({
@@ -130,13 +159,11 @@ function createLoop({ logs }: { logs: Log[] }) {
   })
   const loop = new LivePrivacyFlowsLoop(
     {
+      chain,
       db: mockDatabase({
         appState,
         privacyBlockTimestamp: mockObject<Database['privacyBlockTimestamp']>({
-          findBlockNumberByChainAndTimestamp: mockFn(
-            async (_chain: string, timestamp: number) =>
-              timestamp === FROM ? FROM_BLOCK : undefined,
-          ),
+          findBlockNumberByChainAndTimestamp: findBlockNumber,
         }),
         privacyPrice: mockObject<Database['privacyPrice']>({
           getPricesByPriceIdsInRange: mockFn().resolvesTo([
@@ -170,7 +197,7 @@ function createLoop({ logs }: { logs: Log[] }) {
     LivePrivacyFlows.parse(
       JSON.parse(String(appState.insert.calls.at(-1)?.args[0].value)),
     )
-  return { loop, read, appState, logsProvider, rpcClient }
+  return { loop, read, appState, findBlockNumber, logsProvider, rpcClient }
 }
 
 function price(timestamp: number, priceUsd: number) {

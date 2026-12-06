@@ -11,7 +11,7 @@ import { PrivacyPriceIndexer } from './indexers/PrivacyPriceIndexer'
 import { PrivacyRelayerActivityIndexer } from './indexers/PrivacyRelayerActivityIndexer'
 import { StarknetPrivacyAnonymitySetIndexer } from './indexers/StarknetPrivacyAnonymitySetIndexer'
 import { StarknetPrivacyFlowIndexer } from './indexers/StarknetPrivacyFlowIndexer'
-import { createLivePrivacyFlowsLoop } from './live/createLivePrivacyFlowsLoop'
+import { createLivePrivacyFlowsLoops } from './live/createLivePrivacyFlowsLoops'
 import { PrivacyRelayerSampler } from './PrivacyRelayerSampler'
 import { RailgunBroadcasterProvider } from './railgun/RailgunBroadcasterProvider'
 import type {
@@ -312,9 +312,9 @@ export function createPrivacyModule({
         )
       : undefined
 
-  const liveFlowsLoop = config.privacy.liveFlows
-    ? createLivePrivacyFlowsLoop(config.privacy, db, providers, logger)
-    : undefined
+  const liveFlowsLoops = config.privacy.liveFlows
+    ? createLivePrivacyFlowsLoops(config.privacy, db, providers, logger)
+    : []
 
   logger.info('Privacy config loaded', {
     projects: config.privacy.projects.length,
@@ -345,7 +345,9 @@ export function createPrivacyModule({
         }
       }
       sampler?.start()
-      liveFlowsLoop?.start()
+      for (const loop of liveFlowsLoops) {
+        loop.start()
+      }
     },
   }
 }

@@ -86,10 +86,7 @@ export function Bn254FlowsTracker({
         <p className="mb-2 text-paragraph-15 text-secondary">
           {BN254_FLOWS_SCOPE}
         </p>
-        <Bn254ProtocolsTable
-          protocols={shown.protocols}
-          hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
-        />
+        <Bn254ProtocolsTable protocols={shown.protocols} />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
         <h2 className="font-bold text-heading-20">
