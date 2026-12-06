@@ -3,8 +3,8 @@ import {
   assertUnreachable,
   ChainSpecificAddress,
   type EthereumAddress,
-  formatJson,
   Hash256,
+  toPrettyJson,
 } from '@l2beat/shared-pure'
 import type { Parser } from '@l2beat/validate'
 import {
@@ -457,7 +457,7 @@ export class TemplateService {
         $schema: schemaProperty,
       }
 
-      writeFileSync(templatePath, formatJson(json))
+      writeFileSync(templatePath, toPrettyJson(json))
 
       return true
     }
@@ -560,7 +560,7 @@ export class TemplateService {
     const resolvedRootPath = path.join(this.rootPath, TEMPLATES_PATH)
     const templatePath = join(resolvedRootPath, templateId)
     const shapePath = join(templatePath, 'shapes.json')
-    writeFileSync(shapePath, formatJson(newShapes))
+    writeFileSync(shapePath, toPrettyJson(newShapes))
   }
 
   readShapeSchema(shapePath: string | undefined): ShapeSchema {
