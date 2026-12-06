@@ -70,6 +70,12 @@ export function createPrivacyRouter(
     async (req, res) => {
       const data = await getBn254FlowsData(manifest, req.originalUrl, cache)
       const html = await render(data, req.originalUrl)
+      // The page cache header without stale-while-revalidate, as the edge would
+      // open a quiet page on live figures from minutes ago.
+      res.set(
+        'Cache-Control',
+        'public, max-age=0, s-maxage=60, stale-if-error=3600',
+      )
       res.status(200).send(html)
     },
   )

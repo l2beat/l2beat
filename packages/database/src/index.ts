@@ -170,6 +170,7 @@ export type {
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
+export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,

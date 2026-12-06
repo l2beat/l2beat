@@ -1,5 +1,11 @@
 import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
-import { type ComponentProps, type ReactNode, useMemo, useState } from 'react'
+import {
+  type ComponentProps,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
@@ -10,6 +16,7 @@ import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { useTRPC } from '~/trpc/React'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
@@ -22,16 +29,22 @@ import {
 } from '../bn254Advisory'
 import {
   BN254_FLOWS_DATA_NOTES,
+  BN254_FLOWS_LIVE_NOTE,
   BN254_FLOWS_SCOPE,
   getFreshnessNote,
+  getLiveFreshnessNote,
   NET_FLOW_DESCRIPTION,
 } from '../bn254FlowsCopy'
+import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
+import { Bn254LiveStatus } from './Bn254LiveStatus'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
 export interface Bn254FlowsTrackerProps {
   tracker: Bn254Tracker
   defaultRange: ChartRange
+  /** The live figures to start from. Without them they show once polled. */
+  initialLive?: LiveBn254Response
 }
 
 const MILESTONES = [BN254_ADVISORY_MILESTONE]
@@ -44,12 +57,28 @@ const MILESTONES = [BN254_ADVISORY_MILESTONE]
 export function Bn254FlowsTracker({
   tracker,
   defaultRange,
+  initialLive,
 }: Bn254FlowsTrackerProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const live = useLiveBn254Tracker(ref, initialLive)
+  const hourly = live.hourly ?? tracker
+  const shown = live.tracker ?? hourly
   return (
-    <div className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider">
+    <div
+      ref={ref}
+      className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider"
+    >
       <Bn254AdvisoryCard />
-      <PrimaryCard>
-        <Bn254FlowsStats tracker={tracker} />
+      <PrimaryCard className="flex flex-col gap-3">
+        <Bn254LiveStatus live={live} />
+        <Bn254FlowsStats
+          tracker={shown}
+          freshnessNote={
+            live.tracker
+              ? getLiveFreshnessNote(live.tracker)
+              : getFreshnessNote(hourly)
+          }
+        />
       </PrimaryCard>
       <Bn254FlowsCharts tracker={tracker} defaultRange={defaultRange} />
       <PrimaryCard>
@@ -57,17 +86,22 @@ export function Bn254FlowsTracker({
         <p className="mb-2 text-paragraph-15 text-secondary">
           {BN254_FLOWS_SCOPE}
         </p>
-        <Bn254ProtocolsTable protocols={tracker.protocols} />
+        <Bn254ProtocolsTable
+          protocols={shown.protocols}
+          hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
+        />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
         <h2 className="font-bold text-heading-20">
           {BN254_FLOWS_DATA_NOTES.heading}
         </h2>
-        {BN254_FLOWS_DATA_NOTES.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="text-paragraph-15">
-            {paragraph}
-          </p>
-        ))}
+        {[...BN254_FLOWS_DATA_NOTES.paragraphs, BN254_FLOWS_LIVE_NOTE].map(
+          (paragraph) => (
+            <p key={paragraph} className="text-paragraph-15">
+              {paragraph}
+            </p>
+          ),
+        )}
       </PrimaryCard>
     </div>
   )
@@ -85,7 +119,13 @@ export function Bn254AdvisoryCard() {
   )
 }
 
-function Bn254FlowsStats({ tracker }: { tracker: Bn254Tracker }) {
+function Bn254FlowsStats({
+  tracker,
+  freshnessNote,
+}: {
+  tracker: Bn254Tracker
+  freshnessNote: string
+}) {
   const { valueSecured, flows } = tracker.totals
   return (
     <div className="flex flex-col gap-3">
@@ -129,7 +169,7 @@ function Bn254FlowsStats({ tracker }: { tracker: Bn254Tracker }) {
           )}
         </StatTile>
       </ChartStats>
-      <p className="text-secondary text-xs">{getFreshnessNote(tracker)}</p>
+      <p className="text-secondary text-xs">{freshnessNote}</p>
     </div>
   )
 }

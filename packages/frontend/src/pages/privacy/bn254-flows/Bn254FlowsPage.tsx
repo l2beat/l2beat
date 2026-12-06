@@ -16,6 +16,7 @@ interface Props extends AppLayoutProps, Bn254FlowsTrackerProps {
 export function Bn254FlowsPage({
   tracker,
   defaultRange,
+  initialLive,
   queryState,
   ...props
 }: Props) {
@@ -27,7 +28,11 @@ export function Bn254FlowsPage({
             BN254 flows
           </MainPageHeader>
           <div className="max-md:mt-4">
-            <Bn254FlowsTracker tracker={tracker} defaultRange={defaultRange} />
+            <Bn254FlowsTracker
+              tracker={tracker}
+              defaultRange={defaultRange}
+              initialLive={initialLive}
+            />
           </div>
         </SideNavLayout>
       </HydrationBoundary>
