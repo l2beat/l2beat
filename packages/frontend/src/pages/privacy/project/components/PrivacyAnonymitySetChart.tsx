@@ -298,6 +298,7 @@ function getChartMeta(series: Series[], mode: AnonymitySetMode): ChartMeta {
       item.id,
       {
         label: item.label,
+        legendLabel: item.compactLabel,
         color: COLORS[index % COLORS.length] ?? 'var(--chart-emerald)',
         indicatorType:
           mode === 'elliptic-curve-break'
