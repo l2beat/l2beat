@@ -1,4 +1,5 @@
 import type { ZkCatalogTag } from '../types'
+import { BN254_ADVISORY } from './bn254Advisory'
 
 export type ZkCatalogTagType =
   (typeof ZkCatalogTagType)[keyof typeof ZkCatalogTagType]
@@ -273,7 +274,8 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.curve,
     name: 'BN254',
     description:
-      'BN254, aka BN256, aka alt_bn128 pairing-friendly 254-bit prime field Weierstrass elliptic curve.',
+      "BN254, aka BN256, aka alt_bn128 pairing-friendly 254-bit prime field Weierstrass elliptic curve. It is the curve of Ethereum's pairing precompile (EIP-197).",
+    warning: `${BN254_ADVISORY} Anyone who can break the curve can forge proofs that a BN254 verifier accepts.`,
   },
   {
     id: 'BW6-761',

@@ -1040,6 +1040,8 @@ export interface ZkCatalogTag {
   type: ZkCatalogTagType
   name: string
   description: string
+  /** A known weakness of this component, in markdown. The ZK catalog marks the tag and states it. */
+  warning?: string
 }
 
 export interface TrustedSetup {

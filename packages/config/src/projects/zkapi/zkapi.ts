@@ -7,6 +7,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
@@ -103,7 +104,7 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} The vault checks Groth16 request and withdrawal proofs on BN254 with an immutable verifier. A cooperative close also needs the operator's clearance, and an escape the operator's signed balance.`,
     redWarning: {
       text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
       detailAnchor: 'permissions',

@@ -32,6 +32,36 @@ describe(renderZkCatalogProjectMarkdown.name, () => {
     )
   })
 
+  it('states a tag warning once under each tech stack that carries the tag', () => {
+    const bn254 = {
+      ...tag('curve', 'BN254'),
+      warning: 'BN254 is advised to be insecure.',
+    }
+    const summary = getSection(
+      renderZkCatalogProjectMarkdown({
+        ...ENTRY,
+        header: {
+          ...ENTRY.header,
+          techStack: {
+            zkVM: [tag('STARK', 'Plonky3')],
+            snark: [bn254],
+            finalWrap: [GROTH16, bn254],
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      [
+        '- Main prover: Plonky3 (STARK), BN254 (curve)',
+        '  - **Warning:** BN254 is advised to be insecure.',
+        '- Final wrap: Gnark (Groth16), BN254 (curve)',
+        '  - **Warning:** BN254 is advised to be insecure.',
+      ].join('\n'),
+    )
+  })
+
   it('summarizes each proof system with its setup risk, users and verifiers', () => {
     const summary = getSection(renderZkCatalogProjectMarkdown(ENTRY), 'Summary')
 
