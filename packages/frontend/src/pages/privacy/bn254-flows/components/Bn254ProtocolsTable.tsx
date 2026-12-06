@@ -85,9 +85,7 @@ export function Bn254ProtocolsTable({
                   <span className="flex flex-col">
                     <span className="font-bold">{protocol.name}</span>
                     {hourlyProtocolIds.includes(protocol.id) && (
-                      <span className="text-secondary text-xs">
-                        Hourly data
-                      </span>
+                      <span className="text-xs">Hourly data</span>
                     )}
                   </span>
                 </span>
