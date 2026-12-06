@@ -14,6 +14,7 @@ import {
   SITE_NAME_WITH_FORMER,
 } from '~/consts/siteName'
 import { env } from '~/env'
+import { BN254_EVACUATION_PATH } from '~/pages/privacy/bn254-evacuation/bn254Advisory'
 import {
   type LinkListSection,
   type MarkdownLink,
@@ -245,6 +246,11 @@ const PAGE_SECTIONS: LinkListSection[] = [
         path: staticPagePath('/privacy/summary'),
         description:
           'Reviews and comparison of privacy protocols on Ethereum and its layer 2s: what each one hides, anonymity set sizes and trust assumptions.',
+      },
+      {
+        name: 'BN254 evacuation',
+        path: `${BN254_EVACUATION_PATH}.md`,
+        description: 'BN254 privacy pools since the advisory.',
       },
       {
         name: 'Archived protocols',

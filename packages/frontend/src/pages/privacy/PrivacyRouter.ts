@@ -1,6 +1,7 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import express, { type Request } from 'express'
+import { getBn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import {
   serveMarkdown,
   serveMarkdownIfPreferred,
@@ -10,6 +11,9 @@ import type { Manifest } from '~/utils/Manifest'
 import { validateRoute } from '~/utils/validateRoute'
 import { sendNotFoundPage } from '../not-found/sendNotFoundPage'
 import { getPrivacyArchivedData } from './archived/getPrivacyArchivedData'
+import { BN254_EVACUATION_PATH } from './bn254-evacuation/bn254Advisory'
+import { getBn254EvacuationData } from './bn254-evacuation/getBn254EvacuationData'
+import { renderBn254EvacuationMarkdown } from './bn254-evacuation/renderBn254EvacuationMarkdown'
 import {
   getPrivacyProjectData,
   getPrivacyProjectMarkdown,
@@ -45,6 +49,37 @@ export function createPrivacyRouter(
     const html = await render(data, req.originalUrl)
     res.status(200).send(html)
   })
+
+  const getBn254EvacuationMarkdown = async () =>
+    renderBn254EvacuationMarkdown(
+      await cache.get(
+        {
+          key: ['privacy', 'bn254-evacuation', 'markdown'],
+          ttl: 5 * 60,
+          staleWhileRevalidate: 25 * 60,
+        },
+        getBn254Evacuation,
+      ),
+    )
+
+  router.get(
+    `${BN254_EVACUATION_PATH}.md`,
+    serveMarkdown(getBn254EvacuationMarkdown),
+  )
+
+  router.get(
+    BN254_EVACUATION_PATH,
+    serveMarkdownIfPreferred(getBn254EvacuationMarkdown),
+    async (req, res) => {
+      const data = await getBn254EvacuationData(
+        manifest,
+        req.originalUrl,
+        cache,
+      )
+      const html = await render(data, req.originalUrl)
+      res.status(200).send(html)
+    },
+  )
 
   const getProjectMarkdown = (req: Request<{ slug: string }>) =>
     getPrivacyProjectMarkdown(manifest, req.params.slug, cache)

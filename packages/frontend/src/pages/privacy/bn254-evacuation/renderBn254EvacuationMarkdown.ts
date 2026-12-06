@@ -1,0 +1,112 @@
+import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
+import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
+import type {
+  Bn254Evacuation,
+  Bn254EvacuationPool,
+} from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import { formatTimestamp } from '~/utils/dates'
+import {
+  AWAITING_DATA,
+  BN254_ADVISORY,
+  BN254_EVACUATION_PATH,
+  reachesPastAdvisory,
+} from './bn254Advisory'
+import { getBn254EvacuationCopy, getFreshnessNote } from './bn254EvacuationCopy'
+
+/** The tracker as markdown, for agents: the same figures and copy as the page. */
+export function renderBn254EvacuationMarkdown(
+  evacuation: Bn254Evacuation,
+): string {
+  const copy = getBn254EvacuationCopy(evacuation.pools)
+  const { valueSecured, tvs, flows } = evacuation.totals
+  const lines: string[] = [
+    '# BN254 privacy pool evacuation tracker',
+    '',
+    `Source: ${PRODUCTION_ORIGIN}${BN254_EVACUATION_PATH}`,
+    '',
+    `Advisory (${formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}): ${BN254_ADVISORY.summary} ${BN254_ADVISORY.url}`,
+    '',
+    copy.scope,
+    '',
+    '## Totals',
+    '',
+  ]
+
+  const awaiting = AWAITING_DATA.toLowerCase()
+  if (valueSecured !== undefined) {
+    lines.push(`- Value secured now: ${formatCurrency(valueSecured, 'usd')}`)
+  }
+  lines.push(
+    `- Change since advisory: ${
+      tvs ? formatDelta(tvs.current - tvs.atAdvisory, tvs.atAdvisory) : awaiting
+    }`,
+  )
+  if (flows) {
+    const flowsPending = !reachesPastAdvisory(flows.indexedUntil)
+    lines.push(
+      `- Withdrawn since advisory: ${flowsPending ? awaiting : `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals`}`,
+      `- Deposited since advisory: ${flowsPending ? awaiting : `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits`}`,
+    )
+  }
+  lines.push('', getFreshnessNote(evacuation))
+
+  lines.push(
+    '',
+    '## Pools',
+    '',
+    '| Pool | Value secured | Change since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
+    '| --- | --- | --- | --- | --- | --- |',
+  )
+  for (const pool of evacuation.pools) {
+    const { current, atAdvisory } = pool.tvs
+    lines.push(
+      `| [${pool.name}](${PRODUCTION_ORIGIN}${pool.href}.md) | ${
+        current !== undefined ? formatCurrency(current, 'usd') : 'no data'
+      } | ${
+        current !== undefined && atAdvisory !== undefined
+          ? formatDelta(current - atAdvisory, atAdvisory)
+          : awaiting
+      } | ${formatFlow(pool.flows, 'withdrawals')} | ${formatFlow(
+        pool.flows,
+        'deposits',
+      )} | ${pool.exitWindow.value}: ${escapeCell(pool.exitWindow.description)} |`,
+    )
+  }
+
+  lines.push(
+    '',
+    `## ${copy.exitWindowHeading}`,
+    '',
+    copy.exitWindow.join('\n\n'),
+    '',
+    `## ${copy.dataHeading}`,
+    '',
+    copy.data.join('\n\n'),
+    '',
+  )
+  return lines.join('\n')
+}
+
+function formatFlow(
+  flows: Bn254EvacuationPool['flows'],
+  direction: 'withdrawals' | 'deposits',
+) {
+  if (!flows) return 'not indexed'
+  if (!reachesPastAdvisory(flows.indexedUntil)) {
+    return AWAITING_DATA.toLowerCase()
+  }
+  return direction === 'withdrawals'
+    ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`
+    : `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`
+}
+
+function formatDelta(delta: number, base: number) {
+  const sign = delta < 0 ? '-' : '+'
+  const amount = `${sign}${formatCurrency(Math.abs(delta), 'usd')}`
+  if (base <= 0) return amount
+  return `${amount} (${sign}${((Math.abs(delta) / base) * 100).toFixed(2)}%)`
+}
+
+function escapeCell(text: string) {
+  return text.replaceAll('|', '\\|').replaceAll('\n', ' ')
+}

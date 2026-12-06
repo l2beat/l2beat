@@ -52,6 +52,10 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           title: 'Summary',
           href: '/privacy/summary',
         },
+        {
+          title: 'BN254 evacuation',
+          href: '/privacy/bn254-evacuation',
+        },
       ],
       [
         {
