@@ -8,6 +8,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
@@ -186,7 +187,9 @@ export const tornadoCash: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
     yellowWarning: undefined,
-    redWarning: undefined,
+    redWarning: {
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254 and no one can change or pause them, so anyone who can break the curve can forge withdrawals.`,
+    },
     emergencyWarning: undefined,
     reviewStatus: undefined,
     unverifiedContracts: [],
