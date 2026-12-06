@@ -23,7 +23,7 @@ import {
   PRIVACY_COLUMN_SECTION_IDS,
 } from '../../privacySummaryColumns'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
-import { AWAITING_DATA, reachesPastAdvisory } from '../bn254Advisory'
+import { AWAITING_DATA } from '../bn254Advisory'
 
 const SINCE_ADVISORY = 'Since the advisory.'
 
@@ -153,8 +153,9 @@ function TvsChangeCell({
   tvs: Bn254EvacuationProtocol['tvs']
   pending: boolean
 }) {
+  if (pending) return <Awaiting />
   if (tvs.current === undefined || tvs.atAdvisory === undefined) {
-    return pending ? <Awaiting /> : <NoDataBadge />
+    return <NoDataBadge />
   }
   const delta = tvs.current - tvs.atAdvisory
   return (
@@ -179,10 +180,10 @@ function FlowCell({
   protocol: Bn254EvacuationProtocol
   direction: 'withdrawals' | 'deposits'
 }) {
-  if (!protocol.flows) {
+  if (protocol.flows === 'notIndexed') {
     return <span className="text-secondary">Not indexed</span>
   }
-  if (!reachesPastAdvisory(protocol.flows.indexedUntil)) return <Awaiting />
+  if (protocol.flows === 'awaiting') return <Awaiting />
   const usd =
     direction === 'withdrawals'
       ? protocol.flows.withdrawalsUsd

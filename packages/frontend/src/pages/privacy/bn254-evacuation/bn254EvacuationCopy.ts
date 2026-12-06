@@ -1,4 +1,7 @@
-import type { Bn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import type {
+  Bn254Evacuation,
+  Bn254EvacuationProtocol,
+} from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { formatTimestamp } from '~/utils/dates'
 import { reachesPastAdvisory } from './bn254Advisory'
 
@@ -10,35 +13,49 @@ export const BN254_EVACUATION_DATA_NOTES = {
   heading: 'How to read the figures',
   paragraphs: [
     'Value secured is in USD, so its change since the advisory includes price moves as well as withdrawals.',
-    'The change is measured from the last value data point before the advisory. Deposits and withdrawals count from the advisory itself, for the tokens we index in each protocol, up to where all of them have synced.',
+    'The change is measured from the last value data point before the advisory. Deposits and withdrawals count from the advisory itself, for the tokens we index in each protocol, up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
   ],
 }
 
 /**
- * When each figure was measured, and why one is missing while data catches up.
- * Flows get their own date only when it differs from the value's.
+ * When each figure was measured, and which protocols the totals leave out while
+ * data catches up. Flows get their own date only when it differs from the
+ * value's.
  */
 export function getFreshnessNote({
-  tvsBaselineTimestamp,
-  tvsLatestTimestamp,
-  totals,
+  protocols,
+  baselineTimestamp,
+  tvsTimestamp,
+  flowsUntil,
 }: Bn254Evacuation) {
   const at = (timestamp: number) =>
     formatTimestamp(timestamp, { mode: 'datetime' })
+  const names = (included: (p: Bn254EvacuationProtocol) => boolean) =>
+    protocols
+      .filter(included)
+      .map((p) => p.name)
+      .join(', ')
   const parts: string[] = []
-  if (tvsLatestTimestamp !== undefined) {
+
+  if (tvsTimestamp !== undefined) {
     parts.push(
-      reachesPastAdvisory(tvsLatestTimestamp)
-        ? `Value as of ${at(tvsLatestTimestamp)}${tvsBaselineTimestamp !== undefined ? `, against ${at(tvsBaselineTimestamp)}` : ''}.`
-        : `Value data reaches ${at(tvsLatestTimestamp)}, before the advisory, so its change shows once the next data point lands.`,
+      reachesPastAdvisory(tvsTimestamp)
+        ? `Value as of ${at(tvsTimestamp)}, against ${at(baselineTimestamp)}.`
+        : `Value data reaches ${at(tvsTimestamp)}, before the advisory, so its change shows once the next data point lands.`,
     )
+    const withoutValue = names((p) => p.tvs.current === undefined)
+    if (withoutValue) parts.push(`Value leaves out ${withoutValue}: no data.`)
   }
-  if (totals.flows && totals.flows.indexedUntil !== tvsLatestTimestamp) {
-    parts.push(
-      reachesPastAdvisory(totals.flows.indexedUntil)
-        ? `Deposits and withdrawals counted to ${at(totals.flows.indexedUntil)}.`
-        : `Deposits and withdrawals are indexed to ${at(totals.flows.indexedUntil)}, before the advisory.`,
-    )
+  if (flowsUntil !== undefined) {
+    if (flowsUntil !== tvsTimestamp) {
+      parts.push(`Deposits and withdrawals counted to ${at(flowsUntil)}.`)
+    }
+    const awaiting = names((p) => p.flows === 'awaiting')
+    if (awaiting) {
+      parts.push(
+        `Deposits and withdrawals leave out ${awaiting} until indexing reaches the advisory.`,
+      )
+    }
   }
   return parts.join(' ')
 }

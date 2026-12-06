@@ -36,21 +36,21 @@ export function renderBn254EvacuationMarkdown(
   ]
 
   const awaiting = AWAITING_DATA.toLowerCase()
+  const tvsPending = !reachesPastAdvisory(evacuation.tvsTimestamp)
   if (valueSecured !== undefined) {
     lines.push(`- Value secured now: ${formatCurrency(valueSecured, 'usd')}`)
   }
   lines.push(
     `- Change since advisory: ${
-      tvs ? formatDelta(tvs.current - tvs.atAdvisory, tvs.atAdvisory) : awaiting
+      tvsPending
+        ? awaiting
+        : tvs
+          ? formatDelta(tvs.current - tvs.atAdvisory, tvs.atAdvisory)
+          : 'no data'
     }`,
+    `- Withdrawn since advisory: ${flows ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals` : awaiting}`,
+    `- Deposited since advisory: ${flows ? `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits` : awaiting}`,
   )
-  if (flows) {
-    const flowsPending = !reachesPastAdvisory(flows.indexedUntil)
-    lines.push(
-      `- Withdrawn since advisory: ${flowsPending ? awaiting : `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals`}`,
-      `- Deposited since advisory: ${flowsPending ? awaiting : `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits`}`,
-    )
-  }
   lines.push('', getFreshnessNote(evacuation))
 
   lines.push(
@@ -66,9 +66,11 @@ export function renderBn254EvacuationMarkdown(
       `| [${protocol.name}](${PRODUCTION_ORIGIN}${protocol.href}.md) | ${
         current !== undefined ? formatCurrency(current, 'usd') : 'no data'
       } | ${
-        current !== undefined && atAdvisory !== undefined
-          ? formatDelta(current - atAdvisory, atAdvisory)
-          : awaiting
+        tvsPending
+          ? awaiting
+          : current !== undefined && atAdvisory !== undefined
+            ? formatDelta(current - atAdvisory, atAdvisory)
+            : 'no data'
       } | ${formatFlow(protocol.flows, 'withdrawals')} | ${formatFlow(
         protocol.flows,
         'deposits',
@@ -90,10 +92,8 @@ function formatFlow(
   flows: Bn254EvacuationProtocol['flows'],
   direction: 'withdrawals' | 'deposits',
 ) {
-  if (!flows) return 'not indexed'
-  if (!reachesPastAdvisory(flows.indexedUntil)) {
-    return AWAITING_DATA.toLowerCase()
-  }
+  if (flows === 'notIndexed') return 'not indexed'
+  if (flows === 'awaiting') return AWAITING_DATA.toLowerCase()
   return direction === 'withdrawals'
     ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`
     : `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`

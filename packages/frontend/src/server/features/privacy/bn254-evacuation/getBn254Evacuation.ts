@@ -1,28 +1,33 @@
 import type { PrivacySummaryValue } from '@l2beat/config'
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
-import { BN254_ADVISORY } from '~/pages/privacy/bn254-evacuation/bn254Advisory'
+import {
+  BN254_ADVISORY,
+  reachesPastAdvisory,
+} from '~/pages/privacy/bn254-evacuation/bn254Advisory'
 import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
-import { getTvsChartByProjects } from '../../tvs/getTvsChartByProjects'
+import { pinTvsRange } from '../../layer2s/tvs/utils/pinTvsRange'
 import { getPrivacyProjects } from '../getPrivacyProjects'
 import type { PrivacyProject } from '../types'
 import {
   getPrivacyFlowBuckets,
   getPrivacyFlowSync,
 } from '../utils/getPrivacyFlowSync'
+import { BN254_BASELINE } from './bn254Baseline'
 import {
+  addFlows,
   type Bn254EvacuationTotals,
-  type Bn254ProtocolFlows,
+  type Bn254Flows,
+  type Bn254ProtocolFigures,
   getBn254EvacuationTotals,
-  getTvsSinceAdvisory,
+  getLatestCommonValues,
   usesBn254,
 } from './bn254EvacuationStats'
 
-export interface Bn254EvacuationProtocol {
+export interface Bn254EvacuationProtocol extends Bn254ProtocolFigures {
   id: string
-  slug: string
   name: string
   icon: string
   href: string
@@ -31,18 +36,18 @@ export interface Bn254EvacuationProtocol {
    * means no one can change the code that holds deposits.
    */
   exitWindow: PrivacySummaryValue
-  tvs: { atAdvisory: number | undefined; current: number | undefined }
-  /** Undefined when the protocol's deposits and withdrawals are not indexed. */
-  flows: Bn254ProtocolFlows | undefined
 }
 
 export interface Bn254Evacuation {
   /** Sorted by value at the advisory, largest first. */
   protocols: Bn254EvacuationProtocol[]
   totals: Bn254EvacuationTotals
-  /** The TVS data point the change is measured from, at or before the advisory. */
-  tvsBaselineTimestamp: number | undefined
-  tvsLatestTimestamp: number | undefined
+  /** The data point the change is measured from. */
+  baselineTimestamp: number
+  /** The data point every current value is from. */
+  tvsTimestamp: number | undefined
+  /** Where every counted flow ends, exclusive. Undefined when none count yet. */
+  flowsUntil: number | undefined
 }
 
 /**
@@ -51,31 +56,26 @@ export interface Bn254Evacuation {
  */
 export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
   const projects = await getBn254PrivacyProjects()
-  const projectIds = projects.map((p) => p.id)
-  const advisoryTimestamp = BN254_ADVISORY.timestamp
-
-  // A day before the advisory, so the range always has a point before it.
-  const from = UnixTime.toStartOf(advisoryTimestamp, 'day') - UnixTime.DAY
-  const [tvsChart, flows] = await Promise.all([
-    getTvsChartByProjects({ projectIds, range: [from, UnixTime.now()] }),
-    getFlowsSinceAdvisory(projects, advisoryTimestamp),
+  const [tvs, flows] = await Promise.all([
+    getCurrentValues(projects.map((p) => p.id)),
+    getFlowsSinceAdvisory(projects),
   ])
-  const tvs = getTvsSinceAdvisory(tvsChart.chart, projectIds, advisoryTimestamp)
 
   const protocols = projects
     .map(
       (project): Bn254EvacuationProtocol => ({
         id: project.id,
-        slug: project.slug,
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         href: `/privacy/projects/${project.slug}`,
         exitWindow: project.privacyInfo.exitWindow.channels.onchain,
-        tvs: tvs.byProject[project.id] ?? {
-          atAdvisory: undefined,
-          current: undefined,
+        tvs: {
+          atAdvisory: BN254_BASELINE.values[project.id],
+          current: tvs?.values.get(project.id),
         },
-        flows: flows.get(project.id),
+        flows: hasIndexedFlows(project)
+          ? (flows.byProject.get(project.id) ?? 'awaiting')
+          : 'notIndexed',
       }),
     )
     .sort(
@@ -87,19 +87,26 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
   return {
     protocols,
     totals: getBn254EvacuationTotals(protocols),
-    tvsBaselineTimestamp: tvs.baselineTimestamp,
-    tvsLatestTimestamp: tvs.latestTimestamp,
+    baselineTimestamp: BN254_BASELINE.timestamp,
+    tvsTimestamp: tvs?.timestamp,
+    flowsUntil: flows.until,
   }
 }
 
 /**
- * Active privacy projects with TVS whose own proof system, or the ZK catalog
- * entry they point to, is tagged with the BN254 curve.
+ * Privacy projects with TVS whose own proof system, or the ZK catalog entry
+ * they point to, is tagged with the BN254 curve. Archived ones count too: their
+ * deposits still sit behind the same proofs.
  */
 async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
-  const projects = (await getPrivacyProjects()).filter(
-    (project) => project.tvsConfig !== undefined,
+  const projects = (
+    await Promise.all([
+      getPrivacyProjects('active'),
+      getPrivacyProjects('archived'),
+    ])
   )
+    .flat()
+    .filter((project) => project.tvsConfig !== undefined)
   const catalogIds = projects.flatMap((p) =>
     p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogId ?? []),
   )
@@ -118,75 +125,111 @@ async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
 }
 
 /**
- * Deposits and withdrawals from the advisory's exact time up to where all of
- * a protocol's indexed buckets have reached, so a lagging bucket never reads as
- * a quiet one.
+ * What each project holds, at one timestamp for all. A project without a value
+ * in the last week is left out, so it cannot hold the others back for good.
  */
-async function getFlowsSinceAdvisory(
-  projects: PrivacyProject[],
-  advisoryTimestamp: number,
-): Promise<Map<string, Bn254ProtocolFlows>> {
-  const result = new Map<string, Bn254ProtocolFlows>()
-  const indexed = projects.filter(
-    (project) => getPrivacyFlowBuckets([project]).length > 0,
+async function getCurrentValues(projectIds: string[]) {
+  const now = UnixTime.now()
+  if (env.MOCK) {
+    return {
+      timestamp: UnixTime.toStartOf(now, 'hour'),
+      values: new Map(
+        projectIds.map((id) => [
+          id,
+          (BN254_BASELINE.values[id] ?? 1_000_000) *
+            (0.8 + Math.random() * 0.2),
+        ]),
+      ),
+    }
+  }
+  const rows = await getDb().tvsTokenValue.getSummedByProjectForRanges(
+    projectIds,
+    [pinTvsRange([now - 7 * UnixTime.DAY, now])],
+    { excludeAssociatedTokens: false, excludeRwaRestrictedTokens: false },
   )
-  if (indexed.length === 0) return result
+  return getLatestCommonValues(rows)
+}
+
+/**
+ * An archived project can pay out through paths we do not index (zk.money v5
+ * refunds), so its indexed withdrawals would read as a quiet protocol.
+ */
+function hasIndexedFlows(project: PrivacyProject) {
+  return (
+    project.archivedAt === undefined &&
+    getPrivacyFlowBuckets([project]).length > 0
+  )
+}
+
+/**
+ * Deposits and withdrawals from the advisory's exact time up to where the
+ * slowest counted bucket has reached, so a lagging one never reads as quiet.
+ * A project that has not reached past the advisory is not counted yet.
+ */
+async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
+  until: UnixTime | undefined
+  byProject: Map<string, Bn254Flows>
+}> {
+  const indexed = projects.filter(hasIndexedFlows)
 
   if (env.MOCK) {
-    for (const project of indexed) {
-      const withdrawalsCount = Math.round(Math.random() * 500)
-      const depositsCount = Math.round(Math.random() * 50)
-      result.set(project.id, {
-        withdrawalsCount,
-        withdrawalsUsd: withdrawalsCount * (Math.random() * 9000 + 1000),
-        depositsCount,
-        depositsUsd: depositsCount * (Math.random() * 9000 + 1000),
-        indexedUntil: UnixTime.toStartOf(UnixTime.now(), 'hour'),
-      })
+    return {
+      until: UnixTime.toStartOf(UnixTime.now(), 'hour'),
+      byProject: new Map(indexed.map((p) => [p.id, getMockFlows()])),
     }
-    return result
   }
 
   const db = getDb()
-  const buckets = getPrivacyFlowBuckets(indexed)
   const records = await db.syncMetadata.getByFeatureAndIds(
     'privacy',
-    buckets.map((bucket) => bucket.id),
+    getPrivacyFlowBuckets(indexed).map((bucket) => bucket.id),
   )
+  const counted = indexed.flatMap((project) => {
+    const sync = getPrivacyFlowSync(getPrivacyFlowBuckets([project]), records)
+    return sync && reachesPastAdvisory(sync.slowest)
+      ? { id: project.id, until: sync.slowest }
+      : []
+  })
+  if (counted.length === 0) return { until: undefined, byProject: new Map() }
 
-  await Promise.all(
-    indexed.map(async (project) => {
-      const sync = getPrivacyFlowSync(getPrivacyFlowBuckets([project]), records)
-      if (sync === undefined) return
-      const indexedUntil = sync.slowest
-      if (indexedUntil <= advisoryTimestamp) {
-        result.set(project.id, {
-          depositsUsd: 0,
-          depositsCount: 0,
-          withdrawalsUsd: 0,
-          withdrawalsCount: 0,
-          indexedUntil,
-        })
-        return
-      }
-      const rows = await db.privacyFlowEvent.getBucketedByProjectIds(
-        [ProjectId(project.id)],
-        UnixTime(advisoryTimestamp),
-        UnixTime(indexedUntil),
-        'day',
-      )
-      result.set(project.id, {
-        depositsUsd: sum(rows.map((r) => r.depositValueUsd)),
-        depositsCount: sum(rows.map((r) => r.depositCount)),
-        withdrawalsUsd: sum(rows.map((r) => r.withdrawalValueUsd)),
-        withdrawalsCount: sum(rows.map((r) => r.withdrawalCount)),
-        indexedUntil,
-      })
-    }),
+  const until = UnixTime(Math.min(...counted.map((p) => p.until)))
+  const byProject = new Map<string, Bn254Flows>(
+    counted.map((p) => [p.id, NO_FLOWS]),
   )
-  return result
+  const rows = await db.privacyFlowEvent.getBucketedByProjectIds(
+    counted.map((p) => p.id),
+    BN254_ADVISORY.timestamp,
+    until,
+    'day',
+  )
+  for (const row of rows) {
+    byProject.set(
+      row.projectId,
+      addFlows(byProject.get(row.projectId), {
+        depositsUsd: row.depositValueUsd,
+        depositsCount: row.depositCount,
+        withdrawalsUsd: row.withdrawalValueUsd,
+        withdrawalsCount: row.withdrawalCount,
+      }),
+    )
+  }
+  return { until, byProject }
 }
 
-function sum(values: number[]) {
-  return values.reduce((total, value) => total + value, 0)
+const NO_FLOWS: Bn254Flows = {
+  depositsUsd: 0,
+  depositsCount: 0,
+  withdrawalsUsd: 0,
+  withdrawalsCount: 0,
+}
+
+function getMockFlows(): Bn254Flows {
+  const withdrawalsCount = Math.round(Math.random() * 500)
+  const depositsCount = Math.round(Math.random() * 50)
+  return {
+    withdrawalsCount,
+    withdrawalsUsd: withdrawalsCount * (Math.random() * 9000 + 1000),
+    depositsCount,
+    depositsUsd: depositsCount * (Math.random() * 9000 + 1000),
+  }
 }

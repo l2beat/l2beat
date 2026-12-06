@@ -66,7 +66,7 @@ export function Bn254EvacuationTracker({
         </p>
         <Bn254ProtocolsTable
           protocols={evacuation.protocols}
-          tvsPending={!reachesPastAdvisory(evacuation.tvsLatestTimestamp)}
+          tvsPending={!reachesPastAdvisory(evacuation.tvsTimestamp)}
         />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
@@ -97,8 +97,7 @@ export function Bn254AdvisoryCard() {
 
 function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
   const { valueSecured, tvs, flows } = evacuation.totals
-  const tvsPending = !reachesPastAdvisory(evacuation.tvsLatestTimestamp)
-  const flowsPending = flows && !reachesPastAdvisory(flows.indexedUntil)
+  const tvsPending = !reachesPastAdvisory(evacuation.tvsTimestamp)
   return (
     <div className="flex flex-col gap-3">
       <ChartStats className="max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-4">
@@ -112,50 +111,48 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
           label={<SinceAdvisory>Change</SinceAdvisory>}
           tooltip="Since the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
         >
-          {tvs ? (
-            <Figure
-              value={formatSignedCurrency(tvs.current - tvs.atAdvisory)}
-              detail={
-                tvs.atAdvisory > 0 && (
-                  <PercentChange
-                    value={tvs.current / tvs.atAdvisory - 1}
-                    className="min-w-0 font-medium text-sm"
-                    lowerIsBetter
-                  />
-                )
-              }
-            />
-          ) : (
-            tvsPending && AWAITING_DATA
-          )}
+          {tvsPending
+            ? AWAITING_DATA
+            : tvs && (
+                <Figure
+                  value={formatSignedCurrency(tvs.current - tvs.atAdvisory)}
+                  detail={
+                    tvs.atAdvisory > 0 && (
+                      <PercentChange
+                        value={tvs.current / tvs.atAdvisory - 1}
+                        className="min-w-0 font-medium text-sm"
+                        lowerIsBetter
+                      />
+                    )
+                  }
+                />
+              )}
         </StatTile>
         <StatTile
           label={<SinceAdvisory>Withdrawn</SinceAdvisory>}
           tooltip="Since the advisory, for the tokens we index in each protocol."
         >
-          {flows &&
-            (flowsPending ? (
-              AWAITING_DATA
-            ) : (
-              <Figure
-                value={formatCurrency(flows.withdrawalsUsd, 'usd')}
-                detail={`${formatInteger(flows.withdrawalsCount)} withdrawals`}
-              />
-            ))}
+          {flows ? (
+            <Figure
+              value={formatCurrency(flows.withdrawalsUsd, 'usd')}
+              detail={`${formatInteger(flows.withdrawalsCount)} withdrawals`}
+            />
+          ) : (
+            AWAITING_DATA
+          )}
         </StatTile>
         <StatTile
           label={<SinceAdvisory>Deposited</SinceAdvisory>}
           tooltip="Since the advisory, for the tokens we index in each protocol."
         >
-          {flows &&
-            (flowsPending ? (
-              AWAITING_DATA
-            ) : (
-              <Figure
-                value={formatCurrency(flows.depositsUsd, 'usd')}
-                detail={`${formatInteger(flows.depositsCount)} deposits`}
-              />
-            ))}
+          {flows ? (
+            <Figure
+              value={formatCurrency(flows.depositsUsd, 'usd')}
+              detail={`${formatInteger(flows.depositsCount)} deposits`}
+            />
+          ) : (
+            AWAITING_DATA
+          )}
         </StatTile>
       </ChartStats>
       <p className="text-secondary text-xs">{getFreshnessNote(evacuation)}</p>
@@ -217,7 +214,7 @@ function Bn254EvacuationCharts({
   const flowProjectIds = useMemo(
     () =>
       evacuation.protocols
-        .filter((p) => p.flows !== undefined)
+        .filter((p) => p.flows !== 'notIndexed')
         .map((p) => p.id)
         .sort(),
     [evacuation.protocols],
@@ -226,6 +223,8 @@ function Bn254EvacuationCharts({
   const tvs = useChartQuery(trpc.tvs.chartByProjects, {
     projectIds,
     range,
+    // What each protocol holds, as in the table.
+    forSummary: false,
   })
   const flows = useChartQuery(trpc.privacy.flowsChart, {
     projectIds: flowProjectIds,

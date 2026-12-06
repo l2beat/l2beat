@@ -12,120 +12,84 @@ export function usesBn254(
   )
 }
 
-export type TvsChart = [
-  timestamp: number,
-  valuesByProject: Record<string, number | null>,
-][]
-
-export interface TvsSinceAdvisory {
-  byProject: Record<
-    string,
-    { atAdvisory: number | undefined; current: number | undefined }
-  >
-  /** The data point used as the baseline: the last one at or before the advisory. */
-  baselineTimestamp: number | undefined
-  /** The last data point with a value for any project. */
-  latestTimestamp: number | undefined
-}
-
 /**
- * Each project's value at the advisory and now. The chart has no point at
- * the advisory's exact time, so the baseline is the last point before it.
- * Projects index at different times, so `current` is each project's own last
- * value, and a missing value (null) is never read as zero. `atAdvisory` stays
- * undefined until the project has a value from after the advisory, so a
- * baseline is never compared with itself and shown as "no change".
+ * The values at the last timestamp every project in `rows` has one for, so a
+ * total never mixes hours. A project that lags holds the others back; one
+ * without any row is left out.
  */
-export function getTvsSinceAdvisory(
-  chart: TvsChart,
-  projectIds: string[],
-  advisoryTimestamp: number,
-): TvsSinceAdvisory {
-  const baseline = chart.findLast(
-    ([timestamp]) => timestamp <= advisoryTimestamp,
-  )
-  const latest = chart.findLast(([, values]) =>
-    projectIds.some((id) => values[id] != null),
-  )
-
-  const byProject: TvsSinceAdvisory['byProject'] = {}
-  for (const id of projectIds) {
-    const current = chart.findLast(([, values]) => values[id] != null)
-    const isSinceAdvisory =
-      current !== undefined && current[0] > advisoryTimestamp
-    byProject[id] = {
-      atAdvisory: isSinceAdvisory
-        ? (baseline?.[1][id] ?? undefined)
-        : undefined,
-      current: current?.[1][id] ?? undefined,
-    }
+export function getLatestCommonValues(
+  rows: { project: string; timestamp: number; value: number }[],
+): { timestamp: number; values: Map<string, number> } | undefined {
+  const projects = new Set(rows.map((row) => row.project))
+  const byTimestamp = new Map<number, Map<string, number>>()
+  for (const { project, timestamp, value } of rows) {
+    const values = byTimestamp.get(timestamp) ?? new Map<string, number>()
+    values.set(project, value)
+    byTimestamp.set(timestamp, values)
   }
 
-  return {
-    byProject,
-    baselineTimestamp: baseline?.[0],
-    latestTimestamp: latest?.[0],
+  let latest: { timestamp: number; values: Map<string, number> } | undefined
+  for (const [timestamp, values] of byTimestamp) {
+    if (values.size < projects.size) continue
+    if (latest && latest.timestamp > timestamp) continue
+    latest = { timestamp, values }
   }
+  return latest
 }
 
-export interface Bn254ProtocolFlows {
+export interface Bn254Flows {
   depositsUsd: number
   depositsCount: number
   withdrawalsUsd: number
   withdrawalsCount: number
-  /** Flows are counted up to here, where every indexed bucket has reached. */
-  indexedUntil: number
+}
+
+export interface Bn254ProtocolFigures {
+  tvs: { atAdvisory: number | undefined; current: number | undefined }
+  /** `awaiting`: we index its flows, but have not reached past the advisory. */
+  flows: Bn254Flows | 'awaiting' | 'notIndexed'
 }
 
 export interface Bn254EvacuationTotals {
   /** What all the protocols hold now. */
   valueSecured: number | undefined
-  /** Over the protocols with a value both at the advisory and since. */
-  tvs:
-    | { current: number; atAdvisory: number; protocolsCounted: number }
-    | undefined
-  /** Over the protocols whose flows are indexed. */
-  flows: Bn254ProtocolFlows | undefined
+  /** Over the protocols with a value both at the advisory and now. */
+  tvs: { current: number; atAdvisory: number } | undefined
+  /** Over the protocols with flows. */
+  flows: Bn254Flows | undefined
 }
 
 export function getBn254EvacuationTotals(
-  protocols: {
-    tvs: { atAdvisory: number | undefined; current: number | undefined }
-    flows: Bn254ProtocolFlows | undefined
-  }[],
+  protocols: Bn254ProtocolFigures[],
 ): Bn254EvacuationTotals {
   let valueSecured: number | undefined
-  for (const { tvs: protocol } of protocols) {
-    if (protocol.current === undefined) continue
-    valueSecured = (valueSecured ?? 0) + protocol.current
-  }
-
   let tvs: Bn254EvacuationTotals['tvs']
-  for (const { tvs: protocol } of protocols) {
-    if (protocol.atAdvisory === undefined || protocol.current === undefined)
-      continue
-    tvs = {
-      current: (tvs?.current ?? 0) + protocol.current,
-      atAdvisory: (tvs?.atAdvisory ?? 0) + protocol.atAdvisory,
-      protocolsCounted: (tvs?.protocolsCounted ?? 0) + 1,
-    }
-  }
+  let flows: Bn254Flows | undefined
 
-  let flows: Bn254ProtocolFlows | undefined
-  for (const { flows: protocol } of protocols) {
-    if (!protocol) continue
-    flows = {
-      depositsUsd: (flows?.depositsUsd ?? 0) + protocol.depositsUsd,
-      depositsCount: (flows?.depositsCount ?? 0) + protocol.depositsCount,
-      withdrawalsUsd: (flows?.withdrawalsUsd ?? 0) + protocol.withdrawalsUsd,
-      withdrawalsCount:
-        (flows?.withdrawalsCount ?? 0) + protocol.withdrawalsCount,
-      indexedUntil: Math.min(
-        flows?.indexedUntil ?? Number.POSITIVE_INFINITY,
-        protocol.indexedUntil,
-      ),
+  for (const protocol of protocols) {
+    const { current, atAdvisory } = protocol.tvs
+    if (current !== undefined) {
+      valueSecured = (valueSecured ?? 0) + current
+      if (atAdvisory !== undefined) {
+        tvs = {
+          current: (tvs?.current ?? 0) + current,
+          atAdvisory: (tvs?.atAdvisory ?? 0) + atAdvisory,
+        }
+      }
+    }
+    if (typeof protocol.flows === 'object') {
+      flows = addFlows(flows, protocol.flows)
     }
   }
 
   return { valueSecured, tvs, flows }
+}
+
+export function addFlows(a: Bn254Flows | undefined, b: Bn254Flows): Bn254Flows {
+  return {
+    depositsUsd: (a?.depositsUsd ?? 0) + b.depositsUsd,
+    depositsCount: (a?.depositsCount ?? 0) + b.depositsCount,
+    withdrawalsUsd: (a?.withdrawalsUsd ?? 0) + b.withdrawalsUsd,
+    withdrawalsCount: (a?.withdrawalsCount ?? 0) + b.withdrawalsCount,
+  }
 }

@@ -63,7 +63,7 @@ export async function getBn254EvacuationTrackerProps() {
   const defaultRange = getAdvisoryWindowRange()
   const projectIds = evacuation.protocols.map((p) => p.id).sort()
   const flowProjectIds = evacuation.protocols
-    .filter((p) => p.flows !== undefined)
+    .filter((p) => p.flows !== 'notIndexed')
     .map((p) => p.id)
     .sort()
 
@@ -72,6 +72,7 @@ export async function getBn254EvacuationTrackerProps() {
       helpers.trpc.tvs.chartByProjects.queryOptions({
         projectIds,
         range: defaultRange,
+        forSummary: false,
       }),
     ),
     helpers.queryClient.prefetchQuery(
