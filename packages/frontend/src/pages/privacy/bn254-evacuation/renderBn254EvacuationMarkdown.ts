@@ -37,10 +37,8 @@ export function renderBn254EvacuationMarkdown(
 
   const awaiting = AWAITING_DATA.toLowerCase()
   const tvsPending = !reachesPastAdvisory(evacuation.tvsTimestamp)
-  if (valueSecured !== undefined) {
-    lines.push(`- Value secured now: ${formatCurrency(valueSecured, 'usd')}`)
-  }
   lines.push(
+    `- Value secured now: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
     `- Change since advisory: ${
       tvsPending
         ? awaiting

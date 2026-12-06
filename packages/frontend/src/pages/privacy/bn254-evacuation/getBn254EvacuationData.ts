@@ -63,7 +63,7 @@ export async function getBn254EvacuationTrackerProps() {
   const defaultRange = getAdvisoryWindowRange()
   const projectIds = evacuation.protocols.map((p) => p.id).sort()
   const flowProjectIds = evacuation.protocols
-    .filter((p) => p.flows !== 'notIndexed')
+    .filter((p) => typeof p.flows === 'object')
     .map((p) => p.id)
     .sort()
 

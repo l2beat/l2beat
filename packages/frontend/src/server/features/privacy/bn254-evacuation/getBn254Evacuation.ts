@@ -151,12 +151,14 @@ async function getCurrentValues(projectIds: string[]) {
 }
 
 /**
- * An archived project can pay out through paths we do not index (zk.money v5
- * refunds), so its indexed withdrawals would read as a quiet protocol.
+ * zk.money v5 pays out through refunds, which its buckets do not index, so its
+ * withdrawals would read as none.
  */
+const PARTLY_INDEXED = ['zkmoney']
+
 function hasIndexedFlows(project: PrivacyProject) {
   return (
-    project.archivedAt === undefined &&
+    !PARTLY_INDEXED.includes(project.id) &&
     getPrivacyFlowBuckets([project]).length > 0
   )
 }

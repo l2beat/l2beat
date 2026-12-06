@@ -211,10 +211,11 @@ function Bn254EvacuationCharts({
     () => evacuation.protocols.map((p) => p.id).sort(),
     [evacuation.protocols],
   )
+  // Only what the totals count: the chart draws missing flows as zeros.
   const flowProjectIds = useMemo(
     () =>
       evacuation.protocols
-        .filter((p) => p.flows !== 'notIndexed')
+        .filter((p) => typeof p.flows === 'object')
         .map((p) => p.id)
         .sort(),
     [evacuation.protocols],
