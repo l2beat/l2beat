@@ -70,7 +70,7 @@ function fits(doc: Word[], offset: number, remainingWidth: number): boolean {
   return width <= remainingWidth
 }
 
-function renderDocument(doc: Word[], config: FormatConfiguration): string {
+function renderDocument(doc: Word[], config: PrettyJsonConfiguration): string {
   let result = ''
 
   let nest = 0
@@ -234,19 +234,19 @@ function pushJsonDocument(doc: Word[], value: unknown) {
   }
 }
 
-export interface FormatConfiguration {
+export interface PrettyJsonConfiguration {
   indentSize: number
   lineSize: number
 }
 
-const DEFAULT_CONFIGURATION: FormatConfiguration = {
+const DEFAULT_CONFIGURATION: PrettyJsonConfiguration = {
   indentSize: 2,
   lineSize: 80,
 }
 
-export function formatJson(
+export function toPrettyJson(
   value: unknown,
-  config: FormatConfiguration = DEFAULT_CONFIGURATION,
+  config: PrettyJsonConfiguration = DEFAULT_CONFIGURATION,
 ): string {
   const doc: Word[] = []
 
