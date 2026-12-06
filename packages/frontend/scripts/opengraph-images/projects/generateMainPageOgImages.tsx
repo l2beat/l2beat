@@ -129,6 +129,13 @@ export const mainPages: MainPage[] = [
       'Detailed insights into the ZK technology utilized by blockchain projects.',
   },
   {
+    path: 'bn254',
+    label: 'Proof systems',
+    title: 'BN254 exposure',
+    description:
+      'Which projects verify proofs over the BN254 curve, the value they secure, and who can change them.',
+  },
+  {
     path: 'stages',
     title: 'Stages',
     description:

@@ -86,6 +86,7 @@ export const pageLoaders = {
     (await import('./ossification/OssificationPage')).OssificationPage,
   ZkCatalogPage: async () =>
     (await import('./zk-catalog/v2/ZkCatalogPage')).ZkCatalogPage,
+  Bn254Page: async () => (await import('./bn254/Bn254Page')).Bn254Page,
   ZkCatalogProjectPage: async () =>
     (await import('./zk-catalog/v2/project/ZkCatalogProjectPage'))
       .ZkCatalogProjectPage,

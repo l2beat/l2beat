@@ -270,6 +270,12 @@ const PAGE_SECTIONS: LinkListSection[] = [
           'Markdown list of every active proving system in the ZK catalog with creator, trusted setups, verifier counts and page URL.',
       },
       {
+        name: 'BN254 exposure',
+        path: markdownAlternate('/bn254.md'),
+        description:
+          'Markdown list of projects whose proofs rely on the BN254 curve, with TVS and risks.',
+      },
+      {
         name: 'All liquid staking protocols',
         path: markdownAlternate('/defi/liquid-staking.md'),
         description:

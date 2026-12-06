@@ -112,7 +112,7 @@ describe(createLlmsTxtRouter.name, () => {
     const body = await getLlmsTxt()
 
     const links = getAllLinks(body)
-    expect(body.length).toBeLessThan(12_000)
+    expect(body.length).toBeLessThan(12_200)
     expect(links.length).toBeLessThan(60)
     expect(links.map((l) => l.url)).not.toInclude(
       'https://ethbeat.org/layer2s/projects/arbitrum',

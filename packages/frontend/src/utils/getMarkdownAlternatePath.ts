@@ -32,6 +32,7 @@ function hasMarkdownVersion(path: string) {
 export const LIST_PAGES_WITH_MARKDOWN = [
   '/layer2s/summary',
   '/zk-catalog',
+  '/bn254',
   '/privacy/summary',
   '/interop/summary',
   // Behind the same flags as the pages: advertised while off, these would be

@@ -5,6 +5,8 @@ import {
   PRIVACY_SUMMARY_DESCRIPTION,
   ZK_CATALOG_DESCRIPTION,
 } from '~/consts/summaryPageDescriptions'
+import { BN254_DESCRIPTION } from '~/pages/bn254/bn254Copy'
+import { getBn254ListSections } from '~/server/markdown/list-pages/getBn254ListSections'
 import { getInteropListSections } from '~/server/markdown/list-pages/getInteropListSections'
 import { getLiquidStakingListSections } from '~/server/markdown/list-pages/getLiquidStakingListSections'
 import { getOssificationListSections } from '~/server/markdown/list-pages/getOssificationListSections'
@@ -89,6 +91,13 @@ const LIST_PAGE_DOCUMENTS: Record<
       `Trusted setup risks (green, yellow, red) follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
     ].join('\n'),
     getSections: getZkListSections,
+  },
+  '/bn254': {
+    title: `BN254 exposure on ${SITE_NAME_WITH_FORMER}`,
+    summary:
+      'Projects whose proofs are verified over the BN254 elliptic curve, grouped by who can change the contracts that hold funds, with the value each secures and its published risk assessment.',
+    notes: BN254_DESCRIPTION,
+    getSections: getBn254ListSections,
   },
   '/privacy/summary': {
     title: `Privacy protocols on ${SITE_NAME_WITH_FORMER}`,

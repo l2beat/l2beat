@@ -48,6 +48,7 @@ export const STATIC_PAGE_PATHS = [
   '/privacy/archived',
   '/projects/ethereum',
   '/zk-catalog',
+  '/bn254',
   '/governance',
   '/governance/ethereum-connect',
   '/native-rollups',

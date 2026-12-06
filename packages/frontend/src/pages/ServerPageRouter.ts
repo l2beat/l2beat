@@ -9,6 +9,7 @@ import type { Manifest } from '../utils/Manifest'
 import { createAboutUsRouter } from './about/AboutUsRouter'
 import { createApiMigrationRouter } from './api-migration/ApiMigrationRouter'
 import { createBlobsRouter } from './blobs/BlobsRouter'
+import { createBn254Router } from './bn254/Bn254Router'
 import { createBrandKitRouter } from './brand-kit/BrandKitRouter'
 import { createChainProjectRouter } from './chain/ChainProjectRouter'
 import { createChangelogRouter } from './changelog/ChangelogRouter'
@@ -69,6 +70,7 @@ export function createServerPageRouter(
     createBlobsRouter,
     createGasFeesRouter,
     createZkCatalogRouter,
+    createBn254Router,
     createGovernanceRouter,
     createNativeRollupsRouter,
     createFaqRouter,
