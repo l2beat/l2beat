@@ -43,7 +43,8 @@ export function RollingNumber({
     const start = performance.now()
     let frame = requestAnimationFrame(function step(now) {
       const t = Math.min(1, (now - start) / ROLL_MS)
-      shown.current = from + (value - from) * (1 - (1 - t) ** 3)
+      // The exact value at the end: the sum can land a cent short
+      shown.current = t < 1 ? from + (value - from) * (1 - (1 - t) ** 3) : value
       writeText(element, format(shown.current))
       if (t < 1) frame = requestAnimationFrame(step)
     })
