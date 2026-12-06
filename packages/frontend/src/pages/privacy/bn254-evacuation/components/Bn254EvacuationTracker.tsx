@@ -7,7 +7,6 @@ import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
 import { CustomLink } from '~/components/link/CustomLink'
-import { PercentChange } from '~/components/PercentChange'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { Bn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
@@ -20,17 +19,14 @@ import {
   AWAITING_DATA,
   BN254_ADVISORY,
   BN254_ADVISORY_MILESTONE,
-  reachesPastAdvisory,
 } from '../bn254Advisory'
 import {
   BN254_EVACUATION_DATA_NOTES,
   BN254_EVACUATION_SCOPE,
   getFreshnessNote,
+  NET_FLOW_DESCRIPTION,
 } from '../bn254EvacuationCopy'
-import {
-  Bn254ProtocolsTable,
-  formatSignedCurrency,
-} from './Bn254ProtocolsTable'
+import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
 export interface Bn254EvacuationTrackerProps {
@@ -64,10 +60,7 @@ export function Bn254EvacuationTracker({
         <p className="mb-2 text-paragraph-15 text-secondary">
           {BN254_EVACUATION_SCOPE}
         </p>
-        <Bn254ProtocolsTable
-          protocols={evacuation.protocols}
-          tvsPending={!reachesPastAdvisory(evacuation.tvsTimestamp)}
-        />
+        <Bn254ProtocolsTable protocols={evacuation.protocols} />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
         <h2 className="font-bold text-heading-20">
@@ -96,8 +89,7 @@ export function Bn254AdvisoryCard() {
 }
 
 function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
-  const { valueSecured, tvs, flows } = evacuation.totals
-  const tvsPending = !reachesPastAdvisory(evacuation.tvsTimestamp)
+  const { valueSecured, flows } = evacuation.totals
   return (
     <div className="flex flex-col gap-3">
       <ChartStats className="max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-4">
@@ -108,25 +100,10 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
           {valueSecured !== undefined && formatCurrency(valueSecured, 'usd')}
         </StatTile>
         <StatTile
-          label={<SinceAdvisory>Change</SinceAdvisory>}
-          tooltip="Since the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
+          label={<SinceAdvisory>Net flow</SinceAdvisory>}
+          tooltip={NET_FLOW_DESCRIPTION}
         >
-          {tvsPending
-            ? AWAITING_DATA
-            : tvs && (
-                <Figure
-                  value={formatSignedCurrency(tvs.current - tvs.atAdvisory)}
-                  detail={
-                    tvs.atAdvisory > 0 && (
-                      <PercentChange
-                        value={tvs.current / tvs.atAdvisory - 1}
-                        className="min-w-0 font-medium text-sm"
-                        lowerIsBetter
-                      />
-                    )
-                  }
-                />
-              )}
+          {flows ? <NetFlow flows={flows} /> : AWAITING_DATA}
         </StatTile>
         <StatTile
           label={<SinceAdvisory>Withdrawn</SinceAdvisory>}

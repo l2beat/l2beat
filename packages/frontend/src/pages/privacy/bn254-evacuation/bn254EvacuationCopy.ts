@@ -3,7 +3,6 @@ import type {
   Bn254EvacuationProtocol,
 } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { formatTimestamp } from '~/utils/dates'
-import { reachesPastAdvisory } from './bn254Advisory'
 
 // Shared by the page and its markdown.
 export const BN254_EVACUATION_SCOPE =
@@ -12,10 +11,13 @@ export const BN254_EVACUATION_SCOPE =
 export const BN254_EVACUATION_DATA_NOTES = {
   heading: 'How to read the figures',
   paragraphs: [
-    'Value secured is in USD, so its change since the advisory includes price moves as well as withdrawals.',
-    'The change is measured from the last value data point before the advisory. Deposits and withdrawals count from the advisory itself, for the tokens we index in each protocol, up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
+    'Value secured is in USD, so it moves with token prices as well as with deposits and withdrawals.',
+    'Net flow is deposits minus withdrawals, each at its price at the time, so it excludes price moves. Deposits and withdrawals count from the advisory, for the tokens we index in each protocol, up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
   ],
 }
+
+export const NET_FLOW_DESCRIPTION =
+  'Deposits minus withdrawals since the advisory, each at its price at the time. Excludes price moves. Green marks more leaving, red more coming in.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while
@@ -24,7 +26,6 @@ export const BN254_EVACUATION_DATA_NOTES = {
  */
 export function getFreshnessNote({
   protocols,
-  baselineTimestamp,
   tvsTimestamp,
   flowsUntil,
 }: Bn254Evacuation) {
@@ -38,21 +39,9 @@ export function getFreshnessNote({
   const parts: string[] = []
 
   if (tvsTimestamp !== undefined) {
-    parts.push(
-      reachesPastAdvisory(tvsTimestamp)
-        ? `Value as of ${at(tvsTimestamp)}, against ${at(baselineTimestamp)}.`
-        : `Value data reaches ${at(tvsTimestamp)}, before the advisory, so its change shows once the next data point lands.`,
-    )
-    const withoutValue = names((p) => p.tvs.current === undefined)
+    parts.push(`Value as of ${at(tvsTimestamp)}.`)
+    const withoutValue = names((p) => p.valueSecured === undefined)
     if (withoutValue) parts.push(`Value leaves out ${withoutValue}: no data.`)
-    const withoutBaseline = names(
-      (p) => p.tvs.current !== undefined && p.tvs.atAdvisory === undefined,
-    )
-    if (withoutBaseline) {
-      parts.push(
-        `The change leaves out ${withoutBaseline}: no data at the advisory.`,
-      )
-    }
   }
   if (flowsUntil !== undefined) {
     if (flowsUntil !== tvsTimestamp) {

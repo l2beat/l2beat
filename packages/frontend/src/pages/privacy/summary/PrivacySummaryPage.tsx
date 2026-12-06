@@ -34,7 +34,7 @@ export function PrivacySummaryPage({
           <MainPageHeader description={PRIVACY_SUMMARY_DESCRIPTION}>
             Privacy
           </MainPageHeader>
-          <Bn254EvacuationBanner className="mb-4" />
+          <Bn254EvacuationBanner className="mb-4 max-md:mt-4 max-md:mb-0" />
           <PrivacySummaryChartsSection
             projects={chartProjects}
             defaultRange={defaultChartRange}

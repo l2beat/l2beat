@@ -1,10 +1,7 @@
 import type { PrivacySummaryValue } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
-import {
-  BN254_ADVISORY,
-  reachesPastAdvisory,
-} from '~/pages/privacy/bn254-evacuation/bn254Advisory'
+import { BN254_ADVISORY } from '~/pages/privacy/bn254-evacuation/bn254Advisory'
 import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
@@ -15,7 +12,6 @@ import {
   getPrivacyFlowBuckets,
   getPrivacyFlowSync,
 } from '../utils/getPrivacyFlowSync'
-import { BN254_BASELINE } from './bn254Baseline'
 import {
   addFlows,
   type Bn254EvacuationTotals,
@@ -39,11 +35,9 @@ export interface Bn254EvacuationProtocol extends Bn254ProtocolFigures {
 }
 
 export interface Bn254Evacuation {
-  /** Sorted by value at the advisory, largest first. */
+  /** Sorted by value secured, largest first. */
   protocols: Bn254EvacuationProtocol[]
   totals: Bn254EvacuationTotals
-  /** The data point the change is measured from. */
-  baselineTimestamp: number
   /** The data point every current value is from. */
   tvsTimestamp: number | undefined
   /** Where every counted flow ends, exclusive. Undefined when none count yet. */
@@ -52,7 +46,7 @@ export interface Bn254Evacuation {
 
 /**
  * The privacy protocols that verify BN254 proofs and hold value we track, with
- * what they held at the advisory, what they hold now and what left since.
+ * what they hold now and what moved in and out since the advisory.
  */
 export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
   const projects = await getBn254PrivacyProjects()
@@ -69,25 +63,17 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         href: `/privacy/projects/${project.slug}`,
         exitWindow: project.privacyInfo.exitWindow.channels.onchain,
-        tvs: {
-          atAdvisory: BN254_BASELINE.values[project.id],
-          current: tvs?.values.get(project.id),
-        },
+        valueSecured: tvs?.values.get(project.id),
         flows: hasIndexedFlows(project)
           ? (flows.byProject.get(project.id) ?? 'awaiting')
           : 'notIndexed',
       }),
     )
-    .sort(
-      (a, b) =>
-        (b.tvs.atAdvisory ?? b.tvs.current ?? 0) -
-        (a.tvs.atAdvisory ?? a.tvs.current ?? 0),
-    )
+    .sort((a, b) => (b.valueSecured ?? 0) - (a.valueSecured ?? 0))
 
   return {
     protocols,
     totals: getBn254EvacuationTotals(protocols),
-    baselineTimestamp: BN254_BASELINE.timestamp,
     tvsTimestamp: tvs?.timestamp,
     flowsUntil: flows.until,
   }
@@ -134,11 +120,7 @@ async function getCurrentValues(projectIds: string[]) {
     return {
       timestamp: UnixTime.toStartOf(now, 'hour'),
       values: new Map(
-        projectIds.map((id) => [
-          id,
-          (BN254_BASELINE.values[id] ?? 1_000_000) *
-            (0.8 + Math.random() * 0.2),
-        ]),
+        projectIds.map((id) => [id, Math.random() * 100_000_000]),
       ),
     }
   }
@@ -188,7 +170,7 @@ async function getFlowsSinceAdvisory(projects: PrivacyProject[]): Promise<{
   )
   const counted = indexed.flatMap((project) => {
     const sync = getPrivacyFlowSync(getPrivacyFlowBuckets([project]), records)
-    return sync && reachesPastAdvisory(sync.slowest)
+    return sync && sync.slowest > BN254_ADVISORY.timestamp
       ? { id: project.id, until: sync.slowest }
       : []
   })

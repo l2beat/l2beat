@@ -26,10 +26,12 @@ export function Bn254EvacuationPage({
           <MainPageHeader description="Value held by privacy protocols that verify BN254 proofs, and what has left them since the advisory.">
             BN254 evacuation
           </MainPageHeader>
-          <Bn254EvacuationTracker
-            evacuation={evacuation}
-            defaultRange={defaultRange}
-          />
+          <div className="max-md:mt-4">
+            <Bn254EvacuationTracker
+              evacuation={evacuation}
+              defaultRange={defaultRange}
+            />
+          </div>
         </SideNavLayout>
       </HydrationBoundary>
     </AppLayout>

@@ -26,10 +26,5 @@ export const BN254_ADVISORY_MILESTONE: Milestone = {
   description: BN254_ADVISORY.summary,
 }
 
-/** Whether data up to `timestamp` covers any time after the advisory. */
-export function reachesPastAdvisory(timestamp: number | undefined) {
-  return timestamp !== undefined && timestamp > BN254_ADVISORY.timestamp
-}
-
 /** Shown in place of a figure our data cannot give yet. */
 export const AWAITING_DATA = 'Awaiting data'

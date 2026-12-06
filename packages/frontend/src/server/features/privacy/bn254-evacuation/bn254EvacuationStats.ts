@@ -45,7 +45,8 @@ export interface Bn254Flows {
 }
 
 export interface Bn254ProtocolFigures {
-  tvs: { atAdvisory: number | undefined; current: number | undefined }
+  /** What it holds now, in USD. */
+  valueSecured: number | undefined
   /** `awaiting`: we index its flows, but have not reached past the advisory. */
   flows: Bn254Flows | 'awaiting' | 'notIndexed'
 }
@@ -53,8 +54,6 @@ export interface Bn254ProtocolFigures {
 export interface Bn254EvacuationTotals {
   /** What all the protocols hold now. */
   valueSecured: number | undefined
-  /** Over the protocols with a value both at the advisory and now. */
-  tvs: { current: number; atAdvisory: number } | undefined
   /** Over the protocols with flows. */
   flows: Bn254Flows | undefined
 }
@@ -63,26 +62,18 @@ export function getBn254EvacuationTotals(
   protocols: Bn254ProtocolFigures[],
 ): Bn254EvacuationTotals {
   let valueSecured: number | undefined
-  let tvs: Bn254EvacuationTotals['tvs']
   let flows: Bn254Flows | undefined
 
   for (const protocol of protocols) {
-    const { current, atAdvisory } = protocol.tvs
-    if (current !== undefined) {
-      valueSecured = (valueSecured ?? 0) + current
-      if (atAdvisory !== undefined) {
-        tvs = {
-          current: (tvs?.current ?? 0) + current,
-          atAdvisory: (tvs?.atAdvisory ?? 0) + atAdvisory,
-        }
-      }
+    if (protocol.valueSecured !== undefined) {
+      valueSecured = (valueSecured ?? 0) + protocol.valueSecured
     }
     if (typeof protocol.flows === 'object') {
       flows = addFlows(flows, protocol.flows)
     }
   }
 
-  return { valueSecured, tvs, flows }
+  return { valueSecured, flows }
 }
 
 export function addFlows(a: Bn254Flows | undefined, b: Bn254Flows): Bn254Flows {

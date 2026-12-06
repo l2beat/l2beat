@@ -1,5 +1,6 @@
 import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
+import type { Bn254Flows } from '~/server/features/privacy/bn254-evacuation/bn254EvacuationStats'
 import type {
   Bn254Evacuation,
   Bn254EvacuationProtocol,
@@ -9,7 +10,6 @@ import {
   AWAITING_DATA,
   BN254_ADVISORY,
   BN254_EVACUATION_PATH,
-  reachesPastAdvisory,
 } from './bn254Advisory'
 import {
   BN254_EVACUATION_DATA_NOTES,
@@ -21,7 +21,7 @@ import {
 export function renderBn254EvacuationMarkdown(
   evacuation: Bn254Evacuation,
 ): string {
-  const { valueSecured, tvs, flows } = evacuation.totals
+  const { valueSecured, flows } = evacuation.totals
   const lines: string[] = [
     '# BN254 privacy protocol evacuation tracker',
     '',
@@ -36,16 +36,9 @@ export function renderBn254EvacuationMarkdown(
   ]
 
   const awaiting = AWAITING_DATA.toLowerCase()
-  const tvsPending = !reachesPastAdvisory(evacuation.tvsTimestamp)
   lines.push(
     `- Value secured now: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
-    `- Change since advisory: ${
-      tvsPending
-        ? awaiting
-        : tvs
-          ? formatDelta(tvs.current - tvs.atAdvisory, tvs.atAdvisory)
-          : 'no data'
-    }`,
+    `- Net flow since advisory: ${flows ? formatNetFlow(flows) : awaiting}`,
     `- Withdrawn since advisory: ${flows ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals` : awaiting}`,
     `- Deposited since advisory: ${flows ? `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits` : awaiting}`,
   )
@@ -55,24 +48,16 @@ export function renderBn254EvacuationMarkdown(
     '',
     '## Protocols',
     '',
-    '| Protocol | Value secured | Change since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
+    '| Protocol | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
     '| --- | --- | --- | --- | --- | --- |',
   )
   for (const protocol of evacuation.protocols) {
-    const { current, atAdvisory } = protocol.tvs
     lines.push(
       `| [${protocol.name}](${PRODUCTION_ORIGIN}${protocol.href}.md) | ${
-        current !== undefined ? formatCurrency(current, 'usd') : 'no data'
-      } | ${
-        tvsPending
-          ? awaiting
-          : current !== undefined && atAdvisory !== undefined
-            ? formatDelta(current - atAdvisory, atAdvisory)
-            : 'no data'
-      } | ${formatFlow(protocol.flows, 'withdrawals')} | ${formatFlow(
-        protocol.flows,
-        'deposits',
-      )} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
+        protocol.valueSecured !== undefined
+          ? formatCurrency(protocol.valueSecured, 'usd')
+          : 'no data'
+      } | ${formatFlow(protocol.flows, formatNetFlow)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`)} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
     )
   }
 
@@ -88,20 +73,18 @@ export function renderBn254EvacuationMarkdown(
 
 function formatFlow(
   flows: Bn254EvacuationProtocol['flows'],
-  direction: 'withdrawals' | 'deposits',
+  format: (flows: Bn254Flows) => string,
 ) {
   if (flows === 'notIndexed') return 'not indexed'
   if (flows === 'awaiting') return AWAITING_DATA.toLowerCase()
-  return direction === 'withdrawals'
-    ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`
-    : `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`
+  return format(flows)
 }
 
-function formatDelta(delta: number, base: number) {
-  const sign = delta < 0 ? '-' : '+'
-  const amount = `${sign}${formatCurrency(Math.abs(delta), 'usd')}`
-  if (base <= 0) return amount
-  return `${amount} (${sign}${((Math.abs(delta) / base) * 100).toFixed(2)}%)`
+function formatNetFlow({ depositsUsd, withdrawalsUsd }: Bn254Flows) {
+  const value = depositsUsd - withdrawalsUsd
+  const amount = formatCurrency(Math.abs(value), 'usd')
+  if (amount === formatCurrency(0, 'usd')) return amount
+  return `${value < 0 ? '-' : '+'}${amount}`
 }
 
 function escapeCell(text: string) {

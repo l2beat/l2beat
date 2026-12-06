@@ -27,19 +27,8 @@ describe(getLatestCommonValues.name, () => {
 })
 
 describe(getBn254EvacuationTotals.name, () => {
-  it('leaves a protocol without a baseline out of both ends of the change', () => {
-    const totals = getBn254EvacuationTotals([
-      { tvs: { atAdvisory: 100, current: 70 }, flows: 'notIndexed' },
-      // Counting its current value alone would read as a 50 inflow.
-      { tvs: { atAdvisory: undefined, current: 50 }, flows: 'notIndexed' },
-    ])
-
-    expect(totals.valueSecured).toEqual(120)
-    expect(totals.tvs).toEqual({ atAdvisory: 100, current: 70 })
-  })
-
   it('has no flows, rather than zero, until some protocol has them', () => {
-    const tvs = { atAdvisory: 1, current: 1 }
+    const valueSecured = 1
     const flows: Bn254Flows = {
       depositsUsd: 1,
       depositsCount: 1,
@@ -48,13 +37,13 @@ describe(getBn254EvacuationTotals.name, () => {
     }
 
     expect(
-      getBn254EvacuationTotals([{ tvs, flows: 'awaiting' }]).flows,
+      getBn254EvacuationTotals([{ valueSecured, flows: 'awaiting' }]).flows,
     ).toEqual(undefined)
     expect(
       getBn254EvacuationTotals([
-        { tvs, flows: 'awaiting' },
-        { tvs, flows },
-        { tvs, flows },
+        { valueSecured, flows: 'awaiting' },
+        { valueSecured, flows },
+        { valueSecured, flows },
       ]).flows,
     ).toEqual({
       depositsUsd: 2,

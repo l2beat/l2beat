@@ -29,8 +29,6 @@ interface Props {
   /** What it is compared to, where that is no period. */
   tooltip?: ReactNode
   disabledOnTouch?: boolean
-  /** Colours a fall green and a rise red, where a fall is the good outcome. */
-  lowerIsBetter?: boolean
 }
 
 export function PercentChange({
@@ -40,13 +38,12 @@ export function PercentChange({
   period,
   tooltip,
   disabledOnTouch,
-  lowerIsBetter = false,
 }: Props) {
   const content = (
     <span
       className={cn(
         'inline-block min-w-[52px] whitespace-nowrap text-right text-xs tabular-nums',
-        getChangeColor(value, lowerIsBetter),
+        getChangeColor(value),
         className,
         textClassName,
       )}
@@ -89,9 +86,9 @@ function formatSignedPercent(value: number) {
   return `${value > 0 ? '+' : '−'}${magnitude}`
 }
 
-function getChangeColor(value: number, lowerIsBetter: boolean) {
+function getChangeColor(value: number) {
   if (Number.isNaN(value) || roundsToZero(value)) return 'text-secondary'
-  return value > 0 !== lowerIsBetter ? 'text-positive' : 'text-negative'
+  return value > 0 ? 'text-positive' : 'text-negative'
 }
 
 function roundsToZero(value: number) {

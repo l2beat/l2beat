@@ -1,11 +1,11 @@
 import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
+import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
-import { PercentChange } from '~/components/PercentChange'
 import {
   Table,
   TableBody,
@@ -16,6 +16,7 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import { TableLink } from '~/components/table/TableLink'
+import type { Bn254Flows } from '~/server/features/privacy/bn254-evacuation/bn254EvacuationStats'
 import type { Bn254EvacuationProtocol } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import {
@@ -24,16 +25,12 @@ import {
 } from '../../privacySummaryColumns'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
-
-const SINCE_ADVISORY = 'Since the advisory.'
+import { NET_FLOW_DESCRIPTION } from '../bn254EvacuationCopy'
 
 export function Bn254ProtocolsTable({
   protocols,
-  tvsPending,
 }: {
   protocols: Bn254EvacuationProtocol[]
-  /** Our value data has not reached past the advisory yet. */
-  tvsPending: boolean
 }) {
   return (
     <Table>
@@ -46,11 +43,8 @@ export function Bn254ProtocolsTable({
           >
             Value secured
           </TableHead>
-          <TableHead
-            align="right"
-            tooltip="Change in value secured since the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
-          >
-            Change
+          <TableHead align="right" tooltip={NET_FLOW_DESCRIPTION}>
+            Net flow
           </TableHead>
           <TableHead
             align="right"
@@ -90,20 +84,38 @@ export function Bn254ProtocolsTable({
               </TableLink>
             </TableCell>
             <TableCell align="right" className="font-bold tabular-nums">
-              {protocol.tvs.current !== undefined ? (
-                formatCurrency(protocol.tvs.current, 'usd')
+              {protocol.valueSecured !== undefined ? (
+                formatCurrency(protocol.valueSecured, 'usd')
               ) : (
                 <NoDataBadge />
               )}
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <TvsChangeCell tvs={protocol.tvs} pending={tvsPending} />
+              <FlowCell flows={protocol.flows}>
+                {(flows) => <NetFlow flows={flows} />}
+              </FlowCell>
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <FlowCell protocol={protocol} direction="withdrawals" />
+              <FlowCell flows={protocol.flows}>
+                {(flows) => (
+                  <FlowFigure
+                    usd={flows.withdrawalsUsd}
+                    count={flows.withdrawalsCount}
+                    unit="withdrawal"
+                  />
+                )}
+              </FlowCell>
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <FlowCell protocol={protocol} direction="deposits" />
+              <FlowCell flows={protocol.flows}>
+                {(flows) => (
+                  <FlowFigure
+                    usd={flows.depositsUsd}
+                    count={flows.depositsCount}
+                    unit="deposit"
+                  />
+                )}
+              </FlowCell>
             </TableCell>
             <TableCell align="center">
               <ExitWindowCell protocol={protocol} />
@@ -146,70 +158,52 @@ function ExitWindowCell({ protocol }: { protocol: Bn254EvacuationProtocol }) {
   )
 }
 
-function TvsChangeCell({
-  tvs,
-  pending,
+/** The figure, or why there is none. */
+function FlowCell({
+  flows,
+  children,
 }: {
-  tvs: Bn254EvacuationProtocol['tvs']
-  pending: boolean
+  flows: Bn254EvacuationProtocol['flows']
+  children: (flows: Bn254Flows) => ReactNode
 }) {
-  if (pending) return <Awaiting />
-  if (tvs.current === undefined || tvs.atAdvisory === undefined) {
-    return <NoDataBadge />
-  }
-  const delta = tvs.current - tvs.atAdvisory
+  if (typeof flows === 'object') return children(flows)
   return (
-    <span className="inline-flex flex-col items-end">
-      <span>{formatSignedCurrency(delta)}</span>
-      {tvs.atAdvisory > 0 && (
-        <PercentChange
-          value={delta / tvs.atAdvisory}
-          tooltip={SINCE_ADVISORY}
-          disabledOnTouch
-          lowerIsBetter
-        />
-      )}
+    <span className="text-secondary">
+      {flows === 'notIndexed' ? 'Not indexed' : AWAITING_DATA}
     </span>
   )
 }
 
-function FlowCell({
-  protocol,
-  direction,
+function FlowFigure({
+  usd,
+  count,
+  unit,
 }: {
-  protocol: Bn254EvacuationProtocol
-  direction: 'withdrawals' | 'deposits'
+  usd: number
+  count: number
+  unit: string
 }) {
-  if (protocol.flows === 'notIndexed') {
-    return <span className="text-secondary">Not indexed</span>
-  }
-  if (protocol.flows === 'awaiting') return <Awaiting />
-  const usd =
-    direction === 'withdrawals'
-      ? protocol.flows.withdrawalsUsd
-      : protocol.flows.depositsUsd
-  const count =
-    direction === 'withdrawals'
-      ? protocol.flows.withdrawalsCount
-      : protocol.flows.depositsCount
   return (
     <span className="inline-flex flex-col items-end">
       <span>{formatCurrency(usd, 'usd')}</span>
       <span className="text-secondary text-xs">
-        {formatInteger(count)}{' '}
-        {count === 1 ? direction.slice(0, -1) : direction}
+        {formatInteger(count)} {count === 1 ? unit : `${unit}s`}
       </span>
     </span>
   )
 }
 
-function Awaiting() {
-  return <span className="text-secondary">{AWAITING_DATA}</span>
-}
-
-/** "+$1.2M" or "−$3.4M", with a true minus like PercentChange. */
-export function formatSignedCurrency(value: number) {
-  const formatted = formatCurrency(Math.abs(value), 'usd')
-  if (formatted === formatCurrency(0, 'usd')) return formatted
-  return `${value < 0 ? '−' : '+'}${formatted}`
+/**
+ * "+$1.2M" or "−$3.4M", with a true minus like PercentChange. Green when more
+ * left than came in, because the page follows funds leaving.
+ */
+export function NetFlow({ flows }: { flows: Bn254Flows }) {
+  const value = flows.depositsUsd - flows.withdrawalsUsd
+  const amount = formatCurrency(Math.abs(value), 'usd')
+  if (amount === formatCurrency(0, 'usd')) return amount
+  return value < 0 ? (
+    <span className="text-positive">−{amount}</span>
+  ) : (
+    <span className="text-negative">+{amount}</span>
+  )
 }
