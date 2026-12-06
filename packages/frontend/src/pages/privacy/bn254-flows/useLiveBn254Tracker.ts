@@ -30,7 +30,9 @@ export function useLiveBn254Tracker(
     refetchInterval: onScreen ? POLL_MS : false,
     staleTime: POLL_MS,
     initialData: initial,
-    initialDataUpdatedAt: initial && initial.readAt * 1000,
+    // `readAt` is in the future for a device whose clock is behind, and would keep old figures live
+    initialDataUpdatedAt: () =>
+      initial && Math.min(initial.readAt * 1000, Date.now()),
   })
   // The block's age at the read is the server's to tell; the device's clock only counts on from there
   const staleAtMs = data?.live

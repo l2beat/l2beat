@@ -13,7 +13,7 @@ export function Bn254LiveStatus({ live }: { live: LiveBn254State }) {
           'Live figures are unavailable, showing hourly data'}
       </span>
       {live.status === 'live' && (
-        <span className="text-secondary">
+        <span className="font-normal">
           Block {live.tracker.head.number.toLocaleString('en-US')}
         </span>
       )}
