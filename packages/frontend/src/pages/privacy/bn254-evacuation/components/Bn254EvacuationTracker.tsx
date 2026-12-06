@@ -9,12 +9,9 @@ import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChar
 import { CustomLink } from '~/components/link/CustomLink'
 import { PercentChange } from '~/components/PercentChange'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { Bn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { useTRPC } from '~/trpc/React'
-import { formatTimestamp } from '~/utils/dates'
-import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
@@ -34,6 +31,7 @@ import {
   Bn254ProtocolsTable,
   formatSignedCurrency,
 } from './Bn254ProtocolsTable'
+import { Bn254WarningCard } from './Bn254WarningCard'
 
 export interface Bn254EvacuationTrackerProps {
   evacuation: Bn254Evacuation
@@ -88,19 +86,12 @@ export function Bn254EvacuationTracker({
 /** The status signal the tracker follows, so it leads the section. */
 export function Bn254AdvisoryCard() {
   return (
-    <PrimaryCard className="flex gap-3 bg-[color-mix(in_srgb,var(--surface-warning)_22%,var(--surface-primary))]">
-      <RoundedWarningIcon sentiment="warning" className="size-6 shrink-0" />
-      <div className="flex flex-col gap-1">
-        <span className="font-medium text-2xs text-warning uppercase leading-6">
-          BN254 advisory{DOT_SEPARATOR}
-          {formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}
-        </span>
-        <p className="text-paragraph-15">
-          {BN254_ADVISORY.summary}{' '}
-          <CustomLink href={BN254_ADVISORY.url}>Read the advisory</CustomLink>
-        </p>
-      </div>
-    </PrimaryCard>
+    <Bn254WarningCard dateMode="datetime">
+      <p className="text-paragraph-15">
+        {BN254_ADVISORY.summary}{' '}
+        <CustomLink href={BN254_ADVISORY.url}>Read the advisory</CustomLink>
+      </p>
+    </Bn254WarningCard>
   )
 }
 
