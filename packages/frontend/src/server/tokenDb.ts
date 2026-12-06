@@ -7,26 +7,30 @@ import {
   pool,
   statementTimeout,
 } from './database'
+import { wrapDatabaseWithQueryNames } from './utils/requestContext'
 
 let db: TokenDatabase | undefined
 
 export function getTokenDb() {
   if (!db) {
     db = !env.MOCK
-      ? createTokenDatabase({
-          application_name: createConnectionTag(),
-          connectionString: env.TOKENS_DATABASE_URL,
-          ssl:
-            env.NODE_ENV === 'production'
-              ? { rejectUnauthorized: false }
+      ? wrapDatabaseWithQueryNames(
+          createTokenDatabase({
+            application_name: createConnectionTag(),
+            connectionString: env.TOKENS_DATABASE_URL,
+            ssl:
+              env.NODE_ENV === 'production'
+                ? { rejectUnauthorized: false }
+                : undefined,
+            ...pool(),
+            ...statementTimeout(),
+            log: env.TOKENS_DATABASE_LOG_ENABLED
+              ? makeDbLogger('TokenDatabase')
               : undefined,
-          ...pool(),
-          ...statementTimeout(),
-          log: env.TOKENS_DATABASE_LOG_ENABLED
-            ? makeDbLogger('TokenDatabase')
-            : undefined,
-          onIdleConnectionError: makeIdleConnectionErrorLogger('TokenDatabase'),
-        })
+            onIdleConnectionError:
+              makeIdleConnectionErrorLogger('TokenDatabase'),
+          }),
+        )
       : createThrowingProxy()
   }
   return db
