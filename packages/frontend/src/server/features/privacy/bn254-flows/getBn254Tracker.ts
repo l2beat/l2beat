@@ -45,8 +45,8 @@ export interface Bn254Tracker {
 }
 
 /**
- * The privacy protocols that verify BN254 proofs and hold value we track, with
- * what they hold now and what moved in and out since the advisory.
+ * The active privacy protocols that verify BN254 proofs and hold value we
+ * track, with what they hold now and what moved in and out since the advisory.
  */
 export async function getBn254Tracker(): Promise<Bn254Tracker> {
   const projects = await getBn254PrivacyProjects()
@@ -80,19 +80,13 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
 }
 
 /**
- * Privacy projects with TVS whose own proof system, or the ZK catalog entry
- * they point to, is tagged with the BN254 curve. Archived ones count too: their
- * deposits still sit behind the same proofs.
+ * Active privacy projects with TVS whose own proof system, or the ZK catalog
+ * entry they point to, is tagged with the BN254 curve.
  */
 async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
-  const projects = (
-    await Promise.all([
-      getPrivacyProjects('active'),
-      getPrivacyProjects('archived'),
-    ])
+  const projects = (await getPrivacyProjects()).filter(
+    (project) => project.tvsConfig !== undefined,
   )
-    .flat()
-    .filter((project) => project.tvsConfig !== undefined)
   const catalogIds = projects.flatMap((p) =>
     p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogId ?? []),
   )
@@ -132,17 +126,8 @@ async function getCurrentValues(projectIds: string[]) {
   return getLatestCommonValues(rows)
 }
 
-/**
- * zk.money v5 pays out through refunds, which its buckets do not index, so its
- * withdrawals would read as none.
- */
-const PARTLY_INDEXED = ['zkmoney']
-
 function hasIndexedFlows(project: PrivacyProject) {
-  return (
-    !PARTLY_INDEXED.includes(project.id) &&
-    getPrivacyFlowBuckets([project]).length > 0
-  )
+  return getPrivacyFlowBuckets([project]).length > 0
 }
 
 /**

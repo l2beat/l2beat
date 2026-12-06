@@ -7,7 +7,7 @@ import { formatTimestamp } from '~/utils/dates'
 
 // Shared by the page and its markdown.
 export const BN254_FLOWS_SCOPE =
-  'Privacy protocols reviewed on ETHBEAT that verify proofs over the BN254 curve and whose value we track. This page does not assess the advisory. It follows what the protocols hold and what has moved in and out since it came out.'
+  'Privacy protocols reviewed on ETHBEAT that verify proofs over the BN254 curve and whose value we track. Archived protocols are left out. This page does not assess the advisory. It follows what the protocols hold and what has moved in and out since it came out.'
 
 export const BN254_FLOWS_DATA_NOTES = {
   heading: 'How to read the figures',
