@@ -7,7 +7,15 @@ import { formatTimestamp } from '~/utils/dates'
 
 // Shared by the page and its markdown.
 export const BN254_FLOWS_SCOPE =
-  'Privacy protocols reviewed on ETHBEAT where a proof over the BN254 curve is enough to withdraw funds, and whose value we track. Archived protocols are left out. This page does not assess the advisory. It follows what the protocols hold and what has moved in and out since it came out.'
+  'Privacy protocols reviewed on ETHBEAT where a proof over the BN254 curve is enough to withdraw funds, and whose value we track. Archived protocols are left out. This page does not assess the advisory.'
+
+/** Only for the markdown: the page says it in its description. */
+export const BN254_FLOWS_SUBJECT =
+  'It follows what the protocols hold and what moved in or out since the advisory.'
+
+/** Only for the page: its markdown has no charts. */
+export const BN254_FLOWS_TABLE_NOTE =
+  'The flow columns count from the advisory, whatever the chart range.'
 
 export const BN254_FLOWS_DATA_NOTES = {
   heading: 'How to read the figures',
@@ -22,7 +30,11 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The 24H and 7D charts are live too. The newest hours of deposits and withdrawals leave out protocols marked “Hourly data” until those hours are indexed. Longer ranges show indexed data only.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since, in the tokens it counts. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price.'
+
+/** Only for the page: its markdown has no charts. */
+export const BN254_FLOWS_CHARTS_NOTE =
+  'The 24H and 7D charts are live while the figures are. Their newest hours of deposits and withdrawals leave out protocols marked “Hourly data” until those hours are indexed. Longer ranges show indexed data only. A chart that is not live says whether its data is hourly, 6-hour or daily.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while
@@ -37,7 +49,9 @@ export function getFreshnessNote({
   const parts: string[] = []
   if (tvsTimestamp !== undefined) {
     parts.push(
-      `Value as of ${at(tvsTimestamp)}.`,
+      flowsUntil === tvsTimestamp
+        ? `Value, deposits and withdrawals as of ${at(tvsTimestamp)}.`
+        : `Value as of ${at(tvsTimestamp)}.`,
       ...getMissingValueNote(protocols),
     )
   }
@@ -59,7 +73,7 @@ export function getLiveFreshnessNote({
 }: LiveBn254Tracker) {
   const hourly = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
   return [
-    `Deposits and withdrawals counted to ${at(head.timestamp)} and added to the value of ${at(tvsTimestamp)}. Price moves since then are not included.`,
+    `Deposits and withdrawals counted to ${at(head.timestamp)}. Value secured is the ${at(tvsTimestamp)} hourly value, plus the deposits and minus the withdrawals since then in the tokens it counts. Later price moves are not included.`,
     ...(hourly ? [`Hourly data only: ${hourly}.`] : []),
     ...getMissingValueNote(protocols),
     ...getAwaitingFlowsNote(protocols),

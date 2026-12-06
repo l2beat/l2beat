@@ -1,4 +1,10 @@
-import { type ComponentProps, useMemo, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type ReactNode,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
@@ -11,14 +17,18 @@ import {
 import { LiveIndicator } from '~/components/LiveIndicator'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import { RollingNumber } from '~/components/RollingNumber'
 import { useIsClient } from '~/hooks/useIsClient'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { useTRPC } from '~/trpc/React'
-import { type ChartRange, rangeToResolution } from '~/utils/range/range'
+import { cn } from '~/utils/cn'
+import {
+  type ChartRange,
+  type ChartResolution,
+  rangeToResolution,
+} from '~/utils/range/range'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
 import { PrivacyTvlBreakdownChart } from '../../summary/components/PrivacyTvlBreakdownChart'
@@ -28,9 +38,11 @@ import {
   BN254_ADVISORY_MILESTONE,
 } from '../bn254Advisory'
 import {
+  BN254_FLOWS_CHARTS_NOTE,
   BN254_FLOWS_DATA_NOTES,
   BN254_FLOWS_LIVE_NOTE,
   BN254_FLOWS_SCOPE,
+  BN254_FLOWS_TABLE_NOTE,
   getFreshnessNote,
   getLiveFreshnessNote,
   NET_FLOW_DESCRIPTION,
@@ -39,6 +51,7 @@ import { formatCount, formatUsd } from '../formatFigures'
 import { addLiveHours, addLiveValue, followHourlyData } from '../liveCharts'
 import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254LiveStatus } from './Bn254LiveStatus'
+import { Bn254FiguresSource, Bn254Number } from './Bn254Number'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
@@ -50,6 +63,10 @@ export interface Bn254FlowsTrackerProps {
 }
 
 const MILESTONES = [BN254_ADVISORY_MILESTONE]
+
+/** The chart cards' title type, so every card on the page heads the same. */
+const SECTION_HEADING =
+  'font-semibold text-heading-20 leading-6 tracking-[-0.01em]'
 
 /**
  * The whole tracker: the advisory, headline figures, charts, the per-protocol
@@ -66,51 +83,54 @@ export function Bn254FlowsTracker({
   const hourly = live.hourly ?? tracker
   const shown = live.tracker ?? hourly
   return (
-    <div
-      ref={ref}
-      className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider"
-    >
-      <Bn254AdvisoryCard />
-      <PrimaryCard className="flex flex-col gap-3">
-        <Bn254LiveStatus live={live} />
-        <Bn254FlowsStats
-          tracker={shown}
-          freshnessNote={
-            live.tracker
-              ? getLiveFreshnessNote(live.tracker)
-              : getFreshnessNote(hourly)
-          }
+    <Bn254FiguresSource.Provider value={live.tracker ? 'live' : 'hourly'}>
+      <div
+        ref={ref}
+        className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider"
+      >
+        <Bn254AdvisoryCard />
+        <PrimaryCard className="flex flex-col gap-3">
+          <Bn254LiveStatus live={live} />
+          <Bn254FlowsStats
+            tracker={shown}
+            isLive={live.tracker !== undefined}
+            freshnessNote={
+              live.tracker
+                ? getLiveFreshnessNote(live.tracker)
+                : getFreshnessNote(hourly)
+            }
+          />
+        </PrimaryCard>
+        <Bn254FlowsCharts
+          tracker={tracker}
+          defaultRange={defaultRange}
+          live={live.tracker}
+          hourlyUntil={shown}
         />
-      </PrimaryCard>
-      <Bn254FlowsCharts
-        tracker={tracker}
-        defaultRange={defaultRange}
-        live={live.tracker}
-        hourlyUntil={shown}
-      />
-      <PrimaryCard>
-        <h2 className="mb-1 font-bold text-heading-20">Protocols</h2>
-        <p className="mb-2 text-paragraph-15 text-secondary">
-          {BN254_FLOWS_SCOPE}
-        </p>
-        <Bn254ProtocolsTable
-          protocols={shown.protocols}
-          hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
-        />
-      </PrimaryCard>
-      <PrimaryCard className="flex flex-col gap-3">
-        <h2 className="font-bold text-heading-20">
-          {BN254_FLOWS_DATA_NOTES.heading}
-        </h2>
-        {[...BN254_FLOWS_DATA_NOTES.paragraphs, BN254_FLOWS_LIVE_NOTE].map(
-          (paragraph) => (
+        <PrimaryCard>
+          <h2 className={cn(SECTION_HEADING, 'mb-1')}>Protocols</h2>
+          <p className="mb-2 text-paragraph-15 text-secondary">
+            {BN254_FLOWS_SCOPE} {BN254_FLOWS_TABLE_NOTE}
+          </p>
+          <Bn254ProtocolsTable
+            protocols={shown.protocols}
+            hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
+          />
+        </PrimaryCard>
+        <PrimaryCard className="flex flex-col gap-3">
+          <h2 className={SECTION_HEADING}>{BN254_FLOWS_DATA_NOTES.heading}</h2>
+          {[
+            ...BN254_FLOWS_DATA_NOTES.paragraphs,
+            BN254_FLOWS_LIVE_NOTE,
+            BN254_FLOWS_CHARTS_NOTE,
+          ].map((paragraph) => (
             <p key={paragraph} className="text-paragraph-15">
               {paragraph}
             </p>
-          ),
-        )}
-      </PrimaryCard>
-    </div>
+          ))}
+        </PrimaryCard>
+      </div>
+    </Bn254FiguresSource.Provider>
   )
 }
 
@@ -128,98 +148,121 @@ export function Bn254AdvisoryCard() {
 
 function Bn254FlowsStats({
   tracker,
+  isLive,
   freshnessNote,
 }: {
   tracker: Bn254Tracker
+  /** Hourly figures have a time of their own, in the note below. */
+  isLive: boolean
   freshnessNote: string
 }) {
   const { valueSecured, flows } = tracker.totals
   return (
     <div className="flex flex-col gap-3">
-      <ChartStats className="max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-4">
+      {/* The row gap repeats at md, where ChartStats sets its own gap. */}
+      <ChartStats className="gap-y-6 max-md:grid-cols-2 max-md:gap-x-3 md:gap-y-6 lg:gap-y-4">
         <StatTile
-          label="Value secured now"
+          label={
+            isLive ? (
+              <StatLabel suffix="now">Value secured</StatLabel>
+            ) : (
+              <StatLabel suffix="secured">Value</StatLabel>
+            )
+          }
           tooltip="Value held by the protocols below, in USD."
         >
           {valueSecured !== undefined && (
-            <RollingNumber value={valueSecured} format={formatUsd} />
+            <Figure>
+              <Bn254Number value={valueSecured} format={formatUsd} />
+            </Figure>
           )}
         </StatTile>
         <StatTile
-          label={<SinceAdvisory>Net flow</SinceAdvisory>}
+          label={<StatLabel suffix="since advisory">Net flow</StatLabel>}
           tooltip={NET_FLOW_DESCRIPTION}
         >
-          {flows ? <NetFlow flows={flows} /> : AWAITING_DATA}
-        </StatTile>
-        <StatTile
-          label={<SinceAdvisory>Withdrawn</SinceAdvisory>}
-          tooltip="Since the advisory, for the tokens we index in each protocol."
-        >
           {flows ? (
-            <Figure
-              usd={flows.withdrawalsUsd}
-              count={flows.withdrawalsCount}
-              unit="withdrawals"
-            />
+            <Figure>
+              <NetFlow flows={flows} />
+            </Figure>
           ) : (
             AWAITING_DATA
           )}
         </StatTile>
         <StatTile
-          label={<SinceAdvisory>Deposited</SinceAdvisory>}
+          label={<StatLabel suffix="since advisory">Withdrawn</StatLabel>}
           tooltip="Since the advisory, for the tokens we index in each protocol."
         >
           {flows ? (
-            <Figure
-              usd={flows.depositsUsd}
-              count={flows.depositsCount}
-              unit="deposits"
-            />
+            <Figure count={flows.withdrawalsCount} unit="withdrawals">
+              <Bn254Number value={flows.withdrawalsUsd} format={formatUsd} />
+            </Figure>
+          ) : (
+            AWAITING_DATA
+          )}
+        </StatTile>
+        <StatTile
+          label={<StatLabel suffix="since advisory">Deposited</StatLabel>}
+          tooltip="Since the advisory, for the tokens we index in each protocol."
+        >
+          {flows ? (
+            <Figure count={flows.depositsCount} unit="deposits">
+              <Bn254Number value={flows.depositsUsd} format={formatUsd} />
+            </Figure>
           ) : (
             AWAITING_DATA
           )}
         </StatTile>
       </ChartStats>
-      <p className="text-secondary text-xs">{freshnessNote}</p>
+      <p className="text-pretty text-secondary text-xs">{freshnessNote}</p>
     </div>
   )
 }
 
-/** A stat with its label on top at every width: two figures don't fit a row. */
+/**
+ * A stat with its label on top at every width: two figures don't fit a row.
+ * Labels keep the tile's top edge and figures its bottom edge, so a label
+ * that wraps on a phone leaves its row level.
+ */
 function StatTile(props: ComponentProps<typeof ChartStatsItem>) {
   return (
     <ChartStatsItem
-      className="max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-1"
+      className="max-md:flex-col max-md:items-start max-md:justify-between max-md:gap-2 md:justify-start md:gap-1"
       {...props}
     />
   )
 }
 
-/** Half a phone's width has no room for the suffix; the tooltip has it too. */
-function SinceAdvisory({ children }: { children: string }) {
+/** Half a phone's width has no room for the suffix beside the label. */
+function StatLabel({ children, suffix }: { children: string; suffix: string }) {
   return (
     <>
       {children}
-      <span className="max-sm:hidden"> since advisory</span>
+      <span className="max-sm:mt-0.5 max-sm:block"> {suffix}</span>
     </>
   )
 }
 
+/** A headline figure, the largest type on the page, over its count. */
 function Figure({
-  usd,
+  children,
   count,
   unit,
 }: {
-  usd: number
-  count: number
-  unit: string
+  children: ReactNode
+  count?: number
+  unit?: string
 }) {
   return (
-    <span className="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:gap-x-1.5">
-      <RollingNumber value={usd} format={formatUsd} />
-      <span className="font-medium text-secondary text-sm">
-        <RollingNumber value={count} format={formatCount} /> {unit}
+    <span className="flex flex-col gap-1.5">
+      <span className="font-semibold text-heading-24 tabular-nums leading-none tracking-[-0.025em] md:text-heading-28 md:leading-none">
+        {children}
       </span>
+      {count !== undefined && (
+        <span className="font-medium text-label-value-14 text-secondary">
+          <Bn254Number value={count} format={formatCount} /> {unit}
+        </span>
+      )}
     </span>
   )
 }
@@ -308,16 +351,21 @@ function Bn254FlowsCharts({
     return [timeRange[0], flowsData.countedTo] satisfies ChartTimeRangeValue
   }, [flowsData, flowsResolution])
 
-  const tvsChart = (
+  const rangeControls = (
+    <PrivacyFlowsChartRangeControls range={range} setRange={setRange} with24h />
+  )
+  const tvsChart = (accessory?: ReactNode) => (
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Value secured"
-        accessory={tvsData !== tvs.data && <LiveLabel />}
+        accessory={accessory}
         meta={
-          <ChartTimeRange
-            isPlaceholderData={tvs.isPlaceholderData}
-            timeRange={tvsTimeRange}
-          />
+          <ChartMeta resolution={tvsResolution} isLive={tvsData !== tvs.data}>
+            <ChartTimeRange
+              isPlaceholderData={tvs.isPlaceholderData}
+              timeRange={tvsTimeRange}
+            />
+          </ChartMeta>
         }
       />
       <PrivacyTvlBreakdownChart
@@ -331,16 +379,21 @@ function Bn254FlowsCharts({
       />
     </div>
   )
-  const flowsChart = (
+  const flowsChart = (accessory?: ReactNode) => (
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Deposits and withdrawals"
-        accessory={flowsData !== flows.data && <LiveLabel />}
+        accessory={accessory}
         meta={
-          <ChartTimeRange
-            isPlaceholderData={flows.isPlaceholderData}
-            timeRange={flowsTimeRange}
-          />
+          <ChartMeta
+            resolution={flowsResolution}
+            isLive={flowsData !== flows.data}
+          >
+            <ChartTimeRange
+              isPlaceholderData={flows.isPlaceholderData}
+              timeRange={flowsTimeRange}
+            />
+          </ChartMeta>
         }
       />
       <PrivacyFlowChart
@@ -358,29 +411,54 @@ function Bn254FlowsCharts({
 
   return (
     <div>
-      {/* One range drives both charts, so it leads them. */}
-      <ChartControlsWrapper className="mb-4 justify-end max-md:mt-3 max-md:px-4">
-        <PrivacyFlowsChartRangeControls
-          range={range}
-          setRange={setRange}
-          with24h
-        />
+      {/* One range drives both charts, so it leads the pair. */}
+      <ChartControlsWrapper className="mb-4 justify-end max-lg:hidden">
+        {rangeControls}
       </ChartControlsWrapper>
       <div className="grid grid-cols-2 gap-4 max-lg:hidden">
-        <PrimaryCard>{tvsChart}</PrimaryCard>
-        <PrimaryCard>{flowsChart}</PrimaryCard>
+        <PrimaryCard>{tvsChart()}</PrimaryCard>
+        <PrimaryCard>{flowsChart()}</PrimaryCard>
       </div>
-      <ChartTabs className="lg:hidden" charts={[tvsChart, flowsChart]} />
+      {/* One chart at a time: the range sits in its card, opposite the title. */}
+      <ChartTabs
+        className="lg:hidden"
+        labels={['Value secured chart', 'Deposits and withdrawals chart']}
+        charts={[tvsChart(rangeControls), flowsChart(rangeControls)]}
+      />
     </div>
   )
 }
 
-/** On a chart that ends at the newest block. */
-function LiveLabel() {
+const RESOLUTION_LABELS: Record<ChartResolution, string> = {
+  hour: 'Hourly data',
+  'six hours': '6-hour data',
+  day: 'Daily data',
+}
+
+/** The chart's dates, then that it is live, or how fine its points are. */
+function ChartMeta({
+  resolution,
+  isLive,
+  children,
+}: {
+  resolution: ChartResolution
+  /** The chart ends at the newest block. */
+  isLive: boolean
+  children: ReactNode
+}) {
   return (
-    <span className="flex items-center gap-2 font-medium text-label-value-14">
-      <LiveIndicator className="shrink-0" />
-      Live
-    </span>
+    <div className="flex flex-wrap items-center gap-x-2">
+      {children}
+      {isLive ? (
+        <span className="flex items-center gap-1.5 font-medium text-label-value-13">
+          <LiveIndicator className="shrink-0" />
+          Live
+        </span>
+      ) : (
+        <span className="font-normal text-label-value-13 text-secondary">
+          {RESOLUTION_LABELS[resolution]}
+        </span>
+      )}
+    </div>
   )
 }
