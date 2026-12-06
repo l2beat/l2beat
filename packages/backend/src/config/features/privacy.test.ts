@@ -90,6 +90,27 @@ describe(getPrivacyConfig.name, () => {
     expect(config).toEqual(false)
   })
 
+  it('reads live flows unless they are switched off', async () => {
+    const liveFlows = async (features: string) => {
+      const config = await getPrivacyConfig(
+        ps,
+        env,
+        new FeatureFlags(features),
+        [],
+      )
+      return config && config.liveFlows
+    }
+
+    // Without other projects: their chain ids need the chain configs.
+    const only = '!privacy.*,privacy.tornado-cash'
+    expect(await liveFlows(`privacy,${only},privacy.liveFlows`)).toEqual(true)
+    expect(await liveFlows(`privacy,${only}`)).toEqual(false)
+    expect(await liveFlows('*,!privacy.railgun')).toEqual(true)
+    expect(await liveFlows('*,!privacy.railgun,!privacy.liveFlows')).toEqual(
+      false,
+    )
+  })
+
   it('includes a project that only tracks relayers', async () => {
     const project = await ps.getProject({
       slug: 'privacy-pools',

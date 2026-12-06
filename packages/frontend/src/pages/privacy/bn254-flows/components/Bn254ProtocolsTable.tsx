@@ -29,8 +29,11 @@ import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 
 export function Bn254ProtocolsTable({
   protocols,
+  hourlyProtocolIds = [],
 }: {
   protocols: Bn254Protocol[]
+  /** The protocols still on hourly figures while the others are live. */
+  hourlyProtocolIds?: string[]
 }) {
   return (
     <Table>
@@ -79,7 +82,12 @@ export function Bn254ProtocolsTable({
                     height={20}
                     className="size-5 rounded-full"
                   />
-                  <span className="font-bold">{protocol.name}</span>
+                  <span className="flex flex-col">
+                    <span className="font-bold">{protocol.name}</span>
+                    {hourlyProtocolIds.includes(protocol.id) && (
+                      <span className="text-xs">Hourly data</span>
+                    )}
+                  </span>
                 </span>
               </TableLink>
             </TableCell>

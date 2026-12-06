@@ -1,6 +1,7 @@
 import { type InMemoryCache, UnixTime } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { getBn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { getLiveBn254Tracker } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
@@ -21,7 +22,7 @@ export async function getBn254FlowsData(
   url: string,
   cache: InMemoryCache,
 ): Promise<RenderData> {
-  const [appLayoutProps, tracker] = await Promise.all([
+  const [appLayoutProps, tracker, initialLive] = await Promise.all([
     getAppLayoutProps(),
     cache.get(
       {
@@ -31,6 +32,8 @@ export async function getBn254FlowsData(
       },
       getBn254FlowsTrackerProps,
     ),
+    // Outside the cache, which is for hourly data. The page works without it.
+    getLiveBn254Tracker().catch(() => undefined),
   ])
 
   return {
@@ -48,7 +51,7 @@ export async function getBn254FlowsData(
     },
     ssr: {
       page: 'Bn254FlowsPage',
-      props: { ...appLayoutProps, ...tracker },
+      props: { ...appLayoutProps, ...tracker, initialLive },
     },
   }
 }
