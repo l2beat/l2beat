@@ -126,7 +126,6 @@ export function LiquidStakingLineChart({
       interactiveLegend={{
         dataKeys,
         onItemClick: toggleDataKey,
-        disableOnboarding: true,
       }}
       legend
       legendLeading={

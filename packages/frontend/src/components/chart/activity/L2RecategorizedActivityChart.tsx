@@ -126,7 +126,6 @@ export function L2RecategorizedActivityChart({
       interactiveLegend={{
         dataKeys,
         onItemClick,
-        disableOnboarding: true,
       }}
       milestones={milestones}
     >

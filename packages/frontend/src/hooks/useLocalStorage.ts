@@ -23,7 +23,6 @@ type LocalStorageSchema = {
 } & {
   [K in `top-banner-${string}-is-hidden`]: boolean
 } & {
-  'has-finished-legend-onboarding': boolean
   'last-read-changelog-entry-id': string | undefined
 }
 
