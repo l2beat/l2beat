@@ -38,7 +38,7 @@ export function useLiveBn254Tracker(
   const staleAtMs = data?.live
     ? dataUpdatedAt +
       (BN254_LIVE_FOR_SECONDS -
-        Math.max(0, data.readAt - data.live.head.timestamp)) *
+        Math.max(0, data.readAt - data.live.countedTo)) *
         1000
     : undefined
   // The first render has no clock of its own and matches the server's

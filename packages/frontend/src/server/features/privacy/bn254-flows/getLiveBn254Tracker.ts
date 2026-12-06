@@ -16,6 +16,12 @@ import { type Bn254Tracker, getBn254Tracker } from './getBn254Tracker'
 /** Every open page polls; one read serves them all for this long. */
 const SHARED_READ_SECONDS = 3
 
+/**
+ * Below the limit of the page, which ends live for all protocols on the older
+ * head. So a page that polls gets figures without Base before that.
+ */
+const BASE_LIVE_FOR_SECONDS = BN254_LIVE_FOR_SECONDS - 60
+
 const cache = new FrontendInMemoryCache('getLiveBn254Tracker')
 
 export interface LiveBn254Response {
@@ -38,7 +44,7 @@ export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
   try {
     const { hourly, live, snapshot } = await readLive()
     const readAt = UnixTime.now()
-    if (live && isRecent(live, readAt)) {
+    if (live && readAt - live.countedTo <= BN254_LIVE_FOR_SECONDS) {
       return { readAt, live, hourly }
     }
     warnUnavailable(
@@ -73,16 +79,16 @@ async function readLive() {
         tracker,
         {
           ethereum,
-          base: base && isRecent(base, UnixTime.now()) ? base : undefined,
+          base:
+            base &&
+            UnixTime.now() - base.head.timestamp <= BASE_LIVE_FOR_SECONDS
+              ? base
+              : undefined,
         },
         valuePriceIds,
       ),
     snapshot: ethereum,
   }
-}
-
-function isRecent({ head }: Pick<LivePrivacyFlows, 'head'>, now: UnixTime) {
-  return now - head.timestamp <= BN254_LIVE_FOR_SECONDS
 }
 
 let lastWarning = 0

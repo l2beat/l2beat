@@ -54,15 +54,10 @@ export function getFreshnessNote({
 export function getLiveFreshnessNote({
   protocols,
   tvsTimestamp,
-  head,
-  baseHead,
+  countedTo,
   hourlyProtocolIds,
 }: LiveBn254Tracker) {
   const hourly = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
-  const countedTo = Math.min(
-    head.timestamp,
-    baseHead?.timestamp ?? head.timestamp,
-  )
   return [
     `Deposits and withdrawals counted to ${at(countedTo)} and added to the value of ${at(tvsTimestamp)}. Price moves since then are not included.`,
     ...(hourly ? [`Hourly data only: ${hourly}.`] : []),

@@ -8,6 +8,8 @@ export interface LiveBn254Tracker extends Bn254Tracker {
   head: LivePrivacyFlows['head']
   /** Undefined while the protocols on Base are on hourly figures. */
   baseHead: LivePrivacyFlows['head'] | undefined
+  /** Up to when every live figure counts: the older of the two heads. */
+  countedTo: number
   /** The value secured the live flows were added to. */
   tvsTimestamp: number
   /** The protocols that could not be brought up to their chain's head. */
@@ -79,6 +81,10 @@ export function addLiveFlows(
     totals: getBn254Totals(protocols),
     head: ethereum.head,
     baseHead: base?.head,
+    countedTo: Math.min(
+      ethereum.head.timestamp,
+      base?.head.timestamp ?? ethereum.head.timestamp,
+    ),
     tvsTimestamp,
     hourlyProtocolIds,
   }

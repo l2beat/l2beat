@@ -67,7 +67,7 @@ describe(addLiveFlows.name, () => {
   })
 
   it('brings each protocol up to the head of its own chain', () => {
-    const baseHead = { number: 900, timestamp: HEAD.timestamp + 20 }
+    const baseHead = { number: 900, timestamp: HEAD.timestamp - 20 }
     const result = addLiveFlows(
       tracker(['a', 'b']),
       { ethereum: snapshot(), base: baseSnapshot({ head: baseHead }) },
@@ -77,6 +77,7 @@ describe(addLiveFlows.name, () => {
     expect(result?.hourlyProtocolIds).toEqual([])
     expect(result?.head).toEqual(HEAD)
     expect(result?.baseHead).toEqual(baseHead)
+    expect(result?.countedTo).toEqual(baseHead.timestamp)
     expect(result?.protocols.map((p) => p.valueSecured)).toEqual([
       VALUE_AT_BASE - 150,
       VALUE_AT_BASE - 150,
@@ -93,6 +94,7 @@ describe(addLiveFlows.name, () => {
     )
 
     expect(result?.baseHead).toEqual(undefined)
+    expect(result?.countedTo).toEqual(HEAD.timestamp)
     expect(result?.hourlyProtocolIds).toEqual(['b'])
     expect(result?.protocols[0]?.valueSecured).toEqual(VALUE_AT_BASE - 150)
     expect(result?.protocols[1]).toEqual(hourly.protocols[1])
