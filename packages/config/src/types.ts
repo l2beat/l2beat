@@ -418,6 +418,11 @@ interface IncidentMilestone extends BaseMilestone {
   type: 'incident'
 }
 
+/** A published warning or vulnerability report. Nothing has to be exploited. */
+interface DisclosureMilestone extends BaseMilestone {
+  type: 'disclosure'
+}
+
 interface ProjectIconMilestone extends BaseMilestone {
   project: { id: string; name: string; icon: string }
   type: 'project'
@@ -427,6 +432,7 @@ export type Milestone =
   | ProjectIconMilestone
   | GeneralMilestone
   | IncidentMilestone
+  | DisclosureMilestone
 
 export interface ChainConfig {
   /**

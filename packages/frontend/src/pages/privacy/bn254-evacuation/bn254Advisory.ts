@@ -18,7 +18,7 @@ export const BN254_ADVISORY = {
 }
 
 export const BN254_ADVISORY_MILESTONE: Milestone = {
-  type: 'incident',
+  type: 'disclosure',
   title: 'BN254 advisory',
   date: new Date(BN254_ADVISORY.timestamp * 1000).toISOString(),
   url: BN254_ADVISORY.url,
