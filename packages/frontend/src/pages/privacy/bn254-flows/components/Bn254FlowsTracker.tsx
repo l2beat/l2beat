@@ -1,11 +1,4 @@
-import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
-import {
-  type ComponentProps,
-  type ReactNode,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import { type ComponentProps, useMemo, useRef, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
@@ -14,6 +7,7 @@ import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { RollingNumber } from '~/components/RollingNumber'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
@@ -35,6 +29,7 @@ import {
   getLiveFreshnessNote,
   NET_FLOW_DESCRIPTION,
 } from '../bn254FlowsCopy'
+import { formatCount, formatUsd } from '../formatFigures'
 import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254LiveStatus } from './Bn254LiveStatus'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
@@ -134,7 +129,9 @@ function Bn254FlowsStats({
           label="Value secured now"
           tooltip="Value held by the protocols below, in USD."
         >
-          {valueSecured !== undefined && formatCurrency(valueSecured, 'usd')}
+          {valueSecured !== undefined && (
+            <RollingNumber value={valueSecured} format={formatUsd} />
+          )}
         </StatTile>
         <StatTile
           label={<SinceAdvisory>Net flow</SinceAdvisory>}
@@ -148,8 +145,9 @@ function Bn254FlowsStats({
         >
           {flows ? (
             <Figure
-              value={formatCurrency(flows.withdrawalsUsd, 'usd')}
-              detail={`${formatInteger(flows.withdrawalsCount)} withdrawals`}
+              usd={flows.withdrawalsUsd}
+              count={flows.withdrawalsCount}
+              unit="withdrawals"
             />
           ) : (
             AWAITING_DATA
@@ -161,8 +159,9 @@ function Bn254FlowsStats({
         >
           {flows ? (
             <Figure
-              value={formatCurrency(flows.depositsUsd, 'usd')}
-              detail={`${formatInteger(flows.depositsCount)} deposits`}
+              usd={flows.depositsUsd}
+              count={flows.depositsCount}
+              unit="deposits"
             />
           ) : (
             AWAITING_DATA
@@ -194,11 +193,21 @@ function SinceAdvisory({ children }: { children: string }) {
   )
 }
 
-function Figure({ value, detail }: { value: string; detail: ReactNode }) {
+function Figure({
+  usd,
+  count,
+  unit,
+}: {
+  usd: number
+  count: number
+  unit: string
+}) {
   return (
     <span className="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:gap-x-1.5">
-      {value}
-      <span className="font-medium text-sm">{detail}</span>
+      <RollingNumber value={usd} format={formatUsd} />
+      <span className="font-medium text-secondary text-sm">
+        <RollingNumber value={count} format={formatCount} /> {unit}
+      </span>
     </span>
   )
 }

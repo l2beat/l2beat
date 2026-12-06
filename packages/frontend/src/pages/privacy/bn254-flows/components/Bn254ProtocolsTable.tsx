@@ -1,4 +1,3 @@
-import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import {
@@ -6,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { RollingNumber } from '~/components/RollingNumber'
 import {
   Table,
   TableBody,
@@ -18,6 +18,7 @@ import {
 import { TableLink } from '~/components/table/TableLink'
 import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stats'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { cn } from '~/utils/cn'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import {
   PRIVACY_COLUMN_DESCRIPTIONS,
@@ -26,6 +27,7 @@ import {
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
+import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
 
 export function Bn254ProtocolsTable({
   protocols,
@@ -85,7 +87,9 @@ export function Bn254ProtocolsTable({
                   <span className="flex flex-col">
                     <span className="font-bold">{protocol.name}</span>
                     {hourlyProtocolIds.includes(protocol.id) && (
-                      <span className="text-xs">Hourly data</span>
+                      <span className="text-secondary text-xs">
+                        Hourly data
+                      </span>
                     )}
                   </span>
                 </span>
@@ -93,7 +97,10 @@ export function Bn254ProtocolsTable({
             </TableCell>
             <TableCell align="right" className="font-bold tabular-nums">
               {protocol.valueSecured !== undefined ? (
-                formatCurrency(protocol.valueSecured, 'usd')
+                <RollingNumber
+                  value={protocol.valueSecured}
+                  format={formatUsd}
+                />
               ) : (
                 <NoDataBadge />
               )}
@@ -193,25 +200,24 @@ function FlowFigure({
 }) {
   return (
     <span className="inline-flex flex-col items-end">
-      <span>{formatCurrency(usd, 'usd')}</span>
-      <span className="text-xs">
-        {formatInteger(count)} {count === 1 ? unit : `${unit}s`}
+      <RollingNumber value={usd} format={formatUsd} />
+      <span className="text-secondary text-xs">
+        <RollingNumber value={count} format={formatCount} />{' '}
+        {count === 1 ? unit : `${unit}s`}
       </span>
     </span>
   )
 }
 
-/**
- * "+$1.2M" or "−$3.4M", with a true minus like PercentChange. Green when more
- * left than came in, following the advisory.
- */
+/** Green when more left than came in, following the advisory. */
 export function NetFlow({ flows }: { flows: Bn254Flows }) {
   const value = flows.depositsUsd - flows.withdrawalsUsd
-  const amount = formatCurrency(Math.abs(value), 'usd')
-  if (amount === formatCurrency(0, 'usd')) return amount
-  return value < 0 ? (
-    <span className="text-positive">−{amount}</span>
-  ) : (
-    <span className="text-negative">+{amount}</span>
+  const isZero = formatNetFlow(value) === formatUsd(0)
+  return (
+    <RollingNumber
+      value={value}
+      format={formatNetFlow}
+      className={cn(!isZero && (value < 0 ? 'text-positive' : 'text-negative'))}
+    />
   )
 }
