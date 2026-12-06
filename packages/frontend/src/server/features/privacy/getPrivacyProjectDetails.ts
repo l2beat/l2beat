@@ -9,6 +9,7 @@ import type {
   ProjectDiscoveryUpdate,
   ProjectDisplay,
   ProjectGarden,
+  ProjectParties,
   ProjectPermissions,
   ProjectPrivacyAdversaries,
   ProjectPrivacyReferenceApp,
@@ -83,6 +84,7 @@ export interface PrivacyProjectDetails {
   category: PrivacyCategory
   exitWindow: PrivacyExitWindow
   adversaries: ProjectPrivacyAdversaries
+  parties?: ProjectParties
   referenceApp?: ProjectPrivacyReferenceApp
   reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
@@ -315,6 +317,7 @@ export async function getPrivacyProjectDetails(
     category: project.privacyInfo.category,
     exitWindow: project.privacyInfo.exitWindow,
     adversaries: project.privacyInfo.adversaries,
+    parties: project.parties,
     referenceApp: project.privacyInfo.referenceApp,
     reproducibility: project.privacyInfo.reproducibility,
     anonymitySetType: getPrivacyAnonymitySetType(project),
