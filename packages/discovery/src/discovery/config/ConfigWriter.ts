@@ -1,4 +1,4 @@
-import { type ChainSpecificAddress, formatJson } from '@l2beat/shared-pure'
+import { type ChainSpecificAddress, toPrettyJson } from '@l2beat/shared-pure'
 import { mkdirSync, writeFileSync } from 'fs'
 import { join } from 'path'
 import type { ConfigReader } from './ConfigReader'
@@ -30,7 +30,7 @@ export class ConfigWriter {
 
     StructureConfig.parse(config)
 
-    this.createConfigFile(projectPath, formatJson(config))
+    this.createConfigFile(projectPath, toPrettyJson(config))
   }
 
   private prepareProjectConfig(incomingValues: ConfigTemplateValues) {
