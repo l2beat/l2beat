@@ -186,7 +186,7 @@ function FlowFigure({
   return (
     <span className="inline-flex flex-col items-end">
       <span>{formatCurrency(usd, 'usd')}</span>
-      <span className="text-secondary text-xs">
+      <span className="text-xs">
         {formatInteger(count)} {count === 1 ? unit : `${unit}s`}
       </span>
     </span>

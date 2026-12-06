@@ -161,7 +161,7 @@ function Figure({ value, detail }: { value: string; detail: ReactNode }) {
   return (
     <span className="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:gap-x-1.5">
       {value}
-      <span className="font-medium text-secondary text-sm">{detail}</span>
+      <span className="font-medium text-sm">{detail}</span>
     </span>
   )
 }
