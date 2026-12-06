@@ -38,7 +38,7 @@ export async function getBn254EvacuationData(
       manifest,
       metadata: getMetadata(manifest, {
         name: TITLE,
-        title: 'BN254 Privacy Pool Evacuation Tracker - ETHBEAT',
+        title: 'BN254 Privacy Protocol Evacuation Tracker - ETHBEAT',
         description: DESCRIPTION,
         url,
         openGraph: {
@@ -61,8 +61,8 @@ export async function getBn254EvacuationTrackerProps() {
   const helpers = getSsrHelpers()
   const evacuation = await getBn254Evacuation()
   const defaultRange = getAdvisoryWindowRange()
-  const projectIds = evacuation.pools.map((p) => p.id).sort()
-  const flowProjectIds = evacuation.pools
+  const projectIds = evacuation.protocols.map((p) => p.id).sort()
+  const flowProjectIds = evacuation.protocols
     .filter((p) => p.flows !== undefined)
     .map((p) => p.id)
     .sort()

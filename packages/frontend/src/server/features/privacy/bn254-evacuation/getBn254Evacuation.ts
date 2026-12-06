@@ -14,13 +14,13 @@ import {
 } from '../utils/getPrivacyFlowSync'
 import {
   type Bn254EvacuationTotals,
-  type Bn254PoolFlows,
+  type Bn254ProtocolFlows,
   getBn254EvacuationTotals,
   getTvsSinceAdvisory,
   usesBn254,
 } from './bn254EvacuationStats'
 
-export interface Bn254EvacuationPool {
+export interface Bn254EvacuationProtocol {
   id: string
   slug: string
   name: string
@@ -32,13 +32,13 @@ export interface Bn254EvacuationPool {
    */
   exitWindow: PrivacySummaryValue
   tvs: { atAdvisory: number | undefined; current: number | undefined }
-  /** Undefined when the pool's deposits and withdrawals are not indexed. */
-  flows: Bn254PoolFlows | undefined
+  /** Undefined when the protocol's deposits and withdrawals are not indexed. */
+  flows: Bn254ProtocolFlows | undefined
 }
 
 export interface Bn254Evacuation {
   /** Sorted by value at the advisory, largest first. */
-  pools: Bn254EvacuationPool[]
+  protocols: Bn254EvacuationProtocol[]
   totals: Bn254EvacuationTotals
   /** The TVS data point the change is measured from, at or before the advisory. */
   tvsBaselineTimestamp: number | undefined
@@ -62,9 +62,9 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
   ])
   const tvs = getTvsSinceAdvisory(tvsChart.chart, projectIds, advisoryTimestamp)
 
-  const pools = projects
+  const protocols = projects
     .map(
-      (project): Bn254EvacuationPool => ({
+      (project): Bn254EvacuationProtocol => ({
         id: project.id,
         slug: project.slug,
         name: project.name,
@@ -85,8 +85,8 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
     )
 
   return {
-    pools,
-    totals: getBn254EvacuationTotals(pools),
+    protocols,
+    totals: getBn254EvacuationTotals(protocols),
     tvsBaselineTimestamp: tvs.baselineTimestamp,
     tvsLatestTimestamp: tvs.latestTimestamp,
   }
@@ -119,14 +119,14 @@ async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
 
 /**
  * Deposits and withdrawals from the advisory's exact time up to where all of
- * a pool's indexed buckets have reached, so a lagging bucket never reads as
+ * a protocol's indexed buckets have reached, so a lagging bucket never reads as
  * a quiet one.
  */
 async function getFlowsSinceAdvisory(
   projects: PrivacyProject[],
   advisoryTimestamp: number,
-): Promise<Map<string, Bn254PoolFlows>> {
-  const result = new Map<string, Bn254PoolFlows>()
+): Promise<Map<string, Bn254ProtocolFlows>> {
+  const result = new Map<string, Bn254ProtocolFlows>()
   const indexed = projects.filter(
     (project) => getPrivacyFlowBuckets([project]).length > 0,
   )

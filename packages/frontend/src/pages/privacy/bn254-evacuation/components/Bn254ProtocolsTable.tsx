@@ -16,7 +16,7 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import { TableLink } from '~/components/table/TableLink'
-import type { Bn254EvacuationPool } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import type { Bn254EvacuationProtocol } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import {
   PRIVACY_COLUMN_DESCRIPTIONS,
@@ -27,11 +27,11 @@ import { AWAITING_DATA, reachesPastAdvisory } from '../bn254Advisory'
 
 const SINCE_ADVISORY = 'Since the advisory.'
 
-export function Bn254PoolsTable({
-  pools,
+export function Bn254ProtocolsTable({
+  protocols,
   tvsPending,
 }: {
-  pools: Bn254EvacuationPool[]
+  protocols: Bn254EvacuationProtocol[]
   /** Our value data has not reached past the advisory yet. */
   tvsPending: boolean
 }) {
@@ -39,8 +39,11 @@ export function Bn254PoolsTable({
     <Table>
       <TableHeader>
         <TableHeaderRow>
-          <TableHead>Pool</TableHead>
-          <TableHead align="right" tooltip="Value the pool holds now, in USD.">
+          <TableHead>Protocol</TableHead>
+          <TableHead
+            align="right"
+            tooltip="Value the protocol holds now, in USD."
+          >
             Value secured
           </TableHead>
           <TableHead
@@ -51,13 +54,13 @@ export function Bn254PoolsTable({
           </TableHead>
           <TableHead
             align="right"
-            tooltip="Value withdrawn since the advisory, for the tokens we index in the pool."
+            tooltip="Value withdrawn since the advisory, for the tokens we index in the protocol."
           >
             Withdrawn
           </TableHead>
           <TableHead
             align="right"
-            tooltip="Value deposited since the advisory, for the tokens we index in the pool."
+            tooltip="Value deposited since the advisory, for the tokens we index in the protocol."
           >
             Deposited
           </TableHead>
@@ -70,40 +73,40 @@ export function Bn254PoolsTable({
         </TableHeaderRow>
       </TableHeader>
       <TableBody>
-        {pools.map((pool) => (
-          <TableRow key={pool.id} highlightId={undefined}>
+        {protocols.map((protocol) => (
+          <TableRow key={protocol.id} highlightId={undefined}>
             <TableCell>
-              <TableLink href={pool.href}>
+              <TableLink href={protocol.href}>
                 <span className="flex items-center gap-2">
                   <img
-                    src={pool.icon}
+                    src={protocol.icon}
                     alt=""
                     width={20}
                     height={20}
                     className="size-5 rounded-full"
                   />
-                  <span className="font-bold">{pool.name}</span>
+                  <span className="font-bold">{protocol.name}</span>
                 </span>
               </TableLink>
             </TableCell>
             <TableCell align="right" className="font-bold tabular-nums">
-              {pool.tvs.current !== undefined ? (
-                formatCurrency(pool.tvs.current, 'usd')
+              {protocol.tvs.current !== undefined ? (
+                formatCurrency(protocol.tvs.current, 'usd')
               ) : (
                 <NoDataBadge />
               )}
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <TvsChangeCell tvs={pool.tvs} pending={tvsPending} />
+              <TvsChangeCell tvs={protocol.tvs} pending={tvsPending} />
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <FlowCell pool={pool} direction="withdrawals" />
+              <FlowCell protocol={protocol} direction="withdrawals" />
             </TableCell>
             <TableCell align="right" className="tabular-nums">
-              <FlowCell pool={pool} direction="deposits" />
+              <FlowCell protocol={protocol} direction="deposits" />
             </TableCell>
             <TableCell align="center">
-              <ExitWindowCell pool={pool} />
+              <ExitWindowCell protocol={protocol} />
             </TableCell>
           </TableRow>
         ))}
@@ -117,25 +120,27 @@ export function Bn254PoolsTable({
  * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
  * project page once a third page kind shares it (e2e/nav-perf).
  */
-function ExitWindowCell({ pool }: { pool: Bn254EvacuationPool }) {
+function ExitWindowCell({ protocol }: { protocol: Bn254EvacuationProtocol }) {
   return (
     <Tooltip>
       <TooltipTrigger
         asChild
         disabledOnTouch
-        aria-label={pool.exitWindow.value}
+        aria-label={protocol.exitWindow.value}
       >
         <TableLink
-          href={`${pool.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
+          href={`${protocol.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
         >
           <DotWithLabel
-            dot={<PrivacySentimentDot sentiment={pool.exitWindow.sentiment} />}
-            label={pool.exitWindow.value}
+            dot={
+              <PrivacySentimentDot sentiment={protocol.exitWindow.sentiment} />
+            }
+            label={protocol.exitWindow.value}
           />
         </TableLink>
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
-        {pool.exitWindow.description}
+        {protocol.exitWindow.description}
       </TooltipContent>
     </Tooltip>
   )
@@ -145,7 +150,7 @@ function TvsChangeCell({
   tvs,
   pending,
 }: {
-  tvs: Bn254EvacuationPool['tvs']
+  tvs: Bn254EvacuationProtocol['tvs']
   pending: boolean
 }) {
   if (tvs.current === undefined || tvs.atAdvisory === undefined) {
@@ -168,24 +173,24 @@ function TvsChangeCell({
 }
 
 function FlowCell({
-  pool,
+  protocol,
   direction,
 }: {
-  pool: Bn254EvacuationPool
+  protocol: Bn254EvacuationProtocol
   direction: 'withdrawals' | 'deposits'
 }) {
-  if (!pool.flows) {
+  if (!protocol.flows) {
     return <span className="text-secondary">Not indexed</span>
   }
-  if (!reachesPastAdvisory(pool.flows.indexedUntil)) return <Awaiting />
+  if (!reachesPastAdvisory(protocol.flows.indexedUntil)) return <Awaiting />
   const usd =
     direction === 'withdrawals'
-      ? pool.flows.withdrawalsUsd
-      : pool.flows.depositsUsd
+      ? protocol.flows.withdrawalsUsd
+      : protocol.flows.depositsUsd
   const count =
     direction === 'withdrawals'
-      ? pool.flows.withdrawalsCount
-      : pool.flows.depositsCount
+      ? protocol.flows.withdrawalsCount
+      : protocol.flows.depositsCount
   return (
     <span className="inline-flex flex-col items-end">
       <span>{formatCurrency(usd, 'usd')}</span>

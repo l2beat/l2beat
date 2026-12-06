@@ -68,7 +68,7 @@ export function getTvsSinceAdvisory(
   }
 }
 
-export interface Bn254PoolFlows {
+export interface Bn254ProtocolFlows {
   depositsUsd: number
   depositsCount: number
   withdrawalsUsd: number
@@ -78,47 +78,51 @@ export interface Bn254PoolFlows {
 }
 
 export interface Bn254EvacuationTotals {
-  /** What all the pools hold now. */
+  /** What all the protocols hold now. */
   valueSecured: number | undefined
-  /** Over the pools with a value both at the advisory and since. */
-  tvs: { current: number; atAdvisory: number; poolsCounted: number } | undefined
-  /** Over the pools whose flows are indexed. */
-  flows: Bn254PoolFlows | undefined
+  /** Over the protocols with a value both at the advisory and since. */
+  tvs:
+    | { current: number; atAdvisory: number; protocolsCounted: number }
+    | undefined
+  /** Over the protocols whose flows are indexed. */
+  flows: Bn254ProtocolFlows | undefined
 }
 
 export function getBn254EvacuationTotals(
-  pools: {
+  protocols: {
     tvs: { atAdvisory: number | undefined; current: number | undefined }
-    flows: Bn254PoolFlows | undefined
+    flows: Bn254ProtocolFlows | undefined
   }[],
 ): Bn254EvacuationTotals {
   let valueSecured: number | undefined
-  for (const { tvs: pool } of pools) {
-    if (pool.current === undefined) continue
-    valueSecured = (valueSecured ?? 0) + pool.current
+  for (const { tvs: protocol } of protocols) {
+    if (protocol.current === undefined) continue
+    valueSecured = (valueSecured ?? 0) + protocol.current
   }
 
   let tvs: Bn254EvacuationTotals['tvs']
-  for (const { tvs: pool } of pools) {
-    if (pool.atAdvisory === undefined || pool.current === undefined) continue
+  for (const { tvs: protocol } of protocols) {
+    if (protocol.atAdvisory === undefined || protocol.current === undefined)
+      continue
     tvs = {
-      current: (tvs?.current ?? 0) + pool.current,
-      atAdvisory: (tvs?.atAdvisory ?? 0) + pool.atAdvisory,
-      poolsCounted: (tvs?.poolsCounted ?? 0) + 1,
+      current: (tvs?.current ?? 0) + protocol.current,
+      atAdvisory: (tvs?.atAdvisory ?? 0) + protocol.atAdvisory,
+      protocolsCounted: (tvs?.protocolsCounted ?? 0) + 1,
     }
   }
 
-  let flows: Bn254PoolFlows | undefined
-  for (const { flows: pool } of pools) {
-    if (!pool) continue
+  let flows: Bn254ProtocolFlows | undefined
+  for (const { flows: protocol } of protocols) {
+    if (!protocol) continue
     flows = {
-      depositsUsd: (flows?.depositsUsd ?? 0) + pool.depositsUsd,
-      depositsCount: (flows?.depositsCount ?? 0) + pool.depositsCount,
-      withdrawalsUsd: (flows?.withdrawalsUsd ?? 0) + pool.withdrawalsUsd,
-      withdrawalsCount: (flows?.withdrawalsCount ?? 0) + pool.withdrawalsCount,
+      depositsUsd: (flows?.depositsUsd ?? 0) + protocol.depositsUsd,
+      depositsCount: (flows?.depositsCount ?? 0) + protocol.depositsCount,
+      withdrawalsUsd: (flows?.withdrawalsUsd ?? 0) + protocol.withdrawalsUsd,
+      withdrawalsCount:
+        (flows?.withdrawalsCount ?? 0) + protocol.withdrawalsCount,
       indexedUntil: Math.min(
         flows?.indexedUntil ?? Number.POSITIVE_INFINITY,
-        pool.indexedUntil,
+        protocol.indexedUntil,
       ),
     }
   }

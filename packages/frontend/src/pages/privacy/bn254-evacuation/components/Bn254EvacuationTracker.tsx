@@ -1,5 +1,5 @@
 import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
-import { useMemo, useState } from 'react'
+import { type ComponentProps, type ReactNode, useMemo, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
@@ -9,6 +9,7 @@ import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChar
 import { CustomLink } from '~/components/link/CustomLink'
 import { PercentChange } from '~/components/PercentChange'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { Bn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { useTRPC } from '~/trpc/React'
@@ -25,10 +26,14 @@ import {
   reachesPastAdvisory,
 } from '../bn254Advisory'
 import {
-  getBn254EvacuationCopy,
+  BN254_EVACUATION_DATA_NOTES,
+  BN254_EVACUATION_SCOPE,
   getFreshnessNote,
 } from '../bn254EvacuationCopy'
-import { Bn254PoolsTable, formatSignedCurrency } from './Bn254PoolsTable'
+import {
+  Bn254ProtocolsTable,
+  formatSignedCurrency,
+} from './Bn254ProtocolsTable'
 
 export interface Bn254EvacuationTrackerProps {
   evacuation: Bn254Evacuation
@@ -38,7 +43,7 @@ export interface Bn254EvacuationTrackerProps {
 const MILESTONES = [BN254_ADVISORY_MILESTONE]
 
 /**
- * The whole tracker: the advisory, headline figures, charts, the per-pool
+ * The whole tracker: the advisory, headline figures, charts, the per-protocol
  * table and how to read them. Self-contained, so any page can embed it with
  * the props from `getBn254EvacuationTrackerProps` inside a HydrationBoundary.
  */
@@ -46,7 +51,6 @@ export function Bn254EvacuationTracker({
   evacuation,
   defaultRange,
 }: Bn254EvacuationTrackerProps) {
-  const copy = getBn254EvacuationCopy(evacuation.pools)
   return (
     <div className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider">
       <Bn254AdvisoryCard />
@@ -58,22 +62,20 @@ export function Bn254EvacuationTracker({
         defaultRange={defaultRange}
       />
       <PrimaryCard>
-        <h2 className="mb-1 font-bold text-heading-20">Pools</h2>
-        <p className="mb-2 text-paragraph-15 text-secondary">{copy.scope}</p>
-        <Bn254PoolsTable
-          pools={evacuation.pools}
+        <h2 className="mb-1 font-bold text-heading-20">Protocols</h2>
+        <p className="mb-2 text-paragraph-15 text-secondary">
+          {BN254_EVACUATION_SCOPE}
+        </p>
+        <Bn254ProtocolsTable
+          protocols={evacuation.protocols}
           tvsPending={!reachesPastAdvisory(evacuation.tvsLatestTimestamp)}
         />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
-        <h2 className="font-bold text-heading-20">{copy.exitWindowHeading}</h2>
-        {copy.exitWindow.map((paragraph) => (
-          <p key={paragraph} className="text-paragraph-15">
-            {paragraph}
-          </p>
-        ))}
-        <h2 className="mt-2 font-bold text-heading-20">{copy.dataHeading}</h2>
-        {copy.data.map((paragraph) => (
+        <h2 className="font-bold text-heading-20">
+          {BN254_EVACUATION_DATA_NOTES.heading}
+        </h2>
+        {BN254_EVACUATION_DATA_NOTES.paragraphs.map((paragraph) => (
           <p key={paragraph} className="text-paragraph-15">
             {paragraph}
           </p>
@@ -86,15 +88,18 @@ export function Bn254EvacuationTracker({
 /** The status signal the tracker follows, so it leads the section. */
 export function Bn254AdvisoryCard() {
   return (
-    <PrimaryCard className="flex flex-col gap-1">
-      <span className="font-medium text-2xs text-brand-deep uppercase">
-        BN254 advisory{DOT_SEPARATOR}
-        {formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}
-      </span>
-      <p className="text-paragraph-15">
-        {BN254_ADVISORY.summary}{' '}
-        <CustomLink href={BN254_ADVISORY.url}>Read the advisory</CustomLink>
-      </p>
+    <PrimaryCard className="flex gap-3 bg-[color-mix(in_srgb,var(--surface-warning)_22%,var(--surface-primary))]">
+      <RoundedWarningIcon sentiment="warning" className="size-6 shrink-0" />
+      <div className="flex flex-col gap-1">
+        <span className="font-medium text-2xs text-warning uppercase leading-6">
+          BN254 advisory{DOT_SEPARATOR}
+          {formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}
+        </span>
+        <p className="text-paragraph-15">
+          {BN254_ADVISORY.summary}{' '}
+          <CustomLink href={BN254_ADVISORY.url}>Read the advisory</CustomLink>
+        </p>
+      </div>
     </PrimaryCard>
   )
 }
@@ -105,70 +110,93 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
   const flowsPending = flows && !reachesPastAdvisory(flows.indexedUntil)
   return (
     <div className="flex flex-col gap-3">
-      <ChartStats className="lg:grid-cols-4">
-        <ChartStatsItem
+      <ChartStats className="max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-4">
+        <StatTile
           label="Value secured now"
-          tooltip="Value held by the pools below, in USD."
+          tooltip="Value held by the protocols below, in USD."
         >
           {valueSecured !== undefined && formatCurrency(valueSecured, 'usd')}
-        </ChartStatsItem>
-        <ChartStatsItem
-          label="Change since advisory"
-          tooltip="Against the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
+        </StatTile>
+        <StatTile
+          label={<SinceAdvisory>Change</SinceAdvisory>}
+          tooltip="Since the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
         >
           {tvs ? (
-            <>
-              {formatSignedCurrency(tvs.current - tvs.atAdvisory)}
-              {tvs.atAdvisory > 0 && (
-                <PercentChange
-                  value={tvs.current / tvs.atAdvisory - 1}
-                  className="ml-1.5 font-medium"
-                  lowerIsBetter
-                />
-              )}
-            </>
+            <Figure
+              value={formatSignedCurrency(tvs.current - tvs.atAdvisory)}
+              detail={
+                tvs.atAdvisory > 0 && (
+                  <PercentChange
+                    value={tvs.current / tvs.atAdvisory - 1}
+                    className="min-w-0 font-medium text-sm"
+                    lowerIsBetter
+                  />
+                )
+              }
+            />
           ) : (
             tvsPending && AWAITING_DATA
           )}
-        </ChartStatsItem>
-        <ChartStatsItem
-          label="Withdrawn since advisory"
-          tooltip="For the tokens we index in each pool."
+        </StatTile>
+        <StatTile
+          label={<SinceAdvisory>Withdrawn</SinceAdvisory>}
+          tooltip="Since the advisory, for the tokens we index in each protocol."
         >
           {flows &&
             (flowsPending ? (
               AWAITING_DATA
             ) : (
-              <>
-                {formatCurrency(flows.withdrawalsUsd, 'usd')}
-                <FlowCount count={flows.withdrawalsCount} noun="withdrawals" />
-              </>
+              <Figure
+                value={formatCurrency(flows.withdrawalsUsd, 'usd')}
+                detail={`${formatInteger(flows.withdrawalsCount)} withdrawals`}
+              />
             ))}
-        </ChartStatsItem>
-        <ChartStatsItem
-          label="Deposited since advisory"
-          tooltip="For the tokens we index in each pool."
+        </StatTile>
+        <StatTile
+          label={<SinceAdvisory>Deposited</SinceAdvisory>}
+          tooltip="Since the advisory, for the tokens we index in each protocol."
         >
           {flows &&
             (flowsPending ? (
               AWAITING_DATA
             ) : (
-              <>
-                {formatCurrency(flows.depositsUsd, 'usd')}
-                <FlowCount count={flows.depositsCount} noun="deposits" />
-              </>
+              <Figure
+                value={formatCurrency(flows.depositsUsd, 'usd')}
+                detail={`${formatInteger(flows.depositsCount)} deposits`}
+              />
             ))}
-        </ChartStatsItem>
+        </StatTile>
       </ChartStats>
       <p className="text-secondary text-xs">{getFreshnessNote(evacuation)}</p>
     </div>
   )
 }
 
-function FlowCount({ count, noun }: { count: number; noun: string }) {
+/** A stat with its label on top at every width: two figures don't fit a row. */
+function StatTile(props: ComponentProps<typeof ChartStatsItem>) {
   return (
-    <span className="ml-1.5 font-medium text-secondary text-sm max-md:ml-0 max-md:block max-md:text-right">
-      {formatInteger(count)} {noun}
+    <ChartStatsItem
+      className="max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-1"
+      {...props}
+    />
+  )
+}
+
+/** Half a phone's width has no room for the suffix; the tooltip has it too. */
+function SinceAdvisory({ children }: { children: string }) {
+  return (
+    <>
+      {children}
+      <span className="max-sm:hidden"> since advisory</span>
+    </>
+  )
+}
+
+function Figure({ value, detail }: { value: string; detail: ReactNode }) {
+  return (
+    <span className="flex flex-col md:flex-row md:flex-wrap md:items-baseline md:gap-x-1.5">
+      {value}
+      <span className="font-medium text-secondary text-sm">{detail}</span>
     </span>
   )
 }
@@ -183,21 +211,25 @@ function Bn254EvacuationCharts({
   // Largest first, as in the table: the legend and the stack follow this order.
   const projects = useMemo(
     () =>
-      evacuation.pools.map((p) => ({ id: p.id, name: p.name, hasTvl: true })),
-    [evacuation.pools],
+      evacuation.protocols.map((p) => ({
+        id: p.id,
+        name: p.name,
+        hasTvl: true,
+      })),
+    [evacuation.protocols],
   )
   // Sorted like the server's prefetch, so the query keys match.
   const projectIds = useMemo(
-    () => evacuation.pools.map((p) => p.id).sort(),
-    [evacuation.pools],
+    () => evacuation.protocols.map((p) => p.id).sort(),
+    [evacuation.protocols],
   )
   const flowProjectIds = useMemo(
     () =>
-      evacuation.pools
+      evacuation.protocols
         .filter((p) => p.flows !== undefined)
         .map((p) => p.id)
         .sort(),
-    [evacuation.pools],
+    [evacuation.protocols],
   )
 
   const tvs = useChartQuery(trpc.tvs.chartByProjects, {

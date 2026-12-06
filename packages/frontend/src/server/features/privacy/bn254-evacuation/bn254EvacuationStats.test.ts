@@ -8,7 +8,7 @@ import {
 describe(getTvsSinceAdvisory.name, () => {
   const ADVISORY = 1_500 // between the 1_000 and 2_000 points
 
-  it('measures from the last point before the advisory, and reads each pool at its own last value', () => {
+  it('measures from the last point before the advisory, and reads each protocol at its own last value', () => {
     const chart: TvsChart = [
       [0, { a: 90, b: 40 }],
       [1_000, { a: 100, b: 50 }],
@@ -50,7 +50,7 @@ describe(getTvsSinceAdvisory.name, () => {
 })
 
 describe(getBn254EvacuationTotals.name, () => {
-  it('leaves a pool without a baseline out of both ends of the change', () => {
+  it('leaves a protocol without a baseline out of both ends of the change', () => {
     const totals = getBn254EvacuationTotals([
       { tvs: { atAdvisory: 100, current: 70 }, flows: undefined },
       // Counting its current value alone would read as a 50 inflow.
@@ -60,11 +60,11 @@ describe(getBn254EvacuationTotals.name, () => {
     expect(totals.tvs).toEqual({
       atAdvisory: 100,
       current: 70,
-      poolsCounted: 1,
+      protocolsCounted: 1,
     })
   })
 
-  it('sums the indexed pools and dates the flows by the slowest one', () => {
+  it('sums the indexed protocols and dates the flows by the slowest one', () => {
     const flows = (withdrawalsUsd: number, indexedUntil: number) => ({
       depositsUsd: 1,
       depositsCount: 1,

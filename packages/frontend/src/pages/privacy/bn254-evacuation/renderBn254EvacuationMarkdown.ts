@@ -2,7 +2,7 @@ import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import type {
   Bn254Evacuation,
-  Bn254EvacuationPool,
+  Bn254EvacuationProtocol,
 } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
 import { formatTimestamp } from '~/utils/dates'
 import {
@@ -11,22 +11,25 @@ import {
   BN254_EVACUATION_PATH,
   reachesPastAdvisory,
 } from './bn254Advisory'
-import { getBn254EvacuationCopy, getFreshnessNote } from './bn254EvacuationCopy'
+import {
+  BN254_EVACUATION_DATA_NOTES,
+  BN254_EVACUATION_SCOPE,
+  getFreshnessNote,
+} from './bn254EvacuationCopy'
 
 /** The tracker as markdown, for agents: the same figures and copy as the page. */
 export function renderBn254EvacuationMarkdown(
   evacuation: Bn254Evacuation,
 ): string {
-  const copy = getBn254EvacuationCopy(evacuation.pools)
   const { valueSecured, tvs, flows } = evacuation.totals
   const lines: string[] = [
-    '# BN254 privacy pool evacuation tracker',
+    '# BN254 privacy protocol evacuation tracker',
     '',
     `Source: ${PRODUCTION_ORIGIN}${BN254_EVACUATION_PATH}`,
     '',
     `Advisory (${formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}): ${BN254_ADVISORY.summary} ${BN254_ADVISORY.url}`,
     '',
-    copy.scope,
+    BN254_EVACUATION_SCOPE,
     '',
     '## Totals',
     '',
@@ -52,43 +55,39 @@ export function renderBn254EvacuationMarkdown(
 
   lines.push(
     '',
-    '## Pools',
+    '## Protocols',
     '',
-    '| Pool | Value secured | Change since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
+    '| Protocol | Value secured | Change since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
     '| --- | --- | --- | --- | --- | --- |',
   )
-  for (const pool of evacuation.pools) {
-    const { current, atAdvisory } = pool.tvs
+  for (const protocol of evacuation.protocols) {
+    const { current, atAdvisory } = protocol.tvs
     lines.push(
-      `| [${pool.name}](${PRODUCTION_ORIGIN}${pool.href}.md) | ${
+      `| [${protocol.name}](${PRODUCTION_ORIGIN}${protocol.href}.md) | ${
         current !== undefined ? formatCurrency(current, 'usd') : 'no data'
       } | ${
         current !== undefined && atAdvisory !== undefined
           ? formatDelta(current - atAdvisory, atAdvisory)
           : awaiting
-      } | ${formatFlow(pool.flows, 'withdrawals')} | ${formatFlow(
-        pool.flows,
+      } | ${formatFlow(protocol.flows, 'withdrawals')} | ${formatFlow(
+        protocol.flows,
         'deposits',
-      )} | ${pool.exitWindow.value}: ${escapeCell(pool.exitWindow.description)} |`,
+      )} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
     )
   }
 
   lines.push(
     '',
-    `## ${copy.exitWindowHeading}`,
+    `## ${BN254_EVACUATION_DATA_NOTES.heading}`,
     '',
-    copy.exitWindow.join('\n\n'),
-    '',
-    `## ${copy.dataHeading}`,
-    '',
-    copy.data.join('\n\n'),
+    BN254_EVACUATION_DATA_NOTES.paragraphs.join('\n\n'),
     '',
   )
   return lines.join('\n')
 }
 
 function formatFlow(
-  flows: Bn254EvacuationPool['flows'],
+  flows: Bn254EvacuationProtocol['flows'],
   direction: 'withdrawals' | 'deposits',
 ) {
   if (!flows) return 'not indexed'

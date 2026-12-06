@@ -250,7 +250,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
       {
         name: 'BN254 evacuation',
         path: `${BN254_EVACUATION_PATH}.md`,
-        description: 'BN254 privacy pools since the advisory.',
+        description: 'BN254 privacy protocols since the advisory.',
       },
       {
         name: 'Archived protocols',

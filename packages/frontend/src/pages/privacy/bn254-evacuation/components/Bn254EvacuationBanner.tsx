@@ -25,7 +25,7 @@ export function Bn254EvacuationBanner({ className }: { className?: string }) {
             {formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'date' })}
           </span>
           <span className="font-semibold text-heading-18 underline-offset-4 group-hover:underline md:text-heading-20">
-            Track what BN254 privacy pools hold since the advisory
+            Track what BN254 privacy protocols hold since the advisory
           </span>
         </span>
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-surface-secondary transition-colors group-hover:bg-divider">
