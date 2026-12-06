@@ -45,7 +45,7 @@ export function Bn254PoolsTable({
           </TableHead>
           <TableHead
             align="right"
-            tooltip="Change in value secured since the last data point before the advisory. In USD, so it includes price moves."
+            tooltip="Change in value secured since the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
           >
             Change
           </TableHead>
@@ -160,6 +160,7 @@ function TvsChangeCell({
           value={delta / tvs.atAdvisory}
           tooltip={SINCE_ADVISORY}
           disabledOnTouch
+          lowerIsBetter
         />
       )}
     </span>

@@ -114,7 +114,7 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
         </ChartStatsItem>
         <ChartStatsItem
           label="Change since advisory"
-          tooltip="Against the last data point before the advisory. In USD, so it includes price moves."
+          tooltip="Against the last data point before the advisory. In USD, so it includes price moves. Green marks a fall, red a rise."
         >
           {tvs ? (
             <>
@@ -123,6 +123,7 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
                 <PercentChange
                   value={tvs.current / tvs.atAdvisory - 1}
                   className="ml-1.5 font-medium"
+                  lowerIsBetter
                 />
               )}
             </>
@@ -179,14 +180,17 @@ function Bn254EvacuationCharts({
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
 
+  // Largest first, as in the table: the legend and the stack follow this order.
   const projects = useMemo(
     () =>
-      evacuation.pools
-        .map((p) => ({ id: p.id, name: p.name, hasTvl: true }))
-        .sort((a, b) => a.id.localeCompare(b.id)),
+      evacuation.pools.map((p) => ({ id: p.id, name: p.name, hasTvl: true })),
     [evacuation.pools],
   )
-  const projectIds = useMemo(() => projects.map((p) => p.id), [projects])
+  // Sorted like the server's prefetch, so the query keys match.
+  const projectIds = useMemo(
+    () => evacuation.pools.map((p) => p.id).sort(),
+    [evacuation.pools],
+  )
   const flowProjectIds = useMemo(
     () =>
       evacuation.pools
