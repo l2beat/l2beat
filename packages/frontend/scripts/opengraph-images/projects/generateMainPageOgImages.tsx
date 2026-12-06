@@ -94,6 +94,13 @@ export const mainPages: MainPage[] = [
   { path: 'layer2s/archived', label: 'Layer 2s', title: 'Archived' },
   { path: 'privacy/archived', label: 'Privacy', title: 'Archived' },
   {
+    path: 'privacy/bn254-flows',
+    label: 'Privacy',
+    title: 'BN254 flows',
+    description:
+      'Value held by privacy protocols that verify BN254 proofs, and what has moved in and out since the advisory.',
+  },
+  {
     path: 'interop/summary',
     title: 'Interoperability',
     description:

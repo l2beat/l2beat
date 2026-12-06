@@ -1,0 +1,58 @@
+import type {
+  Bn254Protocol,
+  Bn254Tracker,
+} from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { formatTimestamp } from '~/utils/dates'
+
+// Shared by the page and its markdown.
+export const BN254_FLOWS_SCOPE =
+  'Privacy protocols reviewed on ETHBEAT that verify proofs over the BN254 curve and whose value we track. This page does not assess the advisory. It follows what the protocols hold and what has moved in and out since it came out.'
+
+export const BN254_FLOWS_DATA_NOTES = {
+  heading: 'How to read the figures',
+  paragraphs: [
+    'Value secured is in USD, so it moves with token prices as well as with deposits and withdrawals.',
+    'Net flow is deposits minus withdrawals, each at its price at the time, so it excludes price moves. Deposits and withdrawals count from the advisory, for the tokens we index in each protocol, up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
+  ],
+}
+
+export const NET_FLOW_DESCRIPTION =
+  'Deposits minus withdrawals since the advisory, each at its price at the time. Excludes price moves. Green marks more leaving, red more coming in.'
+
+/**
+ * When each figure was measured, and which protocols the totals leave out while
+ * data catches up. Flows get their own date only when it differs from the
+ * value's.
+ */
+export function getFreshnessNote({
+  protocols,
+  tvsTimestamp,
+  flowsUntil,
+}: Bn254Tracker) {
+  const at = (timestamp: number) =>
+    formatTimestamp(timestamp, { mode: 'datetime' })
+  const names = (included: (p: Bn254Protocol) => boolean) =>
+    protocols
+      .filter(included)
+      .map((p) => p.name)
+      .join(', ')
+  const parts: string[] = []
+
+  if (tvsTimestamp !== undefined) {
+    parts.push(`Value as of ${at(tvsTimestamp)}.`)
+    const withoutValue = names((p) => p.valueSecured === undefined)
+    if (withoutValue) parts.push(`Value leaves out ${withoutValue}: no data.`)
+  }
+  if (flowsUntil !== undefined) {
+    if (flowsUntil !== tvsTimestamp) {
+      parts.push(`Deposits and withdrawals counted to ${at(flowsUntil)}.`)
+    }
+    const awaiting = names((p) => p.flows === 'awaiting')
+    if (awaiting) {
+      parts.push(
+        `Deposits and withdrawals leave out ${awaiting} until indexing reaches the advisory.`,
+      )
+    }
+  }
+  return parts.join(' ')
+}

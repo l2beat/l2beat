@@ -64,7 +64,10 @@ type ListPagePath =
   | '/ossification'
 
 /** Single documents that are neither a list of projects nor a project. */
-export const DOCUMENT_PAGES_WITH_MARKDOWN = [API_MIGRATION_GUIDE_PATH] as const
+export const DOCUMENT_PAGES_WITH_MARKDOWN = [
+  API_MIGRATION_GUIDE_PATH,
+  '/privacy/bn254-flows',
+] as const
 
 const PAGES_WITH_MARKDOWN: readonly string[] = [
   ...DOCUMENT_PAGES_WITH_MARKDOWN,
