@@ -1,6 +1,6 @@
 import { type InMemoryCache, UnixTime } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
-import { getBn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import { getBn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
@@ -10,13 +10,13 @@ import {
   type ChartRangePredefinedOption,
   optionToRange,
 } from '~/utils/range/range'
-import { BN254_ADVISORY, BN254_EVACUATION_PATH } from './bn254Advisory'
+import { BN254_ADVISORY, BN254_FLOWS_PATH } from './bn254Advisory'
 
-const TITLE = 'BN254 evacuation tracker'
+const TITLE = 'BN254 flows'
 const DESCRIPTION =
-  'Value held by privacy protocols that verify BN254 proofs, and what left them since the Ethereum Foundation advised treating the curve as insecure.'
+  'Value held by privacy protocols that verify BN254 proofs, and what has moved in and out since the Ethereum Foundation advisory on the curve.'
 
-export async function getBn254EvacuationData(
+export async function getBn254FlowsData(
   manifest: Manifest,
   url: string,
   cache: InMemoryCache,
@@ -25,11 +25,11 @@ export async function getBn254EvacuationData(
     getAppLayoutProps(),
     cache.get(
       {
-        key: ['privacy', 'bn254-evacuation', 'data'],
+        key: ['privacy', 'bn254-flows', 'data'],
         ttl: 5 * 60,
         staleWhileRevalidate: 25 * 60,
       },
-      getBn254EvacuationTrackerProps,
+      getBn254FlowsTrackerProps,
     ),
   ])
 
@@ -38,16 +38,16 @@ export async function getBn254EvacuationData(
       manifest,
       metadata: getMetadata(manifest, {
         name: TITLE,
-        title: 'BN254 Privacy Protocol Evacuation Tracker - ETHBEAT',
+        title: 'BN254 Privacy Protocol Flows - ETHBEAT',
         description: DESCRIPTION,
         url,
         openGraph: {
-          image: `/meta-images${BN254_EVACUATION_PATH}/opengraph-image.png`,
+          image: `/meta-images${BN254_FLOWS_PATH}/opengraph-image.png`,
         },
       }),
     },
     ssr: {
-      page: 'Bn254EvacuationPage',
+      page: 'Bn254FlowsPage',
       props: { ...appLayoutProps, ...tracker },
     },
   }
@@ -57,12 +57,12 @@ export async function getBn254EvacuationData(
  * Everything the tracker module needs, with its first charts prefetched, so
  * another page can embed it by spreading these into its props.
  */
-export async function getBn254EvacuationTrackerProps() {
+export async function getBn254FlowsTrackerProps() {
   const helpers = getSsrHelpers()
-  const evacuation = await getBn254Evacuation()
+  const tracker = await getBn254Tracker()
   const defaultRange = getAdvisoryWindowRange()
-  const projectIds = evacuation.protocols.map((p) => p.id).sort()
-  const flowProjectIds = evacuation.protocols
+  const projectIds = tracker.protocols.map((p) => p.id).sort()
+  const flowProjectIds = tracker.protocols
     .filter((p) => typeof p.flows === 'object')
     .map((p) => p.id)
     .sort()
@@ -84,7 +84,7 @@ export async function getBn254EvacuationTrackerProps() {
   ])
 
   return {
-    evacuation,
+    tracker,
     defaultRange,
     queryState: helpers.dehydrate(),
   }

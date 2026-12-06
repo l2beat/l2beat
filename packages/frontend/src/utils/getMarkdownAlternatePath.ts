@@ -66,7 +66,7 @@ type ListPagePath =
 /** Single documents that are neither a list of projects nor a project. */
 export const DOCUMENT_PAGES_WITH_MARKDOWN = [
   API_MIGRATION_GUIDE_PATH,
-  '/privacy/bn254-evacuation',
+  '/privacy/bn254-flows',
 ] as const
 
 const PAGES_WITH_MARKDOWN: readonly string[] = [

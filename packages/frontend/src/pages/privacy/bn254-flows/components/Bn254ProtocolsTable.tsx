@@ -16,8 +16,8 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import { TableLink } from '~/components/table/TableLink'
-import type { Bn254Flows } from '~/server/features/privacy/bn254-evacuation/bn254EvacuationStats'
-import type { Bn254EvacuationProtocol } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stats'
+import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
 import {
   PRIVACY_COLUMN_DESCRIPTIONS,
@@ -25,12 +25,12 @@ import {
 } from '../../privacySummaryColumns'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
-import { NET_FLOW_DESCRIPTION } from '../bn254EvacuationCopy'
+import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 
 export function Bn254ProtocolsTable({
   protocols,
 }: {
-  protocols: Bn254EvacuationProtocol[]
+  protocols: Bn254Protocol[]
 }) {
   return (
     <Table>
@@ -132,7 +132,7 @@ export function Bn254ProtocolsTable({
  * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
  * project page once a third page kind shares it (e2e/nav-perf).
  */
-function ExitWindowCell({ protocol }: { protocol: Bn254EvacuationProtocol }) {
+function ExitWindowCell({ protocol }: { protocol: Bn254Protocol }) {
   return (
     <Tooltip>
       <TooltipTrigger
@@ -163,7 +163,7 @@ function FlowCell({
   flows,
   children,
 }: {
-  flows: Bn254EvacuationProtocol['flows']
+  flows: Bn254Protocol['flows']
   children: (flows: Bn254Flows) => ReactNode
 }) {
   if (typeof flows === 'object') return children(flows)
@@ -195,7 +195,7 @@ function FlowFigure({
 
 /**
  * "+$1.2M" or "−$3.4M", with a true minus like PercentChange. Green when more
- * left than came in, because the page follows funds leaving.
+ * left than came in, following the advisory.
  */
 export function NetFlow({ flows }: { flows: Bn254Flows }) {
   const value = flows.depositsUsd - flows.withdrawalsUsd

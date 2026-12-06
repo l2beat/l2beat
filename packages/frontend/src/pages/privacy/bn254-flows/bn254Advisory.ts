@@ -1,7 +1,7 @@
 import type { Milestone } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 
-export const BN254_EVACUATION_PATH = '/privacy/bn254-evacuation' as const
+export const BN254_FLOWS_PATH = '/privacy/bn254-flows' as const
 
 /**
  * The advisory the tracker counts from. The time is the post's, decoded from

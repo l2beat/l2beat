@@ -51,16 +51,14 @@ export interface Bn254ProtocolFigures {
   flows: Bn254Flows | 'awaiting' | 'notIndexed'
 }
 
-export interface Bn254EvacuationTotals {
+export interface Bn254Totals {
   /** What all the protocols hold now. */
   valueSecured: number | undefined
   /** Over the protocols with flows. */
   flows: Bn254Flows | undefined
 }
 
-export function getBn254EvacuationTotals(
-  protocols: Bn254ProtocolFigures[],
-): Bn254EvacuationTotals {
+export function getBn254Totals(protocols: Bn254ProtocolFigures[]): Bn254Totals {
   let valueSecured: number | undefined
   let flows: Bn254Flows | undefined
 

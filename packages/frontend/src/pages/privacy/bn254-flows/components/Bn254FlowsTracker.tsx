@@ -9,7 +9,7 @@ import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChar
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
-import type { Bn254Evacuation } from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { useTRPC } from '~/trpc/React'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
@@ -21,16 +21,16 @@ import {
   BN254_ADVISORY_MILESTONE,
 } from '../bn254Advisory'
 import {
-  BN254_EVACUATION_DATA_NOTES,
-  BN254_EVACUATION_SCOPE,
+  BN254_FLOWS_DATA_NOTES,
+  BN254_FLOWS_SCOPE,
   getFreshnessNote,
   NET_FLOW_DESCRIPTION,
-} from '../bn254EvacuationCopy'
+} from '../bn254FlowsCopy'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
-export interface Bn254EvacuationTrackerProps {
-  evacuation: Bn254Evacuation
+export interface Bn254FlowsTrackerProps {
+  tracker: Bn254Tracker
   defaultRange: ChartRange
 }
 
@@ -39,34 +39,31 @@ const MILESTONES = [BN254_ADVISORY_MILESTONE]
 /**
  * The whole tracker: the advisory, headline figures, charts, the per-protocol
  * table and how to read them. Self-contained, so any page can embed it with
- * the props from `getBn254EvacuationTrackerProps` inside a HydrationBoundary.
+ * the props from `getBn254FlowsTrackerProps` inside a HydrationBoundary.
  */
-export function Bn254EvacuationTracker({
-  evacuation,
+export function Bn254FlowsTracker({
+  tracker,
   defaultRange,
-}: Bn254EvacuationTrackerProps) {
+}: Bn254FlowsTrackerProps) {
   return (
     <div className="flex flex-col gap-4 max-md:gap-0 max-md:divide-y max-md:divide-divider">
       <Bn254AdvisoryCard />
       <PrimaryCard>
-        <Bn254EvacuationStats evacuation={evacuation} />
+        <Bn254FlowsStats tracker={tracker} />
       </PrimaryCard>
-      <Bn254EvacuationCharts
-        evacuation={evacuation}
-        defaultRange={defaultRange}
-      />
+      <Bn254FlowsCharts tracker={tracker} defaultRange={defaultRange} />
       <PrimaryCard>
         <h2 className="mb-1 font-bold text-heading-20">Protocols</h2>
         <p className="mb-2 text-paragraph-15 text-secondary">
-          {BN254_EVACUATION_SCOPE}
+          {BN254_FLOWS_SCOPE}
         </p>
-        <Bn254ProtocolsTable protocols={evacuation.protocols} />
+        <Bn254ProtocolsTable protocols={tracker.protocols} />
       </PrimaryCard>
       <PrimaryCard className="flex flex-col gap-3">
         <h2 className="font-bold text-heading-20">
-          {BN254_EVACUATION_DATA_NOTES.heading}
+          {BN254_FLOWS_DATA_NOTES.heading}
         </h2>
-        {BN254_EVACUATION_DATA_NOTES.paragraphs.map((paragraph) => (
+        {BN254_FLOWS_DATA_NOTES.paragraphs.map((paragraph) => (
           <p key={paragraph} className="text-paragraph-15">
             {paragraph}
           </p>
@@ -88,8 +85,8 @@ export function Bn254AdvisoryCard() {
   )
 }
 
-function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
-  const { valueSecured, flows } = evacuation.totals
+function Bn254FlowsStats({ tracker }: { tracker: Bn254Tracker }) {
+  const { valueSecured, flows } = tracker.totals
   return (
     <div className="flex flex-col gap-3">
       <ChartStats className="max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-4">
@@ -132,7 +129,7 @@ function Bn254EvacuationStats({ evacuation }: { evacuation: Bn254Evacuation }) {
           )}
         </StatTile>
       </ChartStats>
-      <p className="text-secondary text-xs">{getFreshnessNote(evacuation)}</p>
+      <p className="text-secondary text-xs">{getFreshnessNote(tracker)}</p>
     </div>
   )
 }
@@ -166,36 +163,33 @@ function Figure({ value, detail }: { value: string; detail: ReactNode }) {
   )
 }
 
-function Bn254EvacuationCharts({
-  evacuation,
-  defaultRange,
-}: Bn254EvacuationTrackerProps) {
+function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
 
   // Largest first, as in the table: the legend and the stack follow this order.
   const projects = useMemo(
     () =>
-      evacuation.protocols.map((p) => ({
+      tracker.protocols.map((p) => ({
         id: p.id,
         name: p.name,
         hasTvl: true,
       })),
-    [evacuation.protocols],
+    [tracker.protocols],
   )
   // Sorted like the server's prefetch, so the query keys match.
   const projectIds = useMemo(
-    () => evacuation.protocols.map((p) => p.id).sort(),
-    [evacuation.protocols],
+    () => tracker.protocols.map((p) => p.id).sort(),
+    [tracker.protocols],
   )
   // Only what the totals count: the chart draws missing flows as zeros.
   const flowProjectIds = useMemo(
     () =>
-      evacuation.protocols
+      tracker.protocols
         .filter((p) => typeof p.flows === 'object')
         .map((p) => p.id)
         .sort(),
-    [evacuation.protocols],
+    [tracker.protocols],
   )
 
   const tvs = useChartQuery(trpc.tvs.chartByProjects, {

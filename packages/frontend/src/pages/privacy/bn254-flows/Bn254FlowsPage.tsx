@@ -5,16 +5,16 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import {
-  Bn254EvacuationTracker,
-  type Bn254EvacuationTrackerProps,
-} from './components/Bn254EvacuationTracker'
+  Bn254FlowsTracker,
+  type Bn254FlowsTrackerProps,
+} from './components/Bn254FlowsTracker'
 
-interface Props extends AppLayoutProps, Bn254EvacuationTrackerProps {
+interface Props extends AppLayoutProps, Bn254FlowsTrackerProps {
   queryState: DehydratedState
 }
 
-export function Bn254EvacuationPage({
-  evacuation,
+export function Bn254FlowsPage({
+  tracker,
   defaultRange,
   queryState,
   ...props
@@ -23,14 +23,11 @@ export function Bn254EvacuationPage({
     <AppLayout {...props}>
       <HydrationBoundary state={queryState}>
         <SideNavLayout>
-          <MainPageHeader description="Value held by privacy protocols that verify BN254 proofs, and what has left them since the advisory.">
-            BN254 evacuation
+          <MainPageHeader description="Value held by privacy protocols that verify BN254 proofs, and what has moved in and out since the advisory.">
+            BN254 flows
           </MainPageHeader>
           <div className="max-md:mt-4">
-            <Bn254EvacuationTracker
-              evacuation={evacuation}
-              defaultRange={defaultRange}
-            />
+            <Bn254FlowsTracker tracker={tracker} defaultRange={defaultRange} />
           </div>
         </SideNavLayout>
       </HydrationBoundary>

@@ -1,7 +1,7 @@
 import type { PrivacySummaryValue } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
-import { BN254_ADVISORY } from '~/pages/privacy/bn254-evacuation/bn254Advisory'
+import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
@@ -14,15 +14,15 @@ import {
 } from '../utils/getPrivacyFlowSync'
 import {
   addFlows,
-  type Bn254EvacuationTotals,
   type Bn254Flows,
   type Bn254ProtocolFigures,
-  getBn254EvacuationTotals,
+  type Bn254Totals,
+  getBn254Totals,
   getLatestCommonValues,
   usesBn254,
-} from './bn254EvacuationStats'
+} from './bn254Stats'
 
-export interface Bn254EvacuationProtocol extends Bn254ProtocolFigures {
+export interface Bn254Protocol extends Bn254ProtocolFigures {
   id: string
   name: string
   icon: string
@@ -34,10 +34,10 @@ export interface Bn254EvacuationProtocol extends Bn254ProtocolFigures {
   exitWindow: PrivacySummaryValue
 }
 
-export interface Bn254Evacuation {
+export interface Bn254Tracker {
   /** Sorted by value secured, largest first. */
-  protocols: Bn254EvacuationProtocol[]
-  totals: Bn254EvacuationTotals
+  protocols: Bn254Protocol[]
+  totals: Bn254Totals
   /** The data point every current value is from. */
   tvsTimestamp: number | undefined
   /** Where every counted flow ends, exclusive. Undefined when none count yet. */
@@ -48,7 +48,7 @@ export interface Bn254Evacuation {
  * The privacy protocols that verify BN254 proofs and hold value we track, with
  * what they hold now and what moved in and out since the advisory.
  */
-export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
+export async function getBn254Tracker(): Promise<Bn254Tracker> {
   const projects = await getBn254PrivacyProjects()
   const [tvs, flows] = await Promise.all([
     getCurrentValues(projects.map((p) => p.id)),
@@ -57,7 +57,7 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
 
   const protocols = projects
     .map(
-      (project): Bn254EvacuationProtocol => ({
+      (project): Bn254Protocol => ({
         id: project.id,
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
@@ -73,7 +73,7 @@ export async function getBn254Evacuation(): Promise<Bn254Evacuation> {
 
   return {
     protocols,
-    totals: getBn254EvacuationTotals(protocols),
+    totals: getBn254Totals(protocols),
     tvsTimestamp: tvs?.timestamp,
     flowsUntil: flows.until,
   }

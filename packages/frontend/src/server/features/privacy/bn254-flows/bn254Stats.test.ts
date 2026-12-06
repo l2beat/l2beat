@@ -1,9 +1,9 @@
 import { expect } from 'earl'
 import {
   type Bn254Flows,
-  getBn254EvacuationTotals,
+  getBn254Totals,
   getLatestCommonValues,
-} from './bn254EvacuationStats'
+} from './bn254Stats'
 
 describe(getLatestCommonValues.name, () => {
   it('reads every project at the last timestamp all of them have', () => {
@@ -26,7 +26,7 @@ describe(getLatestCommonValues.name, () => {
   })
 })
 
-describe(getBn254EvacuationTotals.name, () => {
+describe(getBn254Totals.name, () => {
   it('has no flows, rather than zero, until some protocol has them', () => {
     const valueSecured = 1
     const flows: Bn254Flows = {
@@ -36,11 +36,11 @@ describe(getBn254EvacuationTotals.name, () => {
       withdrawalsCount: 2,
     }
 
+    expect(getBn254Totals([{ valueSecured, flows: 'awaiting' }]).flows).toEqual(
+      undefined,
+    )
     expect(
-      getBn254EvacuationTotals([{ valueSecured, flows: 'awaiting' }]).flows,
-    ).toEqual(undefined)
-    expect(
-      getBn254EvacuationTotals([
+      getBn254Totals([
         { valueSecured, flows: 'awaiting' },
         { valueSecured, flows },
         { valueSecured, flows },

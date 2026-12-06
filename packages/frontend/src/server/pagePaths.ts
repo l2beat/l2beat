@@ -46,7 +46,7 @@ export const STATIC_PAGE_PATHS = [
   '/interop/intent-bridges',
   '/privacy/summary',
   '/privacy/archived',
-  '/privacy/bn254-evacuation',
+  '/privacy/bn254-flows',
   '/projects/ethereum',
   '/zk-catalog',
   '/governance',

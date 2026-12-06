@@ -1,14 +1,14 @@
 import type {
-  Bn254Evacuation,
-  Bn254EvacuationProtocol,
-} from '~/server/features/privacy/bn254-evacuation/getBn254Evacuation'
+  Bn254Protocol,
+  Bn254Tracker,
+} from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { formatTimestamp } from '~/utils/dates'
 
 // Shared by the page and its markdown.
-export const BN254_EVACUATION_SCOPE =
-  'Privacy protocols reviewed on ETHBEAT that verify proofs over the BN254 curve and whose value we track. This page does not assess the attack. It follows what the protocols hold and what has left them since the advisory.'
+export const BN254_FLOWS_SCOPE =
+  'Privacy protocols reviewed on ETHBEAT that verify proofs over the BN254 curve and whose value we track. This page does not assess the advisory. It follows what the protocols hold and what has moved in and out since it came out.'
 
-export const BN254_EVACUATION_DATA_NOTES = {
+export const BN254_FLOWS_DATA_NOTES = {
   heading: 'How to read the figures',
   paragraphs: [
     'Value secured is in USD, so it moves with token prices as well as with deposits and withdrawals.',
@@ -28,10 +28,10 @@ export function getFreshnessNote({
   protocols,
   tvsTimestamp,
   flowsUntil,
-}: Bn254Evacuation) {
+}: Bn254Tracker) {
   const at = (timestamp: number) =>
     formatTimestamp(timestamp, { mode: 'datetime' })
-  const names = (included: (p: Bn254EvacuationProtocol) => boolean) =>
+  const names = (included: (p: Bn254Protocol) => boolean) =>
     protocols
       .filter(included)
       .map((p) => p.name)

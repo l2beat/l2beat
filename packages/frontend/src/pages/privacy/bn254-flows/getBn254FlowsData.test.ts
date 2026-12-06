@@ -1,7 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { optionToRange } from '~/utils/range/range'
-import { getAdvisoryWindowRange } from './getBn254EvacuationData'
+import { getAdvisoryWindowRange } from './getBn254FlowsData'
 
 describe(getAdvisoryWindowRange.name, () => {
   it('picks the shortest preset that still shows the day before the advisory', () => {

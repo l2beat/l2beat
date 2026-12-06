@@ -1,18 +1,18 @@
 import { CustomLink } from '~/components/link/CustomLink'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
-import { BN254_EVACUATION_PATH } from '../bn254Advisory'
+import { BN254_FLOWS_PATH } from '../bn254Advisory'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
 /**
  * Points from the privacy summary to the tracker. A status signal, so it
  * leads the section it sits in.
  */
-export function Bn254EvacuationBanner({ className }: { className?: string }) {
+export function Bn254FlowsBanner({ className }: { className?: string }) {
   return (
     <CustomLink
       variant="plain"
       underline={false}
-      href={BN254_EVACUATION_PATH}
+      href={BN254_FLOWS_PATH}
       className={className}
     >
       <Bn254WarningCard
