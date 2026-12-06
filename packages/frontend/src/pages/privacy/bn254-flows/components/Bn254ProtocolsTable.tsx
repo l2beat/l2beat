@@ -85,7 +85,9 @@ export function Bn254ProtocolsTable({
                   <span className="flex flex-col">
                     <span className="font-bold">{protocol.name}</span>
                     {hourlyProtocolIds.includes(protocol.id) && (
-                      <span className="text-xs">Hourly data</span>
+                      <span className="text-secondary text-xs">
+                        Hourly data
+                      </span>
                     )}
                   </span>
                 </span>
@@ -194,7 +196,7 @@ function FlowFigure({
   return (
     <span className="inline-flex flex-col items-end">
       <span>{formatCurrency(usd, 'usd')}</span>
-      <span className="text-xs">
+      <span className="text-secondary text-xs">
         {formatInteger(count)} {count === 1 ? unit : `${unit}s`}
       </span>
     </span>

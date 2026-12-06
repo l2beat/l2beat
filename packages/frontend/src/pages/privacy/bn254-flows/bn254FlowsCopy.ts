@@ -12,8 +12,8 @@ export const BN254_FLOWS_SCOPE =
 export const BN254_FLOWS_DATA_NOTES = {
   heading: 'How to read the figures',
   paragraphs: [
-    'Value secured is in USD, so it moves with token prices as well as with deposits and withdrawals.',
-    'Net flow is deposits minus withdrawals, each at its price at the time, so it excludes price moves. Deposits and withdrawals count from the advisory, for the tokens we index in each protocol. Hourly figures count them up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
+    'Value secured is in USD and moves with token prices. Net flow does not: it is deposits minus withdrawals, each at its price at the time.',
+    'Deposits and withdrawals count from the advisory, for the tokens we index in each protocol. Hourly figures count them up to the same time for every protocol. Where we do not index them, the table says so and the totals leave them out.',
   ],
 }
 
@@ -22,7 +22,7 @@ export const NET_FLOW_DESCRIPTION =
 
 /** Only for the page: its markdown has the hourly figures. */
 export const BN254_FLOWS_LIVE_NOTE =
-  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value plus the deposits and minus the withdrawals since, for the tokens we index. It leaves out price moves and anything else that changed a balance since that hour. Protocols marked “Hourly data” stay at their last hourly figures, and the totals add those to the live ones. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The charts always show hourly data.'
+  'While the figures are live, deposits and withdrawals are read from Ethereum as blocks arrive. Value secured is then the last hourly value, plus deposits and minus withdrawals since. Price moves and other balance changes show up with the next hourly value. Protocols marked “Hourly data” stay at their last hourly figures, also in the totals. The newest figures can still change when Ethereum replaces a block or an hour gets its final price. The charts always show hourly data.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while
