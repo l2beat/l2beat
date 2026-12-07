@@ -4,12 +4,14 @@ import { UnixTime } from '@l2beat/shared-pure'
 export const BN254_FLOWS_PATH = '/privacy/bn254-flows' as const
 
 /**
- * The advisory the tracker counts from. The time is the post's, decoded from
- * its id (X ids carry their creation time in milliseconds).
+ * The advisory the tracker counts from. The blog post only has a date, so the
+ * time is that of the Foundation's X post announcing it, decoded from its id
+ * (X ids carry their creation time in milliseconds):
+ * https://x.com/ethereumfndn/status/2129579712187949567
  */
 export const BN254_ADVISORY = {
   publisher: 'Ethereum Foundation',
-  url: 'https://x.com/ethereumfndn/status/2129579712187949567',
+  url: 'https://blog.ethereum.org/2026/12/06/bn254-security-warning',
   // 2026-12-06 14:12:23 UTC
   timestamp: UnixTime(1796566343),
   /** What the advisory says, in our words, for the page and the chart marker. */

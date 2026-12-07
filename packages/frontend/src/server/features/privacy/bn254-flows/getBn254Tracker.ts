@@ -1,5 +1,5 @@
 import type { PrivacySummaryValue } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
+import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
@@ -80,12 +80,22 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
 }
 
 /**
+ * Projects where a BN254 proof is not enough to withdraw funds. zk.money's
+ * portals also require a signature from an enclave registered in its
+ * TeeRegistry (OxidePortal.withdraw).
+ */
+const WITHDRAWALS_NEED_MORE_THAN_A_PROOF = [ProjectId('zkmoneyv6')]
+
+/**
  * Active privacy projects with TVS whose own proof system, or the ZK catalog
- * entry they point to, is tagged with the BN254 curve.
+ * entry they point to, is tagged with the BN254 curve, unless a proof alone
+ * cannot withdraw their funds.
  */
 async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
   const projects = (await getPrivacyProjects()).filter(
-    (project) => project.tvsConfig !== undefined,
+    (project) =>
+      project.tvsConfig !== undefined &&
+      !WITHDRAWALS_NEED_MORE_THAN_A_PROOF.includes(project.id),
   )
   const catalogIds = projects.flatMap((p) =>
     p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogId ?? []),
