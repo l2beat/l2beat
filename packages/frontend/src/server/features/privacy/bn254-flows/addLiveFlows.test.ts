@@ -75,6 +75,28 @@ describe(addLiveFlows.name, () => {
     }
   })
 
+  it('has the live protocols’ flows per hour, quiet hours included', () => {
+    const { hours, ...rest } = snapshot()
+    const result = addLiveFlows(
+      tracker(['a']),
+      {
+        ...rest,
+        hours: [
+          ...hours.filter((h) => h.hour !== hourAt(1)),
+          ...hours.map((h) => ({ ...h, projectId: 'not-on-the-page' })),
+        ],
+      },
+      { a: ['ethereum'] },
+    )
+
+    expect(result?.flowHours.map((h) => [h.hour, h.withdrawalsUsd])).toEqual([
+      [hourAt(0), 10],
+      [hourAt(1), 0],
+      [hourAt(2), 40],
+      [hourAt(3), 80],
+    ])
+  })
+
   it('moves the value only by tokens it counts', () => {
     const result = addLiveFlows(tracker(['a']), snapshot('not-in-value'), {
       a: ['ethereum'],

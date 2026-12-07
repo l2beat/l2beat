@@ -44,6 +44,13 @@ export interface Bn254Flows {
   withdrawalsCount: number
 }
 
+export const NO_FLOWS: Bn254Flows = {
+  depositsUsd: 0,
+  depositsCount: 0,
+  withdrawalsUsd: 0,
+  withdrawalsCount: 0,
+}
+
 export interface Bn254ProtocolFigures {
   /** What it holds now, in USD. */
   valueSecured: number | undefined

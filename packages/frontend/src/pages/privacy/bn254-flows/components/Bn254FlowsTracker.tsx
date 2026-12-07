@@ -4,11 +4,17 @@ import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapp
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
-import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
+import {
+  type ChartTimeRangeValue,
+  getChartTimeRangeFromData,
+} from '~/components/core/chart/utils/getChartTimeRangeFromData'
+import { LiveIndicator } from '~/components/LiveIndicator'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { RollingNumber } from '~/components/RollingNumber'
+import { useIsClient } from '~/hooks/useIsClient'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
+import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { useTRPC } from '~/trpc/React'
@@ -30,6 +36,7 @@ import {
   NET_FLOW_DESCRIPTION,
 } from '../bn254FlowsCopy'
 import { formatCount, formatUsd } from '../formatFigures'
+import { addLiveHours, addLiveValue, followHourlyData } from '../liveCharts'
 import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254LiveStatus } from './Bn254LiveStatus'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
@@ -75,7 +82,12 @@ export function Bn254FlowsTracker({
           }
         />
       </PrimaryCard>
-      <Bn254FlowsCharts tracker={tracker} defaultRange={defaultRange} />
+      <Bn254FlowsCharts
+        tracker={tracker}
+        defaultRange={defaultRange}
+        live={live.tracker}
+        hourlyUntil={shown}
+      />
       <PrimaryCard>
         <h2 className="mb-1 font-bold text-heading-20">Protocols</h2>
         <p className="mb-2 text-paragraph-15 text-secondary">
@@ -212,9 +224,26 @@ function Figure({
   )
 }
 
-function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
+function Bn254FlowsCharts({
+  tracker,
+  defaultRange,
+  live,
+  hourlyUntil,
+}: {
+  tracker: Bn254Tracker
+  defaultRange: ChartRange
+  live: LiveBn254Tracker | undefined
+  /** Where the hourly data ends now: the charts follow it on an open page. */
+  hourlyUntil: Pick<Bn254Tracker, 'tvsTimestamp' | 'flowsUntil'>
+}) {
   const trpc = useTRPC()
-  const [range, setRange] = useState<ChartRange>(defaultRange)
+  const isClient = useIsClient()
+  const [pickedRange, setRange] = useState<ChartRange>(defaultRange)
+  // The first render needs the range the server prefetched.
+  const follow = (until: number | undefined) =>
+    isClient ? followHourlyData(pickedRange, until) : pickedRange
+  const range = follow(hourlyUntil.tvsTimestamp)
+  const flowsRange = follow(hourlyUntil.flowsUntil)
 
   // Largest first, as in the table: the legend and the stack follow this order.
   const projects = useMemo(
@@ -249,31 +278,41 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
   })
   const flows = useChartQuery(trpc.privacy.flowsChart, {
     projectIds: flowProjectIds,
-    range,
+    range: flowsRange,
   })
   const tvsResolution = rangeToResolution(tvs.shownInput.range)
   const flowsResolution = rangeToResolution(flows.shownInput.range)
 
+  const tvsData = useMemo(
+    () => addLiveValue(tvs.data, live, tvs.shownInput.range),
+    [tvs.data, live, tvs.shownInput.range],
+  )
+  const flowsData = useMemo(
+    () => addLiveHours(flows.data, live, flows.shownInput.range),
+    [flows.data, live, flows.shownInput.range],
+  )
+
   const tvsTimeRange = useMemo(
     () =>
       getChartTimeRangeFromData(
-        tvs.data?.chart.map(([timestamp]) => ({ timestamp })),
+        tvsData?.chart.map(([timestamp]) => ({ timestamp })),
       ),
-    [tvs.data],
+    [tvsData],
   )
-  const flowsTimeRange = useMemo(
-    () =>
-      getChartTimeRangeFromData(
-        flows.data?.chart.map(([timestamp]) => ({ timestamp })),
-        { bucket: flowsResolution },
-      ),
-    [flows.data, flowsResolution],
-  )
+  const flowsTimeRange = useMemo(() => {
+    const timeRange = getChartTimeRangeFromData(
+      flowsData?.chart.map(([timestamp]) => ({ timestamp })),
+      { bucket: flowsResolution },
+    )
+    if (!timeRange || flowsData?.countedTo === undefined) return timeRange
+    return [timeRange[0], flowsData.countedTo] satisfies ChartTimeRangeValue
+  }, [flowsData, flowsResolution])
 
   const tvsChart = (
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Value secured"
+        accessory={tvsData !== tvs.data && <LiveLabel />}
         meta={
           <ChartTimeRange
             isPlaceholderData={tvs.isPlaceholderData}
@@ -282,9 +321,9 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
         }
       />
       <PrivacyTvlBreakdownChart
-        data={tvs.data?.chart}
+        data={tvsData?.chart}
         projects={projects}
-        syncedUntil={tvs.data?.syncedUntil}
+        syncedUntil={tvsData?.syncedUntil}
         isLoading={tvs.isLoading}
         isPlaceholderData={tvs.isPlaceholderData}
         resolution={tvsResolution}
@@ -296,6 +335,7 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Deposits and withdrawals"
+        accessory={flowsData !== flows.data && <LiveLabel />}
         meta={
           <ChartTimeRange
             isPlaceholderData={flows.isPlaceholderData}
@@ -304,12 +344,13 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
         }
       />
       <PrivacyFlowChart
-        data={flows.data?.chart}
-        syncedUntil={flows.data?.syncedUntil}
+        data={flowsData?.chart}
+        syncedUntil={flowsData?.syncedUntil}
         isLoading={flows.isLoading}
         isPlaceholderData={flows.isPlaceholderData}
         metric="value"
         resolution={flowsResolution}
+        countedTo={flowsData?.countedTo}
         milestones={MILESTONES}
       />
     </div>
@@ -319,7 +360,11 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
     <div>
       {/* One range drives both charts, so it leads them. */}
       <ChartControlsWrapper className="mb-4 justify-end max-md:mt-3 max-md:px-4">
-        <PrivacyFlowsChartRangeControls range={range} setRange={setRange} />
+        <PrivacyFlowsChartRangeControls
+          range={range}
+          setRange={setRange}
+          with24h
+        />
       </ChartControlsWrapper>
       <div className="grid grid-cols-2 gap-4 max-lg:hidden">
         <PrimaryCard>{tvsChart}</PrimaryCard>
@@ -327,5 +372,15 @@ function Bn254FlowsCharts({ tracker, defaultRange }: Bn254FlowsTrackerProps) {
       </div>
       <ChartTabs className="lg:hidden" charts={[tvsChart, flowsChart]} />
     </div>
+  )
+}
+
+/** On a chart that ends at the newest block. */
+function LiveLabel() {
+  return (
+    <span className="flex items-center gap-2 font-medium text-label-value-14">
+      <LiveIndicator className="shrink-0" />
+      Live
+    </span>
   )
 }
