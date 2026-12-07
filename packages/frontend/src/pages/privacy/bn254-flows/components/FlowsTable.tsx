@@ -8,11 +8,11 @@ import {
   TableHeaderRow,
   TableRow,
 } from '~/components/table/Table'
-import { TableLink } from '~/components/table/TableLink'
 import type { Bn254Flow } from '~/server/features/privacy/bn254-flows/getBn254FlowsPage'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { cn } from '~/utils/cn'
-import { formatTokens, formatUsd } from '../formatFigures'
+import { formatTimestamp, parseTimestamp } from '~/utils/dates'
+import { formatAge, formatTokens, formatUsd } from '../formatFigures'
 import { DirectionSwatch } from './recent-flows-chart/DirectionSwatch'
 import { getFlowKey } from './recent-flows-chart/flowMinutes'
 
@@ -20,13 +20,14 @@ import { getFlowKey } from './recent-flows-chart/flowMinutes'
 export function FlowsTable({
   flows,
   protocols,
-  formatTime,
+  now,
   isNew,
   onClick,
 }: {
   flows: Bn254Flow[]
   protocols: Bn254Protocol[]
-  formatTime: (timestamp: number) => string
+  /** Unix time by the server's clock, which the ages count back from */
+  now: number
   /** Lights up the rows that just came in */
   isNew?: (flow: Bn254Flow) => boolean
   /** Anywhere but on a link */
@@ -35,11 +36,20 @@ export function FlowsTable({
   return (
     <Table
       tableWrapperClassName="pb-0"
-      className={cn(onClick && 'cursor-pointer')}
+      className={cn('md:table-fixed', onClick && 'cursor-pointer')}
       onClick={(event) => {
         if (!(event.target as Element).closest('a')) onClick?.()
       }}
     >
+      {/* So that they do not move as the rows change */}
+      <colgroup className="max-md:hidden">
+        <col className="w-[13%]" />
+        <col className="w-[17%]" />
+        <col className="w-[23%]" />
+        <col className="w-[18%]" />
+        <col className="w-[14%]" />
+        <col className="w-[15%]" />
+      </colgroup>
       {/* The values say what they are */}
       <TableHeader className="sr-only">
         <TableHeaderRow>
@@ -57,7 +67,7 @@ export function FlowsTable({
             key={getFlowKey(flow)}
             flow={flow}
             protocol={protocols.find((p) => p.id === flow.protocolId)}
-            time={formatTime(flow.timestamp)}
+            age={formatAge(now - flow.timestamp)}
             className={cn(
               onClick && 'hover:bg-surface-secondary',
               isNew?.(flow) && 'motion-safe:animate-row-highlight',
@@ -72,45 +82,50 @@ export function FlowsTable({
 function FlowRow({
   flow,
   protocol,
-  time,
+  age,
   className,
 }: {
   flow: Bn254Flow
   protocol: Bn254Protocol | undefined
-  time: string
+  age: string
   className: string
 }) {
   const hash = `${flow.txHash.slice(0, 6)}…${flow.txHash.slice(-4)}`
   return (
     <TableRow
       highlightId={undefined}
-      className={cn('*:h-8 *:first:pl-0 *:last:pr-0 md:*:h-8', className)}
+      className={cn('*:h-8 *:first:pl-0.5 *:last:pr-0.5 md:*:h-8', className)}
     >
-      <TableCell className="tabular-nums">
-        <time dateTime={new Date(flow.timestamp * 1000).toISOString()}>
-          {time}
+      <TableCell className="min-w-20 tabular-nums">
+        <time
+          dateTime={new Date(flow.timestamp * 1000).toISOString()}
+          title={formatMoment(flow.timestamp)}
+        >
+          {age}
         </time>
       </TableCell>
-      <TableCell>
+      <TableCell className="min-w-[106px]">
         <span className="flex items-center gap-2 font-medium">
           <DirectionSwatch direction={flow.direction} />
           {flow.direction === 'deposit' ? 'Deposit' : 'Withdrawal'}
         </span>
       </TableCell>
-      <TableCell>
+      <TableCell className="min-w-[144px]">
         {protocol && (
-          <TableLink href={protocol.href} className="align-middle">
-            <span className="flex items-center gap-2 font-medium">
-              <img
-                src={protocol.icon}
-                alt=""
-                width={16}
-                height={16}
-                className="size-4 rounded-full"
-              />
-              {protocol.name}
-            </span>
-          </TableLink>
+          // Underlined, as the row has a hover background of its own
+          <a
+            href={protocol.href}
+            className="flex w-fit items-center gap-2 font-medium underline-offset-2 hover:underline"
+          >
+            <img
+              src={protocol.icon}
+              alt=""
+              width={16}
+              height={16}
+              className="size-4 max-w-none shrink-0 rounded-full"
+            />
+            {protocol.name}
+          </a>
         )}
       </TableCell>
       <TableCell align="right" className="tabular-nums">
@@ -124,4 +139,10 @@ function FlowRow({
       </TableCell>
     </TableRow>
   )
+}
+
+/** "7 Dec 2026, 11:51:11 UTC" */
+function formatMoment(timestamp: number) {
+  const { time, seconds } = parseTimestamp(timestamp)
+  return `${formatTimestamp(timestamp)}, ${time}:${seconds} UTC`
 }

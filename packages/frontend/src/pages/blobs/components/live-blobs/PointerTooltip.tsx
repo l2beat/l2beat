@@ -11,14 +11,19 @@ export function PointerTooltip({
   x,
   y,
   containerWidth,
+  gap = GAP,
   interactive = false,
+  className,
   children,
 }: {
   /** Inside the drawing's box */
   x: number
   y: number
   containerWidth: number
+  /** Sideways from `x` */
+  gap?: number
   interactive?: boolean
+  className?: string
   children: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -34,8 +39,12 @@ export function PointerTooltip({
       className={cn(
         'absolute z-10 w-max max-w-[260px] rounded-lg border border-divider bg-surface-primary p-3 text-left font-medium text-paragraph-13 text-primary starting:opacity-0 transition-opacity duration-150 ease-out dark:bg-header-secondary',
         !interactive && 'pointer-events-none',
+        className,
       )}
-      style={{ left: besidePointer(x, width, containerWidth), top: y + GAP }}
+      style={{
+        left: besidePointer(x, gap, width, containerWidth),
+        top: y + GAP,
+      }}
     >
       {children}
     </div>
@@ -43,8 +52,13 @@ export function PointerTooltip({
 }
 
 /** Right, else left, else as far right as fits: on a phone neither side may have room */
-function besidePointer(x: number, width: number, containerWidth: number) {
-  if (x + GAP + width <= containerWidth) return x + GAP
-  if (x - GAP - width >= 0) return x - GAP - width
+function besidePointer(
+  x: number,
+  gap: number,
+  width: number,
+  containerWidth: number,
+) {
+  if (x + gap + width <= containerWidth) return x + gap
+  if (x - gap - width >= 0) return x - gap - width
   return Math.max(0, containerWidth - width)
 }

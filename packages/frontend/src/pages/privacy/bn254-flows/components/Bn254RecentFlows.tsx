@@ -3,7 +3,6 @@ import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
-import { parseTimestamp } from '~/utils/dates'
 import { BN254_RECENT_ROWS } from '../bn254Advisory'
 import { getEtherscanUrl } from '../formatFigures'
 import type { LiveBn254State } from '../useLiveBn254Tracker'
@@ -57,6 +56,7 @@ export function Bn254RecentFlows({ live }: { live: LiveBn254State }) {
             )}
             filter={filter}
             tracker={live.tracker}
+            now={live.read.at}
             onOpen={() => setIsOpen(true)}
           />
           <FlowsDialog
@@ -65,6 +65,7 @@ export function Bn254RecentFlows({ live }: { live: LiveBn254State }) {
             filter={filter}
             setFilter={setFilter}
             protocols={live.tracker.protocols}
+            now={live.read.at}
           />
         </>
       )}
@@ -76,11 +77,13 @@ function LatestFlows({
   flows,
   filter,
   tracker,
+  now,
   onOpen,
 }: {
   flows: RecentBn254Flow[]
   filter: FlowFilter
   tracker: LiveBn254Tracker
+  now: number
   onOpen: () => void
 }) {
   const previousHead = usePreviousHead(tracker.head.timestamp, filter)
@@ -92,7 +95,7 @@ function LatestFlows({
           txUrl: getEtherscanUrl(flow),
         }))}
         protocols={tracker.protocols}
-        formatTime={formatClock}
+        now={now}
         isNew={(flow) => flow.timestamp > previousHead}
         onClick={onOpen}
       />
@@ -105,11 +108,6 @@ function LatestFlows({
       </button>
     </>
   )
-}
-
-function formatClock(timestamp: number) {
-  const { time, seconds } = parseTimestamp(timestamp)
-  return `${time}:${seconds} UTC`
 }
 
 /**

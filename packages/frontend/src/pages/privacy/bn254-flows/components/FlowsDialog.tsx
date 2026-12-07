@@ -12,7 +12,7 @@ import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { useIsOnScreen } from '~/hooks/useIsOnScreen'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { useTRPC } from '~/trpc/React'
-import { formatRange, formatTimestamp } from '~/utils/dates'
+import { formatRange } from '~/utils/dates'
 import { FlowFilterControl } from './FlowFilterControl'
 import { FlowsTable } from './FlowsTable'
 import type { FlowFilter } from './recent-flows-chart/flowMinutes'
@@ -25,6 +25,7 @@ interface Props {
   filter: FlowFilter
   setFilter: (filter: FlowFilter) => void
   protocols: Bn254Protocol[]
+  now: number
 }
 
 /** Every single flow we have, loaded as the reader scrolls */
@@ -34,6 +35,7 @@ export function FlowsDialog({
   filter,
   setFilter,
   protocols,
+  now,
 }: Props) {
   const breakpoint = useBreakpoint()
   const control = (
@@ -44,15 +46,17 @@ export function FlowsDialog({
     />
   )
   // Starts at the top for another filter
-  const list = <FlowsList key={filter} filter={filter} protocols={protocols} />
+  const list = (
+    <FlowsList key={filter} filter={filter} protocols={protocols} now={now} />
+  )
 
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
-        <DrawerContent>
+        <DrawerContent contentClassName="pb-0">
           <DrawerTitle className="mb-2 text-xl">{TITLE}</DrawerTitle>
           {control}
-          <div className="mt-3 h-[65dvh]">{list}</div>
+          <div className="mt-3 h-[calc(65dvh+16px)]">{list}</div>
         </DrawerContent>
       </Drawer>
     )
@@ -61,9 +65,9 @@ export function FlowsDialog({
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
         aria-describedby={undefined}
-        className="h-[min(720px,90dvh)] max-w-[min(960px,calc(100vw-2rem))] grid-rows-[auto_minmax(0,1fr)] bg-surface-primary pb-0"
+        className="h-[min(732px,90dvh)] max-w-[min(960px,calc(100vw-2rem))] grid-rows-[auto_minmax(0,1fr)] bg-surface-primary pb-0"
       >
-        <DialogClose />
+        <DialogClose className="top-8 right-6" />
         <div className="flex items-center justify-between gap-4 pr-8">
           <DialogTitle>{TITLE}</DialogTitle>
           {control}
@@ -74,7 +78,11 @@ export function FlowsDialog({
   )
 }
 
-function FlowsList({ filter, protocols }: Pick<Props, 'filter' | 'protocols'>) {
+function FlowsList({
+  filter,
+  protocols,
+  now,
+}: Pick<Props, 'filter' | 'protocols' | 'now'>) {
   const trpc = useTRPC()
   const endRef = useRef<HTMLDivElement>(null)
   const isNearEnd = useIsOnScreen(endRef)
@@ -105,7 +113,7 @@ function FlowsList({ filter, protocols }: Pick<Props, 'filter' | 'protocols'>) {
   const flows = data?.pages.flatMap((page) => page.flows) ?? []
   const gap = data?.pages[0]?.gap
   return (
-    <div className="h-full overflow-y-auto overscroll-contain pb-4">
+    <div className="max-md:-mr-4 h-full overflow-y-auto overscroll-contain pb-4 max-md:pr-4">
       {gap && (
         <p className="mb-2 text-paragraph-13">
           Some flows of {formatRange(gap.from, gap.to)} are missing until they
@@ -113,13 +121,7 @@ function FlowsList({ filter, protocols }: Pick<Props, 'filter' | 'protocols'>) {
         </p>
       )}
       <div className="relative">
-        <FlowsTable
-          flows={flows}
-          protocols={protocols}
-          formatTime={(timestamp) =>
-            formatTimestamp(timestamp, { mode: 'datetime' })
-          }
-        />
+        <FlowsTable flows={flows} protocols={protocols} now={now} />
         {/* Reaches up, so the next page is there before the end is */}
         <div
           ref={endRef}

@@ -1,4 +1,4 @@
-import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
+import { formatCurrency, formatInteger, UnixTime } from '@l2beat/shared-pure'
 import { formatTokenAmount } from '~/pages/interop/components/table/transfer-count-cell/formatTokenAmount'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
 
@@ -48,6 +48,18 @@ const COMPACT_USD = new Intl.NumberFormat('en-US', {
 /** "$150K" or "$1.5M", for a place with no room for more digits. */
 export function formatRoundUsd(value: number) {
   return COMPACT_USD.format(value)
+}
+
+/** "just now", "5 min ago", "3 h ago" or "2 d ago". */
+export function formatAge(seconds: number) {
+  if (seconds < UnixTime.MINUTE) return 'just now'
+  if (seconds < UnixTime.HOUR) {
+    return `${Math.floor(seconds / UnixTime.MINUTE)} min ago`
+  }
+  if (seconds < UnixTime.DAY) {
+    return `${Math.floor(seconds / UnixTime.HOUR)} h ago`
+  }
+  return `${Math.floor(seconds / UnixTime.DAY)} d ago`
 }
 
 /** For a flow of the live data, which is all from Ethereum. */

@@ -24,22 +24,22 @@ export interface FlowMinutes {
   totals: Record<RecentBn254Flow['direction'], FlowTotal>
 }
 
-/** The flows of the minutes before the newest block, summed per minute and direction */
+/** The flows of the last minutes, summed per minute and direction */
 export function getFlowMinutes(
   /** Newest first */
   flows: RecentBn254Flow[],
   {
-    head,
+    now,
     listedFrom,
     minutes: wanted,
   }: {
-    head: number
+    now: number
     /** The first minute from which `flows` has every one */
     listedFrom: number
     minutes: number
   },
 ): FlowMinutes {
-  const from = Math.max(head - wanted * UnixTime.MINUTE, listedFrom)
+  const from = Math.max(now - wanted * UnixTime.MINUTE, listedFrom)
   const columns = new Map<string, FlowColumn>()
   const totals = {
     deposit: { usd: 0, count: 0 },
@@ -63,7 +63,7 @@ export function getFlowMinutes(
     if (timestamp >= from) add(totals[direction], flow)
   }
   return {
-    minutes: Math.max(1, Math.round((head - from) / UnixTime.MINUTE)),
+    minutes: Math.max(1, Math.round((now - from) / UnixTime.MINUTE)),
     columns: [...columns.values()],
     totals,
   }

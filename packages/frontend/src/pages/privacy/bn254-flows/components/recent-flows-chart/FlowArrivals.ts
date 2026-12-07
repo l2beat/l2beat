@@ -1,6 +1,6 @@
 /** No block takes longer than this to show, also after a while in another tab */
-const ALL_WITHIN = 1
-const APART = 0.12
+const ALL_WITHIN = 0.3
+const APART = 0.06
 
 /** When each flow came on screen, with those that came together a beat apart */
 export class FlowArrivals {

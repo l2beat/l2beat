@@ -21,12 +21,12 @@ describe(FlowArrivals.name, () => {
     expect(arrivals.age('a', 120)).toEqual(10)
   })
 
-  it('starts any number of them within a second', () => {
+  it('starts any number of them within a third of a second', () => {
     const arrivals = new FlowArrivals()
     const keys = Array.from({ length: 80 }, (_, i) => `${i}`)
     arrivals.update([], 100)
     arrivals.update(keys, 100)
 
-    expect(keys.every((key) => arrivals.age(key, 101) >= 0)).toEqual(true)
+    expect(keys.every((key) => arrivals.age(key, 100.33) >= 0)).toEqual(true)
   })
 })
