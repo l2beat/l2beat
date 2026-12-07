@@ -58,6 +58,7 @@ import { useLiveBn254Tracker } from '../useLiveBn254Tracker'
 import { Bn254LiveStatus } from './Bn254LiveStatus'
 import { Bn254FiguresSource, Bn254Number } from './Bn254Number'
 import { Bn254ProtocolsTable, NetFlow } from './Bn254ProtocolsTable'
+import { Bn254RecentFlows } from './Bn254RecentFlows'
 import { Bn254WarningCard } from './Bn254WarningCard'
 
 export interface Bn254FlowsTrackerProps {
@@ -74,9 +75,10 @@ const SECTION_HEADING =
   'font-semibold text-heading-20 leading-6 tracking-[-0.01em]'
 
 /**
- * The whole tracker: the advisory, headline figures, charts, the per-protocol
- * table and how to read them. Self-contained, so any page can embed it with
- * the props from `getBn254FlowsTrackerProps` inside a HydrationBoundary.
+ * The whole tracker: the advisory, headline figures, charts, recent flows, the
+ * per-protocol table and how to read them. Self-contained, so any page can
+ * embed it with the props from `getBn254FlowsTrackerProps` inside a
+ * HydrationBoundary.
  */
 export function Bn254FlowsTracker({
   tracker,
@@ -112,6 +114,7 @@ export function Bn254FlowsTracker({
           live={live.tracker}
           shown={shown}
         />
+        <Bn254RecentFlows live={live} />
         <PrimaryCard>
           <h2 className={cn(SECTION_HEADING, 'mb-1')}>Protocols</h2>
           <p className="mb-2 text-paragraph-15 text-secondary">

@@ -158,6 +158,7 @@ function live(): LiveBn254Tracker {
     flowsUntil: SYNCED + HOUR,
     head: { number: 1, timestamp: HEAD },
     hourlyProtocolIds: [],
+    recentFlows: [],
     flowHours: Array.from({ length: 13 }, (_, i) => ({
       hour: RUNNING_HOUR - (12 - i) * HOUR,
       depositsCount: 2,

@@ -52,19 +52,22 @@ export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
 }
 
 async function readLive() {
-  const [{ tracker, valuePriceIds }, snapshot] = await Promise.all([
-    cache.get(
-      { key: ['hourly'], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
-      getHourly,
-    ),
-    cache.get(
-      { key: ['snapshot'], ttl: SHARED_READ_SECONDS, cacheNullish: true },
-      readSnapshot,
-    ),
-  ])
+  const [{ tracker, valuePriceIds, symbolByBucketId }, snapshot] =
+    await Promise.all([
+      cache.get(
+        { key: ['hourly'], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
+        getHourly,
+      ),
+      cache.get(
+        { key: ['snapshot'], ttl: SHARED_READ_SECONDS, cacheNullish: true },
+        readSnapshot,
+      ),
+    ])
   return {
     hourly: tracker,
-    live: snapshot && addLiveFlows(tracker, snapshot, valuePriceIds),
+    live:
+      snapshot &&
+      addLiveFlows(tracker, snapshot, valuePriceIds, symbolByBucketId),
     snapshot,
   }
 }
@@ -85,12 +88,19 @@ async function getHourly() {
   const tracker = await getBn254Tracker()
   const projects = await ps.getProjects({
     ids: tracker.protocols.map((p) => ProjectId(p.id)),
-    select: ['tvsConfig'],
+    select: ['tvsConfig', 'privacyInfo'],
   })
   const valuePriceIds = Object.fromEntries(
     projects.map((p) => [p.id, p.tvsConfig.map((token) => token.priceId)]),
   )
-  return { tracker, valuePriceIds }
+  const symbolByBucketId = Object.fromEntries(
+    projects.flatMap((p) =>
+      p.privacyInfo.tokens.flatMap(({ token, buckets }) =>
+        buckets.map((bucket) => [bucket.id, token.symbol]),
+      ),
+    ),
+  )
+  return { tracker, valuePriceIds, symbolByBucketId }
 }
 
 async function readSnapshot(): Promise<LivePrivacyFlows | undefined> {

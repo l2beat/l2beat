@@ -8,6 +8,7 @@ import type { PrivacyFlowIndexerConfig } from '../types'
 import {
   type ExtractedPrivacyFlow,
   extractPrivacyFlows,
+  getPrivacyFlowTokenAmount,
   getPrivacyFlowValueUsd,
 } from '../utils/extractPrivacyFlows'
 import {
@@ -26,6 +27,14 @@ export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
  * to lag, as the page shows nothing live when the two do not meet.
  */
 const HOURS_READ = 12
+
+/**
+ * How many single flows to keep of each direction. One limit for both would
+ * let a rush of withdrawals push out every deposit.
+ */
+const RECENT_PER_DIRECTION = 100
+
+type GetPrice = (priceId: string, hour: UnixTime) => number
 
 /**
  * Keeps the deposits and withdrawals of the newest blocks in one app state row,
@@ -76,15 +85,19 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       this.$.configurations,
       { ...this.$, blockFrom, blockTo: head, logger: this.logger },
     )
-    const flows = await this.extract(matches)
+    // The first block read is the last one before the first hour.
+    const flows = (await this.extract(matches)).filter(
+      (flow) => flow.timestamp >= from,
+    )
+    const getPrice = await this.getPriceLookup(flows)
     const snapshot: LivePrivacyFlows = {
       from,
       head: { number: head, timestamp },
       projectIds: unique(
         this.$.configurations.map((c) => c.properties.projectId),
       ),
-      // The first block read is the last one before the first hour.
-      hours: await this.sumPerHour(flows.filter((f) => f.timestamp >= from)),
+      hours: sumPerHour(flows, getPrice),
+      recent: getRecent(flows, getPrice),
     }
     await this.$.db.appState.insert({
       key: 'livePrivacyFlows',
@@ -117,49 +130,20 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
     return [...this.extracted.values()].filter((flow) => flow !== undefined)
   }
 
-  private async sumPerHour(
-    flows: ExtractedPrivacyFlow[],
-  ): Promise<LivePrivacyFlows['hours']> {
-    const getPrice = await this.getPriceLookup(flows)
-    const sums = new Map<string, LivePrivacyFlows['hours'][number]>()
-    for (const flow of flows) {
-      const { projectId, priceId, direction } = flow.configuration.properties
-      const hour = UnixTime.toStartOf(flow.timestamp, 'hour')
-      const key = `${projectId}:${priceId}:${hour}`
-      const sum = sums.get(key) ?? {
-        projectId,
-        priceId,
-        hour,
-        depositsUsd: 0,
-        depositsCount: 0,
-        withdrawalsUsd: 0,
-        withdrawalsCount: 0,
-      }
-      const valueUsd = getPrivacyFlowValueUsd(flow, getPrice(priceId, hour))
-      if (direction === 'deposit') {
-        sum.depositsUsd += valueUsd
-        sum.depositsCount += flow.count
-      } else {
-        sum.withdrawalsUsd += valueUsd
-        sum.withdrawalsCount += flow.count
-      }
-      sums.set(key, sum)
-    }
-    return [...sums.values()]
-  }
-
   /**
    * The hourly indexer values a flow at the price of the hour it happened in.
    * The newest hours have no price yet, so they take the last one there is.
    */
-  private async getPriceLookup(flows: ExtractedPrivacyFlow[]) {
+  private async getPriceLookup(
+    flows: ExtractedPrivacyFlow[],
+  ): Promise<GetPrice> {
     const now = UnixTime.now()
     const prices = await this.$.db.privacyPrice.getPricesByPriceIdsInRange(
       unique(flows.map((flow) => flow.configuration.properties.priceId)),
       now - (HOURS_READ + 1) * UnixTime.HOUR,
       now,
     )
-    return (priceId: string, hour: UnixTime): number => {
+    return (priceId, hour) => {
       const price = prices
         .filter((p) => p.priceId === priceId && p.timestamp <= hour)
         .at(-1)
@@ -167,6 +151,69 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       return price.priceUsd
     }
   }
+}
+
+function sumPerHour(
+  flows: ExtractedPrivacyFlow[],
+  getPrice: GetPrice,
+): LivePrivacyFlows['hours'] {
+  const sums = new Map<string, LivePrivacyFlows['hours'][number]>()
+  for (const flow of flows) {
+    const { projectId, priceId, direction } = flow.configuration.properties
+    const hour = UnixTime.toStartOf(flow.timestamp, 'hour')
+    const key = `${projectId}:${priceId}:${hour}`
+    const sum = sums.get(key) ?? {
+      projectId,
+      priceId,
+      hour,
+      depositsUsd: 0,
+      depositsCount: 0,
+      withdrawalsUsd: 0,
+      withdrawalsCount: 0,
+    }
+    const valueUsd = getPrivacyFlowValueUsd(flow, getPrice(priceId, hour))
+    if (direction === 'deposit') {
+      sum.depositsUsd += valueUsd
+      sum.depositsCount += flow.count
+    } else {
+      sum.withdrawalsUsd += valueUsd
+      sum.withdrawalsCount += flow.count
+    }
+    sums.set(key, sum)
+  }
+  return [...sums.values()]
+}
+
+function getRecent(
+  flows: ExtractedPrivacyFlow[],
+  getPrice: GetPrice,
+): LivePrivacyFlows['recent'] {
+  const left = {
+    deposit: RECENT_PER_DIRECTION,
+    withdrawal: RECENT_PER_DIRECTION,
+  }
+  return [...flows]
+    .sort(
+      (a, b) =>
+        b.log.blockNumber - a.log.blockNumber ||
+        b.log.logIndex - a.log.logIndex,
+    )
+    .filter((flow) => left[flow.configuration.properties.direction]-- > 0)
+    .map((flow) => {
+      const { projectId, bucketId, direction, priceId } =
+        flow.configuration.properties
+      const hour = UnixTime.toStartOf(flow.timestamp, 'hour')
+      return {
+        projectId,
+        bucketId,
+        direction,
+        timestamp: flow.timestamp,
+        txHash: flow.log.transactionHash,
+        logIndex: flow.log.logIndex,
+        amount: getPrivacyFlowTokenAmount(flow),
+        valueUsd: getPrivacyFlowValueUsd(flow, getPrice(priceId, hour)),
+      }
+    })
 }
 
 function getKey({
