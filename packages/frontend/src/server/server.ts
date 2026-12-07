@@ -27,6 +27,7 @@ import { getTokenGraphs } from './features/tokens/getTokenGraphs'
 import { ErrorHandler } from './middlewares/ErrorHandler'
 import { LlmsLinkHeaderMiddleware } from './middlewares/LlmsLinkHeaderMiddleware'
 import { MetricsMiddleware } from './middlewares/MetricsMiddleware'
+import { RequestContextMiddleware } from './middlewares/RequestContextMiddleware'
 import { RequestIdMiddleware } from './middlewares/RequestIdMiddleware'
 import { SafeSendHandler } from './middlewares/SafeSendHandler'
 import { loadPagePreloads } from './PagePreloads'
@@ -113,6 +114,7 @@ export function createServer(baseLogger: Logger, options: ServerOptions) {
   app.use(timeout('25s'))
   app.use(SafeSendHandler)
   app.use(RequestIdMiddleware())
+  app.use(RequestContextMiddleware())
   app.use(MetricsMiddleware())
 
   // After the metrics middleware, so requests for markdown are logged like page requests.
