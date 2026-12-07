@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x8f1118bf1440aabe7996b028b4ec572bac3b75f1
+
+# Diff at Mon, 07 Dec 2026 08:29:38 GMT:
+
+- id: 3a294ae4
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Config: the owner's permission description gives 12h as the lower bound of the challenge period, as the contract does. It said 3h.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Lightlink Multisig 2 (eth:0x8D43A0d17F9883ED0b2Ddf89761d3cc74a5fC6C7) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "it can disable L2 header challenges and DA challenges, it can update the challenge period (3h and 3 weeks), update the challenger fee (between 0.01 and 10 ether), update the challenge reward (between 0.01 and 10 ether), update the defender address, update the DA namespace, update the DA oracle, disable header challenges and set the maximum bundle size."
++        "it can disable L2 header challenges and DA challenges, it can update the challenge period (between 12h and 3 weeks), update the challenger fee (between 0.01 and 10 ether), update the challenge reward (between 0.01 and 10 ether), update the defender address, update the DA namespace, update the DA oracle, disable header challenges and set the maximum bundle size."
+    }
+```
+
 Generated with discovered.json: 0x454eade2c858a89eb2072706c4a6c8498fd9af35
 
 # Diff at Wed, 23 Sep 2026 05:47:42 GMT:
