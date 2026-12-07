@@ -1,7 +1,9 @@
 import type { LivePrivacyFlows } from '@l2beat/database'
 import { expect } from 'earl'
-import { getRecentFlows } from './getRecentFlows'
+import { getRecentFlows, getRecentFlowsFrom } from './getRecentFlows'
 
+// On a full minute
+const HEAD = 600_000
 const SYMBOLS = { 'a-eth': 'ETH', 'b-dai': 'DAI' }
 
 describe(getRecentFlows.name, () => {
@@ -21,19 +23,33 @@ describe(getRecentFlows.name, () => {
     ])
   })
 
-  it('keeps 50 of each direction, the newest', () => {
+  it('keeps 3 of each direction, the newest', () => {
     const result = getRecentFlows(
       snapshot([
-        ...Array.from({ length: 60 }, (_, i) => flow({ logIndex: i })),
+        ...Array.from({ length: 5 }, (_, i) => flow({ logIndex: i })),
         flow({ direction: 'deposit' }),
       ]),
       ['a'],
       SYMBOLS,
     )
 
-    expect(result?.length).toEqual(51)
-    expect(result?.[49]?.logIndex).toEqual(49)
-    expect(result?.[50]?.direction).toEqual('deposit')
+    expect(result?.length).toEqual(4)
+    expect(result?.[2]?.logIndex).toEqual(2)
+    expect(result?.[3]?.direction).toEqual('deposit')
+  })
+
+  it('keeps all of the last 30 minutes, however many', () => {
+    const result = getRecentFlows(
+      snapshot([
+        ...Array.from({ length: 60 }, () => flow({ timestamp: HEAD })),
+        flow({ timestamp: HEAD - 30 * 60 }),
+        flow({ timestamp: HEAD - 31 * 60 }),
+      ]),
+      ['a'],
+      SYMBOLS,
+    )
+
+    expect(result?.length).toEqual(61)
   })
 
   it('is undefined for a snapshot without single flows', () => {
@@ -43,14 +59,62 @@ describe(getRecentFlows.name, () => {
   })
 })
 
+describe(getRecentFlowsFrom.name, () => {
+  it('is the start of the snapshot when it lists every flow', () => {
+    const result = getRecentFlowsFrom(
+      snapshot([flow({ timestamp: HEAD, valueUsd: 2000 })], {
+        a: 2000,
+      }),
+      ['a', 'b'],
+    )
+
+    expect(result).toEqual(0)
+  })
+
+  it('is the minute after the oldest flow of a list that was cut', () => {
+    const result = getRecentFlowsFrom(
+      snapshot(
+        [
+          flow({ timestamp: HEAD, valueUsd: 2000 }),
+          flow({ timestamp: HEAD - 5 * 60 + 12, valueUsd: 2000 }),
+        ],
+        { a: 9000 },
+      ),
+      ['a'],
+    )
+
+    expect(result).toEqual(HEAD - 4 * 60)
+  })
+
+  it('takes no notice of other protocols', () => {
+    const result = getRecentFlowsFrom(
+      snapshot([flow({ projectId: 'b', timestamp: HEAD })], { b: 9000 }),
+      ['a'],
+    )
+
+    expect(result).toEqual(0)
+  })
+})
+
 type Recent = NonNullable<LivePrivacyFlows['recent']>
 
-function snapshot(recent: Recent | undefined): LivePrivacyFlows {
+function snapshot(
+  recent: Recent | undefined,
+  withdrawalsUsd: Record<string, number> = {},
+): LivePrivacyFlows {
   return {
     from: 0,
-    head: { number: 1, timestamp: 1 },
+    head: { number: 1, timestamp: HEAD },
     projectIds: ['a', 'b'],
-    hours: [],
+    hours: Object.entries(withdrawalsUsd).map(([projectId, usd]) => ({
+      projectId,
+      priceId: 'eth',
+      hour: 0,
+      depositsUsd: 0,
+      depositsCount: 0,
+      withdrawalsUsd: usd,
+      withdrawalsCount: 1,
+    })),
     recent,
   }
 }

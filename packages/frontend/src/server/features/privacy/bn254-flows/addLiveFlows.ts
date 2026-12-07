@@ -8,7 +8,11 @@ import {
   NO_FLOWS,
 } from './bn254Stats'
 import type { Bn254Protocol, Bn254Tracker } from './getBn254Tracker'
-import { getRecentFlows, type RecentBn254Flow } from './getRecentFlows'
+import {
+  getRecentFlows,
+  getRecentFlowsFrom,
+  type RecentBn254Flow,
+} from './getRecentFlows'
 
 export interface LiveBn254Hour extends Bn254Flows {
   hour: number
@@ -26,8 +30,10 @@ export interface LiveBn254Tracker extends Bn254Tracker {
    * included, for the charts. The last hour is still running.
    */
   flowHours: LiveBn254Hour[]
-  /** The live protocols' newest single flows, for the list. */
+  /** The live protocols' newest single flows, for their chart and table. */
   recentFlows: RecentBn254Flow[] | undefined
+  /** The first minute from which `recentFlows` has every flow. */
+  recentFlowsFrom: number
 }
 
 /**
@@ -100,6 +106,7 @@ export function addLiveFlows(
     hourlyProtocolIds,
     flowHours: getFlowHours(snapshot, liveProtocolIds),
     recentFlows: getRecentFlows(snapshot, liveProtocolIds, symbolByBucketId),
+    recentFlowsFrom: getRecentFlowsFrom(snapshot, liveProtocolIds),
   }
 }
 

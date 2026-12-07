@@ -1,4 +1,6 @@
 import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
+import { formatTokenAmount } from '~/pages/interop/components/table/transfer-count-cell/formatTokenAmount'
+import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
 
 // Module-level, as RollingNumber restarts its roll when `format` changes identity.
 
@@ -25,4 +27,25 @@ function formatSigned(value: number, format: (value: number) => string) {
   const amount = format(Math.abs(value))
   if (amount === format(0)) return amount
   return `${value < 0 ? '−' : '+'}${amount}`
+}
+
+/** "1.5 ETH". An amount too small for the usual digits gets more, so it never reads as 0. */
+export function formatTokens({ amount, valueUsd, symbol }: RecentBn254Flow) {
+  const formatted = formatTokenAmount(amount, valueUsd)
+  const digits =
+    formatted === '0'
+      ? amount.toLocaleString('en-US', { maximumSignificantDigits: 2 })
+      : formatted
+  return `${digits} ${symbol}`
+}
+
+const COMPACT_USD = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  notation: 'compact',
+})
+
+/** "$150K" or "$1.5M", for a place with no room for more digits. */
+export function formatRoundUsd(value: number) {
+  return COMPACT_USD.format(value)
 }

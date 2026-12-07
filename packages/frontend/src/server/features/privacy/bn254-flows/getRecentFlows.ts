@@ -1,7 +1,9 @@
 import type { LivePrivacyFlows } from '@l2beat/database'
-
-/** Each poll carries the list, so it stays short. */
-const MAX_PER_DIRECTION = 50
+import { UnixTime } from '@l2beat/shared-pure'
+import {
+  BN254_RECENT_MINUTES,
+  BN254_RECENT_ROWS,
+} from '~/pages/privacy/bn254-flows/bn254Advisory'
 
 export interface RecentBn254Flow {
   protocolId: string
@@ -16,7 +18,8 @@ export interface RecentBn254Flow {
 }
 
 /**
- * The given protocols' newest deposits and newest withdrawals, newest first.
+ * The given protocols' newest deposits and newest withdrawals, newest first:
+ * enough of each for the table, and all there are in the minutes of the chart.
  * Each direction has its own limit, so a list of either is never short because
  * of the other. Undefined when the backend does not keep them yet.
  */
@@ -25,12 +28,48 @@ export function getRecentFlows(
   protocolIds: string[],
   symbolByBucketId: Record<string, string>,
 ): RecentBn254Flow[] | undefined {
-  const left = { deposit: MAX_PER_DIRECTION, withdrawal: MAX_PER_DIRECTION }
+  const chartFrom =
+    UnixTime.toStartOf(snapshot.head.timestamp, 'minute') -
+    BN254_RECENT_MINUTES * UnixTime.MINUTE
+  const left = { deposit: BN254_RECENT_ROWS, withdrawal: BN254_RECENT_ROWS }
   return snapshot.recent?.flatMap(({ projectId, bucketId, ...flow }) => {
     const symbol = symbolByBucketId[bucketId]
     // The backend can know a bucket before the website does.
     if (!protocolIds.includes(projectId) || symbol === undefined) return []
-    if (left[flow.direction]-- <= 0) return []
+    if (left[flow.direction]-- <= 0 && flow.timestamp < chartFrom) return []
     return { ...flow, protocolId: projectId, symbol }
   })
+}
+
+/**
+ * The first minute from which the snapshot lists every flow of the given
+ * protocols. It lists only so many of each protocol and direction, and before
+ * the oldest of a cut list, quiet and unknown would look the same.
+ */
+export function getRecentFlowsFrom(
+  { from, hours, recent = [] }: LivePrivacyFlows,
+  protocolIds: string[],
+): number {
+  const starts = protocolIds.flatMap((id) =>
+    (['deposit', 'withdrawal'] as const).map((direction) => {
+      const listed = recent.filter(
+        (f) => f.projectId === id && f.direction === direction,
+      )
+      const oldest = listed.at(-1)
+      const listedUsd = listed.reduce((sum, f) => sum + f.valueUsd, 0)
+      const totalUsd = hours
+        .filter((h) => h.projectId === id)
+        .reduce(
+          (sum, h) =>
+            sum + (direction === 'deposit' ? h.depositsUsd : h.withdrawalsUsd),
+          0,
+        )
+      // By value, as one listed flow can count as several. A cent for rounding.
+      const isWhole = totalUsd - listedUsd < 0.01
+      return isWhole || !oldest
+        ? from
+        : UnixTime.toNext(oldest.timestamp, 'minute')
+    }),
+  )
+  return Math.max(from, ...starts)
 }

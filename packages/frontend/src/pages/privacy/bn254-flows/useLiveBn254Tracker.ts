@@ -15,7 +15,13 @@ export type LiveBn254State =
   | { status: 'loading'; tracker?: undefined; hourly?: undefined }
   /** Nothing live, or nothing recent: the hourly figures are what there is */
   | { status: 'unavailable'; tracker?: undefined; hourly?: Bn254Tracker }
-  | { status: 'live'; tracker: LiveBn254Tracker; hourly?: undefined }
+  | {
+      status: 'live'
+      tracker: LiveBn254Tracker
+      /** The server's clock in seconds, when the device's was at `deviceMs` */
+      read: { at: number; deviceMs: number }
+      hourly?: undefined
+    }
 
 /** Polls only while the tracker is on screen; stops being live on a timer, poll or not */
 export function useLiveBn254Tracker(
@@ -47,5 +53,9 @@ export function useLiveBn254Tracker(
   if (!data.live || staleAtMs === undefined || now > staleAtMs) {
     return { status: 'unavailable', hourly: data.hourly }
   }
-  return { status: 'live', tracker: data.live }
+  return {
+    status: 'live',
+    tracker: data.live,
+    read: { at: data.readAt, deviceMs: dataUpdatedAt },
+  }
 }

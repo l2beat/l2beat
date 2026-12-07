@@ -47,7 +47,7 @@ import {
   BN254_FLOWS_DATA_NOTES,
   BN254_FLOWS_LIVE_NOTE,
   BN254_FLOWS_SCOPE,
-  BN254_FLOWS_TABLE_NOTE,
+  BN254_RECENT_FLOWS_NOTE,
   getFreshnessNote,
   getLiveFreshnessNote,
   NET_FLOW_DESCRIPTION,
@@ -116,10 +116,7 @@ export function Bn254FlowsTracker({
         />
         <Bn254RecentFlows live={live} />
         <PrimaryCard>
-          <h2 className={cn(SECTION_HEADING, 'mb-1')}>Protocols</h2>
-          <p className="mb-2 text-paragraph-15 text-secondary">
-            {BN254_FLOWS_SCOPE} {BN254_FLOWS_TABLE_NOTE}
-          </p>
+          <h2 className={cn(SECTION_HEADING, 'mb-2')}>Protocols</h2>
           <Bn254ProtocolsTable
             protocols={shown.protocols}
             hourlyProtocolIds={live.tracker?.hourlyProtocolIds}
@@ -128,9 +125,11 @@ export function Bn254FlowsTracker({
         <PrimaryCard className="flex flex-col gap-3">
           <h2 className={SECTION_HEADING}>{BN254_FLOWS_DATA_NOTES.heading}</h2>
           {[
+            BN254_FLOWS_SCOPE,
             ...BN254_FLOWS_DATA_NOTES.paragraphs,
             BN254_FLOWS_LIVE_NOTE,
             BN254_FLOWS_CHARTS_NOTE,
+            BN254_RECENT_FLOWS_NOTE,
           ].map((paragraph) => (
             <p key={paragraph} className="text-paragraph-15">
               {paragraph}

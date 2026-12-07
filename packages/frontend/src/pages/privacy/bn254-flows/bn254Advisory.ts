@@ -34,5 +34,11 @@ export const BN254_ADVISORY_MILESTONE: Milestone = {
  */
 export const BN254_LIVE_FOR_SECONDS = 3 * 60
 
+/** How far back the chart of recent flows goes on a wide screen. */
+export const BN254_RECENT_MINUTES = 30
+
+/** How many of them the table under it lists. */
+export const BN254_RECENT_ROWS = 3
+
 /** Shown in place of a figure our data cannot give yet. */
 export const AWAITING_DATA = 'Awaiting data'
