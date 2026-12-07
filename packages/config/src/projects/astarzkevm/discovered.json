@@ -225,7 +225,7 @@
         "0x104785224960bd811f19412b23435d0d80fa4eb4d05a7d50a857009b583bafa5"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 5/3).",
+      "description": "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5).",
       "deployerAddress": "eth:0x0F8352cA7C57731382cB7e1b80D2603e31e056F4",
       "sinceTimestamp": 1708624559,
       "sinceBlock": 19284769,

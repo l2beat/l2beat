@@ -527,7 +527,7 @@
         "0xe424a978313b8f62e2d435cb340764438f5072e2016c9eb719013edb0a415025"
       ],
       "proxyType": "immutable",
-      "description": "frxETH token contract. Fraxtal uses Frax Ether as the designated gas token, allowing users to pay for blockspace with frxETH.",
+      "description": "frxETH token contract.",
       "ignoreInWatchMode": ["totalSupply"],
       "deployerAddress": "eth:0x4600D3b12c39AF925C2C07C487d31D17c1e32A35",
       "sinceTimestamp": 1665022895,
