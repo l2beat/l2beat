@@ -52,7 +52,7 @@ export function addLiveValue(
 
 /**
  * Continues the hours every protocol has synced with the live ones. The last
- * one is still running, so it is past `syncedUntil` and ends at `countedTo`.
+ * one is still running and ends at `countedTo`.
  */
 export function addLiveHours(
   data: PrivacyFlowsChartResponse | undefined,
@@ -86,7 +86,7 @@ export function addLiveHours(
       live,
       range,
     ),
-    syncedUntil: runningHour - UnixTime.HOUR,
+    syncedUntil: runningHour,
     countedTo: live.head.timestamp,
   }
 }

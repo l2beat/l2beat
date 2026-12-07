@@ -8,6 +8,7 @@ import {
   type ChartTimeRangeValue,
   getChartTimeRangeFromData,
 } from '~/components/core/chart/utils/getChartTimeRangeFromData'
+import { LiveIndicator } from '~/components/LiveIndicator'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { RollingNumber } from '~/components/RollingNumber'
@@ -311,6 +312,7 @@ function Bn254FlowsCharts({
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Value secured"
+        accessory={tvsData !== tvs.data && <LiveLabel />}
         meta={
           <ChartTimeRange
             isPlaceholderData={tvs.isPlaceholderData}
@@ -333,6 +335,7 @@ function Bn254FlowsCharts({
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Deposits and withdrawals"
+        accessory={flowsData !== flows.data && <LiveLabel />}
         meta={
           <ChartTimeRange
             isPlaceholderData={flows.isPlaceholderData}
@@ -369,5 +372,15 @@ function Bn254FlowsCharts({
       </div>
       <ChartTabs className="lg:hidden" charts={[tvsChart, flowsChart]} />
     </div>
+  )
+}
+
+/** On a chart that ends at the newest block. */
+function LiveLabel() {
+  return (
+    <span className="flex items-center gap-2 font-medium text-label-value-14">
+      <LiveIndicator className="shrink-0" />
+      Live
+    </span>
   )
 }

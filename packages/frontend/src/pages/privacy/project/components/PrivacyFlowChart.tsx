@@ -4,9 +4,10 @@ import { scaleSymlog } from 'd3-scale'
 import { useMemo } from 'react'
 import type { ChartScale } from '~/components/chart/types'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
-import type {
-  ChartMeta,
-  ChartProject,
+import {
+  type ChartMeta,
+  type ChartProject,
+  isSeriesSelected,
 } from '~/components/core/chart/ChartContext'
 import {
   ChartTooltipRow,
@@ -15,7 +16,10 @@ import {
   getTooltipEntries,
 } from '~/components/core/chart/ChartTooltip'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
-import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
+import {
+  type ChartSeries,
+  TimeSeriesChart,
+} from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import type { PrivacyFlowsChartPoint } from '~/server/features/privacy/getPrivacyFlowsChart'
@@ -30,7 +34,10 @@ interface Props {
   metric: 'count' | 'value'
   /** Of the data on screen: each point sums one period of this length. */
   resolution: ChartResolution
-  /** Where the last point's period ends so far, while it is still running. */
+  /**
+   * Where the last point's period ends so far, while it is still running. Its
+   * line is dashed, as the period's sum still grows, and ends in a live dot.
+   */
   countedTo?: number
   scale?: ChartScale
   project?: ChartProject
@@ -51,6 +58,14 @@ const chartMeta = {
 } satisfies ChartMeta
 
 type SeriesKey = keyof typeof chartMeta
+const SERIES_KEYS: SeriesKey[] = ['deposits', 'withdrawals']
+
+interface ChartRow extends Record<SeriesKey, number> {
+  timestamp: number
+  isRunning: boolean
+  /** The running period and the one before it, which its line starts from. */
+  isDashed: boolean
+}
 
 export function PrivacyFlowChart({
   data,
@@ -64,26 +79,39 @@ export function PrivacyFlowChart({
   project,
   milestones,
 }: Props) {
+  const hasRunning = countedTo !== undefined
   const chartData = useMemo(
     () =>
       data?.map(
-        ([
-          timestamp,
-          depositsCount,
-          withdrawalsCount,
-          depositsValueUsd,
-          withdrawalsValueUsd,
-        ]) => ({
+        (
+          [
+            timestamp,
+            depositsCount,
+            withdrawalsCount,
+            depositsValueUsd,
+            withdrawalsValueUsd,
+          ],
+          i,
+        ): ChartRow => ({
           timestamp,
           deposits: metric === 'count' ? depositsCount : depositsValueUsd,
           withdrawals:
             metric === 'count' ? withdrawalsCount : withdrawalsValueUsd,
+          isRunning: hasRunning && i === data.length - 1,
+          isDashed: hasRunning && i >= data.length - 2,
         }),
       ),
-    [data, metric],
+    [data, metric, hasRunning],
   )
 
+  const running = hasRunning ? chartData?.at(-1) : undefined
+
   const { dataKeys, toggleDataKey } = useChartDataKeys(chartMeta)
+
+  const interactiveLegend = { dataKeys, onItemClick: toggleDataKey }
+  const visibleKeys = SERIES_KEYS.filter((key) =>
+    isSeriesSelected(interactiveLegend, key),
+  )
 
   return (
     <ChartContainer
@@ -93,29 +121,36 @@ export function PrivacyFlowChart({
       isLoading={isLoading}
       project={project}
       milestones={milestones}
-      interactiveLegend={{
-        dataKeys,
-        onItemClick: toggleDataKey,
-      }}
+      interactiveLegend={interactiveLegend}
       legend
     >
       <TimeSeriesChart
         data={chartData}
         ariaLabel={metric === 'count' ? 'Flows count' : 'Flows value'}
         margin={{ right: project ? 0 : 1 }}
-        series={[
-          {
-            key: 'deposits',
-            ...tinted('var(--chart-emerald)'),
-          },
-          {
-            key: 'withdrawals',
-            ...tinted('var(--chart-pink)'),
-          },
-        ]}
+        series={visibleKeys.flatMap(
+          (key): ChartSeries<SeriesKey | `${SeriesKey}Running`, ChartRow>[] => [
+            {
+              key,
+              value: (row) => (row.isRunning ? null : row[key]),
+              ...tinted(chartMeta[key].color),
+            },
+            ...(hasRunning
+              ? [
+                  {
+                    key: `${key}Running` as const,
+                    value: (row: ChartRow) => (row.isDashed ? row[key] : null),
+                    strokeDasharray: '4 3',
+                    ...tinted(chartMeta[key].color),
+                  },
+                ]
+              : []),
+          ],
+        )}
         yAxis={{
           scale: scale === 'linear' ? undefined : scaleSymlog,
-          domain: 'autoIfSingle',
+          // Not `autoIfSingle`: a running period adds a second series.
+          domain: visibleKeys.length === 1 ? 'auto' : 'zero',
           tickCount: 4,
           format: (value) =>
             metric === 'count'
@@ -123,10 +158,20 @@ export function PrivacyFlowChart({
               : formatCurrency(value, 'usd'),
         }}
         syncedUntil={syncedUntil}
-        renderTooltip={(row, keys) => (
+        referenceDots={
+          running &&
+          visibleKeys.map((key) => ({
+            x: running.timestamp,
+            y: running[key],
+            r: 4,
+            fill: chartMeta[key].color,
+            ping: true,
+          }))
+        }
+        renderTooltip={(row) => (
           <PrivacyFlowChartTooltip
             row={row}
-            keys={keys}
+            keys={visibleKeys}
             metric={metric}
             resolution={resolution}
             countedTo={countedTo}
@@ -144,7 +189,7 @@ function PrivacyFlowChartTooltip({
   resolution,
   countedTo,
 }: {
-  row: { timestamp: number } & Record<SeriesKey, number | null>
+  row: ChartRow
   keys: SeriesKey[]
   metric: 'count' | 'value'
   resolution: ChartResolution

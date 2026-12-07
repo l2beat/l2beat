@@ -35,7 +35,7 @@ describe(addLiveHours.name, () => {
         [SYNCED + HOUR, 2, 3, 20, 30],
         [RUNNING_HOUR, 2, 3, 20, 30],
       ],
-      syncedUntil: RUNNING_HOUR - HOUR,
+      syncedUntil: RUNNING_HOUR,
       countedTo: HEAD,
     })
   })
