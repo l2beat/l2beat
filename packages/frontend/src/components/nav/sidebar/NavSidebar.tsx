@@ -29,8 +29,10 @@ import { Logo } from '../../Logo'
 import { NavPinnedProjects } from '../../pinned-projects/NavPinnedProjects'
 import { SocialLinks } from '../../SocialLinks'
 import { NavWhatsNew } from '../../whats-new/NavWhatsNew'
+import { isNewLink } from '../isNewLink'
 import { MobileNavTriggerClose } from '../mobile/MobileNavTrigger'
 import type { NavGroup } from '../types'
+import { NewBadge, NewDot } from './NewBadge'
 
 interface Props {
   groups: NavGroup[]
@@ -160,6 +162,7 @@ function NavGroupItem({
           >
             {!small && group.icon}
             <span>{group.title}</span>
+            {isNewLink(group) && <NewBadge />}
           </SidebarGroupLink>
         </SidebarGroupItem>
       )}
@@ -231,6 +234,7 @@ function NavCollapsibleItem({
             )}
           />
         </CollapsibleTrigger>
+        {!open && allGroupLinks.some((link) => isNewLink(link)) && <NewDot />}
       </div>
       <CollapsibleContent>
         <SidebarGroupSub>
@@ -260,6 +264,15 @@ function NavCollapsibleItem({
                       onClick={closeMobileSidebar}
                     >
                       <span className="leading-tight">{item.title}</span>
+                      {isNewLink(item) && (
+                        <NewBadge
+                          selected={isLinkActive({
+                            href: item.href,
+                            pathname,
+                            exact: item.exactMatch,
+                          })}
+                        />
+                      )}
                     </SidebarGroupSubButton>
                   )}
                   {item.subLinks && item.subLinks.length > 0 && (
