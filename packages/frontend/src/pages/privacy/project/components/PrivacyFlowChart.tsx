@@ -16,11 +16,13 @@ import {
 } from '~/components/core/chart/ChartTooltip'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
-import { tinted } from '~/components/core/chart/tint'
+import { getTimeTicks } from '~/components/core/chart/utils/xAxisTicks'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
+import { EM_DASH } from '~/consts/characters'
 import type { PrivacyFlowsChartPoint } from '~/server/features/privacy/getPrivacyFlowsChart'
-import { formatRange } from '~/utils/dates'
+import { formatRange, formatTimestamp } from '~/utils/dates'
 import type { ChartResolution } from '~/utils/range/range'
+import { mergeFlowPeriods } from './mergeFlowPeriods'
 
 interface Props {
   data: PrivacyFlowsChartPoint[] | undefined
@@ -39,16 +41,21 @@ const chartMeta = {
   deposits: {
     label: 'Deposits',
     color: 'var(--chart-emerald)',
-    indicatorType: { shape: 'line' },
+    indicatorType: { shape: 'square' },
   },
   withdrawals: {
     label: 'Withdrawals',
     color: 'var(--chart-pink)',
-    indicatorType: { shape: 'line' },
+    indicatorType: { shape: 'square' },
   },
 } satisfies ChartMeta
 
 type SeriesKey = keyof typeof chartMeta
+
+type ChartRow = { timestamp: number; to: number } & Record<
+  SeriesKey,
+  number | null
+>
 
 export function PrivacyFlowChart({
   data,
@@ -62,30 +69,30 @@ export function PrivacyFlowChart({
   milestones,
 }: Props) {
   const chartData = useMemo(
-    () =>
-      data?.map(
-        ([
-          timestamp,
-          depositsCount,
-          withdrawalsCount,
-          depositsValueUsd,
-          withdrawalsValueUsd,
-        ]) => ({
-          timestamp,
-          deposits: metric === 'count' ? depositsCount : depositsValueUsd,
-          withdrawals:
-            metric === 'count' ? withdrawalsCount : withdrawalsValueUsd,
-        }),
-      ),
-    [data, metric],
+    () => data && getChartRows(data, resolution, syncedUntil, metric),
+    [data, resolution, syncedUntil, metric],
   )
+  const step = UnixTime.periodToSeconds(resolution)
+  // Every point and the end of the last one, evenly spaced: bars can start
+  // off the dates that get a tick, and milestones are placed by index.
+  const timeline = useMemo(() => {
+    const last = data?.at(-1)
+    if (!data || !last) return []
+    return [...data.map(([timestamp]) => timestamp), last[0] + step].map(
+      (timestamp) => ({ timestamp }),
+    )
+  }, [data, step])
+  const xAxis = useMemo(() => {
+    const { values, format } = getTimeTicks(timeline.map((t) => t.timestamp))
+    return { ticks: values, format }
+  }, [timeline])
 
   const { dataKeys, toggleDataKey } = useChartDataKeys(chartMeta)
 
   return (
     <ChartContainer
       isPlaceholderData={isPlaceholderData}
-      data={chartData}
+      data={timeline}
       meta={chartMeta}
       isLoading={isLoading}
       project={project}
@@ -103,53 +110,71 @@ export function PrivacyFlowChart({
         series={[
           {
             key: 'deposits',
-            ...tinted('var(--chart-emerald)'),
+            bar: true,
+            fill: chartMeta.deposits.color,
           },
           {
             key: 'withdrawals',
-            ...tinted('var(--chart-pink)'),
+            bar: true,
+            fill: chartMeta.withdrawals.color,
           },
         ]}
+        xAxis={xAxis}
         yAxis={{
           scale: scale === 'linear' ? undefined : scaleSymlog,
-          domain: 'autoIfSingle',
           tickCount: 4,
           format: (value) =>
             metric === 'count'
               ? formatInteger(value)
               : formatCurrency(value, 'usd'),
         }}
-        syncedUntil={syncedUntil}
+        // Where the last synced bar ends, so the hatch leaves it uncovered.
+        syncedUntil={syncedUntil !== undefined ? syncedUntil + step : undefined}
         renderTooltip={(row, keys) => (
-          <PrivacyFlowChartTooltip
-            row={row}
-            keys={keys}
-            metric={metric}
-            resolution={resolution}
-          />
+          <PrivacyFlowChartTooltip row={row} keys={keys} metric={metric} />
         )}
       />
     </ChartContainer>
   )
 }
 
+/** A row per bar, and one that closes the last bar. */
+function getChartRows(
+  data: PrivacyFlowsChartPoint[],
+  resolution: ChartResolution,
+  syncedUntil: number | undefined,
+  metric: 'count' | 'value',
+): ChartRow[] {
+  const periods = mergeFlowPeriods(data, resolution, syncedUntil)
+  const rows = periods.map(({ from, to, flows }): ChartRow => {
+    const [depositsCount, withdrawalsCount, depositsUsd, withdrawalsUsd] = flows
+    return {
+      timestamp: from,
+      to,
+      deposits: metric === 'count' ? depositsCount : depositsUsd,
+      withdrawals: metric === 'count' ? withdrawalsCount : withdrawalsUsd,
+    }
+  })
+  const end = periods.at(-1)?.to
+  if (end !== undefined) {
+    rows.push({ timestamp: end, to: end, deposits: null, withdrawals: null })
+  }
+  return rows
+}
+
 function PrivacyFlowChartTooltip({
   row,
   keys,
   metric,
-  resolution,
 }: {
-  row: { timestamp: number } & Record<SeriesKey, number | null>
+  row: ChartRow
   keys: SeriesKey[]
   metric: 'count' | 'value'
-  resolution: ChartResolution
 }) {
-  const label = row.timestamp
-
   return (
     <ChartTooltipWrapper>
       <ChartTooltipTitle>
-        {formatRange(label, label + UnixTime.periodToSeconds(resolution))}
+        {formatPeriod(row.timestamp, row.to)}
       </ChartTooltipTitle>
       <HorizontalSeparator className="my-2" />
       <div className="flex flex-col gap-2">
@@ -172,4 +197,13 @@ function PrivacyFlowChartTooltip({
       </div>
     </ChartTooltipWrapper>
   )
+}
+
+/** `formatRange`, with the times of a day or longer that starts off midnight. */
+function formatPeriod(from: number, to: number) {
+  const isLong = to - from >= UnixTime.DAY
+  if (!isLong || (from % UnixTime.DAY === 0 && to % UnixTime.DAY === 0)) {
+    return formatRange(from, to)
+  }
+  return `${formatTimestamp(from, { mode: 'datetime' })} ${EM_DASH}\n${formatTimestamp(to, { mode: 'datetime' })}`
 }

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { cn } from '~/utils/cn'
 import { placeBeside, useChartTooltip } from './useChartTooltip'
 import { isNumber } from './utils/toNumber'
 
@@ -57,6 +58,7 @@ export function ChartHoverOverlay<T>({
   syncId,
   dotRadius = ACTIVE_DOT_RADIUS,
   hover = 'nearest',
+  cursor = 'line',
   renderTooltip,
 }: {
   rows: T[]
@@ -68,6 +70,8 @@ export function ChartHoverOverlay<T>({
   dotRadius?: number
   /** `before`: the last row at or before the pointer, but never the last. */
   hover?: 'nearest' | 'before'
+  /** `band` shades from the hovered row to the next, for `hover="before"`. */
+  cursor?: 'line' | 'band'
   renderTooltip: (row: T) => ReactNode
 }) {
   const [self] = useState(() => ({}))
@@ -82,20 +86,37 @@ export function ChartHoverOverlay<T>({
     }
   }
 
-  const latest = useRef({ rows, getX, dots })
-  latest.current = { rows, getX, dots }
+  const latest = useRef({ rows, getX, dots, cursor })
+  latest.current = { rows, getX, dots, cursor }
+
+  /** The pixels the cursor covers: the row's own, or up to the next row's. */
+  function cursorSpan(scene: ChartScene, index: number) {
+    const { rows, getX, cursor } = latest.current
+    const row = rows[index]
+    if (row === undefined) return { start: 0, end: 0 }
+    const next = cursor === 'band' ? rows[index + 1] : undefined
+    return {
+      start: xWithin(scene, getX(row)),
+      end: xWithin(scene, getX(next ?? row)),
+    }
+  }
+
+  function cursorCenter(scene: ChartScene, index: number) {
+    const { start, end } = cursorSpan(scene, index)
+    return (start + end) / 2
+  }
 
   /** Where a row's tooltip hangs from: its first dot, or mid-plot. */
   function anchorOf(index: number) {
     const current = sceneRef.current
-    const { rows, getX, dots } = latest.current
+    const { rows, dots } = latest.current
     const target = rows[index]
     if (!current || target === undefined) return { x: 0, y: 0 }
     const first = dots
       .map((d) => ({ d, value: d.value(target, index) }))
       .find(({ value }) => isNumber(value))
     return {
-      x: xWithin(current, getX(target)),
+      x: cursorCenter(current, index),
       y:
         first && isNumber(first.value)
           ? (current.scales[first.d.scale]?.map(first.value) ?? 0)
@@ -180,13 +201,15 @@ export function ChartHoverOverlay<T>({
     if (row === undefined || !sceneRef.current) return
     // x snaps to the hovered row; only y follows the pointer.
     tooltip.select(index, {
-      x: xWithin(sceneRef.current, getX(row)),
+      x: cursorCenter(sceneRef.current, index),
       y: event.clientY - rect.top,
     })
   }
 
   const plot = scene?.chart
-  const cx = row !== undefined && scene ? xWithin(scene, getX(row)) : 0
+  const span =
+    active && scene ? cursorSpan(scene, active.index) : { start: 0, end: 0 }
+  const cx = (span.start + span.end) / 2
 
   return (
     <div
@@ -202,11 +225,15 @@ export function ChartHoverOverlay<T>({
         <>
           <div
             data-chart-cursor
-            className="pointer-events-none absolute w-0.5 bg-primary"
+            className={cn(
+              'pointer-events-none absolute bg-primary',
+              cursor === 'band' && 'opacity-10',
+            )}
             style={{
               top: plot.y,
               height: plot.height,
-              transform: `translateX(${cx - 1}px)`,
+              width: cursor === 'band' ? span.end - span.start : 2,
+              transform: `translateX(${cursor === 'band' ? span.start : cx - 1}px)`,
             }}
           />
           {dots.map((d) => {

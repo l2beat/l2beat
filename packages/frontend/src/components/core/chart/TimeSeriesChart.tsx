@@ -70,6 +70,13 @@ export interface ChartSeries<K extends string, T = unknown> {
   fill?: string
   fillOpacity?: number
   curve?: 'linear' | 'step' | 'stepAfter' | 'monotone'
+  /**
+   * Draws `fill` as bars from the axis' bottom, side by side with the other
+   * bar series. Each bar spans from its row to the next, so the last row only
+   * closes the one before it, and hovering works as with `hover="before"`.
+   * Not for stacked series or bands.
+   */
+  bar?: boolean
   /** Draw across missing values instead of leaving a gap. */
   connectNulls?: boolean
   /** A faint line under the series that bridges its gaps. */
@@ -86,8 +93,8 @@ export interface ChartSeries<K extends string, T = unknown> {
   stack?: boolean
   axis?: 'right'
   /**
-   * Marks the hovered row; by default on every series except stacked ones
-   * below the top of their stack.
+   * Marks the hovered row; by default on every series except bars and stacked
+   * ones below the top of their stack.
    */
   activeDot?: boolean
 }
@@ -196,6 +203,8 @@ interface Props<T, K extends string> {
 const SERIES_STROKE_WIDTH = 1.75
 const FADED_STROKE_OPACITY = 0.2
 const ISOLATED_DOT_RADIUS = 3
+/** The share of a row's width its bars take; the rest is the gap between rows. */
+const BARS_WIDTH_SHARE = 0.8
 const Y_SCALE = 'y'
 const RIGHT_SCALE = 'right-y'
 /** Both axes' labels, one size so dates and values read as one system. */
@@ -259,6 +268,8 @@ export function TimeSeriesChart<T, K extends string>({
   )
   const plotted = usePlotted(rows, visible)
   const stacked = getStackedKeys(visible)
+  // From all series, so deselecting them in the legend changes no hover.
+  const hasBars = series.some((s) => s.bar)
   // An axis without visible series has no scale and shows no ticks.
   const hasRightAxis = !!rightAxis && visible.some((s) => s.axis === 'right')
   const scaleOf = (s: { axis?: 'right' }) =>
@@ -384,6 +395,7 @@ export function TimeSeriesChart<T, K extends string>({
     const areaStrokes: Mark[] = []
     const lineStrokes: Mark[] = []
     const isolatedDots: Mark[] = []
+    const barKeys = visible.filter((s) => s.bar).map((s) => s.key)
     visible.forEach((s, i) => {
       const strokes = s.fill ? areaStrokes : lineStrokes
       const curve = s.curve ? CURVES[s.curve] : undefined
@@ -413,7 +425,25 @@ export function TimeSeriesChart<T, K extends string>({
           }),
         )
 
-      if (s.fill) {
+      if (s.fill && s.bar) {
+        const base = baseOf(s)
+        fills.push(
+          decorative(
+            rect(getBars(plotted, getX, s.key, barKeys), {
+              id: `${s.key}-bars`,
+              x1: 'x1',
+              x2: 'x2',
+              y1: () => base,
+              y2: 'y',
+              fill: s.fill,
+              fillOpacity: s.fillOpacity ?? 1,
+              inset: 0,
+              key: 'x1',
+              yScale,
+            }),
+          ),
+        )
+      } else if (s.fill) {
         const base = baseOf(s)
         const source = s.connectNulls ? withValue(top) : plotted
         fills.push(
@@ -678,7 +708,8 @@ export function TimeSeriesChart<T, K extends string>({
   const dots = visible
     .filter(
       (s) =>
-        s.activeDot ?? (!stacked.has(s.key) || stackTops.get(s.axis) === s.key),
+        s.activeDot ??
+        (!s.bar && (!stacked.has(s.key) || stackTops.get(s.axis) === s.key)),
     )
     .flatMap((s) =>
       getEdges<T>(s).map(({ id, y }) => ({
@@ -730,7 +761,8 @@ export function TimeSeriesChart<T, K extends string>({
         ariaLabel={ariaLabel}
         syncId={syncId}
         dotRadius={activeDotRadius}
-        hover={hover}
+        hover={hasBars ? 'before' : hover}
+        cursor={hasBars ? 'band' : 'line'}
         renderTooltip={(row) => renderTooltip(row, visibleKeys)}
       />
     </>
@@ -765,6 +797,28 @@ function getEdges<T>(s: { key: string; value0?: unknown; stroke?: unknown }) {
     { id: s.key, y: top },
     ...(s.value0 && s.stroke ? [{ id: `${s.key}-bottom`, y: bottom }] : []),
   ]
+}
+
+/** One series' bars: its slice of each row's width, up to the next row. */
+function getBars<T>(
+  plotted: Plotted<T>[],
+  getX: (point: Plotted<T>) => number,
+  key: string,
+  barKeys: string[],
+) {
+  return plotted.flatMap((point, i) => {
+    const next = plotted[i + 1]
+    const y = point.top[key] ?? null
+    if (!next || y === null) return []
+    const from = getX(point)
+    const rowWidth = getX(next) - from
+    const barWidth = (rowWidth * BARS_WIDTH_SHARE) / barKeys.length
+    const x1 =
+      from +
+      (rowWidth * (1 - BARS_WIDTH_SHARE)) / 2 +
+      barWidth * barKeys.indexOf(key)
+    return [{ ...point, x1, x2: x1 + barWidth, y }]
+  })
 }
 
 function getTimestamp<T>(row: T) {
