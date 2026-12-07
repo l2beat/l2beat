@@ -194,8 +194,8 @@ function RecentFlowRow({
             className={cn(
               'size-3 shrink-0 rounded-sm',
               flow.direction === 'deposit'
-                ? 'bg-(--chart-emerald)'
-                : 'bg-(--chart-pink)',
+                ? 'bg-(--chart-deposits)'
+                : 'bg-(--chart-withdrawals)',
             )}
           />
           {flow.direction === 'deposit' ? 'Deposit' : 'Withdrawal'}
