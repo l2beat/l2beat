@@ -25,13 +25,14 @@ import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import type { PrivacyFlowsChartPoint } from '~/server/features/privacy/getPrivacyFlowsChart'
 import { formatRange } from '~/utils/dates'
 import type { ChartResolution } from '~/utils/range/range'
+import type { PrivacyFlowsMetric } from './PrivacyFlowsMetricControls'
 
 interface Props {
   data: PrivacyFlowsChartPoint[] | undefined
   syncedUntil: number | undefined
   isLoading: boolean
   isPlaceholderData: boolean
-  metric: 'count' | 'value'
+  metric: PrivacyFlowsMetric
   /** Of the data on screen: each point sums one period of this length. */
   resolution: ChartResolution
   /**
@@ -191,7 +192,7 @@ function PrivacyFlowChartTooltip({
 }: {
   row: ChartRow
   keys: SeriesKey[]
-  metric: 'count' | 'value'
+  metric: PrivacyFlowsMetric
   resolution: ChartResolution
   countedTo: number | undefined
 }) {
