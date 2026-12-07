@@ -25,7 +25,6 @@ export interface ChartInteractiveLegend {
   dataKeys: string[]
   onItemClick: (dataKey: string) => void
   onItemHover?: (dataKey: string | undefined) => void
-  disableOnboarding?: boolean
 }
 
 /** Whether a series is drawn: all are, without an interactive legend. */

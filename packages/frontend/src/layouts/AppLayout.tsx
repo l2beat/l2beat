@@ -1,6 +1,5 @@
 import type { PROJECT_COUNTDOWNS } from '@l2beat/config'
 import { CountdownsContextProvider } from '~/components/CountdownsContext'
-import { ChartLegendOnboardingProvider } from '~/components/core/chart/ChartLegendOnboardingContext'
 import { TooltipProvider } from '~/components/core/tooltip/Tooltip'
 import { L2BeatDevTools } from '~/components/dev-tools/L2BeatDevTools'
 import { SearchBarContextProvider } from '~/components/search-bar/SearchBarContext'
@@ -35,11 +34,7 @@ export function AppLayout({
           env.NODE_ENV === 'development' && <L2BeatDevTools />}
         <CountdownsContextProvider countdowns={countdowns}>
           <WhatsNewItemProvider item={whatsNewItem}>
-            <SearchBarContextProvider>
-              <ChartLegendOnboardingProvider>
-                {children}
-              </ChartLegendOnboardingProvider>
-            </SearchBarContextProvider>
+            <SearchBarContextProvider>{children}</SearchBarContextProvider>
           </WhatsNewItemProvider>
         </CountdownsContextProvider>
       </TooltipProvider>

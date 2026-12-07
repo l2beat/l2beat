@@ -276,7 +276,6 @@ export function LiquidStakingTvlChart({
               interactiveLegend={{
                 dataKeys: visibleKeys,
                 onItemClick: onLegendClick,
-                disableOnboarding: true,
               }}
             >
               <TimeSeriesChart
