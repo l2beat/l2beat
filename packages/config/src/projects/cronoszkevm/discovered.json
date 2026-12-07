@@ -117,6 +117,7 @@
           "eth:0x5628D5EF2bAd701617b4003F6a2e34eeB89F2ADa",
           "eth:0xc7e3F37766627b5DAF734f5bb5e43Ae9327011D8"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x7bae7d84792183dd15ca298469e3f5a54f1f3725ef8ff5c7718a7c9b324982d2",
         "getChainId": 1,
@@ -751,6 +752,7 @@
           "eth:0x5628D5EF2bAd701617b4003F6a2e34eeB89F2ADa",
           "eth:0x149f3850AcfC5caa3ecF31dCF922A75eD2944a5e"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xbcd21e908a9a847206bcfd5b7f160a2309903bb754aab675679ef8419c57b0dc",
         "getChainId": 1,

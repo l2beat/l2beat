@@ -164,6 +164,7 @@
       "sinceBlock": 21946249,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -980,6 +981,7 @@
           "eth:0xD3C6821DE67A5c0345EC5A41e4C83739f7043972",
           "eth:0x11CAA37c9e9Da2621bB45Af77cB7debEE3881d2E"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x38d9636c7b122886d9e7a34b9092644cdc20158a5a9c0ad0148913c21b4ecf2c",
         "getChainId": 1,
@@ -2488,7 +2490,7 @@
   "usedBlockNumbers": { "ethereum": 25989455 },
   "permissionsConfigHash": "0x2cf6cff2d1a5457c0cc2928e0947d1e2810289cd66f229f71e68d74dc740eba7",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x2b01a21f2facb60eb34137e255be78fc4ff5ad7f156454e2886c4290de5b9ddf",
+    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c",
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
   "permissions": {

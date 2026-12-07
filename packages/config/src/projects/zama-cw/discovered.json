@@ -29,6 +29,7 @@
       "sinceBlock": 25976063,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -106,6 +107,7 @@
       "sinceBlock": 25976109,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -159,6 +161,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -275,6 +278,7 @@
       "sinceBlock": 25976124,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -314,6 +318,7 @@
       "sinceBlock": 25976054,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -367,6 +372,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -463,6 +469,7 @@
       "sinceBlock": 25976075,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -589,6 +596,7 @@
             ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "daoExecutors": ["eth:0x37c8bfa303f173350eefCB6D4a995E68FFbdF3FD"],
         "daoRootHolders": ["eth:0x31bBD7a242A38372DE92CA304fE29C12C90A382C"],
@@ -686,6 +694,7 @@
       "sinceBlock": 25976081,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -725,6 +734,7 @@
       "sinceBlock": 25375124,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 221,
@@ -785,6 +795,7 @@
             ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$threshold": 3,
         "$upgradeCount": 1,
         "addresslistLength": 6,
@@ -865,6 +876,7 @@
             ["eth:0xe1ABa6e9a34832B65E30662800a9b4C3D8A91591"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "destinationChainIds": {},
         "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
@@ -923,6 +935,7 @@
       "sinceBlock": 25977981,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -991,6 +1004,7 @@
             ["eth:0xE1d75FC9dA3a7d11a32a4FE2Ac94fBFD8335d8B9"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "aclAddress": "eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6",
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
@@ -1101,6 +1115,7 @@
       "sinceBlock": 25976066,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -1159,6 +1174,7 @@
           "eth:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C",
           "eth:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x0f634ad56005ddbd68dc52233931a858f740b8ab706671c42b055efef561257e",
         "getChainId": 1,
@@ -1189,6 +1205,7 @@
       "sinceBlock": 25897210,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 9,
@@ -1247,6 +1264,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -1343,6 +1361,7 @@
       "sinceBlock": 25976134,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -1391,6 +1410,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -1496,6 +1516,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -1592,6 +1613,7 @@
       "sinceBlock": 25976034,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -1665,6 +1687,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -1790,6 +1813,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -1905,6 +1929,7 @@
           "eth:0x0BBc1d7ceB10a0a00dD3aeBcA37e85D60d4a1103",
           "eth:0xFa4902732675Ee16a508487E4fDcb910fFb00A20"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x7d4e7e451d54b0e5eda82c6e40c6fd4d41de5c6c771bd67fd755ad4575a77203",
         "getChainId": 1,
@@ -1945,6 +1970,7 @@
       "sinceBlock": 25897221,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 10,
@@ -2013,6 +2039,8 @@
             ["eth:0xeaBD906bE5E72F1a7949c8DC5E7Fb047Db7E7EAE"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2173,6 +2201,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -2269,6 +2298,7 @@
       "sinceBlock": 25976150,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -2308,6 +2338,7 @@
       "sinceBlock": 25976100,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -2371,6 +2402,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -2481,6 +2513,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -2610,6 +2643,8 @@
             ["eth:0x920E494Dda62C2e07fdc23434c6B5084C218da43"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
         "DECRYPTION_RESULT_TYPEHASH": "0x89bac15e5ba205584832145601e359431e80fb9fb331ba5a22058132d525c794",
@@ -2712,6 +2747,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -2813,6 +2849,7 @@
       "sinceBlock": 25976153,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -2852,6 +2889,7 @@
       "sinceBlock": 25976104,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -2906,6 +2944,7 @@
       "sinceBlock": 25976085,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -2954,6 +2993,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -3074,6 +3114,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -3175,6 +3216,7 @@
       "sinceBlock": 25976163,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -3238,6 +3280,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -3334,6 +3377,7 @@
       "sinceBlock": 25976129,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -3382,6 +3426,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -3486,6 +3531,7 @@
           "eth:0xFd23FcEFC76B5fCe924d0D460D9AE4a0e1CF0B99",
           "eth:0xBBBa07771b5cc8794234dfa884637743D78d4004"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x186be7b301482fd85f83cf8f87fabe7d865f6f9904b627f04d5f7c3dcb11b716",
         "getChainId": 1,
@@ -3535,6 +3581,7 @@
             ["eth:0xf675538991Bc8Dacd4CEA94eff33e38A164DDF10"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -3666,6 +3713,7 @@
       "sinceBlock": 25375125,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 302400,
         "confidentialProtocolId": 1,
         "currentBatchId": 146,
@@ -3714,6 +3762,7 @@
           "eth:0x438Ce5730ACDBb58B3c712834142eD1ec8D0fF5A",
           "eth:0x2aD278a25D2448847C1625686652168d5226C32D"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x86d0244907f01f53286d5b2d3d958dd163f856fceaf518f6e185f812bf16467d",
         "GnosisSafe_modules": [],
@@ -3748,6 +3797,7 @@
       "sinceBlock": 25976144,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -3796,6 +3846,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -3912,6 +3963,7 @@
       "sinceBlock": 25977977,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -3965,6 +4017,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4075,6 +4128,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4195,6 +4249,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4296,6 +4351,7 @@
       "sinceBlock": 25976159,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -4359,6 +4415,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4455,6 +4512,7 @@
       "sinceBlock": 25976039,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -4503,6 +4561,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4722,6 +4781,7 @@
             ["eth:0x58C1F7Bc62Bb63fb137bc8F6d8ea6321a0501d29"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "daoExecutors": [
           "eth:0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F",
@@ -4841,6 +4901,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -4961,6 +5022,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -5071,6 +5133,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -5242,6 +5305,7 @@
             ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$threshold": 3,
         "$upgradeCount": 1,
         "addresslistLength": 6,
@@ -5324,6 +5388,7 @@
       "sinceBlock": 25976047,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -5377,6 +5442,7 @@
             ["eth:0x84B425c6A3089c5f47B62c85F2EcdC48De1751B8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -5521,6 +5587,7 @@
             ["eth:0x2E198C41b17D421F02506193110Da50EC181776e"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 6,
         "blockedAccounts": [],
         "getConfidentialBridgeAddress": "eth:0x38Ee554f5D9018e802814fD3A1EAF0BE904537C7",
@@ -5597,6 +5664,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -5711,6 +5779,8 @@
             ["eth:0xc4a1a1BaE73ca6aceb2FAa62ce08BfAbCd2323b6"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
         "EIP712_INPUT_VERIFICATION_TYPE": "CiphertextVerification(bytes32[] ctHandles,address userAddress,address contractAddress,uint256 contractChainId,bytes extraData)",
@@ -5794,6 +5864,7 @@
       "sinceBlock": 25976119,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -5833,6 +5904,7 @@
       "sinceBlock": 25976050,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -5872,6 +5944,7 @@
       "sinceBlock": 25976114,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -5929,6 +6002,8 @@
             ["eth:0x4b66f6cA0Aeab874d0c1824A92A19384cB7A69B2"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
         "currentKmsTxSenders": [
@@ -6177,6 +6252,7 @@
             ["eth:0x43Bc564dFFcc50610ac78E3D5334328436b8fD8F"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 7,
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
         "getACLAddress": "eth:0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6",
@@ -6239,6 +6315,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -6398,6 +6475,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -6504,6 +6582,7 @@
       "sinceBlock": 25976090,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -6543,6 +6622,7 @@
       "sinceBlock": 25976031,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -6609,6 +6689,7 @@
             ["eth:0x517BD0E1fbE9dDf828fD139b19CF9F434Da94371"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$threshold": 9,
         "$upgradeCount": 1,
         "addresslistLength": 17,
@@ -6681,6 +6762,7 @@
           "eth:0xBdBA7b00A4b2dd3d3382a4217e82C5930791E2aA",
           "eth:0x6681101780Fb503591535B36bB3F15781f01EAAF"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xbc40a6a59cd8833004026551796d8fe8a1a37729789a54f9b60983bb0abafa63",
         "getChainId": 1,
@@ -6739,6 +6821,7 @@
       "sinceBlock": 25976042,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -6802,6 +6885,7 @@
             ["eth:0x2ABad2203Eba104b52cf040cCcFA100Df15687F8"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -6917,6 +7001,8 @@
             ["eth:0xeaBD906bE5E72F1a7949c8DC5E7Fb047Db7E7EAE"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -7098,6 +7184,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -7202,6 +7289,7 @@
             ["eth:0xA989D32d7348e0Da8145C6282E839dfC4DB8954f"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "confidentialTokens": [
           "eth:0xe978F22157048E5DB8E5d07971376e86671672B2",
@@ -7451,6 +7539,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -7570,6 +7659,8 @@
             ["eth:0xa31991Fb9123C0f836c45b03D2724D00641b95e6"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "aclOwner": "eth:0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
         "eip712Domain": {
@@ -7637,6 +7728,7 @@
       "sinceBlock": 25976058,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -7705,6 +7797,7 @@
             ["eth:0x35E980f5Fe42BBA64C1ed0332AADACb98faBDDaD"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -7806,6 +7899,7 @@
       "sinceBlock": 25976140,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -7845,6 +7939,7 @@
       "sinceBlock": 25976097,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,
@@ -7893,6 +7988,7 @@
             ["eth:0xc5FE47D6C6fED00b8407a97C3B76E6758586ECEA"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "blockedUsers": [],
         "confidentialProtocolId": 1,
@@ -7994,6 +8090,7 @@
       "sinceBlock": 25976071,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "callbackDeadline": 43200,
         "confidentialProtocolId": 1,
         "currentBatchId": 80,

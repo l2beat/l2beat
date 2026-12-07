@@ -26,6 +26,7 @@
           "eth:0x403F4d4958409480502CdC78a54cE1B67263C17a",
           "eth:0x50efF9378be47c6B53506168499783b1c287403e"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x0f8eb27939d8e0595e7cc493a40b145f31803628460538623d3988094d1a63f9",
         "getChainId": 1,
@@ -133,6 +134,7 @@
             ["eth:0x5d0B9cE2e277Daf508528E9f6Bf6314E79e4eD2b"]
           ]
         ],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "$upgradeCount": 2,
         "registryCoordinator": "eth:0x0BAAc79acD45A023E19345c352d8a7a83C4e5656"
       },
@@ -182,6 +184,7 @@
             ["eth:0x2088435ABcB1234A9427B755931C9064C93a2595"]
           ]
         ],
+        "$precompiles": ["ecrecover", "modexp"],
         "$upgradeCount": 4,
         "blsApkRegistry": "eth:0x00A5Fd09F6CeE6AE9C8b0E5e33287F7c82880505",
         "churnApprover": "eth:0xe0550117Cb066D3b330eBd764B0d75D3BA378734",
@@ -437,6 +440,7 @@
           "eth:0x55688D9211bC00BA573A1e0672e5de050818a360",
           "eth:0x68bbBD6c18B0bc1B563489A13a398345E9da23d0"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x6b43785a4eaebc9e965616031ecf6185396cf6e42ef9b1892cca81fe3a655fc2",
         "getChainId": 1,
@@ -530,6 +534,7 @@
           "eth:0xA4f7168cEa82877B23Bc55a7fd7557D546F4dD31",
           "eth:0x542aC639c0DeF0a468aed462B474FF9B7858Bd7E"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xb275f718748b2886efc03d27cd8cea3aea053abbff55bedb1c9cadbd3e792da7",
         "getChainId": 1,
@@ -592,6 +597,7 @@
       "sinceBlock": 23751593,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "certVersion": 3,
         "eigenDASignatureVerifier": "eth:0x870679E138bCdf293b7Ff14dD44b70FC97e12fc0",
         "eigenDAThresholdRegistry": "eth:0xdb4c89956eEa6F606135E7d366322F2bDE609F15",
@@ -826,6 +832,7 @@
             ["eth:0xae448D008B6F69033AfdA361b46b36C472B6FEE0"]
           ]
         ],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "$upgradeCount": 7,
         "avsDirectory": "eth:0x135DDa560e946695d6f155dACaFC6f1F25C1F5AF",
         "batchConfirmers": [
@@ -1079,6 +1086,7 @@
       "sinceBlock": 25554030,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "certVersion": 3,
         "eigenDASignatureVerifier": "eth:0x870679E138bCdf293b7Ff14dD44b70FC97e12fc0",
         "eigenDAThresholdRegistry": "eth:0xdb4c89956eEa6F606135E7d366322F2bDE609F15",

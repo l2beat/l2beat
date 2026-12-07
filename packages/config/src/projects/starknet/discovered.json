@@ -26,6 +26,7 @@
           "eth:0xCe958D997F4a5824D4d503A128216322C6C223a0",
           "eth:0x64F4396bb0669C72858Cc50C779b48EB25F45770"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x07112ea70e3b813e71d47e25500e17035517d3b51bd3c8d3500ccf54424e8f00",
         "getChainId": 1,
@@ -294,6 +295,7 @@
           "eth:0x7A3a1bE19470919318aAD57ba162891a97e2982E",
           "eth:0xFf713991196F8a9D6838bA82C9Bb3579F8Cc0D90"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 9,
         "domainSeparator": "0x57c92b54a26f77d6d8a90326482dd0afa6ca56b256379816d5018bb22e629ac4",
         "getChainId": 1,
@@ -388,6 +390,7 @@
             ["eth:0xE0D1fab527A85D955d4c05323250367E61bA3f18"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 9,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -586,6 +589,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -733,6 +737,7 @@
           "eth:0x59232aC80E6d403b6381393e52f4665ECA328558",
           "eth:0x35FD2dD14D96Ed455356B892cd4b2fCdc7F44a7b"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xfb9e6f08849613661213b07b88f684c3e7df02a1757b854698a5ef7b4d584893",
         "getChainId": 1,
@@ -786,6 +791,7 @@
           "eth:0x64F4396bb0669C72858Cc50C779b48EB25F45770",
           "eth:0x59232aC80E6d403b6381393e52f4665ECA328558"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xfbf46e0cae4a0b01c142fd1c393d4058f5af0efa75d9b1a23dee605fdb7aaf81",
         "getChainId": 1,
@@ -829,6 +835,7 @@
             ["eth:0xf39d314C5aD7DC88958116dfA7d5ac095d563Aff"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -993,6 +1000,7 @@
             ["eth:0x205Fef0daB48D83CbA6888C5F050FeE36C4762B7"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1162,6 +1170,7 @@
             ["eth:0x95ff25A59Dc9c5A41cF0709dc916041E5dC7fd95"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 8,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1342,6 +1351,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 8,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1493,6 +1503,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1697,6 +1708,7 @@
             ["eth:0x73352C6228Ec1DCf737973Db9822bB8e8a465c99"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 12,
         "aggregatorHashMapped": "1050253032170513549151251823521174837478197699740478552102884446098263561922",
         "aggregatorProgramHash": "1050253032170513549151251823521174837478197699740478552102884446098263561922",
@@ -1954,6 +1966,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 8,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2119,6 +2132,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2257,6 +2271,7 @@
           "eth:0x69638e337cdF22D68cAf227A0EE72B6ED1d89CAA",
           "eth:0x6F8d3549eAA993755A99536566A4849B78517969"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xdc475150706c6add9216743483f35c0f1de46c05dcde4d358f03c48431601849",
         "getChainId": 1,
@@ -2305,6 +2320,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2450,6 +2466,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2595,6 +2612,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2734,6 +2752,7 @@
             ["eth:0xf39d314C5aD7DC88958116dfA7d5ac095d563Aff"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -2913,6 +2932,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 8,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -3065,6 +3085,7 @@
           "eth:0x7A3a1bE19470919318aAD57ba162891a97e2982E",
           "eth:0xFf713991196F8a9D6838bA82C9Bb3579F8Cc0D90"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xe85d553f958271e75f38effa1ab215f496d978b6ecb4e90080d0beaf23037529",
         "getChainId": 1,
@@ -3113,6 +3134,7 @@
             ["eth:0x6ad74D4B79A06A492C288eF66Ef868Dd981fdC85"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -4576,7 +4598,7 @@
   "usedBlockNumbers": { "ethereum": 26204307 },
   "permissionsConfigHash": "0x697d0b332fae1a3cbced06381dc100664e446dce38233653ca4fcd724e13f8f6",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x55ea05f7815e6a5ee9fc317fca979b081994720f95bea922d0655ad38ba6618f"
+    "shared-sharp-verifier": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056"
   },
   "permissions": {
     "eth:0x015277f49d5dD035A5F3Ce34aD5eBfDBaCA0C6Ec": {

@@ -1,3 +1,64 @@
+Generated with discovered.json: 0xf9a2892eda818031d53d2198783ea68572d6cd8e
+
+# Diff at Mon, 07 Dec 2026 10:11:10 GMT:
+
+- id: bd250544
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1743926099
+- current timestamp: 1743926099
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1743926099 (main branch discovery), not current.
+
+```diff
+    contract Challenge (eth:0x1c1271bEE8556918092dA9238FcC77ee8be4b5Cd) [lightlink/Challenge] {
+    +++ description: Allows to challenge block headers. Each challenge requires the payment of a challenger fee. DA challenges are enabled: false. Header challenges are enabled: true. L2 Header challenges are enabled: false.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract ChainOracle (eth:0x2fbD45A4B57379492450c3D5a8fdcaD68336DB04) [lightlink/ChainOracle] {
+    +++ description: Used to challenge L2 block headers. If L2 block header challenges are inactive, this contract is not used.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract L1BridgeRegistry (eth:0x624631881655a310adcF0d1336658Cc977609b72) [lightlink/L1BridgeRegistry] {
+    +++ description: The L1BridgeRegistry contract is used to store the address of the LightLink multisig and the address and voting power of the validators managing the bridge.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract L1ERC20Predicate (eth:0x63105ee97BfB22Dfe23033b3b14A4F8FED121ee9) [lightlink/L1ERC20Predicate] {
+    +++ description: ERC20 token escrow contract. It is validated by external validators, according to the L1BridgeRegistry values.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Lightlink Multisig 2 (eth:0x8D43A0d17F9883ED0b2Ddf89761d3cc74a5fC6C7) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x8f1118bf1440aabe7996b028b4ec572bac3b75f1
 
 # Diff at Mon, 07 Dec 2026 08:29:38 GMT:
