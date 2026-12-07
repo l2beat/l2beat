@@ -10,33 +10,7 @@ import {
   SWAP16,
 } from './evmOpcodes'
 
-export type PrecompileName =
-  | 'ecrecover'
-  | 'modexp'
-  | 'bn254Add'
-  | 'bn254Mul'
-  | 'bn254Pairing'
-  | 'kzgPointEvaluation'
-  | 'bls12G1Add'
-  | 'bls12G1Msm'
-  | 'bls12G2Add'
-  | 'bls12G2Msm'
-  | 'bls12PairingCheck'
-  | 'bls12MapFpToG1'
-  | 'bls12MapFp2ToG2'
-  | 'p256Verify'
-
-export interface PrecompileCall {
-  precompile: PrecompileName
-  pc: number
-}
-
-export interface PrecompileCalls {
-  calls: PrecompileCall[]
-  complete: boolean
-}
-
-const PRECOMPILES = new Map<bigint, PrecompileName>([
+const PRECOMPILE_ADDRESSES = [
   [0x01n, 'ecrecover'],
   [0x05n, 'modexp'],
   [0x06n, 'bn254Add'],
@@ -51,7 +25,21 @@ const PRECOMPILES = new Map<bigint, PrecompileName>([
   [0x10n, 'bls12MapFpToG1'],
   [0x11n, 'bls12MapFp2ToG2'],
   [0x100n, 'p256Verify'],
-])
+] as const
+
+export type PrecompileName = (typeof PRECOMPILE_ADDRESSES)[number][1]
+
+const PRECOMPILES = new Map<bigint, PrecompileName>(PRECOMPILE_ADDRESSES)
+
+export interface PrecompileCall {
+  precompile: PrecompileName
+  pc: number
+}
+
+export interface PrecompileCalls {
+  calls: PrecompileCall[]
+  complete: boolean
+}
 
 const STATES_MAX = 100_000
 const STACK_SIZE_MAX = 1024
@@ -97,7 +85,8 @@ export function findPrecompileCalls(
       continue
     }
     if (seen.size >= statesMax) {
-      return { calls: sortCalls(calls), complete: false }
+      complete = false
+      break
     }
     seen.add(key)
 
@@ -110,7 +99,10 @@ export function findPrecompileCalls(
       complete = false
     }
   }
-  return { calls: sortCalls(calls), complete }
+  const sortedCalls = [...calls.values()].sort(
+    (a, b) => a.pc - b.pc || a.precompile.localeCompare(b.precompile),
+  )
+  return { calls: sortedCalls, complete }
 }
 
 function decode(code: Uint8Array): Program {
@@ -171,12 +163,6 @@ function isDeepRecursion(program: Program, stack: Value[]): boolean {
     repeats.set(value, count)
   }
   return false
-}
-
-function sortCalls(calls: Map<string, PrecompileCall>): PrecompileCall[] {
-  return [...calls.values()].sort(
-    (a, b) => a.pc - b.pc || a.precompile.localeCompare(b.precompile),
-  )
 }
 
 interface BlockResult {
