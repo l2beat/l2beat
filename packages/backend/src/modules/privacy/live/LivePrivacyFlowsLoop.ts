@@ -29,11 +29,17 @@ export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
 const HOURS_READ = 12
 
 /**
- * How many single flows to keep of each project and direction. A shared limit
+ * How many single flows to keep at least of each project and direction. A shared limit
  * would let a rush of withdrawals push out every deposit, or a project the page
  * leaves out push out the ones it shows.
  */
 const RECENT_LIMIT = 50
+
+/**
+ * Before the current hour, how many hours to keep every flow of. The hourly
+ * indexer is usually done with older ones, so a list can go on with its rows.
+ */
+const RECENT_WHOLE_HOURS = 2
 
 type GetPrice = (priceId: string, hour: UnixTime) => number
 
@@ -189,6 +195,9 @@ function getRecent(
   flows: ExtractedPrivacyFlow[],
   getPrice: GetPrice,
 ): LivePrivacyFlows['recent'] {
+  const wholeFrom =
+    UnixTime.toStartOf(UnixTime.now(), 'hour') -
+    RECENT_WHOLE_HOURS * UnixTime.HOUR
   const kept = new Map<string, number>()
   return [...flows]
     .sort(
@@ -201,7 +210,7 @@ function getRecent(
       const key = `${projectId}:${direction}`
       const count = (kept.get(key) ?? 0) + 1
       kept.set(key, count)
-      return count <= RECENT_LIMIT
+      return count <= RECENT_LIMIT || flow.timestamp >= wholeFrom
     })
     .map((flow) => {
       const { projectId, bucketId, direction, priceId } =

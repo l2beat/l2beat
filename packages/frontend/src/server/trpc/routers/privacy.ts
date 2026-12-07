@@ -1,3 +1,7 @@
+import {
+  Bn254FlowsPageParams,
+  getBn254FlowsPage,
+} from '~/server/features/privacy/bn254-flows/getBn254FlowsPage'
 import { getLiveBn254Tracker } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import {
   getPrivacyAnonymitySetChart,
@@ -16,5 +20,8 @@ export const privacyRouter = router({
   flowsChart: procedure
     .input(PrivacyFlowsChartParams)
     .query(({ input }) => getPrivacyFlowsChart(input)),
+  bn254FlowsPage: procedure
+    .input(Bn254FlowsPageParams)
+    .query(({ input }) => getBn254FlowsPage(input)),
   liveBn254Tracker: procedure.query(() => getLiveBn254Tracker()),
 })

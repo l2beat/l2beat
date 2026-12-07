@@ -49,3 +49,8 @@ const COMPACT_USD = new Intl.NumberFormat('en-US', {
 export function formatRoundUsd(value: number) {
   return COMPACT_USD.format(value)
 }
+
+/** For a flow of the live data, which is all from Ethereum. */
+export function getEtherscanUrl({ txHash }: RecentBn254Flow) {
+  return `https://etherscan.io/tx/${txHash}`
+}

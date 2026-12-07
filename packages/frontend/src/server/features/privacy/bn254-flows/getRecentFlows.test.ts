@@ -4,7 +4,7 @@ import { getRecentFlows, getRecentFlowsFrom } from './getRecentFlows'
 
 // On a full minute
 const HEAD = 600_000
-const SYMBOLS = { 'a-eth': 'ETH', 'b-dai': 'DAI' }
+const TOKENS = { 'a-eth': { symbol: 'ETH' }, 'b-dai': { symbol: 'DAI' } }
 
 describe(getRecentFlows.name, () => {
   it('names the token of each flow, for the given protocols only', () => {
@@ -15,7 +15,7 @@ describe(getRecentFlows.name, () => {
         flow({ projectId: 'a', bucketId: 'unknown', txHash: '0x3' }),
       ]),
       ['a'],
-      SYMBOLS,
+      TOKENS,
     )
 
     expect(result?.map((f) => [f.protocolId, f.symbol, f.txHash])).toEqual([
@@ -30,7 +30,7 @@ describe(getRecentFlows.name, () => {
         flow({ direction: 'deposit' }),
       ]),
       ['a'],
-      SYMBOLS,
+      TOKENS,
     )
 
     expect(result?.length).toEqual(4)
@@ -46,14 +46,14 @@ describe(getRecentFlows.name, () => {
         flow({ timestamp: HEAD - 31 * 60 }),
       ]),
       ['a'],
-      SYMBOLS,
+      TOKENS,
     )
 
     expect(result?.length).toEqual(61)
   })
 
   it('is undefined for a snapshot without single flows', () => {
-    expect(getRecentFlows(snapshot(undefined), ['a'], SYMBOLS)).toEqual(
+    expect(getRecentFlows(snapshot(undefined), ['a'], TOKENS)).toEqual(
       undefined,
     )
   })

@@ -180,6 +180,7 @@ export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,
+  PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'

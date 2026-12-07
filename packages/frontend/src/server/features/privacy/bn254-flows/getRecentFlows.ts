@@ -26,18 +26,28 @@ export interface RecentBn254Flow {
 export function getRecentFlows(
   snapshot: LivePrivacyFlows,
   protocolIds: string[],
-  symbolByBucketId: Record<string, string>,
+  tokenByBucketId: Record<string, { symbol: string }>,
 ): RecentBn254Flow[] | undefined {
   const chartFrom =
     UnixTime.toStartOf(snapshot.head.timestamp, 'minute') -
     BN254_RECENT_MINUTES * UnixTime.MINUTE
   const left = { deposit: BN254_RECENT_ROWS, withdrawal: BN254_RECENT_ROWS }
-  return snapshot.recent?.flatMap(({ projectId, bucketId, ...flow }) => {
-    const symbol = symbolByBucketId[bucketId]
+  return getListedFlows(snapshot, protocolIds, tokenByBucketId)?.filter(
+    (flow) => left[flow.direction]-- > 0 || flow.timestamp >= chartFrom,
+  )
+}
+
+/** Every flow of the given protocols in the snapshot, newest first. */
+export function getListedFlows(
+  { recent }: LivePrivacyFlows,
+  protocolIds: string[],
+  tokenByBucketId: Record<string, { symbol: string }>,
+): RecentBn254Flow[] | undefined {
+  return recent?.flatMap(({ projectId, bucketId, ...flow }) => {
+    const token = tokenByBucketId[bucketId]
     // The backend can know a bucket before the website does.
-    if (!protocolIds.includes(projectId) || symbol === undefined) return []
-    if (left[flow.direction]-- <= 0 && flow.timestamp < chartFrom) return []
-    return { ...flow, protocolId: projectId, symbol }
+    if (!protocolIds.includes(projectId) || !token) return []
+    return { ...flow, protocolId: projectId, symbol: token.symbol }
   })
 }
 

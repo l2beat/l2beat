@@ -7,7 +7,12 @@ import { CustomLink } from '~/components/link/CustomLink'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
 import { parseTimestamp } from '~/utils/dates'
-import { formatCount, formatTokens, formatUsd } from '../../formatFigures'
+import {
+  formatCount,
+  formatTokens,
+  formatUsd,
+  getEtherscanUrl,
+} from '../../formatFigures'
 import { DirectionSwatch } from './DirectionSwatch'
 import { type FlowColumn, getFlowKey } from './flowMinutes'
 
@@ -112,8 +117,6 @@ function ProtocolIcon({ protocol }: { protocol: Bn254Protocol | undefined }) {
 
 function FlowLink({ flow }: { flow: RecentBn254Flow }) {
   return (
-    <CustomLink href={`https://etherscan.io/tx/${flow.txHash}`}>
-      {formatTokens(flow)}
-    </CustomLink>
+    <CustomLink href={getEtherscanUrl(flow)}>{formatTokens(flow)}</CustomLink>
   )
 }
