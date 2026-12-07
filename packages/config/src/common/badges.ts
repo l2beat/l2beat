@@ -688,7 +688,7 @@ export const badges = [
     type: BadgeType.Other,
     name: 'Espresso Preconfs',
     description:
-      'The project integrates with Espresso preconfirmations. Its blocks are published to Espresso Network, and a component running in a Trusted Execution Environment (TEE), either the batch poster or a separate service, verifies that only Espresso-validated batches reach the host chain.',
+      'The project integrates with Espresso preconfirmations. Its blocks are published to Espresso Network, and a component running in a Trusted Execution Environment (TEE), either the batch poster or a separate service, checks batches against the blocks Espresso Network finalized before they are posted to the host chain.',
     action: {
       type: 'scalingFilter',
       id: 'other',

@@ -13,9 +13,18 @@ describe(getOpStackBondScalingFactor.name, () => {
 
 describe(getOpStackFullDisputeGameBondCostEther.name, () => {
   it('includes bonded claims from depth 0 through the maximum depth', () => {
-    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(73)
+    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(
+      0.08 * 1e18,
+      73,
+    )
 
     expect(fullPathCostEther.toFixed(2)).toEqual('691.23')
+  })
+
+  it('charges the gas-scheduled move bonds when the init bond is zero', () => {
+    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(0, 73)
+
+    expect(fullPathCostEther.toFixed(2)).toEqual('691.15')
   })
 })
 

@@ -1409,7 +1409,7 @@ export function describeOPFP({
   )
 
   const permissionlessGameFullCostEther =
-    getOpStackFullDisputeGameBondCostEther(gameMaxDepth)
+    getOpStackFullDisputeGameBondCostEther(disputeGameBonds, gameMaxDepth)
 
   return {
     description: readMarkdown('templates/opStack/opfpDescription.md', {
