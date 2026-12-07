@@ -8,6 +8,7 @@ import {
   NO_FLOWS,
 } from './bn254Stats'
 import type { Bn254Protocol, Bn254Tracker } from './getBn254Tracker'
+import { getRecentFlows, type RecentBn254Flow } from './getRecentFlows'
 
 export interface LiveBn254Hour extends Bn254Flows {
   hour: number
@@ -25,6 +26,8 @@ export interface LiveBn254Tracker extends Bn254Tracker {
    * included, for the charts. The last hour is still running.
    */
   flowHours: LiveBn254Hour[]
+  /** The live protocols' newest single flows, for the list. */
+  recentFlows: RecentBn254Flow[] | undefined
 }
 
 /**
@@ -44,6 +47,7 @@ export function addLiveFlows(
   snapshot: LivePrivacyFlows,
   /** The prices of the tokens counted in each protocol's value secured. */
   valuePriceIds: Record<string, string[]>,
+  symbolByBucketId: Record<string, string>,
 ): LiveBn254Tracker | undefined {
   const { tvsTimestamp, flowsUntil } = hourly
   if (
@@ -84,6 +88,9 @@ export function addLiveFlows(
   })
   if (hourlyProtocolIds.length === protocols.length) return undefined
 
+  const liveProtocolIds = protocols
+    .map((p) => p.id)
+    .filter((id) => !hourlyProtocolIds.includes(id))
   return {
     ...hourly,
     protocols,
@@ -91,12 +98,8 @@ export function addLiveFlows(
     head: snapshot.head,
     tvsTimestamp,
     hourlyProtocolIds,
-    flowHours: getFlowHours(
-      snapshot,
-      protocols
-        .map((p) => p.id)
-        .filter((id) => !hourlyProtocolIds.includes(id)),
-    ),
+    flowHours: getFlowHours(snapshot, liveProtocolIds),
+    recentFlows: getRecentFlows(snapshot, liveProtocolIds, symbolByBucketId),
   }
 }
 

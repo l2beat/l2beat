@@ -80,6 +80,20 @@ export function getLiveFreshnessNote({
   ].join(' ')
 }
 
+/** What the list of recent flows has, and whose it lacks. */
+export function getRecentFlowsNote({
+  protocols,
+  hourlyProtocolIds,
+}: LiveBn254Tracker) {
+  const missing = getNames(protocols, (p) => hourlyProtocolIds.includes(p.id))
+  return [
+    'Newest first, read from Ethereum as blocks arrive, for the tokens we index. A row can still disappear when Ethereum replaces a block.',
+    ...(missing
+      ? [`Not included: ${missing}, as we have no live data for them.`]
+      : []),
+  ].join(' ')
+}
+
 function getMissingValueNote(protocols: Bn254Protocol[]) {
   const names = getNames(protocols, (p) => p.valueSecured === undefined)
   return names ? [`Value leaves out ${names}: no data.`] : []

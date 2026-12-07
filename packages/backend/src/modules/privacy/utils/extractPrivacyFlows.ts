@@ -46,8 +46,11 @@ export function getPrivacyFlowValueUsd(
   flow: ExtractedPrivacyFlow,
   priceUsd: number,
 ): number {
-  const { decimals } = flow.configuration.properties
-  return bigintToFloat(flow.amount, decimals) * priceUsd
+  return getPrivacyFlowTokenAmount(flow) * priceUsd
+}
+
+export function getPrivacyFlowTokenAmount(flow: ExtractedPrivacyFlow): number {
+  return bigintToFloat(flow.amount, flow.configuration.properties.decimals)
 }
 
 // Splits the bigint into whole/fractional parts before casting to Number to

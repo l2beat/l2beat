@@ -52,7 +52,8 @@ describe(LivePrivacyFlowsLoop.name, () => {
       1000,
     ])
     const hour = { projectId: 'project', priceId: 'ethereum' }
-    expect(read()).toEqual({
+    const { recent: _, ...snapshot } = read()
+    expect(snapshot).toEqual({
       from: FROM,
       head: { number: 1000, timestamp: NOW - 12 },
       projectIds: ['project'],
@@ -76,6 +77,59 @@ describe(LivePrivacyFlowsLoop.name, () => {
         },
       ],
     })
+  })
+
+  it('keeps the newest flows one by one, with their amount and value', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: WITHDRAWAL, timestamp: FROM - 1 }),
+        log({ topic: DEPOSIT, timestamp: HOUR - 10 }),
+        log({ topic: WITHDRAWAL, timestamp: HOUR + 10 }),
+      ],
+    })
+
+    await loop.run()
+
+    expect(read().recent).toEqual([
+      {
+        projectId: 'project',
+        bucketId: 'bucket',
+        direction: 'withdrawal',
+        timestamp: HOUR + 10,
+        txHash: `0x${HOUR + 10}`,
+        logIndex: expect.a(Number),
+        amount: 1,
+        valueUsd: 2000,
+      },
+      {
+        projectId: 'project',
+        bucketId: 'bucket',
+        direction: 'deposit',
+        timestamp: HOUR - 10,
+        txHash: `0x${HOUR - 10}`,
+        logIndex: expect.a(Number),
+        amount: 1,
+        valueUsd: 2000,
+      },
+    ])
+  })
+
+  it('keeps an older deposit however many withdrawals follow it', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: DEPOSIT, timestamp: HOUR }),
+        ...Array.from({ length: 150 }, (_, i) =>
+          log({ topic: WITHDRAWAL, timestamp: HOUR + 1 + i }),
+        ),
+      ],
+    })
+
+    await loop.run()
+
+    const recent = read().recent ?? []
+    expect(recent.length).toEqual(51)
+    expect(recent[0]?.timestamp).toEqual(HOUR + 150)
+    expect(recent.at(-1)?.direction).toEqual('deposit')
   })
 
   it('drops the flows of a replaced block and reads again only what it has not seen', async () => {
