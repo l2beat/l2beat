@@ -14,7 +14,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it in Apple's, Google's or 1Password's passkey manager, in the Proton Pass browser extension, in Samsung Pass on Samsung's own Android phones, in Windows Hello on Windows 11, where it stays on that computer only, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept.
+Accounts sign with a passkey. The released wallet creates it in Apple's, Google's or 1Password's passkey manager, in Proton Pass through its browser extension or phone app, in Samsung Pass on Samsung's own Android phones, in Windows Hello on Windows 11, where it stays on that computer only, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept.
 
 ### App
 

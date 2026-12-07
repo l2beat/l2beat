@@ -73,7 +73,7 @@ export const HARDCODED = {
     MAX_DEPOSIT_CALLDATA_BYTES: 120_000,
     // These amounts are literals in FaultDisputeGame.getRequiredBond().
     // Together with the discovered maxGameDepth, they define the bond of every
-    // move: the root claim costs base gas * base fee, and each depth multiplies it.
+    // move from depth 1; the root claim posts the factory's init bond instead.
     // https://specs.optimism.io/fault-proof/stage-one/bond-incentives.html#bond-scaling
     FAULT_PROOF_BASE_GAS_CHARGED: 400_000,
     FAULT_PROOF_HIGH_GAS_CHARGED: 300_000_000,
