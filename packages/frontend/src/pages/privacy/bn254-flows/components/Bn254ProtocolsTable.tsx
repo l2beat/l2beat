@@ -5,7 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
-import { RollingNumber } from '~/components/RollingNumber'
+import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
   TableBody,
@@ -16,6 +16,12 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import { TableLink } from '~/components/table/TableLink'
+import { stickyTableColumnRowProps } from '~/components/table/useStickyTableHeader'
+import {
+  getLeftPinnedCellStyles,
+  NOT_A_FOOTER_PROPS,
+  PINNED_CELL_ATTRIBUTE,
+} from '~/components/table/utils/commonPinningStyles'
 import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stats'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { cn } from '~/utils/cn'
@@ -28,6 +34,55 @@ import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
 import { formatCount, formatNetFlow, formatUsd } from '../formatFigures'
+import { Bn254Number } from './Bn254Number'
+
+/**
+ * The names stay put while a phone scrolls the figures sideways, so every
+ * figure keeps its protocol beside it.
+ */
+const PINNED_COLUMN_PROPS = {
+  style: getLeftPinnedCellStyles(0, 0, true),
+  className: 'bg-surface-primary',
+  ...NOT_A_FOOTER_PROPS,
+}
+
+const PINNED_HEAD_PROPS = {
+  ...PINNED_COLUMN_PROPS,
+  // Starts where the logos below it start.
+  className: 'bg-surface-primary first:pl-3',
+  [PINNED_CELL_ATTRIBUTE]: '',
+}
+
+const COLUMNS: {
+  label: string
+  align?: 'right' | 'center'
+  tooltip?: string
+}[] = [
+  { label: 'Protocol' },
+  {
+    label: 'Value secured',
+    align: 'right',
+    tooltip: 'Value the protocol holds, in USD.',
+  },
+  { label: 'Net flow', align: 'right', tooltip: NET_FLOW_DESCRIPTION },
+  {
+    label: 'Withdrawn',
+    align: 'right',
+    tooltip:
+      'Value withdrawn since the advisory, for the tokens we index in the protocol.',
+  },
+  {
+    label: 'Deposited',
+    align: 'right',
+    tooltip:
+      'Value deposited since the advisory, for the tokens we index in the protocol.',
+  },
+  {
+    label: 'Onchain exit',
+    align: 'center',
+    tooltip: `Onchain exit window. ${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}`,
+  },
+]
 
 export function Bn254ProtocolsTable({
   protocols,
@@ -38,43 +93,37 @@ export function Bn254ProtocolsTable({
   hourlyProtocolIds?: string[]
 }) {
   return (
-    <Table>
-      <TableHeader>
-        <TableHeaderRow>
-          <TableHead>Protocol</TableHead>
-          <TableHead
-            align="right"
-            tooltip="Value the protocol holds now, in USD."
-          >
-            Value secured
-          </TableHead>
-          <TableHead align="right" tooltip={NET_FLOW_DESCRIPTION}>
-            Net flow
-          </TableHead>
-          <TableHead
-            align="right"
-            tooltip="Value withdrawn since the advisory, for the tokens we index in the protocol."
-          >
-            Withdrawn
-          </TableHead>
-          <TableHead
-            align="right"
-            tooltip="Value deposited since the advisory, for the tokens we index in the protocol."
-          >
-            Deposited
-          </TableHead>
-          <TableHead
-            align="center"
-            tooltip={`Onchain exit window. ${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}`}
-          >
-            Exit window
-          </TableHead>
-        </TableHeaderRow>
-      </TableHeader>
+    <Table
+      stickyHeader
+      header={
+        <>
+          {/* One per column: the sticky header copy takes its widths from these. */}
+          <colgroup>
+            {COLUMNS.map((column) => (
+              <col key={column.label} />
+            ))}
+          </colgroup>
+          <TableHeader>
+            <TableHeaderRow {...stickyTableColumnRowProps}>
+              {COLUMNS.map(({ label, ...column }, index) => (
+                <TableHead
+                  key={label}
+                  {...column}
+                  {...(index === 0 && PINNED_HEAD_PROPS)}
+                >
+                  {label}
+                </TableHead>
+              ))}
+            </TableHeaderRow>
+            <BasicTableHeaderDividerRow />
+          </TableHeader>
+        </>
+      }
+    >
       <TableBody>
         {protocols.map((protocol) => (
           <TableRow key={protocol.id} highlightId={undefined}>
-            <TableCell>
+            <TableCell {...PINNED_COLUMN_PROPS}>
               <TableLink href={protocol.href}>
                 <span className="flex items-center gap-2">
                   <img
@@ -97,15 +146,12 @@ export function Bn254ProtocolsTable({
             </TableCell>
             <TableCell align="right" className="font-bold tabular-nums">
               {protocol.valueSecured !== undefined ? (
-                <RollingNumber
-                  value={protocol.valueSecured}
-                  format={formatUsd}
-                />
+                <Bn254Number value={protocol.valueSecured} format={formatUsd} />
               ) : (
                 <NoDataBadge />
               )}
             </TableCell>
-            <TableCell align="right" className="tabular-nums">
+            <TableCell align="right" className="font-medium tabular-nums">
               <FlowCell flows={protocol.flows}>
                 {(flows) => <NetFlow flows={flows} />}
               </FlowCell>
@@ -183,7 +229,7 @@ function FlowCell({
 }) {
   if (typeof flows === 'object') return children(flows)
   return (
-    <span className="text-secondary">
+    <span className="font-normal text-secondary">
       {flows === 'notIndexed' ? 'Not indexed' : AWAITING_DATA}
     </span>
   )
@@ -200,9 +246,13 @@ function FlowFigure({
 }) {
   return (
     <span className="inline-flex flex-col items-end">
-      <RollingNumber value={usd} format={formatUsd} />
-      <span className="text-secondary text-xs">
-        <RollingNumber value={count} format={formatCount} />{' '}
+      <Bn254Number
+        value={usd}
+        format={formatUsd}
+        className="font-medium leading-[15px] md:leading-[1.2]"
+      />
+      <span className="text-label-value-13 text-secondary leading-4">
+        <Bn254Number value={count} format={formatCount} />{' '}
         {count === 1 ? unit : `${unit}s`}
       </span>
     </span>
@@ -214,7 +264,7 @@ export function NetFlow({ flows }: { flows: Bn254Flows }) {
   const value = flows.depositsUsd - flows.withdrawalsUsd
   const isZero = formatNetFlow(value) === formatUsd(0)
   return (
-    <RollingNumber
+    <Bn254Number
       value={value}
       format={formatNetFlow}
       className={cn(!isZero && (value < 0 ? 'text-positive' : 'text-negative'))}

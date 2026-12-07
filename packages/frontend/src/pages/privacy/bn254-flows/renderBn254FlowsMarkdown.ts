@@ -14,6 +14,7 @@ import {
 import {
   BN254_FLOWS_DATA_NOTES,
   BN254_FLOWS_SCOPE,
+  BN254_FLOWS_SUBJECT,
   getFreshnessNote,
 } from './bn254FlowsCopy'
 
@@ -27,7 +28,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
     '',
     `Advisory (${formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}): ${BN254_ADVISORY.summary} ${BN254_ADVISORY.url}`,
     '',
-    BN254_FLOWS_SCOPE,
+    `${BN254_FLOWS_SCOPE} ${BN254_FLOWS_SUBJECT}`,
     '',
     '## Totals',
     '',
@@ -35,7 +36,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
 
   const awaiting = AWAITING_DATA.toLowerCase()
   lines.push(
-    `- Value secured now: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
+    `- Value secured: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
     `- Net flow since advisory: ${flows ? formatNetFlow(flows) : awaiting}`,
     `- Withdrawn since advisory: ${flows ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals` : awaiting}`,
     `- Deposited since advisory: ${flows ? `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits` : awaiting}`,

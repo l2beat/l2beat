@@ -19,7 +19,8 @@ export function Bn254WarningCard({
   return (
     <PrimaryCard
       className={cn(
-        'flex gap-3 bg-[color-mix(in_srgb,var(--surface-warning)_22%,var(--surface-primary))]',
+        // Tints light enough for the eyebrow and the link to read on them.
+        'flex gap-3 bg-[color-mix(in_srgb,var(--surface-warning)_20%,var(--surface-primary))] dark:bg-[color-mix(in_srgb,var(--surface-warning)_16%,var(--surface-primary))]',
         className,
       )}
     >

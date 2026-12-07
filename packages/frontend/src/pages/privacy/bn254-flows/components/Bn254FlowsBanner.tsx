@@ -19,8 +19,8 @@ export function Bn254FlowsBanner({ className }: { className?: string }) {
         dateMode="date"
         className="group relative pr-18 md:pr-20"
       >
-        <span className="font-semibold text-heading-18 underline-offset-4 group-hover:underline md:text-heading-20">
-          Track what BN254 privacy protocols hold since the advisory
+        <span className="font-semibold text-heading-18 underline-offset-[0.3em] group-hover:underline md:text-heading-20">
+          Track flows in BN254 privacy protocols since the advisory
         </span>
         <span className="-translate-y-1/2 absolute top-1/2 right-4 grid size-10 place-items-center rounded-full bg-warning/15 transition-colors group-hover:bg-warning/25 md:right-6">
           <ArrowRightIcon className="size-4 fill-current" />

@@ -24,7 +24,7 @@ export function Bn254FlowsPage({
     <AppLayout {...props}>
       <HydrationBoundary state={queryState}>
         <SideNavLayout>
-          <MainPageHeader description="Value held by privacy protocols that verify BN254 proofs, and what has moved in and out since the advisory.">
+          <MainPageHeader description="What BN254 privacy protocols hold, and what moved in or out since the advisory.">
             BN254 flows
           </MainPageHeader>
           <div className="max-md:mt-4">
