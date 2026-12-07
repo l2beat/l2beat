@@ -30,6 +30,7 @@ const PRECOMPILE_ADDRESSES = [
 export type PrecompileName = (typeof PRECOMPILE_ADDRESSES)[number][1]
 
 const PRECOMPILES = new Map<bigint, PrecompileName>(PRECOMPILE_ADDRESSES)
+const PRECOMPILE_ADDRESS_MAX = 0x100n
 
 export interface PrecompileCall {
   precompile: PrecompileName
@@ -56,6 +57,7 @@ interface State {
 
 interface Program {
   code: Uint8Array
+  codeSize: bigint
   pushValues: Value[]
   isJumpdest: Uint8Array
 }
@@ -76,12 +78,12 @@ export function findPrecompileCalls(
     if (state.stack.length > STACK_SIZE_MAX) {
       continue
     }
-    if (isDeepRecursion(program, state.stack)) {
-      complete = false
-      continue
-    }
     const key = stateKey(program, state)
     if (seen.has(key)) {
+      continue
+    }
+    if (isDeepRecursion(program, state.stack)) {
+      complete = false
       continue
     }
     if (seen.size >= statesMax) {
@@ -124,24 +126,24 @@ function decode(code: Uint8Array): Program {
       pc += size
     }
   }
-  return { code, pushValues, isJumpdest }
+  return { code, codeSize: BigInt(code.length), pushValues, isJumpdest }
 }
 
 function isJumpTarget(program: Program, value: Value): value is bigint {
   return (
     value !== undefined &&
-    value < BigInt(program.code.length) &&
+    value < program.codeSize &&
     program.isJumpdest[Number(value)] === 1
   )
 }
 
 function stateKey(program: Program, state: State): string {
-  let key = `${state.pc}:`
-  for (const value of state.stack) {
+  let key = `${state.pc}:${state.stack.length}`
+  for (let i = 0; i < state.stack.length; i++) {
+    const value = state.stack[i]
     if (isJumpTarget(program, value) || isPrecompile(value)) {
-      key += value.toString(16)
+      key += `,${i}=${value.toString(16)}`
     }
-    key += ','
   }
   return key
 }
@@ -237,6 +239,12 @@ function isCall(op: number): boolean {
 
 function precompileAt(target: Value): PrecompileName | undefined {
   if (target === undefined) {
+    return undefined
+  }
+  if (target <= PRECOMPILE_ADDRESS_MAX) {
+    return PRECOMPILES.get(target)
+  }
+  if (target <= ADDRESS_MASK) {
     return undefined
   }
   return PRECOMPILES.get(target & ADDRESS_MASK)
