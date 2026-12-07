@@ -1,14 +1,11 @@
+import type { UnixTime } from '@l2beat/shared-pure'
 import type { NavLink } from './types'
 
-const NEW_FOR_MS = 30 * 24 * 60 * 60 * 1000
+const NEW_FOR_SECONDS = 30 * 24 * 60 * 60
 
-/**
- * Call it while rendering, not once at module load: a long-running server
- * would keep sending a badge the browser no longer draws.
- */
 export function isNewLink(
   { launchedOn }: Pick<NavLink, 'launchedOn'>,
-  now = Date.now(),
+  today: UnixTime,
 ) {
-  return !!launchedOn && now < Date.parse(launchedOn) + NEW_FOR_MS
+  return !!launchedOn && today < Date.parse(launchedOn) / 1000 + NEW_FOR_SECONDS
 }

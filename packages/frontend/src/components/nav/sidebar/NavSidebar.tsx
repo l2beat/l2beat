@@ -31,6 +31,7 @@ import { SocialLinks } from '../../SocialLinks'
 import { NavWhatsNew } from '../../whats-new/NavWhatsNew'
 import { isNewLink } from '../isNewLink'
 import { MobileNavTriggerClose } from '../mobile/MobileNavTrigger'
+import { useToday } from '../TodayContext'
 import type { NavGroup } from '../types'
 import { NewBadge, NewDot } from './NewBadge'
 
@@ -127,6 +128,7 @@ function NavGroupItem({
   small?: boolean
 }) {
   const pathname = usePathname()
+  const today = useToday()
   return (
     <SidebarGroup>
       {group.type === 'multiple' && (
@@ -162,7 +164,7 @@ function NavGroupItem({
           >
             {!small && group.icon}
             <span>{group.title}</span>
-            {isNewLink(group) && <NewBadge />}
+            {isNewLink(group, today) && <NewBadge />}
           </SidebarGroupLink>
         </SidebarGroupItem>
       )}
@@ -180,6 +182,7 @@ function NavCollapsibleItem({
   small?: boolean
 }) {
   const pathname = usePathname()
+  const today = useToday()
   const allGroupLinks = useMemo(() => group.links.flat(), [group.links])
   const isAnyLinkActive = allGroupLinks.some((link) =>
     isLinkActive({ href: link.href, pathname, exact: link.exactMatch }),
@@ -234,7 +237,9 @@ function NavCollapsibleItem({
             )}
           />
         </CollapsibleTrigger>
-        {!open && allGroupLinks.some((link) => isNewLink(link)) && <NewDot />}
+        {!open && allGroupLinks.some((link) => isNewLink(link, today)) && (
+          <NewDot />
+        )}
       </div>
       <CollapsibleContent>
         <SidebarGroupSub>
@@ -264,7 +269,7 @@ function NavCollapsibleItem({
                       onClick={closeMobileSidebar}
                     >
                       <span className="leading-tight">{item.title}</span>
-                      {isNewLink(item) && (
+                      {isNewLink(item, today) && (
                         <NewBadge
                           selected={isLinkActive({
                             href: item.href,
