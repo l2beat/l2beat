@@ -28,8 +28,8 @@ export const LivePrivacyFlows = v.object({
     }),
   ),
   /**
-   * The newest deposits and the newest withdrawals, newest first. Missing in a
-   * snapshot from a backend that does not keep them yet.
+   * Each project's newest deposits and newest withdrawals, newest first. Missing
+   * in a snapshot from a backend that does not keep them yet.
    */
   recent: v
     .array(

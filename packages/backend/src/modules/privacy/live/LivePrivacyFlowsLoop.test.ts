@@ -127,7 +127,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
     await loop.run()
 
     const recent = read().recent ?? []
-    expect(recent.length).toEqual(101)
+    expect(recent.length).toEqual(51)
     expect(recent[0]?.timestamp).toEqual(HOUR + 150)
     expect(recent.at(-1)?.direction).toEqual('deposit')
   })

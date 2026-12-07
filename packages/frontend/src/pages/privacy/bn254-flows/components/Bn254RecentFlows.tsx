@@ -67,7 +67,7 @@ export function Bn254RecentFlows({ live }: { live: LiveBn254State }) {
               ? getRecentFlowsNote(live.tracker)
               : live.status === 'loading'
                 ? 'Loading the newest flows.'
-                : 'Shown only while the figures are live.'}
+                : 'Unavailable until the figures are live again.'}
           </p>
         }
       />
@@ -182,7 +182,7 @@ function RecentFlowRow({
           >
             {time}:{seconds}
           </time>
-          <span className="text-label-value-13 text-secondary leading-4">
+          <span className="text-label-value-13 leading-4">
             {formatAge(secondsAgo)}
           </span>
         </span>
