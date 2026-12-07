@@ -13,10 +13,7 @@ describe(getOpStackBondScalingFactor.name, () => {
 
 describe(getOpStackFullDisputeGameBondCostEther.name, () => {
   it('includes bonded claims from depth 0 through the maximum depth', () => {
-    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(
-      0.08 * 1e18,
-      73,
-    )
+    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(73)
 
     expect(fullPathCostEther.toFixed(2)).toEqual('691.23')
   })

@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x5776f5d285a6e98025af475c864d8d9a257b6ae0
+
+# Diff at Mon, 07 Dec 2026 11:05:38 GMT:
+
+- id: 189d0a74
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@73779ecbff4808719c90362769f12e00c61d775c block: 1796304487
+- current timestamp: 1796304487
+
+## Description
+
+Config: the OptimisticTokenVotingPlugin description says the veto window ends at the date set when a proposal is created, and that execution unlocks the timelock period after it. It said proposals could be vetoed within the timelock period.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796304487 (main branch discovery), not current.
+
+```diff
+    contract OptimisticTokenVotingPlugin (eth:0x989E348275b659d36f8751ea1c10D146211650BE) [taiko/OptimisticTokenVotingPlugin] {
+    +++ description: An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay.
+      description:
+-        "An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay."
++        "An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay."
+    }
+```
+
 Generated with discovered.json: 0xbeb59bade8c8d4567dc60484f9de669e33be0efb
 
 # Diff at Thu, 03 Dec 2026 13:30:39 GMT:

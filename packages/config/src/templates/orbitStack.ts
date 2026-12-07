@@ -559,12 +559,17 @@ function orbitStackCommon(
           }>('SequencerInbox', 'buffer')
 
           const basis = 10000 // hardcoded in SequencerInbox
+          // The buffer never drops below its threshold and only ever shortens
+          // delayBlocks, so a threshold at or above delayBlocks leaves the bound as is.
+          const bufferCanShortenBound =
+            buffer.threshold < maxTimeVariation.delayBlocks
+          const bufferDescription = bufferCanShortenBound
+            ? ` The time bound is defined to be the minimum between ${formatSeconds(selfSequencingDelaySeconds)} and the time left in the delay buffer. The delay buffer gets replenished over time and gets consumed every time the sequencer doesn't timely process a message. Only messages processed with a delay greater than ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)} consume the buffer. The buffer is capped at ${formatSeconds(buffer.max * blockNumberOpcodeTimeSeconds)}. The replenish rate is currently set at ${formatSeconds((buffer.replenishRateInBasis / basis) * 1200)} every ${formatSeconds(1200)}. Even if the buffer is fully consumed, messages are still allowed to be delayed up to ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)}.`
+            : ` The time bound is ${formatSeconds(selfSequencingDelaySeconds)}. A delay buffer is deployed, but its threshold is not lower than this bound, so the buffer can never shorten it.`
 
           return {
             name: 'Buffered forced transactions',
-            description:
-              commonDescription +
-              ` The time bound is defined to be the minimum between ${formatSeconds(selfSequencingDelaySeconds)} and the time left in the delay buffer. The delay buffer gets replenished over time and gets consumed every time the sequencer doesn't timely process a message. Only messages processed with a delay greater than ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)} consume the buffer. The buffer is capped at ${formatSeconds(buffer.max * blockNumberOpcodeTimeSeconds)}. The replenish rate is currently set at ${formatSeconds((buffer.replenishRateInBasis / basis) * 1200)} every ${formatSeconds(1200)}. Even if the buffer is fully consumed, messages are still allowed to be delayed up to ${formatSeconds(buffer.threshold * blockNumberOpcodeTimeSeconds)}.`,
+            description: commonDescription + bufferDescription,
             references: [
               {
                 title:

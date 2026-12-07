@@ -1936,7 +1936,7 @@
         "0x565adda256d285c36f58a97eaae35d0845077481920428065b2f2c98a97d05d3"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "An optimistic governance module. Standard proposals pass and can be executed unless 10% of votable TAIKO veto them within 7d. Emergency proposals can be executed without delay.",
+      "description": "An optimistic governance module. Standard proposals pass unless 10% of votable TAIKO veto them before the veto end date set when the proposal is created. Execution then unlocks 7d after that date. Emergency proposals can be executed without delay.",
       "critical": { "sinceTimestamp": 1749196415 },
       "deployerAddress": "eth:0x85f21919ed6046d7CE1F36a613eBA8f5EaC3d070",
       "sinceTimestamp": 1746111707,

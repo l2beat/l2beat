@@ -38,7 +38,7 @@ export const liquityv2: BaseProject = {
   },
   display: {
     description:
-      'Liquity V2 is a borrowing protocol where users draw the BOLD stablecoin against ETH, wstETH, and rETH collateral at a user-set interest rate, each collateral held in its own isolated branch with a dedicated Stability Pool. Its contracts are immutable and adminless, so the protocol adds no trust assumptions of its own; the only one it carries is the externally controlled Chainlink price feed that each branch relies on to value its collateral.',
+      'Liquity V2 is a borrowing protocol where users draw the BOLD stablecoin against ETH, wstETH, and rETH collateral at a user-set interest rate, each collateral held in its own isolated branch with a dedicated Stability Pool. Its contracts are immutable and adminless, so the protocol adds no trust assumptions of its own. It relies on external price sources: the Chainlink feeds each branch uses to value its collateral, and the exchange rates Lido and Rocket Pool report for wstETH and rETH.',
     detailedDescription: readProjectMarkdown(
       'liquityv2',
       'detailedDescription',

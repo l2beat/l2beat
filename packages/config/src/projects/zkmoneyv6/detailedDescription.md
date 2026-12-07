@@ -14,7 +14,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it only in Apple's, Google's or 1Password's synced passkey manager, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept.
+Accounts sign with a passkey. The released wallet creates it in Apple's, Google's, 1Password's or Proton Pass's passkey manager, in Windows Hello on Windows 11, where it stays on that computer only, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept.
 
 ### App
 

@@ -17,14 +17,20 @@ export function getOpStackBondScalingFactor(gameMaxDepth: number): number {
   )
 }
 
-/** Total ETH bonded along a full-depth path: one bond per depth from 0 through gameMaxDepth. */
+/**
+ * Total ETH bonded along a full-depth path: one bond per depth from 0 through
+ * gameMaxDepth. The bonds come from the game's gas schedule, not from the
+ * factory's init bond, which chains may set to 0.
+ */
 export function getOpStackFullDisputeGameBondCostEther(
-  initialBondWei: number,
   gameMaxDepth: number,
 ): number {
   const factor = getOpStackBondScalingFactor(gameMaxDepth)
-  const initialBondEther = Number(initialBondWei) / 1e18
-  return (initialBondEther * (factor ** (gameMaxDepth + 1) - 1)) / (factor - 1)
+  const rootBondEther =
+    (HARDCODED.OPTIMISM.FAULT_PROOF_BASE_GAS_CHARGED *
+      HARDCODED.OPTIMISM.FAULT_PROOF_ASSUMED_BASE_FEE_WEI) /
+    1e18
+  return (rootBondEther * (factor ** (gameMaxDepth + 1) - 1)) / (factor - 1)
 }
 
 /**
