@@ -48,12 +48,12 @@ interface Props {
 const chartMeta = {
   deposits: {
     label: 'Deposits',
-    color: 'var(--chart-emerald)',
+    color: 'var(--chart-deposits)',
     indicatorType: { shape: 'line' },
   },
   withdrawals: {
     label: 'Withdrawals',
-    color: 'var(--chart-pink)',
+    color: 'var(--chart-withdrawals)',
     indicatorType: { shape: 'line' },
   },
 } satisfies ChartMeta
