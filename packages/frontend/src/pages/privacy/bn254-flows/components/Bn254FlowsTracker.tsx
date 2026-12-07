@@ -29,8 +29,13 @@ import {
   type ChartResolution,
   rangeToResolution,
 } from '~/utils/range/range'
+import { getRangeLabel, getTvlStats } from '../../privacyChartStats'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
+import {
+  type PrivacyFlowsMetric,
+  PrivacyFlowsMetricControls,
+} from '../../project/components/PrivacyFlowsMetricControls'
 import { PrivacyTvlBreakdownChart } from '../../summary/components/PrivacyTvlBreakdownChart'
 import {
   AWAITING_DATA,
@@ -105,7 +110,7 @@ export function Bn254FlowsTracker({
           tracker={tracker}
           defaultRange={defaultRange}
           live={live.tracker}
-          hourlyUntil={shown}
+          shown={shown}
         />
         <PrimaryCard>
           <h2 className={cn(SECTION_HEADING, 'mb-1')}>Protocols</h2>
@@ -271,22 +276,26 @@ function Bn254FlowsCharts({
   tracker,
   defaultRange,
   live,
-  hourlyUntil,
+  shown,
 }: {
   tracker: Bn254Tracker
   defaultRange: ChartRange
   live: LiveBn254Tracker | undefined
-  /** Where the hourly data ends now: the charts follow it on an open page. */
-  hourlyUntil: Pick<Bn254Tracker, 'tvsTimestamp' | 'flowsUntil'>
+  /**
+   * The figures on the page now. The charts follow where their hourly data
+   * ends, and the net flow is the one in the stats.
+   */
+  shown: Bn254Tracker
 }) {
   const trpc = useTRPC()
   const isClient = useIsClient()
   const [pickedRange, setRange] = useState<ChartRange>(defaultRange)
+  const [metric, setMetric] = useState<PrivacyFlowsMetric>('value')
   // The first render needs the range the server prefetched.
   const follow = (until: number | undefined) =>
     isClient ? followHourlyData(pickedRange, until) : pickedRange
-  const range = follow(hourlyUntil.tvsTimestamp)
-  const flowsRange = follow(hourlyUntil.flowsUntil)
+  const range = follow(shown.tvsTimestamp)
+  const flowsRange = follow(shown.flowsUntil)
 
   // Largest first, as in the table: the legend and the stack follow this order.
   const projects = useMemo(
@@ -351,6 +360,8 @@ function Bn254FlowsCharts({
     return [timeRange[0], flowsData.countedTo] satisfies ChartTimeRangeValue
   }, [flowsData, flowsResolution])
 
+  const tvsStats = useMemo(() => getTvlStats(tvsData?.chart), [tvsData])
+
   const rangeControls = (
     <PrivacyFlowsChartRangeControls range={range} setRange={setRange} with24h />
   )
@@ -359,6 +370,11 @@ function Bn254FlowsCharts({
       <ChartCardHeader
         title="Value secured"
         accessory={accessory}
+        value={tvsStats && formatUsd(tvsStats.total)}
+        change={tvsStats?.change}
+        rangeLabel={getRangeLabel(tvs.shownInput.range)}
+        isLoading={tvs.isLoading}
+        isPlaceholderData={tvs.isPlaceholderData}
         meta={
           <ChartMeta resolution={tvsResolution} isLive={tvsData !== tvs.data}>
             <ChartTimeRange
@@ -384,6 +400,17 @@ function Bn254FlowsCharts({
       <ChartCardHeader
         title="Deposits and withdrawals"
         accessory={accessory}
+        value={
+          shown.totals.flows ? (
+            <NetFlow key={metric} flows={shown.totals.flows} metric={metric} />
+          ) : (
+            AWAITING_DATA
+          )
+        }
+        valueLabel={shown.totals.flows && 'net flow since advisory'}
+        metaAccessory={
+          <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
+        }
         meta={
           <ChartMeta
             resolution={flowsResolution}
@@ -401,7 +428,7 @@ function Bn254FlowsCharts({
         syncedUntil={flowsData?.syncedUntil}
         isLoading={flows.isLoading}
         isPlaceholderData={flows.isPlaceholderData}
-        metric="value"
+        metric={metric}
         resolution={flowsResolution}
         countedTo={flowsData?.countedTo}
         milestones={MILESTONES}
