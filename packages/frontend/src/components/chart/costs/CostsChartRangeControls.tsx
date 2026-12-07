@@ -17,7 +17,7 @@ export function CostsChartRangeControls({ range, setRange, metric }: Props) {
       options={[
         {
           value: '1d',
-          label: '1D',
+          label: '24H',
           disabled: metric === 'per-l2-uop',
         },
         {
