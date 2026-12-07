@@ -218,7 +218,7 @@ function RecentFlowRow({
         )}
       </TableCell>
       <TableCell align="right" className="tabular-nums">
-        {formatTokenAmount(flow.amount, flow.valueUsd)} {flow.symbol}
+        {formatAmount(flow)} {flow.symbol}
       </TableCell>
       <TableCell align="right" className="font-medium tabular-nums">
         {formatUsd(flow.valueUsd)}
@@ -239,6 +239,14 @@ function usePreviousHead(head: number) {
     setHeads({ current: head, previous: heads.current })
   }
   return heads.previous
+}
+
+/** An amount too small for the usual digits gets more, so it never reads as 0. */
+function formatAmount({ amount, valueUsd }: RecentBn254Flow) {
+  const formatted = formatTokenAmount(amount, valueUsd)
+  return formatted === '0'
+    ? amount.toLocaleString('en-US', { maximumSignificantDigits: 2 })
+    : formatted
 }
 
 /** Counted from the newest block, so whole minutes are as exact as it gets. */
