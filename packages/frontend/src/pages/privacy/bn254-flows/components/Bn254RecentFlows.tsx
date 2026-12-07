@@ -4,6 +4,7 @@ import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
   TableBody,
@@ -117,13 +118,15 @@ function RecentFlowsList({
               Transaction
             </TableHead>
           </TableHeaderRow>
+          <BasicTableHeaderDividerRow />
         </TableHeader>
         <TableBody>
           {flows
             .slice(0, isExpanded ? EXPANDED_ROWS : COLLAPSED_ROWS)
             .map((flow) => (
               <RecentFlowRow
-                key={`${flow.txHash}-${flow.logIndex}-${flow.direction}`}
+                // One Railgun log can deposit several tokens.
+                key={`${flow.txHash}-${flow.logIndex}-${flow.symbol}`}
                 flow={flow}
                 protocol={tracker.protocols.find(
                   (p) => p.id === flow.protocolId,
