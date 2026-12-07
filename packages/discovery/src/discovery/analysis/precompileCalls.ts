@@ -1,4 +1,14 @@
 import { assert, type Bytes } from '@l2beat/shared-pure'
+import {
+  DUP1,
+  DUP16,
+  OPCODES,
+  opcodeAt,
+  PUSH1,
+  PUSH32,
+  SWAP1,
+  SWAP16,
+} from './evmOpcodes'
 
 export type PrecompileName =
   | 'ecrecover'
@@ -109,11 +119,11 @@ function decode(code: Uint8Array): Program {
   for (let pc = 0; pc < code.length; pc++) {
     const op = code[pc]
     assert(op !== undefined)
-    if (op === 0x5b) {
+    if (op === OPCODES.JUMPDEST.code) {
       isJumpdest[pc] = 1
     }
-    if (op >= 0x60 && op <= 0x7f) {
-      const size = op - 0x5f
+    if (op >= PUSH1 && op <= PUSH32) {
+      const size = op - PUSH1 + 1
       let value = 0n
       for (let i = 1; i <= size; i++) {
         value = (value << 8n) | BigInt(code[pc + i] ?? 0)
@@ -192,37 +202,33 @@ function runBlock(program: Program, state: State): BlockResult {
   for (let pc = state.pc; pc < code.length; pc++) {
     const op = code[pc]
     assert(op !== undefined)
-    if (op === 0x5f) {
+    if (op === OPCODES.PUSH0.code) {
       stack.push(0n)
-    } else if (op >= 0x60 && op <= 0x7f) {
+    } else if (op >= PUSH1 && op <= PUSH32) {
       stack.push(pushValues[pc])
-      pc += op - 0x5f
-    } else if (op >= 0x80 && op <= 0x8f) {
-      const depth = op - 0x7f
+      pc += op - PUSH1 + 1
+    } else if (op >= DUP1 && op <= DUP16) {
+      const depth = op - DUP1 + 1
       if (stack.length < depth) break
       stack.push(stack[stack.length - depth])
-    } else if (op >= 0x90 && op <= 0x9f) {
-      const depth = op - 0x8f
+    } else if (op >= SWAP1 && op <= SWAP16) {
+      const depth = op - SWAP1 + 1
       if (stack.length < depth + 1) break
       const top = stack.length - 1
       const swapped = stack[top]
       stack[top] = stack[top - depth]
       stack[top - depth] = swapped
-    } else if (CALL_INPUTS[op] !== 0) {
-      const inputs = CALL_INPUTS[op]
-      assert(inputs !== undefined)
-      if (stack.length < inputs) break
+    } else if (isCall(op)) {
       const precompile = precompileAt(stack[stack.length - 2])
+      if (!applyOpcode(op, stack)) break
       if (precompile !== undefined) {
         calls.push({ precompile, pc })
       }
-      stack.length -= inputs
-      stack.push(undefined)
-    } else if (op === 0x56) {
+    } else if (op === OPCODES.JUMP.code) {
       if (stack.length < 1) break
       jumpTo(stack.pop())
       break
-    } else if (op === 0x57) {
+    } else if (op === OPCODES.JUMPI.code) {
       if (stack.length < 2) break
       const target = stack.pop()
       stack.pop()
@@ -234,6 +240,15 @@ function runBlock(program: Program, state: State): BlockResult {
   return { next, calls, unresolvedJump }
 }
 
+function isCall(op: number): boolean {
+  return (
+    op === OPCODES.CALL.code ||
+    op === OPCODES.CALLCODE.code ||
+    op === OPCODES.DELEGATECALL.code ||
+    op === OPCODES.STATICCALL.code
+  )
+}
+
 function precompileAt(target: Value): PrecompileName | undefined {
   if (target === undefined) {
     return undefined
@@ -242,13 +257,11 @@ function precompileAt(target: Value): PrecompileName | undefined {
 }
 
 function applyOpcode(op: number, stack: Value[]): boolean {
-  const inputs = OPCODE_INPUTS[op]
-  const outputs = OPCODE_OUTPUTS[op]
-  assert(inputs !== undefined)
-  assert(outputs !== undefined)
-  if (inputs === HALTS || stack.length < inputs) {
+  const opcode = opcodeAt(op)
+  if (opcode === undefined || stack.length < opcode.inputs) {
     return false
   }
+  const { inputs, outputs } = opcode
   const right = stack[stack.length - 2]
   const left = stack[stack.length - 1]
   stack.length -= inputs
@@ -267,68 +280,17 @@ function fold(op: number, left: Value, right: Value): Value {
   if (left === undefined || right === undefined) {
     return undefined
   }
-  if (op === 0x16) {
+  if (op === OPCODES.AND.code) {
     return left & right
   }
-  if (op === 0x03) {
+  if (op === OPCODES.SUB.code) {
     return (left - right) & WORD_MASK
   }
-  if (op === 0x1b) {
+  if (op === OPCODES.SHL.code) {
     return left < 256n ? (right << left) & WORD_MASK : 0n
   }
-  if (op === 0x0a && left === 2n) {
+  if (op === OPCODES.EXP.code && left === 2n) {
     return right < 256n ? 1n << right : 0n
   }
   return undefined
 }
-
-const HALTS = -1
-const OPCODE_INPUTS = new Int8Array(256).fill(HALTS)
-const OPCODE_OUTPUTS = new Int8Array(256)
-const CALL_INPUTS = new Int8Array(256)
-
-function defineOpcodes(opcodes: number[], inputs: number, outputs: number) {
-  for (const op of opcodes) {
-    OPCODE_INPUTS[op] = inputs
-    OPCODE_OUTPUTS[op] = outputs
-  }
-}
-
-defineOpcodes([0x5b], 0, 0)
-defineOpcodes(
-  [
-    0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x0a, 0x0b, 0x10, 0x11, 0x12,
-    0x13, 0x14, 0x16, 0x17, 0x18, 0x1a, 0x1b, 0x1c, 0x1d, 0x20,
-  ],
-  2,
-  1,
-)
-defineOpcodes([0x08, 0x09], 3, 1)
-defineOpcodes(
-  [0x15, 0x19, 0x1e, 0x31, 0x35, 0x3b, 0x3f, 0x40, 0x49, 0x51, 0x54, 0x5c],
-  1,
-  1,
-)
-defineOpcodes(
-  [
-    0x30, 0x32, 0x33, 0x34, 0x36, 0x38, 0x3a, 0x3d, 0x41, 0x42, 0x43, 0x44,
-    0x45, 0x46, 0x47, 0x48, 0x4a, 0x58, 0x59, 0x5a,
-  ],
-  0,
-  1,
-)
-defineOpcodes([0x37, 0x39, 0x3e, 0x5e], 3, 0)
-defineOpcodes([0x3c], 4, 0)
-defineOpcodes([0x50], 1, 0)
-defineOpcodes([0x52, 0x53, 0x55, 0x5d], 2, 0)
-defineOpcodes([0xa0], 2, 0)
-defineOpcodes([0xa1], 3, 0)
-defineOpcodes([0xa2], 4, 0)
-defineOpcodes([0xa3], 5, 0)
-defineOpcodes([0xa4], 6, 0)
-defineOpcodes([0xf0], 3, 1)
-defineOpcodes([0xf5], 4, 1)
-CALL_INPUTS[0xf1] = 7
-CALL_INPUTS[0xf2] = 7
-CALL_INPUTS[0xf4] = 6
-CALL_INPUTS[0xfa] = 6
