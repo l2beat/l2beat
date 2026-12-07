@@ -34,7 +34,7 @@ model Activity {
   @@id([projectId, timestamp])
 }
 
-/// Activity per hour, kept for the last two weeks for the 1D and 7D charts
+/// Activity per hour, kept for the last two weeks for the 24H and 7D charts
 model HourlyActivity {
   projectId String   @db.VarChar(255)
   timestamp DateTime @db.Timestamp(6)
