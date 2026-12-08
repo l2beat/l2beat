@@ -88,6 +88,7 @@ export const automata: ScalingProject = opStackL2({
   chainConfig: {
     name: 'automata',
     chainId: 65536,
+    gasTokens: ['ATA'],
     apis: [
       {
         type: 'rpc',
