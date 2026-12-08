@@ -47,6 +47,8 @@ const TOOLTIP_GAP = 8
 const IDLE_REDRAW_MS = 250
 /** Blocks are twelve seconds apart, and a poll as much after one */
 const LATE_SECONDS = 90
+/** Longer than between two polls. Without new ones the chart would leave its totals behind */
+const MAX_AHEAD_SECONDS = 20
 
 interface Pointed {
   minute: number
@@ -103,7 +105,11 @@ export function RecentFlowsChart({
   )
   const tooltip = pointedColumns.length > 0 ? pointed : undefined
 
-  const getNow = () => Math.max(head, getServerTime())
+  // With reduced motion the drawing stands still between two reads, and so do its minutes
+  const getNow = () =>
+    reducedMotion
+      ? readAt
+      : Math.max(head, Math.min(getServerTime(), readAt + MAX_AHEAD_SECONDS))
   const draw = useEventCallback(() => {
     const ctx =
       canvasRef.current && prepareCanvas(canvasRef.current, width, height)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
+import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
 import { BN254_RECENT_ROWS } from '../bn254Advisory'
 import { getEtherscanUrl } from '../formatFigures'
@@ -13,9 +14,17 @@ import type { FlowFilter } from './recent-flows-chart/flowMinutes'
 import { RecentFlowsChart } from './recent-flows-chart/RecentFlowsChart'
 
 /** The single deposits and withdrawals behind the live figures. */
-export function Bn254RecentFlows({ live }: { live: LiveBn254State }) {
+export function Bn254RecentFlows({
+  live,
+  protocols,
+}: {
+  live: LiveBn254State
+  protocols: Bn254Protocol[]
+}) {
   const [filter, setFilter] = useState<FlowFilter>('all')
   const [isOpen, setIsOpen] = useState(false)
+  const [lastReadAt, setLastReadAt] = useState(0)
+  if (live.tracker && live.read.at !== lastReadAt) setLastReadAt(live.read.at)
   // The backend that keeps them may deploy after this does.
   if (live.tracker && !live.tracker.recentFlows) return null
 
@@ -59,16 +68,17 @@ export function Bn254RecentFlows({ live }: { live: LiveBn254State }) {
             now={live.read.at}
             onOpen={() => setIsOpen(true)}
           />
-          <FlowsDialog
-            isOpen={isOpen}
-            setIsOpen={setIsOpen}
-            filter={filter}
-            setFilter={setFilter}
-            protocols={live.tracker.protocols}
-            now={live.read.at}
-          />
         </>
       )}
+      {/* Stays open when the figures stop being live */}
+      <FlowsDialog
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        filter={filter}
+        setFilter={setFilter}
+        protocols={protocols}
+        now={lastReadAt}
+      />
     </PrimaryCard>
   )
 }

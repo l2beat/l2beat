@@ -114,7 +114,7 @@ export function Bn254FlowsTracker({
           live={live.tracker}
           shown={shown}
         />
-        <Bn254RecentFlows live={live} />
+        <Bn254RecentFlows live={live} protocols={shown.protocols} />
         <PrimaryCard>
           <h2 className={cn(SECTION_HEADING, 'mb-2')}>Protocols</h2>
           <Bn254ProtocolsTable

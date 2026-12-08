@@ -17,10 +17,8 @@ const LINE = 1
 /** Under the plot, for the times */
 const TIMES = 22
 const LABEL_EVERY_MINUTES = 5
-/** A minute lower than this is an outline, as filling it taller would overstate it */
-const LOWEST_FILLED = 3
-/** No taller than a filled one, so the order by height holds */
-const OUTLINE = LOWEST_FILLED
+/** A minute that would be lower than this is this high, as it could not be seen */
+const LOWEST = 3
 /** The minute that is running ends after the present, and needs room to */
 const ROOM_SECONDS = 40
 
@@ -221,16 +219,10 @@ export class RecentFlowsScene {
         : ease(this.arrivals.age(getFlowKey(flow), frame.t)),
     )
     const isWhole = progress.every((p) => p === 1)
-    if (usd * place.pxPerUsd < LOWEST_FILLED) {
-      const out = OUTLINE * Math.max(...progress)
-      ctx.strokeStyle = color
-      ctx.lineWidth = 1
-      ctx.strokeRect(
-        x + 0.5,
-        (isDeposit ? base - out : base + out - OUTLINE) + 0.5,
-        width - 1,
-        OUTLINE - 1,
-      )
+    if (usd * place.pxPerUsd < LOWEST) {
+      const out = LOWEST * Math.max(...progress)
+      ctx.fillStyle = color
+      ctx.fillRect(x, isDeposit ? base - out : base, width, out)
       return isWhole
     }
     // Whole pixels, as two edges that share one leave a light line between tiles
