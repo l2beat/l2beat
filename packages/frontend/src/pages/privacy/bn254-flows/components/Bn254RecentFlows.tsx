@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { UnixTime } from '@l2beat/shared-pure'
+import { useRef, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
@@ -23,10 +24,17 @@ export function Bn254RecentFlows({
 }) {
   const [filter, setFilter] = useState<FlowFilter>('all')
   const [isOpen, setIsOpen] = useState(false)
-  const [lastReadAt, setLastReadAt] = useState(0)
-  if (live.tracker && live.read.at !== lastReadAt) setLastReadAt(live.read.at)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  // What the ages in the dialog count from, also when the figures are not live
+  const [now, setNow] = useState(0)
+  if (live.tracker && live.read.at !== now) setNow(live.read.at)
   // The backend that keeps them may deploy after this does.
   if (live.tracker && !live.tracker.recentFlows) return null
+
+  const open = () => {
+    if (!live.tracker) setNow(UnixTime.now())
+    setIsOpen(true)
+  }
 
   return (
     <PrimaryCard className="flex flex-col gap-2">
@@ -66,18 +74,29 @@ export function Bn254RecentFlows({
             filter={filter}
             tracker={live.tracker}
             now={live.read.at}
-            onOpen={() => setIsOpen(true)}
+            onOpen={open}
           />
         </>
       )}
-      {/* Stays open when the figures stop being live */}
+      {/* The indexed flows are there also when the figures are not live */}
+      {live.status !== 'loading' && (
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={open}
+          className="h-8 w-full rounded-md bg-surface-secondary font-medium text-label-value-14 text-primary transition-colors hover:bg-surface-tertiary"
+        >
+          View all
+        </button>
+      )}
       <FlowsDialog
         isOpen={isOpen}
         setIsOpen={setIsOpen}
         filter={filter}
         setFilter={setFilter}
         protocols={protocols}
-        now={lastReadAt}
+        now={now}
+        onCloseAutoFocus={() => buttonRef.current?.focus()}
       />
     </PrimaryCard>
   )
@@ -98,25 +117,16 @@ function LatestFlows({
 }) {
   const previousHead = usePreviousHead(tracker.head.timestamp, filter)
   return (
-    <>
-      <FlowsTable
-        flows={flows.slice(0, BN254_RECENT_ROWS).map((flow) => ({
-          ...flow,
-          txUrl: getEtherscanUrl(flow),
-        }))}
-        protocols={tracker.protocols}
-        now={now}
-        isNew={(flow) => flow.timestamp > previousHead}
-        onClick={onOpen}
-      />
-      <button
-        type="button"
-        onClick={onOpen}
-        className="h-8 w-full rounded-md bg-surface-secondary font-medium text-label-value-14 text-primary transition-colors hover:bg-surface-tertiary"
-      >
-        View all
-      </button>
-    </>
+    <FlowsTable
+      flows={flows.slice(0, BN254_RECENT_ROWS).map((flow) => ({
+        ...flow,
+        txUrl: getEtherscanUrl(flow),
+      }))}
+      protocols={tracker.protocols}
+      now={now}
+      isNew={(flow) => flow.timestamp > previousHead}
+      onClick={onOpen}
+    />
   )
 }
 

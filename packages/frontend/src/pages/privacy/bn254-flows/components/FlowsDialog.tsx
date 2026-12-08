@@ -26,6 +26,8 @@ interface Props {
   setFilter: (filter: FlowFilter) => void
   protocols: Bn254Protocol[]
   now: number
+  /** It has no trigger of its own to give the focus back to */
+  onCloseAutoFocus: () => void
 }
 
 /** Every single flow we have, loaded as the reader scrolls */
@@ -36,6 +38,7 @@ export function FlowsDialog({
   setFilter,
   protocols,
   now,
+  onCloseAutoFocus,
 }: Props) {
   const breakpoint = useBreakpoint()
   const control = (
@@ -53,7 +56,10 @@ export function FlowsDialog({
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
-        <DrawerContent contentClassName="pb-0">
+        <DrawerContent
+          contentClassName="pb-0"
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
           <DrawerTitle className="mb-2 text-xl">{TITLE}</DrawerTitle>
           {control}
           <div className="mt-3 h-[calc(65dvh+16px)]">{list}</div>
@@ -65,6 +71,7 @@ export function FlowsDialog({
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
         aria-describedby={undefined}
+        onCloseAutoFocus={onCloseAutoFocus}
         className="h-[min(732px,90dvh)] max-w-[min(960px,calc(100vw-2rem))] grid-rows-[auto_minmax(0,1fr)] bg-surface-primary pb-0"
       >
         <DialogClose className="top-8 right-6" />
