@@ -14,6 +14,7 @@ const HOUR = UnixTime.toStartOf(UnixTime(1796572800), 'hour')
 const NOW = HOUR + 1800
 const FROM = HOUR - 12 * UnixTime.HOUR
 const FROM_BLOCK = 500
+const OLD = HOUR - 5 * UnixTime.HOUR
 const POOL = EthereumAddress.random()
 const VAULT = EthereumAddress.random()
 const ASSET = EthereumAddress.random()
@@ -52,7 +53,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
       1000,
     ])
     const hour = { projectId: 'project', priceId: 'ethereum' }
-    const { recent: _, ...snapshot } = read()
+    const { recent: _, recentFrom: __, ...snapshot } = read()
     expect(snapshot).toEqual({
       from: FROM,
       head: { number: 1000, timestamp: NOW - 12 },
@@ -117,9 +118,9 @@ describe(LivePrivacyFlowsLoop.name, () => {
   it('keeps an older deposit however many withdrawals follow it', async () => {
     const { loop, read } = createLoop({
       logs: [
-        log({ topic: DEPOSIT, timestamp: HOUR }),
+        log({ topic: DEPOSIT, timestamp: OLD }),
         ...Array.from({ length: 150 }, (_, i) =>
-          log({ topic: WITHDRAWAL, timestamp: HOUR + 1 + i }),
+          log({ topic: WITHDRAWAL, timestamp: OLD + 1 + i }),
         ),
       ],
     })
@@ -128,8 +129,24 @@ describe(LivePrivacyFlowsLoop.name, () => {
 
     const recent = read().recent ?? []
     expect(recent.length).toEqual(51)
-    expect(recent[0]?.timestamp).toEqual(HOUR + 150)
+    expect(recent[0]?.timestamp).toEqual(OLD + 150)
     expect(recent.at(-1)?.direction).toEqual('deposit')
+  })
+
+  it('keeps every flow of the hours the hourly data may not have yet', async () => {
+    const { loop, read } = createLoop({
+      logs: [
+        log({ topic: WITHDRAWAL, timestamp: HOUR - 2 * UnixTime.HOUR - 1 }),
+        ...Array.from({ length: 150 }, (_, i) =>
+          log({ topic: WITHDRAWAL, timestamp: HOUR - 2 * UnixTime.HOUR + i }),
+        ),
+      ],
+    })
+
+    await loop.run()
+
+    expect(read().recent?.length).toEqual(150)
+    expect(read().recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
   })
 
   it('drops the flows of a replaced block and reads again only what it has not seen', async () => {
@@ -194,6 +211,7 @@ function createLoop({ logs }: { logs: Log[] }) {
         }),
         privacyPrice: mockObject<Database['privacyPrice']>({
           getPricesByPriceIdsInRange: mockFn().resolvesTo([
+            price(FROM, 500),
             price(HOUR - 2 * UnixTime.HOUR, 1000),
             price(HOUR - UnixTime.HOUR, 2000),
           ]),

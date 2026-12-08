@@ -45,6 +45,12 @@ export interface PrivacyFlowBucketTotalRecord {
   withdrawalValueUsd: number
 }
 
+/** A row of a newest-first list, for the rows after it. */
+export type PrivacyFlowEventCursor = Pick<
+  PrivacyFlowEventRecord,
+  'timestamp' | 'txHash' | 'logIndex' | 'configurationId'
+>
+
 export function toRecord(
   row: Selectable<PrivacyFlowEvent>,
 ): PrivacyFlowEventRecord {
@@ -172,6 +178,78 @@ export class PrivacyFlowEventRepository extends BaseRepository {
       depositValueUsd: Number(row.depositValueUsd ?? 0),
       withdrawalValueUsd: Number(row.withdrawalValueUsd ?? 0),
     }))
+  }
+
+  /**
+   * A page of single flows, newest first. Reads each project's own newest rows
+   * and merges them, as the index on a project's timestamps does not give the
+   * order across projects.
+   */
+  async getPage(options: {
+    projectIds: string[]
+    direction?: PrivacyFlowDirection
+    toExclusive: UnixTime
+    /** The last row of the previous page. */
+    cursor?: PrivacyFlowEventCursor
+    limit: number
+  }): Promise<PrivacyFlowEventRecord[]> {
+    const { projectIds, direction, toExclusive, cursor, limit } = options
+    if (projectIds.length === 0) return []
+
+    const rows = await this.db
+      .selectFrom((eb) =>
+        eb
+          .fn<{ projectId: string }>('unnest', [
+            eb.cast(eb.val(projectIds), sql`text[]`),
+          ])
+          .as('projectId'),
+      )
+      .innerJoinLateral(
+        (eb) => {
+          let query = eb
+            .selectFrom('PrivacyFlowEvent')
+            .selectAll()
+            .whereRef('PrivacyFlowEvent.projectId', '=', 'projectId.projectId')
+            .where('timestamp', '<', UnixTime.toDate(toExclusive))
+          if (direction) query = query.where('direction', '=', direction)
+          if (cursor) {
+            query = query.where((eb) =>
+              eb(
+                eb.refTuple(
+                  'timestamp',
+                  'txHash',
+                  'logIndex',
+                  'configurationId',
+                ),
+                '<',
+                eb.tuple(
+                  UnixTime.toDate(cursor.timestamp),
+                  cursor.txHash,
+                  cursor.logIndex,
+                  cursor.configurationId,
+                ),
+              ),
+            )
+          }
+          return query
+            .orderBy('timestamp', 'desc')
+            .orderBy('txHash', 'desc')
+            .orderBy('logIndex', 'desc')
+            .orderBy('configurationId', 'desc')
+            .limit(limit)
+            .as('flow')
+        },
+        (join) => join.onTrue(),
+      )
+      .selectAll('flow')
+      .orderBy('flow.timestamp', 'desc')
+      .orderBy('flow.txHash', 'desc')
+      .orderBy('flow.logIndex', 'desc')
+      .orderBy('flow.configurationId', 'desc')
+      .limit(limit)
+      .execute()
+
+    return rows.map(toRecord)
   }
 
   /**

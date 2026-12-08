@@ -10,6 +10,8 @@ export interface ThemeTokens {
   surfaceSecondary: string
   divider: string
   negative: string
+  chartDeposits: string
+  chartWithdrawals: string
 }
 
 const LIGHT_TOKENS: ThemeTokens = {
@@ -21,6 +23,8 @@ const LIGHT_TOKENS: ThemeTokens = {
   surfaceSecondary: '#e6e7ec',
   divider: '#ccd0da',
   negative: '#d70000',
+  chartDeposits: '#2a5bd8',
+  chartWithdrawals: '#d9720b',
 }
 
 /** Follows the theme toggle, which swaps a class on the root element */
@@ -44,6 +48,11 @@ export function useThemeTokens(): ThemeTokens {
         ),
         divider: value('--divider', LIGHT_TOKENS.divider),
         negative: value('--negative', LIGHT_TOKENS.negative),
+        chartDeposits: value('--chart-deposits', LIGHT_TOKENS.chartDeposits),
+        chartWithdrawals: value(
+          '--chart-withdrawals',
+          LIGHT_TOKENS.chartWithdrawals,
+        ),
       })
     }
     read()
