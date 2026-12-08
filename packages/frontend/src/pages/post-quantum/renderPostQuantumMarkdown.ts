@@ -16,10 +16,11 @@ import { formatTimestamp } from '~/utils/dates'
 import {
   POST_QUANTUM_DESCRIPTION,
   POST_QUANTUM_KIND_TOOLTIPS,
+  POST_QUANTUM_TVS_DISCLAIMER,
 } from './postQuantumConstants'
 
 const KIND_LABELS: Record<PostQuantumContractKind, string> = {
-  notUpgradeable: 'Not upgradeable',
+  notUpgradeable: 'Not proxy-upgradeable',
   upgradeable: 'Upgradeable',
   safe: 'Safe',
 }
@@ -36,7 +37,7 @@ export function renderPostQuantumMarkdown(
     summary.contracts.safe
 
   const lines: string[] = [
-    '# Post-quantum readiness',
+    '# PQ smart contract readiness',
     '',
     `Source: ${PRODUCTION_ORIGIN}${POST_QUANTUM_PATH}`,
     '',
@@ -49,9 +50,11 @@ export function renderPostQuantumMarkdown(
     `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
     `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
-    `- Not upgradeable: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}`,
-    `- Upgradeable: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}`,
-    `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}`,
+    `- Not proxy-upgradeable: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}.`,
+    `- Upgradeable: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}.`,
+    `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}.`,
+    '',
+    `${POST_QUANTUM_TVS_DISCLAIMER}.`,
     '',
     'Projects are listed by value secured, highest first. A project appears here only after its contracts were reviewed.',
   ]

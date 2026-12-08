@@ -32,7 +32,7 @@ export async function getPostQuantumData(
     head: {
       manifest,
       metadata: getMetadata(manifest, {
-        title: 'Post-quantum readiness - ETHBEAT',
+        title: 'PQ smart contract readiness - ETHBEAT',
         description: POST_QUANTUM_DESCRIPTION,
         url,
         openGraph: {

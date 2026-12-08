@@ -157,7 +157,7 @@ export const searchBarPages = withIndex([
   },
   {
     category: 'other',
-    name: 'Post-quantum readiness',
+    name: 'PQ smart contract readiness',
     href: '/post-quantum',
     tags: [
       'pages',

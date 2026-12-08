@@ -168,7 +168,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           href: '/zk-catalog',
         },
         {
-          title: 'Post-quantum',
+          title: 'PQ readiness',
           href: '/post-quantum',
           launchedOn: '2026-12-08',
         },

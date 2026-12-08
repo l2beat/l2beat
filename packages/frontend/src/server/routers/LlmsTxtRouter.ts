@@ -277,7 +277,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
           'Markdown list of every active proving system in the ZK catalog with creator, trusted setups, verifier counts and page URL.',
       },
       {
-        name: 'Post-quantum readiness',
+        name: 'PQ smart contract readiness',
         path: `${POST_QUANTUM_PATH}.md`,
         description:
           'Contracts relying on cryptography that is not post-quantum secure, per project.',

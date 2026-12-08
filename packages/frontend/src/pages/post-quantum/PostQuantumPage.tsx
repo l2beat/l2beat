@@ -27,13 +27,9 @@ export function PostQuantumPage({ data, queryState, ...props }: Props) {
       <HydrationBoundary state={queryState}>
         <SideNavLayout>
           <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
-            Post-quantum readiness
+            PQ smart contract readiness
           </MainPageHeader>
           <div className="flex flex-col gap-4">
-            <PostQuantumMigrated
-              migrated={data.migrated}
-              summary={data.summary}
-            />
             <div className="grid gap-4 lg:grid-cols-3">
               <PrimaryCard className="lg:col-span-2">
                 <PostQuantumTvsChart
@@ -45,6 +41,10 @@ export function PostQuantumPage({ data, queryState, ...props }: Props) {
                 <PostQuantumHeadline summary={data.summary} />
               </PrimaryCard>
             </div>
+            <PostQuantumMigrated
+              migrated={data.migrated}
+              summary={data.summary}
+            />
           </div>
           <PostQuantumTables entries={data.entries} />
         </SideNavLayout>

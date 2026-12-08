@@ -6,6 +6,7 @@ import { getCommonProjectColumns } from '~/components/table/common-project-colum
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { POST_QUANTUM_KIND_LABELS } from '../postQuantumConstants'
 import { PostQuantumContractsCell } from './PostQuantumContractsCell'
 
 const columnHelper = createColumnHelper<PostQuantumEntry>()
@@ -55,12 +56,12 @@ const columns = [
         groups={[
           {
             ...ctx.row.original.notUpgradeable,
-            label: 'Not upgradeable',
+            label: POST_QUANTUM_KIND_LABELS.notUpgradeable,
             upgradeable: false,
           },
           {
             ...ctx.row.original.upgradeable,
-            label: 'Upgradeable',
+            label: POST_QUANTUM_KIND_LABELS.upgradeable,
             upgradeable: true,
           },
         ]}
@@ -73,7 +74,11 @@ const columns = [
     cell: (ctx) => (
       <PostQuantumContractsCell
         groups={[
-          { ...ctx.row.original.safes, label: 'Safes', upgradeable: true },
+          {
+            ...ctx.row.original.safes,
+            label: POST_QUANTUM_KIND_LABELS.safe,
+            upgradeable: true,
+          },
         ]}
       />
     ),

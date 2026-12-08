@@ -12,7 +12,10 @@ import {
 } from '~/components/core/chart/ChartTooltip'
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
-import { POST_QUANTUM_MILESTONE } from '~/pages/post-quantum/postQuantumConstants'
+import {
+  POST_QUANTUM_MILESTONE,
+  POST_QUANTUM_TVS_DISCLAIMER,
+} from '~/pages/post-quantum/postQuantumConstants'
 import { useTRPC } from '~/trpc/React'
 import { formatSnapshotTimestamp } from '~/utils/dates'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
@@ -49,7 +52,7 @@ export function PostQuantumTvsChart({
   const newest = synced?.at(-1)?.value
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex h-full flex-col gap-4">
       <ChartCardHeader
         title="Value secured by affected projects"
         value={
@@ -69,6 +72,8 @@ export function PostQuantumTvsChart({
         data={chartData}
         isLoading={isLoading}
         milestones={MILESTONES}
+        clickableMilestones
+        className="lg:h-[300px] lg:min-h-[300px] 2xl:h-[300px] 2xl:min-h-[300px]"
       >
         <TimeSeriesChart
           data={chartData}
@@ -99,6 +104,7 @@ export function PostQuantumTvsChart({
           )}
         />
       </ChartContainer>
+      <p className="text-secondary text-xs">{POST_QUANTUM_TVS_DISCLAIMER}</p>
     </div>
   )
 }

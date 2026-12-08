@@ -34,7 +34,6 @@ export function PostQuantumTables({
       </DirectoryTabsList>
       {tabs.map((tab) => (
         <DirectoryTabsContent key={tab} value={tab}>
-          <p className="mb-3 text-sm">Sorted by value secured.</p>
           <PostQuantumTable entries={entries[tab]} />
         </DirectoryTabsContent>
       ))}

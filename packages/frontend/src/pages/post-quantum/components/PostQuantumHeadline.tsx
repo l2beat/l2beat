@@ -7,16 +7,30 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import type { PostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
-import { POST_QUANTUM_KIND_TOOLTIPS } from '../postQuantumConstants'
+import { cn } from '~/utils/cn'
+import {
+  POST_QUANTUM_KIND_LABELS,
+  POST_QUANTUM_KIND_TOOLTIPS,
+} from '../postQuantumConstants'
 
-/** Safes are upgradeable too, so they take a lighter shade of the same green. */
-export const SAFE_COLOR =
-  'color-mix(in oklab, var(--positive) 55%, var(--surface-primary))'
+/** Safes are upgradeable too, so they take a second, brighter green. It is
+ *  set on the card, as the status green differs between the themes. */
+const SAFE_COLOR = 'var(--post-quantum-safe)'
+const SAFE_COLOR_CLASS =
+  '[--post-quantum-safe:var(--chart-emerald)] dark:[--post-quantum-safe:var(--chart-lime)]'
 
 const KINDS = [
-  { key: 'notUpgradeable', label: 'Not upgradeable', color: 'var(--negative)' },
-  { key: 'upgradeable', label: 'Upgradeable', color: 'var(--positive)' },
-  { key: 'safe', label: 'Safes', color: SAFE_COLOR },
+  {
+    key: 'notUpgradeable',
+    label: POST_QUANTUM_KIND_LABELS.notUpgradeable,
+    color: 'var(--negative)',
+  },
+  {
+    key: 'upgradeable',
+    label: POST_QUANTUM_KIND_LABELS.upgradeable,
+    color: 'var(--positive)',
+  },
+  { key: 'safe', label: POST_QUANTUM_KIND_LABELS.safe, color: SAFE_COLOR },
 ] as const
 
 const chartMeta = Object.fromEntries(
@@ -43,7 +57,7 @@ export function PostQuantumHeadline({
     summary.contracts.safe
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className={cn('flex h-full flex-col gap-4', SAFE_COLOR_CLASS)}>
       <div className="flex flex-col gap-1">
         <div className={LABEL}>Affected projects</div>
         <div className="flex flex-wrap items-baseline gap-x-2">

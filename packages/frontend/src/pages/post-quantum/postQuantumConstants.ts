@@ -20,7 +20,7 @@ export const POST_QUANTUM_MILESTONE: Milestone = {
   url: POST_QUANTUM_COUNTDOWN.url,
   linkLabel: 'Read the post',
   description:
-    'The post by Justin Drake that this dashboard counts the migration to post-quantum cryptography from.',
+    'Following security advisory for non post-quantum secure cryptography, the Ethereum Foundation urges to accelerate the research and development of post-quantum protocols',
 }
 
 export const POST_QUANTUM_TVS_CHART_RANGE_ARGS = ['1y'] as const
@@ -28,11 +28,21 @@ export const POST_QUANTUM_TVS_CHART_RANGE_ARGS = ['1y'] as const
 export const POST_QUANTUM_DESCRIPTION =
   'Smart contracts whose security relies on cryptography that a quantum computer could break, the value their projects secure, and which of them can be upgraded in place.'
 
-export const POST_QUANTUM_KIND_TOOLTIPS = {
-  notUpgradeable: 'Not a proxy, so its code cannot be changed in place.',
-  upgradeable: 'A proxy that some actor can upgrade in place.',
-  safe: 'A Safe multisig. Its owners can change its signature scheme.',
+export const POST_QUANTUM_KIND_LABELS = {
+  notUpgradeable: 'Not proxy-upgradeable',
+  upgradeable: 'Upgradeable',
+  safe: 'Safes',
 } as const
+
+export const POST_QUANTUM_KIND_TOOLTIPS = {
+  notUpgradeable:
+    'Non proxy upgradeable contracts could be upgradeable using other methods. More precise estimate pending',
+  upgradeable: 'An actor can upgrade proxy implementation',
+  safe: 'Safe owners can change its signature scheme',
+} as const
+
+export const POST_QUANTUM_TVS_DISCLAIMER =
+  'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'
 
 export const POST_QUANTUM_TABS = [
   'layer2s',
