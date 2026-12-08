@@ -518,7 +518,7 @@ function drawNumbers(drawing: Drawing) {
   const { ctx, layout, theme, newest, isKnown, shown } = drawing
   const bay = Math.round(drawing.position)
   ctx.save()
-  ctx.font = `500 12px ${FONT}`
+  ctx.fillStyle = theme.primary
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
   forEachRack(drawing, (place, left, presence) => {
@@ -528,18 +528,18 @@ function drawNumbers(drawing: Drawing) {
         .filter((c) => c.place === place)
         .reduce((sum, c) => sum + c.count, 0)
       ctx.globalAlpha = presence
-      ctx.fillStyle = place === bay ? theme.primary : theme.secondary
+      ctx.font = `${place === bay ? 700 : 500} 12px ${FONT}`
       ctx.fillText(isKnown(place) ? String(count) : '–', middle, layout.countY)
     }
     if (place % LABEL_EVERY !== 0) return
     const { time } = parseTimestamp(place * layout.minutes * UnixTime.MINUTE)
+    ctx.font = `500 12px ${FONT}`
     const half = ctx.measureText(time).width / 2
     // Whole, by its outer edge: a time with its last digits cut off would be another
     ctx.globalAlpha = Math.min(
       clamp01((middle - half) / 8),
       clamp01((layout.width - middle - half) / 8),
     )
-    ctx.fillStyle = theme.secondary
     ctx.fillText(time, middle, layout.timeY)
   })
   ctx.restore()
