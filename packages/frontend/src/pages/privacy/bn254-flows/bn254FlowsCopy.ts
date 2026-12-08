@@ -34,7 +34,7 @@ export const BN254_FLOWS_CHARTS_NOTE =
 
 /** Only for the page: its markdown has no single flows. */
 export const BN254_RECENT_FLOWS_NOTE =
-  'Recent deposits and withdrawals are read from Ethereum as blocks arrive, and leave out protocols marked “Hourly data”. In their chart each column is a minute and each tile a flow, its area in proportion to its USD value. A minute too small to see at that scale is a thin bar.'
+  'Recent deposits and withdrawals are read from Ethereum as blocks arrive, and leave out protocols marked “Hourly data”. Their chart shows 30 minutes at a time and goes back 24 hours. Each column is a minute, or two on a small screen, and each tile a flow, its area in proportion to its USD value. A column too small to see at that scale is a thin bar.'
 
 /**
  * When each figure was measured, and which protocols the totals leave out while

@@ -1,5 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
+import type { Bn254DayFlows } from '~/server/features/privacy/bn254-flows/getBn254DayFlows'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
+import { parseTimestamp } from '~/utils/dates'
 
 export type FlowFilter = 'all' | RecentBn254Flow['direction']
 
@@ -9,49 +11,77 @@ export interface FlowTotal {
 }
 
 export interface FlowColumn extends FlowTotal {
-  /** The start of the minute */
-  minute: number
+  /** In the layout: its minutes, counted since the epoch */
+  place: number
   direction: RecentBn254Flow['direction']
   /** Newest first */
   flows: RecentBn254Flow[]
 }
 
 export interface FlowMinutes {
-  /** How many minutes back the totals go: fewer than asked for where the list starts later */
-  minutes: number
-  /** Whole minutes, so the oldest one can reach further back than the totals */
   columns: FlowColumn[]
-  totals: Record<RecentBn254Flow['direction'], FlowTotal>
+  /** Whether a place has all its flows. One that has none can be quiet, or missing */
+  isKnown: (place: number) => boolean
 }
 
-/** The flows of the last minutes, summed per minute and direction */
-export function getFlowMinutes(
-  /** Newest first */
-  flows: RecentBn254Flow[],
-  {
-    now,
-    listedFrom,
-    minutes: wanted,
-  }: {
-    now: number
-    /** The first minute from which `flows` has every one */
-    listedFrom: number
-    minutes: number
-  },
-): FlowMinutes {
-  const from = Math.max(now - wanted * UnixTime.MINUTE, listedFrom)
-  const columns = new Map<string, FlowColumn>()
-  const totals = {
-    deposit: { usd: 0, count: 0 },
-    withdrawal: { usd: 0, count: 0 },
+export function toPlace(timestamp: number, minutes: number) {
+  return Math.floor(timestamp / (minutes * UnixTime.MINUTE))
+}
+
+/** "14:31 UTC", or "14:30–14:32 UTC" where a column has more than that minute */
+export function formatPlace(place: number, minutes: number) {
+  const timeOf = (at: number) =>
+    parseTimestamp(at * minutes * UnixTime.MINUTE).time
+  return minutes === 1
+    ? `${timeOf(place)} UTC`
+    : `${timeOf(place)}–${timeOf(place + 1)} UTC`
+}
+
+/**
+ * The flows summed per column and direction: the live ones, and before them
+ * those of the day. Leaves out columns that miss some.
+ */
+export function getFlowMinutes({
+  live,
+  day,
+  filter,
+  minutes,
+}: {
+  live: {
+    /** Newest first */
+    flows: RecentBn254Flow[]
+    /** From when on `flows` has every one */
+    from: number
+    /** The newest block */
+    to: number
   }
-  for (const flow of flows) {
-    const { direction, timestamp } = flow
-    const minute = UnixTime.toStartOf(timestamp, 'minute')
-    if (minute < UnixTime.toStartOf(from, 'minute')) continue
-    const key = `${minute}-${direction}`
+  day: Bn254DayFlows | undefined
+  filter: FlowFilter
+  /** In a column */
+  minutes: number
+}): FlowMinutes {
+  const firstWhole = (timestamp: number) =>
+    toPlace(timestamp + minutes * UnixTime.MINUTE - 1, minutes)
+  const liveFrom = firstWhole(live.from)
+  const liveTo = toPlace(live.to, minutes)
+  const known = (day?.known ?? []).map(({ from, toExclusive }) => ({
+    from: firstWhole(from),
+    toExclusive: toPlace(toExclusive, minutes),
+  }))
+  const isLive = (place: number) => place >= liveFrom && place <= liveTo
+  // The day can be read after the live flows, and what is past them is still to come
+  const isKnown = (place: number) =>
+    place <= liveTo &&
+    (isLive(place) ||
+      known.some((k) => place >= k.from && place < k.toExclusive))
+
+  const columns = new Map<string, FlowColumn>()
+  const add = (flow: RecentBn254Flow, place: number) => {
+    const { direction, valueUsd } = flow
+    if (filter !== 'all' && filter !== direction) return
+    const key = `${place}-${direction}`
     const column = columns.get(key) ?? {
-      minute,
+      place,
       direction,
       flows: [],
       usd: 0,
@@ -59,19 +89,31 @@ export function getFlowMinutes(
     }
     columns.set(key, column)
     column.flows.push(flow)
-    add(column, flow)
-    if (timestamp >= from) add(totals[direction], flow)
+    column.usd += valueUsd
+    column.count++
   }
-  return {
-    minutes: Math.max(1, Math.round((now - from) / UnixTime.MINUTE)),
-    columns: [...columns.values()],
-    totals,
+  for (const flow of live.flows) {
+    const place = toPlace(flow.timestamp, minutes)
+    if (isLive(place)) add(flow, place)
   }
+  // The live ones are newer: a reorg can have changed them since
+  for (const flow of day?.flows ?? []) {
+    const place = toPlace(flow.timestamp, minutes)
+    if (!isLive(place) && isKnown(place)) add(flow, place)
+  }
+  return { columns: [...columns.values()], isKnown }
 }
 
-function add(total: FlowTotal, { valueUsd }: RecentBn254Flow) {
-  total.usd += valueUsd
-  total.count++
+export function getTotals(columns: FlowColumn[]) {
+  const totals = {
+    deposit: { usd: 0, count: 0 },
+    withdrawal: { usd: 0, count: 0 },
+  }
+  for (const { direction, usd, count } of columns) {
+    totals[direction].usd += usd
+    totals[direction].count += count
+  }
+  return totals
 }
 
 /** One Railgun log can deposit several tokens */

@@ -39,18 +39,21 @@ export class ScaleGrid {
     end,
     toY,
     fade,
+    top,
   }: {
     step: number
     /** The USD each side goes up to */
     end: Record<GridLine['direction'], number>
     toY: (direction: GridLine['direction'], usd: number) => number
     fade: number
+    /** The highest a line can be and have room for its figure */
+    top: number
   }) {
     const wanted = (['deposit', 'withdrawal'] as const).flatMap((direction) =>
       Array.from({ length: Math.floor(end[direction] / step) }, (_, i) => {
         const usd = (i + 1) * step
         return { direction, usd, y: toY(direction, usd) }
-      }).filter(({ y }) => y >= FIGURE_HEIGHT),
+      }).filter(({ y }) => y >= top),
     )
     const isSame = (a: Omit<GridLine, 'alpha'>, b: Omit<GridLine, 'alpha'>) =>
       a.direction === b.direction && a.usd === b.usd

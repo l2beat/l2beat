@@ -6,7 +6,7 @@ import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { getLiveProtocolIds } from './addLiveFlows'
 import { readLive } from './getLiveBn254Tracker'
-import { getListedFlows, type RecentBn254Flow } from './getRecentFlows'
+import { getListedFlows, type RecentBn254Flow, toFlows } from './getRecentFlows'
 
 const PAGE_SIZE = 50
 
@@ -67,21 +67,12 @@ export async function getBn254FlowsPage({
     const explorerUrl = explorerUrls.get(chain)
     return explorerUrl && `${explorerUrl}/tx/${txHash}`
   }
-  const indexed = rows.flatMap((row): Bn254Flow | [] => {
-    const token = tokenByBucketId[row.bucketId]
-    if (!token) return []
-    return {
-      protocolId: row.projectId,
-      direction: row.direction,
-      timestamp: row.timestamp,
-      txHash: row.txHash,
-      logIndex: row.logIndex,
-      symbol: token.symbol,
-      amount: Number(row.amount) / 10 ** token.decimals,
-      valueUsd: row.valueUsd,
+  const indexed = rows.flatMap((row) =>
+    toFlows(row, tokenByBucketId).map((flow) => ({
+      ...flow,
       txUrl: toTxUrl(row.chain, row.txHash),
-    }
-  })
+    })),
+  )
   const nextCursor =
     rows.length === PAGE_SIZE ? toCursor(rows.at(-1)) : undefined
   if (cursor || !live || !snapshot) {

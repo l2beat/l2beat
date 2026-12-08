@@ -6,7 +6,6 @@ import {
 import { CustomLink } from '~/components/link/CustomLink'
 import { CloseIcon } from '~/icons/Close'
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
-import { parseTimestamp } from '~/utils/dates'
 import {
   formatCount,
   formatTokens,
@@ -21,12 +20,12 @@ const MAX_ROWS = 4
 
 /** A minute's flows, the largest first, with links once it is pinned */
 export function FlowMinuteTooltip({
-  minute,
+  time,
   columns,
   onClose,
   protocols,
 }: {
-  minute: number
+  time: string
   columns: FlowColumn[]
   /** Pinned, if there is one */
   onClose: (() => void) | undefined
@@ -40,7 +39,7 @@ export function FlowMinuteTooltip({
   return (
     <>
       <TooltipHeader
-        label={`${parseTimestamp(minute).time} UTC`}
+        label={time}
         value={
           onClose && (
             <button
@@ -57,7 +56,7 @@ export function FlowMinuteTooltip({
       <div
         className={
           isPinned
-            ? '-mr-2 mt-2 flex max-h-60 flex-col gap-3 pointer-coarse:gap-4 overflow-y-auto pr-2'
+            ? '-mr-2 mt-2 flex max-h-60 flex-col gap-3 overflow-y-auto overscroll-contain pr-2 max-sm:max-h-32'
             : 'mt-2 flex flex-col gap-3'
         }
       >
