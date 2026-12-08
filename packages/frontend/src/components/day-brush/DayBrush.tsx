@@ -13,7 +13,7 @@ import { EASE_OUT_QUINT } from '~/utils/easing'
 
 export const BRUSH_HEIGHT = 48
 export const BRUSH_BAR_WIDTH = 3
-const BAR_STEP = 4
+export const BRUSH_BAR_STEP = 4
 /** True to scale, the little the chart shows would be a sliver of the day */
 const MIN_BAND_BARS = 2
 /** Pixels, so a tap or a scroll does not drag */
@@ -64,21 +64,25 @@ export function DayBrush(props: Props) {
   // Bars keep their place by number and the group moves, so a new one
   // moves one element rather than all of them
   const [firstBarEver] = useState(firstBar)
-  const width = (props.length / placesPerBar) * BAR_STEP
+  const width = (props.length / placesPerBar) * BRUSH_BAR_STEP
   const drag = useBrushDrag(props)
   // live, the bay holds the newest place
   const bay = view ?? head
-  const xOf = (place: number) => ((place - first) / placesPerBar) * BAR_STEP
+  const xOf = (place: number) =>
+    ((place - first) / placesPerBar) * BRUSH_BAR_STEP
   const shownLeft = xOf(bay - before)
   const shownRight = xOf(bay + after + 1)
-  const bandWidth = Math.max(shownRight - shownLeft, MIN_BAND_BARS * BAR_STEP)
+  const bandWidth = Math.max(
+    shownRight - shownLeft,
+    MIN_BAND_BARS * BRUSH_BAR_STEP,
+  )
   const bayX = xOf(bay + 0.5)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new bar is what slides them
   useLayoutEffect(() => {
     if (reducedMotion) return
     slidingRef.current?.animate(
-      [{ transform: `translateX(${BAR_STEP}px)` }, { transform: 'none' }],
+      [{ transform: `translateX(${BRUSH_BAR_STEP}px)` }, { transform: 'none' }],
       { duration: 700, easing: EASE_OUT_QUINT },
     )
   }, [firstBar, reducedMotion])
@@ -125,9 +129,9 @@ export function DayBrush(props: Props) {
               vectorEffect="non-scaling-stroke"
             />
             <g
-              transform={`translate(${(firstBarEver - firstBar) * BAR_STEP} 0)`}
+              transform={`translate(${(firstBarEver - firstBar) * BRUSH_BAR_STEP} 0)`}
             >
-              {props.children((bar) => (bar - firstBarEver) * BAR_STEP)}
+              {props.children((bar) => (bar - firstBarEver) * BRUSH_BAR_STEP)}
             </g>
             <line
               x1={bayX}

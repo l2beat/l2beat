@@ -1,6 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { memo, useMemo } from 'react'
 import {
+  BRUSH_BAR_STEP,
   BRUSH_BAR_WIDTH,
   BRUSH_HEIGHT,
   DayBrush,
@@ -27,6 +28,7 @@ export function getDayStart(newest: number, minutes: number) {
 /** The day's deposits and withdrawals, up and down as in the chart, to look back through */
 export function FlowsDayBrush({
   columns,
+  isKnown,
   layout: { minutes, before, after },
   newest,
   earliest,
@@ -34,6 +36,7 @@ export function FlowsDayBrush({
   onView,
 }: {
   columns: FlowColumn[]
+  isKnown: (place: number) => boolean
   layout: FlowsLayout
   newest: number
   earliest: number
@@ -47,6 +50,11 @@ export function FlowsDayBrush({
     () => getBars(columns, first, placesPerBar),
     [columns, first, placesPerBar],
   )
+  const incomplete = useMemo(
+    () => getIncompleteBars(isKnown, first, newest, placesPerBar),
+    [isKnown, first, newest, placesPerBar],
+  )
+  const note = incomplete.length > 0 ? '. Shaded: data missing' : ''
   return (
     <DayBrush
       first={first}
@@ -62,22 +70,47 @@ export function FlowsDayBrush({
       after={after}
       onView={onView}
       viewTime={view === undefined ? '' : formatPlace(view, minutes)}
-      label={`Deposits and withdrawals in each ${barMinutes} minutes of the last 24 hours`}
-      caption={`Deposits (up) and withdrawals (down) every ${barMinutes} minutes. Drag to look back`}
+      label={`Deposits and withdrawals in each ${barMinutes} minutes of the last 24 hours${note}`}
+      caption={`Deposits (up) and withdrawals (down) every ${barMinutes} minutes. Drag to look back${note}`}
     >
-      {(toX) =>
-        bars.map(({ bar, direction, y, height }) => (
-          <Bar
-            key={`${bar}-${direction}`}
-            x={toX(bar)}
-            y={y}
-            height={height}
-            isDeposit={direction === 'deposit'}
-          />
-        ))
-      }
+      {(toX) => (
+        <>
+          {incomplete.map((bar) => (
+            <rect
+              key={bar}
+              x={toX(bar)}
+              width={BRUSH_BAR_STEP}
+              height={BRUSH_HEIGHT}
+              className="fill-warning/30"
+            />
+          ))}
+          {bars.map(({ bar, direction, y, height }) => (
+            <Bar
+              key={`${bar}-${direction}`}
+              x={toX(bar)}
+              y={y}
+              height={height}
+              isDeposit={direction === 'deposit'}
+            />
+          ))}
+        </>
+      )}
     </DayBrush>
   )
+}
+
+/** Those that miss some of their minutes, and would look quiet without them */
+function getIncompleteBars(
+  isKnown: (place: number) => boolean,
+  first: number,
+  newest: number,
+  placesPerBar: number,
+) {
+  const bars = new Set<number>()
+  for (let place = first; place <= newest; place++) {
+    if (!isKnown(place)) bars.add(Math.floor(place / placesPerBar))
+  }
+  return [...bars]
 }
 
 function getBars(columns: FlowColumn[], first: number, placesPerBar: number) {

@@ -145,17 +145,15 @@ export function RecentFlowsChart({
       }),
     [flows, liveFrom, head, day, filter, minutes],
   )
-  const counted = columns.filter(
-    (c) => c.place >= bay - layout.before && c.place <= bay,
-  )
-  const totals = getTotals(counted)
+  const firstInView = bay - layout.before
+  /** Back in time, those on the right of the bay are there too */
+  const lastInView = Math.min(bay + layout.after, newest)
+  const inView = (place: number) => place >= firstInView && place <= lastInView
+  const totals = getTotals(columns.filter((c) => inView(c.place)))
   const missing = Array.from(
-    { length: layout.before + 1 },
-    (_, i) => bay - i,
+    { length: lastInView - firstInView + 1 },
+    (_, i) => firstInView + i,
   ).filter((place) => !isKnown(place)).length
-  /** Those on the right of the bay can be pointed at too */
-  const inView = (place: number) =>
-    place >= bay - layout.before && place <= bay + layout.after
   // A minute leaves the chart, or a reorg its flows, while it is pointed at
   const pointedColumns = columns.filter(
     (c) => c.place === pointed?.place && inView(c.place),
@@ -285,7 +283,11 @@ export function RecentFlowsChart({
     const place = tooltip
       ? all[all.indexOf(tooltip.place) + step]
       : all.findLast((m) => m <= bay)
-    if (place === undefined) return
+    if (place === undefined) {
+      // After the last flow there is only live
+      if (step === 1) goTo(undefined)
+      return
+    }
     if (place < bay - layout.before) {
       goTo(place + layout.before)
     } else if (place > bay) goTo(place)
@@ -308,8 +310,8 @@ export function RecentFlowsChart({
           {view === undefined
             ? `Last ${BN254_RECENT_MINUTES} min`
             : formatRange(
-                (view - layout.before) * minutes * UnixTime.MINUTE,
-                (view + 1) * minutes * UnixTime.MINUTE,
+                firstInView * minutes * UnixTime.MINUTE,
+                Math.min((lastInView + 1) * minutes * UnixTime.MINUTE, head),
               )}
         </span>
         {/* As a pair under the rest on a phone */}
@@ -400,6 +402,7 @@ export function RecentFlowsChart({
       {day ? (
         <FlowsDayBrush
           columns={columns}
+          isKnown={isKnown}
           newest={newest}
           earliest={earliest}
           view={view}
