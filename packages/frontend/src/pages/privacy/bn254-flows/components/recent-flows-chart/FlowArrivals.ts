@@ -23,8 +23,8 @@ export class FlowArrivals {
     )
   }
 
-  /** Below zero for one whose turn has not come */
+  /** Below zero for one whose turn has not come, and endless for one from before the live ones */
   age(key: string, t: number) {
-    return t - (this.at?.get(key) ?? t)
+    return t - (this.at?.get(key) ?? Number.NEGATIVE_INFINITY)
   }
 }

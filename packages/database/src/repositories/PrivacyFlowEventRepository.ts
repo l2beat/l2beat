@@ -180,6 +180,29 @@ export class PrivacyFlowEventRepository extends BaseRepository {
     }))
   }
 
+  /** Every single flow of the projects in a time range, newest first. */
+  async getByTimeRange(
+    projectIds: string[],
+    from: UnixTime,
+    toExclusive: UnixTime,
+  ): Promise<PrivacyFlowEventRecord[]> {
+    if (projectIds.length === 0) return []
+
+    const rows = await this.db
+      .selectFrom('PrivacyFlowEvent')
+      .selectAll()
+      .where('projectId', 'in', projectIds)
+      .where('timestamp', '>=', UnixTime.toDate(from))
+      .where('timestamp', '<', UnixTime.toDate(toExclusive))
+      .orderBy('timestamp', 'desc')
+      .orderBy('txHash', 'desc')
+      .orderBy('logIndex', 'desc')
+      .orderBy('configurationId', 'desc')
+      .execute()
+
+    return rows.map(toRecord)
+  }
+
   /**
    * A page of single flows, newest first. Reads each project's own newest rows
    * and merges them, as the index on a project's timestamps does not give the

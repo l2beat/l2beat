@@ -1,3 +1,4 @@
+import { getBn254DayFlows } from '~/server/features/privacy/bn254-flows/getBn254DayFlows'
 import {
   Bn254FlowsPageParams,
   getBn254FlowsPage,
@@ -20,6 +21,7 @@ export const privacyRouter = router({
   flowsChart: procedure
     .input(PrivacyFlowsChartParams)
     .query(({ input }) => getPrivacyFlowsChart(input)),
+  bn254DayFlows: procedure.query(() => getBn254DayFlows()),
   bn254FlowsPage: procedure
     .input(Bn254FlowsPageParams)
     .query(({ input }) => getBn254FlowsPage(input)),

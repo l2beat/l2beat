@@ -34,8 +34,16 @@ export const BN254_ADVISORY_MILESTONE: Milestone = {
  */
 export const BN254_LIVE_FOR_SECONDS = 3 * 60
 
-/** How far back the chart of recent flows goes on a wide screen. */
+/** How many the chart of recent flows shows at once. */
 export const BN254_RECENT_MINUTES = 30
+
+/** From when on the live figures come with every flow, for that chart. */
+export function getRecentChartFrom(headTimestamp: number) {
+  return (
+    UnixTime.toStartOf(headTimestamp, 'minute') -
+    BN254_RECENT_MINUTES * UnixTime.MINUTE
+  )
+}
 
 /** How many of them the table under it lists. */
 export const BN254_RECENT_ROWS = 3

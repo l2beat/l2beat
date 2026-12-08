@@ -1,8 +1,8 @@
-import type { LivePrivacyFlows } from '@l2beat/database'
+import type { LivePrivacyFlows, PrivacyFlowEventRecord } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
 import {
-  BN254_RECENT_MINUTES,
   BN254_RECENT_ROWS,
+  getRecentChartFrom,
 } from '~/pages/privacy/bn254-flows/bn254Advisory'
 
 export interface RecentBn254Flow {
@@ -28,13 +28,32 @@ export function getRecentFlows(
   protocolIds: string[],
   tokenByBucketId: Record<string, { symbol: string }>,
 ): RecentBn254Flow[] | undefined {
-  const chartFrom =
-    UnixTime.toStartOf(snapshot.head.timestamp, 'minute') -
-    BN254_RECENT_MINUTES * UnixTime.MINUTE
+  const chartFrom = getRecentChartFrom(snapshot.head.timestamp)
   const left = { deposit: BN254_RECENT_ROWS, withdrawal: BN254_RECENT_ROWS }
   return getListedFlows(snapshot, protocolIds, tokenByBucketId)?.filter(
     (flow) => left[flow.direction]-- > 0 || flow.timestamp >= chartFrom,
   )
+}
+
+/** An indexed flow, or none for a bucket the website does not know. */
+export function toFlows(
+  row: PrivacyFlowEventRecord,
+  tokenByBucketId: Record<string, { symbol: string; decimals: number }>,
+): RecentBn254Flow[] {
+  const token = tokenByBucketId[row.bucketId]
+  if (!token) return []
+  return [
+    {
+      protocolId: row.projectId,
+      direction: row.direction,
+      timestamp: row.timestamp,
+      txHash: row.txHash,
+      logIndex: row.logIndex,
+      symbol: token.symbol,
+      amount: Number(row.amount) / 10 ** token.decimals,
+      valueUsd: row.valueUsd,
+    },
+  ]
 }
 
 /** Every flow of the given protocols in the snapshot, newest first. */

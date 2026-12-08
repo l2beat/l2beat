@@ -1,59 +1,91 @@
 import { expect } from 'earl'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
-import { getFlowMinutes } from './flowMinutes'
+import { getFlowMinutes, getTotals } from './flowMinutes'
 
-// 30 seconds into a minute
-const NOW = 10_000 * 60 + 30
+const MINUTE = 10_000
+const at = (minute: number, second = 0) => (MINUTE + minute) * 60 + second
 
 describe(getFlowMinutes.name, () => {
   it('sums each minute and direction', () => {
-    const { columns } = getFlowMinutes(
-      [
-        flow({ timestamp: NOW, valueUsd: 1 }),
-        flow({ timestamp: NOW - 12, valueUsd: 2 }),
-        flow({ timestamp: NOW - 12, valueUsd: 4, direction: 'deposit' }),
-        flow({ timestamp: NOW - 36, valueUsd: 8 }),
-      ],
-      { now: NOW, listedFrom: 0, minutes: 5 },
-    )
+    const { columns } = getFlowMinutes({
+      live: {
+        flows: [
+          flow({ timestamp: at(0, 30), valueUsd: 1 }),
+          flow({ timestamp: at(0, 18), valueUsd: 2 }),
+          flow({ timestamp: at(0, 18), valueUsd: 4, direction: 'deposit' }),
+          flow({ timestamp: at(-1, 54), valueUsd: 8 }),
+        ],
+        from: at(-5),
+        to: at(0, 30),
+      },
+      day: undefined,
+      filter: 'all',
+    })
 
     expect(
-      columns.map((c) => [c.minute - NOW, c.direction, c.usd, c.count]),
+      columns.map((c) => [c.minute - MINUTE, c.direction, c.usd, c.count]),
     ).toEqual([
-      [-30, 'withdrawal', 3, 2],
-      [-30, 'deposit', 4, 1],
-      [-90, 'withdrawal', 8, 1],
+      [0, 'withdrawal', 3, 2],
+      [0, 'deposit', 4, 1],
+      [-1, 'withdrawal', 8, 1],
+    ])
+    expect(getTotals(columns)).toEqual({
+      deposit: { usd: 4, count: 1 },
+      withdrawal: { usd: 11, count: 3 },
+    })
+  })
+
+  it('continues the live flows with those of the day, each minute from one of them', () => {
+    const { columns } = getFlowMinutes({
+      live: {
+        // The table lists the oldest, from before the live minutes
+        flows: [
+          flow({ timestamp: at(0), valueUsd: 1 }),
+          flow({ timestamp: at(-3), valueUsd: 2 }),
+        ],
+        from: at(-2),
+        to: at(0),
+      },
+      day: {
+        flows: [
+          flow({ timestamp: at(-1), valueUsd: 4 }),
+          flow({ timestamp: at(-3), valueUsd: 8 }),
+        ],
+        known: [{ from: at(-5), toExclusive: at(0) }],
+      },
+      filter: 'all',
+    })
+
+    expect(columns.map((c) => [c.minute - MINUTE, c.usd])).toEqual([
+      [0, 1],
+      [-3, 8],
     ])
   })
 
-  it('keeps the oldest column whole, and only its newer part in the totals', () => {
-    const { columns, totals, minutes } = getFlowMinutes(
-      [
-        flow({ timestamp: NOW - 5 * 60, valueUsd: 1 }),
-        flow({ timestamp: NOW - 5 * 60 - 12, valueUsd: 2 }),
-        flow({ timestamp: NOW - 6 * 60, valueUsd: 4 }),
-      ],
-      { now: NOW, listedFrom: 0, minutes: 5 },
-    )
+  it('leaves out minutes that miss some flows, and says which', () => {
+    const { columns, isKnown } = getFlowMinutes({
+      live: {
+        flows: [flow({ timestamp: at(-1, 40) })],
+        from: at(-1, 30),
+        to: at(0, 5),
+      },
+      day: {
+        flows: [flow({ timestamp: at(-2) }), flow({ timestamp: at(-4) })],
+        known: [{ from: at(-4), toExclusive: at(-3) }],
+      },
+      filter: 'all',
+    })
 
-    expect(columns.map((c) => c.usd)).toEqual([3])
-    expect(totals.withdrawal).toEqual({ usd: 1, count: 1 })
-    expect(totals.deposit).toEqual({ usd: 0, count: 0 })
-    expect(minutes).toEqual(5)
-  })
-
-  it('goes no further back than the list is complete', () => {
-    const { columns, totals, minutes } = getFlowMinutes(
-      [
-        flow({ timestamp: NOW - 60, valueUsd: 1 }),
-        flow({ timestamp: NOW - 4 * 60, valueUsd: 2 }),
-      ],
-      { now: NOW, listedFrom: NOW - 30 - 2 * 60, minutes: 30 },
-    )
-
-    expect(columns.map((c) => c.usd)).toEqual([1])
-    expect(totals.withdrawal.usd).toEqual(1)
-    expect(minutes).toEqual(3)
+    expect(columns.map((c) => c.minute - MINUTE)).toEqual([-4])
+    expect([-5, -4, -3, -2, -1, 0, 1].map((m) => isKnown(MINUTE + m))).toEqual([
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+    ])
   })
 })
 
@@ -61,7 +93,7 @@ function flow(overrides: Partial<RecentBn254Flow>): RecentBn254Flow {
   return {
     protocolId: 'a',
     direction: 'withdrawal',
-    timestamp: NOW,
+    timestamp: at(0),
     txHash: '0x',
     logIndex: 0,
     symbol: 'ETH',
