@@ -9,7 +9,7 @@ import {
 } from '../../homeStyles'
 import { HomeRank, HomeRankedName } from '../HomeRankedTable'
 
-/** Five, like every ranking on the page; optional lists take fewer when stacked short. */
+/** Five, like every ranking on the page; stacked, fewer if the height is short. */
 const TOP_COUNT = 5
 
 export interface InteropTopListRow {
@@ -24,16 +24,10 @@ export interface InteropTopListRow {
 export function InteropTopList({
   title,
   rows,
-  fillRemaining,
   className,
 }: {
   title: string
   rows: InteropTopListRow[]
-  /**
-   * Stacked, fill whatever height is left instead of taking its own five rows:
-   * shows as many whole rows as fit, or nothing when fewer than two do.
-   */
-  fillRemaining?: boolean
   className?: string
 }) {
   if (rows.length === 0) {
@@ -42,29 +36,21 @@ export function InteropTopList({
   return (
     <div
       className={cn(
-        'flex interop-corners:hidden min-w-0 flex-col gap-2',
-        fillRemaining
-          ? 'interop-stacked:min-h-0 interop-stacked:flex-1 interop-stacked:basis-0 interop-stacked:overflow-hidden'
-          : 'interop-stacked:shrink-0',
+        'flex interop-corners:hidden interop-stacked:min-h-0 min-w-0 interop-stacked:flex-1 interop-stacked:basis-0 flex-col gap-2 interop-stacked:overflow-hidden',
         className,
       )}
     >
       {/* A header row like the ranked tables': the title over the names, the
           value's header over its column. */}
-      <div
-        className={cn(
-          'flex items-baseline justify-between gap-4',
-          fillRemaining && 'interop-stacked:mt-5 interop-list-short:hidden',
-        )}
-      >
+      <div className="flex interop-list-short:hidden items-baseline justify-between gap-4">
         <h3 className={HOME_TEXT.sectionTitle}>{title}</h3>
         <span className={HOME_TEXT.label}>Volume</span>
       </div>
-      {/* When filling remaining stacked height, show as many whole rows as fit. */}
+      {/* Stacked from lg, the list takes the height left and shows as many
+          whole rows as fit. */}
       <ol
         className={cn(
-          fillRemaining &&
-            'interop-stacked:home-fill-rows interop-list-short:hidden interop-stacked:min-h-0 interop-stacked:flex-1 interop-stacked:basis-0 interop-stacked:overflow-hidden',
+          'interop-stacked:home-fill-rows interop-list-short:hidden interop-stacked:min-h-0 interop-stacked:flex-1 interop-stacked:basis-0 interop-stacked:overflow-hidden',
           HOME_ROW_LINES_CLASS,
         )}
       >

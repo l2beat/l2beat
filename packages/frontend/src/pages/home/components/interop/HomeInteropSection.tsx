@@ -95,7 +95,8 @@ function Content({ className }: { className?: string }) {
           the ring where the body is about as wide as tall. Clearly taller than
           wide, or too narrow for the corners, it stacks as on phones: the
           figures, the graph as a square (smaller when the height runs out, so
-          nothing spills), the top five protocols, and top tokens in whatever
+          nothing spills), then up to five top protocols (at least three, so the
+          graph shrinks before the list collapses), and top tokens in whatever
           height is left when at least two fit.
           Below md it stacks too, the graph a fixed-size square.
           In the page's three columns (`home-wide`) the card is about twice as
@@ -152,9 +153,20 @@ function Content({ className }: { className?: string }) {
                   iconUrl: p.iconUrl,
                   volume: p.volume,
                 }))}
-                // Stacked, keep its natural five-row height so the graph
-                // shrinks before the list does.
-                className="home-wide:col-start-2 home-wide:row-start-2 home-wide:self-end"
+                // Stacked, it takes the height left first, floored at three
+                // rows (or all available) and capped at available rows up to
+                // five: its rows' box is a size container, so both bounds come
+                // from here and let the graph shrink before the list drops
+                // below top 3.
+                className={cn(
+                  'home-wide:col-start-2 home-wide:row-start-2 interop-stacked:grow-1000 home-wide:self-end',
+                  STACKED_PROTOCOLS_HEIGHT[
+                    Math.min(
+                      data.stats.topProtocols.length,
+                      STACKED_PROTOCOLS_HEIGHT.length - 1,
+                    )
+                  ],
+                )}
               />
               <InteropTopList
                 title="Top tokens"
@@ -165,13 +177,12 @@ function Content({ className }: { className?: string }) {
                   iconUrl: t.iconUrl,
                   volume: t.volume,
                 }))}
-                fillRemaining
                 // Stacked, it takes what the protocols leave, when that holds
                 // the gap above it and two rows (`interop-list-short`); the gap
                 // lives on its hidden header rather than outer padding, so when
                 // height is tight it reserves 0px instead of stealing 20px from
                 // the graph.
-                className="interop-stacked:-mt-5 home-wide:col-start-2 home-wide:row-start-3 home-wide:flex interop-stacked:flex hidden interop-stacked:[container:interop-list/size]"
+                className="interop-stacked:-mt-5 home-wide:col-start-2 home-wide:row-start-3 home-wide:flex interop-stacked:flex hidden interop-stacked:[container:interop-list/size] interop-stacked:[&>:first-child]:mt-5"
               />
             </>
           )}
@@ -188,3 +199,16 @@ function Content({ className }: { className?: string }) {
 }
 
 const GRAPH_CHAINS_COUNT = 9
+
+/**
+ * Stacked height bounds for Top protocols by row count (0–5+): header
+ * (15px + 8px gap) plus 40px per row, floored at three rows when available.
+ */
+const STACKED_PROTOCOLS_HEIGHT = [
+  '',
+  'interop-stacked:min-h-[63px] interop-stacked:max-h-[63px]',
+  'interop-stacked:min-h-[103px] interop-stacked:max-h-[103px]',
+  'interop-stacked:min-h-[143px] interop-stacked:max-h-[143px]',
+  'interop-stacked:min-h-[143px] interop-stacked:max-h-[183px]',
+  'interop-stacked:min-h-[143px] interop-stacked:max-h-[223px]',
+] as const
