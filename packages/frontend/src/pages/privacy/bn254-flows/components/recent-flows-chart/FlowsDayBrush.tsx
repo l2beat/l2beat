@@ -1,4 +1,4 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { clamp, UnixTime } from '@l2beat/shared-pure'
 import { memo, useMemo } from 'react'
 import {
   BRUSH_BAR_STEP,
@@ -9,6 +9,8 @@ import {
 import { type FlowColumn, formatPlace } from './flowMinutes'
 import type { FlowsLayout } from './flowsLayout'
 
+/** As in the chart, one too low to see is as low as can be seen */
+const LOWEST_BAR = 1.5
 const DAY_MINUTES = UnixTime.DAY / UnixTime.MINUTE
 
 /** A whole number of places, for a column of one minute or two */
@@ -56,6 +58,11 @@ export function FlowsDayBrush({
   )
   return (
     <>
+      {incomplete.length > 0 && (
+        <p className="mb-1 text-center font-medium text-label-value-12 text-warning">
+          Data is missing where the day is shaded
+        </p>
+      )}
       <DayBrush
         first={first}
         // Another size of bar is another day
@@ -96,11 +103,6 @@ export function FlowsDayBrush({
           </>
         )}
       </DayBrush>
-      {incomplete.length > 0 && (
-        <p className="mt-1 text-center font-medium text-label-value-12 text-warning">
-          Data is missing where the day is shaded
-        </p>
-      )}
     </>
   )
 }
@@ -139,11 +141,16 @@ function getBars(columns: FlowColumn[], first: number, placesPerBar: number) {
         .map((b) => b.usd),
     )
   const deposit = tallest('deposit')
-  const scale = BRUSH_HEIGHT / (deposit + tallest('withdrawal') || 1)
-  const zero = deposit * scale
+  const withdrawal = tallest('withdrawal')
+  const scale = BRUSH_HEIGHT / (deposit + withdrawal || 1)
+  // With room for the lowest bars on both sides
+  const zero = clamp(
+    deposit * scale,
+    deposit > 0 ? LOWEST_BAR : 0,
+    BRUSH_HEIGHT - (withdrawal > 0 ? LOWEST_BAR : 0),
+  )
   return [...bars.values()].map(({ bar, direction, usd }) => {
-    // As in the chart, one too low to see is as low as can be seen
-    const height = Math.max(1.5, usd * scale)
+    const height = Math.max(LOWEST_BAR, usd * scale)
     const isDeposit = direction === 'deposit'
     return { bar, direction, height, y: isDeposit ? zero - height : zero }
   })

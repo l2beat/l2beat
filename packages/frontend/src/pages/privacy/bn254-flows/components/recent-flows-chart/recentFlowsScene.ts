@@ -372,7 +372,10 @@ export class RecentFlowsScene {
    */
   private drawArrivals(drawing: Drawing) {
     const { ctx, layout, newest, position, pxPerUsd, lineTop, t } = drawing
-    if (layout.compact || position !== newest) return false
+    // With reduced motion no later frame would take them away
+    if (layout.compact || position !== newest || drawing.reducedMotion) {
+      return false
+    }
     const x = layout.bayLeft + layout.rackWidth + 6
     const placed: { y: number; alpha: number }[] = []
     ctx.save()
