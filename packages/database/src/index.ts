@@ -30,6 +30,7 @@ export type {
 } from './repositories/AggregatedInteropTransferRepository'
 export type {
   AggregatedL2CostRecord,
+  ProjectSummedL2CostRecord,
   SummedL2CostRecord,
 } from './repositories/AggregatedL2CostRepository'
 export type { AggregatedLivenessRecord } from './repositories/AggregatedLivenessRepository'
