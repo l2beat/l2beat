@@ -84,6 +84,8 @@ export const pageLoaders = {
     (await import('./defi/liquid-staking/LiquidStakingPage')).LiquidStakingPage,
   DefiProjectPage: async () =>
     (await import('./defi/project/DefiProjectPage')).DefiProjectPage,
+  PostQuantumPage: async () =>
+    (await import('./post-quantum/PostQuantumPage')).PostQuantumPage,
   OssificationPage: async () =>
     (await import('./ossification/OssificationPage')).OssificationPage,
   ZkCatalogPage: async () =>

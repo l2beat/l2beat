@@ -1,0 +1,128 @@
+import type {
+  PostQuantumPrimitive,
+  ProjectPostQuantumContract,
+} from '@l2beat/config'
+import {
+  POST_QUANTUM_TABS,
+  type PostQuantumTab,
+} from '~/pages/post-quantum/postQuantumConstants'
+import {
+  getCachedPostQuantumProjects,
+  getPrimitives,
+  type PostQuantumContractKind,
+  type PostQuantumProject,
+  type PostQuantumProjects,
+} from './getPostQuantumProjects'
+
+/** How many contract names a table tooltip spells out before "+N more". */
+export const POST_QUANTUM_NAMES_SHOWN = 4
+
+export interface PostQuantumContractGroup {
+  count: number
+  /** The first few names; the markdown page has all of them. */
+  names: string[]
+}
+
+export interface PostQuantumEntry
+  extends Pick<
+    PostQuantumProject,
+    'slug' | 'name' | 'icon' | 'backgroundColor' | 'statuses' | 'href'
+  > {
+  primitives: PostQuantumPrimitive[]
+  notUpgradeable: PostQuantumContractGroup
+  upgradeable: PostQuantumContractGroup
+  safes: PostQuantumContractGroup
+}
+
+export interface PostQuantumMigratedEntry
+  extends Pick<PostQuantumProject, 'slug' | 'name' | 'icon' | 'href'> {
+  migratedAt: number
+}
+
+export interface PostQuantumSummary {
+  affectedProjects: number
+  migratedProjects: number
+  /** Active projects of the kinds the dashboard covers, reviewed or not. */
+  trackedProjects: number
+  /** Affected contracts by kind. One that several projects share counts once. */
+  contracts: Record<PostQuantumContractKind, number>
+}
+
+export interface PostQuantumPageData {
+  entries: Record<PostQuantumTab, PostQuantumEntry[]>
+  migrated: PostQuantumMigratedEntry[]
+  summary: PostQuantumSummary
+}
+
+export async function getPostQuantumPageData(): Promise<PostQuantumPageData> {
+  return toPageData(await getCachedPostQuantumProjects())
+}
+
+export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
+  const entries = Object.fromEntries(
+    POST_QUANTUM_TABS.map((tab) => [
+      tab,
+      projects.affected.filter((p) => p.tab === tab).map(toEntry),
+    ]),
+  ) as Record<PostQuantumTab, PostQuantumEntry[]>
+
+  return {
+    entries,
+    migrated: projects.migrated.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      icon: p.icon,
+      href: p.href,
+      migratedAt: p.migratedAt ?? 0,
+    })),
+    summary: getPostQuantumSummary(projects),
+  }
+}
+
+export function getPostQuantumSummary(
+  projects: PostQuantumProjects,
+): PostQuantumSummary {
+  const kinds = new Map<string, PostQuantumContractKind>()
+  for (const project of projects.affected) {
+    for (const contract of project.contracts) {
+      const key = contract.address.toLowerCase()
+      // A project that can upgrade a shared contract makes it upgradeable.
+      if (kinds.get(key) !== 'upgradeable') kinds.set(key, contract.kind)
+    }
+  }
+  const contracts = { notUpgradeable: 0, upgradeable: 0, safe: 0 }
+  for (const kind of kinds.values()) contracts[kind]++
+
+  return {
+    affectedProjects: projects.affected.length,
+    migratedProjects: projects.migrated.length,
+    trackedProjects: projects.trackedProjects,
+    contracts,
+  }
+}
+
+function toEntry(project: PostQuantumProject): PostQuantumEntry {
+  return {
+    slug: project.slug,
+    name: project.name,
+    icon: project.icon,
+    backgroundColor: project.backgroundColor,
+    statuses: project.statuses,
+    href: project.href,
+    primitives: getPrimitives(project.contracts),
+    notUpgradeable: toGroup(project.contracts, 'notUpgradeable'),
+    upgradeable: toGroup(project.contracts, 'upgradeable'),
+    safes: toGroup(project.contracts, 'safe'),
+  }
+}
+
+function toGroup(
+  contracts: ProjectPostQuantumContract[],
+  kind: PostQuantumContractKind,
+): PostQuantumContractGroup {
+  const ofKind = contracts.filter((c) => c.kind === kind)
+  return {
+    count: ofKind.length,
+    names: ofKind.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => c.name),
+  }
+}

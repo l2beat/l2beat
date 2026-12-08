@@ -1,0 +1,176 @@
+import type {
+  PostQuantumPrimitive,
+  Project,
+  ProjectPostQuantumContract,
+} from '@l2beat/config'
+import { getRowBackgroundColor } from '~/components/table/utils/rowType'
+import type { PostQuantumTab } from '~/pages/post-quantum/postQuantumConstants'
+import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
+import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
+import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
+import { ps } from '~/server/projects'
+import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
+import { manifest } from '~/utils/Manifest'
+import { getUnderReviewStatus } from '~/utils/project/underReview'
+
+export type PostQuantumContractKind = ProjectPostQuantumContract['kind']
+
+/** A reviewed project with every affected contract, for the markdown page. */
+export interface PostQuantumProject
+  extends Pick<
+    CommonProjectEntry,
+    'slug' | 'name' | 'icon' | 'backgroundColor' | 'statuses'
+  > {
+  id: string
+  tab: PostQuantumTab
+  /** Project page; absent for DeFi projects without one. */
+  href?: `/${string}`
+  contracts: ProjectPostQuantumContract[]
+  hasTvs: boolean
+  sinceTimestamp?: number
+  migratedAt?: number
+}
+
+export interface PostQuantumProjects {
+  /** Still relying on affected contracts, by value secured. */
+  affected: PostQuantumProject[]
+  /** Once affected, now without any affected contract, newest first. */
+  migrated: PostQuantumProject[]
+  /** Active projects of the kinds the dashboard covers, reviewed or not. */
+  trackedProjects: number
+}
+
+type PlacedProject = Project<
+  never,
+  | 'statuses'
+  | 'scalingInfo'
+  | 'privacyInfo'
+  | 'interopConfig'
+  | 'defiInfo'
+  | 'liquidStaking'
+>
+
+const cache = new FrontendInMemoryCache('getPostQuantumProjects')
+
+/** Shared by the page, its chart and its markdown version. */
+export function getCachedPostQuantumProjects(): Promise<PostQuantumProjects> {
+  return cache.get(
+    {
+      key: ['post-quantum', 'projects'],
+      ttl: 5 * 60,
+      staleWhileRevalidate: 25 * 60,
+    },
+    getPostQuantumProjects,
+  )
+}
+
+async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
+  const projects = await ps.getProjects({
+    optional: [
+      'statuses',
+      'postQuantum',
+      'scalingInfo',
+      'privacyInfo',
+      'interopConfig',
+      'defiInfo',
+      'liquidStaking',
+      'tvsConfig',
+    ],
+    whereNot: ['archivedAt'],
+  })
+
+  const placed = projects.flatMap((project) => {
+    const placement = getPlacement(project)
+    return placement ? [{ project, placement }] : []
+  })
+  const reviewed = placed.flatMap(({ project, placement }) =>
+    project.postQuantum
+      ? [{ project, placement, postQuantum: project.postQuantum }]
+      : [],
+  )
+
+  const tvs = await get7dTvsBreakdown({
+    type: 'projects',
+    projectIds: reviewed.map(({ project }) => project.id),
+  })
+
+  const entries = reviewed.map(
+    ({ project, placement, postQuantum }): PostQuantumProject => {
+      const statuses = {
+        yellowWarning: project.statuses?.yellowWarning,
+        redWarning: project.statuses?.redWarning,
+        underReview: getUnderReviewStatus({
+          isUnderReview: !!project.statuses?.reviewStatus,
+          impactfulChange: false,
+        }),
+      }
+      return {
+        id: project.id,
+        slug: project.slug,
+        name: project.name,
+        icon: manifest.getUrl(`/icons/${project.slug}.png`),
+        backgroundColor: getRowBackgroundColor(statuses),
+        statuses,
+        ...placement,
+        contracts: postQuantum.contracts,
+        hasTvs: !!project.tvsConfig,
+        sinceTimestamp: postQuantum.sinceTimestamp,
+        migratedAt: postQuantum.migratedAt,
+      }
+    },
+  )
+
+  const tvsOf = (entry: PostQuantumProject) =>
+    tvs.projects[entry.id]?.breakdown.total ?? -1
+
+  return {
+    affected: entries
+      .filter((e) => e.contracts.length > 0)
+      .sort((a, b) => tvsOf(b) - tvsOf(a) || a.name.localeCompare(b.name)),
+    migrated: entries
+      .filter((e) => e.contracts.length === 0 && e.migratedAt !== undefined)
+      .sort((a, b) => (b.migratedAt ?? 0) - (a.migratedAt ?? 0)),
+    trackedProjects: placed.length,
+  }
+}
+
+function getPlacement(
+  project: PlacedProject,
+): Pick<PostQuantumProject, 'tab' | 'href'> | undefined {
+  if (project.scalingInfo) {
+    return { tab: 'layer2s', href: `/layer2s/projects/${project.slug}` }
+  }
+  if (project.privacyInfo) {
+    return { tab: 'privacy', href: `/privacy/projects/${project.slug}` }
+  }
+  if (project.interopConfig) {
+    return { tab: 'interop', href: `/interop/protocols/${project.slug}` }
+  }
+  if (project.defiInfo) {
+    return {
+      tab: 'defi',
+      ...(hasDefiProjectPage(project) && {
+        href: `/defi/projects/${project.slug}` as const,
+      }),
+    }
+  }
+}
+
+/** Curves first, plain signatures last: the order the table shows them in. */
+const PRIMITIVE_ORDER: PostQuantumPrimitive[] = [
+  'BN254',
+  'BLS12-381',
+  'KZG',
+  'P-256',
+  'P-384',
+  'STARK curve',
+  'Ed25519',
+  'ECDSA',
+]
+
+export function getPrimitives(
+  contracts: ProjectPostQuantumContract[],
+): PostQuantumPrimitive[] {
+  const used = new Set(contracts.flatMap((contract) => contract.primitives))
+  return PRIMITIVE_ORDER.filter((primitive) => used.has(primitive))
+}

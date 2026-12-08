@@ -155,6 +155,19 @@ export const searchBarPages = withIndex([
     href: '/zk-catalog',
     tags: ['pages', 'zk', 'catalog'],
   },
+  {
+    category: 'other',
+    name: 'Post-quantum readiness',
+    href: '/post-quantum',
+    tags: [
+      'pages',
+      'post-quantum',
+      'quantum',
+      'pq',
+      'cryptography',
+      'security',
+    ],
+  },
   ...(env.CLIENT_SIDE_DEFI_ENABLED
     ? [
         {

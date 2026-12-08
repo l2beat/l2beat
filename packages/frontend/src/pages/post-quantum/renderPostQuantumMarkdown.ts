@@ -1,0 +1,106 @@
+import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
+import {
+  POST_QUANTUM_COUNTDOWN,
+  POST_QUANTUM_PATH,
+  POST_QUANTUM_TAB_LABELS,
+  POST_QUANTUM_TABS,
+} from '~/pages/post-quantum/postQuantumConstants'
+import { getPostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
+import {
+  getPrimitives,
+  type PostQuantumContractKind,
+  type PostQuantumProject,
+  type PostQuantumProjects,
+} from '~/server/features/post-quantum/getPostQuantumProjects'
+import { formatTimestamp } from '~/utils/dates'
+import {
+  POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_KIND_TOOLTIPS,
+} from './postQuantumConstants'
+
+const KIND_LABELS: Record<PostQuantumContractKind, string> = {
+  notUpgradeable: 'Not upgradeable',
+  upgradeable: 'Upgradeable',
+  safe: 'Safe',
+}
+
+/** The dashboard as markdown, for agents: the same figures as the page, plus
+ *  every affected contract with its address, which the page only counts. */
+export function renderPostQuantumMarkdown(
+  projects: PostQuantumProjects,
+): string {
+  const summary = getPostQuantumSummary(projects)
+  const total =
+    summary.contracts.notUpgradeable +
+    summary.contracts.upgradeable +
+    summary.contracts.safe
+
+  const lines: string[] = [
+    '# Post-quantum readiness',
+    '',
+    `Source: ${PRODUCTION_ORIGIN}${POST_QUANTUM_PATH}`,
+    '',
+    POST_QUANTUM_DESCRIPTION,
+    '',
+    `Counting from ${formatTimestamp(POST_QUANTUM_COUNTDOWN.timestamp, { mode: 'datetime' })}: ${POST_QUANTUM_COUNTDOWN.url}`,
+    '',
+    '## Totals',
+    '',
+    `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
+    `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
+    `- Affected contracts: ${total} (a contract several projects share counts once)`,
+    `- Not upgradeable: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}`,
+    `- Upgradeable: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}`,
+    `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}`,
+    '',
+    'Projects are listed by value secured, highest first. A project appears here only after its contracts were reviewed.',
+  ]
+
+  if (projects.migrated.length > 0) {
+    lines.push('', '## Migrated projects', '')
+    for (const project of projects.migrated) {
+      lines.push(
+        `- ${projectLink(project)}: migrated ${formatTimestamp(project.migratedAt ?? 0)}`,
+      )
+    }
+  }
+
+  for (const tab of POST_QUANTUM_TABS) {
+    const inTab = projects.affected.filter((p) => p.tab === tab)
+    if (inTab.length === 0) continue
+    lines.push('', `## ${POST_QUANTUM_TAB_LABELS[tab]}`)
+    for (const project of inTab) {
+      lines.push(
+        '',
+        `### ${projectLink(project)}`,
+        '',
+        `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
+        '',
+        '| Contract | Address | Cryptography | Upgradeability |',
+        '| --- | --- | --- | --- |',
+      )
+      for (const contract of project.contracts) {
+        lines.push(
+          `| ${escapeCell(contract.name)} | ${contract.address} | ${contract.primitives.join(', ')} | ${KIND_LABELS[contract.kind]} |`,
+        )
+      }
+    }
+  }
+
+  lines.push('')
+  return lines.join('\n')
+}
+
+function projectLink(project: PostQuantumProject): string {
+  return project.href
+    ? `[${project.name}](${PRODUCTION_ORIGIN}${project.href}.md)`
+    : project.name
+}
+
+function share(count: number, total: number): string {
+  return total === 0 ? '0%' : `${((count / total) * 100).toFixed(1)}%`
+}
+
+function escapeCell(text: string): string {
+  return text.replaceAll('|', '\\|')
+}

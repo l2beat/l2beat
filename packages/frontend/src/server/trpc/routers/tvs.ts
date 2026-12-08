@@ -27,6 +27,10 @@ import {
   TokenTvsChartParams,
 } from '~/server/features/layer2s/tvs/tokens/getTokenTvsChart'
 import {
+  getPostQuantumTvsChart,
+  PostQuantumTvsChartParams,
+} from '~/server/features/post-quantum/getPostQuantumTvsChart'
+import {
   getTvsChartByProjects,
   TvsChartByProjectsParams,
 } from '~/server/features/tvs/getTvsChartByProjects'
@@ -61,6 +65,9 @@ export const tvsRouter = router({
   table: procedure
     .input(TvsBreakdownProjectParams)
     .query(({ input }) => getTvsTableData(input)),
+  postQuantumChart: procedure
+    .input(PostQuantumTvsChartParams)
+    .query(({ input }) => getPostQuantumTvsChart(input)),
   zkCatalogChart: procedure
     .input(ZkCatalogTvsChartParams)
     .query(({ input }) => getZkCatalogTvsChart(input)),
