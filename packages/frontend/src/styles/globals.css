@@ -137,6 +137,9 @@
   --chart-teal: #2ec4b6;
   --chart-orange: #f98a24;
   --chart-yellow-lime: #d6db5b;
+  /* No green or red: they read as good and bad. */
+  --chart-deposits: #2a5bd8;
+  --chart-withdrawals: #d9720b;
 
   --chart-stacked-pink: #ff8fb0;
   --chart-stacked-yellow: #ffc300;
@@ -196,6 +199,8 @@
   --chart-fuchsia: #a65ec4;
   --chart-lime: #61ff12;
   --chart-sky: #66ccff;
+  --chart-deposits: #3387ff;
+  --chart-withdrawals: #f98a24;
 
   --chart-stacked-pink: #ff8fb0;
   --chart-stacked-yellow: #ffc300;

@@ -11,7 +11,9 @@ export function DirectionSwatch({
     <span
       className={cn(
         'size-3 shrink-0 rounded-sm',
-        direction === 'deposit' ? 'bg-(--chart-emerald)' : 'bg-(--chart-pink)',
+        direction === 'deposit'
+          ? 'bg-(--chart-deposits)'
+          : 'bg-(--chart-withdrawals)',
       )}
     />
   )

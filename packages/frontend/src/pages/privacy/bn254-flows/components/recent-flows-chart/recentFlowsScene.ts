@@ -121,7 +121,10 @@ export class RecentFlowsScene {
 
     let isGrowing = false
     const labels = new Map<string, TileLabel>()
-    const filled: Box[] = []
+    const filled: Record<FlowColumn['direction'], Box[]> = {
+      deposit: [],
+      withdrawal: [],
+    }
     for (const column of columns) {
       // Hides what has not grown out of the line yet
       ctx.save()
@@ -136,7 +139,7 @@ export class RecentFlowsScene {
         base: column.direction === 'deposit' ? lineTop : lineBottom,
         fade,
         labels,
-        filled,
+        filled: filled[column.direction],
       })
       isGrowing ||= !isWhole
       ctx.restore()
@@ -203,13 +206,15 @@ export class RecentFlowsScene {
       fade: number
       /** Those of this frame */
       labels: Map<string, TileLabel>
-      /** The filled columns of this frame */
+      /** The filled columns of this direction in this frame */
       filled: Box[]
     },
   ): boolean {
     const { x, width, base } = place
     const isDeposit = direction === 'deposit'
-    const color = isDeposit ? frame.theme.chartEmerald : frame.theme.chartPink
+    const color = isDeposit
+      ? frame.theme.chartDeposits
+      : frame.theme.chartWithdrawals
     const progress = flows.map((flow) =>
       frame.reducedMotion
         ? 1

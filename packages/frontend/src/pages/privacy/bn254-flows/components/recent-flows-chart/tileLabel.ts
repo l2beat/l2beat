@@ -7,7 +7,7 @@ import {
   FIGURE_HEIGHT,
   FONT,
   type GridLine,
-  TILE_TEXT,
+  getTileText,
 } from './ScaleGrid'
 
 /** How far the scale's figures reach, which no tile writes over */
@@ -22,7 +22,7 @@ export interface TileLabel {
 /** The protocol's icon and the value, where what shows of the tile has room for them */
 export function drawTileLabel(
   ctx: CanvasRenderingContext2D,
-  { getIcon }: Pick<RecentFlowsFrame, 'getIcon'>,
+  { getIcon, theme }: Pick<RecentFlowsFrame, 'getIcon' | 'theme'>,
   flow: RecentBn254Flow,
   tile: Box,
   before: TileLabel | undefined,
@@ -66,7 +66,7 @@ export function drawTileLabel(
   ctx.rect(tile.x, tile.y, tile.width, tile.height)
   ctx.clip()
   ctx.globalAlpha = clamp01(2 * textAlpha - 1)
-  ctx.fillStyle = TILE_TEXT
+  ctx.fillStyle = getTileText(flow.direction, theme)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(value, x, middle + size / 2)

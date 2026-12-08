@@ -3,10 +3,16 @@ import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getR
 import { formatRoundUsd } from '../../formatFigures'
 
 export const FONT = 'Roboto, sans-serif'
-/** On both directions' colours, in both themes */
-export const TILE_TEXT = '#131215'
 /** Over its line, for a figure of the scale */
 export const FIGURE_HEIGHT = 17
+
+/** White only on the blue of the light theme, which is too dark for dark text */
+export function getTileText(
+  direction: RecentBn254Flow['direction'],
+  { isDark }: ThemeTokens,
+) {
+  return direction === 'deposit' && !isDark ? '#ffffff' : '#131215'
+}
 
 export interface Box {
   x: number
@@ -95,18 +101,24 @@ export class ScaleGrid {
       height,
       theme,
     }: { width: number; height: number; theme: ThemeTokens },
-    filled: Box[],
+    filled: Record<GridLine['direction'], Box[]>,
   ) {
-    const tiles = new Path2D()
-    for (const box of filled) tiles.rect(box.x, box.y, box.width, box.height)
-    const around = new Path2D(tiles)
+    const toPath = (boxes: Box[]) => {
+      const path = new Path2D()
+      for (const box of boxes) path.rect(box.x, box.y, box.width, box.height)
+      return path
+    }
+    const deposits = toPath(filled.deposit)
+    const withdrawals = toPath(filled.withdrawal)
+    const around = toPath([...filled.deposit, ...filled.withdrawal])
     around.rect(-width, 0, 3 * width, height)
     ctx.font = `500 12px ${FONT}`
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
     for (const [area, color] of [
       [around, theme.primary],
-      [tiles, TILE_TEXT],
+      [deposits, getTileText('deposit', theme)],
+      [withdrawals, getTileText('withdrawal', theme)],
     ] as const) {
       ctx.save()
       ctx.clip(area, 'evenodd')
