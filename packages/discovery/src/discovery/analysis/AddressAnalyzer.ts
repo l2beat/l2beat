@@ -23,6 +23,7 @@ import {
   get$PastUpgrades,
 } from '../utils/extractors'
 import { codeIsEOA } from './bytecode'
+import { getPrecompileValues } from './getPrecompileValues'
 import {
   getFollowedParameters,
   getRelativesWithSuggestedTemplates,
@@ -193,8 +194,12 @@ export class AddressAnalyzer {
       config.ignoreRelatives,
     ).map((param) => param.field)
 
+    const precompileValues = isEOA
+      ? {}
+      : await getPrecompileValues(provider, address, code, implementations)
     const mergedValues = {
       ...proxy.values,
+      ...precompileValues,
       ...values,
     }
 

@@ -47,6 +47,7 @@
       "sinceBlock": 26400287,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
         "BENEFICIARY": "eth:0x4A311A8DAC3ab9553722e615472F70459B09dE27",
         "FEE": "100000000000000000",
@@ -83,6 +84,7 @@
       "sinceBlock": 26276682,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "ATTESTATION_DIGEST": "0x501a3a7a4e0cf54b03f2488098bdd59bc1c2e8d741a300d6b25926d531733fef",
         "ATTESTATION_TBS_PREFIX": "0x63ce814bd924c1ef12c43686e4cbf48ed1639a78387b0570c23ca921e8ce071c",
         "CABUNDLE_KEY": "0x8a8cb7aa1da17ada103546ae6b4e13ccc2fafa17adf5f93925e0a0a4e5681a6a",
@@ -259,6 +261,7 @@
         "_$frozen": false,
         "_$lastUpdatedTime": 1796167235,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
         "getCurrentAvailable": "100000000000000000000000",
@@ -372,6 +375,7 @@
       "sinceBlock": 26290800,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ACROSS_INPUT_TOKEN_DECIMALS": 6,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "FACTORY": "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142",
@@ -414,6 +418,7 @@
         "_$frozen": false,
         "_$lastUpdatedTime": 1795729439,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
         "getCurrentAvailable": "100000000000000000000000",
@@ -691,6 +696,7 @@
       "sinceBlock": 26399864,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "BENEFICIARY": "eth:0x88ef976262BF715a3B0D24146fC3bb1B18464e61",
         "FEE": "100000000000000000",
@@ -789,6 +795,7 @@
       "sinceBlock": 26276679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x2249c28908d7fb322c39421e6c030c96dddbd364163e5b41f378a21953a58135"
       },
       "fieldMeta": {
@@ -945,6 +952,7 @@
       "sinceBlock": 26276679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x2710bacfccd5568bb732fc67370c3ce2ac817002ea02a099baa47ea42586544f"
       },
       "fieldMeta": {
@@ -973,6 +981,7 @@
       "sinceBlock": 26399905,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ASSET": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
         "BENEFICIARY": "eth:0x6D8F09A38578fDF69244E5207735c458f3A640BB",
         "FEE": "100000000000000000",
@@ -1008,6 +1017,7 @@
       "sinceBlock": 26051079,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "accountMetadataRegistry": "eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9",
         "domainOwner": "eth:0x768001056E4d89fd45Bf74Df3d91809F9BEb1ee1",
         "eip712Domain": {
@@ -1050,6 +1060,7 @@
       "sinceBlock": 26276984,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
         "DAI_USDS": "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
@@ -1157,6 +1168,7 @@
       "sinceBlock": 26283725,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "BPS_DENOMINATOR": 10000,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_WETH_PAIR": "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
@@ -1214,6 +1226,7 @@
         "_$frozen": false,
         "_$lastUpdatedTime": 1796163635,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
         "getCurrentAvailable": "100000000000000000000000",
@@ -1360,6 +1373,7 @@
       "sinceBlock": 26051082,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover", "modexp", "p256Verify"],
         "authKeyCount": 0,
         "eip712Domain": {
           "fields": "0x0f",
@@ -1434,6 +1448,7 @@
       "sinceBlock": 26276679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "BASIC_CONSTRAINTS_OID": "0x6351d72a43cb42fb9a2531a28608c278c89629f8f025b5f5dc705f3fe45e950a",
         "CERT_ALGO_OID": "0x53ce037f0dfaa43ef13b095f04e68a6b5e3f1519a01a3203a1e6440ba915b87e",
         "EC_PUB_KEY_OID": "0xb60fee1fd85f867dd7c8d16884a49a20287ebe4c0fb49294e9825988aa8e42b4",
@@ -1469,6 +1484,7 @@
           "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe",
           "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82"
         ],
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x012486c74ac5045c0bd91bde9cbbf5f815d2d4761eb54601f0b0c5840dac28ff"
       },
       "fieldMeta": {
@@ -1501,6 +1517,7 @@
       "sinceBlock": 26391886,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
         "beneficiaries": [
           "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
@@ -1556,6 +1573,7 @@
       "sinceBlock": 26276679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x1597ef3e1caf60ec4a7d845d676b580e64933bce926ff8cef4f1a80ac000ccec"
       },
       "fieldMeta": {
