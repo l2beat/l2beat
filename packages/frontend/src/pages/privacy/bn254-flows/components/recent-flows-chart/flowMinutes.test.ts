@@ -64,6 +64,21 @@ describe(getFlowMinutes.name, () => {
     ])
   })
 
+  it('ends with the live flows, where the day was read after them', () => {
+    const { columns, isKnown } = getFlowMinutes({
+      live: { flows: [], from: at(-2), to: at(0) },
+      day: {
+        flows: [flow({ timestamp: at(1) })],
+        known: [{ from: at(-5), toExclusive: at(2) }],
+      },
+      filter: 'all',
+      minutes: 1,
+    })
+
+    expect(columns).toEqual([])
+    expect(isKnown(MINUTE + 1)).toEqual(false)
+  })
+
   it('leaves out minutes that miss some flows, and says which', () => {
     const { columns, isKnown } = getFlowMinutes({
       live: {

@@ -69,8 +69,11 @@ export function getFlowMinutes({
     toExclusive: toPlace(toExclusive, minutes),
   }))
   const isLive = (place: number) => place >= liveFrom && place <= liveTo
+  // The day can be read after the live flows, and what is past them is still to come
   const isKnown = (place: number) =>
-    isLive(place) || known.some((k) => place >= k.from && place < k.toExclusive)
+    place <= liveTo &&
+    (isLive(place) ||
+      known.some((k) => place >= k.from && place < k.toExclusive))
 
   const columns = new Map<string, FlowColumn>()
   const add = (flow: RecentBn254Flow, place: number) => {

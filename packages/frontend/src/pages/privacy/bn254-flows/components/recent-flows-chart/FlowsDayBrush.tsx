@@ -54,48 +54,54 @@ export function FlowsDayBrush({
     () => getIncompleteBars(isKnown, first, newest, placesPerBar),
     [isKnown, first, newest, placesPerBar],
   )
-  const note = incomplete.length > 0 ? '. Shaded: data missing' : ''
   return (
-    <DayBrush
-      first={first}
-      // Another size of bar is another day
-      key={minutes}
-      length={DAY_MINUTES / minutes}
-      placesPerBar={placesPerBar}
-      hour={60 / minutes}
-      head={newest}
-      earliest={earliest}
-      view={view}
-      before={before}
-      after={after}
-      onView={onView}
-      viewTime={view === undefined ? '' : formatPlace(view, minutes)}
-      label={`Deposits and withdrawals in each ${barMinutes} minutes of the last 24 hours${note}`}
-      caption={`Deposits (up) and withdrawals (down) every ${barMinutes} minutes. Drag to look back${note}`}
-    >
-      {(toX) => (
-        <>
-          {incomplete.map((bar) => (
-            <rect
-              key={bar}
-              x={toX(bar)}
-              width={BRUSH_BAR_STEP}
-              height={BRUSH_HEIGHT}
-              className="fill-warning/30"
-            />
-          ))}
-          {bars.map(({ bar, direction, y, height }) => (
-            <Bar
-              key={`${bar}-${direction}`}
-              x={toX(bar)}
-              y={y}
-              height={height}
-              isDeposit={direction === 'deposit'}
-            />
-          ))}
-        </>
+    <>
+      <DayBrush
+        first={first}
+        // Another size of bar is another day
+        key={minutes}
+        length={DAY_MINUTES / minutes}
+        placesPerBar={placesPerBar}
+        hour={60 / minutes}
+        head={newest}
+        earliest={earliest}
+        view={view}
+        before={before}
+        after={after}
+        onView={onView}
+        viewTime={view === undefined ? '' : formatPlace(view, minutes)}
+        label={`Deposits and withdrawals in each ${barMinutes} minutes of the last 24 hours`}
+        caption={`Deposits (up) and withdrawals (down) every ${barMinutes} minutes. Drag to look back`}
+      >
+        {(toX) => (
+          <>
+            {incomplete.map((bar) => (
+              <rect
+                key={bar}
+                x={toX(bar)}
+                width={BRUSH_BAR_STEP}
+                height={BRUSH_HEIGHT}
+                className="fill-warning/30"
+              />
+            ))}
+            {bars.map(({ bar, direction, y, height }) => (
+              <Bar
+                key={`${bar}-${direction}`}
+                x={toX(bar)}
+                y={y}
+                height={height}
+                isDeposit={direction === 'deposit'}
+              />
+            ))}
+          </>
+        )}
+      </DayBrush>
+      {incomplete.length > 0 && (
+        <p className="mt-1 text-center font-medium text-label-value-12 text-warning">
+          Data is missing where the day is shaded
+        </p>
       )}
-    </DayBrush>
+    </>
   )
 }
 

@@ -282,7 +282,9 @@ export function RecentFlowsChart({
       .sort((a, b) => a - b)
     const place = tooltip
       ? all[all.indexOf(tooltip.place) + step]
-      : all.findLast((m) => m <= bay)
+      : step === 1 && view !== undefined
+        ? all.find((m) => m > bay)
+        : all.findLast((m) => m <= bay)
     if (place === undefined) {
       // After the last flow there is only live
       if (step === 1) goTo(undefined)
