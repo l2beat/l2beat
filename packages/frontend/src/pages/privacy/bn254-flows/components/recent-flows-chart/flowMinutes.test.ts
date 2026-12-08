@@ -20,10 +20,11 @@ describe(getFlowMinutes.name, () => {
       },
       day: undefined,
       filter: 'all',
+      minutes: 1,
     })
 
     expect(
-      columns.map((c) => [c.minute - MINUTE, c.direction, c.usd, c.count]),
+      columns.map((c) => [c.place - MINUTE, c.direction, c.usd, c.count]),
     ).toEqual([
       [0, 'withdrawal', 3, 2],
       [0, 'deposit', 4, 1],
@@ -54,9 +55,10 @@ describe(getFlowMinutes.name, () => {
         known: [{ from: at(-5), toExclusive: at(0) }],
       },
       filter: 'all',
+      minutes: 1,
     })
 
-    expect(columns.map((c) => [c.minute - MINUTE, c.usd])).toEqual([
+    expect(columns.map((c) => [c.place - MINUTE, c.usd])).toEqual([
       [0, 1],
       [-3, 8],
     ])
@@ -74,9 +76,10 @@ describe(getFlowMinutes.name, () => {
         known: [{ from: at(-4), toExclusive: at(-3) }],
       },
       filter: 'all',
+      minutes: 1,
     })
 
-    expect(columns.map((c) => c.minute - MINUTE)).toEqual([-4])
+    expect(columns.map((c) => c.place - MINUTE)).toEqual([-4])
     expect([-5, -4, -3, -2, -1, 0, 1].map((m) => isKnown(MINUTE + m))).toEqual([
       false,
       true,
@@ -86,6 +89,27 @@ describe(getFlowMinutes.name, () => {
       true,
       false,
     ])
+  })
+
+  it('has whole columns only, where one is several minutes', () => {
+    const { columns, isKnown } = getFlowMinutes({
+      live: {
+        flows: [
+          flow({ timestamp: at(1), valueUsd: 1 }),
+          flow({ timestamp: at(0), valueUsd: 2 }),
+          flow({ timestamp: at(-1), valueUsd: 4 }),
+        ],
+        from: at(-1),
+        to: at(1),
+      },
+      day: undefined,
+      filter: 'all',
+      minutes: 2,
+    })
+
+    const newest = MINUTE / 2
+    expect(columns.map((c) => [c.place, c.usd])).toEqual([[newest, 3]])
+    expect(isKnown(newest - 1)).toEqual(false)
   })
 })
 

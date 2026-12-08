@@ -10,6 +10,7 @@ const GAP = 14
 export function PointerTooltip({
   x,
   y,
+  bottom,
   containerWidth,
   gap = GAP,
   interactive = false,
@@ -19,6 +20,8 @@ export function PointerTooltip({
   /** Inside the drawing's box */
   x: number
   y: number
+  /** From the box's lower end to the tooltip's, in place of `y` */
+  bottom?: number
   containerWidth: number
   /** Sideways from `x` */
   gap?: number
@@ -43,7 +46,7 @@ export function PointerTooltip({
       )}
       style={{
         left: besidePointer(x, gap, width, containerWidth),
-        top: y + GAP,
+        ...(bottom === undefined ? { top: y + GAP } : { bottom }),
       }}
     >
       {children}

@@ -32,6 +32,7 @@ import { PointerTooltip } from '~/pages/blobs/components/live-blobs/PointerToolt
 import type { LiveBn254Tracker } from '~/server/features/privacy/bn254-flows/addLiveFlows'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { formatRange, parseTimestamp } from '~/utils/dates'
 import { prepareCanvas } from '~/utils/prepareCanvas'
 import { BN254_RECENT_MINUTES, getRecentChartFrom } from '../../bn254Advisory'
@@ -45,16 +46,17 @@ import {
   type FlowColumn,
   type FlowFilter,
   type FlowTotal,
+  formatPlace,
   getFlowMinutes,
   getTotals,
-  toMinute,
+  toPlace,
 } from './flowMinutes'
-import { layoutFlows, minuteAt, rackLeft } from './flowsLayout'
+import { layoutFlows, placeAt, rackLeft } from './flowsLayout'
 import { RecentFlowsScene } from './recentFlowsScene'
 
-/** Where a minute in the middle has no room for the tooltip on either side */
-const NO_SIDE_ROOM = 680
 const TOOLTIP_WIDTH = 356
+/** Where neither side of a minute in the middle has this much room, it covers some */
+const MIN_TOOLTIP_WIDTH = 304
 /** Between the tooltip and its minute */
 const TOOLTIP_GAP = 8
 /** How far from the middle of a rack still points at it, where racks are narrow */
@@ -65,12 +67,12 @@ const LATE_SECONDS = 90
 const DAY_STALE_MS = 20 * UnixTime.MINUTE * 1000
 
 interface Pointed {
-  minute: number
+  place: number
   /** Stays after the pointer leaves, so its links can be reached */
   isPinned: boolean
 }
 
-/** The recent flows as they come in: a column a minute, as tall as its value */
+/** The recent flows as they come in: a column a minute or two, as tall as its value */
 export function RecentFlowsChart({
   flows,
   filter,
@@ -86,10 +88,10 @@ export function RecentFlowsChart({
   const rootRef = useRef<HTMLDivElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const detailsRef = useRef<HTMLDivElement>(null)
   const [scene] = useState(() => new RecentFlowsScene())
   const [clock] = useState(createChainClock)
   const [pointed, setPointed] = useState<Pointed>()
+  /** A timestamp, as another width can number the places by other minutes */
   const [asked, setAsked] = useState<number>()
   const [held, setHeld] = useState<number>()
   const { width, height } = useElementSize(boxRef)
@@ -107,23 +109,29 @@ export function RecentFlowsChart({
 
   const head = tracker.head.timestamp
   clock.correct(slotAt(head))
-  const newest = toMinute(head)
   const layout = useMemo(() => layoutFlows(width, height), [width, height])
-  const isBelow = width < NO_SIDE_ROOM
+  const { minutes } = layout
+  const newest = toPlace(head, minutes)
   const lateAtMs = read.deviceMs + (head + LATE_SECONDS - read.at) * 1000
   const deviceMs = useNowUntil(lateAtMs)
   const isLate = deviceMs !== undefined && deviceMs > lateAtMs
 
   // The day moves on under a view of its oldest minutes
   const earliest = day
-    ? Math.min(getDayStart(newest) + layout.before, newest)
+    ? Math.min(getDayStart(newest, minutes) + layout.before, newest)
     : newest
-  const clampView = (minute: number | undefined) => {
-    if (minute === undefined) return undefined
-    const clamped = Math.max(Math.round(minute), earliest)
+  const clampView = (place: number | undefined) => {
+    if (place === undefined) return undefined
+    const clamped = Math.max(Math.round(place), earliest)
     return clamped < newest ? clamped : undefined
   }
-  const view = clampView(asked)
+  const view = clampView(
+    asked === undefined ? undefined : toPlace(asked, minutes),
+  )
+  const goTo = (place: number | undefined) => {
+    const to = clampView(place)
+    setAsked(to === undefined ? undefined : to * minutes * UnixTime.MINUTE)
+  }
   const bay = view ?? newest
 
   const liveFrom = Math.max(tracker.recentFlowsFrom, getRecentChartFrom(head))
@@ -133,23 +141,24 @@ export function RecentFlowsChart({
         live: { flows, from: liveFrom, to: head },
         day,
         filter,
+        minutes,
       }),
-    [flows, liveFrom, head, day, filter],
+    [flows, liveFrom, head, day, filter, minutes],
   )
   const counted = columns.filter(
-    (c) => c.minute >= bay - layout.before && c.minute <= bay,
+    (c) => c.place >= bay - layout.before && c.place <= bay,
   )
   const totals = getTotals(counted)
   const missing = Array.from(
-    { length: BN254_RECENT_MINUTES },
+    { length: layout.before + 1 },
     (_, i) => bay - i,
-  ).filter((minute) => !isKnown(minute)).length
+  ).filter((place) => !isKnown(place)).length
   /** Those on the right of the bay can be pointed at too */
-  const inView = (minute: number) =>
-    minute >= bay - layout.before && minute <= bay + layout.after
+  const inView = (place: number) =>
+    place >= bay - layout.before && place <= bay + layout.after
   // A minute leaves the chart, or a reorg its flows, while it is pointed at
   const pointedColumns = columns.filter(
-    (c) => c.minute === pointed?.minute && inView(c.minute),
+    (c) => c.place === pointed?.place && inView(c.place),
   )
   const tooltip = pointedColumns.length > 0 ? pointed : undefined
 
@@ -168,7 +177,7 @@ export function RecentFlowsChart({
       columns,
       isKnown,
       filter,
-      pointed: tooltip?.minute,
+      pointed: tooltip?.place,
       reducedMotion,
       theme,
       getIcon: (id) => images.get(getProtocol(id)?.icon ?? ''),
@@ -196,7 +205,7 @@ export function RecentFlowsChart({
     columns,
     bay,
     held,
-    tooltip?.minute,
+    tooltip?.place,
     theme,
     images,
   ])
@@ -205,16 +214,6 @@ export function RecentFlowsChart({
   useEffect(() => {
     void document.fonts?.ready.then(() => draw())
   }, [draw])
-
-  // Under the plot it can be below the screen
-  const pinnedMinute = tooltip?.isPinned ? tooltip.minute : undefined
-  useEffect(() => {
-    if (pinnedMinute === undefined || !isBelow) return
-    detailsRef.current?.scrollIntoView({
-      block: 'nearest',
-      behavior: reducedMotion ? 'instant' : 'smooth',
-    })
-  }, [pinnedMinute, isBelow, reducedMotion])
 
   const clear = () => setPointed(undefined)
   /** From inside the tooltip the focus would be lost with it */
@@ -244,32 +243,32 @@ export function RecentFlowsChart({
     live: () => newest,
     blockPitch: layout.pitch,
     earliest,
-    onView: (minute) => setAsked(clampView(minute)),
-    onHold: (minute) => {
-      setHeld(minute)
-      if (minute !== undefined) clear()
+    onView: (place) => goTo(place),
+    onHold: (place) => {
+      setHeld(place)
+      if (place !== undefined) clear()
     },
   })
 
   // The whole height answers for a minute, so one with a few dollars is as easy to point at as a full one
   function pointAt(event: MouseEvent<HTMLDivElement>) {
     const x = event.clientX - event.currentTarget.getBoundingClientRect().left
-    const distance = (minute: number) =>
+    const distance = (place: number) =>
       Math.abs(
-        rackLeft(layout, scene.position, minute) + layout.rackWidth / 2 - x,
+        rackLeft(layout, scene.position, place) + layout.rackWidth / 2 - x,
       )
     const near = columns
-      .map((c) => c.minute)
-      .filter((minute) => inView(minute) && distance(minute) <= REACH)
+      .map((c) => c.place)
+      .filter((place) => inView(place) && distance(place) <= REACH)
       .sort((a, b) => distance(a) - distance(b))
-    return near[0] ?? minuteAt(layout, scene.position, x)
+    return near[0] ?? placeAt(layout, scene.position, x)
   }
 
   function onClick(event: MouseEvent<HTMLDivElement>) {
     if (swipe.isSwipeEnd()) return
-    const minute = pointAt(event)
-    const isSame = tooltip?.isPinned && tooltip.minute === minute
-    setPointed(isSame ? undefined : { minute, isPinned: true })
+    const place = pointAt(event)
+    const isSame = tooltip?.isPinned && tooltip.place === place
+    setPointed(isSame ? undefined : { place, isPinned: true })
   }
 
   /** Through the minutes that have flows, and back in time past those in view */
@@ -280,56 +279,53 @@ export function RecentFlowsChart({
     if (step === 0) return
     event.preventDefault()
     const oldest = earliest - layout.before
-    const all = [...new Set(columns.map((c) => c.minute))]
-      .filter((minute) => minute >= oldest)
+    const all = [...new Set(columns.map((c) => c.place))]
+      .filter((place) => place >= oldest)
       .sort((a, b) => a - b)
-    const minute = tooltip
-      ? all[all.indexOf(tooltip.minute) + step]
+    const place = tooltip
+      ? all[all.indexOf(tooltip.place) + step]
       : all.findLast((m) => m <= bay)
-    if (minute === undefined) return
-    if (minute < bay - layout.before) {
-      setAsked(clampView(minute + layout.before))
-    } else if (minute > bay) setAsked(clampView(minute))
-    setPointed({ minute, isPinned: true })
+    if (place === undefined) return
+    if (place < bay - layout.before) {
+      goTo(place + layout.before)
+    } else if (place > bay) goTo(place)
+    setPointed({ place, isPinned: true })
   }
 
   const directions =
     filter === 'all' ? (['deposit', 'withdrawal'] as const) : [filter]
-  // Either side of the minute in the middle has room for it
-  const tooltipWidth = Math.min(
-    TOOLTIP_WIDTH,
-    Math.floor((width - layout.rackWidth) / 2 - TOOLTIP_GAP),
-  )
-  const details = tooltip && (
-    <FlowMinuteTooltip
-      minute={tooltip.minute * UnixTime.MINUTE}
-      columns={pointedColumns}
-      onClose={tooltip.isPinned ? close : undefined}
-      protocols={tracker.protocols}
-    />
-  )
+  const sideRoom = Math.floor((width - layout.rackWidth) / 2 - TOOLTIP_GAP)
+  const hasSideRoom = sideRoom >= MIN_TOOLTIP_WIDTH
+  const tooltipWidth = hasSideRoom
+    ? Math.min(TOOLTIP_WIDTH, sideRoom)
+    : Math.min(MIN_TOOLTIP_WIDTH, width)
+  const isAtBottom =
+    !hasSideRoom && scene.hasMoreRoomUnder(pointedColumns, layout)
   return (
     <div ref={rootRef} className="mb-2 flex flex-col gap-3">
-      <div className="flex min-h-5 flex-wrap items-baseline gap-x-6 gap-y-1">
-        <span className="text-label-value-14 tabular-nums max-sm:w-full">
+      <div className="flex min-h-5 flex-wrap items-baseline gap-x-6 gap-y-2">
+        <span className="text-label-value-14 tabular-nums leading-5">
           {view === undefined
             ? `Last ${BN254_RECENT_MINUTES} min`
             : formatRange(
-                (view - layout.before) * UnixTime.MINUTE,
-                (view + 1) * UnixTime.MINUTE,
+                (view - layout.before) * minutes * UnixTime.MINUTE,
+                (view + 1) * minutes * UnixTime.MINUTE,
               )}
         </span>
-        {directions.map((direction) => (
-          <Total
-            key={direction}
-            direction={direction}
-            total={totals[direction]}
-            isLive={view === undefined}
-          />
-        ))}
+        {/* As a pair under the rest on a phone */}
+        <div className="flex gap-x-6 max-sm:order-last max-sm:w-full">
+          {directions.map((direction) => (
+            <Total
+              key={direction}
+              direction={direction}
+              total={totals[direction]}
+              isLive={view === undefined}
+            />
+          ))}
+        </div>
         {missing > 0 && (
           <span className="font-medium text-label-value-14 text-warning">
-            No data yet for {missing} of these minutes
+            No data yet for {missing * minutes} of these minutes
           </span>
         )}
         {isLate ? (
@@ -340,7 +336,10 @@ export function RecentFlowsChart({
           <ChainClockContext.Provider value={clock}>
             <NextBlock
               hidden={false}
-              className="ml-auto self-center max-lg:hidden"
+              className={cn(
+                'ml-auto h-5 self-center sm:max-lg:hidden',
+                view !== undefined && 'max-sm:hidden',
+              )}
             />
           </ChainClockContext.Provider>
         )}
@@ -349,7 +348,7 @@ export function RecentFlowsChart({
         <div
           ref={boxRef}
           role="application"
-          aria-label={`Deposits and withdrawals in each of ${BN254_RECENT_MINUTES} minutes. Use the left and right arrow keys to go through the minutes.`}
+          aria-label={`Deposits and withdrawals in ${BN254_RECENT_MINUTES} minutes. Use the left and right arrow keys to go through them.`}
           tabIndex={0}
           // sideways swipes are the chart's; up and down still scroll the page
           className="h-[24rem] touch-pan-y rounded-md focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 md:h-[30rem]"
@@ -358,7 +357,7 @@ export function RecentFlowsChart({
           onPointerMove={(event) => {
             swipe.handlers.onPointerMove(event)
             if (event.pointerType !== 'mouse' || tooltip?.isPinned) return
-            setPointed({ minute: pointAt(event), isPinned: false })
+            setPointed({ place: pointAt(event), isPinned: false })
           }}
           onPointerUp={swipe.handlers.onPointerUp}
           onPointerCancel={swipe.handlers.onPointerCancel}
@@ -370,43 +369,44 @@ export function RecentFlowsChart({
         >
           <canvas ref={canvasRef} className="block size-full" />
         </div>
-        {tooltip && !isBelow && (
+        {tooltip && (
           <PointerTooltip
-            x={rackLeft(layout, bay, tooltip.minute) + layout.rackWidth / 2}
+            x={rackLeft(layout, bay, tooltip.place) + layout.rackWidth / 2}
             y={layout.rackTop}
+            bottom={
+              isAtBottom ? height - layout.rackBottom + TOOLTIP_GAP : undefined
+            }
             gap={layout.rackWidth / 2 + TOOLTIP_GAP}
             containerWidth={width}
             interactive={tooltip.isPinned}
             className="max-w-none"
           >
             {/* Less the padding and the border */}
-            <div style={{ width: tooltipWidth - 26 }}>{details}</div>
+            <div style={{ width: tooltipWidth - 26 }}>
+              <FlowMinuteTooltip
+                time={formatPlace(tooltip.place, minutes)}
+                columns={pointedColumns}
+                onClose={tooltip.isPinned ? close : undefined}
+                protocols={tracker.protocols}
+              />
+            </div>
           </PointerTooltip>
         )}
         <p className="sr-only" aria-live="polite">
-          {tooltip?.isPinned && describeMinute(tooltip.minute, pointedColumns)}
+          {tooltip?.isPinned &&
+            describePlace(formatPlace(tooltip.place, minutes), pointedColumns)}
         </p>
       </div>
-      {/* There is no room beside a minute, and over the plot it would hide others */}
-      {tooltip?.isPinned && isBelow && (
-        <div
-          ref={detailsRef}
-          className="scroll-my-3 rounded-lg border border-divider p-3 font-medium text-paragraph-13 dark:bg-header-secondary"
-        >
-          {details}
-        </div>
-      )}
       {day ? (
         <FlowsDayBrush
           columns={columns}
           newest={newest}
           earliest={earliest}
           view={view}
-          before={layout.before}
-          after={layout.after}
-          onView={(minute) => {
+          layout={layout}
+          onView={(place) => {
             clear()
-            setAsked(clampView(minute))
+            goTo(place)
           }}
         />
       ) : isDayPending ? (
@@ -422,7 +422,10 @@ export function RecentFlowsChart({
             1 tile = <LegendValue>1 deposit or withdrawal</LegendValue>
           </>,
           <>
-            1 column = <LegendValue>1 minute</LegendValue>
+            1 column ={' '}
+            <LegendValue>
+              {minutes === 1 ? '1 minute' : `${minutes} minutes`}
+            </LegendValue>
           </>,
           <>
             Height = <LegendValue>USD value</LegendValue>
@@ -433,12 +436,12 @@ export function RecentFlowsChart({
   )
 }
 
-function describeMinute(minute: number, columns: FlowColumn[]) {
+function describePlace(time: string, columns: FlowColumn[]) {
   const sums = columns.map(
     (c) =>
       `${c.direction === 'deposit' ? 'deposits' : 'withdrawals'} ${formatUsd(c.usd)} (${formatCount(c.count)})`,
   )
-  return `${parseTimestamp(minute * UnixTime.MINUTE).time} UTC: ${sums.join(', ')}`
+  return `${time}: ${sums.join(', ')}`
 }
 
 function Total({
@@ -452,21 +455,21 @@ function Total({
   isLive: boolean
 }) {
   return (
-    <span className="flex w-full items-baseline gap-2 text-label-value-14 sm:w-auto">
-      <span className="flex items-baseline gap-2 font-medium">
-        <span className="flex self-center">
-          <DirectionSwatch direction={direction} />
-        </span>
+    <div className="flex items-baseline gap-2 text-label-value-14 max-sm:flex-1 max-sm:flex-col max-sm:gap-1">
+      <span className="flex items-center gap-2 font-medium">
+        <DirectionSwatch direction={direction} />
         {direction === 'deposit' ? 'Deposits' : 'Withdrawals'}
       </span>
-      <span className="font-bold text-label-value-16 tabular-nums">
-        {isLive ? (
-          <Bn254Number value={total.usd} format={formatUsd} />
-        ) : (
-          formatUsd(total.usd)
-        )}
+      <span className="flex items-baseline gap-2 whitespace-nowrap tabular-nums">
+        <span className="font-bold text-label-value-16 max-sm:text-heading-20">
+          {isLive ? (
+            <Bn254Number value={total.usd} format={formatUsd} />
+          ) : (
+            formatUsd(total.usd)
+          )}
+        </span>
+        ({formatCount(total.count)})
       </span>
-      <span className="tabular-nums">({formatCount(total.count)})</span>
-    </span>
+    </div>
   )
 }

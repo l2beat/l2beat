@@ -1,6 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import type { Bn254DayFlows } from '~/server/features/privacy/bn254-flows/getBn254DayFlows'
 import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getRecentFlows'
+import { parseTimestamp } from '~/utils/dates'
 
 export type FlowFilter = 'all' | RecentBn254Flow['direction']
 
@@ -10,8 +11,8 @@ export interface FlowTotal {
 }
 
 export interface FlowColumn extends FlowTotal {
-  /** Counted since the epoch, as everywhere in the chart */
-  minute: number
+  /** In the layout: its minutes, counted since the epoch */
+  place: number
   direction: RecentBn254Flow['direction']
   /** Newest first */
   flows: RecentBn254Flow[]
@@ -19,22 +20,32 @@ export interface FlowColumn extends FlowTotal {
 
 export interface FlowMinutes {
   columns: FlowColumn[]
-  /** Whether a minute has all its flows. One that has none can be quiet, or missing */
-  isKnown: (minute: number) => boolean
+  /** Whether a place has all its flows. One that has none can be quiet, or missing */
+  isKnown: (place: number) => boolean
 }
 
-export function toMinute(timestamp: number) {
-  return Math.floor(timestamp / UnixTime.MINUTE)
+export function toPlace(timestamp: number, minutes: number) {
+  return Math.floor(timestamp / (minutes * UnixTime.MINUTE))
+}
+
+/** "14:31 UTC", or "14:30–14:32 UTC" where a column has more than that minute */
+export function formatPlace(place: number, minutes: number) {
+  const timeOf = (at: number) =>
+    parseTimestamp(at * minutes * UnixTime.MINUTE).time
+  return minutes === 1
+    ? `${timeOf(place)} UTC`
+    : `${timeOf(place)}–${timeOf(place + 1)} UTC`
 }
 
 /**
- * The flows summed per minute and direction: the live ones, and before them
- * those of the day. Leaves out minutes that miss some.
+ * The flows summed per column and direction: the live ones, and before them
+ * those of the day. Leaves out columns that miss some.
  */
 export function getFlowMinutes({
   live,
   day,
   filter,
+  minutes,
 }: {
   live: {
     /** Newest first */
@@ -46,25 +57,28 @@ export function getFlowMinutes({
   }
   day: Bn254DayFlows | undefined
   filter: FlowFilter
+  /** In a column */
+  minutes: number
 }): FlowMinutes {
-  const liveFrom = toMinute(live.from + UnixTime.MINUTE - 1)
-  const liveTo = toMinute(live.to)
+  const firstWhole = (timestamp: number) =>
+    toPlace(timestamp + minutes * UnixTime.MINUTE - 1, minutes)
+  const liveFrom = firstWhole(live.from)
+  const liveTo = toPlace(live.to, minutes)
   const known = (day?.known ?? []).map(({ from, toExclusive }) => ({
-    from: toMinute(from),
-    toExclusive: toMinute(toExclusive),
+    from: firstWhole(from),
+    toExclusive: toPlace(toExclusive, minutes),
   }))
-  const isLive = (minute: number) => minute >= liveFrom && minute <= liveTo
-  const isKnown = (minute: number) =>
-    isLive(minute) ||
-    known.some((k) => minute >= k.from && minute < k.toExclusive)
+  const isLive = (place: number) => place >= liveFrom && place <= liveTo
+  const isKnown = (place: number) =>
+    isLive(place) || known.some((k) => place >= k.from && place < k.toExclusive)
 
   const columns = new Map<string, FlowColumn>()
-  const add = (flow: RecentBn254Flow, minute: number) => {
+  const add = (flow: RecentBn254Flow, place: number) => {
     const { direction, valueUsd } = flow
     if (filter !== 'all' && filter !== direction) return
-    const key = `${minute}-${direction}`
+    const key = `${place}-${direction}`
     const column = columns.get(key) ?? {
-      minute,
+      place,
       direction,
       flows: [],
       usd: 0,
@@ -76,13 +90,13 @@ export function getFlowMinutes({
     column.count++
   }
   for (const flow of live.flows) {
-    const minute = toMinute(flow.timestamp)
-    if (isLive(minute)) add(flow, minute)
+    const place = toPlace(flow.timestamp, minutes)
+    if (isLive(place)) add(flow, place)
   }
   // The live ones are newer: a reorg can have changed them since
   for (const flow of day?.flows ?? []) {
-    const minute = toMinute(flow.timestamp)
-    if (!isLive(minute) && isKnown(minute)) add(flow, minute)
+    const place = toPlace(flow.timestamp, minutes)
+    if (!isLive(place) && isKnown(place)) add(flow, place)
   }
   return { columns: [...columns.values()], isKnown }
 }

@@ -14,7 +14,9 @@ import {
   type FlowColumn,
   type FlowFilter,
   type FlowMinutes,
+  formatPlace,
   getFlowKey,
+  getTotals,
 } from './flowMinutes'
 import { type FlowsLayout, rackLeft } from './flowsLayout'
 import { clamp01, ease, Glide } from './Glide'
@@ -25,13 +27,13 @@ const FADE_SECONDS = 0.2
 const EDGE = 8
 /** The zero line both directions start from */
 const LINE = 1
-const LABEL_EVERY_MINUTES = 5
-/** A minute that would be lower than this is this high, as it could not be seen */
+const LABEL_EVERY = 5
+/** A column that would be lower than this is this high, as it could not be seen */
 const LOWEST = 3
 /** Seconds to cover most of the way to where the chart is taken */
 const TRAVEL_TIME = 0.12
-/** A longer jump starts this many minutes off */
-const TRAVEL_MINUTES = 30
+/** A longer jump starts this many places off */
+const TRAVEL_PLACES = 30
 const ARRIVED_WITHIN = 0.002
 /** How far the scale's figures reach, which no icon is drawn over */
 const SCALE_LABELS = 44
@@ -40,14 +42,14 @@ export interface RecentFlowsFrame extends FlowMinutes {
   layout: FlowsLayout
   /** A clock in seconds, for what moves */
   t: number
-  /** The minute the chart is taken to */
+  /** The place the chart is taken to */
   target: number
   /** Where a finger or a trackpad has it, which can be between two */
   held: number | undefined
-  /** The minute of the newest block */
+  /** The place of the newest block */
   newest: number
   filter: FlowFilter
-  /** The minute pointed at */
+  /** The place pointed at */
   pointed: number | undefined
   reducedMotion: boolean
   theme: ThemeTokens
@@ -66,12 +68,14 @@ interface Drawing extends RecentFlowsFrame {
 }
 
 /**
- * A column a minute, with deposits up and withdrawals down from the zero line. A
+ * Columns of a minute or two, with deposits up and withdrawals down from the zero line. A
  * tile is a flow, and since all are equally wide, its area is its value.
  */
 export class RecentFlowsScene {
-  /** The minute in the bay, or between two on the way to one */
+  /** The place in the bay, or between two on the way to one */
   position = Number.NaN
+  /** Where the last drawing had its zero line, and its scale */
+  private drawn = { lineTop: 0, pxPerUsd: 0 }
   private readonly arrivals = new FlowArrivals()
   /** The USD each side has room for */
   private readonly room = { deposit: new Glide(), withdrawal: new Glide() }
@@ -80,18 +84,32 @@ export class RecentFlowsScene {
   private icons = new Map<string, number>()
   private lastT = 0
   private filter: FlowFilter | undefined
+  private minutes: number | undefined
 
   /** The live flows, newest first, also those a filter hides: they are not new when it shows them */
   setFlows(flows: RecentBn254Flow[], t: number) {
     this.arrivals.update(flows.map(getFlowKey).reverse(), t)
   }
 
+  /** Whether more of the height is free under columns of one place than over them */
+  hasMoreRoomUnder(columns: FlowColumn[], layout: FlowsLayout) {
+    const { lineTop, pxPerUsd } = this.drawn
+    const { deposit, withdrawal } = getTotals(columns)
+    const over = lineTop - deposit.usd * pxPerUsd - layout.rackTop
+    const under = layout.rackBottom - lineTop - withdrawal.usd * pxPerUsd
+    return under > over
+  }
+
   /** Returns whether anything is still moving */
   draw(ctx: CanvasRenderingContext2D, frame: RecentFlowsFrame): boolean {
     const { layout, theme, t } = frame
-    // Another filter is another chart, there at once
-    const isAtOnce = frame.filter !== this.filter || frame.reducedMotion
+    // Another filter or size of column is another chart, there at once
+    const isResized = layout.minutes !== this.minutes
+    const isAtOnce =
+      isResized || frame.filter !== this.filter || frame.reducedMotion
     this.filter = frame.filter
+    this.minutes = layout.minutes
+    if (isResized) this.position = frame.target
     // The last frame can be a while ago, which is no part of a motion
     const dt = Math.min(t - this.lastT, 1 / 30)
     this.lastT = t
@@ -101,7 +119,7 @@ export class RecentFlowsScene {
     const first = this.position - Math.ceil(layout.bayLeft / layout.pitch) - 1
     const last = this.position + layout.after + 1
     const shown = frame.columns.filter(
-      (c) => c.minute >= first && c.minute <= last,
+      (c) => c.place >= first && c.place <= last,
     )
     const step = this.fitRoom(frame, isAtOnce)
     const deposit = this.room.deposit.at(t)
@@ -109,6 +127,7 @@ export class RecentFlowsScene {
     const height = layout.rackBottom - layout.rackTop - LINE - 2 * EDGE
     const pxPerUsd = height / (deposit + withdrawal)
     const lineTop = Math.round(layout.rackTop + EDGE + deposit * pxPerUsd)
+    this.drawn = { lineTop, pxPerUsd }
     const drawing: Drawing = {
       ...frame,
       ctx,
@@ -176,14 +195,14 @@ export class RecentFlowsScene {
     { held, target, reducedMotion }: RecentFlowsFrame,
     dt: number,
   ) {
-    if (held !== undefined || reducedMotion || Number.isNaN(this.position)) {
+    if (held !== undefined || reducedMotion) {
       this.position = held ?? target
       return
     }
     const from = clamp(
       this.position,
-      target - TRAVEL_MINUTES,
-      target + TRAVEL_MINUTES,
+      target - TRAVEL_PLACES,
+      target + TRAVEL_PLACES,
     )
     const next = from + (target - from) * (1 - Math.exp(-dt / TRAVEL_TIME))
     this.position = Math.abs(target - next) > ARRIVED_WITHIN ? next : target
@@ -201,8 +220,8 @@ export class RecentFlowsScene {
     for (const column of columns) {
       if (
         // One more, for where the first is cut
-        column.minute >= target - layout.before - 1 &&
-        column.minute <= target + layout.after
+        column.place >= target - layout.before - 1 &&
+        column.place <= target + layout.after
       ) {
         usd[column.direction] = Math.max(usd[column.direction], column.usd)
       }
@@ -225,14 +244,14 @@ export class RecentFlowsScene {
 
   private drawColumn(
     drawing: Drawing,
-    { minute, direction, flows, usd }: FlowColumn,
+    { place, direction, flows, usd }: FlowColumn,
     icons: Map<string, number>,
   ) {
     const { ctx, layout, theme, pxPerUsd, lineTop, t } = drawing
     const isDeposit = direction === 'deposit'
     const base = isDeposit ? lineTop : lineTop + LINE
     const x =
-      snap(ctx, rackLeft(layout, drawing.position, minute)) + layout.tileInset
+      snap(ctx, rackLeft(layout, drawing.position, place)) + layout.tileInset
     const width = layout.tileWidth
     const presence = presenceAtEnds(layout, x, x + width)
     const progress = flows.map((flow) =>
@@ -349,7 +368,7 @@ export class RecentFlowsScene {
   }
 
   /**
-   * "+$148K Tornado Cash" beside a new flow in the newest minute, where minutes
+   * "+$148K Tornado Cash" beside a new flow in the newest column, where others
    * are still to come. Returns whether any shows
    */
   private drawArrivals(drawing: Drawing) {
@@ -362,8 +381,8 @@ export class RecentFlowsScene {
     ctx.textBaseline = 'middle'
     ctx.fillStyle = drawing.theme.primary
     let isShowing = false
-    for (const { direction, flows, minute } of drawing.shown) {
-      if (minute !== newest) continue
+    for (const { direction, flows, place } of drawing.shown) {
+      if (place !== newest) continue
       let reach = 0
       for (const flow of flows) {
         const height = flow.valueUsd * pxPerUsd
@@ -411,18 +430,18 @@ function presenceAtEnds(layout: FlowsLayout, left: number, right: number) {
   )
 }
 
-/** Each minute at least partly in view */
+/** Each place at least partly in view */
 function forEachRack(
   { ctx, layout, position }: Drawing,
-  draw: (minute: number, left: number, presence: number) => void,
+  draw: (place: number, left: number, presence: number) => void,
 ) {
   const first = Math.floor(position - layout.bayLeft / layout.pitch) - 1
   const last = Math.ceil(position) + layout.after + 1
-  for (let minute = first; minute <= last; minute++) {
-    const left = rackLeft(layout, position, minute)
+  for (let place = first; place <= last; place++) {
+    const left = rackLeft(layout, position, place)
     const right = left + layout.rackWidth
     const presence = presenceAtEnds(layout, left, right)
-    if (presence > 0) draw(minute, snap(ctx, left), presence)
+    if (presence > 0) draw(place, snap(ctx, left), presence)
   }
 }
 
@@ -440,19 +459,18 @@ function traceRack({ ctx, layout }: Drawing, left: number, inset: number) {
 /** Dashed for minutes to come, and with a gap at those that miss flows */
 function drawZeroLine(drawing: Drawing) {
   const { ctx, layout, theme, position, lineTop, newest, isKnown } = drawing
-  const startOf = (minute: number) =>
+  const startOf = (place: number) =>
     snap(
       ctx,
-      rackLeft(layout, position, minute) -
-        (layout.pitch - layout.rackWidth) / 2,
+      rackLeft(layout, position, place) - (layout.pitch - layout.rackWidth) / 2,
     )
   ctx.fillStyle = theme.primary
   const first = Math.floor(position - layout.bayLeft / layout.pitch) - 1
-  for (let minute = first; minute <= newest; minute++) {
-    const left = startOf(minute)
+  for (let place = first; place <= newest; place++) {
+    const left = startOf(place)
     if (left > layout.width) break
-    if (!isKnown(minute)) continue
-    ctx.fillRect(left, lineTop, startOf(minute + 1) - left, LINE)
+    if (!isKnown(place)) continue
+    ctx.fillRect(left, lineTop, startOf(place + 1) - left, LINE)
   }
   ctx.save()
   ctx.setLineDash([3, 3])
@@ -480,7 +498,7 @@ function drawBay(drawing: Drawing) {
   )
 }
 
-/** Of the bay and the minute pointed at, over the tiles, which would cover them */
+/** Of the bay and the place pointed at, over the tiles, which would cover them */
 function drawOutlines(drawing: Drawing) {
   const { ctx, layout, theme, pointed, position } = drawing
   ctx.lineWidth = 1.5
@@ -493,26 +511,26 @@ function drawOutlines(drawing: Drawing) {
   ctx.stroke()
 }
 
-/** Under each minute how many flows it has, and under some its time */
+/** Under each column how many flows it has, and under some its time */
 function drawNumbers(drawing: Drawing) {
   const { ctx, layout, theme, newest, isKnown, shown } = drawing
   const bay = Math.round(drawing.position)
   ctx.save()
-  ctx.font = `500 ${layout.compact ? 11 : 12}px ${FONT}`
+  ctx.font = `500 12px ${FONT}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
-  forEachRack(drawing, (minute, left, presence) => {
+  forEachRack(drawing, (place, left, presence) => {
     const middle = left + layout.rackWidth / 2
-    if (!layout.compact && minute <= newest) {
+    if (place <= newest) {
       const count = shown
-        .filter((c) => c.minute === minute)
+        .filter((c) => c.place === place)
         .reduce((sum, c) => sum + c.count, 0)
       ctx.globalAlpha = presence
-      ctx.fillStyle = minute === bay ? theme.primary : theme.secondary
-      ctx.fillText(isKnown(minute) ? String(count) : '–', middle, layout.countY)
+      ctx.fillStyle = place === bay ? theme.primary : theme.secondary
+      ctx.fillText(isKnown(place) ? String(count) : '–', middle, layout.countY)
     }
-    if (minute % LABEL_EVERY_MINUTES !== 0) return
-    const { time } = parseTimestamp(minute * UnixTime.MINUTE)
+    if (place % LABEL_EVERY !== 0) return
+    const { time } = parseTimestamp(place * layout.minutes * UnixTime.MINUTE)
     const half = ctx.measureText(time).width / 2
     // Whole, by its outer edge: a time with its last digits cut off would be another
     ctx.globalAlpha = Math.min(
@@ -526,10 +544,10 @@ function drawNumbers(drawing: Drawing) {
 }
 
 function drawCaption({ ctx, layout, theme, position, newest }: Drawing) {
-  const minute = Math.round(position)
-  const { time } = parseTimestamp(minute * UnixTime.MINUTE)
-  const word = minute === newest ? 'Newest minute ' : ''
-  const value = `${time} UTC`
+  const place = Math.round(position)
+  const word =
+    place !== newest ? '' : layout.compact ? 'Newest ' : 'Newest minute '
+  const value = formatPlace(place, layout.minutes)
   ctx.textAlign = 'left'
   ctx.textBaseline = 'alphabetic'
   ctx.fillStyle = theme.primary

@@ -1,15 +1,21 @@
 import { clamp } from '@l2beat/shared-pure'
 import { BN254_RECENT_MINUTES } from '../../bn254Advisory'
 
-/** Below this there is no room right of the newest minute, nor for a count under each */
-const COMPACT_BELOW = 560
+/** Below this a column a minute would be too thin to see what is in it */
+const COMPACT_BELOW = 640
 
-/** In CSS pixels. Every width shows the same minutes, so their racks scale with it */
+/**
+ * In CSS pixels. The places from left to right each are a column's minutes, and
+ * are numbered since the epoch. Every width shows the same minutes, so a narrow
+ * one has more of them in each column.
+ */
 export interface FlowsLayout {
   width: number
   height: number
   compact: boolean
-  /** From one minute to the next */
+  /** In a column */
+  minutes: number
+  /** From one place to the next */
   pitch: number
   rackWidth: number
   rackTop: number
@@ -19,14 +25,14 @@ export interface FlowsLayout {
   tileInset: number
   tileWidth: number
   iconSize: number
-  /** The rack of the minute the chart is at */
+  /** The rack of the place the chart is at */
   bayLeft: number
   captionY: number
   countY: number
   timeY: number
   fadeLeft: number
   fadeRight: number
-  /** Whole minutes shown left of the bay */
+  /** Shown in full left of the bay */
   before: number
   /** Those right of it, which are still to come while live */
   after: number
@@ -34,18 +40,21 @@ export interface FlowsLayout {
 
 export function layoutFlows(width: number, height: number): FlowsLayout {
   const compact = width < COMPACT_BELOW
-  // Beyond the minutes, fading out
-  const lead = compact ? 1 : 2
-  const after = compact ? 2 : 5
-  const pitch = width / (lead + BN254_RECENT_MINUTES + after)
+  const minutes = compact ? 2 : 1
+  const places = BN254_RECENT_MINUTES / minutes
+  // Before those minutes, fading out, with the figures of the scale over it
+  const lead = compact ? 1.5 : 2
+  const after = compact ? 1 : 5
+  const pitch = width / (lead + places + after)
   const rackWidth = pitch - Math.min(6, pitch * 0.16)
   const tileInset = clamp(pitch * 0.1, 1, 3)
   const tileWidth = rackWidth - 2 * tileInset
-  const rackBottom = height - (compact ? 20 : 38)
+  const rackBottom = height - 38
   return {
     width,
     height,
     compact,
+    minutes,
     pitch,
     rackWidth,
     rackTop: 26,
@@ -54,29 +63,24 @@ export function layoutFlows(width: number, height: number): FlowsLayout {
     tileInset,
     tileWidth,
     iconSize: tileWidth - Math.min(4, tileWidth * 0.1),
-    bayLeft:
-      (lead + BN254_RECENT_MINUTES - 1) * pitch + (pitch - rackWidth) / 2,
+    bayLeft: (lead + places - 1) * pitch + (pitch - rackWidth) / 2,
     captionY: 11,
     countY: rackBottom + 16,
-    timeY: rackBottom + (compact ? 15 : 33),
+    timeY: rackBottom + 33,
     fadeLeft: lead * pitch,
     fadeRight: pitch,
-    before: BN254_RECENT_MINUTES - 1,
+    before: places - 1,
     after,
   }
 }
 
-/** Where a minute's rack is, with the chart at `position`, which can be between two */
-export function rackLeft(
-  layout: FlowsLayout,
-  position: number,
-  minute: number,
-) {
-  return layout.bayLeft + (minute - position) * layout.pitch
+/** Where a place's rack is, with the chart at `position`, which can be between two */
+export function rackLeft(layout: FlowsLayout, position: number, place: number) {
+  return layout.bayLeft + (place - position) * layout.pitch
 }
 
-/** The minute whose rack, with half the gap on both sides, is at `x` */
-export function minuteAt(layout: FlowsLayout, position: number, x: number) {
+/** The place whose rack, with half the gap on both sides, is at `x` */
+export function placeAt(layout: FlowsLayout, position: number, x: number) {
   const middle = layout.bayLeft + layout.rackWidth / 2
   return Math.round(position + (x - middle) / layout.pitch)
 }

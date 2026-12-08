@@ -5,58 +5,65 @@ import {
   BRUSH_HEIGHT,
   DayBrush,
 } from '~/components/day-brush/DayBrush'
-import { parseTimestamp } from '~/utils/dates'
-import type { FlowColumn } from './flowMinutes'
+import { type FlowColumn, formatPlace } from './flowMinutes'
+import type { FlowsLayout } from './flowsLayout'
 
 const DAY_MINUTES = UnixTime.DAY / UnixTime.MINUTE
-const BAR_MINUTES = 5
 
-/** The first minute of the day that ends with the newest one, as the brush draws it */
-export function getDayStart(newest: number) {
+/** A whole number of places, for a column of one minute or two */
+function getPlacesPerBar(minutes: number) {
+  return minutes === 1 ? 5 : 3
+}
+
+/** The first place of the day that ends with the newest one, as the brush draws it */
+export function getDayStart(newest: number, minutes: number) {
+  const placesPerBar = getPlacesPerBar(minutes)
   return (
-    Math.floor(newest / BAR_MINUTES) * BAR_MINUTES + BAR_MINUTES - DAY_MINUTES
+    (Math.floor(newest / placesPerBar) + 1) * placesPerBar -
+    DAY_MINUTES / minutes
   )
 }
 
 /** The day's deposits and withdrawals, up and down as in the chart, to look back through */
 export function FlowsDayBrush({
   columns,
+  layout: { minutes, before, after },
   newest,
   earliest,
   view,
-  before,
-  after,
   onView,
 }: {
   columns: FlowColumn[]
+  layout: FlowsLayout
   newest: number
   earliest: number
   view: number | undefined
-  before: number
-  after: number
-  onView: (minute: number | undefined) => void
+  onView: (place: number | undefined) => void
 }) {
-  const first = getDayStart(newest)
-  const bars = useMemo(() => getBars(columns, first), [columns, first])
+  const placesPerBar = getPlacesPerBar(minutes)
+  const barMinutes = placesPerBar * minutes
+  const first = getDayStart(newest, minutes)
+  const bars = useMemo(
+    () => getBars(columns, first, placesPerBar),
+    [columns, first, placesPerBar],
+  )
   return (
     <DayBrush
       first={first}
-      length={DAY_MINUTES}
-      placesPerBar={BAR_MINUTES}
-      hour={UnixTime.HOUR / UnixTime.MINUTE}
+      // Another size of bar is another day
+      key={minutes}
+      length={DAY_MINUTES / minutes}
+      placesPerBar={placesPerBar}
+      hour={60 / minutes}
       head={newest}
       earliest={earliest}
       view={view}
       before={before}
       after={after}
       onView={onView}
-      viewTime={
-        view === undefined
-          ? ''
-          : `${parseTimestamp(view * UnixTime.MINUTE).time} UTC`
-      }
-      label={`Deposits and withdrawals in each ${BAR_MINUTES} minutes of the last 24 hours`}
-      caption={`Deposits (up) and withdrawals (down) every ${BAR_MINUTES} minutes. Drag to look back`}
+      viewTime={view === undefined ? '' : formatPlace(view, minutes)}
+      label={`Deposits and withdrawals in each ${barMinutes} minutes of the last 24 hours`}
+      caption={`Deposits (up) and withdrawals (down) every ${barMinutes} minutes. Drag to look back`}
     >
       {(toX) =>
         bars.map(({ bar, direction, y, height }) => (
@@ -73,14 +80,14 @@ export function FlowsDayBrush({
   )
 }
 
-function getBars(columns: FlowColumn[], first: number) {
+function getBars(columns: FlowColumn[], first: number, placesPerBar: number) {
   const bars = new Map<
     string,
     { bar: number; direction: FlowColumn['direction']; usd: number }
   >()
-  for (const { minute, direction, usd } of columns) {
-    if (minute < first) continue
-    const bar = Math.floor(minute / BAR_MINUTES)
+  for (const { place, direction, usd } of columns) {
+    if (place < first) continue
+    const bar = Math.floor(place / placesPerBar)
     const key = `${bar}-${direction}`
     const before = bars.get(key)?.usd ?? 0
     bars.set(key, { bar, direction, usd: before + usd })
