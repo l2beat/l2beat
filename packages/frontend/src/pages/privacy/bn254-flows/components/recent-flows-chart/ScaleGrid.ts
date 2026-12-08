@@ -6,8 +6,8 @@ export const FONT = 'Roboto, sans-serif'
 /** Over its line, for a figure of the scale */
 export const FIGURE_HEIGHT = 17
 
-/** White only on the blue of the light theme, which is too dark for dark text */
-export function getTileText(
+/** Over a tile. White only on the blue of the light theme, which is too dark for dark text */
+function getFigureColor(
   direction: RecentBn254Flow['direction'],
   { isDark }: ThemeTokens,
 ) {
@@ -93,7 +93,7 @@ export class ScaleGrid {
     ctx.globalAlpha = 1
   }
 
-  /** In the tiles' own text colour where they are over one */
+  /** In another colour where they are over a tile */
   drawFigures(
     ctx: CanvasRenderingContext2D,
     {
@@ -117,8 +117,8 @@ export class ScaleGrid {
     ctx.textBaseline = 'alphabetic'
     for (const [area, color] of [
       [around, theme.primary],
-      [deposits, getTileText('deposit', theme)],
-      [withdrawals, getTileText('withdrawal', theme)],
+      [deposits, getFigureColor('deposit', theme)],
+      [withdrawals, getFigureColor('withdrawal', theme)],
     ] as const) {
       ctx.save()
       ctx.clip(area, 'evenodd')

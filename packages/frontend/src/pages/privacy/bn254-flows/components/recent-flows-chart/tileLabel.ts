@@ -2,13 +2,7 @@ import type { RecentBn254Flow } from '~/server/features/privacy/bn254-flows/getR
 import { formatRoundUsd } from '../../formatFigures'
 import { clamp01 } from './Glide'
 import type { RecentFlowsFrame } from './recentFlowsScene'
-import {
-  type Box,
-  FIGURE_HEIGHT,
-  FONT,
-  type GridLine,
-  getTileText,
-} from './ScaleGrid'
+import { type Box, FIGURE_HEIGHT, FONT, type GridLine } from './ScaleGrid'
 
 /** How far the scale's figures reach, which no tile writes over */
 const SCALE_LABELS = 44
@@ -66,7 +60,7 @@ export function drawTileLabel(
   ctx.rect(tile.x, tile.y, tile.width, tile.height)
   ctx.clip()
   ctx.globalAlpha = clamp01(2 * textAlpha - 1)
-  ctx.fillStyle = getTileText(flow.direction, theme)
+  ctx.fillStyle = theme.isDark ? '#131215' : '#ffffff'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(value, x, middle + size / 2)
