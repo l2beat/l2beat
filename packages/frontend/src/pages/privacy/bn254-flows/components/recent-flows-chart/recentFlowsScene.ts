@@ -219,8 +219,7 @@ export class RecentFlowsScene {
     const usd = { deposit: 0, withdrawal: 0 }
     for (const column of columns) {
       if (
-        // One more, for where the first is cut
-        column.place >= target - layout.before - 1 &&
+        column.place >= target - layout.before &&
         column.place <= target + layout.after
       ) {
         usd[column.direction] = Math.max(usd[column.direction], column.usd)
@@ -424,8 +423,8 @@ function snap(ctx: CanvasRenderingContext2D, px: number) {
 
 function presenceAtEnds(layout: FlowsLayout, left: number, right: number) {
   return Math.min(
-    // Those in full are the minutes the totals count
-    smoothstep((left + 1) / layout.fadeLeft),
+    // At rest, none is left of those the totals count
+    smoothstep((left - layout.goneLeft) / layout.pitch),
     smoothstep((layout.width - right) / layout.fadeRight + 0.2),
   )
 }

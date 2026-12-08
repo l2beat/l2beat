@@ -313,7 +313,7 @@ export function RecentFlowsChart({
             ? `Last ${BN254_RECENT_MINUTES} min`
             : formatRange(
                 firstInView * minutes * UnixTime.MINUTE,
-                Math.min((lastInView + 1) * minutes * UnixTime.MINUTE, head),
+                (lastInView + 1) * minutes * UnixTime.MINUTE,
               )}
         </span>
         {/* As a pair under the rest on a phone */}

@@ -30,7 +30,8 @@ export interface FlowsLayout {
   captionY: number
   countY: number
   timeY: number
-  fadeLeft: number
+  /** Where what slides out on the left is gone, a place before those in full */
+  goneLeft: number
   fadeRight: number
   /** Shown in full left of the bay */
   before: number
@@ -42,7 +43,7 @@ export function layoutFlows(width: number, height: number): FlowsLayout {
   const compact = width < COMPACT_BELOW
   const minutes = compact ? 2 : 1
   const places = BN254_RECENT_MINUTES / minutes
-  // Before those minutes, fading out, with the figures of the scale over it
+  // Before those minutes, for what slides out, with the figures of the scale over it
   const lead = compact ? 1.5 : 2
   const after = compact ? 1 : 5
   const pitch = width / (lead + places + after)
@@ -67,7 +68,7 @@ export function layoutFlows(width: number, height: number): FlowsLayout {
     captionY: 11,
     countY: rackBottom + 16,
     timeY: rackBottom + 33,
-    fadeLeft: lead * pitch,
+    goneLeft: (lead - 1) * pitch + (pitch - rackWidth) / 2 + tileInset,
     fadeRight: pitch,
     before: places - 1,
     after,
