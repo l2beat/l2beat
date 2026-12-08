@@ -97,6 +97,9 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       (flow) => flow.timestamp >= from,
     )
     const getPrice = await this.getPriceLookup(flows)
+    const recentFrom =
+      UnixTime.toStartOf(UnixTime.now(), 'hour') -
+      RECENT_WHOLE_HOURS * UnixTime.HOUR
     const snapshot: LivePrivacyFlows = {
       from,
       head: { number: head, timestamp },
@@ -104,7 +107,8 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
         this.$.configurations.map((c) => c.properties.projectId),
       ),
       hours: sumPerHour(flows, getPrice),
-      recent: getRecent(flows, getPrice),
+      recent: getRecent(flows, getPrice, recentFrom),
+      recentFrom,
     }
     await this.$.db.appState.insert({
       key: 'livePrivacyFlows',
@@ -194,10 +198,9 @@ function sumPerHour(
 function getRecent(
   flows: ExtractedPrivacyFlow[],
   getPrice: GetPrice,
+  /** Keeps every flow from here on */
+  wholeFrom: UnixTime,
 ): LivePrivacyFlows['recent'] {
-  const wholeFrom =
-    UnixTime.toStartOf(UnixTime.now(), 'hour') -
-    RECENT_WHOLE_HOURS * UnixTime.HOUR
   const kept = new Map<string, number>()
   return [...flows]
     .sort(

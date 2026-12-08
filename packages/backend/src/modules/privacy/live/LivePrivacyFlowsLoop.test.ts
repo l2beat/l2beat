@@ -53,7 +53,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
       1000,
     ])
     const hour = { projectId: 'project', priceId: 'ethereum' }
-    const { recent: _, ...snapshot } = read()
+    const { recent: _, recentFrom: __, ...snapshot } = read()
     expect(snapshot).toEqual({
       from: FROM,
       head: { number: 1000, timestamp: NOW - 12 },
@@ -146,6 +146,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
     await loop.run()
 
     expect(read().recent?.length).toEqual(150)
+    expect(read().recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
   })
 
   it('drops the flows of a replaced block and reads again only what it has not seen', async () => {

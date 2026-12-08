@@ -54,10 +54,11 @@ export function getListedFlows(
 /**
  * The first minute from which the snapshot lists every flow of the given
  * protocols. It lists only so many of each protocol and direction, and before
- * the oldest of a cut list, quiet and unknown would look the same.
+ * the oldest of a cut list, quiet and unknown would look the same, except
+ * where the backend says it has cut nothing.
  */
 export function getRecentFlowsFrom(
-  { from, hours, recent = [] }: LivePrivacyFlows,
+  { from, hours, recent = [], recentFrom }: LivePrivacyFlows,
   protocolIds: string[],
 ): number {
   const starts = protocolIds.flatMap((id) =>
@@ -81,5 +82,8 @@ export function getRecentFlowsFrom(
         : UnixTime.toNext(oldest.timestamp, 'minute')
     }),
   )
-  return Math.max(from, ...starts)
+  return Math.min(
+    Math.max(from, ...starts),
+    recentFrom ?? Number.POSITIVE_INFINITY,
+  )
 }

@@ -48,4 +48,6 @@ export const LivePrivacyFlows = v.object({
       }),
     )
     .optional(),
+  /** `recent` has every flow from here on. Missing like `recent` */
+  recentFrom: v.number().optional(),
 })

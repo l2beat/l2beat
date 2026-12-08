@@ -86,6 +86,18 @@ describe(getRecentFlowsFrom.name, () => {
     expect(result).toEqual(HEAD - 4 * 60)
   })
 
+  it('is no later than where the backend cut nothing', () => {
+    const cut = snapshot([flow({ timestamp: HEAD, valueUsd: 2000 })], {
+      a: 9000,
+    })
+
+    const result = getRecentFlowsFrom({ ...cut, recentFrom: HEAD - 7200 }, [
+      'a',
+    ])
+
+    expect(result).toEqual(HEAD - 7200)
+  })
+
   it('takes no notice of other protocols', () => {
     const result = getRecentFlowsFrom(
       snapshot([flow({ projectId: 'b', timestamp: HEAD })], { b: 9000 }),
