@@ -1,9 +1,16 @@
-import { type ReactNode, useRef, useState } from 'react'
+import {
+  type PointerEvent,
+  type ReactNode,
+  type Ref,
+  useRef,
+  useState,
+} from 'react'
 import { Checkbox } from '~/components/core/Checkbox'
 import { DashedButton } from '~/components/core/DashedButton'
 import { CheckIcon } from '~/icons/Check'
 import { ChevronIcon } from '~/icons/Chevron'
 import { CloseIcon } from '~/icons/Close'
+import { GripIcon } from '~/icons/Grip'
 import { PlusIcon } from '~/icons/Plus'
 import { cn } from '~/utils/cn'
 import type { FrameExample } from '../content'
@@ -19,6 +26,7 @@ import {
   TARGETS,
 } from '../frames'
 import { PartLabel } from './Tables'
+import { type DragState, useDragReorder } from './useDragReorder'
 
 /**
  * Compose frames, starting from an example, and see whether the transaction
@@ -50,12 +58,16 @@ export function FrameBuilder({
   }
   const update = (i: number, spec: FrameSpec) =>
     edit(rows.map((row, j) => (j === i ? { ...row, spec } : row)))
-  const move = (i: number, by: number) => {
+  const move = (from: number, to: number) => {
     const next = [...rows]
-    const [row] = next.splice(i, 1)
-    if (row) next.splice(i + by, 0, row)
+    const [row] = next.splice(from, 1)
+    if (row) next.splice(to, 0, row)
     edit(next)
   }
+  const { listRef, rowRef, handleProps, drag } = useDragReorder(
+    rows.map((row) => row.id),
+    move,
+  )
 
   return (
     <div className="flex flex-col gap-4">
@@ -83,7 +95,7 @@ export function FrameBuilder({
         ))}
       </div>
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1.5">
+        <div ref={listRef} className="relative flex flex-col gap-1.5">
           {rows.map(({ id, spec: frame }, i) => (
             <div key={id} className="flex flex-col gap-1.5">
               {i === 0 && payerFrame !== undefined && (
@@ -93,17 +105,21 @@ export function FrameBuilder({
                 <PartLabel>Execution</PartLabel>
               )}
               <FrameRow
+                rowRef={rowRef(id)}
+                handleProps={handleProps(id)}
+                dragging={drag?.id === id}
                 index={i}
                 frame={frame}
                 count={frames.length}
                 inPrefix={payerFrame !== undefined && i <= payerFrame}
                 failed={verdict.invalid?.frame === i}
                 onChange={(next) => update(i, next)}
-                onMove={(by) => move(i, by)}
+                onMove={(by) => move(i, i + by)}
                 onRemove={() => edit(rows.filter((_, j) => j !== i))}
               />
             </div>
           ))}
+          <DropLine drag={drag} />
           <DashedButton
             className="mt-1 h-10 rounded-lg"
             aria-disabled={frames.length >= MAX_FRAMES}
@@ -158,6 +174,9 @@ export function FrameBuilder({
 }
 
 function FrameRow({
+  rowRef,
+  handleProps,
+  dragging,
   index,
   frame,
   count,
@@ -167,6 +186,9 @@ function FrameRow({
   onMove,
   onRemove,
 }: {
+  rowRef: Ref<HTMLDivElement>
+  handleProps: { onPointerDown: (e: PointerEvent<HTMLElement>) => void }
+  dragging: boolean
   index: number
   frame: FrameSpec
   count: number
@@ -180,15 +202,33 @@ function FrameRow({
   const name = `Frame ${index}`
   return (
     <div
+      ref={rowRef}
       className={cn(
         'flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2',
         failed ? 'border-negative' : 'border-transparent',
         inPrefix ? 'bg-(--accent)/10' : 'bg-surface-secondary',
+        // Lifted above the rows it passes, the prefix tint over an opaque fill
+        dragging &&
+          'relative z-10 shadow-lg ring-1 ring-brand will-change-transform',
+        dragging &&
+          inPrefix &&
+          'bg-linear-to-r bg-surface-primary from-(--accent)/10 to-(--accent)/10',
       )}
     >
-      <span className="w-5 text-center font-medium text-label-value-14 tabular-nums">
-        {index}
-      </span>
+      {/* The arrows below move it by keyboard and screen reader */}
+      <div
+        {...handleProps}
+        title="Drag to move"
+        className={cn(
+          'flex h-8 touch-none select-none items-center rounded-md',
+          dragging ? 'cursor-grabbing' : 'cursor-grab',
+        )}
+      >
+        <GripIcon className="size-4 fill-secondary" />
+        <span className="w-5 text-center font-medium text-label-value-14 tabular-nums">
+          {index}
+        </span>
+      </div>
       <FieldSelect
         label={`${name} mode`}
         value={frame.mode}
@@ -428,4 +468,16 @@ function withTarget(frame: FrameSpec, target: FrameTarget): FrameSpec {
   const sigHash =
     frame.mode === 'PROOF' && target !== 'stark' ? true : undefined
   return { ...frame, target, scope, sigHash }
+}
+
+/** Where a dragged frame lands, between two rows. */
+function DropLine({ drag }: { drag: DragState | undefined }) {
+  if (drag?.line === undefined) return null
+  return (
+    <div
+      aria-hidden
+      className="-translate-y-1/2 pointer-events-none absolute inset-x-0 z-20 h-0.5 rounded-full bg-brand"
+      style={{ top: drag.line }}
+    />
+  )
 }

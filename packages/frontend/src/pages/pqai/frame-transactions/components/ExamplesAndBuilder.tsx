@@ -89,14 +89,16 @@ export function ExamplesAndBuilder() {
           </div>
 
           <div id={active.id} className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-semibold text-label-value-16 md:text-label-value-18">
+            {/* Phones always put the badge under the title, wider screens
+                always beside it, whatever the title's length */}
+            <div className="flex flex-col items-start gap-1.5 md:flex-row md:items-center md:justify-between md:gap-3">
+              <h3 className="font-semibold text-label-value-16 md:min-w-0 md:text-label-value-18">
                 {active.title}
               </h3>
               <Badge
                 type={isRelayed ? 'green' : 'gray'}
                 padding="regular"
-                className="uppercase"
+                className="shrink-0 whitespace-nowrap uppercase"
               >
                 {isRelayed ? 'Public mempool' : 'Private mempool only'}
               </Badge>
