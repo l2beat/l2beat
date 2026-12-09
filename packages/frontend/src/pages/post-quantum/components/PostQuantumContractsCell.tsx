@@ -56,30 +56,21 @@ function formatNames(group: PostQuantumContractGroup) {
   return group.names.join(', ') + (more > 0 ? ` +${more} more` : '')
 }
 
-/** A hexagon in the legend's colour with the redeploys a fix needs, 0 or 1+,
+/** A pill in the legend's colour with the redeploys a fix needs, 0 or 1+,
  *  faded so it reads as an icon and not as a second figure. No check or
  *  cross: neither kind is the better one as such. */
 function RedeploysIcon({ upgradeable }: { upgradeable: boolean }) {
   return (
-    <svg
+    <span
       aria-hidden
-      viewBox="0 0 24 24"
       className={cn(
-        'size-8 shrink-0 md:size-9',
-        upgradeable ? 'fill-positive' : 'fill-negative',
+        'flex h-5 w-8 shrink-0 items-center justify-center rounded-full md:h-6 md:w-10',
+        upgradeable ? 'bg-positive' : 'bg-negative',
       )}
     >
-      <path d="M12 1.5l9 5.25v10.5L12 22.5l-9-5.25V6.75z" />
-      <text
-        x="12"
-        y={upgradeable ? 16.6 : 16.2}
-        textAnchor="middle"
-        fontSize={upgradeable ? 13 : 11.5}
-        fontWeight="700"
-        className="fill-surface-primary font-mono opacity-55"
-      >
+      <span className="font-bold font-mono text-surface-primary/55 text-xs md:text-sm">
         {upgradeable ? '0' : '1+'}
-      </text>
-    </svg>
+      </span>
+    </span>
   )
 }
