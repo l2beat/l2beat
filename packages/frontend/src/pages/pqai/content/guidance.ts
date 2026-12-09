@@ -130,10 +130,10 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for a hand-tuned Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover), plus calldata gas (~310,000 today or ~495,000 under Glamsterdam for a 7,740-byte signature), and current EVM verifiers remain unaudited. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
+      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for a hand-tuned Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~495,000 gas for a 7,740-byte leanSPHINCS signature or ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain unaudited. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
     later:
       'Once frame transactions ship, committee signatures can travel in proof frames verified natively (13,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
-    sources: [SPHINCS_REPO, eip(8141), BUNKER_MODE],
+    sources: [SPHINCS_REPO, eip(7976), eip(8141), BUNKER_MODE],
   },
   {
     title: 'Verifies BN254 SNARKs',
@@ -143,7 +143,7 @@ export const APP_PATTERNS: AppPattern[] = [
       'Treat BN254 as insecure now (classical risk too). Audit defence in depth and verifier upgrades.',
     risk: 'On December 6, 2026, Ethereum Foundation researchers warned that BN254 should now be treated as insecure, even against classical, non-quantum attackers. Pairing-based SNARKs such as Groth16 and KZG-backed PLONK are also broken by quantum computers. Anyone able to break BN254 can forge proofs for false state transitions or unauthorized withdrawals. Ethereum L1 and ordinary wallets are not affected, but privacy protocols (including Tornado Cash, RAILGUN, and Privacy Pools), rollups, and bridges using BN254 proofs are.',
     today:
-      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends Tornado Cash users calmly withdraw over the coming weeks and RAILGUN and Privacy Pools users check those apps for guidance. There is still no cheap onchain post-quantum replacement. zkVMs such as SP1, RISC Zero, and OpenVM already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by Starknet and Paradex), which we measured on mainnet at ~5.7M gas spread across 12 transactions per proof, compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full Tornado Cash verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
+      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends Tornado Cash users calmly withdraw over the coming weeks and RAILGUN and Privacy Pools users check those apps for guidance. There is still no cheap onchain post-quantum replacement. zkVMs such as SP1, RISC Zero, and OpenVM already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by Starknet and Paradex), which spreads verification across 12 transactions per proof: ~5.7M gas on mainnet today and ~10.0M gas under Glamsterdam pricing (EIP-7976’s 64-gas-per-byte calldata floor across 10 data-heavy fact transactions plus EIP-8037’s state gas across 23 new storage slots), compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full Tornado Cash verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
     later:
       'Nothing scheduled for Hegotá reduces onchain STARK verification costs. EIP-8288 (targeted for the fork after Hegotá) reserves a slot for protocol-verified STARK proofs but leaves the format unspecified. A separate research proposal explores letting contracts verify that a transaction carries a proof for their own circuit without running a full verifier in the EVM.',
     sources: [
@@ -157,6 +157,8 @@ export const APP_PATTERNS: AppPattern[] = [
         href: 'https://etherscan.io/address/0xddac42eaabc20bb0ddaee07ffcca802c8604d078',
       },
       eip(1108),
+      eip(7976),
+      eip(8037),
       eip(8288),
       {
         label: 'Exposing an ISA for post-quantum proofs',
@@ -171,10 +173,10 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for a Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, plus signature calldata, and remain unaudited.',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for a Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~495,000 or ~247,000 gas for the signature, and remain unaudited.',
     later:
       'In frame transactions, leanSPHINCS signatures will verify natively for 13,200 gas.',
-    sources: [SPHINCS_REPO, eip(8141)],
+    sources: [SPHINCS_REPO, eip(7976), eip(8141)],
   },
   {
     title: 'Checks blobs with KZG',
