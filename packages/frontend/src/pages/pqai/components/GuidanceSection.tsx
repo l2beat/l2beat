@@ -77,7 +77,7 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                     <span className="block font-semibold text-label-value-15">
                       {pattern.title}
                     </span>
-                    <span className="text-label-value-13 text-secondary">
+                    <span className="mt-1 block text-paragraph-13 text-secondary">
                       {pattern.examples}
                     </span>
                   </span>
@@ -110,7 +110,7 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                 <span className="block font-semibold text-label-value-15">
                   Can&apos;t be upgraded
                 </span>
-                <span className="text-label-value-13 text-secondary">
+                <span className="mt-1 block text-paragraph-13 text-secondary">
                   No proxy or other way to change its code.
                 </span>
               </span>

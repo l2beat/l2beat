@@ -85,7 +85,7 @@ function ProposalGroup({
                 <span className="block font-semibold text-label-value-15">
                   {item.title}
                 </span>
-                <span className="text-label-value-13 text-secondary">
+                <span className="mt-1 block text-paragraph-13 text-secondary">
                   {item.refs.map((ref) => ref.label).join(', ')}
                 </span>
               </span>
