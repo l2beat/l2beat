@@ -154,7 +154,7 @@ export const METHODOLOGY: { title: string; body: string }[] = [
     title: 'What the scan records',
     body: [
       'We replay every block on an archive node using `debug_traceBlockByNumber` with a custom tracer. The tracer logs every call to `ecrecover` (`0x01`), `modexp` (`0x05`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`), and `P256VERIFY` (`0x100`). For each call, we attribute it to the contract executing the call, meaning a proxy is credited rather than its implementation. A `modexp` call is counted only when its modulus matches a known elliptic-curve field or is at least 1,024 bits long (RSA). Calls over the STARK field used by hash-based provers are ignored.',
-      'Each transaction is counted at most once per cryptographic primitive and caller, regardless of how many precompile calls it makes. Failed precompile calls are excluded, though a successful check is still counted if the surrounding transaction reverts later.',
+      'Each transaction is counted at most once per cryptographic primitive and caller, regardless of how many precompile calls it makes. Precompile calls that revert are excluded. A call that returns nothing, as `ecrecover` and `P256VERIFY` do for an invalid signature, still counts, since the contract checked with that curve. A call also counts if the surrounding transaction reverts later.',
       'We classify each caller from its code at the final block of the scan window. ERC-4337 paymasters are counted as regular contracts rather than accounts. An address with empty code and a non-zero nonce is an EOA that previously delegated via EIP-7702 and later cleared its delegation, so we classify it as an EIP-7702 account.',
     ].join('\n\n'),
   },

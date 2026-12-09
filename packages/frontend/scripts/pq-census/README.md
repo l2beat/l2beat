@@ -28,7 +28,7 @@ The Trusts column comes from `keys.ts`, one entry per contract: our name for it,
 
 The Upgradeable column comes from `upgradeability.ts`. Since EIP-6780 code changes only through delegation, so a set proxy slot (EIP-1967, EIP-1822, ZeppelinOS) means yes and code with no DELEGATECALL or CALLCODE means no. The scan skips the trailing Solidity metadata only when it parses as solc's CBOR map; any other trailer is scanned as code. Code that delegates any other way gets an `upgrade` entry in `keys.ts`, with the reason, after reading its source or, if unverified, tracing where its delegatecalls go and whether that target is in its code or its storage. The aggregate prints every top contract it can't decide.
 
-The aggregate also checks the newest block for transaction types other than 0 to 4 and stops on one: frame transactions (EIP-8141) need not be signed with secp256k1, so the scan must tell how they are signed before the census counts them.
+Frame transactions (EIP-8141) need not be signed with secp256k1, so the scan must tell how they are signed before the census counts them. The chunks don't keep transaction types, so the aggregate stops if the window reaches a mainnet fork missing from `CHECKED_FORKS` in `aggregate.ts` (blob-parameter-only forks pass), and if the newest block holds a transaction type other than 0 to 4.
 
 Rerun it whenever the scan has added chunks, and commit the result.
 

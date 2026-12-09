@@ -121,13 +121,19 @@ describe(simulate.name, () => {
     expect(relayed(8)).toEqual(false)
   })
 
-  it('counts each proof frame’s verifier access toward the cap', () => {
-    const relayed = (proofs: number) =>
-      simulate([...Array<FrameSpec>(proofs).fill(PROOF), SELF_VERIFY]).mempool
-        ?.relayed
-    // 3,000 to verify and 100 to enter: 32 fit in 100,000, 33 don't.
-    expect(relayed(32)).toEqual(true)
-    expect(relayed(33)).toEqual(false)
+  it('counts each frame’s entry toward the cap', () => {
+    const relayed = (proofs: FrameSpec[], after: FrameSpec[]) =>
+      simulate([...proofs, ...after]).mempool?.relayed
+    const secp = (n: number) => Array<FrameSpec>(n).fill(PROOF)
+    // 3,000 to verify and 100 to enter each proof, then 100 for the sender.
+    expect(relayed(secp(32), [SELF_VERIFY])).toEqual(true)
+    expect(relayed(secp(33), [SELF_VERIFY])).toEqual(false)
+    // 30 × 3,100 + 7,000 is exactly 100,000, before the sender's frame.
+    const p256: FrameSpec = { mode: 'PROOF', target: 'p256' }
+    expect(relayed([...secp(30), p256], [SELF_VERIFY])).toEqual(false)
+    // A paymaster's first access is cold.
+    expect(relayed(secp(31), [ONLY_VERIFY, PAY])).toEqual(true)
+    expect(relayed([...secp(30), p256], [ONLY_VERIFY, PAY])).toEqual(false)
   })
 
   it('does not relay a VERIFY frame after the validation prefix', () => {

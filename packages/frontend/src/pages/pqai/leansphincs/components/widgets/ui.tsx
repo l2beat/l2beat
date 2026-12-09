@@ -121,7 +121,7 @@ export function Verdict({
 /** A short caps label, with an optional detail in sentence case. */
 export function Label({ label, detail }: { label: string; detail?: string }) {
   return (
-    <span className="text-label-value-12">
+    <span className="break-words text-label-value-12">
       <span className="font-semibold uppercase">{label}</span>
       {detail && (
         <>

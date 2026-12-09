@@ -193,7 +193,7 @@ export function Signer() {
           <div className="grid gap-2 md:grid-cols-2">
             <Field
               label="Message"
-              detail="the Keccak-256 of your text, 32 bytes"
+              detail={`the Keccak-256 of “${signed.text}”, 32 bytes`}
             >
               <Hex bytes={signed.message} />
             </Field>

@@ -245,6 +245,12 @@ async function main() {
     'formal/lean_sphincs',
   )
   await checkPin(
+    'leanVM formal/Statement/LeanSphincs.lean',
+    'leanEthereum/leanVM',
+    sphincsLeanVmSha,
+    'formal/Statement/LeanSphincs.lean',
+  )
+  await checkPin(
     'leanVM doc/lean_sphincs',
     'leanEthereum/leanVM',
     sphincsLeanVmSha,

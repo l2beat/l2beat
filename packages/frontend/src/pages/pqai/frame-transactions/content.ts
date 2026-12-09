@@ -251,12 +251,14 @@ export interface FrameExample {
 const SIGNATURE_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'secp256k1',
+  sigHash: true,
   data: '65-byte signature',
 }
 
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
+  sigHash: true,
   data: '7,740-byte signature',
 }
 

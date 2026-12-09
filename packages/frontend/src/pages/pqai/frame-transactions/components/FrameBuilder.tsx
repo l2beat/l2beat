@@ -400,12 +400,13 @@ function VerdictLine({
 
 function toSpecs(example: FrameExample | undefined): FrameSpec[] {
   return (example?.frames ?? []).map(
-    ({ mode, target, scope, batch, value }) => ({
+    ({ mode, target, scope, batch, value, sigHash }) => ({
       mode,
       target,
       scope,
       batch,
       value,
+      sigHash,
     }),
   )
 }
@@ -422,5 +423,9 @@ function withTarget(frame: FrameSpec, target: FrameTarget): FrameSpec {
       : target === 'sender'
         ? 'both'
         : 'payment'
-  return { ...frame, target, scope }
+  // A signature verifier signs the transaction, so its statement appends the
+  // signature hash; a STARK's states a program and its inputs.
+  const sigHash =
+    frame.mode === 'PROOF' && target !== 'stark' ? true : undefined
+  return { ...frame, target, scope, sigHash }
 }

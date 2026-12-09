@@ -97,7 +97,10 @@ async function main() {
   const toBlock = (chunks[0] as number) + CHUNK_SIZE - 1
   const node = new Rpc(rpcUrl, `0x${toBlock.toString(16)}`)
   // The page says every transaction is signed with secp256k1, which holds for
-  // types 0 to 4. Frame transactions (EIP-8141) need not be.
+  // types 0 to 4. Frame transactions (EIP-8141) need not be. The chunks don't
+  // keep transaction types, so the window must end before any fork that could
+  // add a type, and the newest block is checked as well.
+  await assertNoUncheckedFork(await node.timestamp(toBlock))
   const newest = await node.call('eth_getBlockByNumber', [node.block, true])
   for (const tx of newest.transactions) {
     if (!CURVE_SIGNED_TYPES.has(tx.type)) {
@@ -333,6 +336,36 @@ function dayOf(days: Day[], block: number) {
     else return mid
   }
   return -1
+}
+
+const MAINNET_GENESIS =
+  'https://raw.githubusercontent.com/eth-clients/mainnet/main/metadata/genesis.json'
+/**
+ * Mainnet forks known to add no transaction type that isn't signed with
+ * secp256k1. Blob-parameter-only forks (bpo1, bpo2, ...) change blob limits
+ * alone. Frame transactions come with Hegotá, whose execution fork is Bogotá.
+ */
+const CHECKED_FORKS = new Set([
+  'shanghaiTime',
+  'cancunTime',
+  'pragueTime',
+  'osakaTime',
+])
+
+/** Stops when the window reaches a fork scheduled after these scripts were checked. */
+async function assertNoUncheckedFork(toTimestamp: number) {
+  const res = await fetch(MAINNET_GENESIS)
+  if (!res.ok) throw new Error(`${MAINNET_GENESIS}: HTTP ${res.status}`)
+  const { config } = (await res.json()) as { config: Record<string, unknown> }
+  for (const [key, time] of Object.entries(config)) {
+    if (!key.endsWith('Time') || typeof time !== 'number') continue
+    if (CHECKED_FORKS.has(key) || /^bpo\d+Time$/.test(key)) continue
+    if (time <= toTimestamp) {
+      throw new Error(
+        `The window reaches ${key.replace(/Time$/, '')}: check whether it adds transactions not signed with secp256k1, then add it to CHECKED_FORKS`,
+      )
+    }
+  }
 }
 
 /**

@@ -35,6 +35,11 @@ export interface FrameSpec {
   batch?: boolean
   /** SENDER frames only. */
   value?: boolean
+  /**
+   * PROOF frames only: the statement is the claim followed by the signature
+   * hash (SIG_HASH_FLAG), as a signature over the transaction needs.
+   */
+  sigHash?: boolean
 }
 
 export const FRAME_MODES: FrameMode[] = ['PROOF', 'VERIFY', 'SENDER', 'DEFAULT']
@@ -76,10 +81,13 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
 }
 
 /**
- * A proof frame's entry access charge for a protocol verifier, which starts
- * warm in the frame's own access sets. It counts toward MAX_VERIFY_GAS too.
+ * Entry access charges (EIP-2929, as EIP-8038 reprices it), which count toward
+ * MAX_VERIFY_GAS like the rest of a frame's execution limit. A protocol
+ * verifier starts warm in its proof frame's own access sets. Other frames
+ * share one set, which starts with only the sender warm among frame targets.
  */
-const PROOF_FRAME_ENTRY_GAS = 100
+const WARM_ACCESS = 100
+const COLD_ACCOUNT_ACCESS = 3_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
@@ -94,6 +102,7 @@ export function targetLabel(frame: FrameSpec) {
 /** The frame's flags in words, or undefined when none is set. */
 export function flagsLabel(frame: FrameSpec) {
   const parts = [
+    frame.sigHash && 'Signature hash',
     frame.scope && SCOPE_LABELS[frame.scope],
     frame.batch && 'Atomic batch',
   ].filter(Boolean)
@@ -256,17 +265,22 @@ function checkMempool(
         'A STARK checked by a contract needs more than the 100,000 gas the mempool allows for validation.',
     }
   }
-  const proofGas = prefix.reduce(
-    (sum, f) =>
-      f.mode === 'PROOF'
-        ? sum + PROOF_FRAME_ENTRY_GAS + (PROOF_GAS[f.target] ?? 0)
-        : sum,
-    0,
-  )
-  if (proofGas > MAX_VERIFY_GAS) {
+  // The cap covers the execution limits of the whole prefix: each proof
+  // frame's verifier and its access, and at least the target's access for
+  // every other frame. What VERIFY code runs on top isn't modelled.
+  const accessed = new Set<FrameTarget>(['sender'])
+  const minimumGas = prefix.reduce((sum, f) => {
+    if (f.mode === 'PROOF') {
+      return sum + WARM_ACCESS + (PROOF_GAS[f.target] ?? 0)
+    }
+    const cold = !accessed.has(f.target)
+    accessed.add(f.target)
+    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS)
+  }, 0)
+  if (minimumGas > MAX_VERIFY_GAS) {
     return {
       relayed: false,
-      reason: `Its proof frames alone need ${proofGas.toLocaleString('en-US')} gas, verifier access included, over the 100,000 the mempool allows for validation.`,
+      reason: `Its validation prefix needs at least ${minimumGas.toLocaleString('en-US')} gas for its proofs and for entering each frame, over the 100,000 the mempool allows.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {
@@ -286,7 +300,11 @@ function checkMempool(
         : shape.frames.includes(isPay)
           ? ' The sender pays in the paymaster’s place.'
           : ''
-  return { relayed: true, reason: `Matches “${shape.name}”.${note}` }
+  const left = (MAX_VERIFY_GAS - minimumGas).toLocaleString('en-US')
+  return {
+    relayed: true,
+    reason: `Matches “${shape.name}”, provided its VERIFY code fits in the ${left} gas of validation its proofs and frame entries leave.${note}`,
+  }
 }
 
 function shapeMismatch(rest: FrameSpec[]) {

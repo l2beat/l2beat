@@ -34,6 +34,8 @@ const PROXY_SLOTS: [slot: string, proxy: string][] = [
 ]
 
 const CLONE_PREFIX = '0x363d3d373d3d3d363d73'
+// EIP-7702: an account delegated to other code, which its owner can change.
+const DELEGATION_PREFIX = '0xef0100'
 
 export async function upgradeability(
   node: StateReader,
@@ -53,12 +55,28 @@ export async function upgradeability(
     }
   }
   const code: string = await node.call('eth_getCode', [address, node.block])
+  if (code.startsWith(DELEGATION_PREFIX)) {
+    return {
+      upgradeable: true,
+      basis:
+        'It is an EIP-7702 account, whose owner can delegate it to other code.',
+    }
+  }
   if (code.startsWith(CLONE_PREFIX)) {
     const implementation = `0x${code.slice(22, 62)}`
     const target: string = await node.call('eth_getCode', [
       implementation,
       node.block,
     ])
+    if (target.startsWith(DELEGATION_PREFIX)) {
+      return {
+        upgradeable: true,
+        basis:
+          'A minimal proxy (EIP-1167) of an EIP-7702 account, whose owner can delegate it to other code.',
+      }
+    }
+    // An address with no code can still get some, from a deployment or a delegation
+    if (target === '0x') return {}
     return delegates(target)
       ? {}
       : {

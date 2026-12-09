@@ -150,7 +150,7 @@ function CoverageNotice({ census }: { census: CensusSnapshot }) {
           ) : (
             <>
               <strong>Partial data:</strong> {formatSpan(span)} of{' '}
-              {coverage.targetDays} scanned (
+              {coverage.targetDays} days scanned (
               {formatWindow(coverage.fromTimestamp, coverage.toTimestamp)}),{' '}
               {formatCount(transactions.total)} transactions.
             </>

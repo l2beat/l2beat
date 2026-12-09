@@ -33,7 +33,9 @@ export function smallSharedChunks(maxBytes: number) {
       return names.get(id) ?? null
     },
     test: (id: string) => {
-      if (!/\.[cm]?[jt]sx?$/.test(id)) return false
+      // JSON too: a JSON module left out stays behind when the module that
+      // imports it moves, as a chunk of its own on every page loading the target
+      if (!/\.(?:[cm]?[jt]sx?|json)$/.test(id)) return false
       candidates.push(id)
       return true
     },
