@@ -11,7 +11,7 @@ interface Group extends PostQuantumContractGroup {
   upgradeable: boolean
 }
 
-/** Counts of contracts by what a fix takes, with a badge in the legend's colour.
+/** Counts of contracts by what a fix takes, with an icon in the legend's colour.
  *  The names are in the tooltip, the first few of them. */
 export function PostQuantumContractsCell({
   groups,
@@ -31,7 +31,7 @@ export function PostQuantumContractsCell({
       <TooltipTrigger className="flex items-center gap-3">
         {shown.map((group) => (
           <span key={group.label} className="flex items-center gap-1.5">
-            <RedeploysBadge upgradeable={group.upgradeable} />
+            <RedeploysIcon upgradeable={group.upgradeable} />
             <span className="font-bold">{group.count}</span>
             <span className="sr-only">{group.label}</span>
           </span>
@@ -56,18 +56,30 @@ function formatNames(group: PostQuantumContractGroup) {
   return group.names.join(', ') + (more > 0 ? ` +${more} more` : '')
 }
 
-/** A badge in the legend's colour with the redeploys a fix needs: 0 or ≥1.
- *  No check or cross: neither kind is the better one as such. */
-function RedeploysBadge({ upgradeable }: { upgradeable: boolean }) {
+/** A hexagon in the legend's colour with the redeploys a fix needs, 0 or 1+,
+ *  faded so it reads as an icon and not as a second figure. No check or
+ *  cross: neither kind is the better one as such. */
+function RedeploysIcon({ upgradeable }: { upgradeable: boolean }) {
   return (
-    <span
+    <svg
       aria-hidden
+      viewBox="0 0 24 24"
       className={cn(
-        'flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 font-bold text-primary-invert text-xs',
-        upgradeable ? 'bg-positive' : 'bg-negative',
+        'size-8 shrink-0 md:size-9',
+        upgradeable ? 'fill-positive' : 'fill-negative',
       )}
     >
-      {upgradeable ? '0' : '≥1'}
-    </span>
+      <path d="M12 1.5l9 5.25v10.5L12 22.5l-9-5.25V6.75z" />
+      <text
+        x="12"
+        y={upgradeable ? 16.6 : 16.2}
+        textAnchor="middle"
+        fontSize={upgradeable ? 13 : 11.5}
+        fontWeight="700"
+        className="fill-surface-primary font-mono opacity-55"
+      >
+        {upgradeable ? '0' : '1+'}
+      </text>
+    </svg>
   )
 }

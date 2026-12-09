@@ -49,7 +49,7 @@ const columns = [
   }),
   columnHelper.display({
     id: 'contracts',
-    header: 'Contracts',
+    header: 'Affected contracts',
     cell: (ctx) => (
       <PostQuantumContractsCell
         empty="Safes only"
