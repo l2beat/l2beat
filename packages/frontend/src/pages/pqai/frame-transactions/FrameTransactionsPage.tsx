@@ -12,7 +12,7 @@ import { ExpandableHeader, ExpandableRow } from '../components/ExpandableRow'
 import { SectionHeading } from '../components/SectionHeading'
 import { SourceLinks } from '../components/SourceLinks'
 import { formatCount, formatEventDate } from '../format'
-import { READING_COLUMN } from '../layout'
+import { PAGE_SURFACE, READING_COLUMN } from '../layout'
 import { BeforeAfter } from './components/BeforeAfter'
 import { ExamplesAndBuilder } from './components/ExamplesAndBuilder'
 import { FrameStrip } from './components/FrameStrip'
@@ -72,7 +72,7 @@ export function FrameTransactionsPage(props: AppLayoutProps) {
       <SideNavLayout>
         <div className={READING_COLUMN}>
           <MainPageHeader>Frame transactions</MainPageHeader>
-          <main className="[--accent:var(--color-brand-deep)]">
+          <main className={PAGE_SURFACE}>
             <Hero />
             <Section id="lifecycle" title="How a frame transaction runs">
               <BeforeAfter />

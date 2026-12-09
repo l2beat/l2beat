@@ -14,7 +14,7 @@ export interface BarListRow {
 export function BarList({ rows }: { rows: BarListRow[] }) {
   const max = Math.max(...rows.map((row) => row.value), 1)
   return (
-    <ul className="grid grid-cols-[max-content_1fr_max-content] items-center gap-x-3 gap-y-3">
+    <ul className="grid grid-cols-[minmax(min-content,max-content)_1fr_max-content] items-center gap-x-3 gap-y-3">
       {rows.map((row) => (
         <li key={row.label} className="col-span-3 grid grid-cols-subgrid">
           <div>

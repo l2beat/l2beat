@@ -75,6 +75,12 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
   leanSphincs: 13_200,
 }
 
+/**
+ * A proof frame's entry access charge for a protocol verifier, which starts
+ * warm in the frame's own access sets. It counts toward MAX_VERIFY_GAS too.
+ */
+const PROOF_FRAME_ENTRY_GAS = 100
+
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
 
@@ -251,13 +257,16 @@ function checkMempool(
     }
   }
   const proofGas = prefix.reduce(
-    (sum, f) => sum + (PROOF_GAS[f.target] ?? 0),
+    (sum, f) =>
+      f.mode === 'PROOF'
+        ? sum + PROOF_FRAME_ENTRY_GAS + (PROOF_GAS[f.target] ?? 0)
+        : sum,
     0,
   )
   if (proofGas > MAX_VERIFY_GAS) {
     return {
       relayed: false,
-      reason: `Its proof frames alone need ${proofGas.toLocaleString('en-US')} gas, over the 100,000 the mempool allows for validation.`,
+      reason: `Its proof frames alone need ${proofGas.toLocaleString('en-US')} gas, verifier access included, over the 100,000 the mempool allows for validation.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {

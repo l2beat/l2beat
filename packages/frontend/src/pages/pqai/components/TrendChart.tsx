@@ -17,7 +17,7 @@ export const MIN_TREND_DAYS = 7
 
 const META: ChartMeta = {
   inEvm: {
-    label: 'Verify curves in the EVM',
+    label: 'Verify curves or RSA in the EVM',
     color: 'var(--brand)',
     indicatorType: { shape: 'line' },
   },
@@ -29,7 +29,7 @@ interface Row {
   transactions: number
 }
 
-/** Daily share of transactions that verify elliptic curves in the EVM. */
+/** Daily share of transactions that verify elliptic curves or RSA in the EVM. */
 export function TrendChart({ daily }: { daily: CensusDay[] }) {
   const rows = useMemo(
     () =>
@@ -47,7 +47,7 @@ export function TrendChart({ daily }: { daily: CensusDay[] }) {
     <ChartContainer data={rows} meta={META} isPlaceholderData={false}>
       <TimeSeriesChart
         data={rows}
-        ariaLabel="Daily share of transactions that verify elliptic curves in the EVM"
+        ariaLabel="Daily share of transactions that verify elliptic curves or RSA in the EVM"
         series={[
           {
             key: 'inEvm',

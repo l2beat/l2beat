@@ -32,7 +32,7 @@ const LAYERS: StackLayer[] = [
     tag: 'ONE-TIME SIGNATURES',
     title: 'WOTS+C leaf keys (inside every tree layer)',
     detail:
-      '64 hash chains of 4 steps with a 4-byte counter whose digits sum to 128.',
+      '64 hash chains of 4 positions (3 hash steps), and a 4-byte counter chosen so the 64 digits of the hashed message and counter sum to 128.',
     size: '3 × 1,028 B = 3,084 B',
   },
   {

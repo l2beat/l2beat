@@ -19,6 +19,8 @@ interface ProgressValue {
   pass: (level: number) => void
   setUnlockedAll: (unlocked: boolean) => void
   reset: () => void
+  /** Rises on every reset, so quizzes keyed on it start over too. */
+  generation: number
 }
 
 const ProgressContext = createContext<ProgressValue>({
@@ -27,6 +29,7 @@ const ProgressContext = createContext<ProgressValue>({
   pass: () => {},
   setUnlockedAll: () => {},
   reset: () => {},
+  generation: 0,
 })
 
 function readPassed(levels: number) {
@@ -75,6 +78,7 @@ export function ProgressProvider({
 }) {
   const [passed, setPassed] = useState(0)
   const [unlockedAll, setUnlockedAllState] = useState(false)
+  const [generation, setGeneration] = useState(0)
 
   useEffect(() => {
     const storedPassed = readPassed(levels)
@@ -107,11 +111,12 @@ export function ProgressProvider({
     writeUnlockedAll(false)
     setPassed(0)
     setUnlockedAllState(false)
+    setGeneration((g) => g + 1)
   }, [])
 
   return (
     <ProgressContext.Provider
-      value={{ passed, unlockedAll, pass, setUnlockedAll, reset }}
+      value={{ passed, unlockedAll, pass, setUnlockedAll, reset, generation }}
     >
       {children}
     </ProgressContext.Provider>

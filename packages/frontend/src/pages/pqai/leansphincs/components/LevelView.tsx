@@ -23,7 +23,7 @@ export function LevelView({
   total: number
   next?: Level
 }) {
-  const { passed, unlockedAll, setUnlockedAll } = useProgress()
+  const { passed, unlockedAll, setUnlockedAll, generation } = useProgress()
   if (!unlockedAll && number > passed + 2) {
     return null
   }
@@ -54,7 +54,12 @@ export function LevelView({
         <PrimaryCard className="flex flex-col gap-5">
           <Blocks blocks={level.blocks} />
           {level.quiz && next && (
-            <Quiz number={number} questions={level.quiz} next={next} />
+            <Quiz
+              key={generation}
+              number={number}
+              questions={level.quiz}
+              next={next}
+            />
           )}
         </PrimaryCard>
       ) : (

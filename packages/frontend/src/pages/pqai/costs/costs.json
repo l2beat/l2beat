@@ -1,21 +1,21 @@
 {
-  "measuredAt": "2026-12-06",
-  "block": 26569582,
+  "measuredAt": "2026-12-09",
+  "block": 26592079,
   "gasTarget": 100000000,
   "plainTransfer": {
     "gas": 21000,
-    "sampled": 59
+    "sampled": 83
   },
   "signatureBytes": {
     "secp256k1": 65,
     "leanSphincs": 7740
   },
   "pqTransfer": {
-    "total": 518881,
-    "standardGas": 160340,
+    "total": 516833,
+    "standardGas": 160276,
     "verificationGas": 13200,
-    "maxInMempool": 518881,
-    "signatureGas": 499456,
+    "maxInMempool": 516833,
+    "signatureGas": 497408,
     "terms": [
       {
         "label": "Frame transaction base cost",
@@ -30,13 +30,13 @@
         "gas": 6000
       },
       {
-        "label": "Proof frame data, 7,804 bytes at the calldata floor",
-        "gas": 499456
+        "label": "Proof frame data, 7,772 bytes at the calldata floor",
+        "gas": 497408
       }
     ]
   },
   "transfersPerBlock": {
     "today": 4761,
-    "postQuantum": 192
+    "postQuantum": 193
   }
 }

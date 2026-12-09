@@ -63,6 +63,16 @@ export function Signer() {
     worker.current = next
     setProgress({ keyGen: 0, sign: 0 })
     setError(undefined)
+    // The worker failed to load or threw outside its own error handling, so
+    // it will never post a result.
+    next.onerror = (event) => {
+      event.preventDefault()
+      next.terminate()
+      if (worker.current !== next) return
+      worker.current = undefined
+      setProgress(undefined)
+      setError('The signer could not run in this browser.')
+    }
     next.onmessage = (event: MessageEvent<SignerMessage>) => {
       const data = event.data
       if (data.type === 'progress') {

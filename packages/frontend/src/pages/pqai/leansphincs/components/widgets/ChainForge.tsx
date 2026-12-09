@@ -188,7 +188,13 @@ function VerdictText({
     )
   }
   if (!accepted) {
-    return (
+    return twice ? (
+      <>
+        <span className="font-semibold">Rejected.</span> {sumLine} With two
+        signatures, every chain can start from the lower of its two revealed
+        positions, so keep moving chains until the digits sum to {TARGET}.
+      </>
+    ) : (
       <>
         <span className="font-semibold">Rejected.</span> {sumLine} Hashing a
         chain forward raised the total, and bringing it back down requires

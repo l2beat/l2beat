@@ -29,7 +29,8 @@ const LAYER_HEIGHTS = [8, 8, 10]
 // v, r and s.
 const SECP256K1_SIGNATURE_BYTES = 65
 
-// EIP-8141 at ethereum/EIPs 1f9cc15999082b64570502da504f914532d673de.
+// EIP-8141 at ethereum/EIPs a36836f95d4807f93a470fe46c58a8a0efbfb0be, the pin
+// of src/pages/pqai/content/eip8141.ts.
 const FRAME_TX_INTRINSIC_COST = 12_000
 const FRAME_TX_PER_FRAME_COST = 475
 const TX_VALUE_COST = 6_000
@@ -39,11 +40,10 @@ const FLOOR_TOKENS_PER_BYTE = 4
 const NONZERO_BYTE_TOKENS = 4
 const LEANSPHINCS_SIGNATURE_SIZE = 7_740
 const LEANSPHINCS_VERIFICATION_GAS = 13_200
-// A proof frame's data: the claim's key and msg, then the proof.
-const CLAIM_BYTES = 64
-// The key is the 32-byte public key, taken to have no zero bytes, and a zero
-// msg stands for the transaction's signature hash.
-const CLAIM_ZERO_BYTES = 32
+// A proof frame's claim and witness. With SIG_HASH_FLAG the claim is the
+// 32-byte public key alone, taken to have no zero bytes: the protocol appends
+// the signature hash to form the statement, so those 32 bytes are never sent.
+const CLAIM_BYTES = 32
 // The public mempool's cap on the validation prefix's execution limits, proof
 // frames included.
 const MAX_VERIFY_GAS = 100_000
@@ -55,7 +55,8 @@ const COLD_ACCOUNT_ACCESS = 3_000
 
 // The gas limit Sepolia schedules for Glamsterdam (EIP-8261), in
 // eth-clients/sepolia metadata/config.yaml at 237ad0dcfa4b93921fbfb178b2317b52d3c3e767.
-// Mainnet schedules none yet: the script stops once it does, to use that one.
+// Mainnet schedules none yet: once it does, the script stops until this is
+// that schedule's latest limit.
 const GAS_LIMIT = 200_000_000
 const MAINNET_CONFIG =
   'https://raw.githubusercontent.com/eth-clients/mainnet/main/metadata/config.yaml'
@@ -67,14 +68,22 @@ const GAS_TARGET = GAS_LIMIT / ELASTICITY_MULTIPLIER
 
 /**
  * A minimal leanSPHINCS account's check, which approves when the transaction
- * proves (LEANSPHINCS_VERIFIER, its key, the signature hash), the key held in
- * its code. Gas per EIP-8141 (TXPARAM 2, HASCLAIM 3, APPROVE nothing beyond
- * memory) and the usual opcode costs. A real wallet's check costs more.
+ * proves HASCLAIM(LEANSPHINCS_VERIFIER, keccak256(key || TXPARAM(SIG_HASH))),
+ * the key held in its code. Gas per EIP-8141 (TXPARAM 2, HASCLAIM 3, APPROVE
+ * nothing beyond memory) and the usual opcode costs, with the two words of
+ * memory it hashes (3 gas each). A real wallet's check costs more.
  */
 const MINIMAL_CHECK: [opcode: string, gas: number][] = [
+  ['PUSH32 key', 3],
+  ['PUSH0', 2],
+  ['MSTORE, first word of memory', 3 + 3],
   ['PUSH1 SIG_HASH', 3],
   ['TXPARAM', 2],
-  ['PUSH32 key', 3],
+  ['PUSH1 32', 3],
+  ['MSTORE, second word of memory', 3 + 3],
+  ['PUSH1 64', 3],
+  ['PUSH0', 2],
+  ['KECCAK256 of two words', 30 + 2 * 6],
   ['PUSH2 verifier', 3],
   ['HASCLAIM', 3],
   ['PUSH1 ok', 3],
@@ -119,11 +128,9 @@ async function main() {
   const proofFrameBytes = CLAIM_BYTES + leanSphincsBytes
   const overhead =
     FRAME_TX_INTRINSIC_COST + 3 * FRAME_TX_PER_FRAME_COST + TX_VALUE_COST
-  // Proof bytes are priced as non-zero, whatever they hold.
+  // Witness bytes are priced as non-zero, whatever they hold.
   const dataTokens =
-    CLAIM_ZERO_BYTES +
-    (CLAIM_BYTES - CLAIM_ZERO_BYTES) * NONZERO_BYTE_TOKENS +
-    leanSphincsBytes * NONZERO_BYTE_TOKENS
+    CLAIM_BYTES * NONZERO_BYTE_TOKENS + leanSphincsBytes * NONZERO_BYTE_TOKENS
   const checkGas = MINIMAL_CHECK.reduce((sum, [, gas]) => sum + gas, 0)
   // A proof frame pays its whole limit: the verifier's cost and its access,
   // warm since protocol verifiers start in the frame's access set.
@@ -157,9 +164,15 @@ async function main() {
   const maxStandard = standardGas - validationGas + MAX_VERIFY_GAS
   const maxInMempool = Math.max(floorGas, maxStandard)
 
-  const mainnetConfig = await (await fetch(MAINNET_CONFIG)).text()
-  if (mainnetConfig.includes('GAS_LIMIT_SCHEDULE')) {
-    throw new Error(`${MAINNET_CONFIG} now schedules a gas limit: use it`)
+  const mainnetResponse = await fetch(MAINNET_CONFIG)
+  if (!mainnetResponse.ok) {
+    throw new Error(`${MAINNET_CONFIG}: HTTP ${mainnetResponse.status}`)
+  }
+  const scheduled = scheduledGasLimit(await mainnetResponse.text())
+  if (scheduled !== undefined && scheduled !== GAS_LIMIT) {
+    throw new Error(
+      `${MAINNET_CONFIG} schedules a gas limit of ${scheduled}: set GAS_LIMIT to it`,
+    )
   }
 
   const block = await rpc('eth_getBlockByNumber', ['finalized', true])
@@ -189,6 +202,21 @@ async function main() {
   }
   writeFileSync(OUTPUT, `${JSON.stringify(snapshot, null, 2)}\n`)
   console.log(snapshot)
+}
+
+/**
+ * The latest limit in a config.yaml's GAS_LIMIT_SCHEDULE, as Sepolia's lists
+ * them, or undefined when it has none.
+ */
+function scheduledGasLimit(config: string): number | undefined {
+  const schedule = config.match(/^GAS_LIMIT_SCHEDULE:\s*\n((?:[ \t-].*\n?)*)/m)
+  if (!schedule) return undefined
+  const limits = [...(schedule[1] ?? '').matchAll(/GAS_LIMIT:\s*(\d+)/g)]
+  const latest = limits.at(-1)?.[1]
+  if (latest === undefined) {
+    throw new Error('GAS_LIMIT_SCHEDULE lists no GAS_LIMIT')
+  }
+  return Number(latest)
 }
 
 /**

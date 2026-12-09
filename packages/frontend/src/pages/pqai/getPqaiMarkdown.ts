@@ -22,7 +22,12 @@ import {
   EXPOSURE_CATEGORIES,
   type ExposureSnapshot,
 } from './census/types'
-import { ACCOUNT_GUIDANCE, APP_PATTERNS } from './content/guidance'
+import {
+  ACCOUNT_GUIDANCE,
+  APP_PATTERNS,
+  IMMUTABLE_RISK,
+  IMMUTABLE_TODAY,
+} from './content/guidance'
 import {
   BLOBS_NOTE,
   BN254_WARNING,
@@ -201,7 +206,7 @@ function renderCensus(census: CensusSnapshot) {
         ),
     bulletList([
       `Transactions scanned: ${formatCount(transactions.total)}`,
-      `Verifying an elliptic curve in the EVM: ${formatCount(transactions.withPreQuantum)} (${formatShare(transactions.withPreQuantum, transactions.total)})`,
+      `Verifying an elliptic curve or RSA in the EVM: ${formatCount(transactions.withPreQuantum)} (${formatShare(transactions.withPreQuantum, transactions.total)})`,
       `Contracts and accounts checking: ${formatCount(callers)}`,
     ]),
     'Every transaction is also signed with secp256k1: every transaction type mainnet accepts today requires it. Frame transactions (EIP-8141, in Hegotá) will be the first that need not be.',
@@ -210,7 +215,11 @@ function renderCensus(census: CensusSnapshot) {
     census.daily.length === 0
       ? 'The scan covers no full UTC day yet.'
       : table(
-          ['Date', 'Transactions', 'Verifying elliptic curves in the EVM'],
+          [
+            'Date',
+            'Transactions',
+            'Verifying elliptic curves or RSA in the EVM',
+          ],
           census.daily.map((day) => [
             day.date,
             formatCount(day.transactions),
@@ -333,8 +342,8 @@ function renderGuidance(census: CensusSnapshot) {
     heading(4, 'If your contract can’t be upgraded'),
     bulletList([
       `**In the scan:** ${fixedCode.count} of the ${fixedCode.of} most active contracts can never change their code`,
-      '**Risk:** Because its code can never change, the contract cannot switch to a post-quantum signature scheme or proof system, so users must migrate to a new deployment.',
-      '**Today:** Design the new deployment and user migration flow now, and give users plenty of advance notice.',
+      `**Risk:** ${IMMUTABLE_RISK}`,
+      `**Today:** ${IMMUTABLE_TODAY}`,
     ]),
   ])
 }

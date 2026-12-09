@@ -20,7 +20,13 @@
  * Accounts are walked in 256 ranges by first address byte, saved one file per
  * range under `.cache/exposure/<block>/`, so an interrupted run resumes.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs'
 import path from 'node:path'
 import {
   EXPOSURE_CATEGORIES as CATEGORIES,
@@ -95,7 +101,7 @@ async function main() {
           BigInt(range + 1) << 152n,
           classifier,
         )
-        writeFileSync(rangePath(dir, range), JSON.stringify(totals))
+        writeAtomically(rangePath(dir, range), JSON.stringify(totals))
         done++
         const minutes = (Date.now() - started) / 60_000
         console.log(
@@ -149,8 +155,14 @@ async function pinnedBlock(rpc: Rpc) {
     timestamp: Number(header.timestamp),
   }
   mkdirSync(RANGES_DIR, { recursive: true })
-  writeFileSync(pin, JSON.stringify(block))
+  writeAtomically(pin, JSON.stringify(block))
   return block
+}
+
+/** Writes through a temporary file, so an interrupted run leaves no partial record to resume from. */
+function writeAtomically(file: string, content: string) {
+  writeFileSync(`${file}.tmp`, content)
+  renameSync(`${file}.tmp`, file)
 }
 
 /** Sums the accounts from `start` up to, not including, address `stop`. */

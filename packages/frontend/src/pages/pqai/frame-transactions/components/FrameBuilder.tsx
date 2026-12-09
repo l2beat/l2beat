@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { Checkbox } from '~/components/core/Checkbox'
 import { DashedButton } from '~/components/core/DashedButton'
 import { CheckIcon } from '~/icons/Check'
@@ -34,20 +34,26 @@ export function FrameBuilder({
 }) {
   const initial = examples.find((e) => e.id === initialId) ?? examples[0]
   const [preset, setPreset] = useState<string | undefined>(initial?.id)
-  const [frames, setFrames] = useState(() => toSpecs(initial))
+  // Each frame keeps its id through edits and moves, so its row, and the
+  // focus in it, moves with it.
+  const nextId = useRef(0)
+  const withIds = (specs: FrameSpec[]) =>
+    specs.map((spec) => ({ id: nextId.current++, spec }))
+  const [rows, setRows] = useState(() => withIds(toSpecs(initial)))
+  const frames = rows.map((row) => row.spec)
   const verdict = simulate(frames)
   const payerFrame = verdict.payerFrame
 
-  const edit = (next: FrameSpec[]) => {
-    setFrames(next)
+  const edit = (next: { id: number; spec: FrameSpec }[]) => {
+    setRows(next)
     setPreset(undefined)
   }
-  const update = (i: number, frame: FrameSpec) =>
-    edit(frames.map((f, j) => (j === i ? frame : f)))
+  const update = (i: number, spec: FrameSpec) =>
+    edit(rows.map((row, j) => (j === i ? { ...row, spec } : row)))
   const move = (i: number, by: number) => {
-    const next = [...frames]
-    const [frame] = next.splice(i, 1)
-    if (frame) next.splice(i + by, 0, frame)
+    const next = [...rows]
+    const [row] = next.splice(i, 1)
+    if (row) next.splice(i + by, 0, row)
     edit(next)
   }
 
@@ -61,7 +67,7 @@ export function FrameBuilder({
             type="button"
             aria-pressed={preset === example.id}
             onClick={() => {
-              setFrames(toSpecs(example))
+              setRows(withIds(toSpecs(example)))
               setPreset(example.id)
             }}
             className={cn(
@@ -78,8 +84,8 @@ export function FrameBuilder({
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          {frames.map((frame, i) => (
-            <div key={i} className="flex flex-col gap-1.5">
+          {rows.map(({ id, spec: frame }, i) => (
+            <div key={id} className="flex flex-col gap-1.5">
               {i === 0 && payerFrame !== undefined && (
                 <PartLabel accent>Validation prefix</PartLabel>
               )}
@@ -94,7 +100,7 @@ export function FrameBuilder({
                 failed={verdict.invalid?.frame === i}
                 onChange={(next) => update(i, next)}
                 onMove={(by) => move(i, by)}
-                onRemove={() => edit(frames.filter((_, j) => j !== i))}
+                onRemove={() => edit(rows.filter((_, j) => j !== i))}
               />
             </div>
           ))}
@@ -103,7 +109,10 @@ export function FrameBuilder({
             aria-disabled={frames.length >= MAX_FRAMES}
             onClick={() => {
               if (frames.length < MAX_FRAMES) {
-                edit([...frames, { mode: 'SENDER', target: 'contract' }])
+                edit([
+                  ...rows,
+                  ...withIds([{ mode: 'SENDER', target: 'contract' }]),
+                ])
               }
             }}
           >

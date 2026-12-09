@@ -2,7 +2,12 @@ import type { ReactNode } from 'react'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { PageCensus } from '../census/getCensus'
 import { PRIMITIVE_INFO } from '../census/labels'
-import { ACCOUNT_GUIDANCE, APP_PATTERNS } from '../content/guidance'
+import {
+  ACCOUNT_GUIDANCE,
+  APP_PATTERNS,
+  IMMUTABLE_RISK,
+  IMMUTABLE_TODAY,
+} from '../content/guidance'
 import { formatCount } from '../format'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
 import { SectionHeading } from './SectionHeading'
@@ -114,20 +119,14 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                 unit={`of top ${census.fixedCode.of} whose code can never change`}
               />
               <span className="text-paragraph-15 max-md:col-span-2">
-                Plan a new deployment and how users move to it.
+                Find where it verifies. If that can’t change, plan a new
+                deployment and how users move to it.
               </span>
             </>
           }
         >
-          <Field label="Risk">
-            Because its code can never change, the contract cannot switch to a
-            post-quantum signature scheme or proof system, so users must migrate
-            to a new deployment.
-          </Field>
-          <Field label="Today">
-            Design the new deployment and user migration flow now, and give
-            users plenty of advance notice.
-          </Field>
+          <Field label="Risk">{IMMUTABLE_RISK}</Field>
+          <Field label="Today">{IMMUTABLE_TODAY}</Field>
         </ExpandableRow>
       </PrimaryCard>
     </section>

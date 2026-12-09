@@ -48,11 +48,11 @@ export function CensusSection({
     <section id="census" className="mt-8 md:mt-12">
       <SectionHeading
         title="What depends on elliptic curves today"
-        description="Every Ethereum transaction relies on secp256k1 at the protocol layer. Below, we scan mainnet blocks to measure how often smart contracts verify elliptic curves inside the EVM, and how much ETH sits behind already-exposed public keys."
+        description="Every Ethereum transaction relies on secp256k1 at the protocol layer. Below, we scan mainnet blocks to measure how often smart contracts verify elliptic curves (or, rarely, RSA) inside the EVM, and how much ETH sits behind already-exposed public keys."
       />
       <PrimaryCard className="space-y-6 md:space-y-8">
         <CoverageNotice census={census} />
-        <ChartBlock title="Daily share of transactions verifying elliptic curves in the EVM">
+        <ChartBlock title="Daily share of transactions verifying elliptic curves or RSA in the EVM">
           {census.daily.length >= MIN_TREND_DAYS ? (
             <TrendChart daily={census.daily} />
           ) : (

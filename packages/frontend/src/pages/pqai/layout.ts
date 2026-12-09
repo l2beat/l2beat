@@ -5,3 +5,11 @@
  * stop at two columns.
  */
 export const READING_COLUMN = 'mx-auto w-full max-w-[700px]'
+
+/**
+ * The pages' `<main>`. On phones the cards and the headings between them sit
+ * on one surface, each card closed by a divider, so no grey gap splits the
+ * page (DESIGN.md). From `md` the cards stand apart.
+ */
+export const PAGE_SURFACE =
+  '[--accent:var(--color-brand-deep)] max-md:bg-surface-primary [&_.primary-card]:max-md:border-divider [&_.primary-card]:max-md:border-b'

@@ -89,7 +89,9 @@ async function main() {
   const etherscanKey = required('ETHERSCAN_API_KEY')
   const targetDays = Number(argValue('--days') ?? 365)
 
-  const chunks = contiguousChunks()
+  const chunks = contiguousChunks(
+    Math.ceil((targetDays * BLOCKS_PER_DAY) / CHUNK_SIZE),
+  )
   if (chunks.length === 0) throw new Error('No scanned chunks, run scan.ts')
   const fromBlock = chunks[chunks.length - 1] as number
   const toBlock = (chunks[0] as number) + CHUNK_SIZE - 1
@@ -333,14 +335,23 @@ function dayOf(days: Day[], block: number) {
   return -1
 }
 
-/** Newest chunk first, stopping at the first missing one. */
-function contiguousChunks() {
+/**
+ * Newest chunk first, stopping at the first missing one or once `limit`
+ * chunks cover the window: a refresh adds newer chunks and keeps the old ones.
+ */
+function contiguousChunks(limit: number) {
   const present = new Set(
     readdirChunks().map((f) => Number(f.replace('.jsonl.gz', ''))),
   )
   const newest = Math.max(...present)
   const chunks: number[] = []
-  for (let c = newest; present.has(c); c -= CHUNK_SIZE) chunks.push(c)
+  for (
+    let c = newest;
+    present.has(c) && chunks.length < limit;
+    c -= CHUNK_SIZE
+  ) {
+    chunks.push(c)
+  }
   return chunks
 }
 
@@ -446,7 +457,7 @@ class Rpc {
           signal: AbortSignal.timeout(60_000),
         })
         const body = await res.json()
-        if (body.error) throw new RpcError(JSON.stringify(body.error))
+        if (body.error) throw new RpcError(body.error)
         return body.result
       } catch (error) {
         if (error instanceof RpcError || attempt >= 5) throw error
@@ -470,7 +481,11 @@ class Rpc {
     return time
   }
 
-  /** eth_call that yields undefined when the call reverts. */
+  /**
+   * eth_call that yields undefined when the call reverts or halts. Any other
+   * error, such as a rate limit or a pruned state, is thrown, so a node's
+   * failure can't pass for a contract's answer.
+   */
   async tryCall(to: string, data: string): Promise<string | undefined> {
     try {
       const result: string = await this.call('eth_call', [
@@ -479,13 +494,36 @@ class Rpc {
       ])
       return result === '0x' ? undefined : result
     } catch (error) {
-      if (error instanceof RpcError) return undefined
+      if (error instanceof RpcError && error.isExecutionFailure()) {
+        return undefined
+      }
       throw error
     }
   }
 }
 
-class RpcError extends Error {}
+/**
+ * How nodes report a call that reverted or halted: code 3 for a revert, and
+ * the EVM's error in the message for a halt (such as "EVM error:
+ * InvalidFEOpcode" or "out of gas"), under a code that differs by client.
+ */
+const EXECUTION_FAILURE =
+  /revert|invalid opcode|invalid instruction|bad instruction|out of gas|stack (?:underflow|overflow|limit)|invalid jump|bad jump|write protection|static call|return data out of bounds|VM execution error|EVM error/i
+
+class RpcError extends Error {
+  readonly code: number | undefined
+  readonly data: unknown
+
+  constructor(error: { code?: number; message?: string; data?: unknown }) {
+    super(JSON.stringify(error))
+    this.code = error.code
+    this.data = error.data
+  }
+
+  isExecutionFailure() {
+    return this.code === 3 || EXECUTION_FAILURE.test(this.message)
+  }
+}
 
 class Etherscan {
   private last = 0

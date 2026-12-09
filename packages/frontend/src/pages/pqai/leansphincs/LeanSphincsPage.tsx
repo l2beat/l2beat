@@ -5,7 +5,7 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
-import { READING_COLUMN } from '../layout'
+import { PAGE_SURFACE, READING_COLUMN } from '../layout'
 import { DepthMap } from './components/DepthMap'
 import { InspectedProvider } from './components/Inspected'
 import { LevelView } from './components/LevelView'
@@ -18,7 +18,7 @@ export function LeanSphincsPage(props: AppLayoutProps) {
       <SideNavLayout>
         <div className={READING_COLUMN}>
           <MainPageHeader>leanSPHINCS</MainPageHeader>
-          <main className="[--accent:var(--color-brand-deep)]">
+          <main className={PAGE_SURFACE}>
             <ProgressProvider levels={LEVELS.length - 1}>
               <InspectedProvider>
                 <Hero />

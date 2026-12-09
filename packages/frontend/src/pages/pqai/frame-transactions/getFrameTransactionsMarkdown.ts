@@ -65,7 +65,7 @@ export function getFrameTransactionsMarkdown() {
 
     heading(2, 'How a frame transaction runs'),
     LIFECYCLE_INTRO,
-    'Frames run in this order: PROOF frames, then VERIFY frames (together forming the validation prefix), then SENDER and DEFAULT frames.',
+    'Frames usually run in this order: PROOF frames, then VERIFY frames, then SENDER and DEFAULT frames. The validation prefix ends at the frame that approves payment, whatever its mode: a new account’s deploy runs in a DEFAULT frame before it, and a SENDER frame can run before payment is approved.',
     bulletList(
       LIFECYCLE.map((step, i) => `**${i + 1}. ${step.title}.** ${step.body}`),
     ),

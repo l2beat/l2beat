@@ -48,7 +48,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat
           value={formatShare(transactions.withPreQuantum, transactions.total)}
-          label="of transactions verify elliptic curves in the EVM"
+          label="of transactions verify elliptic curves or RSA in the EVM"
           detail={scanned}
           href="#census"
         />

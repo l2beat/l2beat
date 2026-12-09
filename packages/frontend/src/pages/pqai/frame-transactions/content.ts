@@ -312,7 +312,7 @@ export const EXAMPLES: FrameExample[] = [
     explanation:
       'Frame 1 calls a factory to deploy the smart account at the sender’s counterfactual address right before frame 2 asks that newly deployed code to approve the transaction. Because anyone watching the mempool could copy frame 1 and front-run the deployment, the initcode must produce the same safe account regardless of who calls the factory.',
     mempool:
-      'Relayed, provided the factory deployment reads no state outside the sender and the factory itself.',
+      'Relayed, provided the deployment reads storage only at the sender. The factory’s code can run, but it can’t read the factory’s own storage.',
   },
   {
     id: 'batch',

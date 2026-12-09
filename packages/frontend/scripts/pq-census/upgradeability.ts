@@ -78,17 +78,72 @@ export async function upgradeability(
 /** DELEGATECALL or CALLCODE anywhere in the code, skipping push data and the Solidity metadata. */
 function delegates(code: string) {
   const bytes = Buffer.from(code.slice(2), 'hex')
-  // The metadata is a CBOR map whose length is the code's last two bytes.
-  const metadata =
-    bytes.length >= 2 ? bytes.readUInt16BE(bytes.length - 2) + 2 : 0
-  const isMetadata =
-    metadata < bytes.length &&
-    [0xa1, 0xa2, 0xa3].includes(bytes[bytes.length - metadata] as number)
-  const end = isMetadata ? bytes.length - metadata : bytes.length
+  const end = bytes.length - solidityMetadataLength(bytes)
   for (let i = 0; i < end; i++) {
     const op = bytes[i] as number
     if (op === 0xf4 || op === 0xf2) return true
     if (op >= 0x60 && op <= 0x7f) i += op - 0x5f
   }
   return false
+}
+
+const METADATA_KEYS = new Set([
+  'ipfs',
+  'bzzr0',
+  'bzzr1',
+  'solc',
+  'experimental',
+])
+
+/**
+ * The length of the Solidity metadata at the end of the code, with its 2-byte
+ * length, or 0 unless it parses as one: a CBOR map whose keys are the ones solc
+ * writes and whose values are byte strings, text strings or booleans, filling
+ * exactly the length the last two bytes give. Anything else stays in the scan.
+ */
+export function solidityMetadataLength(bytes: Uint8Array): number {
+  if (bytes.length < 2) return 0
+  const length =
+    ((bytes[bytes.length - 2] as number) << 8) |
+    (bytes[bytes.length - 1] as number)
+  const start = bytes.length - 2 - length
+  if (length === 0 || start < 0) return 0
+  const end = bytes.length - 2
+  let i = start
+
+  /** A CBOR head of `major` type, giving its length, or undefined. */
+  const head = (major: number) => {
+    const byte = bytes[i]
+    if (byte === undefined || byte >> 5 !== major) return undefined
+    const info = byte & 0x1f
+    i++
+    if (info < 24) return info
+    if (info === 24 && i < end) return bytes[i++] as number
+    if (info === 25 && i + 1 < end) {
+      const value = ((bytes[i] as number) << 8) | (bytes[i + 1] as number)
+      i += 2
+      return value
+    }
+    return undefined
+  }
+
+  const pairs = head(5)
+  if (pairs === undefined || pairs === 0) return 0
+  for (let pair = 0; pair < pairs; pair++) {
+    const keyLength = head(3)
+    if (keyLength === undefined || i + keyLength > end) return 0
+    const key = Buffer.from(bytes.subarray(i, i + keyLength)).toString('latin1')
+    if (!METADATA_KEYS.has(key)) return 0
+    i += keyLength
+    const value = bytes[i]
+    if (value === 0xf4 || value === 0xf5) {
+      i++
+      continue
+    }
+    const valueLength =
+      value !== undefined && value >> 5 === 3 ? head(3) : head(2)
+    if (valueLength === undefined || i + valueLength > end) return 0
+    i += valueLength
+  }
+  return i === end ? length + 2 : 0
 }

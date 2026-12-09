@@ -20,14 +20,14 @@ export function TxAnatomy({
   frameFieldsNote: string
 }) {
   return (
-    <div className="grid items-start gap-3 md:grid-cols-[1fr_auto_1fr]">
+    <div className="grid items-start overflow-hidden rounded-lg bg-surface-secondary max-md:divide-y max-md:divide-divider md:grid-cols-[1fr_auto_1fr] md:gap-3 md:overflow-visible md:rounded-none md:bg-transparent">
       <Panel title="Today">
         {today.map((group) => (
           <FieldRow key={group.fields.join()} group={group} />
         ))}
       </Panel>
-      <div className="flex justify-center md:self-center">
-        <ArrowRightIcon className="size-5 fill-primary max-md:rotate-90" />
+      <div className="flex justify-center max-md:hidden md:self-center">
+        <ArrowRightIcon className="size-5 fill-primary" />
       </div>
       <Panel title="Frame transaction">
         {frameTx.map((group) => (
@@ -52,7 +52,7 @@ export function TxAnatomy({
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex h-full flex-col gap-2.5 rounded-lg bg-surface-secondary p-3 md:p-4">
+    <div className="flex h-full flex-col gap-2.5 p-3 md:rounded-lg md:bg-surface-secondary md:p-4">
       <span className="font-semibold text-label-value-13 uppercase">
         {title}
       </span>
@@ -91,7 +91,7 @@ function Field({ removed, children }: { removed?: boolean; children: string }) {
     <code
       className={cn(
         'rounded bg-surface-primary px-1.5 py-0.5 font-mono text-[13px] leading-5',
-        removed && 'text-secondary line-through',
+        removed && 'line-through',
       )}
     >
       {children}

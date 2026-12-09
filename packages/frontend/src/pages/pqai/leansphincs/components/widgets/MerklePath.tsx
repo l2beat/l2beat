@@ -75,7 +75,8 @@ export function MerklePath() {
                       setLeaf(j)
                     }
                   },
-                  className: 'cursor-pointer focus:outline-none',
+                  // An SVG group has no reliable outline, so focus rings the circle.
+                  className: 'group/leaf cursor-pointer focus:outline-none',
                 })}
               >
                 <circle
@@ -87,6 +88,8 @@ export function MerklePath() {
                     r === 'sibling' && 'fill-primary',
                     r === 'other' && 'fill-surface-tertiary',
                     isLeaf && r === 'other' && 'hover:fill-divider',
+                    isLeaf &&
+                      'group-focus-visible/leaf:stroke-2 group-focus-visible/leaf:stroke-primary',
                   )}
                 />
                 <text

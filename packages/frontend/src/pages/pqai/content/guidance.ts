@@ -41,6 +41,12 @@ export interface AppPattern {
 
 const ZK_CATALOG: Source = { label: 'ZK catalog', href: '/zk-catalog' }
 
+/** For a contract whose code can never change, on the page and in its Markdown. */
+export const IMMUTABLE_RISK =
+  'Its code can never change. If it checks signatures or proofs itself, with a fixed scheme, it cannot switch to a post-quantum one, and users must migrate to a new deployment. If it hands the check to another contract, such as a signer’s ERC-1271 wallet or a verifier it can repoint, that contract can switch instead.'
+export const IMMUTABLE_TODAY =
+  'Find where it verifies. If the scheme is fixed in its own code, design the new deployment and user migration flow now, and give users plenty of advance notice.'
+
 export const ACCOUNT_GUIDANCE: AccountGuidance[] = [
   {
     account: 'EOA',

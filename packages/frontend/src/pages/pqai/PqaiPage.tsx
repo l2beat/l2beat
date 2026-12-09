@@ -10,7 +10,7 @@ import { MethodologySection } from './components/MethodologySection'
 import { NewStackSection } from './components/NewStackSection'
 import { ThreatMapSection } from './components/ThreatMapSection'
 import { TrackerSection } from './components/TrackerSection'
-import { READING_COLUMN } from './layout'
+import { PAGE_SURFACE, READING_COLUMN } from './layout'
 
 interface Props extends AppLayoutProps {
   census: PageCensus
@@ -23,7 +23,7 @@ export function PqaiPage({ census, exposure, ...props }: Props) {
       <SideNavLayout>
         <div className={READING_COLUMN}>
           <MainPageHeader>Post-quantum, post-AI</MainPageHeader>
-          <main className="[--accent:var(--color-brand-deep)]">
+          <main className={PAGE_SURFACE}>
             <Hero census={census} />
             <ThreatMapSection />
             <GuidanceSection census={census} />

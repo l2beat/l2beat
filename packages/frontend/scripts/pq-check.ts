@@ -210,6 +210,11 @@ async function main() {
     'LEANVM_COMMIT',
   )
   const costsSrc = read('scripts/pq-costs/costs.ts')
+  const costsEip8141Sha = extract(
+    costsSrc,
+    /EIP-8141 at ethereum\/EIPs ([0-9a-f]{40})/,
+    'costs.ts EIP-8141 commit',
+  )
   const costsLeanVmSha = extract(
     costsSrc,
     /leanEthereum\/leanVM at ([0-9a-f]{40})/,
@@ -222,6 +227,11 @@ async function main() {
   )
 
   await checkPin('EIP-8141', 'ethereum/EIPs', eip8141Sha, 'EIPS/eip-8141.md')
+  console.log(
+    costsEip8141Sha === eip8141Sha
+      ? '  OK   costs.ts EIP-8141 pin matches eip8141.ts'
+      : `  CHECK costs.ts EIP-8141 pin ${costsEip8141Sha.slice(0, 10)} differs from eip8141.ts ${eip8141Sha.slice(0, 10)}: update its constants and rerun it`,
+  )
   await checkPin(
     'leanVM lean_sphincs crate',
     'leanEthereum/leanVM',
@@ -255,13 +265,21 @@ async function main() {
     'metadata/config.yaml',
   )
 
-  const mainnetCfg = await fetchWithRetry(
+  const mainnetRes = await fetchWithRetry(
     'https://raw.githubusercontent.com/eth-clients/mainnet/main/metadata/config.yaml',
-  ).then((r) => r.text())
-  const hasMainnetGasSchedule = /GLAMSTERDAM|GAS_LIMIT/i.test(mainnetCfg)
-  console.log(
-    `  ${hasMainnetGasSchedule ? 'CHECK' : 'OK  '} mainnet config.yaml Glamsterdam gas schedule: ${hasMainnetGasSchedule ? 'FOUND (check costs.ts)' : 'none yet'}`,
   )
+  if (!mainnetRes.ok) {
+    console.log(
+      `  FAIL mainnet config.yaml Glamsterdam gas schedule: HTTP ${mainnetRes.status}`,
+    )
+  } else {
+    const hasMainnetGasSchedule = /GLAMSTERDAM|GAS_LIMIT/i.test(
+      await mainnetRes.text(),
+    )
+    console.log(
+      `  ${hasMainnetGasSchedule ? 'CHECK' : 'OK  '} mainnet config.yaml Glamsterdam gas schedule: ${hasMainnetGasSchedule ? 'FOUND (check costs.ts)' : 'none yet'}`,
+    )
+  }
 
   // 3. Tracked EIPs and referenced PRs
   console.log(`\n3. Tracked EIPs & PRs (since ${updatedAt})`)
@@ -337,17 +355,31 @@ async function main() {
 
   // 5. Eth R&D Discord archive (master branch, including _threads/)
   console.log(`\n5. Eth R&D Discord archive (since ${updatedAt})`)
-  const rndCommits = await gh<Commit[]>(
-    `repos/ethereum/eth-rnd-archive/commits?since=${sinceIso}&per_page=100`,
+  // Compare from the last commit before the window, so the window's first
+  // commit counts too, however many commits it holds.
+  const [newestRnd] = await gh<Commit[]>(
+    `repos/ethereum/eth-rnd-archive/commits?since=${sinceIso}&per_page=1`,
   )
-  if (rndCommits.length < 2) {
+  const [baseRnd] = await gh<Commit[]>(
+    `repos/ethereum/eth-rnd-archive/commits?until=${sinceIso}&per_page=1`,
+  )
+  if (!newestRnd) {
     console.log('  no new commits')
+  } else if (!baseRnd) {
+    console.log('  FAIL no archive commit before the window to compare from')
   } else {
-    const oldest = rndCommits[rndCommits.length - 1]?.sha
-    const newest = rndCommits[0]?.sha
-    const cmp = await gh<{ files: { filename: string }[] }>(
-      `repos/ethereum/eth-rnd-archive/compare/${oldest}...${newest}`,
+    const cmp = await gh<{
+      total_commits: number
+      files: { filename: string }[]
+    }>(
+      `repos/ethereum/eth-rnd-archive/compare/${baseRnd.sha}...${newestRnd.sha}`,
     )
+    console.log(`  ${cmp.total_commits} commit(s)`)
+    if (cmp.files.length >= 300) {
+      console.log(
+        '  CHECK GitHub lists only the first 300 changed files: read the archive directly',
+      )
+    }
     const files = cmp.files
       .map((f) => f.filename)
       .filter((f) => {

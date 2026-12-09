@@ -121,6 +121,15 @@ describe(simulate.name, () => {
     expect(relayed(8)).toEqual(false)
   })
 
+  it('counts each proof frame’s verifier access toward the cap', () => {
+    const relayed = (proofs: number) =>
+      simulate([...Array<FrameSpec>(proofs).fill(PROOF), SELF_VERIFY]).mempool
+        ?.relayed
+    // 3,000 to verify and 100 to enter: 32 fit in 100,000, 33 don't.
+    expect(relayed(32)).toEqual(true)
+    expect(relayed(33)).toEqual(false)
+  })
+
   it('does not relay a VERIFY frame after the validation prefix', () => {
     const verdict = simulate([SELF_VERIFY, CALL, ONLY_VERIFY])
     expect(verdict.invalid?.frame).toEqual(2)

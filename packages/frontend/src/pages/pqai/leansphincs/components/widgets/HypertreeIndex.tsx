@@ -85,7 +85,7 @@ export function HypertreeIndex() {
           <span className="font-semibold">idx = {formatCount(idx)}</span> of{' '}
           <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>, in bits:
         </p>
-        <div className="mt-2 grid grid-cols-[repeat(10,11px)_6px_repeat(8,11px)_6px_repeat(8,11px)] gap-x-px gap-y-1 sm:grid-cols-[repeat(10,16px)_8px_repeat(8,16px)_8px_repeat(8,16px)]">
+        <div className="mt-2 grid grid-cols-[repeat(10,minmax(0,11px))_6px_repeat(8,minmax(0,11px))_6px_repeat(8,minmax(0,11px))] gap-x-px gap-y-1 sm:grid-cols-[repeat(10,16px)_8px_repeat(8,16px)_8px_repeat(8,16px)]">
           {LAYERS.map((l, g) => {
             const start = g === 0 ? 0 : TOP_HEIGHT + (g - 1) * LOWER_HEIGHT
             return bits.slice(start, start + l.height).map((bit, i) => (
