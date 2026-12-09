@@ -182,6 +182,24 @@ const PAGE_SECTIONS: LinkListSection[] = [
         description:
           "Explainer and tracker for native rollups, which prove their state transitions with Ethereum's own EVM program.",
       },
+      {
+        name: 'Post-quantum, post-AI',
+        path: '/pqai.md',
+        description:
+          'Ethereum’s move off elliptic curves: Hegotá upgrades, onchain census, and migration guide.',
+      },
+      {
+        name: 'Frame transactions',
+        path: '/pqai/frame-transactions.md',
+        description:
+          'How EIP-8141 frame transactions work: lifecycle, proof frames, examples, gas, and mempool rules.',
+      },
+      {
+        name: 'leanSPHINCS',
+        path: '/pqai/leansphincs.md',
+        description:
+          'Seven-level guide to leanSPHINCS, the hash-based signature scheme EIP-8141 would verify natively.',
+      },
     ],
   },
   {

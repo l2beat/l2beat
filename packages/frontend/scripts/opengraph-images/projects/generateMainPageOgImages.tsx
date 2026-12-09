@@ -170,6 +170,25 @@ export const mainPages: MainPage[] = [
       'Native rollups let Ethereum verify L2 blocks with its own EVM program.',
   },
   {
+    path: 'pqai',
+    title: 'Post-quantum, post-AI',
+    description:
+      "Ethereum's move off elliptic curves, and what depends on them onchain.",
+  },
+  {
+    path: 'pqai/frame-transactions',
+    label: 'Post-quantum',
+    title: 'Frame transactions',
+    description: 'How EIP-8141 frame transactions work, from the spec.',
+  },
+  {
+    path: 'pqai/leansphincs',
+    label: 'Post-quantum',
+    title: 'leanSPHINCS',
+    description:
+      'How the post-quantum signature in EIP-8141 works, level by level.',
+  },
+  {
     path: 'blobs',
     title: 'Blobs',
     description:

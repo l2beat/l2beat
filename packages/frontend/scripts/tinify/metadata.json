@@ -1643,5 +1643,8 @@
   "static/icons/ankr.png": "9ff1ff8cbf534594a494b100f4d9f971",
   "static/icons/sweth.png": "6c36dddd3a06600d53ff08db9418c038",
   "static/icons/rsweth.png": "00dbd6c26f30c9489400960da8e43e30",
-  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c"
+  "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c",
+  "static/meta-images/pqai/opengraph-image.png": "5a4071152522d609be2b7c5a4cfb5738",
+  "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
+  "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4"
 }

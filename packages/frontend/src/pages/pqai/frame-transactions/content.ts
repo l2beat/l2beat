@@ -1,0 +1,876 @@
+/**
+ * The frame transactions explainer, shared by the page and its markdown
+ * version. Follows EIP-8141 at the commit pinned in content/eip8141.ts. Prose
+ * is Markdown.
+ */
+
+import { eip8141, SPEC_DATE } from '../content/eip8141'
+import { call, discord, eip, pr, type Source } from '../content/sources'
+import { type DatedEvent, SCOPE_DECISION_DATE } from '../content/tracker'
+import { getCostsSnapshot } from '../costs/getCosts'
+import type { FrameMode, FrameSpec } from './frames'
+
+export { SPEC_DATE, SPEC_SOURCE } from '../content/eip8141'
+export type { FrameMode } from './frames'
+
+const spec = eip8141
+
+export const INTRO = [
+  'Today, every Ethereum transaction hardcodes a single secp256k1 signature check and a single top-level call. Frame transactions (EIP-8141) replace that fixed template with an ordered list of independent calls, called **frames**, that separate verifying a signature, approving execution, paying for gas, and running calls.',
+  'Because the account’s own code decides what counts as a valid authorization, any account can switch to a post-quantum signature scheme, batch multiple calls atomically, or let a third-party sponsor pay its gas.',
+].join('\n\n')
+
+export const STATUS =
+  'Draft specification scheduled for Hegotá. Names, gas costs, and precompile addresses may still change.'
+
+export const TOC: { id: string; title: string }[] = [
+  { id: 'lifecycle', title: 'How one runs' },
+  { id: 'examples', title: 'Walkthroughs' },
+  { id: 'builder', title: 'Build your own' },
+  { id: 'proofs', title: 'Proof frames' },
+  { id: 'mempool', title: 'Mempool rules' },
+  { id: 'checklist', title: 'For wallets and apps' },
+  { id: 'opcodes', title: 'Opcodes' },
+  { id: 'fields', title: 'Field diff' },
+  { id: 'gas', title: 'Gas' },
+  { id: 'open-questions', title: 'Open questions' },
+  { id: 'timeline', title: 'Timeline and devnets' },
+]
+
+export const LIFECYCLE_INTRO =
+  'Instead of one monolithic call, a frame transaction executes a sequence of frames from top to bottom. Every frame runs in one of four **modes** that control who calls it, what it is allowed to do, and what happens if it fails.'
+
+export const FIELDS_INTRO =
+  'Moving validation into frames reshapes the transaction envelope itself. The hardcoded ECDSA signature (`y_parity`, `r`, `s`) disappears, `sender` becomes an explicit field (since nodes can no longer recover it from an ECDSA signature), and execution calls move into the `frames` list.'
+
+export const EXAMPLES_INTRO =
+  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running before gas is paid), while plain rows run during **execution**.'
+
+export const BUILDER_INTRO =
+  'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules.'
+
+export const OPCODES_INTRO =
+  'EIP-8141 adds six opcodes so smart accounts and paymasters can inspect the transaction’s frames, check verified claims, and signal approval.'
+
+/** Fields of a transaction, drawn as one row and described together. */
+export interface FieldGroup {
+  fields: string[]
+  /** Moved into frames, dropped, or new in frame transactions. */
+  fate?: 'frames' | 'removed' | 'new'
+  /** Missing for fields that stay as they are. */
+  note?: string
+}
+
+/** Today's fields (EIP-1559, with EIP-7702's authorization list), and where each went. */
+export const TODAY_FIELDS: FieldGroup[] = [
+  { fields: ['chain_id', 'nonce', 'max_priority_fee_per_gas'] },
+  {
+    fields: ['max_fee_per_gas'],
+    note: 'Replaced by `max_fee`',
+  },
+  {
+    fields: ['to', 'value', 'data', 'gas_limit'],
+    fate: 'frames',
+    note: 'Move inside each frame',
+  },
+  {
+    fields: ['y_parity', 'r', 's'],
+    fate: 'frames',
+    note: 'Replaced by `PROOF` frames',
+  },
+  {
+    fields: ['access_list'],
+    fate: 'removed',
+    note: 'Removed (superseded by block access lists)',
+  },
+  {
+    fields: ['authorization_list'],
+    fate: 'removed',
+    note: 'Removed (relies on ECDSA)',
+  },
+]
+
+/** A frame transaction's fields outside its frames. */
+export const FRAME_TX_FIELDS: FieldGroup[] = [
+  {
+    fields: [
+      'chain_id',
+      'nonce',
+      'max_priority_fee_per_gas',
+      'blob_versioned_hashes',
+    ],
+  },
+  {
+    fields: ['sender'],
+    fate: 'new',
+    note: 'Stated explicitly instead of recovered from a signature',
+  },
+  {
+    fields: ['max_fee'],
+    fate: 'new',
+    note: 'Single wei budget covering all gas, including blobs',
+  },
+  {
+    fields: ['nonce_keys'],
+    fate: 'new',
+    note: 'Reserved empty list for future keyed nonces (EIP-8250)',
+  },
+]
+
+/** The fields of each frame. */
+export const FRAME_FIELDS = [
+  'mode',
+  'flags',
+  'target',
+  'value',
+  'data',
+  'limits',
+]
+
+export const FRAME_FIELDS_NOTE =
+  '`limits` sets separate execution gas and state gas caps for the frame. `PROOF` frames replace `data` with separate `claim` and `witness` fields.'
+
+export const FIELD_SOURCES = [
+  spec('payload encoding', 'payload-encoding'),
+  spec('no authorization list', 'no-authorization-list'),
+  spec('no access list', 'no-access-list'),
+]
+
+export interface ModeInfo {
+  mode: FrameMode
+  value: number
+  caller: string
+  does: string
+  onFailure: string
+}
+
+export const MODES: ModeInfo[] = [
+  {
+    mode: 'PROOF',
+    value: 3,
+    caller: 'Entry point',
+    does: 'Statelessly verifies a cryptographic witness for a verifier-defined `claim` (optionally appended with the signature hash). Reads no chain state.',
+    onFailure: 'Transaction invalid',
+  },
+  {
+    mode: 'VERIFY',
+    value: 1,
+    caller: 'Entry point',
+    does: 'Runs validation code (read-only) and calls `APPROVE` to authorize execution from the sender, designate a gas payer, or both.',
+    onFailure: 'Transaction invalid',
+  },
+  {
+    mode: 'SENDER',
+    value: 2,
+    caller: 'Sender',
+    does: 'Executes as the sender account, calling contracts and sending ETH. Running a `SENDER` frame before execution is approved invalidates the transaction.',
+    onFailure: 'Frame reverts',
+  },
+  {
+    mode: 'DEFAULT',
+    value: 0,
+    caller: 'Entry point',
+    does: 'Calls a contract without impersonating the sender, used for account factories, post-call paymaster refunds, or neutral setup calls.',
+    onFailure: 'Frame reverts',
+  },
+]
+
+export const FLAGS: { name: string; bits: string; meaning: string }[] = [
+  {
+    name: 'Approval scope',
+    bits: '0, 1',
+    meaning:
+      'Restricts what `APPROVE` may grant in this frame: execution, payment, or both.',
+  },
+  {
+    name: 'Atomic batch',
+    bits: '2',
+    meaning:
+      'Links this frame with the next so that if either reverts, both revert together.',
+  },
+  {
+    name: 'Signature hash',
+    bits: '3',
+    meaning:
+      'Valid on `PROOF` frames: appends the canonical signature hash to `claim` to form the verified statement.',
+  },
+]
+
+export const LIFECYCLE: { title: string; body: string }[] = [
+  {
+    title: 'Envelope checks',
+    body: 'Before any frame runs, the node checks the outer transaction fields: chain ID, sender nonce, and that `max_fee` covers the maximum possible gas cost.',
+  },
+  {
+    title: 'Proofs',
+    body: 'All `PROOF` frames run statelessly (reading no chain state). Every cryptographic claim must pass, or the entire transaction is rejected as invalid.',
+  },
+  {
+    title: 'Approval',
+    body: '`VERIFY` frames check claims and call `APPROVE`. Once payment is approved, the payer is charged the maximum fee up front.',
+  },
+  {
+    title: 'Execution',
+    body: 'Remaining frames run in sequence. A reverted frame fails on its own without undoing earlier frames, unless linked with the atomic-batch flag.',
+  },
+  {
+    title: 'Settlement',
+    body: 'Any unspent gas budget is refunded to the payer, and the receipt records each frame’s individual status.',
+  },
+]
+
+export const PREFIX_NOTE =
+  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has paid for gas until this prefix finishes, the public mempool only relays a few tightly restricted prefix shapes.'
+
+export const LIFECYCLE_SOURCES = [
+  spec('behavior', 'behavior'),
+  spec('validation prefix', 'validation-prefix-and-execution-body'),
+  spec('mode', 'mode'),
+  spec('flags', 'flags'),
+  spec('APPROVE', 'approve-instruction-0xaa'),
+]
+
+export interface ExampleFrame extends FrameSpec {
+  /** Names the target where the generic name says too little. */
+  label?: string
+  data: string
+}
+
+export interface FrameExample {
+  id: string
+  title: string
+  /** The example's name as a builder preset. */
+  short: string
+  frames: ExampleFrame[]
+  /** What the frames do, in a sentence or two. */
+  explanation: string
+  /** Whether the public mempool relays it. */
+  mempool: string
+}
+
+const SIGNATURE_PROOF: ExampleFrame = {
+  mode: 'PROOF',
+  target: 'secp256k1',
+  data: '65-byte signature',
+}
+
+const PQ_PROOF: ExampleFrame = {
+  mode: 'PROOF',
+  target: 'leanSphincs',
+  data: '7,740-byte signature',
+}
+
+const SENDER_APPROVES: ExampleFrame = {
+  mode: 'VERIFY',
+  target: 'sender',
+  scope: 'both',
+  data: '',
+}
+
+const SEND_ETH: ExampleFrame = {
+  mode: 'SENDER',
+  target: 'contract',
+  label: 'Recipient',
+  value: true,
+  data: '',
+}
+
+export const EXAMPLES: FrameExample[] = [
+  {
+    id: 'eoa-transfer',
+    title: 'Send ETH from a standard EOA',
+    short: 'EOA transfer',
+    frames: [SIGNATURE_PROOF, SENDER_APPROVES, SEND_ETH],
+    explanation:
+      'When an account has no contract code, Ethereum runs built-in **default code** that calls `APPROVE` if a valid secp256k1 claim exists for the sender’s address. This lets existing EOAs send frame transactions without deploying a wallet contract, though they remain on secp256k1.',
+    mempool: 'Relayed.',
+  },
+  {
+    id: 'pq-transfer',
+    title: 'Send ETH from a post-quantum account',
+    short: 'Post-quantum transfer',
+    frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
+    explanation:
+      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (setting the Signature hash flag so `claim` holds only the 32-byte public key). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, keccak256(storedKey || TXPARAM(SIG_HASH))))` and calls `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+    mempool: 'Relayed.',
+  },
+  {
+    id: 'deploy',
+    title: 'First transaction from a new smart account',
+    short: 'New account',
+    frames: [
+      {
+        mode: 'PROOF',
+        target: 'secp256k1',
+        label: 'A verifier',
+        data: 'The owner’s signature',
+      },
+      { mode: 'DEFAULT', target: 'factory', data: 'Initcode and salt' },
+      SENDER_APPROVES,
+      SEND_ETH,
+    ],
+    explanation:
+      'Frame 1 calls a factory to deploy the smart account at the sender’s counterfactual address right before frame 2 asks that newly deployed code to approve the transaction. Because anyone watching the mempool could copy frame 1 and front-run the deployment, the initcode must produce the same safe account regardless of who calls the factory.',
+    mempool:
+      'Relayed, provided the factory deployment reads no state outside the sender and the factory itself.',
+  },
+  {
+    id: 'batch',
+    title: 'Approve and swap, all or nothing',
+    short: 'Batch',
+    frames: [
+      SIGNATURE_PROOF,
+      SENDER_APPROVES,
+      {
+        mode: 'SENDER',
+        target: 'contract',
+        label: 'Token',
+        batch: true,
+        data: '`approve(DEX, amount)`',
+      },
+      { mode: 'SENDER', target: 'contract', label: 'DEX', data: '`swap(...)`' },
+    ],
+    explanation:
+      'Setting the **Atomic batch** flag on frame 2 ties it to frame 3: if the DEX swap reverts, the token approval is rolled back as well. One caveat for indexers and wallets: the receipt still marks frame 2 as succeeded (with empty logs), so a batch’s frame statuses must be read together.',
+    mempool: 'Relayed.',
+  },
+  {
+    id: 'sponsor',
+    title: 'Pay gas in a token through a sponsor',
+    short: 'Sponsor',
+    frames: [
+      SIGNATURE_PROOF,
+      { mode: 'VERIFY', target: 'sender', scope: 'execution', data: '' },
+      {
+        mode: 'VERIFY',
+        target: 'paymaster',
+        label: 'Sponsor',
+        scope: 'payment',
+        data: 'Sponsor data',
+      },
+      {
+        mode: 'SENDER',
+        target: 'contract',
+        label: 'Token',
+        data: '`transfer(sponsor, fee)`',
+      },
+      {
+        mode: 'SENDER',
+        target: 'contract',
+        label: 'Any contract',
+        data: 'The call',
+      },
+      {
+        mode: 'DEFAULT',
+        target: 'contract',
+        label: 'Sponsor',
+        data: 'Refund, optional',
+      },
+    ],
+    explanation:
+      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 (verifying that it pays enough tokens) and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
+    mempool:
+      'Relayed one pending transaction at a time per sponsor, unless the sponsor is a canonical paymaster.',
+  },
+  {
+    id: 'pay-after',
+    title: 'Withdraw to a new address and pay gas from it',
+    short: 'Pay after withdrawing',
+    frames: [
+      SIGNATURE_PROOF,
+      { mode: 'VERIFY', target: 'sender', scope: 'execution', data: '' },
+      {
+        mode: 'SENDER',
+        target: 'contract',
+        label: 'Privacy pool',
+        data: 'Withdrawal to the sender, with its proof',
+      },
+      { mode: 'VERIFY', target: 'sender', scope: 'payment', data: '' },
+    ],
+    explanation:
+      'Payment approval does not have to happen before the first `SENDER` frame, only execution approval does. Here, a brand-new address with zero ETH withdraws funds from a privacy pool in frame 2, then uses that freshly received ETH to approve gas payment in frame 3. If frame 3 fails, the entire transaction (including the withdrawal) is invalid.',
+    mempool:
+      'Not relayed: frame 2 runs before anyone has paid for gas, which falls outside the four shapes the public mempool allows. The transaction is still valid onchain and can be included via a private mempool.',
+  },
+  {
+    id: 'app-proof',
+    title: 'Call an app with a STARK proof',
+    short: 'STARK proof',
+    frames: [
+      PQ_PROOF,
+      {
+        mode: 'PROOF',
+        target: 'stark',
+        data: 'Program, input hash, STARK',
+      },
+      SENDER_APPROVES,
+      {
+        mode: 'SENDER',
+        target: 'contract',
+        label: 'Application',
+        data: 'The call',
+      },
+    ],
+    explanation:
+      'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application simply calls `HASCLAIM` to check that claim without ever touching the raw STARK bytes.',
+    mempool:
+      'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit. The transaction is still valid onchain and can reach a block through a private mempool.',
+  },
+]
+
+export const EXAMPLE_SOURCES = [spec('examples', 'examples')]
+
+export interface VerifierInfo {
+  name: string
+  address: string
+  key: string
+  proof: string
+  gas: number
+}
+
+export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
+  {
+    name: 'secp256k1',
+    address: '0x81a1',
+    key: 'Signer address',
+    proof: '65-byte signature',
+    gas: 3_000,
+  },
+  {
+    name: 'P-256 (passkeys)',
+    address: '0x81a2',
+    key: 'Address of the public key',
+    proof: 'Signature and public key, 128 bytes',
+    gas: 6_900,
+  },
+  {
+    name: 'leanSPHINCS',
+    address: '0x81a3',
+    key: 'Public key, 32 bytes',
+    proof: '7,740-byte signature',
+    gas: 13_200,
+  },
+]
+
+export const PROOFS_INTRO = [
+  'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame splits its payload into a verifier-defined **`claim`** and **`witness`**. Setting the `SIG_HASH_FLAG` (`0x8`) appends the transaction’s **signature hash** to `claim` so the verified statement commits to the transaction’s frames without carrying redundant zero bytes.',
+  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw `claim` or `witness` bytes. Instead, account and app contracts simply ask the EVM `HASCLAIM(verifier, statement_hash)` (where `statement_hash` is the Keccak-256 hash of the verified statement) to confirm that a valid proof was supplied.',
+].join('\n\n')
+
+export const PROTOCOL_VERIFIERS_NOTE =
+  'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
+
+export const CONTRACT_VERIFIERS =
+  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `uint256be(len(statement)) || statement || witness` and signals rejection by reverting (meaning a verifier that returns `false` without reverting will mistakenly accept every witness). Because the transaction’s signature hash (which is also its identifying transaction hash) elides raw witness bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual witnesses out and replace them with a single block-wide aggregate proof without invalidating transactions.'
+
+export const PROOF_SOURCES = [
+  spec('proof frames', 'proof-frames'),
+  spec('protocol verifiers', 'protocol-verifiers'),
+  spec('signature hash', 'signature-hash'),
+  spec('transaction hash', 'transaction-hash'),
+  spec('aggregation', 'aggregation'),
+]
+
+/** On top of what its frames use. */
+export const GAS_RULES: { charge: string; gas: string }[] = [
+  { charge: 'Every transaction', gas: '12,000' },
+  { charge: 'Each frame', gas: '475' },
+  { charge: 'Each frame that sends ETH', gas: '6,000' },
+  { charge: 'Data', gas: 'EIP-7976 rates, proofs as non-zero bytes' },
+  { charge: 'Floor, paid if larger', gas: '64 per data byte' },
+]
+
+/** The minimal leanSPHINCS transfer from our cost scripts, term by term. */
+export const PQ_TRANSFER = getCostsSnapshot().pqTransfer
+
+export const GAS_NOTE =
+  'Each frame sets its own **execution gas** and **state gas** limits, isolating frames so one call cannot drain another’s budget. At the transaction level, `max_fee` sets one unified cap in wei: the payer fronts the maximum possible cost upon approval and is refunded whatever goes unspent.'
+
+export const GAS_SOURCES = [
+  spec('gas accounting', 'gas-accounting'),
+  spec('fee budget', 'fee-budget'),
+  spec('two-dimensional gas budgets', 'two-dimensional-gas-budgets'),
+  { label: 'Our cost breakdown', href: '/pqai#costs' },
+]
+
+export const CHECKLIST: { title: string; body: string }[] = [
+  {
+    title: 'Estimate gas per frame',
+    body: 'Compute separate execution gas and state gas limits for every frame. Every limit increases the upfront deposit the payer must hold.',
+  },
+  {
+    title: 'Read per-frame receipt statuses',
+    body: 'Frame transaction receipts have no single top-level pass/fail bit. Instead, each frame is individually marked succeeded, failed, or skipped.',
+  },
+  {
+    title: 'Know the transaction hash vs. payload hash',
+    body: 'The identifying transaction hash is now the signature hash (excluding raw witnesses), so wallets know it before signing and swapping a same-length witness does not change it. P2P networking announces the full payload hash instead so nodes can distinguish witness variants.',
+  },
+  {
+    title: 'Always authorize on the signature hash',
+    body: 'Account validation should check a statement that includes `TXPARAM(SIG_HASH)` (for example via `SIG_HASH_FLAG`). Accepting a claim that omits the signature hash lets an attacker replay the witness alongside different frames.',
+  },
+  {
+    title: 'Hardcode verifiers by address',
+    body: 'Never accept a verifier address from user input or rely on `EXTCODEHASH` checks, because an earlier frame or upgrade could alter its code.',
+  },
+  {
+    title: 'Audit `tx.origin` assumptions',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller (the entry point or the sender), so legacy `tx.origin == msg.sender` checks behave differently.',
+  },
+  {
+    title: 'Queue one transaction per sender',
+    body: 'The public mempool allows only one pending frame transaction per sender at a time. Replacing it requires bumping both fee parameters by at least 10%.',
+  },
+  {
+    title: 'Track leanSPHINCS signature counts',
+    body: 'Each leanSPHINCS key is specified for at most $2^{30}$ distinct signatures, and neither Ethereum nor leanVM enforces this limit onchain.',
+  },
+]
+
+export const CHECKLIST_SOURCES = [
+  spec('receipt encoding', 'receipt-encoding'),
+  spec('backwards compatibility', 'backwards-compatibility'),
+  spec('security considerations', 'security-considerations'),
+]
+
+export const MEMPOOL_INTRO =
+  'Because validation runs before anyone commits to paying gas, an attacker could spam nodes with transactions that burn CPU and then invalidate one another. To prevent that denial-of-service vector, the public mempool only relays transactions whose validation prefix follows one of four predictable shapes and reads no external state that someone else could change. Any other valid frame transaction can still be included onchain through a private mempool or block builder.'
+
+export interface MempoolPrefix {
+  name: string
+  payer: string
+  frames: { mode: FrameMode; label: string }[]
+}
+
+const DEPLOY = { mode: 'DEFAULT', label: 'Deploys the account' } as const
+const SELF_VERIFY = {
+  mode: 'VERIFY',
+  label: 'Sender approves execution and payment',
+} as const
+const ONLY_VERIFY = {
+  mode: 'VERIFY',
+  label: 'Sender approves execution',
+} as const
+const PAY = { mode: 'VERIFY', label: 'Paymaster approves payment' } as const
+
+/** The four validation prefixes the public mempool relays. */
+export const MEMPOOL_PREFIXES: MempoolPrefix[] = [
+  { name: 'Self relay', payer: 'Sender', frames: [SELF_VERIFY] },
+  {
+    name: 'Self relay, new account',
+    payer: 'Sender',
+    frames: [DEPLOY, SELF_VERIFY],
+  },
+  { name: 'Paymaster', payer: 'Paymaster', frames: [ONLY_VERIFY, PAY] },
+  {
+    name: 'Paymaster, new account',
+    payer: 'Paymaster',
+    frames: [DEPLOY, ONLY_VERIFY, PAY],
+  },
+]
+
+export const MEMPOOL_PREFIXES_NOTE =
+  'Any of these four shapes may begin with any number of `PROOF` frames, optionally followed by one expiry frame (a `VERIFY` frame that rejects the transaction after a timestamp deadline).'
+
+export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
+  {
+    value: '100,000',
+    label: 'Execution gas for the validation prefix, proof frames included',
+  },
+  { value: '500,000', label: 'State gas for the validation prefix' },
+  { value: '1', label: 'Pending transaction per sender' },
+  {
+    value: '1',
+    label: 'Pending transaction per paymaster, unless it is canonical',
+  },
+]
+
+export const MEMPOOL_ALLOWED = [
+  'Transaction fields, including the signature hash',
+  'The sender’s nonce, code and storage',
+  'The factory’s code, in a deploy frame',
+  'Other contracts’ code, as verifiers or through calls',
+  'The time, only through the expiry frame',
+]
+
+export const MEMPOOL_BANNED = [
+  'Block data, such as `TIMESTAMP`, `NUMBER` and `BASEFEE`',
+  'Balances, through `BALANCE` or `SELFBALANCE`',
+  'Other accounts’ storage',
+  'Writes, except a deploy frame installing the account',
+  '`GAS`, except right before a call',
+]
+
+export const MEMPOOL_SOURCES = [
+  spec('mempool', 'mempool'),
+  spec('banned opcodes', 'banned-opcodes'),
+  spec('paymasters', 'paymasters'),
+]
+
+export const OPCODES: {
+  code: string
+  name: string
+  gas: string
+  does: string
+}[] = [
+  {
+    code: '0xaa',
+    name: 'APPROVE',
+    gas: 'Memory',
+    does: 'Ends the frame and grants payment, execution or both.',
+  },
+  {
+    code: '0xb0',
+    name: 'TXPARAM',
+    gas: '2',
+    does: 'Reads a transaction field, such as the signature hash.',
+  },
+  {
+    code: '0xb1',
+    name: 'FRAMEDATALOAD',
+    gas: '3',
+    does: "Loads 32 bytes of a frame's data.",
+  },
+  {
+    code: '0xb2',
+    name: 'FRAMEDATACOPY',
+    gas: 'As CALLDATACOPY',
+    does: "Copies a frame's data to memory.",
+  },
+  {
+    code: '0xb3',
+    name: 'FRAMEPARAM',
+    gas: '2',
+    does: "Reads a frame's target, mode, value, and once run, its status.",
+  },
+  {
+    code: '0xb4',
+    name: 'HASCLAIM',
+    gas: '3',
+    does: 'Tests whether a proof frame proved `(verifier, statement_hash)`.',
+  },
+]
+
+export const OPCODES_NOTE =
+  'Solidity does not yet have built-in syntax for these opcodes, so early implementations use assembly.'
+
+export const OPCODES_SOURCES = [
+  spec('introspection', 'introspection'),
+  spec('HASCLAIM', 'hasclaim-instruction-0xb4'),
+]
+
+export interface OpenQuestion {
+  title: string
+  /** Where it stands, in a few words. */
+  status: string
+  body: string
+  sources: Source[]
+}
+
+export const OPEN_QUESTIONS: OpenQuestion[] = [
+  {
+    title: 'How much validation gas the mempool allows',
+    status: 'Kept at 100,000 for now',
+    body: 'Hash-based signature verifiers written as smart contracts take 101,000 to 223,000 gas, above the current 100,000-gas public mempool cap. A proposal to raise the cap to 300,000 gas benchmarked worst-case rejections at 3.1 to 5.3 ms across seven execution clients, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further worst-case benchmarks.',
+    sources: [
+      pr(12644),
+      call('aa', 8, '00:45:47'),
+      call('pqel', 1, '02:56:15'),
+    ],
+  },
+  {
+    title: 'Proof frames vs. a plain claim list',
+    status: 'In the spec, still debated',
+    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims. One sticking point is that a single invalid proof invalidates the entire transaction, which complicates apps that want to handle bad signatures gracefully inside contract logic. Whether to keep the native P-256 verifier is also under discussion.',
+    sources: [
+      call('acdt', 105, '00:53:55'),
+      call('acdt', 105, '01:04:59'),
+      discord('pq-el', '2026-11-30'),
+      discord('pq-el', '2026-12-04'),
+    ],
+  },
+  {
+    title: 'Final leanSPHINCS parameters',
+    status: 'Freeze targeted Dec 11, 2026',
+    body: 'On December 9, EIP-8141 moved its leanSPHINCS reference to leanVM’s crates/lean_sphincs crate. At PQ-EL Breakout #1 on December 8, core developers accelerated the parameter freeze from late January 2027 to December 11, 2026, so the 7,740-byte signature size, 13,200 verification gas, and provisional verifier addresses may still shift.',
+    sources: [pr(12826), pr(12672, 8504), call('pqel', 1, '00:20:57')],
+  },
+  {
+    title: 'How an EOA retires its secp256k1 key',
+    status: 'EIP-7851 chosen for devnet-0',
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851, opcode 0xA7) over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0 due to SETCODEFROM’s edge-case risks. ACD ratification is still needed to reverse EIP-7851’s earlier DFI.',
+    sources: [eip(7851), eip(8298), pr(12871), call('pqel', 1, '01:19:44')],
+  },
+  {
+    title: 'Claims signed by retired keys',
+    status: 'EIP-8151 in devnet-0, HASCLAIM open',
+    body: 'Even after an account retires its secp256k1 key, a `secp256k1` proof frame claim still verifies for its address unless restricted. For `ecrecover`, EIP-8151 now enters hegota-devnet-0 with a newly merged transient-storage vouching rule (PR #12862) so immutable multisigs are not locked out.',
+    sources: [pr(12505), eip(8151), pr(12862), call('pqel', 1, '02:45:08')],
+  },
+  {
+    title: 'Companion EIPs and SSZ framing',
+    status: 'Dropped from devnet-0, SSZ vote Dec 9',
+    body: 'Non-PQ companion EIPs (keyed nonces EIP-8250, recent roots EIP-8272, and transaction assertions EIP-7906) plus SELFDESTRUCT refund changes and TCREATE were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, and an async Discord decision on December 9 covers whether hegota-devnet-0 switches to SHA-256 SSZ framing (PR #12845).',
+    sources: [
+      pr(12852),
+      pr(12845),
+      call('acdt', 106, '00:38:36'),
+      call('pqel', 1, '02:10:05'),
+    ],
+  },
+  {
+    title: 'Signature aggregation format',
+    status: 'After Hegotá',
+    body: 'The spec intentionally omits raw proof bytes from the signature hash so a future fork can strip them once a block-level aggregate STARK proof covers them, though the stripped wire encoding is not yet defined.',
+    sources: [spec('aggregation', 'aggregation'), eip(8288)],
+  },
+]
+
+export const TIMELINE: DatedEvent[] = [
+  {
+    date: '2026-01-29',
+    title: 'Draft published',
+    description: 'EIP-8141 opened.',
+    sources: [eip(8141)],
+  },
+  {
+    date: '2026-03-26',
+    title: 'Considered for Hegotá',
+    description: 'Considered for inclusion, not as headliner.',
+    sources: [call('acde', 233, '01:31:29'), call('acde', 233, '01:43:17')],
+  },
+  {
+    date: '2026-08-27',
+    title: 'Scheduled for Hegotá',
+    description: 'Scheduled for inclusion, spec still open.',
+    sources: [call('acde', 244, '01:37:02')],
+  },
+  {
+    date: '2026-09-10',
+    title: 'Hegotá headliner',
+    description: 'The main feature of the fork.',
+    sources: [call('acde', 245, '00:24:11')],
+  },
+  {
+    date: '2026-12-05',
+    title: 'Proof frames merged',
+    description: 'Signatures move into proof frames.',
+    sources: [pr(12714)],
+  },
+  {
+    date: '2026-12-07',
+    title: 'Payload reserves nonce_keys',
+    description:
+      'PROOF_COMMIT_FLAG removed and empty nonce_keys reserved in the envelope.',
+    sources: [pr(12848), pr(12852)],
+  },
+  {
+    date: SPEC_DATE,
+    title: 'leanVM crate pin and claim/witness split',
+    description:
+      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs and splits proof frames into verifier-defined claim and witness fields with 2-operand HASCLAIM.',
+    sources: [pr(12826), pr(12867)],
+  },
+  {
+    date: '2026-12',
+    title: 'Spec complete',
+    description: 'Targeted for mid-December.',
+    sources: [call('acde', 249, '01:22:50')],
+  },
+  {
+    date: SCOPE_DECISION_DATE,
+    title: 'Final Hegotá scope',
+    description: 'What Hegotá ships.',
+    sources: [call('acde', 250, '01:39:15')],
+  },
+  {
+    date: '2027',
+    title: 'Hegotá on mainnet',
+    description:
+      'No date set. EF favors Q1 2027, while client teams earlier estimated end of Q1 to June 2027.',
+    sources: [
+      {
+        label: 'EF PQAI #2 (Dec 8, 2026)',
+        href: 'https://blog.ethereum.org/2026/12/08/pqai-2',
+      },
+      call('acde', 250, '00:24:21'),
+    ],
+  },
+]
+
+export interface Devnet {
+  name: string
+  /** ISO date, missing while planned. */
+  launched?: string
+  status: string
+  /** What it adds for frame transactions. */
+  adds: string
+  spec: Source
+  /** Beyond the spec. */
+  sources: Source[]
+}
+
+function devnetSpec(name: string, author = 'ethpandaops'): Source {
+  return {
+    label: `${name} spec`,
+    href: `https://notes.ethereum.org/@${author}/${name}`,
+  }
+}
+
+const DEVNET_REPO: Source = {
+  label: 'Bogota devnets',
+  href: 'https://github.com/ethpandaops/bogota-devnets',
+}
+
+export const DEVNETS: Devnet[] = [
+  {
+    name: 'bogota-devnet-0',
+    launched: '2026-09-24',
+    status: 'Shut down Oct 15',
+    adds: 'Frame transactions, on geth, Nethermind and reth',
+    spec: devnetSpec('bogota-devnet-0'),
+    sources: [DEVNET_REPO],
+  },
+  {
+    name: 'bogota-devnet-1',
+    launched: '2026-10-15',
+    status: 'Shut down Oct 29',
+    adds: 'Keyed nonces, recent roots, transaction assertions',
+    spec: devnetSpec('bogota-devnet-1'),
+    sources: [],
+  },
+  {
+    name: 'bogota-devnet-2',
+    launched: '2026-10-29',
+    status: 'Running',
+    adds: 'SETCODEFROM, restricted ecrecover, all six clients',
+    spec: devnetSpec('bogota-devnet-2'),
+    sources: [],
+  },
+  {
+    name: 'daisugi-devnet-0',
+    launched: '2026-11-18',
+    status: 'Running, to be shut down',
+    adds: 'leanSPHINCS aggregated into a STARK, Nethermind only',
+    spec: devnetSpec('daisugi-devnet-0', 'pk910'),
+    sources: [call('acdt', 105, '00:14:08')],
+  },
+  {
+    name: 'bogota-devnet-3',
+    status: 'Merged into hegota-devnet-0',
+    adds: 'Non-PQ EIPs dropped to form the joint PQ-minimal devnet',
+    spec: devnetSpec('bogota-devnet-3'),
+    sources: [call('acdt', 106, '00:38:36')],
+  },
+  {
+    name: 'hegota-devnet-0',
+    status: 'Targeted for Dec 11',
+    adds: 'First joint CL+EL PQ-minimal devnet: proof frames, native leanSPHINCS, SETSELFDELEGATE (EIP-7851), EIP-8151 with vouching, and EIP-8483',
+    spec: devnetSpec('hegota-devnet-0'),
+    sources: [call('pqel', 1, '02:10:05'), call('pqcl', 8, '01:20:51')],
+  },
+]
+
+export const DEVNETS_NOTE =
+  'To try frame transactions now, bogota-devnet-2 has a public RPC, explorer and faucet at [bogota-devnet-2.ethpandaops.io](https://bogota-devnet-2.ethpandaops.io), with signatures in the older list format.'

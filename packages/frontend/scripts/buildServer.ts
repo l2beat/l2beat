@@ -65,7 +65,15 @@ async function main() {
       : [externalPackagesPlugin, tsxBoundaryPlugin],
     // Lets esbuild drop development-only branches (e.g. dev pages in
     // pageLoaders) instead of bundling code that only works under Vite.
-    define: prod ? { 'process.env.NODE_ENV': '"production"' } : {},
+    // import.meta.url: components resolve Web Worker URLs with it, as Vite
+    // requires, in handlers the server never runs. The CommonJS bundle has no
+    // import.meta, so this states the undefined it would get anyway.
+    define: prod
+      ? {
+          'process.env.NODE_ENV': '"production"',
+          'import.meta.url': 'undefined',
+        }
+      : {},
   }
 
   if (watch) {

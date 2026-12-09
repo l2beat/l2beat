@@ -1,0 +1,57 @@
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useMemo,
+  useState,
+} from 'react'
+import { type VerifyTrace, verifyTrace } from '../crypto/trace'
+import type { SignedMessage } from '../examples'
+import { KAT } from '../kat'
+
+/** The key, message and signature the byte-level widgets show. */
+export interface Inspected extends SignedMessage {
+  /** Says whose signature it is, e.g. "leanVM's known answer". */
+  label: string
+  /** What the reader typed, when they signed it themselves. */
+  text?: string
+}
+
+export const KNOWN_ANSWER: Inspected = {
+  label: 'leanVM’s known answer',
+  publicKey: KAT.publicKey,
+  message: KAT.message,
+  signature: KAT.signature,
+}
+
+interface InspectedValue {
+  inspected: Inspected
+  /** The verification of `inspected`, every intermediate value included. */
+  trace: VerifyTrace
+  inspect: (next: Inspected) => void
+}
+
+const InspectedContext = createContext<InspectedValue | undefined>(undefined)
+
+/** Lets a signature the reader makes replace the known answer in every widget. */
+export function InspectedProvider({ children }: { children: ReactNode }) {
+  const [inspected, inspect] = useState(KNOWN_ANSWER)
+  const trace = useMemo(
+    () =>
+      verifyTrace(inspected.publicKey, inspected.message, inspected.signature),
+    [inspected],
+  )
+  return (
+    <InspectedContext.Provider value={{ inspected, trace, inspect }}>
+      {children}
+    </InspectedContext.Provider>
+  )
+}
+
+export function useInspected() {
+  const value = useContext(InspectedContext)
+  if (!value) {
+    throw new Error('useInspected needs an InspectedProvider')
+  }
+  return value
+}

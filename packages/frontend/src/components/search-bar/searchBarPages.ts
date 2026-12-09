@@ -170,6 +170,36 @@ export const searchBarPages = withIndex([
   },
   {
     category: 'other',
+    name: 'Post-quantum, post-AI',
+    href: '/pqai',
+    tags: ['pages', 'pq', 'pqai', 'quantum', 'post-quantum'],
+  },
+  {
+    category: 'other',
+    name: 'Frame transactions',
+    href: '/pqai/frame-transactions',
+    tags: [
+      'pages',
+      'eip-8141',
+      'frames',
+      'account abstraction',
+      'post-quantum',
+    ],
+  },
+  {
+    category: 'other',
+    name: 'leanSPHINCS',
+    href: '/pqai/leansphincs',
+    tags: [
+      'pages',
+      'sphincs',
+      'slh-dsa',
+      'hash-based signatures',
+      'post-quantum',
+    ],
+  },
+  {
+    category: 'other',
     name: 'Glossary',
     href: '/glossary',
     tags: ['pages'],

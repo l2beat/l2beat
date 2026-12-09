@@ -1,0 +1,143 @@
+import { useState } from 'react'
+import { cn } from '~/utils/cn'
+import { InlineMarkdown } from '../../../components/DataTable'
+import { pathSiblings } from '../../examples'
+import { useWidth, WidgetFrame } from './ui'
+
+const HEIGHT = 4
+const LEAVES = 2 ** HEIGHT
+const ROW = 46
+const RADIUS = 11
+
+type Role = 'path' | 'sibling' | 'other'
+
+/** A small Merkle tree: pick a leaf and see what a signature carries for it. */
+export function MerklePath() {
+  const [leaf, setLeaf] = useState(6)
+  const [ref, width] = useWidth<HTMLDivElement>(640)
+  const spacing = width / LEAVES
+  const x = (z: number, j: number) => (j + 0.5) * 2 ** z * spacing
+  const y = (z: number) => RADIUS + 4 + (HEIGHT - z) * ROW
+  const role = (z: number, j: number): Role => {
+    const onPath = Math.floor(leaf / 2 ** z)
+    if (j === onPath) return 'path'
+    if (z < HEIGHT && j === (onPath ^ 1)) return 'sibling'
+    return 'other'
+  }
+
+  const nodes: { z: number; j: number }[] = []
+  for (let z = 0; z <= HEIGHT; z++) {
+    for (let j = 0; j < 2 ** (HEIGHT - z); j++) nodes.push({ z, j })
+  }
+
+  return (
+    <WidgetFrame
+      title="Explore a Merkle path"
+      hint="Click any leaf (one-time key) along the bottom. The signature supplies one sibling hash per level so the verifier can hash its way up to the root."
+    >
+      <div ref={ref} className="w-full">
+        <svg
+          width={width}
+          height={y(0) + RADIUS + 4}
+          role="img"
+          aria-label={`Merkle tree of ${LEAVES} leaves with the path of leaf ${leaf}`}
+        >
+          {nodes
+            .filter((n) => n.z < HEIGHT)
+            .map(({ z, j }) => (
+              <line
+                key={`e${z}-${j}`}
+                x1={x(z, j)}
+                y1={y(z)}
+                x2={x(z + 1, j >> 1)}
+                y2={y(z + 1)}
+                className={cn(
+                  'stroke-2',
+                  role(z, j) === 'path' ? 'stroke-brand' : 'stroke-divider',
+                )}
+              />
+            ))}
+          {nodes.map(({ z, j }) => {
+            const r = role(z, j)
+            const isLeaf = z === 0
+            return (
+              <g
+                key={`n${z}-${j}`}
+                {...(isLeaf && {
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-label': `Leaf ${j}`,
+                  'aria-pressed': j === leaf,
+                  onClick: () => setLeaf(j),
+                  onKeyDown: (e: React.KeyboardEvent) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setLeaf(j)
+                    }
+                  },
+                  className: 'cursor-pointer focus:outline-none',
+                })}
+              >
+                <circle
+                  cx={x(z, j)}
+                  cy={y(z)}
+                  r={RADIUS}
+                  className={cn(
+                    r === 'path' && 'fill-brand',
+                    r === 'sibling' && 'fill-primary',
+                    r === 'other' && 'fill-surface-tertiary',
+                    isLeaf && r === 'other' && 'hover:fill-divider',
+                  )}
+                />
+                <text
+                  x={x(z, j)}
+                  y={y(z)}
+                  dy="0.35em"
+                  textAnchor="middle"
+                  className={cn(
+                    'pointer-events-none select-none font-medium text-[10px]',
+                    r === 'path' && 'fill-white',
+                    r === 'sibling' && 'fill-primary-invert',
+                    r === 'other' && 'fill-secondary',
+                  )}
+                >
+                  {isLeaf || r === 'sibling' ? j : z === HEIGHT ? 'R' : ''}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
+      </div>
+      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-label-value-13">
+        <Legend className="bg-brand">Computed by the verifier</Legend>
+        <Legend className="bg-primary">Carried in the signature</Legend>
+        <Legend className="bg-surface-tertiary">Not needed</Legend>
+      </ul>
+      <p className="text-paragraph-14 md:text-paragraph-15">
+        For leaf {leaf}, the signature carries {HEIGHT} sibling hashes (
+        {HEIGHT * 16} bytes), and the verifier runs {HEIGHT} hashes to reach
+        root R. Counting nodes from 0 at each height{' '}
+        <InlineMarkdown>$z$</InlineMarkdown>, the sibling is node{' '}
+        <InlineMarkdown>{`$\\lfloor ${leaf} / 2^z \\rfloor \\oplus 1$`}</InlineMarkdown>
+        : nodes {pathSiblings(leaf, HEIGHT).join(', ')} from the bottom up.
+        leanSPHINCS’s real trees have heights 8 and 10, so their paths carry 8
+        and 10 siblings.
+      </p>
+    </WidgetFrame>
+  )
+}
+
+function Legend({
+  className,
+  children,
+}: {
+  className: string
+  children: string
+}) {
+  return (
+    <li className="flex items-center gap-1.5">
+      <span aria-hidden className={cn('size-3 rounded-full', className)} />
+      {children}
+    </li>
+  )
+}
