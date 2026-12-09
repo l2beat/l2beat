@@ -7,7 +7,12 @@ import {
   note,
   table,
 } from '~/server/markdown/markdown'
-import { countFixedCode, getCensus, getExposure } from './census/getCensus'
+import {
+  countCommitteeContracts,
+  countFixedCode,
+  getCensus,
+  getExposure,
+} from './census/getCensus'
 import {
   EXPOSURE_INFO,
   KEY_HOLDER_LABEL,
@@ -310,6 +315,7 @@ function renderExposure(exposure: ExposureSnapshot) {
 
 function renderGuidance(census: CensusSnapshot) {
   const fixedCode = countFixedCode(census)
+  const committeeContracts = countCommitteeContracts(census)
   return joinBlocks([
     heading(2, 'What accounts and apps can do'),
     heading(3, 'Accounts'),
@@ -326,7 +332,12 @@ function renderGuidance(census: CensusSnapshot) {
     ),
     heading(3, 'Apps'),
     ...APP_PATTERNS.map((pattern) => {
-      const scan = pattern.primitive ? scanLine(census, pattern.primitive) : ''
+      const scan =
+        pattern.topMetric === 'committee'
+          ? `${committeeContracts.count} of the ${committeeContracts.of} most active contracts trust an offchain signer committee`
+          : pattern.primitive
+            ? scanLine(census, pattern.primitive)
+            : ''
       return joinBlocks([
         heading(4, `If your contract ${lowerFirst(pattern.title)}`),
         bulletList([

@@ -39,11 +39,12 @@ export async function getCensus(): Promise<CensusSnapshot> {
 
 export interface PageCensus extends CensusSnapshot {
   /** Counted over every top contract, not only the ones the page lists. */
-  fixedCode: FixedCode
+  fixedCode: TopContractCount
+  committeeContracts: TopContractCount
 }
 
-/** Top contracts whose code can never change. */
-export interface FixedCode {
+/** A count over the assessed top contracts. */
+export interface TopContractCount {
   count: number
   of: number
 }
@@ -55,13 +56,25 @@ export async function getPageCensus(): Promise<PageCensus> {
     topContracts: full.topContracts.slice(0, PAGE_TOP_CONTRACTS),
     topDelegates: full.topDelegates.slice(0, PAGE_TOP_DELEGATES),
     fixedCode: countFixedCode(full),
+    committeeContracts: countCommitteeContracts(full),
   }
 }
 
-export function countFixedCode(census: CensusSnapshot): FixedCode {
+export function countFixedCode(census: CensusSnapshot): TopContractCount {
   return {
     count: census.topContracts.filter(
       (c) => c.upgradeability.upgradeable === false,
+    ).length,
+    of: census.topContracts.length,
+  }
+}
+
+export function countCommitteeContracts(
+  census: CensusSnapshot,
+): TopContractCount {
+  return {
+    count: census.topContracts.filter((c) =>
+      c.key.holders.includes('committee'),
     ).length,
     of: census.topContracts.length,
   }

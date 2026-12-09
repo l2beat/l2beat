@@ -30,6 +30,8 @@ export interface AppPattern {
    * Left out when the pattern is a subset no precompile tells apart.
    */
   primitive?: CensusPrimitive
+  /** When no precompile tells the pattern apart, count it over the assessed top contracts. */
+  topMetric?: 'committee'
   actionShort: string
   risk: string
   /** What a team can do now, or that nothing can be done yet and why. */
@@ -119,8 +121,9 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Trusts an offchain signer committee',
     examples: 'Oracles, bridges, cross-chain messaging verifiers.',
+    topMetric: 'committee',
     actionShort: 'Make the signature verification scheme swappable.',
-    risk: 'Committee members are identified by secp256k1 addresses. Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
+    risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
       'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. Verifying a post-quantum signature in contract code currently costs at least ~75,000 gas (versus 3,000 for ecrecover). As an interim bunker mode, committee members can rotate to a fresh key after every signature or add a hash-based co-signer.',
     later:

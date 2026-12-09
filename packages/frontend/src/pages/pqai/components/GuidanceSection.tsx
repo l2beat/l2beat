@@ -82,11 +82,17 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                     </span>
                   </span>
                   <ScanCount
-                    value={counts?.callers}
+                    value={
+                      pattern.topMetric === 'committee'
+                        ? census.committeeContracts.count
+                        : counts?.callers
+                    }
                     unit={
-                      pattern.primitive
-                        ? `${PRIMITIVE_INFO[pattern.primitive].name} callers`
-                        : undefined
+                      pattern.topMetric === 'committee'
+                        ? `of top ${census.committeeContracts.of} trust a committee`
+                        : pattern.primitive
+                          ? `${PRIMITIVE_INFO[pattern.primitive].name} callers`
+                          : undefined
                     }
                   />
                   <span className="text-paragraph-15 max-md:col-span-2">
@@ -154,7 +160,11 @@ function PhoneLabel({ children }: { children: ReactNode }) {
 
 function ScanCount({ value, unit }: { value?: number; unit?: string }) {
   if (value === undefined || unit === undefined) {
-    return <span className="text-label-value-14 text-secondary">–</span>
+    return (
+      <span className="text-paragraph-13 text-secondary">
+        Not separately counted
+      </span>
+    )
   }
   return (
     <span className="text-right md:text-left">
