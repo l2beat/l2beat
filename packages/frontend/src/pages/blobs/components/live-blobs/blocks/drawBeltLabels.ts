@@ -128,8 +128,11 @@ export function drawArrivalLabels(
   const arrivals = [...playback.arrivals].reverse()
   for (const [key, arrivedAt] of arrivals) {
     const found = findBatch(blocks, key)
-    if (!found || found.slot !== belt.current) continue
-    const { slot, batch } = found
+    if (!found || found.block.slot !== belt.current) continue
+    const {
+      block: { slot },
+      batch,
+    } = found
     const poster = posters[batch.posterIndex]
     if (!poster) continue
 

@@ -46,6 +46,8 @@
     "eth:0x6EA73e05AdC79974B931123675ea8F78FfdacDF0": "L2ETHGatewayFallback",
     "eth:0xf1AF3b23DE0A5Ca3CAb7261cb0061C0D779A5c7B": "L1USDCGateway",
     "eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff": "L1CustomERC20Gateway",
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "L1SCRGateway",
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": "L1USXGateway",
     "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d": "EnforcedTxGateway",
     "eth:0xb94f7F6ABcb811c5Ac709dE14E37590fcCd975B6": "L1ERC1155Gateway",
     "eth:0x6260aF48e8948617b8FA17F4e5CEa2d21D21554B": "L1ERC721Gateway",
@@ -87,7 +89,8 @@
     "scr:0xA77D19C1F2B06C9aeA9bE88C17B771a33892734f": "TimelockEmergency",
     "scr:0x06eFdBFf2a14a7c8E15944D1F4A48F9F95F663A4": "Scroll USDC",
     "scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd": "L2PauseController",
-    "scr:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE": "L2WETHGatewayCounterpart"
+    "scr:0x7AC440cAe8EB6328de4fA621163a792c1EA9D4fE": "L2WETHGatewayCounterpart",
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": "L2SCRGateway"
   },
   "overrides": {
     "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c": {
@@ -359,6 +362,8 @@
       // SCR is counted in TVS (native), and SCR voting power decides AgoraGovernor proposals that flow into the DEFAULT_ADMIN timelock of ScrollOwner (L2)
       "critical": true,
       "ignoreMethods": ["getPastTotalSupply", "clock"],
+      // changes on every withdrawal: L2SCRGateway burns the withdrawn SCR
+      "ignoreInWatchMode": ["totalSupply"],
       "fields": {
         "$admin": { "severity": "MEDIUM" }
       }
@@ -402,6 +407,18 @@
         "counterpart": {
           "edit": ["format", "EthereumAddress"]
         }
+      }
+    },
+    "scr:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      // trusted counterpart of L1SCRGateway, can send withdrawal messages releasing L1 escrow; holds BURNER_ROLE on SCR
+      "critical": true,
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
+      }
+    },
+    "scr:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      "fields": {
+        "counterpart": { "edit": ["format", "EthereumAddress"] }
       }
     },
     "scr:0xb5cE5F2277CFc547F48aA8263838FAEd424ae4BE": {
@@ -560,6 +577,15 @@
     "eth:0xb2b10a289A229415a124EFDeF310C10cb004B6ff": {
       // canonical L1CustomERC20Gateway escrow (template shape is shared with external escrows, so flagged here)
       "critical": true
+    },
+    "eth:0x49571d73E6e7698cbEF0b2283277bc18BbFad703": {
+      // canonical escrow: L1 SCR, both gateways and both SCR proxies are controlled by ScrollOwner
+      "critical": true,
+      "description": "Holds the pre-minted L1 SCR supply and releases it for SCR withdrawn from Scroll."
+    },
+    "eth:0x0353A725651535B4dE7a89893e4195470Dd31227": {
+      // not critical: USX on both chains is upgradeable by its issuer's Safe
+      "description": "Holds the pre-minted L1 USX supply and releases it for USX withdrawn from Scroll."
     },
     "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072": {
       // ProxyAdmin of all L1 core proxies (ScrollChain, messenger, queue, gateways, escrows)

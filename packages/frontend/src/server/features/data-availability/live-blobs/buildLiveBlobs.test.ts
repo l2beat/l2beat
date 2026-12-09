@@ -46,6 +46,7 @@ describe(buildLiveBlobs.name, () => {
         status: 'proposed',
         blockNumber: HEAD + 1000,
         hash: `0x${HEAD}`,
+        blobCostEth: null,
         batches: [
           { projectId: 'arbitrum', blobs: 3, to: '0xto', txHash: '0x0' },
         ],
@@ -55,6 +56,7 @@ describe(buildLiveBlobs.name, () => {
         status: 'proposed',
         blockNumber: HEAD + 999,
         hash: `0x${HEAD - 1}`,
+        blobCostEth: null,
         batches: [
           { projectId: 'base', blobs: 2, to: '0xto', txHash: '0x0' },
           { projectId: undefined, blobs: 1, to: '0xto', txHash: '0x1' },
@@ -208,6 +210,7 @@ describe(buildLiveBlobs.name, () => {
           status: 'proposed',
           blockNumber: GAP + 1001,
           hash: `0x${GAP + 1}`,
+          blobCostEth: null,
           batches: [
             { projectId: 'base', blobs: 2, to: '0xto', txHash: '0x0' },
             { projectId: 'op', blobs: 1, to: '0xto', txHash: '0x1' },
@@ -273,6 +276,7 @@ describe(buildLiveBlobs.name, () => {
       posted: [],
       buckets: [],
       pulse: [],
+      ethPriceUsd: undefined,
       ...overrides,
     }
   }
@@ -282,6 +286,7 @@ describe(buildLiveBlobs.name, () => {
       slot,
       blockNumber: slot + 1000,
       hash: `0x${slot}`,
+      blobBaseFee: null,
       timestamp: UnixTime(slotStart(slot)),
       blobCount: (HEAD - slot) % 4,
     }
@@ -317,6 +322,7 @@ describe(buildLiveBlobs.name, () => {
       batches: blobs / 2,
       lastSlot,
       lastBlobs: 2,
+      feeEth: 0,
     }
   }
 

@@ -1,8 +1,7 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
 import type { Insertable, Selectable } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { GasFeesWalletTip } from '../kysely/generated/types'
-import type { GasFeesTier } from './GasFeesTipHourlyRepository'
 
 export type GasFeesWallet = 'MetaMask' | 'Rabby' | 'Ambire'
 

@@ -418,6 +418,11 @@ interface IncidentMilestone extends BaseMilestone {
   type: 'incident'
 }
 
+/** A published warning or vulnerability report. Nothing has to be exploited. */
+interface DisclosureMilestone extends BaseMilestone {
+  type: 'disclosure'
+}
+
 interface ProjectIconMilestone extends BaseMilestone {
   project: { id: string; name: string; icon: string }
   type: 'project'
@@ -427,6 +432,7 @@ export type Milestone =
   | ProjectIconMilestone
   | GeneralMilestone
   | IncidentMilestone
+  | DisclosureMilestone
 
 export interface ChainConfig {
   /**
@@ -1238,6 +1244,16 @@ export interface ProjectPrivacyInfo {
     | { type: 'too-small' }
     | ProjectPrivacyKeyRegistrationsAnonymitySet
   /**
+   * When set, the anonymity set charts plot the expected remaining depositors
+   * if elliptic-curve cryptography breaks alongside the current set.
+   */
+  anonymitySetEllipticCurveBreak?: {
+    /** Probability that an unrelated deposit still passes the linkage test. */
+    passRate: number
+    /** Explains the scenario and its curve under the historic chart's title. */
+    note: string
+  }
+  /**
    * Privacy-specific detailed description shown on the privacy project page.
    * Falls back to display.detailedDescription when not set.
    */
@@ -1461,8 +1477,12 @@ export type ProjectPrivacyRailgunWakuRelayerSource = {
 
 export interface PrivacyExitWindow extends ExitWindowRisk {
   description: string
+  /** Each channel's own window, which the project page lists. */
+  channels: Record<PrivacyExitChannelId, PrivacySummaryValue>
   walkawayTest: PrivacyWalkawayTest
 }
+
+export type PrivacyExitChannelId = 'onchain' | 'app' | 'servers'
 
 export type PrivacyWalkawayTest =
   | { passed: true }

@@ -939,6 +939,7 @@
           "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c",
           "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F"
         ],
+        "$precompiles": ["ecrecover"],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 4,
         "DEFAULT_FEE_ADDRESS": "eth:0x374632e7D48B7872d904524FdC5Dd4516F42cDFF",
@@ -1039,6 +1040,7 @@
           "eth:0x522b8Df4c9965934654CFebbf20882005c33cE18",
           "eth:0xd8F26118505417Ef6468Ac8A2AE1E5117245Db92"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xdea3734fcf6eac004498be36cd83f3eb4ffee19eb4144d6d3bc2861ee5d0ea74",
         "getChainId": 1,
@@ -1231,6 +1233,7 @@
           "eth:0x2A2A180373391915738aB1F89a1B258893361964",
           "eth:0x5cDded5ea50aE7973943394De17aB51C365254Dd"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x218e0fdaf5d4b4715b7d3ba1d0bc9e311d24032da77fa47ba9ce87d0a1c037c5",
         "getChainId": 1,

@@ -59,6 +59,7 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": ["eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x441442b08d4fdc9877b881d21b5394f2af9aa0f41ef7184f54e10664ea757773",
         "getChainId": 1,
@@ -255,6 +256,7 @@
       "sinceBlock": 25045956,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -664,8 +666,9 @@
       "sinceBlock": 19989094,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "safe": "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03",
-        "timeSinceLastETHbeatInteraction": "1d 14h",
+        "timeSinceLastETHbeatInteraction": "1d 11h",
         "version": "1.0.0"
       },
       "implementationNames": {
@@ -1052,6 +1055,7 @@
           "eth:0x847B5c174615B1B7fDF770882256e2D3E95b9D92",
           "eth:0xc2819DC788505Aac350142A7A707BF9D03E3Bd03"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xdaf670b31fdf41fdaae2643ed0ebe709283539c0e61540c160b5a6403d79073f",
         "getChainId": 1,
@@ -1519,6 +1523,7 @@
       "sinceBlock": 22624903,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "deputy": "eth:0x2fA150379bF32b6d79Eeb4ff9bD280E76049a87c",
         "deputyAuthMessageTypehash": "0x92e47526b2e32be4f66cd2600e9cda9147735107631c0b241a067693f49b7f38",
         "eip712Domain": {
@@ -1572,6 +1577,7 @@
           "eth:0x69acfE2096Dfb8d5A041eF37693553c48d9BFd02",
           "eth:0xa2A58E31C03C59e34ab4d996d811DA0C035BfDea"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xa4a9c312badf3fcaa05eafe5dc9bee8bd9316c78ee8b0bebe3115bb21b732672",
         "getChainId": 1,
@@ -1771,6 +1777,7 @@
       "sinceBlock": 16341988,
       "values": {
         "$implementation": "eth:0xE8E847cf573Fc8ed75621660A36AffD18c543d7E",
+        "$precompiles": ["ecrecover"],
         "getNextSequenceId": 141,
         "initialized": true,
         "safeMode": false
@@ -2084,6 +2091,7 @@
           "eth:0xbfA046B0bc5cEa1596be62B8b3f79f9f41f1E0d9",
           "eth:0xcbC7dCeb857F0b25523618cCa0A03c419a6d7eA6"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 10,
         "domainSeparator": "0xdf53d510b56e539b90b369ef08fce3631020fbf921e3136ea5f8747c20bce967",
         "getChainId": 1,

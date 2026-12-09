@@ -1,7 +1,9 @@
+import { UnixTime } from '@l2beat/shared-pure'
 import { type ChartRange, endsToday, optionToDays } from '~/utils/range/range'
 import { rangeToDays } from '~/utils/range/rangeToDays'
 
 export type ChartRangeOptionValue =
+  | '24h'
   | '1d'
   | '7d'
   | '30d'
@@ -21,8 +23,13 @@ export function rangeToOption<T extends ChartRangeOptionValue>(
   [from, to]: ChartRange,
   values: readonly T[],
 ): T | 'max' | 'custom' {
+  const last24h = values.find((value) => value === '24h')
+  if (last24h && from !== null && to - from === UnixTime.DAY) return last24h
   if (!endsToday([from, to])) return 'custom'
   if (from === null) return 'max'
   const days = rangeToDays([from, to])
-  return values.find((value) => optionToDays(value) === days) ?? 'custom'
+  return (
+    values.find((value) => value !== '24h' && optionToDays(value) === days) ??
+    'custom'
+  )
 }

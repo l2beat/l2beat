@@ -195,22 +195,22 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
       ],
     },
     futureAdversary: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
+        'An elliptic-curve break recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
       exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record holds the public key of the signature-derived key, which opens the account the same way.`,
       interior: {
-        sender: {
-          verdict: 'atRisk',
-          note: 'Private only for a user who signs in with a pasted key and whose Tacit address stays unshared.',
-        },
+        sender: 'atRisk',
         recipient: {
           verdict: 'atRisk',
-          note: "Private only while the recipient's Tacit address stays unshared.",
+          note: "Private only while the recipient's Tacit address stays unshared and their sign-in wallet, if any, has sent no transaction.",
         },
         amount: 'atRisk',
         asset: 'exposed',
-        linkage: 'exposed',
+        linkage: {
+          verdict: 'atRisk',
+          note: 'Private only for a user who signs in with a pasted key and whose Tacit address stays unshared.',
+        },
       },
       sources: [
         {
@@ -244,6 +244,12 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
       name: 'Sign in',
       text: `Set your own ${toolLink('ethereumNode')} under Endpoints and in your wallet before signing in. Send all other traffic through an ${adviceLink('IP-hiding route', 'routes')}, so the relay sees no IP of yours.`,
       against: ['networkObserver', 'privilegedInsider'],
+      outside: true,
+    },
+    {
+      name: 'Key',
+      text: 'Sign in with a random 64-character key of your own in place of the wallet signature. Keep your Tacit address out of name records and payment links.',
+      against: ['futureAdversary'],
       outside: true,
     },
     {

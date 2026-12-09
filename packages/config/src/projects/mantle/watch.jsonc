@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/mantle-xyz/mantle-v2/tree/main/docs/security-reviews
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "mantle-xyz/mantle-v2",
+        "branch": "main",
+        "path": "docs/security-reviews",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

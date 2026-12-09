@@ -424,6 +424,7 @@
       "sinceBlock": 19093715,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "blockedLibrary": "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862",
         "delegatesCreditMessaging": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "delegatesTokenMessaging": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
@@ -562,6 +563,7 @@
       "sinceBlock": 19093742,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12200,
@@ -611,6 +613,7 @@
       "sinceBlock": 19963233,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
         "maxAssetId": 23,
         "oApp": "eth:0x6b8aD17795d89B283e6D0362A87A403f3544bb9d",
@@ -914,6 +917,7 @@
       "sinceBlock": 25231499,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "creditsBurned": [],
         "creditsMinted": [
           {
@@ -1042,6 +1046,7 @@
       "sinceBlock": 21223166,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
@@ -1073,6 +1078,7 @@
       "sinceBlock": 19108732,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
@@ -1147,6 +1153,7 @@
           "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
           "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],
@@ -1192,6 +1199,7 @@
           "eth:0xA37b4a8A5538d2f21c4eA8a27Db8eda8C6260D1D",
           "eth:0xc6A38f3dA88Ff791e296C6e05cd669d22a979e03"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],

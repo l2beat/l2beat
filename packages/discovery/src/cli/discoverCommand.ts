@@ -18,7 +18,12 @@ import type {
 } from '../config/types'
 import { ConfigReader } from '../discovery/config/ConfigReader'
 import { getDiscoveryPaths } from '../discovery/config/getDiscoveryPaths'
-import { dryRunDiscovery, runDiscovery } from '../discovery/runDiscovery'
+import { AllProviders } from '../discovery/provider/AllProviders'
+import {
+  dryRunDiscovery,
+  openCache,
+  runDiscovery,
+} from '../discovery/runDiscovery'
 import { configureLogger } from './logger'
 import { NonNegativeInteger, PositiveInteger } from './types'
 
@@ -138,10 +143,28 @@ export const DiscoverCommand = command({
   },
 })
 
+/**
+ * Providers that discoveries running at the same time in one process share,
+ * so that what one of them fetches, or is fetching, the others take from it.
+ */
+export function createSharedProviders(
+  chainConfigs: DiscoveryChainConfig[],
+  overwriteCache: boolean,
+  logger: Logger,
+): AllProviders {
+  return new AllProviders(
+    chainConfigs,
+    new HttpClient(),
+    openCache(getDiscoveryPaths().cache, overwriteCache),
+    logger,
+  )
+}
+
 export async function discover(
   config: DiscoveryModuleConfig,
   chainConfigs: DiscoveryChainConfig[] = getChainConfigs(),
   logger: Logger = configureLogger(Logger.DEBUG),
+  sharedProviders?: AllProviders,
 ): Promise<void> {
   if (config.dryRun && (config.ai || config.aiRevisit)) {
     // The dry run never reaches the templatizer, so the flags would be ignored.
@@ -168,5 +191,13 @@ export async function discover(
 
   logger = logger.for('Discovery')
   logger.info(`Starting discovery of ${chalk.blue(config.project)}`)
-  await runDiscovery(paths, http, configReader, config, chainConfigs, logger)
+  await runDiscovery(
+    paths,
+    http,
+    configReader,
+    config,
+    chainConfigs,
+    logger,
+    sharedProviders,
+  )
 }

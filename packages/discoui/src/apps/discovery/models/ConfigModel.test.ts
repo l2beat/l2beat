@@ -1,4 +1,4 @@
-import { ChainSpecificAddress, formatJson } from '@l2beat/shared-pure'
+import { ChainSpecificAddress, toPrettyJson } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { ConfigModel } from './ConfigModel'
 
@@ -196,7 +196,7 @@ describe('ConfigModel', () => {
 
       expect(
         model.updateInitialAddresses({ add: [], remove: [A] }).toFileContents(),
-      ).toEqual(formatJson({ name: 'shared-test', initialAddresses: [] }))
+      ).toEqual(toPrettyJson({ name: 'shared-test', initialAddresses: [] }))
     })
   })
 })

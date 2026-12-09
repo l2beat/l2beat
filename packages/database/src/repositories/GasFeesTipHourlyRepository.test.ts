@@ -22,6 +22,18 @@ describeDatabase(GasFeesTipHourlyRepository.name, (db) => {
     ).toEqual([hour(1, 0.1), hour(2, 0.2)])
   })
 
+  it('reads only the asked hours it has', async () => {
+    await repository.upsertMany([hour(1, 0.1), hour(2, 0.1), hour(3, 0.1)])
+
+    expect(
+      await repository.getByTimestamps([
+        UnixTime(3 * UnixTime.HOUR),
+        UnixTime(1 * UnixTime.HOUR),
+        UnixTime(9 * UnixTime.HOUR),
+      ]),
+    ).toEqual([hour(1, 0.1), hour(3, 0.1)])
+  })
+
   it('deletes the hours after a height', async () => {
     await repository.upsertMany([hour(1, 0.1), hour(2, 0.1), hour(3, 0.1)])
 

@@ -115,6 +115,8 @@ export interface ChartReferenceDot {
   fillOpacity?: number
   stroke?: string
   strokeWidth?: number
+  /** Keeps pinging in its fill, like `LiveIndicator`, for a live value. */
+  ping?: boolean
   label?: {
     text: string
     position: 'top' | 'bottom'
@@ -169,6 +171,13 @@ interface Props<T, K extends string> {
   syncId?: string
   /** Fades the other series' lines. */
   highlight?: K
+  /** The plot's box in px within the chart's, each time the chart draws. */
+  onPlotRect?: (rect: {
+    x: number
+    y: number
+    width: number
+    height: number
+  }) => void
   /** Radius of the hover dots; 4 px by default. */
   activeDotRadius?: number
   /**
@@ -201,6 +210,8 @@ const chartClassNames = cn(
   // matched by their scene keys, which are not a documented API.
   '[&_text[data-ts-key^="x-tick-label"]]:fill-secondary',
   '[&_svg]:outline-none',
+  '[&_g[data-ts-key^="reference-dot-ping"]]:origin-center [&_g[data-ts-key^="reference-dot-ping"]]:[transform-box:fill-box]',
+  '[&_g[data-ts-key^="reference-dot-ping"]]:animate-ping motion-reduce:[&_g[data-ts-key^="reference-dot-ping"]]:hidden',
   // Only `highlight` changes a line's opacity.
   '[&_path]:transition-[stroke-opacity] [&_path]:duration-200 motion-reduce:[&_path]:transition-none',
 )
@@ -237,6 +248,7 @@ export function TimeSeriesChart<T, K extends string>({
   referenceDots,
   syncId,
   highlight,
+  onPlotRect,
   activeDotRadius,
   clip,
   hover,
@@ -531,6 +543,21 @@ export function TimeSeriesChart<T, K extends string>({
           }),
         ),
       ]
+      if (d.ping) {
+        marks.unshift(
+          decorative(
+            dot([d], {
+              id: `reference-dot-ping-${i}`,
+              x: 'x',
+              y: 'y',
+              r: d.r,
+              fill: d.fill,
+              fillOpacity: 0.75,
+              yScale,
+            }),
+          ),
+        )
+      }
       if (d.label) {
         const { position, offset = 8 } = d.label
         marks.push(
@@ -711,6 +738,7 @@ export function TimeSeriesChart<T, K extends string>({
         onRender={({ scene, svg }) => {
           svgRef.current = svg
           sceneRef.set(scene)
+          onPlotRect?.(scene.chart)
         }}
       />
       <ChartHoverOverlay

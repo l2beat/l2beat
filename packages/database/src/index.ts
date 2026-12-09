@@ -1,5 +1,9 @@
 export { createDatabase, type Database } from './database'
-export { type KyselyLogEvent, type Transaction } from './kysely'
+export {
+  type IdleConnectionError,
+  type KyselyLogEvent,
+  type Transaction,
+} from './kysely'
 export { createTokenDatabase, type TokenDatabase } from './tokenDatabase'
 export { compiledToSqlQuery } from './utils/compiledToSqlQuery'
 
@@ -26,6 +30,7 @@ export type {
 } from './repositories/AggregatedInteropTransferRepository'
 export type {
   AggregatedL2CostRecord,
+  ProjectSummedL2CostRecord,
   SummedL2CostRecord,
 } from './repositories/AggregatedL2CostRepository'
 export type { AggregatedLivenessRecord } from './repositories/AggregatedLivenessRepository'
@@ -36,6 +41,8 @@ export {
   AppStatePair,
   type AppStateRecord,
 } from './repositories/AppStateRepository'
+export type { BlobFeeHourlyRecord } from './repositories/BlobFeeHourlyRepository'
+export type { BlobFeeRecord } from './repositories/BlobFeeRepository'
 export type { BlobRecord } from './repositories/BlobsRepository'
 export type {
   ChainApi,
@@ -73,11 +80,12 @@ export type {
   GasFeesMempoolDayRecord,
   GasFeesMempoolDayStatus,
   GasFeesTierWaitRecord,
+  GasFeesTierWaitTotal,
   GasFeesTipLevelWaitRecord,
+  GasFeesTipLevelWaitTotal,
   GasFeesWaitBucket,
 } from './repositories/GasFeesMempoolRepository'
 export type {
-  GasFeesTier,
   GasFeesTipHourlyRecord,
   GasFeesTipsReading,
 } from './repositories/GasFeesTipHourlyRepository'
@@ -163,6 +171,7 @@ export type {
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
+export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,
@@ -172,6 +181,7 @@ export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,
+  PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'

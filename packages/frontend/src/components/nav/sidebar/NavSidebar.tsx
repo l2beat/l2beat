@@ -29,8 +29,11 @@ import { Logo } from '../../Logo'
 import { NavPinnedProjects } from '../../pinned-projects/NavPinnedProjects'
 import { SocialLinks } from '../../SocialLinks'
 import { NavWhatsNew } from '../../whats-new/NavWhatsNew'
+import { isNewLink } from '../isNewLink'
 import { MobileNavTriggerClose } from '../mobile/MobileNavTrigger'
+import { useToday } from '../TodayContext'
 import type { NavGroup } from '../types'
+import { NewBadge, NewDot } from './NewBadge'
 
 interface Props {
   groups: NavGroup[]
@@ -74,11 +77,14 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
               closeMobileSidebar={closeMobileSidebar}
             />
           ))}
-        <SidebarGroup className="mt-5 mb-1">
+        {/* Its rows sit as far below it as the projects under "Recently
+            viewed" do below theirs, whose rows are 4px taller from lg. */}
+        <SidebarGroup className="mt-5 mb-1 max-lg:mt-4 lg:mb-1.5">
           <SidebarGroupLabel>And more</SidebarGroupLabel>
         </SidebarGroup>
-        {/* One block, so the content's gap between groups does not apply. */}
-        <div className="flex flex-col">
+        {/* From lg its rows are tighter: the margin keeps the next section
+            as far below their text as below the rows above. */}
+        <div className="flex flex-col lg:mb-1">
           {groups
             .filter((group) => group.section === 'more')
             .map((group) => (
@@ -108,8 +114,9 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
 
 /**
  * `small` draws the secondary sections, under "And more", a size down: no
- * icon, smaller text and tighter rows; in the mobile menu the rows keep
- * enough height to tap.
+ * icon, smaller text and tighter rows. In the mobile menu they are 28px, like
+ * the other text-only rows: at the 32px of the rows with icons, lines of
+ * plain text look further apart.
  */
 function NavGroupItem({
   group,
@@ -121,6 +128,7 @@ function NavGroupItem({
   small?: boolean
 }) {
   const pathname = usePathname()
+  const today = useToday()
   return (
     <SidebarGroup>
       {group.type === 'multiple' && (
@@ -137,7 +145,7 @@ function NavGroupItem({
           <div
             className={cn(
               'flex h-8 items-center gap-2 p-1.5 text-base text-secondary [&>svg]:shrink-0 [&>svg]:stroke-secondary',
-              small && 'h-6 py-1 text-sm max-lg:h-8',
+              small && 'h-6 py-1 text-sm max-lg:h-7',
             )}
           >
             {!small && group.icon}
@@ -152,10 +160,11 @@ function NavGroupItem({
             href={group.href}
             isActive={isLinkActive({ href: group.href, pathname })}
             onClick={closeMobileSidebar}
-            className={cn(small && 'h-6 py-1 text-sm max-lg:h-8')}
+            className={cn(small && 'h-6 py-1 text-sm max-lg:h-7')}
           >
             {!small && group.icon}
             <span>{group.title}</span>
+            {isNewLink(group, today) && <NewBadge />}
           </SidebarGroupLink>
         </SidebarGroupItem>
       )}
@@ -173,6 +182,7 @@ function NavCollapsibleItem({
   small?: boolean
 }) {
   const pathname = usePathname()
+  const today = useToday()
   const allGroupLinks = useMemo(() => group.links.flat(), [group.links])
   const isAnyLinkActive = allGroupLinks.some((link) =>
     isLinkActive({ href: link.href, pathname, exact: link.exactMatch }),
@@ -195,8 +205,8 @@ function NavCollapsibleItem({
           covers the whole row. */}
       <div
         className={cn(
-          'group flex items-center gap-0.5 p-1.5 max-lg:relative',
-          small && 'h-6 py-1 max-lg:h-8',
+          'group flex h-8 items-center gap-0.5 p-1.5 max-lg:relative',
+          small && 'h-6 py-1 max-lg:h-7',
         )}
         data-active={isGroupActive}
         data-state={open ? 'open' : 'closed'}
@@ -227,6 +237,9 @@ function NavCollapsibleItem({
             )}
           />
         </CollapsibleTrigger>
+        {!open && allGroupLinks.some((link) => isNewLink(link, today)) && (
+          <NewDot />
+        )}
       </div>
       <CollapsibleContent>
         <SidebarGroupSub>
@@ -256,10 +269,19 @@ function NavCollapsibleItem({
                       onClick={closeMobileSidebar}
                     >
                       <span className="leading-tight">{item.title}</span>
+                      {isNewLink(item, today) && (
+                        <NewBadge
+                          selected={isLinkActive({
+                            href: item.href,
+                            pathname,
+                            exact: item.exactMatch,
+                          })}
+                        />
+                      )}
                     </SidebarGroupSubButton>
                   )}
                   {item.subLinks && item.subLinks.length > 0 && (
-                    <SidebarGroupSub className="mt-1 mb-1.5 gap-2">
+                    <SidebarGroupSub className="mt-1 mb-1.5 gap-2 max-lg:my-0 max-lg:gap-0">
                       {item.subLinks.map((subItem) => (
                         <SidebarGroupSubLink
                           key={subItem.title}

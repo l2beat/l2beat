@@ -216,6 +216,7 @@
           "eth:0xC00d88Eb202869FF412F95811AA95D55cB3B9d47",
           "eth:0xd1E15028fe575AD2D8F6d7bd1CB22589dFA68fbe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x3be3c90e007f4d0a1f02ef5fe64699655b7211315187afc367459112ba0aef1c",
         "getChainId": 1,
@@ -250,6 +251,7 @@
           "eth:0x7015251A3D3F5A517072FA4a01FCc028aad9A5b1",
           "eth:0xcd2BD074bBd6433b9D46006483e06fe98127A93A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x51f54c5be7329c627b70ce9af4c85d94a386f7e6439eec5ee952cf060da89cba",
         "getChainId": 1,
@@ -405,6 +407,7 @@
           "eth:0x2381D617547521a633022F12fbFd35F4128F0d06",
           "eth:0xa31d8CDDf0D931Dfda2C9D03E35bd8b5d3A6aEC9"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x2c8292d62d127dd93ca03a6cfd8c354cba2d4780544e257f092b7c5896511e18",
         "getChainId": 1,
@@ -475,6 +478,7 @@
       "sinceBlock": 21414662,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -546,6 +550,7 @@
           "eth:0xDfA1C539cAb9376bC2eCcA795BC797EDC196dC1F",
           "eth:0xfF57AA0CC7A727FF219673Cf329C05945685c0f2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x18b2b353c8901459d348ace0408b9fc590f34574e9e2da585926b1a7125e8417",
         "getChainId": 1,

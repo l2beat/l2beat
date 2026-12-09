@@ -1,7 +1,7 @@
 import { assert, UnixTime } from '@l2beat/shared-pure'
-import type { Indexer } from '@l2beat/uif'
 import { DailyIndexer } from '../../tools/DailyIndexer'
 import { HourlyIndexer } from '../../tools/HourlyIndexer'
+import type { Indexer } from '../../tools/uif/Indexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { PrivacyAnonymitySetIndexer } from './indexers/PrivacyAnonymitySetIndexer'
@@ -11,6 +11,7 @@ import { PrivacyPriceIndexer } from './indexers/PrivacyPriceIndexer'
 import { PrivacyRelayerActivityIndexer } from './indexers/PrivacyRelayerActivityIndexer'
 import { StarknetPrivacyAnonymitySetIndexer } from './indexers/StarknetPrivacyAnonymitySetIndexer'
 import { StarknetPrivacyFlowIndexer } from './indexers/StarknetPrivacyFlowIndexer'
+import { createLivePrivacyFlowsLoop } from './live/createLivePrivacyFlowsLoop'
 import { PrivacyRelayerSampler } from './PrivacyRelayerSampler'
 import { RailgunBroadcasterProvider } from './railgun/RailgunBroadcasterProvider'
 import type {
@@ -311,6 +312,10 @@ export function createPrivacyModule({
         )
       : undefined
 
+  const liveFlowsLoop = config.privacy.liveFlows
+    ? createLivePrivacyFlowsLoop(config.privacy, db, providers, logger)
+    : undefined
+
   logger.info('Privacy config loaded', {
     projects: config.privacy.projects.length,
     flowConfigs: config.privacy.flowConfigs.length,
@@ -322,6 +327,7 @@ export function createPrivacyModule({
     relayerSampleConfigs: config.privacy.relayerSampleConfigs.length,
     priceConfigs: config.privacy.priceConfigs.length,
     chains: config.privacy.chains.length,
+    liveFlows: config.privacy.liveFlows,
   })
 
   const hasOnchainIndexers = priceIndexer !== undefined || indexers.length > 0
@@ -339,6 +345,7 @@ export function createPrivacyModule({
         }
       }
       sampler?.start()
+      liveFlowsLoop?.start()
     },
   }
 }

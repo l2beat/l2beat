@@ -1,6 +1,6 @@
 {
   "name": "shared-polygon-cdk",
-  "timestamp": 1795438713,
+  "timestamp": 1796303838,
   "configHash": "0x504f8be898964f9148cad516eee7e8258168a30610b954f89a026a9b4dc19f12",
   "entries": [
     {
@@ -19,6 +19,7 @@
       "sinceBlock": 22590744,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
         "VERSION": "v5.0.0"
       },
@@ -230,6 +231,11 @@
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
+      "address": "eth:0x0Acac1D1c7536378542ca783d7FcaF37348A378d",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "SharedProxyAdmin",
       "address": "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A",
       "type": "Contract",
@@ -250,6 +256,11 @@
       "implementationNames": {
         "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": "ProxyAdmin"
       }
+    },
+    {
+      "address": "eth:0x14E7737b48D7783d551C5cf516a6B65f309d3741",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "address": "eth:0x20A53dCb196cD2bcc14Ece01F358f1C849aA51dE",
@@ -294,12 +305,13 @@
           "eth:0x21618593F7147235aC8D511d68A547C935F9d417",
           "eth:0xFd6F4310817fCa819Fc59671DEFFad218136d56A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xd8cfae7b548133655e0a54436471b813794d3d208ff7a47b740e06ea90b3d0b8",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "5 of 9 (56%)",
-        "nonce": 108,
+        "nonce": 110,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -355,7 +367,7 @@
         "gasTokenMetadata": "0x",
         "gasTokenNetwork": 0,
         "getProxiedTokensManager": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
-        "getRoot": "0x65c20014429bd30610f596a677d49bb1a0fb8555fd0d709acbfff42a12fa52a4",
+        "getRoot": "0xe14e5d5722e178bf8b7ec8b0367559f5392ef0f52f8289a08ecae99e4a9e782a",
         "getWrappedTokenBridgeImplementation": "eth:0x83D7B775de608e6e5566E86a307AE65548F341F4",
         "globalExitRootManager": "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb",
         "isEmergencyState": false,
@@ -434,6 +446,7 @@
           "eth:0x9F7dfAb2222A473284205cdDF08a677726d786A0",
           "eth:0x21887c89368bf918346c62460e0c339113801C28"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x33ea3e28c0dfd2e84cb64bd76585cb4f6ed8e2e6f5fe17293c8c09fa01db36d7",
         "getChainId": 1,
@@ -608,10 +621,10 @@
         ],
         "emergencyStateCount": 1,
         "getBatchFee": "100000000000000000",
-        "getRollupExitRoot": "0xe12d33420a244e0c53f1d8b314d9e65b6b5c793cbb4541b9105b9480426c9ecf",
+        "getRollupExitRoot": "0x374e50eb48a0880e594a61470d5c427f8f66859cc35563c16c16029dfbca2cdb",
         "globalExitRootManager": "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb",
         "isEmergencyState": false,
-        "lastAggregationTimestamp": 1795436963,
+        "lastAggregationTimestamp": 1796303531,
         "lastDeactivatedEmergencyStateTimestamp": 1711323791,
         "pessimisticProofSenders": [
           14, 17, 18, 19, 20, 3, 21, 22, 23, 7, 24, 26, 1, 16, 28, 10, 29, 30,
@@ -972,7 +985,7 @@
             "verifier": "eth:0xE00a3cBFC45241b33c0A44C78e26168CBc55EC63",
             "forkID": 12,
             "rollupVerifierType": 1,
-            "obsolete": false,
+            "obsolete": true,
             "programVKey": "0x0062c685702e0582d900f3a19521270c92a58e2588230c4a5cf3b45103f4a512"
           },
           {
@@ -980,7 +993,7 @@
             "verifier": "eth:0xE00a3cBFC45241b33c0A44C78e26168CBc55EC63",
             "forkID": 12,
             "rollupVerifierType": 1,
-            "obsolete": false,
+            "obsolete": true,
             "programVKey": "0x00dc9aac973a839dc15373ccf3aa0b0d503c1142ceb7d99b0c4fcc4a5c3ad09f"
           },
           {
@@ -988,7 +1001,7 @@
             "verifier": "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459",
             "forkID": 12,
             "rollupVerifierType": 1,
-            "obsolete": false,
+            "obsolete": true,
             "programVKey": "0x00eff0b6998df46ec388bb305618089ae3dc74e513e7676b2e1909694f49cc30"
           },
           {
@@ -1103,9 +1116,9 @@
         ],
         "$upgradeCount": 5,
         "bridgeAddress": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
-        "depositCount": 125514,
+        "depositCount": 126127,
         "GER_VERSION": "v1.0.0",
-        "getRoot": "0x5ad0a0ebd91bda63f5f13fdffaf869995f10ca4c2ef0b507e6240c824cf78386",
+        "getRoot": "0x1e31bedb19a1e8bd658adbafabcc710006a370eb149b1e49e8b52fb22eb7bffa",
         "rollupManager": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
         "version": "v1.0.0"
       },
@@ -1151,6 +1164,7 @@
       "sinceBlock": 24878258,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
         "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
@@ -1177,29 +1191,26 @@
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
+          "eth:0x0Acac1D1c7536378542ca783d7FcaF37348A378d",
           "eth:0x516eEcfb38aA308c5f1878497108c7d054fd46B7",
           "eth:0x3038B4DBf022E80169b2A068290d4a3A8b87D3b5",
-          "eth:0xD9478f759a13Bfa1d9dAB3cDF5ff0C099d5EfCFC",
+          "eth:0x14E7737b48D7783d551C5cf516a6B65f309d3741",
           "eth:0xEB5EeE1F1650b821E0d3a87C1341d85b3a16EA72",
           "eth:0xFd6F4310817fCa819Fc59671DEFFad218136d56A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x771bc24f4d160e0eb868dd1295227792c9121e52ca89c5940d820985422c484e",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 34,
+        "multisigThreshold": "3 of 6 (50%)",
+        "nonce": 35,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
         "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": "GnosisSafeProxy",
         "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552": "GnosisSafe"
       }
-    },
-    {
-      "address": "eth:0xD9478f759a13Bfa1d9dAB3cDF5ff0C099d5EfCFC",
-      "type": "EOA",
-      "proxyType": "EOA"
     },
     {
       "address": "eth:0xdFEd8373695a7b3DaF268CF91e71f6a7024A56Da",
@@ -2512,8 +2523,8 @@
     "polygon-cdk/Timelock": "0x912e0b3e5542c8cc2ffbcac035a6d878b98e5b14a42752b865082a01a48466f9",
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26477985 },
-  "permissionsConfigHash": "0x81bd6bccbbe0d06d77a8b51dac217ddd429fe2fa23d9ae978c0f5213a8748d99",
+  "usedBlockNumbers": { "ethereum": 26549858 },
+  "permissionsConfigHash": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c",
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
       "directlyReceivedPermissions": [

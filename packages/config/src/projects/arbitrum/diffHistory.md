@@ -1,3 +1,166 @@
+Generated with discovered.json: 0x1fa7e66ccc3c353792d98ecd1ccab8f4249d8fe8
+
+# Diff at Mon, 07 Dec 2026 10:10:13 GMT:
+
+- id: 1732b89c
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract SequencerInbox (eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
+```diff
+    contract L1ArbitrumToken (eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1) [N/A] {
+    +++ description: The ARB token on Ethereum. The L1ARBGateway burns it on deposits to Arbitrum One and mints it on withdrawals.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Arbitrum Multisig 1 (eth:0xd0FDA6925f502a3a94986dfe7C92FE19EBbD679B) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Arbitrum Security Council (eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85) [orbitstack/SecurityCouncil] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xba5cc10f24150d8514672b5a5ae8b2d2d13823d7
+
+# Diff at Thu, 03 Dec 2026 12:03:34 GMT:
+
+- id: d60f4014
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299413
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     OffchainLabs/arbitrum-docs:public/audit-reports/2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.pdf: {"sha":"4e93ced017a5e642611329f146f9e5b881d7d256","size":4007281}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2022_03_14_trail_of_bits_security_audit_nitro_1_of_2.pdf: {"sha":"0238370fe50a217c0a56b4fb8661ae5a8e412383","size":1560717}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2022_10_22_trail_of_bits_security_audit_nitro_2_of_2.pdf: {"sha":"06a0516928c3b6a8a9266be198727bbf97595c42","size":1120696}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.pdf: {"sha":"4c62ab4a17284981764314203b84a9fdd20a9c08","size":1110694}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2023_08_02_trail_of_bits_security_audit_challenge_protocol_v2.pdf: {"sha":"30a4f615765f0cd884ee670a8235ac4bb8e415f5","size":1688585}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_03_18_trail_of_bits_security_audit_l1_l3_teleporter.pdf: {"sha":"3a7c30b06691ea5171c5b3411d528b245467791e","size":858357}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_05_02_trail_of_bits_security_audit_bold_delay_buffer.pdf: {"sha":"21290f4b5e5822e01fa6fdfbf8c580ba6c024d27","size":931292}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_06_10_trail_of_bits_security_audit_stylus.pdf: {"sha":"66c10c6cce96eb96bef2dcf6eec30b33512ff8ba","size":1997668}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_06_17_code4rena_security_audit_arbos30_nitro_upgrade.pdf: {"sha":"8e9ee209d22b8c0191251aa3242704a7ca1f768a","size":1244671}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_06_24_consensys_diligence_security_audit_nitro_contracts.pdf: {"sha":"7fb9bc8f611dfd48d468ae08f29733152786c8c1","size":3087329}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_07_26_trail_of_bits_security_audit_arbos30_nitro_upgrade.pdf: {"sha":"39f9ead05d4f4bba93e00d126dece512b19636da","size":949296}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_07_26_trail_of_bits_security_audit_arbos_31.pdf: {"sha":"bac957e526c24b1217d7b57d6b567a25330957ce","size":847178}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_08_01_trail_of_bits_security_audit_custom_fee_token.pdf: {"sha":"ac139aa9ed07f67127f0f500b9aae575fcda4ec6","size":971227}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_08_05_trail_of_bits_security_audit_bold_and_dac_rewards_updates.pdf: {"sha":"229adf860e8c9c3dbc8592b73d1985a99827c95d","size":893589}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_08_20_chainsecurity_security_audit_nova_fee_router_update_arbos_31.pdf: {"sha":"c591263ea0c95904c86a7e44dd60e2dbe11d10c4","size":913209}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_08_29_trail_of_bits_security_audit_orbit_and_governance_upgrade_actions_v2_1.pdf: {"sha":"a86600fb1852956bb8e284ac5fb6b4dee52efdf1","size":589818}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_08_29_trail_of_bits_security_audit_usdc_custom_gateway_and_arbos_upgrade_at_timestamp_action.pdf: {"sha":"32c42dc8a102dda847fe691023e6978ea30f79fa","size":848405}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_09_05_open_zeppelin_security_audit_stylus_rust_sdk.pdf: {"sha":"c5922774998d3abefb955d6273d3e260be016b30","size":442789}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_09_25_trail_of_bits_security_audit_timeboost_auction_contracts.pdf: {"sha":"6808e5657e8e832774f0bddd562f2f668e8881ea","size":735729}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_10_07_trail_of_bits_security_audit_bold_optimized_history_commitments.pdf: {"sha":"f7253df16a2d8cad1ff3370183a12bb1af6b5c46","size":914118}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_10_23_trail_of_bits_security_audit_arbos32_emergency_fixes.pdf: {"sha":"358b77c5bca32951d33b70ae99157098f7edec62","size":589646}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_10_30_trail_of_bits_security_audit_nitro_contracts_with_bold.pdf: {"sha":"5effdd721803d5ec04a84c5d1a429e3128a9084c","size":537355}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2024_12_26_trail_of_bits_bold_fixes_security_review.pdf: {"sha":"0f9568c1e36f721500bfd6215f7935606ee0d3e1","size":661194}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_02_02_trail_of_bits_custom_fee_erc20_bridge_security_review.pdf: {"sha":"dce97e554b1b42e432b4cb94ea6d0e4e527ff5c8","size":913379}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_02_14_trail_of_bits_custom_fee_token_exchange_rate_security_review.pdf: {"sha":"35a3af36a3d3cf1f362faefe7f9ce1e1ec03485c","size":854389}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_02_14_trail_of_bits_geth_14_4_security_review.pdf: {"sha":"566f05fbfb6448482cc4de8d8bb1c088e86dfb89","size":856492}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_02_28_trail_of_bits_disable_gateway_action_security_review.pdf: {"sha":"afa3f59f0cf7cbbc46d36775e4703e3ce91b1c23","size":834320}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_02_28_trail_of_bits_security_council_rotation_security_review.pdf: {"sha":"1048694cb7d78986a6f3488c96bcf2026cd1c2df","size":920680}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_03_11_trail_of_bits_sequencer_liveness_security_review.pdf: {"sha":"9538226a6cf2f2996ebbd223bd0cbcd74a779c85","size":972979}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_04_18_trail_of_bits_reward_distributor_fixes_security_review.pdf: {"sha":"2fe23cbae26861992b3d3521a2eacad0a65230c7","size":878687}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_05_06_trail_of_bits_arbos_40_nitro_summary_report.pdf: {"sha":"4f0b6aa31059ca1083e9aa92603c9c24f930be85","size":1123781}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_06_02_trail_of_bits_block_hash_pusher_security_review.pdf: {"sha":"9598a8d37d7b42e8f75934a0ee82906138402072","size":878538}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_06_02_trail_of_bits_mint_burn_precompile_security_review.pdf: {"sha":"bd4deaba2ce890007f59be89ae5866898371b593","size":1120211}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_07_30_trail_of_bits_upgrade_executor_report.pdf: {"sha":"b43de999d7d6f1150fd91bcd20ffa4bbf3f4999e","size":868987}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_09_15_trail_of_bits_security_council_update_code_review_summary_report_with_fix_review.pdf: {"sha":"b46292459fb825b80414a6116a4e62dc87cc432e","size":1081070}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_12_01_trail_of_bits_arbos_50_and_51_security_review.pdf: {"sha":"2f68748efe0e69537fdeae87b914e123f7b46c84","size":880747}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_12_01_trail_of_bits_genesis_file_generator_security_review.pdf: {"sha":"6e83e08c9eab819e2260d6ec024934599714375f","size":731249}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_12_10_open_zeppelin_stylus_sdk_v0_10_audit.pdf: {"sha":"25b9e45d0e40dc0d77aca3a8b19e101c3358a18f","size":329652}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2025_12_19_open_zeppelin_stylus_sdk_pull_request_370_audit.pdf: {"sha":"53cbe14bfeabf07543253fc6989bf7dea2f42f4e","size":127799}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_01_12_trail_of_bits_nitro_external_da_security_review.pdf: {"sha":"432a1820645cb2f8e3b8dd9ae81ac32f96080542","size":750421}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_02_18_trail_of_bits_arbitrum_quorum_changes_with_feb_extension_security_review.pdf: {"sha":"f10ee8618868694ad83079dbc7cb101551b5c918","size":640552}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_06_16_trail_of_bits_security_audit_reward_distributor_fixes_summary_report.pdf: {"sha":"47249405a2f18c70ff57498f5f7e8cdb1d622ce1","size":855422}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_07_10_trail_of_bits_arbitrum_arbos_60_61_code_review_final_comprehensive_report.pdf: {"sha":"8deb65c19fe5c996b8024405d7f5b51ae2e9f1bd","size":1218449}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_07_31_sequencer_feed_ticketing_summary_report.pdf: {"sha":"4636b5bb8543b37bb5da6ed18d5c78457bb611ff","size":782130}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_07_31_trail_of_bits_arbitrum_upgrade_action_contract_summary_report.pdf: {"sha":"328796748bd4b617f04b7a06cd81ceabbaf9cbf1","size":744453}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_08_07_trail_of_bits_yield_bearing_bridge_summary_report_with_fix_review.pdf: {"sha":"104c43f68a2c775277af52824e89fab2b6e252c6","size":976240}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_08_14_trail_of_bits_tip_collection_toggler_final_summary_report.pdf: {"sha":"259f8265efe1704ff4c83674d0820c3041890b49","size":745580}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_09_15_trail_of_bits_osp_soundness_guard_summary_report.pdf: {"sha":"fe478c603badc46b5971160b514680463ae234d7","size":854417}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_10_19_trail_of_bits_glamsterdam_gas_parameters_summary_report.pdf: {"sha":"3b67925b437790124f917aef3089d59c947e644e","size":509783}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_11_06_trail_of_bits_stylus_permissioned_deployer_summary_report.pdf: {"sha":"a47b98e8094b3dff1f510f24e69a56b500987290","size":598910}
++     OffchainLabs/arbitrum-docs:public/audit-reports/2026_11_12_trail_of_bits_l1_voting_system_summary_report.pdf: {"sha":"78e18fbc48f129c31aa8616856280aa03985e76f","size":911329}
+    }
+```
+
+# Diff at Tue, 01 Dec 2026 21:51:36 GMT:
+
+- id: b0ebd20b
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1793982728
+- current timestamp: 1796161680
+
+## Description
+
+L1Timelock: scheduled the [Constitutional AIP: Update Arbitrum One and Nova L1-Pricing Parameters for Ethereum Glamsterdam](https://forum.arbitrum.foundation/t/constitutional-aip-update-arbitrum-one-and-nova-l1-pricing-parameters-for-ethereum-glamsterdam/31555). It sets `parentGasFloorPerToken` 10 → 16 and `perBatchGasCharge` 210,000 → 480,000 on Arbitrum One and Nova. A gate action reverts the batch until Glamsterdam is live on Ethereum.
+
+## Watched changes
+
+```diff
+    contract L1Timelock (eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49) [orbitstack/Timelock] {
+    +++ description: A timelock with access control. The current minimum delay is 3d. Proposals that passed their minimum delay can be executed by the anyone.
+      values.scheduledTransactions.146:
++        {"id":"0xa51f6f9b88ae66e1d2796192ddf00a07794f9dbadf20719c4b0f6c093a17f211","decoded":{"chain":"ethereum","contractName":"GlamsterdamForkGateAction","function":"perform","inputs":[],"address":"eth:0x3DC0938200AD42Cf0650ba98Bb368D09e98E8F5E","calldata":"0xb147f40c","executor":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"},"raw":{"target":"eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd","value":0,"data":"0x1cff79cd0000000000000000000000003dc0938200ad42cf0650ba98bb368d09e98e8f5e00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000004b147f40c00000000000000000000000000000000000000000000000000000000","delay":259200}}
+      values.scheduledTransactions.147:
++        {"id":"0xa51f6f9b88ae66e1d2796192ddf00a07794f9dbadf20719c4b0f6c093a17f211","decoded":{"chain":"arbitrum","contractName":"SetGlamsterdamGasParamsAction","function":"perform","inputs":[],"address":"arb1:0x9d084D83BA4d3FAF2aA475A11fBee2D275F965a5","calldata":"0xb147f40c","executor":"eth:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827","inboxOnEthereum":"eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f"},"raw":{"target":"eth:0xa723C008e76E379c55599D2E4d93879BeaFDa79C","value":0,"data":"0x0000000000000000000000004dbd4fc535ac27206064b68ffcf827b0a60bab3f000000000000000000000000cf57572261c7c2bcf21ffd220ea7d1a27d40a82700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000841cff79cd0000000000000000000000009d084d83ba4d3faf2aa475a11fbee2d275f965a500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000004b147f40c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","delay":259200}}
+      values.scheduledTransactions.148:
++        {"id":"0xa51f6f9b88ae66e1d2796192ddf00a07794f9dbadf20719c4b0f6c093a17f211","decoded":{"chain":"nova","address":"eth:0x9d084D83BA4d3FAF2aA475A11fBee2D275F965a5","calldata":"0xb147f40c","executor":"eth:0x86a02dD71363c440b21F4c0E5B2Ad01Ffe1A7482","inboxOnEthereum":"eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949"},"raw":{"target":"eth:0xa723C008e76E379c55599D2E4d93879BeaFDa79C","value":0,"data":"0x000000000000000000000000c4448b71118c9071bcb9734a0eac55d18a15394900000000000000000000000086a02dd71363c440b21f4c0e5b2ad01ffe1a748200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000841cff79cd0000000000000000000000009d084d83ba4d3faf2aa475a11fbee2d275f965a500000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000004b147f40c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","delay":259200}}
+    }
+```
+
 Generated with discovered.json: 0x26d0ad8e1408338a03daa4ba290e79e2eeadfeb5
 
 # Diff at Fri, 06 Nov 2026 16:33:36 GMT:

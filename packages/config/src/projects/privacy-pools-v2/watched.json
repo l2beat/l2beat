@@ -1,0 +1,16 @@
+{
+  "timestamp": 1796299419,
+  "configHash": "0xa6ba9410b8d4118d2885af843cad515b39204ef692a030f10ca336b90a8c7daa",
+  "values": {
+    "audits": {
+      "0xbow-io/privacy-pools-v2-monorepo:audits/2026-08-auditware.md": {
+        "sha": "6b3fced916fc622b37b1c4c7688127171fc2e5aa",
+        "size": 10821
+      },
+      "0xbow-io/privacy-pools-v2-monorepo:audits/2026-09-consensys-diligence.md": {
+        "sha": "733d08603c1b6731fbd10fd9151dfd3324586a7d",
+        "size": 669321
+      }
+    }
+  }
+}

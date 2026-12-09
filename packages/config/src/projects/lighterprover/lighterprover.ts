@@ -94,18 +94,20 @@ export const lighterprover: BaseProject = {
           'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined.',
       },
       {
-        hash: '0xa29ec4d3bd2bd13606a2504774017527b16f8e107649e09389e817da1ad205a2',
+        hash: '0xfad2616cae1388669be9a1a043a5eedee65413296c0bdb23ed26cb562068f94c',
         name: 'Lighter on Robinhood verifier',
         proofSystem: ZK_CATALOG_TAGS.Plonk.Gnark,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(
               'robinhood',
-              '0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4',
+              '0xE0B8C532B3E7186d7c1305E396925449024114D8',
             ),
           },
         ],
         verificationStatus: 'notVerified',
+        verificationSteps:
+          'The sources for the verifier circuits are not published and thus the verifier cannot be independently regenerated.',
         description:
           'Custom verifier ID: SHA256 hash of all VK_... values from the smart contract, abi packed in the same order they are defined.',
       },

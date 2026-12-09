@@ -124,6 +124,31 @@ export const searchBarPages = withIndex([
         },
       ]
     : []),
+  ...(env.CLIENT_SIDE_GAS_FEES_PAGE
+    ? [
+        {
+          category: 'other' as const,
+          name: 'Gas fees',
+          href: '/gas-fees',
+          tags: ['pages', 'gas', 'fees', 'costs', 'transaction', 'tips'],
+        },
+        {
+          category: 'other' as const,
+          name: 'How much did I overpay?',
+          href: '/gas-fees/overpay',
+          tags: [
+            'pages',
+            'gas',
+            'fees',
+            'tips',
+            'overpay',
+            'address',
+            'ens',
+            'gwei',
+          ],
+        },
+      ]
+    : []),
   {
     category: 'zkCatalog',
     name: 'ZK Catalog',

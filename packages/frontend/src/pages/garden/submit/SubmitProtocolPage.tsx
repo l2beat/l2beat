@@ -2,9 +2,9 @@ import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { GardenPageHeader } from '../components/GardenPageHeader'
 import { PlotBackground } from './assets/PlotBackground'
-import { ClosingSection } from './components/ClosingSection'
-import { HeroSection } from './components/HeroSection'
 import { ProcessSection } from './components/ProcessSection'
+import { SubmitLead } from './components/SubmitLead'
+import { SubmitSection } from './components/SubmitSection'
 
 export function SubmitProtocolPage(props: AppLayoutProps) {
   return (
@@ -13,9 +13,9 @@ export function SubmitProtocolPage(props: AppLayoutProps) {
         <div className="flex grow flex-col pb-24">
           <GardenPageHeader title="Submit your protocol" />
           <main>
-            <HeroSection />
+            <SubmitLead />
             <ProcessSection />
-            <ClosingSection />
+            <SubmitSection />
           </main>
         </div>
       </SideNavLayout>

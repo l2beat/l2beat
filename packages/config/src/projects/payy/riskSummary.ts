@@ -13,7 +13,7 @@ export const payyRiskSummary = definePrivacyRisks({
   privacy: [
     {
       text: "anyone with Payy's block data follows which notes fund which, from a deposit address to a withdrawal address.",
-      see: ['publicObserver'],
+      see: ['publicObserver', 'futureAdversary'],
     },
     {
       text: 'a path without splits or merges reveals every amount between a deposit and a withdrawal.',
@@ -26,10 +26,6 @@ export const payyRiskSummary = definePrivacyRisks({
     {
       text: "Payy's backend, which ties each wallet to its KYC record, deposit address and notes, leaks or uses this data.",
       see: ['privilegedInsider'],
-    },
-    {
-      text: 'elliptic-curve cryptography is broken, which may open the public per-transaction proofs that lack zero knowledge.',
-      see: ['futureAdversary'],
     },
   ],
 })

@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { Retries, type RetryStrategy } from '@l2beat/uif'
+import { Retries, type RetryStrategy } from '../../tools/uif/Retries'
 
 /**
  * The days a daily indexer stores next, as their starts: those that end after

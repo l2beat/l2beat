@@ -17,7 +17,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807291,
       "sinceBlock": 25595233,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x04864a507102C7c63Cc6d798Afc4d1fE3eB05131": "SwapGroth16VerifierEVM2x2x1"
       }
@@ -62,7 +65,7 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784186879,
       "sinceBlock": 25543732,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0x07BecBAE072343c08F1cbf0F3Ab682E5873a1026": ""
       },
@@ -97,7 +100,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807519,
       "sinceBlock": 25595251,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x0B9efB1e28a570fb930432d542f4Ee5332dc7b11": "SwapGroth16VerifierEVM3x6x1"
       }
@@ -141,7 +147,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807447,
       "sinceBlock": 25595245,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x14eBe78aE7Cf7e4EED6dF7eb837C29e17F376cab": "SwapGroth16VerifierEVM3x2x1"
       }
@@ -160,7 +169,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807219,
       "sinceBlock": 25595227,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x2592E6C9e5A493598bd29FeC0CDdCeD99227D0B6": "SwapGroth16VerifierEVM1x6x1"
       }
@@ -233,7 +245,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287223,
       "sinceBlock": 25801175,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x2cd65aC8E4bF2Ac3d21fDb0b9330CF6233b1Ca4d": "mainEVMCircuit1x2x1v4"
       }
@@ -341,6 +356,7 @@
           "eth:0x6c7Fc304cb917Dd1f6De827Be3dbFfcC4E996Fd7",
           "eth:0x091418cb7d5B2cA6B3b63BFE7bd624220DcAdabD"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x3d03ab0820063f13765b55d1c1289b5836cb95483fadb79b0df0d429188161a3",
         "getChainId": 1,
@@ -368,7 +384,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787288171,
       "sinceBlock": 25801254,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x54828b631Df9F0D804b1A316d8cEBcF1773b4484": "mainEVMCircuit2x2x2v4"
       }
@@ -414,7 +433,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287451,
       "sinceBlock": 25801194,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x637b83147535231a4488d472490226dF69AB0408": "mainEVMCircuit2x6x1v4"
       }
@@ -433,7 +455,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287379,
       "sinceBlock": 25801188,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x64489e6F9C2b0767d7b57CD4c896EcAa4E98eA61": "mainEVMCircuit2x2x1v4"
       }
@@ -559,7 +584,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787288015,
       "sinceBlock": 25801241,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x6Fc16639da7bd937E283eE8d460D4DbB57fBAB79": "mainEVMCircuit1x2x2v4"
       }
@@ -625,6 +653,8 @@
             ["eth:0x285bcC755f7c78959fCC73C485a01340CeF365d9"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "eip712Domain": {
           "fields": "0x0f",
@@ -995,7 +1025,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287295,
       "sinceBlock": 25801181,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x7DEDDE9C37c81a6d30D3934933b73B8E42DeB14D": "mainEVMCircuit1x6x1v4"
       }
@@ -1014,7 +1047,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807363,
       "sinceBlock": 25595239,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x8391788640Bc7002A97ab218C899D6567C3114E7": "SwapGroth16VerifierEVM2x6x1"
       }
@@ -1033,7 +1069,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287871,
       "sinceBlock": 25801229,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x843cA657cE751A0B5aD601deC214953e9E7E155F": "mainEVMCircuit5x2x1v4"
       }
@@ -1052,7 +1091,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287943,
       "sinceBlock": 25801235,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x846D2B3b5cc5B6AA94a0b4ca9814EA2a353570a9": "mainEVMCircuit5x6x1v4"
       }
@@ -1179,7 +1221,10 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784807123,
       "sinceBlock": 25595219,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xa7997B7b18BB23b32a4f6c6074B0FBFA0b7e17E5": "SwapGroth16VerifierEVM1x2x1"
       }
@@ -1198,7 +1243,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287799,
       "sinceBlock": 25801223,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xA8d3E41A1531dC002B51F00afdC6FAFe7BD5cAB7": "mainEVMCircuit4x6x1v4"
       }
@@ -1216,7 +1264,7 @@
       "deployerAddress": "eth:0x0a0e05B6375a61D345173d90Cf7c8bd81E76445c",
       "sinceTimestamp": 1784186843,
       "sinceBlock": 25543729,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0xAEfBA46bbfE44943a36AE42F15EBc8D22Af4C1c9": ""
       },
@@ -1241,7 +1289,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787288339,
       "sinceBlock": 25801268,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xb1c3C21f4DCc7d95B3D514f4Fd5A70C89016dE8c": "mainEVMCircuitMin0v4"
       }
@@ -1261,6 +1312,8 @@
       "sinceBlock": 25543870,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "emporium": "eth:0x795884e56c58D4fF1B26Eb1494F39FcfB38917a1"
       },
       "implementationNames": {
@@ -1301,6 +1354,8 @@
             ["eth:0x056603249c6dBb72BCF0946cf5A192aEAC1bf321"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "hinkal": "eth:0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4",
         "hinkalHelper": "eth:0x65BA6e273f2f829B6eD14E064D97811580E2b607",
@@ -1358,7 +1413,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787288099,
       "sinceBlock": 25801248,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xc0291cCc4e8E86C88106B4ABb194812C7191fc4A": "mainEVMCircuit1x6x2v4"
       }
@@ -1377,7 +1435,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787288243,
       "sinceBlock": 25801260,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xC3681c62468784b49BbdACe3bF5E50ED1b0163b0": "mainEVMCircuit2x6x2v4"
       }
@@ -1396,7 +1457,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287535,
       "sinceBlock": 25801201,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xCE6A76b544d7CcbD2dD5F649479304866810541E": "mainEVMCircuit3x2x1v4"
       }
@@ -1442,7 +1506,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287655,
       "sinceBlock": 25801211,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xdC93693a1Cd128b15094514EFe3C35F413D841a8": "mainEVMCircuit3x6x1v4"
       }
@@ -1520,7 +1587,10 @@
       "deployerAddress": "eth:0xb176a21D16760601534E42662Ca37F7Ae851fd5b",
       "sinceTimestamp": 1787287727,
       "sinceBlock": 25801217,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xE8405c68A5c0aFF32128FDe91a2f059D7fF4DC89": "mainEVMCircuit4x2x1v4"
       }
@@ -1671,6 +1741,7 @@
       "sinceBlock": 25801279,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "hinkalHelper": "eth:0x5f912cBBB7F14E4524faAe8559666e7C79227C1b",
         "owner": "eth:0xBdc77a0c69f13207aCB70a6981Cad60B4c1D1942",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",

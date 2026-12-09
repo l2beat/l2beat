@@ -1,5 +1,5 @@
 import { Env, getEnv } from '@l2beat/backend-tools'
-import type { Indexer } from '@l2beat/uif'
+import type { Indexer } from '../../tools/uif/Indexer'
 import { IndexerService } from '../../tools/uif/IndexerService'
 import type { ApplicationModule, ModuleDependencies } from '../types'
 import { BlockIndexer } from './BlockIndexer'
