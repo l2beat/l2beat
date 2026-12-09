@@ -24,6 +24,12 @@ export interface Method {
   contractName?: string
   selector: string
   signature?: string
+  /**
+   * Throws on calldata it cannot read, so the counter tries the next rule for
+   * the selector and reports the user operation when none reads it. A decoder
+   * that can read part of the calldata, as `defaultAbiCoder.decode` ignores
+   * bytes left over, has to check that it encodes back to the same bytes.
+   */
   count(calldata: string): Operation[]
 }
 

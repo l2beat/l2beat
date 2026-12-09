@@ -4,6 +4,7 @@ import type {
   inferRouterOutputs,
 } from '@trpc/server'
 import { router as createRouter } from '../../trpc/init'
+import type { ActivityTrpcRouter } from '../activity/trpc/router'
 import type { AppStateTrpcRouter } from '../app-state/trpc/router'
 import type { DataAvailabilityTrpcRouter } from '../data-availability/trpc/router'
 import type { InteropTrpcRouter } from '../interop/engine/dashboard/trpc/router'
@@ -20,7 +21,7 @@ type BackendManifest = readonly [
   TrpcContribution<'interop', InteropTrpcRouter>,
   TrpcContribution<'trackedTxs', TrackedTxsTrpcRouter>,
   TrpcContribution<'dataAvailability', DataAvailabilityTrpcRouter>,
-  // TrpcContribution<'activity', ActivityTrpcRouter>,
+  TrpcContribution<'activity', ActivityTrpcRouter>,
 ]
 
 type ContributionsToRouterMap<T extends readonly TrpcContribution[]> = {

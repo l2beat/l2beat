@@ -6,8 +6,10 @@ import type { EtherscanClient } from '../../third-party/EtherscanClient'
 import type { SignatureService } from '../decoder-module/domain/SignatureService'
 import { createUopsRouter } from './createUopsRouter'
 import { ChainService } from './domain/ChainService'
+import { countSystemTransactions } from './domain/countSystemTransactions'
 import { type KnownNames, loadKnownNames } from './domain/KnownNames'
 import { NameService } from './domain/NameService'
+import { RpcBlockClient } from './domain/RpcBlockClient'
 import { RpcCodeClient } from './domain/RpcCodeClient'
 import { RpcCounter } from './domain/RpcCounter'
 import { StarknetClient } from './domain/StarknetClient'
@@ -48,13 +50,18 @@ function createChainService(
   logger: Logger,
 ): ChainService {
   const { type, url } = chain.blockchainApi
+  const systemTransactions = countSystemTransactions(chain.adjustCount)
   if (type === 'starknet') {
-    return new ChainService(new StarknetClient(url), new StarknetCounter())
+    return new ChainService(
+      new StarknetClient(url),
+      new StarknetCounter(),
+      systemTransactions,
+    )
   }
 
   const callsPerMinute =
     chain.blockchainApi.callsPerMinute ?? RPC_CALLS_PER_MINUTE_DEFAULT
-  const blockClient = RpcClientCompat.create({
+  const rpc = RpcClientCompat.create({
     url,
     chain: chain.id,
     http: new HttpClient(),
@@ -82,5 +89,10 @@ function createChainService(
     contractClient,
     logger,
   )
-  return new ChainService(blockClient, new RpcCounter(), nameService)
+  return new ChainService(
+    new RpcBlockClient(rpc),
+    new RpcCounter(),
+    systemTransactions,
+    nameService,
+  )
 }

@@ -1,7 +1,7 @@
 import type { StarknetTransaction } from '@l2beat/shared/uops'
 import type { Block, Transaction } from '@l2beat/shared-pure'
-import type { CountedBlock, StatResults } from '../types'
-import { type Counter, getOperationsRatio } from './Counter'
+import type { CountedBlock } from '../types'
+import type { Counter } from './Counter'
 
 export class StarknetCounter implements Counter {
   countForBlock(block: Block): CountedBlock {
@@ -19,44 +19,6 @@ export class StarknetCounter implements Counter {
         }
       }),
     }
-  }
-
-  countForBlocks(blocks: Block[]): StatResults {
-    const results: StatResults = {
-      dateStart: new Date(),
-      dateEnd: new Date(),
-      numberOfTransactions: 0,
-      numberOfOperations: 0,
-      topBlocks: [],
-    }
-
-    for (const [i, block] of blocks.entries()) {
-      const countedBlock = this.countForBlock(block)
-
-      const uops = countedBlock.transactions.reduce(
-        (acc, tx) => acc + tx.operationsCount,
-        0,
-      )
-
-      if (i === 0) {
-        results.dateStart = new Date(block.timestamp * 1000)
-      }
-
-      results.dateEnd = new Date(block.timestamp * 1000)
-      results.numberOfTransactions += block.transactions.length
-      results.numberOfOperations += uops
-      results.topBlocks.push({
-        number: block.number,
-        ratio: getOperationsRatio(uops, block.transactions.length),
-      })
-    }
-
-    // get top ten only
-    results.topBlocks = results.topBlocks
-      .sort((a, b) => b.ratio - a.ratio)
-      .slice(0, 10)
-
-    return results
   }
 
   getOperationsCount(tx: StarknetTransaction, blockNumber: number): number {

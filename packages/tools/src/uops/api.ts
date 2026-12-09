@@ -1,25 +1,15 @@
 import type {
-  BlockRatio,
   CountedBlock,
   CountedOperation,
   CountedTransaction,
-  SmartAccountUsage,
-  Stats,
   UopsChainInfo,
 } from '@l2beat/tools-api/types'
 
 export type {
-  BlockRatio,
   CountedBlock,
   CountedOperation,
   CountedTransaction,
-  SmartAccountUsage,
   UopsChainInfo,
-}
-
-export type StatsBatch = Omit<Stats, 'dateStart' | 'dateEnd'> & {
-  dateStart: string
-  dateEnd: string
 }
 
 const baseUrl =
@@ -49,16 +39,14 @@ export async function getBlock(
   })) as CountedBlock
 }
 
-export async function getStats(
+export async function getTransactionBlockNumber(
   chainId: string,
-  count: number,
-  lastFetched: number | undefined,
-): Promise<StatsBatch> {
-  return (await post('/api/uops/stats', {
-    chainId,
-    count,
-    lastFetched,
-  })) as StatsBatch
+  hash: string,
+): Promise<number | null> {
+  const result = (await post('/api/uops/transaction', { chainId, hash })) as {
+    blockNumber: number | null
+  }
+  return result.blockNumber
 }
 
 async function post(path: string, body: unknown): Promise<unknown> {

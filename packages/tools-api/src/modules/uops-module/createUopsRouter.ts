@@ -5,8 +5,7 @@ import type { ChainService } from './domain/ChainService'
 import {
   BlockRequest,
   LatestRequest,
-  type Stats,
-  StatsRequest,
+  TransactionRequest,
   type UopsChain,
   type UopsChainInfo,
 } from './types'
@@ -72,22 +71,12 @@ export function createUopsRouter(
   )
 
   router.post(
-    '/api/uops/stats',
+    '/api/uops/transaction',
     express.json(),
-    chainEndpoint(StatsRequest, async (chainService, request) => {
-      const endBlock =
-        request.lastFetched !== undefined
-          ? request.lastFetched - 1
-          : await chainService.getBlockNumber()
-      const startBlock = Math.max(0, endBlock - request.count + 1)
-      const numberOfBlocks = endBlock - startBlock + 1
-      const results = await chainService.analyzeBlocks(
-        startBlock,
-        numberOfBlocks,
-      )
-      const stats: Stats = { startBlock, endBlock, numberOfBlocks, ...results }
-      return stats
-    }),
+    chainEndpoint(TransactionRequest, async (chainService, request) => ({
+      blockNumber:
+        (await chainService.getTransactionBlockNumber(request.hash)) ?? null,
+    })),
   )
 
   return router
