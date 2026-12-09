@@ -73,7 +73,7 @@ export function PostQuantumHeadline({
       <div className={LABEL}>Affected contracts</div>
       <div className="flex justify-center">
         <DonutChart
-          ariaLabel="Affected contracts by upgradeability"
+          ariaLabel="Affected contracts by the redeploys a fix needs"
           meta={chartMeta}
           data={KINDS.map((kind) => ({
             name: kind.label,

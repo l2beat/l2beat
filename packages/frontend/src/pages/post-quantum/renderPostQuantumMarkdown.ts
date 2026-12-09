@@ -15,13 +15,14 @@ import {
 import { formatTimestamp } from '~/utils/dates'
 import {
   POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_TVS_DISCLAIMER,
 } from './postQuantumConstants'
 
 const KIND_LABELS: Record<PostQuantumContractKind, string> = {
-  notUpgradeable: 'Not proxy-upgradeable',
-  upgradeable: 'Upgradeable',
+  notUpgradeable: POST_QUANTUM_KIND_LABELS.notUpgradeable,
+  upgradeable: POST_QUANTUM_KIND_LABELS.upgradeable,
   safe: 'Safe',
 }
 
@@ -50,8 +51,8 @@ export function renderPostQuantumMarkdown(
     `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
     `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
-    `- Not proxy-upgradeable: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}.`,
-    `- Upgradeable: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}.`,
+    `- ${POST_QUANTUM_KIND_LABELS.notUpgradeable}: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}.`,
+    `- ${POST_QUANTUM_KIND_LABELS.upgradeable}: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}.`,
     `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}.`,
     '',
     `${POST_QUANTUM_TVS_DISCLAIMER}.`,
@@ -79,7 +80,7 @@ export function renderPostQuantumMarkdown(
         '',
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         '',
-        '| Contract | Address | Cryptography | Upgradeability |',
+        '| Contract | Address | Cryptography | Fix |',
         '| --- | --- | --- | --- |',
       )
       for (const contract of project.contracts) {

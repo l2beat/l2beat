@@ -4,14 +4,15 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import type { PostQuantumContractGroup } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { cn } from '~/utils/cn'
 
 interface Group extends PostQuantumContractGroup {
   label: string
   upgradeable: boolean
 }
 
-/** Counts of contracts with a green check (can be upgraded in place) or a red
- *  cross (cannot). The names are in the tooltip, the first few of them. */
+/** Counts of contracts by what a fix takes, with a badge in the legend's colour.
+ *  The names are in the tooltip, the first few of them. */
 export function PostQuantumContractsCell({
   groups,
   empty,
@@ -30,7 +31,7 @@ export function PostQuantumContractsCell({
       <TooltipTrigger className="flex items-center gap-3">
         {shown.map((group) => (
           <span key={group.label} className="flex items-center gap-1.5">
-            <UpgradeabilityIcon upgradeable={group.upgradeable} />
+            <RedeploysBadge upgradeable={group.upgradeable} />
             <span className="font-bold">{group.count}</span>
             <span className="sr-only">{group.label}</span>
           </span>
@@ -55,23 +56,18 @@ function formatNames(group: PostQuantumContractGroup) {
   return group.names.join(', ') + (more > 0 ? ` +${more} more` : '')
 }
 
-function UpgradeabilityIcon({ upgradeable }: { upgradeable: boolean }) {
+/** A badge in the legend's colour with the redeploys a fix needs: 0 or ≥1.
+ *  No check or cross: neither kind is the better one as such. */
+function RedeploysBadge({ upgradeable }: { upgradeable: boolean }) {
   return (
-    <svg aria-hidden width="16" height="16" viewBox="0 0 16 16">
-      <circle
-        cx="8"
-        cy="8"
-        r="8"
-        className={upgradeable ? 'fill-positive' : 'fill-negative'}
-      />
-      <path
-        d={upgradeable ? 'M4.5 8.5l2.5 2.5 4.5-5' : 'M5 5l6 6M11 5l-6 6'}
-        className="stroke-surface-primary"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span
+      aria-hidden
+      className={cn(
+        'flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 font-bold text-primary-invert text-xs',
+        upgradeable ? 'bg-positive' : 'bg-negative',
+      )}
+    >
+      {upgradeable ? '0' : '≥1'}
+    </span>
   )
 }
