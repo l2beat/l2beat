@@ -9,9 +9,10 @@ import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { DataTable } from '../components/DataTable'
 import { ExpandableHeader, ExpandableRow } from '../components/ExpandableRow'
-import { InlineProse, ProjectIconsProvider } from '../components/InlineProse'
+import { InlineProse, ProjectPreviewsProvider } from '../components/InlineProse'
 import { SectionHeading } from '../components/SectionHeading'
 import { SourceLinks } from '../components/SourceLinks'
+import type { InternalProjectPreview } from '../content/projectLinks'
 import { formatCount, formatEventDate } from '../format'
 import { PAGE_SURFACE, READING_COLUMN } from '../layout'
 import { BeforeAfter } from './components/BeforeAfter'
@@ -68,16 +69,16 @@ import {
 const QUESTION_COLUMNS = 'grid-cols-1 md:grid-cols-[1fr_200px]'
 
 interface Props extends AppLayoutProps {
-  projectIcons: Record<string, string>
+  projectPreviews: Record<string, InternalProjectPreview>
 }
 
-export function FrameTransactionsPage({ projectIcons, ...props }: Props) {
+export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
   return (
     <AppLayout {...props}>
       <SideNavLayout>
         <div className={READING_COLUMN}>
           <MainPageHeader>Frame transactions</MainPageHeader>
-          <ProjectIconsProvider icons={projectIcons}>
+          <ProjectPreviewsProvider previews={projectPreviews}>
             <main className={PAGE_SURFACE}>
               <Hero />
               <Section id="lifecycle" title="How a frame transaction runs">
@@ -307,7 +308,7 @@ export function FrameTransactionsPage({ projectIcons, ...props }: Props) {
                 <SourceLinks sources={DEVNETS.flatMap((d) => d.sources)} />
               </Section>
             </main>
-          </ProjectIconsProvider>
+          </ProjectPreviewsProvider>
         </div>
       </SideNavLayout>
     </AppLayout>

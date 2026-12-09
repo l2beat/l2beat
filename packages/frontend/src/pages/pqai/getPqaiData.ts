@@ -3,7 +3,7 @@ import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
 import { getExposure, getPageCensus } from './census/getCensus'
-import { resolveProjectIcons } from './content/projectLinks'
+import { getProjectPreviews } from './content/getProjectPreviews'
 
 export const PQAI_DESCRIPTION =
   'Tracking Ethereum’s move off elliptic-curve cryptography: the protocol upgrades core developers are building for Hegotá, an onchain census of elliptic-curve usage, and practical guidance for accounts and apps.'
@@ -30,7 +30,7 @@ export async function getPqaiData(
         ...(await getAppLayoutProps()),
         census: await getPageCensus(),
         exposure: getExposure(),
-        projectIcons: resolveProjectIcons((u) => manifest.getUrl(u)),
+        projectPreviews: await getProjectPreviews(manifest),
       },
     },
   }

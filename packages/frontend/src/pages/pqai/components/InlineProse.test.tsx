@@ -2,8 +2,10 @@ import { expect } from 'earl'
 import fs from 'fs'
 import path from 'path'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { TooltipProvider } from '~/components/core/tooltip/Tooltip'
+import { getProjectPreviews } from '../content/getProjectPreviews'
 import { INTERNAL_PROJECT_LINKS } from '../content/projectLinks'
-import { InlineProse, ProjectIconsProvider } from './InlineProse'
+import { InlineProse, ProjectPreviewsProvider } from './InlineProse'
 
 describe(InlineProse.name, () => {
   it('references an existing static icon for every registered internal project', () => {
@@ -14,13 +16,39 @@ describe(InlineProse.name, () => {
     }
   })
 
-  it('renders logos only for internal project links and not external links', () => {
+  it('builds live previews from ProjectService for every registered project', async () => {
+    const previews = await getProjectPreviews({
+      getUrl: (u) => u,
+      getImage: () => ({ src: '', width: 0, height: 0 }),
+    })
+
+    for (const project of Object.values(INTERNAL_PROJECT_LINKS)) {
+      const preview = previews[project.href]
+      expect(preview).not.toBeNullish()
+      expect(preview?.name.length ?? 0).toBeGreaterThan(0)
+      expect(preview?.description?.length ?? 0).toBeGreaterThan(0)
+      expect(preview?.section).toEqual(project.section)
+    }
+  })
+
+  it('renders logos and tooltip triggers only for internal project links', () => {
     const html = renderToStaticMarkup(
-      <ProjectIconsProvider
-        icons={{ '/privacy/projects/tornado-cash': '/static/tornado.hash.png' }}
-      >
-        <InlineProse text="EF [warned](https://example.com) that [Tornado Cash](/privacy/projects/tornado-cash) and [Blobs](/blobs) differ." />
-      </ProjectIconsProvider>,
+      <TooltipProvider>
+        <ProjectPreviewsProvider
+          previews={{
+            '/privacy/projects/tornado-cash': {
+              href: '/privacy/projects/tornado-cash',
+              name: 'Tornado Cash',
+              iconUrl: '/static/tornado.hash.png',
+              section: 'Privacy',
+              description: 'An unconditional privacy pool.',
+              meta: [{ label: 'Type', value: 'Pool' }],
+            },
+          }}
+        >
+          <InlineProse text="EF [warned](https://example.com) that [Tornado Cash](/privacy/projects/tornado-cash) and [Blobs](/blobs) differ." />
+        </ProjectPreviewsProvider>
+      </TooltipProvider>,
     )
 
     expect(html).toInclude(
@@ -28,6 +56,7 @@ describe(InlineProse.name, () => {
     )
     expect(html).toInclude('src="/static/tornado.hash.png"')
     expect(html).toInclude('<span class="underline">Tornado Cash</span>')
+    expect(html).toInclude('data-state="closed"')
     expect(html).toInclude('href="/blobs">Blobs</a>')
     expect(html.match(/<img /g)?.length).toEqual(1)
   })
