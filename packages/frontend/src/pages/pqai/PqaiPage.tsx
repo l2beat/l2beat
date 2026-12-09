@@ -6,6 +6,7 @@ import type { ExposureSnapshot } from './census/types'
 import { CensusSection } from './components/CensusSection'
 import { GuidanceSection } from './components/GuidanceSection'
 import { Hero } from './components/Hero'
+import { ProjectIconsProvider } from './components/InlineProse'
 import { MethodologySection } from './components/MethodologySection'
 import { NewStackSection } from './components/NewStackSection'
 import { ThreatMapSection } from './components/ThreatMapSection'
@@ -15,23 +16,26 @@ import { PAGE_SURFACE, READING_COLUMN } from './layout'
 interface Props extends AppLayoutProps {
   census: PageCensus
   exposure: ExposureSnapshot
+  projectIcons: Record<string, string>
 }
 
-export function PqaiPage({ census, exposure, ...props }: Props) {
+export function PqaiPage({ census, exposure, projectIcons, ...props }: Props) {
   return (
     <AppLayout {...props}>
       <SideNavLayout>
         <div className={READING_COLUMN}>
           <MainPageHeader>Post-quantum, post-AI</MainPageHeader>
-          <main className={PAGE_SURFACE}>
-            <Hero census={census} />
-            <ThreatMapSection />
-            <GuidanceSection census={census} />
-            <NewStackSection />
-            <TrackerSection />
-            <CensusSection census={census} exposure={exposure} />
-            <MethodologySection />
-          </main>
+          <ProjectIconsProvider icons={projectIcons}>
+            <main className={PAGE_SURFACE}>
+              <Hero census={census} />
+              <ThreatMapSection />
+              <GuidanceSection census={census} />
+              <NewStackSection />
+              <TrackerSection />
+              <CensusSection census={census} exposure={exposure} />
+              <MethodologySection />
+            </main>
+          </ProjectIconsProvider>
         </div>
       </SideNavLayout>
     </AppLayout>

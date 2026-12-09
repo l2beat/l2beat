@@ -2,6 +2,7 @@ import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
+import { resolveProjectIcons } from '../content/projectLinks'
 
 export const FRAME_TRANSACTIONS_PATH = '/pqai/frame-transactions'
 
@@ -28,6 +29,7 @@ export async function getFrameTransactionsData(
       page: 'FrameTransactionsPage',
       props: {
         ...(await getAppLayoutProps()),
+        projectIcons: resolveProjectIcons((u) => manifest.getUrl(u)),
       },
     },
   }

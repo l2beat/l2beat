@@ -8,6 +8,7 @@ import { BN254_WARNING, INTRO, PQAI_TOC } from '../content/prose'
 import { SCOPE_DECISION_DATE } from '../content/tracker'
 import { getCosts } from '../costs/getCosts'
 import { formatDayMonth, formatShare, formatSpan } from '../format'
+import { InlineProse } from './InlineProse'
 
 export function Hero({ census }: { census: CensusSnapshot }) {
   const { transactions, coverage } = census
@@ -37,12 +38,9 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           />
         }
         body={
-          <Markdown
-            ignoreGlossary
-            className="text-paragraph-14 md:text-paragraph-15"
-          >
-            {BN254_WARNING}
-          </Markdown>
+          <p className="text-paragraph-14 md:text-paragraph-15">
+            <InlineProse text={BN254_WARNING} />
+          </p>
         }
       />
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">

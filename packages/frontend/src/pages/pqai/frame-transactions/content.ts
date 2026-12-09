@@ -674,7 +674,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'How much validation gas the mempool allows',
     status: 'Kept at 100,000 for now',
-    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a Tornado Cash Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas (reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks), but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
+    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas (reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks), but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
     sources: [
       pr(12644),
       call('aa', 8, '00:45:47'),

@@ -10,6 +10,7 @@ import {
 } from '../content/guidance'
 import { formatCount } from '../format'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
+import { InlineProse } from './InlineProse'
 import { SectionHeading } from './SectionHeading'
 import { SourceLinks } from './SourceLinks'
 
@@ -36,22 +37,28 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
             summary={
               <>
                 <span className="font-semibold text-label-value-15">
-                  {account.account}
+                  <InlineProse text={account.account} />
                 </span>
                 <span className="text-paragraph-15">
                   <PhoneLabel>Today</PhoneLabel>
-                  {account.todayShort}
+                  <InlineProse text={account.todayShort} />
                 </span>
                 <span className="text-paragraph-15">
                   <PhoneLabel>After Hegotá</PhoneLabel>
-                  {account.nextShort}
+                  <InlineProse text={account.nextShort} />
                 </span>
               </>
             }
           >
-            <Field label="Signs with">{account.signsWith}</Field>
-            <Field label="Today">{account.now}</Field>
-            <Field label="After Hegotá">{account.path}</Field>
+            <Field label="Signs with">
+              <InlineProse text={account.signsWith} />
+            </Field>
+            <Field label="Today">
+              <InlineProse text={account.now} />
+            </Field>
+            <Field label="After Hegotá">
+              <InlineProse text={account.path} />
+            </Field>
             <SourceLinks sources={account.sources} />
           </ExpandableRow>
         ))}
@@ -101,9 +108,17 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                 </>
               }
             >
-              <Field label="Risk">{pattern.risk}</Field>
-              <Field label="Today">{pattern.today}</Field>
-              {pattern.later && <Field label="Later">{pattern.later}</Field>}
+              <Field label="Risk">
+                <InlineProse text={pattern.risk} />
+              </Field>
+              <Field label="Today">
+                <InlineProse text={pattern.today} />
+              </Field>
+              {pattern.later && (
+                <Field label="Later">
+                  <InlineProse text={pattern.later} />
+                </Field>
+              )}
               <SourceLinks sources={pattern.sources} />
             </ExpandableRow>
           )
@@ -131,8 +146,12 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
             </>
           }
         >
-          <Field label="Risk">{IMMUTABLE_RISK}</Field>
-          <Field label="Today">{IMMUTABLE_TODAY}</Field>
+          <Field label="Risk">
+            <InlineProse text={IMMUTABLE_RISK} />
+          </Field>
+          <Field label="Today">
+            <InlineProse text={IMMUTABLE_TODAY} />
+          </Field>
         </ExpandableRow>
       </PrimaryCard>
     </section>

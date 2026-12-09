@@ -74,22 +74,24 @@ const STATUS_LABEL: Record<TrackerStatus, string> = {
 
 export async function getPqaiMarkdown() {
   const census = await getCensus()
-  return `${joinBlocks([
-    heading(1, 'Post-quantum, post-AI'),
-    PQAI_DESCRIPTION,
-    absoluteLinks(INTRO),
-    note(absoluteLinks(BN254_WARNING)),
-    renderThreatMap(),
-    renderGuidance(census),
-    renderNewStack(),
-    renderTracker(),
-    renderCensus(census),
-    renderExposure(getExposure()),
-    heading(2, 'How the scan works'),
-    ...METHODOLOGY.map((block) =>
-      joinBlocks([heading(3, block.title), absoluteLinks(block.body)]),
-    ),
-  ])}\n`
+  return `${absoluteLinks(
+    joinBlocks([
+      heading(1, 'Post-quantum, post-AI'),
+      PQAI_DESCRIPTION,
+      INTRO,
+      note(BN254_WARNING),
+      renderThreatMap(),
+      renderGuidance(census),
+      renderNewStack(),
+      renderTracker(),
+      renderCensus(census),
+      renderExposure(getExposure()),
+      heading(2, 'How the scan works'),
+      ...METHODOLOGY.map((block) =>
+        joinBlocks([heading(3, block.title), block.body]),
+      ),
+    ]),
+  )}\n`
 }
 
 function renderThreatMap() {

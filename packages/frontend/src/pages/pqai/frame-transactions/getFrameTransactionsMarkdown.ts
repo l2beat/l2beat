@@ -203,7 +203,7 @@ export function getFrameTransactionsMarkdown() {
     ...OPEN_QUESTIONS.map((q) =>
       joinBlocks([
         heading(3, q.title),
-        `**Where it stands:** ${q.status}. ${q.body}`,
+        `**Where it stands:** ${q.status}. ${absoluteLinks(q.body)}`,
         sources(q.sources),
       ]),
     ),

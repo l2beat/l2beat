@@ -11,6 +11,7 @@ import {
 } from '../content/tracker'
 import { formatEventDate } from '../format'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
+import { InlineProse } from './InlineProse'
 import { SectionHeading } from './SectionHeading'
 import { SourceLinks } from './SourceLinks'
 
@@ -115,12 +116,14 @@ function ProposalGroup({
             </>
           }
         >
-          <p>{item.summary}</p>
+          <p>
+            <InlineProse text={item.summary} />
+          </p>
           <p className="text-secondary">
             <span className="mr-1.5 font-semibold text-(--accent) text-subtitle-12 uppercase">
               Latest
             </span>
-            {item.latest}
+            <InlineProse text={item.latest} />
           </p>
           <SourceLinks sources={[...item.refs, ...item.sources]} />
         </ExpandableRow>
@@ -144,7 +147,7 @@ function Timeline() {
             {event.title}
           </span>
           <p className="text-paragraph-13 text-secondary">
-            {event.description}
+            <InlineProse text={event.description} />
           </p>
           <SourceLinks sources={event.sources} />
         </li>

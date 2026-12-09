@@ -48,7 +48,7 @@ export const THREAT_MAP: ThreatRow[] = [
     tier: 'classical',
     statusLabel: 'Insecure now',
     whereUsed:
-      'Tornado Cash, RAILGUN, Privacy Pools, Groth16 and PLONK rollup verifiers',
+      '[Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), [Privacy Pools](/privacy/projects/privacy-pools), Groth16 and PLONK rollup verifiers',
     whatBreaks:
       'Treated as insecure even against classical, non-quantum attackers since the December 6, 2026 Ethereum Foundation advisory.',
     replacement:
@@ -59,7 +59,7 @@ export const THREAT_MAP: ThreatRow[] = [
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
     whereUsed:
-      'Every mainnet transaction, EOAs, Safe multisigs, token permits, oracle and bridge signers',
+      'Every mainnet transaction, EOAs, [Safe](/defi/projects/safe) multisigs, token permits, oracle and bridge signers',
     whatBreaks:
       'Relies on the elliptic-curve discrete logarithm problem. Vulnerable to Shor’s algorithm on quantum computers and exposed to any classical or AI-driven algebraic shortcut once a public key appears onchain.',
     replacement:
@@ -138,7 +138,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
   },
 ]
 
-export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. Tornado Cash users are advised to calmly withdraw over the coming weeks, RAILGUN and Privacy Pools users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
+export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
 
 /** Under the census' precompile counts, next to KZG. */
 export const BLOBS_NOTE =

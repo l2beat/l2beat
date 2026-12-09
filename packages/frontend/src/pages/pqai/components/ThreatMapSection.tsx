@@ -2,6 +2,7 @@ import { Badge } from '~/components/badge/Badge'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
 import { THREAT_MAP, type ThreatTier } from '../content/prose'
+import { InlineProse } from './InlineProse'
 import { SectionHeading } from './SectionHeading'
 
 const TIER_STYLE: Record<
@@ -50,21 +51,25 @@ export function ThreatMapSection() {
                   {row.statusLabel}
                 </Badge>
               </div>
-              <p className="mt-1 text-label-value-13 text-secondary">
-                {row.whereUsed}
+              <p className="mt-1 text-paragraph-13 text-secondary">
+                <InlineProse text={row.whereUsed} />
               </p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <div>
                   <span className="block font-semibold text-label-value-12 text-primary uppercase">
                     Why it matters
                   </span>
-                  <p className="mt-0.5 text-paragraph-14">{row.whatBreaks}</p>
+                  <p className="mt-0.5 text-paragraph-14">
+                    <InlineProse text={row.whatBreaks} />
+                  </p>
                 </div>
                 <div>
                   <span className="block font-semibold text-label-value-12 text-primary uppercase">
                     Path forward
                   </span>
-                  <p className="mt-0.5 text-paragraph-14">{row.replacement}</p>
+                  <p className="mt-0.5 text-paragraph-14">
+                    <InlineProse text={row.replacement} />
+                  </p>
                 </div>
               </div>
             </div>

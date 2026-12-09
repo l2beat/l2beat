@@ -149,7 +149,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: 'stays at 100,000 for now',
     oneLiner: 'Caps how much gas validation can spend in the public mempool.',
     summary:
-      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native leanSPHINCS verification costs 13,200 gas, so several fit comfortably. However, in our own measurements, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a Tornado Cash Groth16 verifyProof call takes ~241,000 gas, putting contract-verified schemes over the cap.',
+      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native leanSPHINCS verification costs 13,200 gas, so several fit comfortably. However, in our own measurements, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract-verified schemes over the cap.',
     latest:
       'Nethermind proposed raising the cap to 300,000 gas, reporting 3.1 to 5.3 ms for worst-case rejected transactions in its seven-client benchmark. At PQ-EL Breakout #1 on December 8, core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks, decoupling the decision from devnet launches.',
     sources: [
@@ -168,7 +168,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Adds execution-layer predeploy contracts and EIP-7685 requests so validator (0x02 compounding credentials) and builder withdrawal addresses can register a leanXMSS public key (with proof of possession) before consensus moves off BLS. That gives operators a non-BLS channel to commit keys ahead of the consensus migration fork.',
     latest:
-      'Scoped into hegota-devnet-0 (targeting December 11 alongside a consensus-specs Heze release), restricted to 0x02 compounding credentials. At PQ-CL Breakout #8 on December 8, Lido flagged that the 0x02 restriction excludes 0x01 CSM validators, pq-devnet-2 launched, and researchers began evaluating a PQCL FastPath option (without leanVM aggregation initially) to reach consensus PQ sooner.',
+      'Scoped into hegota-devnet-0 (targeting December 11 alongside a consensus-specs Heze release), restricted to 0x02 compounding credentials. At PQ-CL Breakout #8 on December 8, [Lido](/defi/projects/lido) flagged that the 0x02 restriction excludes 0x01 CSM validators, pq-devnet-2 launched, and researchers began evaluating a PQCL FastPath option (without leanVM aggregation initially) to reach consensus PQ sooner.',
     sources: [
       eip(8483),
       pr(12815),
