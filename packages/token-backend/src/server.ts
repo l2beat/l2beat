@@ -94,6 +94,9 @@ function main() {
   const server = app.listen(port, () => {
     console.log(`Token service API listening on port ${port}`)
   })
+  // Must outlast the reverse proxy's idle timeout (Traefik: 90 s). Otherwise we
+  // can close a connection just as the proxy sends a POST on it, which is a 502.
+  server.keepAliveTimeout = 95_000
 
   function shutdown(signal: NodeJS.Signals) {
     console.log(`Received ${signal}, shutting down...`)
