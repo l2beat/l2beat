@@ -173,6 +173,14 @@ export function FrameBuilder({
   )
 }
 
+// Short enough for a VERIFY row to fit on one line from md
+const APPROVAL_OPTIONS: { value: ApprovalScope | 'none'; label: string }[] = [
+  { value: 'none', label: 'Approves nothing' },
+  { value: 'execution', label: SCOPE_LABELS.execution },
+  { value: 'payment', label: SCOPE_LABELS.payment },
+  { value: 'both', label: 'Approves both' },
+]
+
 function FrameRow({
   rowRef,
   handleProps,
@@ -204,7 +212,7 @@ function FrameRow({
     <div
       ref={rowRef}
       className={cn(
-        'flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2',
+        'flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2 md:flex-nowrap md:items-start',
         failed ? 'border-negative' : 'border-transparent',
         inPrefix ? 'bg-(--accent)/10' : 'bg-surface-secondary',
         // Lifted above the rows it passes, the prefix tint over an opaque fill
@@ -229,14 +237,70 @@ function FrameRow({
           {index}
         </span>
       </div>
-      <FieldSelect
-        label={`${name} mode`}
-        value={frame.mode}
-        className="font-semibold uppercase"
-        options={FRAME_MODES.map((mode) => ({ value: mode, label: mode }))}
-        onChange={(mode) => onChange(withMode(mode as FrameMode))}
-      />
-      <div className="ml-auto flex gap-1 md:order-last">
+      {/* On phones the mode sits beside the handle and buttons, the fields on
+          a line of their own. From md the mode and fields wrap between the
+          handle and the buttons, so the buttons never take a line alone. */}
+      <div className="contents md:flex md:min-w-0 md:flex-1 md:flex-wrap md:items-center md:gap-2">
+        <FieldSelect
+          label={`${name} mode`}
+          value={frame.mode}
+          className="font-semibold uppercase"
+          options={FRAME_MODES.map((mode) => ({ value: mode, label: mode }))}
+          onChange={(mode) => onChange(withMode(mode as FrameMode))}
+        />
+        <div className="flex flex-wrap items-center gap-2 max-md:order-last max-md:basis-full md:contents">
+          {targets.length > 1 ? (
+            <FieldSelect
+              label={`${name} target`}
+              value={frame.target}
+              options={targets.map((t) => ({
+                value: t.target,
+                label: t.label,
+              }))}
+              onChange={(target) =>
+                onChange(withTarget(frame, target as FrameTarget))
+              }
+            />
+          ) : (
+            <span className="px-1 font-medium text-label-value-14">
+              {targets[0]?.label}
+            </span>
+          )}
+          {frame.mode === 'VERIFY' && frame.target !== 'expiry' && (
+            <FieldSelect
+              label={`${name} approval`}
+              value={frame.scope ?? 'none'}
+              options={APPROVAL_OPTIONS}
+              onChange={(scope) =>
+                onChange({
+                  ...frame,
+                  scope:
+                    scope === 'none' ? undefined : (scope as ApprovalScope),
+                })
+              }
+            />
+          )}
+          {(frame.mode === 'SENDER' || frame.mode === 'DEFAULT') && (
+            <FlagCheckbox
+              name="frameBuilderBatch"
+              checked={frame.batch}
+              onChange={(batch) => onChange({ ...frame, batch })}
+            >
+              Atomic batch
+            </FlagCheckbox>
+          )}
+          {frame.mode === 'SENDER' && (
+            <FlagCheckbox
+              name="frameBuilderValue"
+              checked={frame.value}
+              onChange={(value) => onChange({ ...frame, value })}
+            >
+              Sends ETH
+            </FlagCheckbox>
+          )}
+        </div>
+      </div>
+      <div className="ml-auto flex shrink-0 gap-1">
         <IconButton
           label={`Move ${name.toLowerCase()} up`}
           disabled={index === 0}
@@ -258,60 +322,6 @@ function FrameRow({
         >
           <CloseIcon className="size-2.5 fill-primary" />
         </IconButton>
-      </div>
-      {/* Its own line on phones, inline from md. */}
-      <div className="flex flex-wrap items-center gap-2 max-md:basis-full md:contents">
-        {targets.length > 1 ? (
-          <FieldSelect
-            label={`${name} target`}
-            value={frame.target}
-            options={targets.map((t) => ({ value: t.target, label: t.label }))}
-            onChange={(target) =>
-              onChange(withTarget(frame, target as FrameTarget))
-            }
-          />
-        ) : (
-          <span className="px-1 font-medium text-label-value-14">
-            {targets[0]?.label}
-          </span>
-        )}
-        {frame.mode === 'VERIFY' && frame.target !== 'expiry' && (
-          <FieldSelect
-            label={`${name} approval`}
-            value={frame.scope ?? 'none'}
-            options={[
-              { value: 'none', label: 'Approves nothing' },
-              ...Object.entries(SCOPE_LABELS).map(([value, label]) => ({
-                value,
-                label,
-              })),
-            ]}
-            onChange={(scope) =>
-              onChange({
-                ...frame,
-                scope: scope === 'none' ? undefined : (scope as ApprovalScope),
-              })
-            }
-          />
-        )}
-        {(frame.mode === 'SENDER' || frame.mode === 'DEFAULT') && (
-          <FlagCheckbox
-            name="frameBuilderBatch"
-            checked={frame.batch}
-            onChange={(batch) => onChange({ ...frame, batch })}
-          >
-            Atomic batch
-          </FlagCheckbox>
-        )}
-        {frame.mode === 'SENDER' && (
-          <FlagCheckbox
-            name="frameBuilderValue"
-            checked={frame.value}
-            onChange={(value) => onChange({ ...frame, value })}
-          >
-            Sends ETH
-          </FlagCheckbox>
-        )}
       </div>
     </div>
   )
