@@ -127,11 +127,15 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Prevents the ecrecover precompile from returning any address that holds contract code (excluding EIP-7702 delegations). Once an account migrates permanently, offchain permits and orders signed by its retired secp256k1 key stop working across all ecrecover-based contracts. A newly merged vouching rule lets a migrated account authorize a single signature via transient storage (EIP-1153) so funds in immutable multisigs are not stranded.',
     latest:
-      'After chain analysis flagged roughly 1,000 non-upgradable multisigs at risk of locking funds if an owner migrates, PQ-EL Breakout #1 on December 8 accepted a transient-storage vouching mitigation for hegota-devnet-0, which merged on December 9 (PR #12862). Earlier, on December 4, OP Labs confirmed OP Stack fault proofs are being deprecated and will not run on Hegotá.',
+      'After pq-chain-analysis reported roughly 1,000 non-upgradable multisigs at risk of locking funds if an owner migrates, PQ-EL Breakout #1 on December 8 accepted a transient-storage vouching mitigation for hegota-devnet-0, which merged on December 9 (PR #12862). Earlier, on December 4, OP Labs confirmed OP Stack fault proofs are being deprecated and will not run on Hegotá.',
     sources: [
       call('pqel', 1, '02:31:11'),
       call('pqel', 1, '02:45:08'),
       pr(12862),
+      {
+        label: 'pq-chain-analysis',
+        href: 'https://github.com/ethereum/pq-chain-analysis',
+      },
       {
         label: 'optimism#24500',
         href: 'https://github.com/ethereum-optimism/optimism/issues/24500',
@@ -145,9 +149,9 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: 'stays at 100,000 for now',
     oneLiner: 'Caps how much gas validation can spend in the public mempool.',
     summary:
-      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native leanSPHINCS verification costs 13,200 gas, so several fit comfortably. However, hash-based verifiers written as smart contracts take 101,000–223,000 gas and Groth16 privacy pools take roughly 235,000 gas, putting them over the cap.',
+      'The public mempool currently limits a frame transaction’s validation prefix (including proof frames) to 100,000 execution gas. Native leanSPHINCS verification costs 13,200 gas, so several fit comfortably. However, in our own measurements, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a Tornado Cash Groth16 verifyProof call takes ~241,000 gas, putting contract-verified schemes over the cap.',
     latest:
-      'Nethermind proposed raising the cap to 300,000 gas after benchmarking worst-case rejected transactions at 3.1 to 5.3 ms across seven execution clients. At PQ-EL Breakout #1 on December 8, core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks, decoupling the decision from devnet launches.',
+      'Nethermind proposed raising the cap to 300,000 gas, reporting 3.1 to 5.3 ms for worst-case rejected transactions in its seven-client benchmark. At PQ-EL Breakout #1 on December 8, core developers kept the cap at 100,000 gas for now pending further worst-case mempool benchmarks, decoupling the decision from devnet launches.',
     sources: [
       call('aa', 8, '00:30:05'),
       call('aa', 8, '00:45:47'),
@@ -180,10 +184,21 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     status: 'declined',
     oneLiner: 'A precompile for NIST’s lattice-based signature standard.',
     summary:
-      'Proposed adding native verification for ML-DSA (Dilithium), NIST’s lattice-based signature standard. Core developers declined it in October in favor of hash-based signatures. Accounts can still verify lattice signatures in smart-contract code, at roughly 800,000 gas for ML-DSA or 500,000 gas for Falcon.',
+      'Proposed adding native verification for ML-DSA (Dilithium), NIST’s lattice-based signature standard. Core developers declined it in October in favor of hash-based signatures. Accounts can still verify lattice signatures in smart-contract code, though in our local benchmarks with ZKNOX’s Solidity verifiers, standard NIST ML-DSA-44 takes ~8.1M gas (~4.8M for Keccak-based ETH-Dilithium) and NIST Falcon-512 takes ~3.7M to 5.8M gas (~1.33M for Keccak-based ETH-Falcon).',
     latest:
       'In November, Geth’s lightclient argued for revisiting ML-DSA support because hardware security modules and wallets follow NIST standards. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
-    sources: [call('acde', 247, '01:27:03'), call('acde', 249, '01:07:04')],
+    sources: [
+      call('acde', 247, '01:27:03'),
+      call('acde', 249, '01:07:04'),
+      {
+        label: 'ZKNoxHQ/ETHDILITHIUM',
+        href: 'https://github.com/ZKNoxHQ/ETHDILITHIUM/tree/06f38c1',
+      },
+      {
+        label: 'ZKNoxHQ/ETHFALCON',
+        href: 'https://github.com/ZKNoxHQ/ETHFALCON/tree/5d60fa1',
+      },
+    ],
   },
   {
     title: 'Signature aggregation',
@@ -210,7 +225,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Replaces the KZG commitments and proofs used by EIP-4844 blobs with Merkle roots and a hash-based STARK proof. Rollups would submit blobs via frame transactions using a new versioned-hash format. The draft does not yet specify how smart contracts verify blob contents onchain, which rollups currently do via the KZG point-evaluation precompile.',
     latest:
-      'Targeted for the fork after Hegotá alongside the aggregation layer it depends on (EIP-8288), leaving KZG in place for Hegotá. One tentative rationale was that rollups could fall back to calldata in an emergency, though critics noted that calldata cannot absorb current rollup volume (estimated at 100–130M gas per block against a 200M gas limit) and would push rollups off Ethereum data availability.',
+      'Targeted for the fork after Hegotá alongside the aggregation layer it depends on (EIP-8288), leaving KZG in place for Hegotá. One tentative rationale was that rollups could fall back to calldata in an emergency, though at recent mainnet averages (~5.85 blobs per block, peaking at 20), moving blobs to calldata would consume ~31M gas per block today (over half of a 60M block) and ~49M gas per block on average under Glamsterdam’s 64-gas-per-byte floor (up to ~168M gas at 20 blobs against a 200M limit), pushing rollups off Ethereum data availability.',
     sources: [
       discordThread('pq-cl', BLOB_THREAD, '2026-11-29'),
       discordThread('pq-cl', BLOB_THREAD, '2026-11-30'),
