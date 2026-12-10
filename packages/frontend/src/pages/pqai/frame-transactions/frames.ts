@@ -35,11 +35,6 @@ export interface FrameSpec {
   batch?: boolean
   /** SENDER frames only. */
   value?: boolean
-  /**
-   * PROOF frames only: the statement is the claim followed by the signature
-   * hash (SIG_HASH_FLAG), as a signature over the transaction needs.
-   */
-  sigHash?: boolean
 }
 
 export const FRAME_MODES: FrameMode[] = ['PROOF', 'VERIFY', 'SENDER', 'DEFAULT']
@@ -102,7 +97,6 @@ export function targetLabel(frame: FrameSpec) {
 /** The frame's flags in words, or undefined when none is set. */
 export function flagsLabel(frame: FrameSpec) {
   const parts = [
-    frame.sigHash && 'Signature hash',
     frame.scope && SCOPE_LABELS[frame.scope],
     frame.batch && 'Atomic batch',
   ].filter(Boolean)

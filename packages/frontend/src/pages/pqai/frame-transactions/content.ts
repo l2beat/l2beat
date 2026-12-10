@@ -128,7 +128,7 @@ export const FRAME_FIELDS = [
 ]
 
 export const FRAME_FIELDS_NOTE =
-  '`limits` sets separate execution gas and state gas caps for the frame. `PROOF` frames replace `data` with separate `claim` and `witness` fields.'
+  '`limits` sets separate execution gas and state gas caps for the frame. On `PROOF` frames, `data` carries the 64-byte claim (`key || msg`) followed by the proof.'
 
 export const FIELD_SOURCES = [
   spec('payload encoding', 'payload-encoding'),
@@ -149,7 +149,7 @@ export const MODES: ModeInfo[] = [
     mode: 'PROOF',
     value: 3,
     caller: 'Entry point',
-    does: 'Statelessly verifies a cryptographic witness for a verifier-defined `claim` (optionally appended with the signature hash). Reads no chain state.',
+    does: 'Statelessly verifies a cryptographic proof for a `(verifier, key, msg)` claim. Reads no chain state.',
     onFailure: 'Transaction invalid',
   },
   {
@@ -187,12 +187,6 @@ export const FLAGS: { name: string; bits: string; meaning: string }[] = [
     bits: '2',
     meaning:
       'Links this frame with the next so that if either reverts, both revert together.',
-  },
-  {
-    name: 'Signature hash',
-    bits: '3',
-    meaning:
-      'Valid on `PROOF` frames: appends the canonical signature hash to `claim` to form the verified statement.',
   },
 ]
 
@@ -251,14 +245,12 @@ export interface FrameExample {
 const SIGNATURE_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'secp256k1',
-  sigHash: true,
   data: '65-byte signature',
 }
 
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  sigHash: true,
   data: '7,740-byte signature',
 }
 
@@ -293,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (setting the Signature hash flag so `claim` holds only the 32-byte public key). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, keccak256(storedKey || TXPARAM(SIG_HASH))))` and calls `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (leaving `msg` zero in the 64-byte claim header so it resolves to the signature hash). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, storedKey, TXPARAM(SIG_HASH)))` and calls `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
@@ -455,15 +447,15 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
 ]
 
 export const PROOFS_INTRO = [
-  'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame splits its payload into a verifier-defined **`claim`** and **`witness`**. Setting the `SIG_HASH_FLAG` (`0x8`) appends the transaction’s **signature hash** to `claim` so the verified statement commits to the transaction’s frames without carrying redundant zero bytes.',
-  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw `claim` or `witness` bytes. Instead, account and app contracts simply ask the EVM `HASCLAIM(verifier, statement_hash)` (where `statement_hash` is the Keccak-256 hash of the verified statement) to confirm that a valid proof was supplied.',
+  'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
+  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts simply ask the EVM `HASCLAIM(verifier, key, msg)` to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
 export const PROTOCOL_VERIFIERS_NOTE =
   'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
-  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `uint256be(len(statement)) || statement || witness` and signals rejection by reverting (meaning a verifier that returns `false` without reverting will mistakenly accept every witness). Because the transaction’s signature hash (which is also its identifying transaction hash) elides raw witness bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual witnesses out and replace them with a single block-wide aggregate proof without invalidating transactions.'
+  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `key || msg || proof` and signals rejection by reverting (meaning a verifier that returns `false` without reverting will mistakenly accept every proof). Because the transaction’s signature hash omits raw proof bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual proofs out and replace them with a single block-wide aggregate proof without invalidating transactions.'
 
 export const PROOF_SOURCES = [
   spec('proof frames', 'proof-frames'),
@@ -505,12 +497,12 @@ export const CHECKLIST: { title: string; body: string }[] = [
     body: 'Frame transaction receipts have no single top-level pass/fail bit. Instead, each frame is individually marked succeeded, failed, or skipped.',
   },
   {
-    title: 'Know the transaction hash vs. payload hash',
-    body: 'The identifying transaction hash is now the signature hash (excluding raw witnesses), so wallets know it before signing and swapping a same-length witness does not change it. P2P networking announces the full payload hash instead so nodes can distinguish witness variants.',
+    title: 'Transaction hash differs from signature hash',
+    body: 'The signature hash omits raw proof bytes (committing only to their length), while the transaction hash binds the signature hash together with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). An open PR (#12882) is under review to make the transaction hash equal the signature hash.',
   },
   {
     title: 'Always authorize on the signature hash',
-    body: 'Account validation should check a statement that includes `TXPARAM(SIG_HASH)` (for example via `SIG_HASH_FLAG`). Accepting a claim that omits the signature hash lets an attacker replay the witness alongside different frames.',
+    body: 'Account validation should check `HASCLAIM(verifier, key, TXPARAM(SIG_HASH))`. Accepting a claim for a different message lets an attacker replay the proof alongside different frames.',
   },
   {
     title: 'Hardcode verifiers by address',
@@ -650,7 +642,7 @@ export const OPCODES: {
     code: '0xb4',
     name: 'HASCLAIM',
     gas: '3',
-    does: 'Tests whether a proof frame proved `(verifier, statement_hash)`.',
+    does: 'Tests whether a proof frame proved `(verifier, key, msg)`.',
   },
 ]
 
@@ -682,43 +674,64 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
-    title: 'Proof frames vs. a plain claim list',
-    status: 'In the spec, still debated',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims. One sticking point is that a single invalid proof invalidates the entire transaction, which complicates apps that want to handle bad signatures gracefully inside contract logic. Whether to keep the native P-256 verifier is also under discussion.',
+    title: 'Proof frames, variable-length claims, and claim lists',
+    status: 'In the spec, PR #12882 under review',
+    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 (reopened after #12867 was reverted pending review) proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
     sources: [
+      pr(12881),
+      pr(12882),
       call('acdt', 105, '00:53:55'),
       call('acdt', 105, '01:04:59'),
-      discord('pq-el', '2026-11-30'),
       discord('pq-el', '2026-12-04'),
     ],
   },
   {
     title: 'Final leanSPHINCS parameters',
-    status: 'Freeze targeted Dec 11, 2026',
-    body: 'On December 9, EIP-8141 moved its leanSPHINCS reference to leanVM’s crates/lean_sphincs crate. At PQ-EL Breakout #1 on December 8, core developers accelerated the parameter freeze from late January 2027 to December 11, 2026, so the 7,740-byte signature size, 13,200 verification gas, and provisional verifier addresses may still shift.',
-    sources: [pr(12826), pr(12672, 8504), call('pqel', 1, '00:20:57')],
+    status: 'Candidate under audit, freeze Dec 11',
+    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft (13,200 verification gas), while on December 9 researchers published the new execution-layer candidate in ethereum/lean-sphincs (5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run, with a 390,040-gas Glamsterdam calldata floor) and began its first security audit ahead of the December 11 parameter freeze.',
+    sources: [
+      pr(12826),
+      {
+        label: 'ethereum/lean-sphincs',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/164608f',
+      },
+      discord('allcoredevs', '2026-12-09'),
+      call('pqel', 1, '00:20:57'),
+    ],
   },
   {
     title: 'How an EOA retires its secp256k1 key',
     status: 'EIP-7851 chosen for devnet-0',
-    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851, opcode 0xA7) over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0 due to SETCODEFROM’s edge-case risks. ACD ratification is still needed to reverse EIP-7851’s earlier DFI.',
-    sources: [eip(7851), eip(8298), pr(12871), call('pqel', 1, '01:19:44')],
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851, opcode 0xA7 merged via PR #12871) over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Ratification to reverse EIP-7851’s earlier DFI is expected at ACDC #193 on December 10, while PR #12858 (banning DELEGATECALL access) stays open for the next devnet.',
+    sources: [
+      eip(7851),
+      eip(8298),
+      pr(12871),
+      pr(12858),
+      call('pqel', 1, '01:19:44'),
+    ],
   },
   {
     title: 'Claims signed by retired keys',
     status: 'EIP-8151 in devnet-0, HASCLAIM open',
-    body: 'Even after an account retires its secp256k1 key, a `secp256k1` proof frame claim still verifies for its address unless restricted. For `ecrecover`, EIP-8151 now enters hegota-devnet-0 with a newly merged transient-storage vouching rule (PR #12862) so immutable multisigs are not locked out.',
-    sources: [pr(12505), eip(8151), pr(12862), call('pqel', 1, '02:45:08')],
+    body: 'Even after an account retires its secp256k1 key, a `secp256k1` proof frame claim still verifies for its address unless restricted (PR #12860 was closed). For `ecrecover`, EIP-8151 merged transient-storage vouching (PR #12862) on December 9 so immutable multisigs are not locked out, while PR #12854 (lowering gas for hardcoded ecrecover calls) remains open.',
+    sources: [
+      pr(12505),
+      eip(8151),
+      pr(12862),
+      pr(12854),
+      call('pqel', 1, '02:45:08'),
+    ],
   },
   {
     title: 'Companion EIPs and SSZ framing',
-    status: 'Dropped from devnet-0, SSZ vote Dec 9',
-    body: 'Non-PQ companion EIPs (keyed nonces EIP-8250, recent roots EIP-8272, and transaction assertions EIP-7906) plus SELFDESTRUCT refund changes and TCREATE were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, and an async Discord decision on December 9 covers whether hegota-devnet-0 switches to SHA-256 SSZ framing (PR #12845).',
+    status: 'Dropped from devnet-0, SSZ debated',
+    body: 'Non-PQ companion EIPs (keyed nonces EIP-8250, recent roots EIP-8272, and transaction assertions EIP-7906) plus SELFDESTRUCT refund changes and TCREATE were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 (switching to SHA-256 SSZ framing) drew client pushback on December 9 as too rushed for an emergency fork.',
     sources: [
       pr(12852),
       pr(12845),
       call('acdt', 106, '00:38:36'),
-      call('pqel', 1, '02:10:05'),
+      discord('pq-el', '2026-12-09'),
     ],
   },
   {
@@ -769,10 +782,10 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: SPEC_DATE,
-    title: 'leanVM crate pin and claim/witness split',
+    title: 'leanVM crate pin and EL leanSPHINCS audit start',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs and splits proof frames into verifier-defined claim and witness fields with 2-operand HASCLAIM.',
-    sources: [pr(12826), pr(12867)],
+      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs (PR #12867 was reverted via #12881 and reopened as #12882 for review), and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
+    sources: [pr(12826), pr(12881), pr(12882)],
   },
   {
     date: '2026-12',
@@ -867,10 +880,14 @@ export const DEVNETS: Devnet[] = [
   },
   {
     name: 'hegota-devnet-0',
-    status: 'Targeted for Dec 11',
-    adds: 'First joint CL+EL PQ-minimal devnet: proof frames, native leanSPHINCS, SETSELFDELEGATE (EIP-7851), EIP-8151 with vouching, and EIP-8483',
+    status: 'Kurtosis Dec 10, target Dec 11',
+    adds: 'First joint CL+EL PQ-minimal devnet (5 EL x 3 CL interop passing locally): proof frames, native leanSPHINCS, SETSELFDELEGATE (EIP-7851), EIP-8151 with vouching, and EIP-8483',
     spec: devnetSpec('hegota-devnet-0'),
-    sources: [call('pqel', 1, '02:10:05'), call('pqcl', 8, '01:20:51')],
+    sources: [
+      call('pqel', 1, '02:10:05'),
+      call('pqcl', 8, '01:20:51'),
+      discord('pq-el', '2026-12-09'),
+    ],
   },
 ]
 

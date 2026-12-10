@@ -4,12 +4,12 @@
  * comes from. See ../README.md for how to refresh it.
  */
 
-import { call, discordThread, eip, pr, type Source } from './sources'
+import { call, discord, discordThread, eip, pr, type Source } from './sources'
 
 /** The #pq-cl thread where core developers discussed post-quantum blobs. */
 export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
-export const TRACKER_UPDATED_AT = '2026-12-09'
+export const TRACKER_UPDATED_AT = '2026-12-10'
 
 const PQAI_2_POST: Source = {
   label: 'EF PQAI #2 (Dec 8, 2026)',
@@ -64,7 +64,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate and PR #12867 split proof frames into verifier-defined claim and witness fields (with SIG_HASH_FLAG, 2-operand HASCLAIM, and tx_hash equal to sig_hash). The first cross-layer hegota-devnet-0 (replacing bogota-devnet-3) targets launch on December 11, with an async Discord decision on December 9 over SHA-256 SSZ framing (PR #12845).',
+      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate, while PR #12867 (variable-length claim/witness split) was reverted pending review (PR #12881) and reopened as PR #12882. A 5-EL x 3-CL local hegota-devnet-0 test network finalized EIP-8141, EIP-7851, EIP-8151, and EIP-8483 cleanly ahead of Kurtosis testing on December 10 and the December 11 launch target, while SHA-256 SSZ framing (PR #12845) met client pushback on Discord.',
     sources: [
       call('acde', 244, '01:37:56'),
       call('acde', 245, '00:23:06'),
@@ -74,8 +74,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12848),
       pr(12852),
       pr(12826),
-      pr(12867),
+      pr(12881),
+      pr(12882),
       pr(12845),
+      discord('pq-el', '2026-12-09'),
     ],
     explainer: {
       label: 'How frame transactions work',
@@ -86,14 +88,28 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     title: 'leanSPHINCS signatures',
     refs: [pr(12672, 8504)],
     status: 'draft',
-    statusNote: 'in the EIP-8141 spec, parameters open',
+    statusNote: 'candidate under audit, freeze Dec 11',
     oneLiner:
       'The hash-based signature scheme proposed for native verification.',
     summary:
-      'A stateless, hash-based post-quantum signature scheme built entirely on Keccak-256. Because it uses no elliptic curves, its security relies only on Keccak. In the current draft, each signature is 7,740 bytes, compared to 65 bytes for secp256k1 today.',
+      'A stateless, hash-based post-quantum signature scheme built entirely on Keccak-256. Because it uses no elliptic curves, its security relies only on Keccak. EIP-8141 currently pins the 7,740-byte draft (compared to 65 bytes for secp256k1 today), while the newly published execution-layer candidate shrinks signatures to 5,646 bytes.',
     latest:
-      'On December 9, EIP-8141 moved its leanSPHINCS reference from EthLib to leanVM’s crates/lean_sphincs crate (still 7,740-byte signatures and 13,200 verification gas in proof frames). At PQ-EL Breakout #1 on December 8 and in the EF’s PQAI #2 post the same day, the parameter freeze timeline accelerated from late January 2027 to December 11, 2026.',
-    sources: [pr(12714), pr(12826), call('pqel', 1, '00:20:57'), PQAI_2_POST],
+      'On December 9, researchers published the new execution-layer candidate in ethereum/lean-sphincs (5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run with a 390,040-gas Glamsterdam calldata floor) and began its first security audit ahead of the December 11 parameter freeze. EIP-8141 still pins leanVM’s 7,740-byte draft (13,200 verification gas in proof frames), whose x86-64 and AArch64 verifier machine code also gained formal proofs in leanVM on December 9.',
+    sources: [
+      pr(12714),
+      pr(12826),
+      {
+        label: 'ethereum/lean-sphincs',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/164608f',
+      },
+      {
+        label: 'leanVM machine-code proof',
+        href: 'https://github.com/leanEthereum/leanVM/commit/f41369f',
+      },
+      discord('allcoredevs', '2026-12-09'),
+      call('pqel', 1, '00:20:57'),
+      PQAI_2_POST,
+    ],
     explainer: {
       label: 'How leanSPHINCS works',
       href: '/pqai/leansphincs',
@@ -108,13 +124,14 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Extends EIP-7702 with an ECDSA-disabled delegation indicator set via the SETSELFDELEGATE opcode (0xA7). Unlike reversible EIP-7702 delegations, this indicator locks out the EOA’s old secp256k1 key from signing transactions while keeping smart-account delegation behavior.',
     latest:
-      'At PQ-EL Breakout #1 on December 8, core developers chose EIP-7851 over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0 due to SETCODEFROM’s edge-case risks, with ACD ratification queued to reverse EIP-7851’s earlier DFI. Opcode 0xA7 merged on December 8 (PR #12871), with follow-up spec PRs (#12853, #12873, #12880) active.',
+      'At PQ-EL Breakout #1 on December 8, core developers chose EIP-7851 over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0, with ratification to reverse EIP-7851’s earlier DFI expected at ACDC #193 on December 10. Opcode 0xA7 merged on December 9 (PR #12871), while follow-up spec PRs (#12853, #12858, #12880) stay open.',
     sources: [
       call('pqel', 1, '01:19:44'),
       eip(7851),
       eip(8298),
       pr(12871),
       pr(12853),
+      pr(12858),
     ],
   },
   {
@@ -127,11 +144,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Prevents the ecrecover precompile from returning any address that holds contract code (excluding EIP-7702 delegations). Once an account migrates permanently, offchain permits and orders signed by its retired secp256k1 key stop working across all ecrecover-based contracts. A newly merged vouching rule lets a migrated account authorize a single signature via transient storage (EIP-1153) so funds in immutable multisigs are not stranded.',
     latest:
-      'After pq-chain-analysis reported roughly 1,000 non-upgradable multisigs at risk of locking funds if an owner migrates, PQ-EL Breakout #1 on December 8 accepted a transient-storage vouching mitigation for hegota-devnet-0, which merged on December 9 (PR #12862). Earlier, on December 4, OP Labs confirmed OP Stack fault proofs are being deprecated and will not run on Hegotá.',
+      'After pq-chain-analysis reported roughly 1,000 non-upgradable multisigs at risk of locking funds if an owner migrates, PQ-EL Breakout #1 on December 8 accepted a transient-storage vouching mitigation for hegota-devnet-0, which merged on December 9 (PR #12862, already active in Reth and Nethermind while other clients align). Open PRs #12854 (lower gas for hardcoded ecrecover calls) and #12605 (opt-out marker) remain under discussion. Earlier, on December 4, OP Labs confirmed OP Stack fault proofs are being deprecated and will not run on Hegotá.',
     sources: [
       call('pqel', 1, '02:31:11'),
       call('pqel', 1, '02:45:08'),
       pr(12862),
+      pr(12854),
+      discord('pq-el', '2026-12-09'),
       {
         label: 'pq-chain-analysis',
         href: 'https://github.com/ethereum/pq-chain-analysis',
@@ -166,16 +185,23 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     oneLiner:
       'Lets validators and builders commit post-quantum keys before BLS breaks.',
     summary:
-      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator (0x02 compounding credentials) and builder withdrawal addresses can register a leanXMSS public key (with proof of possession) before consensus moves off BLS. That gives operators a non-BLS channel to commit keys ahead of the consensus migration fork.',
+      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key (with proof of possession) before consensus moves off BLS (EIP-8530). Unregistered validators would be exited at the consensus switch with a 16,384-epoch withdrawal delay.',
     latest:
-      'Scoped into hegota-devnet-0 (targeting December 11 alongside a consensus-specs Heze release), restricted to 0x02 compounding credentials. At PQ-CL Breakout #8 on December 8, [Lido](/defi/projects/lido) flagged that the 0x02 restriction excludes 0x01 CSM validators, pq-devnet-2 launched, and researchers began evaluating a PQCL FastPath option (without leanVM aggregation initially) to reach consensus PQ sooner.',
+      'Scoped into hegota-devnet-0 alongside EIP-8015 (remove eth1data) and EIP-8365 (disallow new 0x00 validators). After [Lido](/defi/projects/lido) flagged on December 8 that restricting EIP-8483 to 0x02 compounding credentials excludes 0x01 CSM validators, consensus-specs merged PR #5975 allowing 0x01 validators to register, and draft PR #12888 (December 10) updates EIP-8483 to 144-bit single-tree leanXMSS. End-to-end EL-to-CL registrations finalized in local 5-EL x 3-CL interop testing on December 9, while pq-devnet-2 launched on December 8 (65,536 validators across 182 nodes) and researchers evaluate a PQCL FastPath option.',
     sources: [
       eip(8483),
+      eip(8530),
       pr(12815),
+      pr(12888),
+      {
+        label: 'consensus-specs#5975',
+        href: 'https://github.com/ethereum/consensus-specs/pull/5975',
+      },
       call('acdt', 106, '01:00:54'),
       call('pqcl', 8, '00:06:47'),
       call('pqcl', 8, '00:13:52'),
       call('pqcl', 8, '00:20:40'),
+      discord('pq-el', '2026-12-09'),
     ],
   },
   {
@@ -237,6 +263,20 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 ]
 
 export const DECISIONS_DUE: DatedEvent[] = [
+  {
+    date: '2026-12-10',
+    title: 'Consensus Hegotá scope and EIP-7851 ratification',
+    description:
+      'ACDC #193 is scheduled to settle consensus-side Hegotá scope (EIP-8483, EIP-8015, EIP-8365, and formal FOCIL removal from Heze), ratify EIP-7851 replacing EIP-8298, and weigh disabling attester slashings.',
+    sources: [
+      {
+        label: 'ACDC #193 agenda',
+        href: 'https://github.com/ethereum/pm/issues/2322',
+      },
+      call('acdt', 106, '01:00:54'),
+      call('pqel', 1, '01:19:44'),
+    ],
+  },
   {
     date: '2026-12-11',
     title: 'Parameter freeze and hegota-devnet-0',

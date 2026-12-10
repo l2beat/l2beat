@@ -11,11 +11,11 @@
     "leanSphincs": 7740
   },
   "pqTransfer": {
-    "total": 516833,
-    "standardGas": 160276,
+    "total": 518881,
+    "standardGas": 160340,
     "verificationGas": 13200,
-    "maxInMempool": 516833,
-    "signatureGas": 497408,
+    "maxInMempool": 518881,
+    "signatureGas": 499456,
     "terms": [
       {
         "label": "Frame transaction base cost",
@@ -30,13 +30,13 @@
         "gas": 6000
       },
       {
-        "label": "Proof frame data, 7,772 bytes at the calldata floor",
-        "gas": 497408
+        "label": "Proof frame data, 7,804 bytes at the calldata floor",
+        "gas": 499456
       }
     ]
   },
   "transfersPerBlock": {
     "today": 4761,
-    "postQuantum": 193
+    "postQuantum": 192
   }
 }

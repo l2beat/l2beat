@@ -29,7 +29,7 @@ const LAYER_HEIGHTS = [8, 8, 10]
 // v, r and s.
 const SECP256K1_SIGNATURE_BYTES = 65
 
-// EIP-8141 at ethereum/EIPs a36836f95d4807f93a470fe46c58a8a0efbfb0be, the pin
+// EIP-8141 at ethereum/EIPs 8f98797088b5383c6ed99727c44322bf453a813d, the pin
 // of src/pages/pqai/content/eip8141.ts.
 const FRAME_TX_INTRINSIC_COST = 12_000
 const FRAME_TX_PER_FRAME_COST = 475
@@ -40,10 +40,11 @@ const FLOOR_TOKENS_PER_BYTE = 4
 const NONZERO_BYTE_TOKENS = 4
 const LEANSPHINCS_SIGNATURE_SIZE = 7_740
 const LEANSPHINCS_VERIFICATION_GAS = 13_200
-// A proof frame's claim and witness. With SIG_HASH_FLAG the claim is the
-// 32-byte public key alone, taken to have no zero bytes: the protocol appends
-// the signature hash to form the statement, so those 32 bytes are never sent.
-const CLAIM_BYTES = 32
+// A proof frame's data: the claim's key and msg, then the proof.
+const CLAIM_BYTES = 64
+// The key is the 32-byte public key, taken to have no zero bytes, and a zero
+// msg stands for the transaction's signature hash.
+const CLAIM_ZERO_BYTES = 32
 // The public mempool's cap on the validation prefix's execution limits, proof
 // frames included.
 const MAX_VERIFY_GAS = 100_000
@@ -68,22 +69,14 @@ const GAS_TARGET = GAS_LIMIT / ELASTICITY_MULTIPLIER
 
 /**
  * A minimal leanSPHINCS account's check, which approves when the transaction
- * proves HASCLAIM(LEANSPHINCS_VERIFIER, keccak256(key || TXPARAM(SIG_HASH))),
- * the key held in its code. Gas per EIP-8141 (TXPARAM 2, HASCLAIM 3, APPROVE
- * nothing beyond memory) and the usual opcode costs, with the two words of
- * memory it hashes (3 gas each). A real wallet's check costs more.
+ * proves (LEANSPHINCS_VERIFIER, its key, the signature hash), the key held in
+ * its code. Gas per EIP-8141 (TXPARAM 2, HASCLAIM 3, APPROVE nothing beyond
+ * memory) and the usual opcode costs. A real wallet's check costs more.
  */
 const MINIMAL_CHECK: [opcode: string, gas: number][] = [
-  ['PUSH32 key', 3],
-  ['PUSH0', 2],
-  ['MSTORE, first word of memory', 3 + 3],
   ['PUSH1 SIG_HASH', 3],
   ['TXPARAM', 2],
-  ['PUSH1 32', 3],
-  ['MSTORE, second word of memory', 3 + 3],
-  ['PUSH1 64', 3],
-  ['PUSH0', 2],
-  ['KECCAK256 of two words', 30 + 2 * 6],
+  ['PUSH32 key', 3],
   ['PUSH2 verifier', 3],
   ['HASCLAIM', 3],
   ['PUSH1 ok', 3],
@@ -128,9 +121,11 @@ async function main() {
   const proofFrameBytes = CLAIM_BYTES + leanSphincsBytes
   const overhead =
     FRAME_TX_INTRINSIC_COST + 3 * FRAME_TX_PER_FRAME_COST + TX_VALUE_COST
-  // Witness bytes are priced as non-zero, whatever they hold.
+  // Proof bytes are priced as non-zero, whatever they hold.
   const dataTokens =
-    CLAIM_BYTES * NONZERO_BYTE_TOKENS + leanSphincsBytes * NONZERO_BYTE_TOKENS
+    (CLAIM_BYTES - CLAIM_ZERO_BYTES) * NONZERO_BYTE_TOKENS +
+    CLAIM_ZERO_BYTES +
+    leanSphincsBytes * NONZERO_BYTE_TOKENS
   const checkGas = MINIMAL_CHECK.reduce((sum, [, gas]) => sum + gas, 0)
   // A proof frame pays its whole limit: the verifier's cost and its access,
   // warm since protocol verifiers start in the frame's access set.
