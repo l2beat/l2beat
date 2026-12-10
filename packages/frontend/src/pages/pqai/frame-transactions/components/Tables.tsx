@@ -19,7 +19,7 @@ export function ModeTag({
   return (
     <span
       className={cn(
-        'inline-block rounded bg-surface-secondary px-1.5 py-0.5 font-semibold text-label-value-12 uppercase tracking-wide',
+        'inline-flex items-center rounded bg-surface-secondary px-1.5 py-0.5 font-semibold text-label-value-12 uppercase tracking-wide',
         className,
       )}
     >
@@ -50,7 +50,7 @@ export function ExampleFrames({ example }: { example: FrameExample }) {
             )}
             <div
               className={cn(
-                'col-span-3 grid grid-cols-subgrid items-baseline gap-x-3 rounded-lg px-3 py-2',
+                'col-span-3 grid grid-cols-subgrid items-center gap-x-3 rounded-lg px-3 py-2',
                 i < prefix ? 'bg-(--accent)/10' : 'bg-surface-secondary',
               )}
             >
@@ -61,7 +61,7 @@ export function ExampleFrames({ example }: { example: FrameExample }) {
                 mode={frame.mode}
                 className="justify-self-start bg-surface-primary"
               />
-              <div className="flex flex-col gap-0.5">
+              <div className="flex flex-col gap-1">
                 <span className="font-semibold text-label-value-14">
                   {frame.label ?? targetLabel(frame)}
                 </span>
