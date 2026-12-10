@@ -231,6 +231,12 @@ export const hinkal: BaseProject = {
       },
     ],
   },
+  upgradesAndGovernance: {
+    content: readProjectMarkdown('hinkal', 'upgradesAndGovernance', {
+      multisigStats,
+      timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
+    }),
+  },
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -294,12 +300,6 @@ export const hinkal: BaseProject = {
       multisigStats,
       timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
     }),
-    upgradesAndGovernance: {
-      content: readProjectMarkdown('hinkal', 'upgradesAndGovernance', {
-        multisigStats,
-        timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
-      }),
-    },
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
