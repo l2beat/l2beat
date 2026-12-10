@@ -19,7 +19,8 @@
             "chain": "ethereum",
             "escrowAddress": "0x7b96e2c80696D5D2d673f0EA62b67352E18747C0",
             "decimals": 18,
-            "sinceTimestamp": 1765911287
+            "sinceTimestamp": 1765911287,
+            "untilTimestamp": 1796083200
           },
           {
             "type": "balanceOfEscrow",
@@ -27,7 +28,8 @@
             "chain": "ethereum",
             "escrowAddress": "0xDD72d0bD01Fc7BeCe4Cc0cFdD2be6a29b846B072",
             "decimals": 18,
-            "sinceTimestamp": 1765911287
+            "sinceTimestamp": 1765911287,
+            "untilTimestamp": 1796083200
           }
         ]
       },
@@ -48,7 +50,8 @@
         "chain": "ethereum",
         "escrowAddress": "0xDD72d0bD01Fc7BeCe4Cc0cFdD2be6a29b846B072",
         "decimals": 6,
-        "sinceTimestamp": 1765911287
+        "sinceTimestamp": 1765911287,
+        "untilTimestamp": 1796083200
       },
       "category": "other",
       "source": "canonical",
