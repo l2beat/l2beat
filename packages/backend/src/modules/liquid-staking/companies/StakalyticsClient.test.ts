@@ -107,21 +107,22 @@ describe(StakalyticsClient.name, () => {
       expect(read).toEqual(['a', 'b'])
     })
 
-    it('throws a data error on a line too long to be a row', async () => {
-      const body = Buffer.from('x'.repeat(40_000))
-      const { client } = createClient([body, body])
+    for (const end of ['', '\n']) {
+      it(`throws a data error on a line too long to be a row${end ? ', ended' : ''}`, async () => {
+        const part = Buffer.from('x'.repeat(40_000))
+        const chunks = [part, Buffer.concat([part, Buffer.from(end)])]
+        const { client } = createClient(chunks)
 
-      await expect(
-        collect(
-          client.readLines(
-            createManifest({
-              'entities.csv': sha256(Buffer.concat([body, body])),
-            }),
-            'entities.csv',
+        await expect(
+          collect(
+            client.readLines(
+              createManifest({ 'entities.csv': sha256(Buffer.concat(chunks)) }),
+              'entities.csv',
+            ),
           ),
-        ),
-      ).toBeRejectedWith(StakalyticsDataError, 'Stakalytics line too long')
-    })
+        ).toBeRejectedWith(StakalyticsDataError, 'Stakalytics line too long')
+      })
+    }
 
     it('throws on an HTTP error', async () => {
       const http = mockObject<HttpClient>({

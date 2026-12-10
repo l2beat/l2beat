@@ -121,7 +121,8 @@ export class StakalyticsClient {
       for await (const chunk of output as AsyncIterable<Buffer>) {
         const lines = (rest + decoder.write(chunk)).split('\n')
         rest = lines.pop() ?? ''
-        if (rest.length > MAX_LINE_LENGTH) {
+        // The unfinished one too: it is what would grow without a newline.
+        if ([...lines, rest].some((line) => line.length > MAX_LINE_LENGTH)) {
           throw new StakalyticsDataError('Stakalytics line too long', { name })
         }
         for (const line of lines) {
