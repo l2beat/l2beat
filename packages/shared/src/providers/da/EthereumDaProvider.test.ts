@@ -526,7 +526,7 @@ describe(`${EthereumDaProvider.name} fees`, () => {
     }
   }
   const mockRpc = () =>
-    mockObject<RpcClient>({
+    mockObject<IRpcClient>({
       getFeeHistory: mockFn().executes(
         async (blockCount: number, newestBlock: number) =>
           history(blockCount, newestBlock),
@@ -581,7 +581,7 @@ describe(`${EthereumDaProvider.name} fees`, () => {
     })
 
     it('throws when the history starts elsewhere', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         getFeeHistory: mockFn().resolvesTo(history(5, 1003)),
       })
       const provider = new EthereumDaProvider(
