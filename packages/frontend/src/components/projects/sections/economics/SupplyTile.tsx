@@ -31,6 +31,8 @@ const META = {
 
 const FLAG_LANES = 2
 
+const UPGRADES = NETWORK_UPGRADES.map((u) => ({ ...u, labelled: true }))
+
 export function SupplyTile({
   area,
   days,
@@ -84,7 +86,7 @@ function SupplyChart({ days }: { days: EthSupplyDay[] }) {
   const last = days.at(-1)
   const upgrades =
     first && last
-      ? NETWORK_UPGRADES.filter(
+      ? UPGRADES.filter(
           (u) =>
             u.timestamp >= first.timestamp && u.timestamp <= last.timestamp,
         )
@@ -121,11 +123,10 @@ function SupplyChart({ days }: { days: EthSupplyDay[] }) {
           }
           renderTooltip={(row) => <SupplyTooltip row={row} />}
         />
-        {plot && first && last && upgrades.length > 0 && (
+        {plot && upgrades.length > 0 && (
           <ChartUpgradeOverlay
             upgrades={upgrades}
             plot={plot}
-            domain={[first.timestamp, last.timestamp]}
             lanes={FLAG_LANES}
           />
         )}

@@ -105,6 +105,11 @@ export function formatTimestamp(
   return formatTimeAndDate(date, time, opts?.mode)
 }
 
+/** The start of a UTC day, from "2026-04-22" */
+export function utcDay(date: string): UnixTime {
+  return UnixTime.fromDate(new Date(`${date}T00:00:00Z`))
+}
+
 /**
  * A chart snapshot: "3 Jun 2026" in daily data. Finer data always shows the
  * time, midnight included, so neighboring points read alike. Daily data can

@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { utcDay as day } from '../days'
+import { utcDay as day } from '~/utils/dates'
 import { mockDay } from '../test/mockDay'
 import { getPerGasPrices, splitFees } from './feeRules'
 import { getDayValues } from './metrics'

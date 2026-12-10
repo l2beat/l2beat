@@ -130,6 +130,10 @@ export function FeeChart({
   const first = rows?.[0]?.timestamp
   const last = rows?.at(-1)?.timestamp
   const [plot, onPlotRect] = usePlotRect()
+  const flags = useMemo(
+    () => upgrades.past.map((u) => ({ ...u, labelled: u.kind !== 'gasLimit' })),
+    [upgrades.past],
+  )
   const selected = selection.selected
   const earlier =
     first === undefined
@@ -267,12 +271,11 @@ export function FeeChart({
                 />
               )}
             />
-            {plot && first !== undefined && last !== undefined && (
+            {plot && (
               <ChartUpgradeOverlay
-                upgrades={selection.past}
+                upgrades={flags}
                 selection={selection}
                 plot={plot}
-                domain={[first, last]}
               />
             )}
           </ChartContainer>

@@ -141,6 +141,15 @@ export interface ChartReferenceArea {
   fillOpacity?: number
 }
 
+/** The plot's box in px within the chart's, and the x values at its edges. */
+export interface ChartPlot {
+  x: number
+  y: number
+  width: number
+  height: number
+  xDomain: [number, number]
+}
+
 /** For animating a chart between its renders, without one. */
 export interface TimeSeriesChartHandle {
   /** The plot's box in px within the chart's; undefined before it renders. */
@@ -176,13 +185,8 @@ interface Props<T, K extends string> {
   syncId?: string
   /** Fades the other series' lines. */
   highlight?: K
-  /** The plot's box in px within the chart's, each time the chart draws. */
-  onPlotRect?: (rect: {
-    x: number
-    y: number
-    width: number
-    height: number
-  }) => void
+  /** The plot's box and x domain, each time the chart draws. */
+  onPlotRect?: (plot: ChartPlot) => void
   /** Radius of the hover dots; 4 px by default. */
   activeDotRadius?: number
   /**
@@ -750,7 +754,10 @@ export function TimeSeriesChart<T, K extends string>({
         onRender={({ scene, svg }) => {
           svgRef.current = svg
           sceneRef.set(scene)
-          onPlotRect?.(scene.chart)
+          const [from, to] = scene.scales.x?.domain ?? []
+          if (typeof from === 'number' && typeof to === 'number') {
+            onPlotRect?.({ ...scene.chart, xDomain: [from, to] })
+          }
         }}
       />
       <ChartHoverOverlay

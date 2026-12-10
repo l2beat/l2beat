@@ -1,7 +1,8 @@
 import type { Milestone } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
+import { utcDay } from '~/utils/dates'
 import { NETWORK_UPGRADES } from '../ethereum/networkUpgrades'
-import { GAS_FEES_FIRST_DAY, utcDay } from './days'
+import { GAS_FEES_FIRST_DAY } from './days'
 
 export interface NextUpgrade {
   title: string
@@ -29,7 +30,7 @@ const NEXT: NextUpgrade = {
 }
 
 const OWN: PastUpgrade[] = [
-  ...NETWORK_UPGRADES,
+  ...NETWORK_UPGRADES.map((u): PastUpgrade => ({ ...u, kind: 'upgrade' })),
   {
     id: 'gas-limit-60m',
     kind: 'gasLimit',
