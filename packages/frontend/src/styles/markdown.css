@@ -118,3 +118,20 @@
 .mdc.sequencing-censorship-resistance .mdc-h3 {
   @apply mt-5 mb-2 text-heading-16;
 }
+
+.mdc .math-block {
+  @apply my-4 overflow-x-auto overflow-y-hidden py-1;
+}
+
+.mdc .math-block .katex-display {
+  margin: 0;
+}
+
+.mdc .katex {
+  font-size: 1.04em;
+  text-transform: none;
+}
+
+.mdc .math-nowrap {
+  white-space: nowrap;
+}

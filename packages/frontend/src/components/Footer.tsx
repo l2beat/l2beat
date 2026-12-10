@@ -14,6 +14,7 @@ const FOOTER_LINKS = [
   { title: 'Forum', href: externalLinks.forum },
   { title: 'Glossary', href: '/glossary' },
   { title: 'Native rollups', href: '/native-rollups' },
+  { title: 'PQAI', href: '/pqai' },
   { title: 'Terms of service', href: '/terms-of-service' },
   { title: 'Tools', href: externalLinks.tools },
 ]

@@ -1648,5 +1648,8 @@
   "static/meta-images/gas-fees/opengraph-image.png": "3f2203988358090cf86bec583dd9ebcc",
   "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c",
   "static/meta-images/privacy/bn254-flows/opengraph-image.png": "2d72154e64b7393fe0d0c8a8b01cad7b",
-  "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02"
+  "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02",
+  "static/meta-images/pqai/opengraph-image.png": "5a4071152522d609be2b7c5a4cfb5738",
+  "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
+  "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4"
 }

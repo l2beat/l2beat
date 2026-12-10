@@ -1,0 +1,292 @@
+import {
+  bulletList,
+  heading,
+  joinBlocks,
+  note,
+  table,
+} from '~/server/markdown/markdown'
+import { formatCount } from '../format'
+import { absoluteLinks, linkList, sources } from '../markdownLinks'
+import {
+  type Block,
+  HOW_IT_WORKS,
+  INTRO,
+  LEVELS,
+  type Level,
+  type Question,
+  SPEC_LINK,
+  type WidgetId,
+} from './content'
+import { coverBits, instanceBits } from './cover'
+import { decodeAdrs } from './crypto/address'
+import { toHex } from './crypto/bytes'
+import {
+  FORS_TREES,
+  HEIGHT,
+  LOWER_HEIGHT,
+  TARGET_SUM,
+} from './crypto/constants'
+import { EXPECTED_TRIALS } from './crypto/cost'
+import { type VerifyTrace, verifyTrace } from './crypto/trace'
+import { otsKeyOfIndex } from './crypto/types'
+import {
+  addressExamples,
+  CHAIN_TOY,
+  chanceText,
+  FORS_TOY,
+  forgeableCodewords,
+  pathSiblings,
+  raisedWords,
+  SIGNATURE_PARTS,
+  TAMPERS,
+} from './examples'
+import { pow2 } from './format'
+import { LEANSPHINCS_DESCRIPTION } from './getLeanSphincsData'
+import { KAT } from './kat'
+import { VERIFY_COST } from './verifyCost'
+
+let cached: string | undefined
+
+/** Every level, ungated, with each widget as text and each quiz with its answers. */
+export function getLeanSphincsMarkdown() {
+  cached ??= build()
+  return cached
+}
+
+function build() {
+  const trace = verifyTrace(KAT.publicKey, KAT.message, KAT.signature)
+  return `${joinBlocks([
+    heading(1, 'leanSPHINCS'),
+    LEANSPHINCS_DESCRIPTION,
+    INTRO,
+    note(
+      `On the page, ${HOW_IT_WORKS.charAt(0).toLowerCase()}${HOW_IT_WORKS.slice(1)} This version has every level, and every quiz with its answers. ${linkList([SPEC_LINK])}.`,
+    ),
+    bulletList(
+      LEVELS.map(
+        (level, i) => `**Level ${i + 1}: ${level.title}.** ${level.summary}`,
+      ),
+    ),
+    ...LEVELS.map((level, i) => levelMarkdown(level, i + 1, trace)),
+  ])}\n`
+}
+
+function levelMarkdown(level: Level, number: number, trace: VerifyTrace) {
+  return joinBlocks([
+    heading(2, `Level ${number}: ${level.title}`),
+    ...level.blocks.map((block) => blockMarkdown(block, trace)),
+    ...(level.quiz
+      ? [heading(3, `Quiz ${number}`), ...level.quiz.map(questionMarkdown)]
+      : []),
+  ])
+}
+
+function blockMarkdown(block: Block, trace: VerifyTrace): string {
+  switch (block.kind) {
+    case 'prose':
+      return absoluteLinks(block.text)
+    case 'heading':
+      return heading(3, block.text)
+    case 'stats':
+      return bulletList(
+        block.items.map((s) => `**${s.label}:** ${s.value}, ${s.note}.`),
+      )
+    case 'table':
+      return table(block.headers, block.rows)
+    case 'architecture':
+      return block.focus === 'all'
+        ? onPage(
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the 34-byte digest (from message + 16-byte randomizer R) picks a FORS instance (24 trees of 1,024 leaves, 4,224 bytes), which is signed by three stacked layers of WOTS+C one-time keys (3,084 bytes) and Merkle paths (heights 8, 8, and 10, totaling 416 bytes) climbing up to the 16-byte PK.root.',
+          )
+        : ''
+    case 'widget':
+      return widgetMarkdown(block.widget, trace)
+    case 'sources':
+      return sources(block.sources)
+  }
+}
+
+function questionMarkdown(question: Question, i: number) {
+  return joinBlocks([
+    `**${i + 1}. ${question.prompt}**`,
+    bulletList(
+      question.options.map((o) => {
+        const text = o.text.replace(/\.$/, '')
+        return o.correct
+          ? `**${text} (right answer).** ${o.why}`
+          : `${text}. ${o.why}`
+      }),
+    ),
+  ])
+}
+
+const onPage = (text: string) => `*On the page:* ${text}`
+const list = (xs: number[]) => xs.join(', ')
+
+function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
+  switch (id) {
+    case 'lamport':
+      return onPage(
+        'an interactive 4-bit Lamport key with 8 secret-to-hash pairs (one pair for 0 and one for 1 on each bit). Signing 1010 reveals 4 secrets and matches their public hashes while keeping the other 4 locked behind Keccak. Signing a second message such as 0011 exposes both secrets on bits 0 and 3, letting anyone mix and match them to forge 0010 and 1011.',
+      )
+    case 'singleChain':
+      return onPage(
+        'an interactive single 4-step Winternitz hash chain (positions 0 to 3). Picking digit d reveals position d while hiding positions below d behind Keccak, and the verifier hashes forward 3 − d times to reach position 3 (the public key).',
+      )
+    case 'chainForge': {
+      const { target, first, second } = CHAIN_TOY
+      const floor = first.map((x, i) => Math.min(x, second[i] ?? x))
+      return onPage(
+        `a toy key of 8 chains whose codewords sum to ${target}, and its signature of the codeword ${list(first)}. Hashing forward from it reaches ${formatCount(raisedWords(first))} other digit strings. Without the sum rule each of them is a forgery. With it, none is, since raising a digit raises the sum. Once the key also signs ${list(second)}, a forger starts every chain from the lower of the two revealed positions, ${list(floor)}, which sum to ${floor.reduce((s, x) => s + x, 0)}, and ${forgeableCodewords(floor, [first, second])} other codewords summing to ${target} are reachable.`,
+      )
+    }
+    case 'counterSearch':
+      return onPage(
+        `a counter search on real Keccak for a value you type, with a histogram of the digit sums it tries. One try in ${formatCount(Math.round(EXPECTED_TRIALS))} sums to ${TARGET_SUM}, on average.`,
+      )
+    case 'merklePath': {
+      const leaf = 6
+      return onPage(
+        `a Merkle tree of 16 leaves. For leaf ${leaf}, the signature carries the siblings ${list(pathSiblings(leaf, 4))}, from the bottom: node $\\lfloor ${leaf}/2^z \\rfloor \\oplus 1$ at height $z$.`,
+      )
+    }
+    case 'hypertreeIndex': {
+      const idx = trace.fields?.idx ?? 0
+      return joinBlocks([
+        onPage(
+          `the index of leanVM’s known answer, ${formatCount(idx)}, or ${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits, split into one key per layer.`,
+        ),
+        table(
+          ['Layer', 'Tree', 'Leaf', 'Its key signs'],
+          (['top', 'middle', 'bottom'] as const).map((layer) => {
+            const key = otsKeyOfIndex(layer, idx)
+            return [
+              layer.charAt(0).toUpperCase() + layer.slice(1),
+              formatCount(key.tree),
+              formatCount(key.leaf),
+              layer === 'bottom'
+                ? `The public key of the few-time signature below it, number ${formatCount(idx)}`
+                : `The root of ${layer === 'top' ? 'middle' : 'bottom'} tree ${formatCount(otsKeyOfIndex(layer === 'top' ? 'middle' : 'bottom', idx).tree)}`,
+            ]
+          }),
+        ),
+      ])
+    }
+    case 'forsCover': {
+      const { trees, leaves, height } = FORS_TOY
+      return joinBlocks([
+        onPage(
+          `a toy instance of ${trees} trees with ${leaves} leaves each. You sign messages from it, which reveals one secret per tree each time, then try forgeries with random digests.`,
+        ),
+        table(
+          ['Signatures from the toy instance', 'Chance a digest forges'],
+          [1, 2, 4, 8, 16].map((r) => [
+            String(r),
+            chanceText(2 ** -instanceBits(r, trees, height)),
+          ]),
+        ),
+      ])
+    }
+    case 'lifetime':
+      return table(
+        ['Signatures from one key', 'Bits against the cover attack'],
+        [20, 24, 28, 29, 30, 31, 32, 33, 34, 36].map((e) => [
+          pow2(e),
+          coverBits(2 ** e).toFixed(1),
+        ]),
+      )
+    case 'signatureMap':
+      return table(
+        ['Part', 'Bytes', 'Offset', 'What it holds'],
+        SIGNATURE_PARTS.map((p) => [
+          p.name,
+          formatCount(p.size),
+          formatCount(p.offset),
+          p.holds,
+        ]),
+      )
+    case 'verifier':
+      return verifierMarkdown(trace)
+    case 'signer':
+      return onPage(
+        'you make a key and sign a message of your own in your browser, with the same implementation, and inspect the result in the map and the verifier.',
+      )
+    case 'addresses':
+      return joinBlocks([
+        onPage('one real address of each type, from leanVM’s known answer.'),
+        table(
+          ['Code', 'Type', 'What the call computes', 'Address'],
+          addressExamples(trace).map((e) => [
+            String(decodeAdrs(e.adrs).typeCode),
+            `\`${e.name}\``,
+            e.what,
+            `\`${toHex(e.adrs)}\``,
+          ]),
+        ),
+      ])
+    case 'digestBits': {
+      const { digest, fields } = trace
+      if (!digest || !fields) return ''
+      return onPage(
+        `the digest of leanVM’s known answer, \`${toHex(digest)}\`. Its ${FORS_TREES} FORS leaves, tree 0 first: ${list(fields.leaves)}. Bits 240 to 245 are unread. The bottom tree is ${formatCount(fields.tree)} and the bottom leaf ${fields.leaf}, so idx = ${formatCount(fields.tree)} × ${2 ** LOWER_HEIGHT} + ${fields.leaf} = ${formatCount(fields.idx)}.`,
+      )
+    }
+    case 'permutations':
+      return table(
+        ['Part', 'Calls', 'Permutations'],
+        [
+          ...VERIFY_COST.map((c) => [
+            c.label,
+            c.detail,
+            formatCount(c.permutations),
+          ]),
+          [
+            '**Total**',
+            '',
+            `**${formatCount(VERIFY_COST.reduce((s, c) => s + c.permutations, 0))}**`,
+          ],
+        ],
+      )
+  }
+}
+
+function verifierMarkdown(trace: VerifyTrace) {
+  return joinBlocks([
+    onPage(
+      'every step of verifying leanVM’s known answer, on real values, and what happens when one bit changes.',
+    ),
+    table(
+      ['Layer', 'Counter', 'Digit sum', 'Root it computes'],
+      trace.layers.map((l) => [
+        l.layer.charAt(0).toUpperCase() + l.layer.slice(1),
+        formatCount(l.counter),
+        String(l.digitSum),
+        l.root ? `\`${toHex(l.root)}\`` : '',
+      ]),
+    ),
+    table(
+      ['Bit flipped', 'Verification'],
+      TAMPERS.map((t) => {
+        if (!t.apply) return [t.description, tamperResult(trace)]
+        const input = t.apply(KAT)
+        return [
+          t.description,
+          tamperResult(
+            verifyTrace(input.publicKey, input.message, input.signature),
+          ),
+        ]
+      }),
+    ),
+  ])
+}
+
+function tamperResult(trace: VerifyTrace) {
+  const permutations = `${formatCount(trace.totals.permutations)} permutations`
+  if (trace.valid) return `Valid, ${permutations}`
+  if (trace.failedAt === 'root') {
+    return `Rejected at the end: the root isn’t PK.root, ${permutations}`
+  }
+  const failed = trace.layers.at(-1)
+  if (!failed) return 'Rejected'
+  return `Rejected at the ${failed.layer} layer: digits sum to ${failed.digitSum}, ${permutations}`
+}

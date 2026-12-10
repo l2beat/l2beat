@@ -95,6 +95,12 @@ export const pageLoaders = {
     (await import('./governance/GovernancePage')).GovernancePage,
   NativeRollupsPage: async () =>
     (await import('./native-rollups/NativeRollupsPage')).NativeRollupsPage,
+  PqaiPage: async () => (await import('./pqai/PqaiPage')).PqaiPage,
+  FrameTransactionsPage: async () =>
+    (await import('./pqai/frame-transactions/FrameTransactionsPage'))
+      .FrameTransactionsPage,
+  LeanSphincsPage: async () =>
+    (await import('./pqai/leansphincs/LeanSphincsPage')).LeanSphincsPage,
   EthereumConnectPage: async () =>
     (await import('./governance/ethereum-connect/EthereumConnectPage'))
       .EthereumConnectPage,

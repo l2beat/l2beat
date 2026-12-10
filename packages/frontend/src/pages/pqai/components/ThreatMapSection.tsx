@@ -1,0 +1,81 @@
+import { Badge } from '~/components/badge/Badge'
+import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
+import { cn } from '~/utils/cn'
+import { THREAT_MAP, type ThreatTier } from '../content/prose'
+import { InlineProse } from './InlineProse'
+import { SectionHeading } from './SectionHeading'
+
+const TIER_STYLE: Record<
+  ThreatTier,
+  { badge: 'error' | 'warning' | 'green'; border?: string; accent: string }
+> = {
+  classical: {
+    badge: 'error',
+    border: 'border border-negative',
+    accent: 'border-negative',
+  },
+  quantum: {
+    badge: 'warning',
+    accent: 'border-icon-warning',
+  },
+  safe: {
+    badge: 'green',
+    accent: 'border-positive',
+  },
+}
+
+export function ThreatMapSection() {
+  return (
+    <section id="what-breaks" className="mt-8 md:mt-12">
+      <SectionHeading
+        title="What breaks, and what survives"
+        description="Not all cryptography carries the same attack surface. Pairing-based BN254 already carries a classical security warning, elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, and hash-based primitives minimize assumptions."
+      />
+      <PrimaryCard className="divide-y divide-divider p-0 md:p-0">
+        {THREAT_MAP.map((row) => {
+          const style = TIER_STYLE[row.tier]
+          return (
+            <div
+              key={row.primitive}
+              className={cn('border-l-4 p-4 md:px-6 md:py-5', style.accent)}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-semibold text-label-value-16 md:text-label-value-18">
+                  {row.primitive}
+                </h3>
+                <Badge
+                  type={style.badge}
+                  padding="regular"
+                  className={cn('uppercase', style.border)}
+                >
+                  {row.statusLabel}
+                </Badge>
+              </div>
+              <p className="mt-1 text-paragraph-13 text-secondary">
+                <InlineProse text={row.whereUsed} />
+              </p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <div>
+                  <span className="block font-semibold text-label-value-12 text-primary uppercase">
+                    Why it matters
+                  </span>
+                  <p className="mt-0.5 text-paragraph-14">
+                    <InlineProse text={row.whatBreaks} />
+                  </p>
+                </div>
+                <div>
+                  <span className="block font-semibold text-label-value-12 text-primary uppercase">
+                    Path forward
+                  </span>
+                  <p className="mt-0.5 text-paragraph-14">
+                    <InlineProse text={row.replacement} />
+                  </p>
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </PrimaryCard>
+    </section>
+  )
+}
