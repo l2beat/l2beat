@@ -101,12 +101,10 @@ function Field({ removed, children }: { removed?: boolean; children: string }) {
 
 function Note({ children }: { children: string }) {
   return (
-    <Markdown
-      inline
-      ignoreGlossary
-      className="text-label-value-13 [&_code]:text-[0.875em]"
-    >
-      {children}
-    </Markdown>
+    <p className="text-paragraph-13">
+      <Markdown inline ignoreGlossary className="[&_code]:text-[0.875em]">
+        {children}
+      </Markdown>
+    </p>
   )
 }

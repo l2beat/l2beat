@@ -88,19 +88,15 @@ function RuleList({
       <h3 className="font-semibold text-label-value-16">{title}</h3>
       <ul className="mt-2 space-y-2">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5">
-            <span className="mt-[3px] flex size-4 shrink-0 items-center justify-center">
+          <li key={item} className="flex items-start gap-2.5 text-paragraph-14">
+            <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center">
               {allowed ? (
                 <CheckIcon className="size-4 stroke-2 stroke-positive" />
               ) : (
                 <CloseIcon className="size-2.5 fill-negative" />
               )}
             </span>
-            <Markdown
-              inline
-              ignoreGlossary
-              className="text-label-value-14 [&_code]:text-[0.875em]"
-            >
+            <Markdown inline ignoreGlossary className="[&_code]:text-[0.875em]">
               {item}
             </Markdown>
           </li>
