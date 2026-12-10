@@ -1,0 +1,21 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0x6ee4D971142afadEa1828445124D6137080B4146",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0x7FB4492Ff58E4326a99D7d4F66aE1f47c8286Fc6",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

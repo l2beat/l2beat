@@ -1,0 +1,9 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "base:0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

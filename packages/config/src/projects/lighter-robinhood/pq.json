@@ -1,0 +1,17 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0",
+      "primitives": ["BN254"]
+    },
+    {
+      "address": "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31",
+      "primitives": ["BN254"]
+    },
+    {
+      "address": "robinhood:0x8Caf9FF9392F39E87cBC65A130c026caaCD321ef",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}
