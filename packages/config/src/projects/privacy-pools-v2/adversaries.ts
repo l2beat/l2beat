@@ -6,7 +6,7 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.9.0 release bundle of the web app, checked by its SHA-256. It differs
+// The v1.9.0 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
@@ -16,9 +16,8 @@ export const REFERENCE_APP = {
   delivery: {
     type: 'pinned',
     pin: {
-      type: 'sha256',
-      file: 'bundle.tar',
-      hash: 'ca02b1be9fbcfe70f23c91ecb057738132301c0f2007a09de8f22228329ebc32',
+      type: 'ipfs',
+      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
     },
     rebuild:
       'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
@@ -254,7 +253,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     },
     {
       name: 'Load',
-      text: `Download \`bundle.tar\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}) and check that \`sha256sum bundle.tar\` prints \`${REFERENCE_APP.delivery.pin.hash}\`. Unpack it with \`tar -xf bundle.tar\`, serve it with \`python3 -m http.server --directory site 8080\` and open \`http://localhost:8080\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same file.`,
+      text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
       against: ['privilegedInsider'],
       outside: true,
     },
