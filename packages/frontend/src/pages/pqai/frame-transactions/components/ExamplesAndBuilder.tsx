@@ -96,7 +96,7 @@ export function ExamplesAndBuilder() {
                 {active.title}
               </h3>
               <Badge
-                type={isRelayed ? 'green' : 'gray'}
+                type={isRelayed ? 'green' : 'warning'}
                 padding="regular"
                 className="shrink-0 whitespace-nowrap uppercase"
               >
