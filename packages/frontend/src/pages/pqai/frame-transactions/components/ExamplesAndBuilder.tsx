@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Badge } from '~/components/badge/Badge'
+import { CustomLink } from '~/components/link/CustomLink'
 import { Markdown } from '~/components/markdown/Markdown'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
@@ -114,7 +115,8 @@ export function ExamplesAndBuilder() {
               <span className="mr-1.5 font-semibold text-(--accent) text-subtitle-12 uppercase">
                 Mempool
               </span>
-              {active.mempool}
+              {active.mempool}{' '}
+              <CustomLink href="#mempool">See rules below</CustomLink>
             </p>
             <div>
               <button

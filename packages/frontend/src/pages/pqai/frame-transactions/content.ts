@@ -44,10 +44,10 @@ export const FIELDS_INTRO =
   'Moving validation into frames reshapes the transaction envelope itself. The hardcoded ECDSA signature (`y_parity`, `r`, `s`) disappears, `sender` becomes an explicit field (since nodes can no longer recover it from an ECDSA signature), and execution calls move into the `frames` list.'
 
 export const EXAMPLES_INTRO =
-  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running until payment is approved), while plain rows run during **execution**.'
+  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running until payment is approved), while plain rows run during **execution**. Each card also previews whether the [public mempool](#mempool) relays it.'
 
 export const BUILDER_INTRO =
-  'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules.'
+  'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter [public mempool rules](#mempool) (explained below).'
 
 export const OPCODES_INTRO =
   'EIP-8141 adds six opcodes so smart accounts and paymasters can inspect the transaction’s frames, check verified claims, and signal approval.'
@@ -214,7 +214,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
 ]
 
 export const PREFIX_NOTE =
-  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few tightly restricted prefix shapes.'
+  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few restricted prefix shapes ([covered below](#mempool)). Other valid transactions still work onchain through a private mempool or block builder.'
 
 export const LIFECYCLE_SOURCES = [
   spec('behavior', 'behavior'),
@@ -285,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (leaving `msg` zero in the 64-byte claim header so it resolves to the signature hash). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, storedKey, TXPARAM(SIG_HASH)))` and executes `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (details in [Proof frames](#proofs) below). In frame 1, the account’s code checks that claim via the `HASCLAIM` and `TXPARAM` [opcodes](#opcodes) and executes `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
@@ -406,7 +406,7 @@ export const EXAMPLES: FrameExample[] = [
       },
     ],
     explanation:
-      'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application simply calls `HASCLAIM` to check that claim without ever touching the raw STARK bytes.',
+      'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application uses the `HASCLAIM` [opcode](#opcodes) to check that claim without ever touching the raw STARK bytes.',
     mempool:
       'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit. The transaction is still valid onchain and can reach a block through a private mempool.',
   },
@@ -448,7 +448,7 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
 
 export const PROOFS_INTRO = [
   'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
-  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts simply ask the EVM `HASCLAIM(verifier, key, msg)` to confirm that a valid proof was supplied.',
+  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` [opcode](#opcodes) to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
 export const PROTOCOL_VERIFIERS_NOTE =
