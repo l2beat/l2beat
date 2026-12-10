@@ -70,7 +70,7 @@ export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
   const entries = Object.fromEntries(
     POST_QUANTUM_TABS.map((tab) => [
       tab,
-      projects.affected.filter((p) => p.tab === tab).map(toEntry),
+      projects.affected.filter((p) => p.tabs.includes(tab)).map(toEntry),
     ]),
   ) as Record<PostQuantumTab, PostQuantumEntry[]>
 

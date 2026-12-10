@@ -75,14 +75,23 @@ export function renderPostQuantumMarkdown(
   }
 
   for (const tab of POST_QUANTUM_TABS) {
-    const inTab = projects.affected.filter((p) => p.tab === tab)
-    if (inTab.length === 0) continue
+    const onTab = projects.affected.filter((p) => p.tabs.includes(tab))
+    if (onTab.length === 0) continue
+    // A project on two tabs has its contracts under the first only.
+    const inTab = onTab.filter((p) => p.tabs[0] === tab)
+    const elsewhere = onTab.filter((p) => p.tabs[0] !== tab)
     lines.push(
       '',
       `## ${POST_QUANTUM_TAB_LABELS[tab]}`,
       '',
       POST_QUANTUM_TAB_NOTES[tab],
     )
+    if (elsewhere.length > 0) {
+      lines.push(
+        '',
+        `Listed above with their contracts: ${elsewhere.map((p) => p.name).join(', ')}.`,
+      )
+    }
     for (const project of inTab) {
       lines.push(
         '',
