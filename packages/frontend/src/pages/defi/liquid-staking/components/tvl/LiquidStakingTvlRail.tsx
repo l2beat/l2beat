@@ -17,6 +17,7 @@ import type {
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   COMPANY_COLOR,
   getCompanyNote,
@@ -335,6 +336,11 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
       <TooltipTrigger className="truncate text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
+        {/* Beside the chart the row is too narrow for it on the same line. */}
+        <span className="font-normal lg:block lg:text-label-value-12">
+          <span className="lg:hidden">{DOT_SEPARATOR}</span>
+          {company.kind}
+        </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
         <StakingCompanyDetails company={company} share={company.share} />
