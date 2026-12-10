@@ -2,10 +2,9 @@ import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import { HttpClient } from '../../clients/http/HttpClient'
-import { NotFoundOnRpcError } from '../../clients/rpc/RpcClient'
 import { withServer } from '../../test/withServer'
 import type { EthRpcClient, RpcBlock } from '../EthRpcClient'
-import { RpcClientCompat } from './RpcClientCompat'
+import { NotFoundOnRpcError, RpcClientCompat } from './RpcClientCompat'
 
 describe(RpcClientCompat.name, () => {
   describe(RpcClientCompat.create.name, () => {
