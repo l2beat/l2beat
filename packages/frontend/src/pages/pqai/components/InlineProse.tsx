@@ -6,7 +6,7 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { TooltipFootnote } from '~/components/core/tooltip/TooltipParts'
-import { CustomLink } from '~/components/link/CustomLink'
+import { CustomLink, linkVariants } from '~/components/link/CustomLink'
 import {
   INTERNAL_PROJECT_LINKS,
   type InternalProjectPreview,
@@ -143,10 +143,12 @@ export function InlineProse({ text }: { text: string }) {
         const iconUrl = preview?.iconUrl ?? project?.iconPath
         if (iconUrl) {
           const link = (
-            <CustomLink
+            <a
               href={token.href}
-              underline={false}
-              className="inline whitespace-nowrap"
+              className={linkVariants({
+                underline: false,
+                className: 'inline whitespace-nowrap',
+              })}
             >
               <img
                 src={iconUrl}
@@ -157,7 +159,7 @@ export function InlineProse({ text }: { text: string }) {
                 className="mr-1 inline-block size-[1.05em] shrink-0 rounded-full align-[-0.18em]"
               />
               <span className="underline">{token.label}</span>
-            </CustomLink>
+            </a>
           )
           if (!preview) {
             return <Fragment key={i}>{link}</Fragment>

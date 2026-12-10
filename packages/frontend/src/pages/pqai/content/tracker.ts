@@ -127,7 +127,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'At PQ-EL Breakout #1 on December 8, core developers chose EIP-7851 over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0, with ratification to reverse EIP-7851’s earlier DFI expected at ACDC #193 on December 10. Opcode 0xA7 merged on December 9 (PR #12871), while follow-up spec PRs (#12853, #12858, #12880) stay open.',
     sources: [
       call('pqel', 1, '01:19:44'),
-      eip(7851),
       eip(8298),
       pr(12871),
       pr(12853),
@@ -189,7 +188,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     latest:
       'Scoped into hegota-devnet-0 alongside EIP-8015 (remove eth1data) and EIP-8365 (disallow new 0x00 validators). After [Lido](/defi/projects/lido) flagged on December 8 that restricting EIP-8483 to 0x02 compounding credentials excludes 0x01 CSM validators, consensus-specs merged PR #5975 allowing 0x01 validators to register, and draft PR #12888 (December 10) updates EIP-8483 to 144-bit single-tree leanXMSS. End-to-end EL-to-CL registrations finalized in local 5-EL x 3-CL interop testing on December 9, while pq-devnet-2 launched on December 8 (65,536 validators across 182 nodes) and researchers evaluate a PQCL FastPath option.',
     sources: [
-      eip(8483),
       eip(8530),
       pr(12815),
       pr(12888),
