@@ -522,8 +522,8 @@ export const CHECKLIST: { title: string; body: string }[] = [
     body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). [PR #12882](https://github.com/ethereum/EIPs/pull/12882) is under review to make the transaction hash equal the signature hash.',
   },
   {
-    title: 'Always authorize on the signature hash',
-    body: 'Account validation should check `HASCLAIM(verifier, key, TXPARAM(SIG_HASH))`. Accepting a claim for a different message lets an attacker replay the proof alongside different frames.',
+    title: 'Bind account approval to the signature hash',
+    body: 'Account validation should pass `TXPARAM(SIG_HASH)` as `msg` in `HASCLAIM(verifier, key, msg)`. Other `msg` values exist for app proofs, offchain permits, and paymaster quotes, so accepting a different message during account validation lets an attacker replay the proof alongside different frames.',
   },
   {
     title: 'Hardcode verifiers by address',
