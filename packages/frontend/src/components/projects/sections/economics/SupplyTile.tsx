@@ -1,3 +1,5 @@
+import { UnixTime } from '@l2beat/shared-pure'
+import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
 import {
@@ -13,17 +15,21 @@ import {
 } from '~/components/core/chart/ChartUpgradeOverlay'
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { TooltipRow } from '~/components/core/tooltip/TooltipParts'
+import { getSupplyAtEnd } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { NETWORK_UPGRADES } from '~/server/features/ethereum/networkUpgrades'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
+import { formatEth, formatSignedEth } from '~/utils/economicsFormat'
+import { formatSignedShare } from '~/utils/formatShare'
 import { COLORS } from './economics'
-import { formatEth, formatSignedEth, formatSignedShare } from './format'
 import { Figure, Tile, type TileArea, TileChart, TileTitle, TYPE } from './ui'
 
+const TITLE = 'Total supply'
+
 const META = {
-  totalSupply: {
-    label: 'Total supply',
+  supply: {
+    label: TITLE,
     color: COLORS.issuance,
     indicatorType: { shape: 'line' },
   },
@@ -32,6 +38,14 @@ const META = {
 const FLAG_LANES = 2
 
 const UPGRADES = NETWORK_UPGRADES.map((u) => ({ ...u, labelled: true }))
+
+/** The supply at an instant, and the net of the day that starts there */
+interface SupplyPoint {
+  timestamp: number
+  supply: number
+  /** Undefined at the last day's end, where no day starts */
+  net: number | undefined
+}
 
 export function SupplyTile({
   area,
@@ -47,13 +61,15 @@ export function SupplyTile({
   if (!last) return null
 
   return (
-    <Tile area={area} label="Total supply" className="gap-5">
+    <Tile area={area} label={TITLE} className="gap-5">
       <div className="flex @md:flex-row flex-col @md:items-start @md:justify-between gap-5">
         <div className="flex min-w-0 flex-col gap-4">
-          <TileTitle>Total supply</TileTitle>
+          <TileTitle>{TITLE}</TileTitle>
           <div>
             <div className="flex items-baseline gap-2 whitespace-nowrap">
-              <span className={TYPE.hero}>{formatEth(last.totalSupply)}</span>
+              <span className={TYPE.hero}>
+                {formatEth(getSupplyAtEnd(last))}
+              </span>
               <span className={cn(TYPE.unit, '@xl:text-label-value-16')}>
                 ETH
               </span>
@@ -82,8 +98,9 @@ export function SupplyTile({
 
 function SupplyChart({ days }: { days: EthSupplyDay[] }) {
   const [plot, onPlotRect] = usePlotRect()
-  const first = days[0]
-  const last = days.at(-1)
+  const points = useMemo(() => toSupplyPoints(days), [days])
+  const first = points[0]
+  const last = points.at(-1)
   const upgrades =
     first && last
       ? UPGRADES.filter(
@@ -96,14 +113,14 @@ function SupplyChart({ days }: { days: EthSupplyDay[] }) {
     <TileChart className="min-h-[260px]">
       <ChartContainer
         meta={META}
-        data={days}
+        data={points}
         isPlaceholderData={false}
         size="fill"
       >
         <TimeSeriesChart
-          data={days}
-          series={[{ key: 'totalSupply', stroke: COLORS.issuance }]}
-          ariaLabel="Total supply"
+          data={points}
+          series={[{ key: 'supply', stroke: COLORS.issuance }]}
+          ariaLabel={TITLE}
           margin={
             upgrades.length > 0 ? { top: flagsHeight(FLAG_LANES) } : undefined
           }
@@ -113,7 +130,7 @@ function SupplyChart({ days }: { days: EthSupplyDay[] }) {
             last && [
               {
                 x: last.timestamp,
-                y: last.totalSupply,
+                y: last.supply,
                 r: 4,
                 fill: COLORS.issuance,
                 stroke: 'var(--surface-primary)',
@@ -135,25 +152,47 @@ function SupplyChart({ days }: { days: EthSupplyDay[] }) {
   )
 }
 
-function SupplyTooltip({ row }: { row: EthSupplyDay }) {
+/** Each day's start, and the last day's end */
+function toSupplyPoints(days: EthSupplyDay[]): SupplyPoint[] {
+  const points: SupplyPoint[] = days.map((d) => ({
+    timestamp: d.timestamp,
+    supply: d.supplyAtStart,
+    net: d.issuance - d.burn,
+  }))
+  const last = days.at(-1)
+  if (last) {
+    points.push({
+      timestamp: last.timestamp + UnixTime.DAY,
+      supply: getSupplyAtEnd(last),
+      net: undefined,
+    })
+  }
+  return points
+}
+
+function SupplyTooltip({ row }: { row: SupplyPoint }) {
   return (
     <ChartTooltipWrapper>
       <ChartTooltipTitle className="mb-3">
-        {formatTimestamp(row.timestamp)}
+        {row.net === undefined
+          ? `End of ${formatTimestamp(row.timestamp - UnixTime.DAY)} UTC`
+          : `Start of ${formatTimestamp(row.timestamp)} UTC`}
       </ChartTooltipTitle>
       <div className="flex flex-col gap-2">
-        <ChartTooltipRow name="totalSupply">
+        <ChartTooltipRow name="supply">
           <ChartTooltipValue
-            value={row.totalSupply}
+            value={row.supply}
             format={(v) => `${formatEth(v)} ETH`}
           />
         </ChartTooltipRow>
-        <TooltipRow label="Net that day">
-          <ChartTooltipValue
-            value={row.issuance - row.burn}
-            format={(v) => `${formatSignedEth(v)} ETH`}
-          />
-        </TooltipRow>
+        {row.net !== undefined && (
+          <TooltipRow label="Net that day">
+            <ChartTooltipValue
+              value={row.net}
+              format={(v) => `${formatSignedEth(v)} ETH`}
+            />
+          </TooltipRow>
+        )}
       </div>
     </ChartTooltipWrapper>
   )

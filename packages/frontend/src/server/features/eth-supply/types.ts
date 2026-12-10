@@ -1,8 +1,10 @@
+import type { NetworkStaking } from '../ethereum/staking/getNetworkStaking'
+
 /** One UTC day. Amounts are in ETH. */
 export interface EthSupplyDay {
   timestamp: number
-  /** At the end of the day */
-  totalSupply: number
+  /** At the start of the day */
+  supplyAtStart: number
   /** Net consensus-layer issuance: validator rewards less penalties */
   issuance: number
   /** EIP-1559 base fees and EIP-4844 blob fees */
@@ -27,6 +29,11 @@ export interface EthSupplyAnchor {
   source: { name: string; url: string }
 }
 
+export interface EthSupplyStaking extends NetworkStaking {
+  /** At the ETH price as the snapshot's day starts */
+  ethStakedUsd: number | null
+}
+
 export interface EthSupplyOverview {
   /** Consecutive days, oldest first */
   days: EthSupplyDay[]
@@ -37,10 +44,5 @@ export interface EthSupplyOverview {
     mostBurned: EthSupplyRecordDay | undefined
     mostIssued: EthSupplyRecordDay | undefined
   }
-  staking?: {
-    timestamp: number
-    ethStaked: number
-    /** Annualised over the previous 30 days */
-    networkYield: number | null
-  }
+  staking: EthSupplyStaking | undefined
 }

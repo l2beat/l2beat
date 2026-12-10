@@ -3,6 +3,7 @@ import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getDb } from '~/server/database'
+import { YIELD_WINDOW_DAYS } from '~/server/features/ethereum/staking/NetworkSeries'
 import { ChartRange } from '~/utils/range/range'
 import { generateTimestamps } from '../../utils/generateTimestamps'
 import {
@@ -11,7 +12,6 @@ import {
   computeYieldChart,
   getLastChartDay,
   trimLeadingIncomplete,
-  YIELD_WINDOW_DAYS,
 } from './computeLiquidStakingCharts'
 import {
   getLiquidStakingProjects,

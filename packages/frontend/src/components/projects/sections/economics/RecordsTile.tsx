@@ -2,8 +2,8 @@ import type {
   EthSupplyOverview,
   EthSupplyRecordDay,
 } from '~/server/features/eth-supply/types'
-import { formatTimestamp } from '~/utils/dates'
-import { formatEth, formatMonthYear } from './format'
+import { formatMonthYear, formatTimestamp } from '~/utils/dates'
+import { formatEth } from '~/utils/economicsFormat'
 import { Figure, Tile, type TileArea, TileTitle } from './ui'
 
 /** The largest single-day burn and issuance, each over all of its data. */

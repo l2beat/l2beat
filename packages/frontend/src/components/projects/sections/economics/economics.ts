@@ -1,8 +1,8 @@
 import type { EconomicsRange } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
-import { formatTimestamp } from '~/utils/dates'
+import { formatMonthYear, formatTimestamp } from '~/utils/dates'
+import { formatPeriod } from '~/utils/range/formatPeriod'
 import { optionToDays } from '~/utils/range/range'
-import { formatMonthYear } from './format'
 
 export const COLORS = {
   // The stacked-chart blue, which axis labels stay readable on
@@ -29,4 +29,11 @@ export function rangeLabel(range: EconomicsRange, window: EthSupplyDay[]) {
   if (days === null) return `since ${formatMonthYear(first)}`
   if (window.length < days) return `since ${formatTimestamp(first)}`
   return days === 365 ? 'past year' : `past ${days} days`
+}
+
+/** "30d" for a window the data about fills, else the days it spans: "19d", "2.9y". */
+export function changePeriod(range: EconomicsRange, window: EthSupplyDay[]) {
+  const first = window[0]?.timestamp ?? 0
+  const last = window.at(-1)?.timestamp ?? first
+  return formatPeriod(first, last, range)
 }

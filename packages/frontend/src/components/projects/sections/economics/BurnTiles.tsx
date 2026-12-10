@@ -2,13 +2,9 @@ import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
 import type { WindowSummary } from '~/server/features/eth-supply/supplyWindow'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { formatEth, formatSignedEthMillions } from '~/utils/economicsFormat'
+import { formatShare } from '~/utils/formatShare'
 import { COLORS } from './economics'
-import {
-  formatEth,
-  formatEthShort,
-  formatShare,
-  formatSignedEth,
-} from './format'
 import { Figure, Tile, type TileArea, TileTitle, TYPE } from './ui'
 
 const RING = 88
@@ -84,27 +80,26 @@ export function OffsetTile({
       <dl className="mt-auto flex flex-col gap-2.5">
         <Line
           label="Issued"
-          value={signedShort(summary.issued)}
+          value={formatSignedEthMillions(summary.issued)}
           // As faint as the ring's issuance track
           color={COLORS.issuance}
           faded
         />
         <Line
           label="Burned"
-          value={signedShort(-summary.burned)}
+          value={formatSignedEthMillions(-summary.burned)}
           color={COLORS.burn}
         />
         <div className="border-divider border-t pt-2.5">
-          <Line label="Net" value={signedShort(summary.net)} strong />
+          <Line
+            label="Net"
+            value={formatSignedEthMillions(summary.net)}
+            strong
+          />
         </div>
       </dl>
     </Tile>
   )
-}
-
-function signedShort(value: number): string {
-  if (Math.abs(value) < 1e6) return formatSignedEth(value)
-  return `${value > 0 ? '+' : ''}${formatEthShort(value)}`
 }
 
 function Line({

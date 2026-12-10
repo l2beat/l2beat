@@ -1,22 +1,17 @@
-import type {
-  EthereumStakingDailyRecord,
-  EthereumSupplyDailyRecord,
-} from '@l2beat/database'
+import type { EthereumSupplyDailyRecord } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
 import {
-  getLastChartDay,
-  NetworkSeries,
-  toEth,
-} from '~/server/features/defi/liquid-staking/computeLiquidStakingCharts'
-import { getLatestValuesRange } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
+  getNetworkStaking,
+  type NetworkStaking,
+} from '../ethereum/staking/getNetworkStaking'
 import { getRecordDay, isStale, toSupplyDays } from './computeEthSupply'
 import type { EthSupplyOverview } from './types'
 
 const DAY = UnixTime.DAY
 
-/** EthereumSupplyIndexer's anchor day; its staking and supply rows start here. */
+/** EthereumSupplyIndexer's anchor day; its supply rows start here. */
 const DATA_START = UnixTime.fromDate(new Date('2024-01-01T00:00:00Z'))
 
 /** Where EthereumSupplyIndexer's anchor supply comes from. */
@@ -25,17 +20,28 @@ const ANCHOR_SOURCE = {
   url: 'https://ultrasound.money',
 }
 
+interface SupplyData {
+  rows: EthereumSupplyDailyRecord[]
+  /** At the start of each day */
+  ethPrices: Map<number, number>
+}
+
 /** Undefined until the supply indexer has stored a day with its flows. */
 export async function getEthSupplyOverview(): Promise<
   EthSupplyOverview | undefined
 > {
   const now = UnixTime.now()
-  if (env.MOCK) return getMockEthSupplyOverview(now)
+  const [supply, staking] = await Promise.all([
+    env.MOCK ? getMockSupplyData(now) : getSupplyData(now),
+    getNetworkStaking(),
+  ])
+  return toOverview(supply, now, staking)
+}
 
+async function getSupplyData(now: UnixTime): Promise<SupplyData> {
   const db = getDb()
-  const [supplyRows, stakingDays, prices] = await Promise.all([
+  const [rows, prices] = await Promise.all([
     db.ethereumSupplyDaily.getInRange(DATA_START, now),
-    db.ethereumStakingDaily.getInRange(DATA_START, now),
     db.tvsPrice.getPricesInRangeByPriceId('ethereum', DATA_START, now),
   ])
   const ethPrices = new Map(
@@ -43,19 +49,19 @@ export async function getEthSupplyOverview(): Promise<
       .filter((p) => p.timestamp === UnixTime.toStartOf(p.timestamp, 'day'))
       .map((p) => [p.timestamp, p.priceUsd]),
   )
-  return toOverview(supplyRows, ethPrices, now, getStaking(stakingDays))
+  return { rows, ethPrices }
 }
 
 function toOverview(
-  supplyRows: EthereumSupplyDailyRecord[],
-  ethPrices: Map<number, number>,
+  { rows, ethPrices }: SupplyData,
   now: UnixTime,
-  staking: EthSupplyOverview['staking'],
+  staking: NetworkStaking | undefined,
 ): EthSupplyOverview | undefined {
-  const anchor = supplyRows[0]
-  const days = toSupplyDays(supplyRows, ethPrices)
+  const anchor = rows[0]
+  const days = toSupplyDays(rows, ethPrices)
   const last = days.at(-1)
   if (!anchor || !last) return undefined
+  const stakingPrice = staking && ethPrices.get(staking.timestamp)
   return {
     days,
     isStale: isStale(last.timestamp, now),
@@ -68,28 +74,17 @@ function toOverview(
       mostBurned: getRecordDay(days, (d) => d.burn),
       mostIssued: getRecordDay(days, (d) => d.issuance),
     },
-    staking,
-  }
-}
-
-/** The latest snapshot, taken as its day starts. */
-function getStaking(
-  stakingDays: EthereumStakingDailyRecord[],
-): EthSupplyOverview['staking'] {
-  const latest = stakingDays.at(-1)
-  if (!latest) return undefined
-  return {
-    timestamp: latest.timestamp,
-    ethStaked: toEth(latest.activeBalance),
-    networkYield: new NetworkSeries(stakingDays).yieldAt(latest.timestamp),
+    staking: staking && {
+      ...staking,
+      ethStakedUsd:
+        stakingPrice !== undefined ? staking.ethStaked * stakingPrice : null,
+    },
   }
 }
 
 /** Made-up, deterministic rows over the real date range, up to yesterday's. */
-function getMockEthSupplyOverview(
-  now: UnixTime,
-): EthSupplyOverview | undefined {
-  const lastRow = UnixTime.toStartOf(now, 'day') - DAY
+function getMockSupplyData(now: UnixTime): SupplyData {
+  const today = UnixTime.toStartOf(now, 'day')
   const rows: EthereumSupplyDailyRecord[] = [
     {
       timestamp: DATA_START,
@@ -99,8 +94,10 @@ function getMockEthSupplyOverview(
     },
   ]
   const ethPrices = new Map<number, number>()
-  for (let day = DATA_START + DAY; day <= lastRow; day += DAY) {
+  for (let day = DATA_START; day <= today; day += DAY) {
     const i = (day - DATA_START) / DAY
+    ethPrices.set(day, 3_000 + 800 * Math.sin(i / 90))
+    if (day === DATA_START || day === today) continue
     const issuance = 2_700 + 150 * Math.sin(i / 30)
     const burn = 900 + 700 * Math.cos(i / 60)
     const previous = rows.at(-1)?.supply ?? 0
@@ -110,12 +107,6 @@ function getMockEthSupplyOverview(
       previousDayIssuance: issuance,
       previousDayBurn: burn,
     })
-    ethPrices.set(day - DAY, 3_000 + 800 * Math.sin(i / 90))
   }
-  return toOverview(rows, ethPrices, now, {
-    // The liquid staking mock's last day, so the protocol split shows
-    timestamp: getLastChartDay(getLatestValuesRange()[1], 'started'),
-    ethStaked: 36_000_000,
-    networkYield: 0.03,
-  })
+  return { rows, ethPrices }
 }

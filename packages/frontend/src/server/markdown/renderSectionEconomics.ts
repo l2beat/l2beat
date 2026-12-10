@@ -1,23 +1,23 @@
 import type { EconomicsSectionProps } from '~/components/projects/sections/economics/EconomicsSection'
-import {
-  formatEth,
-  formatMonthYear,
-  formatShare,
-  formatSignedEth,
-  formatSignedShare,
-  formatUsdPrice,
-} from '~/components/projects/sections/economics/format'
 import { formatYield } from '~/pages/defi/liquid-staking/formatLiquidStaking'
+import { ETH_STAKED_TOOLTIP } from '~/pages/defi/liquid-staking/liquidStakingMetrics'
 import {
-  getMarketCapUsd,
+  getSupplyAtEnd,
   sliceRange,
   summarize,
 } from '~/server/features/eth-supply/supplyWindow'
 import type {
   EthSupplyDay,
   EthSupplyRecordDay,
+  EthSupplyStaking,
 } from '~/server/features/eth-supply/types'
-import { formatTimestamp } from '~/utils/dates'
+import { formatMonthYear, formatTimestamp } from '~/utils/dates'
+import {
+  formatEth,
+  formatSignedEth,
+  formatUsdPrice,
+} from '~/utils/economicsFormat'
+import { formatShare, formatSignedShare } from '~/utils/formatShare'
 import { bulletList, formatUsd, heading, joinBlocks, link } from './markdown'
 import { renderLiquidStakingSection } from './renderSectionLiquidStaking'
 import { htmlPagePointer } from './renderSectionParts'
@@ -42,34 +42,21 @@ export function renderEconomicsSection(
     last
       ? bulletList([
           `Daily data through: ${formatTimestamp(last.timestamp)} UTC${ethSupply.isStale ? ' (delayed)' : ''}`,
-          `Total supply: ${formatEth(last.totalSupply)} ETH (end of ${formatTimestamp(last.timestamp)} UTC)`,
+          `Total supply: ${formatEth(getSupplyAtEnd(last))} ETH (end of ${formatTimestamp(last.timestamp)} UTC)`,
           `Past ${past30d.days} days: ${formatEth(past30d.issued)} ETH issued, ${formatEth(past30d.burned)} ETH burned, net ${formatSignedEth(past30d.net)} ETH (${formatSignedShare(past30d.annualizedRate)} per year)`,
           `Burn offset, past ${past30d.days} days: ${formatShare(past30d.burnOffset)} of issuance burned`,
           `Burn rate, past ${past30d.days} days: ${formatEth(past30d.burnPerDay)} ETH per day on average`,
           ...renderPrice(days.findLast((d) => d.ethPriceUsd !== null)),
           ...renderRecord('Most burned day', records.mostBurned),
           ...renderRecord('Most issued day', records.mostIssued),
-          ...(staking
-            ? [
-                `Staked: ${formatEth(staking.ethStaked)} ETH (${formatTimestamp(staking.timestamp)})`,
-                ...(staking.networkYield !== null
-                  ? [
-                      `Network yield: ${formatYield(staking.networkYield)} per year`,
-                    ]
-                  : []),
-              ]
-            : []),
+          ...renderStaking(staking),
           `Supply anchor: ${formatEth(anchor.totalSupply)} ETH at the start of ${formatTimestamp(anchor.timestamp)} UTC, from ${link(anchor.source.name, anchor.source.url)}`,
         ])
       : '',
     liquidStaking
       ? joinBlocks([
           heading(level, 'Liquid staking'),
-          renderLiquidStakingSection({
-            entries: liquidStaking.entries,
-            // Unless the bullets above already give it
-            ethStaked: last && staking ? undefined : liquidStaking.ethStaked,
-          }),
+          renderLiquidStakingSection({ entries: liquidStaking.entries }),
         ])
       : '',
   ])
@@ -86,6 +73,18 @@ function renderPrice(day: EthSupplyDay | undefined) {
   if (!day || day.ethPriceUsd === null) return []
   return [
     `ETH price: ${formatUsdPrice(day.ethPriceUsd)} (${formatTimestamp(day.timestamp)})`,
-    `ETH market cap: ${formatUsd(getMarketCapUsd(day, day.ethPriceUsd))} (${formatTimestamp(day.timestamp)})`,
+    `ETH market cap: ${formatUsd(day.ethPriceUsd * day.supplyAtStart)} (${formatTimestamp(day.timestamp)})`,
+  ]
+}
+
+function renderStaking(staking: EthSupplyStaking | undefined) {
+  if (!staking) return []
+  const usd =
+    staking.ethStakedUsd !== null ? `, ${formatUsd(staking.ethStakedUsd)}` : ''
+  return [
+    `Staked: ${formatEth(staking.ethStaked)} ETH${usd} (${formatTimestamp(staking.timestamp)}). ${ETH_STAKED_TOOLTIP}`,
+    ...(staking.networkYield !== null
+      ? [`Network yield: ${formatYield(staking.networkYield)} per year`]
+      : []),
   ]
 }

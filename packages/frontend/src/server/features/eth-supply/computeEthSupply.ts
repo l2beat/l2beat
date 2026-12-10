@@ -12,34 +12,35 @@ const DAY = UnixTime.DAY
 const STALE_AFTER = 3 * DAY
 
 /**
- * A day's supply at its end is the next row's. The series ends at a gap or a
- * row without flows, as the supply past it is unknown.
+ * A day's flows are stored on the next row. Takes the newest run of
+ * consecutive days with flows, so a gap drops only the days before it.
  */
 export function toSupplyDays(
   rows: EthereumSupplyDailyRecord[],
   ethPrices: Map<number, number>,
 ): EthSupplyDay[] {
   const days: EthSupplyDay[] = []
-  for (const [i, row] of rows.entries()) {
-    const previous = rows[i - 1]
-    if (!previous) continue
+  for (let i = rows.length - 2; i >= 0; i--) {
+    const row = rows[i]
+    const next = rows[i + 1]
     if (
-      row.timestamp !== previous.timestamp + DAY ||
-      row.previousDayIssuance === null ||
-      row.previousDayBurn === null
+      !row ||
+      next?.timestamp !== row.timestamp + DAY ||
+      next.previousDayIssuance === null ||
+      next.previousDayBurn === null
     ) {
       if (days.length > 0) break
       continue
     }
     days.push({
-      timestamp: previous.timestamp,
-      totalSupply: round(row.supply, 2),
-      issuance: round(row.previousDayIssuance, 4),
-      burn: round(row.previousDayBurn, 4),
-      ethPriceUsd: ethPrices.get(previous.timestamp) ?? null,
+      timestamp: row.timestamp,
+      supplyAtStart: round(row.supply, 2),
+      issuance: round(next.previousDayIssuance, 4),
+      burn: round(next.previousDayBurn, 4),
+      ethPriceUsd: ethPrices.get(row.timestamp) ?? null,
     })
   }
-  return days
+  return days.reverse()
 }
 
 /** The day with the highest value, and the first day of the series. */

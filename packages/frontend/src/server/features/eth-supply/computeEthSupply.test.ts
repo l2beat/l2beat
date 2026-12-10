@@ -9,7 +9,7 @@ const START = UnixTime.fromDate(new Date('2025-01-01T00:00:00Z'))
 const day = (i: number) => UnixTime(START + i * DAY)
 
 describe(toSupplyDays.name, () => {
-  it("gives each day the next row's flows and supply", () => {
+  it("gives each day its row's supply and the next row's flows", () => {
     const days = toSupplyDays(
       [anchor(0), row(1, 1_003, 4, 1), row(2, 1_001, 3, 5)],
       new Map([[day(0), 3_000]]),
@@ -18,14 +18,14 @@ describe(toSupplyDays.name, () => {
     expect(days).toEqual([
       {
         timestamp: day(0),
-        totalSupply: 1_003,
+        supplyAtStart: 1_000,
         issuance: 4,
         burn: 1,
         ethPriceUsd: 3_000,
       },
       {
         timestamp: day(1),
-        totalSupply: 1_001,
+        supplyAtStart: 1_003,
         issuance: 3,
         burn: 5,
         ethPriceUsd: null,
@@ -33,15 +33,26 @@ describe(toSupplyDays.name, () => {
     ])
   })
 
-  it('ends the series at a gap or a row without flows', () => {
-    const gap = [anchor(0), row(1, 1_003, 4, 1), row(3, 1_001, 3, 5)]
-    const noFlows = [anchor(0), row(1, 1_003, 4, 1), anchor(2)]
+  it('keeps the newest run past a gap or a row without flows', () => {
+    const gap = [
+      anchor(0),
+      row(1, 1_003, 4, 1),
+      row(3, 1_001, 3, 5),
+      row(4, 1_002, 2, 1),
+    ]
+    const noFlows = [
+      anchor(0),
+      row(1, 1_003, 4, 1),
+      anchor(2),
+      row(3, 1_001, 3, 5),
+    ]
 
-    for (const rows of [gap, noFlows]) {
-      expect(toSupplyDays(rows, new Map()).map((d) => d.timestamp)).toEqual([
-        day(0),
-      ])
-    }
+    expect(toSupplyDays(gap, new Map()).map((d) => d.timestamp)).toEqual([
+      day(3),
+    ])
+    expect(toSupplyDays(noFlows, new Map()).map((d) => d.timestamp)).toEqual([
+      day(2),
+    ])
   })
 
   it('gives no day for the anchor alone', () => {
@@ -100,7 +111,7 @@ function row(
 function supplyDay(i: number, burn: number): EthSupplyDay {
   return {
     timestamp: day(i),
-    totalSupply: 1_000,
+    supplyAtStart: 1_000,
     issuance: 0,
     burn,
     ethPriceUsd: null,

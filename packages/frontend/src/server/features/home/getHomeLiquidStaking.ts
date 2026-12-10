@@ -3,9 +3,9 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import type { ChartRange } from '~/utils/range/range'
-import { toEth } from '../defi/liquid-staking/computeLiquidStakingCharts'
 import { MAX_STAKE_AGE } from '../defi/liquid-staking/getEthStakedAt'
 import { getLiquidStakingOverview } from '../defi/liquid-staking/getLiquidStakingOverview'
+import { toEth } from '../ethereum/toEth'
 import {
   computeSeriesChange,
   EMPTY_HOME_KPI,

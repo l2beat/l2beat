@@ -1,4 +1,3 @@
-import { UnixTime } from '@l2beat/shared-pure'
 import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
@@ -16,8 +15,12 @@ import {
 } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { formatRange, formatTimestamp } from '~/utils/dates'
+import {
+  formatEth,
+  formatEthShort,
+  formatSignedEth,
+} from '~/utils/economicsFormat'
 import { COLORS } from './economics'
-import { formatEth, formatEthShort, formatSignedEth } from './format'
 import { Tile, type TileArea, TileChart, TileTitle } from './ui'
 
 const META = {
@@ -48,8 +51,7 @@ export function FlowsTile({
   days: EthSupplyDay[]
   rangeLabel: string
 }) {
-  const rows = useMemo(() => getFlowRows(days), [days])
-  const weekly = (rows[1]?.days ?? 1) > 1
+  const { bucket, rows } = useMemo(() => getFlowRows(days), [days])
   // Calendar ticks over the days, which the weeks' middles rarely fall on
   const xAxis = useMemo(() => {
     const ticks = getTimeTicks(days.map((d) => d.timestamp))
@@ -59,7 +61,7 @@ export function FlowsTile({
   return (
     <Tile area={area} label="Issuance and burn">
       <TileTitle
-        meta={`ETH per day${weekly ? ', weekly average' : ''}, ${rangeLabel}`}
+        meta={`ETH per day${bucket > 1 ? ', weekly average' : ''}, ${rangeLabel}`}
       >
         Issuance and burn
       </TileTitle>
@@ -73,9 +75,7 @@ export function FlowsTile({
         >
           <TimeSeriesChart
             data={rows}
-            // A leftover first week of fewer days sits as a full one, so
-            // every column is as wide
-            x={weekly ? (r) => r.until - 3 * UnixTime.DAY : undefined}
+            x={(r) => r.center}
             xAxis={xAxis}
             series={[
               { key: 'issuance', bar: true, fill: COLORS.issuance },

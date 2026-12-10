@@ -1,3 +1,4 @@
+import { UnixTime } from '@l2beat/shared-pure'
 import {
   type ChartRangePredefinedOption,
   optionToDays,
@@ -16,6 +17,10 @@ export function sliceRange(
 ): EthSupplyDay[] {
   const count = optionToDays(range)
   return count === null ? days : days.slice(-count)
+}
+
+export function getSupplyAtEnd(day: EthSupplyDay): number {
+  return day.supplyAtStart + day.issuance - day.burn
 }
 
 export interface WindowSummary {
@@ -38,10 +43,7 @@ export function summarize(days: EthSupplyDay[]): WindowSummary {
     burned += d.burn
   }
   const net = issued - burned
-  const first = days[0]
-  const startSupply = first
-    ? first.totalSupply - first.issuance + first.burn
-    : 0
+  const startSupply = days[0]?.supplyAtStart ?? 0
   return {
     days: days.length,
     issued,
@@ -59,6 +61,8 @@ export function summarize(days: EthSupplyDay[]): WindowSummary {
 export interface FlowRow {
   timestamp: number
   until: number
+  /** Where the row's column stands on the x axis */
+  center: number
   days: number
   /** Per day */
   issuance: number
@@ -66,31 +70,32 @@ export interface FlowRow {
   net: number
 }
 
-/**
- * The day's price is from its start, so it values the supply the day started
- * with, not the one it ended with.
- */
-export function getMarketCapUsd(day: EthSupplyDay, priceUsd: number): number {
-  return priceUsd * (day.totalSupply - day.issuance + day.burn)
+export interface FlowRows {
+  /** Days per row */
+  bucket: number
+  rows: FlowRow[]
 }
 
-/** Daily rows up to 120 days, weekly averages beyond, ending on the last day. */
-export function getFlowRows(days: EthSupplyDay[]): FlowRow[] {
+/**
+ * Daily rows up to 120 days, weekly averages beyond, ending on the last day.
+ * Days short of a first full week are left out, so every week is as wide.
+ */
+export function getFlowRows(days: EthSupplyDay[]): FlowRows {
   const bucket = days.length > 120 ? 7 : 1
-  const head = days.length % bucket
   const rows: FlowRow[] = []
-  if (head > 0) rows.push(toFlowRow(days.slice(0, head)))
-  for (let i = head; i < days.length; i += bucket) {
+  for (let i = days.length % bucket; i < days.length; i += bucket) {
     rows.push(toFlowRow(days.slice(i, i + bucket)))
   }
-  return rows
+  return { bucket, rows }
 }
 
 function toFlowRow(days: EthSupplyDay[]): FlowRow {
   const { issued, burned, net } = summarize(days)
+  const timestamp = days[0]?.timestamp ?? 0
   return {
-    timestamp: days[0]?.timestamp ?? 0,
+    timestamp,
     until: days.at(-1)?.timestamp ?? 0,
+    center: timestamp + Math.floor((days.length - 1) / 2) * UnixTime.DAY,
     days: days.length,
     issuance: issued / days.length,
     burn: burned / days.length,

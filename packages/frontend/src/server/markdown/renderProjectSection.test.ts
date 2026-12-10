@@ -547,14 +547,11 @@ describe(renderProjectSection.name, () => {
       props: {
         id: 'economics',
         title: 'Economics',
-        liquidStaking: {
-          entries: [],
-          ethStaked: { value: 36_000_000, valueUsd: null, timestamp: day(1) },
-        },
+        liquidStaking: { entries: [] },
         ethSupply: {
           days: [0, 1].map((i) => ({
             timestamp: day(i),
-            totalSupply: 122_000_000 + i * 1_000,
+            supplyAtStart: 121_999_000 + i * 1_000,
             issuance: 2_000,
             burn: 1_000,
             ethPriceUsd: i === 0 ? 3_000 : null,
@@ -579,6 +576,7 @@ describe(renderProjectSection.name, () => {
           staking: {
             timestamp: day(1),
             ethStaked: 36_000_000,
+            ethStakedUsd: 108_000_000_000,
             networkYield: 0.03,
           },
         },
@@ -594,12 +592,12 @@ describe(renderProjectSection.name, () => {
       '- ETH price: $3,000 (1 Nov 2026)',
       '- ETH market cap: $365.99 B (1 Nov 2026)',
       '- Most burned day since Jan 2024: 17,000 ETH on 5 Feb 2024',
+      '- Staked: 36,000,000 ETH, $108.00 B (2 Nov 2026). Balance of all active Ethereum validators.',
       '- Network yield: 3.00% per year',
       '- Supply anchor: 120,181,894 ETH at the start of 1 Jan 2024 UTC, from [ultrasound.money](https://ultrasound.money)',
       '### Liquid staking',
     )
     expect(markdown).not.toInclude('Most issued')
-    expect(markdown).not.toInclude('ETH staked:')
   })
 
   it('names the DA layers a project posts to, or posted to once it stopped, linking those with a page', () => {

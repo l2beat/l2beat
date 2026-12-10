@@ -9,12 +9,12 @@ import {
 } from '~/components/core/chart/ChartTooltip'
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
-import { getMarketCapUsd } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyDay } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { formatUsdPrice } from '~/utils/economicsFormat'
+import { formatSignedShare } from '~/utils/formatShare'
 import { COLORS } from './economics'
-import { formatSignedShare, formatUsdPrice } from './format'
 import { Figure, Tile, type TileArea, TileChart, TileTitle, TYPE } from './ui'
 
 const META = {
@@ -50,7 +50,7 @@ export function PriceTile({
 
   const price = latest.ethPriceUsd
   const change = getChange(days)
-  const marketCap = `${formatCurrency(getMarketCapUsd(latest, price), 'usd')} market cap`
+  const marketCap = `${formatCurrency(price * latest.supplyAtStart, 'usd')} market cap`
 
   return (
     <Tile area={area} label="ETH price">
