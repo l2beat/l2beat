@@ -125,19 +125,14 @@ describe(toStakingCompanies.name, () => {
     expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
   })
 
-  it('leaves the kind out when it is not known', () => {
+  it('leaves out a company of unknown kind', () => {
     const result = toStakingCompanies(
-      snapshot([company('okx', '', 30)]),
+      snapshot([company('newcorp', '', 30), company('okx', 'exchange', 30)]),
       [],
       NOW,
     )
 
-    expect(result?.companies[0]).toEqual({
-      id: 'okx',
-      name: 'okx name',
-      eth: 30,
-      stakedEthShare: 0.03,
-    })
+    expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
   })
 
   it('shows data up to 7 days old', () => {

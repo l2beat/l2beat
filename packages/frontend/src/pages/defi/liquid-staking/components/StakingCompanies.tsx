@@ -63,12 +63,10 @@ export function StakingCompaniesSummary({
                   <span className="font-semibold text-primary tabular-nums">
                     {formatPercent(company.stakedEthShare)}
                   </span>
-                  {company.kind && (
-                    <span className="text-secondary">
-                      {DOT_SEPARATOR}
-                      {company.kind}
-                    </span>
-                  )}
+                  <span className="text-secondary">
+                    {DOT_SEPARATOR}
+                    {company.kind}
+                  </span>
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-72">
@@ -105,9 +103,7 @@ export function StakingCompanyDetails({
   return (
     <>
       <p className="font-medium">{company.name}</p>
-      {company.kind && (
-        <p className="text-secondary first-letter:uppercase">{company.kind}</p>
-      )}
+      <p className="text-secondary first-letter:uppercase">{company.kind}</p>
       <p className="mt-1">
         {showEth && `${formatEthStaked(company.eth)}: `}
         {formatPercent(share)} of staked ETH

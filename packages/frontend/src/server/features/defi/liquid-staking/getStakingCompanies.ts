@@ -15,8 +15,8 @@ export interface StakingCompanies {
 export interface StakingCompanyShare {
   id: string
   name: string
-  /** What it is, such as "exchange" or "treasury company", when known. */
-  kind?: string
+  /** What it is, such as "exchange" or "treasury company". */
+  kind: string
   /** In ETH, at the dataset's own total. */
   eth: number
   /** Of all ETH staked on Ethereum. */
@@ -79,7 +79,8 @@ export function toStakingCompanies(
   }
   const companies = snapshot.companies
     .flatMap((company): StakingCompanyShare[] => {
-      if (PROTOCOL_KINDS.has(company.kind)) return []
+      // Without a kind it may be a protocol the page lists, counted twice.
+      if (!company.kind || PROTOCOL_KINDS.has(company.kind)) return []
       const tokenId = TOKENS_BY_ISSUER[company.id]
       const token = entries.find((entry) => entry.id === tokenId)
       const tokenShare = token ? token.stakedEthShare?.value : 0
@@ -92,7 +93,7 @@ export function toStakingCompanies(
         {
           id: company.id,
           name: company.name,
-          ...(company.kind && { kind: company.kind.replaceAll('_', ' ') }),
+          kind: company.kind.replaceAll('_', ' '),
           eth,
           stakedEthShare: share,
           ...(token &&
