@@ -1,5 +1,5 @@
 /**
- * Opens a section of the article on /pqai: the heading, then its lead paragraph in the
+ * Opens a section of a post-quantum article: the heading, then its lead paragraph in the
  * article's body type.
  */
 export function ArticleSectionHeading({

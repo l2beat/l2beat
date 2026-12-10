@@ -1,21 +1,23 @@
 import type { DehydratedState } from '@tanstack/react-query'
 import { HydrationBoundary } from '@tanstack/react-query'
 import { MainPageHeader } from '~/components/MainPageHeader'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { CensusSnapshot } from './census/types'
+import { ArticleCard, ArticleHeader } from './components/Article'
 import { GuidanceSection } from './components/GuidanceSection'
-import { ArticleHeader, Hero } from './components/Hero'
+import { Hero } from './components/Hero'
 import { ProjectPreviewsProvider } from './components/InlineProse'
 import { MethodologySection } from './components/MethodologySection'
 import { NewStackSection } from './components/NewStackSection'
 import { ThreatMapSection } from './components/ThreatMapSection'
 import { TrackerSection } from './components/TrackerSection'
 import type { InternalProjectPreview } from './content/projectLinks'
+import { PQAI_TOC } from './content/prose'
+import { TRACKER_UPDATED_AT } from './content/tracker'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
-import { ARTICLE_COLUMN } from './layout'
+import { formatEventDate } from './format'
 
 interface Props extends AppLayoutProps {
   census: CensusSnapshot
@@ -42,22 +44,23 @@ export function PqaiPage({
           <MainPageHeader>PQAI</MainPageHeader>
           <PostQuantumDashboard data={dashboard} census={census} />
           <ProjectPreviewsProvider previews={projectPreviews}>
-            <PrimaryCard
-              asChild
-              className="mt-4 [--accent:var(--color-brand-deep)] md:mt-6 md:p-8"
+            <ArticleCard
+              className="mt-4 md:mt-6"
+              header={
+                <ArticleHeader
+                  meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}
+                  title="Moving Ethereum off elliptic curves"
+                  toc={PQAI_TOC}
+                />
+              }
             >
-              <main>
-                <ArticleHeader />
-                <div className={ARTICLE_COLUMN}>
-                  <Hero census={census} />
-                  <ThreatMapSection />
-                  <GuidanceSection summary={dashboard.summary} />
-                  <NewStackSection />
-                  <TrackerSection />
-                  <MethodologySection />
-                </div>
-              </main>
-            </PrimaryCard>
+              <Hero census={census} />
+              <ThreatMapSection />
+              <GuidanceSection summary={dashboard.summary} />
+              <NewStackSection />
+              <TrackerSection />
+              <MethodologySection />
+            </ArticleCard>
           </ProjectPreviewsProvider>
         </SideNavLayout>
       </HydrationBoundary>

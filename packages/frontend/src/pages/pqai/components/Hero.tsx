@@ -3,16 +3,11 @@ import { Markdown } from '~/components/markdown/Markdown'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { cn } from '~/utils/cn'
 import type { CensusSnapshot } from '../census/types'
-import { BN254_WARNING, INTRO, PQAI_TOC } from '../content/prose'
-import { SCOPE_DECISION_DATE, TRACKER_UPDATED_AT } from '../content/tracker'
+import { BN254_WARNING, INTRO } from '../content/prose'
+import { SCOPE_DECISION_DATE } from '../content/tracker'
 import { getCosts } from '../costs/getCosts'
 import { POST_QUANTUM_ACTIVITY_ID } from '../dashboard/postQuantumConstants'
-import {
-  formatDayMonth,
-  formatEventDate,
-  formatShare,
-  formatSpan,
-} from '../format'
+import { formatDayMonth, formatShare, formatSpan } from '../format'
 import { InlineProse } from './InlineProse'
 
 export function Hero({ census }: { census: CensusSnapshot }) {
@@ -69,37 +64,6 @@ export function Hero({ census }: { census: CensusSnapshot }) {
         />
       </div>
     </div>
-  )
-}
-
-/**
- * The article's head, in the publications' form: meta line, title, then the
- * sections it holds.
- */
-export function ArticleHeader() {
-  return (
-    <header>
-      <p className="text-brand-deep text-subtitle-12 uppercase">
-        Guide • Updated {formatEventDate(TRACKER_UPDATED_AT)}
-      </p>
-      <h2 className="mt-2 text-balance text-heading-24 md:text-heading-32">
-        Moving Ethereum off elliptic curves
-      </h2>
-      <nav aria-label="In this article" className="mt-4">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {PQAI_TOC.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className="text-label-value-14 text-link hover:underline"
-              >
-                {item.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
   )
 }
 
