@@ -9,12 +9,12 @@ import {
 } from '~/server/features/eth-supply/supplyWindow'
 import type { EthSupplyOverview } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
+import { LiquidStakingSection } from '../defi/LiquidStakingSection'
 import { ProjectSection } from '../ProjectSection'
 import type { ProjectSectionProps } from '../types'
 import { BurnRateTile, OffsetTile } from './BurnTiles'
-import { RANGE_OPTIONS, rangeLabel } from './economics'
+import { changePeriod, RANGE_OPTIONS, rangeLabel } from './economics'
 import { FlowsTile } from './FlowsTile'
-import { LiquidStakingBlock } from './LiquidStakingBlock'
 import { PriceTile } from './PriceTile'
 import { RecordsTile } from './RecordsTile'
 import { StakingTile } from './StakingTile'
@@ -88,7 +88,11 @@ export function EconomicsSection({
   const last = days.at(-1)
 
   return (
-    <ProjectSection {...sectionProps} className="pb-0 md:pb-0">
+    <ProjectSection
+      {...sectionProps}
+      // The cells run to the card's bottom edge, unless liquid staking follows
+      className={liquidStaking ? undefined : 'pb-0 md:pb-0'}
+    >
       <div className="@container/economics flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-medium text-label-value-13 text-secondary">
@@ -143,7 +147,12 @@ export function EconomicsSection({
             <BurnRateTile area="rate" summary={summary} rangeLabel={label} />
             <FlowsTile area="flows" days={windowDays} rangeLabel={label} />
             <RecordsTile area="records" records={ethSupply.records} />
-            <PriceTile area="price" days={windowDays} rangeLabel={label} />
+            <PriceTile
+              area="price"
+              days={windowDays}
+              rangeLabel={label}
+              changePeriod={changePeriod(range, windowDays)}
+            />
             <StakingTile
               area="staking"
               staking={ethSupply.staking}
@@ -152,7 +161,15 @@ export function EconomicsSection({
           </div>
         </div>
       </div>
-      {liquidStaking && <LiquidStakingBlock liquidStaking={liquidStaking} />}
+      {liquidStaking && (
+        <LiquidStakingSection
+          id="liquid-staking"
+          title="Liquid staking"
+          nested
+          sectionOrder={undefined}
+          entries={liquidStaking.entries}
+        />
+      )}
     </ProjectSection>
   )
 }

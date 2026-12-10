@@ -15,7 +15,7 @@ import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { formatUsdPrice } from '~/utils/economicsFormat'
 import { formatSignedShare } from '~/utils/formatShare'
 import { COLORS } from './economics'
-import { Figure, Tile, type TileArea, TileChart, TileTitle, TYPE } from './ui'
+import { Figure, Tile, type TileArea, TileChart, TileEmpty, TYPE } from './ui'
 
 const META = {
   ethPriceUsd: {
@@ -30,20 +30,20 @@ export function PriceTile({
   area,
   days,
   rangeLabel,
+  changePeriod,
 }: {
   area: TileArea
   days: EthSupplyDay[]
   rangeLabel: string
+  /** As "30d" in "+5.2% / 30d" */
+  changePeriod: string
 }) {
   const latest = days.findLast((p) => p.ethPriceUsd !== null)
 
   if (!latest || latest.ethPriceUsd === null) {
     return (
-      <Tile area={area} label="ETH price">
-        <TileTitle meta={rangeLabel}>ETH price</TileTitle>
-        <div className="font-medium text-label-value-14 text-secondary">
-          No price data
-        </div>
+      <Tile area={area} title="ETH price" meta={rangeLabel}>
+        <TileEmpty>No price data</TileEmpty>
       </Tile>
     )
   }
@@ -53,13 +53,15 @@ export function PriceTile({
   const marketCap = `${formatCurrency(price * latest.supplyAtStart, 'usd')} market cap`
 
   return (
-    <Tile area={area} label="ETH price">
-      <TileTitle meta={rangeLabel}>ETH price</TileTitle>
+    <Tile area={area} title="ETH price" meta={rangeLabel}>
       <Figure
         value={formatUsdPrice(price)}
         after={
           change !== null ? (
-            <span className={TYPE.value}>{formatSignedShare(change, 1)}</span>
+            <span className={TYPE.value}>
+              {formatSignedShare(change, 1)}{' '}
+              <span className="text-secondary">/ {changePeriod}</span>
+            </span>
           ) : undefined
         }
         sub={
@@ -115,7 +117,6 @@ export function PriceTile({
   )
 }
 
-/** Over the whole window, so none when its first or last day has no price. */
 function getChange(days: EthSupplyDay[]): number | null {
   const first = days[0]?.ethPriceUsd
   const last = days.at(-1)?.ethPriceUsd

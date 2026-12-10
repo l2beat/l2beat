@@ -85,7 +85,6 @@ export async function getEthereumProjectSections({
     },
   })
 
-  // Economics folds in the liquid staking table, so it replaces that section.
   if (ethSupply) {
     items.push({
       type: 'EconomicsSection',

@@ -88,7 +88,7 @@ const columns = [
   ...getLiquidStakingStatColumns(columnHelper),
 ]
 
-export const LIQUID_STAKING_COMPARE_HREF = '/defi/liquid-staking'
+const COMPARE_HREF = '/defi/liquid-staking'
 
 const initialSorting: SortingState = [{ id: TVL_COLUMN_ID, desc: true }]
 
@@ -98,13 +98,29 @@ export function LiquidStakingSection({
   ethStaked,
   ...sectionProps
 }: LiquidStakingSectionProps) {
+  const [sorting, setSorting] = useState<SortingState>(initialSorting)
+
+  const table = useTable('EthereumLiquidStakingTable', {
+    data: entries,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    state: {
+      sorting,
+      columnPinning: {
+        left: ['#', 'logo'],
+      },
+    },
+    onSortingChange: setSorting,
+  })
+
   return (
     <ProjectSection
       {...sectionProps}
       headerAccessory={
         <CompareProjectsLink
           variant="section"
-          href={LIQUID_STAKING_COMPARE_HREF}
+          href={COMPARE_HREF}
           className="max-md:hidden"
         >
           Compare risks
@@ -135,37 +151,14 @@ export function LiquidStakingSection({
           </span>
         </div>
       )}
-      <LiquidStakingTable entries={entries} />
+      <BasicTable table={table} compact />
       <CompareProjectsLink
         variant="section"
-        href={LIQUID_STAKING_COMPARE_HREF}
+        href={COMPARE_HREF}
         className="mt-4 md:hidden"
       >
         Compare risks
       </CompareProjectsLink>
     </ProjectSection>
   )
-}
-
-/** The protocols table alone, for pages that show it inside a larger section. */
-export function LiquidStakingTable({
-  entries,
-}: Pick<LiquidStakingSectionProps, 'entries'>) {
-  const [sorting, setSorting] = useState<SortingState>(initialSorting)
-
-  const table = useTable('EthereumLiquidStakingTable', {
-    data: entries,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    state: {
-      sorting,
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
-    },
-    onSortingChange: setSorting,
-  })
-
-  return <BasicTable table={table} compact />
 }

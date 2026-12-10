@@ -5,10 +5,11 @@ import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { formatEth, formatSignedEthMillions } from '~/utils/economicsFormat'
 import { formatShare } from '~/utils/formatShare'
 import { COLORS } from './economics'
-import { Figure, Tile, type TileArea, TileTitle, TYPE } from './ui'
+import { Figure, Tile, type TileArea, TYPE } from './ui'
 
 const RING = 88
 const STROKE = 10
+const ISSUANCE_OPACITY = 0.25
 
 /**
  * The window's issuance as a full ring and its burn as an arc over it, so
@@ -32,8 +33,7 @@ export function OffsetTile({
   const secondLap = Math.min(1, Math.max(0, share - 1))
 
   return (
-    <Tile area={area} label="Burn offset">
-      <TileTitle meta={rangeLabel}>Burn offset</TileTitle>
+    <Tile area={area} title="Burn offset" meta={rangeLabel}>
       <div className="flex items-center justify-between gap-4">
         <Figure value={formatShare(share)} sub="of issuance burned" />
         <svg
@@ -50,19 +50,21 @@ export function OffsetTile({
             r={r}
             fill="none"
             stroke={COLORS.issuance}
-            strokeOpacity={0.25}
+            strokeOpacity={ISSUANCE_OPACITY}
             strokeWidth={STROKE}
           />
-          <circle
-            cx={RING / 2}
-            cy={RING / 2}
-            r={r}
-            fill="none"
-            stroke={COLORS.burn}
-            strokeWidth={STROKE}
-            strokeLinecap={firstLap < 1 ? 'round' : 'butt'}
-            strokeDasharray={`${Math.max(firstLap * circumference, 0.5)} ${circumference}`}
-          />
+          {firstLap > 0 && (
+            <circle
+              cx={RING / 2}
+              cy={RING / 2}
+              r={r}
+              fill="none"
+              stroke={COLORS.burn}
+              strokeWidth={STROKE}
+              strokeLinecap={firstLap < 1 ? 'round' : 'butt'}
+              strokeDasharray={`${firstLap * circumference} ${circumference}`}
+            />
+          )}
           {secondLap > 0 && (
             <circle
               cx={RING / 2}
@@ -81,9 +83,8 @@ export function OffsetTile({
         <Line
           label="Issued"
           value={formatSignedEthMillions(summary.issued)}
-          // As faint as the ring's issuance track
           color={COLORS.issuance}
-          faded
+          opacity={ISSUANCE_OPACITY}
         />
         <Line
           label="Burned"
@@ -106,20 +107,20 @@ function Line({
   label,
   value,
   color,
-  faded,
+  opacity,
   strong,
 }: {
   label: string
   value: string
   color?: string
-  faded?: boolean
+  opacity?: number
   strong?: boolean
 }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
       <dt className="flex items-center gap-1.5 font-medium text-label-value-14 text-primary">
         {color && (
-          <span className={cn(faded && 'opacity-50')}>
+          <span style={{ opacity }}>
             <ChartDataIndicator
               type={{ shape: 'square' }}
               backgroundColor={color}
@@ -153,8 +154,7 @@ export function BurnRateTile({
 }) {
   const perDay = summary.burnPerDay
   return (
-    <Tile area={area} label="Burn rate">
-      <TileTitle meta={`average, ${rangeLabel}`}>Burn rate</TileTitle>
+    <Tile area={area} title="Burn rate" meta={`average, ${rangeLabel}`}>
       <Figure
         value={formatEth(perDay)}
         unit="ETH / day"

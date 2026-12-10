@@ -21,7 +21,7 @@ import {
   formatSignedEth,
 } from '~/utils/economicsFormat'
 import { COLORS } from './economics'
-import { Tile, type TileArea, TileChart, TileTitle } from './ui'
+import { Tile, type TileArea, TileChart } from './ui'
 
 const META = {
   issuance: {
@@ -59,12 +59,11 @@ export function FlowsTile({
   }, [days])
 
   return (
-    <Tile area={area} label="Issuance and burn">
-      <TileTitle
-        meta={`ETH per day${bucket > 1 ? ', weekly average' : ''}, ${rangeLabel}`}
-      >
-        Issuance and burn
-      </TileTitle>
+    <Tile
+      area={area}
+      title="Issuance and burn"
+      meta={`ETH per day${bucket > 1 ? ', weekly average' : ''}, ${rangeLabel}`}
+    >
       <TileChart className="min-h-[280px]">
         <ChartContainer
           meta={META}

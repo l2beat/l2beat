@@ -1,13 +1,21 @@
+import { formatCurrency } from '@l2beat/shared-pure'
 import { useMemo, useState } from 'react'
 import { ChartDataIndicator } from '~/components/core/chart/ChartDataIndicator'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
+import { InfoIcon } from '~/icons/Info'
 import { formatYield } from '~/pages/defi/liquid-staking/formatLiquidStaking'
+import { ETH_STAKED_TOOLTIP } from '~/pages/defi/liquid-staking/liquidStakingMetrics'
 import { getProjectColors } from '~/pages/defi/liquid-staking/projectColors'
 import type { LiquidStakingOverview } from '~/server/features/defi/liquid-staking/getLiquidStakingOverview'
 import type { EthSupplyOverview } from '~/server/features/eth-supply/types'
 import { formatTimestamp } from '~/utils/dates'
 import { formatEthShort } from '~/utils/economicsFormat'
 import { formatShare } from '~/utils/formatShare'
-import { Figure, Tile, type TileArea, TileTitle, TYPE } from './ui'
+import { Figure, Tile, type TileArea, TileEmpty, TYPE } from './ui'
 
 const OTHER = 'var(--surface-tertiary)'
 
@@ -33,18 +41,15 @@ export function StakingTile({
   liquidStaking: LiquidStakingOverview | undefined
 }) {
   const [focus, setFocus] = useState<string | null>(null)
-  const colors = useMemo(
+  const colorOf = useMemo(
     () => getProjectColors(liquidStaking?.entries ?? []),
     [liquidStaking],
   )
 
   if (!staking) {
     return (
-      <Tile area={area} label="Staking">
-        <TileTitle>Staking</TileTitle>
-        <div className="font-medium text-label-value-14 text-secondary">
-          No staking data
-        </div>
+      <Tile area={area} title="Staking">
+        <TileEmpty>No staking data</TileEmpty>
       </Tile>
     )
   }
@@ -52,17 +57,31 @@ export function StakingTile({
   const parts = getParts(
     liquidStaking?.entries ?? [],
     staking.timestamp,
-    colors,
+    colorOf,
   )
 
   return (
-    <Tile area={area} label="Staking">
-      <TileTitle meta={formatTimestamp(staking.timestamp)}>Staking</TileTitle>
+    <Tile area={area} title="Staking" meta={formatTimestamp(staking.timestamp)}>
       <div className="grid grid-cols-2 gap-x-6 gap-y-5">
         <Figure
-          label="Staked"
+          label={
+            <span className="flex items-center gap-1">
+              Staked
+              <Tooltip>
+                <TooltipTrigger aria-label="More info">
+                  <InfoIcon className="size-3" />
+                </TooltipTrigger>
+                <TooltipContent>{ETH_STAKED_TOOLTIP}</TooltipContent>
+              </Tooltip>
+            </span>
+          }
           value={formatEthShort(staking.ethStaked)}
           unit="ETH"
+          sub={
+            staking.ethStakedUsd !== null
+              ? formatCurrency(staking.ethStakedUsd, 'usd')
+              : undefined
+          }
         />
         {staking.networkYield !== null && (
           <Figure
@@ -138,7 +157,7 @@ export function StakingTile({
 function getParts(
   entries: LiquidStakingOverview['entries'],
   timestamp: number,
-  colorOf: Map<string, string>,
+  colorOf: (id: string) => string,
 ): Part[] | undefined {
   const protocols: Part[] = []
   for (const entry of entries) {
@@ -148,7 +167,7 @@ function getParts(
       key: entry.id,
       name: entry.shortName ?? entry.name,
       share: share.value,
-      color: colorOf.get(entry.id) ?? 'var(--secondary)',
+      color: colorOf(entry.id),
       icon: entry.icon,
     })
   }

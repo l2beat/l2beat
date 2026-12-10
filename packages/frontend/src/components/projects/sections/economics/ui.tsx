@@ -32,24 +32,30 @@ export type TileArea =
  */
 export function Tile({
   area,
+  title,
+  meta,
+  ownHeading,
   className,
   children,
-  label,
 }: {
   area: TileArea
+  title: string
+  meta?: ReactNode
+  /** For a tile that places its `TileTitle` itself */
+  ownHeading?: boolean
   className?: string
   children: ReactNode
-  label: string
 }) {
   return (
     <section
-      aria-label={label}
+      aria-label={title}
       className={cn(
         '@container relative flex min-w-0 flex-col gap-4 bg-surface-primary px-4 py-6 md:px-6',
         className,
       )}
       style={{ gridArea: area }}
     >
+      {!ownHeading && <TileTitle meta={meta}>{title}</TileTitle>}
       {children}
     </section>
   )
@@ -58,21 +64,24 @@ export function Tile({
 export function TileTitle({
   children,
   meta,
-  right,
 }: {
   children: ReactNode
   meta?: ReactNode
-  right?: ReactNode
 }) {
   return (
-    <div className="flex min-h-5 items-baseline justify-between gap-x-3">
-      <h3 className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className={cn(TYPE.title, 'whitespace-nowrap')}>{children}</span>
-        {meta && (
-          <span className={cn(TYPE.meta, 'whitespace-nowrap')}>{meta}</span>
-        )}
-      </h3>
-      {right}
+    <h3 className="flex min-h-5 flex-wrap items-baseline gap-x-2 gap-y-1">
+      <span className={cn(TYPE.title, 'whitespace-nowrap')}>{children}</span>
+      {meta && (
+        <span className={cn(TYPE.meta, 'whitespace-nowrap')}>{meta}</span>
+      )}
+    </h3>
+  )
+}
+
+export function TileEmpty({ children }: { children: ReactNode }) {
+  return (
+    <div className="font-medium text-label-value-14 text-secondary">
+      {children}
     </div>
   )
 }

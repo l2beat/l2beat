@@ -61,7 +61,7 @@ export function SupplyTile({
   if (!last) return null
 
   return (
-    <Tile area={area} label={TITLE} className="gap-5">
+    <Tile area={area} title={TITLE} ownHeading className="gap-5">
       <div className="flex @md:flex-row flex-col @md:items-start @md:justify-between gap-5">
         <div className="flex min-w-0 flex-col gap-4">
           <TileTitle>{TITLE}</TileTitle>

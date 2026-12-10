@@ -149,11 +149,11 @@ export function LiquidStakingCharts({
 export function getProjectSeries(
   projects: LiquidStakingChartProject[],
 ): LiquidStakingChartSeries[] {
-  const colors = getProjectColors(projects)
+  const colorOf = getProjectColors(projects)
   return projects.map((project) => ({
     key: project.id,
     label: <ProjectLabel project={project} />,
-    color: colors.get(project.id) ?? 'var(--secondary)',
+    color: colorOf(project.id),
   }))
 }
 
