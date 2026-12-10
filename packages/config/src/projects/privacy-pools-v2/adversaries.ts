@@ -6,7 +6,7 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.9.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.9.0 release bundle of the web app, checked by its SHA-256. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
@@ -16,8 +16,9 @@ export const REFERENCE_APP = {
   delivery: {
     type: 'pinned',
     pin: {
-      type: 'ipfs',
-      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
+      type: 'sha256',
+      file: 'bundle.tar',
+      hash: 'ca02b1be9fbcfe70f23c91ecb057738132301c0f2007a09de8f22228329ebc32',
     },
     rebuild:
       'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
@@ -246,15 +247,15 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
   },
   advice: [
     {
-      name: 'Load',
-      text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
-      against: ['privilegedInsider'],
-      outside: true,
-    },
-    {
       name: 'Set up',
       text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.`,
       against: ['networkObserver', 'privilegedInsider'],
+      outside: true,
+    },
+    {
+      name: 'Load',
+      text: `Download \`bundle.tar\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}) and check that \`sha256sum bundle.tar\` prints \`${REFERENCE_APP.delivery.pin.hash}\`. Unpack it with \`tar -xf bundle.tar\`, serve it with \`python3 -m http.server --directory site 8080\` and open \`http://localhost:8080\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same file.`,
+      against: ['privilegedInsider'],
       outside: true,
     },
     {
@@ -272,12 +273,6 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
       text: A.wait,
       against: ['chainAnalyst'],
       randomWait: true,
-    },
-    {
-      name: 'Check',
-      text: "Before withdrawing, find the ASPRegistry's latest root and open the list it names on IPFS. Withdraw only if the list holds many deposits.",
-      against: ['privilegedInsider'],
-      outside: true,
     },
     {
       name: 'Withdraw',
