@@ -24,7 +24,7 @@ export function PostQuantumContractsCell({
     <Tooltip>
       <TooltipTrigger
         className={cn(
-          'flex h-5 min-w-10 items-center justify-center rounded-full px-2.5 md:h-6',
+          'mx-auto flex h-5 w-fit min-w-10 items-center justify-center rounded-full px-2.5 md:h-6',
           'font-bold font-mono text-surface-primary text-xs md:text-sm',
           redeploy ? 'bg-negative' : 'bg-positive',
         )}

@@ -71,7 +71,10 @@ const columns = [
       columnHelper.display({
         id: 'redeploy',
         header: 'Redeploy',
-        meta: { tooltip: POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable },
+        meta: {
+          align: 'center',
+          tooltip: POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable,
+        },
         cell: (ctx) => (
           <PostQuantumContractsCell
             group={ctx.row.original.notUpgradeable}
@@ -83,7 +86,10 @@ const columns = [
       columnHelper.display({
         id: 'noRedeploy',
         header: 'No redeploy',
-        meta: { tooltip: POST_QUANTUM_KIND_TOOLTIPS.upgradeable },
+        meta: {
+          align: 'center',
+          tooltip: POST_QUANTUM_KIND_TOOLTIPS.upgradeable,
+        },
         cell: (ctx) => (
           <PostQuantumContractsCell
             group={ctx.row.original.upgradeable}
@@ -95,7 +101,7 @@ const columns = [
       columnHelper.display({
         id: 'safes',
         header: 'Safes',
-        meta: { tooltip: POST_QUANTUM_KIND_TOOLTIPS.safe },
+        meta: { align: 'center', tooltip: POST_QUANTUM_KIND_TOOLTIPS.safe },
         cell: (ctx) => (
           <PostQuantumContractsCell
             group={ctx.row.original.safes}
