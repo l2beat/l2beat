@@ -1,3 +1,67 @@
+Generated with discovered.json: 0x565ce9d5797635892cd19bb8704803b3fa580c89
+
+# Diff at Thu, 10 Dec 2026 09:12:41 GMT:
+
+- id: 665fda1f
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@4fc000e3d52eb449886a8e879adf49c23ee71455 block: 1796203599
+- current timestamp: 1796890997
+
+## Description
+
+zk.money names move to a new Resolver in the NameRegistry and ENS, replacing 0x3dc7…A6e, and a new RegistrationController, replacing 0xeC4D…be37. Resolver operator 0x4748…b664 moves from table 0x4cb0…49Bd to 0x001D…fd0B. Deposit addresses from the old factory still sweep.
+
+## Watched changes
+
+```diff
+    contract Resolver (eth:0x3e9BcF7cCA4b94885aBEB9Bbf0005aA99DC6307F) [zkmoney/Resolver] {
+    +++ description: ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.
++++ description: Resolver set for zk.money in the ENS registry.
++++ severity: HIGH
+      values.ensResolver:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+    }
+```
+
+```diff
+    contract NameRegistry (eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a) [zkmoney/NameRegistry] {
+    +++ description: Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.
++++ severity: HIGH
+      values.registrationController:
+-        "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37"
++        "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB"
++++ severity: HIGH
+      values.resolver:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+    }
+```
+
+```diff
+    contract AccountMetadataRegistry (eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9) [zkmoney/AccountMetadataRegistry] {
+    +++ description: Stores user records (Aztec L2 address, keys, chosen resolver operator) and resolver operator entries. User records can be written by the user or by the RegistrationController. Anyone can register as a resolver operator.
+      values.resolverOperators.eth:0x4748f1359c4dFf0cfB7A36968C05cc314016b664.3:
+-        "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
++        "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203599 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601) {
+    +++ description: None
+      receivedPermissions.1.description:
+-        "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to."
++        "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to."
+    }
+```
+
 Generated with discovered.json: 0x1bae42a8ad544db45feb69ec5ae8d0325dfd3e14
 
 # Diff at Mon, 07 Dec 2026 10:12:32 GMT:

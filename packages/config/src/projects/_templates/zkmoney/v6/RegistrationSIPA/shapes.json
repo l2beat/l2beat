@@ -10,5 +10,11 @@
     "address": "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93",
     "chain": "ethereum",
     "blockNumber": 26405958
+  },
+  "RegistrationSIPA_3": {
+    "hash": "0xd1e9e3be720f6c43a8eebd679e022832ac6fdef02d04899deed04f2e52a5fbac",
+    "address": "eth:0x1cd084Cf20F87693FdC3f662544148d751487377",
+    "chain": "ethereum",
+    "blockNumber": 26598746
   }
 }

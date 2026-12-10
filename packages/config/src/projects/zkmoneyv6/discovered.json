@@ -1,15 +1,101 @@
 {
   "name": "zkmoneyv6",
-  "timestamp": 1796203603,
-  "configHash": "0x92b85128b35989cff76c6b5c90ce55ae2a40077eb95eebee7bc8feb64c82d634",
+  "timestamp": 1796898980,
+  "configHash": "0xe336f2c9ba6b9a3a1893ca5d481bd61faadc68c1c588b5c21fc6c606742918f2",
   "entries": [
+    {
+      "name": "ForwardingTable",
+      "address": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+      "type": "Contract",
+      "template": "zkmoney/v6/ForwardingTableByFactory",
+      "sourceHashes": [
+        "0xe1fe697f2fe4171c09114d8f344c9ff72f2b04835161c451e6d96b3c7272f526"
+      ],
+      "proxyType": "immutable",
+      "description": "Routing table of zk.money deposit addresses. For each listed token it names the portal that deposit addresses using this table sweep into, and per deposit address factory the fee for the beneficiary and the tip for the sweeper. The beneficiary also receives each registration fee minus the tip. Rows and factory fees can only be added, never changed or removed.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "_$beneficiary": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "$immutable": true,
+        "addedFactories": [],
+        "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "ROLLUP_VERSION": 2070860440,
+        "rows": [
+          {
+            "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+            "portal": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+            "factories": [
+              [
+                "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+                "150000000000000000",
+                "250000000000000000"
+              ],
+              [
+                "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+                0,
+                "500000000000000000"
+              ],
+              [
+                "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+                0,
+                "350000000000000000"
+              ]
+            ]
+          },
+          {
+            "token": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
+            "portal": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+            "factories": [
+              [
+                "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+                "144000000000000000",
+                "250000000000000000"
+              ]
+            ]
+          },
+          {
+            "token": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+            "portal": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+            "factories": [
+              [
+                "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+                "134000000000000000",
+                "250000000000000000"
+              ]
+            ]
+          }
+        ]
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "_$beneficiary": {
+          "severity": "MEDIUM",
+          "description": "Receives the beneficiary fee of each sweep through this table and the registration fee of each registration address."
+        },
+        "rows": {
+          "severity": "MEDIUM",
+          "description": "Listed tokens with the portal their deposits sweep into and, per deposit address factory, the beneficiary fee and the sweep tip."
+        },
+        "addedFactories": {
+          "severity": "MEDIUM",
+          "description": "Fees per deposit address factory added to listed tokens after their row."
+        }
+      },
+      "implementationNames": {
+        "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B": "ForwardingTable"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
     {
       "address": "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e",
       "type": "EOA",
       "proxyType": "EOA"
     },
     {
-      "name": "RegistrationSIPA",
+      "name": "PreviousRegistrationSIPA",
       "address": "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93",
       "type": "Contract",
       "template": "zkmoney/v6/RegistrationSIPA",
@@ -33,8 +119,8 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "StablecoinWithdrawalExecutor_sUSDS",
-      "address": "eth:0x0E577Df99C43f258D38460b68326B002178B8369",
+      "name": "StablecoinWithdrawalExecutor",
+      "address": "eth:0x13010e90e7F565f3b8244dc7D742D36215F75937",
       "type": "Contract",
       "template": "zkmoney/v6/StablecoinWithdrawalExecutor",
       "sourceHashes": [
@@ -43,16 +129,16 @@
       "proxyType": "immutable",
       "description": "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.",
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1794503639,
-      "sinceBlock": 26400287,
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
       "values": {
         "$immutable": true,
         "$precompiles": ["ecrecover"],
-        "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
-        "BENEFICIARY": "eth:0x4A311A8DAC3ab9553722e615472F70459B09dE27",
+        "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
         "FEE": "100000000000000000",
         "MAX_DAI_FOR_GAS": "50000000000000000000",
-        "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
         "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "ROUTE_DAI": 2,
         "ROUTE_USDC": 0,
@@ -64,7 +150,7 @@
         }
       },
       "implementationNames": {
-        "eth:0x0E577Df99C43f258D38460b68326B002178B8369": "StablecoinWithdrawalExecutor"
+        "eth:0x13010e90e7F565f3b8244dc7D742D36215F75937": "StablecoinWithdrawalExecutor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -136,7 +222,7 @@
         "0x3369db2e33b51dc27ac73bb09dff565a2282ce56e0872fe2f0d2772eb37bd59b"
       ],
       "proxyType": "immutable",
-      "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New deposit addresses, from the wallet or the Resolver, clone the current implementation for their intent.",
+      "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1793021291,
@@ -207,7 +293,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "AddPasskeySIPA",
+      "name": "PreviousAddPasskeySIPA",
       "address": "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4",
       "type": "Contract",
       "template": "zkmoney/v6/AddPasskeySIPA",
@@ -234,6 +320,39 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "RegistrationSIPA",
+      "address": "eth:0x1cd084Cf20F87693FdC3f662544148d751487377",
+      "type": "Contract",
+      "template": "zkmoney/v6/RegistrationSIPA",
+      "sourceHashes": [
+        "0xd1e9e3be720f6c43a8eebd679e022832ac6fdef02d04899deed04f2e52a5fbac"
+      ],
+      "proxyType": "immutable",
+      "description": "Implementation of zk.money registration addresses. Sweeping a funded clone registers the name through the current RegistrationController of the NameRegistry, pays the committed and listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+        "ENTRY_POINT": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "NAME_PORTAL": "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "R1_INSTALL_BATCH_CALL_GAS": 20000,
+        "R1_INSTALL_CALL_GAS_BASE": 390000,
+        "R1_INSTALL_CALL_GAS_PER_WORD": 145000,
+        "R1_INSTALL_MAX_KEYS": 2,
+        "R1_INSTALL_VERIFICATION_GAS": 155000,
+        "SIPA_FACTORY": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc"
+      },
+      "implementationNames": {
+        "eth:0x1cd084Cf20F87693FdC3f662544148d751487377": "RegistrationSIPA"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "OxidePortal_sUSDS",
       "address": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
       "type": "Contract",
@@ -253,13 +372,13 @@
       "sinceTimestamp": 1793018447,
       "sinceBlock": 26276922,
       "values": {
-        "_$cachedAvailable": "98007785970644131729320",
+        "_$cachedAvailable": "99553275893124119735377",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1796167235,
+        "_$lastUpdatedTime": 1796890595,
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
@@ -300,42 +419,128 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "Resolver",
-      "address": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
+      "name": "StablecoinWithdrawalExecutor_steakUSDC",
+      "address": "eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3",
       "type": "Contract",
-      "template": "zkmoney/Resolver",
+      "template": "zkmoney/v6/StablecoinWithdrawalExecutor",
       "sourceHashes": [
-        "0x7dc10c4db47da7ea83124d71e2d70c71ae2796be501df348c3c82435a292424e"
+        "0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"
       ],
       "proxyType": "immutable",
-      "description": "ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.",
+      "description": "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.",
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1794402767,
-      "sinceBlock": 26391903,
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
       "values": {
         "$immutable": true,
-        "ensNode": "0xf605999a299a7229da9f2a3c65acf5cb829ae965cfe467f053e1b97c50b0eec2",
-        "ensNodeOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "ensResolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-        "SIPA_FACTORY": "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7",
-        "VERIFIER": "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE"
+        "$precompiles": ["ecrecover"],
+        "ASSET": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "FEE": "100000000000000000",
+        "MAX_DAI_FOR_GAS": "50000000000000000000",
+        "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "ROUTE_DAI": 2,
+        "ROUTE_USDC": 0,
+        "ROUTE_USDT": 1
       },
       "fieldMeta": {
-        "ensNode": { "description": "ENS node of zk.money." },
-        "ensNodeOwner": {
-          "severity": "MEDIUM",
-          "description": "Owner of zk.money in the ENS registry. The DNS domain holder can reclaim this DNS name in ENS with a DNSSEC proof."
-        },
-        "ensResolver": {
-          "severity": "HIGH",
-          "description": "Resolver set for zk.money in the ENS registry."
+        "FEE": {
+          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
         }
       },
       "implementationNames": {
-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e": "Resolver"
+        "eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3": "StablecoinWithdrawalExecutor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "AddPasskeySIPAFactory",
+      "address": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+      "type": "Contract",
+      "template": "zkmoney/v6/SIPAFactoryByType",
+      "sourceHashes": [
+        "0xb3c2258e3fd5d1c33679be6860d1be241c15299515cbce4f9a04bf65487ad1d8"
+      ],
+      "proxyType": "immutable",
+      "description": "Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "IMPLEMENTATION": "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b"
+      },
+      "implementationNames": {
+        "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": "AddPasskeySIPAFactory"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "DepositSubsidy",
+      "address": "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088",
+      "type": "Contract",
+      "template": "zkmoney/v6/DepositSubsidy",
+      "sourceHashes": [
+        "0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"
+      ],
+      "proxyType": "immutable",
+      "description": "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "_$depositConfig": {
+          "targetRelayerProfit": "100000000000000000",
+          "maxSubsidyPerOperation": "12000000000000000000",
+          "minCreditedAmount": "1000000000000000000"
+        },
+        "$immutable": true,
+        "CLEARED_SLOT_REFUND": 4800,
+        "EXECUTOR": "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+        "EXECUTOR_PATH_GAS": 32500,
+        "FEED_DECIMALS": 8,
+        "FRESH_BALANCE_GAS": 17100,
+        "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "RESTORED_SLOT_REFUND": 2800,
+        "RESTORED_ZERO_SLOT_REFUND": 19900,
+        "SWEEP_GAS_DEPLOY_ALLOWANCE": 60000,
+        "SWEEP_GAS_SWAP_USDC_HOP": 68000,
+        "SWEEP_GAS_SWAP_USDT_HOP": 136000,
+        "sweepGasCeilings": {
+          "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": {
+            "sipaFactory": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+            "gas": 0
+          },
+          "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": {
+            "sipaFactory": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+            "gas": 855000
+          },
+          "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": {
+            "sipaFactory": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+            "gas": 278000
+          }
+        },
+        "TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "TOKEN_DECIMALS": 18,
+        "TX_INTRINSIC_GAS": 21000
+      },
+      "fieldMeta": {
+        "_$depositConfig": {
+          "description": "Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."
+        },
+        "sweepGasCeilings": {
+          "description": "Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."
+        }
+      },
+      "implementationNames": {
+        "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088": "DepositSubsidy"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
     },
     {
       "name": "AcrossBridgeEscrowFactory",
@@ -457,7 +662,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "ForwardingTable",
+      "name": "PreviousForwardingTable",
       "address": "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd",
       "type": "Contract",
       "template": "zkmoney/v6/ForwardingTable",
@@ -543,7 +748,111 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "SIPAFactory",
+      "name": "DepositSubsidy_sUSDS",
+      "address": "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286",
+      "type": "Contract",
+      "template": "zkmoney/v6/DepositSubsidy",
+      "sourceHashes": [
+        "0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"
+      ],
+      "proxyType": "immutable",
+      "description": "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "_$depositConfig": {
+          "targetRelayerProfit": "100000000000000000",
+          "maxSubsidyPerOperation": "12000000000000000000",
+          "minCreditedAmount": "1000000000000000000"
+        },
+        "$immutable": true,
+        "CLEARED_SLOT_REFUND": 4800,
+        "EXECUTOR": "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+        "EXECUTOR_PATH_GAS": 32500,
+        "FEED_DECIMALS": 8,
+        "FRESH_BALANCE_GAS": 17100,
+        "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "RESTORED_SLOT_REFUND": 2800,
+        "RESTORED_ZERO_SLOT_REFUND": 19900,
+        "SWEEP_GAS_DEPLOY_ALLOWANCE": 60000,
+        "SWEEP_GAS_SWAP_USDC_HOP": 68000,
+        "SWEEP_GAS_SWAP_USDT_HOP": 136000,
+        "sweepGasCeilings": {
+          "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": {
+            "sipaFactory": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+            "gas": 0
+          },
+          "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": {
+            "sipaFactory": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+            "gas": 855000
+          },
+          "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": {
+            "sipaFactory": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+            "gas": 278000
+          }
+        },
+        "TOKEN": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+        "TOKEN_DECIMALS": 18,
+        "TX_INTRINSIC_GAS": 21000
+      },
+      "fieldMeta": {
+        "_$depositConfig": {
+          "description": "Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."
+        },
+        "sweepGasCeilings": {
+          "description": "Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."
+        }
+      },
+      "implementationNames": {
+        "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286": "DepositSubsidy"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
+      "name": "FeePool",
+      "address": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+      "type": "Contract",
+      "template": "zkmoney/v6/FeePool",
+      "sourceHashes": [
+        "0x9ab088255004e8949ae366d89d6780be23575443bbe667157e59207706da048d"
+      ],
+      "proxyType": "immutable",
+      "description": "Holds the AZTEC that fee releases pay and lets listed spenders pull it within a rate cap until their expiry. A spender's reserve is protected from spenders listed later.",
+      "ignoreInWatchMode": ["balance", "spenders"],
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835071,
+      "sinceBlock": 26593930,
+      "values": {
+        "$immutable": true,
+        "balance": "5701250045394702664592",
+        "owner": "eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c",
+        "spenders": [
+          {
+            "config": {
+              "spender": "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D",
+              "idleTimeout": 31536000,
+              "reserve": "100000000000000000000000",
+              "activeUntil": 1799150400,
+              "amountPerPeriod": "100000000000000000000000",
+              "period": 86400
+            },
+            "rateCapLeft": "100000000000000000000000",
+            "lastPulledAt": 1796835107,
+            "protectedReserves": 0
+          }
+        ],
+        "TOKEN": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+      },
+      "implementationNames": {
+        "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C": "FeePool"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
+      "name": "PreviousSIPAFactory",
       "address": "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7",
       "type": "Contract",
       "template": "zkmoney/v6/SIPAFactory",
@@ -551,7 +860,7 @@
         "0x8523d8afd68a9445be271f85ed0d22bbe3b455821d489fa5b2254b040722d2dd"
       ],
       "proxyType": "immutable",
-      "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New deposit addresses, from the wallet or the Resolver, clone the current implementation for their intent.",
+      "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1794398363,
@@ -619,6 +928,41 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "PlainWithdrawalExecutor_steakUSDC",
+      "address": "eth:0x5773073834628C430276Da525aDf48D9CF657689",
+      "type": "Contract",
+      "template": "zkmoney/v6/PlainWithdrawalExecutor",
+      "sourceHashes": [
+        "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
+      ],
+      "proxyType": "immutable",
+      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
+      "values": {
+        "$immutable": true,
+        "ASSET": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "FEE": "100000000000000000",
+        "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "SUBSIDY": "eth:0x809B50F34E245A93E4759E1aC4a2A366B8849C59"
+      },
+      "fieldMeta": {
+        "FEE": {
+          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
+        },
+        "SUBSIDY": {
+          "description": "Pays relayers of this executor's payouts from operator funds."
+        }
+      },
+      "implementationNames": {
+        "eth:0x5773073834628C430276Da525aDf48D9CF657689": "PlainWithdrawalExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "OperationExecutor",
       "address": "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
       "type": "Contract",
@@ -642,6 +986,59 @@
       },
       "implementationNames": {
         "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c": "OperationExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "TokenJar",
+      "address": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+      "type": "Contract",
+      "template": "zkmoney/v6/TokenJar",
+      "sourceHashes": [
+        "0xefee70a8217969d979dc3d2345783e5cc5e2ca2a717128f2d4893555a1d01216"
+      ],
+      "proxyType": "immutable",
+      "description": "Collects zk.money's fees in any token. Only the releaser can move them out.",
+      "deployerAddress": "eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c",
+      "sinceTimestamp": 1796835107,
+      "sinceBlock": 26593933,
+      "values": {
+        "$immutable": true,
+        "owner": "eth:0x000000000000000000000000000000000000dEaD",
+        "releaser": "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39"
+      },
+      "fieldMeta": {
+        "owner": { "severity": "MEDIUM" },
+        "releaser": {
+          "description": "The only address that can move held tokens out."
+        }
+      },
+      "implementationNames": {
+        "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8": "TokenJar"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
+      "name": "RegistrationSIPAFactory",
+      "address": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+      "type": "Contract",
+      "template": "zkmoney/v6/SIPAFactoryByType",
+      "sourceHashes": [
+        "0x9a0f22e78ec940d6af4474ac70fa6cc6c5ccef6968619f7281e872c96e46bded"
+      ],
+      "proxyType": "immutable",
+      "description": "Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "IMPLEMENTATION": "eth:0x1cd084Cf20F87693FdC3f662544148d751487377"
+      },
+      "implementationNames": {
+        "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": "RegistrationSIPAFactory"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -682,7 +1079,7 @@
       "proxyType": "EOA"
     },
     {
-      "name": "StablecoinWithdrawalExecutor",
+      "name": "PreviousStablecoinWithdrawalExecutor",
       "address": "eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff",
       "type": "Contract",
       "template": "zkmoney/v6/StablecoinWithdrawalExecutor",
@@ -718,7 +1115,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "PlainWithdrawalExecutor",
+      "name": "PreviousPlainWithdrawalExecutor",
       "address": "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a",
       "type": "Contract",
       "template": "zkmoney/v6/PlainWithdrawalExecutor",
@@ -882,6 +1279,41 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "PlainWithdrawalExecutor",
+      "address": "eth:0x91446a27F07441677503CcE9e09FD052Eb404241",
+      "type": "Contract",
+      "template": "zkmoney/v6/PlainWithdrawalExecutor",
+      "sourceHashes": [
+        "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
+      ],
+      "proxyType": "immutable",
+      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
+      "values": {
+        "$immutable": true,
+        "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "FEE": "100000000000000000",
+        "PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+        "SUBSIDY": "eth:0x3b79392F26797A03D8AA44d2740C7544F7adaBD2"
+      },
+      "fieldMeta": {
+        "FEE": {
+          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
+        },
+        "SUBSIDY": {
+          "description": "Pays relayers of this executor's payouts from operator funds."
+        }
+      },
+      "implementationNames": {
+        "eth:0x91446a27F07441677503CcE9e09FD052Eb404241": "PlainWithdrawalExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "MigrationExecutor_sUSDS",
       "address": "eth:0x92270578f3A311B3ced0019a4E15701e7405b4AE",
       "type": "Contract",
@@ -937,6 +1369,78 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "Resolver",
+      "address": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
+      "type": "Contract",
+      "template": "zkmoney/Resolver",
+      "sourceHashes": [
+        "0x77c6f187b8de3f578110df33b2e51b4842545dd98406d33eeb91298e19e1a31e"
+      ],
+      "proxyType": "immutable",
+      "description": "ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "DEPOSIT_SIPA_FACTORY": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+        "ensNode": "0xf605999a299a7229da9f2a3c65acf5cb829ae965cfe467f053e1b97c50b0eec2",
+        "ensNodeOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "ensResolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "VERIFIER": "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE"
+      },
+      "fieldMeta": {
+        "ensNode": { "description": "ENS node of zk.money." },
+        "ensNodeOwner": {
+          "severity": "MEDIUM",
+          "description": "Owner of zk.money in the ENS registry. The DNS domain holder can reclaim this DNS name in ENS with a DNSSEC proof."
+        },
+        "ensResolver": {
+          "severity": "HIGH",
+          "description": "Resolver set for zk.money in the ENS registry."
+        }
+      },
+      "implementationNames": {
+        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2": "Resolver"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "ExchangeReleaser",
+      "address": "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39",
+      "type": "Contract",
+      "template": "zkmoney/v6/ExchangeReleaser",
+      "sourceHashes": [
+        "0x53617f67d763425f2e3356c94cafb3f70a9a914cffafa963298a02f1cde6382a"
+      ],
+      "proxyType": "immutable",
+      "description": "Releaser of the TOKEN_JAR. Anyone can take up to maxReleaseLength of the jar's token balances by paying threshold of the resource token to resourceRecipient, plus the protocol fee that Uniswap's FEE_CONTROLLER sets (at most 10% of threshold).",
+      "ignoreInWatchMode": ["nonce", "threshold", "releaseCost"],
+      "deployerAddress": "eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c",
+      "sinceTimestamp": 1796835107,
+      "sinceBlock": 26593933,
+      "values": {
+        "$immutable": true,
+        "BPS_DENOMINATOR": 10000,
+        "configSetter": "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D",
+        "FEE_CONTROLLER": "eth:0xfEeC0FEE579Be52a5409cd75a42bCc9E6b149EF8",
+        "maxReleaseLength": 20,
+        "nonce": 2,
+        "owner": "eth:0x000000000000000000000000000000000000dEaD",
+        "releaseCost": { "total": "5701250045394702664592", "fee": 0 },
+        "resource": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+        "resourceRecipient": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+        "threshold": "5701250045394702664592",
+        "TOKEN_JAR": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8"
+      },
+      "fieldMeta": { "owner": { "severity": "MEDIUM" } },
+      "implementationNames": {
+        "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39": "ExchangeReleaser"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
       "name": "FrozenDepositsRefundVerifier",
       "address": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
       "type": "Contract",
@@ -963,42 +1467,6 @@
       },
       "implementationNames": {
         "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3": "HonkVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "StablecoinWithdrawalExecutor_steakUSDC",
-      "address": "eth:0xA72bdcBE8901101f26D764698Ae120D0aE580d67",
-      "type": "Contract",
-      "template": "zkmoney/v6/StablecoinWithdrawalExecutor",
-      "sourceHashes": [
-        "0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"
-      ],
-      "proxyType": "immutable",
-      "description": "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.",
-      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1794499043,
-      "sinceBlock": 26399905,
-      "values": {
-        "$immutable": true,
-        "$precompiles": ["ecrecover"],
-        "ASSET": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
-        "BENEFICIARY": "eth:0x6D8F09A38578fDF69244E5207735c458f3A640BB",
-        "FEE": "100000000000000000",
-        "MAX_DAI_FOR_GAS": "50000000000000000000",
-        "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
-        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
-        "ROUTE_DAI": 2,
-        "ROUTE_USDC": 0,
-        "ROUTE_USDT": 1
-      },
-      "fieldMeta": {
-        "FEE": {
-          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
-        }
-      },
-      "implementationNames": {
-        "eth:0xA72bdcBE8901101f26D764698Ae120D0aE580d67": "StablecoinWithdrawalExecutor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1030,8 +1498,8 @@
           "extensions": []
         },
         "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "registrationController": "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37",
-        "resolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
+        "registrationController": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+        "resolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1080,6 +1548,36 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "FPCFunderFeePool",
+      "address": "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D",
+      "type": "Contract",
+      "template": "zkmoney/v6/FPCFunderFeePool",
+      "sourceHashes": [
+        "0x85fb6852ce1f731e9fa88b8a7dbaafddf442e5af3e7c7c616dca162dcbd3d596"
+      ],
+      "proxyType": "immutable",
+      "description": "Spender of the FEE_POOL. Anyone can make it pull AZTEC from the pool and bridge it as Fee Juice to the zk.money fee-paying contract on Aztec (L2_BENEFICIARY), which pays L2 fees for users.",
+      "ignoreInWatchMode": ["fundableBalance"],
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835095,
+      "sinceBlock": 26593932,
+      "values": {
+        "$immutable": true,
+        "FEE_ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+        "FEE_JUICE_PORTAL": "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+        "FEE_POOL": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+        "fundableBalance": "5701250045394702664592",
+        "L2_BENEFICIARY": "0x15cd6b14759b315baf74cd8f5934fa951ad9a2336e2968038835e84e1261612b",
+        "MIN_FUNDABLE_BALANCE": "1000000000000000000000",
+        "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+      },
+      "implementationNames": {
+        "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D": "FPCFunderFeePool"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
       "name": "LegacyDepositSIPA",
       "address": "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401",
       "type": "Contract",
@@ -1088,7 +1586,7 @@
         "0x53b4469d59472a86285da196c2e9315df903b89c1ade8e0bef2a811f291b7283"
       ],
       "proxyType": "immutable",
-      "description": "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI, pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.",
+      "description": "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1793021231,
@@ -1096,41 +1594,6 @@
       "values": { "$immutable": true, "INTENT": 1 },
       "implementationNames": {
         "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401": "DepositSIPA"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "PlainWithdrawalExecutor_steakUSDC",
-      "address": "eth:0xc1Db06e5B9096ab71dF8F461D3DD08CD8438f698",
-      "type": "Contract",
-      "template": "zkmoney/v6/PlainWithdrawalExecutor",
-      "sourceHashes": [
-        "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
-      ],
-      "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
-      "critical": true,
-      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1794499043,
-      "sinceBlock": 26399905,
-      "values": {
-        "$immutable": true,
-        "ASSET": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
-        "BENEFICIARY": "eth:0x6D8F09A38578fDF69244E5207735c458f3A640BB",
-        "FEE": "100000000000000000",
-        "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
-        "SUBSIDY": "eth:0xDDda492a076Cc719ce17D6bC03d01a00Abd042a3"
-      },
-      "fieldMeta": {
-        "FEE": {
-          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
-        },
-        "SUBSIDY": {
-          "description": "Pays relayers of this executor's payouts from operator funds."
-        }
-      },
-      "implementationNames": {
-        "eth:0xc1Db06e5B9096ab71dF8F461D3DD08CD8438f698": "PlainWithdrawalExecutor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1218,18 +1681,18 @@
       "sinceTimestamp": 1793015927,
       "sinceBlock": 26276712,
       "values": {
-        "_$cachedAvailable": "99999500000000000000000",
+        "_$cachedAvailable": "97831584806388047384850",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1796163635,
+        "_$lastUpdatedTime": 1796897831,
         "$immutable": true,
         "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
-        "getCurrentAvailable": "100000000000000000000000",
+        "getCurrentAvailable": "99151029250832491828830",
         "GLOBAL_LIMIT": "100000000000000000000000",
         "INBOX": "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
         "L2_TOKEN": "0x11d2bed21a36289fd6f6a6af93a546b5be7115caf957f0f700f42d56e25fe0a3",
@@ -1304,7 +1767,31 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "DepositSIPA",
+      "name": "DepositSIPAFactory",
+      "address": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+      "type": "Contract",
+      "template": "zkmoney/v6/SIPAFactoryByType",
+      "sourceHashes": [
+        "0x2471dbf17bba82b6a729f37dae3017b0f91bf12b6bf8d027f03137a705a47138"
+      ],
+      "proxyType": "immutable",
+      "description": "Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "IMPLEMENTATION": "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa"
+      },
+      "implementationNames": {
+        "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": "DepositSIPAFactory"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "PreviousDepositSIPA",
       "address": "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE",
       "type": "Contract",
       "template": "zkmoney/v6/DepositSIPA",
@@ -1312,7 +1799,7 @@
         "0x42aa511846ad1d9686f81b9f8018cdf2256cee954942846bf028f3db910ca0a3"
       ],
       "proxyType": "immutable",
-      "description": "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI, pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.",
+      "description": "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1794398327,
@@ -1324,37 +1811,96 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "PlainWithdrawalExecutor_sUSDS",
-      "address": "eth:0xd0D8E5C5B128ea7e5f2d461Afd6C669BC0877dF8",
+      "name": "AddPasskeySIPA",
+      "address": "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b",
       "type": "Contract",
-      "template": "zkmoney/v6/PlainWithdrawalExecutor",
+      "template": "zkmoney/v6/AddPasskeySIPA",
       "sourceHashes": [
-        "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
+        "0x19f4a454582348e9c03edb785d0bf63d9c32d3a0526afbe32b1255d48f0b9958"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Implementation of zk.money addresses that add a passkey to a user's L1 account. Sweeping a funded clone swaps USDC or USDT to DAI and runs the account operation fixed in the clone's address through the ERC-4337 EntryPoint, signed by the account's current keys: it adds the passkey, writes the user record and announces the account on Aztec through the NAME_PORTAL. It then pays the listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1793018723,
-      "sinceBlock": 26276945,
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
       "values": {
         "$immutable": true,
+        "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+        "ENTRY_POINT": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "NAME_PORTAL": "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "SIPA_FACTORY": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC"
+      },
+      "implementationNames": {
+        "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b": "AddPasskeySIPA"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "TokenJarThresholdSetter",
+      "address": "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D",
+      "type": "Contract",
+      "template": "zkmoney/v6/TokenJarThresholdSetter",
+      "sourceHashes": [
+        "0x9f991adb712f8f6ee7f1b94e76737ed8a10a5e5b56e8fe7ebb3e30541e193295"
+      ],
+      "proxyType": "immutable",
+      "description": "Config setter of the fee releaser, without an owner. Anyone can set the release threshold to the amount of AZTEC worth TARGET_USD, priced from the Aztec rollup's fee asset price and Chainlink's ETH/USD feed, paid to RECIPIENT. Without a fresh price, or once the rollup is no longer canonical, it closes releases.",
+      "ignoreInWatchMode": ["quote"],
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835095,
+      "sinceBlock": 26593932,
+      "values": {
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "AZTEC": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+        "ETH_USD_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "quote": "5781299685277453901732",
+        "RECIPIENT": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+        "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+        "TARGET_USD": "50000000000000000000"
+      },
+      "implementationNames": {
+        "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": "TokenJarThresholdSetter"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
+      "name": "StablecoinWithdrawalExecutor_sUSDS",
+      "address": "eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5",
+      "type": "Contract",
+      "template": "zkmoney/v6/StablecoinWithdrawalExecutor",
+      "sourceHashes": [
+        "0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"
+      ],
+      "proxyType": "immutable",
+      "description": "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
-        "BENEFICIARY": "eth:0x4A311A8DAC3ab9553722e615472F70459B09dE27",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
         "FEE": "100000000000000000",
+        "MAX_DAI_FOR_GAS": "50000000000000000000",
         "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
-        "SUBSIDY": "eth:0xfb249879D3C72e9CC7BB497e1e94b7FbC6b92d54"
+        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "ROUTE_DAI": 2,
+        "ROUTE_USDC": 0,
+        "ROUTE_USDT": 1
       },
       "fieldMeta": {
         "FEE": {
           "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
-        },
-        "SUBSIDY": {
-          "description": "Pays relayers of this executor's payouts from operator funds."
         }
       },
       "implementationNames": {
-        "eth:0xd0D8E5C5B128ea7e5f2d461Afd6C669BC0877dF8": "PlainWithdrawalExecutor"
+        "eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5": "StablecoinWithdrawalExecutor"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1417,7 +1963,7 @@
             ],
             "0x1847cc9b9248ca3a57e3c90c91188c2c41262b860b6be229966d843956f00ae7",
             "https://rop-v6.zk.money/{sender}/{data}.json",
-            "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
+            "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
           ]
         }
       },
@@ -1466,6 +2012,70 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "DepositSubsidy_steakUSDC",
+      "address": "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088",
+      "type": "Contract",
+      "template": "zkmoney/v6/DepositSubsidy",
+      "sourceHashes": [
+        "0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"
+      ],
+      "proxyType": "immutable",
+      "description": "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "_$depositConfig": {
+          "targetRelayerProfit": "160000000000000000",
+          "maxSubsidyPerOperation": "12000000000000000000",
+          "minCreditedAmount": "1000000000000000000"
+        },
+        "$immutable": true,
+        "CLEARED_SLOT_REFUND": 4800,
+        "EXECUTOR": "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+        "EXECUTOR_PATH_GAS": 32500,
+        "FEED_DECIMALS": 8,
+        "FRESH_BALANCE_GAS": 17100,
+        "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+        "RESTORED_SLOT_REFUND": 2800,
+        "RESTORED_ZERO_SLOT_REFUND": 19900,
+        "SWEEP_GAS_DEPLOY_ALLOWANCE": 60000,
+        "SWEEP_GAS_SWAP_USDC_HOP": 68000,
+        "SWEEP_GAS_SWAP_USDT_HOP": 136000,
+        "sweepGasCeilings": {
+          "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": {
+            "sipaFactory": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+            "gas": 0
+          },
+          "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": {
+            "sipaFactory": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+            "gas": 855000
+          },
+          "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": {
+            "sipaFactory": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+            "gas": 278000
+          }
+        },
+        "TOKEN": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
+        "TOKEN_DECIMALS": 18,
+        "TX_INTRINSIC_GAS": 21000
+      },
+      "fieldMeta": {
+        "_$depositConfig": {
+          "description": "Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."
+        },
+        "sweepGasCeilings": {
+          "description": "Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."
+        }
+      },
+      "implementationNames": {
+        "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088": "DepositSubsidy"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
       "name": "ResolverVerifier",
       "address": "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE",
       "type": "Contract",
@@ -1499,61 +2109,6 @@
       },
       "implementationNames": {
         "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE": "HonkVerifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
-      "name": "RegistrationController",
-      "address": "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37",
-      "type": "Contract",
-      "template": "zkmoney/v6/RegistrationController",
-      "sourceHashes": [
-        "0xcb0ffd641e34a18a9d794ccaa4488b2daa455bf22cc47821634f55ea10b044aa"
-      ],
-      "proxyType": "immutable",
-      "description": "Completes paid name registrations from blessed registration addresses: deploys the user's L1 account, claims the name, writes the user record, optionally announces the name on Aztec through the NAME_PORTAL, and installs the user's first passkey. Fees above the relayer fee go to an allowlisted beneficiary.",
-      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
-      "sinceTimestamp": 1794402563,
-      "sinceBlock": 26391886,
-      "values": {
-        "$immutable": true,
-        "$precompiles": ["ecrecover"],
-        "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
-        "beneficiaries": [
-          "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-          "eth:0x88ef976262BF715a3B0D24146fC3bb1B18464e61"
-        ],
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "Oxide RegistrationController",
-          "version": "1",
-          "chainId": 1,
-          "verifyingContract": "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "ENTRY_POINT": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
-        "FEE_TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "NAME_PORTAL": "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-        "nextBeneficiaryId": 2,
-        "R1_INSTALL_CALL_GAS_BASE": 390000,
-        "R1_INSTALL_CALL_GAS_PER_WORD": 145000,
-        "R1_INSTALL_VERIFICATION_GAS": 155000,
-        "REGISTRATION_FEE": "5000000000000000000",
-        "REGISTRATION_MIN": "9500000000000000000",
-        "SIPA_FACTORY": "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7"
-      },
-      "fieldMeta": {
-        "ACCOUNT_FACTORY": {
-          "description": "Immutable factory and account implementation used to deploy users’ L1 passkey accounts."
-        },
-        "beneficiaries": {
-          "description": "Allowlisted fee recipients. The NameRegistry owner can append entries, none can be removed."
-        }
-      },
-      "implementationNames": {
-        "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37": "RegistrationController"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1593,6 +2148,89 @@
       "proxyType": "EOA"
     },
     {
+      "name": "RegistrationController",
+      "address": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+      "type": "Contract",
+      "template": "zkmoney/v6/RegistrationControllerByFactory",
+      "sourceHashes": [
+        "0x3d587e1411a9ff6cd07a4641688b94f4485de660aec25d47fcc64336ad0b2db7"
+      ],
+      "proxyType": "immutable",
+      "description": "Completes paid name registrations called by registration addresses of allowlisted factories: checks the fee and the minimum deposit, claims the name and writes the user record. It has no owner. The NameRegistry owner allowlists the factories.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "Oxide RegistrationController",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "FEE_TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "REGISTRATION_FEE": "5000000000000000000",
+        "REGISTRATION_MIN": "9500000000000000000",
+        "registrationFactories": [
+          "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc"
+        ],
+        "registryOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"
+      },
+      "fieldMeta": {
+        "registryOwner": {
+          "description": "Owner of the NAME_REGISTRY, which alone can change the registration factory allowlist."
+        },
+        "registrationFactories": {
+          "severity": "HIGH",
+          "description": "Factories whose registration addresses may register names."
+        }
+      },
+      "implementationNames": {
+        "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB": "RegistrationController"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "PlainWithdrawalExecutor_sUSDS",
+      "address": "eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0",
+      "type": "Contract",
+      "template": "zkmoney/v6/PlainWithdrawalExecutor",
+      "sourceHashes": [
+        "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
+      ],
+      "proxyType": "immutable",
+      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796835119,
+      "sinceBlock": 26593934,
+      "values": {
+        "$immutable": true,
+        "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+        "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "FEE": "100000000000000000",
+        "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "SUBSIDY": "eth:0xdF60c79657B15077a66381Be2236208f0440d420"
+      },
+      "fieldMeta": {
+        "FEE": {
+          "description": "Fee in ASSET (wei) taken from each ordinary withdrawal."
+        },
+        "SUBSIDY": {
+          "description": "Pays relayers of this executor's payouts from operator funds."
+        }
+      },
+      "implementationNames": {
+        "eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0": "PlainWithdrawalExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "SkyWithdrawalExecutor",
       "address": "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5",
       "type": "Contract",
@@ -1617,6 +2255,30 @@
       },
       "implementationNames": {
         "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5": "SkyWithdrawalExecutor"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "DepositSIPA",
+      "address": "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa",
+      "type": "Contract",
+      "template": "zkmoney/v6/DepositSIPA",
+      "sourceHashes": [
+        "0x8d3a3aa67f0c1b45cb2fe06b0f3adf9af43c221f98048e16c94e584df0baecf7"
+      ],
+      "proxyType": "immutable",
+      "description": "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.",
+      "critical": true,
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1796315651,
+      "sinceBlock": 26550839,
+      "values": {
+        "$immutable": true,
+        "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+        "SIPA_FACTORY": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54"
+      },
+      "implementationNames": {
+        "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa": "DepositSIPA"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -1678,6 +2340,36 @@
     }
   ],
   "abis": {
+    "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B": [
+      "constructor(tuple(address owner, uint256 rollupVersion, address beneficiary, tuple(address token, address portal, tuple(address sipaFactory, uint128 beneficiaryFee, uint128 sweepTip)[] factories)[] rows) _args)",
+      "error ForwardingTable__FactoryAlreadyListed(address token, address sipaFactory)",
+      "error ForwardingTable__FactoryNotListed(address token, address sipaFactory)",
+      "error ForwardingTable__NoFactories()",
+      "error ForwardingTable__RollupVersionMismatch(uint256 portalVersion, uint256 tableVersion)",
+      "error ForwardingTable__TokenAlreadyListed(address token)",
+      "error ForwardingTable__TokenNotListed(address token)",
+      "error ForwardingTable__TokenNotPortalUnderlying(address token, address underlying)",
+      "error ForwardingTable__ZeroBeneficiary()",
+      "error ForwardingTable__ZeroFactory()",
+      "error ForwardingTable__ZeroPortal()",
+      "error ForwardingTable__ZeroSweepTip()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "event BeneficiaryUpdated(address indexed previous, address indexed current)",
+      "event FactoriesAdded(address indexed token, tuple(address sipaFactory, uint128 beneficiaryFee, uint128 sweepTip)[] factories)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event RowAdded(address indexed token, address indexed portal, tuple(address sipaFactory, uint128 beneficiaryFee, uint128 sweepTip)[] factories)",
+      "function $beneficiary() view returns (address)",
+      "function $rows(address token) view returns (address portal)",
+      "function ROLLUP_VERSION() view returns (uint256)",
+      "function addFactories(address _token, tuple(address sipaFactory, uint128 beneficiaryFee, uint128 sweepTip)[] _factories)",
+      "function addRow(address _token, address _portal, tuple(address sipaFactory, uint128 beneficiaryFee, uint128 sweepTip)[] _factories)",
+      "function owner() view returns (address)",
+      "function renounceOwnership()",
+      "function rowFor(address _token, address _sipaFactory) view returns (address portal, address beneficiary, uint128 beneficiaryFee, uint128 sweepTip)",
+      "function setBeneficiary(address _beneficiary)",
+      "function transferOwnership(address newOwner)"
+    ],
     "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93": [
       "constructor(address nameRegistry)",
       "error RegistrationSIPA__BalanceBelowBeneficiaryFee(uint256 balance, uint256 beneficiaryFee)",
@@ -1711,7 +2403,7 @@
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
-    "eth:0x0E577Df99C43f258D38460b68326B002178B8369": [
+    "eth:0x13010e90e7F565f3b8244dc7D742D36215F75937": [
       "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _priceFeed)",
       "error EthUsdMinOut__InvalidPrice(int256 answer)",
       "error EthUsdMinOut__StalePrice(uint256 updatedAt)",
@@ -1870,6 +2562,52 @@
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
+    "eth:0x1cd084Cf20F87693FdC3f662544148d751487377": [
+      "constructor(address accountFactory, address nameRegistry, address namePortal, address table)",
+      "error RegistrationSIPA__AccountMismatch(address account, address owner)",
+      "error RegistrationSIPA__BalanceBelowBeneficiaryFee(uint256 balance, uint256 beneficiaryFee)",
+      "error RegistrationSIPA__InvalidConsent(address owner)",
+      "error RegistrationSIPA__R1KeyNotInstalled()",
+      "error RegistrationSIPA__TooManyR1Keys(uint256 count, uint256 max)",
+      "error RegistrationSIPA__ZeroAccountFactory()",
+      "error RegistrationSIPA__ZeroNamePortal()",
+      "error RegistrationSIPA__ZeroNameRegistry()",
+      "error SIPA__AlreadySwept()",
+      "error SIPA__EmptyBalance()",
+      "error SIPA__EthTransferFailed()",
+      "error SIPA__FeeBelowSweepTip(uint256 fee, uint256 sweepTip)",
+      "error SIPA__IntentDataMismatch()",
+      "error SIPA__InvalidSignature()",
+      "error SIPA__NonceAlreadyUsed()",
+      "error SIPA__NotClone()",
+      "error SIPA__RecoveryCommitmentMismatch()",
+      "error SIPA__SweepBelowCharges(uint256 balance, uint256 charges)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SwapOnDepositLib__InsufficientOutput(uint256 amountOut, uint256 minAmountOut)",
+      "event Recovered(address indexed token, address indexed target, uint256 amount)",
+      "event Sweep(uint256 index, uint256 amount)",
+      "function ACCOUNT_FACTORY() view returns (address)",
+      "function ENTRY_POINT() view returns (address)",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function NAME_PORTAL() view returns (address)",
+      "function NAME_REGISTRY() view returns (address)",
+      "function R1_INSTALL_BATCH_CALL_GAS() view returns (uint256)",
+      "function R1_INSTALL_CALL_GAS_BASE() view returns (uint256)",
+      "function R1_INSTALL_CALL_GAS_PER_WORD() view returns (uint256)",
+      "function R1_INSTALL_MAX_KEYS() view returns (uint256)",
+      "function R1_INSTALL_VERIFICATION_GAS() view returns (uint256)",
+      "function SIPA_FACTORY() view returns (address)",
+      "function intentHash() view returns (bytes32)",
+      "function recoverERC20(bytes32 sharedSecretSalt, address account, bytes signature, address target, address token, bytes32 nonce)",
+      "function recoverETH(bytes32 sharedSecretSalt, address account, bytes signature, address target, bytes32 nonce)",
+      "function recoveryCommitment() view returns (bytes32)",
+      "function resweepable() view returns (bool)",
+      "function route(address token) view returns (address portal_, uint256 sweepTip, uint256 beneficiaryFee)",
+      "function sweep(address token, address relayer, bytes intentData, bytes proofs)",
+      "function swept() view returns (bool)",
+      "function usedNonces(bytes32 nonce) view returns (bool used)"
+    ],
     "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8": [
       "constructor(address _teeRegistry, address _underlying, address _registry, uint256 _rollupVersion, tuple(address frozenNotes, address frozenDeposits, address unprocessedDeposit) _verifiers, uint128 _txAmountCap, uint256 _rate, uint256 _globalLimit)",
       "error Caps__GlobalLimitSurpassed()",
@@ -1958,26 +2696,102 @@
       "function refundUnprocessedDeposit(tuple(address executor, bytes userPayload, bytes relayerPayload, uint256 amount, bytes32 siloedNullifier, bytes32 messageHash, uint256 messageLeafIndex, bytes proof, bytes teeSignature) _args)",
       "function withdraw(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args)"
     ],
-    "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e": [
-      "constructor(address _nameRegistry, address _sipaFactory, address _verifier)",
-      "error OffchainLookup(address sender, string[] urls, bytes callData, bytes4 callbackFunction, bytes extraData)",
-      "error Resolver__InvalidProof()",
-      "error Resolver__MalformedResolveData()",
-      "error Resolver__NoDepositImplementation()",
-      "error Resolver__ResolverOperatorRecordMismatch()",
-      "error Resolver__RollupVersionMismatch(uint256 resolverOperatorVersion, uint256 userVersion)",
-      "error Resolver__SIPAMismatch(address expected, address actual)",
-      "error Resolver__StaleProof(uint32 proofDay, uint32 currentDay)",
-      "error Resolver__TableNotApproved(address table)",
-      "error Resolver__UnsupportedResolverFunction(bytes4 selector)",
-      "error Resolver__UserNotFound()",
-      "error Resolver__UserRecordMismatch()",
-      "function NAME_REGISTRY() view returns (address)",
-      "function SIPA_FACTORY() view returns (address)",
-      "function VERIFIER() view returns (address)",
-      "function resolve(bytes name, bytes data) view returns (bytes)",
-      "function resolveWithProof(bytes response, bytes extraData) view returns (bytes)",
-      "function supportsInterface(bytes4 interfaceID) pure returns (bool)"
+    "eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3": [
+      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _priceFeed)",
+      "error EthUsdMinOut__InvalidPrice(int256 answer)",
+      "error EthUsdMinOut__StalePrice(uint256 updatedAt)",
+      "error FeeChargingExecutorBase__AmountNotAboveFee()",
+      "error FeeChargingExecutorBase__InvalidPortal()",
+      "error FeeChargingExecutorBase__UnauthorizedCaller()",
+      "error FeeChargingExecutorBase__ZeroBeneficiary()",
+      "error InvalidReserves()",
+      "error RecoveryAuthLib__InvalidSignature()",
+      "error RecoveryAuthLib__RecoveryCommitmentMismatch()",
+      "error RecoveryAuthLib__RecoveryExpired(uint256 deadline)",
+      "error SafeERC20FailedOperation(address token)",
+      "error StablecoinWithdrawalExecutor__DaiForGasExceedsAmountAfterTip()",
+      "error StablecoinWithdrawalExecutor__DaiForGasExceedsMax(uint256 daiForGas)",
+      "error StablecoinWithdrawalExecutor__EthNotFromWeth()",
+      "error StablecoinWithdrawalExecutor__EthTransferFailed()",
+      "error StablecoinWithdrawalExecutor__InsufficientOutput(uint256 amountOut, uint256 minOut)",
+      "error StablecoinWithdrawalExecutor__InvalidRelayerPayload()",
+      "error StablecoinWithdrawalExecutor__InvalidUserPayload()",
+      "error StablecoinWithdrawalExecutor__NotThisExecutor()",
+      "error StablecoinWithdrawalExecutor__RelayerTipExceedsAmount()",
+      "error StablecoinWithdrawalExecutor__SwapOffMainnet()",
+      "error StablecoinWithdrawalExecutor__UnknownRoute(uint8 route)",
+      "error StablecoinWithdrawalExecutor__ZeroRecipient()",
+      "error StablecoinWithdrawalExecutor__ZeroRecoveryRecipient()",
+      "error StablecoinWithdrawalExecutor__ZeroTipRecipient()",
+      "event Recovered(bytes32 indexed withdrawalId, address indexed recipient, uint256 amount)",
+      "function ASSET() view returns (address)",
+      "function BENEFICIARY() view returns (address)",
+      "function FEE() view returns (uint256)",
+      "function MAX_DAI_FOR_GAS() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function PRICE_FEED() view returns (address)",
+      "function ROUTE_DAI() view returns (uint8)",
+      "function ROUTE_USDC() view returns (uint8)",
+      "function ROUTE_USDT() view returns (uint8)",
+      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)",
+      "function recover(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args, bytes32 _recoverySalt, address _account, bytes _signature, address _recipient, uint256 _deadline)"
+    ],
+    "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": [
+      "constructor(address accountFactory, address nameRegistry, address namePortal, address table)",
+      "error CloneArgumentsTooLong()",
+      "error Create2EmptyBytecode()",
+      "error FailedDeployment()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error SIPAFactoryBase__RecoveryCommitmentTooLarge(bytes32 recoveryCommitment)",
+      "error SIPAFactoryBase__ZeroForwardingTable()",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function IMPLEMENTATION() view returns (address)",
+      "function cloneImplementation(address clone) view returns (address implementation)",
+      "function deploySIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) returns (address)",
+      "function isSIPA(address caller) view returns (bool)",
+      "function predictSIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) view returns (address)"
+    ],
+    "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088": [
+      "constructor(address _owner, address _portal, address _executor, address _priceFeed, tuple(address sipaFactory, uint256 gas)[] _initialCeilings)",
+      "error DepositSubsidy__FactoryNotListed(address sipaFactory)",
+      "error DepositSubsidy__FeedWithoutCode()",
+      "error DepositSubsidy__NotASIPA(address sipaFactory, address sipa)",
+      "error DepositSubsidy__SIPABoundToAnotherPortal(address sipa)",
+      "error DepositSubsidy__UnexpectedFeedDecimals(uint8 decimals)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error SafeERC20FailedOperation(address token)",
+      "event DepositConfigSet(uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event SweepGasCeilingSet(address indexed sipaFactory, uint256 gas)",
+      "function $depositConfig() view returns (uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "function $sweepGasCeilings(address sipaFactory) view returns (bool listed, uint248 gas)",
+      "function CLEARED_SLOT_REFUND() view returns (uint256)",
+      "function EXECUTOR() view returns (address)",
+      "function EXECUTOR_PATH_GAS() view returns (uint256)",
+      "function FEED_DECIMALS() view returns (uint8)",
+      "function FRESH_BALANCE_GAS() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function PRICE_FEED() view returns (address)",
+      "function RESTORED_SLOT_REFUND() view returns (uint256)",
+      "function RESTORED_ZERO_SLOT_REFUND() view returns (uint256)",
+      "function SWEEP_GAS_DEPLOY_ALLOWANCE() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDC_HOP() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDT_HOP() view returns (uint256)",
+      "function TOKEN() view returns (address)",
+      "function TOKEN_DECIMALS() view returns (uint8)",
+      "function TX_INTRINSIC_GAS() view returns (uint256)",
+      "function defund()",
+      "function deployAndSweepForSubsidy(address _sipaFactory, bytes32 _recoveryCommitment, bool _resweepable, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function owner() view returns (address)",
+      "function quoteSubsidy(uint256 _fee, uint256 _reimbursableGas) view returns (uint256)",
+      "function renounceOwnership()",
+      "function setDepositConfig(uint128 _targetRelayerProfit, uint128 _maxSubsidyPerOperation, uint128 _minCreditedAmount)",
+      "function setSweepGasCeiling(address _sipaFactory, uint256 _gas)",
+      "function sweepForSubsidy(address _sipa, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function transferOwnership(address newOwner)"
     ],
     "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142": [
       "constructor(address _dai, address _usdc, address _usdt, address _threePool, address _spokePool)",
@@ -2185,6 +2999,83 @@
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
+    "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286": [
+      "constructor(address _owner, address _portal, address _executor, address _priceFeed, tuple(address sipaFactory, uint256 gas)[] _initialCeilings)",
+      "error DepositSubsidy__FactoryNotListed(address sipaFactory)",
+      "error DepositSubsidy__FeedWithoutCode()",
+      "error DepositSubsidy__NotASIPA(address sipaFactory, address sipa)",
+      "error DepositSubsidy__SIPABoundToAnotherPortal(address sipa)",
+      "error DepositSubsidy__UnexpectedFeedDecimals(uint8 decimals)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error SafeERC20FailedOperation(address token)",
+      "event DepositConfigSet(uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event SweepGasCeilingSet(address indexed sipaFactory, uint256 gas)",
+      "function $depositConfig() view returns (uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "function $sweepGasCeilings(address sipaFactory) view returns (bool listed, uint248 gas)",
+      "function CLEARED_SLOT_REFUND() view returns (uint256)",
+      "function EXECUTOR() view returns (address)",
+      "function EXECUTOR_PATH_GAS() view returns (uint256)",
+      "function FEED_DECIMALS() view returns (uint8)",
+      "function FRESH_BALANCE_GAS() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function PRICE_FEED() view returns (address)",
+      "function RESTORED_SLOT_REFUND() view returns (uint256)",
+      "function RESTORED_ZERO_SLOT_REFUND() view returns (uint256)",
+      "function SWEEP_GAS_DEPLOY_ALLOWANCE() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDC_HOP() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDT_HOP() view returns (uint256)",
+      "function TOKEN() view returns (address)",
+      "function TOKEN_DECIMALS() view returns (uint8)",
+      "function TX_INTRINSIC_GAS() view returns (uint256)",
+      "function defund()",
+      "function deployAndSweepForSubsidy(address _sipaFactory, bytes32 _recoveryCommitment, bool _resweepable, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function owner() view returns (address)",
+      "function quoteSubsidy(uint256 _fee, uint256 _reimbursableGas) view returns (uint256)",
+      "function renounceOwnership()",
+      "function setDepositConfig(uint128 _targetRelayerProfit, uint128 _maxSubsidyPerOperation, uint128 _minCreditedAmount)",
+      "function setSweepGasCeiling(address _sipaFactory, uint256 _gas)",
+      "function sweepForSubsidy(address _sipa, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function transferOwnership(address newOwner)"
+    ],
+    "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C": [
+      "constructor(address _owner, address _token)",
+      "error FeePool__ActiveUntilNotInFuture(uint64 activeUntil)",
+      "error FeePool__AmountAboveAvailable(uint256 amount, uint256 available)",
+      "error FeePool__IdleFromNotBeforeActiveUntil(uint64 idleFrom, uint64 activeUntil)",
+      "error FeePool__NotALiveSpender(address spender)",
+      "error FeePool__RefillBelowOneWeiPerSecond(uint192 amountPerPeriod, uint64 period)",
+      "error FeePool__SpenderAlreadyListed(address spender)",
+      "error FeePool__SpenderNotListed(address spender)",
+      "error FeePool__SpenderNotReleasable(address spender)",
+      "error FeePool__TokenWithoutCode()",
+      "error FeePool__ZeroIdleTimeout()",
+      "error FeePool__ZeroPeriod()",
+      "error FeePool__ZeroSpender()",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error SafeERC20FailedOperation(address token)",
+      "event Appended(address indexed spender, tuple(address spender, uint64 idleTimeout, uint192 reserve, uint64 activeUntil, uint192 amountPerPeriod, uint64 period) config, uint64 idleFrom)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Pulled(address indexed spender, uint256 amount)",
+      "event Released(address indexed spender)",
+      "event Renounced(address indexed spender)",
+      "function TOKEN() view returns (address)",
+      "function append(tuple(address spender, uint64 idleTimeout, uint192 reserve, uint64 activeUntil, uint192 amountPerPeriod, uint64 period) _config, uint64 _idleDelay)",
+      "function available(address _spender) view returns (uint256)",
+      "function balance() view returns (uint256)",
+      "function isListed(address _spender) view returns (bool)",
+      "function owner() view returns (address)",
+      "function pull(uint256 _amount) returns (uint256 amount)",
+      "function release(address _spender)",
+      "function renounce()",
+      "function renounceOwnership()",
+      "function spenders() view returns (tuple(tuple(address spender, uint64 idleTimeout, uint192 reserve, uint64 activeUntil, uint192 amountPerPeriod, uint64 period) config, uint192 rateCapLeft, uint64 lastPulledAt, uint256 protectedReserves)[] list)",
+      "function transferOwnership(address newOwner)"
+    ],
     "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7": [
       "constructor(address owner)",
       "error CloneArgumentsTooLong()",
@@ -2217,6 +3108,25 @@
       "error ValueGeFieldOrder()",
       "function generateTranscript(tuple(uint256[8] pairingPointObject, tuple(uint256 x, uint256 y) geminiMaskingPoly, tuple(uint256 x, uint256 y) w1, tuple(uint256 x, uint256 y) w2, tuple(uint256 x, uint256 y) w3, tuple(uint256 x, uint256 y) w4, tuple(uint256 x, uint256 y) lookupReadCounts, tuple(uint256 x, uint256 y) lookupReadTags, tuple(uint256 x, uint256 y) lookupInverses, tuple(uint256 x, uint256 y) zPerm, tuple(uint256 x, uint256 y)[3] libraCommitments, uint256 libraSum, uint256[9][25] sumcheckUnivariates, uint256 libraEvaluation, uint256[42] sumcheckEvaluations, tuple(uint256 x, uint256 y)[24] geminiFoldComms, uint256[25] geminiAEvaluations, uint256[4] libraPolyEvals, tuple(uint256 x, uint256 y) shplonkQ, tuple(uint256 x, uint256 y) kzgQuotient) proof, bytes32[] publicInputs, uint256 vkHash, uint256 publicInputsSize, uint256 logN) pure returns (tuple(tuple(uint256 eta, uint256 romLogupGamma, uint256 beta, uint256 gamma, uint256 publicInputsDelta) relationParameters, uint256[30] alphas, uint256[25] gateChallenges, uint256 libraChallenge, uint256[25] sumCheckUChallenges, uint256 rho, uint256 geminiR, uint256 shplonkNu, uint256 shplonkZ, uint256 publicInputsDelta) t)"
     ],
+    "eth:0x5773073834628C430276Da525aDf48D9CF657689": [
+      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _subsidyOwner, address _priceFeed)",
+      "error FeeChargingExecutorBase__AmountNotAboveFee()",
+      "error FeeChargingExecutorBase__InvalidPortal()",
+      "error FeeChargingExecutorBase__UnauthorizedCaller()",
+      "error FeeChargingExecutorBase__ZeroBeneficiary()",
+      "error PlainWithdrawalExecutor__InvalidRelayerPayload()",
+      "error PlainWithdrawalExecutor__InvalidUserPayload()",
+      "error PlainWithdrawalExecutor__RelayerTipExceedsAmount()",
+      "error PlainWithdrawalExecutor__ZeroRecipient()",
+      "error PlainWithdrawalExecutor__ZeroTipRecipient()",
+      "error SafeERC20FailedOperation(address token)",
+      "function ASSET() view returns (address)",
+      "function BENEFICIARY() view returns (address)",
+      "function FEE() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function SUBSIDY() view returns (address)",
+      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)"
+    ],
     "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c": [
       "error AddressEmptyCode(address target)",
       "error FailedCall()",
@@ -2226,6 +3136,34 @@
       "error SafeERC20FailedOperation(address token)",
       "function execute(address _target, bytes _data, address _payoutToken, uint256 _minPayout, uint256 _gasToCover, uint256 _tokenWeiPerEth) returns (uint256 payout)",
       "function executionContext() view returns (tuple(bool direct, bool startedEmpty, address payoutToken, uint256 headGas))"
+    ],
+    "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8": [
+      "constructor()",
+      "error InvalidReleaser()",
+      "error Reentrancy()",
+      "error Unauthorized()",
+      "event OwnershipTransferred(address indexed user, address indexed newOwner)",
+      "event ReleaserSet(address indexed oldReleaser, address indexed newReleaser)",
+      "function owner() view returns (address)",
+      "function release(address[] assets, address recipient)",
+      "function releaser() view returns (address)",
+      "function setReleaser(address _releaser)",
+      "function transferOwnership(address newOwner)"
+    ],
+    "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": [
+      "constructor(address accountFactory, address nameRegistry, address namePortal, address table)",
+      "error CloneArgumentsTooLong()",
+      "error Create2EmptyBytecode()",
+      "error FailedDeployment()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error SIPAFactoryBase__RecoveryCommitmentTooLarge(bytes32 recoveryCommitment)",
+      "error SIPAFactoryBase__ZeroForwardingTable()",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function IMPLEMENTATION() view returns (address)",
+      "function cloneImplementation(address clone) view returns (address implementation)",
+      "function deploySIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) returns (address)",
+      "function isSIPA(address caller) view returns (bool)",
+      "function predictSIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) view returns (address)"
     ],
     "eth:0x70E9c762B02Ec645DF4BC2456271805cba80126c": [
       "constructor(address _sourcePortal, address _destinationPortal, address _payoutToken, address _subsidyOwner, bytes32 _operationExecutorCodeHash, address _priceFeed)",
@@ -2379,6 +3317,25 @@
       "function deployAndExecute(tuple(uint8 route, address recipient, uint256 daiForGas, uint256 minEthForGas, bytes32 recoveryCommitment, uint256 relayerTip, bytes32 nonce) _args) returns (address escrow)",
       "function predictEscrowAddress(tuple(uint8 route, address recipient, uint256 daiForGas, uint256 minEthForGas, bytes32 recoveryCommitment, uint256 relayerTip, bytes32 nonce) _args) view returns (address)"
     ],
+    "eth:0x91446a27F07441677503CcE9e09FD052Eb404241": [
+      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _subsidyOwner, address _priceFeed)",
+      "error FeeChargingExecutorBase__AmountNotAboveFee()",
+      "error FeeChargingExecutorBase__InvalidPortal()",
+      "error FeeChargingExecutorBase__UnauthorizedCaller()",
+      "error FeeChargingExecutorBase__ZeroBeneficiary()",
+      "error PlainWithdrawalExecutor__InvalidRelayerPayload()",
+      "error PlainWithdrawalExecutor__InvalidUserPayload()",
+      "error PlainWithdrawalExecutor__RelayerTipExceedsAmount()",
+      "error PlainWithdrawalExecutor__ZeroRecipient()",
+      "error PlainWithdrawalExecutor__ZeroTipRecipient()",
+      "error SafeERC20FailedOperation(address token)",
+      "function ASSET() view returns (address)",
+      "function BENEFICIARY() view returns (address)",
+      "function FEE() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function SUBSIDY() view returns (address)",
+      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)"
+    ],
     "eth:0x92270578f3A311B3ced0019a4E15701e7405b4AE": [
       "constructor(address _sourcePortal, address _destinationPortal, address _payoutToken, address _subsidyOwner, bytes32 _operationExecutorCodeHash, address _priceFeed)",
       "error MigrationExecutor__InvalidRelayerPayload()",
@@ -2434,49 +3391,59 @@
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
+    "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2": [
+      "constructor(address _nameRegistry, address _depositSIPAFactory, address _verifier)",
+      "error OffchainLookup(address sender, string[] urls, bytes callData, bytes4 callbackFunction, bytes extraData)",
+      "error Resolver__InvalidProof()",
+      "error Resolver__MalformedResolveData()",
+      "error Resolver__ResolverOperatorRecordMismatch()",
+      "error Resolver__RollupVersionMismatch(uint256 tableVersion, uint256 userVersion)",
+      "error Resolver__SIPAMismatch(address expected, address actual)",
+      "error Resolver__StaleProof(uint32 proofDay, uint32 currentDay)",
+      "error Resolver__UnsupportedResolverFunction(bytes4 selector)",
+      "error Resolver__UserNotFound()",
+      "error Resolver__UserRecordMismatch()",
+      "function DEPOSIT_SIPA_FACTORY() view returns (address)",
+      "function NAME_REGISTRY() view returns (address)",
+      "function VERIFIER() view returns (address)",
+      "function resolve(bytes name, bytes data) view returns (bytes)",
+      "function resolveWithProof(bytes response, bytes extraData) view returns (bytes)",
+      "function supportsInterface(bytes4 interfaceID) pure returns (bool)"
+    ],
+    "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39": [
+      "constructor(address _resource, uint256 _threshold, address _tokenJar, address _recipient, address _feeController)",
+      "error FeeExceedsMax(uint256 fee, uint256 maxFee)",
+      "error InvalidConfig()",
+      "error InvalidFeeController()",
+      "error InvalidNonce()",
+      "error InvalidRecipient()",
+      "error InvalidTokenJar()",
+      "error Reentrancy()",
+      "error TooManyAssets(uint256 count, uint256 max)",
+      "error Unauthorized()",
+      "event ConfigSet(address indexed resource, address indexed resourceRecipient, uint256 threshold, uint256 maxReleaseLength)",
+      "event ConfigSetterSet(address indexed oldConfigSetter, address indexed newConfigSetter)",
+      "event OwnershipTransferred(address indexed user, address indexed newOwner)",
+      "event Released(uint256 indexed nonce, address indexed recipient, address indexed resource, address resourceRecipient, uint256 threshold, uint256 fee, address feeRecipient, address[] assets)",
+      "function BPS_DENOMINATOR() view returns (uint256)",
+      "function FEE_CONTROLLER() view returns (address)",
+      "function TOKEN_JAR() view returns (address)",
+      "function configSetter() view returns (address)",
+      "function maxReleaseLength() view returns (uint256)",
+      "function nonce() view returns (uint256)",
+      "function owner() view returns (address)",
+      "function release(uint256 _nonce, address[] assets, address recipient, uint256 maxFee)",
+      "function releaseCost() view returns (uint256 total, uint256 fee)",
+      "function resource() view returns (address)",
+      "function resourceRecipient() view returns (address)",
+      "function setConfig(address _resource, address _resourceRecipient, uint256 _threshold, uint256 _maxReleaseLength)",
+      "function setConfigSetter(address _configSetter)",
+      "function threshold() view returns (uint256)",
+      "function transferOwnership(address newOwner)"
+    ],
     "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3": [
       "constructor()",
       "function verify(bytes, bytes32[]) view returns (bool)"
-    ],
-    "eth:0xA72bdcBE8901101f26D764698Ae120D0aE580d67": [
-      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _priceFeed)",
-      "error EthUsdMinOut__InvalidPrice(int256 answer)",
-      "error EthUsdMinOut__StalePrice(uint256 updatedAt)",
-      "error FeeChargingExecutorBase__AmountNotAboveFee()",
-      "error FeeChargingExecutorBase__InvalidPortal()",
-      "error FeeChargingExecutorBase__UnauthorizedCaller()",
-      "error FeeChargingExecutorBase__ZeroBeneficiary()",
-      "error InvalidReserves()",
-      "error RecoveryAuthLib__InvalidSignature()",
-      "error RecoveryAuthLib__RecoveryCommitmentMismatch()",
-      "error RecoveryAuthLib__RecoveryExpired(uint256 deadline)",
-      "error SafeERC20FailedOperation(address token)",
-      "error StablecoinWithdrawalExecutor__DaiForGasExceedsAmountAfterTip()",
-      "error StablecoinWithdrawalExecutor__DaiForGasExceedsMax(uint256 daiForGas)",
-      "error StablecoinWithdrawalExecutor__EthNotFromWeth()",
-      "error StablecoinWithdrawalExecutor__EthTransferFailed()",
-      "error StablecoinWithdrawalExecutor__InsufficientOutput(uint256 amountOut, uint256 minOut)",
-      "error StablecoinWithdrawalExecutor__InvalidRelayerPayload()",
-      "error StablecoinWithdrawalExecutor__InvalidUserPayload()",
-      "error StablecoinWithdrawalExecutor__NotThisExecutor()",
-      "error StablecoinWithdrawalExecutor__RelayerTipExceedsAmount()",
-      "error StablecoinWithdrawalExecutor__SwapOffMainnet()",
-      "error StablecoinWithdrawalExecutor__UnknownRoute(uint8 route)",
-      "error StablecoinWithdrawalExecutor__ZeroRecipient()",
-      "error StablecoinWithdrawalExecutor__ZeroRecoveryRecipient()",
-      "error StablecoinWithdrawalExecutor__ZeroTipRecipient()",
-      "event Recovered(bytes32 indexed withdrawalId, address indexed recipient, uint256 amount)",
-      "function ASSET() view returns (address)",
-      "function BENEFICIARY() view returns (address)",
-      "function FEE() view returns (uint256)",
-      "function MAX_DAI_FOR_GAS() view returns (uint256)",
-      "function PORTAL() view returns (address)",
-      "function PRICE_FEED() view returns (address)",
-      "function ROUTE_DAI() view returns (uint8)",
-      "function ROUTE_USDC() view returns (uint8)",
-      "function ROUTE_USDT() view returns (uint8)",
-      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)",
-      "function recover(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args, bytes32 _recoverySalt, address _account, bytes _signature, address _recipient, uint256 _deadline)"
     ],
     "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a": [
       "constructor(address _owner, address _domainOwner)",
@@ -2571,6 +3538,27 @@
       "function withdrawInShares(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _withdrawArgs, bytes32 _recoverySalt, address _account, bytes _signature, bytes32 _nonce, uint256 _deadline)",
       "function withdrawInSharesDigest(bytes32 _withdrawalId, bytes32 _nonce, uint256 _deadline) view returns (bytes32)"
     ],
+    "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D": [
+      "constructor(address _registry, uint256 _rollupVersion, bytes32 _l2Beneficiary, address _feePool, uint256 _minFundableBalance)",
+      "error FPCFunder__BalanceBelowMinimum(uint256 balance, uint256 minimum)",
+      "error FPCFunder__FeePoolTokenNotFeeAsset(address feePoolToken, address feeAsset)",
+      "error FPCFunder__RollupNotCanonical()",
+      "error FPCFunder__RollupStillCanonical()",
+      "error FPCFunder__ZeroBeneficiary()",
+      "error FPCFunder__ZeroMinimumBalance()",
+      "error SafeERC20FailedOperation(address token)",
+      "event Funded(uint256 feeAssetAmount, bytes32 key, uint256 index)",
+      "function FEE_ASSET() view returns (address)",
+      "function FEE_JUICE_PORTAL() view returns (address)",
+      "function FEE_POOL() view returns (address)",
+      "function L2_BENEFICIARY() view returns (bytes32)",
+      "function MIN_FUNDABLE_BALANCE() view returns (uint256)",
+      "function REGISTRY() view returns (address)",
+      "function ROLLUP() view returns (address)",
+      "function depositAsFeeJuice() returns (bytes32 key, uint256 index)",
+      "function fundableBalance() view returns (uint256 balance)",
+      "function renounce()"
+    ],
     "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401": [
       "error SIPA__AlreadySwept()",
       "error SIPA__EmptyBalance()",
@@ -2599,25 +3587,6 @@
       "function sweep(address token, address relayer, bytes intentData, bytes proofs)",
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
-    ],
-    "eth:0xc1Db06e5B9096ab71dF8F461D3DD08CD8438f698": [
-      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _subsidyOwner, address _priceFeed)",
-      "error FeeChargingExecutorBase__AmountNotAboveFee()",
-      "error FeeChargingExecutorBase__InvalidPortal()",
-      "error FeeChargingExecutorBase__UnauthorizedCaller()",
-      "error FeeChargingExecutorBase__ZeroBeneficiary()",
-      "error PlainWithdrawalExecutor__InvalidRelayerPayload()",
-      "error PlainWithdrawalExecutor__InvalidUserPayload()",
-      "error PlainWithdrawalExecutor__RelayerTipExceedsAmount()",
-      "error PlainWithdrawalExecutor__ZeroRecipient()",
-      "error PlainWithdrawalExecutor__ZeroTipRecipient()",
-      "error SafeERC20FailedOperation(address token)",
-      "function ASSET() view returns (address)",
-      "function BENEFICIARY() view returns (address)",
-      "function FEE() view returns (uint256)",
-      "function PORTAL() view returns (address)",
-      "function SUBSIDY() view returns (address)",
-      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)"
     ],
     "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe": [
       "error ValueGeFieldOrder()",
@@ -2789,6 +3758,21 @@
       "function renounceOwnership()",
       "function transferOwnership(address newOwner)"
     ],
+    "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": [
+      "constructor(address table)",
+      "error CloneArgumentsTooLong()",
+      "error Create2EmptyBytecode()",
+      "error FailedDeployment()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error SIPAFactoryBase__RecoveryCommitmentTooLarge(bytes32 recoveryCommitment)",
+      "error SIPAFactoryBase__ZeroForwardingTable()",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function IMPLEMENTATION() view returns (address)",
+      "function cloneImplementation(address clone) view returns (address implementation)",
+      "function deploySIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) returns (address)",
+      "function isSIPA(address caller) view returns (bool)",
+      "function predictSIPA(bytes32 intentHash, bytes32 recoveryCommitment, bool resweepable) view returns (address)"
+    ],
     "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE": [
       "error SIPA__AlreadySwept()",
       "error SIPA__EmptyBalance()",
@@ -2818,24 +3802,103 @@
       "function swept() view returns (bool)",
       "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
-    "eth:0xd0D8E5C5B128ea7e5f2d461Afd6C669BC0877dF8": [
-      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _subsidyOwner, address _priceFeed)",
+    "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b": [
+      "constructor(address accountFactory, address nameRegistry, address namePortal, address table)",
+      "error AddPasskeySIPA__NonceNotReached(uint256 accountNonce, uint64 intentNonce)",
+      "error AddPasskeySIPA__NotFactoryAccount(address owner)",
+      "error AddPasskeySIPA__RecordNotSet()",
+      "error AddPasskeySIPA__RecordRollupVersionMismatch(uint256 recordRollupVersion, uint256 sipaRollupVersion)",
+      "error AddPasskeySIPA__Resweepable()",
+      "error AddPasskeySIPA__ZeroAccountFactory()",
+      "error AddPasskeySIPA__ZeroNamePortal()",
+      "error AddPasskeySIPA__ZeroNameRegistry()",
+      "error SIPA__AlreadySwept()",
+      "error SIPA__EmptyBalance()",
+      "error SIPA__EthTransferFailed()",
+      "error SIPA__FeeBelowSweepTip(uint256 fee, uint256 sweepTip)",
+      "error SIPA__IntentDataMismatch()",
+      "error SIPA__InvalidSignature()",
+      "error SIPA__NonceAlreadyUsed()",
+      "error SIPA__NotClone()",
+      "error SIPA__RecoveryCommitmentMismatch()",
+      "error SIPA__RollupVersionMismatch()",
+      "error SIPA__SweepBelowCharges(uint256 balance, uint256 charges)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SwapOnDepositLib__InsufficientOutput(uint256 amountOut, uint256 minAmountOut)",
+      "event Recovered(address indexed token, address indexed target, uint256 amount)",
+      "event Sweep(uint256 index, uint256 amount)",
+      "function ACCOUNT_FACTORY() view returns (address)",
+      "function ENTRY_POINT() view returns (address)",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function NAME_PORTAL() view returns (address)",
+      "function NAME_REGISTRY() view returns (address)",
+      "function SIPA_FACTORY() view returns (address)",
+      "function intentHash() view returns (bytes32)",
+      "function recoverERC20(bytes32 sharedSecretSalt, address account, bytes signature, address target, address token, bytes32 nonce)",
+      "function recoverETH(bytes32 sharedSecretSalt, address account, bytes signature, address target, bytes32 nonce)",
+      "function recoveryCommitment() view returns (bytes32)",
+      "function resweepable() view returns (bool)",
+      "function route(address token) view returns (address portal_, uint256 sweepTip, uint256 beneficiaryFee)",
+      "function sweep(address token, address relayer, bytes intentData, bytes proofs)",
+      "function swept() view returns (bool)",
+      "function usedNonces(bytes32 nonce) view returns (bool used)"
+    ],
+    "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": [
+      "constructor(address _registry, uint256 _rollupVersion, address _ethUsdFeed, address _recipient, uint256 _targetUsd)",
+      "error TokenJarThresholdSetter__ChangeTooSmall(uint256 current, uint256 next)",
+      "error TokenJarThresholdSetter__FeedWithoutCode()",
+      "error TokenJarThresholdSetter__ZeroRecipient()",
+      "error TokenJarThresholdSetter__ZeroTargetUsd()",
+      "function AZTEC() view returns (address)",
+      "function ETH_USD_FEED() view returns (address)",
+      "function RECIPIENT() view returns (address)",
+      "function REGISTRY() view returns (address)",
+      "function ROLLUP() view returns (address)",
+      "function TARGET_USD() view returns (uint256)",
+      "function canUpdate(address _releaser) view returns (bool)",
+      "function quote() view returns (uint256 threshold)",
+      "function update(address _releaser)"
+    ],
+    "eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5": [
+      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _priceFeed)",
+      "error EthUsdMinOut__InvalidPrice(int256 answer)",
+      "error EthUsdMinOut__StalePrice(uint256 updatedAt)",
       "error FeeChargingExecutorBase__AmountNotAboveFee()",
       "error FeeChargingExecutorBase__InvalidPortal()",
       "error FeeChargingExecutorBase__UnauthorizedCaller()",
       "error FeeChargingExecutorBase__ZeroBeneficiary()",
-      "error PlainWithdrawalExecutor__InvalidRelayerPayload()",
-      "error PlainWithdrawalExecutor__InvalidUserPayload()",
-      "error PlainWithdrawalExecutor__RelayerTipExceedsAmount()",
-      "error PlainWithdrawalExecutor__ZeroRecipient()",
-      "error PlainWithdrawalExecutor__ZeroTipRecipient()",
+      "error InvalidReserves()",
+      "error RecoveryAuthLib__InvalidSignature()",
+      "error RecoveryAuthLib__RecoveryCommitmentMismatch()",
+      "error RecoveryAuthLib__RecoveryExpired(uint256 deadline)",
       "error SafeERC20FailedOperation(address token)",
+      "error StablecoinWithdrawalExecutor__DaiForGasExceedsAmountAfterTip()",
+      "error StablecoinWithdrawalExecutor__DaiForGasExceedsMax(uint256 daiForGas)",
+      "error StablecoinWithdrawalExecutor__EthNotFromWeth()",
+      "error StablecoinWithdrawalExecutor__EthTransferFailed()",
+      "error StablecoinWithdrawalExecutor__InsufficientOutput(uint256 amountOut, uint256 minOut)",
+      "error StablecoinWithdrawalExecutor__InvalidRelayerPayload()",
+      "error StablecoinWithdrawalExecutor__InvalidUserPayload()",
+      "error StablecoinWithdrawalExecutor__NotThisExecutor()",
+      "error StablecoinWithdrawalExecutor__RelayerTipExceedsAmount()",
+      "error StablecoinWithdrawalExecutor__SwapOffMainnet()",
+      "error StablecoinWithdrawalExecutor__UnknownRoute(uint8 route)",
+      "error StablecoinWithdrawalExecutor__ZeroRecipient()",
+      "error StablecoinWithdrawalExecutor__ZeroRecoveryRecipient()",
+      "error StablecoinWithdrawalExecutor__ZeroTipRecipient()",
+      "event Recovered(bytes32 indexed withdrawalId, address indexed recipient, uint256 amount)",
       "function ASSET() view returns (address)",
       "function BENEFICIARY() view returns (address)",
       "function FEE() view returns (uint256)",
+      "function MAX_DAI_FOR_GAS() view returns (uint256)",
       "function PORTAL() view returns (address)",
-      "function SUBSIDY() view returns (address)",
-      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)"
+      "function PRICE_FEED() view returns (address)",
+      "function ROUTE_DAI() view returns (uint8)",
+      "function ROUTE_USDC() view returns (uint8)",
+      "function ROUTE_USDT() view returns (uint8)",
+      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)",
+      "function recover(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args, bytes32 _recoverySalt, address _account, bytes _signature, address _recipient, uint256 _deadline)"
     ],
     "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844": [
       "constructor()",
@@ -2916,6 +3979,48 @@
       "function verifyCACert(bytes cert, bytes32 parentCertHash) returns (bytes32)",
       "function verifyClientCert(bytes cert, bytes32 parentCertHash) returns (tuple(bool ca, uint64 notAfter, int64 maxPathLen, bytes32 subjectHash, bytes pubKey))"
     ],
+    "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088": [
+      "constructor(address _owner, address _portal, address _executor, address _priceFeed, tuple(address sipaFactory, uint256 gas)[] _initialCeilings)",
+      "error DepositSubsidy__FactoryNotListed(address sipaFactory)",
+      "error DepositSubsidy__FeedWithoutCode()",
+      "error DepositSubsidy__NotASIPA(address sipaFactory, address sipa)",
+      "error DepositSubsidy__SIPABoundToAnotherPortal(address sipa)",
+      "error DepositSubsidy__UnexpectedFeedDecimals(uint8 decimals)",
+      "error OwnableInvalidOwner(address owner)",
+      "error OwnableUnauthorizedAccount(address account)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SafeCastOverflowedUintDowncast(uint8 bits, uint256 value)",
+      "error SafeERC20FailedOperation(address token)",
+      "event DepositConfigSet(uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event SweepGasCeilingSet(address indexed sipaFactory, uint256 gas)",
+      "function $depositConfig() view returns (uint128 targetRelayerProfit, uint128 maxSubsidyPerOperation, uint128 minCreditedAmount)",
+      "function $sweepGasCeilings(address sipaFactory) view returns (bool listed, uint248 gas)",
+      "function CLEARED_SLOT_REFUND() view returns (uint256)",
+      "function EXECUTOR() view returns (address)",
+      "function EXECUTOR_PATH_GAS() view returns (uint256)",
+      "function FEED_DECIMALS() view returns (uint8)",
+      "function FRESH_BALANCE_GAS() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function PRICE_FEED() view returns (address)",
+      "function RESTORED_SLOT_REFUND() view returns (uint256)",
+      "function RESTORED_ZERO_SLOT_REFUND() view returns (uint256)",
+      "function SWEEP_GAS_DEPLOY_ALLOWANCE() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDC_HOP() view returns (uint256)",
+      "function SWEEP_GAS_SWAP_USDT_HOP() view returns (uint256)",
+      "function TOKEN() view returns (address)",
+      "function TOKEN_DECIMALS() view returns (uint8)",
+      "function TX_INTRINSIC_GAS() view returns (uint256)",
+      "function defund()",
+      "function deployAndSweepForSubsidy(address _sipaFactory, bytes32 _recoveryCommitment, bool _resweepable, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function owner() view returns (address)",
+      "function quoteSubsidy(uint256 _fee, uint256 _reimbursableGas) view returns (uint256)",
+      "function renounceOwnership()",
+      "function setDepositConfig(uint128 _targetRelayerProfit, uint128 _maxSubsidyPerOperation, uint128 _minCreditedAmount)",
+      "function setSweepGasCeiling(address _sipaFactory, uint256 _gas)",
+      "function sweepForSubsidy(address _sipa, address _token, address _relayer, bytes _intentData, bytes _proofs) returns (uint256 subsidy)",
+      "function transferOwnership(address newOwner)"
+    ],
     "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE": [
       "error ConsistencyCheckFailed()",
       "error GeminiChallengeInSubgroup()",
@@ -2931,59 +4036,60 @@
       "error ValueGeLimbMax()",
       "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
-    "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37": [
-      "constructor(address nameRegistry, address sipaFactory, address accountFactory, address namePortal, address feeToken, uint256 registrationMin, uint256 registrationFee, address initialBeneficiary)",
+    "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a": [
+      "constructor()",
+      "function verify(bytes, bytes32[]) view returns (bool)"
+    ],
+    "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB": [
+      "constructor(address nameRegistry, address feeToken, uint256 registrationMin, uint256 registrationFee)",
       "error ECDSAInvalidSignature()",
       "error ECDSAInvalidSignatureLength(uint256 length)",
       "error ECDSAInvalidSignatureS(bytes32 s)",
       "error InvalidShortString()",
-      "error RegistrationController__AccountMismatch(address account, address owner)",
       "error RegistrationController__BalanceBelowFloor(uint256 balance, uint256 required)",
-      "error RegistrationController__BeneficiaryNotAllowlisted(address beneficiary)",
       "error RegistrationController__CallerNotSIPA(address caller)",
-      "error RegistrationController__FeeBelowRelayerFee(uint256 fee, uint256 relayerFee)",
+      "error RegistrationController__FeeBelowSweepTip(uint256 fee, uint256 sweepTip)",
       "error RegistrationController__FeeMismatch(uint256 fee, uint256 expected)",
       "error RegistrationController__FeeTokenMismatch(address token, address feeToken)",
-      "error RegistrationController__InvalidConsent(address owner)",
       "error RegistrationController__InvalidTermsSignature()",
       "error RegistrationController__NotRegistryOwner()",
-      "error RegistrationController__R1KeyNotInstalled()",
-      "error RegistrationController__RegistrationDataMismatch()",
       "error RegistrationController__TermsExpired()",
       "error RegistrationController__TermsNonceAlreadyUsed()",
-      "error RegistrationController__ZeroAccountFactory()",
-      "error RegistrationController__ZeroBeneficiary()",
       "error RegistrationController__ZeroFeeToken()",
-      "error RegistrationController__ZeroNamePortal()",
       "error RegistrationController__ZeroNameRegistry()",
-      "error RegistrationController__ZeroSIPAFactory()",
       "error StringTooLong(string str)",
-      "event BeneficiaryAdded(uint256 indexed beneficiaryId, address indexed beneficiary)",
       "event EIP712DomainChanged()",
+      "event RegistrationFactorySet(address indexed sipaFactory, bool allowed)",
       "event TermsApplied(address indexed owner, bytes32 indexed nameHash, uint256 fee, uint256 minDeposit, uint256 nonce, uint256 deadline)",
-      "function ACCOUNT_FACTORY() view returns (address)",
-      "function ENTRY_POINT() view returns (address)",
       "function FEE_TOKEN() view returns (address)",
-      "function NAME_PORTAL() view returns (address)",
       "function NAME_REGISTRY() view returns (address)",
-      "function R1_INSTALL_CALL_GAS_BASE() view returns (uint256)",
-      "function R1_INSTALL_CALL_GAS_PER_WORD() view returns (uint256)",
-      "function R1_INSTALL_VERIFICATION_GAS() view returns (uint256)",
       "function REGISTRATION_FEE() view returns (uint256)",
       "function REGISTRATION_MIN() view returns (uint256)",
-      "function SIPA_FACTORY() view returns (address)",
-      "function addBeneficiary(address beneficiary) returns (uint256 beneficiaryId)",
-      "function beneficiaries(uint256) view returns (address)",
       "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function isBeneficiary(address) view returns (bool)",
+      "function isRegistrationFactory(address sipaFactory) view returns (bool allowed)",
       "function metadataStateHash(address owner) view returns (bytes32)",
-      "function nextBeneficiaryId() view returns (uint256)",
-      "function register(address token, uint256 balance, bytes registrationData, bytes proofs)",
+      "function register(tuple(address owner, bytes32 nameHash, tuple(bytes32 l2Address, uint256 rollupVersion, tuple(uint256 x, uint256 y) publicKey, address resolverOperator) record, address token, uint256 balanceAfterBeneficiaryFee, uint256 fee, uint256 sweepTip) registration, tuple(uint256 nonce, uint256 deadline, bytes signature) domainAuth, tuple(uint256 fee, uint256 minDeposit, uint256 nonce, uint256 deadline, bytes signature) terms)",
+      "function setRegistrationFactory(address sipaFactory, bool allowed)",
       "function usedTermsNonces(uint256) view returns (bool)"
     ],
-    "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a": [
-      "constructor()",
-      "function verify(bytes, bytes32[]) view returns (bool)"
+    "eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0": [
+      "constructor(address _portal, uint256 _fee, address _feeBeneficiary, address _subsidyOwner, address _priceFeed)",
+      "error FeeChargingExecutorBase__AmountNotAboveFee()",
+      "error FeeChargingExecutorBase__InvalidPortal()",
+      "error FeeChargingExecutorBase__UnauthorizedCaller()",
+      "error FeeChargingExecutorBase__ZeroBeneficiary()",
+      "error PlainWithdrawalExecutor__InvalidRelayerPayload()",
+      "error PlainWithdrawalExecutor__InvalidUserPayload()",
+      "error PlainWithdrawalExecutor__RelayerTipExceedsAmount()",
+      "error PlainWithdrawalExecutor__ZeroRecipient()",
+      "error PlainWithdrawalExecutor__ZeroTipRecipient()",
+      "error SafeERC20FailedOperation(address token)",
+      "function ASSET() view returns (address)",
+      "function BENEFICIARY() view returns (address)",
+      "function FEE() view returns (uint256)",
+      "function PORTAL() view returns (address)",
+      "function SUBSIDY() view returns (address)",
+      "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)"
     ],
     "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5": [
       "constructor(address _portal, tuple(address dai, address usds, address sUsds, address daiUsds) _route, address _subsidyOwner, address _priceFeed)",
@@ -3009,6 +4115,35 @@
       "function USDS() view returns (address)",
       "function execute(uint8 _flow, uint256 _amount, bytes _userPayload, bytes _relayerPayload)",
       "function withdrawInShares(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args)"
+    ],
+    "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa": [
+      "constructor(address table)",
+      "error SIPA__AlreadySwept()",
+      "error SIPA__EmptyBalance()",
+      "error SIPA__EthTransferFailed()",
+      "error SIPA__FeeBelowSweepTip(uint256 fee, uint256 sweepTip)",
+      "error SIPA__IntentDataMismatch()",
+      "error SIPA__InvalidSignature()",
+      "error SIPA__NonceAlreadyUsed()",
+      "error SIPA__NotClone()",
+      "error SIPA__RecoveryCommitmentMismatch()",
+      "error SIPA__SweepBelowCharges(uint256 balance, uint256 charges)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SafeERC20FailedOperation(address token)",
+      "error SwapOnDepositLib__InsufficientOutput(uint256 amountOut, uint256 minAmountOut)",
+      "event Recovered(address indexed token, address indexed target, uint256 amount)",
+      "event Sweep(uint256 index, uint256 amount)",
+      "function FORWARDING_TABLE() view returns (address)",
+      "function SIPA_FACTORY() view returns (address)",
+      "function intentHash() view returns (bytes32)",
+      "function recoverERC20(bytes32 sharedSecretSalt, address account, bytes signature, address target, address token, bytes32 nonce)",
+      "function recoverETH(bytes32 sharedSecretSalt, address account, bytes signature, address target, bytes32 nonce)",
+      "function recoveryCommitment() view returns (bytes32)",
+      "function resweepable() view returns (bool)",
+      "function route(address token) view returns (address portal_, uint256 sweepTip, uint256 beneficiaryFee)",
+      "function sweep(address token, address relayer, bytes intentData, bytes proofs)",
+      "function swept() view returns (bool)",
+      "function usedNonces(bytes32 nonce) view returns (bool used)"
     ],
     "eth:0xFf839a8Be7c90c804F42563f352324cEBcDfe41C": [
       "constructor(tuple(address owner, uint256 rollupVersion, address beneficiary, tuple(address token, address portal, tuple(uint8 intent, uint128 beneficiaryFee, uint128 sweepTip)[] intents)[] rows) _args)",
@@ -3060,7 +4195,12 @@
     "zkmoney/v6/AcrossBridgeEscrowFactory": "0x43020a812d505bcaa795bf5559514f333fbdf2128b66ba88a7bd40dfcd3d4cac",
     "zkmoney/v6/AddPasskeySIPA": "0xd473eef370e141cc507f0b44fa9bcd75e7d85880fdc25f9a14f23ea414ea4d64",
     "zkmoney/v6/DepositSIPA": "0x3fd8e9865b619085d7554a73acb4bca89e060fcbfe1bf56bc749b9db7d07100b",
+    "zkmoney/v6/DepositSubsidy": "0xa1b1f393926dbc4efb2a1a1e7b5ffdcdc7d7d567420dd6ebafb73757efc6b4ce",
+    "zkmoney/v6/ExchangeReleaser": "0xc473f929e64b1a4bd20dbd417245c89633062778c2312a738700a8ddb581db95",
+    "zkmoney/v6/FeePool": "0x6fb3966afb4db389123637e3d39b14b8b097e3e886fb60f4d67c9876aecde4c1",
     "zkmoney/v6/ForwardingTable": "0x304b5810e0629fa676ccd1a1006fdcf61aa1374aed3c71740e0841539d6ffcbc",
+    "zkmoney/v6/ForwardingTableByFactory": "0xf58247ea588b40d9b060edc9552b68482b602e88830a95643812899d8397538c",
+    "zkmoney/v6/FPCFunderFeePool": "0x8837239580d0502ad0a8d0325e415c785227494b16166d6654f92c39fd9862fb",
     "zkmoney/v6/FrozenDepositsRefundVerifier": "0xcd6b5c72e46197d4f6c321e85994f3ec7158aa2469e0e692cf87b2fde037ca62",
     "zkmoney/v6/FrozenNotesRefundVerifier": "0x5930755c4ddd0870fe4c835a237c59046fefbcdf7e14897e42136dbeede28722",
     "zkmoney/v6/MigrationExecutor": "0xc8706e4f9eda557a3e4261fcec4d957be85d7071fdd3fff8872400a2017464dd",
@@ -3068,17 +4208,20 @@
     "zkmoney/v6/OxidePortal": "0xc9f4f58ed25afad57e5cf29e60c45f2d87f4a95b2c408d125b2a600d1bef7cf3",
     "zkmoney/v6/PlainWithdrawalExecutor": "0x5aa1c243f12fc7fa0fd4a54d9eb43953e5f71d24687ce67229ab66503d2bf7e1",
     "zkmoney/v6/PortalFactory": "0xcdc6543f13492cc8ec9cb965f8515c8eba9a3592bb5c3263eb3ff8bb0d82daa6",
-    "zkmoney/v6/RegistrationController": "0x9a884730561dc6df41fc65d717980e2496db72d0bd2268eb3d878590ebfe3fc9",
-    "zkmoney/v6/RegistrationSIPA": "0x3fd8e9865b619085d7554a73acb4bca89e060fcbfe1bf56bc749b9db7d07100b",
+    "zkmoney/v6/RegistrationControllerByFactory": "0xa691ea914e5159cae077e90b35cec1e5e2cde1c9e47e508b729a4cbbdc2c4603",
+    "zkmoney/v6/RegistrationSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c",
     "zkmoney/v6/ResolverVerifier": "0xccb5dc01ed678aced2fde148961ca1688b05f0cd8f4dd92bf3f62a7b508df33b",
     "zkmoney/v6/SIPAFactory": "0xebda1673374d3383969e223b1834be7e5113768b694cd3ac3a7ccfff5cbc64bf",
+    "zkmoney/v6/SIPAFactoryByType": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "zkmoney/v6/StablecoinWithdrawalExecutor": "0x1c7cc4ffedbf9bd0ad79ac735e3c08ab0cf976aaa367419a8ba31e2f4ee845bd",
     "zkmoney/v6/TeeRegistry": "0x7a011be8cd8665b8d86a9a45dfc4363db3e336b5738889d0dc670a8cd3abe3cc",
+    "zkmoney/v6/TokenJar": "0x7f605a5068c586f22a78976ad5a2080ebe94bed740fac541e248fe40b83db9a3",
+    "zkmoney/v6/TokenJarThresholdSetter": "0x5f3431868c6067046d02cd35035e2a466d40420a3e6d84806e1a443d641a05ca",
     "zkmoney/v6/UnprocessedDepositRefundVerifier": "0x7597d2213cb07f1cfca0eab680b611acc813f6c9e7849accbff64abd84fd7f0d",
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
-  "usedBlockNumbers": { "ethereum": 26541527 },
-  "permissionsConfigHash": "0x3f6754a4353c55104f217efa722d3d9052754023b3eb9b16edb41b9a9b407db5",
+  "usedBlockNumbers": { "ethereum": 26599238 },
+  "permissionsConfigHash": "0xdc4b744ce8a050e7b5126f5d9637076019fd325a66639899a2be0fabf53acc36",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [
@@ -3104,20 +4247,32 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "description": "add rows for unlisted tokens, add fees for unlisted deposit address factories, and change the beneficiary of deposit-address and registration fees. A new row can route an unlisted token to any contract that reports that token as UNDERLYING and the table's ROLLUP_VERSION.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x186C20F0F294378E1DecA7419c667e44c73E992C",
           "description": "bless deposit address implementations and approve ForwardingTables. A newly blessed implementation for an intent decides the code of every new deposit address for that intent. Earlier blessings are never revoked.",
           "role": ".owner"
         },
         {
           "permission": "interact",
-          "from": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
-          "description": "replace this Resolver as the ENS resolver of zk.money names, which decides the addresses that payments to these names resolve to.",
-          "role": ".ensNodeOwner"
+          "from": "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088",
+          "description": "change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance.",
+          "role": ".owner"
         },
         {
           "permission": "interact",
           "from": "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd",
           "description": "add rows for unlisted tokens, add fees for unlisted intents, and change the beneficiary of deposit-address fees. A new row can route an unlisted token to any contract that reports that token as UNDERLYING and the table's ROLLUP_VERSION.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286",
+          "description": "change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance.",
           "role": ".owner"
         },
         {
@@ -3128,9 +4283,27 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
+          "description": "replace this Resolver as the ENS resolver of zk.money names, which decides the addresses that payments to these names resolve to.",
+          "role": ".ensNodeOwner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-          "description": "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to.",
+          "description": "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to.",
           "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088",
+          "description": "change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+          "description": "allowlist or remove registration address factories. Addresses of an allowlisted factory, with any code, can register names that the domain owner authorized.",
+          "role": ".registryOwner"
         },
         {
           "permission": "interact",
@@ -3154,9 +4327,25 @@
       "receivedPermissions": [
         {
           "permission": "interact",
+          "from": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+          "description": "list new spenders, each with its own rate cap, reserve and expiry, which can then pull the pooled AZTEC.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xCeae64c7211a2208afFc4F396ADD1D46996Cd2A2",
           "description": "deploy new OxidePortals for any token, L2 token contract and deposit and transaction caps. They share this factory's TeeRegistry and refund verifiers.",
           "role": ".owner"
+        }
+      ]
+    },
+    "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39",
+          "description": "change the release configuration: the token a release pays, its recipient, the threshold and the number of assets per release.",
+          "role": ".configSetter"
         }
       ]
     }

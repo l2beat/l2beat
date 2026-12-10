@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TokenJar",
+  "category": "non-critical",
+  "description": "Collects zk.money's fees in any token. Only the releaser can move them out.",
+  "ignoreRelatives": ["owner"],
+  "fields": {
+    // The owner can replace the releaser. zk.money set it to 0x…dEaD, so the
+    // field carries no permission.
+    "owner": {
+      "severity": "MEDIUM"
+    },
+    "releaser": {
+      "description": "The only address that can move held tokens out."
+    }
+  }
+}

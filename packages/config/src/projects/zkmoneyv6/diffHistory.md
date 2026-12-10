@@ -1,3 +1,636 @@
+Generated with discovered.json: 0xabceb881728378b36b3d860b58c86580f605e022
+
+# Diff at Thu, 10 Dec 2026 10:37:28 GMT:
+
+- id: 0514c6de
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@c644d01f634609826b2d30d8b1a769402f764b1c block: 1796203603
+- current timestamp: 1796898980
+
+## Description
+
+Names and deposit addresses run on a new stack. NameRegistry and ENS zk.money point to a new Resolver and RegistrationController, and deposit, registration and add-passkey addresses come from three ownerless factories, each with one immutable implementation. Their new ForwardingTable keys fees by factory and adds a beneficiary fee to sUSDS and steakUSDC deposits. Its beneficiary, which also receives registration fees, and the new PlainWithdrawalExecutors pay into a TokenJar whose balances anyone can take by paying AZTEC worth $50 into the FeePool that funds Aztec fees. The replaced SIPAFactory, its implementations and table remain, since their deposit addresses still sweep.
+
+## Watched changes
+
+```diff
+    contract StablecoinWithdrawalExecutor (eth:0x13010e90e7F565f3b8244dc7D742D36215F75937) [zkmoney/v6/StablecoinWithdrawalExecutor] {
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      name:
++        "StablecoinWithdrawalExecutor"
+      template:
++        "zkmoney/v6/StablecoinWithdrawalExecutor"
+      sourceHashes:
++        ["0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"]
+      description:
++        "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"$precompiles":["ecrecover"],"ASSET":"eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","MAX_DAI_FOR_GAS":"50000000000000000000","PORTAL":"eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","ROUTE_DAI":2,"ROUTE_USDC":0,"ROUTE_USDT":1}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."}}
+      implementationNames:
++        {"eth:0x13010e90e7F565f3b8244dc7D742D36215F75937":"StablecoinWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
+    contract StablecoinWithdrawalExecutor_steakUSDC (eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3) [zkmoney/v6/StablecoinWithdrawalExecutor] {
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/StablecoinWithdrawalExecutor"
+      sourceHashes:
++        ["0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"]
+      description:
++        "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"$precompiles":["ecrecover"],"ASSET":"eth:0xbeef088055857739C12CD3765F20b7679Def0f51","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","MAX_DAI_FOR_GAS":"50000000000000000000","PORTAL":"eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","ROUTE_DAI":2,"ROUTE_USDC":0,"ROUTE_USDT":1}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."}}
+      implementationNames:
++        {"eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3":"StablecoinWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
+    contract DepositSubsidy (eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088) [zkmoney/v6/DepositSubsidy] {
+    +++ description: Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/DepositSubsidy"
+      sourceHashes:
++        ["0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"]
+      description:
++        "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796315651
+      sinceBlock:
++        26550839
+      values:
++        {"_$depositConfig":{"targetRelayerProfit":"100000000000000000","maxSubsidyPerOperation":"12000000000000000000","minCreditedAmount":"1000000000000000000"},"$immutable":true,"CLEARED_SLOT_REFUND":4800,"EXECUTOR":"eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c","EXECUTOR_PATH_GAS":32500,"FEED_DECIMALS":8,"FRESH_BALANCE_GAS":17100,"owner":"eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601","PORTAL":"eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","RESTORED_SLOT_REFUND":2800,"RESTORED_ZERO_SLOT_REFUND":19900,"SWEEP_GAS_DEPLOY_ALLOWANCE":60000,"SWEEP_GAS_SWAP_USDC_HOP":68000,"SWEEP_GAS_SWAP_USDT_HOP":136000,"sweepGasCeilings":{"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC":{"sipaFactory":"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC","gas":0},"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc":{"sipaFactory":"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc","gas":855000},"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54":{"sipaFactory":"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54","gas":278000}},"TOKEN":"eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","TOKEN_DECIMALS":18,"TX_INTRINSIC_GAS":21000}
+      fieldMeta:
++        {"_$depositConfig":{"description":"Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."},"sweepGasCeilings":{"description":"Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."}}
+      implementationNames:
++        {"eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088":"DepositSubsidy"}
+      category:
++        {"name":"Non-Critical","priority":0}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract Resolver (eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e) [zkmoney/Resolver]
+    +++ description: ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.
+```
+
+```diff
+    contract DepositSubsidy_sUSDS (eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286) [zkmoney/v6/DepositSubsidy] {
+    +++ description: Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/DepositSubsidy"
+      sourceHashes:
++        ["0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"]
+      description:
++        "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796315651
+      sinceBlock:
++        26550839
+      values:
++        {"_$depositConfig":{"targetRelayerProfit":"100000000000000000","maxSubsidyPerOperation":"12000000000000000000","minCreditedAmount":"1000000000000000000"},"$immutable":true,"CLEARED_SLOT_REFUND":4800,"EXECUTOR":"eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c","EXECUTOR_PATH_GAS":32500,"FEED_DECIMALS":8,"FRESH_BALANCE_GAS":17100,"owner":"eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601","PORTAL":"eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","RESTORED_SLOT_REFUND":2800,"RESTORED_ZERO_SLOT_REFUND":19900,"SWEEP_GAS_DEPLOY_ALLOWANCE":60000,"SWEEP_GAS_SWAP_USDC_HOP":68000,"SWEEP_GAS_SWAP_USDT_HOP":136000,"sweepGasCeilings":{"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC":{"sipaFactory":"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC","gas":0},"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc":{"sipaFactory":"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc","gas":855000},"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54":{"sipaFactory":"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54","gas":278000}},"TOKEN":"eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","TOKEN_DECIMALS":18,"TX_INTRINSIC_GAS":21000}
+      fieldMeta:
++        {"_$depositConfig":{"description":"Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."},"sweepGasCeilings":{"description":"Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."}}
+      implementationNames:
++        {"eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286":"DepositSubsidy"}
+      category:
++        {"name":"Non-Critical","priority":0}
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor_steakUSDC (eth:0x5773073834628C430276Da525aDf48D9CF657689) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/PlainWithdrawalExecutor"
+      sourceHashes:
++        ["0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"]
+      description:
++        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+      critical:
++        true
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"ASSET":"eth:0xbeef088055857739C12CD3765F20b7679Def0f51","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","PORTAL":"eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf","SUBSIDY":"eth:0x809B50F34E245A93E4759E1aC4a2A366B8849C59"}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."},"SUBSIDY":{"description":"Pays relayers of this executor's payouts from operator funds."}}
+      implementationNames:
++        {"eth:0x5773073834628C430276Da525aDf48D9CF657689":"PlainWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
+    EOA (eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x001D88C87593a4E7D8A11787609C51063728fd0B","description":"add rows for unlisted tokens, add fees for unlisted deposit address factories, and change the beneficiary of deposit-address and registration fees. A new row can route an unlisted token to any contract that reports that token as UNDERLYING and the table's ROLLUP_VERSION.","role":".owner"}
+      receivedPermissions.1.role:
+-        ".ensNodeOwner"
++        ".owner"
+      receivedPermissions.1.description:
+-        "replace this Resolver as the ENS resolver of zk.money names, which decides the addresses that payments to these names resolve to."
++        "change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance."
+      receivedPermissions.1.from:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088"
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286","description":"change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance.","role":".owner"}
+      receivedPermissions.6:
++        {"permission":"interact","from":"eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2","description":"replace this Resolver as the ENS resolver of zk.money names, which decides the addresses that payments to these names resolve to.","role":".ensNodeOwner"}
+      receivedPermissions.8:
++        {"permission":"interact","from":"eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088","description":"change the subsidy settings and the sweep gas ceiling of each deposit address factory, and withdraw the subsidy's whole balance.","role":".owner"}
+      receivedPermissions.9:
++        {"permission":"interact","from":"eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB","description":"allowlist or remove registration address factories. Addresses of an allowlisted factory, with any code, can register names that the domain owner authorized.","role":".registryOwner"}
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor (eth:0x91446a27F07441677503CcE9e09FD052Eb404241) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      name:
++        "PlainWithdrawalExecutor"
+      template:
++        "zkmoney/v6/PlainWithdrawalExecutor"
+      sourceHashes:
++        ["0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"]
+      description:
++        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+      critical:
++        true
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"ASSET":"eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","PORTAL":"eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042","SUBSIDY":"eth:0x3b79392F26797A03D8AA44d2740C7544F7adaBD2"}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."},"SUBSIDY":{"description":"Pays relayers of this executor's payouts from operator funds."}}
+      implementationNames:
++        {"eth:0x91446a27F07441677503CcE9e09FD052Eb404241":"PlainWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
+    contract NameRegistry (eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a) [zkmoney/NameRegistry] {
+    +++ description: Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.
++++ severity: HIGH
+      values.registrationController:
+-        "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37"
++        "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB"
++++ severity: HIGH
+      values.resolver:
+-        "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
++        "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+    }
+```
+
+```diff
+    contract StablecoinWithdrawalExecutor_sUSDS (eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5) [zkmoney/v6/StablecoinWithdrawalExecutor] {
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/StablecoinWithdrawalExecutor"
+      sourceHashes:
++        ["0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b"]
+      description:
++        "Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"$precompiles":["ecrecover"],"ASSET":"eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","MAX_DAI_FOR_GAS":"50000000000000000000","PORTAL":"eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","ROUTE_DAI":2,"ROUTE_USDC":0,"ROUTE_USDT":1}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."}}
+      implementationNames:
++        {"eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5":"StablecoinWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
+    contract AccountMetadataRegistry (eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9) [zkmoney/AccountMetadataRegistry] {
+    +++ description: Stores user records (Aztec L2 address, keys, chosen resolver operator) and resolver operator entries. User records can be written by the user or by the RegistrationController. Anyone can register as a resolver operator.
+      values.resolverOperators.eth:0x4748f1359c4dFf0cfB7A36968C05cc314016b664.3:
+-        "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
++        "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
+    }
+```
+
+```diff
+    contract DepositSubsidy_steakUSDC (eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088) [zkmoney/v6/DepositSubsidy] {
+    +++ description: Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/DepositSubsidy"
+      sourceHashes:
++        ["0xcc7d5cb7068310fa06af2a61edcd990b595b41ba3dcf81090bbb81fd11b9b287"]
+      description:
++        "Pays relayers that sweep zk.money deposit addresses into the PORTAL through the EXECUTOR a subsidy in TOKEN from its own balance, priced by gas and the Chainlink ETH/USD feed. It holds operator funds only, never deposits."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796315651
+      sinceBlock:
++        26550839
+      values:
++        {"_$depositConfig":{"targetRelayerProfit":"160000000000000000","maxSubsidyPerOperation":"12000000000000000000","minCreditedAmount":"1000000000000000000"},"$immutable":true,"CLEARED_SLOT_REFUND":4800,"EXECUTOR":"eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c","EXECUTOR_PATH_GAS":32500,"FEED_DECIMALS":8,"FRESH_BALANCE_GAS":17100,"owner":"eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601","PORTAL":"eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf","PRICE_FEED":"eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419","RESTORED_SLOT_REFUND":2800,"RESTORED_ZERO_SLOT_REFUND":19900,"SWEEP_GAS_DEPLOY_ALLOWANCE":60000,"SWEEP_GAS_SWAP_USDC_HOP":68000,"SWEEP_GAS_SWAP_USDT_HOP":136000,"sweepGasCeilings":{"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC":{"sipaFactory":"eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC","gas":0},"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc":{"sipaFactory":"eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc","gas":855000},"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54":{"sipaFactory":"eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54","gas":278000}},"TOKEN":"eth:0xbeef088055857739C12CD3765F20b7679Def0f51","TOKEN_DECIMALS":18,"TX_INTRINSIC_GAS":21000}
+      fieldMeta:
++        {"_$depositConfig":{"description":"Target relayer profit, maximum subsidy per sweep and minimum credited amount for a subsidy, in TOKEN wei."},"sweepGasCeilings":{"description":"Deposit address factories whose sweeps the subsidy pays, with the gas each sweep may claim."}}
+      implementationNames:
++        {"eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088":"DepositSubsidy"}
+      category:
++        {"name":"Non-Critical","priority":0}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract RegistrationController (eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37) [zkmoney/v6/RegistrationController]
+    +++ description: Completes paid name registrations from blessed registration addresses: deploys the user's L1 account, claims the name, writes the user record, optionally announces the name on Aztec through the NAME_PORTAL, and installs the user's first passkey. Fees above the relayer fee go to an allowlisted beneficiary.
+```
+
+```diff
+    EOA (eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C","description":"list new spenders, each with its own rate cap, reserve and expiry, which can then pull the pooled AZTEC.","role":".owner"}
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor_sUSDS (eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      template:
++        "zkmoney/v6/PlainWithdrawalExecutor"
+      sourceHashes:
++        ["0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"]
+      description:
++        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+      critical:
++        true
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1796835119
+      sinceBlock:
++        26593934
+      values:
++        {"$immutable":true,"ASSET":"eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD","BENEFICIARY":"eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8","FEE":"100000000000000000","PORTAL":"eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8","SUBSIDY":"eth:0xdF60c79657B15077a66381Be2236208f0440d420"}
+      fieldMeta:
++        {"FEE":{"description":"Fee in ASSET (wei) taken from each ordinary withdrawal."},"SUBSIDY":{"description":"Pays relayers of this executor's payouts from operator funds."}}
+      implementationNames:
++        {"eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0":"PlainWithdrawalExecutor"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract ForwardingTable (eth:0x001D88C87593a4E7D8A11787609C51063728fd0B) [zkmoney/v6/ForwardingTableByFactory]
+    +++ description: Routing table of zk.money deposit addresses. For each listed token it names the portal that deposit addresses using this table sweep into, and per deposit address factory the fee for the beneficiary and the tip for the sweeper. The beneficiary also receives each registration fee minus the tip. Rows and factory fees can only be added, never changed or removed.
+```
+
+```diff
++   Status: CREATED
+    contract RegistrationSIPA (eth:0x1cd084Cf20F87693FdC3f662544148d751487377) [zkmoney/v6/RegistrationSIPA]
+    +++ description: Implementation of zk.money registration addresses. Sweeping a funded clone registers the name through the current RegistrationController of the NameRegistry, pays the committed and listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.
+```
+
+```diff
++   Status: CREATED
+    contract AddPasskeySIPAFactory (eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC) [zkmoney/v6/SIPAFactoryByType]
+    +++ description: Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.
+```
+
+```diff
++   Status: CREATED
+    contract FeePool (eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C) [zkmoney/v6/FeePool]
+    +++ description: Holds the AZTEC that fee releases pay and lets listed spenders pull it within a rate cap until their expiry. A spender's reserve is protected from spenders listed later.
+```
+
+```diff
++   Status: CREATED
+    contract OperationExecutor (eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c) [zkmoney/OperationExecutor]
+    +++ description: Permissionless helper that executes a call and forwards the resulting token payout to the caller. Used by finalizers to collect fees and subsidies.
+```
+
+```diff
++   Status: CREATED
+    contract TokenJar (eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8) [zkmoney/v6/TokenJar]
+    +++ description: Collects zk.money's fees in any token. Only the releaser can move them out.
+```
+
+```diff
++   Status: CREATED
+    contract RegistrationSIPAFactory (eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc) [zkmoney/v6/SIPAFactoryByType]
+    +++ description: Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.
+```
+
+```diff
++   Status: CREATED
+    contract Resolver (eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2) [zkmoney/Resolver]
+    +++ description: ENS resolver for zk.money names. It returns a deposit address derived from a resolver operator's answer, which must come with a zk proof that it matches the user's registered keys and L2 address in the AccountMetadataRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract ExchangeReleaser (eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39) [zkmoney/v6/ExchangeReleaser]
+    +++ description: Releaser of the TOKEN_JAR. Anyone can take up to maxReleaseLength of the jar's token balances by paying threshold of the resource token to resourceRecipient, plus the protocol fee that Uniswap's FEE_CONTROLLER sets (at most 10% of threshold).
+```
+
+```diff
++   Status: CREATED
+    contract FPCFunderFeePool (eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D) [zkmoney/v6/FPCFunderFeePool]
+    +++ description: Spender of the FEE_POOL. Anyone can make it pull AZTEC from the pool and bridge it as Fee Juice to the zk.money fee-paying contract on Aztec (L2_BENEFICIARY), which pays L2 fees for users.
+```
+
+```diff
++   Status: CREATED
+    contract DepositSIPAFactory (eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54) [zkmoney/v6/SIPAFactoryByType]
+    +++ description: Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes.
+```
+
+```diff
++   Status: CREATED
+    contract AddPasskeySIPA (eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b) [zkmoney/v6/AddPasskeySIPA]
+    +++ description: Implementation of zk.money addresses that add a passkey to a user's L1 account. Sweeping a funded clone swaps USDC or USDT to DAI and runs the account operation fixed in the clone's address through the ERC-4337 EntryPoint, signed by the account's current keys: it adds the passkey, writes the user record and announces the account on Aztec through the NAME_PORTAL. It then pays the listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.
+```
+
+```diff
++   Status: CREATED
+    contract TokenJarThresholdSetter (eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D) [zkmoney/v6/TokenJarThresholdSetter]
+    +++ description: Config setter of the fee releaser, without an owner. Anyone can set the release threshold to the amount of AZTEC worth TARGET_USD, priced from the Aztec rollup's fee asset price and Chainlink's ETH/USD feed, paid to RECIPIENT. Without a fresh price, or once the rollup is no longer canonical, it closes releases.
+```
+
+```diff
++   Status: CREATED
+    contract RegistrationController (eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB) [zkmoney/v6/RegistrationControllerByFactory]
+    +++ description: Completes paid name registrations called by registration addresses of allowlisted factories: checks the fee and the minimum deposit, claims the name and writes the user record. It has no owner. The NameRegistry owner allowlists the factories.
+```
+
+```diff
++   Status: CREATED
+    contract DepositSIPA (eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa) [zkmoney/v6/DepositSIPA]
+    +++ description: Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.
+```
+
+## Source code changes
+
+```diff
+.../projects/zkmoneyv6/.flat/AddPasskeySIPA.sol    | 12789 ++++++++++++++++++
+ .../zkmoneyv6/.flat/AddPasskeySIPAFactory.sol      | 12871 ++++++++++++++++++
+ .../src/projects/zkmoneyv6/.flat/DepositSIPA.sol   |  4675 +++++++
+ .../zkmoneyv6/.flat/DepositSIPAFactory.sol         |  4752 +++++++
+ .../projects/zkmoneyv6/.flat/DepositSubsidy.sol    |  4962 +++++++
+ .../zkmoneyv6/.flat/DepositSubsidy_sUSDS.sol       |  4962 +++++++
+ .../zkmoneyv6/.flat/DepositSubsidy_steakUSDC.sol   |  4962 +++++++
+ .../projects/zkmoneyv6/.flat/ExchangeReleaser.sol  |   952 ++
+ .../projects/zkmoneyv6/.flat/FPCFunderFeePool.sol  |  1587 +++
+ .../src/projects/zkmoneyv6/.flat/FeePool.sol       |  2962 +++++
+ .../projects/zkmoneyv6/.flat/ForwardingTable.sol   |  2194 ++++
+ .../projects/zkmoneyv6/.flat/OperationExecutor.sol |  3227 +++++
+ .../zkmoneyv6/.flat/PlainWithdrawalExecutor.sol    |  4458 +++++++
+ .../.flat/PlainWithdrawalExecutor_sUSDS.sol        |  4458 +++++++
+ .../.flat/PlainWithdrawalExecutor_steakUSDC.sol    |  4458 +++++++
+ .../RegistrationController.sol                     |  8810 +++----------
+ .../projects/zkmoneyv6/.flat/RegistrationSIPA.sol  | 12832 ++++++++++++++++++
+ .../zkmoneyv6/.flat/RegistrationSIPAFactory.sol    | 12914 +++++++++++++++++++
+ .../{.flat@1796203603 => .flat}/Resolver.sol       |  1061 +-
+ .../.flat/StablecoinWithdrawalExecutor.sol         |  8263 ++++++++++++
+ .../.flat/StablecoinWithdrawalExecutor_sUSDS.sol   |  8263 ++++++++++++
+ .../StablecoinWithdrawalExecutor_steakUSDC.sol     |  8263 ++++++++++++
+ .../src/projects/zkmoneyv6/.flat/TokenJar.sol      |   422 +
+ .../zkmoneyv6/.flat/TokenJarThresholdSetter.sol    |  3417 +++++
+ 24 files changed, 130697 insertions(+), 7817 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203603 (main branch discovery), not current.
+
+```diff
+    contract PreviousRegistrationSIPA (eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93) [zkmoney/v6/RegistrationSIPA] {
+    +++ description: Implementation of zk.money registration addresses. Sweeping a funded clone registers the name through the current RegistrationController of the NameRegistry, pays the committed and listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.
+      name:
+-        "RegistrationSIPA"
++        "PreviousRegistrationSIPA"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract StablecoinWithdrawalExecutor_sUSDS (eth:0x0E577Df99C43f258D38460b68326B002178B8369) [zkmoney/v6/StablecoinWithdrawalExecutor]
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+```
+
+```diff
+    contract LegacySIPAFactory (eth:0x186C20F0F294378E1DecA7419c667e44c73E992C) [zkmoney/v6/SIPAFactory] {
+    +++ description: Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent.
+      description:
+-        "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New deposit addresses, from the wallet or the Resolver, clone the current implementation for their intent."
++        "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent."
+    }
+```
+
+```diff
+    contract PreviousAddPasskeySIPA (eth:0x1890474918E04447B0aB718fFE60DF749d953DC4) [zkmoney/v6/AddPasskeySIPA] {
+    +++ description: Implementation of zk.money addresses that add a passkey to a user's L1 account. Sweeping a funded clone swaps USDC or USDT to DAI and runs the account operation fixed in the clone's address through the ERC-4337 EntryPoint, signed by the account's current keys: it adds the passkey, writes the user record and announces the account on Aztec through the NAME_PORTAL. It then pays the listed fees and deposits the rest into the portal its ForwardingTable names. The recipient's account can recover any funds from the clone.
+      name:
+-        "AddPasskeySIPA"
++        "PreviousAddPasskeySIPA"
+    }
+```
+
+```diff
+    contract PreviousForwardingTable (eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd) [zkmoney/v6/ForwardingTable] {
+    +++ description: Routing table of zk.money deposit addresses. For each listed token it names the portal that deposit addresses using this table sweep into, and per intent the fee for the beneficiary and the tip for the sweeper. Rows and intents can only be added, never changed or removed.
+      name:
+-        "ForwardingTable"
++        "PreviousForwardingTable"
+    }
+```
+
+```diff
+    contract PreviousSIPAFactory (eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7) [zkmoney/v6/SIPAFactory] {
+    +++ description: Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent.
+      name:
+-        "SIPAFactory"
++        "PreviousSIPAFactory"
+      description:
+-        "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New deposit addresses, from the wallet or the Resolver, clone the current implementation for their intent."
++        "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent."
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract OperationExecutor (eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c) [zkmoney/OperationExecutor]
+    +++ description: Permissionless helper that executes a call and forwards the resulting token payout to the caller. Used by finalizers to collect fees and subsidies.
+```
+
+```diff
+    contract PreviousStablecoinWithdrawalExecutor (eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff) [zkmoney/v6/StablecoinWithdrawalExecutor] {
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+      name:
+-        "StablecoinWithdrawalExecutor"
++        "PreviousStablecoinWithdrawalExecutor"
+    }
+```
+
+```diff
+    contract PreviousPlainWithdrawalExecutor (eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      name:
+-        "PlainWithdrawalExecutor"
++        "PreviousPlainWithdrawalExecutor"
+    }
+```
+
+```diff
+    EOA (eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601) {
+    +++ description: None
+      receivedPermissions.4.description:
+-        "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to."
++        "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to."
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract StablecoinWithdrawalExecutor_steakUSDC (eth:0xA72bdcBE8901101f26D764698Ae120D0aE580d67) [zkmoney/v6/StablecoinWithdrawalExecutor]
+    +++ description: Optional payout contract for withdrawals and refunds. Only the PORTAL can call it. An ordinary withdrawal first pays FEE to BENEFICIARY. It pays the recipient committed on Aztec in ASSET. Its routes to USDC and USDT and its swap of up to MAX_DAI_FOR_GAS to ETH use fixed DAI venues (Maker's PSM, Curve 3pool, the Uniswap v2 DAI/WETH pair), so they only work when ASSET is DAI. Through recover, the recovery account committed on Aztec can execute a pending withdrawal itself at any time and have ASSET paid to a recipient it signs for.
+```
+
+```diff
+    contract LegacyDepositSIPA (eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401) [zkmoney/v6/DepositSIPA] {
+    +++ description: Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.
+      description:
+-        "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI, pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone."
++        "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone."
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract PlainWithdrawalExecutor_steakUSDC (eth:0xc1Db06e5B9096ab71dF8F461D3DD08CD8438f698) [zkmoney/v6/PlainWithdrawalExecutor]
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+```
+
+```diff
+    contract PreviousDepositSIPA (eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE) [zkmoney/v6/DepositSIPA] {
+    +++ description: Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone.
+      name:
+-        "DepositSIPA"
++        "PreviousDepositSIPA"
+      description:
+-        "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI, pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone."
++        "Implementation of zk.money deposit addresses. Anyone can sweep a funded clone, which swaps USDC or USDT to DAI (newer implementations also wrap ETH and swap cbBTC to WBTC), pays the fees its ForwardingTable lists and deposits the rest into the portal that table names for the token, for the recipient fixed in the clone's address. The recipient's account can recover any funds from the clone."
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract PlainWithdrawalExecutor_sUSDS (eth:0xd0D8E5C5B128ea7e5f2d461Afd6C669BC0877dF8) [zkmoney/v6/PlainWithdrawalExecutor]
+    +++ description: Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+```
+
 Generated with discovered.json: 0xb6a6250e7ba2d964fef56fdde05f6ff2ba846cc7
 
 # Diff at Mon, 07 Dec 2026 10:12:34 GMT:

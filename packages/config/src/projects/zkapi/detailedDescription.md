@@ -26,7 +26,7 @@ Losing the note secret and latest signed balance that are saved by the app loses
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. It relays inference and chain reads through a proxy at refraction.network by default, with a fallback to direct connections. The hosted build serves the [public source](https://github.com/OpenAnonymity/oa-chat/tree/8cd95d6dd37c347ee07bc3851da23bf56094b039) with a private layer for the sign-in pages, including Google sign-in, and Fathom analytics.
+OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. It relays inference and chain reads through a proxy at refraction.network by default, with a fallback to direct connections. The hosted build serves the [public source](https://github.com/OpenAnonymity/oa-chat/tree/601fa9a57717b412633f15a11510586fece9a567) with a private layer for the sign-in pages, including Google sign-in, and Fathom analytics.
 
 ### Providers and verifier
 

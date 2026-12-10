@@ -6,34 +6,34 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.8.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.9.0 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.8.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.0',
   since: '2026-11-18',
-  version: '1.8.0',
+  version: '1.9.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeiamq6lymsenplke5oyhcli4cabfimbw2dhdujnwrlrakhwvhg4oyu',
+      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/5755e0115700c2650c9a424a6b2b027f644549d3/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: '5755e0115700c2650c9a424a6b2b027f644549d3',
+    commit: 'b04611f6388424a2bf82442952dc0ff3ec4a6c9f',
   },
   checkedApps: [
     {
       name: 'Casberi',
       finding:
-        "Names the user's account to 0xbow's relayer in a fee quote when the send screen opens, before the relay names the recipient.",
+        "The Mac app names the user's account to 0xbow's relayer in a fee quote when the send screen opens, before the relay names the recipient.",
       fix: 'Quote fees without naming an account until the recipient is set, as the release bundle does.',
       source:
-        'https://github.com/alexanderchopan/casberi/blob/95d76db103ba56e584c7207ba9ee716ad1abecd1/Casberi/Casberi/Model/PrivateMove.swift#L526-L540',
+        'https://github.com/alexanderchopan/casberi/blob/095e43840070f5c4fcb0264d1c701ba68111c9db/Casberi/Casberi/Model/PrivateMove.swift#L367-L372',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -44,7 +44,7 @@ export const MONOREPO_REPOSITORY =
   'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
 const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
-const DOCS = 'https://privacy-pools-v2-docs.vercel.app/'
+const DOCS = 'https://docs.privacypools.com/'
 
 export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
   promise: {
@@ -151,7 +151,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         },
         {
           title: "The deposit screen polls a connected wallet's balances",
-          url: WEBSITE + 'components/home/action-hub.tsx#L2391-L2406',
+          url: WEBSITE + 'components/home/action-hub.tsx#L2412-L2427',
         },
       ],
     },
@@ -247,7 +247,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Load',
-      text: `Install ${toolLink('ipfsDesktop')} and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+      text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
       against: ['privilegedInsider'],
       outside: true,
     },
@@ -259,7 +259,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     },
     {
       name: 'Deposit',
-      text: 'Deposit into ppETH or ppUSDC, the pools with the most depositors.',
+      text: 'Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors.',
       against: ['chainAnalyst'],
     },
     {

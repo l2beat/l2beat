@@ -180,11 +180,11 @@ export const strk20: BaseProject = {
           name: 'Xverse extension',
           icon: 'xverse',
           finding:
-            "Its privacy servers refuse Tor, so they get the user's IP along with the account and viewing key.",
+            'Its privacy servers refuse many Tor exits, so the user retries circuits or sends their IP with the account and viewing key.',
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
-          checked: '2026-12-02',
+          checked: '2026-12-10',
         },
         {
           name: 'Haven web app',

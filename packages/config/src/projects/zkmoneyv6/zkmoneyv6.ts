@@ -96,24 +96,70 @@ assert(
   'Resolver operators changed, review the operator trust assumptions',
 )
 
-// Current implementation per intent: 1 Deposit, 2 Registration, 4 AddPasskey.
+// Each type of deposit address has its own factory, with one immutable
+// implementation and ForwardingTable.
+for (const [factory, implementation] of [
+  ['DepositSIPAFactory', 'DepositSIPA'],
+  ['RegistrationSIPAFactory', 'RegistrationSIPA'],
+  ['AddPasskeySIPAFactory', 'AddPasskeySIPA'],
+]) {
+  assert(
+    discovery.getContractValue<ChainSpecificAddress>(
+      factory,
+      'IMPLEMENTATION',
+    ) === discovery.getContract(implementation).address &&
+      discovery.getContractValue<ChainSpecificAddress>(
+        factory,
+        'FORWARDING_TABLE',
+      ) === discovery.getContract('ForwardingTable').address,
+    'zk.money deployed new deposit address code, review the deposit texts',
+    { factory },
+  )
+}
+// Names resolve through the reviewed Resolver and register through the
+// reviewed controller and factory. The NameRegistry and ENS owner can replace
+// them at once.
+const resolver = discovery.getContract('Resolver')
+const registrationController = discovery.getContract('RegistrationController')
+const registrationFactories = discovery.getContractValue<
+  ChainSpecificAddress[]
+>('RegistrationController', 'registrationFactories')
+assert(
+  discovery.getContractValue('NameRegistry', 'resolver') === resolver.address &&
+    discovery.getContractValue('Resolver', 'ensResolver') ===
+      resolver.address &&
+    discovery.getContractValue('Resolver', 'DEPOSIT_SIPA_FACTORY') ===
+      discovery.getContract('DepositSIPAFactory').address &&
+    discovery.getContractValue('NameRegistry', 'registrationController') ===
+      registrationController.address &&
+    registrationFactories.length === 1 &&
+    registrationFactories[0] ===
+      discovery.getContract('RegistrationSIPAFactory').address,
+  'zk.money replaced its Resolver, RegistrationController or registration factories, review the deposit and name texts',
+)
+
+// Current implementation per intent of the replaced factories: 1 Deposit,
+// 2 Registration, 3 UserOp, 4 AddPasskey.
 function implementations(factory: string) {
   return discovery.getContractValue<Record<string, ChainSpecificAddress>>(
     factory,
     'implementations',
   )
 }
-const current = implementations('SIPAFactory')
+// Its deposit addresses can still be swept, and its owner can still bless new
+// code for the addresses it clones.
+const previous = implementations('PreviousSIPAFactory')
 assert(
-  Object.keys(current).length === 3 &&
-    current['1'] === discovery.getContract('DepositSIPA').address &&
-    current['2'] === discovery.getContract('RegistrationSIPA').address &&
-    current['4'] === discovery.getContract('AddPasskeySIPA').address,
-  'SIPAFactory blessed a new deposit address implementation, review the deposit texts',
+  Object.keys(previous).length === 3 &&
+    previous['1'] === discovery.getContract('PreviousDepositSIPA').address &&
+    previous['2'] ===
+      discovery.getContract('PreviousRegistrationSIPA').address &&
+    previous['4'] === discovery.getContract('PreviousAddPasskeySIPA').address,
+  'PreviousSIPAFactory blessed a new deposit address implementation, review the deposit texts',
 )
 
 // Funding tracing takes one factory, so it follows the legacy one. Deposits
-// through the current deposit addresses count each address as its own funder.
+// through later deposit addresses count each address as its own funder.
 const legacyDepositSipa = discovery.getContract('LegacyDepositSIPA')
 const legacyRegistrationSipa = discovery.getContract('LegacyRegistrationSIPA')
 const legacy = implementations('LegacySIPAFactory')
@@ -130,14 +176,16 @@ const SOURCE_HASHES: Record<string, string> = {
   LegacyRegistrationSIPA:
     '0x81098092c2a870fb7e6279307b64c9f0ab5f0825fe4836220f45fd386897180f',
   DepositSIPA:
-    '0x42aa511846ad1d9686f81b9f8018cdf2256cee954942846bf028f3db910ca0a3',
+    '0x8d3a3aa67f0c1b45cb2fe06b0f3adf9af43c221f98048e16c94e584df0baecf7',
   RegistrationSIPA:
-    '0x3b83c9f605bdfe979740118d41dc1311237d61bd872034b727a34a395314ee14',
+    '0xd1e9e3be720f6c43a8eebd679e022832ac6fdef02d04899deed04f2e52a5fbac',
   AddPasskeySIPA:
-    '0xcd6664b1f038002bf81cc662f4d45b9a6566b2f543c177761df78407e5695723',
+    '0x19f4a454582348e9c03edb785d0bf63d9c32d3a0526afbe32b1255d48f0b9958',
   OperationExecutor:
     '0x37951947292f98cb2e0d8e7f0ed54cfae10a62185fb2436fe251346ee75b6601',
   PlainWithdrawalExecutor:
+    '0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a',
+  PreviousPlainWithdrawalExecutor:
     '0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a',
 }
 for (const [name, sourceHash] of Object.entries(SOURCE_HASHES)) {
@@ -177,28 +225,39 @@ const susdsDepositRate = discovery.getContractValueBigInt(
   'RATE',
 )
 
+/** [deposit address factory, beneficiary fee, sweep tip] */
+type FactoryFees = [ChainSpecificAddress, string | number, string | number]
 type ForwardingRow = {
   token: ChainSpecificAddress
   portal: ChainSpecificAddress
-  /** [intent, beneficiary fee, sweep tip] */
-  intents: [number, string | number, string | number][]
+  factories: FactoryFees[]
 }
 const forwardingRows = discovery.getContractValue<ForwardingRow[]>(
   'ForwardingTable',
   'rows',
 )
-function intentFees(portalAddress: ChainSpecificAddress, intent: number) {
+const addedFactories = discovery.getContractValue<
+  { token: ChainSpecificAddress; factories: FactoryFees[] }[]
+>('ForwardingTable', 'addedFactories')
+function factoryFees(portalAddress: ChainSpecificAddress, factory: string) {
   const row = forwardingRows.find((r) => r.portal === portalAddress)
-  const fees = row?.intents.find(([id]) => id === intent)
-  assert(fees !== undefined, 'ForwardingTable is missing a reviewed intent', {
-    portal: portalAddress,
-    intent,
-  })
+  const sipaFactory = discovery.getContract(factory).address
+  const fees = [
+    ...(row?.factories ?? []),
+    ...addedFactories
+      .filter((added) => added.token === row?.token)
+      .flatMap((added) => added.factories),
+  ].find(([listed]) => listed === sipaFactory)
+  assert(
+    fees !== undefined,
+    'ForwardingTable is missing a reviewed deposit address factory',
+    { portal: portalAddress, factory },
+  )
   return { beneficiaryFee: BigInt(fees[1]), sweepTip: BigInt(fees[2]) }
 }
-const daiDeposit = intentFees(portal.address, 1)
-const daiRegistration = intentFees(portal.address, 2)
-const susdsDeposit = intentFees(susdsPortal.address, 1)
+const daiDeposit = factoryFees(portal.address, 'DepositSIPAFactory')
+const daiRegistration = factoryFees(portal.address, 'RegistrationSIPAFactory')
+const susdsDeposit = factoryFees(susdsPortal.address, 'DepositSIPAFactory')
 
 const descriptionValues = {
   transactionAmountCap: formatToken(transactionAmountCap),
@@ -328,6 +387,21 @@ const privacyTokens: ProjectPrivacyToken[] = [
   },
 ]
 
+// Withdrawals pay out through the executor their message commits to, so the
+// replaced DAI executor keeps paying those committed before its replacement.
+const currentExecutor = discovery.getContract('PlainWithdrawalExecutor')
+assert(
+  currentExecutor.sinceTimestamp !== undefined,
+  'PlainWithdrawalExecutor needs sinceTimestamp',
+)
+const withdrawalExecutors = [
+  { name: 'PreviousPlainWithdrawalExecutor', sinceTimestamp: PORTAL_SINCE },
+  {
+    name: 'PlainWithdrawalExecutor',
+    sinceTimestamp: UnixTime(currentExecutor.sinceTimestamp),
+  },
+]
+
 export const zkmoneyv6: BaseProject = {
   id: ProjectId('zkmoneyv6'),
   slug: 'zkmoneyv6',
@@ -355,7 +429,11 @@ export const zkmoneyv6: BaseProject = {
     links: {
       websites: ['https://zk.money'],
       documentation: ['https://docs.zk.money/docs'],
-      repositories: ['https://github.com/aztec-labs-eng/zkmoney-public'],
+      repositories: [
+        'https://github.com/aztec-labs-eng/zkmoney',
+        'https://github.com/aztec-labs-eng/oxide',
+        'https://github.com/aztec-labs-eng/zkmoney-public',
+      ],
       explorers: [
         `https://aztecscan.xyz/contracts/instances/${discovery.getContractValue<string>('OxidePortal', 'L2_TOKEN')}`,
       ],
@@ -395,22 +473,22 @@ export const zkmoneyv6: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'zk.money Desktop',
-      url: 'https://github.com/aztec-labs-eng/zkmoney-public/releases/tag/desktop-v0.13.0',
+      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.28',
       since: '2026-10-28',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'zkmoney-desktop-linux-x86_64.AppImage',
-          hash: 'b19141c64915ca567a9da4ff029a8fe8d844147ed284dededf6ce17cf534c03d',
+          hash: '3a999e4e858e3c96f885edc6a56375de4d1de1e93bad920ab9dfe2ed3b8e848f',
         },
         rebuild:
-          'https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/.github/workflows/release-desktop.yml',
+          'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/.github/workflows/release-web-wallet-desktop.yml',
       },
-      version: '0.13.0',
+      version: '0.1.28',
       source: {
-        repository: 'https://github.com/aztec-labs-eng/zkmoney-public',
-        commit: '516d90660400aee97166376ba69c5b61ce82a7e4',
+        repository: 'https://github.com/aztec-labs-eng/zkmoney',
+        commit: '3fa62ef61175532564790cbecbfd73e97d9bc4e1',
       },
       checkedApps: [
         {
@@ -427,28 +505,26 @@ export const zkmoneyv6: BaseProject = {
     anonymitySet: { type: 'partially-attributed' },
     relayerTracking: {
       type: 'onchainEvents',
-      sources: [
-        {
-          address: portal.address,
-          sinceTimestamp: PORTAL_SINCE,
-          extractor: 'zkMoneyWithdrawalRelayer',
-          params: {
-            tokenAddress: underlyingAddress,
-            executorAddress: ChainSpecificAddress.address(
-              discovery.getContract('PlainWithdrawalExecutor').address,
+      sources: withdrawalExecutors.map(({ name, sinceTimestamp }) => ({
+        address: portal.address,
+        sinceTimestamp,
+        extractor: 'zkMoneyWithdrawalRelayer' as const,
+        params: {
+          tokenAddress: underlyingAddress,
+          executorAddress: ChainSpecificAddress.address(
+            discovery.getContract(name).address,
+          ),
+          operationExecutor: ChainSpecificAddress.address(
+            discovery.getContract('OperationExecutor').address,
+          ),
+          feeBeneficiary: ChainSpecificAddress.address(
+            discovery.getContractValue<ChainSpecificAddress>(
+              name,
+              'BENEFICIARY',
             ),
-            operationExecutor: ChainSpecificAddress.address(
-              discovery.getContract('OperationExecutor').address,
-            ),
-            feeBeneficiary: ChainSpecificAddress.address(
-              discovery.getContractValue<ChainSpecificAddress>(
-                'PlainWithdrawalExecutor',
-                'BENEFICIARY',
-              ),
-            ),
-          },
+          ),
         },
-      ],
+      })),
     },
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetworkv6')],
@@ -459,7 +535,7 @@ export const zkmoneyv6: BaseProject = {
         onchain: {
           ...PRIVACY_EXIT_WINDOW.noneOnAction,
           description:
-            "Aztec Labs' deployer EOA can bless new code for future deposit addresses at once, which reaches only deposits made after it.",
+            "Aztec Labs' deployer EOA can at once swap the resolver or registration code and bless code for the previous factory, which reaches only later payments.",
         },
         app: {
           ...PRIVACY_EXIT_WINDOW.infinite,

@@ -1,3 +1,32 @@
+Generated with discovered.json: 0x8d475aa018e9953cde8bd7b908ef153016757428
+
+# Diff at Thu, 10 Dec 2026 07:09:24 GMT:
+
+- id: d03a3a34
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@4fc000e3d52eb449886a8e879adf49c23ee71455 block: 1796293687
+- current timestamp: 1796886497
+
+## Description
+
+tornadocash.eth pins bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace (proposal 75), built from torndao777-eng/classic-ui 4b1fbc4 instead of 8af0abd. The app checks relayers through one Multicall3 call on the user's RPC, drops its Pocket Network name lookup, loads the relayer list from The Graph on every start instead of from its cache, and sends donations to Governance. Open proposal 76 calls proposal 75's contract again: it pays 0x914d…b20E another 200 TORN and rewrites the same contenthash. It does not pin the zhj0829/classic-ui df8f7ac build its description names, so a vote for it pays for a UI update it does not make. ETHBEAT recommends voting against it.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
++++ description: IPFS contenthash of tornadocash.eth, the app that governance pins.
++++ severity: HIGH
+      values.appContenthash:
+-        "0xe3010170122018a6a515f9d667a630a15ea00227a5694729bd0e6f3f311b0151229622be2a75"
++        "0xe3010170122012a9c0344ccb44fd4fe38e545ecf573d328bfa50841428e4ada7ef3f64062011"
+      values.proposalCount:
+-        75
++        76
+    }
+```
+
 Generated with discovered.json: 0x43e4c00b72473cc5b1d386b50294bfcfc14622b1
 
 # Diff at Mon, 07 Dec 2026 10:12:10 GMT:

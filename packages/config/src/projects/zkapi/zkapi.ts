@@ -182,11 +182,11 @@ export const zkapi: BaseProject = {
       url: 'https://chat.openanonymity.ai',
       since: '2026-10-12',
       delivery: { type: 'hosted' },
-      // build.json of the served build ET7UAADU names oa-chat 8cd95d6d. The
+      // build.json of the served build DNZ27ZG3 names oa-chat 601fa9a5. The
       // landing and sign-in pages and the Fathom loader come from a private
-      // repository, so the app counts as closed. Sources pin 8cd95d6d.
-      build: 'ET7UAADU',
-      checked: '2026-12-02',
+      // repository, so the app counts as closed. Sources pin 601fa9a5.
+      build: 'DNZ27ZG3',
+      checked: '2026-12-10',
       checkedApps: [
         {
           name: 'openzk.app',

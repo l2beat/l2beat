@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "category": "core",
+  "description": "Routing table of zk.money deposit addresses. For each listed token it names the portal that deposit addresses using this table sweep into, and per deposit address factory the fee for the beneficiary and the tip for the sweeper. The beneficiary also receives each registration fee minus the tip. Rows and factory fees can only be added, never changed or removed.",
+  "ignoreRelatives": ["rows", "addedFactories"],
+  "fields": {
+    "owner": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "add rows for unlisted tokens, add fees for unlisted deposit address factories, and change the beneficiary of deposit-address and registration fees. A new row can route an unlisted token to any contract that reports that token as UNDERLYING and the table's ROLLUP_VERSION."
+        }
+      ]
+    },
+    "_$beneficiary": {
+      "description": "Receives the beneficiary fee of each sweep through this table and the registration fee of each registration address.",
+      "severity": "MEDIUM"
+    },
+    // Not HIGH: a listed token's fees can never change, so a new row only
+    // routes a token that no deposit address could sweep before.
+    "rows": {
+      "description": "Listed tokens with the portal their deposits sweep into and, per deposit address factory, the beneficiary fee and the sweep tip.",
+      "severity": "MEDIUM",
+      "handler": {
+        "type": "event",
+        "select": ["token", "portal", "factories"],
+        "add": { "event": "RowAdded" }
+      }
+    },
+    "addedFactories": {
+      "description": "Fees per deposit address factory added to listed tokens after their row.",
+      "severity": "MEDIUM",
+      "handler": {
+        "type": "event",
+        "select": ["token", "factories"],
+        "add": { "event": "FactoriesAdded" }
+      }
+    }
+  }
+}
