@@ -138,14 +138,18 @@ export const zkApiAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'good',
       exposureShort:
-        'Note leaves and nullifiers are Poseidon hashes and nothing encrypted is written onchain, so there is nothing to decrypt.',
+        'There is nothing to decrypt, since note leaves and nullifiers are Poseidon hashes and requests stay offchain.',
       exposureContinued:
-        'Whoever breaks elliptic-curve cryptography opens only the balance commitment that a published dispute carries.',
+        'A published dispute carries a balance commitment with fresh random blinding, which stays hidden.',
       interior: PUBLIC_INTERIOR,
       sources: [
         {
           title: 'Note-bound commitments and assumptions',
           url: `${SRC}docs/note-bound-commitments.md`,
+        },
+        {
+          title: 'Each request blinds the balance commitment afresh',
+          url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L287-L289`,
         },
       ],
     },

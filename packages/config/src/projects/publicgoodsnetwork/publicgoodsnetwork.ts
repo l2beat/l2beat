@@ -56,7 +56,7 @@ export const publicgoodsnetwork: ScalingProject = opStackL2({
     {
       title: 'PGN starts sunset process',
       url: 'https://app.blocksec.com/explorer/tx/eth/0xaf8648b0e0a28902f7cfcc544d520a45d8df8217bba016c4a2f01aaf2bf39556',
-      date: '2024-12-10T00:00:00.00Z',
+      date: '2024-12-09T00:00:00.00Z',
       description: 'PGN starts its shutdown by pausing the bridge.',
       type: 'incident',
     },

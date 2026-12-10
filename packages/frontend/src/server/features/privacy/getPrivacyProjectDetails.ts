@@ -454,10 +454,14 @@ async function getPrivacyProjectFlowData(
   }
 
   const db = getDb()
+  const tokenIds = (project.tvsConfig ?? []).map((token) => token.id)
   const [totals, daily30d, tokenValues] = await Promise.all([
     db.privacyFlowEvent.getBucketTotalsByProjectIds([projectId]),
     db.privacyFlowEvent.getBucketedByProjectIds([projectId], from, to, 'day'),
-    db.tvsTokenValue.getLastNonZeroValue(now, projectId),
+    db.tvsTokenValue.getAtOrBefore(
+      tokenIds.map((tokenId) => ({ projectId, tokenId, timestamp: now })),
+      { nonZeroOnly: true },
+    ),
   ])
   const escrowValues = await db.tvsEscrowValue
     .getByProjectAt(projectId, [

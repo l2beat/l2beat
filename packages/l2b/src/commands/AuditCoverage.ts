@@ -1,5 +1,5 @@
 import { getDiscoveryPaths } from '@l2beat/discovery'
-import { asciiProgressBar, assert, formatJson } from '@l2beat/shared-pure'
+import { asciiProgressBar, assert, toPrettyJson } from '@l2beat/shared-pure'
 import chalk from 'chalk'
 import { command, option, optional, positional, string } from 'cmd-ts'
 import { writeFileSync } from 'fs'
@@ -91,7 +91,7 @@ export const AuditCoverage = command({
         args.project,
         'audit-coverage.json',
       )
-    writeFileSync(output, formatJson(coverage))
+    writeFileSync(output, toPrettyJson(coverage))
     cli.log(`Wrote ${output}`)
   },
 })

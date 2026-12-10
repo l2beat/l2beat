@@ -105,7 +105,10 @@
       "deployerAddress": "eth:0x83f7eA47811A288f2052Bc31aaAE0803c761D156",
       "sinceTimestamp": 1790782859,
       "sinceBlock": 26091254,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1": "Groth16ProofAdapter"
       },

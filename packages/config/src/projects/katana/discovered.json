@@ -341,6 +341,7 @@
           "eth:0xB13C8f58a233607569D2F8411B912148aeC4aEe2",
           "eth:0x0Dca0FDC170baA4CA9c1dCd37Ffe01f97bCfD504"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xbb16ecb0b279d38c2ca14b411c7106024a7c501d970c4bceb13756c75313c405",
         "getChainId": 1,
@@ -409,6 +410,7 @@
       "sinceBlock": 25045956,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -701,6 +703,7 @@
           "eth:0x67C912fF560951526BffDff66dFbD4DF8AE23756",
           "eth:0xFA58659F64a393A6E1A548ABc70Ad2CfE1e8f9Cb"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xea6ba5f688ae1d624380528587c86ae988712e8745a1700ff52c9e4db29c8726",
         "getChainId": 1,
@@ -781,6 +784,7 @@
             ["eth:0xcC865B0324121b43728176024f58bdbB3afd6f29"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -894,6 +898,7 @@
             ["eth:0x81c16F89222C32806Daf01f5129937dFE19D525e"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -999,6 +1004,7 @@
           "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052",
           "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x8100a7fceea463840453b5b073dbbc1a296151cad372fd1aa2c69ee03f4615f6",
         "getChainId": 1,
@@ -1152,6 +1158,7 @@
             ["eth:0xcC865B0324121b43728176024f58bdbB3afd6f29"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1342,6 +1349,7 @@
           "eth:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C",
           "eth:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x0f634ad56005ddbd68dc52233931a858f740b8ab706671c42b055efef561257e",
         "getChainId": 1,
@@ -1400,6 +1408,7 @@
           "eth:0x14E7737b48D7783d551C5cf516a6B65f309d3741",
           "eth:0x3038B4DBf022E80169b2A068290d4a3A8b87D3b5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xa991ea0b07a30c112b52e877338926e0572d18598309fd73ee27ec9a387eab82",
         "getChainId": 1,
@@ -1463,6 +1472,7 @@
             ["eth:0xcC865B0324121b43728176024f58bdbB3afd6f29"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1600,6 +1610,7 @@
           "eth:0xa1a4C71024a0CAD6a1cEf85561f1B9a34E00ff62",
           "eth:0x73D8846324B30477EA3Ac055589e40F39DE497F8"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x8c638b7731828e488739b87af5111a636a5ac204b246e63bda300de362cc436a",
         "getChainId": 1,
@@ -1680,6 +1691,7 @@
             ["eth:0xcC865B0324121b43728176024f58bdbB3afd6f29"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1813,6 +1825,7 @@
           "eth:0x5868aaa8d66023137365ADAe9634A9D8834d488d",
           "eth:0x1Dc4354B39554251d4a2C4b571906e7EbAe535A3"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xfbb159689ec7fd867986ea91ca0b87e0b127fb4e819eb33b3bec6755cc129ebc",
         "getChainId": 1,
@@ -1977,6 +1990,7 @@
           "eth:0xdFEd8373695a7b3DaF268CF91e71f6a7024A56Da",
           "eth:0x21618593F7147235aC8D511d68A547C935F9d417"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x1e10c8adfe5d143b638cfd7dc768d352d2c056220c2d69fef33e91a1c2b79531",
         "getChainId": 1,
@@ -2099,6 +2113,7 @@
           "eth:0x9d851f8b8751c5FbC09b9E74E6e68E9950949052",
           "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x4e8b8862f67543cfa55e84722ef6496ecac8bf06a9d8f45b16b03b0267f33202",
         "getChainId": 1,
@@ -2459,6 +2474,7 @@
           "eth:0x73D8846324B30477EA3Ac055589e40F39DE497F8",
           "eth:0xa43901c63f7702C407378E55E0d0EB4064a2AE31"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xe9a6f7ca104e472f8e458bdecd3e110c7b1e1463aa5767d04bf4418c30651293",
         "getChainId": 1,
@@ -2831,6 +2847,7 @@
           "eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC",
           "eth:0x827e86072B06674a077f592A531dcE4590aDeCdB"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xfc78bcef520e28a1d28a302ba77e4e1c6243659b8de842391bdd58be4664fa1d",
         "getChainId": 1,
@@ -2872,6 +2889,7 @@
           "eth:0x5F050BECf0746E4E95C4dB3254eA0E9a56268C0d",
           "eth:0xFAc88BB6229F47A31A78F0Ba91E5a541Cb1866a3"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x351a80af369845a1d7c52607cdd385b378bc661c149942b8eadfbeb20da78a32",
         "getChainId": 1,

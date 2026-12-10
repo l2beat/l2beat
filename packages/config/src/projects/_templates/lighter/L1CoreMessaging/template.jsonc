@@ -11,5 +11,6 @@
       },
       "edit": ["map", ["format", "Bytes32ToString"]]
     }
-  }
+  },
+  "ignoreInWatchMode": ["createdMarkets"]
 }

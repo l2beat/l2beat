@@ -58,6 +58,7 @@
             ["eth:0xF684f2CB299cCDaAB483ffc1573B82f40C6b775b"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "beneficiary": "eth:0xF29Ff96aaEa6C9A1fBa851f74737f3c069d4f1a9",
         "dai": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
@@ -250,6 +251,7 @@
             ["eth:0xA4e6762eAAf259DA74696F46fAAF79bA9DdE14E6"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "bridge": "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
         "l1USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
@@ -326,6 +328,7 @@
             ["eth:0x18FED1E19dC564DC917D203be9d40790472D22e9"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "counterpartContract": "eth:0xDB5D9c10FD2a92692DB51853e06058EE0436d69B",
         "counterpartNetwork": 1,
@@ -390,6 +393,7 @@
           "eth:0x4DE44Aa0Ef9DB64DF3eB3465d35D73d0409d44ed",
           "eth:0x4E83124eD15b13265240B61EC9627797CCE1032E"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x8a124b80a35ff530b08dee85e5c8febf58bd7c0faed74b60fa781f8695708242",
         "getChainId": 1,
