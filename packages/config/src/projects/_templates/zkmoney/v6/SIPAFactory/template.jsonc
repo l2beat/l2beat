@@ -3,7 +3,7 @@
   "displayName": "SIPAFactory",
   "critical": true,
   "category": "core",
-  "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New deposit addresses, from the wallet or the Resolver, clone the current implementation for their intent.",
+  "description": "Deploys zk.money deposit addresses (SIPAs) as deterministic clones. A clone counts as blessed when its implementation was blessed and its ForwardingTable approved. Each clone's code and table are fixed in its address. New clones take the current implementation for their intent.",
   "fields": {
     "owner": {
       "severity": "MEDIUM",

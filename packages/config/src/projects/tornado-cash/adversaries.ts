@@ -12,9 +12,9 @@ const CIRCUITS =
 // Docker recipe (tornado-dao/tornado-ipfs-ui d2aa401) with two download fixes.
 export const RECIPE =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
-// The commit governance pinned on tornadocash.eth (proposal 73).
+// The commit governance pinned on tornadocash.eth (proposal 75).
 const APP =
-  'https://github.com/torndao777-eng/classic-ui/blob/8af0abd14d7eeb734f943b968ce687cb5946eac6/'
+  'https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
 
 /** `appCid` is the reviewed release, which the steps load instead of the name. */
 export function tornadoCashAdversaries(
@@ -118,7 +118,7 @@ export function tornadoCashAdversaries(
     advice: [
       {
         name: 'Load',
-        text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic. Install ${toolLink('ipfsDesktop')} and open the reviewed release at \`http://localhost:8080/ipfs/${appCid}\`. A [rebuild](${RECIPE}) from the reviewed source gives the same hash.`,
+        text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic. Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and open the reviewed release at \`http://localhost:8080/ipfs/${appCid}\`. A [rebuild](${RECIPE}) from the reviewed source gives the same hash.`,
         against: ['networkObserver', 'privilegedInsider'],
         outside: true,
       },

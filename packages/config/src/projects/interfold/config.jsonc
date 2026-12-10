@@ -20,9 +20,9 @@
     "eth:0x028deEA644258c78b1B5B2eacF469F5D781Fb43E", // voting-power adapter used by TokenVoting
     "eth:0xDE2C723Ada1363575c716aFB9477A777B2a2bd7C", // multisig plugin of VotingEscrowGovCore
     "eth:0xde423A95f7955CcA8848e0eDCA773F6A2FBA2d76", // membership condition on its public proposal grant
-    "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3", // Interfold Protocol Proposal (IPP) staged proposal processor
-    "eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115", // IPP proposal-creation condition (currently no rules)
-    "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c" // CRISP secret-ballot token voting plugin
+    "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed", // Interfold Protocol Proposal (IPP) staged proposal processor
+    "eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140", // IPP proposal-creation condition
+    "eth:0x16bcC751c778B81902bD9B071135696F951D186a" // CRISP secret-ballot token voting plugin
   ],
   "names": {
     "eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715": "Interfold",
@@ -31,9 +31,9 @@
     "eth:0x1940eF168f4E0B3dA24BEca539856684793B0F6e": "E3RefundManager",
     "eth:0x753109Ee36Dc65cC178875AddA30C6433e5bEEe4": "SlashingManager",
     "eth:0xC60919F8Bd128B76E11F4B071C8c38e1391a3e00": "RandomnessProvider",
-    "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3": "ProtocolProposalProcessor",
-    "eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115": "ProtocolProposalCondition",
-    "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c": "CrispTokenVoting",
+    "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed": "ProtocolProposalProcessor",
+    "eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140": "ProtocolProposalCondition",
+    "eth:0x16bcC751c778B81902bD9B071135696F951D186a": "CrispTokenVoting",
     "eth:0x53fcdb21e73a461cfe6c64b19855204384b91ba3": "CRISPProgramV2",
     "eth:0x9E1C6B433CFbC8f28d80EAB583C428B01d083b0A": "NodeReleaseRegistry",
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": "InterfoldGovCore",
@@ -519,7 +519,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -550,7 +550,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -581,7 +581,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -612,7 +612,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -643,7 +643,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -674,7 +674,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -705,7 +705,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xc19635aD8De0a0D6430025fC5ed212CA8216bab3",
+                  "eth:0x39c19c224a7B3F444a3C117605096ca9F1FC82ed",
                   ["get", "where"]
                 ]
               ]
@@ -735,7 +735,7 @@
                 ],
                 [
                   "=",
-                  "eth:0x4c9D0A2B8E5917c480bdF3E42F1b1c9365EF2115",
+                  "eth:0x78f3853805809f53AC93297Af9b73Ae1db3Ba140",
                   ["get", "where"]
                 ]
               ]
@@ -766,7 +766,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c",
+                  "eth:0x16bcC751c778B81902bD9B071135696F951D186a",
                   ["get", "where"]
                 ]
               ]
@@ -797,7 +797,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c",
+                  "eth:0x16bcC751c778B81902bD9B071135696F951D186a",
                   ["get", "where"]
                 ]
               ]
@@ -828,7 +828,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c",
+                  "eth:0x16bcC751c778B81902bD9B071135696F951D186a",
                   ["get", "where"]
                 ]
               ]
@@ -859,7 +859,7 @@
                 ],
                 [
                   "=",
-                  "eth:0xf101fB197E38f6b3Ca110D619D845634CD88098c",
+                  "eth:0x16bcC751c778B81902bD9B071135696F951D186a",
                   ["get", "where"]
                 ]
               ]

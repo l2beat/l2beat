@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "ExchangeReleaser",
+  "category": "non-critical",
+  "description": "Releaser of the TOKEN_JAR. Anyone can take up to maxReleaseLength of the jar's token balances by paying threshold of the resource token to resourceRecipient, plus the protocol fee that Uniswap's FEE_CONTROLLER sets (at most 10% of threshold).",
+  // Uniswap's fee controller and governance, the AZTEC token and the burn
+  // address that owns it.
+  "ignoreRelatives": ["FEE_CONTROLLER", "owner", "resource"],
+  "ignoreInWatchMode": ["nonce", "threshold", "releaseCost"],
+  "fields": {
+    // The owner can replace the configSetter and change the release
+    // configuration. zk.money set it to 0x…dEaD, so the field carries no
+    // permission.
+    "owner": {
+      "severity": "MEDIUM"
+    },
+    "configSetter": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "change the release configuration: the token a release pays, its recipient, the threshold and the number of assets per release."
+        }
+      ]
+    }
+  }
+}
