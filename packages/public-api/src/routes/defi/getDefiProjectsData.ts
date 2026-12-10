@@ -64,7 +64,7 @@ export const LIQUID_STAKING_METRICS = [
     name: 'Cost of exit',
     unit: 'days',
     description:
-      "Days of staking yield it costs to exit 1 ETH on the day starting at `timestamp`, by the cheapest route: waiting in the protocol's queue, which earns nothing, an instant exit's fee, or the market discount. It is marked estimated while requests still in the queue, timed at the last 7 days' pace, or an unwrap lock as it stands now, could still change which route is cheapest.",
+      "Days of staking yield it costs to exit 1 ETH on the day starting at `timestamp`, by the cheapest route: waiting in the protocol's queue, an instant exit's fee, or the market discount. For queued exits, the model treats the waiting time as days of staking yield forgone. It is marked estimated while requests still in the queue, timed at the last 7 days' pace, or an unwrap lock as it stands now, could still change which route is cheapest.",
   },
 ] as const
 
