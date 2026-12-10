@@ -9,29 +9,19 @@ import {
 import type { PostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { cn } from '~/utils/cn'
 import {
+  POST_QUANTUM_KIND_COLORS,
+  POST_QUANTUM_KIND_COLORS_CLASS,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
 } from '../postQuantumConstants'
 
-/** Safes are upgradeable too, so they take a second, brighter green. It is
- *  set on the card, as the status green differs between the themes. */
-const SAFE_COLOR = 'var(--post-quantum-safe)'
-const SAFE_COLOR_CLASS =
-  '[--post-quantum-safe:var(--chart-emerald)] dark:[--post-quantum-safe:var(--chart-lime)]'
-
-const KINDS = [
-  {
-    key: 'notUpgradeable',
-    label: POST_QUANTUM_KIND_LABELS.notUpgradeable,
-    color: 'var(--negative)',
-  },
-  {
-    key: 'upgradeable',
-    label: POST_QUANTUM_KIND_LABELS.upgradeable,
-    color: 'var(--positive)',
-  },
-  { key: 'safe', label: POST_QUANTUM_KIND_LABELS.safe, color: SAFE_COLOR },
-] as const
+const KINDS = (['notUpgradeable', 'upgradeable', 'safe'] as const).map(
+  (key) => ({
+    key,
+    label: POST_QUANTUM_KIND_LABELS[key],
+    color: POST_QUANTUM_KIND_COLORS[key],
+  }),
+)
 
 const chartMeta = Object.fromEntries(
   KINDS.map((kind) => [
@@ -57,7 +47,12 @@ export function PostQuantumHeadline({
     summary.contracts.safe
 
   return (
-    <div className={cn('flex h-full flex-col gap-4', SAFE_COLOR_CLASS)}>
+    <div
+      className={cn(
+        'flex h-full flex-col gap-4',
+        POST_QUANTUM_KIND_COLORS_CLASS,
+      )}
+    >
       <div className="flex flex-col gap-1">
         <div className={LABEL}>Affected projects</div>
         <div className="flex flex-wrap items-baseline gap-x-2">

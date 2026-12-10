@@ -1,12 +1,14 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
-import { Badge, badgeVariants } from '~/components/badge/Badge'
+import { badgeVariants } from '~/components/badge/Badge'
 import { getStageBadgeClassName } from '~/components/badge/StageBadge'
+import { Callout } from '~/components/Callout'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { CustomLink } from '~/components/link/CustomLink'
 import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
@@ -15,11 +17,14 @@ import { useTable } from '~/hooks/useTable'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { cn } from '~/utils/cn'
+import { formatTimestamp } from '~/utils/dates'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
+  POST_QUANTUM_PRIMITIVE_NOTES,
 } from '../postQuantumConstants'
 import { PostQuantumContractsCell } from './PostQuantumContractsCell'
 
@@ -79,7 +84,7 @@ const columns = [
           <PostQuantumContractsCell
             group={ctx.row.original.notUpgradeable}
             label={POST_QUANTUM_KIND_LABELS.notUpgradeable}
-            redeploy
+            kind="notUpgradeable"
           />
         ),
       }),
@@ -94,7 +99,7 @@ const columns = [
           <PostQuantumContractsCell
             group={ctx.row.original.upgradeable}
             label={POST_QUANTUM_KIND_LABELS.upgradeable}
-            redeploy={false}
+            kind="upgradeable"
           />
         ),
       }),
@@ -106,7 +111,7 @@ const columns = [
           <PostQuantumContractsCell
             group={ctx.row.original.safes}
             label={POST_QUANTUM_KIND_LABELS.safe}
-            redeploy={false}
+            kind="safe"
           />
         ),
       }),
@@ -129,29 +134,54 @@ export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
   return <BasicTable table={table} />
 }
 
+/** The tag, with what it stands for in the tooltip. BN254 takes the Stage 1
+ *  yellow, and its tooltip sets the advisory apart from the explanation. */
 function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
-  if (primitive !== 'BN254') {
-    return (
-      <Badge type="gray" size="small">
-        {primitive.toUpperCase()}
-      </Badge>
-    )
-  }
+  const isBn254 = primitive === 'BN254'
 
   return (
     <Tooltip>
       <TooltipTrigger
         className={cn(
-          badgeVariants({ size: 'small' }),
-          // The same yellow as the Stage 1 badge.
-          getStageBadgeClassName('Stage 1'),
-          'inline-flex items-center gap-1 font-bold',
+          isBn254
+            ? [
+                badgeVariants({ size: 'small' }),
+                getStageBadgeClassName('Stage 1'),
+                'inline-flex items-center gap-1 font-bold',
+              ]
+            : badgeVariants({ type: 'gray', size: 'small' }),
         )}
       >
-        <RoundedWarningIcon className="size-3 fill-current" aria-hidden />
-        {primitive}
+        {isBn254 && (
+          <RoundedWarningIcon className="size-3 fill-current" aria-hidden />
+        )}
+        {primitive.toUpperCase()}
       </TooltipTrigger>
-      <TooltipContent>{POST_QUANTUM_BN254_ADVISORY.text}</TooltipContent>
+      <TooltipContent className="max-w-[320px]">
+        <p>{POST_QUANTUM_PRIMITIVE_NOTES[primitive]}</p>
+        {isBn254 && (
+          <Callout
+            compact
+            className="mt-2"
+            color="yellow"
+            icon={<RoundedWarningIcon sentiment="warning" className="size-4" />}
+            message={
+              <span className="font-medium text-2xs text-warning uppercase">
+                Advisory{DOT_SEPARATOR}
+                {formatTimestamp(POST_QUANTUM_BN254_ADVISORY.timestamp)}
+              </span>
+            }
+            body={
+              <>
+                {POST_QUANTUM_BN254_ADVISORY.text}{' '}
+                <CustomLink href={POST_QUANTUM_BN254_ADVISORY.url}>
+                  Read the advisory
+                </CustomLink>
+              </>
+            }
+          />
+        )}
+      </TooltipContent>
     </Tooltip>
   )
 }

@@ -4,6 +4,7 @@ import {
   POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_PATH,
+  POST_QUANTUM_PRIMITIVE_NOTES,
   POST_QUANTUM_TAB_LABELS,
   POST_QUANTUM_TAB_NOTES,
   POST_QUANTUM_TABS,
@@ -64,6 +65,14 @@ export function renderPostQuantumMarkdown(
     '',
     `${POST_QUANTUM_BN254_ADVISORY.text} Source: ${POST_QUANTUM_BN254_ADVISORY.url}`,
   ]
+
+  const used = getPrimitives(projects.affected.flatMap((p) => p.contracts))
+  if (used.length > 0) {
+    lines.push('', '## Cryptography', '')
+    for (const primitive of used) {
+      lines.push(`- ${primitive}: ${POST_QUANTUM_PRIMITIVE_NOTES[primitive]}`)
+    }
+  }
 
   if (projects.migrated.length > 0) {
     lines.push('', '## Migrated projects', '')

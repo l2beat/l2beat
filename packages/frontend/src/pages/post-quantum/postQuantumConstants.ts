@@ -1,5 +1,6 @@
-import type { Milestone } from '@l2beat/config'
+import type { Milestone, PostQuantumPrimitive } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 
 export const POST_QUANTUM_PATH = '/post-quantum' as const
 
@@ -35,6 +36,22 @@ export const POST_QUANTUM_KIND_LABELS = {
   upgradeable: '0-redeploys fix',
   safe: 'Safes',
 } as const
+
+/** The dark theme keeps the status red and green, and the chart lime for
+ *  Safes, which are upgradeable too. The light theme takes brighter ones than
+ *  its status colours, which look dull as fills. Set by the class below. */
+export const POST_QUANTUM_KIND_COLORS = {
+  notUpgradeable: 'var(--post-quantum-redeploy)',
+  upgradeable: 'var(--post-quantum-no-redeploy)',
+  safe: 'var(--post-quantum-safe)',
+} as const
+
+/** Goes on an ancestor of whatever uses the colours above. */
+export const POST_QUANTUM_KIND_COLORS_CLASS = [
+  '[--post-quantum-redeploy:#f02d2d] dark:[--post-quantum-redeploy:var(--negative)]',
+  '[--post-quantum-no-redeploy:#0bab3a] dark:[--post-quantum-no-redeploy:var(--positive)]',
+  '[--post-quantum-safe:#0ce97e] dark:[--post-quantum-safe:var(--chart-lime)]',
+].join(' ')
 
 export const POST_QUANTUM_KIND_TOOLTIPS = {
   notUpgradeable:
@@ -100,9 +117,28 @@ export function getPostQuantumTabs(
   ]
 }
 
+/** What each cryptography tag stands for, in one line. */
+export const POST_QUANTUM_PRIMITIVE_NOTES: Record<
+  PostQuantumPrimitive,
+  string
+> = {
+  ECDSA:
+    'ECDSA signatures on the secp256k1 curve, the kind Ethereum accounts make.',
+  BN254:
+    'Pairing-friendly elliptic curve (alt_bn128), used to verify SNARK proofs.',
+  'BLS12-381':
+    'Pairing-friendly elliptic curve, used for BLS signatures and SNARK proofs.',
+  KZG: 'KZG polynomial commitments on the BLS12-381 curve, used to check blob data (EIP-4844).',
+  'P-256': 'ECDSA signatures on the NIST P-256 curve (secp256r1).',
+  'P-384': 'ECDSA signatures on the NIST P-384 curve (secp384r1).',
+  'STARK curve': 'Elliptic curve native to Starknet, used for its signatures.',
+  Ed25519: 'EdDSA signatures on the Curve25519 elliptic curve.',
+}
+
 /** BN254 is marked apart from the other primitives: the Ethereum Foundation
  *  advises against it for attackers without a quantum computer too. */
 export const POST_QUANTUM_BN254_ADVISORY = {
-  url: 'https://x.com/ethereumfndn/status/2129579712187949567',
+  url: BN254_ADVISORY.url,
+  timestamp: BN254_ADVISORY.timestamp,
   text: 'The Ethereum Foundation advises treating BN254 as insecure already, against classical (non-quantum) attackers.',
 }
