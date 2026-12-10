@@ -95,7 +95,11 @@ function Content({ className }: { className?: string }) {
           the ring where the body is about as wide as tall. Clearly taller than
           wide, or too narrow for the corners, it stacks as on phones: the
           figures, the graph as a square (smaller when the height runs out, so
-          nothing spills), then up to five top protocols, as many as the height left holds.
+          nothing spills), then up to five top protocols and top tokens in
+          whatever height is left. When the stacked body is too short for a
+          protocol list under the full-width graph (`interop-stacked-short`),
+          the lists hide, the single top protocol moves beside Top token, and
+          the graph fills the remaining space.
           Below md it stacks too, the graph a fixed-size square.
           In the page's three columns (`home-wide`) the card is about twice as
           wide as tall, so it splits in two instead: the graph, as large a
@@ -105,7 +109,7 @@ function Content({ className }: { className?: string }) {
           the card ends on a whole row. */}
       <div className="relative flex home-wide:@min-[1700px]/home:min-h-[728px] home-wide:min-h-[648px] min-w-0 flex-col gap-5 md:max-lg:h-[480px] lg:min-h-[480px] lg:flex-1 lg:basis-0 md:[container:interop-body/size]">
         <div className="home-wide:absolute home-wide:inset-0 home-wide:grid contents home-wide:grid-cols-[minmax(0,1fr)_27.5rem] home-wide:grid-rows-[auto_minmax(0,1fr)_auto] home-wide:gap-x-12 home-wide:gap-y-8">
-          {figures && (
+          {data && figures && (
             // Two rows of three on shared tracks, spread from edge to edge: the
             // first column flush left, the last flush right, so the figures
             // span the width the graph or the list under them takes. Over the
@@ -123,10 +127,18 @@ function Content({ className }: { className?: string }) {
                 {figures.topRoute}
               </div>
               {figures.topToken}
-              {figures.topProtocol}
+              <div
+                className={cn(
+                  'min-w-0',
+                  data.stats.topProtocols.length > 0 &&
+                    'interop-stacked-short:block hidden',
+                )}
+              >
+                {figures.topProtocol}
+              </div>
             </div>
           )}
-          <div className="pointer-events-none interop-corners:absolute interop-corners:inset-x-12 interop-corners:inset-y-0 home-wide:col-start-1 home-wide:row-span-3 home-wide:row-start-1 flex interop-stacked:aspect-square home-wide:min-h-0 interop-corners:min-h-0 interop-stacked:min-h-0 min-h-[360px] interop-stacked:w-full min-w-0 interop-stacked:shrink flex-col items-center [&_a]:pointer-events-auto [&_text]:stroke-[4px] [&_text]:stroke-surface-primary [&_text]:[paint-order:stroke] [&_text]:[stroke-linejoin:round]">
+          <div className="pointer-events-none interop-corners:absolute interop-corners:inset-x-12 interop-corners:inset-y-0 home-wide:col-start-1 home-wide:row-span-3 home-wide:row-start-1 interop-stacked-short:my-auto flex interop-stacked:aspect-square home-wide:min-h-0 interop-corners:min-h-0 interop-stacked:min-h-0 min-h-[360px] interop-stacked:w-full min-w-0 interop-stacked:shrink flex-col items-center [&_a]:pointer-events-auto [&_text]:stroke-[4px] [&_text]:stroke-surface-primary [&_text]:[paint-order:stroke] [&_text]:[stroke-linejoin:round]">
             <FlowsGraphPanel
               activeChains={graphChains}
               data={data}
@@ -153,8 +165,10 @@ function Content({ className }: { className?: string }) {
                 }))}
                 // Stacked, it takes the height left first, up to its header
                 // (15px + 8px) and five rows: its rows' box is a size
-                // container, so the cap cannot come from its content.
-                className="home-wide:col-start-2 home-wide:row-start-2 interop-stacked:max-h-[223px] interop-stacked:grow-1000 home-wide:self-end"
+                // container, so the cap cannot come from its content. Hidden in
+                // `interop-stacked-short`, where Top protocol sits beside Top
+                // token instead.
+                className="home-wide:col-start-2 home-wide:row-start-2 interop-stacked-short:hidden interop-stacked:max-h-[223px] interop-stacked:grow-1000 home-wide:self-end"
               />
               <InteropTopList
                 title="Top tokens"
@@ -168,7 +182,7 @@ function Content({ className }: { className?: string }) {
                 // Stacked, it takes what the protocols leave, when that holds
                 // two rows (`interop-list-short`); its own top padding is the
                 // gap above it, so while it is hidden it takes none.
-                className="interop-stacked:-mt-5 home-wide:col-start-2 home-wide:row-start-3 home-wide:flex interop-stacked:flex hidden interop-stacked:pt-5 interop-stacked:[container:interop-list/size]"
+                className="interop-stacked:-mt-5 home-wide:col-start-2 home-wide:row-start-3 home-wide:flex interop-stacked:flex hidden interop-stacked-short:hidden interop-stacked:pt-5 interop-stacked:[container:interop-list/size]"
               />
             </>
           )}

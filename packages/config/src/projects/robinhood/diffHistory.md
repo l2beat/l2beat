@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x9c8c1732c3cb1521fbd10e741b8a6afa9206fd4a
+
+# Diff at Mon, 07 Dec 2026 10:11:31 GMT:
+
+- id: 6cf839d3
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796161680
+- current timestamp: 1796161680
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796161680 (main branch discovery), not current.
+
+```diff
+    contract Robinhood Multisig 3 (eth:0x0fc5c64074641e677Fb86bCE80303a2eE64344Ac) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Robinhood Multisig 4 (eth:0x1F3Bdec08A161Ca9e5480feF33A3B2278c2931C5) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupProxy (eth:0x23A19d23e89166adedbDcB432518AB01e4272D94) [orbitstack/RollupProxyBoLD] {
+    +++ description: Central contract for the project's configuration like its execution logic hash (`wasmModuleRoot`) and addresses of the other system contracts. Entry point for Proposers creating new assertions (state commitments) and Challengers submitting fraud proofs (In the Orbit stack, these two roles are both called Validators).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Robinhood Multisig 1 (eth:0x7Ae50886c7EA0394613aa7Dcc287a5c9650784b6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SequencerInbox (eth:0xBd0D173EEb87D57A09521c24388a12789F33ba96) [orbitstack/SequencerInbox] {
+    +++ description: A sequencer (registered in this contract) can submit transaction batches or commitments here.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Robinhood Multisig 2 (eth:0xbFc2b53552513174A0B006D4799B39871fe0CA1d) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract OneStepProverHostIo (eth:0xe1aAfAfBde42f043495B39d1a15a58E91c894Fbf) [orbitstack/OneStepProverHostIo] {
+    +++ description: One of the modular contracts used for the last step of a fraud proof, which is simulated inside a WASM virtual machine.
+      values.$precompiles:
++        ["kzgPointEvaluation","modexp"]
+    }
+```
+
 Generated with discovered.json: 0x3ee55019b11dd87611331a3445abbf4aea5e24a3
 
 # Diff at Tue, 01 Dec 2026 21:51:27 GMT:

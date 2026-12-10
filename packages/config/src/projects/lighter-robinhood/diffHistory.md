@@ -1,3 +1,83 @@
+Generated with discovered.json: 0x5d490fdad19e19c99919b7fb2b4904c8267ffbaa
+
+# Diff at Fri, 04 Dec 2026 10:41:10 GMT:
+
+- id: b8b10b70
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7bba754cb81c253be2fd2b4a4db2d9358a2a35f9 block: 1795519632
+- current timestamp: 1796379572
+
+## Description
+
+New verifier deployed (no sources published yet). ZkLighter implementation upgraded to change the state root (because of the cicuit updates).
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.versionId:
+-        8
++        9
+    }
+```
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      sourceHashes.1:
+-        "0xa487039dbc3c481c5afc59f1bb3d5a3fb364cd58cc965f573d2a4d7bae0e4e88"
++        "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f"
+      values.$implementation.0:
+-        "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA"
++        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
+      values.$pastUpgrades.5:
++        ["2026-12-03T16:13:51.000Z","0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",["robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"]]
+      values.$upgradeCount:
+-        5
++        6
+      values.getTarget:
+-        "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA"
++        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
+      implementationNames.robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA:
+-        "ZkLighter"
+      implementationNames.robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70:
++        "ZkLighter"
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      sourceHashes.1:
+-        "0x020d69201a7fde88b16a01da83de6719640fb7ad4524c577b001f4f446f1dcb2"
++        "0x1d059fe557cbd3efc13150cb0fb82dde5038054e5dcef4b2aff9c30cd35d460c"
+      values.$implementation:
+-        "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"
++        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
+      values.$pastUpgrades.7:
++        ["2026-12-03T16:13:51.000Z","0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",["robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"]]
+      values.$upgradeCount:
+-        7
++        8
+      values.getTarget:
+-        "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"
++        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
+      implementationNames.robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4:
+-        "ZkLighterVerifier"
+      implementationNames.robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8:
++        "ZkLighterVerifier"
+    }
+```
+
+## Source code changes
+
+```diff
+.../{.flat@1795519632 => .flat}/Lighter/ZkLighter.1.sol           | 2 +-
+ .../ZkLighterVerifier/ZkLighterVerifier.sol                       | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+```
+
 Generated with discovered.json: 0x0e0edda6eea5a73b5dadc8c3d52a2cc3a3972687
 
 # Diff at Tue, 24 Nov 2026 11:28:22 GMT:

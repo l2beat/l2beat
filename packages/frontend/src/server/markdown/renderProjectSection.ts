@@ -386,7 +386,10 @@ function renderDependency(dependency: DefiDependency) {
 
 function renderMilestone(milestone: Milestone) {
   const date = milestone.date.slice(0, 'YYYY-MM-DD'.length)
-  const kind = milestone.type === 'incident' ? ' (incident)' : ''
+  const kind =
+    milestone.type === 'incident' || milestone.type === 'disclosure'
+      ? ` (${milestone.type})`
+      : ''
   const description = milestone.description ? ` ${milestone.description}` : ''
   return `${date}${kind}: ${link(milestone.title, milestone.url)}.${description}`
 }

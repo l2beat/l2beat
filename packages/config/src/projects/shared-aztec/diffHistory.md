@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x25dc1a998da40481b5b08eb65774427516bdf7a4
+
+# Diff at Mon, 07 Dec 2026 10:11:39 GMT:
+
+- id: 10d64c0d
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794568266
+- current timestamp: 1794568266
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568266 (main branch discovery), not current.
+
+```diff
+    contract GovernanceProposer (eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef) [aztecnetwork/GovernanceProposer] {
+    +++ description: Intermediary contract through which the designated proposer for each L2 slot can signal support for an L1 payload. A signalling round comprises 1000 slots. A payload that receives at least 600 signals can be submitted to the L1 Governance contract within the configured lifetime.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Governance (eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e) [aztecnetwork/Governance] {
+    +++ description: DAO contract used for proposals and token voting. Heavily interdependent with the GSE for voting power snapshots.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract BaseStaker (eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d) [aztecnetwork/BaseStaker] {
+    +++ description: Implementation registered by the ATP Registry for upgradeable staker proxies that manage locked AZTEC positions.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract AZTEC Token (eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2) [aztecnetwork/Aztec] {
+    +++ description: AZTEC token contract
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SlashVeto Council (eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xc925cc895047a84bc551f5b30fcf1a66753befcc
 
 # Diff at Mon, 16 Nov 2026 10:54:13 GMT:

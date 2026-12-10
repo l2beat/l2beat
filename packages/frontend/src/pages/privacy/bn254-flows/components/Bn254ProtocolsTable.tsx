@@ -1,0 +1,289 @@
+import type { ReactNode } from 'react'
+import { NoDataBadge } from '~/components/badge/NoDataBadge'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
+import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableHeaderRow,
+  TableRow,
+} from '~/components/table/Table'
+import { TableLink } from '~/components/table/TableLink'
+import { stickyTableColumnRowProps } from '~/components/table/useStickyTableHeader'
+import {
+  getLeftPinnedCellStyles,
+  NOT_A_FOOTER_PROPS,
+  PINNED_CELL_ATTRIBUTE,
+} from '~/components/table/utils/commonPinningStyles'
+import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stats'
+import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
+import { cn } from '~/utils/cn'
+import { PrivacySentimentDot } from '../../PrivacySentimentDot'
+import {
+  PRIVACY_COLUMN_DESCRIPTIONS,
+  PRIVACY_COLUMN_SECTION_IDS,
+} from '../../privacySummaryColumns'
+import type { PrivacyFlowsMetric } from '../../project/components/PrivacyFlowsMetricControls'
+import { DotWithLabel } from '../../summary/components/DotWithLabel'
+import { AWAITING_DATA } from '../bn254Advisory'
+import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
+import {
+  formatCount,
+  formatNetCount,
+  formatNetFlow,
+  formatUsd,
+} from '../formatFigures'
+import { Bn254Number } from './Bn254Number'
+
+/**
+ * The names stay put while a phone scrolls the figures sideways, so every
+ * figure keeps its protocol beside it.
+ */
+const PINNED_COLUMN_PROPS = {
+  style: getLeftPinnedCellStyles(0, 0, true),
+  className: 'bg-surface-primary',
+  ...NOT_A_FOOTER_PROPS,
+}
+
+const PINNED_HEAD_PROPS = {
+  ...PINNED_COLUMN_PROPS,
+  // Starts where the logos below it start.
+  className: 'bg-surface-primary first:pl-3',
+  [PINNED_CELL_ATTRIBUTE]: '',
+}
+
+const COLUMNS: {
+  label: string
+  align?: 'right' | 'center'
+  tooltip?: string
+}[] = [
+  { label: 'Protocol' },
+  {
+    label: 'Value secured',
+    align: 'right',
+    tooltip: 'Value the protocol holds, in USD.',
+  },
+  { label: 'Net flow', align: 'right', tooltip: NET_FLOW_DESCRIPTION },
+  {
+    label: 'Withdrawn',
+    align: 'right',
+    tooltip:
+      'Value withdrawn since the advisory, for the tokens we index in the protocol.',
+  },
+  {
+    label: 'Deposited',
+    align: 'right',
+    tooltip:
+      'Value deposited since the advisory, for the tokens we index in the protocol.',
+  },
+  {
+    label: 'Onchain exit',
+    align: 'center',
+    tooltip: `Onchain exit window. ${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}`,
+  },
+]
+
+export function Bn254ProtocolsTable({
+  protocols,
+  hourlyProtocolIds = [],
+}: {
+  protocols: Bn254Protocol[]
+  /** The protocols still on hourly figures while the others are live. */
+  hourlyProtocolIds?: string[]
+}) {
+  return (
+    <Table
+      stickyHeader
+      header={
+        <>
+          {/* One per column: the sticky header copy takes its widths from these. */}
+          <colgroup>
+            {COLUMNS.map((column) => (
+              <col key={column.label} />
+            ))}
+          </colgroup>
+          <TableHeader>
+            <TableHeaderRow {...stickyTableColumnRowProps}>
+              {COLUMNS.map(({ label, ...column }, index) => (
+                <TableHead
+                  key={label}
+                  {...column}
+                  {...(index === 0 && PINNED_HEAD_PROPS)}
+                >
+                  {label}
+                </TableHead>
+              ))}
+            </TableHeaderRow>
+            <BasicTableHeaderDividerRow />
+          </TableHeader>
+        </>
+      }
+    >
+      <TableBody>
+        {protocols.map((protocol) => (
+          <TableRow key={protocol.id} highlightId={undefined}>
+            <TableCell {...PINNED_COLUMN_PROPS}>
+              <TableLink href={protocol.href}>
+                <span className="flex items-center gap-2">
+                  <img
+                    src={protocol.icon}
+                    alt=""
+                    width={20}
+                    height={20}
+                    className="size-5 rounded-full"
+                  />
+                  <span className="flex flex-col">
+                    <span className="font-bold">{protocol.name}</span>
+                    {hourlyProtocolIds.includes(protocol.id) && (
+                      <span className="text-secondary text-xs">
+                        Hourly data
+                      </span>
+                    )}
+                  </span>
+                </span>
+              </TableLink>
+            </TableCell>
+            <TableCell align="right" className="font-bold tabular-nums">
+              {protocol.valueSecured !== undefined ? (
+                <Bn254Number value={protocol.valueSecured} format={formatUsd} />
+              ) : (
+                <NoDataBadge />
+              )}
+            </TableCell>
+            <TableCell align="right" className="font-medium tabular-nums">
+              <FlowCell flows={protocol.flows}>
+                {(flows) => <NetFlow flows={flows} />}
+              </FlowCell>
+            </TableCell>
+            <TableCell align="right" className="tabular-nums">
+              <FlowCell flows={protocol.flows}>
+                {(flows) => (
+                  <FlowFigure
+                    usd={flows.withdrawalsUsd}
+                    count={flows.withdrawalsCount}
+                    unit="withdrawal"
+                  />
+                )}
+              </FlowCell>
+            </TableCell>
+            <TableCell align="right" className="tabular-nums">
+              <FlowCell flows={protocol.flows}>
+                {(flows) => (
+                  <FlowFigure
+                    usd={flows.depositsUsd}
+                    count={flows.depositsCount}
+                    unit="deposit"
+                  />
+                )}
+              </FlowCell>
+            </TableCell>
+            <TableCell align="center">
+              <ExitWindowCell protocol={protocol} />
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+/**
+ * The rating as the summary table shows it, with its explanation on hover.
+ * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
+ * project page once a third page kind shares it (e2e/nav-perf).
+ */
+function ExitWindowCell({ protocol }: { protocol: Bn254Protocol }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        asChild
+        disabledOnTouch
+        aria-label={protocol.exitWindow.value}
+      >
+        <TableLink
+          href={`${protocol.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
+        >
+          <DotWithLabel
+            dot={
+              <PrivacySentimentDot sentiment={protocol.exitWindow.sentiment} />
+            }
+            label={protocol.exitWindow.value}
+          />
+        </TableLink>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-[320px]">
+        {protocol.exitWindow.description}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** The figure, or why there is none. */
+function FlowCell({
+  flows,
+  children,
+}: {
+  flows: Bn254Protocol['flows']
+  children: (flows: Bn254Flows) => ReactNode
+}) {
+  if (typeof flows === 'object') return children(flows)
+  return (
+    <span className="font-normal text-secondary">
+      {flows === 'notIndexed' ? 'Not indexed' : AWAITING_DATA}
+    </span>
+  )
+}
+
+function FlowFigure({
+  usd,
+  count,
+  unit,
+}: {
+  usd: number
+  count: number
+  unit: string
+}) {
+  return (
+    <span className="inline-flex flex-col items-end">
+      <Bn254Number
+        value={usd}
+        format={formatUsd}
+        className="font-medium leading-[15px] md:leading-[1.2]"
+      />
+      <span className="text-label-value-13 text-secondary leading-4">
+        <Bn254Number value={count} format={formatCount} />{' '}
+        {count === 1 ? unit : `${unit}s`}
+      </span>
+    </span>
+  )
+}
+
+/** Green when more left than came in, following the advisory. */
+export function NetFlow({
+  flows,
+  metric = 'value',
+}: {
+  flows: Bn254Flows
+  metric?: PrivacyFlowsMetric
+}) {
+  const value =
+    metric === 'count'
+      ? flows.depositsCount - flows.withdrawalsCount
+      : flows.depositsUsd - flows.withdrawalsUsd
+  const format = metric === 'count' ? formatNetCount : formatNetFlow
+  const isZero = format(value) === format(0)
+  return (
+    <Bn254Number
+      value={value}
+      format={format}
+      className={cn(!isZero && (value < 0 ? 'text-positive' : 'text-negative'))}
+    />
+  )
+}

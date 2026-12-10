@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x92a201c1bbd00f1695e26f50f777cd51dfcb7d69
+
+# Diff at Mon, 07 Dec 2026 10:12:15 GMT:
+
+- id: a88cffbb
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1795702407
+- current timestamp: 1795702407
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795702407 (main branch discovery), not current.
+
+```diff
+    contract StealthKeyRegistry (eth:0x31fe56609C65Cd0C510E7125f051D440424D38f3) [umbra/StealthKeyRegistry] {
+    +++ description: Public registry that maps an Ethereum address to its two secp256k1 stealth public keys: a spending key used to derive a fresh stealth address, and a viewing key used to encrypt the transfer metadata for the recipient.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Umbra (eth:0xFb2dc580Eed955B528407b4d36FfaFe3da685401) [umbra/Umbra] {
+    +++ description: Main entry point of the Umbra protocol, routing all ETH and ERC-20 stealth payments. On send, it emits an Announcement event that the recipient scans to detect the payment. ETH is forwarded directly to a fresh stealth address, ERC-20s are escrowed in this smart contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x0919f11f5cd058c3fa75b812869cea2e1695855e
 
 # Diff at Fri, 09 Oct 2026 07:24:21 GMT:

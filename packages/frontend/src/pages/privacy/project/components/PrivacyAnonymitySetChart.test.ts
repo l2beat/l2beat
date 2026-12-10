@@ -2,8 +2,13 @@ import { expect } from 'earl'
 import { buildChartData, buildChartSeries } from './PrivacyAnonymitySetChart'
 
 const SERIES = [
-  { id: 'eth-0.1', label: '0.1 ETH', minimumAmount: '1' },
-  { id: 'eth-1', label: '1 ETH', minimumAmount: '10' },
+  {
+    id: 'eth-0.1',
+    label: '0.1 ETH',
+    compactLabel: '0.1 ETH',
+    minimumAmount: '1',
+  },
+  { id: 'eth-1', label: '1 ETH', compactLabel: '1 ETH', minimumAmount: '10' },
 ]
 
 const META = {

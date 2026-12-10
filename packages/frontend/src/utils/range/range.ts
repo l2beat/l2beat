@@ -10,7 +10,9 @@ export type ChartResolution = Exclude<UnixTimePeriod, 'minute'>
 export type ChartRange = v.infer<typeof ChartRange>
 export const ChartRange = v.tuple([v.union([v.number(), v.null()]), v.number()])
 
+/** `24h` is the last 24 hours exactly. The others start at midnight, so `1d` is longer. */
 export type ChartRangePredefinedOption =
+  | '24h'
   | '1d'
   | '3d'
   | '7d'
@@ -35,6 +37,7 @@ export function optionToRange(option: ChartRangePredefinedOption): ChartRange {
   const days = optionToDays(option)
 
   const end = UnixTime.toStartOf(UnixTime.now() + BACKEND_OFFSET, 'hour')
+  if (option === '24h') return [end - UnixTime.DAY, end]
 
   return [
     days === null ? null : UnixTime.toStartOf(end, 'day') - days * UnixTime.DAY,
@@ -59,6 +62,7 @@ export function optionToDays(
   option: ChartRangePredefinedOption,
 ): number | null {
   switch (option) {
+    case '24h':
     case '1d':
       return 1
     case '3d':

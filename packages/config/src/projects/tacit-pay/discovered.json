@@ -188,7 +188,10 @@
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1790517527,
       "sinceBlock": 26069244,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153": "TransactVerifier"
       },

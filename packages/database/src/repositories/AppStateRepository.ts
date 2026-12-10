@@ -7,6 +7,7 @@ import type { AppState } from '../kysely/generated/types'
 const KEYS = [
   'interopAggregatesTimestampOverride',
   'cropsApiDispatchedUid',
+  'livePrivacyFlows',
   'example',
 ] as const
 
@@ -22,6 +23,11 @@ export const AppStatePair = v.union([
   // The attestation the CROPS API deploy was last dispatched for; '' for none.
   v.object({
     key: v.literal('cropsApiDispatchedUid'),
+    value: v.string(),
+  }),
+  // `LivePrivacyFlows` as JSON, for the BN254 flows page.
+  v.object({
+    key: v.literal('livePrivacyFlows'),
     value: v.string(),
   }),
   v.object({

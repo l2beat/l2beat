@@ -365,10 +365,10 @@ export const tornadoCash: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app, among few others.',
-          fix: 'Offer the registered relayers as a withdrawal path, as the classic app does.',
+            "With the user's own Ethereum node, everything else goes through built-in Tor, and it can withdraw through the classic app's relayers. By default it withdraws through its own paymaster contract, which marks each withdrawal onchain as made with this app.",
+          fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L408-L441',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',
         },
       ],
     },
@@ -494,9 +494,10 @@ export const tornadoCash: BaseProject = {
       ],
     },
     security: {
-      sentiment: 'good',
+      sentiment: 'warning',
       points: ['Simple design.'],
       missing: [
+        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool, and nobody can pause the pools to stop it.',
         'Brittle onchain governance (token voting) controls the official frontend (ENS+IPFS).',
       ],
       notReviewed: ['Formal verification.'],

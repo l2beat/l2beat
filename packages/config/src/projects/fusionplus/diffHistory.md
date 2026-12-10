@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x926a4d9c25b71e04d859193b0c40048eb1f8f563
+
+# Diff at Mon, 07 Dec 2026 10:10:49 GMT:
+
+- id: 31179010
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794319727
+- current timestamp: 1794319727
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794319727 (main branch discovery), not current.
+
+```diff
+    contract GnosisSafe (eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ResolverAccessToken (eth:0xACCe550000159e70908C0499a1119D04e7039C28) [fusionplus/KycNFT] {
+    +++ description: Resolver Access Token (RES) used by this Fusion+ deployment. A balance of one marks an address as an authorized resolver: after an order's configured allowed time the holder can fill it outside its time-dependent whitelist (paying a fee when enabled), and after the relevant escrow timelocks the holder can execute public withdrawals or source-chain cancellations to the predetermined recipient in exchange for the safety deposit.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xefef7ac32962c6c79d48ab3b9b980cd40c343593
 
 # Diff at Tue, 10 Nov 2026 14:26:46 GMT:

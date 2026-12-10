@@ -191,7 +191,7 @@ export class AggregatedInteropTokenRepository extends BaseRepository {
         'status.timestamp',
         'token.timestamp',
       )
-      .select((eb) => eb.fn.max('token.timestamp').as('max_timestamp'))
+      .select('token.timestamp')
       .where('status.status', '=', 'promoted')
       .where('token.abstractTokenId', '=', abstractTokenId)
       .where('token.timestamp', '<=', UnixTime.toDate(options.upTo))
@@ -199,11 +199,11 @@ export class AggregatedInteropTokenRepository extends BaseRepository {
       .where('token.dstChain', 'in', options.destinationChains)
       .whereRef('token.srcChain', '!=', 'token.dstChain')
       .where('token.transferCount', '>', 0)
+      .orderBy('token.timestamp', 'desc')
+      .limit(1)
       .executeTakeFirst()
 
-    return result?.max_timestamp
-      ? UnixTime.fromDate(result.max_timestamp)
-      : undefined
+    return result?.timestamp ? UnixTime.fromDate(result.timestamp) : undefined
   }
 
   deleteAllButEarliestPromotedPerDayBefore(

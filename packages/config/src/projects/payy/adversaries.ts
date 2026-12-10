@@ -2,6 +2,9 @@ import { definePrivacyAdversaries } from '../../common/privacyAdversaries'
 
 const PAYY =
   'https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/'
+// Barretenberg fork that Payy's Cargo.toml pins as bb_rs.
+const BB =
+  'https://github.com/polybase/aztec-packages/blob/14afe4c5e350ca8a650f8e5929385a27a0294275/barretenberg/cpp/src/barretenberg/'
 const HONK_README =
   'https://github.com/AztecProtocol/aztec-packages/blob/58bf73a289f7da78c8920c9c73604a8e5d105025/barretenberg/cpp/src/barretenberg/ultra_honk/README.md'
 
@@ -16,7 +19,7 @@ export const payyAdversaries = definePrivacyAdversaries({
       exposureShort:
         'Every transaction names the notes it spends and creates, so which notes fund which is public.',
       exposureContinued:
-        'Empty padding notes have a zero commitment, so single-input and single-output transactions are recognizable. Each deposit or withdrawal shows address and amount and points at one node of that graph. The per-transaction proofs use a flavor its authors document as not zero-knowledge, and how much of a note it leaks is not established.',
+        'Empty padding notes have a zero commitment, so single-input and single-output transactions are recognizable. Each deposit or withdrawal shows address and amount and points at one node of that graph.',
       interior: {
         sender: {
           verdict: 'private',
@@ -27,8 +30,8 @@ export const payyAdversaries = definePrivacyAdversaries({
           note: 'Recipient and change outputs are indistinguishable.',
         },
         amount: {
-          verdict: 'atRisk',
-          note: 'Protected by a proof flavor documented to leak witness data.',
+          verdict: 'private',
+          note: 'Hidden inside the note commitment, a hash that includes a random value.',
         },
         asset: 'exposed',
         linkage: 'exposed',
@@ -44,12 +47,13 @@ export const payyAdversaries = definePrivacyAdversaries({
           url: PAYY + 'noir/utxo/src/main.nr#L9-L15',
         },
         {
-          title: 'Client proofs use the non-ZK Honk flavor',
-          url: PAYY + 'pkg/barretenberg-rs/src/binding.rs#L109-L118',
+          title:
+            'Note commitment: a Poseidon hash over kind, value, owner address and psi',
+          url: PAYY + 'noir/common/src/note.nr#L8-L18',
         },
         {
-          title: 'Honk docs: the base flavor leaks witness information',
-          url: HONK_README + '#zero-knowledge',
+          title: 'A new note draws psi at random',
+          url: PAYY + 'pkg/zk-primitives/src/note.rs#L30-L40',
         },
       ],
     },
@@ -167,9 +171,9 @@ export const payyAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography learns at least what the public observer sees: which notes fund which.',
+        'An elliptic-curve break adds nothing to the public note graph, since amounts and owners sit in Poseidon hash commitments.',
       exposureContinued:
-        'The public per-transaction proofs lack zero knowledge, and their commitments rest on elliptic curves. How much more such a break extracts from them is not established.',
+        'An owner address is a hash of its key, and the aggregation circuit accepts only zero-knowledge proofs, which mask the witness with random values.',
       interior: {
         sender: 'atRisk',
         recipient: 'atRisk',
@@ -179,14 +183,22 @@ export const payyAdversaries = definePrivacyAdversaries({
       },
       sources: [
         {
-          title: 'Client proofs use the non-ZK Honk flavor',
-          url: PAYY + 'pkg/barretenberg-rs/src/binding.rs#L109-L118',
+          title: 'Note commitment and owner address are Poseidon hashes',
+          url: PAYY + 'noir/common/src/note.nr#L8-L22',
         },
         {
-          title: 'Honk docs: ZK flavors add masking the base flavor lacks',
+          title: 'The aggregation circuit verifies client proofs as type 7',
+          url: PAYY + 'noir/agg_utxo/src/main.nr#L98-L112',
+        },
+        {
+          title: 'Type 7 is the zero-knowledge Honk proof',
+          url: BB + 'dsl/acir_format/recursion_constraint.hpp#L20',
+        },
+        {
+          title:
+            'Honk docs: zero-knowledge flavors make every prover message statistically independent of the witness',
           url: HONK_README + '#zero-knowledge',
         },
-        { contract: 'HonkVerifier', title: 'Onchain verifier (ZK flavor)' },
       ],
     },
   },

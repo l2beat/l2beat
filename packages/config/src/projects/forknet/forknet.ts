@@ -73,7 +73,7 @@ export const forknet: ScalingProject = agglayer({
     {
       title: 'Forknet Launch',
       url: 'https://x.com/forknet_io/status/1971221046377234734',
-      date: '2024-09-25',
+      date: '2025-09-25',
       description: 'Forknet is live on mainnet, integrated with Agglayer.',
       type: 'general',
     },

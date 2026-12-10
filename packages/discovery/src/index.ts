@@ -19,6 +19,12 @@ export type {
 export { codeIsEOA } from './discovery/analysis/bytecode'
 export { getShapeFromOutputEntry } from './discovery/analysis/findShape'
 export {
+  findPrecompileCalls,
+  type PrecompileCall,
+  type PrecompileCalls,
+  type PrecompileName,
+} from './discovery/analysis/precompileCalls'
+export {
   type RefreshReason,
   TemplateService,
 } from './discovery/analysis/TemplateService'

@@ -392,7 +392,7 @@ export const metis: ScalingProject = {
     {
       title: 'Data hashes posted to EOA',
       url: 'https://etherscan.io/tx/0x4dbb3a65f411b2319dc5c824804a6593d6bf6b482a76493e9089e1e055267123',
-      date: '2023-03-15T00:00:00Z',
+      date: '2024-03-15T00:00:00Z',
       description:
         'Hashes to data blobs are now posted to EOA address instead of CanonicalTransactionChain contract.',
       type: 'general',
