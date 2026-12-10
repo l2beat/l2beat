@@ -173,6 +173,7 @@
         "$immutable": false,
         "$implementation": "eth:0x31724cA0C982A31fbb5C57f4217AB585271fc9a5",
         "$pastUpgrades": [],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 0,
         "blacklister": "eth:0xBE3c68821D585Cf1552214897a1c091014B1EB0a",
         "decimals": 18,

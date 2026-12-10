@@ -1,6 +1,6 @@
 {
   "name": "privacy-pools-v2",
-  "timestamp": 1794568065,
+  "timestamp": 1796203527,
   "configHash": "0x5cf4b56f4ae34bfe7a1ea2726606f4a2684ef9488fb031b0342a64f236e01a82",
   "entries": [
     {
@@ -18,6 +18,7 @@
       "sinceBlock": 25884289,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "ANNOUNCER": "eth:0x55649E01B5Df198D18D95b5cc5051630cfD45564",
         "ENTRYPOINT": "eth:0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
         "MAX_BATCH": 10,
@@ -47,7 +48,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x01b4954E3b3C1F68785f60D7465c38C31266bfab": "Transact4x5Verifier"
       },
@@ -67,7 +71,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x0e13d94235d8a0d8f9fC3B63BB41D666eF0677Ed": "Transact1x2Verifier"
       },
@@ -420,7 +427,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x20D4B794A2A1ae7A34AF184172dd931d3ff2Fa32": "Transact5x3Verifier"
       },
@@ -440,7 +450,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x21347145497569b34efAB7d73952208866520042": "Transact1x1Verifier"
       },
@@ -474,8 +487,8 @@
         ],
         "$upgradeCount": 1,
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-        "latestASPRoot": "13557594784793834735028718946088491848447802698496926322519902757793097736397",
-        "latestIPFSCID": "0x626166796265696378746464643268766f716c69696f7977706172696b6233786661673463356e6a71336765797736347a7264746637323634676d",
+        "latestASPRoot": "430944187323279037269781341847674392424029804027332450930567544940315373490",
+        "latestIPFSCID": "0x62616679626569647637686935746b7a666b35767466756e7a69726a6f6b746e6d693661327075626973713773686475346262613562647778756d",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
       },
       "implementationNames": {
@@ -498,7 +511,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x338625F2199675D2aC4Fbf7A89567864ac990710": "Transact2x1Verifier"
       },
@@ -543,7 +559,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x3ee4A00e0ba1AC0Ef8aD3e4b541CA42FBB4592c3": "Transact1x4Verifier"
       },
@@ -641,7 +660,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x454F1Da26DD4c7c89a849019BeC4c7C7C404d3A4": "Transact4x2Verifier"
       },
@@ -661,7 +683,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x4Cb752CEF56a5095321Ed72699cD7A699D48F4b5": "Transact4x4Verifier"
       },
@@ -681,7 +706,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x579f6734d35937b8432BA8FfC17C3120eb657c82": "Transact3x1Verifier"
       },
@@ -701,7 +729,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x5a06582115953E2cAbeD8e6A0EeAE35BA430118f": "RagequitVerifier"
       },
@@ -721,7 +752,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x61573Cf3c3A20C9739b68B8e742Ca51971387Cb5": "Transact5x1Verifier"
       },
@@ -741,7 +775,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x62Cf8963300F284016daE0cD19f5D9BC60846a46": "Transact2x5Verifier"
       },
@@ -775,14 +812,14 @@
       "sinceBlock": 25985056,
       "values": {
         "$immutable": true,
-        "accumulatedFees": "20924689756442148",
+        "accumulatedFees": "51737650840525311",
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
-        "claimableFees": "20954852145822152",
+        "claimableFees": "51841278353120382",
         "decimals": 18,
-        "exchangeRate": "1001794404400208292",
+        "exchangeRate": "1002372712543305975",
         "feeBps": 2000,
-        "lastCheckpointBalance": "148078632785244315668",
+        "lastCheckpointBalance": "285485885332702750852",
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool ETH",
@@ -791,8 +828,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppETH",
-        "totalAssets": "148057828745045393537",
-        "totalSupply": "147792629001247203864"
+        "totalAssets": "285434562191912605825",
+        "totalSupply": "284758911151605040799"
       },
       "fieldMeta": {
         "feeBps": {
@@ -836,9 +873,10 @@
             ["eth:0x7b915008ffa267271e9E328430FE328eA02C5F04"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-        "currentRoot": "5245697375413901284710723852511033210873069853047525914831947869172208496233",
+        "currentRoot": "3539025193256959569406243927153179558320670986868808240234055635347529955929",
         "eip712Domain": {
           "fields": "0x0f",
           "name": "PrivacyPoolsKeystore",
@@ -883,7 +921,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x766c2F31483935CD55355fcE00fc5eDB82A15acC": "Transact5x4Verifier"
       },
@@ -903,7 +944,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x76D574559765fd4b90903fFa682964Ae7e7e878a": "Transact3x2Verifier"
       },
@@ -961,7 +1005,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x7BeE2554970A749D7671424DFa3fAbE15d7e4BD8": "Transact5x5Verifier"
       },
@@ -981,7 +1028,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x8ABfb288dAc87392EaFdD59F6809825fcA0e8b85": "Transact5x2Verifier"
       },
@@ -1001,7 +1051,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x909ECAF2A4959726a2BC3d82Fc837B8D3F1c61d3": "Transact4x1Verifier"
       },
@@ -1021,7 +1074,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x95dEC97ac78E8C0FfDc6315FDc0A0791238b93A3": "Transact4x3Verifier"
       },
@@ -1109,14 +1165,14 @@
       "sinceBlock": 25904161,
       "values": {
         "$immutable": true,
-        "accumulatedFees": 53091327,
+        "accumulatedFees": 97733288,
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a",
-        "claimableFees": 53132247,
+        "claimableFees": 97795752,
         "decimals": 18,
-        "exchangeRate": 1006000,
+        "exchangeRate": 1007277,
         "feeBps": 2000,
-        "lastCheckpointBalance": 129866360027,
+        "lastCheckpointBalance": 185165057264,
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool USDT",
@@ -1125,8 +1181,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppUSDT",
-        "totalAssets": 129813432383,
-        "totalSupply": "129039143443356029978249"
+        "totalAssets": 185067573833,
+        "totalSupply": "183730415881952193564722"
       },
       "fieldMeta": {
         "feeBps": {
@@ -1158,7 +1214,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xAc716f21626994c4264eA457Fe208071050611B5": "Transact2x2Verifier"
       },
@@ -1178,7 +1237,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xAeCDf3E27A602f23cEc2E5CE250093b3E806D041": "Transact3x3Verifier"
       },
@@ -1198,7 +1260,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xB8aa00333b8D6958da72A15D59179BbDD1e49064": "Transact2x3Verifier"
       },
@@ -1227,14 +1292,14 @@
       "sinceBlock": 25902811,
       "values": {
         "$immutable": true,
-        "accumulatedFees": 39216519,
+        "accumulatedFees": 148291342,
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
-        "claimableFees": 40301858,
+        "claimableFees": 150308796,
         "decimals": 18,
-        "exchangeRate": 1006319,
+        "exchangeRate": 1007791,
         "feeBps": 2000,
-        "lastCheckpointBalance": 138491359566,
+        "lastCheckpointBalance": 474511831897,
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool USDC",
@@ -1243,8 +1308,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppUSDC",
-        "totalAssets": 138456484403,
-        "totalSupply": "137587040093811229083977"
+        "totalAssets": 474371610371,
+        "totalSupply": "470704241922033221585337"
       },
       "fieldMeta": {
         "feeBps": {
@@ -1276,7 +1341,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xC5E1D9D9CF12E796Ec8E072646c6BF29A1e55382": "Transact1x3Verifier"
       },
@@ -1419,6 +1487,7 @@
           "eth:0x98AdDcc75931795eB66c52cA954541c18535E3c0",
           "eth:0xE8A2cC5c2349615D947b9d9fE5D7F144730cAf77"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xe88791ccee4daa74fd5907029c6164fc8c303f37da76e8bde697e6c4166deb95",
         "getChainId": 1,
@@ -1471,7 +1540,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xe0aec1eE10eBfCDcB09b6e5a7ea6Ae34D066219d": "Transact3x4Verifier"
       },
@@ -1533,7 +1605,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xEe96Ca04d2Ab2eC9A8803eb78F39b2875dFF6fdf": "DepositVerifier"
       },
@@ -1558,7 +1633,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xF1C6c55B70EC3Df923f5E9bcd64aee5c3073C42c": "Transact2x4Verifier"
       },
@@ -1578,7 +1656,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xfa0138C5dE45E520AbA349BE38a827DAb470f70A": "Transact1x5Verifier"
       },
@@ -1598,7 +1679,10 @@
       "deployerAddress": "eth:0x12Dbd6335d7f529F8922420Ba9c15c9E7A324c92",
       "sinceTimestamp": 1792504655,
       "sinceBlock": 26234240,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xFdF4EbC7645E1F4c04aE33285b6e3f78e4A3a275": "Transact3x5Verifier"
       },
@@ -2586,7 +2670,7 @@
     "privacy-pools-v2/PrivacyPoolRelay": "0x221ac8c5121c455f70bfa922fe255937c533ef583893255f7918b5f5de546360",
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
-  "usedBlockNumbers": { "ethereum": 26405640 },
+  "usedBlockNumbers": { "ethereum": 26541521 },
   "permissionsConfigHash": "0x6211c25ca859f5fa739d02cc3721d6ff4a7f50d3322212bc345f943716826822",
   "permissions": {
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {

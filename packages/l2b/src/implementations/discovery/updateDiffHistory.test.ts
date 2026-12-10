@@ -1,7 +1,12 @@
 import { Logger } from '@l2beat/backend-tools'
-import { DiffHistoryParser } from '@l2beat/discovery'
+import { DiffHistoryParser, type DiscoveryOutput } from '@l2beat/discovery'
+import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { findUnmergedEntry } from './updateDiffHistory'
+import {
+  findUnmergedEntry,
+  type PreviousDiscovery,
+  settlePreviousDiscoveryOnFailure,
+} from './updateDiffHistory'
 
 const PATH = 'packages/config/src/projects/example/diffHistory.md'
 
@@ -65,5 +70,58 @@ describe(findUnmergedEntry.name, () => {
     expect(() =>
       findUnmergedEntry(PATH, `${UNMERGED}\n${behind}`, MAIN, Logger.SILENT),
     ).toThrow()
+  })
+})
+
+describe(settlePreviousDiscoveryOnFailure.name, () => {
+  // Method: the previous discovery finishes only after the work failed,
+  // and records that it did; the work's failure must reach the caller
+  // after it, whatever the previous discovery itself ended with.
+  function previousDiscovery(outcome: 'resolves' | 'rejects') {
+    const events: string[] = []
+    const structure = new Promise<DiscoveryOutput>((resolve, reject) =>
+      setTimeout(() => {
+        events.push('previous discovery settled')
+        if (outcome === 'rejects') {
+          reject(new Error('previous discovery failed'))
+        } else {
+          resolve({} as DiscoveryOutput)
+        }
+      }, 10),
+    )
+    structure.catch(() => undefined)
+    const previous: PreviousDiscovery = {
+      timestamp: UnixTime(0),
+      structure,
+      mainBranch: {
+        discoveryFolder: '',
+        discoveryFromMainBranch: undefined,
+        mainBranchHash: '',
+      },
+    }
+    return { events, previous }
+  }
+
+  for (const outcome of ['resolves', 'rejects'] as const) {
+    it(`rethrows a failure only once the previous discovery ${outcome}`, async () => {
+      const { events, previous } = previousDiscovery(outcome)
+
+      await expect(
+        settlePreviousDiscoveryOnFailure(previous, async () => {
+          throw new Error('discovery failed')
+        }).finally(() => events.push('failure rethrown')),
+      ).toBeRejectedWith('discovery failed')
+
+      expect(events).toEqual(['previous discovery settled', 'failure rethrown'])
+    })
+  }
+
+  it('returns what the work returns, without waiting for the previous discovery', async () => {
+    const { events, previous } = previousDiscovery('resolves')
+
+    expect(
+      await settlePreviousDiscoveryOnFailure(previous, async () => 1),
+    ).toEqual(1)
+    expect(events).toEqual([])
   })
 })

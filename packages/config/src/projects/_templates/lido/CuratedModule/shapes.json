@@ -3,5 +3,10 @@
     "hash": "0x0ceb6b13fce2d21622791203fc60e34a4b7c935d47af0d436c7dc2b3134302e6",
     "address": "eth:0x959f639538035f47699C7cc355035262b1E654D0",
     "blockNumber": 25624347
+  },
+  "CuratedModuleV2_topUpAllocation": {
+    "hash": "0x4dffa05ad66e23be075fbaa989c7dfdd5008f5a99a6dc466246bf0bc76649fe9",
+    "address": "eth:0x02bEFd784c6C382a021774472563671Ae23980C0",
+    "blockNumber": 26537960
   }
 }

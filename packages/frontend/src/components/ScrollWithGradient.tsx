@@ -56,12 +56,21 @@ export function trackScrollFades(node: HTMLElement | null) {
   }
 }
 
+/**
+ * More than a pixel of content past the box's height. Chrome rounds a
+ * fractional content height up in `scrollHeight` but not in `clientHeight`,
+ * so rows that fit can read as a pixel too tall.
+ */
+export function overflowsVertically(node: HTMLElement) {
+  return node.scrollHeight - node.clientHeight > 1
+}
+
 function updateFades(node: HTMLElement) {
   const { scrollTop, scrollHeight, clientHeight } = node
 
   const isScrolledToTop = scrollTop === 0
-  const isScrolledToBottom =
-    Math.round(scrollTop + clientHeight) >= scrollHeight
+  // scrollHeight can be a rounding pixel above the content; see overflowsVertically.
+  const isScrolledToBottom = scrollTop + clientHeight >= scrollHeight - 1
   if (isScrolledToTop && isScrolledToBottom) {
     // Content that shrank to fit must not keep a fade over its last rows.
     node.classList.remove(

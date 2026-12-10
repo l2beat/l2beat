@@ -1,9 +1,14 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { Database, LiveSlotRange } from '@l2beat/database'
+import type {
+  Database,
+  LivePostedRecord,
+  LiveSlotRange,
+} from '@l2beat/database'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb, getLiveBlobsDb } from '~/server/database'
 import { getLogger } from '~/server/utils/logger'
+import { runInBackground } from '~/server/utils/requestContext'
 import {
   buildLiveBlobs,
   buildPastBlobs,
@@ -58,6 +63,8 @@ export interface LiveBlobs {
   /** Newest first */
   blocks: LiveBlock[]
   window: PostedWindow
+  /** Undefined when no price is stored */
+  ethPriceUsd: number | undefined
 }
 
 export type LiveBlock =
@@ -68,6 +75,8 @@ export type LiveBlock =
       /** Tells apart a block that replaced another in the same slot */
       hash: string
       batches: LiveBatch[]
+      /** What one blob cost in it, in ETH; null for a block stored before fees were kept */
+      blobCostEth: number | null
     }
   | { slot: number; status: 'missed' }
 
@@ -100,12 +109,8 @@ export interface PostedWindow {
   posted: Posted[]
 }
 
-export interface Posted {
+export type Posted = Omit<LivePostedRecord, 'projectId'> & {
   projectId?: string
-  blobs: number
-  batches: number
-  lastSlot: number
-  lastBlobs: number
   /**
    * Steps are fixed in time, not counted back from the head, so a new block
    * adds to the last (under way) step and leaves the rest be
@@ -129,6 +134,7 @@ export interface LiveBlobsSource {
     Database['liveBlobBatch'],
     'getBySlotRange' | 'getPostedSince' | 'getBucketsSince'
   >
+  currentPrice: Pick<Database['currentPrice'], 'findByCoingeckoId'>
 }
 
 let feed: LiveBlobsFeed | undefined
@@ -296,7 +302,10 @@ export class LiveBlobsFeed {
       this.failures > 0
         ? Math.min(MAX_RETRY_DELAY, POLL_INTERVAL * 2 ** this.failures)
         : POLL_INTERVAL
-    this.timer = setTimeout(() => void this.poll(), 1000 * delay)
+    this.timer = setTimeout(
+      () => void runInBackground(() => this.poll()),
+      1000 * delay,
+    )
     // a feed nobody stopped must not keep the process alive
     this.timer.unref()
   }
@@ -309,7 +318,7 @@ async function readRows(
 ): Promise<LiveBlobsRows> {
   const windowStart = head - WINDOW_SLOTS + 1
   const beltStart = head - BELT_SLOTS + 1
-  const [stored, inWindow, blocks, batches, posted, buckets, pulse] =
+  const [stored, inWindow, blocks, batches, posted, buckets, pulse, ethPrice] =
     await Promise.all([
       source.liveBlock.getSlotRange(),
       source.liveBlock.getSlotRange(windowStart),
@@ -318,8 +327,18 @@ async function readRows(
       source.liveBlobBatch.getPostedSince(windowStart),
       source.liveBlobBatch.getBucketsSince(windowStart, BUCKET_SLOTS),
       source.liveBlock.getBucketsSince(windowStart, PULSE_BUCKET_SLOTS),
+      source.currentPrice.findByCoingeckoId('ethereum'),
     ])
-  return { stored, inWindow, blocks, batches, posted, buckets, pulse }
+  return {
+    stored,
+    inWindow,
+    blocks,
+    batches,
+    posted,
+    buckets,
+    pulse,
+    ethPriceUsd: ethPrice?.priceUsd,
+  }
 }
 
 /** Waits for `promise`, but no longer than `seconds`. Says whether it settled */

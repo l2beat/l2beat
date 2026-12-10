@@ -71,6 +71,7 @@ export function HomePrivacyCard({
           {
             id: 'privacy',
             header: 'Privacy',
+            align: 'center',
             middle: true,
             cell: (protocol) => (
               <PrivacyRosetteCell

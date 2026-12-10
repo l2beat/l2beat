@@ -23,6 +23,7 @@
       "sinceBlock": 25428902,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x2f0ca3e610369fc41f7fb8a69995a96428fbf69d7dffd2b576e63ba4d9511ee1"
       },
       "fieldMeta": {
@@ -99,7 +100,10 @@
       "deployerAddress": "eth:0x47C47232F55CeC65FDfD027ec0799B4B03913444",
       "sinceTimestamp": 1782803327,
       "sinceBlock": 25428902,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover", "kzgPointEvaluation"]
+      },
       "implementationNames": {
         "eth:0x516f010C9AB452d70E0c6f78b9E698249a66d2AC": "RollupOperationsExtLib"
       },
@@ -237,6 +241,8 @@
       "sinceBlock": 25428902,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "COMMITTEE_SIZE": 48,
         "eip712Domain": {
           "fields": "0x0f",
@@ -348,6 +354,7 @@
       "sinceBlock": 25428902,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "archive": "0x2de564f8ec4dd638a7311ae1656610f7a356a8ac45188b43d414cdc658fa2c75",
         "checkBlob": true,
         "constructorArgs": {
@@ -746,6 +753,7 @@
         "_$l2Portal": "0x2bb708cb67bbda3ec2c79b842ef5d3b3d55897663d29cac5b5518c2e9af7171b",
         "_$lastUpdatedTime": 1792512479,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "approvedPcr0Hashes": [
           "0xbfdd552587f517a9f18ef6ed588e3bd57a21ac2070fda39ac4612558df3e72c8"
         ],
@@ -836,6 +844,7 @@
         "_$l2Portal": "0x015ca4a43f83d08a038c36c06ca92527f120dc1f9176ea85d1ea347decaf444d",
         "_$lastUpdatedTime": 1792937099,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "approvedPcr0Hashes": [
           "0x9c846102f8ac909695f7176cec0f60380ac770286bb9eec459d6152f6e676988"
         ],
@@ -914,7 +923,11 @@
       "deployerAddress": "eth:0x47C47232F55CeC65FDfD027ec0799B4B03913444",
       "sinceTimestamp": 1782803327,
       "sinceBlock": 25428902,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true
+      },
       "implementationNames": {
         "eth:0xe4F0b9769Ca04a6E3d93b5BA732b5aD80797D411": "ValidatorOperationsExtLib"
       },

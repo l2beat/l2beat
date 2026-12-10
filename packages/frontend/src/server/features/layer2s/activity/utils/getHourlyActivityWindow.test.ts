@@ -21,7 +21,7 @@ describe(getHourlyActivityWindow.name, () => {
     time.uninstall()
   })
 
-  it('ends 1D at the latest full hour, a day after it starts', () => {
+  it('ends 24H at the latest full hour, a day after it starts', () => {
     // Synced to their 14:00 target, so 13:00 is their last full hour
     const window = getHourlyActivityWindow(optionToRange('1d'), [
       synced('arbitrum', '2026-10-28T14:00:00Z'),
@@ -128,7 +128,7 @@ describe(getHourlyActivityWindow.name, () => {
     })
   })
 
-  it('keeps 1D a full day when the sync is behind the start of the range day', () => {
+  it('keeps 24H a full day when the sync is behind the start of the range day', () => {
     // Just after the range moved to a new day, while chains still sync
     time.setSystemTime(new Date('2026-10-28T01:20:00.000Z'))
 

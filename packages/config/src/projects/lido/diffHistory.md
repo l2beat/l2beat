@@ -1,3 +1,531 @@
+Generated with discovered.json: 0xfaba847d267ec29ec09a7698d702f3957c437907
+
+# Diff at Mon, 07 Dec 2026 10:11:08 GMT:
+
+- id: 71aa55b2
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796160599
+- current timestamp: 1796160599
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796160599 (main branch discovery), not current.
+
+```diff
+    contract DelegationContract (eth:0x031E597BcF680f1f2293b119b4b2B14096B15497) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StVaultsCommittee (eth:0x18A1065c81b0Cc356F1b1C843ddd5E14e4AefffF) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CuratedModuleCommittee (eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Dashboard (eth:0x294825c2764c7D412dc32d87E2242c4f1D989AF3) [lido/Dashboard] {
+    +++ description: The standard role-based management interface for a StakingVault. It owns the underlying vault, routes funding, withdrawals, stETH minting and burning through VaultHub, controls validator operations, and accounts for the node operator fee.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x35506190Ca6df385aA6Bc4a970646dd4f49426c1) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DepositSecurityModule (eth:0x39BB5d491e98A44D1bfe8047A737a81E296a63E0) [lido/DepositSecurityModule] {
+    +++ description: Guardian-based circuit breaker for staking-module deposits. Buffered ETH can only be deposited into a module with attestations of the current deposit root and module nonce from a quorum of guardians, while any single guardian can pause all deposits or unvet node-operator signing keys. The owner configures guardians, quorum and pause parameters and resumes deposits. Version 5 only accepts ERC-1271 guardian contracts and binds every signed message to the signing guardian.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Lido Dao Agent (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) [lido/LidoDaoAgent] {
+    +++ description: The Lido DAO's Aragon execution and treasury agent. It can transfer assets, execute arbitrary calls or scripts, and validate signatures according to granular ACL permissions.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x4E3F2DEeb59eB9a205D82D17647b3e56422e0FEe) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x56B3eA8016Da18C6E8CD8135492d242F0dE0DBBC) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x6A22d74a816662078f2371A7138E7614874cd61d) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x6Aa249bA53A3abcaC52F91146583B3eE2Ee4C7F5) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EmergencyBrakesEthereum (eth:0x73b047fe6337183A454c5217241D780a932777bD) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Wrapped liquid staked Ether 2.0 Token (eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0) [lido/wstETH] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CircuitBreakerCommittee (eth:0x8772E3a2D86B9347A2688f9bc1808A6d8917760C) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract WithdrawalQueueERC721 (eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1) [lido/WithdrawalQueueERC721] {
+    +++ description: Queues stETH and wstETH withdrawal requests as transferable NFTs. Oracle reports can enter bunker mode and finalize batches by supplying ETH and a maximum share rate, after which NFT owners claim ETH.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DualGovernanceEmergencyActivationCommittee (eth:0x8B7854488Fde088d686Ea672B6ba1A5242515f45) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract P2P (eth:0x8ed4dfd3A610CCF1FB45e797bf5D8e0f93084F22) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x915F0Fa50E1af761B113b41c79ab33Bf4734C36E) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Lido DAO ACL (eth:0x9895F0F17cc1d1891b6f18ee0b483B6f221b37Bb) [lido/ACL] {
+    +++ description: The shared Aragon ACL that stores Lido DAO permission grants, optional permission parameters, and the manager allowed to grant or revoke each app role.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0x99Cd2EF33040879D40BBC77Df81863D97f13C64d) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract TreasuryManagementCommittee (eth:0xa02FC823cCE0D016bD7e17ac684c9abAb2d6D647) [GnosisSafe] {
+    +++ description: Multisig of the Lido DAO Treasury Management Committee.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Liquid staked Ether 2.0 Token (eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84) [lido/stETH] {
+    +++ description: The rebasing stETH token and Lido protocol accounting entrypoint. It accepts stake, accounts for consensus- and execution-layer balances, mints and burns shares, and applies oracle reports. Version 3 adds external stake-backed shares and balance-based validator accounting.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xC4f2704273598d51A0ec76A31C12553ec8f5A891) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CommunityStakingModuleCommittee (eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xc7442d4d8F3FfEa0fA4a18Ad3062c8137cE21749) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DualGovernanceEmergencyExecutionCommittee (eth:0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xd524101C3c40f71Fce7B9312D299603880a06Bdb) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xDc1579636686C082fc3b00B9EB25259A110D0C44) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xe387Ba1d5C9f6306eCe9ac949C7fB6233dD5411E) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DelegationContract (eth:0xE75A431A98487DC69A14Bdd13d858E3238e9C1b3) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PredepositGuarantee (eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3) [lido/PredepositGuarantee] {
+    +++ description: Protects StakingVault deposits by proving validator withdrawal credentials and requiring an initial predeposit before the remaining validator deposit is sent.
+      values.$precompiles:
++        ["bls12G2Add","bls12MapFp2ToG2","bls12PairingCheck","modexp"]
+    }
+```
+
+```diff
+    contract GatewayFM (eth:0xf8Bfa395744Cb25fa4368Ffe2344Dc35546092d9) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ResealCommittee (eth:0xFFe21561251c49AdccFad065C94Fb4931dF49081) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x78e32679f69cfe52788e633fe88453bf5535a99f
+
+# Diff at Tue, 01 Dec 2026 21:51:26 GMT:
+
+- id: 988e8084
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795716090
+- current timestamp: 1796160599
+
+## Description
+
+Dual Governance proposal 16 (submitted by Aragon vote 207, executed 2026-11-27) changed Curated Module v2 (staking module 4, `curated-onchain-v2`):
+
+- CuratedModule upgraded: top-ups now go only to operators with a flag switched on. It was switched on for all operators with active keys. The CuratedModuleCommittee can switch it on through the new `ENABLE_TOP_UP_ALLOCATION_ROLE`; only the operator can switch it off. Diff: https://disco.l2beat.com/diff/eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337/eth:0x02bEFd784c6C382a021774472563671Ae23980C0
+- Verifier replaced by a new CuratedVerifier. The old one needed a proof of the withdrawal payout, which a consolidated validator never produces. The new one only proves that a non-slashed validator reached its withdrawable epoch, and reports the balance the module already has on record. The exit balance is no longer checked onchain: if a validator left with less, the CuratedModuleCommittee has to report the difference as a penalty. Admin, pausers and resumer are unchanged. Diff: https://disco.l2beat.com/diff/eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3/eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033
+- Second ConsolidationMigrator added, for consolidations between operators inside module 4. It can publish to the ConsolidationBus (`PUBLISH_ROLE`). The CuratedModuleCommittee allows and removes operator pairs (`ALLOW_PAIR_ROLE`, `DISALLOW_PAIR_ROLE`).
+
+## Watched changes
+
+```diff
+    contract CuratedModuleCommittee (eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.9:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"allow a source and target operator pair and select the address allowed to submit its consolidation.","role":".pairAllowers"}
+      receivedPermissions.10:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"remove an allowed source and target operator pair.","role":".pairDisallowers"}
+      receivedPermissions.12:
++        {"permission":"interact","from":"eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1","description":"enable top-up allocation for a node operator. Only the operator itself can disable it.","role":".topUpAllocationEnablers"}
+    }
+```
+
+```diff
+    contract Voting (eth:0x2e59A20f205bB85a89C53f1936454680651E618e) [lido/Voting] {
+    +++ description: Lido DAO's Aragon token voting application. LDO holders vote on executable DAO scripts, with configurable support, quorum, vote duration, and an objection phase.
+      receivedPermissions.85:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.86:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.87:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"resume processing of validator proofs.","role":".resumers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.129:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.130:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.131:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"resume processing of validator proofs.","role":".resumers","via":[{"address":"eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.133:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"grant or revoke ConsolidationMigrator roles.","role":".defaultAdmins","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+      receivedPermissions.221:
++        {"permission":"upgrade","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","role":"admin","via":[{"address":"eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"},{"address":"eth:0x23E0B465633FF5178808F4A75186E2F2F9537021"},{"address":"eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316","delay":259200},{"address":"eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E"}]}
+    }
+```
+
+```diff
+    contract Lido Dao Agent (eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c) [lido/LidoDaoAgent] {
+    +++ description: The Lido DAO's Aragon execution and treasury agent. It can transfer assets, execute arbitrary calls or scripts, and validate signatures according to granular ACL permissions.
+      directlyReceivedPermissions.44:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.68:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"grant or revoke verifier pause and resume roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.70:
++        {"permission":"interact","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","description":"grant or revoke ConsolidationMigrator roles.","role":".defaultAdmins"}
+      directlyReceivedPermissions.129:
++        {"permission":"upgrade","from":"eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7","role":"admin"}
+    }
+```
+
+```diff
+    contract CircuitBreaker (eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7) [lido/CircuitBreaker] {
+    +++ description: Emergency pause coordinator. The admin assigns one heartbeat-gated pauser to each registered protocol contract; a live pauser can trigger one time-bounded pause before its assignment is consumed.
+      values.$pausersByPausable.eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3:
+-        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.$pausersByPausable.eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.activePausers.14:
+-        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.activePausers.23:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.getPausables.17:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
+      values.getPausables.23:
+-        "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      receivedPermissions.14:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers"}
+      receivedPermissions.17:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers"}
+    }
+```
+
+```diff
+    contract ResealManager (eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24) [lido/ResealManager] {
+    +++ description: Adapter that lets the governance configured in the EmergencyProtectedTimelock indefinitely extend an existing pause or resume a supported sealable contract.
+      directlyReceivedPermissions.28:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"pause processing of validator proofs.","role":".pausers"}
+      directlyReceivedPermissions.29:
++        {"permission":"interact","from":"eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033","description":"resume processing of validator proofs.","role":".resumers"}
+      directlyReceivedPermissions.34:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"pause processing of validator proofs.","role":".pausers"}
+      directlyReceivedPermissions.35:
+-        {"permission":"interact","from":"eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3","description":"resume processing of validator proofs.","role":".resumers"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract Community Staking Module Verifier (eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3) [lido/CSVerifier]
+    +++ description: Permissionless beacon-state proof verifier for a Community Staking Module. Valid proofs report validator balances, withdrawals and slashing to the connected module.
+```
+
+```diff
+    contract ConsolidationBus (eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8) [lido/ConsolidationBus] {
+    +++ description: Queues validator consolidation batches and, after an execution delay, forwards proven EIP-7251 requests to ConsolidationGateway.
+      values.accessControl.PUBLISH_ROLE.members.1:
++        "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+      values.publishers.1:
++        "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+    }
+```
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      sourceHashes.1:
+-        "0x0ceb6b13fce2d21622791203fc60e34a4b7c935d47af0d436c7dc2b3134302e6"
++        "0x4dffa05ad66e23be075fbaa989c7dfdd5008f5a99a6dc466246bf0bc76649fe9"
+      values.$implementation:
+-        "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337"
++        "eth:0x02bEFd784c6C382a021774472563671Ae23980C0"
+      values.$pastUpgrades.2:
++        ["2026-11-27T13:49:23.000Z","0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",["eth:0x02bEFd784c6C382a021774472563671Ae23980C0"]]
+      values.$upgradeCount:
+-        2
++        3
+      values.accessControl.VERIFIER_ROLE.members.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.accessControl.REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE.members.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.accessControl.ENABLE_TOP_UP_ALLOCATION_ROLE:
++        {"adminRole":"DEFAULT_ADMIN_ROLE","members":["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"]}
+      values.getInitializedVersion:
+-        1
++        2
+      values.proxy__getImplementation:
+-        "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337"
++        "eth:0x02bEFd784c6C382a021774472563671Ae23980C0"
+      values.regularWithdrawalReporters.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.topUpAllocationEnablers.0:
++        "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+      values.verifiers.0:
+-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
++        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
+      values.ENABLE_TOP_UP_ALLOCATION_ROLE:
++        "0xf541c17eb0542b50d1f6df03622f7d9ab80d01dffb50bbd033a4dd4c57f09889"
+      implementationNames.eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337:
+-        "CuratedModule"
+      implementationNames.eth:0x02bEFd784c6C382a021774472563671Ae23980C0:
++        "CuratedModule"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract CuratedVerifier (eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033) [N/A]
+    +++ description: Permissionless beacon-state proof verifier for the Curated Staking Module. A valid proof that a non-slashed validator reached its withdrawable epoch reports it as withdrawn with its confirmed balance, without a withdrawal proof. It also reports validator balances and slashing.
+```
+
+```diff
++   Status: CREATED
+    contract ConsolidationMigrator (eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7) [lido/ConsolidationMigrator]
+    +++ description: Coordinates validator consolidations between node operators inside Curated Module v2 through the delayed ConsolidationBus pipeline.
+```
+
+## Source code changes
+
+```diff
+.../ConsolidationMigrator.sol                      |    0
+ .../OssifiableProxy.p.sol                          |    0
+ .../ConsolidationMigrator.sol                      | 1545 ++++++++++++++++++++
+ .../OssifiableProxy.p.sol                          |  686 +++++++++
+ .../CuratedModule/CuratedModule.sol                |  117 +-
+ .../CuratedVerifier.sol}                           |  248 +---
+ 6 files changed, 2395 insertions(+), 201 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795716090 (main branch discovery), not current.
+
+```diff
+    contract CuratedModule (eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1) [lido/CuratedModule] {
+    +++ description: The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.
+      values.topUpAllocationEnablers:
++        []
+    }
+```
+
+Generated with discovered.json: 0x3f67ab9a2f30e60316d89722070e2998b553eeb0
+
+# Diff at Thu, 26 Nov 2026 18:15:04 GMT:
+
+- id: e1e4d842
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@19a3e421c28364d0b3fbae939e5b34aa5bea4896 block: 1795457619
+- current timestamp: 1795716090
+
+## Description
+
+DelegationContract: an oracle committee seat changed delegate, effective after the 2-day cooldown.
+
+## Watched changes
+
+```diff
+    contract DelegationContract (eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d) [lido/DelegationContract] {
+    +++ description: Execution Delegation Framework contract that holds a Lido protocol role, such as an oracle committee seat or a Deposit Security Module guardian seat, on behalf of one entity. Its current delegate can make arbitrary calls from this contract and produce ERC-1271 signatures for it. The immutable owner can nominate a new delegate, which becomes effective only after the immutable cooldown, revoke the delegate immediately, or irreversibly terminate the contract.
+      values.getDelegate:
+-        "eth:0x82A821E8a2585D1AC8f346BE7Da6995490d21Ca6"
++        "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE"
+    }
+```
+
 Generated with discovered.json: 0xf53d2a771b573ebf8eded2e316f40724e1e31aa5
 
 # Diff at Mon, 23 Nov 2026 18:15:01 GMT:

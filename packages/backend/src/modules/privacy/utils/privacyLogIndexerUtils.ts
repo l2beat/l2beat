@@ -48,15 +48,34 @@ export async function fetchPrivacyLogMatches<T extends PrivacyLogIndexerConfig>(
     deps.from,
     deps.to,
   )
+  return fetchPrivacyLogMatchesInBlocks(configurations, {
+    ...deps,
+    blockFrom,
+    blockTo,
+  })
+}
 
+/** Both ends of the block range are included. */
+export async function fetchPrivacyLogMatchesInBlocks<
+  T extends PrivacyLogIndexerConfig,
+>(
+  configurations: Configuration<T>[],
+  deps: {
+    blockFrom: number
+    blockTo: number
+    logsProvider: LogsProvider
+    blockProvider: BlockProvider
+    logger: Logger
+  },
+): Promise<PrivacyLogMatch<T>[]> {
   // eth_getLogs ORs the values at a topic position, so configurations that
   // filter the same positions share a query and logs are matched by topics.
   const groups = await Promise.all(
     groupByTopicPositions(configurations).map(async (group) => {
       const { addresses, events } = buildPrivacyLogFilter(group)
       const logs = await deps.logsProvider.getLogs(
-        blockFrom,
-        blockTo,
+        deps.blockFrom,
+        deps.blockTo,
         addresses,
         [events, ...mergeTopics(group)],
       )

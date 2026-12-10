@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -157,20 +158,34 @@ export const zcashNearIntents: BaseProject = {
       description:
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts are public at the pool edge, so an exit hides among the pool entries that could match it in amount and time.",
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The NEAR Intents multisig upgrades the Verifier and the Rainbow Bridge multisig the Zcash bridge, both instantly. The Ethereum funds sit in an EOA the operator controls.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "ZEC in the shielded pool sits under the user's seed, while NEAR multisigs can instantly upgrade the bridge contracts each swap crosses.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The Linux app only links to new releases, so its code changes when the user installs one.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "During a swap Intents Technology holds the funds in its own accounts, and the app pays the deposit address Vizor's server returns.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'The custodial bridge operator executes every Ethereum deposit and withdrawal offchain. For the Zcash light client on NEAR, anyone staking 1,000 NEAR can relay after seven days, unless the Rainbow Bridge multisig rejects them.',
       },
-    },
+    }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        "The Verifier, the bridge token, the Zcash bridge and Vizor are open source. Vizor's Linux release rebuilds from its tag. The bridge backend, the 1Click API and the solver relay that every Ethereum leg needs are closed.",
+        "The Verifier, the Zcash bridge, its light client, the ZEC token, the ETH, USDC and USDT bridge tokens and Vizor's Linux release rebuild from public source and match what runs.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,

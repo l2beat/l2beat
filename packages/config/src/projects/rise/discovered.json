@@ -80,6 +80,7 @@
           "eth:0xaf44FAF76A91E9D8e98ABD9240c555800C28da66",
           "eth:0x824903a82DAC07b66bA5c7d2c8ce9f0cec723ad8"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x7d5134e5ed334b974bb0fd0adb3d377743ad4cf4f7082134b64f0ea8f1543e6d",
         "getChainId": 1,
@@ -126,6 +127,7 @@
       "sinceBlock": 21946249,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -531,6 +533,7 @@
           "eth:0xaf44FAF76A91E9D8e98ABD9240c555800C28da66",
           "eth:0x824903a82DAC07b66bA5c7d2c8ce9f0cec723ad8"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x8d9763859da8118ec93c853efd5c9059d19e2acd4776fb8d1826bc61a59a8bab",
         "getChainId": 1,
@@ -2025,8 +2028,8 @@
   "usedBlockNumbers": { "ethereum": 26357021 },
   "permissionsConfigHash": "0x90e52a4e5892b54d932b85333c53369d60db47ef4a4bc483d02cdd197a6b8711",
   "modelledAgainst": {
-    "shared-eigenda": "0x1666d662d36428e6c9cc77823b016e58fd3728a21fdf0cf004e089ccb7c5f8f3",
-    "shared-eigenlayer": "0x7d4dc86bbe2849d7de33af96e2466d994b8f5133949b99100967a503dd0d98a7",
+    "shared-eigenda": "0x5549fc4565cf71aeddaf0ffa181bb5730df4092f0d6dc0225edd288773215150",
+    "shared-eigenlayer": "0x2bef01dc8e00c781ea461a20c1af280026502dd4ec39370a9d5cde2b4967a498",
     "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
   },
   "permissions": {

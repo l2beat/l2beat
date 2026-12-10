@@ -12,6 +12,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -248,20 +249,34 @@ export const privacyPoolsV2: BaseProject = {
       type: 'onchainEvents',
       sources: [relayerSource(POOL_VAULT, 'privacyPoolsV2Withdrawal')],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'The upgrader role can replace the PoolVault that escrows deposits without delay, so a malicious upgrade takes the funds before anyone can leave. Ragequit works while the vault is paused, but the same role can stop it at once without an upgrade.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The release bundle loads by its hash and rebuilds from public source.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte. The ASP service is closed.",
+        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,

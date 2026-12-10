@@ -124,6 +124,7 @@
       "sinceBlock": 18817824,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "bridge": "eth:0x9EA46f553de064ac0A2418ED5f50e85E087D8Fd7",
         "decimals": 18,
         "name": "TEMPLATE",
@@ -239,6 +240,7 @@
           "eth:0x296A19A4e87F5824DBE8DEd53415A4704538bB30",
           "eth:0x94e97260182B9537822687Dd3c301225c6f87a5e"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x6d4cd80fab6b5f67389fb83fe46f5b27c2fbd48c5c3b58b6979e365d12da62f8",
         "getChainId": 1,

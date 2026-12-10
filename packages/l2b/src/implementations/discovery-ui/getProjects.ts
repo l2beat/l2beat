@@ -1,6 +1,9 @@
 import type { Project, ProjectService } from '@l2beat/config'
+import type {
+  ApiProjectCategory,
+  ApiProjectsResponse,
+} from '@l2beat/discoui/api-types'
 import type { ConfigReader, DiscoveryOutput } from '@l2beat/discovery'
-import type { ApiProjectCategory, ApiProjectsResponse } from './types'
 
 const CATEGORY_KEYS = [
   'scalingInfo',

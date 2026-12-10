@@ -1,11 +1,11 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
 import { env } from '~/env'
-import type { RenderFunction } from '~/ssr/types'
+import type { RenderData, RenderFunction } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
 import { getGasFeesData } from './getGasFeesData'
-
-const PATH = '/gas-fees'
+import { getOverpayPageData } from './overpay/getOverpayPageData'
+import { GAS_FEES_PATH, OVERPAY_PATH } from './paths'
 
 export function createGasFeesRouter(
   manifest: Manifest,
@@ -15,14 +15,22 @@ export function createGasFeesRouter(
   if (!env.CLIENT_SIDE_GAS_FEES_PAGE) return null
   const router = express.Router()
 
-  router.get(PATH, async (req, res) => {
-    // One entry whatever the query string: the data doesn't depend on it
-    const data = await cache.get(
-      { key: ['gas-fees'], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
-      () => getGasFeesData(manifest, PATH),
-    )
-    res.status(200).send(await render(data, req.originalUrl))
-  })
+  // One cache entry a page whatever the query string: the data doesn't depend
+  // on it. The overpay check keeps its address after the #, away from here.
+  function servePage(
+    path: string,
+    getData: (manifest: Manifest, url: string) => Promise<RenderData>,
+  ) {
+    router.get(path, async (req, res) => {
+      const data = await cache.get(
+        { key: [path], ttl: 5 * 60, staleWhileRevalidate: 25 * 60 },
+        () => getData(manifest, path),
+      )
+      res.status(200).send(await render(data, req.originalUrl))
+    })
+  }
+  servePage(GAS_FEES_PATH, getGasFeesData)
+  servePage(OVERPAY_PATH, getOverpayPageData)
 
   return router
 }

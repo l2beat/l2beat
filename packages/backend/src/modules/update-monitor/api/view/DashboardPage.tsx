@@ -10,6 +10,7 @@ import {
   type GroupingProjectConfig,
   groupProjects,
 } from './groupProjects'
+import { WatchSection, type WatchSectionData } from './WatchSection'
 
 const DASHBOARD_PATH = '/status/discovery'
 
@@ -22,6 +23,8 @@ interface DashboardPageProps {
   deployment: DashboardDeployment
   groups: Group[]
   projectsWithHighSeverityChanges: Set<string>
+  // Undefined when the WatchMonitor module is disabled.
+  watches: WatchSectionData | undefined
   selectedEmoji?: string
 }
 
@@ -29,6 +32,7 @@ function DashboardPage({
   deployment,
   groups,
   projectsWithHighSeverityChanges,
+  watches,
   selectedEmoji,
 }: DashboardPageProps) {
   const emojiFilters = Array.from(
@@ -171,6 +175,10 @@ function DashboardPage({
           paddingBottom: '40px',
         }}
       >
+        {/* Watches have no assignees, so an emoji filter hides them. */}
+        {watches !== undefined && !emojiFilterActive && (
+          <WatchSection watches={watches} />
+        )}
         {filteredGroups.length === 0 ? (
           <div
             style={{
@@ -226,6 +234,7 @@ function Group({
         backgroundColor: '#10131a',
         boxShadow: '5px 5px 0 #040507',
         width: '100%',
+        boxSizing: 'border-box',
         color: '#f6f4ee',
       }}
     >
@@ -646,6 +655,7 @@ export function renderDashboardPage(
   projectConfigs: GroupingProjectConfig[],
   projectsWithHighSeverityChanges: Set<string>,
   deployment: DashboardDeployment,
+  watches: WatchSectionData | undefined,
   selectedEmoji?: string,
 ) {
   const groups = groupProjects(projects, projectConfigs)
@@ -654,6 +664,7 @@ export function renderDashboardPage(
       deployment={deployment}
       groups={groups}
       projectsWithHighSeverityChanges={projectsWithHighSeverityChanges}
+      watches={watches}
       selectedEmoji={selectedEmoji}
     />,
   )

@@ -26,6 +26,7 @@
           "eth:0x4dba6F06597Ea29A330C06806FA284610c810295",
           "eth:0xe1229a2716D19eC9aF74017418Fc9E165b80c7aF"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xf520ec0e9b6e67469277c4fd8b218c7ab9354dbc712c22056776eb95e7066b57",
         "getChainId": 1,
@@ -238,7 +239,10 @@
       "deployerAddress": "eth:0xa57c2B747193fe3F9CC8bea89103B7d76B8A0c70",
       "sinceTimestamp": 1702879247,
       "sinceBlock": 18810958,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x769E285d2120472c3400A09684B82A842012F46d": "FflonkVerifier"
       }
@@ -266,6 +270,7 @@
           "eth:0xcf6226d0264496abB69eF8BC1DF366c9E00f5b87",
           "eth:0x4B7f09f4D658638d81Bb2023674B80a9Dd7e9976"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x907ba679dbb2fcfa957fa0d4aa3be2f8145679a39747c81b582a6341f0175bea",
         "getChainId": 1,
@@ -378,6 +383,7 @@
             ["eth:0x63150fA72c1c9fF8Fe4438f8355927D3415b0FDc"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "committeeHash": "0xba409e01b8959e09c11202ce45dd3e4ac8aa7e21440e86c1e9dc924369151fca",
         "getAmountOfMembers": 5,
@@ -561,6 +567,7 @@
         "_feeHandler": "eth:0x899b97352c91cC21384944350Ba8bf00fCAbCd53",
         "_MPCAddress": "eth:0xb2A240c6cEac75176d99287961F05ccb8DB39a0e",
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "ethHandler": "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e",
         "paused": false,
         "usdcHandler": "eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e"
@@ -613,6 +620,7 @@
           "eth:0x689752C198f0cEbe9993ee3E13AF0e565C068c25",
           "eth:0xa57c2B747193fe3F9CC8bea89103B7d76B8A0c70"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x9d22409767fa3e9aa92ef09e471ff6b638895a6cce2402989781ff1f9e0cc451",
         "getChainId": 1,

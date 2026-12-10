@@ -253,6 +253,7 @@
       "sinceBlock": 26326962,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -278,6 +279,7 @@
       "sinceBlock": 26132483,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -333,6 +335,7 @@
       "values": {
         "_decimals": 0,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "bridge": "eth:0x0000000000000000000000000000000000000000",
         "decimals": 0,
         "DOMAIN_SEPARATOR": "0x3c2cd540b452637fdaef67438674b505a06d5b5a7d0d30cd3c8b7eb57d2f980f",
@@ -543,6 +546,7 @@
       "type": "Contract",
       "template": "gnosisSafeModules/ZodiacDelay",
       "sourceHashes": [
+        "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190",
         "0x82210f5bd49b39905e4835b6f5c65d3c4d3bcee3e32908336aaa936dd0cf4190"
       ],
       "proxyType": "gnosis safe zodiac module",
@@ -553,6 +557,7 @@
       "sinceBlock": 22996844,
       "values": {
         "$immutable": false,
+        "$implementation": "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6",
         "avatar": "eth:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051",
         "getGuard": "eth:0x0000000000000000000000000000000000000000",
         "guard": "eth:0x0000000000000000000000000000000000000000",
@@ -584,7 +589,8 @@
         "ZodiacModule_modules": { "severity": "HIGH" }
       },
       "implementationNames": {
-        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay"
+        "eth:0x784CCeE002E259Fc38C4b36C2D8bd8a457e55436": "Delay",
+        "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": "Delay"
       }
     },
     {
@@ -620,6 +626,7 @@
           "eth:0x0F4df4939a6B126a088A40B4Bbf9F30337ACBFE4",
           "eth:0xB4dAebe4D01f467701F95f0196fc29033c54dBcb"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xf720f1fd8bfacb497aa1c16a19a7f17ba6e7bfba9ae23c73812ce40727956e08",
         "getChainId": 1,
@@ -714,6 +721,7 @@
           "eth:0xb275d362C8c1A226eb538FC2349ed9FA00C83AF8",
           "eth:0x0645A95411C3431BB2fc58Fa61BC837FFA2e12F2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xc00e33af56f8ccba4ad8898e0858c3b0d9b46e751023faec112ed32395a3dc89",
         "getChainId": 1,
@@ -837,6 +845,7 @@
             ["eth:0x052b73d934E9412045Bf731574463Fd026D74645"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 13,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1159,6 +1168,7 @@
           "eth:0xd7dE9aDf57C6817C90FF91D49fF1Ab7c2549a1eA",
           "eth:0xb6Ff69ac218C0a399e22660214273DB1A2cE140b"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x37ef58000726573eb5e22c593ebb5f82260effee5eb64dd8d5944c216ac3c920",
         "getChainId": 1,
@@ -3012,6 +3022,48 @@
       "event AdminChanged(address previousAdmin, address newAdmin)",
       "event BeaconUpgraded(address indexed beacon)",
       "event Upgraded(address indexed implementation)"
+    ],
+    "eth:0xd54895B1121A2eE3f37b502F507631FA1331BED6": [
+      "constructor(address _owner, address _avatar, address _target, uint256 _cooldown, uint256 _expiration)",
+      "event AvatarSet(address indexed previousAvatar, address indexed newAvatar)",
+      "event ChangedGuard(address guard)",
+      "event DelaySetup(address indexed initiator, address indexed owner, address indexed avatar, address target)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event TargetSet(address indexed previousTarget, address indexed newTarget)",
+      "event TransactionAdded(uint256 indexed queueNonce, bytes32 indexed txHash, address to, uint256 value, bytes data, uint8 operation)",
+      "function avatar() view returns (address)",
+      "function disableModule(address prevModule, address module)",
+      "function enableModule(address module)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function executeNextTx(address to, uint256 value, bytes data, uint8 operation)",
+      "function getGuard() view returns (address _guard)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation) pure returns (bytes32)",
+      "function getTxCreatedAt(uint256 _nonce) view returns (uint256)",
+      "function getTxHash(uint256 _nonce) view returns (bytes32)",
+      "function guard() view returns (address)",
+      "function isModuleEnabled(address _module) view returns (bool)",
+      "function owner() view returns (address)",
+      "function queueNonce() view returns (uint256)",
+      "function renounceOwnership()",
+      "function setAvatar(address _avatar)",
+      "function setGuard(address _guard)",
+      "function setTarget(address _target)",
+      "function setTxCooldown(uint256 cooldown)",
+      "function setTxExpiration(uint256 expiration)",
+      "function setTxNonce(uint256 _nonce)",
+      "function setUp(bytes initParams)",
+      "function skipExpired()",
+      "function target() view returns (address)",
+      "function transferOwnership(address newOwner)",
+      "function txCooldown() view returns (uint256)",
+      "function txCreatedAt(uint256) view returns (uint256)",
+      "function txExpiration() view returns (uint256)",
+      "function txHash(uint256) view returns (bytes32)",
+      "function txNonce() view returns (uint256)"
     ],
     "eth:0xD6481cC92eD746EbC679788654723Ce49D45EbeA": [
       "constructor(address _singleton)"

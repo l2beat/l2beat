@@ -1,7 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
-import { RootIndexer } from '@l2beat/uif'
-
 import type { Clock } from './Clock'
+import { RootIndexer } from './uif/indexers/RootIndexer'
 
 export class DailyIndexer extends RootIndexer {
   constructor(

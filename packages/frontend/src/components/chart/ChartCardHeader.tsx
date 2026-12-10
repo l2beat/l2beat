@@ -17,10 +17,18 @@ interface Props {
    * controls that change what the title names, like the UOPS | TPS switch.
    */
   accessoryAfterTitle?: boolean
+  /**
+   * Controls opposite the figure, or opposite `meta` when there is no figure,
+   * for a card whose title row holds the link. Wraps under them when the card
+   * is too narrow.
+   */
+  valueAccessory?: ReactNode
   /** A line under the figure, or under the title when there is no figure. */
   meta?: ReactNode
+  /** Controls opposite `meta`, for a figure that needs the card's width. */
+  metaAccessory?: ReactNode
   /** The headline figure, already formatted. */
-  value?: string
+  value?: ReactNode
   /** Drawn smaller after the figure, e.g. "UOPS". */
   unit?: string
   /** Meta after the figure, e.g. "past day". */
@@ -47,7 +55,9 @@ export function ChartCardHeader({
   link,
   accessory,
   accessoryAfterTitle,
+  valueAccessory,
   meta,
+  metaAccessory,
   value,
   unit,
   valueLabel,
@@ -61,6 +71,24 @@ export function ChartCardHeader({
     <h2 className="font-semibold text-heading-20 leading-6 tracking-[-0.01em]">
       {title}
     </h2>
+  )
+  const withValueAccessory = (content: ReactNode) =>
+    valueAccessory ? (
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        {content}
+        {valueAccessory}
+      </div>
+    ) : (
+      content
+    )
+  const metaLine = metaAccessory ? (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      {meta}
+      {/* As tall as the meta line where charts sit side by side, so they start level. */}
+      <div className="lg:-my-1.5 flex shrink-0">{metaAccessory}</div>
+    </div>
+  ) : (
+    meta
   )
   const accessoryGroup = accessory && (
     <div className="flex shrink-0 items-center gap-2">{accessory}</div>
@@ -101,50 +129,52 @@ export function ChartCardHeader({
             !accessoryAfterTitle && accessoryGroup
           )}
         </div>
-        {!hasFigure && meta}
+        {!hasFigure && withValueAccessory(metaLine)}
       </div>
       {hasFigure && (
         <div className="flex flex-col gap-1">
-          <div
-            className={cn(
-              'flex h-8 items-baseline gap-x-2 whitespace-nowrap',
-              isPlaceholderData && previousChartDataClassName,
-            )}
-          >
-            {value === undefined ? (
-              <Skeleton className="h-7 w-40" />
-            ) : (
-              <>
-                <span className="flex items-baseline gap-x-1.5">
-                  <span className="font-semibold text-heading-32 tabular-nums leading-none tracking-[-0.025em]">
-                    {value}
-                  </span>
-                  {unit && (
-                    <span className="font-medium text-label-value-20 text-secondary">
-                      {unit}
+          {withValueAccessory(
+            <div
+              className={cn(
+                'flex min-h-8 items-baseline gap-x-2 whitespace-nowrap',
+                isPlaceholderData && previousChartDataClassName,
+              )}
+            >
+              {value === undefined ? (
+                <Skeleton className="h-7 w-40" />
+              ) : (
+                <>
+                  <span className="flex items-baseline gap-x-1.5">
+                    <span className="font-semibold text-heading-32 tabular-nums leading-none tracking-[-0.025em]">
+                      {value}
                     </span>
-                  )}
-                </span>
-                {valueLabel && (
-                  <span className="font-medium text-label-value-13 text-secondary">
-                    {valueLabel}
-                  </span>
-                )}
-                {change !== undefined && Number.isFinite(change) && (
-                  <span className="flex items-baseline gap-1 font-medium text-label-value-13">
-                    <PercentChange
-                      value={change}
-                      className="min-w-0 text-left text-label-value-13"
-                    />
-                    {rangeLabel && (
-                      <span className="text-secondary">/ {rangeLabel}</span>
+                    {unit && (
+                      <span className="font-medium text-label-value-20 text-secondary">
+                        {unit}
+                      </span>
                     )}
                   </span>
-                )}
-              </>
-            )}
-          </div>
-          {meta}
+                  {valueLabel && (
+                    <span className="font-medium text-label-value-13 text-secondary">
+                      {valueLabel}
+                    </span>
+                  )}
+                  {change !== undefined && Number.isFinite(change) && (
+                    <span className="flex items-baseline gap-1 font-medium text-label-value-13">
+                      <PercentChange
+                        value={change}
+                        className="min-w-0 text-left text-label-value-13"
+                      />
+                      {rangeLabel && (
+                        <span className="text-secondary">/ {rangeLabel}</span>
+                      )}
+                    </span>
+                  )}
+                </>
+              )}
+            </div>,
+          )}
+          {metaLine}
         </div>
       )}
     </div>

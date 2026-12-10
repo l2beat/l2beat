@@ -128,6 +128,8 @@ export class Application {
       for (const module of modules) {
         await module?.start?.()
       }
+      // Kibana alerts on a Starting with no Started after it (a hung module start)
+      appLogger.info('Started')
     }
   }
 }

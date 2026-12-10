@@ -25,6 +25,7 @@
           "eth:0x404c2184a4027b0092C5877BC4599099cd63E62D",
           "eth:0xEb34e93f90fa76c865112F4596eAb65D6F0d2F62"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x62766f0ec4bb63fc0cf61622e436018804fdac93d59b3a03e6318b6bf34dd76c",
         "getModules": [],
@@ -299,6 +300,7 @@
       "sinceBlock": 14923681,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
         "COUNTING_MODE": "support=bravo&quorum=for,abstain",
         "name": "HOP Governor",

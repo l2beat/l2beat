@@ -1,5 +1,5 @@
 import { cn } from '~/utils/cn'
-import { decadesOf, type LogScale, logPercent } from '../utils/logScale'
+import { decadesOf, type LogScale, logPercent } from '~/utils/logScale'
 
 /** A label at each decade; where room is short, every other one from the first, and the last */
 export function DecadeAxis({

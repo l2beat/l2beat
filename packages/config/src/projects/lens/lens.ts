@@ -182,7 +182,7 @@ export const lens: ScalingProject = zkStackL2({
     {
       title: 'Upgrade to Vector DA Bridge',
       url: 'https://etherscan.io/tx/0x2e3912d3ae33abe684199823322702094a610681ab982b76f2cfc0c7ef34d87f', // TODO better announcement link
-      date: '2025-04-23T00:00:00.00Z',
+      date: '2025-06-19T00:00:00.00Z',
       description:
         'Lens integrates with the Vector data availability bridge to Avail.',
       type: 'general',

@@ -162,16 +162,23 @@ export function renderThroughputSection(
 
 /** The explanations around the two charts; the charts load in the browser. */
 export function renderPrivacyAnonymitySetSection(
-  props: Pick<PrivacyAnonymitySetSectionProps, 'id' | 'anonymitySetType'>,
+  props: Pick<
+    PrivacyAnonymitySetSectionProps,
+    'id' | 'anonymitySetType' | 'ellipticCurveBreakNote'
+  >,
   level: number,
 ) {
   const days = ANONYMITY_SET_WINDOW_DAYS
   const copy = anonymitySetCopy(props.anonymitySetType, days)
+  const historicDescription =
+    props.ellipticCurveBreakNote !== undefined
+      ? `${copy.historicDescription} ${props.ellipticCurveBreakNote}`
+      : copy.historicDescription
   return joinBlocks([
     subsection(
       level,
       `${days}-day historic anonymity set`,
-      joinBlocks([copy.historicDescription, copy.looksBackwardsNote]),
+      joinBlocks([historicDescription, copy.looksBackwardsNote]),
     ),
     subsection(level, copy.durationTitle, copy.durationDescription),
     htmlPagePointer('The interactive charts are shown', props.id),

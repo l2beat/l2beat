@@ -7,7 +7,8 @@ import type { FeeSplit } from '~/server/features/gas-fees/daily/feeRules'
 import type { FeeNotes } from '~/server/features/gas-fees/feeNotes'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import { formatShare, formatUsd } from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
+import { formatShare } from '../../utils/format'
 import { KeySwatch, ShareBar } from '../ShareBar'
 
 // White can't be read on the pink or the yellow, in either theme

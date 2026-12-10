@@ -3,9 +3,15 @@ export const PRIVACY_COLUMN_DESCRIPTIONS = {
   trustedSetup:
     "Trusted setup used by the project's proving system and its risk.",
   exitWindow:
-    'Time users have to withdraw before a malicious upgrade can take effect.',
+    'Time a user has before anyone else can move their funds or block their exit.',
   walkawayTest:
     'The walkaway test says whether users can still fully use the protocol if every centralized participant disappears.',
   reproducibility:
-    'Whether all source code needed to audit the protocol and participate in it is published and can be used locally.',
+    'Whether the deployed contracts, verifiers, enclave images and the reference app rebuild from public source and match what runs.',
+} as const
+
+/** The project page sections behind a value, which its table cell and the page's stat link to. */
+export const PRIVACY_COLUMN_SECTION_IDS = {
+  trustedSetup: 'trusted-setups',
+  exitWindow: 'exit-window',
 } as const

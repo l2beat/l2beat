@@ -5,6 +5,7 @@ import { TvsChartUnitControls } from '~/components/chart/tvs/TvsChartUnitControl
 import type { ChartUnit } from '~/components/chart/types'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
+import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
 import {
@@ -112,7 +113,16 @@ export function LiquidStakingTvlChart({
   const protocolMeta = useMemo(() => toMeta(protocolLayers), [protocolLayers])
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(protocolMeta)
-  const chartMeta = useMemo(() => toMeta(layers), [layers])
+  // Other stakers stays in the legend in every view, as in the rail, so the
+  // button that switched the view can switch it back.
+  const legendLayers = useMemo(
+    () => [
+      ...stakedLayers,
+      ...layers.filter((layer) => !stakedLayers.includes(layer)),
+    ],
+    [stakedLayers, layers],
+  )
+  const chartMeta = useMemo(() => toMeta(legendLayers), [legendLayers])
   const visibleKeys = useMemo(
     () =>
       layers
@@ -132,7 +142,7 @@ export function LiquidStakingTvlChart({
     else toggleDataKey(layer.key)
   }
   const onLegendClick = (key: string) => {
-    const layer = layers.find((layer) => layer.key === key)
+    const layer = legendLayers.find((layer) => layer.key === key)
     if (layer) onToggleLayer(layer)
   }
 
@@ -145,7 +155,9 @@ export function LiquidStakingTvlChart({
       strokeWidth: layer.stroke ? 1 : undefined,
       strokeDasharray: layer.strokeDasharray,
       stack: true,
-      activeDot: true,
+      // The cursor line marks the day; dots on every layer hide the thin
+      // layers under them.
+      activeDot: false,
     }),
   )
 
@@ -238,13 +250,29 @@ export function LiquidStakingTvlChart({
               and the rail's protocol list scrolls in what that leaves;
               absolute so the chart's measured size can't hold the column
               taller. */}
-          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0">
+          {/* Beside the rail, the rail is the legend. */}
+          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0 lg:[&_.chart-legend]:hidden">
             <ChartContainer
               data={chartData}
               meta={chartMeta}
               isLoading={isLoading}
               isPlaceholderData={isPlaceholderData}
-              className="h-[220px] min-h-[220px] md:h-[268px] md:min-h-[268px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              // The hidden legend still matches the frame's
+              // :has(.chart-legend), so beside the rail the watermark and
+              // loader keep their places for a chart without one.
+              logoClassName="lg:group-has-[.chart-legend]:bottom-12"
+              loaderClassName="lg:group-has-[.chart-legend]:top-[calc(50%-5px)]"
+              legend
+              legendLeading={
+                // Other stakers and Not staked switch the view, so the
+                // button shows and hides only the protocols.
+                <ChartLegendToggleAll
+                  showAllSelected={showAllSelected}
+                  onToggleAll={toggleAllDataKeys}
+                  subject="protocols"
+                />
+              }
               interactiveLegend={{
                 dataKeys: visibleKeys,
                 onItemClick: onLegendClick,

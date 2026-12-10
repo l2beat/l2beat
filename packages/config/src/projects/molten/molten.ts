@@ -76,8 +76,8 @@ export const molten: ScalingProject = orbitStackL3({
   milestones: [
     {
       title: 'Molten integrates Espresso sequencer',
-      url: 'https://x.com/EspressoSys/status/1929531777686630866',
-      date: '2025-01-30T00:00:00.00Z',
+      url: 'https://arbiscan.io/tx/0x6e4d22b6b61eeffdbd42e8fe52446bb966dd46592ba723bc43edaf1a7cc4f678',
+      date: '2025-07-01T00:00:00.00Z',
       description:
         'Molten adds the Espresso TEE sequencer to their Celestia DA with Blobstream.',
       type: 'general',
