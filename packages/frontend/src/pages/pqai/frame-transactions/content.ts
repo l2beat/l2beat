@@ -519,7 +519,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). PR #12882 is under review to make the transaction hash equal the signature hash.',
+    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). [PR #12882](https://github.com/ethereum/EIPs/pull/12882) is under review to make the transaction hash equal the signature hash.',
   },
   {
     title: 'Always authorize on the signature hash',
@@ -547,6 +547,7 @@ export const CHECKLIST_SOURCES = [
   spec('receipt encoding', 'receipt-encoding'),
   spec('backwards compatibility', 'backwards-compatibility'),
   spec('security considerations', 'security-considerations'),
+  pr(12882),
 ]
 
 export const MEMPOOL_INTRO =
