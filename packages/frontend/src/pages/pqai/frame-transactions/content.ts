@@ -41,10 +41,10 @@ export const LIFECYCLE_INTRO =
   'Instead of one monolithic call, a frame transaction executes a sequence of frames from top to bottom. Every frame runs in one of four **modes** that control who calls it, what it is allowed to do, and what happens if it fails.'
 
 export const FIELDS_INTRO =
-  'Moving validation into frames reshapes the transaction envelope itself. The hardcoded ECDSA signature (`y_parity`, `r`, `s`) disappears, `sender` becomes an explicit field (since nodes can no longer recover it from an ECDSA signature), and execution calls move into the `frames` list.'
+  'Moving validation into frames reshapes the transaction envelope itself. The hardcoded ECDSA signature (`y_parity`, `r`, `s`) disappears, execution calls move into the `frames` list, and `sender` becomes an explicit field because nodes can no longer recover it from an ECDSA signature.'
 
 export const EXAMPLES_INTRO =
-  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running until payment is approved), while plain rows run during **execution**. Each card also notes whether the public mempool relays it, using rules we cover in detail further down.'
+  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix**, running until payment is approved, while plain rows run during **execution**. Each card also notes whether the public mempool relays it, using rules we cover in detail further down.'
 
 export const BUILDER_INTRO =
   'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules covered further down.'
@@ -214,7 +214,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
 ]
 
 export const PREFIX_NOTE =
-  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few restricted prefix shapes (we walk through the exact rules later on this page). Other valid transactions still work onchain through a private mempool or block builder.'
+  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few restricted prefix shapes, which we walk through later on this page. Other valid transactions still work onchain through a private mempool or block builder.'
 
 export const LIFECYCLE_SOURCES = [
   spec('behavior', 'behavior'),
@@ -285,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (more on proof frames in the next section). In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
@@ -362,7 +362,7 @@ export const EXAMPLES: FrameExample[] = [
       },
     ],
     explanation:
-      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 (verifying that it pays enough tokens) and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
+      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
     mempool:
       'Relayed one pending transaction at a time per sponsor, unless the sponsor is a canonical paymaster.',
   },
@@ -384,7 +384,7 @@ export const EXAMPLES: FrameExample[] = [
     explanation:
       'Payment approval does not have to happen before the first `SENDER` frame, only execution approval does. Here, a brand-new address with zero ETH withdraws funds from a privacy pool in frame 2, then uses that freshly received ETH to approve gas payment in frame 3. If frame 3 fails, the entire transaction (including the withdrawal) is invalid.',
     mempool:
-      'Not relayed: frame 2 runs before anyone has paid for gas, which falls outside the four shapes the public mempool allows (detailed further down). The transaction is still valid onchain and can be included via a private mempool.',
+      'Not relayed: frame 2 runs before anyone has paid for gas, which falls outside the four shapes the public mempool allows, detailed further down. The transaction is still valid onchain and can be included via a private mempool.',
   },
   {
     id: 'app-proof',
@@ -406,9 +406,9 @@ export const EXAMPLES: FrameExample[] = [
       },
     ],
     explanation:
-      'Proof frames are not limited to account signatures. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application checks that verified claim via an opcode without ever touching the raw STARK bytes (more on proof frames in the next section).',
+      'Proof frames are not limited to account signatures, as covered in the next section. Frame 1 verifies an application-level STARK proof for a program and input hash. During execution, the application checks that verified claim via an opcode without ever touching the raw STARK bytes.',
     mempool:
-      'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit (detailed further down). The transaction is still valid onchain and can reach a block through a private mempool.',
+      'Not relayed: verifying a STARK inside a contract exceeds the public mempool’s 100,000-gas validation limit, detailed further down. The transaction is still valid onchain and can reach a block through a private mempool.',
   },
 ]
 
@@ -448,14 +448,14 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
 
 export const PROOFS_INTRO = [
   'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
-  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` opcode (listed in the opcodes section later on this page) to confirm that a valid proof was supplied.',
+  'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` opcode, listed in the opcodes section below, to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
 export const PROTOCOL_VERIFIERS_NOTE =
   'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
 
 export const CONTRACT_VERIFIERS =
-  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `key || msg || proof` and signals rejection by reverting (meaning a verifier that returns `false` without reverting will mistakenly accept every proof). Because the transaction’s signature hash omits raw proof bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual proofs out and replace them with a single block-wide aggregate proof without invalidating transactions.'
+  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `key || msg || proof` and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because the transaction’s signature hash omits raw proof bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual proofs out and replace them with a single block-wide aggregate proof without invalidating transactions.'
 
 export const PROOF_SOURCES = [
   spec('proof frames', 'proof-frames'),
@@ -498,7 +498,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The signature hash omits raw proof bytes (committing only to their length), while the transaction hash binds the signature hash together with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). An open PR (#12882) is under review to make the transaction hash equal the signature hash.',
+    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). PR #12882 is under review to make the transaction hash equal the signature hash.',
   },
   {
     title: 'Always authorize on the signature hash',
@@ -510,7 +510,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Audit `tx.origin` assumptions',
-    body: 'Inside each frame, `ORIGIN` is that frame’s caller (the entry point or the sender), so legacy `tx.origin == msg.sender` checks behave differently.',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently.',
   },
   {
     title: 'Queue one transaction per sender',
@@ -565,7 +565,7 @@ export const MEMPOOL_PREFIXES: MempoolPrefix[] = [
 ]
 
 export const MEMPOOL_PREFIXES_NOTE =
-  'Any of these four shapes may begin with any number of `PROOF` frames, optionally followed by one expiry frame (a `VERIFY` frame that rejects the transaction after a timestamp deadline).'
+  'Any of these four shapes may begin with any number of `PROOF` frames, optionally followed by one expiry frame: a `VERIFY` frame that rejects the transaction after a timestamp deadline.'
 
 export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
   {
@@ -666,7 +666,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'How much validation gas the mempool allows',
     status: 'Kept at 100,000 for now',
-    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas (a hand-tuned Yul leanSPHINCS prototype takes ~82,000) and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas (reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks), but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
+    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, a hand-tuned Yul leanSPHINCS prototype takes ~82,000, and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
     sources: [
       pr(12644),
       call('aa', 8, '00:45:47'),
@@ -676,7 +676,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Proof frames, variable-length claims, and claim lists',
     status: 'In the spec, PR #12882 under review',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 (reopened after #12867 was reverted pending review) proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
+    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882, reopened after #12867 was reverted pending review, proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
     sources: [
       pr(12881),
       pr(12882),
@@ -688,7 +688,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: 'Candidate under audit, freeze Dec 11',
-    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft (13,200 verification gas), while on December 9 researchers published the new execution-layer candidate in ethereum/lean-sphincs (5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run, with a 390,040-gas Glamsterdam calldata floor) and began its first security audit ahead of the December 11 parameter freeze.',
+    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
     sources: [
       pr(12826),
       {
@@ -702,7 +702,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'How an EOA retires its secp256k1 key',
     status: 'EIP-7851 chosen for devnet-0',
-    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851, opcode 0xA7 merged via PR #12871) over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Ratification to reverse EIP-7851’s earlier DFI is expected at ACDC #193 on December 10, while PR #12858 (banning DELEGATECALL access) stays open for the next devnet.',
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Ratification to reverse EIP-7851’s earlier DFI is expected at ACDC #193 on December 10, while PR #12858 to ban DELEGATECALL access stays open for the next devnet.',
     sources: [
       eip(7851),
       eip(8298),
@@ -714,7 +714,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Claims signed by retired keys',
     status: 'EIP-8151 in devnet-0, HASCLAIM open',
-    body: 'Even after an account retires its secp256k1 key, a `secp256k1` proof frame claim still verifies for its address unless restricted (PR #12860 was closed). For `ecrecover`, EIP-8151 merged transient-storage vouching (PR #12862) on December 9 so immutable multisigs are not locked out, while PR #12854 (lowering gas for hardcoded ecrecover calls) remains open.',
+    body: 'Even after an account retires its secp256k1 key, a `secp256k1` proof frame claim still verifies for its address unless restricted, after PR #12860 was closed. For `ecrecover`, EIP-8151 merged transient-storage vouching in PR #12862 on December 9 so immutable multisigs are not locked out, while PR #12854 to lower gas for hardcoded ecrecover calls remains open.',
     sources: [
       pr(12505),
       eip(8151),
@@ -726,7 +726,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Companion EIPs and SSZ framing',
     status: 'Dropped from devnet-0, SSZ debated',
-    body: 'Non-PQ companion EIPs (keyed nonces EIP-8250, recent roots EIP-8272, and transaction assertions EIP-7906) plus SELFDESTRUCT refund changes and TCREATE were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 (switching to SHA-256 SSZ framing) drew client pushback on December 9 as too rushed for an emergency fork.',
+    body: 'Non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906), along with SELFDESTRUCT refund changes and TCREATE, were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 to switch to SHA-256 SSZ framing drew client pushback on December 9 as too rushed for an emergency fork.',
     sources: [
       pr(12852),
       pr(12845),
@@ -784,7 +784,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SPEC_DATE,
     title: 'leanVM crate pin and EL leanSPHINCS audit start',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs (PR #12867 was reverted via #12881 and reopened as #12882 for review), and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
+      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12867 was reverted via #12881 and reopened as #12882 for review, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
     sources: [pr(12826), pr(12881), pr(12882)],
   },
   {
@@ -881,7 +881,7 @@ export const DEVNETS: Devnet[] = [
   {
     name: 'hegota-devnet-0',
     status: 'Kurtosis Dec 10, target Dec 11',
-    adds: 'First joint CL+EL PQ-minimal devnet (5 EL x 3 CL interop passing locally): proof frames, native leanSPHINCS, SETSELFDELEGATE (EIP-7851), EIP-8151 with vouching, and EIP-8483',
+    adds: 'First joint CL+EL PQ-minimal devnet, with 5 EL x 3 CL interop passing locally: proof frames, native leanSPHINCS, SETSELFDELEGATE (EIP-7851), EIP-8151 with vouching, and EIP-8483',
     spec: devnetSpec('hegota-devnet-0'),
     sources: [
       call('pqel', 1, '02:10:05'),
