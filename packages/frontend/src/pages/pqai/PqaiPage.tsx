@@ -30,7 +30,7 @@ export function PqaiPage({
     <AppLayout {...props}>
       <SideNavLayout>
         <div className={READING_COLUMN}>
-          <MainPageHeader>Post-quantum, post-AI</MainPageHeader>
+          <MainPageHeader>PQAI</MainPageHeader>
           <ProjectPreviewsProvider previews={projectPreviews}>
             <main className={PAGE_SURFACE}>
               <Hero census={census} />

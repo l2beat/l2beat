@@ -195,7 +195,7 @@ export const searchBarPages = withIndex([
   },
   {
     category: 'other',
-    name: 'Post-quantum, post-AI',
+    name: 'PQAI',
     href: '/pqai',
     tags: ['pages', 'pq', 'pqai', 'quantum', 'post-quantum'],
   },

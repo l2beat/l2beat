@@ -76,7 +76,7 @@ export async function getPqaiMarkdown() {
   const census = await getCensus()
   return `${absoluteLinks(
     joinBlocks([
-      heading(1, 'Post-quantum, post-AI'),
+      heading(1, 'PQAI'),
       PQAI_DESCRIPTION,
       INTRO,
       note(BN254_WARNING),

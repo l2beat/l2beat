@@ -15,7 +15,7 @@ export const navSecondaryLinks: NavLink[] = [
     href: '/native-rollups',
   },
   {
-    title: 'Post-quantum',
+    title: 'PQAI',
     href: '/pqai',
   },
   {

@@ -16,7 +16,7 @@ export async function getPqaiData(
     head: {
       manifest,
       metadata: getMetadata(manifest, {
-        name: 'Post-quantum, post-AI',
+        name: 'PQAI',
         description: PQAI_DESCRIPTION,
         url,
         openGraph: {

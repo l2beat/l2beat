@@ -184,7 +184,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
           "Explainer and tracker for native rollups, which prove their state transitions with Ethereum's own EVM program.",
       },
       {
-        name: 'Post-quantum, post-AI',
+        name: 'PQAI',
         path: '/pqai.md',
         description:
           'Ethereum’s move off elliptic curves: Hegotá upgrades, onchain census, and migration guide.',

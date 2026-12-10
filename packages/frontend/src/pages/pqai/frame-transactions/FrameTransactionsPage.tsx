@@ -340,7 +340,7 @@ function Hero() {
         className="inline-flex items-center gap-1.5 font-semibold text-label-value-13 text-link hover:underline"
       >
         <ArrowRightIcon className="size-3.5 rotate-180 fill-current" />
-        Back to Post-quantum, post-AI
+        Back to PQAI
       </a>
       <h2 className="mt-2 text-balance font-semibold text-heading-28 md:text-heading-36">
         How frame transactions work (EIP-8141)
