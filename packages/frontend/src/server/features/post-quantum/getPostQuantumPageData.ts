@@ -2,6 +2,7 @@ import type {
   PostQuantumPrimitive,
   ProjectPostQuantumContract,
 } from '@l2beat/config'
+import type { FilterableEntry } from '~/components/table/filters/filterableValue'
 import {
   POST_QUANTUM_TABS,
   type PostQuantumTab,
@@ -25,15 +26,16 @@ export interface PostQuantumContractGroup {
 
 export interface PostQuantumEntry
   extends Pick<
-    PostQuantumProject,
-    | 'slug'
-    | 'name'
-    | 'icon'
-    | 'backgroundColor'
-    | 'statuses'
-    | 'href'
-    | 'category'
-  > {
+      PostQuantumProject,
+      | 'slug'
+      | 'name'
+      | 'icon'
+      | 'backgroundColor'
+      | 'statuses'
+      | 'href'
+      | 'category'
+    >,
+    FilterableEntry {
   primitives: PostQuantumPrimitive[]
   notUpgradeable: PostQuantumContractGroup
   upgradeable: PostQuantumContractGroup
@@ -108,6 +110,7 @@ export function getPostQuantumSummary(
 }
 
 function toEntry(project: PostQuantumProject): PostQuantumEntry {
+  const primitives = getPrimitives(project.contracts)
   return {
     slug: project.slug,
     name: project.name,
@@ -116,7 +119,8 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     statuses: project.statuses,
     href: project.href,
     category: project.category,
-    primitives: getPrimitives(project.contracts),
+    primitives,
+    filterable: primitives.map((value) => ({ id: 'cryptography', value })),
     notUpgradeable: toGroup(project.contracts, 'notUpgradeable'),
     upgradeable: toGroup(project.contracts, 'upgradeable'),
     safes: toGroup(project.contracts, 'safe'),

@@ -5,6 +5,9 @@ import {
   DirectoryTabsList,
   DirectoryTabsTrigger,
 } from '~/components/core/DirectoryTabs'
+import { TableFilterContextProvider } from '~/components/table/filters/TableFilterContext'
+import { TableFilters } from '~/components/table/filters/TableFilters'
+import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
 import {
   POST_QUANTUM_TAB_LABELS,
   POST_QUANTUM_TABS,
@@ -13,30 +16,51 @@ import {
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { PostQuantumTable } from './PostQuantumTable'
 
-export function PostQuantumTables({
-  entries,
-}: {
+interface Props {
   entries: Record<PostQuantumTab, PostQuantumEntry[]>
-}) {
+}
+
+export function PostQuantumTables(props: Props) {
+  return (
+    <TableFilterContextProvider>
+      <FilteredTables {...props} />
+    </TableFilterContextProvider>
+  )
+}
+
+function FilteredTables({ entries }: Props) {
+  const filterEntries = useFilterEntries()
+
+  // A tab stays while a filter empties it, so tabs do not come and go.
   const tabs = POST_QUANTUM_TABS.filter((tab) => entries[tab].length > 0)
   const defaultTab = tabs[0]
   if (defaultTab === undefined) return null
 
+  const filtered = Object.fromEntries(
+    tabs.map((tab) => [tab, entries[tab].filter(filterEntries)]),
+  ) as Partial<Record<PostQuantumTab, PostQuantumEntry[]>>
+
   return (
-    <DirectoryTabs defaultValue={defaultTab}>
-      <DirectoryTabsList>
+    <>
+      <TableFilters
+        className="mt-4 max-md:px-4"
+        entries={tabs.flatMap((tab) => entries[tab])}
+      />
+      <DirectoryTabs defaultValue={defaultTab}>
+        <DirectoryTabsList>
+          {tabs.map((tab) => (
+            <DirectoryTabsTrigger key={tab} value={tab}>
+              {POST_QUANTUM_TAB_LABELS[tab]}
+              <CountBadge>{filtered[tab]?.length ?? 0}</CountBadge>
+            </DirectoryTabsTrigger>
+          ))}
+        </DirectoryTabsList>
         {tabs.map((tab) => (
-          <DirectoryTabsTrigger key={tab} value={tab}>
-            {POST_QUANTUM_TAB_LABELS[tab]}
-            <CountBadge>{entries[tab].length}</CountBadge>
-          </DirectoryTabsTrigger>
+          <DirectoryTabsContent key={tab} value={tab}>
+            <PostQuantumTable entries={filtered[tab] ?? []} />
+          </DirectoryTabsContent>
         ))}
-      </DirectoryTabsList>
-      {tabs.map((tab) => (
-        <DirectoryTabsContent key={tab} value={tab}>
-          <PostQuantumTable entries={entries[tab]} />
-        </DirectoryTabsContent>
-      ))}
-    </DirectoryTabs>
+      </DirectoryTabs>
+    </>
   )
 }
