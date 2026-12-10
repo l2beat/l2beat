@@ -22,9 +22,11 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type {
   BaseProject,
+  ProjectPrivacyOnchainRelayerSource,
   ProjectPrivacyToken,
   ZkMoneyDepositParams,
   ZkMoneyFundingParams,
+  ZkMoneyWithdrawalRelayerParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyV6Adversaries } from './adversaries'
@@ -187,6 +189,10 @@ const SOURCE_HASHES: Record<string, string> = {
     '0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a',
   PreviousPlainWithdrawalExecutor:
     '0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a',
+  StablecoinWithdrawalExecutor:
+    '0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b',
+  PreviousStablecoinWithdrawalExecutor:
+    '0x555ba4da47b09e95d431afc282a6e44f675dce5a3219350277df3d4ea8bf612b',
 }
 for (const [name, sourceHash] of Object.entries(SOURCE_HASHES)) {
   assert(
@@ -309,11 +315,18 @@ const governanceValues = {
 
 const factory = discovery.getContract('LegacySIPAFactory')
 assert(factory.sinceBlock !== undefined, 'LegacySIPAFactory needs sinceBlock')
-// Hardcoded in the verified SIPA sources, which the hashes above pin.
+// Hardcoded in the verified SIPA and executor sources, which the hashes above
+// pin.
 const USDC = EthereumAddress('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48')
 const USDT = EthereumAddress('0xdAC17F958D2ee523a2206206994597C13D831ec7')
 const CURVE_3POOL = EthereumAddress(
   '0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7',
+)
+const UNISWAP_V2_DAI_WETH = EthereumAddress(
+  '0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11',
+)
+const LITE_PSM_USDC = EthereumAddress(
+  '0xf6e72Db5454dd049d0788e411b06CfAF16853042',
 )
 const underlyingAddress = ChainSpecificAddress.address(
   discovery.getContractValue<ChainSpecificAddress>('OxidePortal', 'UNDERLYING'),
@@ -388,18 +401,57 @@ const privacyTokens: ProjectPrivacyToken[] = [
 ]
 
 // Withdrawals pay out through the executor their message commits to, so the
-// replaced DAI executor keeps paying those committed before its replacement.
-const currentExecutor = discovery.getContract('PlainWithdrawalExecutor')
-assert(
-  currentExecutor.sinceTimestamp !== undefined,
-  'PlainWithdrawalExecutor needs sinceTimestamp',
-)
-const withdrawalExecutors = [
-  { name: 'PreviousPlainWithdrawalExecutor', sinceTimestamp: PORTAL_SINCE },
+// replaced DAI executors keep paying those committed before their replacement.
+function executorSince(name: string) {
+  const { sinceTimestamp } = discovery.getContract(name)
+  assert(sinceTimestamp !== undefined, `${name} needs sinceTimestamp`)
+  return UnixTime(sinceTimestamp)
+}
+function executorParams(name: string): ZkMoneyWithdrawalRelayerParams {
+  return {
+    tokenAddress: underlyingAddress,
+    executorAddress: ChainSpecificAddress.address(
+      discovery.getContract(name).address,
+    ),
+    operationExecutor: ChainSpecificAddress.address(
+      discovery.getContract('OperationExecutor').address,
+    ),
+    feeBeneficiary: ChainSpecificAddress.address(
+      discovery.getContractValue<ChainSpecificAddress>(name, 'BENEFICIARY'),
+    ),
+  }
+}
+const relayerSources: ProjectPrivacyOnchainRelayerSource[] = [
   {
-    name: 'PlainWithdrawalExecutor',
-    sinceTimestamp: UnixTime(currentExecutor.sinceTimestamp),
+    address: portal.address,
+    sinceTimestamp: PORTAL_SINCE,
+    extractor: 'zkMoneyWithdrawalRelayer',
+    params: executorParams('PreviousPlainWithdrawalExecutor'),
   },
+  {
+    address: portal.address,
+    sinceTimestamp: executorSince('PlainWithdrawalExecutor'),
+    extractor: 'zkMoneyWithdrawalRelayer',
+    params: executorParams('PlainWithdrawalExecutor'),
+  },
+  ...[
+    'PreviousStablecoinWithdrawalExecutor',
+    'StablecoinWithdrawalExecutor',
+  ].map(
+    (name): ProjectPrivacyOnchainRelayerSource => ({
+      address: portal.address,
+      sinceTimestamp: executorSince(name),
+      extractor: 'zkMoneyStablecoinWithdrawalRelayer',
+      params: {
+        ...executorParams(name),
+        gasPair: UNISWAP_V2_DAI_WETH,
+        usdcPsm: LITE_PSM_USDC,
+        usdcAddress: USDC,
+        usdtPool: CURVE_3POOL,
+        usdtAddress: USDT,
+      },
+    }),
+  ),
 ]
 
 export const zkmoneyv6: BaseProject = {
@@ -503,29 +555,7 @@ export const zkmoneyv6: BaseProject = {
       ],
     },
     anonymitySet: { type: 'partially-attributed' },
-    relayerTracking: {
-      type: 'onchainEvents',
-      sources: withdrawalExecutors.map(({ name, sinceTimestamp }) => ({
-        address: portal.address,
-        sinceTimestamp,
-        extractor: 'zkMoneyWithdrawalRelayer' as const,
-        params: {
-          tokenAddress: underlyingAddress,
-          executorAddress: ChainSpecificAddress.address(
-            discovery.getContract(name).address,
-          ),
-          operationExecutor: ChainSpecificAddress.address(
-            discovery.getContract('OperationExecutor').address,
-          ),
-          feeBeneficiary: ChainSpecificAddress.address(
-            discovery.getContractValue<ChainSpecificAddress>(
-              name,
-              'BENEFICIARY',
-            ),
-          ),
-        },
-      })),
-    },
+    relayerTracking: { type: 'onchainEvents', sources: relayerSources },
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
