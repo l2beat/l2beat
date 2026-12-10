@@ -33,7 +33,7 @@ export interface PendingWatchesResponse {
   failedWatches: FailedWatchApiEntry[]
 }
 
-type WatchStatusKind =
+export type WatchStatusKind =
   | 'disabled'
   | 'failed'
   | 'stale'
@@ -42,7 +42,7 @@ type WatchStatusKind =
   | 'changes'
   | 'up-to-date'
 
-interface ClassifiedWatch {
+export interface ClassifiedWatch {
   location: WatchLocation
   status: WatchStatusKind
   record: WatchMonitorRecord | undefined
@@ -149,25 +149,30 @@ export class WatchMonitorController {
     }
   }
 
-  async getWatchDashboardMarkdown(): Promise<string> {
+  // Only watches explicitly marked `"public": true` in watch.jsonc, and only
+  // observations captured under the current public configHash so a
+  // private->public switch never leaks an older private snapshot. Every
+  // unauthenticated view (Markdown and the discovery dashboard) reads this.
+  async getPublicWatchStatuses(): Promise<ClassifiedWatch[]> {
     const stored = await this.loadStoredMap()
-    // Only publish watches explicitly marked `"public": true` in watch.jsonc,
-    // and only observations captured under the current public configHash so a
-    // private->public switch never leaks an older private snapshot.
-    const publicWatches = this.watchReader
+    return this.watchReader
       .readAllWatches()
       .map((location) => ({
         location,
         config: this.watchReader.readWatchConfig(location.name),
       }))
       .filter(({ config }) => config.isPublic === true)
-    const classified = publicWatches.map(({ location, config }) =>
-      this.classifyPublicWatch(
-        location,
-        stored.get(location.name),
-        hashWatchConfig(config),
-      ),
-    )
+      .map(({ location, config }) =>
+        this.classifyPublicWatch(
+          location,
+          stored.get(location.name),
+          hashWatchConfig(config),
+        ),
+      )
+  }
+
+  async getWatchDashboardMarkdown(): Promise<string> {
+    const classified = await this.getPublicWatchStatuses()
 
     const errored = classified.filter(
       (c) => c.status === 'failed' || c.status === 'stale',
@@ -190,7 +195,7 @@ export class WatchMonitorController {
       '',
       `Generated: ${new Date().toISOString()}`,
       '',
-      `Monitoring ${publicWatches.length} public watch(es); ${changed.length} with pending changes, ${errored.length} with errors.`,
+      `Monitoring ${classified.length} public watch(es); ${changed.length} with pending changes, ${errored.length} with errors.`,
       '',
     ]
 
@@ -423,7 +428,10 @@ export class WatchMonitorController {
   }
 }
 
-function compareByPendingCount(a: ClassifiedWatch, b: ClassifiedWatch): number {
+export function compareByPendingCount(
+  a: ClassifiedWatch,
+  b: ClassifiedWatch,
+): number {
   const aPending = a.pending?.pendingItems ?? 0
   const bPending = b.pending?.pendingItems ?? 0
   if (bPending !== aPending) {
@@ -445,7 +453,7 @@ function formatIso(timestamp: UnixTime | null): string {
   return timestamp === null ? 'Never' : UnixTime.toDate(timestamp).toISOString()
 }
 
-function statusLabel(status: WatchStatusKind): string {
+export function statusLabel(status: WatchStatusKind): string {
   switch (status) {
     case 'disabled':
       return 'Disabled'

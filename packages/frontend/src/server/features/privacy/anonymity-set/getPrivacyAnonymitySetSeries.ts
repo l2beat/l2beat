@@ -5,6 +5,7 @@ import {
   type PrivacyAnonymitySetSource,
 } from '@l2beat/shared'
 import { formatNumber } from '@l2beat/shared-pure'
+import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import type { PrivacyProject } from '../types'
 import { ANONYMITY_SET_TOOLTIPS } from './anonymitySetTooltips'
 import { ANONYMITY_SET_WINDOW_DAYS } from './calculateAnonymitySets'
@@ -22,6 +23,8 @@ export interface PrivacyAnonymitySetSeries {
   projectId: string
   bucketId: string
   label: string
+  /** The deposited token's icon. Key registrations hold no token. */
+  iconUrl?: string
   /** Lists the series while its history is still being indexed. */
   compactLabel: string
   /** Shown under the value in the summary table. Key registrations rely on the tooltip instead. */
@@ -112,6 +115,7 @@ function getDepositSeries(
   projectName: string,
 ): PrivacyAnonymitySetSeries[] {
   const { symbol, decimals } = token.token
+  const iconUrl = token.token.iconUrl ?? TOKEN_PLACEHOLDER_ICON_URL
   const chainName = chain.charAt(0).toUpperCase() + chain.slice(1)
 
   return bucket.anonymitySet.minimumAmounts.map((minimumAmount) => {
@@ -125,6 +129,7 @@ function getDepositSeries(
         ...base,
         id,
         label,
+        iconUrl,
         compactLabel: `${compactAmount} ${symbol}`,
         headlineLabel: label,
         description: `Number of unique depositors in the ${label} bucket during the last ${ANONYMITY_SET_WINDOW_DAYS} complete UTC days.`,
@@ -142,6 +147,7 @@ function getDepositSeries(
       ...base,
       id,
       label,
+      iconUrl,
       compactLabel: `≥${compactAmount} ${symbol}`,
       headlineLabel: label,
       description: `Number of unique depositors who deposited at least ${amount} ${symbol} during the last ${ANONYMITY_SET_WINDOW_DAYS} complete UTC days.`,

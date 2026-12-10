@@ -4,17 +4,14 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { DayPeriod } from '~/server/features/gas-fees/days'
 import type { GasFeesTipping } from '~/server/features/gas-fees/tipping/getGasFeesTipping'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
-import {
-  formatDate,
-  formatPeriod,
-  formatRatio,
-  formatUsd,
-} from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
+import { OverpayEntry } from '../../overpay/components/OverpayEntry'
+import { formatDate, formatPeriod, formatRatio } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { LiveStatus } from './LiveStatus'
+import { LiveTiers } from './LiveTiers'
 import { PriceOfSpeedSection } from './PriceOfSpeedSection'
 import { TipPayersSection } from './TipPayersSection'
-import { TipTiers } from './TipTiers'
 import { type LiveTips, useLiveTips } from './useLiveTips'
 
 export function TippingCard({
@@ -71,6 +68,7 @@ export function TippingCard({
             Tips: {formatPeriod(payers.period)}.
           </p>
         )}
+        <OverpayEntry />
         <LiveTiers live={live} walletIcons={walletIcons} />
         {/* One column takes its width from the card, not from what it holds */}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-8 border-divider border-t pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-8">
@@ -81,32 +79,6 @@ export function TippingCard({
         </div>
       </div>
     </PrimaryCard>
-  )
-}
-
-function LiveTiers({
-  live,
-  walletIcons,
-}: {
-  live: LiveTips
-  walletIcons: Record<GasFeesWallet, string>
-}) {
-  if (live.status === 'loading') {
-    return (
-      <div
-        aria-hidden
-        className="h-[400px] animate-pulse rounded-lg bg-surface-secondary"
-      />
-    )
-  }
-  if (live.status !== 'live') return null
-  return (
-    <TipTiers
-      tips={live.estimate.tips}
-      wallets={live.wallets}
-      usdPerGwei={live.estimate.usdPerGwei}
-      walletIcons={walletIcons}
-    />
   )
 }
 

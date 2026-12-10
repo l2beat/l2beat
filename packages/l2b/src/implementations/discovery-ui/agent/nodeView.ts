@@ -1,5 +1,5 @@
+import type { ApiAgentGraph, ApiAgentLayout } from '@l2beat/discoui/api-types'
 import { assert, ChainSpecificAddress } from '@l2beat/shared-pure'
-import type { ApiAgentGraph, ApiAgentLayout } from '../types'
 import { cutText } from './excerpt'
 import { type AgentEntry, resolveRef } from './resolveRef'
 import { ToolError } from './toolError'

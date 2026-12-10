@@ -1,4 +1,9 @@
-// This file is duplicated in discoui and l2b!
+// The discovery UI's HTTP contract. l2b's server produces these shapes and
+// imports them type-only through the `./api-types` export, so neither package
+// gets a runtime dependency on the other.
+
+import type { RefreshReason } from '@l2beat/discovery'
+import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 
 export type json =
   | string
@@ -151,31 +156,6 @@ export interface ApiDiffHistoryResponse {
   entries: ApiDiffHistoryEntry[]
 }
 
-type RefreshReason =
-  | {
-      type: 'TEMPLATE_NO_LONGER_MATCHES'
-      contract: string
-      template: string
-    }
-  | {
-      type: 'TEMPLATE_MATCH_CHANGED'
-      contract: string
-      oldTemplate: string
-      newTemplates: string[]
-    }
-  | {
-      type: 'NEW_TEMPLATE_MATCH'
-      contract: string
-      newTemplates: string[]
-    }
-  | {
-      type: 'CONFIG_CHANGED'
-    }
-  | {
-      type: 'TEMPLATE_CONFIG_CHANGED'
-      templates: string[]
-    }
-
 export interface ApiConfigSyncStatusResponse {
   reasons: RefreshReason[]
 }
@@ -231,7 +211,7 @@ export interface ApiAddressEntry {
   roles: string[]
   type: ApiAddressType
   referencedBy: ApiAddressReference[]
-  address: string
+  address: ChainSpecificAddress
   chain: string
   isReachable: boolean
 }
@@ -243,6 +223,8 @@ export interface ApiAddressReference extends AddressFieldValue {
 export interface Field {
   name: string
   value: FieldValue
+  handler?: { type: string } & Record<string, unknown>
+  description?: string
 }
 
 export type FieldValue =
@@ -255,7 +237,6 @@ export type FieldValue =
   | ObjectFieldValue
   | UnknownFieldValue
   | ErrorFieldValue
-  | EmptyFieldValue
 
 export interface AddressFieldValue {
   type: 'address'
@@ -302,10 +283,6 @@ export interface UnknownFieldValue {
 export interface ErrorFieldValue {
   type: 'error'
   error: string
-}
-
-export interface EmptyFieldValue {
-  type: 'empty'
 }
 
 export type ApiCriticalFlag =
@@ -481,7 +458,7 @@ export interface ApiAgentLayoutRequest {
   id: string
   project: string
   // Lanes top to bottom, columns left to right, contracts top to bottom.
-  lanes: string[][][]
+  lanes: ChainSpecificAddress[][][]
   hideOthers: boolean
 }
 
@@ -503,14 +480,14 @@ export type ApiBoardBlock =
 
 export type ApiBoardCell =
   | { type: 'text'; text: string }
-  | { type: 'contract'; address: string; name?: string }
+  | { type: 'contract'; address: ChainSpecificAddress; name?: string }
 
 export interface ApiAgentStep {
   note: string
   // The code contract first: the code panel shows the first selected one.
-  select: string[]
+  select: ChainSpecificAddress[]
   code?: {
-    address: string
+    address: ChainSpecificAddress
     sourceIndex: number
     offset: number
     length: number

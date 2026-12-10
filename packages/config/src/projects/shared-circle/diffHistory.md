@@ -1,3 +1,64 @@
+Generated with discovered.json: 0x97ccde58608ca55ab43bfa105bf534c1799519b3
+
+# Diff at Mon, 07 Dec 2026 10:11:40 GMT:
+
+- id: 063e5b4a
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794568206
+- current timestamp: 1794568206
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568206 (main branch discovery), not current.
+
+```diff
+    contract MessageTransmitter (eth:0x0a992d191DEeC32aFe36203Ad87D7d289a738F81) [tokens/circle/MessageTransmitter] {
+    +++ description: Part of CCTP
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GatewayMinter (eth:0x2222222d7164433c4C09B0b0D809a9b52C04C205) [tokens/circle/GatewayMinter] {
+    +++ description: Entrypoint or minter of USDC on this chain for the Gateway protocol.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GatewayWallet (eth:0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE) [tokens/circle/GatewayWallet] {
+    +++ description: Exit point or burner of USDC on this chain for the Gateway protocol.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract MessageTransmitterV2 (eth:0x81D40F21F12A8F0E3252Bccb954D722d4c464B64) [tokens/circle/MessageTransmitter] {
+    +++ description: Part of CCTP
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SeizureRegistry (eth:0xA669f564133A1612dbd6f5E579863aA0a34448Bd) [N/A] {
+    +++ description: USDC minter that re-mints seized balances: the secondary market burner records the balance of a blocklisted address once per address and CCTP domain and mints the same amount of USDC on Ethereum to an allowlisted recipient. The blocklisted balance stays frozen and is not burned, and the recorded amount is not verified onchain.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
 Generated with discovered.json: 0x2d2aeb6eaf3a7b6908955f2ffffac0565258c3dd
 
 # Diff at Fri, 13 Nov 2026 13:04:09 GMT:

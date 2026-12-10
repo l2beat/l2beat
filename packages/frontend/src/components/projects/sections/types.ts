@@ -30,6 +30,7 @@ import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversarie
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyExitWindowSectionProps } from './privacy/PrivacyExitWindowSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
 import type { ProgramHashesSectionProps } from './program-hashes/ProgramHashesSection'
 import type { RiskAnalysisSectionProps } from './RiskAnalysisSection'
@@ -88,6 +89,7 @@ export type SectionId =
   | 'privacy-assets-breakdown'
   | 'privacy-adversaries'
   | 'stay-private'
+  | 'exit-window'
   | 'external-dependencies'
   | 'defi-tokens'
   | 'liquid-staking'
@@ -335,6 +337,11 @@ interface ProjectDetailsPrivacyAdviceSection {
   props: ProjectDetailsProps<PrivacyAdviceSectionProps>
 }
 
+interface ProjectDetailsPrivacyExitWindowSection {
+  type: 'PrivacyExitWindowSection'
+  props: ProjectDetailsProps<PrivacyExitWindowSectionProps>
+}
+
 interface ProjectDetailsPrivacyAssetsBreakdownSection {
   type: 'PrivacyAssetsBreakdownSection'
   props: ProjectDetailsProps<PrivacyAssetsBreakdownSectionProps>
@@ -396,5 +403,6 @@ export type ProjectDetailsSection = {
   | ProjectDetailsPrivacyAssetsBreakdownSection
   | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection
+  | ProjectDetailsPrivacyExitWindowSection
   | ProjectDetailsExternalDependenciesSection
 )

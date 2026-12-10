@@ -1,6 +1,6 @@
 {
   "name": "fluidkey",
-  "timestamp": 1795702398,
+  "timestamp": 1796203479,
   "configHash": "0x71d98b475cc05d2f3897c2b044b30e83e4e60ea0725c6b691d9b83dd4ee5dd36",
   "entries": [
     {
@@ -220,7 +220,7 @@
         ],
         "$upgradeCount": 1,
         "decimals": 18,
-        "holders": 4670,
+        "holders": 4674,
         "name": "Fluidkey Score",
         "owner": "base:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
         "symbol": "FKS",
@@ -314,6 +314,7 @@
       "sinceBlock": 22431884,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "authorizedRelayers": [
           "eth:0x53d92eCe145696ff27A7d1F8746632C3deBB151D"
         ],
@@ -362,6 +363,7 @@
       "sinceBlock": 23649119,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "authorizedCaller": "eth:0xe78288221aaE3A0D3ddf8Fa08D3602C3014eeD7a"
       },
       "fieldMeta": {
@@ -389,6 +391,7 @@
       "sinceBlock": 19061764,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ENV": 0,
         "owner": "eth:0xdcC34c0da55cEF7AeD38Bb749AD97DAC12A9936C",
         "signers": ["eth:0x269fDaBd799179189C98D960C58C3793CcedDB85"],
@@ -430,6 +433,7 @@
           "eth:0xa13EFDd0d500cB9DA8140842cf624f1D5e273E10",
           "eth:0x3066e11cd9a68AbFd2C3798b4617aA44E9Dc08c1"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x87143dd9ce0dd336487a841fcd0a3cc28b3189f9f4f6dbf421d5aad82ad7efb8",
         "getChainId": 1,
@@ -477,6 +481,7 @@
           "eth:0x74C19105f358BAb85f8E9FDA9202A1326A714d89",
           "eth:0xFE972D3976F7cc5ba1C9b471D48362B82C6c5fDd"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x55f91d454adb00ac72ea3006610e600d01c850f986ded2fc0c1de7dcda847571",
         "getChainId": 1,
@@ -1664,12 +1669,12 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": {
-    "arbitrum": 527746809,
-    "base": 62560116,
-    "ethereum": 26499896,
-    "gnosis": 49479974,
-    "optimism": 160051810,
-    "polygonpos": 97997949
+    "arbitrum": 529411773,
+    "base": 65065521,
+    "ethereum": 26541517,
+    "gnosis": 49578629,
+    "optimism": 160302351,
+    "polygonpos": 98331996
   },
   "permissionsConfigHash": "0x371809e28349e048c51f6e732bb69ecf4593111970edb74312c87cb44f07946e",
   "permissions": {

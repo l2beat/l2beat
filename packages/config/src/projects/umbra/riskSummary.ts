@@ -17,7 +17,7 @@ export const umbraRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which matches every past payment to its registered recipient.',
+      text: 'elliptic-curve cryptography is broken, which matches every past payment to its recipient.',
       see: ['futureAdversary'],
     },
   ],

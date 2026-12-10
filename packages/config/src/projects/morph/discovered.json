@@ -1,6 +1,6 @@
 {
   "name": "morph",
-  "timestamp": 1793703220,
+  "timestamp": 1796304235,
   "configHash": "0x87306547330c2a472002b7355f9bee23af7ddae506853af36970592d69879c88",
   "entries": [
     {
@@ -204,7 +204,7 @@
         "messenger": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
         "owner": "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887",
         "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a",
-        "totalBridgedUSDC": 508619405483,
+        "totalBridgedUSDC": 510237368547,
         "withdrawPaused": false
       },
       "fieldMeta": {
@@ -298,13 +298,13 @@
         ],
         "$upgradeCount": 4,
         "ENFORCED_TX_GATEWAAY": "eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7",
-        "getFirstUnfinalizedMessageEnqueueTime": 1793605571,
+        "getFirstUnfinalizedMessageEnqueueTime": 1796184203,
         "l2BaseFee": 1000000,
         "maxGasLimit": 30000000,
         "MESSENGER": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
-        "nextCrossDomainMessageIndex": 27729,
+        "nextCrossDomainMessageIndex": 27790,
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
-        "pendingQueueIndex": 27728,
+        "pendingQueueIndex": 27788,
         "ROLLUP_CONTRACT": "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
         "whitelistChecker": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984"
       },
@@ -770,8 +770,8 @@
         "finalizationPeriodSeconds": 172800,
         "getMinDelayFormatted": "7d",
         "inChallenge": false,
-        "lastCommittedBatchIndex": 64635,
-        "lastFinalizedBatchIndex": 64347,
+        "lastCommittedBatchIndex": 68969,
+        "lastFinalizedBatchIndex": 68681,
         "LAYER_2_CHAIN_ID": 2818,
         "legacyCutoverBatchIndex": 60477,
         "messageQueue": "eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF",
@@ -882,6 +882,7 @@
       "sinceBlock": 25141074,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "programVkey": "0x00c4ea13863f7b423f53140f432d7147e48b8e31660420636931c0a72459c25c",
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
@@ -1023,12 +1024,13 @@
           "eth:0x05e1d4694041aF987Af6F8402D902686018E2136",
           "eth:0xA52Bb0BEBfadEDA9DfFFa3Ba5eBFE86d9f6dB321"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x96bedd2f3987229f29b9d5992f03ada90a90d1d7f3b7808bb3de22d3fa6c5330",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 82,
+        "nonce": 83,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1101,6 +1103,7 @@
             ["eth:0xCb13746Fc891fC2e7D824870D00a26F43fE6123e"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 2,
         "DOMAIN_SEPARATOR": "0x2e22837513171a3a0f210cb7ebd721eb0af7707ecb7fdd3c074e0bea5732fa50",
         "eip712Domain": {
@@ -1214,10 +1217,10 @@
       "template": "morph/L1CrossDomainMessenger",
       "sourceHashes": [
         "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad",
-        "0xa9970d78ff281a8a07d08c5be88cdd0c2ec926c46e6f34509a67a27df762ffdf"
+        "0x71cc358742162069e05184710bc9770b5c466597c285af28d957be8bda2edc60"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender.",
+      "description": "Contract used to send L1 -> L2 and relay messages from L2. It allows to replay failed messages and to drop skipped messages. L1 -> L2 messages sent using this contract pay for L2 gas on L1 and will have the aliased address of this contract as the sender. The ETH released by relayed L2 -> L1 messages passes a token bucket rate limiter.",
       "critical": true,
       "ignoreInWatchMode": ["messageNonce"],
       "deployerAddress": "eth:0x2818a3aF785975a32611155A6eE36C21Cec068ca",
@@ -1225,7 +1228,7 @@
       "sinceBlock": 20996813,
       "values": {
         "$admin": "eth:0x31110622D6CA24c9FF307d6ae1715F16E47F16A0",
-        "$implementation": "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9",
+        "$implementation": "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B",
         "$pastUpgrades": [
           [
             "2024-10-19T03:05:11.000Z",
@@ -1241,29 +1244,45 @@
             "2025-01-13T08:10:23.000Z",
             "0x908d9fce8cd9a787900543daabf45936a8873b543f593030f3edceeca35543f8",
             ["eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9"]
+          ],
+          [
+            "2026-12-01T03:19:35.000Z",
+            "0x59209a0960aebba56f3333e90425151d029433990f6d35ef6fc321bdf661c39a",
+            ["eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B"]
           ]
         ],
-        "$upgradeCount": 3,
+        "$upgradeCount": 4,
         "counterpart": "eth:0x5300000000000000000000000000000000000007",
+        "currentETHRateLimiterState": {
+          "isEnabled": true,
+          "capacity": "200000000000000000000",
+          "rate": 2314814814814814
+        },
         "feeVault": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "maxReplayTimes": 3,
-        "messageNonce": 27729,
+        "messageNonce": 27790,
         "messageQueue": "eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF",
         "owner": "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887",
         "paused": false,
+        "rateLimitAdmin": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "rollup": "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
         "xDomainMessageSender": "eth:0x000000000000000000000000000000000000dEaD"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
         "owner": { "severity": "MEDIUM" },
+        "rateLimitAdmin": { "severity": "MEDIUM" },
+        "currentETHRateLimiterState": {
+          "severity": "MEDIUM",
+          "description": "Token bucket limiting the ETH released by relayed L2 -> L1 messages: `capacity` wei at once, refilled at `rate` wei per second. A message carrying more than `capacity` reverts."
+        },
         "rollup": { "severity": "HIGH" },
         "feeVault": { "description": "Recipient of L1-to-L2 message fees." },
         "paused": { "severity": "MEDIUM" }
       },
       "implementationNames": {
         "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304": "TransparentUpgradeableProxy",
-        "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9": "L1CrossDomainMessenger"
+        "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B": "L1CrossDomainMessenger"
       }
     },
     {
@@ -1316,12 +1335,13 @@
           "eth:0xC7F81B58ec3937D11Bf4BA74C04FF69e944423F2",
           "eth:0xbA430e784fe11ADbc20fa1a99193eeD87ACD68C7"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x1fcc53749474cc8908a9631bf2bd115aaccfba0cc497d219304591a2780bec5d",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 29,
+        "nonce": 32,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1414,6 +1434,7 @@
       "sinceBlock": 26324067,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "programVkey": "0x0084f08a14f8199f87e7ae6011336724ec187b3656859184f04c7e8f382a2902",
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
@@ -1449,47 +1470,6 @@
     }
   ],
   "abis": {
-    "eth:0x0cC37d5239F9027A1269f53D83c73084D538f3a9": [
-      "constructor()",
-      "error ErrZeroAddress()",
-      "event FailedRelayedMessage(bytes32 indexed messageHash)",
-      "event Initialized(uint8 version)",
-      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
-      "event Paused(address account)",
-      "event RelayedMessage(bytes32 indexed messageHash)",
-      "event ReplayMessage(uint256 indexed oldNonce, address indexed sender, address indexed target, uint256 value, uint256 messageNonce, uint256 gasLimit, bytes message)",
-      "event SentMessage(address indexed sender, address indexed target, uint256 value, uint256 messageNonce, uint256 gasLimit, bytes message)",
-      "event Unpaused(address account)",
-      "event UpdateFeeVault(address indexed _oldFeeVault, address indexed _newFeeVault)",
-      "event UpdateMaxReplayTimes(uint256 oldMaxReplayTimes, uint256 newMaxReplayTimes)",
-      "event UpdateRollup(address oldRollup, address newRollup)",
-      "function __isL1MessageDropped(bytes32) view returns (bool)",
-      "function counterpart() view returns (address)",
-      "function feeVault() view returns (address)",
-      "function finalizedWithdrawals(bytes32) view returns (bool)",
-      "function initialize(address _feeVault, address _rollup, address _messageQueue)",
-      "function maxReplayTimes() view returns (uint256)",
-      "function messageNonce() view returns (uint256)",
-      "function messageQueue() view returns (address)",
-      "function messageSendTimestamp(bytes32) view returns (uint256)",
-      "function owner() view returns (address)",
-      "function paused() view returns (bool)",
-      "function prevReplayIndex(uint256) view returns (uint256)",
-      "function proveAndRelayMessage(address _from, address _to, uint256 _value, uint256 _nonce, bytes _message, bytes32[32] _withdrawalProof, bytes32 _withdrawalRoot)",
-      "function renounceOwnership()",
-      "function replayMessage(address _from, address _to, uint256 _value, uint256 _messageNonce, bytes _message, uint32 _newGasLimit, address _refundAddress) payable",
-      "function replayStates(bytes32) view returns (uint128 times, uint128 lastIndex)",
-      "function rollup() view returns (address)",
-      "function sendMessage(address _to, uint256 _value, bytes _message, uint256 _gasLimit, address _refundAddress) payable",
-      "function sendMessage(address _to, uint256 _value, bytes _message, uint256 _gasLimit) payable",
-      "function setPause(bool _status)",
-      "function transferOwnership(address newOwner)",
-      "function updateFeeVault(address _newFeeVault)",
-      "function updateMaxReplayTimes(uint256 _newMaxReplayTimes)",
-      "function updateRollup(address _newRollup)",
-      "function verifyMerkleProof(bytes32 leafHash, bytes32[32] smtProof, uint256 index, bytes32 root) pure returns (bool)",
-      "function xDomainMessageSender() view returns (address)"
-    ],
     "eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7": [
       "constructor(address _logic, address admin_, bytes _data) payable",
       "event AdminChanged(address previousAdmin, address newAdmin)",
@@ -2149,6 +2129,59 @@
       "function updateCircleCaller(address _caller)",
       "function withdrawPaused() view returns (bool)"
     ],
+    "eth:0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B": [
+      "constructor()",
+      "error ErrInvalidRateLimitConfig(bool isEnabled, uint128 capacity, uint128 rate)",
+      "error ErrNotOwnerOrRateLimitAdmin()",
+      "error ErrRateLimitAdminCanOnlyTighten()",
+      "error ErrRateLimitCapacityExceeded(uint256 capacity, uint256 requested)",
+      "error ErrRateLimitReached(uint256 minWaitInSeconds, uint256 available)",
+      "error ErrZeroAddress()",
+      "event ETHRateLimitConsumed(bytes32 indexed messageHash, uint256 amount, uint256 remaining)",
+      "event FailedRelayedMessage(bytes32 indexed messageHash)",
+      "event Initialized(uint8 version)",
+      "event OwnershipTransferred(address indexed previousOwner, address indexed newOwner)",
+      "event Paused(address account)",
+      "event RelayedMessage(bytes32 indexed messageHash)",
+      "event ReplayMessage(uint256 indexed oldNonce, address indexed sender, address indexed target, uint256 value, uint256 messageNonce, uint256 gasLimit, bytes message)",
+      "event SentMessage(address indexed sender, address indexed target, uint256 value, uint256 messageNonce, uint256 gasLimit, bytes message)",
+      "event Unpaused(address account)",
+      "event UpdateETHRateLimiterConfig(bool isEnabled, uint256 capacity, uint256 rate)",
+      "event UpdateFeeVault(address indexed _oldFeeVault, address indexed _newFeeVault)",
+      "event UpdateMaxReplayTimes(uint256 oldMaxReplayTimes, uint256 newMaxReplayTimes)",
+      "event UpdateRateLimitAdmin(address indexed oldRateLimitAdmin, address indexed newRateLimitAdmin)",
+      "event UpdateRollup(address oldRollup, address newRollup)",
+      "function __isL1MessageDropped(bytes32) view returns (bool)",
+      "function counterpart() view returns (address)",
+      "function currentETHRateLimiterState() view returns (tuple(uint128 tokens, uint32 lastUpdated, bool isEnabled, uint128 capacity, uint128 rate))",
+      "function feeVault() view returns (address)",
+      "function finalizedWithdrawals(bytes32) view returns (bool)",
+      "function initialize(address _feeVault, address _rollup, address _messageQueue)",
+      "function maxReplayTimes() view returns (uint256)",
+      "function messageNonce() view returns (uint256)",
+      "function messageQueue() view returns (address)",
+      "function messageSendTimestamp(bytes32) view returns (uint256)",
+      "function owner() view returns (address)",
+      "function paused() view returns (bool)",
+      "function prevReplayIndex(uint256) view returns (uint256)",
+      "function proveAndRelayMessage(address _from, address _to, uint256 _value, uint256 _nonce, bytes _message, bytes32[32] _withdrawalProof, bytes32 _withdrawalRoot)",
+      "function rateLimitAdmin() view returns (address)",
+      "function renounceOwnership()",
+      "function replayMessage(address _from, address _to, uint256 _value, uint256 _messageNonce, bytes _message, uint32 _newGasLimit, address _refundAddress) payable",
+      "function replayStates(bytes32) view returns (uint128 times, uint128 lastIndex)",
+      "function rollup() view returns (address)",
+      "function sendMessage(address _to, uint256 _value, bytes _message, uint256 _gasLimit, address _refundAddress) payable",
+      "function sendMessage(address _to, uint256 _value, bytes _message, uint256 _gasLimit) payable",
+      "function setETHRateLimiterConfig(tuple(bool isEnabled, uint128 capacity, uint128 rate) _config)",
+      "function setPause(bool _status)",
+      "function transferOwnership(address newOwner)",
+      "function updateFeeVault(address _newFeeVault)",
+      "function updateMaxReplayTimes(uint256 _newMaxReplayTimes)",
+      "function updateRateLimitAdmin(address _newRateLimitAdmin)",
+      "function updateRollup(address _newRollup)",
+      "function verifyMerkleProof(bytes32 leafHash, bytes32[32] smtProof, uint256 index, bytes32 root) pure returns (bool)",
+      "function xDomainMessageSender() view returns (address)"
+    ],
     "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887": [
       "constructor(address _singleton)"
     ],
@@ -2229,7 +2262,7 @@
     "global/TimelockController": "0xf7b496cbc7bea640fbf8eb44125f62bb1be686e7172cfd296168d642c8cea881",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c",
     "morph/EnforcedTxGateway": "0x8ce6cf32c80ca3f330c3e6dc852adec7d198fdeba87dc02dfd1ba76efe26f30a",
-    "morph/L1CrossDomainMessenger": "0x60b8f98f4c87aeac04aa9ff9a42a57ff5d75bfca47ffcab4281e09627e6e5661",
+    "morph/L1CrossDomainMessenger": "0x4443592b92b19dd0047ef6008219a9bd5c3a5f6f737ba6c2db1c1b1f2973fdbd",
     "morph/L1CustomERC20Gateway": "0xe930ea73c820f46be2b671a51d8883d359fa3d9c9a560dcdfbbf224b524aa672",
     "morph/L1ETHGateway": "0x1cd118d276f3b369b3a2d9d4d533b3b40dd53694347be69d78ea8f7202858537",
     "morph/L1GatewayRouter": "0x4a088edec7387c0163da479037445494df7841c17224601deaee08a1bc2aef74",
@@ -2243,8 +2276,8 @@
     "morph/Whitelist": "0xcb13f1a8f52d11ec54253191140ce2f88f71a4b614de94df4f5a208d970b535d",
     "morph/ZkEvmVerifierV1": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26333802 },
-  "permissionsConfigHash": "0x9c415114bd37ef899934ccfa5d013dfa36444d5bc2826f914c79c802994afdd7",
+  "usedBlockNumbers": { "ethereum": 26549891 },
+  "permissionsConfigHash": "0x892b6b039beb0a34189b5d34acce423d569cca726242588cb436be1b55bbbce1",
   "permissions": {
     "eth:0x0092bC49078f130D27e70dBeee441E227280B97D": {
       "receivedPermissions": [
@@ -2656,6 +2689,12 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
+          "description": "tighten the ETH rate limit: enable it or lower its capacity and refill rate, down to zero, which blocks every L2 -> L1 message that carries ETH.",
+          "role": ".rateLimitAdmin"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984",
           "description": "manage the whitelist.",
           "role": ".owner"
@@ -2762,7 +2801,7 @@
         {
           "permission": "interact",
           "from": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
-          "description": "set critical configs and contract references and pause/unpause.",
+          "description": "set critical configs and contract references, pause/unpause, set or disable the ETH rate limit and appoint the rate limit admin.",
           "role": ".owner"
         },
         {

@@ -1,5 +1,3 @@
-import { assert } from '@l2beat/shared-pure'
-import { randomUUID } from 'crypto'
 import type {
   ApiAgentBoard,
   ApiAgentContext,
@@ -8,7 +6,9 @@ import type {
   ApiAgentLayout,
   ApiAgentLayoutRequest,
   ApiAgentShowEvent,
-} from '../types'
+} from '@l2beat/discoui/api-types'
+import { assert } from '@l2beat/shared-pure'
+import { randomUUID } from 'crypto'
 
 export interface TabStream {
   write: (chunk: string) => void

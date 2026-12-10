@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/succinctlabs/sp1/tree/main/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "succinctlabs/sp1",
+        "branch": "main",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

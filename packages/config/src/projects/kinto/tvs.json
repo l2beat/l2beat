@@ -239,7 +239,8 @@
         "decimals": 18,
         "sinceTimestamp": 1743379200,
         "address": "0x010700808D59d2bb92257fCafACfe8e5bFF7aB87",
-        "chain": "kinto"
+        "chain": "kinto",
+        "untilTimestamp": 1759409514
       },
       "category": "other",
       "source": "native",

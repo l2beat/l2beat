@@ -10,6 +10,10 @@ import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { Skeleton } from '~/components/core/Skeleton'
 import { PrivacyFlowChart } from '~/pages/privacy/project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '~/pages/privacy/project/components/PrivacyFlowsChartRangeControls'
+import {
+  type PrivacyFlowsMetric,
+  PrivacyFlowsMetricControls,
+} from '~/pages/privacy/project/components/PrivacyFlowsMetricControls'
 import { useTRPC } from '~/trpc/React'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { ProjectSection } from '../ProjectSection'
@@ -21,8 +25,6 @@ export interface PrivacyFlowsSectionProps extends ProjectSectionProps {
   milestones: Milestone[]
 }
 
-type FlowsMetric = 'count' | 'value'
-
 export function PrivacyFlowsSection({
   defaultRange,
   project,
@@ -31,7 +33,7 @@ export function PrivacyFlowsSection({
 }: PrivacyFlowsSectionProps) {
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
-  const [metric, setMetric] = useState<FlowsMetric>('count')
+  const [metric, setMetric] = useState<PrivacyFlowsMetric>('count')
   const [scale, setScale] = useState<ChartScale>('linear')
   const { data, isLoading, isPlaceholderData, shownInput } = useChartQuery(
     trpc.privacy.flowsChart,
@@ -79,14 +81,7 @@ export function PrivacyFlowsSection({
           </>
         ) : (
           <>
-            <RadioGroup
-              name="privacyFlowsMetric"
-              value={metric}
-              onValueChange={(value) => setMetric(value as FlowsMetric)}
-            >
-              <RadioGroupItem value="count">Count</RadioGroupItem>
-              <RadioGroupItem value="value">USD</RadioGroupItem>
-            </RadioGroup>
+            <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
             <RadioGroup
               name="privacyFlowsScale"
               value={scale}

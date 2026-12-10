@@ -1,6 +1,6 @@
 Cloaked is a wallet that gives the user a fresh receiving address for every payment and shows them all as one account. Payers use the user's name, like ltwobeat.clkd.eth, and each lookup returns a new address. Outsiders see separate payments, while Cloaked sees all of them.
 
-The user trusts Cloaked, which holds a key that sees all their addresses, runs the closed-source app and submits every send. The user's funds sit in addresses that only they control, and an open recovery tool exports their keys without Cloaked.
+The user trusts Cloaked, which holds a key that sees all their addresses, runs the closed-source app and submits every send. Only the user's keys control their addresses, and the hosted vault that holds those keys can change at any visit. An open recovery tool exports the keys without Cloaked.
 
 ### Keys
 

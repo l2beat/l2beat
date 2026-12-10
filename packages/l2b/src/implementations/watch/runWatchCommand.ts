@@ -14,7 +14,7 @@ import {
   watchDiffToMarkdown,
 } from '@l2beat/discovery'
 import { HttpClient } from '@l2beat/shared'
-import { assert, formatJson } from '@l2beat/shared-pure'
+import { assert, toPrettyJson } from '@l2beat/shared-pure'
 import chalk from 'chalk'
 import { writeFileSync } from 'fs'
 import path from 'path'
@@ -81,7 +81,7 @@ export async function runWatchCommand(
 
   writeFileSync(
     watchedPath,
-    formatJson({
+    toPrettyJson({
       timestamp: run.timestamp,
       configHash: run.configHash,
       values: accepted,

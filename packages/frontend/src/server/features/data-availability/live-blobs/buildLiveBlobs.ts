@@ -6,7 +6,7 @@ import type {
   LivePostedRecord,
   LiveSlotRange,
 } from '@l2beat/database'
-import { slotAt } from '@l2beat/shared-pure'
+import { blobFeeEth, slotAt } from '@l2beat/shared-pure'
 import type {
   LiveBlobs,
   LiveBlock,
@@ -40,6 +40,7 @@ export interface LiveBlobsRows {
   posted: LivePostedRecord[]
   buckets: LiveBucketRecord[]
   pulse: LiveBlockBucketRecord[]
+  ethPriceUsd: number | undefined
 }
 
 /**
@@ -74,6 +75,7 @@ export function buildLiveBlobs(
       pulse: pulseOf(rows.pulse, head),
       ...postedWithBuckets(rows, head),
     },
+    ethPriceUsd: rows.ethPriceUsd,
   }
 }
 
@@ -116,6 +118,8 @@ function toLiveBlock(
     status: 'proposed',
     blockNumber: block.blockNumber,
     hash: block.hash,
+    blobCostEth:
+      block.blobBaseFee === null ? null : blobFeeEth(block.blobBaseFee),
     batches: batches.map((batch) => ({
       projectId: batch.projectId,
       blobs: batch.blobs,

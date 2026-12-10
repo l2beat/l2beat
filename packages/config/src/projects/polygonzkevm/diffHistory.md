@@ -1,3 +1,99 @@
+Generated with discovered.json: 0x1c9e632b20bf680f71cf57feb37b15cab7ceb7b5
+
+# Diff at Mon, 07 Dec 2026 10:11:26 GMT:
+
+- id: 979b53f3
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796303887
+- current timestamp: 1796303887
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796303887 (main branch discovery), not current.
+
+```diff
+    contract daiBridge (eth:0x4A27aC91c5cD3768F140ECabDe3FC2B2d92eDb98) [N/A] {
+    +++ description: Custom Bridge escrow for DAI bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract usdcBridge (eth:0x70E70e58ed7B1Cec0D8ef7464072ED8A52d755eB) [N/A] {
+    +++ description: Custom Bridge escrow for USDC bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract wstETHBridge (eth:0xf0CDE1E7F0FAD79771cd526b1Eb0A12F69582C01) [N/A] {
+    +++ description: Custom Bridge escrow for wstETH bridged to PolygonZkEVM allowing for a custom L2 tokens contract.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Polygon zkEVM Multisig (eth:0xf694C9e3a34f5Fa48b6f3a0Ff186C1c6c4FcE904) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x31834e18f12e0c5da3afd22ad09d052205f6dd4b
+
+# Diff at Thu, 03 Dec 2026 13:30:21 GMT:
+
+- id: 01d3d910
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@346073d66f04ed36382ddd93b601928808fc14f4 block: 1767608184
+- current timestamp: 1796303887
+
+## Description
+
+The aggchainManager (PolygonAdminMultisig) replaced the only aggchainSigner with a new EOA. The threshold stays 1 of 1. This key alone signs the state transitions of the archived chain, pessimistic proofs only bound what it can withdraw from the shared bridge. No state transition has been settled with the new signer.
+
+## Watched changes
+
+```diff
+    contract AggchainECDSAMultisig (eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987) [polygon-cdk/AggchainECDSAMultisig] {
+    +++ description: System contract defining the polygon zkEVM Aggchain logic. It only enforces bridge accounting (pessimistic) proofs to protect the shared bridge while the Aggchain state transitions are not proven. They must instead be signed by 1 aggchainSigner(s).
++++ severity: HIGH
+      values.aggchainMultisigHash:
+-        "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3"
++        "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c"
+      values.aggchainSigners.0:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+      values.getAggchainMultisigHash:
+-        "0xc0dac73cba4ff88501dbcab20fea961458322f918942474c014269419567e2c3"
++        "0x0d9e7ace57bf974387c3bf723aff3f9ddbdb52a90ccfe8b34ead0dc8d4f4b88c"
+      values.getAggchainSignerInfos.0.addr:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+      values.getAggchainSigners.0:
+-        "eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A"
++        "eth:0x20b4DF440e25794C48862341d5a13342f8f1358b"
+    }
+```
+
+```diff
+    EOA (eth:0xD6f0FEEaAB8EAc205b182D51AE05B588a132Be5A) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0x519E42c24163192Dca44CD3fBDCEBF6be9130987","description":"sign state transitions (replaces state validation for this aggchain).","role":".aggchainSigners"}]
+    }
+```
+
 Generated with discovered.json: 0xd316a9db5756bee777832d253adbecf8b1a6ee95
 
 # Diff at Thu, 01 Oct 2026 12:51:36 GMT:
