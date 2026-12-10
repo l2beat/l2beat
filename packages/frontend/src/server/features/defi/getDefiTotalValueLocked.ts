@@ -1,13 +1,12 @@
 import type { Project } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
+import {
+  getLatestDefiTvlRange,
+  type LatestDefiTvl,
+  pickLatestDefiTvl,
+  UnixTime,
+} from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
-import { optionToRange } from '~/utils/range/range'
-
-export interface LatestTotalValueLocked {
-  valueUsd: number
-  timestamp: number
-}
 
 /** The latest TVL of each project with a TVL source, in USD. */
 export async function getTotalValueLockedByProject(
@@ -22,7 +21,7 @@ export async function getTotalValueLockedByProject(
 /** The latest TVL of each project with a TVL source, with its time. */
 export async function getLatestTotalValueLocked(
   projects: Pick<Project<'defiInfo'>, 'id' | 'defiInfo'>[],
-): Promise<Map<string, LatestTotalValueLocked>> {
+): Promise<Map<string, LatestDefiTvl>> {
   const l2beatIds = projects
     .filter((project) => project.defiInfo.tvl?.source === 'l2beat')
     .map((project) => project.id)
@@ -56,7 +55,7 @@ export async function getLatestTotalValueLocked(
   const [l2beatValues, externalValues] = await Promise.all([
     getDb().tvsTokenValue.getSummedByProjectForRanges(
       l2beatIds,
-      [optionToRange('3d')],
+      [getLatestDefiTvlRange()],
       {
         excludeAssociatedTokens: false,
         excludeRwaRestrictedTokens: false,
@@ -64,26 +63,9 @@ export async function getLatestTotalValueLocked(
     ),
     getDb().defiTvl.getLatestByProjects(externalIds),
   ])
-
-  const tvlByProject = new Map<string, LatestTotalValueLocked>()
-  // Oldest first, so each project ends on its latest value
-  for (const row of l2beatValues) {
-    tvlByProject.set(row.project, {
-      valueUsd: row.value,
-      timestamp: row.timestamp,
-    })
-  }
-  const freshnessCutoff = UnixTime.now() - 3 * UnixTime.DAY
-  for (const row of externalValues) {
-    if (
-      row.timestamp >= freshnessCutoff &&
-      row.chainCount === externalChainCountByProject.get(row.projectId)
-    ) {
-      tvlByProject.set(row.projectId, {
-        valueUsd: row.valueUsd,
-        timestamp: row.timestamp,
-      })
-    }
-  }
-  return tvlByProject
+  return pickLatestDefiTvl(
+    l2beatValues,
+    externalValues,
+    externalChainCountByProject,
+  )
 }
