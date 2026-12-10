@@ -7,7 +7,6 @@ import {
 } from 'react'
 import { Checkbox } from '~/components/core/Checkbox'
 import { DashedButton } from '~/components/core/DashedButton'
-import { CustomLink } from '~/components/link/CustomLink'
 import { CheckIcon } from '~/icons/Check'
 import { ChevronIcon } from '~/icons/Chevron'
 import { CloseIcon } from '~/icons/Close'
@@ -161,13 +160,12 @@ export function FrameBuilder({
             >
               {verdict.mempool.reason}
               {!verdict.mempool.relayed &&
-                ' It can still reach a block through a private mempool.'}{' '}
-              <CustomLink href="#mempool">See rules below</CustomLink>
+                ' It can still reach a block through a private mempool.'}
             </VerdictLine>
           )}
           <p className="border-divider border-t pt-3 text-paragraph-13 text-secondary">
             Assumes every proof holds and every VERIFY frame approves what its
-            flags allow.
+            flags allow. Full mempool rules are covered further down.
           </p>
         </div>
       </div>
