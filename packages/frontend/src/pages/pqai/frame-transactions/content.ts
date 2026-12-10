@@ -44,7 +44,7 @@ export const FIELDS_INTRO =
   'Moving validation into frames reshapes the transaction envelope itself. The hardcoded ECDSA signature (`y_parity`, `r`, `s`) disappears, `sender` becomes an explicit field (since nodes can no longer recover it from an ECDSA signature), and execution calls move into the `frames` list.'
 
 export const EXAMPLES_INTRO =
-  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running before gas is paid), while plain rows run during **execution**.'
+  'Each example below lists its frames in run order. Shaded rows belong to the **validation prefix** (running until payment is approved), while plain rows run during **execution**.'
 
 export const BUILDER_INTRO =
   'Start from any example below, then reorder frames, change modes, or toggle flags to test EIP-8141’s validity rules against the stricter public mempool rules.'
@@ -156,7 +156,7 @@ export const MODES: ModeInfo[] = [
     mode: 'VERIFY',
     value: 1,
     caller: 'Entry point',
-    does: 'Runs validation code (read-only) and calls `APPROVE` to authorize execution from the sender, designate a gas payer, or both.',
+    does: 'Runs validation code (read-only) and executes the `APPROVE` opcode to authorize execution from the sender, designate a gas payer, or both.',
     onFailure: 'Transaction invalid',
   },
   {
@@ -201,7 +201,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
   },
   {
     title: 'Approval',
-    body: '`VERIFY` frames check claims and call `APPROVE`. Once payment is approved, the payer is charged the maximum fee up front.',
+    body: '`VERIFY` frames check claims and execute the `APPROVE` opcode to authorize execution, gas payment, or both. Once payment is approved, the payer is charged the maximum fee up front.',
   },
   {
     title: 'Execution',
@@ -276,7 +276,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'EOA transfer',
     frames: [SIGNATURE_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'When an account has no contract code, Ethereum runs built-in **default code** that calls `APPROVE` if a valid secp256k1 claim exists for the sender’s address. This lets existing EOAs send frame transactions without deploying a wallet contract, though they remain on secp256k1.',
+      'When an account has no contract code, Ethereum runs built-in **default code** that executes the `APPROVE` opcode if a valid secp256k1 claim exists for the sender’s address. This lets existing EOAs send frame transactions without deploying a wallet contract, though they remain on secp256k1.',
     mempool: 'Relayed.',
   },
   {
@@ -285,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (leaving `msg` zero in the 64-byte claim header so it resolves to the signature hash). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, storedKey, TXPARAM(SIG_HASH)))` and calls `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively (leaving `msg` zero in the 64-byte claim header so it resolves to the signature hash). In frame 1, the account’s code checks `require(HASCLAIM(LEANSPHINCS_VERIFIER, storedKey, TXPARAM(SIG_HASH)))` and executes `APPROVE`, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
