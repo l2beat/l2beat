@@ -33,6 +33,8 @@ export interface PostQuantumProject
   href?: `/${string}`
   contracts: ProjectPostQuantumContract[]
   hasTvs: boolean
+  /** Value secured, in USD; absent when we don't track it. */
+  tvsUsd?: number
   sinceTimestamp?: number
   migratedAt?: number
 }
@@ -102,6 +104,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
 
   const entries = reviewed.map(
     ({ project, placement, postQuantum }): PostQuantumProject => {
+      const tvsUsd = tvs.projects[project.id]?.breakdown.total
       const statuses = {
         yellowWarning: project.statuses?.yellowWarning,
         redWarning: project.statuses?.redWarning,
@@ -118,20 +121,17 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         backgroundColor: getRowBackgroundColor(statuses),
         statuses,
         ...placement,
-        tabs: getPostQuantumTabs(
-          placement.category,
-          tvs.projects[project.id]?.breakdown.total,
-        ),
+        tabs: getPostQuantumTabs(placement.category, tvsUsd),
         contracts: postQuantum.contracts,
         hasTvs: !!project.tvsConfig,
+        tvsUsd,
         sinceTimestamp: postQuantum.sinceTimestamp,
         migratedAt: postQuantum.migratedAt,
       }
     },
   )
 
-  const tvsOf = (entry: PostQuantumProject) =>
-    tvs.projects[entry.id]?.breakdown.total ?? -1
+  const tvsOf = (entry: PostQuantumProject) => entry.tvsUsd ?? -1
 
   return {
     affected: entries

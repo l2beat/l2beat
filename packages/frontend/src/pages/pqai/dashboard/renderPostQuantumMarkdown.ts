@@ -1,3 +1,4 @@
+import { formatCurrency } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
   POST_QUANTUM_BN254_ADVISORY,
@@ -20,6 +21,7 @@ import {
   POST_QUANTUM_DESCRIPTION,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
+  POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
   POST_QUANTUM_TVS_DISCLAIMER,
 } from './postQuantumConstants'
 
@@ -61,7 +63,7 @@ export function renderPostQuantumMarkdown(
     '',
     `${POST_QUANTUM_TVS_DISCLAIMER}.`,
     '',
-    'Projects are listed by value secured, highest first. A project appears here only after its contracts were reviewed.',
+    `Projects are listed by value secured (TVS), highest first. ${POST_QUANTUM_PROJECT_TVS_DISCLAIMER}. A project appears here only after its contracts were reviewed.`,
     '',
     `${POST_QUANTUM_BN254_ADVISORY.text} Source: ${POST_QUANTUM_BN254_ADVISORY.url}`,
   ]
@@ -109,6 +111,8 @@ export function renderPostQuantumMarkdown(
         `#### ${projectLink(project)}`,
         '',
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
+        '',
+        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : formatCurrency(project.tvsUsd, 'usd')}`,
         '',
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         '',

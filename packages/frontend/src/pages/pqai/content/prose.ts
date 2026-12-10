@@ -81,6 +81,18 @@ export const THREAT_MAP: ThreatRow[] = [
       'Add a hash-based signer (such as leanSPHINCS via frame transactions) alongside passkeys.',
   },
   {
+    id: 'threat-p384',
+    primitive: 'P-384 (TEE attestations)',
+    tier: 'quantum',
+    statusLabel: 'Algebraic curve',
+    whereUsed:
+      'AWS Nitro enclave attestations verified onchain',
+    whatBreaks:
+      'Faces the same algebraic discrete-logarithm exposure as secp256k1. An attestation is signed with P-384 keys, so a forged signature would pass off code that never ran in an approved enclave.',
+    replacement:
+      'The signing keys belong to the enclave vendor, so a fix needs the vendor to sign attestations with a post-quantum scheme and the contracts to verify it.',
+  },
+  {
     id: 'threat-kzg',
     primitive: 'KZG (BLS12-381)',
     tier: 'quantum',
@@ -118,8 +130,8 @@ export const THREAT_MAP: ThreatRow[] = [
 
 /**
  * The threat map row that covers each of the dashboard's cryptography tags,
- * which link to it. A tag without a row of its own (P-384, the STARK curve,
- * Ed25519) is left out and stays plain.
+ * which link to it. A tag without a row of its own (the STARK curve, Ed25519)
+ * is left out and stays plain.
  */
 export const THREAT_ROW_BY_PRIMITIVE: Partial<
   Record<PostQuantumPrimitive, string>
@@ -127,6 +139,7 @@ export const THREAT_ROW_BY_PRIMITIVE: Partial<
   BN254: 'threat-bn254',
   ECDSA: 'threat-secp256k1',
   'P-256': 'threat-p256',
+  'P-384': 'threat-p384',
   KZG: 'threat-kzg',
   'BLS12-381': 'threat-bls12-381',
 }

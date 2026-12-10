@@ -9,6 +9,7 @@ import { cn } from '~/utils/cn'
 import {
   POST_QUANTUM_KIND_COLORS,
   POST_QUANTUM_KIND_COLORS_CLASS,
+  POST_QUANTUM_KIND_TEXT_COLORS,
 } from '../postQuantumConstants'
 
 /** The count of a project's contracts of one kind, as a pill in the legend's
@@ -32,10 +33,12 @@ export function PostQuantumContractsCell({
         className={cn(
           'mx-auto flex h-5 w-fit min-w-10 items-center justify-center rounded-full px-2.5 md:h-6',
           POST_QUANTUM_KIND_COLORS_CLASS,
-          // Black reads on all three fills in both themes.
-          'font-bold font-mono text-black text-xs md:text-sm',
+          'font-bold font-mono text-xs md:text-sm',
         )}
-        style={{ background: POST_QUANTUM_KIND_COLORS[kind] }}
+        style={{
+          background: POST_QUANTUM_KIND_COLORS[kind],
+          color: POST_QUANTUM_KIND_TEXT_COLORS[kind],
+        }}
       >
         {group.count}
         {redeploy && '+'}

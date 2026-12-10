@@ -1,7 +1,7 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
+import { formatCurrency } from '@l2beat/shared-pure'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
 import { badgeVariants } from '~/components/badge/Badge'
-import { getStageBadgeClassName } from '~/components/badge/StageBadge'
 import { Callout } from '~/components/Callout'
 import {
   Tooltip,
@@ -13,6 +13,7 @@ import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { TableLink } from '~/components/table/TableLink'
+import { EM_DASH } from '~/consts/characters'
 import { useTable } from '~/hooks/useTable'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
@@ -26,13 +27,14 @@ import {
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
+  POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
 } from '../postQuantumConstants'
 import { PostQuantumContractsCell } from './PostQuantumContractsCell'
 
 const columnHelper = createColumnHelper<PostQuantumEntry>()
 
-// The server sorts by value secured and the value itself is not shown, so the
-// table keeps that order: no column sorts.
+// The server sorts by value secured, and the table keeps that order: no
+// column sorts.
 const columns = [
   ...getCommonProjectColumns(columnHelper, (entry) => entry.href),
   columnHelper.accessor('name', {
@@ -58,6 +60,12 @@ const columns = [
     id: 'type',
     header: 'Type',
     cell: (ctx) => POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
+  }),
+  columnHelper.display({
+    id: 'tvs',
+    header: 'TVS',
+    meta: { align: 'right' },
+    cell: (ctx) => <TvsCell tvsUsd={ctx.row.original.tvsUsd} />,
   }),
   columnHelper.display({
     id: 'cryptography',
@@ -135,9 +143,28 @@ export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
   return <BasicTable table={table} />
 }
 
+/** A project's value secured. Every value carries the caveat that not all of
+ *  it is at risk, since the figure alone reads as the amount exposed. */
+function TvsCell({ tvsUsd }: { tvsUsd: number | undefined }) {
+  if (tvsUsd === undefined) {
+    return <span className="text-secondary text-xs">{EM_DASH}</span>
+  }
+  return (
+    <Tooltip>
+      <TooltipTrigger className="font-medium">
+        {formatCurrency(tvsUsd, 'usd')}
+      </TooltipTrigger>
+      <TooltipContent className="max-w-[320px]">
+        {POST_QUANTUM_PROJECT_TVS_DISCLAIMER}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
 /** The tag, with what it stands for in the tooltip, linked to its row of the
- *  article's threat map when it has one. BN254 takes the Stage 1
- *  yellow, and its tooltip sets the advisory apart from the explanation. */
+ *  article's threat map when it has one. The colours are the threat map's:
+ *  red for BN254, insecure already, and yellow for the rest. BN254's tooltip
+ *  sets the advisory apart from the explanation. */
 function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
   const isBn254 = primitive === 'BN254'
   const threatRow = THREAT_ROW_BY_PRIMITIVE[primitive]
@@ -157,11 +184,10 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
         className={cn(
           isBn254
             ? [
-                badgeVariants({ size: 'small' }),
-                getStageBadgeClassName('Stage 1'),
-                'inline-flex items-center gap-1 font-bold',
+                badgeVariants({ type: 'error', size: 'small' }),
+                'inline-flex items-center gap-1 border border-negative font-bold',
               ]
-            : badgeVariants({ type: 'gray', size: 'small' }),
+            : badgeVariants({ type: 'warning', size: 'small' }),
         )}
       >
         {threatRow ? <a href={`#${threatRow}`}>{label}</a> : label}

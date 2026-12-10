@@ -47,20 +47,29 @@ export const POST_QUANTUM_KIND_LABELS = {
   safe: 'Safes',
 } as const
 
-/** The dark theme keeps the status red and green, and the chart lime for
- *  Safes, which are upgradeable too. The light theme takes brighter ones than
- *  its status colours, which look dull as fills. Set by the class below. */
+/** Red against green, chosen so that readers with red-green colour blindness
+ *  can tell them apart too: the red is dark, the green leans to teal, and
+ *  Safes, which are upgradeable as well, take a light mint. A plain red and
+ *  green of similar lightness look the same to them. Set by the class below. */
 export const POST_QUANTUM_KIND_COLORS = {
   notUpgradeable: 'var(--post-quantum-redeploy)',
   upgradeable: 'var(--post-quantum-no-redeploy)',
   safe: 'var(--post-quantum-safe)',
 } as const
 
+/** The colour of a figure written on the fill above. */
+export const POST_QUANTUM_KIND_TEXT_COLORS = {
+  notUpgradeable: 'var(--post-quantum-redeploy-text)',
+  upgradeable: '#000',
+  safe: '#000',
+} as const
+
 /** Goes on an ancestor of whatever uses the colours above. */
 export const POST_QUANTUM_KIND_COLORS_CLASS = [
-  '[--post-quantum-redeploy:#f02d2d] dark:[--post-quantum-redeploy:var(--negative)]',
-  '[--post-quantum-no-redeploy:#0bab3a] dark:[--post-quantum-no-redeploy:var(--positive)]',
-  '[--post-quantum-safe:#0ce97e] dark:[--post-quantum-safe:var(--chart-lime)]',
+  '[--post-quantum-redeploy:#d70000] dark:[--post-quantum-redeploy:var(--negative)]',
+  '[--post-quantum-redeploy-text:#fff] dark:[--post-quantum-redeploy-text:#000]',
+  '[--post-quantum-no-redeploy:#00a087] dark:[--post-quantum-no-redeploy:#00b89c]',
+  '[--post-quantum-safe:#8ff0c8] dark:[--post-quantum-safe:#a5f5d5]',
 ].join(' ')
 
 export const POST_QUANTUM_KIND_TOOLTIPS = {
@@ -73,6 +82,10 @@ export const POST_QUANTUM_KIND_TOOLTIPS = {
 
 export const POST_QUANTUM_TVS_DISCLAIMER =
   'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'
+
+/** On every value in the table's TVS column, and on the markdown page. */
+export const POST_QUANTUM_PROJECT_TVS_DISCLAIMER =
+  'TVS by a project is not necessarily fully exploitable by a quantum attacker'
 
 /** What kind of project it is: decides its page and its Type in the table. */
 export const POST_QUANTUM_CATEGORIES = [

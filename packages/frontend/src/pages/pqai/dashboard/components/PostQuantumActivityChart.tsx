@@ -79,7 +79,7 @@ export function PostQuantumActivityChart({
         isPlaceholderData={false}
         milestones={MILESTONES}
         clickableMilestones
-        className="mt-auto lg:h-[300px] lg:min-h-[300px] 2xl:h-[300px] 2xl:min-h-[300px]"
+        className="mt-auto"
       >
         <TimeSeriesChart
           data={rows}

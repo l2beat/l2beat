@@ -34,6 +34,7 @@ export interface PostQuantumEntry
       | 'statuses'
       | 'href'
       | 'category'
+      | 'tvsUsd'
     >,
     FilterableEntry {
   primitives: PostQuantumPrimitive[]
@@ -136,6 +137,7 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     statuses: project.statuses,
     href: project.href,
     category: project.category,
+    tvsUsd: project.tvsUsd,
     primitives,
     filterable: primitives.map((value) => ({ id: 'cryptography', value })),
     notUpgradeable: toGroup(project.contracts, 'notUpgradeable'),
