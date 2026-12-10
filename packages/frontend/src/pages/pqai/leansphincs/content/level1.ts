@@ -102,7 +102,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'EIP-8141 itself does not spell out leanSPHINCS’s math. Instead, it pins leanVM’s `crates/lean_sphincs` crate at a specific commit, so updating the scheme means moving that pin. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is a draft scheduled for Hegotá (the upgrade after Glamsterdam), whose final scope core developers plan to ratify on December 17, 2026. On December 8, core developers accelerated the leanSPHINCS parameter freeze to December 11, 2026, so signature size and gas figures can still shift.',
+      text: 'EIP-8141 itself does not spell out leanSPHINCS’s math. Instead, it pins leanVM’s `crates/lean_sphincs` crate at a specific commit, so updating the scheme means moving that pin. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for Hegotá, whose final execution-layer scope core developers plan to ratify on December 17, 2026. On December 9, researchers published a newer 5,646-byte execution-layer candidate in [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/1758c48) with 36-byte public keys, 143-bit security, and key limits of 340,000 standard or 32,610,000 automated signatures, now under audit ahead of the December 11 parameter freeze, so signature size and gas figures will update once EIP-8141 moves its pin.',
     },
     { kind: 'heading', text: 'What is formally proved' },
     {

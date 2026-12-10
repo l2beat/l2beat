@@ -539,7 +539,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'Each leanSPHINCS key is specified for at most $2^{30}$ distinct signatures, and neither Ethereum nor leanVM enforces this limit onchain.',
+    body: 'EIP-8141’s pinned draft specifies at most $2^{30}$ distinct signatures per leanSPHINCS key, while the new 5,646-byte candidate sets limits of 340,000 for standard users and 32,610,000 for automated users. Neither Ethereum nor leanVM enforces this limit onchain.',
   },
 ]
 
@@ -717,7 +717,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: 'Candidate under audit, freeze Dec 11',
-    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 143-bit security proved in Lean 4, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
+    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 36-byte public keys, 143-bit security proved in Lean 4, key limits of 340,000 signatures for standard users and 32,610,000 for automated users, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
     sources: [
       pr(12826),
       {
@@ -731,7 +731,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'EOA key retirement',
     status: 'EIP-7851 chosen for devnet-0',
-    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Ratification to reverse EIP-7851’s earlier DFI is expected at ACDC #193 on December 10, while PR #12858 to ban DELEGATECALL access stays open for the next devnet.',
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Formal ratification to reverse EIP-7851’s earlier Hegotá DFI is scheduled for ACDE #251 on December 17, while PR #12858 to ban DELEGATECALL access was deferred past hegota-devnet-0.',
     sources: [
       eip(7851),
       eip(8298),
