@@ -26,6 +26,7 @@
           "eth:0xE57e5D24660d83bf8A40Ca2269d31D4A2F4F3C47",
           "eth:0x3846c3A30E62075Fa916216b35EF04B8F53931f6"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x49c74e35dec76c4aca6afd7d05d0a2b6b5f81eb5ab3a386f37c23dca62e21a3f",
         "getChainId": 1,
@@ -674,6 +675,7 @@
           "eth:0xa925fac7B26C2959b5d55173B21CAc5729372459",
           "eth:0xFa700392b4B2223356401eDb1AA51665CC4bD9A4"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x6bd5d176dc3e359b9e03bf0149c82e26ee9a80a970d54f4b7713ef1027771bec",
         "getChainId": 1,
@@ -730,6 +732,7 @@
           "eth:0xdF28907A6A272fa06333a197d7F0379A0f8f00aa",
           "eth:0xCe20135Ac0253650E28Ea14911c69F1fADD8b06f"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xefbb3ed474511543d81431a8565fcd55242d5ce18219f436039b2f151e5a7c22",
         "getChainId": 1,
@@ -766,6 +769,7 @@
           "eth:0xd757D6A02cD5af9AEF163D7eB8034f75ac22B553",
           "eth:0xbB943Cf3c5b90f2eD04F53658CCA49286601e808"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x311babe4bd563e5f43fb0eb372f00ab961cb56ed2184f54248c26fab440c3269",
         "getChainId": 1,
@@ -823,6 +827,7 @@
           "eth:0x438Df339934B6Fb9dA8E0DC6f0Ba0bca22B8A7b5",
           "eth:0x28228243eb37cd1754c85980c6F6Ce697d2a1332"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x7b7bb2c704c008bbeabe6f6474fdd366d57472d2106d6dd4a48066705e607ed6",
         "getChainId": 1,
@@ -864,6 +869,7 @@
           "eth:0x77D1124E9061d238430Df3F4311111BDf69a4CFA",
           "eth:0x79CF3eCF9Bbfd793d8Be62ED44D98d9AfA657892"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x601992af611ef8a8fceda6a206c8c3ca2aefc6d3b38faea7968180c999ae8c79",
         "getChainId": 1,

@@ -7,7 +7,7 @@ export type ChartMeta = Record<
   | {
       label: React.ReactNode
       color: string
-      legendLabel?: string
+      legendLabel?: React.ReactNode
       indicatorType: ChartDataIndicatorType
     }
   | undefined
@@ -24,6 +24,7 @@ export interface ChartProject {
 export interface ChartInteractiveLegend {
   dataKeys: string[]
   onItemClick: (dataKey: string) => void
+  onItemHover?: (dataKey: string | undefined) => void
   disableOnboarding?: boolean
 }
 

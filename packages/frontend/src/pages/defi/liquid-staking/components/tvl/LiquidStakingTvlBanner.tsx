@@ -36,10 +36,10 @@ export function LiquidStakingTvlBanner({
   rangePreset?: ChartRangeOptionValue | 'custom'
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-divider border-b px-4 py-4 md:px-6 md:py-5">
+    <div className="flex flex-col gap-4 border-divider border-b px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-5">
       {latest ? (
         <>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 md:flex-1">
             <div className="mb-1 font-medium text-label-value-12 text-secondary">
               As of {formatTimestamp(latest.timestamp, { mode: 'date' })}
             </div>
@@ -47,7 +47,7 @@ export function LiquidStakingTvlBanner({
             <LiquidSentence projects={projects} latest={latest} />
           </div>
           {(changes?.stake || changes?.supply) && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 tabular-nums">
+            <div className="grid grid-cols-2 gap-x-5 tabular-nums md:flex md:items-center">
               {changes.stake && (
                 <ChangeStat
                   label="Staked"
@@ -59,7 +59,7 @@ export function LiquidStakingTvlBanner({
                 />
               )}
               {changes.stake && changes.supply && (
-                <div className="hidden h-8 w-px bg-divider sm:block" />
+                <div className="hidden h-8 w-px bg-divider md:block" />
               )}
               {changes.supply && (
                 <ChangeStat
@@ -134,15 +134,17 @@ function LiquidSentence({
       <strong className="font-semibold text-primary">
         {formatPercent(liquid / staked)}
       </strong>{' '}
-      ({formatEthStaked(liquid)})
+      <span className="whitespace-nowrap">({formatEthStaked(liquid)})</span>
       {largest && largestEth !== undefined && (
         <>
           , led by{' '}
           <strong className="font-semibold text-primary">
             {largest.shortName ?? largest.name}
           </strong>{' '}
-          at {formatPercent(largestEth / staked)} ({formatEthStaked(largestEth)}
-          )
+          at {formatPercent(largestEth / staked)}{' '}
+          <span className="whitespace-nowrap">
+            ({formatEthStaked(largestEth)})
+          </span>
         </>
       )}
       .
@@ -160,7 +162,7 @@ function ChangeStat({
   period: string
 }) {
   return (
-    <div className="text-left sm:text-right" title={formatChangeDates(change)}>
+    <div className="text-left md:text-right" title={formatChangeDates(change)}>
       <div className="font-bold text-heading-20 text-primary leading-tight">
         <span className="whitespace-nowrap">
           {formatSigned(change.value, formatPercent)}

@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x0dbadbb0a540ee233e80467bdcf4c0dc573676bb
+
+# Diff at Mon, 07 Dec 2026 08:28:04 GMT:
+
+- id: c9eb5ee4
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1762264420
+- current timestamp: 1762264420
+
+## Description
+
+Config: the data availability committee threshold is printed as required signatures out of members. The two numbers were reversed.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1762264420 (main branch discovery), not current.
+
+```diff
+    contract PolygonDataCommittee (eth:0x9CCD205052c732Ac1Df2cf7bf8aACC0E371eE0B0) [polygon-cdk/PolygonDataCommittee] {
+    +++ description: Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5).
+      description:
+-        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 5/3)."
++        "Manages the members of the data availability committee (DAC) and the threshold for accepting commitments from them (Currently 3/5)."
+    }
+```
+
 Generated with discovered.json: 0xe498538b322b078a411b4ca5abc45e64abc273b0
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

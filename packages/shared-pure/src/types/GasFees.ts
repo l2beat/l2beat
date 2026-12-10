@@ -71,6 +71,9 @@ export const GAS_FEES_TIP_BANDS = {
   high: [1, 2.5],
 } as const
 export type GasFeesTipBand = keyof typeof GAS_FEES_TIP_BANDS
+/** The builders' fee forwarder, lower case: a transaction to it is not ordinary */
+export const GAS_FEES_FEE_FORWARDER =
+  '0xfeeeeee44046c3f61a8cc081e0918ef0de0a7ffc'
 /** Lowest first */
 export const GAS_FEES_TIP_BAND_NAMES = Object.keys(
   GAS_FEES_TIP_BANDS,

@@ -3,7 +3,8 @@ import {
   GAS_FEES_TIP_BANDS,
 } from '@l2beat/shared-pure'
 import type { TipPayers } from '~/server/features/gas-fees/tipping/toTipPayers'
-import { formatPeriod, formatShare, formatUsd } from '../../utils/format'
+import { formatUsd } from '~/utils/formatFee'
+import { formatPeriod, formatShare } from '../../utils/format'
 import { Eyebrow } from '../Eyebrow'
 import { KeySwatch, ShareBar } from '../ShareBar'
 import { TIP_BAND_STYLE } from './tipBands'

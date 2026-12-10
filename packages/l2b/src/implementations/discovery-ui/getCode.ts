@@ -1,3 +1,4 @@
+import type { ApiCodeResponse } from '@l2beat/discoui/api-types'
 import {
   type ConfigReader,
   type EntryParameters,
@@ -8,15 +9,19 @@ import { existsSync, readFileSync } from 'fs'
 import { compareFiles, getCodePaths } from '../discovery/getCodePaths'
 import type { FlatSourceClient } from './diffovery/FlatSourceClient'
 import { splitSolidityDeclarations } from './solidityDeclarations'
-import type { ApiCodeDeclarationsResponse, ApiCodeResponse } from './types'
+
+// The flattened sources of an entry, before toCodeDeclarations splits them
+// into the segments the code panel receives.
+export interface FlatCode {
+  entryName: string | undefined
+  sources: { name: string; code: string }[]
+}
 
 // Splits every flattened source into selectable top-level declarations while
 // keeping the bytes intact (see splitSolidityDeclarations). A source that fails
 // to parse (e.g. unverified or non-Solidity) falls back to a single unnamed
 // segment so the code view still renders the original text.
-export function toCodeDeclarations(
-  code: ApiCodeResponse,
-): ApiCodeDeclarationsResponse {
+export function toCodeDeclarations(code: FlatCode): ApiCodeResponse {
   return {
     entryName: code.entryName,
     sources: code.sources.map((source) => {
@@ -100,7 +105,7 @@ export async function getCodeFromEtherscan(
   project: string,
   address: ChainSpecificAddress,
   flatSourceClient: FlatSourceClient,
-): Promise<ApiCodeResponse> {
+): Promise<FlatCode> {
   const entry = configReader
     .readDiscoveryWithReferences(project)
     .map((d) => d.entries.find((x) => x.address === address))
@@ -147,7 +152,7 @@ export function getCodeFromDisk(
   configReader: ConfigReader,
   project: string,
   address: ChainSpecificAddress,
-): ApiCodeResponse {
+): FlatCode {
   const { entryName, codePaths } = getCodePaths(configReader, project, address)
 
   if (!isFlatCodeCurrent(configReader, project, address, codePaths)) {
@@ -168,8 +173,8 @@ export function getCodeFromDisk(
 export function getAllCode(
   configReader: ConfigReader,
   project: string,
-): Record<string, ApiCodeResponse> {
-  const result: Record<string, ApiCodeResponse> = {}
+): Record<string, FlatCode> {
+  const result: Record<string, FlatCode> = {}
   const discoveries = configReader.readDiscoveryWithReferences(project)
 
   // Get all unique addresses across all chains

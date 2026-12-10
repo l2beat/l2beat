@@ -40,6 +40,7 @@ import {
   renderPrivacyAdversaries,
   renderPrivacyAdvice,
   renderPrivacyAssetsBreakdown,
+  renderPrivacyExitWindow,
 } from './renderPrivacySections'
 import {
   pointToHtmlPage,
@@ -332,6 +333,7 @@ const SECTION_BODIES: { [T in SectionType]: SectionBody<SectionProps<T>> } = {
   PrivacyAssetsBreakdownSection: renderPrivacyAssetsBreakdown,
   PrivacyFlowsSection: pointToHtmlPage('The interactive flows chart is shown'),
   PrivacyAdviceSection: renderPrivacyAdvice,
+  PrivacyExitWindowSection: renderPrivacyExitWindow,
   ProgramHashesSection: renderProgramHashes,
   ThroughputSection: renderThroughputSection,
   TrustedSetupSection: renderTrustedSetups,
@@ -386,7 +388,10 @@ function renderDependency(dependency: DefiDependency) {
 
 function renderMilestone(milestone: Milestone) {
   const date = milestone.date.slice(0, 'YYYY-MM-DD'.length)
-  const kind = milestone.type === 'incident' ? ' (incident)' : ''
+  const kind =
+    milestone.type === 'incident' || milestone.type === 'disclosure'
+      ? ` (${milestone.type})`
+      : ''
   const description = milestone.description ? ` ${milestone.description}` : ''
   return `${date}${kind}: ${link(milestone.title, milestone.url)}.${description}`
 }

@@ -8,6 +8,7 @@ import {
   INTEGRATE_CROPS_PATH,
   SUBMIT_PROTOCOL_PATH,
 } from '~/pages/garden/paths'
+import { GAS_FEES_PATH, OVERPAY_PATH } from '~/pages/gas-fees/paths'
 import { getChainProjects } from './features/chains/getChainProjects'
 import { isListedDefiProject } from './features/defi/isListedDefiProject'
 import { ps } from './projects'
@@ -45,6 +46,7 @@ export const STATIC_PAGE_PATHS = [
   '/interop/intent-bridges',
   '/privacy/summary',
   '/privacy/archived',
+  '/privacy/bn254-flows',
   '/projects/ethereum',
   '/zk-catalog',
   '/governance',
@@ -76,7 +78,7 @@ export async function getPages(): Promise<Page[]> {
     paths.push('/blobs')
   }
   if (env.CLIENT_SIDE_GAS_FEES_PAGE) {
-    paths.push('/gas-fees')
+    paths.push(GAS_FEES_PATH, OVERPAY_PATH)
   }
   if (env.CLIENT_SIDE_OSSIFICATION_ENABLED) {
     paths.push('/ossification')

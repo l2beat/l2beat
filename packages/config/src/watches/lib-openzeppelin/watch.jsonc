@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "OpenZeppelin/openzeppelin-contracts",
+        "branch": "master",
+        "path": "audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

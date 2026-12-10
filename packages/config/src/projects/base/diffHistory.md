@@ -1,4 +1,130 @@
+Generated with discovered.json: 0x703284350fa34d1482c17b0ea70428f1d1b310c1
+
+# Diff at Mon, 07 Dec 2026 10:10:22 GMT:
+
+- id: adf5423b
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1793954518
+- current timestamp: 1793954518
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793954518 (main branch discovery), not current.
+
+```diff
+    contract Base Multisig 1 (eth:0x14536667Cd30e52C0b458BaACcB9faDA7046E056) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x1fb8cdFc6831fc866Ed9C51aF8817Da5c287aDD3) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract TEEVerifier (eth:0x1FbA0C57b07Af804A9717e51dec9CC27FBC12228) [base/TEEVerifier] {
+    +++ description: Stateless verifier of TEE proofs. Recovers an ECDSA signature over the journal and checks that the signer is registered in the eth:0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA with the expected enclave image hash. Can be permanently nullified.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Base Security Council (eth:0x20AcF55A3DCfe07fC4cecaCFa1628F788EC8A4Dd) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract NitroValidator (eth:0x47C1ab20fac92c789d9e5708D06641c79b03C460) [base/NitroValidator] {
+    +++ description: Onchain validator of AWS Nitro Enclave attestation documents.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Base Governance Multisig (eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Base Coordinator Multisig (eth:0x9855054731540A48b28990B63DcF4f33d8AE46A1) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SkyLink Bridge (eth:0xA5874756416Fa632257eEA380CAbd2E87cED352A) [maker/SkyLinkBridge] {
+    +++ description: Custom bridge for USDS and sUSDS managed by Sky governance.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract SP1Verifier (eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A) [succinct/SP1Verifier] {
+    +++ description: Verifier contract for SP1 proofs (v6.1.0).
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract P384Verifier (eth:0xe0aa6868e14300355001130C6DC29f2f4467D86c) [base/P384Verifier] {
+    +++ description: Stateless verifier of P-384 ECDSA signatures.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
 Generated with discovered.json: 0x9288384fcb3f168921d8cd0b327f6a8023eaa99d
+
+# Diff at Thu, 03 Dec 2026 12:03:35 GMT:
+
+- id: 4a946dad
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299415
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     base/contracts:audits/README.md: {"sha":"cd331d0d61785a18acb76f1efa0c8b3382f5b0b7","size":2883}
++     base/contracts:audits/cantina_coinbase_200ms_blocks_oct2026.pdf: {"sha":"2f6ea4ede40b2c92da6f28d9767407ee73e9ad68","size":124029}
++     base/contracts:audits/cantina_coinbase_aggregateverifier_apr2026.pdf: {"sha":"db2acee5b3c076e8dc6bd3208a1caafe2fbbf038","size":502454}
++     base/contracts:audits/cantina_coinbase_cobalt_sep2026.pdf: {"sha":"a96d00b4e64739dbacd9292da5ee4b11e0cc301c","size":431837}
++     base/contracts:audits/cantina_coinbase_dynamic_upgrades_sep2026.pdf: {"sha":"521f8c9b543117950d63eedccc7206288dd8dded","size":166177}
++     base/contracts:audits/cantina_coinbase_multiproof_mar2026.pdf: {"sha":"5debd6359385caa44a6736a0925d88e6e1caaa10","size":540781}
++     base/contracts:audits/cantina_coinbase_nitro_enclave_apr2026.pdf: {"sha":"010b49cd26badb74e4741218fa2e264c9a532429","size":483158}
++     base/contracts:audits/cantina_coinbase_nitro_enclave_mar2026.pdf: {"sha":"fe676717e4039918415697679d720328e08bde6f","size":502376}
++     base/contracts:audits/cantina_coinbase_proof_contracts_update_jun2026.pdf: {"sha":"1bc31958f35a185f95ac923c67d3bdcbb770e3df","size":463827}
+    }
+```
 
 # Diff at Fri, 06 Nov 2026 19:44:58 GMT:
 

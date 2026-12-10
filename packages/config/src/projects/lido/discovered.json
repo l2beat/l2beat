@@ -1,7 +1,7 @@
 {
   "name": "lido",
-  "timestamp": 1795457619,
-  "configHash": "0xd81215717c1ebb70bed962324cfdbf257203ad4552b6e7e33d4f0e40d2853200",
+  "timestamp": 1796160599,
+  "configHash": "0xcf728eb1482e741f68de320b6abcce23dfcb2ceecd1ecca255d99753d084b2af",
   "entries": [
     {
       "address": "eth:0x0000000000000000000000000000000000000001",
@@ -24,8 +24,8 @@
       "sinceBlock": 11052984,
       "values": {
         "$immutable": true,
-        "get_deposit_count": "0x7d91270000000000",
-        "get_deposit_root": "0x725203a80150280d09f6a42569f069060753cf1bfbf3363e0e133fdd094a466c"
+        "get_deposit_count": "0x209c270000000000",
+        "get_deposit_root": "0x017f7cda119fda5909daeeb2512acda96e11262a768c31aa768ef40d9897e7d9"
       },
       "implementationNames": {
         "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa": "DepositContract"
@@ -122,6 +122,7 @@
       "sinceBlock": 25881969,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0xA4512893C5B8BCD8E7AE1cAa56b8402951720D14",
         "getPendingDelegate": {
@@ -331,9 +332,9 @@
         "GENESIS_TIME": 1606824023,
         "getConsensusContract": "eth:0x7FaDB6358950c5fAA66Cb5EB8eE5147De3df355a",
         "getConsensusReport": {
-          "hash": "0x11f719d36ddeafb072f33eddfa29c037f5edb878224bbc058a021c3667b5467b",
-          "refSlot": 15719039,
-          "processingDeadlineTime": 1795469771,
+          "hash": "0x1877f28bf89f0ab06c4e9d2e45227ef81a6a470c975d391236b2931903346e54",
+          "refSlot": 15776639,
+          "processingDeadlineTime": 1796160971,
           "processingStarted": true
         },
         "getConsensusVersion": 5,
@@ -347,16 +348,16 @@
         },
         "getMaxValidatorsPerReport": 600,
         "getProcessingState": {
-          "currentFrameRefSlot": 15719039,
-          "processingDeadlineTime": 1795469771,
-          "dataHash": "0x11f719d36ddeafb072f33eddfa29c037f5edb878224bbc058a021c3667b5467b",
+          "currentFrameRefSlot": 15776639,
+          "processingDeadlineTime": 1796160971,
+          "dataHash": "0x1877f28bf89f0ab06c4e9d2e45227ef81a6a470c975d391236b2931903346e54",
           "dataSubmitted": true,
           "dataFormat": 2,
           "requestsCount": 0,
           "requestsSubmitted": 0
         },
         "getResumeSinceTimestamp": 1684163759,
-        "getTotalRequestsProcessed": 154902,
+        "getTotalRequestsProcessed": 156561,
         "isPaused": false,
         "MANAGE_CONSENSUS_CONTRACT_ROLE": "0x04a0afbbd09d5ad397fc858789da4f8edd59f5ca5098d70faa490babee945c3b",
         "MANAGE_CONSENSUS_VERSION_ROLE": "0xc31b1e4b732c5173dc51d519dfa432bad95550ecc4b0f9a61c2a558a2a8e4341",
@@ -536,7 +537,7 @@
         "distributionDataHistoryCount": 0,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311",
-        "pendingSharesToDistribute": 7524674801497128,
+        "pendingSharesToDistribute": "16154790460444575",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x4e939B8c69e53900b2330A8C68e29953118Ca1C7",
         "proxy__getIsOssified": false,
@@ -687,9 +688,9 @@
           "exitedValidatorEthAmountLimit": 32,
           "externalPendingBalanceCapEth": 300
         },
-        "getReportDataCount": 124,
+        "getReportDataCount": 132,
         "isPostMigrationFirstReportDone": true,
-        "lastReportTimestamp": 1795435211,
+        "lastReportTimestamp": 1796126411,
         "lastVaultBalanceAfterTransfer": 0,
         "MAX_BALANCE_EXIT_REQUESTED_PER_REPORT_IN_ETH_ROLE": "0x4943a281310045e6adfe0c785297f2d8dda39aa308297aa8d59b1cd427298e51",
         "MAX_CL_BALANCE_DECREASE_MANAGER_ROLE": "0x8f6844ca724706bfaf6fda925e1311e63ff0d58e56ea4522f293c021b4ce68db",
@@ -742,7 +743,7 @@
         "getEscrowState": 1,
         "getMinAssetsLockDuration": 18000,
         "getNextWithdrawalBatch": [],
-        "getRageQuitSupport": 1180017,
+        "getRageQuitSupport": 1190084,
         "getSignallingEscrowDetails": {
           "totalStETHLockedShares": 9198714211247,
           "totalStETHClaimedETH": 0,
@@ -822,8 +823,8 @@
           "maxConsolidationRequestsLimit": 2900,
           "consolidationsPerFrame": 1,
           "frameDurationInSec": 30,
-          "prevConsolidationRequestsLimit": 10,
-          "currentConsolidationRequestsLimit": 2900
+          "prevConsolidationRequestsLimit": 2838,
+          "currentConsolidationRequestsLimit": 2895
         },
         "getResumeSinceTimestamp": 0,
         "GI_FIRST_VALIDATOR_CURR": "0x0000000000000000000000000000000000000000000000000096000000000028",
@@ -877,12 +878,13 @@
           "eth:0x512B58efaef534Af685F7638c177B927650eF995",
           "eth:0xcD0cDa37f68a6758f86a4e2910E60174af1190B5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x94d937d6fbff3bf501e354c290dc86e231161ecac060974ce5c9a860e8518149",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 44,
+        "nonce": 45,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1001,7 +1003,7 @@
           "eth:0x3eda1e756Ba9aC0217Ac8fc5db4C5E9a8486d9c4"
         ],
         "vaultMasters": [],
-        "vaultsCount": 23
+        "vaultsCount": 24
       },
       "implementationNames": {
         "eth:0x1d201BE093d847f6446530Efb0E8Fb426d176709": "OssifiableProxy",
@@ -1189,12 +1191,13 @@
           "eth:0x75b2219E1D68788f0C6f0FdA07D1d3Ab550CfE18",
           "eth:0x08F21e00D9eE3D082cC2a7CcC9C2a5770666e7c2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x23adf5fc78447e36613311253a7a958e8335bd8ea52463e2d748683d3d2406b8",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "5 of 9 (56%)",
-        "nonce": 54,
+        "nonce": 56,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1264,6 +1267,7 @@
       "sinceBlock": 23933047,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -1412,6 +1416,11 @@
     },
     {
       "address": "eth:0x2d55aD2742d98961D0c6E68C6372a19614357708",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -1665,7 +1674,7 @@
         "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "SET_BOND_CURVE_ROLE": "0x645c9e6d2a86805cb5a28b1e4751c0dab493df7cf935070ce405489ba1a7bf72",
-        "totalBondShares": "2699031472502056617626",
+        "totalBondShares": "2700418883608927440101",
         "WITHDRAWAL_QUEUE": "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
@@ -1695,6 +1704,7 @@
       "sinceBlock": 25890179,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x06d6c4F26354aA1426c0Abd79A5f18A5d5fF684f",
         "getPendingDelegate": {
@@ -1755,18 +1765,18 @@
         "assetRecoverers": [],
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
-        "distributionDataHistoryCount": 8,
+        "distributionDataHistoryCount": 9,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
-        "pendingSharesToDistribute": "58926540970790134605",
+        "pendingSharesToDistribute": "9438572834226635099",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x7C8FEE1dcC95Df60fC9b5BE7603c28Eb3af16753",
         "proxy__getIsOssified": false,
         "rebateRecipient": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "RECOVERER_ROLE": "0xb3e25b5404b87e5a838579cb5d7481d61ad96ee284d38ec1e97c07ba64e7f6fc",
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "totalClaimableShares": "105137090468361139845",
-        "treeRoot": "0x8706d152ef9a876fa399a511659bd02700260a5192c2c4273694012b85962f60"
+        "totalClaimableShares": "151218734926501479145",
+        "treeRoot": "0xddd5fa996d0acd05e08dc4675fe13cda3d10b4af0e8ff00051f9fa51a6e99eea"
       },
       "implementationNames": {
         "eth:0x367d23c756599c20DCc8D6943F4976E8F88D60d7": "OssifiableProxy",
@@ -1868,7 +1878,7 @@
         "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "SET_BOND_CURVE_ROLE": "0x645c9e6d2a86805cb5a28b1e4751c0dab493df7cf935070ce405489ba1a7bf72",
-        "totalBondShares": "2164005353066673619495",
+        "totalBondShares": "2189581539835939759041",
         "WITHDRAWAL_QUEUE": "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
@@ -1921,6 +1931,7 @@
       "sinceBlock": 25940562,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ATTEST_MESSAGE_PREFIX": "0x3348689a23b894997fda00331dfedcb1c416ef8624150ccef065758e2cc043b2",
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "getGuardianQuorum": 4,
@@ -2075,6 +2086,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x3A93C17FC82CC33420d1809dDA9Fb715cc89dd37",
+        "$precompiles": ["ecrecover"],
         "ADD_PRESIGNED_HASH_ROLE": "0x0b29780bb523a130b3b01f231ef49ed2fa2781645591a0b0a44ca98f15a5994c",
         "ADD_PROTECTED_TOKEN_ROLE": "0x6eb2a499556bfa2872f5aa15812b956cc4a71b4d64eb3553f7073c7e41415aaa",
         "appId": "0x701a4fd1f5174d12a0f1d9ad2c88d0ad11ab6aad0ac72b7d9ce621815f8016a9",
@@ -2260,7 +2272,7 @@
         "BEACON_ROOTS": "eth:0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
-        "getLastTopUpTimestamp": 1795445039,
+        "getLastTopUpTimestamp": 1796137259,
         "getMaxRootAge": 600,
         "getMaxValidatorsPerTopUp": 32,
         "getMinBlockDistance": 75,
@@ -2519,7 +2531,7 @@
         "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "SET_BOND_CURVE_ROLE": "0x645c9e6d2a86805cb5a28b1e4751c0dab493df7cf935070ce405489ba1a7bf72",
-        "totalBondShares": "26353315380893360434901",
+        "totalBondShares": "26117320295041521270978",
         "WITHDRAWAL_QUEUE": "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
@@ -2544,6 +2556,7 @@
       "sinceBlock": 25883065,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x3f0dAF0066533bE244dBeF17fDD21fb1F24F41e0",
         "getPendingDelegate": {
@@ -2743,7 +2756,7 @@
         "getRecoveryVault": "eth:0x0000000000000000000000000000000000000000",
         "getRewardDistributionState": 2,
         "getStakingModuleSummary": {
-          "totalExitedValidators": 306804,
+          "totalExitedValidators": 323382,
           "totalDepositedValidators": 459720,
           "depositableValidatorsCount": 15917
         },
@@ -2834,6 +2847,7 @@
       "sinceBlock": 25923686,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5416CAAb6f37BF81cb2dc7ce0a363AfB9DD92d57",
         "getPendingDelegate": {
@@ -2970,12 +2984,12 @@
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
         "latestReportData": {
-          "timestamp": 1795435211,
-          "refSlot": 15717599,
-          "treeRoot": "0x0ff2fe0900762614ef268f55344e779d9b3bc2c3c77196ea978668aabf73501c",
-          "reportCid": "QmbxjSqm1PP8E4qLfvfWLxoyfoUZdieLaUr4kmGGXnPBxG"
+          "timestamp": 1796126411,
+          "refSlot": 15775199,
+          "treeRoot": "0x7db9470bcd82afb0b350d9a5d8bdcac948e2591885768bbfc0eee58da2767ee5",
+          "reportCid": "QmSDPntZeoKKhuShRi9MiE4eFdxCWokrb5MBFseNAHyDk4"
         },
-        "latestReportTimestamp": 1795435211,
+        "latestReportTimestamp": 1796126411,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "MAX_LIDO_FEE_RATE_PER_SECOND": "10000000000000000000",
         "MAX_QUARANTINE_PERIOD": 2592000,
@@ -2988,7 +3002,7 @@
         "quarantinePeriod": 259200,
         "sanityParameterManagers": [],
         "UPDATE_SANITY_PARAMS_ROLE": "0x7baf7f4a9784fa74c97162de631a3eb567edeb85878cb6965945310f2c512c63",
-        "vaultsCount": 23
+        "vaultsCount": 24
       },
       "implementationNames": {
         "eth:0x5DB427080200c235F2Ae8Cd17A7be87921f7AD6c": "OssifiableProxy",
@@ -3011,6 +3025,7 @@
       "sinceBlock": 25881991,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x2aE828F10DfeE5b4c42f6E61D3d30033D4520753",
         "getPendingDelegate": {
@@ -3090,13 +3105,14 @@
           "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0x2F91e3A8C5d6593bf4F8403fCfeCcd62dF59f6F6": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
-          "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
+          "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3": "eth:0x0000000000000000000000000000000000000000",
           "eth:0xe181A377A2d2BDE9A83f1474BC3DB7A412de091E": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0x792Cd25e4aE3578375031FB55e048E163A804F7B": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0x3696dDd942A9e156F5D4728505D1b9a32dCef900": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0x69b4C32a43565e768794D41b4A265F86dE61b861": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
-          "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f"
+          "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E": "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
+          "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033": "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
         },
         "activePausers": [
           "eth:0x8772E3a2D86B9347A2688f9bc1808A6d8917760C",
@@ -3117,12 +3133,12 @@
           "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
-          "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91",
           "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
           "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
-          "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f"
+          "eth:0xC52fC3081123073078698F1EAc2f1Dc7Bd71880f",
+          "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
         ],
         "ADMIN": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "getPausables": [
@@ -3143,13 +3159,13 @@
           "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
           "eth:0x2F91e3A8C5d6593bf4F8403fCfeCcd62dF59f6F6",
           "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
-          "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
+          "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E",
           "eth:0xe181A377A2d2BDE9A83f1474BC3DB7A412de091E",
           "eth:0x792Cd25e4aE3578375031FB55e048E163A804F7B",
           "eth:0x3696dDd942A9e156F5D4728505D1b9a32dCef900",
           "eth:0x0fB5EC09Cc975d8E1aF43063e51882798814f311",
           "eth:0x69b4C32a43565e768794D41b4A265F86dE61b861",
-          "eth:0x2EE500885870b020e84E86a09A5d26D1EEec3E5E"
+          "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
         ],
         "heartbeatInterval": 31536000,
         "MAX_HEARTBEAT_INTERVAL": 94608000,
@@ -3334,8 +3350,8 @@
       "sinceBlock": 25544988,
       "values": {
         "$immutable": true,
-        "getCumulativeRevenueUSD": "10325673465754979021185439",
-        "lastReportTimestamp": 1795435211,
+        "getCumulativeRevenueUSD": "10873231423093187739259674",
+        "lastReportTimestamp": 1796126411,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "ORACLE_ROUTER": "eth:0x79ef3a538200Fe4981D67E7e886bfb36D4Cb5a31",
         "pendingRevenueStEth": 0,
@@ -3486,6 +3502,7 @@
       "sinceBlock": 25877669,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0xc04c1979e37e53FD21E40bd089D311EEfFdb4E00",
         "getPendingDelegate": {
@@ -3514,6 +3531,7 @@
       "sinceBlock": 25897049,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x2df4013EF30b09100A027192E700114cD0D13900",
         "getPendingDelegate": {
@@ -3681,6 +3699,7 @@
           "eth:0x989514afbf073ab4759e920729d93D1e4306d923",
           "eth:0xeF83852FaBd22bda23857abF171e05Bae9463F95"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x04b3963f2168fbce5c17534f14f66399908ec958bec7acbec51f88d822eaf32b",
         "getChainId": 1,
@@ -3946,24 +3965,24 @@
         ],
         "EXIT_PENALTIES": "eth:0xa96021Eff64E8FE927424C77902c56C4F17d10A5",
         "FEE_DISTRIBUTOR": "eth:0x122CdeDD0da630B555050976052C262EA25f8335",
-        "getActiveNodeOperatorsCount": 29,
+        "getActiveNodeOperatorsCount": 30,
         "getInitializedVersion": 3,
         "getNodeOperatorDepositInfoToUpdateCount": 0,
-        "getNodeOperatorsCount": 29,
-        "getNonce": 102,
+        "getNodeOperatorsCount": 30,
+        "getNonce": 131,
         "getResumeSinceTimestamp": 1792764011,
         "getStakingModuleSummary": {
           "totalExitedValidators": 0,
-          "totalDepositedValidators": 33,
+          "totalDepositedValidators": 35,
           "depositableValidatorsCount": 0
         },
         "getTopUpQueue": {
           "enabled": true,
           "limit": 32,
           "length": 32,
-          "head": 1
+          "head": 3
         },
-        "getTotalModuleStake": "4030000000000000000000",
+        "getTotalModuleStake": "8122000000000000000000",
         "getType": "0x636f6d6d756e6974792d6f6e636861696e2d7631000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -4079,14 +4098,15 @@
       "sinceBlock": 11888477,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xd4a8ff90a402dc7d4fcbf60f5488291263c743ccff180e139f47d139cedfd5fe",
         "name": "Wrapped liquid staked Ether 2.0",
         "stETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "stEthPerToken": "1249965152345396627",
+        "stEthPerToken": "1250597899917282118",
         "symbol": "wstETH",
-        "tokensPerStEth": "800022303120715315",
-        "totalSupply": "3753839886947173362058262"
+        "tokensPerStEth": "799617526997400737",
+        "totalSupply": "3726397366277069374649672"
       },
       "implementationNames": {
         "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0": "WstETH"
@@ -4171,8 +4191,8 @@
             "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f"
           ],
           "lastReportedRefSlots": [
-            15719039, 15719039, 15719039, 15719039, 15716159, 15716159,
-            15716159, 15717599, 15719039
+            15773759, 15773759, 15775199, 15776639, 15776639, 15776639,
+            15776639, 15776639, 15770879
           ]
         },
         "getQuorum": 5,
@@ -4229,11 +4249,6 @@
     },
     {
       "address": "eth:0x8103E9eDC04d87F6DA24A3a0c7778daE689E9D63",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x82A821E8a2585D1AC8f346BE7Da6995490d21Ca6",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -4332,27 +4347,27 @@
         "GENESIS_TIME": 1606824023,
         "getConsensusContract": "eth:0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288",
         "getConsensusReport": {
-          "hash": "0xa7f6e89b3f2533e046fa4e34cc0c92ab514a87a802c61f728e819adfb7acd3ef",
-          "refSlot": 15717599,
-          "processingDeadlineTime": 1795521611,
+          "hash": "0x070628ac5ceac8f7bc7f396831be7c94c75483ccab872ac0e21bfe78eddfba6e",
+          "refSlot": 15775199,
+          "processingDeadlineTime": 1796212811,
           "processingStarted": true
         },
         "getConsensusVersion": 6,
         "getContractVersion": 5,
         "getCurrentFrame": {
-          "refSlot": 15717599,
-          "refSlotTimestamp": 1795435211
+          "refSlot": 15775199,
+          "refSlotTimestamp": 1796126411
         },
         "getProcessingState": {
-          "currentFrameRefSlot": 15717599,
-          "processingDeadlineTime": 1795521611,
-          "mainDataHash": "0xa7f6e89b3f2533e046fa4e34cc0c92ab514a87a802c61f728e819adfb7acd3ef",
+          "currentFrameRefSlot": 15775199,
+          "processingDeadlineTime": 1796212811,
+          "mainDataHash": "0x070628ac5ceac8f7bc7f396831be7c94c75483ccab872ac0e21bfe78eddfba6e",
           "mainDataSubmitted": true,
-          "extraDataHash": "0xfa072cf5857d678e9a04153d27e3a6d9416367d9f4a6c0f3242193e94e21f941",
+          "extraDataHash": "0x3fb027435e2166ef15e26c37c438febc17a4f3780393cbadcfe23e32e93583e9",
           "extraDataFormat": 1,
           "extraDataSubmitted": true,
-          "extraDataItemsCount": 2,
-          "extraDataItemsSubmitted": 2
+          "extraDataItemsCount": 1,
+          "extraDataItemsSubmitted": 1
         },
         "LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "MANAGE_CONSENSUS_CONTRACT_ROLE": "0x04a0afbbd09d5ad397fc858789da4f8edd59f5ca5098d70faa490babee945c3b",
@@ -4525,6 +4540,7 @@
           "eth:0x912e21CdA3D7012146da4Df33309d860a9eb0bEb",
           "eth:0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x4c7e2a60f9a91c42bc0a80fc6cf84899dcac85acaf7e8f90375d0ccf037dae98",
         "getChainId": 1,
@@ -4574,6 +4590,7 @@
             ["eth:0xE42C659Dc09109566720EA8b2De186c2Be7D94D9"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -4612,9 +4629,9 @@
         "finalizers": ["eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"],
         "getBaseURI": "https://wq-api.lido.fi/v1/nft",
         "getContractVersion": 1,
-        "getLastFinalizedRequestId": 142166,
-        "getLastRequestId": 142582,
-        "getLockedEtherAmount": "21579751760372719246025",
+        "getLastFinalizedRequestId": 143129,
+        "getLastRequestId": 143252,
+        "getLockedEtherAmount": "32234295970729837830065",
         "getNFTDescriptorAddress": "eth:0x0000000000000000000000000000000000000000",
         "getResumeSinceTimestamp": 1684163759,
         "isBunkerModeActive": false,
@@ -4640,8 +4657,8 @@
         "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
         "symbol": "unstETH",
-        "unfinalizedRequestNumber": 416,
-        "unfinalizedStETH": "61473421460432086100973",
+        "unfinalizedRequestNumber": 123,
+        "unfinalizedStETH": "39276043103918310742528",
         "WSTETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
       },
       "implementationNames": {
@@ -4744,6 +4761,7 @@
           "eth:0x62c89F5768D0FeC0915fb614C5eDd9fdeaA2A3fd",
           "eth:0xAe0E06b1B5ecB80f157A7DB8A7c9E83fC1720711"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x849b73bbf1c7a8c8e2ecaf33d5127fe4a58a2fed9389d90868b20baacfaae86e",
         "getChainId": 1,
@@ -4835,6 +4853,70 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "CuratedVerifier",
+      "address": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xe18f63b68438b936fd0a65a24d9cdc90d5289cd5c08d6238400b1925b0bec285"
+      ],
+      "proxyType": "immutable",
+      "description": "Permissionless beacon-state proof verifier for the Curated Staking Module. A valid proof that a non-slashed validator reached its withdrawable epoch reports it as withdrawn with its confirmed balance, without a withdrawal proof. It also reports validator balances and slashing.",
+      "deployerAddress": "eth:0x96Afa46bDD33b5560Ba82DBc29019a430A626c63",
+      "sinceTimestamp": 1794561911,
+      "sinceBlock": 26405129,
+      "values": {
+        "$immutable": true,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"]
+          },
+          "PAUSE_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": [
+              "eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7",
+              "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
+            ]
+          },
+          "RESUME_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"]
+          }
+        },
+        "BEACON_ROOTS": "eth:0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
+        "CAPELLA_SLOT": 6209536,
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
+        "FIRST_SUPPORTED_SLOT": 11649024,
+        "getResumeSinceTimestamp": 0,
+        "GI_FIRST_BALANCES_NODE_CURR": "0x0000000000000000000000000000000000000000000000000026000000000028",
+        "GI_FIRST_BALANCES_NODE_PREV": "0x0000000000000000000000000000000000000000000000000026000000000028",
+        "GI_FIRST_BLOCK_ROOT_IN_SUMMARY": "0x000000000000000000000000000000000000000000000000000000000040000d",
+        "GI_FIRST_HISTORICAL_SUMMARY_CURR": "0x000000000000000000000000000000000000000000000000000000b600000018",
+        "GI_FIRST_HISTORICAL_SUMMARY_PREV": "0x000000000000000000000000000000000000000000000000000000b600000018",
+        "GI_FIRST_VALIDATOR_CURR": "0x0000000000000000000000000000000000000000000000000096000000000028",
+        "GI_FIRST_VALIDATOR_PREV": "0x0000000000000000000000000000000000000000000000000096000000000028",
+        "isPaused": false,
+        "MODULE": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
+        "PAUSE_INFINITELY": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "PAUSE_ROLE": "0x139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d",
+        "pausers": [
+          "eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7",
+          "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
+        ],
+        "PIVOT_SLOT": 11649024,
+        "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
+        "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
+        "SLOTS_PER_EPOCH": 32,
+        "SLOTS_PER_HISTORICAL_ROOT": 8192,
+        "WITHDRAWAL_ADDRESS": "eth:0xB9D7934878B5FB9610B3fE8A5e441e8fad7E293f"
+      },
+      "implementationNames": {
+        "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033": "CuratedVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "address": "eth:0x8ecd93982FfbB2f937ADa6c6e50d1950974081C0",
       "type": "EOA",
       "proxyType": "EOA"
@@ -4861,6 +4943,7 @@
           "eth:0x8a955ed24FcB3cF71d8A5BC828B7DcFdB2C17101",
           "eth:0xF37FeF00Fe67956E9870114815c42F0Cc18373ce"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x5a27a5235c90bb7540469f50dccc35bf2383002e98358faed640fd42dcc9eb02",
         "getChainId": 1,
@@ -5077,8 +5160,8 @@
             "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f"
           ],
           "lastReportedRefSlots": [
-            15667647, 15667647, 15667647, 15566847, 15566847, 15466047,
-            15566847, 15667647, 15667647
+            15768447, 15768447, 15768447, 15768447, 15566847, 15466047,
+            15566847, 15667647, 15768447
           ]
         },
         "getQuorum": 5,
@@ -5152,6 +5235,7 @@
       "sinceBlock": 25897049,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5ecf14e7a3831D44e2F7d4542Ba98C6c96E47420",
         "getPendingDelegate": {
@@ -5192,6 +5276,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x9f3b9198911054B122fDb865f8A5Ac516201c339",
+        "$precompilesIncomplete": true,
         "ANY_ENTITY": "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
         "appId": "0xe3262375f45a6e2026b7e7b18c2b807434f2508fe1a2a3dfb493c7df8f4aad6a",
         "aragonPermissions": {
@@ -5241,6 +5326,7 @@
       "sinceBlock": 25934498,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x375ABa35EA2011Af97b51bd395494C827d1C39BD",
         "getPendingDelegate": {
@@ -5663,6 +5749,7 @@
           "eth:0x83A8B5c6990cBC78FFc45cbbfE5748B895973623",
           "eth:0x6402f26ae319b4edB6c4D459D437Fe274dE29f20"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x04c66ea56effd876ba9d3578c8a92831c7f534638812793e4a00e97ff8f024c8",
         "getChainId": 1,
@@ -6100,6 +6187,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x028271E30a695c0527A0C50cA30603feD004cDb0",
+        "$precompiles": ["ecrecover"],
         "appId": "0x3ca7c3e38968823ccb4c78ea688df41356f182ae1d159e4ee608d30d68cef320",
         "aragonPermissions": {
           "0x46b8504718b48a11e89304b407879435528b3cd3af96afde67dfe598e4683bd8": {
@@ -6184,17 +6272,17 @@
           "verifyingContract": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
         },
         "getBalanceStats": {
-          "clValidatorsBalanceAtLastReport": "9654457264243018000000000",
-          "clPendingBalanceAtLastReport": "83160000000000000000000",
+          "clValidatorsBalanceAtLastReport": "9649185912831566000000000",
+          "clPendingBalanceAtLastReport": "8182000000000000000000",
           "depositedSinceLastReport": "512000000000000000000",
           "depositedForCurrentReport": 0
         },
         "getBeaconStat": {
-          "depositedValidators": 504407,
-          "beaconValidators": 504407,
-          "beaconBalance": "9737617264243018000000000"
+          "depositedValidators": 504409,
+          "beaconValidators": 504409,
+          "beaconBalance": "9657367912831566000000000"
         },
-        "getBufferedEther": "250211176936134426189",
+        "getBufferedEther": "2929781729353866777795",
         "getContractVersion": 4,
         "getCurrentStakeLimit": "150000000000000000000000",
         "getDepositableEther": 0,
@@ -6202,18 +6290,18 @@
         "getDepositsReserveTarget": "512000000000000000000",
         "getEIP712StETH": "eth:0x8F73e4C2A6D852bb4ab2A45E6a9CF5715b3228B7",
         "getEVMScriptRegistry": "eth:0x853cc0D5917f49B57B8e9F89e491F5E18919093A",
-        "getExternalEther": "5602117773238724506943",
-        "getExternalShares": "4481819163299937565723",
+        "getExternalEther": "5642471662958695591188",
+        "getExternalShares": "4511819237287943405381",
         "getFee": 999,
         "getFeeDistribution": {
-          "treasuryFeeBasisPoints": 3973,
+          "treasuryFeeBasisPoints": 3993,
           "insuranceFeeBasisPoints": 0,
-          "operatorsFeeBasisPoints": 6026
+          "operatorsFeeBasisPoints": 6006
         },
         "getInitializationBlock": 11473216,
         "getLidoLocator": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
         "getMaxExternalRatioBP": 3000,
-        "getMaxMintableExternalShares": "3334484227946260842650544",
+        "getMaxMintableExternalShares": "3306182219372990818871629",
         "getRecoveryVault": "eth:0x0000000000000000000000000000000000000000",
         "getStakeLimitFullInfo": {
           "isStakingPaused_": false,
@@ -6221,14 +6309,14 @@
           "currentStakeLimit": "150000000000000000000000",
           "maxStakeLimit": "150000000000000000000000",
           "maxStakeLimitGrowthBlocks": 6400,
-          "prevStakeLimit": "149992270000000000000000",
-          "prevStakeBlockNumber": 26479534
+          "prevStakeLimit": "149999941000000000000000",
+          "prevStakeBlockNumber": 26537954
         },
-        "getTotalPooledEther": "9743981593193192858933132",
-        "getTotalShares": "7795402595752275091403680",
+        "getTotalPooledEther": "9666452166223878562368983",
+        "getTotalShares": "7729464575994605055385072",
         "getTreasury": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "getWithdrawalCredentials": "0x010000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
-        "getWithdrawalsReserve": "250211176936134426189",
+        "getWithdrawalsReserve": "2929781729353866777795",
         "hasInitialized": true,
         "implementation": "eth:0x028271E30a695c0527A0C50cA30603feD004cDb0",
         "isDepositable": false,
@@ -6264,7 +6352,7 @@
         ],
         "stakingPausers": [],
         "symbol": "stETH",
-        "totalSupply": "9743981593193192858933132"
+        "totalSupply": "9666452166223878562368983"
       },
       "fieldMeta": {
         "getFeeDistribution": {
@@ -6880,7 +6968,7 @@
         ],
         "periodsLength": 73,
         "proxyType": 2,
-        "transactionsNextIndex": 903,
+        "transactionsNextIndex": 905,
         "vault": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"
       },
       "implementationNames": {
@@ -7243,74 +7331,6 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
-      "name": "Community Staking Module Verifier",
-      "address": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-      "type": "Contract",
-      "template": "lido/CSVerifier",
-      "sourceHashes": [
-        "0x6e4dbf3b712fa927cfc7fc9b111470e00aa741968c6bfde30f25b932645e252a"
-      ],
-      "proxyType": "immutable",
-      "description": "Permissionless beacon-state proof verifier for a Community Staking Module. Valid proofs report validator balances, withdrawals and slashing to the connected module.",
-      "deployerAddress": "eth:0xEDb6573ce5F503cE86933595A21d5407f838C874",
-      "sinceTimestamp": 1783070483,
-      "sinceBlock": 25451057,
-      "values": {
-        "$immutable": true,
-        "accessControl": {
-          "DEFAULT_ADMIN_ROLE": {
-            "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"]
-          },
-          "PAUSE_ROLE": {
-            "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": [
-              "eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7",
-              "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
-            ]
-          },
-          "RESUME_ROLE": {
-            "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"]
-          }
-        },
-        "BEACON_ROOTS": "eth:0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02",
-        "CAPELLA_SLOT": 6209536,
-        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
-        "FIRST_SUPPORTED_SLOT": 11649024,
-        "getResumeSinceTimestamp": 0,
-        "GI_FIRST_BALANCES_NODE_CURR": "0x0000000000000000000000000000000000000000000000000026000000000028",
-        "GI_FIRST_BALANCES_NODE_PREV": "0x0000000000000000000000000000000000000000000000000026000000000028",
-        "GI_FIRST_BLOCK_ROOT_IN_SUMMARY": "0x000000000000000000000000000000000000000000000000000000000040000d",
-        "GI_FIRST_HISTORICAL_SUMMARY_CURR": "0x000000000000000000000000000000000000000000000000000000b600000018",
-        "GI_FIRST_HISTORICAL_SUMMARY_PREV": "0x000000000000000000000000000000000000000000000000000000b600000018",
-        "GI_FIRST_VALIDATOR_CURR": "0x0000000000000000000000000000000000000000000000000096000000000028",
-        "GI_FIRST_VALIDATOR_PREV": "0x0000000000000000000000000000000000000000000000000096000000000028",
-        "GI_FIRST_WITHDRAWAL_CURR": "0x000000000000000000000000000000000000000000000000000000000161c004",
-        "GI_FIRST_WITHDRAWAL_PREV": "0x000000000000000000000000000000000000000000000000000000000161c004",
-        "isPaused": false,
-        "MIN_WITHDRAWAL_RATIO": 9950,
-        "MODULE": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
-        "PAUSE_INFINITELY": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
-        "PAUSE_ROLE": "0x139c2898040ef16910dc9f44dc697df79363da767d8bc92f2e310312b816e46d",
-        "pausers": [
-          "eth:0x6019CB557978296BA3C08a7B73225C0975DFB2F7",
-          "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
-        ],
-        "PIVOT_SLOT": 11649024,
-        "RESUME_ROLE": "0x2fc10cc8ae19568712f7a176fb4978616a610650813c9d05326c34abb62749c7",
-        "resumers": ["eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"],
-        "SLOTS_PER_EPOCH": 32,
-        "SLOTS_PER_HISTORICAL_ROOT": 8192,
-        "WITHDRAWAL_ADDRESS": "eth:0xB9D7934878B5FB9610B3fE8A5e441e8fad7E293f"
-      },
-      "implementationNames": {
-        "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3": "Verifier"
-      },
-      "category": { "name": "Local Infrastructure", "priority": 5 }
-    },
-    {
       "name": "DelegationContract",
       "address": "eth:0xC4f2704273598d51A0ec76A31C12553ec8f5A891",
       "type": "Contract",
@@ -7325,6 +7345,7 @@
       "sinceBlock": 25916582,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x0194Ab59A22b6787ef7529954142B269824551d2",
         "getPendingDelegate": {
@@ -7363,12 +7384,13 @@
           "eth:0x7aFd3C7f16FdBB3AdF331Fcc20A585d768ECf60d",
           "eth:0xCbC39c37Ee315E4A504Cc1AD0D7956A76e20D90d"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xcec75e76fcd10e962bc2a22fc210748e3d5f9f66233cda95f7d5b51fe89638e7",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 27,
+        "nonce": 28,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -7455,6 +7477,7 @@
       "sinceBlock": 25890169,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x7abC999C7E1f22a7E12b2A1024bC17676FE18b4b",
         "getPendingDelegate": {
@@ -7494,6 +7517,7 @@
           "eth:0x62c89F5768D0FeC0915fb614C5eDd9fdeaA2A3fd",
           "eth:0xcfc7834eb929e7E621F0Ba71d421A27Eddf6DDA1"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x4ef09a28a971ca58fdef72343eb3dc34bce2f87619adea9a6b45f8587eafbd86",
         "getChainId": 1,
@@ -7522,8 +7546,9 @@
       "sinceBlock": 25900037,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
-        "getDelegate": "eth:0x82A821E8a2585D1AC8f346BE7Da6995490d21Ca6",
+        "getDelegate": "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE",
         "getPendingDelegate": {
           "delegate": "eth:0x0000000000000000000000000000000000000000",
           "activeFrom": 0
@@ -7539,6 +7564,72 @@
       "address": "eth:0xC80C089d5151A7456aaeb116174CB5A8EcC94fF9",
       "type": "EOA",
       "proxyType": "EOA"
+    },
+    {
+      "name": "ConsolidationMigrator",
+      "address": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+      "type": "Contract",
+      "template": "lido/ConsolidationMigrator",
+      "sourceHashes": [
+        "0x04c21a54dfbc4ca3baf7ce93d62b487e1071a6439bde71a1896d76f073a66848",
+        "0x5b1e6c22b99048023a381e44948b179270ca0d8ee11d412886b9d99c1d7dd64e"
+      ],
+      "proxyType": "EIP1967 proxy",
+      "description": "Coordinates validator consolidations between node operators inside Curated Module v2 through the delayed ConsolidationBus pipeline.",
+      "deployerAddress": "eth:0x8dB3077406432D73FBe6c5EEBd1435c6846D40D7",
+      "sinceTimestamp": 1794400235,
+      "sinceBlock": 26391692,
+      "values": {
+        "$admin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
+        "$implementation": "eth:0x5D2DDD6817180c2135b4652503bD555c2d3Bb392",
+        "$pastUpgrades": [
+          [
+            "2026-11-11T12:30:35.000Z",
+            "0x916ce6fde2ef908d5064f7df5de195de7e4036cf4e4ab093e61a9cee93dc3b40",
+            ["eth:0x5D2DDD6817180c2135b4652503bD555c2d3Bb392"]
+          ]
+        ],
+        "$upgradeCount": 1,
+        "accessControl": {
+          "DEFAULT_ADMIN_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"]
+          },
+          "ALLOW_PAIR_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"]
+          },
+          "DISALLOW_PAIR_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"]
+          }
+        },
+        "ALLOW_PAIR_ROLE": "0x11b7ee1b50f8c4aefc7ba573dc738d6c20f03c1869ff81aa1d8be99ab7cfd7c1",
+        "allowedPairs": [],
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultAdmins": ["eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c"],
+        "DISALLOW_PAIR_ROLE": "0x4638c3377b40c5fdb49ab3032cbb02972024761b03e6a0d7dcf113f5673c03a8",
+        "getConsolidationBus": "eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8",
+        "getStakingRouter": "eth:0xFdDf38947aFB03C621C71b06C9C70bce73f12999",
+        "pairAllowers": ["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"],
+        "pairDisallowers": ["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"],
+        "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
+        "proxy__getImplementation": "eth:0x5D2DDD6817180c2135b4652503bD555c2d3Bb392",
+        "proxy__getIsOssified": false,
+        "PUBKEY_LENGTH": 48,
+        "sourceModuleId": 4,
+        "targetModuleId": 4
+      },
+      "fieldMeta": {
+        "allowedPairs": {
+          "description": "Currently allowed source and target operator pairs and their dynamically assigned consolidation submitters."
+        }
+      },
+      "implementationNames": {
+        "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7": "OssifiableProxy",
+        "eth:0x5D2DDD6817180c2135b4652503bD555c2d3Bb392": "ConsolidationMigrator"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "address": "eth:0xCbC39c37Ee315E4A504Cc1AD0D7956A76e20D90d",
@@ -7629,7 +7720,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "availableBalance": "10231702912281604522",
+        "availableBalance": "10259472108237370152",
         "beaconChainDepositsPaused": true,
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "depositor": "eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3",
@@ -7664,6 +7755,7 @@
       "sinceBlock": 25889777,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x4D3aD7E8e591d389B612Fc063f53837E284d3F86",
         "getPendingDelegate": {
@@ -7897,8 +7989,8 @@
             "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f"
           ],
           "lastReportedRefSlots": [
-            15717599, 15717599, 15717599, 15717599, 15717599, 15717599,
-            15717599, 15703199, 15710399
+            15775199, 15775199, 15775199, 15775199, 15775199, 15775199,
+            15760799, 15775199, 15775199
           ]
         },
         "getQuorum": 5,
@@ -7975,7 +8067,10 @@
           },
           "PUBLISH_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7"]
+            "members": [
+              "eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7",
+              "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+            ]
           },
           "REMOVE_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -7996,7 +8091,10 @@
         "proxy__getImplementation": "eth:0xFfDe8Acab9D7037f29198Ad03ad6d05bac8B0a2E",
         "proxy__getIsOssified": false,
         "PUBLISH_ROLE": "0xf3156f38966c62e303ac6c7519c63e00636409e3b3ca4abecd13cd0092fee53e",
-        "publishers": ["eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7"],
+        "publishers": [
+          "eth:0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7",
+          "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7"
+        ],
         "REMOVE_ROLE": "0x0a55cd9c498e2688378e5cd183217e75c0fa1cdbaa909387f565177cd47670f5"
       },
       "implementationNames": {
@@ -8060,14 +8158,14 @@
         "distributionDataHistoryCount": 15,
         "getInitializedVersion": 3,
         "ORACLE": "eth:0x4D4074628678Bd302921c20573EEa1ed38DdF7FB",
-        "pendingSharesToDistribute": 0,
+        "pendingSharesToDistribute": "20878042821748677615",
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "proxy__getImplementation": "eth:0x936da7cDB7eed1084d294E23eA1d7Ad72DCcfE0E",
         "proxy__getIsOssified": false,
         "rebateRecipient": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
         "RECOVERER_ROLE": "0xb3e25b5404b87e5a838579cb5d7481d61ad96ee284d38ec1e97c07ba64e7f6fc",
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-        "totalClaimableShares": "247824086684841023368",
+        "totalClaimableShares": "228460821167625117178",
         "treeRoot": "0xf095a3af0b80896e25f2194ebe7f9715f0d2047514a13fab350974f5a2804760"
       },
       "implementationNames": {
@@ -8083,7 +8181,7 @@
       "template": "lido/CuratedModule",
       "sourceHashes": [
         "0x1362e1dfe97b4d5851973b364f529a1a32f940a2bedd60f8030dfcd6f6ebd048",
-        "0x0ceb6b13fce2d21622791203fc60e34a4b7c935d47af0d436c7dc2b3134302e6"
+        "0x4dffa05ad66e23be075fbaa989c7dfdd5008f5a99a6dc466246bf0bc76649fe9"
       ],
       "proxyType": "EIP1967 proxy",
       "description": "The permissioned Curated Staking Module. It manages approved node operators and validator keys, accepts deposits and top-ups from the StakingRouter, and processes validator lifecycle reports and penalties.",
@@ -8103,7 +8201,7 @@
       "sinceBlock": 25451053,
       "values": {
         "$admin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
-        "$implementation": "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337",
+        "$implementation": "eth:0x02bEFd784c6C382a021774472563671Ae23980C0",
         "$pastUpgrades": [
           [
             "2026-07-03T09:20:35.000Z",
@@ -8114,9 +8212,14 @@
             "2026-07-03T09:21:47.000Z",
             "0x4fae01530d41411c27f17cc6ba0314e0eab91d9240c89af3880a21e56d5e3efd",
             ["eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337"]
+          ],
+          [
+            "2026-11-27T13:49:23.000Z",
+            "0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",
+            ["eth:0x02bEFd784c6C382a021774472563671Ae23980C0"]
           ]
         ],
-        "$upgradeCount": 2,
+        "$upgradeCount": 3,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -8159,15 +8262,19 @@
           },
           "VERIFIER_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"]
+            "members": ["eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"]
           },
           "REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"]
+            "members": ["eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"]
           },
           "REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
             "members": ["eth:0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977"]
+          },
+          "ENABLE_TOP_UP_ALLOCATION_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"]
           },
           "OPERATOR_ADDRESSES_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -8186,132 +8293,133 @@
         "delayedPenaltySettlers": [
           "eth:0xFE5986E06210aC1eCC1aDCafc0cc7f8D63B3F977"
         ],
+        "ENABLE_TOP_UP_ALLOCATION_ROLE": "0xf541c17eb0542b50d1f6df03622f7d9ab80d01dffb50bbd033a4dd4c57f09889",
         "EXIT_PENALTIES": "eth:0x004aFb7DAA7dEA20EbAaB75c9F4892C879FaCCe0",
         "FEE_DISTRIBUTOR": "eth:0x367d23c756599c20DCc8D6943F4976E8F88D60d7",
         "getActiveNodeOperatorsCount": 46,
         "getDepositAllocationTargets": {
           "currentValidators": [
-            205, 0, 184, 0, 259, 217, 0, 41, 140, 246, 149, 33, 187, 272, 196,
-            0, 246, 150, 215, 150, 0, 0, 141, 143, 223, 257, 182, 102, 65, 262,
-            0, 224, 64, 150, 253, 262, 258, 0, 212, 263, 166, 42, 232, 0, 256,
-            241
+            175, 0, 153, 123, 251, 217, 0, 41, 140, 236, 142, 33, 187, 272, 170,
+            0, 246, 146, 206, 149, 0, 0, 138, 143, 203, 248, 180, 100, 63, 255,
+            0, 224, 64, 140, 244, 262, 258, 0, 186, 263, 162, 41, 202, 0, 256,
+            231
           ],
           "targetValidators": [
-            215, 0, 215, 0, 215, 180, 0, 34, 215, 215, 204, 10, 215, 215, 215,
-            0, 215, 215, 215, 215, 0, 0, 215, 215, 215, 215, 215, 129, 86, 215,
-            0, 172, 43, 215, 215, 215, 215, 0, 215, 215, 178, 36, 215, 0, 215,
-            215
+            204, 0, 204, 204, 204, 171, 0, 32, 204, 204, 194, 10, 204, 204, 204,
+            0, 204, 204, 204, 204, 0, 0, 204, 204, 204, 204, 204, 122, 81, 204,
+            0, 163, 40, 204, 204, 204, 204, 0, 204, 204, 169, 34, 204, 0, 204,
+            204
           ]
         },
-        "getInitializedVersion": 1,
+        "getInitializedVersion": 2,
         "getNodeOperatorDepositInfoToUpdateCount": 0,
         "getNodeOperatorsCount": 46,
-        "getNonce": 1087,
+        "getNonce": 1090,
         "getResumeSinceTimestamp": 1784904479,
         "getStakingModuleSummary": {
           "totalExitedValidators": 273,
           "totalDepositedValidators": 4914,
-          "depositableValidatorsCount": 0
+          "depositableValidatorsCount": 4
         },
         "getTopUpAllocationTargets": {
           "currentAllocations": [
-            "264676102911392000000000",
+            "252584519963324000000000",
             0,
-            "272756320987048000000000",
-            0,
-            "261152305317497000000000",
-            "218713600000000000000000",
+            "264249961226280000000000",
+            "253440000000000000000000",
+            "259136305317497000000000",
+            "218713971045625000000000",
             0,
             "41254400000000000000000",
             "261344716390188000000000",
-            "261120263751691000000000",
-            "238223345694258000000000",
-            "37395052195151000000000",
-            "271554366190352000000000",
-            "261024000000000000000000",
-            "262754588404300000000000",
+            "257088263751691000000000",
+            "233218746024572000000000",
+            "36610896386425000000000",
+            "270306366190352000000000",
+            "261024419054674000000000",
+            "255779256322846000000000",
             0,
             "262881436033802000000000",
-            "262558641095656000000000",
-            "262624127585930000000000",
-            "273639862822081000000000",
+            "262560021575963000000000",
+            "260610789927397000000000",
+            "269927862822081000000000",
             0,
             0,
-            "275812888549444000000000",
-            "261922106689124000000000",
-            "261108234535858000000000",
-            "262591468795783000000000",
-            "275532554804473000000000",
-            "178719054879713000000000",
-            "97306396840740000000000",
-            "270035936874401000000000",
+            "270020888549444000000000",
+            "261922728146270000000000",
+            "253174898230928000000000",
+            "260610455070171000000000",
+            "270348554804473000000000",
+            "175282254879713000000000",
+            "95015196840740000000000",
+            "267988302822948000000000",
             0,
-            "208352000000000000000000",
+            "208352238258823000000000",
             "51968000000000000000000",
-            "273223421266880000000000",
-            "262592000000000000000000",
+            "269575421266880000000000",
+            "260576589436611000000000",
             "261120237357408000000000",
             "261216257959941000000000",
             0,
-            "262435139153654000000000",
+            "256486764339011000000000",
             "261120309835060000000000",
-            "234067340491604000000000",
-            "26643200000000000000000",
-            "263104000000000000000000",
+            "236026843285658000000000",
+            "24684800000000000000000",
+            "257056703843100000000000",
             0,
-            "261504114344223000000000",
-            "262580383991701000000000"
+            "261504874163679000000000",
+            "258613784759781000000000"
           ],
           "targetAllocations": [
-            "265207130492167281250000",
+            "261921152602525939393939",
             0,
-            "265207130492167281250000",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "220013768186121789090909",
             0,
-            "265207130492167281250000",
-            "222773989613420516250000",
+            "41907384416404150303030",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "248825094972399642424242",
+            "13096057630126296969696",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
             0,
-            "42433140878746765000000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "251946773967558917187500",
-            "13260356524608364062500",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            0,
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
             0,
             0,
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "159124278295300368750000",
-            "106082852196866912500000",
-            "265207130492167281250000",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "157152691561515563636363",
+            "104768461041010375757575",
+            "261921152602525939393939",
             0,
-            "212165704393733825000000",
-            "53041426098433456250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "265207130492167281250000",
+            "209536922082020751515151",
+            "52384230520505187878787",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "261921152602525939393939",
             0,
-            "265207130492167281250000",
-            "265207130492167281250000",
-            "220121918308498843437500",
-            "45085212183668437812500",
-            "265207130492167281250000",
+            "261921152602525939393939",
+            "261921152602525939393939",
+            "217394556660096529696969",
+            "44526595942429409696969",
+            "261921152602525939393939",
             0,
-            "265207130492167281250000",
-            "265207130492167281250000"
+            "261921152602525939393939",
+            "261921152602525939393939"
           ]
         },
-        "getTotalModuleStake": "3846756175749353000000000",
+        "getTotalModuleStake": "4280582035883356000000000",
         "getType": "0x637572617465642d6f6e636861696e2d76320000000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -8335,11 +8443,11 @@
           "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24"
         ],
         "proxy__getAdmin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
-        "proxy__getImplementation": "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337",
+        "proxy__getImplementation": "eth:0x02bEFd784c6C382a021774472563671Ae23980C0",
         "proxy__getIsOssified": false,
         "RECOVERER_ROLE": "0xb3e25b5404b87e5a838579cb5d7481d61ad96ee284d38ec1e97c07ba64e7f6fc",
         "regularWithdrawalReporters": [
-          "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"
+          "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"
         ],
         "REPORT_GENERAL_DELAYED_PENALTY_ROLE": "0xa2c92d51d5647473735e9dfd5e2edf65bcf2fc2c139c95cbed53c19dc227c0b5",
         "REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE": "0xb169cb0459e6d91326174ff566a2fcc3c7bb31ef3d4d83bec1d5679c611ab094",
@@ -8353,12 +8461,15 @@
         "STAKING_ROUTER_ROLE": "0xbb75b874360e0bfd87f964eadd8276d8efb7c942134fc329b513032d0803e0c6",
         "stakingRouters": ["eth:0xFdDf38947aFB03C621C71b06C9C70bce73f12999"],
         "STETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+        "topUpAllocationEnablers": [
+          "eth:0x2570e0b22AD904501dfB0d49575991ACB801dD91"
+        ],
         "VERIFIER_ROLE": "0x0ce23c3e399818cfee81a7ab0880f714e53d7672b08df0fa62f2843416e1ea09",
-        "verifiers": ["eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3"]
+        "verifiers": ["eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033"]
       },
       "implementationNames": {
         "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1": "OssifiableProxy",
-        "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337": "CuratedModule"
+        "eth:0x02bEFd784c6C382a021774472563671Ae23980C0": "CuratedModule"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -8498,16 +8609,16 @@
         ],
         "EXIT_PENALTIES": "eth:0x06cd61045f958A209a0f8D746e103eCc625f4193",
         "FEE_DISTRIBUTOR": "eth:0xD99CC66fEC647E68294C6477B40fC7E0F6F618D0",
-        "getActiveNodeOperatorsCount": 644,
+        "getActiveNodeOperatorsCount": 646,
         "getInitializedVersion": 3,
         "getNodeOperatorDepositInfoToUpdateCount": 0,
-        "getNodeOperatorsCount": 644,
-        "getNonce": 7462,
+        "getNodeOperatorsCount": 646,
+        "getNonce": 7659,
         "getResumeSinceTimestamp": 1729872203,
         "getStakingModuleSummary": {
-          "totalExitedValidators": 3406,
+          "totalExitedValidators": 3513,
           "totalDepositedValidators": 27661,
-          "depositableValidatorsCount": 27
+          "depositableValidatorsCount": 43
         },
         "getTopUpQueue": {
           "enabled": false,
@@ -8515,7 +8626,7 @@
           "length": 0,
           "head": 0
         },
-        "getTotalModuleStake": "779040000000000000000000",
+        "getTotalModuleStake": "773120000000000000000000",
         "getType": "0x636f6d6d756e6974792d6f6e636861696e2d7631000000000000000000000000",
         "isPaused": false,
         "LIDO_LOCATOR": "eth:0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb",
@@ -8724,6 +8835,7 @@
       "sinceBlock": 25888549,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x6aF45f506fD171994D26d014Fc079137532Db219",
         "getPendingDelegate": {
@@ -8852,7 +8964,7 @@
           ]
         ],
         "$upgradeCount": 1,
-        "availableBalance": "2477353708797669823",
+        "availableBalance": "2767353708797669823",
         "beaconChainDepositsPaused": false,
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "depositor": "eth:0xF4bF42c6D6A0E38825785048124DBAD6c9eaaac3",
@@ -8887,6 +8999,7 @@
       "sinceBlock": 25883166,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x20aB528Ba6c3323B5a54f0f146f9873aea7f0e96",
         "getPendingDelegate": {
@@ -8915,6 +9028,7 @@
       "sinceBlock": 25914680,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5595033F304217aFDB8ffB35E42C22B72184730b",
         "getPendingDelegate": {
@@ -8982,7 +9096,7 @@
         "getContractVersion": 1,
         "getCoverSharesBurnt": "14684898881648297203",
         "getExcessStETH": 0,
-        "getNonCoverSharesBurnt": "14963833560494081393051462",
+        "getNonCoverSharesBurnt": "15074651346293567093357201",
         "getSharesRequestedToBurn": { "coverShares": 0, "nonCoverShares": 0 },
         "isMigrationAllowed": false,
         "LIDO": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
@@ -9205,19 +9319,7 @@
           "eth:0x5795E73C0c2007ceD7D65cE4FC21c0C09F14C668"
         ],
         "getMotion": [],
-        "getMotions": [
-          {
-            "id": 1221,
-            "evmScriptFactory": "eth:0x1F2b79FE297B7098875930bBA6dd17068103897E",
-            "creator": "eth:0x87D93d9B2C672bf9c9642d853a8682546a5012B5",
-            "duration": 259200,
-            "startDate": 1795251707,
-            "snapshotBlock": 26462449,
-            "objectionsThreshold": 50,
-            "objectionsAmount": 0,
-            "evmScriptHash": "0xb23e304bc194f79a1388a71f117a36867100bb1ecd87881af056644a8b571ea1"
-          }
-        ],
+        "getMotions": [],
         "governanceToken": "eth:0x5A98FcBEA516Cf06857215779Fd812CA3beF1B32",
         "MAX_MOTIONS_LIMIT": 24,
         "MAX_OBJECTIONS_THRESHOLD": 500,
@@ -9336,6 +9438,12 @@
             "0x8edb8008fdc48301db7b4f40ab520ba6f8b9354452fc52faf2092eb7df31c24c",
             ["eth:0xE78717192C45736DF0E4be55c0219Ee7f9aDdd0D"]
           ]
+        ],
+        "$precompiles": [
+          "bls12G2Add",
+          "bls12MapFp2ToG2",
+          "bls12PairingCheck",
+          "modexp"
         ],
         "$upgradeCount": 2,
         "accessControl": {
@@ -9525,6 +9633,7 @@
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": ["eth:0xddD80BC94975C10A2f613511F80bd860FcB76818"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x246976a3858717ca5c66deb29457fb477890c17fbfc7bef4b173b64b71cee2d8",
         "getChainId": 1,
@@ -9831,15 +9940,15 @@
               "name": "curated-onchain-v1",
               "lastDepositAt": 1792162907,
               "lastDepositBlock": 26205862,
-              "exitedValidatorsCount": 306804,
+              "exitedValidatorsCount": 323382,
               "priorityExitShareThreshold": 0,
               "maxDepositsPerBlock": 150,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 4943960705556336
+              "validatorsBalanceGwei": 4447948697538036
             },
             "summary": {
-              "totalExitedValidators": 306804,
+              "totalExitedValidators": 323382,
               "totalDepositedValidators": 459720,
               "depositableValidatorsCount": 15917
             }
@@ -9862,7 +9971,7 @@
               "maxDepositsPerBlock": 150,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 160027599110736
+              "validatorsBalanceGwei": 160042935752397
             },
             "summary": {
               "totalExitedValidators": 7079,
@@ -9871,8 +9980,8 @@
             }
           },
           {
-            "nodeOperatorsCount": 644,
-            "activeNodeOperatorsCount": 644,
+            "nodeOperatorsCount": 646,
+            "activeNodeOperatorsCount": 646,
             "state": {
               "id": 3,
               "stakingModuleAddress": "eth:0xdA7dE2ECdDfccC6c3AF10108Db212ACBBf9EA83F",
@@ -9883,17 +9992,17 @@
               "name": "Community Staking",
               "lastDepositAt": 1794746399,
               "lastDepositBlock": 26420463,
-              "exitedValidatorsCount": 3406,
+              "exitedValidatorsCount": 3513,
               "priorityExitShareThreshold": 1080,
               "maxDepositsPerBlock": 30,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 1,
-              "validatorsBalanceGwei": 773901419923672
+              "validatorsBalanceGwei": 773017027017216
             },
             "summary": {
-              "totalExitedValidators": 3406,
+              "totalExitedValidators": 3513,
               "totalDepositedValidators": 27661,
-              "depositableValidatorsCount": 27
+              "depositableValidatorsCount": 43
             }
           },
           {
@@ -9914,17 +10023,17 @@
               "maxDepositsPerBlock": 100,
               "minDepositBlockDistance": 75,
               "withdrawalCredentialsType": 2,
-              "validatorsBalanceGwei": 3775607205990971
+              "validatorsBalanceGwei": 4267216373514870
             },
             "summary": {
               "totalExitedValidators": 273,
               "totalDepositedValidators": 4914,
-              "depositableValidatorsCount": 0
+              "depositableValidatorsCount": 4
             }
           },
           {
-            "nodeOperatorsCount": 29,
-            "activeNodeOperatorsCount": 29,
+            "nodeOperatorsCount": 30,
+            "activeNodeOperatorsCount": 30,
             "state": {
               "id": 5,
               "stakingModuleAddress": "eth:0x792Cd25e4aE3578375031FB55e048E163A804F7B",
@@ -9933,18 +10042,18 @@
               "stakeShareLimit": 50,
               "status": 0,
               "name": "Community Staking 0x02",
-              "lastDepositAt": 1795350815,
-              "lastDepositBlock": 26470681,
+              "lastDepositAt": 1796046263,
+              "lastDepositBlock": 26528472,
               "exitedValidatorsCount": 0,
               "priorityExitShareThreshold": 240,
               "maxDepositsPerBlock": 30,
               "minDepositBlockDistance": 25,
               "withdrawalCredentialsType": 2,
-              "validatorsBalanceGwei": 960333661303
+              "validatorsBalanceGwei": 960879009047
             },
             "summary": {
               "totalExitedValidators": 0,
-              "totalDepositedValidators": 33,
+              "totalDepositedValidators": 35,
               "depositableValidatorsCount": 0
             }
           }
@@ -9952,30 +10061,30 @@
         "getContractVersion": 4,
         "getMaxTopUpPerBlockGwei": 3200000000000,
         "getModuleValidatorsBalance": [
-          "4943960705556336000000000",
-          "160027599110736000000000",
-          "773901419923672000000000",
-          "3775607205990971000000000",
-          "960333661303000000000"
+          "4447948697538036000000000",
+          "160042935752397000000000",
+          "773017027017216000000000",
+          "4267216373514870000000000",
+          "960879009047000000000"
         ],
         "getStakingFeeAggregateDistribution": {
-          "modulesFee": "3970377642576585623",
-          "treasuryFee": "6029622357423414373",
+          "modulesFee": "3995886667528054203",
+          "treasuryFee": "6004113332471945791",
           "basePrecision": "100000000000000000000"
         },
         "getStakingModuleActiveValidatorsCount": [
-          152916, 5000, 24255, 4641, 33
+          136338, 5000, 24148, 4641, 35
         ],
         "getStakingModuleIds": [1, 2, 3, 4, 5],
         "getStakingModuleIsActive": [true, true, true, true, true],
         "getStakingModuleIsDepositsPaused": [false, false, false, false, false],
         "getStakingModuleIsStopped": [false, false, false, false, false],
         "getStakingModuleLastDepositBlock": [
-          26205862, 24687607, 26420463, 26434739, 26470681
+          26205862, 24687607, 26420463, 26434739, 26528472
         ],
         "getStakingModuleMaxDepositsPerBlock": [150, 150, 30, 100, 30],
         "getStakingModuleMinDepositBlockDistance": [25, 25, 25, 75, 25],
-        "getStakingModuleNonce": [19294, 1130, 7462, 1087, 102],
+        "getStakingModuleNonce": [19302, 1130, 7659, 1090, 131],
         "getStakingModules": [
           {
             "id": 1,
@@ -9987,12 +10096,12 @@
             "name": "curated-onchain-v1",
             "lastDepositAt": 1792162907,
             "lastDepositBlock": 26205862,
-            "exitedValidatorsCount": 306804,
+            "exitedValidatorsCount": 323382,
             "priorityExitShareThreshold": 0,
             "maxDepositsPerBlock": 150,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 4943960705556336
+            "validatorsBalanceGwei": 4447948697538036
           },
           {
             "id": 2,
@@ -10009,7 +10118,7 @@
             "maxDepositsPerBlock": 150,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 160027599110736
+            "validatorsBalanceGwei": 160042935752397
           },
           {
             "id": 3,
@@ -10021,12 +10130,12 @@
             "name": "Community Staking",
             "lastDepositAt": 1794746399,
             "lastDepositBlock": 26420463,
-            "exitedValidatorsCount": 3406,
+            "exitedValidatorsCount": 3513,
             "priorityExitShareThreshold": 1080,
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 1,
-            "validatorsBalanceGwei": 773901419923672
+            "validatorsBalanceGwei": 773017027017216
           },
           {
             "id": 4,
@@ -10043,7 +10152,7 @@
             "maxDepositsPerBlock": 100,
             "minDepositBlockDistance": 75,
             "withdrawalCredentialsType": 2,
-            "validatorsBalanceGwei": 3775607205990971
+            "validatorsBalanceGwei": 4267216373514870
           },
           {
             "id": 5,
@@ -10053,35 +10162,35 @@
             "stakeShareLimit": 50,
             "status": 0,
             "name": "Community Staking 0x02",
-            "lastDepositAt": 1795350815,
-            "lastDepositBlock": 26470681,
+            "lastDepositAt": 1796046263,
+            "lastDepositBlock": 26528472,
             "exitedValidatorsCount": 0,
             "priorityExitShareThreshold": 240,
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25,
             "withdrawalCredentialsType": 2,
-            "validatorsBalanceGwei": 960333661303
+            "validatorsBalanceGwei": 960879009047
           }
         ],
         "getStakingModulesCount": 5,
         "getStakingModuleStateAccounting": [
           {
-            "validatorsBalanceGwei": 4943960705556336,
-            "exitedValidatorsCount": 306804
+            "validatorsBalanceGwei": 4447948697538036,
+            "exitedValidatorsCount": 323382
           },
           {
-            "validatorsBalanceGwei": 160027599110736,
+            "validatorsBalanceGwei": 160042935752397,
             "exitedValidatorsCount": 7079
           },
           {
-            "validatorsBalanceGwei": 773901419923672,
-            "exitedValidatorsCount": 3406
+            "validatorsBalanceGwei": 773017027017216,
+            "exitedValidatorsCount": 3513
           },
           {
-            "validatorsBalanceGwei": 3775607205990971,
+            "validatorsBalanceGwei": 4267216373514870,
             "exitedValidatorsCount": 273
           },
-          { "validatorsBalanceGwei": 960333661303, "exitedValidatorsCount": 0 }
+          { "validatorsBalanceGwei": 960879009047, "exitedValidatorsCount": 0 }
         ],
         "getStakingModuleStateConfig": [
           {
@@ -10156,8 +10265,8 @@
             "minDepositBlockDistance": 75
           },
           {
-            "lastDepositAt": 1795350815,
-            "lastDepositBlock": 26470681,
+            "lastDepositAt": 1796046263,
+            "lastDepositBlock": 26528472,
             "maxDepositsPerBlock": 30,
             "minDepositBlockDistance": 25
           }
@@ -10180,17 +10289,17 @@
           ],
           "stakingModuleIds": [1, 2, 3, 4, 5],
           "stakingModuleFees": [
-            "1792318511112486534",
-            "132604118268502888",
-            "480960078070852605",
-            "1564295994130958319",
-            198940993785277
+            "1613381748680053061",
+            "132689275301097142",
+            "480672898626143162",
+            "1768943582210512046",
+            199162710248792
           ],
-          "totalFee": "9999999999999999996",
+          "totalFee": "9999999999999999994",
           "precisionPoints": "100000000000000000000"
         },
         "getTotalFeeE4Precision": 999,
-        "getTotalModulesValidatorsBalance": "9654457264243018000000000",
+        "getTotalModulesValidatorsBalance": "9649185912831566000000000",
         "getWithdrawalCredentials": "0x010000000000000000000000b9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
         "INITIAL_DEPOSIT_SIZE": "32000000000000000000",
         "LIDO": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
@@ -10398,6 +10507,7 @@
           "eth:0x912e21CdA3D7012146da4Df33309d860a9eb0bEb",
           "eth:0xC80C089d5151A7456aaeb116174CB5A8EcC94fF9"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xa8c13cba5089ae8e21765ed822034863c8d92e6009dd08d4432f81cbccddb01a",
         "getChainId": 1,
@@ -10565,6 +10675,207 @@
       "event Transfer(address indexed from, address indexed to, uint256 value)",
       "event Approval(address indexed owner, address indexed spender, uint256 value)",
       "event ContractVersionSet(uint256 version)"
+    ],
+    "eth:0x02bEFd784c6C382a021774472563671Ae23980C0": [
+      "constructor(bytes32 moduleType, address lidoLocator, address parametersRegistry, address accounting, address exitPenalties, address metaRegistry)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error AlreadyProposed()",
+      "error CannotAddKeys()",
+      "error DepositInfoIsNotUpToDate()",
+      "error DepositableKeysWithUnsupportedWithdrawalCredentials()",
+      "error FailedToSendEther()",
+      "error InvalidAmount()",
+      "error InvalidInitialization()",
+      "error InvalidInput()",
+      "error InvalidManagerAddress()",
+      "error InvalidRewardAddress()",
+      "error InvalidSigningKey()",
+      "error InvalidVetKeysPointer()",
+      "error InvalidWithdrawnValidatorInfo()",
+      "error KeysLimitExceeded()",
+      "error MethodCallIsNotAllowed()",
+      "error NodeOperatorDoesNotExist()",
+      "error NotAllowedToRecover()",
+      "error NotEnoughKeys()",
+      "error NotInitializing()",
+      "error PauseUntilMustBeInFuture()",
+      "error PausedExpected()",
+      "error ResumedExpected()",
+      "error SameAddress()",
+      "error SenderIsNotEligible()",
+      "error SenderIsNotManagerAddress()",
+      "error SenderIsNotMetaRegistry()",
+      "error SenderIsNotProposedAddress()",
+      "error SenderIsNotRewardAddress()",
+      "error SigningKeysInvalidOffset()",
+      "error SlashingPenaltyIsNotApplicable()",
+      "error TopUpAllocationStateUnchanged()",
+      "error UnreportableBalance()",
+      "error ValidatorSlashingAlreadyReported()",
+      "error ZeroAccountingAddress()",
+      "error ZeroAdminAddress()",
+      "error ZeroExitBalance()",
+      "error ZeroExitPenaltiesAddress()",
+      "error ZeroLocatorAddress()",
+      "error ZeroManagerAddress()",
+      "error ZeroMetaRegistryAddress()",
+      "error ZeroModuleType()",
+      "error ZeroParametersRegistryAddress()",
+      "error ZeroPauseDuration()",
+      "error ZeroPenaltyType()",
+      "error ZeroRewardAddress()",
+      "error ZeroSenderAddress()",
+      "event DepositableSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 depositableKeysCount)",
+      "event DepositedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 depositedKeysCount)",
+      "event ERC1155Recovered(address indexed token, uint256 tokenId, address indexed recipient, uint256 amount)",
+      "event ERC20Recovered(address indexed token, address indexed recipient, uint256 amount)",
+      "event ERC721Recovered(address indexed token, uint256 tokenId, address indexed recipient)",
+      "event EtherRecovered(address indexed recipient, uint256 amount)",
+      "event ExitedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 exitedKeysCount)",
+      "event FullDepositInfoUpdateRequested()",
+      "event GeneralDelayedPenaltyCancelled(uint256 indexed nodeOperatorId, uint256 amount)",
+      "event GeneralDelayedPenaltyCompensated(uint256 indexed nodeOperatorId, uint256 amount)",
+      "event GeneralDelayedPenaltyReported(uint256 indexed nodeOperatorId, bytes32 indexed penaltyType, uint256 amount, uint256 additionalFine, string details)",
+      "event GeneralDelayedPenaltySettled(uint256 indexed nodeOperatorId, uint256 amount)",
+      "event Initialized(uint64 version)",
+      "event KeyAllocatedBalanceChanged(uint256 indexed nodeOperatorId, uint256 indexed keyIndex, uint256 newTotal)",
+      "event KeyConfirmedBalanceChanged(uint256 indexed nodeOperatorId, uint256 indexed keyIndex, uint256 newBalance)",
+      "event KeyRemovalChargeApplied(uint256 indexed nodeOperatorId)",
+      "event NodeOperatorAdded(uint256 indexed nodeOperatorId, address indexed managerAddress, address indexed rewardAddress, bool extendedManagerPermissions)",
+      "event NodeOperatorBalanceUpdated(uint256 indexed operatorId, uint256 balanceWei)",
+      "event NodeOperatorDepositInfoFullyUpdated()",
+      "event NodeOperatorManagerAddressChangeProposed(uint256 indexed nodeOperatorId, address indexed oldProposedAddress, address indexed newProposedAddress)",
+      "event NodeOperatorManagerAddressChanged(uint256 indexed nodeOperatorId, address indexed oldAddress, address indexed newAddress)",
+      "event NodeOperatorRewardAddressChangeProposed(uint256 indexed nodeOperatorId, address indexed oldProposedAddress, address indexed newProposedAddress)",
+      "event NodeOperatorRewardAddressChanged(uint256 indexed nodeOperatorId, address indexed oldAddress, address indexed newAddress)",
+      "event NonceChanged(uint256 nonce)",
+      "event Paused(uint256 duration)",
+      "event ReferrerSet(uint256 indexed nodeOperatorId, address indexed referrer)",
+      "event Resumed()",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event SigningKeyAdded(uint256 indexed nodeOperatorId, bytes pubkey)",
+      "event SigningKeyRemoved(uint256 indexed nodeOperatorId, bytes pubkey)",
+      "event StETHSharesRecovered(address indexed recipient, uint256 shares)",
+      "event TargetValidatorsCountChanged(uint256 indexed nodeOperatorId, uint256 targetLimitMode, uint256 targetValidatorsCount)",
+      "event TopUpAllocationDisabled(uint256 indexed nodeOperatorId)",
+      "event TopUpAllocationEnabled(uint256 indexed nodeOperatorId)",
+      "event TotalSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 totalKeysCount)",
+      "event TotalWithdrawnValidatorsRebuilt(uint256 totalWithdrawnValidators)",
+      "event ValidatorSlashingReported(uint256 indexed nodeOperatorId, uint256 keyIndex, bytes pubkey)",
+      "event ValidatorWithdrawn(uint256 indexed nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bytes pubkey)",
+      "event VettedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 vettedKeysCount)",
+      "event VettedSigningKeysCountDecreased(uint256 indexed nodeOperatorId)",
+      "function ACCOUNTING() view returns (address)",
+      "function CREATE_NODE_OPERATOR_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function ENABLE_TOP_UP_ALLOCATION_ROLE() view returns (bytes32)",
+      "function EXIT_PENALTIES() view returns (address)",
+      "function FEE_DISTRIBUTOR() view returns (address)",
+      "function LIDO_LOCATOR() view returns (address)",
+      "function META_REGISTRY() view returns (address)",
+      "function OPERATOR_ADDRESSES_ADMIN_ROLE() view returns (bytes32)",
+      "function PARAMETERS_REGISTRY() view returns (address)",
+      "function PAUSE_INFINITELY() view returns (uint256)",
+      "function PAUSE_ROLE() view returns (bytes32)",
+      "function RECOVERER_ROLE() view returns (bytes32)",
+      "function REPORT_GENERAL_DELAYED_PENALTY_ROLE() view returns (bytes32)",
+      "function REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE() view returns (bytes32)",
+      "function REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE() view returns (bytes32)",
+      "function RESUME_ROLE() view returns (bytes32)",
+      "function SETTLE_GENERAL_DELAYED_PENALTY_ROLE() view returns (bytes32)",
+      "function STAKING_ROUTER_ROLE() view returns (bytes32)",
+      "function STETH() view returns (address)",
+      "function VERIFIER_ROLE() view returns (bytes32)",
+      "function addValidatorKeysETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures) payable",
+      "function addValidatorKeysStETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures, tuple(uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) permit)",
+      "function addValidatorKeysWstETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures, tuple(uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) permit)",
+      "function allocateDeposits(uint256 maxDepositAmount, bytes[] pubkeys, uint256[] keyIndices, uint256[] operatorIds, uint256[] topUpLimits) returns (uint256[] allocations)",
+      "function batchDepositInfoUpdate(uint256 maxCount) returns (uint256 operatorsLeft)",
+      "function cancelGeneralDelayedPenalty(uint256 nodeOperatorId, uint256 amount)",
+      "function changeNodeOperatorAddresses(uint256 nodeOperatorId, address newManagerAddress, address newRewardAddress)",
+      "function changeNodeOperatorRewardAddress(uint256 nodeOperatorId, address newAddress)",
+      "function compensateGeneralDelayedPenalty(uint256 nodeOperatorId)",
+      "function confirmNodeOperatorManagerAddressChange(uint256 nodeOperatorId)",
+      "function confirmNodeOperatorRewardAddressChange(uint256 nodeOperatorId)",
+      "function createNodeOperator(address from, tuple(address managerAddress, address rewardAddress, bool extendedManagerPermissions) managementProperties, address) returns (uint256 nodeOperatorId)",
+      "function decreaseVettedSigningKeysCount(bytes nodeOperatorIds, bytes vettedSigningKeysCounts)",
+      "function disableTopUpAllocation(uint256 nodeOperatorId)",
+      "function enableTopUpAllocation(uint256 nodeOperatorId)",
+      "function exitDeadlineThreshold(uint256 nodeOperatorId) view returns (uint256)",
+      "function finalizeUpgradeV2()",
+      "function getActiveNodeOperatorsCount() view returns (uint256)",
+      "function getDepositAllocationTargets() view returns (uint256[] currentValidators, uint256[] targetValidators)",
+      "function getDepositsAllocation(uint256 maxDepositAmount) view returns (uint256 allocated, uint256[] operatorIds, uint256[] allocations)",
+      "function getInitializedVersion() view returns (uint64)",
+      "function getKeyAllocatedBalances(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (uint256[] balances)",
+      "function getKeyConfirmedBalances(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (uint256[] balances)",
+      "function getNodeOperator(uint256 nodeOperatorId) view returns (tuple(uint32 totalAddedKeys, uint32 totalWithdrawnKeys, uint32 totalDepositedKeys, uint32 totalVettedKeys, uint32 stuckValidatorsCount, uint32 depositableValidatorsCount, uint32 targetLimit, uint8 targetLimitMode, uint32 totalExitedKeys, uint32 enqueuedCount, address managerAddress, address proposedManagerAddress, address rewardAddress, address proposedRewardAddress, bool extendedManagerPermissions, bool usedPriorityQueue))",
+      "function getNodeOperatorBalance(uint256 nodeOperatorId) view returns (uint256)",
+      "function getNodeOperatorDepositInfoToUpdateCount() view returns (uint256 count)",
+      "function getNodeOperatorIds(uint256 offset, uint256 limit) view returns (uint256[] nodeOperatorIds)",
+      "function getNodeOperatorIsActive(uint256 nodeOperatorId) view returns (bool)",
+      "function getNodeOperatorManagementProperties(uint256 nodeOperatorId) view returns (tuple(address managerAddress, address rewardAddress, bool extendedManagerPermissions))",
+      "function getNodeOperatorNonWithdrawnKeys(uint256 nodeOperatorId) view returns (uint256)",
+      "function getNodeOperatorOwner(uint256 nodeOperatorId) view returns (address)",
+      "function getNodeOperatorSummary(uint256 nodeOperatorId) view returns (uint256 targetLimitMode, uint256 targetValidatorsCount, uint256 stuckValidatorsCount, uint256 refundedValidatorsCount, uint256 stuckPenaltyEndTimestamp, uint256 totalExitedValidators, uint256 totalDepositedValidators, uint256 depositableValidatorsCount)",
+      "function getNodeOperatorWeightAndExternalStake(uint256 nodeOperatorId) view returns (uint256 weight, uint256 externalStake)",
+      "function getNodeOperatorsCount() view returns (uint256)",
+      "function getNonce() view returns (uint256)",
+      "function getOperatorWeights(uint256[] operatorIds) view returns (uint256[] operatorWeights)",
+      "function getResumeSinceTimestamp() view returns (uint256)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
+      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
+      "function getRoleMembers(bytes32 role) view returns (address[])",
+      "function getSigningKeys(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (bytes keys)",
+      "function getSigningKeysWithSignatures(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (bytes keys, bytes signatures)",
+      "function getStakingModuleSummary() view returns (uint256 totalExitedValidators, uint256 totalDepositedValidators, uint256 depositableValidatorsCount)",
+      "function getTopUpAllocationTargets() view returns (uint256[] currentAllocations, uint256[] targetAllocations)",
+      "function getTotalModuleStake() view returns (uint256)",
+      "function getType() view returns (bytes32)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function initialize(address admin)",
+      "function isPaused() view returns (bool)",
+      "function isTopUpAllocationEnabled(uint256 nodeOperatorId) view returns (bool enabled)",
+      "function isValidatorExitDelayPenaltyApplicable(uint256 nodeOperatorId, uint256 proofSlotTimestamp, bytes publicKey, uint256 eligibleToExitInSec) view returns (bool)",
+      "function isValidatorSlashed(uint256 nodeOperatorId, uint256 keyIndex) view returns (bool)",
+      "function isValidatorWithdrawn(uint256 nodeOperatorId, uint256 keyIndex) view returns (bool)",
+      "function notifyNodeOperatorWeightChange(uint256 nodeOperatorId, uint256 oldWeight, uint256 newWeight)",
+      "function obtainDepositData(uint256 depositsCount, bytes depositCalldata) returns (bytes publicKeys, bytes signatures)",
+      "function onExitedAndStuckValidatorsCountsUpdated() view",
+      "function onRewardsMinted(uint256 totalShares)",
+      "function onValidatorExitTriggered(uint256 nodeOperatorId, bytes publicKey, uint256 elWithdrawalRequestFeePaid, uint256 exitType)",
+      "function onWithdrawalCredentialsChanged() view",
+      "function pauseFor(uint256 duration)",
+      "function proposeNodeOperatorManagerAddressChange(uint256 nodeOperatorId, address proposedAddress)",
+      "function proposeNodeOperatorRewardAddressChange(uint256 nodeOperatorId, address proposedAddress)",
+      "function recoverERC1155(address token, uint256 tokenId)",
+      "function recoverERC20(address token, uint256 amount)",
+      "function recoverERC721(address token, uint256 tokenId)",
+      "function recoverEther()",
+      "function removeKeys(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function reportGeneralDelayedPenalty(uint256 nodeOperatorId, bytes32 penaltyType, uint256 amount, string details)",
+      "function reportRegularWithdrawnValidators(tuple(uint256 nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bool isSlashed)[] validatorInfos)",
+      "function reportSlashedWithdrawnValidators(tuple(uint256 nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bool isSlashed)[] validatorInfos)",
+      "function reportValidatorBalance(uint256 nodeOperatorId, uint256 keyIndex, uint256 currentBalanceWei)",
+      "function reportValidatorExitDelay(uint256 nodeOperatorId, uint256 proofSlotTimestamp, bytes publicKey, uint256 eligibleToExitInSec)",
+      "function reportValidatorSlashing(uint256 nodeOperatorId, uint256 keyIndex)",
+      "function requestFullDepositInfoUpdate()",
+      "function resetNodeOperatorManagerAddress(uint256 nodeOperatorId)",
+      "function resume()",
+      "function revokeRole(bytes32 role, address account)",
+      "function settleGeneralDelayedPenalty(uint256[] nodeOperatorIds, uint256[] bondLockNonces)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function unsafeUpdateValidatorsCount(uint256 nodeOperatorId, uint256 exitedValidatorsCount)",
+      "function updateDepositInfo(uint256 nodeOperatorId)",
+      "function updateDepositableValidatorsCount(uint256 nodeOperatorId)",
+      "function updateExitedValidatorsCount(bytes nodeOperatorIds, bytes exitedValidatorsCounts)",
+      "function updateTargetValidatorsLimits(uint256 nodeOperatorId, uint256 targetLimitMode, uint256 targetLimit)"
     ],
     "eth:0x02Ca7772FF14a9F6c1a08aF385aA96bb1b34175A": [
       "constructor(address _lidoLocator, address _beacon, address _dashboardImpl, address _previousFactory)",
@@ -12836,6 +13147,50 @@
       "function isPetrified() view returns (bool)",
       "event LogScriptCall(address indexed sender, address indexed src, address indexed dst)"
     ],
+    "eth:0x5D2DDD6817180c2135b4652503bD555c2d3Bb392": [
+      "constructor(address stakingRouter, address consolidationBus, uint256 _sourceModuleId, uint256 _targetModuleId)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error AdminCannotBeZero()",
+      "error InvalidInitialization()",
+      "error KeyNotDeposited(uint256 moduleId, uint256 operatorId, uint256 keyIndex)",
+      "error NotAuthorized(address caller, uint256 sourceOperatorId, uint256 targetOperatorId)",
+      "error NotInitializing()",
+      "error PairNotInAllowlist(uint256 sourceOperatorId, uint256 targetOperatorId)",
+      "error ZeroArgument(string name)",
+      "event ConsolidationPairAllowed(uint256 indexed sourceOperatorId, uint256 indexed targetOperatorId, address indexed submitter)",
+      "event ConsolidationPairDisallowed(uint256 indexed sourceOperatorId, uint256 indexed targetOperatorId, address indexed submitter)",
+      "event ConsolidationSubmitted(uint256 indexed sourceOperatorId, uint256 indexed targetOperatorId, tuple(uint256[] sourceKeyIndices, uint256 targetKeyIndex)[] groups)",
+      "event Initialized(uint64 version)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function ALLOW_PAIR_ROLE() view returns (bytes32)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function DISALLOW_PAIR_ROLE() view returns (bytes32)",
+      "function PUBKEY_LENGTH() view returns (uint256)",
+      "function allowPair(uint256 sourceOperatorId, uint256 targetOperatorId, address submitter)",
+      "function disallowPair(uint256 sourceOperatorId, uint256 targetOperatorId)",
+      "function getAllowedTargets(uint256 sourceOperatorId) view returns (uint256[])",
+      "function getConsolidationBus() view returns (address)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
+      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
+      "function getRoleMembers(bytes32 role) view returns (address[])",
+      "function getStakingRouter() view returns (address)",
+      "function getSubmitter(uint256 sourceOperatorId, uint256 targetOperatorId) view returns (address)",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function initialize(address admin)",
+      "function isPairAllowed(uint256 sourceOperatorId, uint256 targetOperatorId) view returns (bool)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function revokeRole(bytes32 role, address account)",
+      "function selfDisallowPair(uint256 sourceOperatorId, uint256 targetOperatorId)",
+      "function sourceModuleId() view returns (uint256)",
+      "function submitConsolidationBatch(uint256 sourceOperatorId, uint256 targetOperatorId, tuple(uint256[] sourceKeyIndices, uint256 targetKeyIndex)[] groups)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function targetModuleId() view returns (uint256)"
+    ],
     "eth:0x5DB427080200c235F2Ae8Cd17A7be87921f7AD6c": [
       "constructor(address implementation_, address admin_, bytes data_)",
       "error NotAdmin()",
@@ -14575,6 +14930,73 @@
       "function proxy__upgradeTo(address newImplementation_)",
       "function proxy__upgradeToAndCall(address newImplementation_, bytes setupCalldata_)"
     ],
+    "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033": [
+      "constructor(address withdrawalAddress, address module, uint64 slotsPerEpoch, tuple(bytes32 gIFirstValidatorPrev, bytes32 gIFirstValidatorCurr, bytes32 gIFirstHistoricalSummaryPrev, bytes32 gIFirstHistoricalSummaryCurr, bytes32 gIFirstBalanceNodePrev, bytes32 gIFirstBalanceNodeCurr) gindices, uint64 firstSupportedSlot, uint64 pivotSlot, uint64 capellaSlot, address admin)",
+      "error AccessControlBadConfirmation()",
+      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
+      "error HistoricalSummaryDoesNotExist()",
+      "error IndexOutOfRange()",
+      "error InvalidBlockHeader()",
+      "error InvalidCapellaSlot()",
+      "error InvalidChainConfig()",
+      "error InvalidPivotSlot()",
+      "error InvalidPublicKey()",
+      "error InvalidWithdrawalAddress()",
+      "error PauseUntilMustBeInFuture()",
+      "error PausedExpected()",
+      "error ResumedExpected()",
+      "error RootNotFound()",
+      "error UnsupportedSlot(uint64 slot)",
+      "error ValidatorIsNotSlashed()",
+      "error ValidatorIsNotWithdrawable()",
+      "error ValidatorIsSlashed()",
+      "error ValidatorIsWithdrawable()",
+      "error ZeroAdminAddress()",
+      "error ZeroModuleAddress()",
+      "error ZeroPauseDuration()",
+      "error ZeroWithdrawalAddress()",
+      "event Paused(uint256 duration)",
+      "event Resumed()",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "function BEACON_ROOTS() view returns (address)",
+      "function CAPELLA_SLOT() view returns (uint64)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function FIRST_SUPPORTED_SLOT() view returns (uint64)",
+      "function GI_FIRST_BALANCES_NODE_CURR() view returns (bytes32)",
+      "function GI_FIRST_BALANCES_NODE_PREV() view returns (bytes32)",
+      "function GI_FIRST_BLOCK_ROOT_IN_SUMMARY() view returns (bytes32)",
+      "function GI_FIRST_HISTORICAL_SUMMARY_CURR() view returns (bytes32)",
+      "function GI_FIRST_HISTORICAL_SUMMARY_PREV() view returns (bytes32)",
+      "function GI_FIRST_VALIDATOR_CURR() view returns (bytes32)",
+      "function GI_FIRST_VALIDATOR_PREV() view returns (bytes32)",
+      "function MODULE() view returns (address)",
+      "function PAUSE_INFINITELY() view returns (uint256)",
+      "function PAUSE_ROLE() view returns (bytes32)",
+      "function PIVOT_SLOT() view returns (uint64)",
+      "function RESUME_ROLE() view returns (bytes32)",
+      "function SLOTS_PER_EPOCH() view returns (uint64)",
+      "function SLOTS_PER_HISTORICAL_ROOT() view returns (uint64)",
+      "function WITHDRAWAL_ADDRESS() view returns (address)",
+      "function getResumeSinceTimestamp() view returns (uint256)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
+      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
+      "function getRoleMembers(bytes32 role) view returns (address[])",
+      "function grantRole(bytes32 role, address account)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function isPaused() view returns (bool)",
+      "function pauseFor(uint256 duration)",
+      "function processBalanceProof(tuple(tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(bytes32 node, bytes32[] proof) balance) data)",
+      "function processHistoricalBalanceProof(tuple(tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, bytes32[] proof) historicalBlock, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(bytes32 node, bytes32[] proof) balance) data)",
+      "function processSlashedProof(tuple(tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock) data)",
+      "function processWithdrawnProof(tuple(tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock) data)",
+      "function renounceRole(bytes32 role, address callerConfirmation)",
+      "function resume()",
+      "function revokeRole(bytes32 role, address account)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)"
+    ],
     "eth:0x8ed4dfd3A610CCF1FB45e797bf5D8e0f93084F22": [
       "constructor(address _singleton)"
     ],
@@ -14787,199 +15209,6 @@
       "function totalClaimableShares() view returns (uint256)",
       "function treeCid() view returns (string)",
       "function treeRoot() view returns (bytes32)"
-    ],
-    "eth:0x959fC67FE53c8A6C7a1AEd73430Aa07a36eD9337": [
-      "constructor(bytes32 moduleType, address lidoLocator, address parametersRegistry, address accounting, address exitPenalties, address metaRegistry)",
-      "error AccessControlBadConfirmation()",
-      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
-      "error AlreadyProposed()",
-      "error CannotAddKeys()",
-      "error DepositInfoIsNotUpToDate()",
-      "error DepositableKeysWithUnsupportedWithdrawalCredentials()",
-      "error FailedToSendEther()",
-      "error InvalidAmount()",
-      "error InvalidInitialization()",
-      "error InvalidInput()",
-      "error InvalidManagerAddress()",
-      "error InvalidRewardAddress()",
-      "error InvalidSigningKey()",
-      "error InvalidVetKeysPointer()",
-      "error InvalidWithdrawnValidatorInfo()",
-      "error KeysLimitExceeded()",
-      "error MethodCallIsNotAllowed()",
-      "error NodeOperatorDoesNotExist()",
-      "error NotAllowedToRecover()",
-      "error NotEnoughKeys()",
-      "error NotInitializing()",
-      "error PauseUntilMustBeInFuture()",
-      "error PausedExpected()",
-      "error ResumedExpected()",
-      "error SameAddress()",
-      "error SenderIsNotEligible()",
-      "error SenderIsNotManagerAddress()",
-      "error SenderIsNotMetaRegistry()",
-      "error SenderIsNotProposedAddress()",
-      "error SenderIsNotRewardAddress()",
-      "error SigningKeysInvalidOffset()",
-      "error SlashingPenaltyIsNotApplicable()",
-      "error UnreportableBalance()",
-      "error ValidatorSlashingAlreadyReported()",
-      "error ZeroAccountingAddress()",
-      "error ZeroAdminAddress()",
-      "error ZeroExitBalance()",
-      "error ZeroExitPenaltiesAddress()",
-      "error ZeroLocatorAddress()",
-      "error ZeroManagerAddress()",
-      "error ZeroMetaRegistryAddress()",
-      "error ZeroModuleType()",
-      "error ZeroParametersRegistryAddress()",
-      "error ZeroPauseDuration()",
-      "error ZeroPenaltyType()",
-      "error ZeroRewardAddress()",
-      "error ZeroSenderAddress()",
-      "event DepositableSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 depositableKeysCount)",
-      "event DepositedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 depositedKeysCount)",
-      "event ERC1155Recovered(address indexed token, uint256 tokenId, address indexed recipient, uint256 amount)",
-      "event ERC20Recovered(address indexed token, address indexed recipient, uint256 amount)",
-      "event ERC721Recovered(address indexed token, uint256 tokenId, address indexed recipient)",
-      "event EtherRecovered(address indexed recipient, uint256 amount)",
-      "event ExitedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 exitedKeysCount)",
-      "event FullDepositInfoUpdateRequested()",
-      "event GeneralDelayedPenaltyCancelled(uint256 indexed nodeOperatorId, uint256 amount)",
-      "event GeneralDelayedPenaltyCompensated(uint256 indexed nodeOperatorId, uint256 amount)",
-      "event GeneralDelayedPenaltyReported(uint256 indexed nodeOperatorId, bytes32 indexed penaltyType, uint256 amount, uint256 additionalFine, string details)",
-      "event GeneralDelayedPenaltySettled(uint256 indexed nodeOperatorId, uint256 amount)",
-      "event Initialized(uint64 version)",
-      "event KeyAllocatedBalanceChanged(uint256 indexed nodeOperatorId, uint256 indexed keyIndex, uint256 newTotal)",
-      "event KeyConfirmedBalanceChanged(uint256 indexed nodeOperatorId, uint256 indexed keyIndex, uint256 newBalance)",
-      "event KeyRemovalChargeApplied(uint256 indexed nodeOperatorId)",
-      "event NodeOperatorAdded(uint256 indexed nodeOperatorId, address indexed managerAddress, address indexed rewardAddress, bool extendedManagerPermissions)",
-      "event NodeOperatorBalanceUpdated(uint256 indexed operatorId, uint256 balanceWei)",
-      "event NodeOperatorDepositInfoFullyUpdated()",
-      "event NodeOperatorManagerAddressChangeProposed(uint256 indexed nodeOperatorId, address indexed oldProposedAddress, address indexed newProposedAddress)",
-      "event NodeOperatorManagerAddressChanged(uint256 indexed nodeOperatorId, address indexed oldAddress, address indexed newAddress)",
-      "event NodeOperatorRewardAddressChangeProposed(uint256 indexed nodeOperatorId, address indexed oldProposedAddress, address indexed newProposedAddress)",
-      "event NodeOperatorRewardAddressChanged(uint256 indexed nodeOperatorId, address indexed oldAddress, address indexed newAddress)",
-      "event NonceChanged(uint256 nonce)",
-      "event Paused(uint256 duration)",
-      "event ReferrerSet(uint256 indexed nodeOperatorId, address indexed referrer)",
-      "event Resumed()",
-      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
-      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
-      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
-      "event SigningKeyAdded(uint256 indexed nodeOperatorId, bytes pubkey)",
-      "event SigningKeyRemoved(uint256 indexed nodeOperatorId, bytes pubkey)",
-      "event StETHSharesRecovered(address indexed recipient, uint256 shares)",
-      "event TargetValidatorsCountChanged(uint256 indexed nodeOperatorId, uint256 targetLimitMode, uint256 targetValidatorsCount)",
-      "event TotalSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 totalKeysCount)",
-      "event TotalWithdrawnValidatorsRebuilt(uint256 totalWithdrawnValidators)",
-      "event ValidatorSlashingReported(uint256 indexed nodeOperatorId, uint256 keyIndex, bytes pubkey)",
-      "event ValidatorWithdrawn(uint256 indexed nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bytes pubkey)",
-      "event VettedSigningKeysCountChanged(uint256 indexed nodeOperatorId, uint256 vettedKeysCount)",
-      "event VettedSigningKeysCountDecreased(uint256 indexed nodeOperatorId)",
-      "function ACCOUNTING() view returns (address)",
-      "function CREATE_NODE_OPERATOR_ROLE() view returns (bytes32)",
-      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
-      "function EXIT_PENALTIES() view returns (address)",
-      "function FEE_DISTRIBUTOR() view returns (address)",
-      "function LIDO_LOCATOR() view returns (address)",
-      "function META_REGISTRY() view returns (address)",
-      "function OPERATOR_ADDRESSES_ADMIN_ROLE() view returns (bytes32)",
-      "function PARAMETERS_REGISTRY() view returns (address)",
-      "function PAUSE_INFINITELY() view returns (uint256)",
-      "function PAUSE_ROLE() view returns (bytes32)",
-      "function RECOVERER_ROLE() view returns (bytes32)",
-      "function REPORT_GENERAL_DELAYED_PENALTY_ROLE() view returns (bytes32)",
-      "function REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE() view returns (bytes32)",
-      "function REPORT_SLASHED_WITHDRAWN_VALIDATORS_ROLE() view returns (bytes32)",
-      "function RESUME_ROLE() view returns (bytes32)",
-      "function SETTLE_GENERAL_DELAYED_PENALTY_ROLE() view returns (bytes32)",
-      "function STAKING_ROUTER_ROLE() view returns (bytes32)",
-      "function STETH() view returns (address)",
-      "function VERIFIER_ROLE() view returns (bytes32)",
-      "function addValidatorKeysETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures) payable",
-      "function addValidatorKeysStETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures, tuple(uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) permit)",
-      "function addValidatorKeysWstETH(address from, uint256 nodeOperatorId, uint256 keysCount, bytes publicKeys, bytes signatures, tuple(uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) permit)",
-      "function allocateDeposits(uint256 maxDepositAmount, bytes[] pubkeys, uint256[] keyIndices, uint256[] operatorIds, uint256[] topUpLimits) returns (uint256[] allocations)",
-      "function batchDepositInfoUpdate(uint256 maxCount) returns (uint256 operatorsLeft)",
-      "function cancelGeneralDelayedPenalty(uint256 nodeOperatorId, uint256 amount)",
-      "function changeNodeOperatorAddresses(uint256 nodeOperatorId, address newManagerAddress, address newRewardAddress)",
-      "function changeNodeOperatorRewardAddress(uint256 nodeOperatorId, address newAddress)",
-      "function compensateGeneralDelayedPenalty(uint256 nodeOperatorId)",
-      "function confirmNodeOperatorManagerAddressChange(uint256 nodeOperatorId)",
-      "function confirmNodeOperatorRewardAddressChange(uint256 nodeOperatorId)",
-      "function createNodeOperator(address from, tuple(address managerAddress, address rewardAddress, bool extendedManagerPermissions) managementProperties, address) returns (uint256 nodeOperatorId)",
-      "function decreaseVettedSigningKeysCount(bytes nodeOperatorIds, bytes vettedSigningKeysCounts)",
-      "function exitDeadlineThreshold(uint256 nodeOperatorId) view returns (uint256)",
-      "function getActiveNodeOperatorsCount() view returns (uint256)",
-      "function getDepositAllocationTargets() view returns (uint256[] currentValidators, uint256[] targetValidators)",
-      "function getDepositsAllocation(uint256 maxDepositAmount) view returns (uint256 allocated, uint256[] operatorIds, uint256[] allocations)",
-      "function getInitializedVersion() view returns (uint64)",
-      "function getKeyAllocatedBalances(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (uint256[] balances)",
-      "function getKeyConfirmedBalances(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (uint256[] balances)",
-      "function getNodeOperator(uint256 nodeOperatorId) view returns (tuple(uint32 totalAddedKeys, uint32 totalWithdrawnKeys, uint32 totalDepositedKeys, uint32 totalVettedKeys, uint32 stuckValidatorsCount, uint32 depositableValidatorsCount, uint32 targetLimit, uint8 targetLimitMode, uint32 totalExitedKeys, uint32 enqueuedCount, address managerAddress, address proposedManagerAddress, address rewardAddress, address proposedRewardAddress, bool extendedManagerPermissions, bool usedPriorityQueue))",
-      "function getNodeOperatorBalance(uint256 nodeOperatorId) view returns (uint256)",
-      "function getNodeOperatorDepositInfoToUpdateCount() view returns (uint256 count)",
-      "function getNodeOperatorIds(uint256 offset, uint256 limit) view returns (uint256[] nodeOperatorIds)",
-      "function getNodeOperatorIsActive(uint256 nodeOperatorId) view returns (bool)",
-      "function getNodeOperatorManagementProperties(uint256 nodeOperatorId) view returns (tuple(address managerAddress, address rewardAddress, bool extendedManagerPermissions))",
-      "function getNodeOperatorNonWithdrawnKeys(uint256 nodeOperatorId) view returns (uint256)",
-      "function getNodeOperatorOwner(uint256 nodeOperatorId) view returns (address)",
-      "function getNodeOperatorSummary(uint256 nodeOperatorId) view returns (uint256 targetLimitMode, uint256 targetValidatorsCount, uint256 stuckValidatorsCount, uint256 refundedValidatorsCount, uint256 stuckPenaltyEndTimestamp, uint256 totalExitedValidators, uint256 totalDepositedValidators, uint256 depositableValidatorsCount)",
-      "function getNodeOperatorWeightAndExternalStake(uint256 nodeOperatorId) view returns (uint256 weight, uint256 externalStake)",
-      "function getNodeOperatorsCount() view returns (uint256)",
-      "function getNonce() view returns (uint256)",
-      "function getOperatorWeights(uint256[] operatorIds) view returns (uint256[] operatorWeights)",
-      "function getResumeSinceTimestamp() view returns (uint256)",
-      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
-      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
-      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
-      "function getRoleMembers(bytes32 role) view returns (address[])",
-      "function getSigningKeys(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (bytes keys)",
-      "function getSigningKeysWithSignatures(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount) view returns (bytes keys, bytes signatures)",
-      "function getStakingModuleSummary() view returns (uint256 totalExitedValidators, uint256 totalDepositedValidators, uint256 depositableValidatorsCount)",
-      "function getTopUpAllocationTargets() view returns (uint256[] currentAllocations, uint256[] targetAllocations)",
-      "function getTotalModuleStake() view returns (uint256)",
-      "function getType() view returns (bytes32)",
-      "function grantRole(bytes32 role, address account)",
-      "function hasRole(bytes32 role, address account) view returns (bool)",
-      "function initialize(address admin)",
-      "function isPaused() view returns (bool)",
-      "function isValidatorExitDelayPenaltyApplicable(uint256 nodeOperatorId, uint256 proofSlotTimestamp, bytes publicKey, uint256 eligibleToExitInSec) view returns (bool)",
-      "function isValidatorSlashed(uint256 nodeOperatorId, uint256 keyIndex) view returns (bool)",
-      "function isValidatorWithdrawn(uint256 nodeOperatorId, uint256 keyIndex) view returns (bool)",
-      "function notifyNodeOperatorWeightChange(uint256 nodeOperatorId, uint256 oldWeight, uint256 newWeight)",
-      "function obtainDepositData(uint256 depositsCount, bytes depositCalldata) returns (bytes publicKeys, bytes signatures)",
-      "function onExitedAndStuckValidatorsCountsUpdated() view",
-      "function onRewardsMinted(uint256 totalShares)",
-      "function onValidatorExitTriggered(uint256 nodeOperatorId, bytes publicKey, uint256 elWithdrawalRequestFeePaid, uint256 exitType)",
-      "function onWithdrawalCredentialsChanged() view",
-      "function pauseFor(uint256 duration)",
-      "function proposeNodeOperatorManagerAddressChange(uint256 nodeOperatorId, address proposedAddress)",
-      "function proposeNodeOperatorRewardAddressChange(uint256 nodeOperatorId, address proposedAddress)",
-      "function recoverERC1155(address token, uint256 tokenId)",
-      "function recoverERC20(address token, uint256 amount)",
-      "function recoverERC721(address token, uint256 tokenId)",
-      "function recoverEther()",
-      "function removeKeys(uint256 nodeOperatorId, uint256 startIndex, uint256 keysCount)",
-      "function renounceRole(bytes32 role, address callerConfirmation)",
-      "function reportGeneralDelayedPenalty(uint256 nodeOperatorId, bytes32 penaltyType, uint256 amount, string details)",
-      "function reportRegularWithdrawnValidators(tuple(uint256 nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bool isSlashed)[] validatorInfos)",
-      "function reportSlashedWithdrawnValidators(tuple(uint256 nodeOperatorId, uint256 keyIndex, uint256 exitBalance, uint256 slashingPenalty, bool isSlashed)[] validatorInfos)",
-      "function reportValidatorBalance(uint256 nodeOperatorId, uint256 keyIndex, uint256 currentBalanceWei)",
-      "function reportValidatorExitDelay(uint256 nodeOperatorId, uint256 proofSlotTimestamp, bytes publicKey, uint256 eligibleToExitInSec)",
-      "function reportValidatorSlashing(uint256 nodeOperatorId, uint256 keyIndex)",
-      "function requestFullDepositInfoUpdate()",
-      "function resetNodeOperatorManagerAddress(uint256 nodeOperatorId)",
-      "function resume()",
-      "function revokeRole(bytes32 role, address account)",
-      "function settleGeneralDelayedPenalty(uint256[] nodeOperatorIds, uint256[] bondLockNonces)",
-      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
-      "function unsafeUpdateValidatorsCount(uint256 nodeOperatorId, uint256 exitedValidatorsCount)",
-      "function updateDepositInfo(uint256 nodeOperatorId)",
-      "function updateDepositableValidatorsCount(uint256 nodeOperatorId)",
-      "function updateExitedValidatorsCount(bytes nodeOperatorIds, bytes exitedValidatorsCounts)",
-      "function updateTargetValidatorsLimits(uint256 nodeOperatorId, uint256 targetLimitMode, uint256 targetLimit)"
     ],
     "eth:0x96c9a897D116ef660086d3aA67b3af653324aB37": [
       "constructor(address _lidoLocator)",
@@ -16018,80 +16247,6 @@
       "function tiebreakerScheduleProposal(uint256 proposalId)",
       "function unregisterProposer(address proposerAccount)"
     ],
-    "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3": [
-      "constructor(address withdrawalAddress, address module, uint64 slotsPerEpoch, tuple(bytes32 gIFirstWithdrawalPrev, bytes32 gIFirstWithdrawalCurr, bytes32 gIFirstValidatorPrev, bytes32 gIFirstValidatorCurr, bytes32 gIFirstHistoricalSummaryPrev, bytes32 gIFirstHistoricalSummaryCurr, bytes32 gIFirstBalanceNodePrev, bytes32 gIFirstBalanceNodeCurr) gindices, uint64 firstSupportedSlot, uint64 pivotSlot, uint64 capellaSlot, uint256 minWithdrawalRatio, address admin)",
-      "error AccessControlBadConfirmation()",
-      "error AccessControlUnauthorizedAccount(address account, bytes32 neededRole)",
-      "error HistoricalSummaryDoesNotExist()",
-      "error IndexOutOfRange()",
-      "error InvalidBlockHeader()",
-      "error InvalidCapellaSlot()",
-      "error InvalidChainConfig()",
-      "error InvalidMinWithdrawalRatio()",
-      "error InvalidPivotSlot()",
-      "error InvalidPublicKey()",
-      "error InvalidValidatorIndex()",
-      "error InvalidWithdrawalAddress()",
-      "error PartialWithdrawal()",
-      "error PauseUntilMustBeInFuture()",
-      "error PausedExpected()",
-      "error ResumedExpected()",
-      "error RootNotFound()",
-      "error UnsupportedSlot(uint64 slot)",
-      "error ValidatorIsNotSlashed()",
-      "error ValidatorIsNotWithdrawable()",
-      "error ValidatorIsSlashed()",
-      "error ValidatorIsWithdrawable()",
-      "error ZeroAdminAddress()",
-      "error ZeroModuleAddress()",
-      "error ZeroPauseDuration()",
-      "error ZeroWithdrawalAddress()",
-      "event Paused(uint256 duration)",
-      "event Resumed()",
-      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
-      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
-      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
-      "function BEACON_ROOTS() view returns (address)",
-      "function CAPELLA_SLOT() view returns (uint64)",
-      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
-      "function FIRST_SUPPORTED_SLOT() view returns (uint64)",
-      "function GI_FIRST_BALANCES_NODE_CURR() view returns (bytes32)",
-      "function GI_FIRST_BALANCES_NODE_PREV() view returns (bytes32)",
-      "function GI_FIRST_BLOCK_ROOT_IN_SUMMARY() view returns (bytes32)",
-      "function GI_FIRST_HISTORICAL_SUMMARY_CURR() view returns (bytes32)",
-      "function GI_FIRST_HISTORICAL_SUMMARY_PREV() view returns (bytes32)",
-      "function GI_FIRST_VALIDATOR_CURR() view returns (bytes32)",
-      "function GI_FIRST_VALIDATOR_PREV() view returns (bytes32)",
-      "function GI_FIRST_WITHDRAWAL_CURR() view returns (bytes32)",
-      "function GI_FIRST_WITHDRAWAL_PREV() view returns (bytes32)",
-      "function MIN_WITHDRAWAL_RATIO() view returns (uint256)",
-      "function MODULE() view returns (address)",
-      "function PAUSE_INFINITELY() view returns (uint256)",
-      "function PAUSE_ROLE() view returns (bytes32)",
-      "function PIVOT_SLOT() view returns (uint64)",
-      "function RESUME_ROLE() view returns (bytes32)",
-      "function SLOTS_PER_EPOCH() view returns (uint64)",
-      "function SLOTS_PER_HISTORICAL_ROOT() view returns (uint64)",
-      "function WITHDRAWAL_ADDRESS() view returns (address)",
-      "function getResumeSinceTimestamp() view returns (uint256)",
-      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
-      "function getRoleMember(bytes32 role, uint256 index) view returns (address)",
-      "function getRoleMemberCount(bytes32 role) view returns (uint256)",
-      "function getRoleMembers(bytes32 role) view returns (address[])",
-      "function grantRole(bytes32 role, address account)",
-      "function hasRole(bytes32 role, address account) view returns (bool)",
-      "function isPaused() view returns (bool)",
-      "function pauseFor(uint256 duration)",
-      "function processBalanceProof(tuple(tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(bytes32 node, bytes32[] proof) balance) data)",
-      "function processHistoricalBalanceProof(tuple(tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, bytes32[] proof) historicalBlock, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(bytes32 node, bytes32[] proof) balance) data)",
-      "function processHistoricalWithdrawalProof(tuple(tuple(uint8 offset, tuple(uint64 index, uint64 validatorIndex, address withdrawalAddress, uint64 amount) object, bytes32[] proof) withdrawal, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, bytes32[] proof) withdrawalBlock) data)",
-      "function processSlashedProof(tuple(tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) recentBlock) data)",
-      "function processWithdrawalProof(tuple(tuple(uint8 offset, tuple(uint64 index, uint64 validatorIndex, address withdrawalAddress, uint64 amount) object, bytes32[] proof) withdrawal, tuple(uint64 index, uint32 nodeOperatorId, uint32 keyIndex, tuple(bytes pubkey, bytes32 withdrawalCredentials, uint64 effectiveBalance, bool slashed, uint64 activationEligibilityEpoch, uint64 activationEpoch, uint64 exitEpoch, uint64 withdrawableEpoch) object, bytes32[] proof) validator, tuple(tuple(uint64 slot, uint64 proposerIndex, bytes32 parentRoot, bytes32 stateRoot, bytes32 bodyRoot) header, uint64 rootsTimestamp) withdrawalBlock) data)",
-      "function renounceRole(bytes32 role, address callerConfirmation)",
-      "function resume()",
-      "function revokeRole(bytes32 role, address account)",
-      "function supportsInterface(bytes4 interfaceId) view returns (bool)"
-    ],
     "eth:0xC4f2704273598d51A0ec76A31C12553ec8f5A891": [
       "constructor(address owner_, address delegate_, uint256 cooldown_)",
       "error AlreadyDelegate()",
@@ -16191,6 +16346,22 @@
       "function revokeDelegate()",
       "function supportsInterface(bytes4 interfaceId) pure returns (bool)",
       "function terminate()"
+    ],
+    "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7": [
+      "constructor(address implementation_, address admin_, bytes data_)",
+      "error NotAdmin()",
+      "error ProxyIsOssified()",
+      "event AdminChanged(address previousAdmin, address newAdmin)",
+      "event BeaconUpgraded(address indexed beacon)",
+      "event ProxyOssified()",
+      "event Upgraded(address indexed implementation)",
+      "function proxy__changeAdmin(address newAdmin_)",
+      "function proxy__getAdmin() view returns (address)",
+      "function proxy__getImplementation() view returns (address)",
+      "function proxy__getIsOssified() view returns (bool)",
+      "function proxy__ossify()",
+      "function proxy__upgradeTo(address newImplementation_)",
+      "function proxy__upgradeToAndCall(address newImplementation_, bytes setupCalldata_, bool forceCall_)"
     ],
     "eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316": [
       "constructor(tuple(uint32 minExecutionDelay, uint32 maxAfterSubmitDelay, uint32 maxAfterScheduleDelay, uint32 maxEmergencyModeDuration, uint32 maxEmergencyProtectionDuration) sanityCheckParams, address adminExecutor, uint32 afterSubmitDelay, uint32 afterScheduleDelay)",
@@ -18796,8 +18967,8 @@
     "lido/wstETH": "0x9b708a05879c062566a96f737bd9998af0ceda3a51a54456a93cd24fd4c4dfdf",
     "lido/WstETHReferralStaker": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0x16840d3aab2cf349f0c8dc39d2c029b192891015aa8d720d684d139861cca96c",
+  "usedBlockNumbers": { "ethereum": 26537960 },
+  "permissionsConfigHash": "0x15f0253ddb3a895446717412499b18f6c4fe61ff85c865833892788611a872f8",
   "permissions": {
     "eth:0x0194Ab59A22b6787ef7529954142B269824551d2": {
       "receivedPermissions": [
@@ -19121,9 +19292,27 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+          "description": "allow a source and target operator pair and select the address allowed to submit its consolidation.",
+          "role": ".pairAllowers"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+          "description": "remove an allowed source and target operator pair.",
+          "role": ".pairDisallowers"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8",
           "description": "remove pending validator consolidation batches.",
           "role": ".batchRemovers"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
+          "description": "enable top-up allocation for a node operator. Only the operator itself can disable it.",
+          "role": ".topUpAllocationEnablers"
         },
         {
           "permission": "interact",
@@ -19239,6 +19428,62 @@
         {
           "permission": "act",
           "from": "eth:0x5e8Ed9f10307eD6FA793A347e4D0f407D00B9C6f",
+          "role": ".getDelegate"
+        }
+      ]
+    },
+    "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x71093efF8D8599b5fA340D665Ad60fA7C80688e4",
+          "description": "submit report hashes and participate in reaching oracle consensus.",
+          "role": ".members",
+          "via": [
+            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x7FaDB6358950c5fAA66Cb5EB8eE5147De3df355a",
+          "description": "submit report hashes and participate in reaching oracle consensus.",
+          "role": ".members",
+          "via": [
+            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x902D64c93F6595339aA46105627a085591051aFb",
+          "description": "submit report hashes and participate in reaching oracle consensus.",
+          "role": ".members",
+          "via": [
+            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xd5a965FAab2d02D3cC2286A9da42d09F0F2aE210",
+          "description": "submit report hashes and participate in reaching oracle consensus.",
+          "role": ".members",
+          "via": [
+            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288",
+          "description": "submit report hashes and participate in reaching oracle consensus.",
+          "role": ".members",
+          "via": [
+            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
+          ]
+        }
+      ],
+      "directlyReceivedPermissions": [
+        {
+          "permission": "act",
+          "from": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d",
           "role": ".getDelegate"
         }
       ]
@@ -20306,6 +20551,41 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "grant or revoke verifier pause and resume roles.",
+          "role": ".defaultAdmins",
+          "via": [
+            { "address": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c" },
+            { "address": "eth:0x23E0B465633FF5178808F4A75186E2F2F9537021" },
+            {
+              "address": "eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+              "delay": 259200
+            },
+            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "pause processing of validator proofs.",
+          "role": ".pausers",
+          "via": [
+            { "address": "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24" },
+            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
+          ]
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "resume processing of validator proofs.",
+          "role": ".resumers",
+          "via": [
+            { "address": "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24" },
+            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
+          ]
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
           "description": "grant or revoke every FeeOracle role.",
           "role": ".defaultAdmins",
@@ -20826,8 +21106,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "grant or revoke verifier pause and resume roles.",
+          "from": "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d",
+          "description": "grant or revoke OperatorGrid roles.",
           "role": ".defaultAdmins",
           "via": [
             { "address": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c" },
@@ -20841,28 +21121,8 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "pause processing of validator proofs.",
-          "role": ".pausers",
-          "via": [
-            { "address": "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24" },
-            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "resume processing of validator proofs.",
-          "role": ".resumers",
-          "via": [
-            { "address": "eth:0x7914b5a1539b97Bd0bbd155757F25FD79A522d24" },
-            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d",
-          "description": "grant or revoke OperatorGrid roles.",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+          "description": "grant or revoke ConsolidationMigrator roles.",
           "role": ".defaultAdmins",
           "via": [
             { "address": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c" },
@@ -21957,6 +22217,20 @@
         },
         {
           "permission": "upgrade",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c" },
+            { "address": "eth:0x23E0B465633FF5178808F4A75186E2F2F9537021" },
+            {
+              "address": "eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+              "delay": 259200
+            },
+            { "address": "eth:0xC1db28B3301331277e307FDCfF8DE28242A4486E" }
+          ]
+        },
+        {
+          "permission": "upgrade",
           "from": "eth:0xd402937b3Ff3c187f727C1146a9E846275E9F711",
           "role": "admin",
           "via": [
@@ -22518,6 +22792,12 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "grant or revoke verifier pause and resume roles.",
+          "role": ".defaultAdmins"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
           "description": "grant or revoke every FeeOracle role.",
           "role": ".defaultAdmins"
@@ -22662,14 +22942,14 @@
         },
         {
           "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "grant or revoke verifier pause and resume roles.",
+          "from": "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d",
+          "description": "grant or revoke OperatorGrid roles.",
           "role": ".defaultAdmins"
         },
         {
           "permission": "interact",
-          "from": "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d",
-          "description": "grant or revoke OperatorGrid roles.",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
+          "description": "grant or revoke ConsolidationMigrator roles.",
           "role": ".defaultAdmins"
         },
         {
@@ -22980,6 +23260,11 @@
         {
           "permission": "upgrade",
           "from": "eth:0xC69685E89Cefc327b43B7234AC646451B27c544d",
+          "role": "admin"
+        },
+        {
+          "permission": "upgrade",
+          "from": "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7",
           "role": "admin"
         },
         {
@@ -23518,6 +23803,12 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "pause processing of validator proofs.",
+          "role": ".pausers"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
           "description": "pause fee report submission for a chosen duration.",
           "role": ".pausers"
@@ -23532,12 +23823,6 @@
           "permission": "interact",
           "from": "eth:0xB314D4A76C457c93150d308787939063F4Cc67E0",
           "description": "pause onboarding and curve claims through this gate.",
-          "role": ".pausers"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "pause processing of validator proofs.",
           "role": ".pausers"
         },
         {
@@ -23884,6 +24169,18 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "pause processing of validator proofs.",
+          "role": ".pausers"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033",
+          "description": "resume processing of validator proofs.",
+          "role": ".resumers"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x8EeFCdbD984c30E472BcbF545783D051CB5114e5",
           "description": "pause fee report submission for a chosen duration.",
           "role": ".pausers"
@@ -23916,18 +24213,6 @@
           "permission": "interact",
           "from": "eth:0xB314D4A76C457c93150d308787939063F4Cc67E0",
           "description": "resume onboarding and curve claims through this gate.",
-          "role": ".resumers"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "pause processing of validator proofs.",
-          "role": ".pausers"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3",
-          "description": "resume processing of validator proofs.",
           "role": ".resumers"
         },
         {
@@ -24110,62 +24395,6 @@
         }
       ]
     },
-    "eth:0x82A821E8a2585D1AC8f346BE7Da6995490d21Ca6": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x71093efF8D8599b5fA340D665Ad60fA7C80688e4",
-          "description": "submit report hashes and participate in reaching oracle consensus.",
-          "role": ".members",
-          "via": [
-            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x7FaDB6358950c5fAA66Cb5EB8eE5147De3df355a",
-          "description": "submit report hashes and participate in reaching oracle consensus.",
-          "role": ".members",
-          "via": [
-            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0x902D64c93F6595339aA46105627a085591051aFb",
-          "description": "submit report hashes and participate in reaching oracle consensus.",
-          "role": ".members",
-          "via": [
-            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xd5a965FAab2d02D3cC2286A9da42d09F0F2aE210",
-          "description": "submit report hashes and participate in reaching oracle consensus.",
-          "role": ".members",
-          "via": [
-            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
-          ]
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288",
-          "description": "submit report hashes and participate in reaching oracle consensus.",
-          "role": ".members",
-          "via": [
-            { "address": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0xc77d0Bf3AA4778E36a89CDC8bbc9c34d8060637d",
-          "role": ".getDelegate"
-        }
-      ]
-    },
     "eth:0x852deD011285fe67063a08005c71a85690503Cee": {
       "directlyReceivedPermissions": [
         {
@@ -24275,6 +24504,22 @@
           "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
           "description": "create curated node operators.",
           "role": ".nodeOperatorCreators"
+        }
+      ]
+    },
+    "eth:0x8c9C8c8C91D6de09D256264B33E7C54794feb033": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
+          "description": "report normally withdrawn validators for node operators.",
+          "role": ".regularWithdrawalReporters"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
+          "description": "report validator balances, slashing, withdrawal, and exit-delay evidence used for operator accounting and penalties.",
+          "role": ".verifiers"
         }
       ]
     },
@@ -24448,22 +24693,6 @@
           "from": "eth:0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "description": "submit, schedule, and cancel timelocked proposals. Execution additionally waits 86400 after scheduling.",
           "role": ".getGovernance"
-        }
-      ]
-    },
-    "eth:0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3": {
-      "directlyReceivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
-          "description": "report normally withdrawn validators for node operators.",
-          "role": ".regularWithdrawalReporters"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xDa5F930cE326EB5205085D66c72A4E79d60cB8C1",
-          "description": "report validator balances, slashing, withdrawal, and exit-delay evidence used for operator accounting and penalties.",
-          "role": ".verifiers"
         }
       ]
     },
@@ -25424,6 +25653,16 @@
           "from": "eth:0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288",
           "description": "submit report hashes and participate in reaching oracle consensus.",
           "role": ".members"
+        }
+      ]
+    },
+    "eth:0xc8a7F4917cA03FDCD24a5E11A48Ab448318976e7": {
+      "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0xd907CE33B4Be423823d1CFFe80BD147E8b8554C8",
+          "description": "publish validator consolidation batches to the delayed queue.",
+          "role": ".publishers"
         }
       ]
     },

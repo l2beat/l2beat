@@ -1,6 +1,6 @@
 {
   "name": "lighter-robinhood",
-  "timestamp": 1795519632,
+  "timestamp": 1796379572,
   "configHash": "0xb264d2ca45a0b8e07c7a0c06d051c1de6464150b3d52c1ed62145fc348063919",
   "entries": [
     {
@@ -70,7 +70,7 @@
         "securityCouncilAddress": "robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb",
         "upgradeStartTimestamp": 0,
         "upgradeStatus": 0,
-        "versionId": 8,
+        "versionId": 9,
         "zkLighterProxy": "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d"
       },
       "fieldMeta": {
@@ -127,7 +127,7 @@
         "domainSeparator": "0xd1cbc6fa6c2a74ad496b65e5f67245a7423a05a683cf0de3b5e0734c8a50152a",
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 5,
+        "nonce": 8,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -172,7 +172,7 @@
         "domainSeparator": "0xe7015e6a29800d6328bc7123553b55cbb40d60c7848253400a2d3c20d99db44b",
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 6,
+        "nonce": 13,
         "VERSION": "1.5.0"
       },
       "implementationNames": {
@@ -214,7 +214,7 @@
         "getChainId": 4663,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 43,
+        "nonce": 47,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -253,7 +253,7 @@
       "template": "lighter/ZkLighterWithSpotQuoteAsset",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0xa487039dbc3c481c5afc59f1bb3d5a3fb364cd58cc965f573d2a4d7bae0e4e88"
+        "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f"
       ],
       "proxyType": "zkLighter proxy",
       "description": "The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.",
@@ -282,7 +282,7 @@
       "values": {
         "$admin": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
         "$implementation": [
-          "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA",
+          "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70",
           "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB"
         ],
         "$pastUpgrades": [
@@ -310,9 +310,14 @@
             "2026-10-08T14:19:06.000Z",
             "0x8ad402ee186907414bea85e0a3218e425e5ecf9d45c7c9bbfa86ff450d751de9",
             ["robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA"]
+          ],
+          [
+            "2026-12-03T16:13:51.000Z",
+            "0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",
+            ["robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"]
           ]
         ],
-        "$upgradeCount": 5,
+        "$upgradeCount": 6,
         "additionalZkLighter": "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB",
         "assetConfigNative": {
           "tokenAddress": "robinhood:0x0000000000000000000000000000000000000000",
@@ -330,8 +335,8 @@
           "depositCapTicks": "1152921504606846975",
           "minDepositTicks": 1000000
         },
-        "committedBatchesCount": 215071,
-        "committedPriorityRequestCount": 224308,
+        "committedBatchesCount": 232038,
+        "committedPriorityRequestCount": 238210,
         "createdMarkets": [
           "ETH",
           "BTC",
@@ -433,21 +438,31 @@
           "WLD",
           "ANT",
           "ANT/USDG",
-          "rhTTEQ/USDG"
+          "rhTTEQ/USDG",
+          "NATGAS",
+          "BRENTOIL",
+          "WTI",
+          "SKHYNIXUSD",
+          "SAMSUNGUSD",
+          "BNB",
+          "MSTR",
+          "ASTER",
+          "1000PEPE",
+          "DOGE"
         ],
         "desertMode": false,
         "desertVerifier": "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0",
-        "executedBatchesCount": 215065,
-        "executedOnChainBatchesCount": 71527,
-        "executedPriorityRequestCount": 224304,
+        "executedBatchesCount": 232031,
+        "executedOnChainBatchesCount": 77794,
+        "executedPriorityRequestCount": 238202,
         "getMaster": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "getTarget": "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA",
+        "getTarget": "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70",
         "governance": "robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7",
         "insuranceFundOperator": "robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435",
-        "lastAccountIndex": 56328,
-        "lastVerifiedEndBlockNumber": 74045653,
-        "lastVerifiedStateRoot": "0x7a8c35779013ed0f084ad04cb813fe7a6e1afe8da77182139edcee68560847a5",
-        "lastVerifiedValidiumRoot": "0xb0070a9c85d41ee9d5cac4877d3193f8ea28d98c0e59282b0c5680536fac6e2f",
+        "lastAccountIndex": 57333,
+        "lastVerifiedEndBlockNumber": 85113352,
+        "lastVerifiedStateRoot": "0xbed122cfd15e3ab34d462c9f9bc46277a0e3a622bd92019c0e92bfd4d52a7ecc",
+        "lastVerifiedValidiumRoot": "0xe738987c79e54290089dd70f968501999d8647166fcb9fce3eaa1c98b3204aca",
         "MAX_ACCOUNT_INDEX": 281474976710654,
         "MAX_API_KEY_INDEX": 254,
         "MAX_ASSET_INDEX": 62,
@@ -471,7 +486,7 @@
         "NATIVE_ASSET_INDEX": 1,
         "NIL_ACCOUNT_INDEX": 281474976710655,
         "NIL_PUBLIC_MARKET_INDEX": 255,
-        "openPriorityRequestCount": 6,
+        "openPriorityRequestCount": 8,
         "pendingOnChainBatchesCount": 4,
         "PRIORITY_EXPIRATION": 1209600,
         "QUOTE_ASSET_INDEX": 3,
@@ -597,12 +612,12 @@
             "tokenAddress": "robinhood:0x80E10255A83B257F5A8674D363F547842aa53b8e"
           }
         ],
-        "stateRoot": "0x7a8c35779013ed0f084ad04cb813fe7a6e1afe8da77182139edcee68560847a5",
+        "stateRoot": "0x25ad810de38ba0c4ee4cd494ffd0e8a004aaf6139ddf96e3a05ef49dbe690a2e",
         "stateRootUpgradeVerifier": "robinhood:0x0000000000000000000000000000000000000000",
         "treasury": "robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E",
-        "validiumRoot": "0xb0070a9c85d41ee9d5cac4877d3193f8ea28d98c0e59282b0c5680536fac6e2f",
-        "verifiedBatchesCount": 215065,
-        "verifiedPriorityRequestCount": 224304,
+        "validiumRoot": "0x66a29fd0d3ef1da37dba5eb8fe9c87b62b674349c29b734eb5dc17365405ebc7",
+        "verifiedBatchesCount": 232032,
+        "verifiedPriorityRequestCount": 238204,
         "verifier": "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31"
       },
       "fieldMeta": {
@@ -612,7 +627,7 @@
       },
       "implementationNames": {
         "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d": "Proxy",
-        "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA": "ZkLighter",
+        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70": "ZkLighter",
         "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB": "AdditionalZkLighter"
       }
     },
@@ -638,7 +653,7 @@
       "template": "lighter/ZkLighterVerifier",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0x020d69201a7fde88b16a01da83de6719640fb7ad4524c577b001f4f446f1dcb2"
+        "0x1d059fe557cbd3efc13150cb0fb82dde5038054e5dcef4b2aff9c30cd35d460c"
       ],
       "proxyType": "UpgradeGatekeeper proxy",
       "description": "The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.",
@@ -648,7 +663,7 @@
       "sinceBlock": 229410,
       "values": {
         "$admin": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "$implementation": "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4",
+        "$implementation": "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8",
         "$pastUpgrades": [
           [
             "2026-06-26T12:42:27.000Z",
@@ -684,15 +699,20 @@
             "2026-10-08T14:19:06.000Z",
             "0x8ad402ee186907414bea85e0a3218e425e5ecf9d45c7c9bbfa86ff450d751de9",
             ["robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"]
+          ],
+          [
+            "2026-12-03T16:13:51.000Z",
+            "0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",
+            ["robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"]
           ]
         ],
-        "$upgradeCount": 7,
+        "$upgradeCount": 8,
         "getMaster": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "getTarget": "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4"
+        "getTarget": "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
       },
       "implementationNames": {
         "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31": "Proxy",
-        "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4": "ZkLighterVerifier"
+        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8": "ZkLighterVerifier"
       }
     },
     {
@@ -883,11 +903,6 @@
     "robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435": [
       "constructor(address _singleton)"
     ],
-    "robinhood:0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4": [
-      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
-      "function initialize(bytes)",
-      "function upgrade(bytes upgradeParameters)"
-    ],
     "robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E": [
       "constructor(address _singleton)"
     ],
@@ -1002,7 +1017,7 @@
       "function upgrade(bytes) pure",
       "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
     ],
-    "robinhood:0x998ecf039Eb110b72F5F6C1Ea31C2fA41a458FAA": [
+    "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70": [
       "constructor()",
       "error ZkLighter_BatchNotInOnChainQueue()",
       "error ZkLighter_CannotBeInitialisedByImpl()",
@@ -1139,6 +1154,11 @@
       "function withdraw(uint48 _accountIndex, uint16 _assetIndex, uint8 _routeType, uint64 _baseAmount)",
       "function withdrawPendingBalance(address _owner, uint16 _assetIndex, uint128 _baseAmount)"
     ],
+    "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8": [
+      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
+      "function initialize(bytes)",
+      "function upgrade(bytes upgradeParameters)"
+    ],
     "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31": [
       "constructor(address target, bytes targetInitializationParameters)",
       "function getMaster() view returns (address master)",
@@ -1216,7 +1236,7 @@
     "lighter/ZkLighterVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "lighter/ZkLighterWithSpotQuoteAsset": "0x42d391212d98aa324723c3786b3559f6bd6cdaac8142294ab23776e35a0438a4"
   },
-  "usedBlockNumbers": { "robinhood": 122188412 },
+  "usedBlockNumbers": { "robinhood": 129746056 },
   "permissionsConfigHash": "0x96265481630af53d5842131822e903fb866cbd3f2b627c664f1d215640ed4165",
   "permissions": {
     "robinhood:0x114E0f5a71D169DdfBAef41160A0Ac789f7015cA": {

@@ -29,7 +29,7 @@ function entry(
 
 describe('buildPastUpgradeRows', () => {
   it('returns an empty list for non-array values', () => {
-    expect(buildPastUpgradeRows({ type: 'empty' })).toEqual([])
+    expect(buildPastUpgradeRows({ type: 'string', value: 'x' })).toEqual([])
   })
 
   it('returns an empty list when there are no implementations', () => {

@@ -1,0 +1,15 @@
+// Audit reports published at https://github.com/starkware-libs/starknet-staking/tree/main/docs/audits
+{
+  "public": true,
+  "watches": {
+    "audits": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "starkware-libs/starknet-staking",
+        "branch": "main",
+        "path": "docs/audits",
+        "extensions": [".pdf", ".md"]
+      }
+    }
+  }
+}

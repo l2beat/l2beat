@@ -8,11 +8,9 @@ const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
 const WRAPPER =
   'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/ConfidentialWrapper.sol'
-const FHEVM =
-  'https://github.com/zama-ai/fhevm/blob/e3a7d1e263655f2b0dbd6230c3b00a7693fb8609/'
-// @zama-fhe/sdk v3.8.0, the version the app bundles.
+// @zama-fhe/sdk v3.9.0, the version the app bundles.
 const SDK =
-  'https://github.com/zama-ai/sdk/blob/c908f7709007fd501fa0afb50c43bbeabbc96266/packages/sdk/src/'
+  'https://github.com/zama-ai/sdk/blob/62722240e80cb22af80e88894b8da4eba0616ed0/packages/sdk/src/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'exposed',
@@ -123,7 +121,7 @@ export function zamaCwAdversaries(
           },
           {
             title: 'Inputs are encrypted on the device',
-            url: `${SDK}worker/encrypt.worker.ts#L112-L128`,
+            url: `${SDK}worker/encrypt.worker.ts#L118-L134`,
           },
           {
             title: 'Balance reads use a device ML-KEM key pair',
@@ -141,7 +139,7 @@ export function zamaCwAdversaries(
           {
             title:
               'The key is secret-shared among the operators and holds while at most a third collude',
-            url: `${FHEVM}docs/protocol/architecture/kms.md#L47-L53`,
+            url: 'https://docs.zama.org/protocol/protocol/overview/kms',
           },
           {
             title: 'Observer gets a wildcard delegation without expiration',
@@ -161,9 +159,9 @@ export function zamaCwAdversaries(
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          "Whoever breaks elliptic-curve cryptography recovers a user's wallet key from any past transaction and can have the KMS decrypt that user's history.",
+          'An elliptic-curve break recovers wallet and governance signer keys from public signatures, and with them the KMS decrypts every past balance and transfer.',
         exposureContinued:
-          'A wallet signature alone authorizes decryption of past balances and transfers, and the KMS encrypts its reply to any key the request names. The ciphertexts themselves rest on lattice assumptions with no known quantum attack.',
+          "Permissions on past ciphertexts never expire, and the signer keys of the multisigs behind a token's owner appoint an observer that opens every account while the KMS answers. Archived ciphertexts and KMS replies rest on lattice schemes with no known quantum attack.",
         interior: ALL_EXPOSED,
         sources: [
           {
@@ -178,6 +176,11 @@ export function zamaCwAdversaries(
           {
             title: 'Coprocessor ciphertext store (public listing)',
             url: 'https://coprocessor-1.mainnet.zama.org/',
+            checked: '2026-12-04',
+          },
+          {
+            title: 'Observer gets a wildcard delegation without expiration',
+            url: `${WRAPPER}#L395-L403`,
           },
         ],
       },

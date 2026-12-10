@@ -1,6 +1,6 @@
 {
   "name": "appchain",
-  "timestamp": 1795013056,
+  "timestamp": 1796161680,
   "configHash": "0x70dc9855604d09cf702d8d61d828e27fb9a9d9de5bab4dec743122e785ba443f",
   "entries": [
     {
@@ -53,6 +53,11 @@
         "eth:0x74110Fb401469FEA31A10680e28c9C4c17aFdd36": "Inbox"
       },
       "category": { "name": "Canonical Bridges", "priority": 2 }
+    },
+    {
+      "address": "eth:0x11d5D0f31A56381b7C6E0F25d6f798f3A8030756",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "Outbox",
@@ -138,7 +143,7 @@
           "eth:0x269F6f6FC8177a5A8c475AE0e2487508634EC8Ed"
         ],
         "allowedOutboxList": ["eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd"],
-        "delayedMessageCount": 6890,
+        "delayedMessageCount": 6906,
         "inboxHistory": [
           "eth:0x010aDE5d8F9DC340531140802438798C189c36E0",
           "eth:0x269F6f6FC8177a5A8c475AE0e2487508634EC8Ed"
@@ -146,8 +151,8 @@
         "outboxHistory": ["eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd"],
         "rollup": "eth:0x28293c7855797B0441000EF144119727f3cBCA9B",
         "sequencerInbox": "eth:0x8045B2aa6b823CbA8f99ef3D3404F711619d3473",
-        "sequencerMessageCount": 4117,
-        "sequencerReportedSubMessageCount": 795540
+        "sequencerMessageCount": 4131,
+        "sequencerReportedSubMessageCount": 795594
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -281,6 +286,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "eth:0x0000000000000000000000000000000000000000",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -292,13 +298,13 @@
         "confirmPeriodBlocks": 45818,
         "currentRequiredStake": "100000000000000000",
         "extraChallengeTimeBlocks": 200,
-        "firstUnresolvedNode": 821,
+        "firstUnresolvedNode": 827,
         "inbox": "eth:0x010aDE5d8F9DC340531140802438798C189c36E0",
         "isERC20Enabled": false,
         "isPostBoLD": false,
         "lastStakeBlock": 21145825,
-        "latestConfirmed": 820,
-        "latestNodeCreated": 823,
+        "latestConfirmed": 826,
+        "latestNodeCreated": 829,
         "loserStakeEscrow": "eth:0x4fb280195D13e352CE8a9b9b0B41f3e3756066A4",
         "minimumAssertionPeriod": 75,
         "outbox": "eth:0x190C720892d0786BF75B77B4acD21c726ea8FDEd",
@@ -410,6 +416,7 @@
           "eth:0xFcB26a1DbFafF84b91f1b7D9026DA63007b88D3c",
           "eth:0x356000Cec4fC967f8FC372381D983426760A0391"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xd91194ba8cca06b67a77df9ba8745b666c7af26af03b914ede155b940b307d6b",
         "getChainId": 1,
@@ -519,6 +526,7 @@
           "eth:0x5E768dd03BD821703ef825e057434De85913EEAC",
           "eth:0xd16384742f34511ade0555bC6312A284Ab1339bA"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xb61a64a7d091903a581a312e3f657ac9cddc938f7ca9a166d6f76e62ebd12e3f",
         "getChainId": 1,
@@ -639,7 +647,7 @@
           ]
         ],
         "$upgradeCount": 5,
-        "batchCount": 4117,
+        "batchCount": 4131,
         "batchPosterManager": "eth:0xC5dD640885cE582464e2fCa7b169581417822e6C",
         "batchPosters": ["eth:0xBa7F4cd9f6ad55d1e2452cdEb356CF778E242DD1"],
         "bridge": "eth:0x19df42E085e2c3fC4497172E412057F54D9f013E",
@@ -671,7 +679,7 @@
         "rollup": "eth:0x28293c7855797B0441000EF144119727f3cBCA9B",
         "sequencerVersion": "0x88",
         "setIsBatchPosterCount": 7,
-        "totalDelayedMessagesRead": 6889,
+        "totalDelayedMessagesRead": 6905,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -712,6 +720,7 @@
             ["eth:0x946fb276dFD92b50458170473711fd9C8cbf0FB2"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "espressoNitroTEEVerifier": "eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699",
         "getGuardians": [],
@@ -754,6 +763,7 @@
           "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904",
           "eth:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x4b3f058fd5589932da5acd77fb5e38f5c60d0b537b6c44d0990b20915dec4457",
         "getChainId": 1,
@@ -874,7 +884,10 @@
       "values": {
         "$immutable": true,
         "nitroEnclaveVerifier": "eth:0x1b467761E7a125381c4f654e11B397023Fc53DD8",
-        "registeredSigners": ["eth:0x9e9Bb9a849c4cb29E5aDE488638e117ec7cCd682"],
+        "registeredSigners": [
+          "eth:0x9e9Bb9a849c4cb29E5aDE488638e117ec7cCd682",
+          "eth:0x11d5D0f31A56381b7C6E0F25d6f798f3A8030756"
+        ],
         "teeVerifier": "eth:0x809375C1e76653De11AdDE7E7bB59885af89b896",
         "validEnclaveHashes": [
           "0xd43fd2303ff1b4f3a5089cab49482b6ace29c16b5830943828f531d533b5844e"
@@ -902,7 +915,10 @@
       "deployerAddress": "eth:0x02867114B27d686f3565E2060424e985a1E565f5",
       "sinceTimestamp": 1723493159,
       "sinceBlock": 20514810,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"]
+      },
       "implementationNames": {
         "eth:0xd79fd59b73c814D9607aB93C4A1aDCea06F91692": "OneStepProverHostIo"
       }
@@ -922,6 +938,7 @@
       "sinceBlock": 25187191,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
         "VERSION": "v6.1.0",
         "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
@@ -1893,8 +1910,8 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26442623 },
-  "permissionsConfigHash": "0x74233e7908187e0a7bf7f6c2453c5767de56daef603746c5d26206c995c8cef7",
+  "usedBlockNumbers": { "ethereum": 26538050 },
+  "permissionsConfigHash": "0x4c5f6323bf3dbfe82d9e57ed7cc751c26f4cfe4c2b303d472d0d201a8d8b63bc",
   "permissions": {
     "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904": {
       "receivedPermissions": [

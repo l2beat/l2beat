@@ -20,20 +20,18 @@ export class FunctionSelectorDecoder {
   async fetchTargets(targets: ChainSpecificAddress[]): Promise<void> {
     const filtered = targets.filter((t) => !this.knownTargets.has(t))
 
-    const implementations: ChainSpecificAddress[] = []
-    await Promise.all(
-      [...filtered].map(async (address) => {
-        const proxy = await this.proxyDetector.detectProxy(
-          this.provider,
-          address,
-        )
-
-        if (proxy) {
-          implementations.push(...get$Implementations(proxy.values))
-        }
-        this.implementations[address.toString()] = implementations
-      }),
+    const proxies = await Promise.all(
+      filtered.map((address) =>
+        this.proxyDetector.detectProxy(this.provider, address),
+      ),
     )
+    // In the order of the targets, not of the detections finishing.
+    const implementations = proxies.flatMap((proxy) =>
+      get$Implementations(proxy.values),
+    )
+    for (const address of filtered) {
+      this.implementations[address.toString()] = implementations
+    }
 
     const implementationContracts = new Set<ChainSpecificAddress>(
       implementations,

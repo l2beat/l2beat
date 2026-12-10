@@ -33,6 +33,7 @@ import { PrivacyAdversariesSection } from './sections/privacy/PrivacyAdversaries
 import { PrivacyAdviceSection } from './sections/privacy/PrivacyAdviceSection'
 import { PrivacyAnonymitySetSection } from './sections/privacy/PrivacyAnonymitySetSection'
 import { PrivacyAssetsBreakdownSection } from './sections/privacy/PrivacyAssetsBreakdownSection'
+import { PrivacyExitWindowSection } from './sections/privacy/PrivacyExitWindowSection'
 import { PrivacyFlowsSection } from './sections/privacy/PrivacyFlowsSection'
 import { ProgramHashesSection } from './sections/program-hashes/ProgramHashesSection'
 import { RiskAnalysisSection } from './sections/RiskAnalysisSection'
@@ -475,6 +476,14 @@ function renderSection(
     case 'PrivacyAdviceSection':
       return (
         <PrivacyAdviceSection
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    case 'PrivacyExitWindowSection':
+      return (
+        <PrivacyExitWindowSection
           key={item.props.id}
           {...{ nested, sectionOrder }}
           {...item.props}

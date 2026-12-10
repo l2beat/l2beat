@@ -1,5 +1,5 @@
 export const GROUND_RULES = [
-  'The protocol is live, with real users.',
+  'The protocol is live on mainnet, with real users.',
   'It can be reviewed from public sources: verified contracts, published source, docs.',
   'There is someone who can answer our questions, unless the protocol is completely ownerless.',
 ]
@@ -8,7 +8,7 @@ export const PROCESS_STEPS = [
   {
     title: 'Send us the details',
     description:
-      'A few minutes to fill in the template and create a forum post.',
+      'Create a topic in the Listing Requests category of the forum and answer the template questions. It takes a few minutes.',
   },
   {
     title: 'We check that it fits',
@@ -22,6 +22,6 @@ export const PROCESS_STEPS = [
   {
     title: 'We monitor and stay open for feedback',
     description:
-      'Any changes might affect the assessment, and opinions are welcome in the forum.',
+      'Any changes might affect the assessment, and opinions are welcome on the forum.',
   },
 ]

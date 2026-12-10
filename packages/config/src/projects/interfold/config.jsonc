@@ -58,7 +58,10 @@
     "eth:0x0A32454FC578e3CAFeE86F6E03f267b25ad0bAf0": "VotingEscrowGaugeVoter",
     "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4": "AragonExecutor",
     "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": "CrispBallotVerifier",
-    "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "CrispOnchainBallotVerifier"
+    "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": "CrispOnchainBallotVerifier",
+    "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": "CRISPProgramV4",
+    "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "CrispBallotVerifierV4",
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4"
   },
   "overrides": {
     "eth:0x6E1eC1e74162D9c141e12B593Cad390aEfFb6bD0": {
@@ -66,6 +69,12 @@
     },
     "eth:0xC496A7ee730590D5A7669E251cbE54F5Fc339Ea8": {
       "description": "Zero-knowledge Honk verifier that CRISPProgram uses for ballot proofs in rounds that read voting power from the token, which includes every governance vote."
+    },
+    "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree."
+    },
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": {
+      "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds that read voting power from the token."
     },
     "eth:0x652a31c669f9AB37f6040f279139a75D04F2679e": {
       "fields": {

@@ -104,6 +104,24 @@
               "description": "revert L2 batches through the ValidatorTimelock in the ADI Diamond contract."
             }
           ]
+        },
+        "executionDelayADI": {
+          // effective delay for ADI: max(executionDelay, chainExecutionDelay(ADI diamond))
+          "severity": "HIGH",
+          "handler": {
+            "type": "call",
+            "method": "getExecutionDelay",
+            "args": ["0x0583Ef2B6416cb7B287406438B940E4d99680C5B"]
+          }
+        },
+        "executionDelayADI_fmt": {
+          "severity": "HIGH",
+          "handler": {
+            "type": "call",
+            "method": "getExecutionDelay",
+            "args": ["0x0583Ef2B6416cb7B287406438B940E4d99680C5B"]
+          },
+          "edit": ["format", "FormatSeconds"]
         }
       }
     }

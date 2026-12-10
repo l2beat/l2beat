@@ -32,6 +32,10 @@ export const privacyPoolsV2RiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
+      text: "0xbow's ASP feed returns another viewing key for a recipient, so 0xbow reads that transfer and the recipient never finds the note.",
+      see: ['privilegedInsider'],
+    },
+    {
       text: "0xbow's relayer refuses a withdrawal, so the user must self-relay from a public wallet.",
       see: ['chainAnalyst'],
     },
@@ -48,7 +52,7 @@ export const privacyPoolsV2RiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which decrypts every onchain note from the published viewing keys.',
+      text: 'elliptic-curve cryptography is broken, which decrypts every onchain note sent to a published viewing key.',
       see: ['futureAdversary'],
     },
   ],

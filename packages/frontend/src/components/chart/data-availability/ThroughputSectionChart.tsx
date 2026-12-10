@@ -12,6 +12,7 @@ import {
   optionToRange,
   rangeToResolution,
 } from '~/utils/range/range'
+import type { BlobFeeLine } from './blobFeeLine'
 import { DaThroughputByProjectChart } from './DaThroughputByProjectChart'
 import { EthereumProjectsOnlyCheckbox } from './EthereumProjectsOnlyCheckbox'
 import { getDataWithConfiguredThroughputs } from './getDataWithConfiguredThroughputs'
@@ -38,11 +39,25 @@ export function ThroughputSectionChart({
   const { includeL2Only, setIncludeL2Only } = useIncludeL2Only()
   const [range, setRange] = useState<ChartRange>(optionToRange('1y'))
   const [view, setView] = useState<View>('total')
+  const [blobFeeShown, setBlobFeeShown] = useState(false)
 
   const { data, isLoading, isPlaceholderData, shownInput } = useChartQuery(
     trpc.da.projectCharts,
     { range, projectId: project.id, includeL2Only },
   )
+
+  // Fetched up front, so the line is ready when picked in the legend
+  const blobFeeQuery = useChartQuery(trpc.da.blobFeeChart, { range })
+  const blobFee: BlobFeeLine = {
+    // Only over throughput of its own range: one range's buckets fall on
+    // another's timestamps only in part
+    data:
+      blobFeeQuery.shownInput.range === shownInput.range
+        ? blobFeeQuery.data
+        : undefined,
+    shown: blobFeeShown,
+    onToggle: () => setBlobFeeShown((shown) => !shown),
+  }
 
   const resolution = useMemo(
     () => rangeToResolution(shownInput.range),
@@ -109,6 +124,7 @@ export function ThroughputSectionChart({
             milestones={milestones}
             syncedUntil={data?.syncedUntil}
             resolution={resolution}
+            blobFee={blobFee}
           />
         ) : (
           <DaThroughputByProjectChart
@@ -124,6 +140,7 @@ export function ThroughputSectionChart({
             }}
             milestones={milestones}
             resolution={resolution}
+            blobFee={blobFee}
           />
         )}
       </div>
