@@ -16,7 +16,7 @@ export function PostQuantumMigrated({
   const everAffected = summary.affectedProjects + summary.migratedProjects
 
   return (
-    <PrimaryCard className="flex flex-wrap items-center gap-x-5 gap-y-3">
+    <PrimaryCard className="flex flex-wrap content-center items-center gap-x-5 gap-y-3">
       <div className="flex items-baseline gap-2">
         <span className="font-bold text-[40px] leading-none">
           {migrated.length}

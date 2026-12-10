@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { PostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import {
   ACCOUNT_GUIDANCE,
@@ -8,9 +7,9 @@ import {
   IMMUTABLE_TODAY,
 } from '../content/guidance'
 import { formatCountOf } from '../format'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
 import { InlineProse } from './InlineProse'
-import { SectionHeading } from './SectionHeading'
 import { SourceLinks } from './SourceLinks'
 
 const ACCOUNT_COLUMNS = 'grid-cols-1 md:grid-cols-[180px_1fr_1fr]'
@@ -18,12 +17,12 @@ const APP_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[1fr_150px_1fr]'
 
 export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
   return (
-    <section id="guidance" className="mt-8 md:mt-12">
-      <SectionHeading
+    <section id="guidance" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
         title="What accounts and apps can do"
         description="Migration depends on whether you hold funds in an account or maintain a smart contract. Expand any row for what works today and what changes after Hegotá."
       />
-      <PrimaryCard>
+      <div>
         <h3 className="font-semibold text-label-value-16">Accounts</h3>
         <Header
           columns={ACCOUNT_COLUMNS}
@@ -61,9 +60,9 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
             <SourceLinks sources={account.sources} />
           </ExpandableRow>
         ))}
-      </PrimaryCard>
+      </div>
 
-      <PrimaryCard className="mt-4 md:mt-6">
+      <div className="mt-8">
         <h3 className="font-semibold text-label-value-16">Apps</h3>
         <Header
           columns={APP_COLUMNS}
@@ -146,7 +145,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
             <InlineProse text={IMMUTABLE_TODAY} />
           </Field>
         </ExpandableRow>
-      </PrimaryCard>
+      </div>
     </section>
   )
 }

@@ -19,6 +19,7 @@ import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQua
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { THREAT_ROW_BY_PRIMITIVE } from '../../content/prose'
 import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
@@ -134,14 +135,25 @@ export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
   return <BasicTable table={table} />
 }
 
-/** The tag, with what it stands for in the tooltip. BN254 takes the Stage 1
+/** The tag, with what it stands for in the tooltip, linked to its row of the
+ *  article's threat map when it has one. BN254 takes the Stage 1
  *  yellow, and its tooltip sets the advisory apart from the explanation. */
 function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
   const isBn254 = primitive === 'BN254'
+  const threatRow = THREAT_ROW_BY_PRIMITIVE[primitive]
+  const label = (
+    <>
+      {isBn254 && (
+        <RoundedWarningIcon className="size-3 fill-current" aria-hidden />
+      )}
+      {primitive.toUpperCase()}
+    </>
+  )
 
   return (
     <Tooltip>
       <TooltipTrigger
+        asChild={!!threatRow}
         className={cn(
           isBn254
             ? [
@@ -152,10 +164,7 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
             : badgeVariants({ type: 'gray', size: 'small' }),
         )}
       >
-        {isBn254 && (
-          <RoundedWarningIcon className="size-3 fill-current" aria-hidden />
-        )}
-        {primitive.toUpperCase()}
+        {threatRow ? <a href={`#${threatRow}`}>{label}</a> : label}
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
         <p>{POST_QUANTUM_PRIMITIVE_NOTES[primitive]}</p>

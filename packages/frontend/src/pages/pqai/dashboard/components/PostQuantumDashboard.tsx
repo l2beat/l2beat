@@ -1,5 +1,6 @@
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { cn } from '~/utils/cn'
 import { optionToRange } from '~/utils/range/range'
 import type { CensusSnapshot } from '../../census/types'
 import {
@@ -39,10 +40,24 @@ export function PostQuantumDashboard({
             <PostQuantumActivityChart census={census} />
           </PrimaryCard>
         </div>
-        <PrimaryCard>
-          <PostQuantumHeadline summary={data.summary} />
-        </PrimaryCard>
-        <PostQuantumMigrated migrated={data.migrated} summary={data.summary} />
+        {/* With no migrated project the card is one sentence, so it sits
+            beside the contracts. A list of them takes the full width. */}
+        <div
+          className={cn(
+            'grid gap-4',
+            data.migrated.length === 0 && 'lg:grid-cols-3',
+          )}
+        >
+          <PrimaryCard
+            className={cn(data.migrated.length === 0 && 'lg:col-span-2')}
+          >
+            <PostQuantumHeadline summary={data.summary} />
+          </PrimaryCard>
+          <PostQuantumMigrated
+            migrated={data.migrated}
+            summary={data.summary}
+          />
+        </div>
       </div>
       <PostQuantumTables entries={data.entries} />
     </section>

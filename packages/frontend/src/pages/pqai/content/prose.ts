@@ -1,3 +1,5 @@
+import type { PostQuantumPrimitive } from '@l2beat/config'
+
 /**
  * Prose shared by the page and its markdown version, so the two can't drift.
  * Markdown, rendered with the Markdown component on the page.
@@ -32,6 +34,8 @@ export const PQAI_TOC: { id: string; title: string }[] = [
 export type ThreatTier = 'classical' | 'quantum' | 'safe'
 
 export interface ThreatRow {
+  /** The row's anchor on the page. */
+  id: string
   primitive: string
   tier: ThreatTier
   statusLabel: string
@@ -42,6 +46,7 @@ export interface ThreatRow {
 
 export const THREAT_MAP: ThreatRow[] = [
   {
+    id: 'threat-bn254',
     primitive: 'BN254 pairings',
     tier: 'classical',
     statusLabel: 'Insecure now',
@@ -53,6 +58,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based STARKs (no cheap L1 verifier yet, so review defence in depth and upgradeability now).',
   },
   {
+    id: 'threat-secp256k1',
     primitive: 'secp256k1',
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
@@ -64,6 +70,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Frame transactions (EIP-8141) with hash-based leanSPHINCS signatures, plus permanent key retirement.',
   },
   {
+    id: 'threat-p256',
     primitive: 'P-256 (passkeys)',
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
@@ -74,6 +81,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Add a hash-based signer (such as leanSPHINCS via frame transactions) alongside passkeys.',
   },
   {
+    id: 'threat-kzg',
     primitive: 'KZG (BLS12-381)',
     tier: 'quantum',
     statusLabel: 'Pairing curve',
@@ -84,6 +92,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based blob commitments and STARK proofs (EIP-8479, targeted after Hegotá).',
   },
   {
+    id: 'threat-bls12-381',
     primitive: 'BLS12-381 signatures',
     tier: 'quantum',
     statusLabel: 'Pairing curve',
@@ -94,6 +103,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based consensus signatures on the beacon chain (targeted after Hegotá).',
   },
   {
+    id: 'threat-hash-based',
     primitive: 'Keccak-256 & STARKs',
     tier: 'safe',
     statusLabel: 'Hash-based',
@@ -105,6 +115,21 @@ export const THREAT_MAP: ThreatRow[] = [
       'The conservative foundation of Ethereum’s post-quantum, post-AI stack.',
   },
 ]
+
+/**
+ * The threat map row that covers each of the dashboard's cryptography tags,
+ * which link to it. A tag without a row of its own (P-384, the STARK curve,
+ * Ed25519) is left out and stays plain.
+ */
+export const THREAT_ROW_BY_PRIMITIVE: Partial<
+  Record<PostQuantumPrimitive, string>
+> = {
+  BN254: 'threat-bn254',
+  ECDSA: 'threat-secp256k1',
+  'P-256': 'threat-p256',
+  KZG: 'threat-kzg',
+  'BLS12-381': 'threat-bls12-381',
+}
 
 export interface ExplainerCard {
   eyebrow: string[]

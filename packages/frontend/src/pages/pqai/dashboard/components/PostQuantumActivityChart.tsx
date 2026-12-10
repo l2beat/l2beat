@@ -21,6 +21,7 @@ import {
 import {
   POST_QUANTUM_ACTIVITY_NOTE,
   POST_QUANTUM_ACTIVITY_TITLE,
+  POST_QUANTUM_MILESTONE,
 } from '../postQuantumConstants'
 
 const chartMeta = {
@@ -30,6 +31,8 @@ const chartMeta = {
     indicatorType: { shape: 'line' },
   },
 } satisfies ChartMeta
+
+const MILESTONES = [POST_QUANTUM_MILESTONE]
 
 interface Row {
   timestamp: number
@@ -74,6 +77,8 @@ export function PostQuantumActivityChart({
         data={rows}
         meta={chartMeta}
         isPlaceholderData={false}
+        milestones={MILESTONES}
+        clickableMilestones
         className="mt-auto lg:h-[300px] lg:min-h-[300px] 2xl:h-[300px] 2xl:min-h-[300px]"
       >
         <TimeSeriesChart

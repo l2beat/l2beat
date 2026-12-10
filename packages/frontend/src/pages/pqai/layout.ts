@@ -13,3 +13,9 @@ export const READING_COLUMN = 'mx-auto w-full max-w-[700px]'
  */
 export const PAGE_SURFACE =
   '[--accent:var(--color-brand-deep)] max-md:bg-surface-primary [&_.primary-card]:max-md:border-divider [&_.primary-card]:max-md:border-b'
+
+/**
+ * The text column of the article on /pqai, inside its card: the publications'
+ * 720px (DESIGN.md).
+ */
+export const ARTICLE_COLUMN = 'mx-auto mt-8 max-w-[720px] md:pt-8'

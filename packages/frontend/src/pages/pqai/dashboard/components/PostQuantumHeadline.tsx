@@ -50,11 +50,11 @@ export function PostQuantumHeadline({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8',
+        'flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6',
         POST_QUANTUM_KIND_COLORS_CLASS,
       )}
     >
-      <div className="flex flex-col gap-1 lg:shrink-0">
+      <div className="flex flex-col gap-1 lg:w-44 lg:shrink-0">
         <div className={LABEL}>Affected projects</div>
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-bold text-[40px] leading-none">
@@ -95,7 +95,7 @@ export function PostQuantumHeadline({
                 style={{ background: kind.color }}
               />
               <Tooltip>
-                <TooltipTrigger className="flex-1 text-left underline decoration-dotted underline-offset-4">
+                <TooltipTrigger className="flex-1 whitespace-nowrap text-left underline decoration-dotted underline-offset-4">
                   {kind.label}
                 </TooltipTrigger>
                 <TooltipContent>

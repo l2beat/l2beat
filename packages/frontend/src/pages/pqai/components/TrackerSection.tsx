@@ -1,5 +1,4 @@
 import { Badge } from '~/components/badge/Badge'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ViewDetailsLink } from '~/components/ViewDetailsLink'
 import { cn } from '~/utils/cn'
 import {
@@ -10,9 +9,9 @@ import {
   type TrackerStatus,
 } from '../content/tracker'
 import { formatEventDate } from '../format'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
 import { InlineProse } from './InlineProse'
-import { SectionHeading } from './SectionHeading'
 import { SourceLinks } from './SourceLinks'
 
 const STATUS: Record<
@@ -45,16 +44,16 @@ export function TrackerSection() {
   )
 
   return (
-    <section id="core-development" className="mt-8 md:mt-12">
-      <SectionHeading
+    <section id="core-development" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
         title="What core developers are building"
         description={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks. Updated ${formatEventDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not yet final.`}
       />
-      <PrimaryCard className="space-y-6">
+      <div className="space-y-6">
         <Timeline />
         <ProposalGroup title="Hegotá scope & active drafts" items={hegota} />
         <ProposalGroup title="After Hegotá & declined" items={beyond} />
-      </PrimaryCard>
+      </div>
     </section>
   )
 }
