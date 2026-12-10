@@ -494,9 +494,10 @@ export const tornadoCash: BaseProject = {
       ],
     },
     security: {
-      sentiment: 'good',
+      sentiment: 'warning',
       points: ['Simple design.'],
       missing: [
+        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool, and nobody can pause the pools to stop it.',
         'Brittle onchain governance (token voting) controls the official frontend (ENS+IPFS).',
       ],
       notReviewed: ['Formal verification.'],
