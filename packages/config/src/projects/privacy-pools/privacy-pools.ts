@@ -224,7 +224,7 @@ export const privacyPools: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app, among few others.',
+            'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
           fix: 'Offer the relayers v1.privacypools.com uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L251-L255',

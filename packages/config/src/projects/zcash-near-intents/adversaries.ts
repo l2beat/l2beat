@@ -11,6 +11,8 @@ const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/66d239120981ba58ae92f73dc6860e0369b4ad28/contracts/satoshi-bridge/src/'
 const VIZOR =
   'https://github.com/chainapsis/vizor-wallet/blob/c4d01dc120299d9456505c3340ee7fa9520c9285/'
+const WALLET_LIBRARIES =
+  'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/'
 const DOCS = 'https://docs.near-intents.org/'
 
 const PAYOUT_RECIPIENT: PrivacyFieldExposure = {
@@ -125,7 +127,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'PIR leaks: active block ranges and status timing',
-          url: 'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/docs/pir-remaining-leaks-plan.md#L22-L36',
+          url: WALLET_LIBRARIES + 'docs/pir-remaining-leaks-plan.md#L22-L36',
         },
         {
           title: 'Tor is off by default',
@@ -174,20 +176,29 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
       ],
     },
     futureAdversary: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography recovers an account's incoming viewing key from any of its payout addresses, which are public on NEAR.",
+        "An elliptic-curve break recovers the incoming viewing key behind an account's payout and refund addresses unless Vizor's Enhance swap privacy option, off by default, is on.",
       exposureContinued:
-        "All of the account's rotated addresses share that key, so it decrypts every note the account ever received. Those include the change notes of its exits, which join both legs of every round trip. ZIP 2005's quantum recoverability protects only funds.",
+        "Those addresses are public on NEAR and share the key with all of the account's rotated addresses, so it decrypts every payment to them and ties each exit's refund address to the payouts. With the option on, each swap address has its own one-time key, at the cost of lookups whose timing and count the PIR server sees. Hardware wallet accounts cannot turn it on. ZIP 2005's quantum recoverability protects only funds.",
       interior: {
         sender: {
           verdict: 'atRisk',
-          note: 'Spends are found through the change notes they pay back to the same account.',
+          note: 'Exits show through their refund address unless Enhance swap privacy is on, and other spends stay hidden.',
         },
-        recipient: 'exposed',
-        amount: 'exposed',
+        recipient: {
+          verdict: 'atRisk',
+          note: 'With Enhance swap privacy off, the recovered key shows every payment the account received.',
+        },
+        amount: {
+          verdict: 'atRisk',
+          note: 'With Enhance swap privacy off, the recovered key shows the amount of every payment the account received.',
+        },
         asset: 'exposed',
-        linkage: 'exposed',
+        linkage: {
+          verdict: 'atRisk',
+          note: 'Refund addresses tie exits to payouts unless Enhance swap privacy is on, and round-trip amount and timing can still pair them.',
+        },
       },
       sources: [
         {
@@ -199,8 +210,33 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
           url: 'https://zips.z.cash/zip-2005',
         },
         {
-          title: 'Payouts are encrypted to an all-zero outgoing viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
+          title: "Each exit's refund goes to a wallet address",
+          url:
+            VIZOR +
+            'lib/src/features/swap/domain/swap_address_plan.dart#L43-L44',
+        },
+        {
+          title: 'The deposit message carries the refund address',
+          url: BRIDGE + 'deposit_msg.rs#L26-L28',
+        },
+        {
+          title: 'Enhance swap privacy gives swaps one-time addresses',
+          url:
+            VIZOR +
+            'lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L12-L20',
+        },
+        {
+          title: 'Enhance swap privacy is off until the user turns it on',
+          url: VIZOR + 'lib/src/app_bootstrap.dart#L871-L882',
+        },
+        {
+          title: "A one-time key is hashed from the account's secret key",
+          url:
+            WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md?plain=1#L46-L59',
+        },
+        {
+          title: 'One-time address lookups show their timing and count',
+          url: WALLET_LIBRARIES + 'docs/receiver-pir.md?plain=1#L199',
         },
       ],
     },
@@ -210,6 +246,11 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
       name: 'Set up',
       text: `Turn on Tor and Private queries in Vizor before its first sync. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
       against: ['networkObserver'],
+    },
+    {
+      name: 'Swap in',
+      text: 'Turn on Enhance swap privacy in Vizor before the first swap, which gives each swap a one-time Zcash address. Its key derivation still awaits cryptographic review. Hardware wallet accounts cannot use it.',
+      against: ['futureAdversary'],
     },
     {
       name: 'Hold',

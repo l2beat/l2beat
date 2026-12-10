@@ -253,6 +253,7 @@
       "sinceBlock": 26326962,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -278,6 +279,7 @@
       "sinceBlock": 26132483,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "getChainConfiguration": "0x1158d7540c8112906dbb6eb322d24c3e2dc2fcc6ce8f63c3a55c5ab3e2bdc78d"
       },
       "implementationNames": {
@@ -333,6 +335,7 @@
       "values": {
         "_decimals": 0,
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "bridge": "eth:0x0000000000000000000000000000000000000000",
         "decimals": 0,
         "DOMAIN_SEPARATOR": "0x3c2cd540b452637fdaef67438674b505a06d5b5a7d0d30cd3c8b7eb57d2f980f",
@@ -623,6 +626,7 @@
           "eth:0x0F4df4939a6B126a088A40B4Bbf9F30337ACBFE4",
           "eth:0xB4dAebe4D01f467701F95f0196fc29033c54dBcb"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xf720f1fd8bfacb497aa1c16a19a7f17ba6e7bfba9ae23c73812ce40727956e08",
         "getChainId": 1,
@@ -717,6 +721,7 @@
           "eth:0xb275d362C8c1A226eb538FC2349ed9FA00C83AF8",
           "eth:0x0645A95411C3431BB2fc58Fa61BC837FFA2e12F2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xc00e33af56f8ccba4ad8898e0858c3b0d9b46e751023faec112ed32395a3dc89",
         "getChainId": 1,
@@ -840,6 +845,7 @@
             ["eth:0x052b73d934E9412045Bf731574463Fd026D74645"]
           ]
         ],
+        "$precompiles": ["kzgPointEvaluation"],
         "$upgradeCount": 13,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1162,6 +1168,7 @@
           "eth:0xd7dE9aDf57C6817C90FF91D49fF1Ab7c2549a1eA",
           "eth:0xb6Ff69ac218C0a399e22660214273DB1A2cE140b"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x37ef58000726573eb5e22c593ebb5f82260effee5eb64dd8d5944c216ac3c920",
         "getChainId": 1,

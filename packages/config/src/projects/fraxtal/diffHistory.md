@@ -1,3 +1,90 @@
+Generated with discovered.json: 0x2caf04b5da7c3e425e3164814260ca8787968d0f
+
+# Diff at Mon, 07 Dec 2026 10:10:47 GMT:
+
+- id: 14d9a555
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract Frax Ether Token (eth:0x5E8422345238F34275888049021821E8E08CAa1f) [fraxtal/frxETH] {
+    +++ description: frxETH token contract.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Frax Multisig  (eth:0x8306300ffd616049FD7e4b0354a64Da835c1A81C) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Staked Frax Ether Token (eth:0xac3E018457B222d93114458476f3E3416Abbe38F) [fraxtal/sfrxETH] {
+    +++ description: Vault token contract (ERC-4626) for staked frxETH. The smart contract receives frxETH tokens and mints sfrxETH tokens.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 2 (eth:0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Fraxtal Multisig 1 (eth:0xe0d7755252873c4eF5788f7f45764E0e17610508) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x108dec94cfdedf0255ef6a186ba50e6fe837ce3c
+
+# Diff at Mon, 07 Dec 2026 08:28:20 GMT:
+
+- id: 769ace6d
+- author: Mateusz Radomski (<33978857+mateuszradomski@users.noreply.github.com>)
+- comparing to: main@202da68465dc6088680cddae791b03cebbe74dcf block: 1758702279
+- current timestamp: 1758702279
+
+## Description
+
+Config: removed the statement that frxETH is Fraxtal's gas token. The SystemConfig's gas paying token is 0x3432B6A60D23Ca0dFCa7761B7ab56459D9C964D0, not frxETH (0x5E8422345238F34275888049021821E8E08CAa1f).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1758702279 (main branch discovery), not current.
+
+```diff
+    contract Frax Ether Token (eth:0x5E8422345238F34275888049021821E8E08CAa1f) [fraxtal/frxETH] {
+    +++ description: frxETH token contract.
+      description:
+-        "frxETH token contract. Fraxtal uses Frax Ether as the designated gas token, allowing users to pay for blockspace with frxETH."
++        "frxETH token contract."
+    }
+```
+
 Generated with discovered.json: 0x51840d0d01c12c92a9ea9c0bbddad31df1b653e1
 
 # Diff at Fri, 16 Oct 2026 09:37:46 GMT:

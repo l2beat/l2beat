@@ -17,7 +17,10 @@
       "deployerAddress": "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187",
       "sinceTimestamp": 1743265199,
       "sinceBlock": 22153709,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d": "WithdrawalVerifier"
       },
@@ -277,6 +280,7 @@
             ["eth:0x15e355024de1CDc74ADdea7EBDf98418Ba5B1a2c"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": { "adminRole": "OWNER_ROLE", "members": [] },
@@ -432,7 +436,10 @@
       "deployerAddress": "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187",
       "sinceTimestamp": 1743265211,
       "sinceBlock": 22153710,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6": "CommitmentVerifier"
       },
@@ -461,6 +468,7 @@
           "eth:0x652E36f8EA937c19417380dCDb48D6e4375d13dA",
           "eth:0xE8A2cC5c2349615D947b9d9fE5D7F144730cAf77"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xf282a84b0bf6eade58a219ecc69f1555f4dcd5e4259840fcf40eebc823a2fc3b",
         "getChainId": 1,

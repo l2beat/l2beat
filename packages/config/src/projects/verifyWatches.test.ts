@@ -8,7 +8,7 @@ import {
   WATCHED_FILE,
   WatchReader,
 } from '@l2beat/discovery'
-import { formatJson } from '@l2beat/shared-pure'
+import { toPrettyJson } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { readFileSync } from 'fs'
 import { join } from 'path'
@@ -36,7 +36,7 @@ describe('Verify watches', () => {
       it('has a sorted watched.json without pending items', () => {
         const text = readFileSync(join(location.path, WATCHED_FILE), 'utf-8')
         const raw = JSON.parse(text)
-        expect(formatJson(raw)).toEqual(text)
+        expect(toPrettyJson(raw)).toEqual(text)
         const watched = reader.readWatched(location.name)
         expect(watched).not.toEqual(undefined)
         // An object built from sorted keys has the order JSON can hold:

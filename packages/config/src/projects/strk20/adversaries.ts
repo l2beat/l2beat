@@ -153,7 +153,7 @@ export const strk20Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Whoever breaks elliptic-curve cryptography recovers each user's viewing key from the public key the pool stores beside their address, which opens their whole history.",
+        "An elliptic-curve break recovers each user's viewing key from the public key the pool stores beside their address, which opens their whole history.",
       exposureContinued:
         "The viewing key decrypts incoming channels and recomputes outgoing channels and nullifiers, which reveal counterparties, amounts, tokens and spends. It also recomputes each shadow account's commitment, which ties that account to the user's address.",
       interior: {

@@ -84,15 +84,30 @@ export const airbender: BaseProject = {
       //     'verificationSteps-0x124ebcd5',
       //   ),
       // },
+      // {
+      //   // Used by ADI protocol version v30.2 (until the 2026-12-03 v31.2 upgrade).
+      //   hash: '0x194abd368017773c8a8b62fdee6885816bd30110ff293508f9ec9b58c8c10982',
+      //   name: 'Airbender Plonk Adi v30.2 verifier',
+      //   proofSystem: ZK_CATALOG_TAGS.Plonk.Bellman,
+      //   knownDeployments: [
+      //     {
+      //       address: ChainSpecificAddress.fromLong(
+      //         'ethereum',
+      //         '0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9',
+      //       ),
+      //     },
+      //   ],
+      //   verificationStatus: 'notVerified',
+      // },
       {
-        hash: '0x194abd368017773c8a8b62fdee6885816bd30110ff293508f9ec9b58c8c10982',
-        name: 'Airbender Plonk Adi v30.2 verifier',
+        hash: '0xfe26bcecbb6472b26a2bd14ef114111d5f0d9084e6ef2eb2b55055aa18669ae7',
+        name: 'Airbender Plonk Adi v31.2 verifier',
         proofSystem: ZK_CATALOG_TAGS.Plonk.Bellman,
         knownDeployments: [
           {
             address: ChainSpecificAddress.fromLong(
               'ethereum',
-              '0xC1288A84C5b2c93Ed4bF712fF4Bb96D862b32aa9',
+              '0x6E5A894C985119c00cC78Fe8A2127070c2a62E8D',
             ),
           },
         ],
