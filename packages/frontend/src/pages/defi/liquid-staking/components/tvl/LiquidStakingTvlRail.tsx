@@ -333,12 +333,10 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
-      <TooltipTrigger className="truncate text-left">
+      <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
-        {/* Beside the chart the row is too narrow for it on the same line.
-            The paragraph line height keeps its descenders inside the
-            truncated box. */}
+        {/* Beside the chart the row is too narrow for it on the same line. */}
         <span className="font-normal lg:block lg:text-paragraph-12">
           <span className="lg:hidden">{DOT_SEPARATOR}</span>
           {company.kind}
@@ -440,9 +438,11 @@ function ShareRow({
     <>
       <span className="flex min-w-0 items-center gap-1.5">
         {swatch}
+        {/* The padding, taken back by the margin, keeps descenders inside
+            the clip: at this line height they reach below the line. */}
         <span
           className={cn(
-            'truncate font-medium text-label-value-13 text-primary',
+            '-my-0.5 truncate py-0.5 font-medium text-label-value-13 text-primary',
             dimmed,
           )}
         >
