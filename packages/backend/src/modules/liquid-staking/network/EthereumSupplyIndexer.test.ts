@@ -26,7 +26,7 @@ describe(EthereumSupplyIndexer.name, () => {
     _TEST_ONLY_resetUniqueIds()
   })
 
-  it('stores the anchor, then adds each day its issuance less its burn, with both', async () => {
+  it("stores the anchor, then each day's supply with the previous day's issuance and burn", async () => {
     const { indexer, supplyDaily, readBurns } = createIndexer({
       // Issuance: 4 ETH on day 0, 3 ETH on day 1
       staking: [staking(0, 100n), staking(1, 104n), staking(2, 107n)],
@@ -67,8 +67,8 @@ describe(EthereumSupplyIndexer.name, () => {
       stored: {
         timestamp: day(4),
         supply: 1_000,
-        previousDayIssuance: 2,
-        previousDayBurn: 1,
+        previousDayIssuance: 7,
+        previousDayBurn: 9,
       },
       staking: [staking(4, 100n), staking(5, 102n)],
       burns: [burn(4, 1n)],
