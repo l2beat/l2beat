@@ -1,13 +1,13 @@
 import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { HttpClient } from '../../clients/http/HttpClient'
-import { withServer } from '../../test/withServer'
-import type { EthRpcClient, RpcBlock } from '../EthRpcClient'
-import { NotFoundOnRpcError, RpcClientCompat } from './RpcClientCompat'
+import { HttpClient } from '../clients/http/HttpClient'
+import { withServer } from '../test/withServer'
+import type { EthRpcClient, RpcBlock } from './EthRpcClient'
+import { NotFoundOnRpcError, RpcClient } from './RpcClient'
 
-describe(RpcClientCompat.name, () => {
-  describe(RpcClientCompat.create.name, () => {
+describe(RpcClient.name, () => {
+  describe(RpcClient.create.name, () => {
     it('does not retry a block the RPC has not got', async () => {
       const results = [null]
       const requests = await countRequests(results, (client) =>
@@ -26,7 +26,7 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.call.name, () => {
+  describe(RpcClient.prototype.call.name, () => {
     // Why: the log formats a cause that is an Error as {}
     it('keeps the status of a refused call in a plain cause', async () => {
       const error = await withServer(
@@ -42,7 +42,7 @@ describe(RpcClientCompat.name, () => {
           )
         },
         (url) =>
-          RpcClientCompat.create({
+          RpcClient.create({
             url,
             chain: 'ethereum',
             http: new HttpClient(),
@@ -63,7 +63,7 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getBlockTimestamp.name, () => {
+  describe(RpcClient.prototype.getBlockTimestamp.name, () => {
     it('fetches the block without transaction bodies', async () => {
       const header = {
         hash: `0x${'ab'.repeat(32)}`,
@@ -73,7 +73,7 @@ describe(RpcClientCompat.name, () => {
         transactions: [],
       } as unknown as RpcBlock
       const getBlockByNumber = mockFn().resolvesTo(header)
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({ getBlockByNumber }),
         'chain',
       )
@@ -85,9 +85,9 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getBlock.name, () => {
+  describe(RpcClient.prototype.getBlock.name, () => {
     it('exposes settledHeight only when the header has it', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getBlockByNumber: mockFn()
             .resolvesToOnce({ ...block(100), settledHeight: 98n })
@@ -104,8 +104,8 @@ describe(RpcClientCompat.name, () => {
     })
 
     it('tells a block the RPC has not got from a broken response', async () => {
-      // As RpcClient does, so a caller following the head waits for it
-      const client = new RpcClientCompat(
+      // As the old client did, so a caller following the head waits for it
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getBlockByNumber: mockFn().resolvesTo(null),
         }),
@@ -119,9 +119,9 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getTransactionReceipts.name, () => {
+  describe(RpcClient.prototype.getTransactionReceipts.name, () => {
     it('names the receipts the RPC has not got', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getTransactionReceipts: mockFn().resolvesTo([{ logs: [] }, null]),
         }),
@@ -138,7 +138,7 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getBlockReceipts.name, () => {
+  describe(RpcClient.prototype.getBlockReceipts.name, () => {
     it('maps the gas fields and fails on an unknown block', async () => {
       const getBlockReceipts = mockFn()
         .resolvesToOnce([
@@ -150,7 +150,7 @@ describe(RpcClientCompat.name, () => {
           },
         ])
         .resolvesToOnce(null)
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({ getBlockReceipts }),
         'ethereum',
       )
@@ -170,9 +170,9 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getTransactionReceipt.name, () => {
+  describe(RpcClient.prototype.getTransactionReceipt.name, () => {
     it('keeps the block hash, event emitter and log index', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getTransactionReceipt: mockFn().resolvesTo({
             blockHash: `0x${'ab'.repeat(32)}`,
@@ -205,7 +205,7 @@ describe(RpcClientCompat.name, () => {
     })
 
     it('rejects a receipt with a pending log', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getTransactionReceipt: mockFn().resolvesTo({
             logs: [
@@ -227,10 +227,10 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getLogs.name, () => {
+  describe(RpcClient.prototype.getLogs.name, () => {
     it('passes positional topic filters through unchanged', async () => {
       const getLogs = mockFn<EthRpcClient['getLogs']>().resolvesTo([])
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({ getLogs }),
         'ethereum',
       )
@@ -260,7 +260,7 @@ describe(RpcClientCompat.name, () => {
       const getLogs = mockFn<EthRpcClient['getLogs']>()
         .rejectsWithOnce(error)
         .resolvesTo([])
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({ getLogs }),
         'ethereum',
       )
@@ -270,12 +270,12 @@ describe(RpcClientCompat.name, () => {
     })
   })
 
-  describe(RpcClientCompat.prototype.getBlockTimestamps.name, () => {
+  describe(RpcClient.prototype.getBlockTimestamps.name, () => {
     it('reads the headers in one batch', async () => {
       const getBlocksByNumber = mockFn<
         EthRpcClient['getBlocksByNumber']
       >().resolvesTo([block(1), block(2)])
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({ getBlocksByNumber }),
         'ethereum',
       )
@@ -292,7 +292,7 @@ describe(RpcClientCompat.name, () => {
     })
 
     it('fails on a block the RPC has not got', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getBlocksByNumber: mockFn().resolvesTo([block(1), null]),
         }),
@@ -306,7 +306,7 @@ describe(RpcClientCompat.name, () => {
     })
 
     it('rejects a mismatched block number', async () => {
-      const client = new RpcClientCompat(
+      const client = new RpcClient(
         mockObject<EthRpcClient>({
           getBlocksByNumber: mockFn().resolvesTo([block(2)]),
         }),
@@ -332,7 +332,7 @@ function block(number: number): RpcBlock {
 /** Answers with `results` in turn; `undefined` answers with an RPC error */
 async function countRequests(
   results: unknown[],
-  run: (client: RpcClientCompat) => Promise<void>,
+  run: (client: RpcClient) => Promise<void>,
 ): Promise<number> {
   let requests = 0
   await withServer(
@@ -356,7 +356,7 @@ async function countRequests(
     },
     (url) =>
       run(
-        RpcClientCompat.create({
+        RpcClient.create({
           url,
           chain: 'ethereum',
           http: new HttpClient(),

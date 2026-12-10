@@ -1,5 +1,5 @@
 import { Logger } from '@l2beat/backend-tools'
-import { HttpClient, RpcClientCompat } from '@l2beat/shared'
+import { HttpClient, RpcClient } from '@l2beat/shared'
 import type { Config } from '../../config/types'
 import type { ApplicationModule } from '../../services/ApplicationModule'
 import type { EtherscanClient } from '../../third-party/EtherscanClient'
@@ -54,7 +54,7 @@ function createChainService(
 
   const callsPerMinute =
     chain.blockchainApi.callsPerMinute ?? RPC_CALLS_PER_MINUTE_DEFAULT
-  const blockClient = RpcClientCompat.create({
+  const blockClient = RpcClient.create({
     url,
     chain: chain.id,
     http: new HttpClient(),
