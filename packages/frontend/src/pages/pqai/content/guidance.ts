@@ -1,5 +1,5 @@
 import type { CensusPrimitive } from '../census/types'
-import { BN254_WARNING_URL } from './prose'
+import { BN254_FLOWS_PATH, BN254_WARNING_URL } from './prose'
 import {
   BUNKER_MODE,
   call,
@@ -143,13 +143,17 @@ export const APP_PATTERNS: AppPattern[] = [
       'Treat BN254 as insecure now (classical risk too). Audit defence in depth and verifier upgrades.',
     risk: 'On December 6, 2026, Ethereum Foundation researchers warned that BN254 should now be treated as insecure, even against classical, non-quantum attackers. Pairing-based SNARKs such as Groth16 and KZG-backed PLONK are also broken by quantum computers. Anyone able to break BN254 can forge proofs for false state transitions or unauthorized withdrawals. Ethereum L1 and ordinary wallets are not affected, but privacy protocols (including [Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), and [Privacy Pools](/privacy/projects/privacy-pools)), rollups, and bridges using BN254 proofs are.',
     today:
-      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends [Tornado Cash](/privacy/projects/tornado-cash) users calmly withdraw over the coming weeks and [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users check those apps for guidance. There is still no cheap onchain post-quantum replacement. zkVMs such as [SP1](/zk-catalog/sp1turbo), [RISC Zero](/zk-catalog/risc0), and [OpenVM](/zk-catalog/openvmprover) already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by [Starknet](/scaling/projects/starknet) and [Paradex](/scaling/projects/paradex)), which spreads verification across 12 transactions per proof: ~5.7M gas on mainnet today and ~10.0M gas under Glamsterdam pricing (EIP-7976’s 64-gas-per-byte calldata floor across 10 data-heavy fact transactions plus EIP-8037’s state gas across 23 new storage slots), compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full [Tornado Cash](/privacy/projects/tornado-cash) verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
+      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends [Tornado Cash](/privacy/projects/tornado-cash) users calmly withdraw over the coming weeks and [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users check those apps for guidance (track live outflows in our [BN254 flows tracker](/privacy/bn254-flows)). There is still no cheap onchain post-quantum replacement. zkVMs such as [SP1](/zk-catalog/sp1turbo), [RISC Zero](/zk-catalog/risc0), and [OpenVM](/zk-catalog/openvmprover) already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by [Starknet](/scaling/projects/starknet) and [Paradex](/scaling/projects/paradex)), which spreads verification across 12 transactions per proof: ~5.7M gas on mainnet today and ~10.0M gas under Glamsterdam pricing (EIP-7976’s 64-gas-per-byte calldata floor across 10 data-heavy fact transactions plus EIP-8037’s state gas across 23 new storage slots), compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full [Tornado Cash](/privacy/projects/tornado-cash) verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
     later:
       'Nothing scheduled for Hegotá reduces onchain STARK verification costs. EIP-8288 (targeted for the fork after Hegotá) reserves a slot for protocol-verified STARK proofs but leaves the format unspecified. A separate research proposal explores letting contracts verify that a transaction carries a proof for their own circuit without running a full verifier in the EVM.',
     sources: [
       {
         label: 'BN254 security warning (Dec 6, 2026)',
         href: BN254_WARNING_URL,
+      },
+      {
+        label: 'BN254 flows tracker',
+        href: BN254_FLOWS_PATH,
       },
       ZK_CATALOG,
       {

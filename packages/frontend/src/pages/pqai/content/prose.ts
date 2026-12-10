@@ -15,6 +15,8 @@ const CENSUS_KEYS_URL =
 export const BN254_WARNING_URL =
   'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
 
+export const BN254_FLOWS_PATH = '/privacy/bn254-flows'
+
 export const PQAI_2_URL = 'https://blog.ethereum.org/2026/12/08/pqai-2'
 
 export const INTRO = [
@@ -50,7 +52,7 @@ export const THREAT_MAP: ThreatRow[] = [
     whereUsed:
       '[Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), [Privacy Pools](/privacy/projects/privacy-pools), Groth16 and PLONK rollup verifiers',
     whatBreaks:
-      'Treated as insecure even against classical, non-quantum attackers since the December 6, 2026 Ethereum Foundation advisory.',
+      'Treated as insecure even against classical, non-quantum attackers since the December 6, 2026 Ethereum Foundation advisory. Track live withdrawals in our [BN254 flows tracker](/privacy/bn254-flows).',
     replacement:
       'Hash-based STARKs (no cheap L1 verifier yet, so review defence in depth and upgradeability now).',
   },
@@ -138,7 +140,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
   },
 ]
 
-export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
+export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth. Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`
 
 /** Under the census' precompile counts, next to KZG. */
 export const BLOBS_NOTE =
@@ -196,6 +198,7 @@ export const METHODOLOGY: { title: string; body: string }[] = [
     body: [
       `- [PQAI #2: Cryptographic War Mode](${PQAI_2_URL}), the December 8, 2026 Ethereum Foundation update targeting Q1 2027.`,
       `- [A security warning about the BN254 curve](${BN254_WARNING_URL}), the December 6, 2026 Ethereum Foundation advisory.`,
+      `- [BN254 flows tracker](${BN254_FLOWS_PATH}), live deposit and withdrawal flows across affected privacy protocols since the December 6 advisory.`,
       '- [PQAI #0](https://blog.ethereum.org/2026/11/23/pqai-0) and [PQAI #1](https://blog.ethereum.org/2026/11/24/pqai-1), the Ethereum Foundation’s post-quantum and post-AI roadmap.',
       '- [pqai27](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351), Ethlabs’ perspective on post-quantum timelines.',
       '- [Hash-based is not an assumption](/publications/hash-based-is-not-an-assumption), our research note on what hash-based cryptography does and does not assume.',
