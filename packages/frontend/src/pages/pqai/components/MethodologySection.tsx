@@ -10,7 +10,7 @@ export function MethodologySection() {
         <details className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 marker:hidden md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">
             <h2 className="font-semibold text-heading-20 md:text-heading-24">
-              How the scan works
+              How we measure
             </h2>
             <ChevronIcon className="size-4 shrink-0 fill-secondary transition-transform group-open:rotate-180" />
           </summary>

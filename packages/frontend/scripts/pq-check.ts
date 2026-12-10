@@ -160,27 +160,14 @@ async function main() {
   const sinceIso = `${updatedAt}T00:00:00Z`
 
   const census = JSON.parse(read('src/pages/pqai/census/census.json'))
-  const exposure = JSON.parse(read('src/pages/pqai/census/exposure.json'))
   const costs = JSON.parse(read('src/pages/pqai/costs/costs.json'))
-
-  const unassessed = census.topContracts.filter(
-    (c: { key: { holders: string[] } }) => c.key.holders.length === 0,
-  ).length
-  const unknownUpgrade = census.topContracts.filter(
-    (c: { upgradeability: { upgradeable?: boolean } }) =>
-      c.upgradeability.upgradeable === undefined,
-  ).length
 
   console.log('1. Local snapshots & dates')
   console.log(
     `  tracker.ts    updated ${updatedAt} (${daysBetween(updatedAt, today)}d ago)`,
   )
   console.log(
-    `  census.json   generated ${census.generatedAt} (${census.daily.length}/${census.coverage.targetDays}d, complete=${census.coverage.complete}, unassessed=${unassessed}, unknownUpgrade=${unknownUpgrade})`,
-  )
-  const exposureAge = daysBetween(exposure.measuredAt, today)
-  console.log(
-    `  exposure.json measured ${exposure.measuredAt} (${exposureAge}d ago${exposureAge > 30 ? ', DUE FOR MONTHLY REFRESH' : ''})`,
+    `  census.json   generated ${census.generatedAt} (${census.daily.length}/${census.coverage.targetDays}d, complete=${census.coverage.complete})`,
   )
   console.log(
     `  costs.json    measured ${costs.measuredAt} (block ${costs.block})`,

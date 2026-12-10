@@ -7,6 +7,7 @@ import type { CensusSnapshot } from '../census/types'
 import { BN254_WARNING, INTRO, PQAI_TOC } from '../content/prose'
 import { SCOPE_DECISION_DATE } from '../content/tracker'
 import { getCosts } from '../costs/getCosts'
+import { POST_QUANTUM_ACTIVITY_ID } from '../dashboard/postQuantumConstants'
 import { formatDayMonth, formatShare, formatSpan } from '../format'
 import { InlineProse } from './InlineProse'
 
@@ -48,7 +49,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           value={formatShare(transactions.withPreQuantum, transactions.total)}
           label="of transactions verify elliptic curves or RSA in the EVM"
           detail={scanned}
-          href="#census"
+          href={`#${POST_QUANTUM_ACTIVITY_ID}`}
         />
         {signature && (
           <Stat

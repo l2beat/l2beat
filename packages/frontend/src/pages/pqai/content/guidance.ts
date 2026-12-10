@@ -1,4 +1,4 @@
-import type { CensusPrimitive } from '../census/types'
+import type { PostQuantumPrimitive } from '@l2beat/config'
 import { BN254_FLOWS_PATH, BN254_WARNING_URL } from './prose'
 import {
   BUNKER_MODE,
@@ -26,12 +26,10 @@ export interface AppPattern {
   title: string
   examples: string
   /**
-   * Ties the pattern to the census row whose numbers show how common it is.
-   * Left out when the pattern is a subset no precompile tells apart.
+   * The dashboard's cryptography whose affected projects show how common the
+   * pattern is. Left out when the dashboard does not tell the pattern apart.
    */
-  primitive?: CensusPrimitive
-  /** When no precompile tells the pattern apart, count it over the assessed top contracts. */
-  topMetric?: 'committee'
+  primitive?: PostQuantumPrimitive
   actionShort: string
   risk: string
   /** What a team can do now, or that nothing can be done yet and why. */
@@ -116,7 +114,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Checks user signatures with ecrecover',
     examples: 'Token permits, Permit2, signed swap orders, meta-transactions.',
-    primitive: 'secp256k1',
+    primitive: 'ECDSA',
     actionShort: 'Support ERC-1271 and ERC-7913 alongside ecrecover.',
     risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and unless EIP-8151 ships, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
     today:
@@ -126,7 +124,6 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Trusts an offchain signer committee',
     examples: 'Oracles, bridges, cross-chain messaging verifiers.',
-    topMetric: 'committee',
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
@@ -138,7 +135,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Verifies BN254 SNARKs',
     examples: 'Rollup proof verifiers, privacy pools, ZK identity.',
-    primitive: 'bn254',
+    primitive: 'BN254',
     actionShort:
       'Treat BN254 as insecure now (classical risk too). Audit defence in depth and verifier upgrades.',
     risk: 'On December 6, 2026, Ethereum Foundation researchers warned that BN254 should now be treated as insecure, even against classical, non-quantum attackers. Pairing-based SNARKs such as Groth16 and KZG-backed PLONK are also broken by quantum computers. Anyone able to break BN254 can forge proofs for false state transitions or unauthorized withdrawals. Ethereum L1 and ordinary wallets are not affected, but privacy protocols (including [Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), and [Privacy Pools](/privacy/projects/privacy-pools)), rollups, and bridges using BN254 proofs are.',
@@ -173,7 +170,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Verifies passkeys',
     examples: 'Passkey smart wallets, hardware secure enclaves.',
-    primitive: 'p256',
+    primitive: 'P-256',
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
@@ -185,7 +182,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Checks blobs with KZG',
     examples: 'Rollups proving data posted in blobs.',
-    primitive: 'kzg',
+    primitive: 'KZG',
     actionShort: 'Prepare to update blob checks once Ethereum replaces KZG.',
     risk: 'KZG commitments rely on BLS12-381 pairings and a trusted setup. A quantum attacker could recover the trusted setup’s secret from its public parameters and open any blob commitment to arbitrary fake data, tricking contracts that rely on the point-evaluation precompile.',
     today: 'No action yet: the Ethereum protocol must replace KZG first.',
@@ -200,7 +197,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Verifies BLS signatures',
     examples: 'Beacon chain light clients, threshold signatures.',
-    primitive: 'bls12381',
+    primitive: 'BLS12-381',
     actionShort: 'Prepare to follow consensus’s move to hash-based signatures.',
     risk: 'BLS12-381 relies on elliptic-curve pairings and is vulnerable to quantum attacks.',
     today:
