@@ -47,17 +47,60 @@ export const POST_QUANTUM_KIND_TOOLTIPS = {
 export const POST_QUANTUM_TVS_DISCLAIMER =
   'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'
 
-export const POST_QUANTUM_TABS = [
+/** What kind of project it is: decides its page and its Type in the table. */
+export const POST_QUANTUM_CATEGORIES = [
   'layer2s',
   'interop',
   'privacy',
   'defi',
 ] as const
+export type PostQuantumCategory = (typeof POST_QUANTUM_CATEGORIES)[number]
+
+export const POST_QUANTUM_CATEGORY_LABELS: Record<PostQuantumCategory, string> =
+  {
+    layer2s: 'Layer 2',
+    interop: 'Interop',
+    privacy: 'Privacy',
+    defi: 'DeFi',
+  }
+
+/** Value secured, in USD, from which a project of any category is Major. */
+export const POST_QUANTUM_MAJOR_TVS_USD = 100_000_000
+
+export const POST_QUANTUM_TABS = ['major', 'privacyDefi', 'others'] as const
 export type PostQuantumTab = (typeof POST_QUANTUM_TABS)[number]
 
 export const POST_QUANTUM_TAB_LABELS: Record<PostQuantumTab, string> = {
-  layer2s: 'Layer 2s',
-  interop: 'Interop',
-  privacy: 'Privacy',
-  defi: 'DeFi',
+  major: 'Major',
+  privacyDefi: 'Privacy & DeFi',
+  others: 'Others',
+}
+
+/** The rule that puts a project on the tab, shown above its table. */
+export const POST_QUANTUM_TAB_NOTES: Record<PostQuantumTab, string> = {
+  major: 'Projects of any type that secure over $100M.',
+  privacyDefi:
+    'Privacy and DeFi projects that secure $100M or less, or whose value is not tracked.',
+  others:
+    'Layer 2s and interop protocols that secure $100M or less, or whose value is not tracked.',
+}
+
+/** A project lands on the first tab whose rule it meets. */
+export function getPostQuantumTab(
+  category: PostQuantumCategory,
+  tvsUsd: number | undefined,
+): PostQuantumTab {
+  if (tvsUsd !== undefined && tvsUsd > POST_QUANTUM_MAJOR_TVS_USD) {
+    return 'major'
+  }
+  return category === 'privacy' || category === 'defi'
+    ? 'privacyDefi'
+    : 'others'
+}
+
+/** BN254 is marked apart from the other primitives: the Ethereum Foundation
+ *  advises against it for attackers without a quantum computer too. */
+export const POST_QUANTUM_BN254_ADVISORY = {
+  url: 'https://x.com/ethereumfndn/status/2129579712187949567',
+  text: 'The Ethereum Foundation advises treating BN254 as insecure already, against classical (non-quantum) attackers.',
 }

@@ -5,8 +5,11 @@ import {
   DirectoryTabsList,
   DirectoryTabsTrigger,
 } from '~/components/core/DirectoryTabs'
+import { CustomLink } from '~/components/link/CustomLink'
 import {
+  POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_TAB_LABELS,
+  POST_QUANTUM_TAB_NOTES,
   POST_QUANTUM_TABS,
   type PostQuantumTab,
 } from '~/pages/post-quantum/postQuantumConstants'
@@ -34,6 +37,13 @@ export function PostQuantumTables({
       </DirectoryTabsList>
       {tabs.map((tab) => (
         <DirectoryTabsContent key={tab} value={tab}>
+          <p className="mb-3 text-secondary text-xs">
+            {POST_QUANTUM_TAB_NOTES[tab]} {POST_QUANTUM_BN254_ADVISORY.text}{' '}
+            <CustomLink href={POST_QUANTUM_BN254_ADVISORY.url}>
+              Read the post
+            </CustomLink>
+            .
+          </p>
           <PostQuantumTable entries={entries[tab]} />
         </DirectoryTabsContent>
       ))}

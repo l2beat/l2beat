@@ -1,8 +1,23 @@
 import type { ProjectPostQuantumContract } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { getPostQuantumTab } from '~/pages/post-quantum/postQuantumConstants'
 import { toPageData } from './getPostQuantumPageData'
 import type { PostQuantumProject } from './getPostQuantumProjects'
+
+describe(getPostQuantumTab.name, () => {
+  it('puts any project above the cap on Major', () => {
+    expect(getPostQuantumTab('layer2s', 100_000_001)).toEqual('major')
+    expect(getPostQuantumTab('privacy', 2_000_000_000)).toEqual('major')
+  })
+
+  it('splits the rest by category', () => {
+    expect(getPostQuantumTab('privacy', 100_000_000)).toEqual('privacyDefi')
+    expect(getPostQuantumTab('defi', undefined)).toEqual('privacyDefi')
+    expect(getPostQuantumTab('layer2s', 99_000_000)).toEqual('others')
+    expect(getPostQuantumTab('interop', undefined)).toEqual('others')
+  })
+})
 
 describe(toPageData.name, () => {
   it('counts a contract two projects share once', () => {
@@ -34,11 +49,11 @@ describe(toPageData.name, () => {
       trackedProjects: 1,
     })
 
-    expect(data.entries.layer2s[0]?.notUpgradeable).toEqual({
+    expect(data.entries.major[0]?.notUpgradeable).toEqual({
       count: 6,
       names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
     })
-    expect(data.entries.layer2s[0]?.safes).toEqual({ count: 0, names: [] })
+    expect(data.entries.major[0]?.safes).toEqual({ count: 0, names: [] })
   })
 
   it('lists migrated projects apart from the tabs', () => {
@@ -48,7 +63,7 @@ describe(toPageData.name, () => {
       trackedProjects: 1,
     })
 
-    expect(data.entries.layer2s).toEqual([])
+    expect(data.entries.major).toEqual([])
     expect(data.migrated.map((p) => [p.slug, p.migratedAt])).toEqual([
       ['a', 123],
     ])
@@ -67,7 +82,8 @@ function project(
     icon: `/icons/${id}.png`,
     backgroundColor: undefined,
     statuses: undefined,
-    tab: 'layer2s',
+    category: 'layer2s',
+    tab: 'major',
     contracts,
     hasTvs: true,
   }

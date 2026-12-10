@@ -26,7 +26,13 @@ export interface PostQuantumContractGroup {
 export interface PostQuantumEntry
   extends Pick<
     PostQuantumProject,
-    'slug' | 'name' | 'icon' | 'backgroundColor' | 'statuses' | 'href'
+    | 'slug'
+    | 'name'
+    | 'icon'
+    | 'backgroundColor'
+    | 'statuses'
+    | 'href'
+    | 'category'
   > {
   primitives: PostQuantumPrimitive[]
   notUpgradeable: PostQuantumContractGroup
@@ -109,6 +115,7 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     backgroundColor: project.backgroundColor,
     statuses: project.statuses,
     href: project.href,
+    category: project.category,
     primitives: getPrimitives(project.contracts),
     notUpgradeable: toGroup(project.contracts, 'notUpgradeable'),
     upgradeable: toGroup(project.contracts, 'upgradeable'),

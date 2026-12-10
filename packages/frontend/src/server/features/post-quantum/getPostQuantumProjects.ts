@@ -4,7 +4,11 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
-import type { PostQuantumTab } from '~/pages/post-quantum/postQuantumConstants'
+import {
+  getPostQuantumTab,
+  type PostQuantumCategory,
+  type PostQuantumTab,
+} from '~/pages/post-quantum/postQuantumConstants'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
 import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
@@ -22,6 +26,8 @@ export interface PostQuantumProject
     'slug' | 'name' | 'icon' | 'backgroundColor' | 'statuses'
   > {
   id: string
+  category: PostQuantumCategory
+  /** By value secured, then by category. */
   tab: PostQuantumTab
   /** Project page; absent for DeFi projects without one. */
   href?: `/${string}`
@@ -112,6 +118,10 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         backgroundColor: getRowBackgroundColor(statuses),
         statuses,
         ...placement,
+        tab: getPostQuantumTab(
+          placement.category,
+          tvs.projects[project.id]?.breakdown.total,
+        ),
         contracts: postQuantum.contracts,
         hasTvs: !!project.tvsConfig,
         sinceTimestamp: postQuantum.sinceTimestamp,
@@ -136,19 +146,19 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
 
 function getPlacement(
   project: PlacedProject,
-): Pick<PostQuantumProject, 'tab' | 'href'> | undefined {
+): Pick<PostQuantumProject, 'category' | 'href'> | undefined {
   if (project.scalingInfo) {
-    return { tab: 'layer2s', href: `/layer2s/projects/${project.slug}` }
+    return { category: 'layer2s', href: `/layer2s/projects/${project.slug}` }
   }
   if (project.privacyInfo) {
-    return { tab: 'privacy', href: `/privacy/projects/${project.slug}` }
+    return { category: 'privacy', href: `/privacy/projects/${project.slug}` }
   }
   if (project.interopConfig) {
-    return { tab: 'interop', href: `/interop/protocols/${project.slug}` }
+    return { category: 'interop', href: `/interop/protocols/${project.slug}` }
   }
   if (project.defiInfo) {
     return {
-      tab: 'defi',
+      category: 'defi',
       ...(hasDefiProjectPage(project) && {
         href: `/defi/projects/${project.slug}` as const,
       }),

@@ -1,8 +1,11 @@
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
+  POST_QUANTUM_BN254_ADVISORY,
+  POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_PATH,
   POST_QUANTUM_TAB_LABELS,
+  POST_QUANTUM_TAB_NOTES,
   POST_QUANTUM_TABS,
 } from '~/pages/post-quantum/postQuantumConstants'
 import { getPostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
@@ -58,6 +61,8 @@ export function renderPostQuantumMarkdown(
     `${POST_QUANTUM_TVS_DISCLAIMER}.`,
     '',
     'Projects are listed by value secured, highest first. A project appears here only after its contracts were reviewed.',
+    '',
+    `${POST_QUANTUM_BN254_ADVISORY.text} Source: ${POST_QUANTUM_BN254_ADVISORY.url}`,
   ]
 
   if (projects.migrated.length > 0) {
@@ -72,11 +77,18 @@ export function renderPostQuantumMarkdown(
   for (const tab of POST_QUANTUM_TABS) {
     const inTab = projects.affected.filter((p) => p.tab === tab)
     if (inTab.length === 0) continue
-    lines.push('', `## ${POST_QUANTUM_TAB_LABELS[tab]}`)
+    lines.push(
+      '',
+      `## ${POST_QUANTUM_TAB_LABELS[tab]}`,
+      '',
+      POST_QUANTUM_TAB_NOTES[tab],
+    )
     for (const project of inTab) {
       lines.push(
         '',
         `### ${projectLink(project)}`,
+        '',
+        `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
         '',
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         '',
