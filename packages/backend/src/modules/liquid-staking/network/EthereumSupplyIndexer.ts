@@ -22,7 +22,8 @@ const MAX_DAYS = 60
  * supply series (https://ultrasound.money/api/v2/fees/supply-over-time,
  * `since_merge`): the balances of every execution account and validator, less
  * the deposits credited on the beacon chain. ethsupply.fyi, reconciled against
- * a full-state count, puts the supply about 230 ETH higher through 2026.
+ * a full-state count, puts the supply about 230 ETH higher (compared in Dec
+ * 2026).
  */
 export const SUPPLY_ANCHOR: EthereumSupplyDailyRecord = {
   timestamp: UnixTime.fromDate(new Date('2024-01-01T00:00:00Z')),
