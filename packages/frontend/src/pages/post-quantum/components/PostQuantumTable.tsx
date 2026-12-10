@@ -1,6 +1,7 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
 import { Badge, badgeVariants } from '~/components/badge/Badge'
+import { getStageBadgeClassName } from '~/components/badge/StageBadge'
 import {
   Tooltip,
   TooltipContent,
@@ -135,7 +136,9 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
     <Tooltip>
       <TooltipTrigger
         className={cn(
-          badgeVariants({ type: 'warning', size: 'small' }),
+          badgeVariants({ size: 'small' }),
+          // The same yellow as the Stage 1 badge.
+          getStageBadgeClassName('Stage 1'),
           'inline-flex items-center gap-1 font-bold',
         )}
       >

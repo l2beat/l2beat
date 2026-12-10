@@ -76,7 +76,7 @@ export const POST_QUANTUM_TAB_LABELS: Record<PostQuantumTab, string> = {
   others: 'Others',
 }
 
-/** The rule that puts a project on the tab, shown above its table. */
+/** The rule that puts a project on the tab, stated on the markdown page. */
 export const POST_QUANTUM_TAB_NOTES: Record<PostQuantumTab, string> = {
   major: 'Projects of any type that secure over $100M.',
   privacyDefi:
