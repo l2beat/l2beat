@@ -195,10 +195,14 @@ export function getFrameTransactionsMarkdown() {
     ),
     heading(3, 'A post-quantum ETH transfer'),
     table(
-      ['Term', 'Gas'],
+      ['Term', 'Gas', 'Share'],
       [
-        ...PQ_TRANSFER.terms.map((t) => [t.label, formatCount(t.gas)]),
-        ['**Total**', `**${formatCount(PQ_TRANSFER.total)}**`],
+        ...PQ_TRANSFER.terms.map((t) => [
+          t.label,
+          formatCount(t.gas),
+          `${((t.gas / PQ_TRANSFER.total) * 100).toFixed(1)}%`,
+        ]),
+        ['**Total**', `**${formatCount(PQ_TRANSFER.total)}**`, '**100%**'],
       ],
     ),
     GAS_NOTE,

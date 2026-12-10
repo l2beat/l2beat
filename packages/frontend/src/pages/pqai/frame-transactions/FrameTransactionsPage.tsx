@@ -258,7 +258,8 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                       A post-quantum ETH transfer:{' '}
                       {formatCount(PQ_TRANSFER.total)} gas
                     </h3>
-                    <CostBars
+                    <CostBreakdown
+                      total={PQ_TRANSFER.total}
                       rows={PQ_TRANSFER.terms.map((t) => ({
                         label: t.label,
                         value: t.gas,
@@ -415,28 +416,93 @@ function Timeline() {
   )
 }
 
-/** Bars on a linear scale, with each label above its bar so long labels wrap. */
-function CostBars({ rows }: { rows: { label: string; value: number }[] }) {
-  const max = Math.max(...rows.map((row) => row.value), 1)
+const OVERHEAD_SWATCHES = ['bg-primary/70', 'bg-primary/40', 'bg-primary/20']
+
+function formatShare(value: number, total: number) {
+  return `${((value / total) * 100).toFixed(1)}%`
+}
+
+/** One 100% stacked composition bar plus an additive breakdown table with total. */
+function CostBreakdown({
+  total,
+  rows,
+}: {
+  total: number
+  rows: { label: string; value: number }[]
+}) {
+  const safeTotal = Math.max(total, 1)
+  const largest = Math.max(...rows.map((row) => row.value), 0)
+  let overheadIndex = 0
+  const items = rows.map((row) => {
+    const isLargest = row.value === largest && largest > 0
+    const swatch = isLargest
+      ? 'bg-brand'
+      : (OVERHEAD_SWATCHES[overheadIndex++ % OVERHEAD_SWATCHES.length] ??
+        'bg-primary/30')
+    return { ...row, swatch, share: formatShare(row.value, safeTotal) }
+  })
+
   return (
-    <ul className="space-y-3">
-      {rows.map((row) => (
-        <li key={row.label}>
-          <div className="flex items-baseline justify-between gap-3 text-label-value-14">
-            <span className="font-semibold">{row.label}</span>
-            <span className="font-medium tabular-nums">
-              {formatCount(row.value)}
-            </span>
-          </div>
-          <div className="mt-1 h-3 rounded-sm bg-surface-secondary">
-            <div
-              className="h-full min-w-0.5 rounded-sm bg-brand"
-              style={{ width: `${(row.value / max) * 100}%` }}
-            />
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div>
+      <div
+        className="flex h-3 w-full gap-px overflow-hidden rounded-sm bg-surface-primary"
+        role="img"
+        aria-label={`Total ${formatCount(total)} gas: ${items.map((item) => `${item.label} ${formatCount(item.value)} (${item.share})`).join(', ')}`}
+      >
+        {items.map((item) => (
+          <div
+            key={item.label}
+            className={`${item.swatch} h-full min-w-0.5`}
+            style={{ width: `${(item.value / safeTotal) * 100}%` }}
+            title={`${item.label}: ${formatCount(item.value)} gas (${item.share})`}
+          />
+        ))}
+      </div>
+      <table className="mt-3 w-full border-collapse text-left">
+        <thead>
+          <tr className="border-divider border-b font-semibold text-label-value-12 text-primary uppercase">
+            <th className="py-2 pr-4">Term</th>
+            <th className="py-2 pr-4 text-right">Gas</th>
+            <th className="py-2 text-right">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr
+              key={item.label}
+              className="border-divider border-b text-label-value-14 text-primary"
+            >
+              <td className="py-2 pr-4">
+                <span className="inline-flex items-center gap-2 leading-snug">
+                  <span
+                    aria-hidden
+                    className={`${item.swatch} size-2.5 shrink-0 rounded-[2px]`}
+                  />
+                  <span>{item.label}</span>
+                </span>
+              </td>
+              <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">
+                {formatCount(item.value)}
+              </td>
+              <td className="whitespace-nowrap py-2 text-right tabular-nums">
+                {item.share}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr className="font-semibold text-label-value-14 text-primary">
+            <td className="pt-2.5 pr-4">Total</td>
+            <td className="whitespace-nowrap pt-2.5 pr-4 text-right tabular-nums">
+              {formatCount(total)}
+            </td>
+            <td className="whitespace-nowrap pt-2.5 text-right tabular-nums">
+              100%
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   )
 }
 
