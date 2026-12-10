@@ -336,8 +336,10 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
       <TooltipTrigger className="truncate text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
-        {/* Beside the chart the row is too narrow for it on the same line. */}
-        <span className="font-normal lg:block lg:text-label-value-12">
+        {/* Beside the chart the row is too narrow for it on the same line.
+            The paragraph line height keeps its descenders inside the
+            truncated box. */}
+        <span className="font-normal lg:block lg:text-paragraph-12">
           <span className="lg:hidden">{DOT_SEPARATOR}</span>
           {company.kind}
         </span>
