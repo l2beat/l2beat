@@ -586,7 +586,7 @@ export const MEMPOOL_PREFIXES: MempoolPrefix[] = [
 ]
 
 export const MEMPOOL_PREFIXES_NOTE =
-  'Any of these four shapes may begin with any number of `PROOF` frames, optionally followed by one expiry frame: a `VERIFY` frame that rejects the transaction after a timestamp deadline.'
+  'Any of these four shapes may be preceded by zero or more `PROOF` frames and, after any `PROOF` frames, up to one expiry frame: a `VERIFY` frame that rejects the transaction after a timestamp deadline.'
 
 export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
   {
