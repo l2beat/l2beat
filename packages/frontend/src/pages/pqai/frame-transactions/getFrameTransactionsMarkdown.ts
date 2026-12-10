@@ -40,6 +40,7 @@ import {
   OPCODES,
   OPCODES_INTRO,
   OPCODES_NOTE,
+  OPCODES_SNIPPET,
   OPCODES_SOURCES,
   OPEN_QUESTIONS,
   PQ_TRANSFER,
@@ -163,6 +164,7 @@ export function getFrameTransactionsMarkdown() {
       ['Opcode', 'Name', 'Gas', 'What it does'],
       OPCODES.map((o) => [o.code, `\`${o.name}\``, o.gas, o.does]),
     ),
+    `\`\`\`yul\n${OPCODES_SNIPPET}\n\`\`\``,
     OPCODES_NOTE,
     sources(OPCODES_SOURCES),
 

@@ -51,6 +51,7 @@ import {
   OPCODES,
   OPCODES_INTRO,
   OPCODES_NOTE,
+  OPCODES_SNIPPET,
   OPCODES_SOURCES,
   OPEN_QUESTIONS,
   PQ_TRANSFER,
@@ -221,6 +222,9 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                     o.does,
                   ])}
                 />
+                <pre className="overflow-x-auto rounded-lg bg-surface-secondary p-3.5 font-mono text-[13px] text-primary leading-relaxed">
+                  <code>{OPCODES_SNIPPET}</code>
+                </pre>
                 <p className="text-paragraph-14 text-secondary">
                   {OPCODES_NOTE}
                 </p>

@@ -17,7 +17,7 @@ const spec = eip8141
 
 export const INTRO = [
   'Today, every Ethereum transaction hardcodes a single secp256k1 signature check and a single top-level call. Frame transactions (EIP-8141) replace that fixed template with an ordered list of independent calls, called **frames**, that separate verifying a signature, approving execution, paying for gas, and running calls.',
-  'Because the account’s own code decides what counts as a valid authorization, any account can switch to a post-quantum signature scheme, batch multiple calls atomically, or let a third-party sponsor pay its gas.',
+  'Because the account’s own code decides what counts as a valid authorization, any account can switch to a post-quantum signature scheme, batch multiple calls atomically, or let a third-party sponsor pay its gas. Unlike ERC-4337, validation runs natively without bundlers or an EntryPoint contract, and unlike EIP-7702, accounts are no longer tied to an ECDSA key.',
 ].join('\n\n')
 
 export const STATUS =
@@ -668,8 +668,16 @@ export const OPCODES: {
   },
 ]
 
+export const OPCODES_SNIPPET = [
+  '// Minimal VERIFY frame for a leanSPHINCS smart account (Yul pseudocode)',
+  'let sigHash := txparam(0x08) // TXPARAM_SIG_HASH',
+  'let ok := hasclaim(0x81a3, sload(PUBKEY_SLOT), sigHash) // LEANSPHINCS_VERIFIER',
+  'if iszero(ok) { revert(0, 0) }',
+  'approve(0, 0, 0x03) // offset, length, APPROVE_EXECUTION_AND_PAYMENT',
+].join('\n')
+
 export const OPCODES_NOTE =
-  'Solidity does not yet have built-in syntax for these opcodes, so early implementations use assembly.'
+  'Solidity does not yet have built-in syntax for these opcodes, so early implementations emit them in assembly.'
 
 export const OPCODES_SOURCES = [
   spec('introspection', 'introspection'),
