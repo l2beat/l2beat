@@ -606,11 +606,11 @@ export const MEMPOOL_ALLOWED = [
   'The sender’s nonce, code and storage',
   'The factory’s code, in a deploy frame',
   'Other contracts’ code, as verifiers or through calls',
-  'The time, only through the expiry frame',
+  'Block `TIMESTAMP`, only through the canonical expiry frame',
 ]
 
 export const MEMPOOL_BANNED = [
-  'Block data, such as `TIMESTAMP`, `NUMBER` and `BASEFEE`',
+  'Block data such as `NUMBER` and `BASEFEE`, plus `TIMESTAMP` outside the expiry frame',
   'Balances, through `BALANCE` or `SELFBALANCE`',
   'Other accounts’ storage',
   'Writes, except a deploy frame installing the account',
