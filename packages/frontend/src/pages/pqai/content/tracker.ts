@@ -64,7 +64,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate, while PR #12867 (variable-length claim/witness split) was reverted pending review (PR #12881) and reopened as PR #12882. A 5-EL x 3-CL local hegota-devnet-0 test network finalized EIP-8141, EIP-7851, EIP-8151, and EIP-8483 cleanly ahead of Kurtosis testing on December 10 and the December 11 launch target, while SHA-256 SSZ framing (PR #12845) met client pushback on Discord.',
+      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate, while PR #12882 remains under review for a variable-length claim and witness split. A 5-EL x 3-CL local hegota-devnet-0 test network finalized EIP-8141, EIP-7851, EIP-8151, and EIP-8483 cleanly ahead of Kurtosis testing on December 10 and the December 11 launch target, while SHA-256 SSZ framing (PR #12845) met client pushback on Discord.',
     sources: [
       call('acde', 244, '01:37:56'),
       call('acde', 245, '00:23:06'),
@@ -74,7 +74,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12848),
       pr(12852),
       pr(12826),
-      pr(12881),
       pr(12882),
       pr(12845),
       discord('pq-el', '2026-12-09'),

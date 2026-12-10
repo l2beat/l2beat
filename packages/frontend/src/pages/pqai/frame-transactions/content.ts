@@ -698,9 +698,8 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Proof frames, variable-length claims, and claim lists',
     status: 'In the spec, PR #12882 under review',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882, reopened after #12867 was reverted pending review, proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
+    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
     sources: [
-      pr(12881),
       pr(12882),
       call('acdt', 105, '00:53:55'),
       call('acdt', 105, '01:04:59'),
@@ -812,8 +811,8 @@ export const TIMELINE: DatedEvent[] = [
     date: SPEC_DATE,
     title: 'leanVM crate pin and EL leanSPHINCS audit start',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12867 was reverted via #12881 and reopened as #12882 for review, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
-    sources: [pr(12826), pr(12881), pr(12882)],
+      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12882 is under review for verifier-defined variable-length claims, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
+    sources: [pr(12826), pr(12882)],
   },
   {
     date: '2026-12',
