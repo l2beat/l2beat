@@ -12,8 +12,12 @@ import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { PRIVACY_ADVERSARIES_SECTION_ID } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { ADVICE } from '~/pages/privacy/adviceUi'
+import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
+import { PRIVACY_COLUMN_SECTION_IDS } from '~/pages/privacy/privacySummaryColumns'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
+import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
+import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
 import { ps } from '~/server/projects'
@@ -84,6 +88,8 @@ export interface ProjectPrivacyEntry {
       change7d: number
       last30d: number
     }
+    anonymitySet?: PrivacyAnonymitySetSummary
+    anonymitySetType?: PrivacyAnonymitySetType
     relayerStat?: PrivacyRelayerStat
   }
   archivedAt?: UnixTime
@@ -207,6 +213,9 @@ export async function getPrivacyProjectEntry(
         project: chartProject,
         milestones: details.milestones,
         anonymitySetType: details.anonymitySetType,
+        ...(details.ellipticCurveBreakNote !== undefined && {
+          ellipticCurveBreakNote: details.ellipticCurveBreakNote,
+        }),
       },
     })
   }
@@ -259,6 +268,15 @@ export async function getPrivacyProjectEntry(
     })
   }
 
+  sections.push({
+    type: 'PrivacyExitWindowSection',
+    props: {
+      id: PRIVACY_COLUMN_SECTION_IDS.exitWindow,
+      title: EXIT_WINDOW.title,
+      exitWindow: details.exitWindow,
+    },
+  })
+
   if (details.upgradesAndGovernance) {
     sections.push({
       type: 'UpgradesAndGovernanceSection',
@@ -275,7 +293,7 @@ export async function getPrivacyProjectEntry(
     sections.push({
       type: 'TrustedSetupSection',
       props: {
-        id: 'trusted-setups',
+        id: PRIVACY_COLUMN_SECTION_IDS.trustedSetup,
         title: 'Trusted setup',
         ...getTrustedSetupsSectionFromTrustedSetups(details.trustedSetups),
       },
@@ -402,6 +420,8 @@ export async function getPrivacyProjectEntry(
         ? tvs.projects[details.id]?.change.total
         : undefined,
       deposits: details.summary.deposits,
+      anonymitySet: details.summary.anonymitySet,
+      anonymitySetType: details.anonymitySetType,
       relayerStat: details.summary.relayerStat,
     },
     archivedAt: details.archivedAt,

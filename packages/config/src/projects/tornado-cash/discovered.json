@@ -1,7 +1,7 @@
 {
   "name": "tornado-cash",
-  "timestamp": 1794568077,
-  "configHash": "0x742b7c8f230f1ee2e02867746880fddfb8a5ac3e3f17f3b5dbea142066a852c5",
+  "timestamp": 1796293687,
+  "configHash": "0x4c0a8013d8084e52dd632e9f27d035c4a399626a1eb652839316639f621430e1",
   "entries": [
     {
       "name": "Pool_50K_cDAI",
@@ -77,13 +77,13 @@
       "sinceBlock": 12066007,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 27,
+        "currentRootIndex": 20,
         "denomination": "10000000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x0dead881206bffea844a28336280594f3afc2b48991120484d4551725727276d",
+        "getLastRoot": "0x10ab23d04dd29b9aa5e7847cd84874eb06e1c04deec9d382b8f325ba81c42ca2",
         "hasher": "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe",
         "levels": 20,
-        "nextIndex": 3447,
+        "nextIndex": 3470,
         "ROOT_HISTORY_SIZE": 30,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
@@ -126,12 +126,12 @@
       "sinceBlock": 9162012,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 45,
+        "currentRootIndex": 65,
         "denomination": 1000000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x2d51939ceeac8cbf344e5ca22da1839df5a164fa2027cbb9a3fb32c2b564f201",
+        "getLastRoot": "0x30056f77619dc1dd8e85df5b1a2aaf1e36eac65978a8a740e4e405b72075aadc",
         "levels": 20,
-        "nextIndex": 2145,
+        "nextIndex": 2165,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -178,7 +178,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261940,
       "sinceBlock": 11474705,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x09193888b3f38C82dEdfda55259A82C0E7De875E": "WithdrawVerifier"
       },
@@ -201,13 +204,13 @@
       "sinceBlock": 9116966,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 97,
+        "currentRootIndex": 10,
         "denomination": "100000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x23a8ea378359f1b5a853f5f4cb572dfb11a610f4f6b37b5ecac8510822af46dc",
+        "getLastRoot": "0x2d7d791cfed12cb5d78fb3229871705398f4c67583821a523d24202139e8533e",
         "isMigrated": true,
         "levels": 20,
-        "nextIndex": 76653,
+        "nextIndex": 78266,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -258,12 +261,12 @@
       "sinceBlock": 9162005,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 14,
+        "currentRootIndex": 49,
         "denomination": 100000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x25dc67c58659a5dd8e7f175de4997f6f9df8031c46c91afceb9abe10e688a148",
+        "getLastRoot": "0x27c8e5863f3869977c6e50494b458214d1f36bfa3c8dcab1f1acb8bce88b9b53",
         "levels": 20,
-        "nextIndex": 1014,
+        "nextIndex": 1049,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -347,6 +350,58 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "Pool_0.01_ETH",
+      "address": "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c",
+      "type": "Contract",
+      "template": "tornado-cash/TornadoCash_eth",
+      "sourceHashes": [
+        "0xb9f259b7c2f71a46e05fabbe6115a88fae883d7fb1fbf41c56bcfe7757bc6bf4"
+      ],
+      "proxyType": "immutable",
+      "description": "Fixed-denomination pool for 0.01 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.",
+      "critical": true,
+      "ignoreInWatchMode": ["currentRootIndex", "getLastRoot", "nextIndex"],
+      "deployerAddress": "eth:0xCBF64e8812AB0797108227F7876FAdb68d0d0eef",
+      "sinceTimestamp": 1792080107,
+      "sinceBlock": 26198980,
+      "values": {
+        "$immutable": true,
+        "currentRootIndex": 26,
+        "denomination": "10000000000000000",
+        "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "getLastRoot": "0x12226551feede687187ef8e75b2030aca5daa97d1a334bcfc190d9d0c4a2b061",
+        "levels": 20,
+        "nextIndex": 26,
+        "operator": "eth:0x0000000000000000000000000000000000000000",
+        "operatorRenounced": true,
+        "ROOT_HISTORY_SIZE": 100,
+        "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
+        "ZERO_VALUE": "21663839004416932945382355908790599225266501822907911457504978515578255421292"
+      },
+      "fieldMeta": {
+        "denomination": {
+          "severity": "LOW",
+          "description": "Fixed ETH amount accepted by this pool."
+        },
+        "operator": {
+          "severity": "MEDIUM",
+          "description": "Legacy operator role retained from the trusted-setup phase."
+        },
+        "operatorRenounced": {
+          "severity": "MEDIUM",
+          "description": "Whether verifier-upgrade authority has been permanently renounced."
+        },
+        "verifier": {
+          "severity": "HIGH",
+          "description": "zkSNARK verifier used to authorize withdrawals from the pool."
+        }
+      },
+      "implementationNames": {
+        "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c": "TornadoCash_eth"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "Pool_5K_cDAI",
       "address": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
       "type": "Contract",
@@ -419,13 +474,13 @@
       "sinceBlock": 12066048,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 6,
+        "currentRootIndex": 1,
         "denomination": "100000000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x27bf2d23d841b6134a2cc303bc29522d040a6fdff093f6730daae189d59edd9a",
+        "getLastRoot": "0x214d45129ffd0e2f97fcafee2c7a7056ae6d30fa2430744ff51d36bac49739ea",
         "hasher": "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe",
         "levels": 20,
-        "nextIndex": 4416,
+        "nextIndex": 4471,
         "ROOT_HISTORY_SIZE": 30,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
@@ -524,7 +579,7 @@
       "sinceBlock": 13429786,
       "values": {
         "$immutable": true,
-        "TORNStaked": "2576346664619078915870049"
+        "TORNStaked": "2585099997303815557256449"
       },
       "fieldMeta": {
         "TORNStaked": {
@@ -534,6 +589,58 @@
       "implementationNames": {
         "eth:0x2F50508a8a3D323B91336FA3eA6ae50E55f32185": "TornadoVault"
       }
+    },
+    {
+      "name": "Pool_0.03_ETH",
+      "address": "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4",
+      "type": "Contract",
+      "template": "tornado-cash/TornadoCash_eth",
+      "sourceHashes": [
+        "0xb9f259b7c2f71a46e05fabbe6115a88fae883d7fb1fbf41c56bcfe7757bc6bf4"
+      ],
+      "proxyType": "immutable",
+      "description": "Fixed-denomination pool for 0.03 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.",
+      "critical": true,
+      "ignoreInWatchMode": ["currentRootIndex", "getLastRoot", "nextIndex"],
+      "deployerAddress": "eth:0xCBF64e8812AB0797108227F7876FAdb68d0d0eef",
+      "sinceTimestamp": 1792080107,
+      "sinceBlock": 26198980,
+      "values": {
+        "$immutable": true,
+        "currentRootIndex": 3,
+        "denomination": "30000000000000000",
+        "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "getLastRoot": "0x2418e2a28048a70964b64f11cd4720f794dd26409d802fc3089536b4c053ad8f",
+        "levels": 20,
+        "nextIndex": 3,
+        "operator": "eth:0x0000000000000000000000000000000000000000",
+        "operatorRenounced": true,
+        "ROOT_HISTORY_SIZE": 100,
+        "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
+        "ZERO_VALUE": "21663839004416932945382355908790599225266501822907911457504978515578255421292"
+      },
+      "fieldMeta": {
+        "denomination": {
+          "severity": "LOW",
+          "description": "Fixed ETH amount accepted by this pool."
+        },
+        "operator": {
+          "severity": "MEDIUM",
+          "description": "Legacy operator role retained from the trusted-setup phase."
+        },
+        "operatorRenounced": {
+          "severity": "MEDIUM",
+          "description": "Whether verifier-upgrade authority has been permanently renounced."
+        },
+        "verifier": {
+          "severity": "HIGH",
+          "description": "zkSNARK verifier used to authorize withdrawals from the pool."
+        }
+      },
+      "implementationNames": {
+        "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4": "TornadoCash_eth"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "TornadoTreesV1",
@@ -594,12 +701,12 @@
       "sinceBlock": 9161965,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 34,
+        "currentRootIndex": 38,
         "denomination": 1000000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x00125d170cda5c9751341ded7609966f93e6ab156ed977b9b8cbdd4a3928a25c",
+        "getLastRoot": "0x10dfbb5763eed82ec5575b25b1235054279e541ff880b637965427e5d57c497f",
         "levels": 20,
-        "nextIndex": 934,
+        "nextIndex": 938,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -650,12 +757,12 @@
       "sinceBlock": 9117609,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 8,
+        "currentRootIndex": 66,
         "denomination": "1000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x223f53b9b3ab3de06817f89a2382d5a66cb06dc42f9b67bcf094636baa783d4e",
+        "getLastRoot": "0x0b7b08069209ba6f2d5424b17361700626c7323838d40a7a838ab04b6bfadbe6",
         "levels": 20,
-        "nextIndex": 97708,
+        "nextIndex": 99266,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -1000,6 +1107,7 @@
             ["eth:0x84b0c75c1F6211450FEC7289c32D717AdaDD702A"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 3,
         "ens": "eth:0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e",
         "feeManager": "eth:0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7",
@@ -1325,7 +1433,7 @@
         "EXECUTION_EXPIRATION": 259200,
         "gasCompensationVault": "eth:0xFA4C1f3f7D5dd7c12a9Adb82Cd7dDA542E3d59ef",
         "PROPOSAL_THRESHOLD": "1000000000000000000000",
-        "proposalCount": 74,
+        "proposalCount": 75,
         "QUORUM_VOTES": "100000000000000000000000",
         "returnMultisigAddress": "eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4",
         "Staking": "eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29",
@@ -1443,15 +1551,15 @@
           },
           {
             "instance": "eth:0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
-            "deviation": -1
+            "deviation": 0
           },
           {
             "instance": "eth:0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
-            "deviation": -28
+            "deviation": 0
           },
           {
             "instance": "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
-            "deviation": -4
+            "deviation": -17
           },
           {
             "instance": "eth:0xD4B88Df4D29F5CedD6857912842cff3b20C8Cfa3",
@@ -1463,11 +1571,11 @@
           },
           {
             "instance": "eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730",
-            "deviation": -254
+            "deviation": -76
           },
           {
             "instance": "eth:0x23773E65ed146A459791799d01336DB287f25334",
-            "deviation": -55
+            "deviation": -127
           },
           {
             "instance": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
@@ -1503,15 +1611,15 @@
           },
           {
             "instance": "eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1",
-            "deviation": -180
+            "deviation": -244
           },
           {
             "instance": "eth:0x610B717796ad172B316836AC95a2ffad065CeaB4",
-            "deviation": -436
+            "deviation": -480
           },
           {
             "instance": "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498",
-            "deviation": 205
+            "deviation": 111
           }
         ],
         "governance": "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce",
@@ -1670,7 +1778,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261963,
       "sinceBlock": 11474706,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x653477c392c16b0765603074f157314Cc4f40c32": "TreeUpdateVerifier"
       },
@@ -1708,6 +1819,58 @@
         "eth:0x722122dF12D4e14e13Ac3b6895a86e84145b6967": "TornadoProxy"
       },
       "category": { "name": "External Bridges", "priority": 1 }
+    },
+    {
+      "name": "Pool_3_ETH",
+      "address": "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f",
+      "type": "Contract",
+      "template": "tornado-cash/TornadoCash_eth",
+      "sourceHashes": [
+        "0xb9f259b7c2f71a46e05fabbe6115a88fae883d7fb1fbf41c56bcfe7757bc6bf4"
+      ],
+      "proxyType": "immutable",
+      "description": "Fixed-denomination pool for 3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.",
+      "critical": true,
+      "ignoreInWatchMode": ["currentRootIndex", "getLastRoot", "nextIndex"],
+      "deployerAddress": "eth:0xCBF64e8812AB0797108227F7876FAdb68d0d0eef",
+      "sinceTimestamp": 1792080107,
+      "sinceBlock": 26198980,
+      "values": {
+        "$immutable": true,
+        "currentRootIndex": 0,
+        "denomination": "3000000000000000000",
+        "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "getLastRoot": "0x29d7ed391256ccc3ea596c86e933b89ff339d25ea8ddced975ae2fe30b5296d4",
+        "levels": 20,
+        "nextIndex": 0,
+        "operator": "eth:0x0000000000000000000000000000000000000000",
+        "operatorRenounced": true,
+        "ROOT_HISTORY_SIZE": 100,
+        "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
+        "ZERO_VALUE": "21663839004416932945382355908790599225266501822907911457504978515578255421292"
+      },
+      "fieldMeta": {
+        "denomination": {
+          "severity": "LOW",
+          "description": "Fixed ETH amount accepted by this pool."
+        },
+        "operator": {
+          "severity": "MEDIUM",
+          "description": "Legacy operator role retained from the trusted-setup phase."
+        },
+        "operatorRenounced": {
+          "severity": "MEDIUM",
+          "description": "Whether verifier-upgrade authority has been permanently renounced."
+        },
+        "verifier": {
+          "severity": "HIGH",
+          "description": "zkSNARK verifier used to authorize withdrawals from the pool."
+        }
+      },
+      "implementationNames": {
+        "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f": "TornadoCash_eth"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "Miner",
@@ -1780,6 +1943,7 @@
       "sinceBlock": 11474599,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "canUnpauseAfter": 1612148437,
         "chainID": 1,
         "decimals": 18,
@@ -1850,7 +2014,10 @@
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608261918,
       "sinceBlock": 11474704,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0x88fd245fEdeC4A936e700f9173454D1931B4C307": "RewardVerifier"
       },
@@ -1906,12 +2073,12 @@
       "sinceBlock": 9117720,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 17,
+        "currentRootIndex": 14,
         "denomination": "10000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1fd742964ccef50139fdc28a76f194d640a08b784b104bb959202eb5541ecd2f",
+        "getLastRoot": "0x1c273f7bb95a5d67afad6087f151897b9d6bbb9828bc5621ccf92a0e0c911ec4",
         "levels": 20,
-        "nextIndex": 79817,
+        "nextIndex": 80714,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -1945,16 +2112,28 @@
       "name": "PoseidonHasher2",
       "address": "eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79",
       "type": "Contract",
-      "unverified": true,
+      "sourceHashes": [
+        "0x274fe4b57b8e8505d2799877c79040421e7fb06ea3c5ccfada2d1e36868126af"
+      ],
       "proxyType": "immutable",
-      "description": "Anonymity Mining - Unverified Poseidon hasher used by the legacy DepositTree and WithdrawalTree to hash tree nodes.",
+      "description": "Anonymity Mining - Poseidon hasher with two inputs (Tornado's 35-partial-round variant) used by the legacy DepositTree and WithdrawalTree to hash tree nodes, manually verified against the pinned Tornado circomlib generator.",
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608262087,
       "sinceBlock": 11474711,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79": ""
       },
+      "references": [
+        {
+          "text": "Tornado anonymity mining circomlib pin",
+          "href": "https://github.com/tornadocash/tornado-anonymity-mining/blob/95f6bbfe17498f3a77b157652274b27a5e31fed0/package.json"
+        },
+        {
+          "text": "Source Code",
+          "href": "https://github.com/tornadocash/circomlib/blob/3b492f9801573eebcfe1b6c584afe8a3beecf2b4/src/poseidon_gencontract.js"
+        }
+      ],
       "category": { "name": "External Bridges", "priority": 1 }
     },
     {
@@ -1977,9 +2156,9 @@
         "currentRootIndex": 31,
         "denomination": "100000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1ece6bee8423101269bf38c396eef2662807f0d3acebaf08bc488317b8ff2bdf",
+        "getLastRoot": "0x19ac31883fc6ab17b2ca5bc374e44a0f31bfe622b4df37aa3326fa427c77255f",
         "levels": 20,
-        "nextIndex": 50231,
+        "nextIndex": 50731,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2027,6 +2206,7 @@
         "$immutable": false,
         "$implementation": "eth:0x34CfAC646f301356fAa8B21e94227e3583Fe3F5F",
         "$members": ["eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x6a099f0299dd8f1f4f845f9cbb6f384c8e1a7286db4f6a4377ae579eaf2e8181",
         "getModules": [],
@@ -2396,6 +2576,58 @@
       "category": { "name": "External Bridges", "priority": 1 }
     },
     {
+      "name": "Pool_30_ETH",
+      "address": "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896",
+      "type": "Contract",
+      "template": "tornado-cash/TornadoCash_eth",
+      "sourceHashes": [
+        "0xb9f259b7c2f71a46e05fabbe6115a88fae883d7fb1fbf41c56bcfe7757bc6bf4"
+      ],
+      "proxyType": "immutable",
+      "description": "Fixed-denomination pool for 30 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.",
+      "critical": true,
+      "ignoreInWatchMode": ["currentRootIndex", "getLastRoot", "nextIndex"],
+      "deployerAddress": "eth:0xCBF64e8812AB0797108227F7876FAdb68d0d0eef",
+      "sinceTimestamp": 1792080143,
+      "sinceBlock": 26198983,
+      "values": {
+        "$immutable": true,
+        "currentRootIndex": 0,
+        "denomination": "30000000000000000000",
+        "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "getLastRoot": "0x29d7ed391256ccc3ea596c86e933b89ff339d25ea8ddced975ae2fe30b5296d4",
+        "levels": 20,
+        "nextIndex": 0,
+        "operator": "eth:0x0000000000000000000000000000000000000000",
+        "operatorRenounced": true,
+        "ROOT_HISTORY_SIZE": 100,
+        "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
+        "ZERO_VALUE": "21663839004416932945382355908790599225266501822907911457504978515578255421292"
+      },
+      "fieldMeta": {
+        "denomination": {
+          "severity": "LOW",
+          "description": "Fixed ETH amount accepted by this pool."
+        },
+        "operator": {
+          "severity": "MEDIUM",
+          "description": "Legacy operator role retained from the trusted-setup phase."
+        },
+        "operatorRenounced": {
+          "severity": "MEDIUM",
+          "description": "Whether verifier-upgrade authority has been permanently renounced."
+        },
+        "verifier": {
+          "severity": "HIGH",
+          "description": "zkSNARK verifier used to authorize withdrawals from the pool."
+        }
+      },
+      "implementationNames": {
+        "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896": "TornadoCash_eth"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "Verifier",
       "address": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
       "type": "Contract",
@@ -2409,7 +2641,10 @@
       "deployerAddress": "eth:0x8589427373D6D84E98730D7795D8f6f8731FDA16",
       "sinceTimestamp": 1589278208,
       "sinceBlock": 10050743,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A": "Verifier"
       }
@@ -2488,12 +2723,12 @@
       "sinceBlock": 9117612,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 82,
+        "currentRootIndex": 8,
         "denomination": "100000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x14a2026af497ac95fb70bbef46e6cb63a5563d001e3a3e2e607dc66e0c03f8f0",
+        "getLastRoot": "0x2e4f4c0ce1da7a385c688287a516a5339c291fcf47c45c547b14242b99214f75",
         "levels": 20,
-        "nextIndex": 482,
+        "nextIndex": 508,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2531,16 +2766,28 @@
       "name": "PoseidonHasher",
       "address": "eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2",
       "type": "Contract",
-      "unverified": true,
+      "sourceHashes": [
+        "0x274fe4b57b8e8505d2799877c79040421e7fb06ea3c5ccfada2d1e36868126af"
+      ],
       "proxyType": "immutable",
-      "description": "Anonymity Mining - Unverified Poseidon hasher used by TornadoTreesV1 to hash deposit and withdrawal leaves.",
+      "description": "Anonymity Mining - Poseidon hasher with three inputs (Tornado's 35-partial-round variant) used by TornadoTreesV1 to hash deposit and withdrawal leaves, manually verified against the pinned Tornado circomlib generator.",
       "deployerAddress": "eth:0x4e7B3769921C8DFBdb3d1B4c73558db079A180c7",
       "sinceTimestamp": 1608262097,
       "sinceBlock": 11474712,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2": ""
       },
+      "references": [
+        {
+          "text": "Tornado anonymity mining circomlib pin",
+          "href": "https://github.com/tornadocash/tornado-anonymity-mining/blob/95f6bbfe17498f3a77b157652274b27a5e31fed0/package.json"
+        },
+        {
+          "text": "Source Code",
+          "href": "https://github.com/tornadocash/circomlib/blob/3b492f9801573eebcfe1b6c584afe8a3beecf2b4/src/poseidon_gencontract.js"
+        }
+      ],
       "category": { "name": "External Bridges", "priority": 1 }
     },
     {
@@ -2598,12 +2845,12 @@
       "sinceBlock": 9161958,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 98,
+        "currentRootIndex": 3,
         "denomination": 100000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1a05d77e193d638fb48925ab88076c13a06df61a6f0e6eecb89239bc87fe5fa0",
+        "getLastRoot": "0x0970005b5023024502396ad94089e3e2c122f1b69c48ae68dd68f366973898b9",
         "levels": 20,
-        "nextIndex": 398,
+        "nextIndex": 403,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2650,11 +2897,66 @@
       "deployerAddress": "eth:0x8589427373D6D84E98730D7795D8f6f8731FDA16",
       "sinceTimestamp": 1616688852,
       "sinceBlock": 12109083,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+      },
       "implementationNames": {
         "eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6": "BatchTreeUpdateVerifier"
       },
       "category": { "name": "External Bridges", "priority": 1 }
+    },
+    {
+      "name": "Pool_0.3_ETH",
+      "address": "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774",
+      "type": "Contract",
+      "template": "tornado-cash/TornadoCash_eth",
+      "sourceHashes": [
+        "0xb9f259b7c2f71a46e05fabbe6115a88fae883d7fb1fbf41c56bcfe7757bc6bf4"
+      ],
+      "proxyType": "immutable",
+      "description": "Fixed-denomination pool for 0.3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.",
+      "critical": true,
+      "ignoreInWatchMode": ["currentRootIndex", "getLastRoot", "nextIndex"],
+      "deployerAddress": "eth:0xCBF64e8812AB0797108227F7876FAdb68d0d0eef",
+      "sinceTimestamp": 1792080107,
+      "sinceBlock": 26198980,
+      "values": {
+        "$immutable": true,
+        "currentRootIndex": 0,
+        "denomination": "300000000000000000",
+        "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+        "getLastRoot": "0x29d7ed391256ccc3ea596c86e933b89ff339d25ea8ddced975ae2fe30b5296d4",
+        "levels": 20,
+        "nextIndex": 0,
+        "operator": "eth:0x0000000000000000000000000000000000000000",
+        "operatorRenounced": true,
+        "ROOT_HISTORY_SIZE": 100,
+        "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
+        "ZERO_VALUE": "21663839004416932945382355908790599225266501822907911457504978515578255421292"
+      },
+      "fieldMeta": {
+        "denomination": {
+          "severity": "LOW",
+          "description": "Fixed ETH amount accepted by this pool."
+        },
+        "operator": {
+          "severity": "MEDIUM",
+          "description": "Legacy operator role retained from the trusted-setup phase."
+        },
+        "operatorRenounced": {
+          "severity": "MEDIUM",
+          "description": "Whether verifier-upgrade authority has been permanently renounced."
+        },
+        "verifier": {
+          "severity": "HIGH",
+          "description": "zkSNARK verifier used to authorize withdrawals from the pool."
+        }
+      },
+      "implementationNames": {
+        "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774": "TornadoCash_eth"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
       "name": "GasCompensationVault",
@@ -2691,12 +2993,12 @@
       "sinceBlock": 9161917,
       "values": {
         "$immutable": true,
-        "currentRootIndex": 85,
+        "currentRootIndex": 7,
         "denomination": "1000000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1b82635eb0781a439fde584bb93f7f2d5d5d477867ff241a6fedd67fc5ed7452",
+        "getLastRoot": "0x083d20a91877f45462963fcac655705e4eeb2d43b18e524849dcba8c85908ac7",
         "levels": 20,
-        "nextIndex": 1385,
+        "nextIndex": 1407,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2909,6 +3211,34 @@
       "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
       "function zeros(uint256 i) pure returns (bytes32)"
     ],
+    "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c": [
+      "function changeOperator(address _newOperator)",
+      "function nullifierHashes(bytes32) view returns (bool)",
+      "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
+      "function verifier() view returns (address)",
+      "function hashLeftRight(bytes32 _left, bytes32 _right) pure returns (bytes32)",
+      "function FIELD_SIZE() view returns (uint256)",
+      "function levels() view returns (uint32)",
+      "function operator() view returns (address)",
+      "function isKnownRoot(bytes32 _root) view returns (bool)",
+      "function commitments(bytes32) view returns (bool)",
+      "function denomination() view returns (uint256)",
+      "function currentRootIndex() view returns (uint32)",
+      "function updateVerifier(address _newVerifier)",
+      "function isSpentArray(bytes32[] _nullifierHashes) view returns (bool[] spent)",
+      "function deposit(bytes32 _commitment) payable",
+      "function getLastRoot() view returns (bytes32)",
+      "function roots(uint256) view returns (bytes32)",
+      "function ROOT_HISTORY_SIZE() view returns (uint32)",
+      "function isSpent(bytes32 _nullifierHash) view returns (bool)",
+      "function zeros(uint256) view returns (bytes32)",
+      "function ZERO_VALUE() view returns (uint256)",
+      "function filledSubtrees(uint256) view returns (bytes32)",
+      "function nextIndex() view returns (uint32)",
+      "constructor(address _verifier, uint256 _denomination, uint32 _merkleTreeHeight, address _operator)",
+      "event Deposit(bytes32 indexed commitment, uint32 leafIndex, uint256 timestamp)",
+      "event Withdrawal(address to, bytes32 nullifierHash, address indexed relayer, uint256 fee)"
+    ],
     "eth:0x200a79068d8141924B511bC78CB55Dca89cF5C2E": [
       "constructor(address _governance, address _tornadoTreesV1, tuple(uint256 depositsFrom, uint256 depositsStep, uint256 withdrawalsFrom, uint256 withdrawalsStep) _searchParams)",
       "event DepositData(address instance, bytes32 indexed hash, uint256 block, uint256 index)",
@@ -3099,6 +3429,34 @@
       "function signMessage(bytes _data)",
       "function signedMessages(bytes32) view returns (uint256)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
+    ],
+    "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4": [
+      "function changeOperator(address _newOperator)",
+      "function nullifierHashes(bytes32) view returns (bool)",
+      "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
+      "function verifier() view returns (address)",
+      "function hashLeftRight(bytes32 _left, bytes32 _right) pure returns (bytes32)",
+      "function FIELD_SIZE() view returns (uint256)",
+      "function levels() view returns (uint32)",
+      "function operator() view returns (address)",
+      "function isKnownRoot(bytes32 _root) view returns (bool)",
+      "function commitments(bytes32) view returns (bool)",
+      "function denomination() view returns (uint256)",
+      "function currentRootIndex() view returns (uint32)",
+      "function updateVerifier(address _newVerifier)",
+      "function isSpentArray(bytes32[] _nullifierHashes) view returns (bool[] spent)",
+      "function deposit(bytes32 _commitment) payable",
+      "function getLastRoot() view returns (bytes32)",
+      "function roots(uint256) view returns (bytes32)",
+      "function ROOT_HISTORY_SIZE() view returns (uint32)",
+      "function isSpent(bytes32 _nullifierHash) view returns (bool)",
+      "function zeros(uint256) view returns (bytes32)",
+      "function ZERO_VALUE() view returns (uint256)",
+      "function filledSubtrees(uint256) view returns (bytes32)",
+      "function nextIndex() view returns (uint32)",
+      "constructor(address _verifier, uint256 _denomination, uint32 _merkleTreeHeight, address _operator)",
+      "event Deposit(bytes32 indexed commitment, uint32 leafIndex, uint256 timestamp)",
+      "event Withdrawal(address to, bytes32 nullifierHash, address indexed relayer, uint256 fee)"
     ],
     "eth:0x43a3bE4Ae954d9869836702AFd10393D3a7Ea417": [
       "constructor(bytes32 _tornadoProxy, bytes32 _hasher2, bytes32 _hasher3, uint32 _levels)",
@@ -3334,6 +3692,34 @@
       "function tornadoTrees() view returns (address)",
       "function updateInstance(tuple(address addr, tuple(bool isERC20, address token, uint8 state) instance) _tornado)",
       "function withdraw(address _tornado, bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable"
+    ],
+    "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f": [
+      "function changeOperator(address _newOperator)",
+      "function nullifierHashes(bytes32) view returns (bool)",
+      "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
+      "function verifier() view returns (address)",
+      "function hashLeftRight(bytes32 _left, bytes32 _right) pure returns (bytes32)",
+      "function FIELD_SIZE() view returns (uint256)",
+      "function levels() view returns (uint32)",
+      "function operator() view returns (address)",
+      "function isKnownRoot(bytes32 _root) view returns (bool)",
+      "function commitments(bytes32) view returns (bool)",
+      "function denomination() view returns (uint256)",
+      "function currentRootIndex() view returns (uint32)",
+      "function updateVerifier(address _newVerifier)",
+      "function isSpentArray(bytes32[] _nullifierHashes) view returns (bool[] spent)",
+      "function deposit(bytes32 _commitment) payable",
+      "function getLastRoot() view returns (bytes32)",
+      "function roots(uint256) view returns (bytes32)",
+      "function ROOT_HISTORY_SIZE() view returns (uint32)",
+      "function isSpent(bytes32 _nullifierHash) view returns (bool)",
+      "function zeros(uint256) view returns (bytes32)",
+      "function ZERO_VALUE() view returns (uint256)",
+      "function filledSubtrees(uint256) view returns (bytes32)",
+      "function nextIndex() view returns (uint32)",
+      "constructor(address _verifier, uint256 _denomination, uint32 _merkleTreeHeight, address _operator)",
+      "event Deposit(bytes32 indexed commitment, uint32 leafIndex, uint256 timestamp)",
+      "event Withdrawal(address to, bytes32 nullifierHash, address indexed relayer, uint256 fee)"
     ],
     "eth:0x746Aebc06D2aE31B71ac51429A19D54E797878E9": [
       "constructor(bytes32 _rewardSwap, bytes32 _governance, bytes32 _tornadoTrees, bytes32[3] _verifiers, bytes32 _accountRoot, tuple(bytes32 instance, uint256 value)[] _rates)",
@@ -3654,6 +4040,34 @@
       "function transferOwnership(address newOwner)",
       "function zeros(uint256) view returns (bytes32)"
     ],
+    "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896": [
+      "function changeOperator(address _newOperator)",
+      "function nullifierHashes(bytes32) view returns (bool)",
+      "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
+      "function verifier() view returns (address)",
+      "function hashLeftRight(bytes32 _left, bytes32 _right) pure returns (bytes32)",
+      "function FIELD_SIZE() view returns (uint256)",
+      "function levels() view returns (uint32)",
+      "function operator() view returns (address)",
+      "function isKnownRoot(bytes32 _root) view returns (bool)",
+      "function commitments(bytes32) view returns (bool)",
+      "function denomination() view returns (uint256)",
+      "function currentRootIndex() view returns (uint32)",
+      "function updateVerifier(address _newVerifier)",
+      "function isSpentArray(bytes32[] _nullifierHashes) view returns (bool[] spent)",
+      "function deposit(bytes32 _commitment) payable",
+      "function getLastRoot() view returns (bytes32)",
+      "function roots(uint256) view returns (bytes32)",
+      "function ROOT_HISTORY_SIZE() view returns (uint32)",
+      "function isSpent(bytes32 _nullifierHash) view returns (bool)",
+      "function zeros(uint256) view returns (bytes32)",
+      "function ZERO_VALUE() view returns (uint256)",
+      "function filledSubtrees(uint256) view returns (bytes32)",
+      "function nextIndex() view returns (uint32)",
+      "constructor(address _verifier, uint256 _denomination, uint32 _merkleTreeHeight, address _operator)",
+      "event Deposit(bytes32 indexed commitment, uint32 leafIndex, uint256 timestamp)",
+      "event Withdrawal(address to, bytes32 nullifierHash, address indexed relayer, uint256 fee)"
+    ],
     "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A": [
       "function verifyProof(bytes proof, uint256[6] input) view returns (bool)"
     ],
@@ -3762,6 +4176,34 @@
     "eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6": [
       "function verifyProof(bytes proof, uint256[1] input) view returns (bool)"
     ],
+    "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774": [
+      "function changeOperator(address _newOperator)",
+      "function nullifierHashes(bytes32) view returns (bool)",
+      "function withdraw(bytes _proof, bytes32 _root, bytes32 _nullifierHash, address _recipient, address _relayer, uint256 _fee, uint256 _refund) payable",
+      "function verifier() view returns (address)",
+      "function hashLeftRight(bytes32 _left, bytes32 _right) pure returns (bytes32)",
+      "function FIELD_SIZE() view returns (uint256)",
+      "function levels() view returns (uint32)",
+      "function operator() view returns (address)",
+      "function isKnownRoot(bytes32 _root) view returns (bool)",
+      "function commitments(bytes32) view returns (bool)",
+      "function denomination() view returns (uint256)",
+      "function currentRootIndex() view returns (uint32)",
+      "function updateVerifier(address _newVerifier)",
+      "function isSpentArray(bytes32[] _nullifierHashes) view returns (bool[] spent)",
+      "function deposit(bytes32 _commitment) payable",
+      "function getLastRoot() view returns (bytes32)",
+      "function roots(uint256) view returns (bytes32)",
+      "function ROOT_HISTORY_SIZE() view returns (uint32)",
+      "function isSpent(bytes32 _nullifierHash) view returns (bool)",
+      "function zeros(uint256) view returns (bytes32)",
+      "function ZERO_VALUE() view returns (uint256)",
+      "function filledSubtrees(uint256) view returns (bytes32)",
+      "function nextIndex() view returns (uint32)",
+      "constructor(address _verifier, uint256 _denomination, uint32 _merkleTreeHeight, address _operator)",
+      "event Deposit(bytes32 indexed commitment, uint32 leafIndex, uint256 timestamp)",
+      "event Withdrawal(address to, bytes32 nullifierHash, address indexed relayer, uint256 fee)"
+    ],
     "eth:0xf4B067dD14e95Bab89Be928c07Cb22E3c94E0DAA": [
       "constructor(address _torn, address _governance, bytes32 _registry)",
       "event FeeUpdated(address indexed instance, uint256 newFee)",
@@ -3851,8 +4293,8 @@
     "tornado-cash/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tornado-cash/WithdrawVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26405641 },
-  "permissionsConfigHash": "0xa6ec83ce4899bc6f50c195e64efd5142f116dc3606b17f15a010409e98f0bb5a",
+  "usedBlockNumbers": { "ethereum": 26549013 },
+  "permissionsConfigHash": "0x4ca4fc10252df8783d9ae5608027868b159ef6e5592ef64ac2bb5a6a27b38e33",
   "permissions": {
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {
       "receivedPermissions": [

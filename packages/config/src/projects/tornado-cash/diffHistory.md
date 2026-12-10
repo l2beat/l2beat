@@ -1,3 +1,246 @@
+Generated with discovered.json: 0x43e4c00b72473cc5b1d386b50294bfcfc14622b1
+
+# Diff at Mon, 07 Dec 2026 10:12:10 GMT:
+
+- id: 98812875
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796293687
+- current timestamp: 1796293687
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293687 (main branch discovery), not current.
+
+```diff
+    contract WithdrawVerifier (eth:0x09193888b3f38C82dEdfda55259A82C0E7De875E) [tornado-cash/WithdrawVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado anonymity-mining withdrawal proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract RelayerRegistry (eth:0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2) [tornado-cash/RelayerRegistry] {
+    +++ description: Upgradeable registry of relayers, their worker addresses and their staked TORN. The app lists the relayers registered here, while the pools pay any relayer a withdrawal names.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract TreeUpdateVerifier (eth:0x653477c392c16b0765603074f157314Cc4f40c32) [tornado-cash/TreeUpdateVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado mining account-tree update proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract TORN (eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C) [tornado-cash/TORN] {
+    +++ description: TORN governance token contract. Transfers start paused and can later be toggled by governance, which also controls the paused-transfer allowlist and token rescue functions.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RewardVerifier (eth:0x88fd245fEdeC4A936e700f9173454D1931B4C307) [tornado-cash/RewardVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for Tornado anonymity-mining reward proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract PoseidonHasher2 (eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with two inputs (Tornado's 35-partial-round variant) used by the legacy DepositTree and WithdrawalTree to hash tree nodes, manually verified against the pinned Tornado circomlib generator.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Verifier (eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A) [tornado-cash/Verifier] {
+    +++ description: Groth16 verifier contract used by Tornado Cash pool withdrawal proofs.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract PoseidonHasher (eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with three inputs (Tornado's 35-partial-round variant) used by TornadoTreesV1 to hash deposit and withdrawal leaves, manually verified against the pinned Tornado circomlib generator.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract BatchTreeUpdateVerifier (eth:0xEd3B00B651c4c7AF77c2fDdce4a388de84b507C6) [tornado-cash/BatchTreeUpdateVerifier] {
+    +++ description: Anonymity Mining - Verifier contract for batched Tornado Trees root updates.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+Generated with discovered.json: 0x9e17cced713511fe66bd07fb4ef4f4070bd2933f
+
+# Diff at Thu, 03 Dec 2026 10:29:58 GMT:
+
+- id: ea79471e
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796203540
+- current timestamp: 1796293687
+
+## Description
+
+Proposal 75: pays 200 TORN to the proposer of 73 and pins a new app build (`torndao777-eng/classic-ui 4b1fbc4`). The new build changes how relayers are loaded and sets the Donate address to Governance. ETHBEAT rebuilt its CID exactly, proposal is verified to not be malicious.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      values.proposalCount:
+-        74
++        75
+    }
+```
+
+Generated with discovered.json: 0x242b537dcee78c932fd7a338b34880f986167670
+
+# Diff at Thu, 03 Dec 2026 12:03:45 GMT:
+
+- id: bececbb4
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@2e23e0d06cc2f6fb5ec0a5960885d37bd3fb88b8
+- current timestamp: 1796299424
+
+## Description
+
+Start monitoring published audit reports
+
+## Offchain changes
+
+```diff
+    audits {
++     abdk-consulting/audits:tornado/TornadoCash_anonymity_mining_first_audit_ABDK.pdf: {"sha":"3f50ebd90da1e0f66afa26ffa80f6cbba93d0b7c","size":100167}
++     abdk-consulting/audits:tornado/Tornado_circuit_audit.pdf: {"sha":"02d2aa8a29c4935b95b2541fe87567cad91e698d","size":107923}
++     abdk-consulting/audits:tornado/Tornado_cryptographic_review.pdf: {"sha":"8841bbf960f8b7895c51a7fca7181bec6c460e46","size":261581}
++     abdk-consulting/audits:tornado/Tornado_solidity_audit.pdf: {"sha":"5c6d2a7506f2ad98cafcc653ce51b883d938723d","size":131096}
+    }
+```
+
+# Diff at Fri, 27 Nov 2026 15:21:53 GMT:
+
+- id: 45c41db8
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@d291347d0b7c704458e8b61c6b53e670fd9474de block: 1795621431
+- current timestamp: 1795621431
+
+## Description
+
+Manually verified the Poseidon hasher bytecode against its generator (circomlibjs v0.1.7, or Tornado's circomlib fork at 3b492f9 for Tornado Cash).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795621431 (main branch discovery), not current.
+
+```diff
+    contract PoseidonHasher2 (eth:0x94C92F096437ab9958fC0A37F09348f30389Ae79) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with two inputs (Tornado's 35-partial-round variant) used by the legacy DepositTree and WithdrawalTree to hash tree nodes, manually verified against the pinned Tornado circomlib generator.
+      unverified:
+-        true
+      description:
+-        "Anonymity Mining - Unverified Poseidon hasher used by the legacy DepositTree and WithdrawalTree to hash tree nodes."
++        "Anonymity Mining - Poseidon hasher with two inputs (Tornado's 35-partial-round variant) used by the legacy DepositTree and WithdrawalTree to hash tree nodes, manually verified against the pinned Tornado circomlib generator."
+      sourceHashes:
++        ["0x274fe4b57b8e8505d2799877c79040421e7fb06ea3c5ccfada2d1e36868126af"]
+      references:
++        [{"text":"Tornado anonymity mining circomlib pin","href":"https://github.com/tornadocash/tornado-anonymity-mining/blob/95f6bbfe17498f3a77b157652274b27a5e31fed0/package.json"},{"text":"Source Code","href":"https://github.com/tornadocash/circomlib/blob/3b492f9801573eebcfe1b6c584afe8a3beecf2b4/src/poseidon_gencontract.js"}]
+    }
+```
+
+```diff
+    contract PoseidonHasher (eth:0xD82ed8786D7c69DC7e052F7A542AB047971E73d2) [N/A] {
+    +++ description: Anonymity Mining - Poseidon hasher with three inputs (Tornado's 35-partial-round variant) used by TornadoTreesV1 to hash deposit and withdrawal leaves, manually verified against the pinned Tornado circomlib generator.
+      unverified:
+-        true
+      description:
+-        "Anonymity Mining - Unverified Poseidon hasher used by TornadoTreesV1 to hash deposit and withdrawal leaves."
++        "Anonymity Mining - Poseidon hasher with three inputs (Tornado's 35-partial-round variant) used by TornadoTreesV1 to hash deposit and withdrawal leaves, manually verified against the pinned Tornado circomlib generator."
+      sourceHashes:
++        ["0x274fe4b57b8e8505d2799877c79040421e7fb06ea3c5ccfada2d1e36868126af"]
+      references:
++        [{"text":"Tornado anonymity mining circomlib pin","href":"https://github.com/tornadocash/tornado-anonymity-mining/blob/95f6bbfe17498f3a77b157652274b27a5e31fed0/package.json"},{"text":"Source Code","href":"https://github.com/tornadocash/circomlib/blob/3b492f9801573eebcfe1b6c584afe8a3beecf2b4/src/poseidon_gencontract.js"}]
+    }
+```
+
+Generated with discovered.json: 0x685a8cce2024d4875ab843d0f30a2473c28fdf78
+
+# Diff at Wed, 25 Nov 2026 15:48:08 GMT:
+
+- id: 72add764
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@0e6984f6c8df82c5ddf570afe05e751c33796300 block: 1794568077
+- current timestamp: 1795621431
+
+## Description
+
+Added five ETH pools (0.01, 0.03, 0.3, 3 and 30 ETH) that the EOA 0xCBF64e88…0eef deployed on 2026-10-15 without a governance vote. They run the classic pool code with the same verifier and hasher and have no operator. The InstanceRegistry does not list them, so the router and the app pinned on tornadocash.eth do not offer them. The kohaku-cli wallet deposits into them by default.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568077 (main branch discovery), not current.
+
+```diff
++   Status: CREATED
+    contract Pool_0.01_ETH (eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c) [tornado-cash/TornadoCash_eth]
+    +++ description: Fixed-denomination pool for 0.01 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract Pool_0.03_ETH (eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4) [tornado-cash/TornadoCash_eth]
+    +++ description: Fixed-denomination pool for 0.03 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract Pool_3_ETH (eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f) [tornado-cash/TornadoCash_eth]
+    +++ description: Fixed-denomination pool for 3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract Pool_30_ETH (eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896) [tornado-cash/TornadoCash_eth]
+    +++ description: Fixed-denomination pool for 30 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+```
+
+```diff
++   Status: CREATED
+    contract Pool_0.3_ETH (eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774) [tornado-cash/TornadoCash_eth]
+    +++ description: Fixed-denomination pool for 0.3 ETH deposits with the classic Tornado Cash pool code, deployed in October 2026 and absent from the InstanceRegistry.
+```
+
 Generated with discovered.json: 0x946a43ba5ba56f4efae02675a470b2d5a11e0392
 
 # Diff at Fri, 13 Nov 2026 13:04:14 GMT:

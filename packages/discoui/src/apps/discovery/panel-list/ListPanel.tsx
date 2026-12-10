@@ -246,7 +246,7 @@ function AddressGroup(props: {
     [props.entries, props.chain],
   )
   const addresses = useMemo(
-    () => new Set(sortedEntries.map((entry) => entry.address)),
+    () => new Set<string>(sortedEntries.map((entry) => entry.address)),
     [sortedEntries],
   )
   const selectedHere = usePanelStore((state) =>

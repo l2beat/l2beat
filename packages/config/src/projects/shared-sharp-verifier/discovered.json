@@ -1,6 +1,6 @@
 {
   "name": "shared-sharp-verifier",
-  "timestamp": 1794320603,
+  "timestamp": 1796030873,
   "configHash": "0xaa8e8cdceef80258131a6f103347c880384ca89ff0301baf3347b279233f1253",
   "entries": [
     {
@@ -38,6 +38,7 @@
       "sinceBlock": 23531473,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xE4937AC1Da4211c6E48cf41A7B298b74edA9B103",
@@ -109,6 +110,7 @@
       "sinceBlock": 16430088,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 18, "selectedBuiltins": 23 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -157,7 +159,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706309663,
       "sinceBlock": 19093880,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x04bE0E2D5EcCC744BE21BFb28d91d4a3CBefA8EB": "CpuConstraintPoly"
       },
@@ -176,7 +178,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721840015,
       "sinceBlock": 20377720,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x05C98569CA566a2035b87dE7d1b623C950798035": "CpuConstraintPoly"
       },
@@ -197,6 +199,7 @@
       "sinceBlock": 20376782,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xC3938063598A23B9f3c71cA8AFa3A22fdB287f7B",
@@ -249,7 +252,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828723,
       "sinceBlock": 20376784,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x0aCC3292202b05175F86C7Bf4bd6011eB79eC5cb": "CpuOods"
       },
@@ -271,6 +274,7 @@
       "sinceBlock": 23531473,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xd8e47340bdC4fB06D37056b1725c653836Cc81E5",
@@ -433,6 +437,7 @@
       "sinceBlock": 20376784,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x547eeCf2aeE8f3859732BCFFC70dE24C75CE0717",
@@ -1699,7 +1704,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x1BdE14B50e7dAeD71eE14F7e8defaa3d8A7D4420": "CpuConstraintPoly"
       },
@@ -1756,7 +1761,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141015,
       "sinceBlock": 19079946,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x1F038cdFeEE2Afa44a4213b12A6F0a5A7E6DE676": "CpuConstraintPoly"
       },
@@ -1814,6 +1819,7 @@
       "sinceBlock": 16428720,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 18, "selectedBuiltins": 15 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -1848,6 +1854,7 @@
           "eth:0xebc8416179fE90854fe8B3f774801165572cfD7F",
           "eth:0x955B978F3ee7818dA71fA25c676062E6BC462Fec"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xdc841842a6a324de5b6a29714a4394558c78638216ef50f533783d49856a58c0",
         "getChainId": 1,
@@ -3073,6 +3080,7 @@
       "sinceBlock": 20376816,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x86ABf7A15Ea9Ff955C0E6e168DA4cd009a8CdA46",
@@ -3128,6 +3136,7 @@
       "sinceBlock": 23531473,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x1BdE14B50e7dAeD71eE14F7e8defaa3d8A7D4420",
@@ -3180,6 +3189,7 @@
       "sinceBlock": 19093880,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x04bE0E2D5EcCC744BE21BFb28d91d4a3CBefA8EB",
@@ -3250,7 +3260,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907627,
       "sinceBlock": 23531474,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x2c9726B081305F314A74D570F0FED8dd9fab01A1": "CpuConstraintPoly"
       },
@@ -3269,7 +3279,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141015,
       "sinceBlock": 19079946,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x307982EB84858A04d32b5e0b72D152be5A3eEcEA": "CpuConstraintPoly"
       },
@@ -3289,7 +3299,11 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828687,
       "sinceBlock": 20376781,
-      "values": { "$immutable": true, "hasRegisteredFact": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["modexp"],
+        "hasRegisteredFact": true
+      },
       "implementationNames": {
         "eth:0x30EfaAA99f8eFe310D9FdC83072e2a04c093d400": "FriStatementContract"
       },
@@ -3311,6 +3325,7 @@
       "sinceBlock": 23531471,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x9A62fa46D88697bBbEFAf5F9Ef1234E6502d31a9",
@@ -3383,7 +3398,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828723,
       "sinceBlock": 20376784,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x351666E9EeA6E012f08695ccd1923f37519563f1": "CpuConstraintPoly"
       },
@@ -3403,7 +3418,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x35e9F63Efc97E008f3f9097eA3293b540483e7Cb": "CpuOods"
       },
@@ -3422,7 +3437,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706309651,
       "sinceBlock": 19093879,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x367B337Aa4A056CB78Fd74F94E283A73B27DfBB6": "CpuOods"
       },
@@ -3462,6 +3477,7 @@
       "sinceBlock": 20376781,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x4feFa770f154624067cF9d8Ff4B925a21E33Abe5",
@@ -3515,7 +3531,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x3E727f44Fd2c92bd960AAb86DaAcD1A831B16eba": "CpuConstraintPoly"
       },
@@ -3555,6 +3571,7 @@
       "sinceBlock": 20377720,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x05C98569CA566a2035b87dE7d1b623C950798035",
@@ -3610,7 +3627,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706140835,
       "sinceBlock": 19079931,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x450909cC615036Ca4772dDDd8a69988B031811c9": "CpuConstraintPoly"
       },
@@ -3863,7 +3880,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141015,
       "sinceBlock": 19079946,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x473E7B002f9A3109fd0FcdA4597935E4E610f367": "CpuOods"
       },
@@ -3882,7 +3899,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721829155,
       "sinceBlock": 20376820,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x4742f8723CAE9C17Cb1D54708898904fB43621c9": "CpuOods"
       },
@@ -4010,7 +4027,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721840015,
       "sinceBlock": 20377720,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x4A3635EEd2C38cB0Eac2D52ddE9CFaB49Be48C17": "CpuOods"
       },
@@ -4029,7 +4046,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141459,
       "sinceBlock": 19079981,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x4D654CEd9cE0781986A4612C76e3e18D6D3B2fFB": "CpuOods"
       },
@@ -4048,7 +4065,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828687,
       "sinceBlock": 20376781,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x4feFa770f154624067cF9d8Ff4B925a21E33Abe5": "CpuConstraintPoly"
       },
@@ -4106,7 +4123,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828723,
       "sinceBlock": 20376784,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x547eeCf2aeE8f3859732BCFFC70dE24C75CE0717": "CpuConstraintPoly"
       },
@@ -5627,6 +5644,7 @@
       "sinceBlock": 19079933,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x450909cC615036Ca4772dDDd8a69988B031811c9",
@@ -5676,6 +5694,7 @@
       "sinceBlock": 19079946,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xB62Dc40175812208f509B69506315A48C92fb15A",
@@ -5725,6 +5744,7 @@
       "sinceBlock": 20376784,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xb195C66bf046cb4A4D7FcCD7a24Fb5a2b9D36b67",
@@ -5796,6 +5816,7 @@
       "sinceBlock": 16428724,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 18, "selectedBuiltins": 15 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -5839,7 +5860,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828699,
       "sinceBlock": 20376782,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x6454b594e2C968ab4BdA63139B0df83A4EfD4A6e": "CpuOods"
       },
@@ -5860,6 +5881,7 @@
       "sinceBlock": 19079986,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x1F038cdFeEE2Afa44a4213b12A6F0a5A7E6DE676",
@@ -5907,7 +5929,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706309663,
       "sinceBlock": 19093880,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x697Ce81ea1732c74850Eef111EbC47c0FBd14a0a": "CpuOods"
       },
@@ -5949,6 +5971,7 @@
       "sinceBlock": 23531474,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xC716C4E3f68ad6785524f65Df129fC090339dBD8",
@@ -6056,7 +6079,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706140859,
       "sinceBlock": 19079933,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x704DFf65eD9b3d121d469b7A790A9927C853607F": "CpuOods"
       },
@@ -6078,6 +6101,7 @@
       "sinceBlock": 23531474,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x2c9726B081305F314A74D570F0FED8dd9fab01A1",
@@ -6154,6 +6178,7 @@
       "sinceBlock": 16429364,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 20, "selectedBuiltins": 31 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -6179,7 +6204,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907651,
       "sinceBlock": 23531476,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x7ca0201319f98b5494d90d0f8dA9427C64AF135e": "CpuOods"
       },
@@ -6308,6 +6333,7 @@
       "sinceBlock": 19079994,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xcd96f43343Aa06d6ED0D412969c6D462fd17cF02",
@@ -6353,6 +6379,7 @@
       "sinceBlock": 16428748,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 18, "selectedBuiltins": 15 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -6377,7 +6404,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828723,
       "sinceBlock": 20376784,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x86ABf7A15Ea9Ff955C0E6e168DA4cd009a8CdA46": "CpuConstraintPoly"
       },
@@ -6396,7 +6423,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706140859,
       "sinceBlock": 19079933,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x88bA01753F2e96C3a00c6aaf76EaEB36Ccf715C1": "CpuOods"
       },
@@ -7629,7 +7656,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x8f3af16cF4eB89f256cDebeaDd46e1b982dC4775": "CpuOods"
       },
@@ -7673,7 +7700,7 @@
         "PAGE_INFO_SIZE_OFFSET": 1,
         "referenceFactRegistry": "eth:0x4956bda1d23F75B988644329c5B06BD1494a72b6",
         "referralExpirationTime": 1795855307,
-        "referralHasExpired": false
+        "referralHasExpired": true
       },
       "fieldMeta": {
         "bootloaderProgramContractAddress": {
@@ -7740,7 +7767,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x99480b7c32C4F8965fF1929a368Dd586C6DC3595": "CpuOods"
       },
@@ -7760,7 +7787,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907591,
       "sinceBlock": 23531471,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x9A62fa46D88697bBbEFAf5F9Ef1234E6502d31a9": "CpuConstraintPoly"
       },
@@ -7799,7 +7826,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907627,
       "sinceBlock": 23531474,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0x9Ddb8A6E3B23B33CE685e6d9f89f0ca25510AE6F": "CpuConstraintPoly"
       },
@@ -7837,6 +7864,7 @@
       "sinceBlock": 16428764,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 22, "selectedBuiltins": 63 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -7971,7 +7999,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907627,
       "sinceBlock": 23531474,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xa40115c39Dc257E5aAE39e2F311AF6a0247bb766": "CpuOods"
       },
@@ -7991,7 +8019,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907591,
       "sinceBlock": 23531471,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xa4D0Bb20c708262155378C9D14A5A6A863E15Dd4": "CpuOods"
       },
@@ -8030,7 +8058,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721829107,
       "sinceBlock": 20376816,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xA9baC69dbcC703096Ee4db8B6Fdb8480a4DC2DAE": "CpuConstraintPoly"
       },
@@ -8049,7 +8077,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828687,
       "sinceBlock": 20376781,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xA9db7bDfbc3664C8954f490e4d94B8607a080f23": "CpuOods"
       },
@@ -8070,6 +8098,7 @@
       "sinceBlock": 19093880,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xDd4cBe8CC7f420A9576F93E1D1CcC501495B5253",
@@ -8124,6 +8153,7 @@
       "sinceBlock": 20376784,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x351666E9EeA6E012f08695ccd1923f37519563f1",
@@ -8174,7 +8204,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828735,
       "sinceBlock": 20376785,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xAC6250BCc9C806FDFFAd774276c7584CDCFE3ac0": "CpuOods"
       },
@@ -8194,7 +8224,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907603,
       "sinceBlock": 23531472,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xaE325CE505AA13EDC30d48187B05c24A3BaC2707": "CpuOods"
       },
@@ -8213,7 +8243,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828699,
       "sinceBlock": 20376782,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xb195C66bf046cb4A4D7FcCD7a24Fb5a2b9D36b67": "CpuConstraintPoly"
       },
@@ -9029,7 +9059,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706140859,
       "sinceBlock": 19079933,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xB62Dc40175812208f509B69506315A48C92fb15A": "CpuConstraintPoly"
       },
@@ -9048,7 +9078,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141519,
       "sinceBlock": 19079986,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xB640935b164024EF1BC0b9e176432c440a5cd4dc": "CpuOods"
       },
@@ -9089,6 +9119,7 @@
       "sinceBlock": 23531476,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x9Ddb8A6E3B23B33CE685e6d9f89f0ca25510AE6F",
@@ -9146,6 +9177,7 @@
       "sinceBlock": 19079946,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x307982EB84858A04d32b5e0b72D152be5A3eEcEA",
@@ -9232,7 +9264,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828699,
       "sinceBlock": 20376782,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xC3938063598A23B9f3c71cA8AFa3A22fdB287f7B": "CpuConstraintPoly"
       },
@@ -9252,7 +9284,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907627,
       "sinceBlock": 23531474,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xC716C4E3f68ad6785524f65Df129fC090339dBD8": "CpuConstraintPoly"
       },
@@ -9271,6 +9303,7 @@
       "sinceBlock": 16429341,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 18, "selectedBuiltins": 23 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -9353,7 +9386,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706309447,
       "sinceBlock": 19093862,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xCC80e9E852cAE30E2d30d98ab2868648E84BF2A4": "CpuOods"
       },
@@ -9372,7 +9405,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141519,
       "sinceBlock": 19079986,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xcd96f43343Aa06d6ED0D412969c6D462fd17cF02": "CpuConstraintPoly"
       },
@@ -9393,6 +9426,7 @@
       "sinceBlock": 19093879,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xE5313feE344376D22A42C9F0919e7F0d43920CAc",
@@ -9503,7 +9537,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828723,
       "sinceBlock": 20376784,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xD5700c7d3948BE2361177CaE9Ce0bB4A2c8d2A40": "CpuOods"
       },
@@ -9523,7 +9557,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907627,
       "sinceBlock": 23531474,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xd67C6798df68b98f1ef10BEeF0f35De788014fAA": "CpuOods"
       },
@@ -9543,7 +9577,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907591,
       "sinceBlock": 23531471,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xd8e47340bdC4fB06D37056b1725c653836Cc81E5": "CpuConstraintPoly"
       },
@@ -9562,7 +9596,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1721828699,
       "sinceBlock": 20376782,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xdc2c543f4eE2711C34fe7F892D4F9177BfaeAE84": "CpuOods"
       },
@@ -9601,7 +9635,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706309651,
       "sinceBlock": 19093879,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xDd4cBe8CC7f420A9576F93E1D1CcC501495B5253": "CpuConstraintPoly"
       },
@@ -9639,7 +9673,11 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706140859,
       "sinceBlock": 19079933,
-      "values": { "$immutable": true, "hasRegisteredFact": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["modexp"],
+        "hasRegisteredFact": true
+      },
       "implementationNames": {
         "eth:0xDEf8A3b280A54eE7Ed4f72E1c7d6098ad8df44fb": "FriStatementContract"
       },
@@ -10875,6 +10913,7 @@
       "sinceBlock": 20376821,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0xA9baC69dbcC703096Ee4db8B6Fdb8480a4DC2DAE",
@@ -10952,7 +10991,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1759907615,
       "sinceBlock": 23531473,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xE4937AC1Da4211c6E48cf41A7B298b74edA9B103": "CpuConstraintPoly"
       },
@@ -10971,7 +11010,7 @@
       "deployerAddress": "eth:0x5751a83170BeA11fE7CdA5D599B04153C021f21A",
       "sinceTimestamp": 1706141639,
       "sinceBlock": 19079994,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["modexp"] },
       "implementationNames": {
         "eth:0xE5313feE344376D22A42C9F0919e7F0d43920CAc": "CpuConstraintPoly"
       },
@@ -11158,6 +11197,7 @@
       "sinceBlock": 16429869,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "getLayoutInfo": { "publicMemoryOffset": 24, "selectedBuiltins": 191 },
         "PAGE_INFO_ADDRESS_OFFSET": 0,
         "PAGE_INFO_HASH_OFFSET": 2,
@@ -11372,6 +11412,7 @@
       "sinceBlock": 23531473,
       "values": {
         "$immutable": true,
+        "$precompiles": ["modexp"],
         "constructorArgs": {
           "auxPolynomials": [
             "eth:0x3E727f44Fd2c92bd960AAb86DaAcD1A831B16eba",
@@ -12453,7 +12494,7 @@
     "shared-sharp-verifier/SHARPVerifier": "0x7db672aeec5c6fb61f1f15f2fc93d9f55fae209b742d6dae8ddcb9ec8a669237",
     "shared-sharp-verifier/SHARPVerifierCallProxy": "0xd6abe3c01cd750925365115c44550fef728ff685bfa5f1c7971181b2e375a918"
   },
-  "usedBlockNumbers": { "ethereum": 26385083 },
+  "usedBlockNumbers": { "ethereum": 26527192 },
   "permissionsConfigHash": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056",
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

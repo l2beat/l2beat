@@ -342,7 +342,7 @@
   "usedBlockNumbers": { "ethereum": 23695838 },
   "permissionsConfigHash": "0x160676d82b1cdbea44752af38e140a29f4585df45913e93b91a23a196e6216c8",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x2b01a21f2facb60eb34137e255be78fc4ff5ad7f156454e2886c4290de5b9ddf"
+    "shared-polygon-cdk": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

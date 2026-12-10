@@ -1,3 +1,712 @@
+Generated with discovered.json: 0x9dab1fa38fce9f1a442aaf7175252f13396a1a52
+
+# Diff at Mon, 07 Dec 2026 10:11:59 GMT:
+
+- id: a88c0ad8
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796030873
+- current timestamp: 1796030873
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796030873 (main branch discovery), not current.
+
+```diff
+    contract CpuVerifierAllSolidity_2026_13 (eth:0x015381651F240Ed6C44122dCba6Cf807c9442CD6) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x03Fa911dfCa026D9C8Edb508851b390accF912e8) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x04bE0E2D5EcCC744BE21BFb28d91d4a3CBefA8EB) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x05C98569CA566a2035b87dE7d1b623C950798035) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x094bD609998F0D4504145adAaaC3C3B3406e0Ae3) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x0aCC3292202b05175F86C7Bf4bd6011eB79eC5cb) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierDex_2026_13 (eth:0x0cD0cDf0132c566db61B691BCEEBA2c4D8cA5CdC) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x18d3f47Ff00272Db6db5D4548B5d7b6a0765138E) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x1BdE14B50e7dAeD71eE14F7e8defaa3d8A7D4420) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x1F038cdFeEE2Afa44a4213b12A6F0a5A7E6DE676) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x217750c27bE9147f9e358D9FF26a8224F8aCC214) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract SHARP Multisig (eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x243682b9A01455ac671c97D8dE686EBd4EE25791) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierRecursive_2026_13 (eth:0x2867A4509B0969531641A42a3D4A9B0A07109B6B) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0x28E3aD4201ba416B23d9950503dB28a9232BE32a) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x2c9726B081305F314A74D570F0FED8dd9fab01A1) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x307982EB84858A04d32b5e0b72D152be5A3eEcEA) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract FriStatementContract (eth:0x30EfaAA99f8eFe310D9FdC83072e2a04c093d400) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierSmall_2026_13 (eth:0x30F3AB988Cb00fe3Fb5ab891F50c13684770419b) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x351666E9EeA6E012f08695ccd1923f37519563f1) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x35e9F63Efc97E008f3f9097eA3293b540483e7Cb) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x367B337Aa4A056CB78Fd74F94E283A73B27DfBB6) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x3d57526c1C8D63fa2A8704487Df65e9000166c8E) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x3E727f44Fd2c92bd960AAb86DaAcD1A831B16eba) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x42AF9498647Be47A256C9cc8278eE94473Cb7771) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x450909cC615036Ca4772dDDd8a69988B031811c9) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x473E7B002f9A3109fd0FcdA4597935E4E610f367) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x4742f8723CAE9C17Cb1D54708898904fB43621c9) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x4A3635EEd2C38cB0Eac2D52ddE9CFaB49Be48C17) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x4D654CEd9cE0781986A4612C76e3e18D6D3B2fFB) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x4feFa770f154624067cF9d8Ff4B925a21E33Abe5) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x547eeCf2aeE8f3859732BCFFC70dE24C75CE0717) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0x5f1AbAA5d375Edb7bEd213855D44268B844CD65d) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0x6097FC32a720D0DE369A67FecdBC91fE3C6Cc460) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x61BF6C2C60E3416B13C3c8d0591AEDd4D9d398D1) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x630A97901Ac29590DF83f4A64B8D490D54caf239) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x6454b594e2C968ab4BdA63139B0df83A4EfD4A6e) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0x66F2345D003511a1A60D87E3984Bb8d12C21A970) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x697Ce81ea1732c74850Eef111EbC47c0FBd14a0a) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierDexWithBitwise_2026_13 (eth:0x6a67796ee97700B5B5f5aFBCFFDCbc5F80803F11) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x704DFf65eD9b3d121d469b7A790A9927C853607F) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierStarknet_2026_13 (eth:0x71574057D12541ccDa98643aC56441838353A26D) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x78Af2BFB12Db15d35f7dE8DD77f29C299C78c590) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x7ca0201319f98b5494d90d0f8dA9427C64AF135e) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0x8055948c530dbBc19cc350d53473EEe3a1e3d22B) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x8488e8f4e26eBa40faE229AB653d98E341cbE57B) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x86ABf7A15Ea9Ff955C0E6e168DA4cd009a8CdA46) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x88bA01753F2e96C3a00c6aaf76EaEB36Ccf715C1) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x8f3af16cF4eB89f256cDebeaDd46e1b982dC4775) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0x99480b7c32C4F8965fF1929a368Dd586C6DC3595) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x9A62fa46D88697bBbEFAf5F9Ef1234E6502d31a9) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0x9Ddb8A6E3B23B33CE685e6d9f89f0ca25510AE6F) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0x9E614a417f8309575fC11b175A51599661f2Bd21) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xa40115c39Dc257E5aAE39e2F311AF6a0247bb766) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xa4D0Bb20c708262155378C9D14A5A6A863E15Dd4) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xA9baC69dbcC703096Ee4db8B6Fdb8480a4DC2DAE) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xA9db7bDfbc3664C8954f490e4d94B8607a080f23) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0xaA2c9CDD4ceAebe9A35873B77F57FB47c3Ef11b9) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0xAaAe0edF6536de72E7163D293518c40011179f8a) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xAC6250BCc9C806FDFFAd774276c7584CDCFE3ac0) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xaE325CE505AA13EDC30d48187B05c24A3BaC2707) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xb195C66bf046cb4A4D7FcCD7a24Fb5a2b9D36b67) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xB62Dc40175812208f509B69506315A48C92fb15A) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xB640935b164024EF1BC0b9e176432c440a5cd4dc) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierRecursiveLargeOutput_2026_13 (eth:0xbe0F8F150Fd10798524B4de80eD75751658CAEF3) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0xbF8D127efc09ed49C65f00355A0C5a5FF57D26cc) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xC3938063598A23B9f3c71cA8AFa3A22fdB287f7B) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xC716C4E3f68ad6785524f65Df129fC090339dBD8) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0xC879aF7D5eD80e4676C203FD300E640C297F31e3) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xCC80e9E852cAE30E2d30d98ab2868648E84BF2A4) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xcd96f43343Aa06d6ED0D412969c6D462fd17cF02) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract Level2CpuFrilessVerifier (eth:0xD0fC19710c389ef4a7244656cB08db08eA9D88b4) [shared-sharp-verifier/Level2CpuFrilessVerifier] {
+    +++ description: Legacy immutable Solidity verifier for one Cairo CPU layout, together with its arithmetic, Merkle, FRI, OODS, and periodic-column helper contracts.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xD5700c7d3948BE2361177CaE9Ce0bB4A2c8d2A40) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xd67C6798df68b98f1ef10BEeF0f35De788014fAA) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xd8e47340bdC4fB06D37056b1725c653836Cc81E5) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuOods (eth:0xdc2c543f4eE2711C34fe7F892D4F9177BfaeAE84) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xDd4cBe8CC7f420A9576F93E1D1CcC501495B5253) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract FriStatementContract_2023_9 (eth:0xDEf8A3b280A54eE7Ed4f72E1c7d6098ad8df44fb) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0xe155154845950573EC5F518fC0D4950AB71303ff) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xE4937AC1Da4211c6E48cf41A7B298b74edA9B103) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuConstraintPoly (eth:0xE5313feE344376D22A42C9F0919e7F0d43920CAc) [shared-sharp-verifier/ignoreComputeSpam] {
+    +++ description: Immutable arithmetic, constraint, Merkle/FRI, or periodic-column helper used by a Solidity Cairo CPU verifier. It is grouped as discovery noise, but its bytecode remains part of the onchain proof-verification trust chain.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuFrilessVerifier (eth:0xe9664D230490d5A515ef7Ef30033d8075a8D0E24) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+```diff
+    contract CpuVerifierPerpetual_2026_13 (eth:0xFFC7974cd74b95f631f454cd787AAc28F0476b44) [shared-sharp-verifier/CpuFrilessVerifier] {
+    +++ description: Immutable Solidity verifier for one Cairo CPU layout. It checks the STARK proof using layout-specific constraint, OODS, Merkle, FRI, and periodic-column helper contracts. The SHARP verifier can select any configured layout by `cairoVerifierId`.
+      values.$precompiles:
++        ["modexp"]
+    }
+```
+
+Generated with discovered.json: 0xaf90b99d2a542ee9e2164ebd90f8188ac2a12e62
+
+# Diff at Mon, 30 Nov 2026 09:31:14 GMT:
+
+- id: 950c57fb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1794320603
+- current timestamp: 1796030873
+
+## Description
+
+Old referenced sharp verifier expired and cannot be used anymore.
+
+## Watched changes
+
+```diff
+    contract SHARPVerifier (eth:0x91C57B64738b80f4494d83b485AD3f9C0f95E2A3) [shared-sharp-verifier/SHARPVerifier] {
+    +++ description: Immutable GPS statement verifier shared by Starknet and other StarkWare systems. It verifies a STARK proof of the exact Cairo bootloader stored onchain, forces the bootloader configuration into public memory, and registers a fact for every bootloader task. A fact is also considered valid when it exists in the time-limited reference fact registry.
++++ description: Once a referral to a verifier expires, its entry has to be removed from the all Starkware verifiers' zk catalog pages. Note that if an upstream verifier is already expired, then the current one is not reachable and could be ignored.
++++ severity: MEDIUM
+      values.referralHasExpired:
+-        false
++        true
+    }
+```
+
 Generated with discovered.json: 0x116544875489a61f1dd1306f08ae359095b11770
 
 # Diff at Tue, 10 Nov 2026 14:27:08 GMT:

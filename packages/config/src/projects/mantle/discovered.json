@@ -66,6 +66,7 @@
           "eth:0x3Dc5FcB0Ad5835C6059112e51A75b57DBA668eB8",
           "eth:0x915dc866e2e5E64f912A5ac1D40E3be4597F172a"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x509138b8efbf4ec65dfd2396c0fbf689e8a0193b00f12ce81d154ffd0de8f6af",
         "getChainId": 1,
@@ -220,6 +221,7 @@
             ["eth:0xCd368c1d80120b0Dd92447c87eB570154f8e685c"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0x4657b7bac12b34fb80f1848c560d6e440dfccdffe8b83f2dc958a534c89b0622",
@@ -378,6 +380,7 @@
           "eth:0xc4143711aA5bd6d37F1b0A690120AA5859e32A93",
           "eth:0x63a7E8AbD9A3771aF5ac0bfdef04769C2f9e2916"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0xc2040462c2819b7e5f0c5e3926088f96c882d435e0b03cef5b72ef73cdfaf7d4",
         "getChainId": 1,

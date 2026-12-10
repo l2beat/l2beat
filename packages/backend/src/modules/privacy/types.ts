@@ -25,6 +25,8 @@ export interface PrivacyConfig {
   priceConfigs: PrivacyPriceIndexerConfig[]
   blockTimestampConfigs: PrivacyBlockTimestampConfig[]
   chains: string[]
+  /** Read the newest blocks for the BN254 flows page */
+  liveFlows: boolean
 }
 
 /**

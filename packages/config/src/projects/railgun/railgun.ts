@@ -11,6 +11,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -95,6 +96,14 @@ const executionStartOffset = discovery.getContractValue<number>(
   'Voting',
   'EXECUTION_START_OFFSET',
 )
+// Each key setter keeps a Delegator permission to set the pool's verification
+// keys, which it can use only in COMMITTING (2). Only a vote enters that state,
+// from any other one, so the vote's delay holds whether or not the owner froze
+// the staged keys first (WAITING, 1).
+const keySetterAuthorized = [
+  'VerificationKeySetter_64DA',
+  'VerificationKeySetter_9086',
+].some((name) => discovery.getContractValue<number>(name, 'state') === 2)
 const executionEndOffset = discovery.getContractValue<number>(
   'Voting',
   'EXECUTION_END_OFFSET',
@@ -267,6 +276,8 @@ export const railgun: BaseProject = {
           file: 'RailOxide-v0.3.0-rc.2-x86_64.flatpak',
           hash: 'c174d43b0aca21e46ca505b48715fd9e58796acee89af0ac5dd6fd4e6a49a4bb',
         },
+        rebuild:
+          'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/.github/workflows/flatpak-release.yml',
       },
       version: '0.3.0-rc.2',
       source: {
@@ -311,6 +322,15 @@ export const railgun: BaseProject = {
           source: 'https://facelessprivacy.eth.limo',
           checked: '2026-10-30',
         },
+        {
+          name: 'kohaku-cli',
+          icon: 'kohaku-cli',
+          finding:
+            'Unshields only through its own paymaster contract, which marks each unshield onchain as made with this app, among few others.',
+          fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
+          source:
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L341-L357',
+        },
       ],
     },
     trackedOn: ['ethereum'],
@@ -328,15 +348,35 @@ export const railgun: BaseProject = {
       // to backfill before the first deployment of the sampler.
       sinceTimestamp: UnixTime(1788134400), // 2026-08-31T00:00:00Z
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
-      description: `DAO-approved upgrades wait ${formatSeconds(executionStartOffset)} before execution, so users can unshield before a change they reject.`,
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: keySetterAuthorized
+          ? {
+              ...PRIVACY_EXIT_WINDOW.none,
+              description:
+                'A vote has authorized a key setter, whose owner can install its staged verification keys at once.',
+            }
+          : {
+              ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
+              description: `RAIL stakers can upgrade the pool or authorize a key setter by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} from its call before it can execute.`,
+            },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'RailOxide rebuilds from public source, and masking its updates in Flatpak keeps the reviewed release.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "A swap through NEAR Intents pays a deposit address that only 1Click's signed quote vouches for, and 1Click holds the funds until it delivers.",
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally.',
+        "The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally. RailOxide's release rebuilds from its tag.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
@@ -374,7 +414,7 @@ export const railgun: BaseProject = {
                 description: `Pass with a simple majority and **${formatNumber(Number(quorum / 10n ** 18n))} RAIL** quorum`,
               },
               {
-                description: `Wait ${formatSeconds(executionStartOffset)}`,
+                description: `Wait until ${formatSeconds(executionStartOffset)} after the vote was called`,
                 isWait: true,
               },
               {
@@ -382,7 +422,7 @@ export const railgun: BaseProject = {
               },
             ],
           },
-          'Exit window': `**${formatSeconds(executionStartOffset)}** — a passed proposal must wait this long before it can be executed, giving users time to unshield funds.`,
+          'Exit window': `**${formatSeconds(executionStartOffset)}** — counted from the vote call to the earliest execution, giving users time to unshield funds.`,
         },
         tokenGovernance: {
           'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, staked for voting: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
@@ -391,7 +431,7 @@ export const railgun: BaseProject = {
             '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum, used through the community-run [stakerail.fi](https://stakerail.fi/) or [railstaker.io](https://railstaker.io/) portals. Proposal text is distributed over IPFS, its CID is available as a parameter of `createPropsal()` call on the voting contract.',
           'Proposal threshold': `**No threshold to create a proposal.** A proposal must receive sponsorship from **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** stake within ${formatSeconds(sponsorWindow)}.`,
           Quorum: `**${formatNumber(Number(quorum / 10n ** 18n))} RAIL**, with a simple majority required for acceptance.`,
-          'Execution model': `**Onchain calldata · Permissionless execution through the Delegator.** A passed proposal waits ${formatSeconds(executionStartOffset)}, after which anyone can execute it through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) within ${formatSeconds(executionEndOffset)}.`,
+          'Execution model': `**Onchain calldata · Permissionless execution through the Delegator.** Anyone can execute a passed proposal through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) between ${formatSeconds(executionStartOffset)} and ${formatSeconds(executionEndOffset)} after the vote is called.`,
         },
       },
     },

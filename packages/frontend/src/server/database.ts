@@ -1,7 +1,16 @@
-import type { Database, KyselyLogEvent } from '@l2beat/database'
+import type {
+  Database,
+  IdleConnectionError,
+  KyselyLogEvent,
+} from '@l2beat/database'
 import { compiledToSqlQuery, createDatabase } from '@l2beat/database'
 import { env } from '~/env'
 import { getLogger } from './utils/logger'
+import {
+  getQueryName,
+  getRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './utils/requestContext'
 
 let db: Database | undefined
 let liveBlobsDb: Database | undefined
@@ -32,14 +41,17 @@ function connect(
   logTag: string,
 ) {
   return !env.MOCK
-    ? createDatabase({
-        application_name: applicationName,
-        connectionString: env.DATABASE_URL,
-        ssl: ssl(),
-        ...poolConfig,
-        ...statementTimeout(),
-        log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
-      })
+    ? wrapDatabaseWithQueryNames(
+        createDatabase({
+          application_name: applicationName,
+          connectionString: env.DATABASE_URL,
+          ssl: ssl(),
+          ...poolConfig,
+          ...statementTimeout(),
+          log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
+          onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
+        }),
+      )
     : createThrowingProxy()
 }
 
@@ -114,33 +126,63 @@ export function statementTimeout() {
   return { statement_timeout: env.DATABASE_STATEMENT_TIMEOUT_MS }
 }
 
-export function makeDbLogger(tag: string) {
+/**
+ * Without this, pg-pool rethrows the error as uncaught and the process exits.
+ * The pool has already dropped the connection and opens a new one on demand.
+ */
+export function makeIdleConnectionErrorLogger(tag: string) {
   const logger = getLogger().for(tag)
 
+  return (event: IdleConnectionError) => {
+    logger.warn('Idle database connection closed', {
+      error: event.error,
+      code: readErrorCode(event.error),
+      ageMs: event.ageMs,
+      idleMs: event.idleMs,
+      poolTotalCount: event.poolTotalCount,
+      poolIdleCount: event.poolIdleCount,
+    })
+  }
+}
+
+// Postgres SQLSTATE, e.g. 57P05 for idle_session_timeout. Absent when the
+// socket closed without a Postgres error.
+function readErrorCode(error: Error): string | undefined {
+  const code = (error as { code?: unknown }).code
+  return typeof code === 'string' ? code : undefined
+}
+
+export function makeDbLogger(tag: string, baseLogger = getLogger()) {
+  const logger = baseLogger.for(tag)
+
   return (event: KyselyLogEvent) => {
-    if (event.level === 'error') {
-      logger.error('Query failed', {
-        durationMs: event.queryDurationMillis,
-        error: event.error,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
+    const requestContext = getRequestContext()
+    const userWaiting = requestContext?.userWaiting ?? false
+    const failed = event.level === 'error'
+    // Polling and cache refreshes would bury the queries users wait on.
+    if (!failed && !userWaiting) {
+      return
+    }
+
+    const fields = {
+      queryName: getQueryName(),
+      durationMs: event.queryDurationMillis,
+      userWaiting,
+      requestId: requestContext?.requestId,
+      requestPath: requestContext?.requestPath,
+      trpcPath: requestContext?.trpcPath,
+      sql: compiledToSqlQuery(event.query),
+      ...(env.NODE_ENV === 'production'
+        ? {
+            sqlTemplate: event.query.sql,
+            queryParameters: JSON.stringify(event.query.parameters),
+          }
+        : {}),
+    }
+    if (failed) {
+      logger.error('Query failed', { ...fields, error: event.error })
     } else {
-      logger.info('Query executed', {
-        durationMs: event.queryDurationMillis,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
+      logger.info('Query executed', fields)
     }
   }
 }

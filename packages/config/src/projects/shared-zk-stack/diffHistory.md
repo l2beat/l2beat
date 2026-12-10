@@ -1,3 +1,273 @@
+Generated with discovered.json: 0xe36b3d2ec34ca65c44db1da2f58c4cba119cf99a
+
+# Diff at Mon, 07 Dec 2026 10:12:01 GMT:
+
+- id: 6473ddd0
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796293655
+- current timestamp: 1796293655
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796293655 (main branch discovery), not current.
+
+```diff
+    contract MultisigCommitter (eth:0x18cC381705761aa2d2e8ea62888a4029A0fAd3aB) [shared-zk-stack/MultisigCommitter] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 0s. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days. This version (MultisigCommitter) can additionally require batch commitments to be signed by a set of commit validators: by default the shared set of 3 validators with a threshold of 0 (0 means no signatures are required), or a custom per-chain set and threshold if enabled by the owner.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RollupL1DAValidator_v31 (eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract SecurityCouncil (eth:0x29D2e773A31C07D375c50F0110422832bd044d08) [shared-zk-stack/SecurityCouncil] {
+    +++ description: Custom Multisig implementation that has a general threshold of 6 but also specific thresholds for upgrade approvals (4) or soft freezes (3).
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x34Ea62D4b9bBB8AD927eFB6ab31E3Ab3474aC93a) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x35eA56fd9eAd2567F339Eb9564B6940b9DD5653F) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EmergencyUpgradeBoard (eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1) [shared-zk-stack/EmergencyUpgradeBoard] {
+    +++ description: A custom contract allowing a 2/2 of eth:0x29D2e773A31C07D375c50F0110422832bd044d08 and eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c to `executeEmergencyUpgrade()` via the eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierPlonk_v31 (eth:0x47a250D4Eb7F1bf9B4De89c31228DB0E938FF415) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract Matter Labs Multisig (eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x69462a81ba94D64c404575f1899a464F123497A2) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EraVerifierPlonk_v33 (eth:0x71ef07eB0BaFE5342f7d9513Fe7A544Dc90B8001) [shared-zk-stack/L1VerifierPlonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract RollupL1DAValidator (eth:0x72213dfe8CA61B0A782970dCFebFb877778f9119) [shared-zk-stack/RollupL1DAValidator] {
+    +++ description: Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract ZKsyncOSVerifierFflonk_v31 (eth:0x77EE31260Bed9e6879ffBb66e8ABB3EBCE0B2aBF) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x84BF0Ac41Eeb74373Ddddae8b7055Bf2bD3CE6E0) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EraVerifierFflonk_v33 (eth:0x870C0A2bd4f253dd867b2239a0d8d86f87D64128) [shared-zk-stack/L1VerifierFflonk] {
+    +++ description: Verifies a zk-SNARK proof using an implementation of the fflonk proof system.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing","modexp"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9B8Be3278B7F0168D82059eb6BAc5991DcdfA803) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xB7aC3A79A23B148c85fba259712c5A1e7ad0ca44) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZK Foundation Multisig (eth:0xbC1653bd3829dfEc575AfC3816D4899cd103B51c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xc3Abc9f9AA75Be8341E831482cdA0125a7B1A23e) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract L1Nullifier (eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB) [shared-zk-stack/L1Nullifier_v31] {
+    +++ description: Contract responsible for bookkeeping L1 bridging transactions. Used to finalize withdrawals and reclaim failed deposits, verifying the proofs through the MessageRoot since v31. Does not escrow funds.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xFB90Da9DC45378A1B50775Beb03aD10C7E8DC231) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0x97c5c7ca970cac6ec06f8689757611a7f03bcec4
+
+# Diff at Thu, 03 Dec 2026 10:28:41 GMT:
+
+- id: 9b23dfdb
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@180d3f22a6641a62c9d60eea60349f862c45d459 block: 1796026858
+- current timestamp: 1796293655
+
+## Description
+
+Cronos zkevm upgrade announced.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.28:
++        {"chainId":388,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
+Generated with discovered.json: 0x6041b64b76c139b207c0dad759543b520a330e0a
+
+# Diff at Mon, 30 Nov 2026 09:27:03 GMT:
+
+- id: 01684825
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@bed019c6adb03b2a646e6452d75477bb015405db block: 1795177406
+- current timestamp: 1796026858
+
+## Description
+
+Proposed v34 ZK Stack upgrade that introduces double-proving with airbender and boojum: https://cactushq.xyz/gov/zksync/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f.
+
+Changed ServerNotifier config to monitor announced upcoming upgrades.
+
+## Watched changes
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.27:
++        {"chainId":325,"protocolVersion":128849018881,"upgradeTimestamp":1}
+    }
+```
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.
+      values.proposalCreatedCount:
+-        20
++        21
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795177406 (main branch discovery), not current.
+
+```diff
+    contract ZKsyncOSServerNotifier (eth:0xBfaa733261500101996A10A231794263567d52ab) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        []
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps:
++        [{"chainId":324,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":320,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":543210,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":325,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":388,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051588,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":124554051589,"upgradeTimestamp":1},{"chainId":1345,"protocolVersion":128849018880,"upgradeTimestamp":1},{"chainId":324,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":50104,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":232,"protocolVersion":128849018881,"upgradeTimestamp":1},{"chainId":2741,"protocolVersion":128849018881,"upgradeTimestamp":1}]
+      fieldMeta:
++        {"upgradeTimestamps":{"severity":"HIGH","description":"Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from."}}
+    }
+```
+
 Generated with discovered.json: 0xb2df7a2e3c5d07ccb1af182dcef95491c71fbbe0
 
 # Diff at Fri, 20 Nov 2026 12:39:08 GMT:

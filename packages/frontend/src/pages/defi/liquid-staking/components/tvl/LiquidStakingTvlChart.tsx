@@ -5,6 +5,7 @@ import { TvsChartUnitControls } from '~/components/chart/tvs/TvsChartUnitControl
 import type { ChartUnit } from '~/components/chart/types'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
+import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartDataKeys } from '~/components/core/chart/hooks/useChartDataKeys'
 import {
@@ -13,6 +14,7 @@ import {
 } from '~/components/core/chart/TimeSeriesChart'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
+import type { ChartRangeOptionValue } from '~/components/core/chart/utils/rangeToOption'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { Skeleton } from '~/components/core/Skeleton'
 import {
@@ -23,13 +25,15 @@ import {
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { useIsClient } from '~/hooks/useIsClient'
 import { InfoIcon } from '~/icons/Info'
-import type {
-  LiquidStakingTvlSummary,
-  TvlBreakdown,
+import {
+  type CompleteTvlBreakdown,
+  getTvlChanges,
+  type TvlBreakdown,
 } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
 import { formatTimestamp } from '~/utils/dates'
 import type { ChartRange } from '~/utils/range/range'
+import { SUPPLY_SOURCE } from '../../liquidStakingMetrics'
 import type { LiquidStakingChartProject } from '../LiquidStakingCharts'
 import type { LiquidStakingChartSeries } from '../LiquidStakingLineChart'
 import { LiquidStakingTvlBanner } from './LiquidStakingTvlBanner'
@@ -45,23 +49,25 @@ import {
 } from './liquidStakingTvlLayers'
 
 const DESCRIPTION = [
-  "Each protocol's layer is the ETH its tokens stand for at its own exchange rate. In Staked view, the layers add up to the balance of all active Ethereum validators: Others is the rest, staked solo, through exchanges or through protocols not listed here.",
+  "Each protocol's layer is the ETH its tokens stand for at its own exchange rate. In Staked view, the layers add up to the balance of all active Ethereum validators: Other stakers is the rest, staked solo, through exchanges or through protocols not shown here.",
   "USD values are that ETH at the day's ETH price, so they can differ slightly from the TVL in the table, which prices the tokens themselves.",
-  'A protocol also holds ETH not yet staked, or exited but not yet withdrawn, so Others can read slightly low. Days on which a protocol has no data show no Others.',
-  "In vs. Supply view, Not staked is the rest of ETH's supply, which is CoinGecko's market cap over its price. Above a protocol without data for a day, the stack shows nothing that day.",
+  'A protocol also holds ETH not yet staked, or exited but not yet withdrawn, so Other stakers can read slightly low. Days on which a protocol has no data show no Other stakers.',
+  `In vs. Supply view, Not staked is the rest of ETH's supply: ${SUPPLY_SOURCE} Above a protocol without data for a day, the stack shows nothing that day.`,
 ].join(' ')
 
 export function LiquidStakingTvlChart({
   projects,
   projectSeries,
-  summary,
+  latest,
   range,
+  rangePreset,
 }: {
   projects: LiquidStakingChartProject[]
   projectSeries: LiquidStakingChartSeries[]
-  /** The latest numbers, from the server, whatever the chart's range. */
-  summary: LiquidStakingTvlSummary | undefined
+  /** The latest day, from the server, whatever the chart's range. */
+  latest: CompleteTvlBreakdown | undefined
   range: ChartRange
+  rangePreset?: ChartRangeOptionValue | 'custom'
 }) {
   const trpc = useTRPC()
   const isClient = useIsClient()
@@ -73,6 +79,11 @@ export function LiquidStakingTvlChart({
   const { data, isLoading, isPlaceholderData } = useChartQuery(
     trpc.defi.liquidStakingTvlChart,
     { range },
+  )
+
+  const changes = useMemo(
+    () => (data && latest ? getTvlChanges(data, latest) : undefined),
+    [data, latest],
   )
 
   const view = VIEWS[scope]
@@ -102,7 +113,16 @@ export function LiquidStakingTvlChart({
   const protocolMeta = useMemo(() => toMeta(protocolLayers), [protocolLayers])
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(protocolMeta)
-  const chartMeta = useMemo(() => toMeta(layers), [layers])
+  // Other stakers stays in the legend in every view, as in the rail, so the
+  // button that switched the view can switch it back.
+  const legendLayers = useMemo(
+    () => [
+      ...stakedLayers,
+      ...layers.filter((layer) => !stakedLayers.includes(layer)),
+    ],
+    [stakedLayers, layers],
+  )
+  const chartMeta = useMemo(() => toMeta(legendLayers), [legendLayers])
   const visibleKeys = useMemo(
     () =>
       layers
@@ -122,7 +142,7 @@ export function LiquidStakingTvlChart({
     else toggleDataKey(layer.key)
   }
   const onLegendClick = (key: string) => {
-    const layer = layers.find((layer) => layer.key === key)
+    const layer = legendLayers.find((layer) => layer.key === key)
     if (layer) onToggleLayer(layer)
   }
 
@@ -135,7 +155,9 @@ export function LiquidStakingTvlChart({
       strokeWidth: layer.stroke ? 1 : undefined,
       strokeDasharray: layer.strokeDasharray,
       stack: true,
-      activeDot: true,
+      // The cursor line marks the day; dots on every layer hide the thin
+      // layers under them.
+      activeDot: false,
     }),
   )
 
@@ -147,13 +169,18 @@ export function LiquidStakingTvlChart({
       : ''
 
   return (
-    <PrimaryCard className="overflow-hidden p-0 md:p-0 lg:col-span-2">
-      <LiquidStakingTvlBanner projects={projects} summary={summary} />
+    <PrimaryCard className="p-0 md:p-0 lg:col-span-2">
+      <LiquidStakingTvlBanner
+        projects={projects}
+        latest={latest}
+        changes={changes}
+        rangePreset={rangePreset}
+      />
 
       <div className="grid min-w-0 lg:grid-cols-[310px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
         <LiquidStakingTvlRail
           layers={stakedLayers}
-          latest={summary?.latest}
+          latest={latest}
           unit={unit}
           visibleKeys={visibleKeys}
           showAllSelected={showAllSelected}
@@ -219,16 +246,33 @@ export function LiquidStakingTvlChart({
             </div>
           </div>
 
-          {/* On large screens the rail sets the card's height and the chart
-              fills what is left; absolute so its measured size can't hold the
-              column taller. */}
-          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0">
+          {/* On large screens the chart's minimum height sets the card's,
+              and the rail's protocol list scrolls in what that leaves;
+              absolute so the chart's measured size can't hold the column
+              taller. */}
+          {/* Beside the rail, the rail is the legend. */}
+          <div className="mt-4 flex min-w-0 flex-1 flex-col lg:relative lg:min-h-[220px] lg:[&>div]:absolute lg:[&>div]:inset-0 lg:[&_.chart-legend]:hidden">
             <ChartContainer
               data={chartData}
               meta={chartMeta}
               isLoading={isLoading}
               isPlaceholderData={isPlaceholderData}
-              className="h-[220px] min-h-[220px] md:h-[268px] md:min-h-[268px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              // The hidden legend still matches the frame's
+              // :has(.chart-legend), so beside the rail the watermark and
+              // loader keep their places for a chart without one.
+              logoClassName="lg:group-has-[.chart-legend]:bottom-12"
+              loaderClassName="lg:group-has-[.chart-legend]:top-[calc(50%-5px)]"
+              legend
+              legendLeading={
+                // Other stakers and Not staked switch the view, so the
+                // button shows and hides only the protocols.
+                <ChartLegendToggleAll
+                  showAllSelected={showAllSelected}
+                  onToggleAll={toggleAllDataKeys}
+                  subject="protocols"
+                />
+              }
               interactiveLegend={{
                 dataKeys: visibleKeys,
                 onItemClick: onLegendClick,

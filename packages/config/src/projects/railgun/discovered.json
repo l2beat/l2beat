@@ -1,6 +1,6 @@
 {
   "name": "railgun",
-  "timestamp": 1795691822,
+  "timestamp": 1796203534,
   "configHash": "0x0c3e2877cc5b1aa4ebc5f6e5230b6f5144d679fb900c5e4cb51a9c220462f2d1",
   "entries": [
     {
@@ -18,6 +18,7 @@
       "sinceBlock": 25302306,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "adaptImplementation": "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963",
         "DOMAIN_SEPARATOR": "0x077e144cc74113895f9af8ef1f7e238e017df7a8d6077e7ca21ea2c0eee1bed2",
         "EXECUTE_TYPEHASH": "0xf24df5a0a7b800b8aa018f2ee7814e1f20511e66c80cc9b50ad5e68d95c85ff0",
@@ -45,6 +46,7 @@
       "sinceBlock": 26078451,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "adaptImplementation": "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e",
         "DOMAIN_SEPARATOR": "0x62615f60e6de8a1f4686082f9507bcd1b989a17bf7aad577657d344991d12c56",
         "EXECUTE_TYPEHASH": "0xf24df5a0a7b800b8aa018f2ee7814e1f20511e66c80cc9b50ad5e68d95c85ff0",
@@ -787,6 +789,9 @@
         "SPONSOR_LOCKOUT_TIME": 604800,
         "SPONSOR_WINDOW": 2592000,
         "STAKING_CONTRACT": "eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20",
+        "voteCalls": [
+          0, 1, 3, 4, 5, 7, 10, 13, 14, 15, 16, 17, 21, 24, 25, 26, 27
+        ],
         "VOTING_NAY_END_OFFSET": 518400,
         "VOTING_START_OFFSET": 172800,
         "VOTING_YAY_END_OFFSET": 432000
@@ -794,6 +799,9 @@
       "fieldMeta": {
         "proposalCount": {
           "description": "Number of governance proposals published. Proposals are updates, but do not change the system until executed."
+        },
+        "voteCalls": {
+          "description": "Ids of the proposals called to a vote. A vote can be called once a proposal's sponsorship reaches PROPOSAL_SPONSOR_THRESHOLD."
         },
         "DELEGATOR_CONTRACT": {
           "description": "Delegator contract that executes successful proposal actions."
@@ -998,7 +1006,7 @@
         "defaultAdminRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"
         ],
-        "RAILBalance": "1,862,330.182704974627728398",
+        "RAILBalance": "1,862,383.161648672099680654",
         "TRANSFER_ROLE": "0x8502233096d909befbda0999bb8ea2f3a6be3c138b9fbf003752a4c8bce86f6c",
         "transferRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
@@ -1072,7 +1080,7 @@
         "$immutable": true,
         "DEPLOY_TIME": 1625670240,
         "intervalAtTime": [],
-        "RAILStaked": "42,025,249.695348851746307935",
+        "RAILStaked": "42,098,881.763462274656502461",
         "SNAPSHOT_INTERVAL": 86400,
         "SNAPSHOT_INTERVAL_fmt": "1d",
         "STAKE_LOCKTIME": 2592000,
@@ -1209,6 +1217,7 @@
           ]
         ],
         "$paused": false,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "$upgradeCount": 5,
         "blocklistAdditionCount": 0,
         "blocklistRemovalCount": 0,
@@ -1794,9 +1803,9 @@
     "railgun/SweeperLegacy": "0x2eb417aa4538dd13c156beb75374c4ab97c3a0e34a2e1616eaf4d440bed50af7",
     "railgun/Treasury": "0x4221ed0e8307ee2ffd52d7bd83b3f6805d2cd431814543ed36f5dc42b7d77988",
     "railgun/VKeySetter": "0x91335987d90d44c42826772e13ce649fe7f74f91f53eb69227ef49ff63fe5d89",
-    "railgun/Voting": "0x67493aa4e015e72df54398b5228d0608b52403af2ad52e9d3e93adb52249abc7"
+    "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
-  "usedBlockNumbers": { "ethereum": 26499018 },
+  "usedBlockNumbers": { "ethereum": 26541521 },
   "permissionsConfigHash": "0x0ad4b020142c6516aa3fd10a1e068768851caebfa05399eafcf07058109f09cc",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {

@@ -1,4 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
+import { API_MIGRATION_GUIDE_PATH } from '~/consts/publicApi'
 import { RENAME_ANNOUNCEMENT_PATH } from '~/consts/siteName'
 import { getCollection } from '~/content/getCollection'
 import { env } from '~/env'
@@ -7,6 +8,7 @@ import {
   INTEGRATE_CROPS_PATH,
   SUBMIT_PROTOCOL_PATH,
 } from '~/pages/garden/paths'
+import { GAS_FEES_PATH, OVERPAY_PATH } from '~/pages/gas-fees/paths'
 import { getChainProjects } from './features/chains/getChainProjects'
 import { isListedDefiProject } from './features/defi/isListedDefiProject'
 import { ps } from './projects'
@@ -44,6 +46,7 @@ export const STATIC_PAGE_PATHS = [
   '/interop/intent-bridges',
   '/privacy/summary',
   '/privacy/archived',
+  '/privacy/bn254-flows',
   '/projects/ethereum',
   '/zk-catalog',
   '/governance',
@@ -58,6 +61,7 @@ export const STATIC_PAGE_PATHS = [
   '/glossary',
   '/multisig-report',
   '/terms-of-service',
+  API_MIGRATION_GUIDE_PATH,
   '/stages',
   '/publications',
 ] as const satisfies PagePath[]
@@ -72,6 +76,9 @@ export async function getPages(): Promise<Page[]> {
   }
   if (env.CLIENT_SIDE_BLOBS_PAGE) {
     paths.push('/blobs')
+  }
+  if (env.CLIENT_SIDE_GAS_FEES_PAGE) {
+    paths.push(GAS_FEES_PATH, OVERPAY_PATH)
   }
   if (env.CLIENT_SIDE_OSSIFICATION_ENABLED) {
     paths.push('/ossification')

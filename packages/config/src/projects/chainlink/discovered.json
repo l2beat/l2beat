@@ -199,6 +199,7 @@
           "eth:0xb7F0643D4ca8c296564Ce335062833e1afa3Afdb",
           "eth:0xD66336eA98cE0da67f25934E7cC230D4226292a0"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xd1762de5ed4ca058936e50abe6269afdebb65650fe4d14f406c321a5be38e3c8",
         "getModules": ["eth:0x2e1B5a40Edc922bCE489668b11749B8eAbd67f6b"],
@@ -258,6 +259,7 @@
       "sinceBlock": 20271940,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "checkEnabled": true,
         "decimals": 8,
         "getAnswer": [],
@@ -964,6 +966,7 @@
       "sinceBlock": 20773402,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "checkEnabled": true,
         "decimals": 8,
         "getAnswer": [],
@@ -1370,6 +1373,7 @@
       "sinceBlock": 20265601,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "checkEnabled": true,
         "decimals": 18,
         "getAnswer": [],

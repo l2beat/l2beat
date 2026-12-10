@@ -25,8 +25,8 @@ export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
   since: '2026-11-20',
-  version: '0.0.64',
-  checked: '2026-11-20',
+  version: '0.0.65',
+  checked: '2026-11-26',
   delivery: { type: 'latestOnly', store: 'Chrome Web Store' },
   checkedApps: [
     {
@@ -102,7 +102,7 @@ export function hinkalAdversaries(upgradeDelay: string) {
       chainAnalyst: {
         sentiment: 'warning',
         exposureShort:
-          "A withdrawal hides among its token's depositors who left funds in the pool: about 120 for ETH, 55 each for USDT and USDC.",
+          "A withdrawal hides among its token's depositors who left funds in the pool, fewer than 1,000 for every token.",
         exposureContinued:
           'Most USDT deposits are followed within ten minutes by a withdrawal of about the same amount, which pairs the two. An unusual amount withdrawn whole links a deposit to its withdrawal.',
         interior: {
@@ -143,9 +143,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
         sources: [
           {
             title:
-              'Hinkal Wallet 0.0.64 reads the balance of every public account at publicnode.com every 10 seconds',
+              'Hinkal Wallet 0.0.65 reads the balance of every public account at publicnode.com every 10 seconds',
             url: REFERENCE_APP.url,
-            checked: '2026-11-20',
+            checked: '2026-11-26',
           },
           {
             title:
@@ -176,9 +176,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
           },
           {
             title:
-              'Hinkal Wallet 0.0.64 posts the sealed nullifying key to enclave-server.hinkal.io 14 seconds after wallet creation',
+              'Hinkal Wallet 0.0.65 posts the sealed nullifying key to enclave-server.hinkal.io 6 seconds after wallet setup',
             url: REFERENCE_APP.url,
-            checked: '2026-11-19',
+            checked: '2026-11-26',
           },
           { section: 'upgrades-and-governance' },
         ],
@@ -186,9 +186,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          "Whoever breaks elliptic-curve cryptography recovers the enclave's private note key and opens every encrypted note in the pool.",
+          "An elliptic-curve break recovers the enclave's private note key, which opens every encrypted note in the pool.",
         exposureContinued:
-          "Each transaction also publishes two curve points whose discrete logarithm is the sender's nullifying key, which marks their spends and opens their notes.",
+          "Each transaction also publishes two curve points that give their owner's nullifying key, the same across an account's transactions. That groups each account's deposits with its withdrawals, and the key derives the account's nullifiers and note key.",
         interior: OPEN,
         sources: [
           {

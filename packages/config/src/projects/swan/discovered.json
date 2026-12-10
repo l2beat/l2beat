@@ -325,6 +325,7 @@
           "eth:0x04E1b8f517aF7dcD75a95B46DAdCc2c6f486502D",
           "eth:0x3FcB6E08A960EF52Ec3101A444f71A2Fd964b248"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x510a94ce737d064a9dc0d658fb29823b84ebe5356eb7ae0ffd23ee7329ba812c",
         "getChainId": 1,

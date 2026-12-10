@@ -2,11 +2,12 @@
 import type {
   PrivacyAdversaryCell,
   PrivacyAdversaryId,
+  PrivacyExitWindow,
   PrivacyExposureMap,
   PrivacyField,
   ProjectPrivacyAdversaries,
 } from '@l2beat/config'
-import { ProjectId } from '@l2beat/shared-pure'
+import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -33,6 +34,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(summary).toInclude(
       '- Value locked: $412.00 M (+1.50% compared to seven days ago)',
+      '- Anonymity set: 652 (0.1 ETH)',
       '- Assets tracked: 1',
       '- Buckets tracked: 2',
       '- Deposits 7d: 120 (-3.00% compared to the previous seven days)',
@@ -41,7 +43,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- Active relayers 30d: 7',
       '- Tracked on: Ethereum, BNB Smart Chain',
       '- Attributes: ZK, Fixed amounts',
-      '- Reference app: Classic app (pinned, reproducible, most private of 2 checked)',
+      '- Reference app: Classic app (verified build, most private of 2 checked)',
       'Tornado Cash is a non-custodial mixer.',
     )
   })
@@ -73,7 +75,11 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         ...ENTRY,
         hasTvl: false,
         bucketCount: 0,
-        summary: { ...ENTRY.summary, relayerStat: undefined },
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: { status: 'unavailable' },
+          relayerStat: undefined,
+        },
       }),
       'Summary',
     )
@@ -83,6 +89,51 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
     expect(summary).not.toInclude('Value locked')
     expect(summary).not.toInclude('Deposits')
+  })
+
+  it('says how many deposits the anonymity set could attribute', () => {
+    const anonymitySet = ENTRY.summary.anonymitySet
+    assert(anonymitySet?.status === 'available')
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            ...anonymitySet,
+            coverage: { attributed: 90, total: 100 },
+          },
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude(
+      '- Anonymity set: 652 (0.1 ETH). Depositors were identified for 90 of 100 deposits (90%)',
+    )
+  })
+
+  it('keeps an anonymity set explanation when nothing else is tracked', () => {
+    const summary = getSection(
+      renderPrivacyProjectMarkdown({
+        ...ENTRY,
+        hasTvl: false,
+        bucketCount: 0,
+        summary: {
+          ...ENTRY.summary,
+          anonymitySet: {
+            status: 'not-applicable',
+            description: 'Each payment goes to a fresh address.',
+          },
+          relayerStat: undefined,
+        },
+      }),
+      'Summary',
+    )
+
+    expect(summary).toInclude('- Anonymity set:')
+    expect(summary).toInclude('Each payment goes to a fresh address.')
+    expect(summary).toInclude('- Live asset metrics: Not tracked.')
   })
 
   it('marks value locked as not applicable when only flows are tracked', () => {
@@ -195,6 +246,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Flows',
       '## Assets Breakdown',
       '## Risk summary',
+      '## Exit window',
     ])
   })
 
@@ -230,6 +282,28 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
+  it('notes the elliptic-curve break curve when configured', () => {
+    const markdown = renderPrivacyProjectMarkdown({
+      ...ENTRY,
+      sections: SECTIONS.map((section) =>
+        section.type === 'PrivacyAnonymitySetSection'
+          ? {
+              ...section,
+              props: {
+                ...section.props,
+                ellipticCurveBreakNote:
+                  'If elliptic-curve cryptography breaks, sets shrink.',
+              },
+            }
+          : section,
+      ),
+    })
+
+    expect(getSection(markdown, 'Anonymity sets')).toInclude(
+      'If elliptic-curve cryptography breaks',
+    )
+  })
+
   describe('privacy section', () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')
@@ -242,7 +316,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('lists the reference app, then each checked app with its finding and fix', () => {
       expect(privacy()).toInclude(
-        '**Apps**\n\n- **[Classic app](https://tornado.example)** (Reference): The ratings assume this app, since 2026-10-13 · Source [17c54da](https://github.com/tornado-dao/classic-ui/tree/17c54dae9ad91bb3c6d62a7860df6cd365ab76d4) · Pinned: Every user can get the build we reviewed and check its hash or contract address against ours. · Reproducible: A rebuild of the public source gives the same app. · [Build recipe](https://recipe.example) · IPFS hash: bafybeigduniojgqrz7e4vntsgmovdli3oi7a2pnzzvz2gfxlvj3yqwk75a\n- **Mirror app** (Leaks more): Reads every note through a hosted indexer. Fix: Scan notes locally. · [Source (checked 2026-10-22)](https://mirror.example)\n\n[How we pick the reference](https://ethbeat.org/publications/privacy-methodology#reference-app)',
+        '**Apps**\n\n- **[Classic app](https://tornado.example)** (Reference): The ratings assume this app, since 2026-10-13 · Source [17c54da](https://github.com/tornado-dao/classic-ui/tree/17c54dae9ad91bb3c6d62a7860df6cd365ab76d4) · Verified build: Every user can get the build we reviewed and check its hash or contract address against ours. A rebuild of the public source gives the same app. · [Build recipe](https://recipe.example) · IPFS hash: bafybeigduniojgqrz7e4vntsgmovdli3oi7a2pnzzvz2gfxlvj3yqwk75a\n- **Mirror app** (Leaks more): Reads every note through a hosted indexer. Fix: Scan notes locally. · [Source (checked 2026-10-22)](https://mirror.example)\n\n[How we pick the reference](https://ethbeat.org/publications/privacy-methodology#reference-app)',
       )
     })
 
@@ -320,6 +394,18 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         '**Sources**\n\n- [1 ETH pool](https://ethbeat.org/privacy/projects/tornado-cash#Pool_1_ETH)\n- [Withdrawal circuit](https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom)',
       )
     })
+  })
+
+  it('lists the window of each exit channel with its sentence', () => {
+    expect(
+      getSection(renderPrivacyProjectMarkdown(ENTRY), 'Exit window'),
+    ).toInclude(
+      [
+        '- **Onchain:** Infinite (sentiment: good). The pools are immutable.',
+        '- **App:** Infinite (sentiment: good). The release loads by its hash.',
+        '- **Servers:** Infinite (sentiment: good). Relayers cannot change the recipient.',
+      ].join('\n'),
+    )
   })
 
   it('tabulates assets with every bucket expanded and a total row', () => {
@@ -589,6 +675,30 @@ const REFERENCE_APP: PrivacyReferenceApp = {
   ],
 }
 
+const EXIT_WINDOW: PrivacyExitWindow = {
+  value: 'Infinite',
+  sentiment: 'good',
+  description: 'The pools are immutable.',
+  channels: {
+    onchain: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'The pools are immutable.',
+    },
+    app: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'The release loads by its hash.',
+    },
+    servers: {
+      value: 'Infinite',
+      sentiment: 'good',
+      description: 'Relayers cannot change the recipient.',
+    },
+  },
+  walkawayTest: { passed: true },
+}
+
 const SECTIONS: ProjectDetailsSection[] = [
   {
     type: 'PrivacyAdversariesSection',
@@ -641,6 +751,10 @@ const SECTIONS: ProjectDetailsSection[] = [
       content: 'Users can lose privacy if they reuse addresses.',
     },
   },
+  {
+    type: 'PrivacyExitWindowSection',
+    props: { id: 'exit-window', title: 'Exit window', exitWindow: EXIT_WINDOW },
+  },
 ]
 
 const ENTRY: ProjectPrivacyEntry = {
@@ -672,12 +786,7 @@ const ENTRY: ProjectPrivacyEntry = {
     { id: 'bsc', name: 'BNB Smart Chain', iconUrl: '/icons/bsc.png' },
   ],
   scalingProjects: [],
-  exitWindow: {
-    value: 'Infinite',
-    sentiment: 'good',
-    description: 'The pools are immutable.',
-    walkawayTest: { passed: true },
-  },
+  exitWindow: EXIT_WINDOW,
   trustedSetup: {
     value: '1,114 participants',
     sentiment: 'good',
@@ -695,6 +804,24 @@ const ENTRY: ProjectPrivacyEntry = {
     totalValueLockedUsd: 412_000_000,
     totalValueLockedChange7d: 0.015,
     deposits: { total: 98_000, last7d: 120, change7d: -0.03, last30d: 540 },
+    anonymitySet: {
+      status: 'available',
+      value: 652,
+      syncingLabels: [],
+      series: {
+        id: '0.1-eth:100000000000000000',
+        projectId: 'tornado-cash',
+        bucketId: '0.1-eth',
+        label: '0.1 ETH',
+        compactLabel: '0.1 ETH',
+        headlineLabel: '0.1 ETH',
+        description: 'Unique depositors in the 0.1 ETH bucket.',
+        steps: ['Deposit 0.1 ETH.'],
+        minimumAmount: '100000000000000000',
+        sinceTimestamp: 0,
+      },
+    },
+    anonymitySetType: 'deposits',
     relayerStat: { kind: 'activeRelayers', value: 7 },
   },
   isUnderReview: false,

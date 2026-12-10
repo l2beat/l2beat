@@ -1,6 +1,6 @@
 {
   "name": "robinhood",
-  "timestamp": 1795457402,
+  "timestamp": 1796161680,
   "configHash": "0xdc61ac84c783683984f612570000ec29f7781947faca60499b14c2797070668d",
   "entries": [
     {
@@ -39,6 +39,7 @@
           "eth:0x026F0df4b04a258207337fBB05790F0E1283e526",
           "eth:0x9b6488FBa4ed8fD4840F37345311eCCA1B09740C"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x44661a22a3662f06d77a5fade029a235f6a8d31026cca7a3b80851ec8302401a",
         "getChainId": 1,
@@ -151,6 +152,7 @@
           "eth:0x2584fd737d35bE395aa979b18602d0dE65f38b2c",
           "eth:0xb89C85BE593e6A8f7e35AC481b5F75Fc4036f31c"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xb4fe12723c9123d9068caf0ac1146fd27b9b2b376d366f0e4ae93814a4e7f69b",
         "getChainId": 1,
@@ -200,6 +202,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "eth:0x0000000000000000000000000000000000000000",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -217,7 +220,7 @@
         ],
         "inbox": "eth:0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D",
         "isPostBoLD": true,
-        "latestConfirmed": "0x812b21485f930f8e008670ab15acb1d6ec83934c35f16b6fad797cbef117a9c9",
+        "latestConfirmed": "0xba57df9e9ef155d9164e9ab5f13379dee12c5af6303dc6c753aaa7e00110edf4",
         "loserStakeEscrow": "eth:0x1F3Bdec08A161Ca9e5480feF33A3B2278c2931C5",
         "minimumAssertionPeriod": 75,
         "outbox": "eth:0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9",
@@ -647,6 +650,7 @@
           "eth:0x2584fd737d35bE395aa979b18602d0dE65f38b2c",
           "eth:0xe94aCAa305ce4DF3862585AD0B8Ed05C8C808d6A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 7,
         "domainSeparator": "0xa22e502d36eac513510d671dd9bd2ca8bdf9e6216c3e5a7b99352c8bf4d38230",
         "getChainId": 1,
@@ -760,8 +764,9 @@
             ["eth:0xb015D78fb9B890e96FD3E23819b2C8D9fffA3cC5"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
-        "batchCount": 410717,
+        "batchCount": 423798,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
         "batchPosters": ["eth:0xDaa526086787d9DEbE1D7F3FFdb1fE50cf8687F4"],
         "bridge": "eth:0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3",
@@ -800,7 +805,7 @@
         "rollup": "eth:0x23A19d23e89166adedbDcB432518AB01e4272D94",
         "sequencerVersion": "0x00",
         "setIsBatchPosterCount": 1,
-        "totalDelayedMessagesRead": 465887,
+        "totalDelayedMessagesRead": 480640,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
         "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
       },
@@ -849,6 +854,7 @@
           "eth:0xC9514ec78905505B4b3947E586bAeEb88E459353",
           "eth:0xe94aCAa305ce4DF3862585AD0B8Ed05C8C808d6A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x3a996bcb938a02caa12bbb8659f1c0121d07223fa28260c7c795096c545128d0",
         "getChainId": 1,
@@ -879,7 +885,7 @@
         "decimals": 18,
         "name": "Wrapped Ether",
         "symbol": "WETH",
-        "totalSupply": "2183596917792377606791102"
+        "totalSupply": "2343962238663937777456460"
       },
       "implementationNames": {
         "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": "WETH9"
@@ -986,7 +992,7 @@
           "eth:0xc34f4907822d1cDC6aE3038Be22e6f12DEa35bd4"
         ],
         "allowedOutboxList": ["eth:0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9"],
-        "delayedMessageCount": 465904,
+        "delayedMessageCount": 480650,
         "inboxHistory": [
           "eth:0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D",
           "eth:0xc34f4907822d1cDC6aE3038Be22e6f12DEa35bd4"
@@ -994,8 +1000,8 @@
         "outboxHistory": ["eth:0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9"],
         "rollup": "eth:0x23A19d23e89166adedbDcB432518AB01e4272D94",
         "sequencerInbox": "eth:0xBd0D173EEb87D57A09521c24388a12789F33ba96",
-        "sequencerMessageCount": 410717,
-        "sequencerReportedSubMessageCount": 121608792
+        "sequencerMessageCount": 423798,
+        "sequencerReportedSubMessageCount": 127663356
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -1040,6 +1046,7 @@
       "sinceBlock": 24248449,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
         "customDAValidator": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
@@ -1238,7 +1245,7 @@
       "sinceBlock": 0,
       "values": {
         "$immutable": true,
-        "filteredTransactionsAdded": 6234,
+        "filteredTransactionsAdded": 6275,
         "filteredTransactionsDeleted": 0,
         "transactionFilterers": [
           "robinhood:0xebDc18A1F5C42fC25552eA233fAcf4054DF224b7"
@@ -2835,7 +2842,7 @@
     "orbitstack/SequencerInbox": "0x242c266139c0b675ee453744a901bca264036da90f68204820c26babc7888e1f",
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
-  "usedBlockNumbers": { "ethereum": 26479534, "robinhood": 121609237 },
+  "usedBlockNumbers": { "ethereum": 26538050, "robinhood": 127663676 },
   "permissionsConfigHash": "0x57ef33540bdccbdd0bab5dcf910bed7152e261aff7d19f42a98fa3ca278a43c7",
   "permissions": {
     "eth:0x1232813BDd40aa9d53066A880dE78a4Be70B90FD": {

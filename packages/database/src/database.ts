@@ -1,6 +1,4 @@
-import type { LogConfig } from 'kysely'
-import type { PoolConfig } from 'pg'
-import { DatabaseClient } from './kysely'
+import { DatabaseClient, type DatabaseConfig } from './kysely'
 import { ActivityRepository } from './repositories/ActivityRepository'
 import { AggregatedInteropDeployedTokenRepository } from './repositories/AggregatedInteropDeployedTokenRepository'
 import { AggregatedInteropTokenRepository } from './repositories/AggregatedInteropTokenRepository'
@@ -11,6 +9,8 @@ import { AggregatedLivenessRepository } from './repositories/AggregatedLivenessR
 import { AnomaliesRepository } from './repositories/AnomaliesRepository'
 import { AnomalyStatsRepository } from './repositories/AnomalyStatsRepository'
 import { AppStateRepository } from './repositories/AppStateRepository'
+import { BlobFeeHourlyRepository } from './repositories/BlobFeeHourlyRepository'
+import { BlobFeeRepository } from './repositories/BlobFeeRepository'
 import { BlobsRepository } from './repositories/BlobsRepository'
 import { CropAttestationRepository } from './repositories/CropAttestationRepository'
 import { CurrentPriceRepository } from './repositories/CurrentPriceRepository'
@@ -66,11 +66,12 @@ import { UpdateDiffRepository } from './repositories/UpdateDiffRepository'
 import { UpdateMessageRepository } from './repositories/UpdateMessageRepository'
 import { UpdateMonitorRepository } from './repositories/UpdateMonitorRepository'
 import { UpdateNotifierRepository } from './repositories/UpdateNotifierRepository'
+import { WatchMonitorRepository } from './repositories/WatchMonitorRepository'
 import { getDatabaseStats } from './utils/getDatabaseStats'
 
 export type Database = ReturnType<typeof createDatabase>
 export function createDatabase(
-  config: PoolConfig & { log?: LogConfig; connectionString: string },
+  config: DatabaseConfig & { connectionString: string },
 ) {
   const db = new DatabaseClient({ ...config })
 
@@ -106,6 +107,8 @@ export function createDatabase(
     daBeatStats: new DaBeatStatsRepository(db),
     dataAvailability: new DataAvailabilityRepository(db),
     blobs: new BlobsRepository(db),
+    blobFee: new BlobFeeRepository(db),
+    blobFeeHourly: new BlobFeeHourlyRepository(db),
     liveBlock: new LiveBlockRepository(db),
     liveBlobBatch: new LiveBlobBatchRepository(db),
     // #endregion
@@ -117,6 +120,7 @@ export function createDatabase(
     updateNotifier: new UpdateNotifierRepository(db),
     updateMessage: new UpdateMessageRepository(db),
     flatSources: new FlatSourcesRepository(db),
+    watchMonitor: new WatchMonitorRepository(db),
     // #endregion
 
     // #region CROPS

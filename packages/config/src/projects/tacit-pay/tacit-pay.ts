@@ -10,6 +10,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -244,12 +245,26 @@ export const tacitPay: BaseProject = {
         },
       ],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The pool, its router and verifier are immutable and cannot be paused, so users can always withdraw with a valid proof.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The pool, its router and verifier are immutable and cannot be paused, and anyone can submit a proof.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'The page in the pinned contract cannot change, while the anon.wei name can point elsewhere after a 1-day vote.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "The relay cannot change recipient, amount or fee, which the user's spend signature binds.",
+        },
+      },
       walkawayTest: { passed: true },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.full,
       description:
@@ -270,7 +285,7 @@ export const tacitPay: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'Anyone can deposit, transfer and withdraw. Any account can submit a proof, and the proof fixes its recipient, amount and fee.',
         CROP_NOTES.passesWalkawayTest(
           'the app lives on Ethereum, the proving files in the public repository, and users can send their own spends.',
@@ -297,7 +312,7 @@ export const tacitPay: BaseProject = {
         'Privacy is unconditional: nothing screens users, only the user holds viewing keys, and proofs are made on the device.',
       ],
       missing: [
-        'About 50 wallets have deposited, apart from wallets that only send funds back to themselves, so timing and amounts can pair the two ends.',
+        "anon.wei's transactions differ in shape from other apps', so its withdrawals hide among its own deposits and sweeps, from fewer than 1,000 wallets, and timing and amounts can pair the two ends.",
         "Tacit's relay, the default, sees the recipient of every exit with the user's IP.",
       ],
     },

@@ -331,6 +331,27 @@ describeDatabase(TokenValueRepository.name, (db) => {
     it('returns nothing without targets', async () => {
       expect(await repository.getAtOrBefore([])).toEqual([])
     })
+
+    it('skips zero-value records when nonZeroOnly is true', async () => {
+      await repository.upsertMany([
+        tokenValue('b', 'ethereum', UnixTime(150), 0, 0, 0, 0, 10),
+        tokenValue('z', 'ethereum', UnixTime(100), 0, 0, 0, 0, 10),
+      ])
+
+      const result = await repository.getAtOrBefore(
+        [
+          { projectId: 'ethereum', tokenId: 'a', timestamp: UnixTime(170) },
+          { projectId: 'ethereum', tokenId: 'b', timestamp: UnixTime(170) },
+          { projectId: 'ethereum', tokenId: 'z', timestamp: UnixTime(170) },
+        ],
+        { nonZeroOnly: true },
+      )
+
+      expect(result).toEqualUnsorted([
+        tokenValue('a', 'ethereum', UnixTime(150), 5, 5000, 4000, 2500, 10),
+        tokenValue('b', 'ethereum', UnixTime(100), 2, 2000, 1600, 1000, 10),
+      ])
+    })
   })
 
   describe(TokenValueRepository.prototype.getByProjectAtOrBefore.name, () => {
@@ -2466,6 +2487,56 @@ describeDatabase(TokenValueRepository.name, (db) => {
       })
     },
   )
+
+  describe('summed totals', () => {
+    const metadataRepository = db.tvsTokenMetadata
+
+    afterEach(async () => {
+      await metadataRepository.deleteAll()
+    })
+
+    it('keeps a small token next to a large one', async () => {
+      await metadataRepository.insertMany([
+        {
+          projectId: 'arbitrum',
+          tokenId: 'a',
+          source: 'canonical',
+          category: 'stablecoin',
+          isAssociated: false,
+        },
+        {
+          projectId: 'arbitrum',
+          tokenId: 'b',
+          source: 'native',
+          category: 'other',
+          isAssociated: false,
+        },
+      ])
+      // Both fit a `real` exactly, but their float4 sum drops the 1000:
+      // at 2^36 the next float4 is 8192 away.
+      const large = 2 ** 36
+      await repository.upsertMany([
+        tokenValue('a', 'arbitrum', UnixTime(100), 1, large, large, large, 1),
+        tokenValue('b', 'arbitrum', UnixTime(100), 1, 1000, 1000, 1000, 1),
+      ])
+
+      const [result] = await repository.getSummedByTimestampByProjects(
+        ['arbitrum'],
+        null,
+        null,
+        {
+          forSummary: true,
+          excludeAssociatedTokens: false,
+          excludeRwaRestrictedTokens: false,
+        },
+      )
+
+      expect(result?.value).toEqual(large + 1000)
+      expect(result?.value).toEqual(
+        (result?.canonical ?? 0) + (result?.native ?? 0),
+      )
+    })
+  })
 
   afterEach(async () => {
     await repository.deleteAll()

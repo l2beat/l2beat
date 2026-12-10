@@ -22,6 +22,8 @@ interface Config {
   logger?: Logger
   enabled?: boolean
   promiseTimeout?: number
+  /** Wraps stale-while-revalidate refreshes, which no caller waits on. */
+  runInBackground?: <T>(fn: () => Promise<T>) => Promise<T>
 }
 
 interface Options {
@@ -36,6 +38,7 @@ export class InMemoryCache {
   private enabled
   private promiseTimeout
   private logger
+  private runInBackground: <T>(fn: () => Promise<T>) => Promise<T>
   private lastSweptAt = 0
   private inFlight = new Map<
     string,
@@ -46,6 +49,7 @@ export class InMemoryCache {
     this.logger = config.logger
     this.enabled = config?.enabled ?? true
     this.promiseTimeout = config?.promiseTimeout ?? PROMISE_TIMEOUT
+    this.runInBackground = config.runInBackground ?? ((fn) => fn())
   }
 
   async get<T>(options: Options, fallback: () => Promise<T>): Promise<T> {
@@ -74,7 +78,9 @@ export class InMemoryCache {
       result.timestamp + options.ttl + options.staleWhileRevalidate > now
     ) {
       this.logger?.info('Cache stale', { key })
-      void this.revalidateInBackground(key, options, fallback)
+      void this.runInBackground(() =>
+        this.revalidateInBackground(key, options, fallback),
+      )
       return result.result as T
     }
 

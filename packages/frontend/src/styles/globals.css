@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 
 @import "./markdown.css" layer(base);
 @import "./article.css" layer(base);
@@ -136,11 +137,22 @@
   --chart-teal: #2ec4b6;
   --chart-orange: #f98a24;
   --chart-yellow-lime: #d6db5b;
+  /* No green or red: they read as good and bad. */
+  --chart-deposits: #2a5bd8;
+  --chart-withdrawals: #d9720b;
 
   --chart-stacked-pink: #ff8fb0;
   --chart-stacked-yellow: #ffc300;
   --chart-stacked-purple: #9576d1;
   --chart-stacked-blue: #3385ff;
+
+  /* Cost of exit bands, cheapest first: the rosette's good, warning and bad
+     fills (green-300, yellow-200, orange-600) with a step between each. */
+  --chart-exit-1: #4eab58;
+  --chart-exit-2: color-mix(in oklch, var(--chart-exit-1), var(--chart-exit-3));
+  --chart-exit-3: #ffc107;
+  --chart-exit-4: #ff8b36;
+  --chart-exit-5: #f94a24;
 }
 
 .dark {
@@ -187,11 +199,15 @@
   --chart-fuchsia: #a65ec4;
   --chart-lime: #61ff12;
   --chart-sky: #66ccff;
+  --chart-deposits: #3387ff;
+  --chart-withdrawals: #f98a24;
 
   --chart-stacked-pink: #ff8fb0;
   --chart-stacked-yellow: #ffc300;
   --chart-stacked-purple: #9576d1;
   --chart-stacked-blue: #3385ff;
+
+  --chart-exit-1: #50e35f;
 }
 
 /* The home page's theme: the colours of the social post designs. Ink text,
@@ -685,9 +701,11 @@
   --color-garden-soil: var(--garden-soil);
   --color-plot-canvas: var(--plot-canvas);
   --color-garden-sun: var(--garden-sun);
+  --color-garden-sunset: var(--garden-sunset);
   --color-garden-bloom: var(--garden-bloom);
   --color-garden-bloom-ring: var(--garden-bloom-ring);
   --color-garden-moon: var(--garden-moon);
+  --color-garden-eclipse: var(--garden-eclipse);
   --color-garden-sky: var(--garden-sky);
   --color-garden-sprout: var(--garden-sprout);
 }
@@ -1066,9 +1084,11 @@ html:active-view-transition-type(pin) {
   --garden-soil: #cfc4b0;
   --plot-canvas: #fdf1de;
   --garden-sun: #ffd54a;
+  --garden-sunset: #f5943a;
   --garden-bloom: var(--garden-sun);
   --garden-bloom-ring: transparent;
   --garden-moon: #f1ecd2;
+  --garden-eclipse: #e07a5f;
   --garden-sky: #eaf4e6;
   --garden-sprout: #7fae6a;
   /* The backdrops' bottom layers, far then near. Translucent, so they tint
@@ -1277,6 +1297,277 @@ html:active-view-transition-type(pin) {
   }
 }
 
+@keyframes garden-moon-boing {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  22% {
+    transform: scale(0.88, 1.1) rotate(-14deg);
+  }
+  52% {
+    transform: scale(1.1, 0.94) rotate(8deg);
+  }
+  78% {
+    transform: scale(0.98, 1.02) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-moon-pop {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  25% {
+    transform: scale(0.84) rotate(-8deg);
+  }
+  60% {
+    transform: scale(1.16) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-moon-eclipse {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  20% {
+    transform: scale(1.14) rotate(4deg);
+  }
+  45% {
+    transform: scale(0.94) rotate(-4deg);
+  }
+  75% {
+    transform: scale(1.04) rotate(1.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-moon-flip {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  30% {
+    transform: scale(1.14) rotate(135deg);
+  }
+  75% {
+    transform: scale(0.95) rotate(374deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes garden-moon-sparkle {
+  0% {
+    transform: translate(0, 0) scale(0) rotate(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  65% {
+    transform: translate(var(--sparkle-x), var(--sparkle-y)) scale(1)
+      rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+        calc(var(--sparkle-x) * 1.25),
+        calc(var(--sparkle-y) * 1.25)
+      )
+      scale(0) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes garden-moon-diamond {
+  0%,
+  100% {
+    transform: scale(0.88) rotate(0);
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes garden-shooting-star {
+  0% {
+    transform: rotate(var(--star-angle)) translateX(0) scaleX(0.35);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(var(--star-angle)) translateX(var(--star-travel))
+      scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes garden-star-twinkle-a {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(2.4);
+    opacity: 1;
+  }
+}
+
+@keyframes garden-star-twinkle-b {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(2.4);
+    opacity: 1;
+  }
+}
+
+@keyframes garden-sun-boing {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  24% {
+    transform: scale(1.12, 0.9) rotate(14deg);
+  }
+  56% {
+    transform: scale(0.94, 1.08) rotate(-7deg);
+  }
+  80% {
+    transform: scale(1.02, 0.98) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-sun-pop {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  25% {
+    transform: scale(0.86) rotate(-10deg);
+  }
+  62% {
+    transform: scale(1.15) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-sun-cloud {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  58% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes garden-sun-flip {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  32% {
+    transform: scale(1.14) rotate(140deg);
+  }
+  76% {
+    transform: scale(0.95) rotate(372deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+@keyframes garden-day-drift {
+  0% {
+    transform: translate(0, 0) scale(0.82);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--drift-x), var(--drift-y)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes garden-bird-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+
+@keyframes garden-raindrop {
+  0% {
+    transform: rotate(20deg) translateY(0) scaleY(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(20deg) translateY(var(--drop-travel)) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes garden-petal-drift {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate(
+        calc(var(--drift-x) * 0.6),
+        calc(var(--drift-y) * 0.65)
+      )
+      rotate(140deg) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(260deg)
+      scale(0.6);
+    opacity: 0;
+  }
+}
+
 /* The plants animate from inline styles, so reduced motion swaps the keyframes
    themselves: entrances become fades, the idles hold still, the ghost holds its
    mid-pulse opacity and the pollen (only ever visible mid-float) stays hidden. */
@@ -1321,6 +1612,11 @@ html:active-view-transition-type(pin) {
       transform: none;
     }
   }
+  @keyframes garden-spin {
+    to {
+      transform: none;
+    }
+  }
   @keyframes garden-float {
     from,
     to {
@@ -1331,6 +1627,96 @@ html:active-view-transition-type(pin) {
     from,
     to {
       opacity: 0.66;
+    }
+  }
+  @keyframes garden-moon-boing {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-moon-pop {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-moon-eclipse {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-moon-flip {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-moon-diamond {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-moon-sparkle {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes garden-shooting-star {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes garden-star-twinkle-a {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-star-twinkle-b {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-sun-boing {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-sun-pop {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-sun-cloud {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-sun-flip {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-bird-flap {
+    to {
+      transform: none;
+    }
+  }
+  @keyframes garden-day-drift {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes garden-raindrop {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes garden-petal-drift {
+    from,
+    to {
+      opacity: 0;
     }
   }
 }

@@ -8,6 +8,7 @@ import {
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -374,8 +375,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_8nxK5TFwZggVq61MJ5AzJorbdsYe',
-      checked: '2026-11-11',
+      build: 'dpl_6KjdoNq4WWiQ8Z7BZ9x3sxNRD1px',
+      checked: '2026-12-02',
       checkedApps: [
         {
           name: 'Zerion',
@@ -396,15 +397,6 @@ export const zamaCw: BaseProject = {
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
           checked: '2026-10-27',
         },
-        {
-          name: 'Zama SDK example app',
-          icon: 'zama-confidential-tokens',
-          finding:
-            'On mainnet the user has to run it themselves, with their own Zama API key, which Zama reviews and bills, or their own relayer.',
-          fix: "Host a mainnet instance, so its relayer key is the host's and not the user's.",
-          source:
-            'https://github.com/zama-ai/sdk/blob/c908f7709007fd501fa0afb50c43bbeabbc96266/examples/react-wagmi/README.md?plain=1#L66-L73',
-        },
       ],
     },
     trackedOn: ['ethereum'],
@@ -414,19 +406,31 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        "Zama's governance multisigs can upgrade every contract instantly.",
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
+        },
+      },
       walkawayTest: {
         passed: false,
         reason: `Every unwrap needs a decryption signed by ${kmsThreshold} of ${kmsSignerCount} KMS operators, and every input needs ${coprocessorThreshold} of ${coprocessorSignerCount} coprocessors.`,
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The contracts, the SDK and the coprocessor source are public. The source of the KMS nodes and of Zama's app is not.",
+      description: "Zama's app is closed source.",
     },
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,

@@ -11,6 +11,11 @@ import { rangeToDays } from '~/utils/range/rangeToDays'
 export const TvsChartByProjectsParams = v.object({
   projectIds: v.array(v.string()),
   range: ChartRange,
+  /**
+   * Whether value that another project also holds counts once, so it can add up
+   * to a site-wide total. By default only when there is more than one project.
+   */
+  forSummary: v.boolean().optional(),
 })
 
 export type TvsChartByProjectsParams = v.infer<typeof TvsChartByProjectsParams>
@@ -23,6 +28,7 @@ export interface TvsChartByProjectsResponse {
 export async function getTvsChartByProjects({
   projectIds,
   range: requestedRange,
+  forSummary = projectIds.length !== 1,
 }: TvsChartByProjectsParams): Promise<TvsChartByProjectsResponse> {
   const range = pinTvsRange(requestedRange)
   if (projectIds.length === 0) {
@@ -34,7 +40,6 @@ export async function getTvsChartByProjects({
   }
 
   const db = getDb()
-  const forSummary = projectIds.length !== 1
 
   const [records, firstTimestamp] = await Promise.all([
     db.tvsTokenValue.getSummedByProjectForRanges(projectIds, [range], {

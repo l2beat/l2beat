@@ -1,4 +1,8 @@
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
+import {
+  DatabaseSync,
+  type SQLInputValue,
+  type StatementSync,
+} from 'node:sqlite'
 import {
   type AssetId,
   assertUnreachable,
@@ -61,6 +65,7 @@ const schema = {
 
   tvsInfo: 'TEXT',
   tvsConfig: 'TEXT',
+  tvsTokenAddresses: 'TEXT',
   activityConfig: 'TEXT',
   livenessInfo: 'TEXT',
   livenessConfig: 'TEXT',
@@ -81,13 +86,40 @@ const schema = {
   hasTestnet: 'BOOLEAN',
 } satisfies Schema<BaseProject>
 
+const BASIC_KEY_SET = new Set<string>(BASIC_KEYS)
+const SCHEMA_KEYS = Object.keys(schema) as (keyof BaseProject)[]
+const SCHEMA_COLUMN_KINDS = SCHEMA_KEYS.map((key) => {
+  if (BASIC_KEY_SET.has(key)) {
+    return 'basic' as const
+  }
+  const type = schema[key]
+  switch (type) {
+    case 'TEXT PRIMARY KEY':
+    case 'TEXT':
+    case 'TEXT NOT NULL':
+      return 'json' as const
+    case 'INTEGER':
+    case 'INTEGER NOT NULL':
+    case 'BOOLEAN':
+      return 'number' as const
+    default:
+      assertUnreachable(type)
+  }
+})
+const INSERT_PROJECT_SQL = `INSERT INTO projects(${SCHEMA_KEYS.join(', ')}) VALUES(${SCHEMA_KEYS.map(() => '?').join(', ')})`
+const INSERT_TOKEN_SQL = 'INSERT INTO tokens(id, data) VALUES(?, ?)'
+
 export class ProjectDatabase {
   private readonly db: DatabaseSync
+  private insertProjectStmt: StatementSync | undefined
+  private insertTokenStmt: StatementSync | undefined
+
   constructor(path: string) {
     this.db = new DatabaseSync(path, { timeout: 1000 })
   }
 
   init() {
+    this.db.exec('PRAGMA synchronous = OFF; PRAGMA journal_mode = MEMORY;')
     const entries = Object.entries(schema)
       .map(([name, type]) => `${name} ${type}`)
       .join(',\n')
@@ -116,12 +148,22 @@ export class ProjectDatabase {
   }
 
   saveProject(project: BaseProject) {
-    const keys = Object.keys(schema) as (keyof BaseProject)[]
-    const valueKeys = keys.map((_) => '?')
-    this.query(
-      `INSERT INTO projects(${keys.join(', ')}) VALUES(${valueKeys.join(', ')})`,
-      keys.map((k) => toSqliteValue(k, project[k])),
-    )
+    this.insertProjectStmt ??= this.db.prepare(INSERT_PROJECT_SQL)
+    const values = new Array<SQLInputValue>(SCHEMA_KEYS.length)
+    for (let i = 0; i < SCHEMA_KEYS.length; i++) {
+      const key = SCHEMA_KEYS[i]
+      const kind = SCHEMA_COLUMN_KINDS[i]
+      if (kind === 'basic') {
+        values[i] = (project[key] ?? null) as SQLInputValue
+      } else if (kind === 'json') {
+        const value = project[key]
+        values[i] = value !== undefined ? JSON.stringify(value) : null
+      } else {
+        const value = project[key]
+        values[i] = value !== undefined ? Number(value) : null
+      }
+    }
+    this.insertProjectStmt.run(...values)
   }
 
   getProject(query: {
@@ -191,10 +233,8 @@ export class ProjectDatabase {
   }
 
   saveToken(token: LegacyToken) {
-    this.query('INSERT INTO tokens(id, data) VALUES(?, ?)', [
-      token.id,
-      JSON.stringify(token),
-    ])
+    this.insertTokenStmt ??= this.db.prepare(INSERT_TOKEN_SQL)
+    this.insertTokenStmt.run(token.id, JSON.stringify(token))
   }
 
   getToken(id: AssetId): LegacyToken | undefined {
@@ -217,27 +257,8 @@ export class ProjectDatabase {
   }
 }
 
-function toSqliteValue(key: keyof BaseProject, value: unknown) {
-  if (BASIC_KEYS.includes(key)) {
-    return value ?? null
-  }
-  const type = schema[key]
-  switch (type) {
-    case 'TEXT PRIMARY KEY':
-    case 'TEXT':
-    case 'TEXT NOT NULL':
-      return value !== undefined ? JSON.stringify(value) : null
-    case 'INTEGER':
-    case 'INTEGER NOT NULL':
-    case 'BOOLEAN':
-      return value !== undefined ? Number(value) : null
-    default:
-      assertUnreachable(type)
-  }
-}
-
 function fromSqliteValue(key: keyof BaseProject, value: unknown): unknown {
-  if (BASIC_KEYS.includes(key)) {
+  if (BASIC_KEY_SET.has(key)) {
     return value ?? undefined
   }
   const type = schema[key]

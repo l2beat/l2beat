@@ -1,3 +1,4 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ApiProjectChain, ApiProjectContract } from '../../../api/types'
 import {
@@ -169,7 +170,7 @@ function sourcesFor(contracts: ApiProjectContract[]): SearchSources {
       eoas: [
         {
           type: 'EOA',
-          address: `eth:${OWNER}`,
+          address: ChainSpecificAddress(`eth:${OWNER}`),
           roles: ['Challenger'],
           referencedBy: [],
           isReachable: true,
@@ -207,7 +208,7 @@ function contract(
   return {
     name,
     type: 'Contract',
-    address: `eth:${address}`,
+    address: ChainSpecificAddress(`eth:${address}`),
     chain: 'ethereum',
     roles: [],
     referencedBy: [],

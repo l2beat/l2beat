@@ -2,6 +2,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -127,20 +128,34 @@ export const moneroCakeWallet: BaseProject = {
       description:
         'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.none,
-      description:
-        'Funds in transit sit with the swap service, which can steal them.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "Cake builds the APK that holds the user's seed, and it does not rebuild from the source.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Deposit and payout both depend on the swap service. If it stops, funds in transit are lost or refunded at its discretion.',
       },
-    },
+    }),
     reproducibility: {
       ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source. The swap services run closed systems.',
+        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,

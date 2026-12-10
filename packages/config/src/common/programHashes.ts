@@ -147,6 +147,22 @@ Verify:
 5. From the repo root run \`cargo run --release --bin config\` to print the Ethereum DA range verification key hash and aggregation verification key hash.
 `
 
+const CELO_OP_SUCCINCT_V220_STEPS = `
+Prepare:
+
+1. Install sp1 toolchain version \`v6.10.0\`: \`curl -L https://sp1up.succinct.xyz/ | bash\`, then \`sp1up -v v6.10.0\`.
+2. Install docker https://docs.docker.com/get-started/get-docker/.
+3. Install \`clang\` / \`libclang\`, \`make\` and Go, required by the host-side vkey printing command.
+
+Verify:
+
+1. Checkout the correct tag in [celo-org/op-succinct](https://github.com/celo-org/op-succinct) repo: \`git checkout celo/v2.2.0\`. Commit hash should be \`0da183b0d69207af19cfb2214554d53be1c9b5f2\`.
+2. Make sure docker is running: \`docker ps\`.
+3. Reproducibly rebuild the EigenDA range ELF from source: from \`programs/range/eigenda\` run \`cargo prove build --elf-name eigenda-range-elf-embedded --docker --tag v6.10.0 --output-directory ../../../elf\`. Its SHA-256 should be \`0fb3b74c2bbe4d5b2d2f9bb6062c1a05283d8d7a4bbfe648f406dc13ddfbadd6\`, the same as the ELF committed in the release.
+4. Reproducibly rebuild the aggregation ELF from source: from \`programs/aggregation\` run \`cargo prove build --elf-name aggregation-elf --docker --tag v6.10.0 --output-directory ../../elf\`. Its SHA-256 should be \`39c255f50f0e91f5199347c3549df4b292793d8d669f9c55c5b3b91a3b38a9fd\`, the same as the ELF committed in the release.
+5. From the repo root run \`cargo run --bin config --release --features eigenda\` to print the range verification key hash and the aggregation verification key hash.
+`
+
 const PESSIMISTIC_PROG = (version: string) => ({
   title: `Pessimistic program of agglayer ${version}`,
   description:
@@ -474,6 +490,20 @@ Verify:
 3. Reproducibly rebuild the program ELF from source: from \`programs/range/eigenda\` run \`cargo prove build --elf-name eigenda-range-elf-embedded --docker --tag v6.1.0 --output-directory ../../../elf\`. The rebuilt ELF is byte-identical to the one committed in the release.
 4. From the \`op-succinct\` dir run \`cargo run --bin config --release --features eigenda\` to print the verification key hashes.
     `,
+  },
+  '0x006e44fdc80f40316d3ac6d7b09a8675996a9f54c18fd1d290c5026d86544850': {
+    ...OP_SUCCINCT_FDP_AGG_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/aggregation',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
+  },
+  '0x543e17e82c4bf2064558a6c56d7e373e6fcb824900c9816d53272ca32b321746': {
+    ...OP_SUCCINCT_FDP_RANGE_EIGENDA('v2.2.0'),
+    programUrl:
+      'https://github.com/celo-org/op-succinct/tree/celo/v2.2.0/programs/range/eigenda',
+    verificationStatus: 'successful',
+    verificationSteps: CELO_OP_SUCCINCT_V220_STEPS,
   },
   '0x0061b26157718f96a20ea50c52a485dea3b6967139328dc7e07fece56f557bda': {
     ...OP_SUCCINCT_FDP_AGG_EIGENDA('v3.4.1-rise.7'), // Rise
@@ -2192,6 +2222,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
         'common/programHashes/2571508110958925737463010241874806654058743535666147712534445437599630018294.md',
       ),
     },
+  '2154850070971689496993993857683666895385615703841223453237288966161254412130':
+    {
+      ...SHARP_AGG('stwo'),
+      verificationStatus: 'notVerified',
+    },
   '1701025211190912681772481128523426351562426117847395998223683709327746845867':
     {
       ...SHARP_AGG('stwo'),
@@ -2267,6 +2302,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       verificationSteps: readMarkdown(
         'common/programHashes/2733003247060056328192560178934419513655729851806095615814023997114795707702.md',
       ),
+    },
+  '1126902664320542508177912213368247992055704214727318109842834788788517774212':
+    {
+      ...STARKNET_OS,
+      verificationStatus: 'notVerified',
     },
   '918745833886511857768061986591752808672496300091957204265383861063635175685':
     {

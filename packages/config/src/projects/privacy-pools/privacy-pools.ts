@@ -10,6 +10,7 @@ import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnony
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 import {
+  definePrivacyExitWindow,
   PRIVACY_EXIT_WINDOW,
   PRIVACY_REPRODUCIBILITY,
 } from '../../common/privacySummaryValues'
@@ -219,6 +220,24 @@ export const privacyPools: BaseProject = {
           source:
             'https://github.com/microprivacy/moneysurfer/blob/36c0e82e3a6bd5c452806f9b32786208fb8aad55/src/v1/chain.ts#L458-L495',
         },
+        {
+          name: 'kohaku-cli',
+          icon: 'kohaku-cli',
+          finding:
+            'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
+          fix: 'Offer the relayers v1.privacypools.com uses as a withdrawal path.',
+          source:
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L251-L255',
+        },
+        {
+          name: 'Ambire extension',
+          icon: 'ambire',
+          finding:
+            "By default, Ambire's RPC gets the depositing account and each recipient as it is typed, so it can link deposit and withdrawal.",
+          fix: 'Give the private account a session of its own that loads no public account, as the recovery phrase sign-in on v1.privacypools.com does.',
+          source:
+            'https://github.com/AmbireTech/extension/blob/93b1edbf05aee3c797aefcd469dd2f6cee528030/src/common/hooks/useReverseLookup/useReverseLookup.tsx#L33-L57',
+        },
       ],
     },
     trackedOn: ['ethereum'],
@@ -235,20 +254,34 @@ export const privacyPools: BaseProject = {
         },
       ],
     },
-    exitWindow: {
-      ...PRIVACY_EXIT_WINDOW.infinite,
-      description:
-        'The depositing address can always ragequit its funds from the immutable pools, without the Entrypoint or the ASP. A ragequit is public.',
+    exitWindow: definePrivacyExitWindow({
+      channels: {
+        onchain: {
+          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          description:
+            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
+        },
+        app: {
+          ...PRIVACY_EXIT_WINDOW.none,
+          description:
+            "0xbow serves the app anew at each visit, and the app derives the user's recovery phrase.",
+        },
+        servers: {
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description:
+            'Relayers cannot change recipient or fee, which the proof binds.',
+        },
+      },
       walkawayTest: {
         passed: false,
         reason:
           'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
       },
-    },
+    }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
+      ...PRIVACY_REPRODUCIBILITY.partial,
       description:
-        'The contracts, circuits, SDK, relayer and website are open source and build locally. The ASP service is closed.',
+        'The contracts, circuits, SDK, relayer and website are open source and build locally. The hosted website is not a pinned build, so a user cannot check the code it serves.',
     },
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     adversaries: privacyPoolsAdversaries,

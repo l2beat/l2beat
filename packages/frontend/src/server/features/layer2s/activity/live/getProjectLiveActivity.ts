@@ -9,11 +9,7 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { getLogger } from '~/server/utils/logger'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
-import {
-  LIVE_RANGE_KEYS,
-  LIVE_USUAL_DAYS,
-  type LiveRange,
-} from '~/utils/range/liveRanges'
+import { LIVE_USUAL_DAYS, toLiveLength } from '~/utils/range/liveRanges'
 import {
   getBlockSeconds,
   getLastMinuteRates,
@@ -33,9 +29,10 @@ export const ProjectLiveStatusParams = v.object({ projectId: v.string() })
 
 export const ProjectLiveWindowParams = v.object({
   projectId: v.string(),
-  range: v.enum(LIVE_RANGE_KEYS),
-  /** Where the window ends, excluded. Left out, it follows the newest block */
-  to: v.number().optional(),
+  /** The window's length, read rounded and clamped as `toLiveLength` does */
+  seconds: v.number().check(Number.isFinite),
+  /** Read from the buffer's start, for a window moved through it */
+  whole: v.boolean().optional(),
 })
 export type ProjectLiveWindowParams = v.infer<typeof ProjectLiveWindowParams>
 
@@ -51,12 +48,13 @@ export interface ProjectLiveStatus {
 export interface ProjectLiveWindow {
   /** What was read, `to` excluded */
   window: {
-    range: LiveRange
+    /** Its length */
+    seconds: number
     from: UnixTime
     to: UnixTime
     /** Seconds per bucket */
     bucket: number
-    /** Where the buckets start, a little before `from` */
+    /** Where the buckets start: a little before `from`, or with the buffer */
     readFrom: UnixTime
   }
   /** Those with blocks */
@@ -72,6 +70,9 @@ export interface ProjectLiveWindow {
 
 const cache = new FrontendInMemoryCache('getProjectLiveActivity')
 
+/** A whole buffer is kept longer: the window's own read has its newest buckets */
+const WHOLE_TTL_SECONDS = 30
+
 export function getProjectLiveStatus(
   projectId: string,
 ): Promise<ProjectLiveStatus> {
@@ -83,17 +84,18 @@ export function getProjectLiveStatus(
 export function getProjectLiveWindow(
   params: ProjectLiveWindowParams,
 ): Promise<ProjectLiveWindow> {
+  const seconds = toLiveLength(params.seconds)
   return cache.get(
     {
       key: [
         'project-live-window',
         params.projectId,
-        params.range,
-        params.to?.toString(),
+        seconds.toString(),
+        params.whole ? 'whole' : 'window',
       ],
-      ttl: 2,
+      ttl: params.whole ? WHOLE_TTL_SECONDS : 2,
     },
-    () => readProjectLiveWindow(params),
+    () => readProjectLiveWindow({ ...params, seconds }),
   )
 }
 
@@ -122,8 +124,8 @@ async function readProjectLiveStatus(
 
 async function readProjectLiveWindow({
   projectId,
-  range,
-  to,
+  seconds,
+  whole,
 }: ProjectLiveWindowParams): Promise<ProjectLiveWindow> {
   // not found without stored blocks: the status says so first, and the
   // client leaves the live view on it
@@ -139,10 +141,10 @@ async function readProjectLiveWindow({
 
   const buffer = getLiveBuffer(newest, oldest)
   const window = getLiveWindow(
-    range,
+    seconds,
     buffer,
     getBlockSeconds(latest.map((b) => b.timestamp)),
-    to,
+    whole,
   )
   // from where it is read, as the window following live trails the data
   const firstHour = UnixTime.toStartOf(window.readFrom, 'hour')

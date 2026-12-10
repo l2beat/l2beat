@@ -1,3 +1,168 @@
+Generated with discovered.json: 0xffb4179c9902b0154ac27e6ae3e1c61c6c3885bd
+
+# Diff at Mon, 07 Dec 2026 10:11:24 GMT:
+
+- id: 1866e025
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796160599
+- current timestamp: 1796160599
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796160599 (main branch discovery), not current.
+
+```diff
+    contract DAVerifierECDSA (eth:0x12b2E5606688b0B111D7eb961b24A5BC032B4C0f) [phylax/DAVerifierECDSA] {
+    +++ description: DA verifier that accepts an assertion only if its proof is DA_PROVER's signature of the assertion ID. The assertion's code is not required onchain.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x3A24d388d214514800eDCD34571516848e088285) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PhylaxMultisig (eth:0xa4556B53286206A9B50e65700C4372c9Be62b934) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract DAVerifierECDSA (eth:0xeedd9c29D597B378108483Bd46eaDC65044713f1) [phylax/DAVerifierECDSA] {
+    +++ description: DA verifier that accepts an assertion only if its proof is DA_PROVER's signature of the assertion ID. The assertion's code is not required onchain.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+Generated with discovered.json: 0xca95542b51f8851d7e01627332b7bef01c491905
+
+# Diff at Tue, 01 Dec 2026 21:47:46 GMT:
+
+- id: 0bcbae33
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@d6c708b9586d5375deff170e55b5f84951cadd4d block: 1795615246
+- current timestamp: 1796160599
+
+## Description
+
+- CredibleRegistry: 2 builder EOAs added through the 3-day timelock. Both are unused so far.
+- StateOracle: kpk Demo Fund (test token) registered as an adopter with one assertion. ScenarioProxy's test assertions were all removed. One test adopter and one allowlisted account removed.
+- AdminVerifierWhitelist: kpkWETH, an unverified proxy and three ether.fi Liquid ETH contracts (vault, manager, RolesAuthority) assigned to Phylax-side EOAs. None is registered on the StateOracle. 3 assignments removed.
+
+## Watched changes
+
+```diff
+    contract StateOracle (eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D) [phylax/StateOracle] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 75 blocks later, and a new assertion needs a proof that a registered DA verifier accepts.
+      values.adopterManagers.eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc:
+-        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.adopterManagers.eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328:
++        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
+      values.assertions.eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc.0:
+-        "0x5c052863a39f6926be64ad81a7004c1d7965e1b30886c1e76079818f061f14a6"
+      values.assertions.eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328:
++        ["0xc63eb80c9e89d88eed203d5de8497d02806fd17dbe4e2aa823aee6d4da2733c2"]
++++ severity: MEDIUM
+      values.registrationAllowlist.2:
+-        "eth:0xF31b02F47596AcC7328E9fb04aFc52Fe91Da6071"
+    }
+```
+
+```diff
+    contract AdminVerifierWhitelist (eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130) [phylax/AdminVerifierWhitelist] {
+    +++ description: Admin verifier that approves a manager registration only from the account a whitelist admin assigned to that adopter. Whitelist admins can also exclude an adopter, which blocks assignments until the exclusion's releaser lifts it. Assignments are checked only at registration.
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.0:
+-        {"assertionAdopter":"eth:0x4cbB3297eC90b2811d22Fe1A63B6F93CF03CcA52","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.1:
+-        {"assertionAdopter":"eth:0x18554EEE2c4598905eDab1C6525d11EB085B34Dc","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.4:
+-        {"assertionAdopter":"eth:0xdaA6eB4557F1AABBDEbBfb9A08BA0211C1316B2e","admin":"eth:0xF31b02F47596AcC7328E9fb04aFc52Fe91Da6071"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.9:
++        {"assertionAdopter":"eth:0x23B13ad4F0365f2c18F21a87f1b7B044A8694328","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.10:
++        {"assertionAdopter":"eth:0x74f3a56fed0C4369C6f3242e355b5DB4D9552D7E","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.11:
++        {"assertionAdopter":"eth:0x9396DCbf78fc526bb003665337C5E73b699571EF","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.12:
++        {"assertionAdopter":"eth:0xf0bb20865277aBd641a307eCe5Ee04E79073416C","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.13:
++        {"assertionAdopter":"eth:0xf9f7969C357ce6dfd7973098Ea0D57173592bCCa","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.14:
++        {"assertionAdopter":"eth:0x485Bde66Bb668a51f2372E34e45B1c6226798122","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
+    }
+```
+
+```diff
+    contract CredibleRegistry (eth:0xbac71Fe7a8C78F49Eeb2D33b250988224796AF70) [phylax/CredibleRegistry] {
+    +++ description: Records the last block a whitelisted builder marked as credible. isCredibleBlock() returns true from the marker to the end of that block and in calls with a zero gas price. Changes to the builder set and to the delay are timelocked for at least 3d.
++++ severity: HIGH
+      values.builders.1:
++        "eth:0x275065450ecB7F1b5f6919C4508029fb3Acd6aF4"
++++ severity: HIGH
+      values.builders.2:
++        "eth:0x1A169Cd7f2a7B49FaE36B474Fc53A5AbB14C7E8d"
+    }
+```
+
+Generated with discovered.json: 0xed976f8b989b440df229f0c7ffd4bfb371ad666e
+
+# Diff at Wed, 25 Nov 2026 14:02:31 GMT:
+
+- id: 76671451
+- author: vincfurc (<vincfurc@users.noreply.github.com>)
+- comparing to: main@fcf64173a13adf4dcd3666a3f552a149525334aa block: 1795512257
+- current timestamp: 1795615246
+
+## Description
+
+AdminVerifierWhitelist: a demo token (Aave Demo Cash Receipt) added as an adopter, under the same manager EOA as the Compound Demo Cash Receipt demo.
+
+## Watched changes
+
+```diff
+    contract AdminVerifierWhitelist (eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130) [phylax/AdminVerifierWhitelist] {
+    +++ description: Admin verifier that approves a manager registration only from the account a whitelist admin assigned to that adopter. Whitelist admins can also exclude an adopter, which blocks assignments until the exclusion's releaser lifts it. Assignments are checked only at registration.
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.11:
++        {"assertionAdopter":"eth:0x92777F92ee21BB4ca7901D96d6e942BfA1E5F511","admin":"eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"}
+    }
+```
+
 Generated with discovered.json: 0xc0bde1a1e6adb74764de71a025e77621b54c5d6c
 
 # Diff at Tue, 24 Nov 2026 09:25:45 GMT:

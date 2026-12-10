@@ -6,25 +6,25 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.6.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.8.0 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.6.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.8.0',
   since: '2026-11-18',
-  version: '1.6.0',
+  version: '1.8.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeif7cfytgswbv6rdv4arclle2xrhzullzay4qhl7wuj3h2idpf5cfa',
+      cid: 'bafybeiamq6lymsenplke5oyhcli4cabfimbw2dhdujnwrlrakhwvhg4oyu',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/5dc5434b443b10aa33c7db5421824d84b71a08b4/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/5755e0115700c2650c9a424a6b2b027f644549d3/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: '5dc5434b443b10aa33c7db5421824d84b71a08b4',
+    commit: '5755e0115700c2650c9a424a6b2b027f644549d3',
   },
   checkedApps: [
     {
@@ -33,14 +33,13 @@ export const REFERENCE_APP = {
         "Names the user's account to 0xbow's relayer in a fee quote when the send screen opens, before the relay names the recipient.",
       fix: 'Quote fees without naming an account until the recipient is set, as the release bundle does.',
       source:
-        'https://github.com/alexanderchopan/casberi/blob/881139276206d683aba3e54bce945796a43c1d93/Casberi/Casberi/Model/PrivateMove.swift#L318-L323',
+        'https://github.com/alexanderchopan/casberi/blob/95d76db103ba56e584c7207ba9ee716ad1abecd1/Casberi/Casberi/Model/PrivateMove.swift#L526-L540',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
 const WEBSITE = `${REFERENCE_APP.source.repository}/blob/${REFERENCE_APP.source.commit}/`
 // v1.0.2 of the monorepo: the circuits behind the live verifiers. The app
-// vendors SDK 1.0.3-prerelease.00f84368, which the monorepo lacks. Its source
-// maps differ from 1.0.2 only in the LI.FI quote provider.
+// vendors the released SDK 1.2.0 as a tarball.
 export const MONOREPO_REPOSITORY =
   'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
@@ -152,7 +151,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         },
         {
           title: "The deposit screen polls a connected wallet's balances",
-          url: WEBSITE + 'components/home/action-hub.tsx#L2250-L2265',
+          url: WEBSITE + 'components/home/action-hub.tsx#L2391-L2406',
         },
       ],
     },
@@ -161,18 +160,24 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
       exposureShort:
         'The ASP postman can publish a new approved list at any time with no delay, and every private spend must prove against the latest one.',
       exposureContinued:
-        "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
+        "A list without a deposit's label freezes every note descending from it, and a list with few labels narrows the set to them. The app takes each recipient's viewing key from 0xbow's ASP feed unchecked, so a swapped key lets 0xbow read that transfer. 0xbow's ASP feeds see every session's IP and its relayer every exit's IP and recipient, so 0xbow can pair deposit and exit sessions. A multisig can upgrade the four core contracts without delay.",
       interior: {
         sender: 'private',
         recipient: {
           verdict: 'atRisk',
           note: 'The relayer sees the recipient of every exit, with the IP that asked.',
         },
-        amount: 'private',
-        asset: 'private',
+        amount: {
+          verdict: 'atRisk',
+          note: "A swapped viewing key from 0xbow's ASP feed opens a transfer's amount.",
+        },
+        asset: {
+          verdict: 'atRisk',
+          note: "A swapped viewing key from 0xbow's ASP feed opens a transfer's token.",
+        },
         linkage: {
           verdict: 'atRisk',
-          note: 'The ASP can narrow the approved list, and 0xbow can pair sessions across its ASP and relayer.',
+          note: "The ASP can narrow the approved list, and 0xbow can pair sessions or swap a recipient's viewing key.",
         },
       },
       sources: [
@@ -185,6 +190,10 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
           title: 'transact: only the latest ASP root is accepted',
         },
         {
+          title: 'Viewing keys from the ASP feed are used unchecked',
+          url: WEBSITE + 'services/viewing-key-cache.ts#L276-L312',
+        },
+        {
           title: 'What the relayer receives, the IP included',
           checked: '2026-10-30',
           url: DOCS + 'introduction/threat-model',
@@ -194,8 +203,8 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'bad',
       exposureShort:
-        "Every registered account's viewing public key sits in the Keystore, so whoever breaks elliptic-curve cryptography decrypts every note ever sent to it from the chain.",
-      exposureContinued: `A decrypted note holds value, token and deposit lineage, which pairs each transfer's commitments with their deposit and recipient. ${S.walletSignatureAccounts()} Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.`,
+        "An elliptic-curve break decrypts every note to a registered account, showing its value, token and deposit lineage, since the account's viewing public key sits in the Keystore.",
+      exposureContinued: `Deposit and change notes go to the sender's own key, so depositors and senders open as well as recipients. ${S.walletSignatureAccounts()} Breaking the ASP's key the same way decrypts the data that ties each deposit to its label.`,
       interior: {
         sender: 'exposed',
         recipient: 'exposed',
@@ -215,19 +224,30 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
             'packages/core-sdk/src/services/NoteComputationService.ts#L242-L260',
         },
         {
-          title: 'Three keys from one wallet signature',
+          title: "Change notes go to the sender's own viewing key",
           url:
             MONOREPO +
-            'packages/core-sdk/src/services/AbstractCryptoService.ts#L147-L195',
+            'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L439-L462',
         },
-        { section: 'trusted-setups' },
+        {
+          title: 'Account keys come from a wallet signature',
+          url:
+            MONOREPO +
+            'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+        },
+        {
+          title: "Each deposit encrypts its note data to the ASP's public key",
+          url:
+            MONOREPO +
+            'packages/core-sdk/src/services/poolSessions/PoolSessionDeposit.ts#L656-L674',
+        },
       ],
     },
   },
   advice: [
     {
       name: 'Load',
-      text: `Install ${toolLink('ipfsDesktop')} and use Import CAR on \`site.car\` from the [v1.6.0 release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+      text: `Install ${toolLink('ipfsDesktop')} and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
       against: ['privilegedInsider'],
       outside: true,
     },

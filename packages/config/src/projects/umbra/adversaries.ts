@@ -6,7 +6,7 @@ import {
 
 // app.umbra.cash serves this commit and shows it in its footer.
 const UMBRA =
-  'https://github.com/ScopeLift/umbra-protocol/blob/53ed4af5e575919680a4e70c1a090feafe365275/'
+  'https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/'
 const ANALYSIS = 'https://arxiv.org/html/2308.01703v2'
 
 export function umbraAdversaries(registrants: number) {
@@ -65,7 +65,7 @@ export function umbraAdversaries(registrants: number) {
         exposureShort:
           "The hosted app checks the payee's address with its Alchemy RPC seconds before each payment, so timing ties the payee to the payment.",
         exposureContinued:
-          "The same RPC gets the payee's wallet on connect, the sender of every matched payment on each scan, and the withdrawal address. The wallet's own RPC receives the wallet address together with the matched stealth addresses. On connect, the wallet library also sends the wallet address to Cloudflare's RPC to look up its ENS name.",
+          "The same RPC gets the payee's wallet on connect, the sender of every matched payment on each scan, and the withdrawal address. The wallet's own RPC receives the wallet address together with the matched stealth addresses. On connect, the wallet library also sends the wallet address to Reown.",
         sources: [
           {
             title:
@@ -74,7 +74,7 @@ export function umbraAdversaries(registrants: number) {
           },
           {
             title: 'Connecting checks the wallet address through the same RPC',
-            url: UMBRA + 'frontend/src/store/wallet.ts#L289',
+            url: UMBRA + 'frontend/src/store/wallet.ts#L335',
           },
           {
             title: 'Withdrawing checks the destination through the same RPC',
@@ -86,6 +86,11 @@ export function umbraAdversaries(registrants: number) {
             url:
               UMBRA +
               'frontend/src/components/AccountReceiveTable.vue#L658-L677',
+          },
+          {
+            title: 'The wallet library sends the wallet address to Reown',
+            url: 'https://app.umbra.cash',
+            checked: '2026-12-02',
           },
         ],
       },
@@ -104,7 +109,7 @@ export function umbraAdversaries(registrants: number) {
           {
             title:
               'The registry read stores no block, so the lookup repeats on every scan',
-            url: UMBRA + 'frontend/src/store/wallet.ts#L626-L636',
+            url: UMBRA + 'frontend/src/store/wallet.ts#L642-L652',
           },
           {
             title:
@@ -122,9 +127,9 @@ export function umbraAdversaries(registrants: number) {
       futureAdversary: {
         sentiment: 'bad',
         exposureShort:
-          'Whoever breaks elliptic-curve cryptography matches every past payment to its registered recipient from chain data alone.',
+          'An elliptic-curve break matches every past payment to its recipient from chain data alone.',
         exposureContinued:
-          "The registry holds each recipient's public keys, and each announcement the payer's one-time key and the encrypted secret. Recovering the private keys decrypts the secret and confirms the stealth address.",
+          "Each announcement's secret is encrypted to a viewing public key from the registry, or to the recipient's wallet key when the payer sends using the recipient's standard public key. A recovered viewing key decrypts it, which ties the payment's payer and withdrawal address to the recipient.",
         sources: [
           {
             contract: 'Umbra',
@@ -139,13 +144,18 @@ export function umbraAdversaries(registrants: number) {
               'A shared secret from elliptic-curve keys encrypts the secret',
             url: UMBRA + 'umbra-js/src/classes/KeyPair.ts#L121-L157',
           },
+          {
+            title:
+              'The standard public key option takes the key from a transaction the recipient sent',
+            url: UMBRA + 'umbra-js/src/utils/utils.ts#L328-L333',
+          },
         ],
       },
     },
     advice: [
       {
         name: 'Set up',
-        text: `Build the app from the reviewed source and run it locally instead of the hosted website. Leave its indexer URL empty, point all RPC URLs and your wallet at your own ${toolLink('ethereumNode')}, and block cloudflare-eth.com with ${toolLink('ublockOrigin')}. Send all traffic through an ${adviceLink('IP-hiding route', 'routes')}, so neither the relayer nor the node's peers see your IP.`,
+        text: `Build the app from the reviewed source and run it locally instead of the hosted website. Leave its indexer URL empty, point all RPC URLs and your wallet at your own ${toolLink('ethereumNode')}, and block walletconnect.org and web3modal.org with ${toolLink('ublockOrigin')}. Send all traffic through an ${adviceLink('IP-hiding route', 'routes')}, so neither the relayer nor the node's peers see your IP.`,
         against: ['networkObserver', 'privilegedInsider'],
         outside: true,
       },
