@@ -457,7 +457,7 @@ export const PROTOCOL_VERIFIERS_NOTE =
 export const PROOF_RATIONALE: { title: string; body: string }[] = [
   {
     title: 'Forward compatibility with aggregation',
-    body: 'Post-quantum signatures and STARKs are too large to stay inside every block forever. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288) can strip individual proofs out of blocks and replace them with one block-wide aggregate proof without breaking user signatures or changing execution.',
+    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth, calldata gas, and verification throughput. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288) can strip individual proofs before block inclusion and replace them with one block-wide aggregate proof without breaking user signatures or changing execution.',
   },
   {
     title: 'Claim-only protocol verifiers',
