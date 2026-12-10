@@ -259,7 +259,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
     },
     {
       name: 'Deposit',
-      text: 'Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors.',
+      text: "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount.",
       against: ['chainAnalyst'],
     },
     {

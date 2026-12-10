@@ -829,6 +829,16 @@
         "$immutable": true,
         "balance": "5701250045394702664592",
         "owner": "eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c",
+        "spenderConfigs": [
+          {
+            "spender": "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D",
+            "idleTimeout": 31536000,
+            "reserve": "100000000000000000000000",
+            "activeUntil": 1799150400,
+            "amountPerPeriod": "100000000000000000000000",
+            "period": 86400
+          }
+        ],
         "spenders": [
           {
             "config": {
@@ -845,6 +855,11 @@
           }
         ],
         "TOKEN": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+      },
+      "fieldMeta": {
+        "spenderConfigs": {
+          "description": "The fixed settings of each listed spender, watched apart from its counters."
+        }
       },
       "implementationNames": {
         "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C": "FeePool"
@@ -4197,7 +4212,7 @@
     "zkmoney/v6/DepositSIPA": "0x3fd8e9865b619085d7554a73acb4bca89e060fcbfe1bf56bc749b9db7d07100b",
     "zkmoney/v6/DepositSubsidy": "0xa1b1f393926dbc4efb2a1a1e7b5ffdcdc7d7d567420dd6ebafb73757efc6b4ce",
     "zkmoney/v6/ExchangeReleaser": "0xc473f929e64b1a4bd20dbd417245c89633062778c2312a738700a8ddb581db95",
-    "zkmoney/v6/FeePool": "0x6fb3966afb4db389123637e3d39b14b8b097e3e886fb60f4d67c9876aecde4c1",
+    "zkmoney/v6/FeePool": "0x9f9df5123aa218636ca0544a566925da367d33f21b0db2c7be25f9928c8bea2e",
     "zkmoney/v6/ForwardingTable": "0x304b5810e0629fa676ccd1a1006fdcf61aa1374aed3c71740e0841539d6ffcbc",
     "zkmoney/v6/ForwardingTableByFactory": "0xf58247ea588b40d9b060edc9552b68482b602e88830a95643812899d8397538c",
     "zkmoney/v6/FPCFunderFeePool": "0x8837239580d0502ad0a8d0325e415c785227494b16166d6654f92c39fd9862fb",

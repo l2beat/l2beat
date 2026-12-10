@@ -63,7 +63,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-ipfs-desktop',
     names: ['IPFS Desktop'],
     head: '[IPFS Desktop](https://docs.ipfs.tech/install/ipfs-desktop/)',
-    text: 'a free install. An IPFS node which loads an app by its hash without a public gateway. By default it tells the network what it holds, serves it to peers, announces itself on the local network and can open a router port. Set `Provide.Enabled`, `Bitswap.ServerEnabled` and `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true` under Settings, IPFS Config, then restart it. [Kubo](https://docs.ipfs.tech/install/command-line/#install-official-binary-distributions) is an alternative that runs from the command-line.',
+    text: 'a free install. An IPFS node which loads an app by its hash without a public gateway. By default it tells the network what it holds, serves it to peers, announces itself on the local network and can open a router port. Under Settings, IPFS Config, add `"Enabled": false` to `Provide` and `"ServerEnabled": false` to `Bitswap`. Set `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true`, then save and restart it. [Kubo](https://docs.ipfs.tech/install/command-line/#install-official-binary-distributions) is an alternative that runs from the command-line.',
   },
   ublockOrigin: {
     kind: 'tool',

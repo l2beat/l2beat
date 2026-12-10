@@ -93,7 +93,7 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        "anon.wei and tacit.wei fill unused outputs that Tacit's wallet library leaves empty, so their withdrawals hide only among their own deposits, from about 50 wallets.",
+        "anon.wei and tacit.wei fill unused outputs that Tacit's wallet library leaves empty, so their withdrawals point to their own deposits, from about 50 wallets.",
       exposureContinued: `Any amount is allowed, so an unusual amount pairs the two ends. ${S.walletFingerprint('relay')}`,
       interior: {
         ...INTERIOR,

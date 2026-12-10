@@ -6,6 +6,11 @@
   "ignoreRelatives": ["TOKEN"],
   "ignoreInWatchMode": ["balance", "spenders"],
   "fields": {
+    "spenderConfigs": {
+      "description": "The fixed settings of each listed spender, watched apart from its counters.",
+      "copy": "spenders",
+      "edit": ["map", ["get", "config"]]
+    },
     "owner": {
       "permissions": [
         {
