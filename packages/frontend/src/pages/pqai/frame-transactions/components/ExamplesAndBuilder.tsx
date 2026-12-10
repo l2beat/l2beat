@@ -18,7 +18,7 @@ import { ExampleFrames } from './Tables'
 const GROUPS: { label: string; ids: string[] }[] = [
   { label: 'Basics', ids: ['eoa-transfer', 'pq-transfer'] },
   { label: 'Smart accounts', ids: ['deploy', 'batch', 'sponsor'] },
-  { label: 'Private mempool', ids: ['pay-after', 'app-proof'] },
+  { label: 'Advanced', ids: ['pay-after', 'app-proof'] },
 ]
 
 export function ExamplesAndBuilder() {
