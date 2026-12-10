@@ -519,7 +519,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Transaction hash differs from signature hash',
-    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). [PR #12882](https://github.com/ethereum/EIPs/pull/12882) is under review to make the transaction hash equal the signature hash.',
+    body: 'The signature hash omits raw proof bytes and commits only to their length, while the transaction hash binds the signature hash with a hash of the proof witnesses (`keccak(0x06 || rlp([sig_hash, witness_hash]))`). [PR #12882](https://github.com/ethereum/EIPs/pull/12882) is under review to drop `witness_hash` so the transaction hash omits raw proofs while remaining distinct from the signature hash.',
   },
   {
     title: 'Bind account approval to the signature hash',
@@ -696,9 +696,9 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
-    title: 'Proof frames, variable-length claims, and claim lists',
+    title: 'Proof frames, claim lists, and witness-free transaction hashes',
     status: 'In the spec, PR #12882 under review',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 proposes verifier-defined variable-length claims with a 2-operand `HASCLAIM` and witness-excluded transaction hashes. Whether to keep the native P-256 verifier is also under discussion.',
+    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 proposes dropping `witness_hash` so transaction hashes omit proof bytes without changing `HASCLAIM` or claim layouts. Whether to keep the native P-256 verifier is also under discussion.',
     sources: [
       pr(12882),
       call('acdt', 105, '00:53:55'),
@@ -709,12 +709,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: 'Candidate under audit, freeze Dec 11',
-    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
+    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 143-bit security proved in Lean 4, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
     sources: [
       pr(12826),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/164608f',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/1758c48',
       },
       discord('allcoredevs', '2026-12-09'),
       call('pqel', 1, '00:20:57'),
@@ -811,7 +811,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SPEC_DATE,
     title: 'leanVM crate pin and EL leanSPHINCS audit start',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12882 is under review for verifier-defined variable-length claims, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
+      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12882 proposes witness-free transaction hashes, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
     sources: [pr(12826), pr(12882)],
   },
   {

@@ -64,7 +64,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate, while PR #12882 remains under review for a variable-length claim and witness split. A 5-EL x 3-CL local hegota-devnet-0 test network finalized EIP-8141, EIP-7851, EIP-8151, and EIP-8483 cleanly ahead of Kurtosis testing on December 10 and the December 11 launch target, while SHA-256 SSZ framing (PR #12845) met client pushback on Discord.',
+      'On December 9, PR #12826 pinned leanSPHINCS to leanVM’s crates/lean_sphincs crate, while PR #12882 is under review to drop witness_hash so transaction hashes omit proof bytes. A 5-EL x 3-CL local hegota-devnet-0 test network finalized EIP-8141, EIP-7851, EIP-8151, and EIP-8483 cleanly ahead of Kurtosis testing on December 10 and the December 11 launch target, while SHA-256 SSZ framing (PR #12845) met client pushback on Discord.',
     sources: [
       call('acde', 244, '01:37:56'),
       call('acde', 245, '00:23:06'),
@@ -93,13 +93,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on Keccak-256. Because it uses no elliptic curves, its security relies only on Keccak. EIP-8141 currently pins the 7,740-byte draft (compared to 65 bytes for secp256k1 today), while the newly published execution-layer candidate shrinks signatures to 5,646 bytes.',
     latest:
-      'On December 9, researchers published the new execution-layer candidate in ethereum/lean-sphincs (5,646-byte signatures, 143-bit security proved in Lean 4, and <= 82,109 internal EVM gas in our local Foundry run with a 390,040-gas Glamsterdam calldata floor) and began its first security audit ahead of the December 11 parameter freeze. EIP-8141 still pins leanVM’s 7,740-byte draft (13,200 verification gas in proof frames), whose x86-64 and AArch64 verifier machine code also gained formal proofs in leanVM on December 9.',
+      'On December 9, researchers published the new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 143-bit security proved in Lean 4, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests with a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze. leanVM bindings-v0.23.0-beta.3 shipped the 5,646-byte parameters on December 10 while EIP-8141 still pins the 7,740-byte draft at 13,200 verification gas, whose x86-64 and AArch64 verifier machine code also gained formal proofs in leanVM on December 9.',
     sources: [
       pr(12714),
       pr(12826),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/164608f',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/1758c48',
       },
       {
         label: 'leanVM machine-code proof',
@@ -185,7 +185,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key (with proof of possession) before consensus moves off BLS (EIP-8530). Unregistered validators would be exited at the consensus switch with a 16,384-epoch withdrawal delay.',
     latest:
-      'Scoped into hegota-devnet-0 alongside EIP-8015 (remove eth1data) and EIP-8365 (disallow new 0x00 validators). After [Lido](/defi/projects/lido) flagged on December 8 that restricting EIP-8483 to 0x02 compounding credentials excludes 0x01 CSM validators, consensus-specs merged PR #5975 allowing 0x01 validators to register, and draft PR #12888 (December 10) updates EIP-8483 to 144-bit single-tree leanXMSS. End-to-end EL-to-CL registrations finalized in local 5-EL x 3-CL interop testing on December 9, while pq-devnet-2 launched on December 8 (65,536 validators across 182 nodes) and researchers evaluate a PQCL FastPath option.',
+      'Scoped into hegota-devnet-0 alongside EIP-8015 (remove eth1data) and EIP-8365 (disallow new 0x00 validators). After [Lido](/defi/projects/lido) flagged on December 8 that restricting EIP-8483 to 0x02 compounding credentials excludes 0x01 CSM validators, consensus-specs merged PR #5975 allowing 0x01 validators to register, and on December 10 PR #12888 merged 144-bit single-tree leanXMSS with 36-byte public keys and 1,894-byte proofs of possession into EIP-8483. End-to-end EL-to-CL registrations finalized in local 5-EL x 3-CL interop testing on December 9, while pq-devnet-2 launched on December 8 with 65,536 validators across 182 nodes and researchers evaluate a PQCL FastPath option.',
     sources: [
       eip(8530),
       pr(12815),
