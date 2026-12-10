@@ -63,7 +63,7 @@ export function getFrameTransactionsMarkdown() {
     absoluteLinks(INTRO),
     note(`${STATUS} ${linkList([SPEC_SOURCE])}.`),
 
-    heading(2, 'How a frame transaction runs'),
+    heading(2, 'Transaction lifecycle'),
     LIFECYCLE_INTRO,
     'Frames usually run in this order: PROOF frames, then VERIFY frames, then SENDER and DEFAULT frames. The validation prefix ends at the frame that approves payment, whatever its mode: a new account’s deploy runs in a DEFAULT frame before it, and a SENDER frame can run before payment is approved.',
     bulletList(
@@ -109,7 +109,7 @@ export function getFrameTransactionsMarkdown() {
     }),
     sources(EXAMPLE_SOURCES),
 
-    heading(2, 'Signatures become proof frames'),
+    heading(2, 'Proof frames'),
     PROOFS_INTRO,
     table(
       ['Protocol verifier', 'Address', 'Key', 'Proof', 'Gas'],
@@ -127,7 +127,7 @@ export function getFrameTransactionsMarkdown() {
 
     heading(2, 'Public mempool rules'),
     MEMPOOL_INTRO,
-    heading(3, 'Validation prefixes it relays'),
+    heading(3, 'Relayed validation prefixes'),
     table(
       ['Validation prefix', 'Frames, in order', 'Payer'],
       MEMPOOL_PREFIXES.map((p) => [
@@ -142,13 +142,13 @@ export function getFrameTransactionsMarkdown() {
       ['Limit', 'Value'],
       MEMPOOL_LIMITS.map((l) => [l.label, l.value]),
     ),
-    heading(3, 'Validation may read'),
+    heading(3, 'Allowed reads'),
     bulletList(MEMPOOL_ALLOWED),
-    heading(3, 'Validation may not use'),
+    heading(3, 'Banned in validation'),
     bulletList(MEMPOOL_BANNED),
     sources(MEMPOOL_SOURCES),
 
-    heading(2, 'What wallets and apps must handle'),
+    heading(2, 'Wallet and app checklist'),
     bulletList(CHECKLIST.map((item) => `**${item.title}.** ${item.body}`)),
     sources(CHECKLIST_SOURCES),
 
@@ -161,7 +161,7 @@ export function getFrameTransactionsMarkdown() {
     OPCODES_NOTE,
     sources(OPCODES_SOURCES),
 
-    heading(2, "What changes from today's transactions"),
+    heading(2, 'Transaction format changes'),
     FIELDS_INTRO,
     table(
       ['Today', 'In a frame transaction'],

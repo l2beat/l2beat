@@ -68,8 +68,8 @@ export function RuleLists({
 }) {
   return (
     <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-      <RuleList title="Validation may read" items={allowed} allowed />
-      <RuleList title="Validation may not use" items={banned} />
+      <RuleList title="Allowed reads" items={allowed} allowed />
+      <RuleList title="Banned in validation" items={banned} />
     </div>
   )
 }

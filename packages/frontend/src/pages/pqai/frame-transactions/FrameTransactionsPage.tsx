@@ -81,7 +81,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
           <ProjectPreviewsProvider previews={projectPreviews}>
             <main className={PAGE_SURFACE}>
               <Hero />
-              <Section id="lifecycle" title="How a frame transaction runs">
+              <Section id="lifecycle" title="Transaction lifecycle">
                 <BeforeAfter />
                 <Prose>{LIFECYCLE_INTRO}</Prose>
                 <FrameStrip />
@@ -124,7 +124,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
 
               <ExamplesAndBuilder />
 
-              <Section id="proofs" title="Signatures become proof frames">
+              <Section id="proofs" title="Proof frames">
                 <Prose>{PROOFS_INTRO}</Prose>
                 <div>
                   <DataTable
@@ -162,7 +162,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                 <Prose>{MEMPOOL_INTRO}</Prose>
                 <div>
                   <h3 className="font-semibold text-label-value-16">
-                    Validation prefixes it relays
+                    Relayed validation prefixes
                   </h3>
                   <PrefixShapes prefixes={MEMPOOL_PREFIXES} />
                   <p className="text-paragraph-14 text-secondary">
@@ -173,7 +173,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                 <RuleLists allowed={MEMPOOL_ALLOWED} banned={MEMPOOL_BANNED} />
                 <SourceLinks sources={MEMPOOL_SOURCES} />
               </Section>
-              <Section id="checklist" title="What wallets and apps must handle">
+              <Section id="checklist" title="Wallet and app checklist">
                 <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
                   {CHECKLIST.map((item) => (
                     <li key={item.title}>
@@ -211,10 +211,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                 description="Transaction format changes, gas accounting, active core-dev debates, and live devnets."
               />
 
-              <Section
-                id="fields"
-                title="What changes from today's transactions"
-              >
+              <Section id="fields" title="Transaction format changes">
                 <Prose>{FIELDS_INTRO}</Prose>
                 <TxAnatomy
                   today={TODAY_FIELDS}

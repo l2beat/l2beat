@@ -24,14 +24,14 @@ export const STATUS =
   'Draft specification scheduled for Hegotá. Names, gas costs, and precompile addresses may still change.'
 
 export const TOC: { id: string; title: string }[] = [
-  { id: 'lifecycle', title: 'How one runs' },
+  { id: 'lifecycle', title: 'Lifecycle' },
   { id: 'examples', title: 'Walkthroughs' },
   { id: 'builder', title: 'Build your own' },
   { id: 'proofs', title: 'Proof frames' },
   { id: 'mempool', title: 'Mempool rules' },
-  { id: 'checklist', title: 'For wallets and apps' },
+  { id: 'checklist', title: 'Checklist' },
   { id: 'opcodes', title: 'Opcodes' },
-  { id: 'fields', title: 'Field diff' },
+  { id: 'fields', title: 'Format changes' },
   { id: 'gas', title: 'Gas' },
   { id: 'open-questions', title: 'Open questions' },
   { id: 'timeline', title: 'Timeline and devnets' },
@@ -664,7 +664,7 @@ export interface OpenQuestion {
 
 export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
-    title: 'How much validation gas the mempool allows',
+    title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
     body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, a hand-tuned Yul leanSPHINCS prototype takes ~82,000, and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
     sources: [
@@ -700,7 +700,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
-    title: 'How an EOA retires its secp256k1 key',
+    title: 'EOA key retirement',
     status: 'EIP-7851 chosen for devnet-0',
     body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Ratification to reverse EIP-7851’s earlier DFI is expected at ACDC #193 on December 10, while PR #12858 to ban DELEGATECALL access stays open for the next devnet.',
     sources: [
