@@ -2,11 +2,13 @@ import {
   type PointerEvent,
   type ReactNode,
   type Ref,
+  useEffect,
   useRef,
   useState,
 } from 'react'
 import { Checkbox } from '~/components/core/Checkbox'
 import { DashedButton } from '~/components/core/DashedButton'
+import { useIsomorphicLayoutEffect } from '~/hooks/useIsomorphicLayoutEffect'
 import { CheckIcon } from '~/icons/Check'
 import { ChevronIcon } from '~/icons/Chevron'
 import { CloseIcon } from '~/icons/Close'
@@ -69,6 +71,85 @@ export function FrameBuilder({
     move,
   )
 
+  const flipEls = useRef(new Map<number, HTMLDivElement>())
+  const runningAnims = useRef(new Map<number, Animation>())
+  const pendingFlip = useRef<{
+    movedId: number
+    offsets: Map<number, number>
+  } | null>(null)
+
+  const bindRowRef = (id: number) => (el: HTMLDivElement | null) => {
+    const dragCleanup = rowRef(id)(el)
+    if (el) flipEls.current.set(id, el)
+    return () => {
+      dragCleanup?.()
+      if (flipEls.current.get(id) === el) flipEls.current.delete(id)
+    }
+  }
+
+  const moveWithAnimation = (from: number, to: number) => {
+    const moved = rows[from]
+    if (!moved || to < 0 || to >= rows.length || from === to) return
+    const listTop = listRef.current?.getBoundingClientRect().top ?? 0
+    const offsets = new Map<number, number>()
+    for (const [id, el] of flipEls.current) {
+      offsets.set(id, el.getBoundingClientRect().top - listTop)
+    }
+    pendingFlip.current = { movedId: moved.id, offsets }
+    move(from, to)
+  }
+
+  useIsomorphicLayoutEffect(() => {
+    const pending = pendingFlip.current
+    if (!pending) return
+    pendingFlip.current = null
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    for (const anim of runningAnims.current.values()) {
+      anim.cancel()
+    }
+    runningAnims.current.clear()
+
+    const listTop = listRef.current?.getBoundingClientRect().top ?? 0
+    for (const [id, el] of flipEls.current) {
+      const prevOffset = pending.offsets.get(id)
+      if (prevOffset === undefined) continue
+      const nextOffset = el.getBoundingClientRect().top - listTop
+      const deltaY = prevOffset - nextOffset
+      if (Math.abs(deltaY) < 1) continue
+
+      const lifted = id === pending.movedId ? { zIndex: 10 } : {}
+      const anim = el.animate(
+        [
+          { transform: `translateY(${deltaY}px)`, ...lifted },
+          { transform: 'translateY(0)', ...lifted },
+        ],
+        {
+          duration: 180,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      )
+      runningAnims.current.set(id, anim)
+      const clear = () => {
+        if (runningAnims.current.get(id) === anim) {
+          runningAnims.current.delete(id)
+        }
+      }
+      anim.onfinish = clear
+      anim.oncancel = clear
+    }
+  }, [rows, listRef])
+
+  useEffect(
+    () => () => {
+      for (const anim of runningAnims.current.values()) {
+        anim.cancel()
+      }
+      runningAnims.current.clear()
+    },
+    [],
+  )
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -105,7 +186,7 @@ export function FrameBuilder({
                 <PartLabel>Execution</PartLabel>
               )}
               <FrameRow
-                rowRef={rowRef(id)}
+                rowRef={bindRowRef(id)}
                 handleProps={handleProps(id)}
                 dragging={drag?.id === id}
                 index={i}
@@ -114,7 +195,7 @@ export function FrameBuilder({
                 inPrefix={payerFrame !== undefined && i <= payerFrame}
                 failed={verdict.invalid?.frame === i}
                 onChange={(next) => update(i, next)}
-                onMove={(by) => move(i, i + by)}
+                onMove={(by) => moveWithAnimation(i, i + by)}
                 onRemove={() => edit(rows.filter((_, j) => j !== i))}
               />
             </div>
@@ -212,15 +293,13 @@ function FrameRow({
     <div
       ref={rowRef}
       className={cn(
-        'flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2 md:flex-nowrap md:items-start',
+        'relative flex flex-wrap items-center gap-2 rounded-lg border-l-4 p-2 transition-colors duration-150 md:flex-nowrap md:items-start',
         failed ? 'border-negative' : 'border-transparent',
-        inPrefix ? 'bg-(--accent)/10' : 'bg-surface-secondary',
-        // Lifted above the rows it passes, the prefix tint over an opaque fill
-        dragging &&
-          'relative z-10 shadow-lg ring-1 ring-brand will-change-transform',
-        dragging &&
-          inPrefix &&
-          'bg-linear-to-r bg-surface-primary from-(--accent)/10 to-(--accent)/10',
+        // Opaque backing keeps the prefix tint solid while sliding over other rows
+        inPrefix
+          ? 'bg-linear-to-r bg-surface-primary from-(--accent)/10 to-(--accent)/10'
+          : 'bg-surface-secondary',
+        dragging && 'z-10 shadow-lg ring-1 ring-brand will-change-transform',
       )}
     >
       {/* The arrows below move it by keyboard and screen reader */}
