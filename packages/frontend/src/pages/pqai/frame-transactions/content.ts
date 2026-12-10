@@ -214,7 +214,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
 ]
 
 export const PREFIX_NOTE =
-  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has paid for gas until this prefix finishes, the public mempool only relays a few tightly restricted prefix shapes.'
+  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few tightly restricted prefix shapes.'
 
 export const LIFECYCLE_SOURCES = [
   spec('behavior', 'behavior'),

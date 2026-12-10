@@ -25,7 +25,7 @@ export function FrameStrip() {
       <div className="overflow-x-auto">
         <div className="grid min-w-[560px] grid-cols-3 gap-x-2 gap-y-2">
           <Bracket
-            label="Validation prefix: no one has paid yet"
+            label="Validation prefix: unpaid until approved"
             className="col-span-2"
             accent
           />
