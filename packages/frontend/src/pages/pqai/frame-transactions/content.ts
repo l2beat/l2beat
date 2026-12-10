@@ -756,6 +756,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
     ],
   },
   {
+    title: 'Public mempool support for privacy protocols',
+    status: 'Private mempool or relayer in Hegotá',
+    body: 'Relayer-free withdrawals through a shared privacy-pool sender hit three Hegotá mempool limits: one pending transaction per sender on a single linear nonce, the 100,000-gas validation cap, and shared root or nullifier storage reads. Fresh-address pay-after-withdrawing avoids nonce collisions but still falls outside the four public mempool shapes. Full public-mempool support waits on keyed nonces (EIP-8250), recent roots (EIP-8272), STARK aggregation (EIP-8288), and a future keyed-aware mempool rule, leaving privacy protocols on private mempools or canonical-paymaster relayers in Hegotá.',
+    sources: [spec('mempool', 'mempool'), eip(8250), eip(8272), eip(8288)],
+  },
+  {
     title: 'Signature aggregation format',
     status: 'After Hegotá',
     body: 'The spec intentionally omits raw proof bytes from the signature hash so a future fork can strip them once a block-level aggregate STARK proof covers them, though the stripped wire encoding is not yet defined.',
