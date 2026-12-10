@@ -1,5 +1,7 @@
 import type { Project } from '@l2beat/config'
 import {
+  DEFI_TVL_TOKEN_FILTERS,
+  getDefiTvlSources,
   getLatestDefiTvlRange,
   type LatestDefiTvl,
   pickLatestDefiTvl,
@@ -22,20 +24,8 @@ export async function getTotalValueLockedByProject(
 export async function getLatestTotalValueLocked(
   projects: Pick<Project<'defiInfo'>, 'id' | 'defiInfo'>[],
 ): Promise<Map<string, LatestDefiTvl>> {
-  const l2beatIds = projects
-    .filter((project) => project.defiInfo.tvl?.source === 'l2beat')
-    .map((project) => project.id)
-  const externalIds = projects
-    .filter((project) => project.defiInfo.tvl?.source === 'defillama')
-    .map((project) => project.id)
-  const externalChainCountByProject = new Map<string, number>(
-    projects.flatMap((project) => {
-      const tvl = project.defiInfo.tvl
-      return tvl?.source === 'defillama'
-        ? [[project.id, tvl.chains.length] as const]
-        : []
-    }),
-  )
+  const { l2beatIds, externalIds, externalChainCountByProject } =
+    getDefiTvlSources(projects)
   const trackedIds = [...l2beatIds, ...externalIds]
 
   if (trackedIds.length === 0) {
@@ -56,10 +46,7 @@ export async function getLatestTotalValueLocked(
     getDb().tvsTokenValue.getSummedByProjectForRanges(
       l2beatIds,
       [getLatestDefiTvlRange()],
-      {
-        excludeAssociatedTokens: false,
-        excludeRwaRestrictedTokens: false,
-      },
+      DEFI_TVL_TOKEN_FILTERS,
     ),
     getDb().defiTvl.getLatestByProjects(externalIds),
   ])

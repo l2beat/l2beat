@@ -4,10 +4,12 @@ import {
   computeLiquidStakingCostOfExitChart,
   computeLiquidStakingYieldChart,
   type EthereumStakingDayLike,
+  getLastChartDay,
+  getLiquidStakingChartDays,
   getLiquidStakingQueueWaits,
+  LIQUID_STAKING_FIRST_DAY,
   type LiquidStakingSnapshotLike,
 } from './liquidStakingCharts.js'
-import { getLastChartDay } from './liquidStakingLatest.js'
 
 const DAY = UnixTime.DAY
 const HOUR = UnixTime.HOUR
@@ -487,6 +489,29 @@ describe(getLastChartDay.name, () => {
     expect(getLastChartDay(now, 'ended')).toEqual(UnixTime(DAY_31 - DAY))
     // At midnight, the day before has just ended.
     expect(getLastChartDay(DAY_31, 'ended')).toEqual(UnixTime(DAY_31 - DAY))
+  })
+})
+
+describe(getLiquidStakingChartDays.name, () => {
+  it('lists the days from the start of the range to the last one, with a yield window before', () => {
+    const from = UnixTime(LIQUID_STAKING_FIRST_DAY + 10 * DAY)
+    const end = from + 2 * DAY + 5 * UnixTime.HOUR
+
+    const started = getLiquidStakingChartDays([from, end], 'started')
+    const ended = getLiquidStakingChartDays([from, end], 'ended')
+
+    expect(started.days).toEqual([from, from + DAY, from + 2 * DAY])
+    expect(ended.days).toEqual([from, from + DAY])
+    expect(started.lookback).toEqual(UnixTime(from - 30 * DAY))
+  })
+
+  it('starts no earlier than the first day with a full window behind it', () => {
+    const { from } = getLiquidStakingChartDays(
+      [null, LIQUID_STAKING_FIRST_DAY + DAY],
+      'started',
+    )
+
+    expect(from).toEqual(LIQUID_STAKING_FIRST_DAY)
   })
 })
 

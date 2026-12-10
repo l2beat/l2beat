@@ -131,7 +131,7 @@ describe('/v1/defi', () => {
 
     expect(res.status).toEqual(404)
     expect(await res.json()).toEqual({
-      message: 'No DeFi protocol we list has the id "arbitrum"',
+      message: 'Project "arbitrum" has no DeFi data',
     })
   })
 

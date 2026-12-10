@@ -1,4 +1,5 @@
 import { UnixTime } from '../types/UnixTime.js'
+import { median } from './median.js'
 
 /**
  * The liquid staking charts, computed from what the indexers store. It lives
@@ -56,23 +57,109 @@ export interface LiquidStakingYieldPoint extends LiquidStakingChartPoint {
 }
 
 /** Yields and the network line are measured over this many days. */
-export const LIQUID_STAKING_YIELD_WINDOW_DAYS = 30
+const LIQUID_STAKING_YIELD_WINDOW_DAYS = 30
 
 /**
  * The exit the cost is measured for. A protocol's instant exit counts only
  * when it can pay this out, and the market quotes sell 1 token.
  */
-export const LIQUID_STAKING_REFERENCE_EXIT_ETH = 1
+const LIQUID_STAKING_REFERENCE_EXIT_ETH = 1
 /** Requests still queued are estimated at the finalization pace of this many days. */
 const PACE_WINDOW_DAYS = 7
+
+/**
+ * The indexers start at 2024-01-01, so this is the first day with a full
+ * window behind it.
+ */
+export const LIQUID_STAKING_FIRST_DAY = UnixTime(
+  UnixTime.fromDate(new Date('2024-01-01T00:00:00Z')) +
+    LIQUID_STAKING_YIELD_WINDOW_DAYS * UnixTime.DAY,
+)
+
+/**
+ * A chart's days for a range, its last one, and how far back the first
+ * day's values look: a yield window. A yield is as of a midnight, so the day
+ * that has started has one; a cost of exit or a stake needs the day to end.
+ */
+export function getLiquidStakingChartDays(
+  range: [number | null, number],
+  lastDay: 'started' | 'ended',
+): { days: UnixTime[]; from: UnixTime; to: UnixTime; lookback: UnixTime } {
+  const to = getLastChartDay(range[1], lastDay)
+  const from = UnixTime(
+    Math.max(range[0] ?? LIQUID_STAKING_FIRST_DAY, LIQUID_STAKING_FIRST_DAY),
+  )
+  const lookback = UnixTime(
+    from - LIQUID_STAKING_YIELD_WINDOW_DAYS * UnixTime.DAY,
+  )
+  const days: UnixTime[] = []
+  for (let day = UnixTime.toEndOf(from, 'day'); day <= to; ) {
+    days.push(day)
+    day = UnixTime(day + UnixTime.DAY)
+  }
+  return { days, from, to, lookback }
+}
+
+/**
+ * The last day a chart shows, for a range that ends at `end`. A yield is as
+ * of a midnight, so the day that has started has one. A cost of exit is a
+ * whole day's average or median, and a day's stake is indexed once the day
+ * ends, so only a day that has ended has those.
+ */
+export function getLastChartDay(
+  end: number,
+  lastDay: 'started' | 'ended',
+): UnixTime {
+  const started = UnixTime.toStartOf(UnixTime(end), 'day')
+  return lastDay === 'started' ? started : UnixTime(started - UnixTime.DAY)
+}
+
+/** A chart's days, and the window its inputs are read in. */
+export interface LiquidStakingChartReads {
+  days: UnixTime[]
+  /** The first day. */
+  from: UnixTime
+  /** The last day. */
+  to: UnixTime
+  readFrom: UnixTime
+  readTo: UnixTime
+}
+
+/**
+ * The yield chart for a range: the snapshots that start a day and the
+ * network's stake, from a yield window before the first day to the last.
+ */
+export function getLiquidStakingYieldChartReads(
+  range: [number | null, number],
+): LiquidStakingChartReads {
+  const { days, from, to, lookback } = getLiquidStakingChartDays(
+    range,
+    'started',
+  )
+  return { days, from, to, readFrom: lookback, readTo: to }
+}
+
+/**
+ * The cost of exit chart for a range: every snapshot from a yield window
+ * before the first day up to now, so requests made by the chart's end find
+ * when they were finalized, even when that came after the end, and the
+ * estimate for requests still queued starts from the latest counters.
+ */
+export function getLiquidStakingCostOfExitChartReads(
+  range: [number | null, number],
+  now: number = UnixTime.now(),
+): LiquidStakingChartReads {
+  const { days, from, to, lookback } = getLiquidStakingChartDays(range, 'ended')
+  return { days, from, to, readFrom: lookback, readTo: UnixTime(now) }
+}
 
 export interface LiquidStakingYieldChartInputs {
   /** The chart's days, oldest first. */
   days: UnixTime[]
   projectIds: string[]
-  /** The snapshots that start a day, from LIQUID_STAKING_YIELD_WINDOW_DAYS before the first. */
+  /** The snapshots that start a day, in getLiquidStakingYieldChartReads's window. */
   snapshots: LiquidStakingSnapshotLike[]
-  /** Daily, oldest first, from LIQUID_STAKING_YIELD_WINDOW_DAYS before the first day. */
+  /** Daily, oldest first, in the same window. */
   network: EthereumStakingDayLike[]
   /** USD per ETH, by timestamp. */
   ethPrices: Map<number, number>
@@ -82,7 +169,7 @@ export interface LiquidStakingCostOfExitChartInputs {
   /** The chart's days, oldest first. */
   days: UnixTime[]
   projectIds: string[]
-  /** Hourly, oldest first, from LIQUID_STAKING_YIELD_WINDOW_DAYS before the first day to now. */
+  /** Hourly, oldest first, in getLiquidStakingCostOfExitChartReads's window. */
   snapshots: LiquidStakingSnapshotLike[]
 }
 
@@ -238,7 +325,7 @@ class ExitCostSeries {
       : best
   }
 
-  /** A queued exit earns nothing while it waits, so it costs the wait. */
+  /** The model counts a queued exit's wait as days of staking yield forgone. */
   private queueAt(day: number): QueueDay {
     const queues = this.queueWaits
       .map((queue) => queue.get(day))
@@ -591,14 +678,4 @@ class NetworkSeries {
 /** Wei, or an 18-decimal rate, as a number of ETH. */
 export function weiToEth(value: bigint): number {
   return Number(value / 10n ** 9n) / 1e9
-}
-
-/** The middle value, or the mean of the middle two; undefined when empty. */
-function median(values: number[]): number | undefined {
-  if (values.length === 0) return undefined
-  const sorted = [...values].sort((a, b) => a - b)
-  const middle = Math.floor(sorted.length / 2)
-  return sorted.length % 2 === 1
-    ? sorted[middle]
-    : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2
 }

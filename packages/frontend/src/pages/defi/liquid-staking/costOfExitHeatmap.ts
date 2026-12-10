@@ -1,5 +1,4 @@
-import type { LiquidStakingCostOfExitPoint } from '@l2beat/shared-pure'
-import { median } from '~/utils/math'
+import { type LiquidStakingCostOfExitPoint, median } from '@l2beat/shared-pure'
 
 export interface CostOfExitBand {
   label: string

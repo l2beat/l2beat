@@ -1,4 +1,5 @@
 import { UnixTime } from '../types/UnixTime.js'
+import { getSyncedRange } from './syncedRange.js'
 
 /**
  * Which TVL a DeFi project shows as its latest. It lives here so the website
@@ -6,16 +7,53 @@ import { UnixTime } from '../types/UnixTime.js'
  */
 
 /** A DeFiLlama value older than this shows as no data. */
-export const DEFI_TVL_MAX_AGE = 3 * UnixTime.DAY
-/** The backend targets the previous full hour and gets 15 minutes to sync. */
-const BACKEND_DELAY = UnixTime.HOUR + 15 * UnixTime.MINUTE
+const DEFI_TVL_MAX_AGE_DAYS = 3
 
 /** The hours to read ETHBEAT's own TVS sums from: the last three days. */
 export function getLatestDefiTvlRange(
   now: number = UnixTime.now(),
 ): [UnixTime, UnixTime] {
-  const end = UnixTime.toStartOf(UnixTime(now - BACKEND_DELAY), 'hour')
-  return [UnixTime(UnixTime.toStartOf(end, 'day') - DEFI_TVL_MAX_AGE), end]
+  return getSyncedRange(DEFI_TVL_MAX_AGE_DAYS, now)
+}
+
+/** ETHBEAT's own TVS sums count every token, associated and RWA ones too. */
+export const DEFI_TVL_TOKEN_FILTERS = {
+  excludeAssociatedTokens: false,
+  excludeRwaRestrictedTokens: false,
+}
+
+/** Where each project's TVL comes from, as its `defiInfo.tvl` says. */
+export interface DefiTvlSources {
+  /** From ETHBEAT's own TVS. */
+  l2beatIds: string[]
+  /** From DeFiLlama. */
+  externalIds: string[]
+  /** The chains we researched, which a DeFiLlama value must sum. */
+  externalChainCountByProject: Map<string, number>
+}
+
+export function getDefiTvlSources(
+  projects: {
+    id: string
+    defiInfo: {
+      tvl?: { source: 'l2beat' } | { source: 'defillama'; chains: unknown[] }
+    }
+  }[],
+): DefiTvlSources {
+  const sources: DefiTvlSources = {
+    l2beatIds: [],
+    externalIds: [],
+    externalChainCountByProject: new Map(),
+  }
+  for (const project of projects) {
+    const tvl = project.defiInfo.tvl
+    if (tvl?.source === 'l2beat') sources.l2beatIds.push(project.id)
+    if (tvl?.source === 'defillama') {
+      sources.externalIds.push(project.id)
+      sources.externalChainCountByProject.set(project.id, tvl.chains.length)
+    }
+  }
+  return sources
 }
 
 export interface LatestDefiTvl {
@@ -47,7 +85,7 @@ export function pickLatestDefiTvl(
       timestamp: row.timestamp,
     })
   }
-  const freshnessCutoff = now - DEFI_TVL_MAX_AGE
+  const freshnessCutoff = now - DEFI_TVL_MAX_AGE_DAYS * UnixTime.DAY
   for (const row of externalRows) {
     if (
       row.timestamp >= freshnessCutoff &&

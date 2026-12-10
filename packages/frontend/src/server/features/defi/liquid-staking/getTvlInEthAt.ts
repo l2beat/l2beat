@@ -1,7 +1,6 @@
 import type { Project } from '@l2beat/config'
 import {
   computeLiquidStakingTvlInEth,
-  getLiquidStakingTvlToken,
   MAX_RATE_AGE,
   UnixTime,
 } from '@l2beat/shared-pure'
@@ -27,7 +26,7 @@ export async function getTvlInEthAt(
   if (timestamps.length === 0) return []
   if (env.MOCK) return timestamps.map(() => MOCK_TVL_ETH)
 
-  const token = getLiquidStakingTvlToken(project)
+  const token = project.liquidStaking.tvlToken
   // Untracked, the token's rate is unknown.
   if (!token) return timestamps.map(() => null)
 

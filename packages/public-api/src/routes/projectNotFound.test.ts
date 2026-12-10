@@ -6,6 +6,7 @@ import express from 'express'
 import type { AddressInfo } from 'net'
 import { OpenApi } from '../OpenApi'
 import { addActivityRoutes } from './activity/routes'
+import { addDefiRoutes } from './defi/routes'
 import { addProjectsRoutes } from './projects/routes'
 import { addTvsRoutes } from './tvs/routes'
 
@@ -13,7 +14,8 @@ import { addTvsRoutes } from './tvs/routes'
 // "this project has no data of that kind" must stay apart, and the contracts
 // and tokens routes must answer with a message rather than an empty body.
 // How: the real routes run in a real Express app on a random port, over an
-// in-memory project list. "across" exists but has no activity or TVS config.
+// in-memory project list. "across" exists but has no activity, TVS or DeFi
+// config.
 // The database returns no rows; the tests read the status and JSON body, and
 // which project ids reach the database and which keys reach the cache.
 describe('per-project routes answer 404 with a message', () => {
@@ -37,6 +39,7 @@ describe('per-project routes answer 404 with a message', () => {
     addProjectsRoutes(openapi, ps, db, cache)
     addTvsRoutes(openapi, ps, db, cache)
     addActivityRoutes(openapi, ps, db, cache)
+    addDefiRoutes(openapi, ps, db, cache)
     const server = app.listen(0)
     await new Promise((resolve) => server.once('listening', resolve))
     baseUrl = `http://localhost:${(server.address() as AddressInfo).port}`
@@ -71,6 +74,7 @@ describe('per-project routes answer 404 with a message', () => {
     '/v1/project/nope/tokens',
     '/v1/tvs/nope',
     '/v1/activity/nope',
+    '/v1/defi/project/nope',
   ]) {
     it(`answers 404 with a message for an unknown project: ${path}`, async () => {
       const res = await get(path)
@@ -94,6 +98,13 @@ describe('per-project routes answer 404 with a message', () => {
 
     expect(res.status).toEqual(404)
     expect(res.body).toEqual({ message: 'Project "across" has no TVS data' })
+  })
+
+  it('answers 404 with its own message for a project without DeFi data', async () => {
+    const res = await get('/v1/defi/project/across')
+
+    expect(res.status).toEqual(404)
+    expect(res.body).toEqual({ message: 'Project "across" has no DeFi data' })
   })
 
   async function get(path: string) {

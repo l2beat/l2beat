@@ -1,6 +1,7 @@
 import type { ProjectService } from '@l2beat/config'
 import type { Database } from '@l2beat/database'
 import {
+  assert,
   type InMemoryCache,
   LIQUID_STAKING_RISKS,
   UnixTime,
@@ -9,9 +10,11 @@ import { v } from '@l2beat/validate'
 import type { OpenApi } from '../../OpenApi'
 import { GenericErrorResponse } from '../../types'
 import {
-  getDefiProjectsData,
-  LIQUID_STAKING_METRICS,
-} from './getDefiProjectsData'
+  findProject,
+  projectNotFoundDescription,
+} from '../../utils/findProject'
+import { DEFI_PROJECT_SELECT, getDefiProjectsData } from './getDefiProjectsData'
+import { LIQUID_STAKING_METRICS } from './liquidStaking'
 import { DefiProjectSchema } from './types'
 
 export const DEFI_TAG_DESCRIPTION =
@@ -61,20 +64,21 @@ export function addDefiRoutes(
       errors: {
         404: GenericErrorResponse,
       },
-      errorDescriptions: {
-        404: 'No DeFi protocol we list has this id.',
-      },
+      errorDescriptions: { 404: projectNotFoundDescription('DeFi data') },
     },
     async (req, res) => {
-      const { projectId } = req.params
-      const project = (await listProjects()).find((p) => p.id === projectId)
+      const { project, notFoundMessage } = await findProject(
+        ps,
+        req.params.projectId,
+        { select: DEFI_PROJECT_SELECT, dataName: 'DeFi data' },
+      )
       if (!project) {
-        res.status(404).json({
-          message: `No DeFi protocol we list has the id "${projectId}"`,
-        })
+        res.status(404).json({ message: notFoundMessage })
         return
       }
-      res.json(project)
+      const data = (await listProjects()).find((p) => p.id === project.id)
+      assert(data, 'Project missing from the DeFi projects list')
+      res.json(data)
     },
   )
 }

@@ -2,9 +2,11 @@ import {
   computeLiquidStakingCostOfExitChart,
   computeLiquidStakingYieldChart,
   getLiquidStakingChartDays,
+  getLiquidStakingCostOfExitChartReads,
+  getLiquidStakingYieldChartReads,
   type LiquidStakingCostOfExitPoint,
   type LiquidStakingYieldPoint,
-  UnixTime,
+  type UnixTime,
 } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
@@ -55,7 +57,7 @@ export async function getLiquidStakingYieldChart(
 ): Promise<LiquidStakingYieldPoint[]> {
   const projectIds = (await getProjects(params)).map((project) => project.id)
   if (env.MOCK) {
-    const days = getLiquidStakingChartDays(params.range, 'started').days
+    const days = getLiquidStakingYieldChartReads(params.range).days
     const yields = projectIds.map(() => randomWalk(days.length, 0.03, 0.4))
     const network = randomWalk(days.length, 0.032, 0.2)
     const ethStaked = randomWalk(days.length, 34_000_000, 0.05)
@@ -68,18 +70,17 @@ export async function getLiquidStakingYieldChart(
       ethStakedUsd: (ethStaked[i] ?? 0) * (ethPrice[i] ?? 0),
     }))
   }
-  const { days, from, to, lookback } = getLiquidStakingChartDays(
+  const { days, from, to, readFrom, readTo } = getLiquidStakingYieldChartReads(
     params.range,
-    'started',
   )
   const db = getDb()
   const [snapshots, network, ethPrices] = await Promise.all([
     db.liquidStakingSnapshot.getDayStartsByProjectsInRange(
       projectIds,
-      lookback,
-      to,
+      readFrom,
+      readTo,
     ),
-    db.ethereumStakingDaily.getInRange(lookback, to),
+    db.ethereumStakingDaily.getInRange(readFrom, readTo),
     db.tvsPrice.getPricesInRangeByPriceId('ethereum', from, to),
   ])
   return computeLiquidStakingYieldChart({
@@ -165,7 +166,7 @@ export async function getLiquidStakingCostOfExitChart(
   const projects = await getProjects(params)
   const projectIds = projects.map((project) => project.id)
   if (env.MOCK) {
-    const days = getLiquidStakingChartDays(params.range, 'ended').days
+    const days = getLiquidStakingCostOfExitChartReads(params.range).days
     // As in real data, a protocol with no exit route read is never priced.
     const priced = projects.map((project) =>
       hasTrackedExit(project.liquidStaking.tracking),
@@ -180,14 +181,13 @@ export async function getLiquidStakingCostOfExitChart(
       estimated: i === days.length - 1 ? pricedIds : [],
     }))
   }
-  const { days, lookback } = getLiquidStakingChartDays(params.range, 'ended')
+  const { days, readFrom, readTo } = getLiquidStakingCostOfExitChartReads(
+    params.range,
+  )
   const snapshots = await getDb().liquidStakingSnapshot.getByProjectsInRange(
     projectIds,
-    lookback,
-    // Up to now, so requests made by the chart's end find when they were
-    // finalized, even when that came after the end, and the estimate for
-    // requests still queued starts from the latest counters.
-    UnixTime.now(),
+    readFrom,
+    readTo,
   )
   return computeLiquidStakingCostOfExitChart({ days, projectIds, snapshots })
 }

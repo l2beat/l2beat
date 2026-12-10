@@ -2,50 +2,8 @@ import { expect } from 'earl'
 import { UnixTime } from '../types/UnixTime.js'
 import {
   computeLiquidStakingTvlInEth,
-  getLatestAtOrBefore,
-  getLiquidStakingChartDays,
   getLiquidStakingLatestValues,
-  getLiquidStakingTvlToken,
-  LIQUID_STAKING_FIRST_DAY,
 } from './liquidStakingLatest.js'
-
-describe(getLatestAtOrBefore.name, () => {
-  it('takes the latest point at or before each timestamp, within the max age', () => {
-    const points = [
-      { timestamp: 100, value: 1 },
-      { timestamp: 200, value: 2 },
-    ]
-
-    expect(
-      getLatestAtOrBefore([50, 100, 150, 200, 250, 260], points, 50),
-    ).toEqual([null, 1, 1, 2, 2, null])
-  })
-})
-
-describe(getLiquidStakingChartDays.name, () => {
-  const DAY = UnixTime.DAY
-
-  it('lists the days from the start of the range to the last one, with a yield window before', () => {
-    const from = UnixTime(LIQUID_STAKING_FIRST_DAY + 10 * DAY)
-    const end = from + 2 * DAY + 5 * UnixTime.HOUR
-
-    const started = getLiquidStakingChartDays([from, end], 'started')
-    const ended = getLiquidStakingChartDays([from, end], 'ended')
-
-    expect(started.days).toEqual([from, from + DAY, from + 2 * DAY])
-    expect(ended.days).toEqual([from, from + DAY])
-    expect(started.lookback).toEqual(UnixTime(from - 30 * DAY))
-  })
-
-  it('starts no earlier than the first day with a full window behind it', () => {
-    const { from } = getLiquidStakingChartDays(
-      [null, LIQUID_STAKING_FIRST_DAY + DAY],
-      'started',
-    )
-
-    expect(from).toEqual(LIQUID_STAKING_FIRST_DAY)
-  })
-})
 
 describe(computeLiquidStakingTvlInEth.name, () => {
   const DAY = UnixTime.DAY
@@ -103,37 +61,27 @@ describe(computeLiquidStakingTvlInEth.name, () => {
   })
 })
 
-describe(getLiquidStakingTvlToken.name, () => {
-  it("is a rate-tracked protocol's configured token, and none untracked", () => {
-    expect(
-      getLiquidStakingTvlToken({
-        id: 'xeth',
-        liquidStaking: {
-          tracking: { contracts: { type: 'rate', symbol: 'xETH' } },
-        },
-      }),
-    ).toEqual({ id: 'xeth-xETH', rebasing: false })
-    expect(getLiquidStakingTvlToken({ id: 'xeth', liquidStaking: {} })).toEqual(
-      undefined,
-    )
-  })
-})
-
 describe(getLiquidStakingLatestValues.name, () => {
   it('takes the latest value of each chart, unless it is over 30 days old', () => {
-    const today = UnixTime.toStartOf(UnixTime.now(), 'day')
+    const now = UnixTime.fromDate(new Date('2026-06-15T12:00:00Z'))
+    const today = UnixTime.toStartOf(now, 'day')
     const stale = today - 40 * UnixTime.DAY
 
-    const summary = getLiquidStakingLatestValues('lido', undefined, {
-      yield: [point(stale, { lido: 0.03 }), point(today, { lido: null })].map(
-        (p) => ({ ...p, network: null, ethStaked: null, ethStakedUsd: null }),
-      ),
-      costOfExit: [
-        { ...point(stale, { lido: 1 }), estimated: [] },
-        { ...point(today - UnixTime.DAY, { lido: 2 }), estimated: ['lido'] },
-        { ...point(today, { lido: null }), estimated: [] },
-      ],
-    })
+    const summary = getLiquidStakingLatestValues(
+      'lido',
+      undefined,
+      {
+        yield: [point(stale, { lido: 0.03 }), point(today, { lido: null })].map(
+          (p) => ({ ...p, network: null, ethStaked: null, ethStakedUsd: null }),
+        ),
+        costOfExit: [
+          { ...point(stale, { lido: 1 }), estimated: [] },
+          { ...point(today - UnixTime.DAY, { lido: 2 }), estimated: ['lido'] },
+          { ...point(today, { lido: null }), estimated: [] },
+        ],
+      },
+      now,
+    )
 
     expect(summary.yield).toEqual(undefined)
     expect(summary.costOfExit).toEqual({

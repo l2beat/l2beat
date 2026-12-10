@@ -395,6 +395,17 @@ describe('getProjects', () => {
     expect(mismatched).toEqual([])
   })
 
+  it("each liquid staking TVL token is the only token its project's TVS counts", () => {
+    const problems = projects.flatMap((p) => {
+      const token = p.liquidStaking?.tvlToken
+      // Untracked, or with TVL from DeFiLlama.
+      if (!token || !p.tvsConfig) return []
+      const ids = p.tvsConfig.map((t) => t.id.toString())
+      return ids.length === 1 && ids[0] === token.id ? [] : [p.id]
+    })
+    expect(problems).toEqual([])
+  })
+
   it('every liquid staking rate method is a view returning one uint256', () => {
     const problems = projects.flatMap((p) => {
       const contracts = p.liquidStaking?.tracking?.contracts

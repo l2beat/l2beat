@@ -31,7 +31,7 @@ export const DefiMetricSchema = v
       description:
         'Stable identifier of the metric within its category, e.g. "yield".',
     }),
-    name: v.string().meta({ description: 'As the website titles it.' }),
+    name: v.string().meta({ description: 'A display name for the metric.' }),
     unit: v.enum(['usd', 'eth', 'fraction', 'days']).meta({
       description:
         'What `value` counts. A fraction is not a percentage: 0.05 is 5%.',
