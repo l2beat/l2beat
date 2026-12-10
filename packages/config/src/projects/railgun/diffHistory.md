@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x43b2f03564adf201b92e5d6a5148090a02619db4
+
+# Diff at Mon, 07 Dec 2026 10:11:28 GMT:
+
+- id: 2893f1cb
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796203534
+- current timestamp: 1796203534
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203534 (main branch discovery), not current.
+
+```diff
+    contract RelayAdapt7702_05ae (eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RelayAdapt7702_1F74 (eth:0x1F74b4339990Db761bC0168F20D294A3a141497e) [railgun/RelayAdapt7702] {
+    +++ description: Implementation that accounts delegate to with EIP-7702 to run Railgun DeFi actions. A delegated account unshields through Railgun, runs calls and shields or sends the resulting tokens. Each action needs a signature from the account's own key, so anyone, such as a broadcaster, can submit it.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RailgunSmartWallet (eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9) [railgun/RailgunSmartWallet] {
+    +++ description: Main system contract and escrow that accepts shielded deposits, verifies private transactions and unshields, and maintains the commitment tree.
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
 Generated with discovered.json: 0x5e9564ea9e869d2a38560309474acb74740d886e
 
 # Diff at Thu, 03 Dec 2026 12:03:40 GMT:

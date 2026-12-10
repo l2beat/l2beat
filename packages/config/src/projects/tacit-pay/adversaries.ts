@@ -197,13 +197,13 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     futureAdversary: {
       sentiment: 'warning',
       exposureShort:
-        'Whoever breaks elliptic-curve cryptography recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
+        'An elliptic-curve break recovers the key of each wallet that signed in and sent a transaction, which opens its notes and links.',
       exposureContinued: `${S.walletSignatureAccounts()} A Tacit address published in a name record holds the public key of the signature-derived key, which opens the account the same way.`,
       interior: {
         sender: 'atRisk',
         recipient: {
           verdict: 'atRisk',
-          note: "Private only while the recipient's Tacit address stays unshared.",
+          note: "Private only while the recipient's Tacit address stays unshared and their sign-in wallet, if any, has sent no transaction.",
         },
         amount: 'atRisk',
         asset: 'exposed',

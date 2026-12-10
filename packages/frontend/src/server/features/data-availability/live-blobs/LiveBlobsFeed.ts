@@ -8,6 +8,7 @@ import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb, getLiveBlobsDb } from '~/server/database'
 import { getLogger } from '~/server/utils/logger'
+import { runInBackground } from '~/server/utils/requestContext'
 import {
   buildLiveBlobs,
   buildPastBlobs,
@@ -301,7 +302,10 @@ export class LiveBlobsFeed {
       this.failures > 0
         ? Math.min(MAX_RETRY_DELAY, POLL_INTERVAL * 2 ** this.failures)
         : POLL_INTERVAL
-    this.timer = setTimeout(() => void this.poll(), 1000 * delay)
+    this.timer = setTimeout(
+      () => void runInBackground(() => this.poll()),
+      1000 * delay,
+    )
     // a feed nobody stopped must not keep the process alive
     this.timer.unref()
   }

@@ -124,8 +124,8 @@ export function fluidkeyAdversaries(accounts: number) {
       futureAdversary: {
         sentiment: 'good',
         exposureShort:
-          'No announcement is published, so address derivations cannot be replayed from the chain alone.',
-        exposureContinued: S.walletSignatureAccounts('plus a four-digit PIN'),
+          'No announcement is published, so address derivations cannot be rebuilt from the chain alone.',
+        exposureContinued: `${S.walletSignatureAccounts('plus a four-digit PIN')} A Farcaster login falls with its custody key, whose signatures are onchain, so that account opens while Privy answers.`,
         sources: [
           {
             title: 'Stealth signer depends on a hashed shared secret',
@@ -144,13 +144,18 @@ export function fluidkeyAdversaries(accounts: number) {
             title: 'Recovery supports a four-digit PIN, defaulting to 0000',
             url: SARA + '/src/components/GenerateKeysJourneyStep.tsx#L28-L90',
           },
+          {
+            title:
+              'A Farcaster account is registered with a signature from its custody address',
+            url: 'https://github.com/farcasterxyz/contracts/blob/98945092577e4bce9dcdfd0b961b12c41db326ce/src/IdGateway.sol#L112-L143',
+          },
         ],
       },
     },
     advice: [
       {
         name: 'Sign in',
-        text: `${A.torBrowser} Connect a new wallet that has never sent a transaction, not a Google, Apple, email or Farcaster login.`,
+        text: `${A.torBrowser} Connect a new wallet that has never sent a transaction, not a Google, Apple, email or Farcaster login. To recover funds with SARA, deploy from another wallet.`,
         against: ['networkObserver', 'futureAdversary'],
         outside: true,
       },

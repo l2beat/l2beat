@@ -18,6 +18,7 @@
       "sinceBlock": 24420233,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "gateways": [
           "https://api.clkd.xyz/ens/gateway/0x77fEF66b77d6a44AeCcCCf911f9864c7b7ca392C"
         ],

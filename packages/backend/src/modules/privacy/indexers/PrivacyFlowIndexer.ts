@@ -7,7 +7,7 @@ import {
   type LogsProvider,
   stringifyPrivacyConfigurationParams,
 } from '@l2beat/shared'
-import { assert, type Log, UnixTime } from '@l2beat/shared-pure'
+import { assert, UnixTime } from '@l2beat/shared-pure'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
@@ -19,13 +19,13 @@ import type {
   WipeRemovalConfiguration,
 } from '../../../tools/uif/multi/types'
 import type { PrivacyFlowIndexerConfig } from '../types'
-import { extractPrivacyFlow } from '../utils/extractPrivacyFlow'
-import { adjustPrivacyPoolsV2Flow } from '../utils/extractPrivacyPoolsV2Event'
-import { getPrivacyBucketIds } from '../utils/getPrivacyBucketIds'
 import {
-  extractPrivacyLogMatches,
-  fetchPrivacyLogMatches,
-} from '../utils/privacyLogIndexerUtils'
+  type ExtractedPrivacyFlow,
+  extractPrivacyFlows,
+  getPrivacyFlowValueUsd,
+} from '../utils/extractPrivacyFlows'
+import { getPrivacyBucketIds } from '../utils/getPrivacyBucketIds'
+import { fetchPrivacyLogMatches } from '../utils/privacyLogIndexerUtils'
 
 interface PrivacyFlowIndexerDeps
   extends Omit<
@@ -152,21 +152,7 @@ export class PrivacyFlowIndexer extends ManagedMultiIndexer<PrivacyFlowIndexerCo
       blockProvider: this.$.blockProvider,
       logger: this.logger,
     })
-    const rawRecords = await extractPrivacyLogMatches(
-      matches,
-      this.$.rpcClient,
-      async ({ log, timestamp, configuration }, context) => {
-        const extracted = extractPrivacyFlow(configuration.properties, log)
-        if (!extracted || (extracted.count === 0 && extracted.amount === 0n)) {
-          return undefined
-        }
-        const result = await adjustPrivacyPoolsV2Flow(log, extracted, context)
-        if (!result) {
-          return undefined
-        }
-        return { configuration, log, timestamp, ...result }
-      },
-    )
+    const rawRecords = await extractPrivacyFlows(matches, this.$.rpcClient)
 
     if (rawRecords.length === 0) return []
 
@@ -175,7 +161,7 @@ export class PrivacyFlowIndexer extends ManagedMultiIndexer<PrivacyFlowIndexerCo
   }
 
   private buildRecords(
-    rawRecords: RawRecord[],
+    rawRecords: ExtractedPrivacyFlow[],
     priceLookup: Map<string, number>,
   ): PrivacyFlowEventRecord[] {
     return rawRecords.map((raw) => {
@@ -186,8 +172,6 @@ export class PrivacyFlowIndexer extends ManagedMultiIndexer<PrivacyFlowIndexerCo
         price !== undefined,
         `Missing price for ${config.priceId} at ${hourTimestamp}`,
       )
-      const valueUsd = bigintToFloat(raw.amount, config.decimals) * price
-
       return {
         configurationId: raw.configuration.id,
         projectId: config.projectId,
@@ -201,7 +185,7 @@ export class PrivacyFlowIndexer extends ManagedMultiIndexer<PrivacyFlowIndexerCo
         count: raw.count,
         amount: raw.amount,
         priceId: config.priceId,
-        valueUsd,
+        valueUsd: getPrivacyFlowValueUsd(raw, price),
       }
     })
   }
@@ -253,21 +237,4 @@ export class PrivacyFlowIndexer extends ManagedMultiIndexer<PrivacyFlowIndexerCo
       stringifyPrivacyConfigurationParams(config.params),
     ])
   }
-}
-
-interface RawRecord {
-  configuration: Configuration<PrivacyFlowIndexerConfig>
-  log: Log
-  count: number
-  amount: bigint
-  timestamp: UnixTime
-}
-
-// Splits the bigint into whole/fractional parts before casting to Number to
-// avoid precision loss for large raw amounts (e.g. 18-decimal tokens).
-function bigintToFloat(amount: bigint, decimals: number): number {
-  const divisor = 10n ** BigInt(decimals)
-  const whole = amount / divisor
-  const frac = amount % divisor
-  return Number(whole) + Number(frac) / Number(divisor)
 }

@@ -365,10 +365,10 @@ export const tornadoCash: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app, among few others.',
-          fix: 'Offer the registered relayers as a withdrawal path, as the classic app does.',
+            "With the user's own Ethereum node, everything else goes through built-in Tor, and it can withdraw through the classic app's relayers. By default it withdraws through its own paymaster contract, which marks each withdrawal onchain as made with this app.",
+          fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L408-L441',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',
         },
       ],
     },

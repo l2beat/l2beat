@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xb50d8d2c1fb7b4ccd6b79deec67a820c455581bd
+
+# Diff at Mon, 07 Dec 2026 10:10:32 GMT:
+
+- id: b39b6f98
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1796203477
+- current timestamp: 1796203477
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796203477 (main branch discovery), not current.
+
+```diff
+    contract OffchainResolver (eth:0x77fEF66b77d6a44AeCcCCf911f9864c7b7ca392C) [cloaked/OffchainResolver] {
+    +++ description: Immutable ENS CCIP-Read resolver used by Cloaked. Every query redirects to a configurable API gateway and accepts the returned ENS record if it is unexpired and signed by the configurable signer. It does not verify that a returned payment address was derived for the named recipient.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x3ce3cf48e3a9b439e5609b6b99b30f3353836309
 
 # Diff at Fri, 09 Oct 2026 12:34:57 GMT:

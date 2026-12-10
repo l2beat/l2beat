@@ -34,7 +34,7 @@ export const zkMoneyV6RiskSummary = definePrivacyRisks({
     },
     'a portal freezes, and refunds publish note or deposit amounts on Ethereum.',
     {
-      text: 'elliptic-curve cryptography is broken, which decrypts notes and events and ties withdrawals to their accounts.',
+      text: 'elliptic-curve cryptography is broken, which decrypts notes and events and ties deposits and withdrawals to their accounts.',
       see: ['futureAdversary'],
     },
   ],

@@ -1,72 +1,72 @@
 import { expect } from 'earl'
-import { formatJson } from './formatJson.js'
+import { toPrettyJson } from './toPrettyJson.js'
 
-describe(formatJson.name, () => {
+describe(toPrettyJson.name, () => {
   it('primitives', () => {
-    expect(formatJson(null).trimEnd()).toEqual('null')
-    expect(formatJson(true).trimEnd()).toEqual('true')
-    expect(formatJson(false).trimEnd()).toEqual('false')
-    expect(formatJson(1).trimEnd()).toEqual('1')
-    expect(formatJson(-1).trimEnd()).toEqual('-1')
-    expect(formatJson(3.14).trimEnd()).toEqual('3.14')
-    expect(formatJson(1e9).trimEnd()).toEqual('1000000000')
-    expect(formatJson('string').trimEnd()).toEqual('"string"')
+    expect(toPrettyJson(null).trimEnd()).toEqual('null')
+    expect(toPrettyJson(true).trimEnd()).toEqual('true')
+    expect(toPrettyJson(false).trimEnd()).toEqual('false')
+    expect(toPrettyJson(1).trimEnd()).toEqual('1')
+    expect(toPrettyJson(-1).trimEnd()).toEqual('-1')
+    expect(toPrettyJson(3.14).trimEnd()).toEqual('3.14')
+    expect(toPrettyJson(1e9).trimEnd()).toEqual('1000000000')
+    expect(toPrettyJson('string').trimEnd()).toEqual('"string"')
   })
 
   it('edge cases', () => {
-    expect(formatJson(() => {}).trimEnd()).toEqual('null')
+    expect(toPrettyJson(() => {}).trimEnd()).toEqual('null')
   })
 
   it('numbers – edge cases', () => {
-    expect(formatJson(0).trimEnd()).toEqual('0')
-    expect(formatJson(-0).trimEnd()).toEqual('0')
-    expect(formatJson(Number.MAX_SAFE_INTEGER).trimEnd()).toEqual(
+    expect(toPrettyJson(0).trimEnd()).toEqual('0')
+    expect(toPrettyJson(-0).trimEnd()).toEqual('0')
+    expect(toPrettyJson(Number.MAX_SAFE_INTEGER).trimEnd()).toEqual(
       '9007199254740991',
     )
-    expect(formatJson(Number.MIN_SAFE_INTEGER).trimEnd()).toEqual(
+    expect(toPrettyJson(Number.MIN_SAFE_INTEGER).trimEnd()).toEqual(
       '-9007199254740991',
     )
-    expect(formatJson(1e-9).trimEnd()).toEqual('1e-9')
-    expect(formatJson(-1e-9).trimEnd()).toEqual('-1e-9')
-    expect(formatJson(Number.NaN).trimEnd()).toEqual('null')
-    expect(formatJson(Number.POSITIVE_INFINITY).trimEnd()).toEqual('null')
-    expect(formatJson(Number.NEGATIVE_INFINITY).trimEnd()).toEqual('null')
-    expect(() => formatJson(1n)).toThrow()
+    expect(toPrettyJson(1e-9).trimEnd()).toEqual('1e-9')
+    expect(toPrettyJson(-1e-9).trimEnd()).toEqual('-1e-9')
+    expect(toPrettyJson(Number.NaN).trimEnd()).toEqual('null')
+    expect(toPrettyJson(Number.POSITIVE_INFINITY).trimEnd()).toEqual('null')
+    expect(toPrettyJson(Number.NEGATIVE_INFINITY).trimEnd()).toEqual('null')
+    expect(() => toPrettyJson(1n)).toThrow()
   })
 
   it('strings – edge cases', () => {
-    expect(formatJson('').trimEnd()).toEqual('""')
-    expect(formatJson('"').trimEnd()).toEqual('"\\""')
-    expect(formatJson('back\\slash').trimEnd()).toEqual('"back\\\\slash"')
-    expect(formatJson('line\nbreak').trimEnd()).toEqual('"line\\nbreak"')
-    expect(formatJson('emoji 😊').trimEnd()).toEqual('"emoji 😊"')
+    expect(toPrettyJson('').trimEnd()).toEqual('""')
+    expect(toPrettyJson('"').trimEnd()).toEqual('"\\""')
+    expect(toPrettyJson('back\\slash').trimEnd()).toEqual('"back\\\\slash"')
+    expect(toPrettyJson('line\nbreak').trimEnd()).toEqual('"line\\nbreak"')
+    expect(toPrettyJson('emoji 😊').trimEnd()).toEqual('"emoji 😊"')
   })
 
   it('basic arrays', () => {
-    expect(formatJson([]).trimEnd()).toEqual('[]')
-    expect(formatJson([1, 2, 3]).trimEnd()).toEqual('[1, 2, 3]')
-    expect(formatJson(['string1', 'string2']).trimEnd()).toEqual(
+    expect(toPrettyJson([]).trimEnd()).toEqual('[]')
+    expect(toPrettyJson([1, 2, 3]).trimEnd()).toEqual('[1, 2, 3]')
+    expect(toPrettyJson(['string1', 'string2']).trimEnd()).toEqual(
       '["string1", "string2"]',
     )
   })
 
   it('arrays – edge cases', () => {
-    expect(formatJson([null, true, 'str', 0]).trimEnd().trimEnd()).toEqual(
+    expect(toPrettyJson([null, true, 'str', 0]).trimEnd().trimEnd()).toEqual(
       '[null, true, "str", 0]',
     )
-    expect(formatJson([[]]).trimEnd().trimEnd()).toEqual('[[]]')
+    expect(toPrettyJson([[]]).trimEnd().trimEnd()).toEqual('[[]]')
     expect(
-      formatJson([[1], [2, 3]])
+      toPrettyJson([[1], [2, 3]])
         .trimEnd()
         .trimEnd(),
     ).toEqual('[[1], [2, 3]]')
     expect(
-      formatJson([[1, [2]], 3])
+      toPrettyJson([[1, [2]], 3])
         .trimEnd()
         .trimEnd(),
     ).toEqual('[[1, [2]], 3]')
-    expect(formatJson([0, -0]).trimEnd().trimEnd()).toEqual('[0, 0]')
-    expect(formatJson([1, undefined, 3]).trimEnd().trimEnd()).toEqual(
+    expect(toPrettyJson([0, -0]).trimEnd().trimEnd()).toEqual('[0, 0]')
+    expect(toPrettyJson([1, undefined, 3]).trimEnd().trimEnd()).toEqual(
       '[1, null, 3]',
     )
   })
@@ -86,7 +86,7 @@ describe(formatJson.name, () => {
   "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
   "0x94025780a1aB58868D9B2dBBB775f44b32e8E6e5"
 ]`.trim()
-    expect(formatJson(array).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(array).trimEnd()).toEqual(expected)
   })
 
   it('arrays are concise for numbers', () => {
@@ -103,14 +103,16 @@ describe(formatJson.name, () => {
   1650553709
 ]`.trim()
 
-    expect(formatJson(array).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(array).trimEnd()).toEqual(expected)
   })
 
   it('basic objects', () => {
-    expect(formatJson({}).trimEnd()).toEqual('{}')
-    expect(formatJson({ name: 'John' }).trimEnd()).toEqual('{ "name": "John" }')
+    expect(toPrettyJson({}).trimEnd()).toEqual('{}')
+    expect(toPrettyJson({ name: 'John' }).trimEnd()).toEqual(
+      '{ "name": "John" }',
+    )
     expect(
-      formatJson({
+      toPrettyJson({
         name: 'John',
         age: 42,
         hobbies: ['fishing', 'drawing'],
@@ -121,18 +123,20 @@ describe(formatJson.name, () => {
   })
 
   it('objects – edge cases', () => {
-    expect(formatJson({ a: { b: 1 } }).trimEnd()).toEqual('{ "a": { "b": 1 } }')
-    expect(formatJson({ mixed: [1, { x: 'y' }], empty: {} }).trimEnd()).toEqual(
-      '{ "mixed": [1, { "x": "y" }], "empty": {} }',
+    expect(toPrettyJson({ a: { b: 1 } }).trimEnd()).toEqual(
+      '{ "a": { "b": 1 } }',
     )
     expect(
-      formatJson({ nullish: null, truthy: true, num: 0, str: '' }).trimEnd(),
+      toPrettyJson({ mixed: [1, { x: 'y' }], empty: {} }).trimEnd(),
+    ).toEqual('{ "mixed": [1, { "x": "y" }], "empty": {} }')
+    expect(
+      toPrettyJson({ nullish: null, truthy: true, num: 0, str: '' }).trimEnd(),
     ).toEqual('{ "nullish": null, "truthy": true, "num": 0, "str": "" }')
-    expect(formatJson({ 'weird key': 1, 'quote"key': 2 }).trimEnd()).toEqual(
+    expect(toPrettyJson({ 'weird key': 1, 'quote"key': 2 }).trimEnd()).toEqual(
       '{ "weird key": 1, "quote\\"key": 2 }',
     )
 
-    expect(formatJson({ a: 123, b: 234, c: undefined }).trimEnd()).toEqual(
+    expect(toPrettyJson({ a: 123, b: 234, c: undefined }).trimEnd()).toEqual(
       '{ "a": 123, "b": 234 }',
     )
   })
@@ -153,7 +157,7 @@ describe(formatJson.name, () => {
   "tags": ["tag1", "tag2"]
 }`.trim()
 
-    expect(formatJson(obj).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(obj).trimEnd()).toEqual(expected)
   })
 
   it('breaking lines across groups', () => {
@@ -172,7 +176,7 @@ describe(formatJson.name, () => {
   "somethingElse": 123
 }`.trim()
 
-    expect(formatJson(obj).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(obj).trimEnd()).toEqual(expected)
   })
 
   it('deeply nested mixed structures', () => {
@@ -193,7 +197,7 @@ describe(formatJson.name, () => {
   "meta": { "count": 2, "active": true }
 }`.trim()
 
-    expect(formatJson(complex).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(complex).trimEnd()).toEqual(expected)
   })
 
   it('large heterogeneous array – multi-line', () => {
@@ -201,16 +205,16 @@ describe(formatJson.name, () => {
     const expected =
       '[0, { "a": 1, "b": [true, false] }, ["x", { "y": "z" }], null]'
 
-    expect(formatJson(arr).trimEnd()).toEqual(expected)
+    expect(toPrettyJson(arr).trimEnd()).toEqual(expected)
   })
 
   it('strings with multiple escape sequences', () => {
-    expect(formatJson('tab\tnewline\ncarriage\rreturn').trimEnd()).toEqual(
+    expect(toPrettyJson('tab\tnewline\ncarriage\rreturn').trimEnd()).toEqual(
       '"tab\\tnewline\\ncarriage\\rreturn"',
     )
   })
 
   it('deeply nested arrays', () => {
-    expect(formatJson([[[[[1]]]]]).trimEnd()).toEqual('[[[[[1]]]]]')
+    expect(toPrettyJson([[[[[1]]]]]).trimEnd()).toEqual('[[[[[1]]]]]')
   })
 })

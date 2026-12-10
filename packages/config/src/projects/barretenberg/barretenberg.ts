@@ -384,7 +384,7 @@ export const barretenberg: BaseProject = {
         ),
         name: 'zk.money v6 frozen notes refund verifier',
         description:
-          'Verifies refunds of notes that were unspent when a zk.money v6 portal froze. Generated without the zero-knowledge option.',
+          'Verifies refunds of notes that were unspent when a zk.money v6 portal froze. Generated with the zero-knowledge option.',
         sourceLink: `${ZK_MONEY_V6_CIRCUITS}frozen_notes_refund`,
         proofSystem: ZK_CATALOG_TAGS.Plonk.UltraHonk,
         knownDeployments: [
@@ -409,7 +409,7 @@ export const barretenberg: BaseProject = {
         ),
         name: 'zk.money v6 frozen deposits refund verifier',
         description:
-          'Verifies refunds of deposits that reached Aztec but were unspent when a zk.money v6 portal froze. Generated without the zero-knowledge option.',
+          'Verifies refunds of deposits that reached Aztec but were unspent when a zk.money v6 portal froze. Generated with the zero-knowledge option.',
         sourceLink: `${ZK_MONEY_V6_CIRCUITS}frozen_deposits_refund`,
         proofSystem: ZK_CATALOG_TAGS.Plonk.UltraHonk,
         knownDeployments: [
@@ -435,7 +435,7 @@ export const barretenberg: BaseProject = {
         ),
         name: 'zk.money v6 unprocessed deposit refund verifier',
         description:
-          'Verifies refunds of deposits that had not reached Aztec when a zk.money v6 portal froze. Generated without the zero-knowledge option.',
+          'Verifies refunds of deposits that had not reached Aztec when a zk.money v6 portal froze. Generated with the zero-knowledge option.',
         sourceLink: `${ZK_MONEY_V6_CIRCUITS}unprocessed_deposit_refund`,
         proofSystem: ZK_CATALOG_TAGS.Plonk.UltraHonk,
         knownDeployments: [

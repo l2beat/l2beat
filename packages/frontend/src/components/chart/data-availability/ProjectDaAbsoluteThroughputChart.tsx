@@ -1,6 +1,5 @@
 import type { Milestone } from '@l2beat/config'
 import { formatBytes, type ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { scaleLog } from 'd3-scale'
 import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type {
@@ -20,11 +19,15 @@ import {
 } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
-import type { BlobFeeChartPoint } from '~/server/features/data-availability/throughput/getBlobFeeChart'
 import { formatRange } from '~/utils/dates'
-import { formatGwei } from '~/utils/formatFee'
-import { decadesOf, logScaleOf } from '~/utils/logScale'
 import type { ChartResolution } from '~/utils/range/range'
+import {
+  BLOB_FEE_META,
+  type BlobFeeLine,
+  formatBlobFee,
+  useBlobFeeLine,
+  withBlobFeeLegend,
+} from './blobFeeLine'
 import { getDaDataParams } from './getDaDataParams'
 
 export type ProjectChartDataWithConfiguredThroughput = [
@@ -46,20 +49,8 @@ interface Props {
   hideProjectLogo?: boolean
   /** The hint's extra row would lift this chart's baseline above a hint-less chart beside it */
   disableLegendOnboarding?: boolean
-  /**
-   * The blob base fee over the same buckets, on an axis of its own, hidden
-   * until picked in the legend. Given before its data has loaded, so the
-   * legend lists it from the first paint and does not shift later
-   */
-  blobFee?: { data: BlobFeeChartPoint[] | undefined }
+  blobFee?: BlobFeeLine
 }
-
-const BLOB_FEE_META = {
-  label: 'Blob base fee',
-  color: 'var(--chart-orange)',
-  indicatorType: { shape: 'line' },
-} satisfies ChartMeta[string]
-const HIDDEN_ON_LOAD: SeriesKey[] = ['blobFee']
 
 type SeriesKey = 'project' | 'projectTarget' | 'blobFee'
 type ChartRow = { timestamp: number; blobFeeMax: number | null } & Record<
@@ -81,17 +72,19 @@ export function ProjectDaAbsoluteThroughputChart({
 }: Props) {
   const withBlobFee = blobFee !== undefined
   const projectChartMeta = useMemo(
+    () => getProjectChartMeta(project.id),
+    [project.id],
+  )
+  const chartMeta = useMemo(
     () => ({
-      ...getProjectChartMeta(project.id),
+      ...projectChartMeta,
       ...(withBlobFee && { blobFee: BLOB_FEE_META }),
     }),
-    [project.id, withBlobFee],
+    [projectChartMeta, withBlobFee],
   )
 
-  const { dataKeys, toggleDataKey } = useChartDataKeys(
-    projectChartMeta,
-    HIDDEN_ON_LOAD,
-  )
+  const { dataKeys, toggleDataKey } = useChartDataKeys(projectChartMeta)
+  const fee = useBlobFeeLine(blobFee?.data)
   const max = useMemo(() => {
     return dataWithConfiguredThroughputs
       ? Math.max(
@@ -103,30 +96,20 @@ export function ProjectDaAbsoluteThroughputChart({
   }, [dataWithConfiguredThroughputs])
   const { denominator, unit } = getDaDataParams(max)
 
-  // The fee runs from thousandths of a gwei to tens within a month: on a
-  // linear axis a spike flattens the rest into the baseline
-  const feeScale = useMemo(
-    () => logScaleOf(blobFee?.data?.flatMap(([, avg]) => avg ?? []) ?? []),
-    [blobFee?.data],
-  )
-
   const chartData = useMemo(() => {
-    const feeByTimestamp = new Map(
-      blobFee?.data?.map(([timestamp, avg, max]) => [timestamp, { avg, max }]),
-    )
     return dataWithConfiguredThroughputs?.map(
       ([timestamp, value, target]): ChartRow => {
-        const fee = feeByTimestamp.get(timestamp)
+        const bucketFee = fee.byTimestamp.get(timestamp)
         return {
           timestamp,
           project: value !== null ? value / denominator : null,
           projectTarget: target !== null ? target / denominator : null,
-          blobFee: fee?.avg ?? null,
-          blobFeeMax: fee?.max ?? null,
+          blobFee: bucketFee?.avg ?? null,
+          blobFeeMax: bucketFee?.max ?? null,
         }
       },
     )
-  }, [dataWithConfiguredThroughputs, denominator, blobFee?.data])
+  }, [dataWithConfiguredThroughputs, denominator, fee.byTimestamp])
 
   const series: ChartSeries<SeriesKey, ChartRow>[] = [
     {
@@ -155,13 +138,12 @@ export function ProjectDaAbsoluteThroughputChart({
   return (
     <ChartContainer
       isPlaceholderData={isPlaceholderData}
-      meta={projectChartMeta}
+      meta={chartMeta}
       data={chartData}
       project={hideProjectLogo ? undefined : project}
       isLoading={isLoading}
       interactiveLegend={{
-        dataKeys,
-        onItemClick: toggleDataKey,
+        ...withBlobFeeLegend(blobFee, dataKeys, toggleDataKey),
         disableOnboarding: disableLegendOnboarding,
       }}
       milestones={milestones}
@@ -173,13 +155,7 @@ export function ProjectDaAbsoluteThroughputChart({
         ariaLabel="Data throughput"
         syncedUntil={syncedUntil}
         yAxis={{ unit: ` ${unit}`, tickCount: 4 }}
-        rightAxis={{
-          scale: scaleLog,
-          domain: [10 ** feeScale.min, 10 ** feeScale.max],
-          ticks: decadesOf(feeScale),
-          format: formatGwei,
-          unit: ' gwei',
-        }}
+        rightAxis={fee.axis}
         renderTooltip={(row, keys) => (
           <ProjectDaThroughputCustomTooltip
             row={row}
@@ -246,13 +222,6 @@ function formatEntry(
     case 'blobFee':
       return formatBlobFee(value, row.blobFeeMax)
   }
-}
-
-/** The average, and the peak when it stands out from it: a spike lasts minutes and an average hides it */
-function formatBlobFee(avg: number | null, max: number | null) {
-  if (avg === null) return 'No data'
-  const peak = max !== null && max > avg * 2 ? ` (peak ${formatGwei(max)})` : ''
-  return `${formatGwei(avg)} gwei${peak}`
 }
 
 export function getProjectChartMeta(projectId: ProjectId) {

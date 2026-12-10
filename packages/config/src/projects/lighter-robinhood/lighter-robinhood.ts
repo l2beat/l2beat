@@ -270,7 +270,7 @@ export const lighterRobinhood: ScalingProject = {
         references: [
           {
             title: 'ZK Lighter verifier verification keys',
-            url: 'https://robinhoodchain.blockscout.com/address/0x7817a34136c56A6097C7042B3cAAe24b9eEd9fb4',
+            url: 'https://robinhoodchain.blockscout.com/address/0xE0B8C532B3E7186d7c1305E396925449024114D8',
           },
         ],
       },

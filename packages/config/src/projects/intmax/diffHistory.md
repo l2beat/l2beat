@@ -1,3 +1,86 @@
+Generated with discovered.json: 0x5dc9e988e6f119b569b9c498bc5d46e5661be27c
+
+# Diff at Mon, 07 Dec 2026 10:11:02 GMT:
+
+- id: af13637c
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1787230588
+- current timestamp: 1787230588
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1787230588 (main branch discovery), not current.
+
+```diff
+    contract PredicatePermitter (eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E) [intmax/PredicatePermitter] {
+    +++ description: Contract that connects INTMAX deposits to the Predicate AVS that ultimately checks AML requirements. It stores a policy ID to be then referenced by the Predicate AVS.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Exit (eth:0x41BCB335eB2f92E54F9577E7c3D6e172a5bfdD6B) [N/A] {
+    +++ description: Timelocked exit mechanism. SUBMITTER_ROLE queues withdrawal requests with a 24-hour timelock, after which anyone can execute them permissionlessly. GUARDIAN_ROLE can cancel pending requests and pause the contract.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Contribution (eth:0x4c614C7BB9420caA1F19cB2C58B00864f2125Ce2) [intmax/Contribution] {
+    +++ description: Records a set of 'contribution' actions by saving addresses with a tag of their action (e.g. propose blocks, claim withdrawals, deposit...).
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x8A3c2193521Cf895D77c8Dedb290fC5E19126fdE) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract INTMAX Multisig 1 (eth:0xA3C2a579af4cF3853172058e5c76d273DC1542DD) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract INTMAX Multisig 3 (eth:0xe147e23753505e2C83b5f9ef229a9B7e7B3F50Ea) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract LiquidityV2 (eth:0xF65e73aAc9182e353600a916a6c7681F810f79C3) [intmax/Liquidity] {
+    +++ description: Entry point of the project. Handles deposits, withdrawals, and the communication from and to the main rollup contract on Scroll. Deposits are gated by an AML check. The V2 upgrade adds an exitTransfer function, gated by an EXIT_ROLE, that can transfer any token type from the contract.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract PredicateServiceManager (eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2) [eigenlayer/PredicateServiceManager] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xa8bf6407909d8f72b842a637c7f0df353b2855b6
 
 # Diff at Tue, 20 Oct 2026 07:51:31 GMT:

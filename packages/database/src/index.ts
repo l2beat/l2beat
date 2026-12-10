@@ -30,6 +30,7 @@ export type {
 } from './repositories/AggregatedInteropTransferRepository'
 export type {
   AggregatedL2CostRecord,
+  ProjectSummedL2CostRecord,
   SummedL2CostRecord,
 } from './repositories/AggregatedL2CostRepository'
 export type { AggregatedLivenessRecord } from './repositories/AggregatedLivenessRepository'
@@ -170,6 +171,7 @@ export type {
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
+export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,
@@ -179,6 +181,7 @@ export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,
+  PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'

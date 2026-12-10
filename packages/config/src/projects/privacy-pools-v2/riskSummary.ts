@@ -52,7 +52,7 @@ export const privacyPoolsV2RiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which decrypts every onchain note from the published viewing keys.',
+      text: 'elliptic-curve cryptography is broken, which decrypts every onchain note sent to a published viewing key.',
       see: ['futureAdversary'],
     },
   ],
