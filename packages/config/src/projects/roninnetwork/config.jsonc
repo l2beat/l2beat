@@ -46,6 +46,11 @@
     "eth:0x0D5058007D566E60b5473c63A4d43e87F31f348c": {
       "ignoreDiscovery": true
     },
+    // OPContractsManagerV2 9.0.3 (Upgrade 21 tooling). Ignored so discovery
+    // doesn't follow it into bare implementations; authority is the ProxyAdmin owner.
+    "eth:0x3EDa4dF28aC3Dc1CBB49796410052c3ca32b1E6b": {
+      "ignoreDiscovery": true
+    },
     // Effective controller of both ProxyAdmins, the DGF and SystemConfig since
     // 2026-05-20, and guardian since 2026-06-09 (both took over from the
     // 4-of-12 Conduit Multisig 1). Safes are actor containers, not critical.
