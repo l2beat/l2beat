@@ -1,6 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
+import { slotStart, UnixTime } from '@l2beat/shared-pure'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import {
@@ -15,6 +15,7 @@ import {
 import { readEntities, summariseCompanies } from './summariseCompanies'
 
 const DAY = UnixTime.DAY
+const SLOTS_PER_EPOCH = 32
 const VALIDATORS_FILE = 'validators.csv.gz'
 const ENTITIES_FILE = 'entities.csv'
 const MEASURE = 'effective_balance_eth'
@@ -91,6 +92,19 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
       })
     }
     const epochTimestamp = parseTime(manifest.through_time)
+    // The epoch is what a release is told apart by, so a wrong one would
+    // hide every later release behind it.
+    if (
+      slotStart(manifest.through_epoch * SLOTS_PER_EPOCH) !== epochTimestamp
+    ) {
+      throw new StakalyticsDataError(
+        'Stakalytics epoch does not match its time',
+        {
+          epoch: manifest.through_epoch,
+          epochTimestamp,
+        },
+      )
+    }
     if (UnixTime.now() - epochTimestamp > STALE_AFTER) {
       this.logger.error('Stakalytics has not released for days', {
         epoch: manifest.through_epoch,
@@ -114,8 +128,8 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     const summary = await this.summarise(manifest)
 
     const beaconEth = Number(staking.activeBalance) / 1e18
-    const gap = summary.totalEth / beaconEth - 1
-    if (Math.abs(gap) > MAX_TOTAL_GAP) {
+    if (Math.abs(summary.totalEth - beaconEth) > beaconEth * MAX_TOTAL_GAP) {
+      const gap = summary.totalEth / beaconEth - 1
       throw new StakalyticsDataError(
         'Stakalytics staked ETH differs from the beacon chain',
         { day, datasetEth: summary.totalEth, beaconEth, gap },

@@ -4,7 +4,7 @@ import type {
   EthereumStakingCompaniesDailyRecord,
   EthereumStakingDailyRecord,
 } from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
+import { slotProgressAt, slotStart, UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { mockDatabase } from '../../../test/database'
@@ -20,7 +20,6 @@ const { DAY, HOUR } = UnixTime
 const ETH = 10n ** 18n
 const FIRST_DAY = UnixTime.fromDate(new Date('2024-01-01T00:00:00Z'))
 const day = (n: number) => UnixTime(FIRST_DAY + n * DAY)
-const EPOCHS_PER_DAY = 225
 
 describe(StakingCompaniesIndexer.name, () => {
   let clock: InstalledClock
@@ -44,7 +43,7 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(companiesDaily.upsert).toHaveBeenOnlyCalledWith({
       timestamp: day(9),
       epoch: epochOf(9),
-      epochTimestamp: UnixTime(day(9) + 12 * HOUR),
+      epochTimestamp: epochTimeOf(9),
       totalEth: 1000,
       attributedEth: 600,
       companies: [
@@ -175,6 +174,17 @@ describe(StakingCompaniesIndexer.name, () => {
     expect(companiesDaily.upsert).not.toHaveBeenCalled()
   })
 
+  it('keeps the last snapshot when the epoch does not match its time', async () => {
+    const { indexer, companiesDaily, stakalytics } = createIndexer({
+      release: { ...release(9), epochOffset: 1_000_000 },
+    })
+
+    expect(await indexer.update(day(1), day(10))).toEqual(day(10))
+
+    expect(stakalytics.readLines).not.toHaveBeenCalled()
+    expect(companiesDaily.upsert).not.toHaveBeenCalled()
+  })
+
   it('throws, to retry, when a file fails to download or its hash check', async () => {
     const { indexer, companiesDaily } = createIndexer({
       release: release(9),
@@ -199,21 +209,33 @@ interface Release {
   day: number
   measure: string
   rows: number
+  /** Off by this many epochs from the release's time. */
+  epochOffset?: number
 }
 
 function release(n: number): Release {
   return { day: n, measure: 'effective_balance_eth', rows: 6 }
 }
 
+/** The epoch starting around noon of day `n`. */
 function epochOf(n: number) {
-  return 1_000_000 + n * EPOCHS_PER_DAY
+  return Math.floor(slotProgressAt(day(n) + 12 * HOUR) / 32)
 }
 
-function manifest({ day: n, measure, rows }: Release): StakalyticsManifest {
+function epochTimeOf(n: number) {
+  return UnixTime(slotStart(epochOf(n) * 32))
+}
+
+function manifest({
+  day: n,
+  measure,
+  rows,
+  epochOffset = 0,
+}: Release): StakalyticsManifest {
   return {
     licence: 'CC-BY-4.0',
-    through_epoch: epochOf(n),
-    through_time: new Date((day(n) + 12 * HOUR) * 1000).toISOString(),
+    through_epoch: epochOf(n) + epochOffset,
+    through_time: new Date(epochTimeOf(n) * 1000).toISOString(),
     measure,
     files: [
       { name: 'validators.csv.gz', sha256: 'aa', rows },
@@ -244,7 +266,7 @@ function stored(n: number): EthereumStakingCompaniesDailyRecord {
   return {
     timestamp: day(n),
     epoch: epochOf(n),
-    epochTimestamp: UnixTime(day(n) + 12 * HOUR),
+    epochTimestamp: epochTimeOf(n),
     totalEth: 1000,
     attributedEth: 600,
     companies: [],
