@@ -17,7 +17,6 @@ import type {
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
-import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   COMPANY_COLOR,
   getCompanyNote,
@@ -181,13 +180,7 @@ export function LiquidStakingTvlRail({
               no height of their own (basis 0), they never set it. */}
           <div
             ref={trackScrollFades}
-            className={cn(
-              ROW_GROUP,
-              'lg:flex-1 lg:basis-0',
-              // The companies under Other stakers take room the chart's
-              // height doesn't add, so the card grows to keep six rows.
-              companies.length > 0 ? 'lg:min-h-36' : 'lg:min-h-24',
-            )}
+            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
           </div>
@@ -292,7 +285,20 @@ function ShareBar({
         />
       ))}
       {companies.map((company) => (
-        <Segment key={company.id} share={company.share} color={COMPANY_COLOR} />
+        <Tooltip key={company.id}>
+          <TooltipTrigger asChild>
+            <div
+              className="h-full"
+              style={{
+                width: `${company.share * 100}%`,
+                backgroundColor: COMPANY_COLOR,
+              }}
+            />
+          </TooltipTrigger>
+          <TooltipContent className="max-w-72">
+            <StakingCompanyDetails company={company} share={company.share} />
+          </TooltipContent>
+        </Tooltip>
       ))}
       <Segment
         share={
@@ -336,11 +342,6 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
       <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
-        {/* Beside the chart the row is too narrow for it on the same line. */}
-        <span className="font-normal lg:block lg:text-paragraph-12">
-          <span className="lg:hidden">{DOT_SEPARATOR}</span>
-          {company.kind}
-        </span>
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
         <StakingCompanyDetails company={company} share={company.share} />
