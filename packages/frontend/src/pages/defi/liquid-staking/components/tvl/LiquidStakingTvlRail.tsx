@@ -1,5 +1,5 @@
 import { formatCurrency } from '@l2beat/shared-pure'
-import { type ReactNode, useState } from 'react'
+import type { ReactNode } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import type { ChartUnit } from '~/components/chart/types'
 import {
@@ -10,7 +10,6 @@ import {
 import { trackScrollFades } from '~/components/ScrollWithGradient'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CheckIcon } from '~/icons/Check'
-import { ChevronIcon } from '~/icons/Chevron'
 import type {
   StakingCompanies,
   StakingCompanyShare,
@@ -18,17 +17,12 @@ import type {
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
-import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
   COMPANY_COLOR,
   getCompanyNote,
   StakingCompaniesCredit,
   StakingCompanyDetails,
 } from '../StakingCompanies'
-import {
-  CompaniesVariantSwitcher,
-  useCompaniesVariant,
-} from './companiesVariant'
 import { formatShare, shareOf } from './liquidStakingTvlFormat'
 import { inUnit, type TvlLayer } from './liquidStakingTvlLayers'
 
@@ -79,31 +73,6 @@ export function LiquidStakingTvlRail({
           shareOf(latest.others, latest.staked) ?? 0,
         )
       : []
-  // PREVIEW ONLY: which way the companies are shown, chosen on the page.
-  const variant = useCompaniesVariant()
-  const [companiesOpen, setCompaniesOpen] = useState(false)
-  const twoLines = variant === 'two-lines'
-  const listedCompanies =
-    variant === 'bar-only' || (variant === 'collapsed' && !companiesOpen)
-      ? []
-      : variant === 'top-three' && !companiesOpen
-        ? companies.slice(0, 3)
-        : companies
-  const hiddenCount = companies.length - listedCompanies.length
-  const toggle =
-    companies.length > 0 &&
-    (variant === 'collapsed' ||
-      (variant === 'top-three' && companies.length > 3))
-      ? {
-          open: companiesOpen,
-          label:
-            variant === 'collapsed'
-              ? `${companiesOpen ? 'Hide' : 'Show'} the largest companies (${companies.length})`
-              : companiesOpen
-                ? 'Show fewer'
-                : `${hiddenCount} more`,
-        }
-      : undefined
   const renderRow = (layer: TvlLayer) => (
     <ShareRow
       key={layer.key}
@@ -211,13 +180,7 @@ export function LiquidStakingTvlRail({
               no height of their own (basis 0), they never set it. */}
           <div
             ref={trackScrollFades}
-            className={cn(
-              ROW_GROUP,
-              'lg:flex-1 lg:basis-0',
-              // The companies under Other stakers take room the chart's
-              // height doesn't add, so the card grows to keep six rows.
-              companies.length > 0 && twoLines ? 'lg:min-h-36' : 'lg:min-h-24',
-            )}
+            className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
             {protocolLayers.map(renderRow)}
           </div>
@@ -226,25 +189,22 @@ export function LiquidStakingTvlRail({
               ROW_GROUP,
               'lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1',
               // In the two-column grid the companies stay under their row.
-              (listedCompanies.length > 0 || toggle) &&
-                'md:max-lg:col-start-1 md:max-lg:flex',
+              companies.length > 0 && 'md:max-lg:col-start-1 md:max-lg:flex',
             )}
           >
             {layers.filter((layer) => layer.role !== 'protocol').map(renderRow)}
-            {(listedCompanies.length > 0 || toggle) && (
+            {companies.length > 0 && (
               <div
                 className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
                 aria-label="Largest companies among other stakers"
               >
-                {listedCompanies.map((company) => (
+                {companies.map((company) => (
                   <ShareRow
                     key={company.id}
                     swatch={
                       <Swatch style={{ backgroundColor: COMPANY_COLOR }} />
                     }
-                    label={
-                      <CompanyLabel company={company} twoLines={twoLines} />
-                    }
+                    label={<CompanyLabel company={company} />}
                     value={
                       inChosenUnit?.staked != null
                         ? company.share * inChosenUnit.staked
@@ -254,22 +214,6 @@ export function LiquidStakingTvlRail({
                     share={formatPercent(company.share)}
                   />
                 ))}
-                {toggle && (
-                  <button
-                    type="button"
-                    onClick={() => setCompaniesOpen((open) => !open)}
-                    aria-expanded={toggle.open}
-                    className="flex cursor-pointer items-center gap-1 py-1 text-left font-medium text-label-value-12 text-secondary transition-colors hover:text-primary"
-                  >
-                    <ChevronIcon
-                      className={cn(
-                        'size-2.5 fill-current transition-transform',
-                        !toggle.open && '-rotate-90',
-                      )}
-                    />
-                    {toggle.label}
-                  </button>
-                )}
               </div>
             )}
           </div>
@@ -281,7 +225,6 @@ export function LiquidStakingTvlRail({
           />
         )}
       </div>
-      {stakingCompanies && <CompaniesVariantSwitcher />}
     </div>
   )
 }
@@ -392,27 +335,13 @@ function fitCompanies(
 }
 
 /** The name, with what it is and how it is counted in a tooltip. */
-function CompanyLabel({
-  company,
-  twoLines,
-}: {
-  company: CompanyShare
-  /** Beside the chart, the kind on its own line; else only in the tooltip. */
-  twoLines: boolean
-}) {
+function CompanyLabel({ company }: { company: CompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
       <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
         {company.name}
         {note && <span className="font-normal"> {note}</span>}
-        {twoLines && (
-          // Beside the chart the row is too narrow for it on the same line.
-          <span className="font-normal lg:block lg:text-paragraph-12">
-            <span className="lg:hidden">{DOT_SEPARATOR}</span>
-            {company.kind}
-          </span>
-        )}
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
         <StakingCompanyDetails company={company} share={company.share} />
