@@ -454,15 +454,36 @@ export const PROOFS_INTRO = [
 export const PROTOCOL_VERIFIERS_NOTE =
   'Verified natively by Ethereum clients and callable only from `PROOF` frames. Addresses are provisional.'
 
+export const PROOF_RATIONALE: { title: string; body: string }[] = [
+  {
+    title: 'Forward compatibility with aggregation',
+    body: 'Post-quantum signatures and STARKs are too large to stay inside every block forever. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288) can strip individual proofs out of blocks and replace them with one block-wide aggregate proof without breaking user signatures or changing execution.',
+  },
+  {
+    title: 'Claim-only protocol verifiers',
+    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` and `P256VERIFY` precompile pricing evolve independently.',
+  },
+  {
+    title: 'Pure verification and isolated gas',
+    body: 'Verifiers run with no access to chain storage, balances, or block context, use their own EIP-2929 warm and cold access sets, and charge their full execution gas limit. A state change cannot invalidate pending proofs in the mempool, and replacing a proof with an aggregate later cannot alter gas refunds or warm addresses for subsequent frames.',
+  },
+  {
+    title: 'Extensible and non-EVM verifiers',
+    body: 'Identifying verifiers by address instead of a fixed scheme enum lets new signature schemes and proof systems ship as contracts or new protocol verifiers without changing the transaction format. Because the pure context does not depend on EVM state, a future fork can also add non-EVM verifiers such as `0xEF`-prefixed RISC-V programs that are cheaper to prove in a STARK.',
+  },
+]
+
 export const CONTRACT_VERIFIERS =
-  'Any deployed smart contract can also act as a verifier. It runs statelessly with no access to chain storage on `key || msg || proof` and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because the transaction’s signature hash omits raw proof bytes and commits only to their length, a future upgrade (EIP-8288) can strip individual proofs out and replace them with a single block-wide aggregate proof without invalidating transactions.'
+  'Any deployed, non-delegated contract can act as a verifier. It runs in the pure context on `key || msg || proof` and signals rejection by reverting, so a verifier that returns `false` without reverting will mistakenly accept every proof. Because validators still execute an EVM contract verifier directly, its proof bytes remain in the transaction unless a future aggregate proves that verifier’s full execution.'
 
 export const PROOF_SOURCES = [
   spec('proof frames', 'proof-frames'),
-  spec('protocol verifiers', 'protocol-verifiers'),
-  spec('signature hash', 'signature-hash'),
-  spec('transaction hash', 'transaction-hash'),
+  spec('why proof frames', 'proof-frames-instead-of-a-signature-list'),
+  spec('claim-only verifiers', 'claim-only-protocol-verifiers'),
+  spec('pure verification', 'pure-verification'),
   spec('aggregation', 'aggregation'),
+  spec('non-EVM verifiers', 'non-evm-verifiers'),
+  eip(8288),
 ]
 
 /** On top of what its frames use. */

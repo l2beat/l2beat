@@ -44,6 +44,7 @@ import {
   OPEN_QUESTIONS,
   PQ_TRANSFER,
   PREFIX_NOTE,
+  PROOF_RATIONALE,
   PROOF_SOURCES,
   PROOFS_INTRO,
   PROTOCOL_VERIFIERS,
@@ -123,6 +124,10 @@ export function getFrameTransactionsMarkdown() {
     ),
     PROTOCOL_VERIFIERS_NOTE,
     CONTRACT_VERIFIERS,
+    heading(3, 'Design rationale'),
+    bulletList(
+      PROOF_RATIONALE.map((item) => `**${item.title}.** ${item.body}`),
+    ),
     sources(PROOF_SOURCES),
 
     heading(2, 'Public mempool rules'),

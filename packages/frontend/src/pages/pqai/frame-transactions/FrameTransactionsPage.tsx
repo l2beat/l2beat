@@ -55,6 +55,7 @@ import {
   OPEN_QUESTIONS,
   PQ_TRANSFER,
   PREFIX_NOTE,
+  PROOF_RATIONALE,
   PROOF_SOURCES,
   PROOFS_INTRO,
   PROTOCOL_VERIFIERS,
@@ -150,6 +151,26 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                   </p>
                 </div>
                 <Prose>{CONTRACT_VERIFIERS}</Prose>
+                <div>
+                  <h3 className="mb-3 font-semibold text-label-value-16">
+                    Design rationale
+                  </h3>
+                  <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+                    {PROOF_RATIONALE.map((item) => (
+                      <li key={item.title}>
+                        <h4 className="font-semibold text-label-value-15">
+                          {item.title}
+                        </h4>
+                        <Markdown
+                          ignoreGlossary
+                          className="mt-1 text-paragraph-14 [&_code]:text-[0.875em]"
+                        >
+                          {item.body}
+                        </Markdown>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <SourceLinks sources={PROOF_SOURCES} />
               </Section>
 
