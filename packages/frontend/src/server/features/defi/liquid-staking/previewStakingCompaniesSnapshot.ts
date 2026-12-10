@@ -1,0 +1,201 @@
+import type { EthereumStakingCompaniesDailyRecord } from '@l2beat/database'
+import { UnixTime } from '@l2beat/shared-pure'
+
+/**
+ * PREVIEW ONLY, not to be merged: the snapshot the staking companies indexer
+ * computes from the Stakalytics release through epoch 493875
+ * (2026-12-05 12:00 UTC), so the preview shows real data before the
+ * table exists in production.
+ */
+export const PREVIEW_STAKING_COMPANIES_SNAPSHOT: EthereumStakingCompaniesDailyRecord =
+  {
+    timestamp: UnixTime(1796428800),
+    epoch: 493875,
+    epochTimestamp: UnixTime(1796472023),
+    totalEth: 44388944,
+    attributedEth: 17157565,
+    companies: [
+      {
+        id: 'bitmine',
+        name: 'BitMine',
+        kind: 'treasury_company',
+        eth: 5387550,
+        validators: 2895,
+      },
+      {
+        id: 'coinbase',
+        name: 'Coinbase',
+        kind: 'exchange',
+        eth: 3876765,
+        validators: 114887,
+      },
+      {
+        id: 'binance',
+        name: 'Binance',
+        kind: 'exchange',
+        eth: 3210975,
+        validators: 64038,
+      },
+      {
+        id: 'okx',
+        name: 'OKX',
+        kind: 'exchange',
+        eth: 820463,
+        validators: 5924,
+      },
+      {
+        id: 'everstake',
+        name: 'Everstake',
+        kind: 'staking_provider',
+        eth: 545280,
+        validators: 17040,
+      },
+      {
+        id: 'bitcoin-suisse',
+        name: 'Bitcoin Suisse',
+        kind: 'broker',
+        eth: 462592,
+        validators: 14456,
+      },
+      {
+        id: 'figment',
+        name: 'Figment',
+        kind: 'staking_provider',
+        eth: 439857,
+        validators: 1771,
+      },
+      {
+        id: 'liquid-collective',
+        name: 'Liquid Collective',
+        kind: 'liquid_staking_protocol',
+        eth: 276704,
+        validators: 8647,
+      },
+      {
+        id: 'gemini',
+        name: 'Gemini',
+        kind: 'exchange',
+        eth: 235369,
+        validators: 3202,
+      },
+      {
+        id: 'mantle',
+        name: 'Mantle',
+        kind: 'liquid_staking_protocol',
+        eth: 204160,
+        validators: 6380,
+      },
+      {
+        id: 'kiln',
+        name: 'Kiln',
+        kind: 'staking_provider',
+        eth: 190176,
+        validators: 5943,
+      },
+      {
+        id: 'gate',
+        name: 'Gate',
+        kind: 'exchange',
+        eth: 182912,
+        validators: 5716,
+      },
+      {
+        id: 'kelp',
+        name: 'Kelp DAO',
+        kind: 'liquid_restaking_protocol',
+        eth: 143328,
+        validators: 4479,
+      },
+      {
+        id: 'coinspot',
+        name: 'CoinSpot',
+        kind: 'exchange',
+        eth: 137696,
+        validators: 4303,
+      },
+      {
+        id: 'revolut',
+        name: 'Revolut',
+        kind: 'exchange',
+        eth: 123968,
+        validators: 3874,
+      },
+      {
+        id: 'galaxy',
+        name: 'Galaxy',
+        kind: 'node_operator',
+        eth: 121738,
+        validators: 98,
+      },
+      {
+        id: 'golem-foundation',
+        name: 'Golem Foundation',
+        kind: 'foundation',
+        eth: 100354,
+        validators: 2270,
+      },
+      {
+        id: 'attestant',
+        name: 'Attestant',
+        kind: 'staking_provider',
+        eth: 99380,
+        validators: 66,
+      },
+      {
+        id: 'bitbank',
+        name: 'bitbank',
+        kind: 'exchange',
+        eth: 81459,
+        validators: 80,
+      },
+      {
+        id: 'etoro',
+        name: 'eToro',
+        kind: 'broker',
+        eth: 75296,
+        validators: 2353,
+      },
+      {
+        id: 'ethereum-foundation',
+        name: 'Ethereum Foundation',
+        kind: 'foundation',
+        eth: 69632,
+        validators: 34,
+      },
+      {
+        id: 'dappnode',
+        name: 'Dappnode',
+        kind: 'provider',
+        eth: 69025,
+        validators: 34,
+      },
+      {
+        id: 'bitvavo',
+        name: 'Bitvavo',
+        kind: 'exchange',
+        eth: 63801,
+        validators: 522,
+      },
+      {
+        id: 'bitfinex',
+        name: 'Bitfinex',
+        kind: 'exchange',
+        eth: 52096,
+        validators: 1628,
+      },
+      {
+        id: 'bitstamp',
+        name: 'Bitstamp',
+        kind: 'exchange',
+        eth: 50432,
+        validators: 1576,
+      },
+      {
+        id: 'frax',
+        name: 'Frax Finance',
+        kind: 'liquid_staking_protocol',
+        eth: 45056,
+        validators: 1408,
+      },
+    ],
+  }

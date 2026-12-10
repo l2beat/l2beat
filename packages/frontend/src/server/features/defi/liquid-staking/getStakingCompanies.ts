@@ -1,8 +1,8 @@
 import type { EthereumStakingCompaniesDailyRecord } from '@l2beat/database'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
-import { getDb } from '~/server/database'
 import type { LiquidStakingStatsEntry } from './getLiquidStakingEntries'
+import { PREVIEW_STAKING_COMPANIES_SNAPSHOT } from './previewStakingCompaniesSnapshot'
 
 /** The largest stakers outside the protocols the page lists. */
 export interface StakingCompanies {
@@ -52,13 +52,20 @@ export type StakingCompaniesEntry = Pick<
 >
 
 /** From the latest daily snapshot; none when there is none or it is stale. */
-export async function getStakingCompanies(
+export function getStakingCompanies(
   entries: StakingCompaniesEntry[],
 ): Promise<StakingCompanies | undefined> {
-  const snapshot = env.MOCK
-    ? getMockSnapshot()
-    : await getDb().ethereumStakingCompaniesDaily.findLatest()
-  return toStakingCompanies(snapshot, entries, UnixTime.now())
+  if (env.MOCK) {
+    return Promise.resolve(
+      toStakingCompanies(getMockSnapshot(), entries, UnixTime.now()),
+    )
+  }
+  // PREVIEW ONLY: a fixed real snapshot, read as of its own time so the
+  // seven-day limit does not hide it while researchers review the preview.
+  const snapshot = PREVIEW_STAKING_COMPANIES_SNAPSHOT
+  return Promise.resolve(
+    toStakingCompanies(snapshot, entries, snapshot.epochTimestamp),
+  )
 }
 
 /**
