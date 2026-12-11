@@ -40,6 +40,7 @@ const FEATURES: Record<string, string[]> = {
     'LiquidStakingSnapshot',
     'EthereumStakingDaily',
     'EthereumSupplyDaily',
+    'EthereumStakingCompaniesDaily',
   ],
   'gas-fees': [
     'IndexerState',

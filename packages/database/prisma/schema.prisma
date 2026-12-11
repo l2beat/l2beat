@@ -395,6 +395,22 @@ model EthereumStakingDaily {
   builderBlockCount Int
 }
 
+/// The organisations staking the most ETH outside the protocols whose validators we read ourselves, from the Stakalytics attributed validator set (pintail.xyz/staking, CC BY 4.0). One row per day the dataset runs to.
+model EthereumStakingCompaniesDaily {
+  /// Start of the UTC day of epochTimestamp.
+  timestamp      DateTime @id @db.Timestamp(6)
+  /// The beacon epoch the dataset runs to.
+  epoch          Int
+  /// When that epoch starts.
+  epochTimestamp DateTime @db.Timestamp(6)
+  /// Effective balance of every active validator in the dataset, in ETH.
+  totalEth       Float
+  /// Of it, in ETH, what is attributed from contracts or recorded evidence to an organisation other than the protocols we read ourselves.
+  attributedEth  Float
+  /// [{ id, name, kind, eth, validators }] per organisation with at least 0.1% of totalEth, the largest first.
+  companies      Json
+}
+
 /// ETH in existence as each UTC day starts, from CoinGecko: its market cap over its price.
 model EthereumSupplyDaily {
   /// Start of the day.
