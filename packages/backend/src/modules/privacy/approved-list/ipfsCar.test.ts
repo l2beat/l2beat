@@ -68,6 +68,14 @@ describe(readCarFile.name, () => {
     expect(readCarFile(car, cid, MAX_BYTES)).toEqual('too-large')
   })
 
+  it('reads a chunk again each time it is linked', () => {
+    const { cid, car } = repeatedCarFile('', 'ab', 500)
+
+    expect(readCarFile(car, cid, MAX_BYTES).toString()).toEqual(
+      'ab'.repeat(500),
+    )
+  })
+
   it('tells a CID that names no file', () => {
     const { cid, car } = directoryCar()
 

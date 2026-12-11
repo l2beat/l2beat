@@ -27,6 +27,9 @@ export type ApprovedListFile = Buffer | 'not-a-file' | 'missing'
 /** A gateway searches for content it lacks for more than a minute. */
 const IDLE_TIMEOUT_MS = 120_000
 
+/** Ends a response that keeps trickling in, so the next gateway gets its turn. */
+const TOTAL_TIMEOUT_MS = 10 * 60_000
+
 /** Waits before each round over the gateways, which rate limit by address. */
 const ROUND_DELAYS_MS = [0, 5_000, 30_000]
 
@@ -86,6 +89,7 @@ export class ApprovedListProvider {
     try {
       const response = await this.http.fetchRaw(`${gateway}${cid}?format=car`, {
         timeout: IDLE_TIMEOUT_MS,
+        signal: AbortSignal.timeout(TOTAL_TIMEOUT_MS),
         headers: { accept: 'application/vnd.ipld.car' },
       })
       if (!response.ok || !response.body) {

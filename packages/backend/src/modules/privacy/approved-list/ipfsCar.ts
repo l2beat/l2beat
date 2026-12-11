@@ -65,21 +65,36 @@ export function readCarFile(
   if (!root) throw new Error('Not a CID')
   const blocks = readBlocks(car)
 
+  // A block is parsed once, however often it is linked.
+  const parsed = new Map<string, { content: Uint8Array; links: Cid[] }>()
+  const parse = ({ codec, digest }: Cid) => {
+    const key = toKey(digest)
+    let node = parsed.get(key)
+    if (!node) {
+      const block = blocks.get(key)
+      if (!block) throw new IncompleteCar('CAR lacks a block of the file')
+      if (codec === RAW) {
+        node = { content: block, links: [] }
+      } else {
+        const { data, links } = readDagPbNode(block)
+        node = { content: readUnixFsData(data), links }
+      }
+      parsed.set(key, node)
+    }
+    return node
+  }
+
   const chunks: Uint8Array[] = []
   let size = 0
   let nodes = 0
-  const read = ({ codec, digest }: Cid, depth: number) => {
+  const read = (cid: Cid, depth: number) => {
     if (depth > MAX_DEPTH || ++nodes > MAX_NODES) throw new TooLarge()
-    const block = blocks.get(toKey(digest))
-    if (!block) throw new IncompleteCar('CAR lacks a block of the file')
-
-    const node = codec === RAW ? undefined : readDagPbNode(block)
+    const { content, links } = parse(cid)
     // A node's own content comes before that of the nodes it links to.
-    const content = node ? readUnixFsData(node.data) : block
     size += content.length
     if (size > maxBytes) throw new TooLarge()
     chunks.push(content)
-    for (const link of node?.links ?? []) {
+    for (const link of links) {
       read(link, depth + 1)
     }
   }

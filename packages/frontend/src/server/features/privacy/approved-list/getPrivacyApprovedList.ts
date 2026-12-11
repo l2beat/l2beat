@@ -95,17 +95,20 @@ async function getSnapshot(
   })
 
   const buckets = getPrivacyFlowBuckets([{ privacyInfo }])
-  const [updates, deposits, configurations, flowRecords, chains] =
-    await Promise.all([
-      db.privacyApprovedListUpdate.getSummariesByProjectId(projectId),
-      db.privacyFlowEvent.getDepositCountsByTimestamp(projectId),
-      db.indexerConfiguration.getByConfigurationIds([configurationId]),
-      db.syncMetadata.getByFeatureAndIds(
-        'privacy',
-        buckets.map((bucket) => bucket.id),
-      ),
-      ps.getProjects({ select: ['chainConfig'] }),
-    ])
+  // How far the indexers got is read first: rows saved in between are then
+  // newer than the times shown, never older.
+  const [configurations, flowRecords, chains] = await Promise.all([
+    db.indexerConfiguration.getByConfigurationIds([configurationId]),
+    db.syncMetadata.getByFeatureAndIds(
+      'privacy',
+      buckets.map((bucket) => bucket.id),
+    ),
+    ps.getProjects({ select: ['chainConfig'] }),
+  ])
+  const [updates, deposits] = await Promise.all([
+    db.privacyApprovedListUpdate.getSummariesByProjectId(projectId),
+    db.privacyFlowEvent.getDepositCountsByTimestamp(projectId),
+  ])
 
   // The lists and the deposits have an indexer each, and one can fall behind.
   const syncedUntil = configurations[0]?.currentHeight ?? undefined

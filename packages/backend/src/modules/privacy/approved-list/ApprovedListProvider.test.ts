@@ -113,21 +113,31 @@ describe(ApprovedListProvider.name, () => {
   })
 
   it('takes a file over the size limit as missing', async () => {
-    const large = repeatedCarFile('', 'x'.repeat(10), 10)
-    const { provider } = setup(() => new Response(large.car), {
-      maxFileBytes: 50,
-    })
+    // Three links to one chunk: a response under the limit for a file over it.
+    const maxFileBytes = 2_000
+    const large = repeatedCarFile('', 'x'.repeat(1_000), 3)
+    const { provider } = setup(() => new Response(large.car), { maxFileBytes })
 
+    expect(large.car.length < maxFileBytes).toEqual(true)
     expect(await provider.fetch(large.cid)).toEqual('missing')
   })
 
   it('stops reading a response far over the size limit', async () => {
-    const { provider, fetchRaw } = setup(() => new Response(FILE.car), {
-      maxFileBytes: 20,
-    })
+    let cancelled = 0
+    // Never ends: only cancelling it lets the fetch settle.
+    const endless = () =>
+      new Response(
+        new ReadableStream<Uint8Array>({
+          start: (controller) => controller.enqueue(new Uint8Array(100)),
+          cancel: () => {
+            cancelled++
+          },
+        }),
+      )
+    const { provider } = setup(endless, { maxFileBytes: 20 })
 
     expect(await provider.fetch(FILE.cid)).toEqual('missing')
-    expect(fetchRaw).toHaveBeenCalledTimes(2)
+    expect(cancelled).toEqual(2)
   })
 
   it('does not ask a gateway for what is not a CID', async () => {
