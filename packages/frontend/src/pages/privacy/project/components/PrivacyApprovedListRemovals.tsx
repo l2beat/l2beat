@@ -1,4 +1,4 @@
-import { formatSeconds } from '@l2beat/shared-pure'
+import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { CustomLink } from '~/components/link/CustomLink'
 import {
   Table,
@@ -26,7 +26,7 @@ export function PrivacyApprovedListRemovals({
         <TableHeaderRow>
           <TableHead>Time</TableHead>
           <TableHead align="right">Removed</TableHead>
-          <TableHead className="pl-6!">Came back</TableHead>
+          <TableHead align="right">Re-added</TableHead>
           <TableHead align="right">Still off</TableHead>
           <TableHead align="right">Transaction</TableHead>
         </TableHeaderRow>
@@ -50,11 +50,10 @@ function RemovalRow({ removal }: { removal: Removal }) {
         </time>
       </TableCell>
       <TableCell align="right" className="font-medium tabular-nums">
-        {removal.removed}
+        {formatNumberWithCommas(removal.removed)}
       </TableCell>
-      {/* The one long cell: it wraps where the table would not fit otherwise. */}
-      <TableCell className="pl-6! md:whitespace-normal">
-        {describeReturned(removal.returned)}
+      <TableCell align="right" className="tabular-nums">
+        {formatNumberWithCommas(removal.removed - removal.stillOff)}
       </TableCell>
       <TableCell
         align="right"
@@ -63,7 +62,7 @@ function RemovalRow({ removal }: { removal: Removal }) {
           removal.stillOff > 0 && 'font-medium text-negative',
         )}
       >
-        {removal.stillOff}
+        {formatNumberWithCommas(removal.stillOff)}
       </TableCell>
       <TableCell align="right">
         {removal.txUrl ? (
@@ -74,15 +73,4 @@ function RemovalRow({ removal }: { removal: Removal }) {
       </TableCell>
     </TableRow>
   )
-}
-
-/** "2 after 11m, 1 after 17h 24m", or a dash while none came back. */
-export function describeReturned(returned: Removal['returned']): string {
-  if (returned.length === 0) return '—'
-  return returned
-    .map(
-      ({ count, afterSeconds }) =>
-        `${count} after ${formatSeconds(afterSeconds)}`,
-    )
-    .join(', ')
 }

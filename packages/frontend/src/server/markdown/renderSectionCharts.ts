@@ -195,7 +195,6 @@ export function renderPrivacyApprovedListSection(
   const copy = APPROVED_LIST_COPY
   return joinBlocks([
     copy.description,
-    subsection(level, copy.chartTitle, copy.chartDescription),
     subsection(
       level,
       copy.removalsTitle,

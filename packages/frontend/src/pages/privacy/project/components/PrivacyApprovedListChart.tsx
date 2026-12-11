@@ -52,13 +52,14 @@ const chartMeta = {
 type SeriesKey = keyof typeof chartMeta
 const SERIES_KEYS: SeriesKey[] = ['entries', 'deposits']
 
-const REMOVED_COLOR = 'var(--negative)'
+const MARKER_COLOR = 'var(--negative)'
 
 interface ChartRow {
   timestamp: number
-  entries: number | null
+  entries: number
   deposits: number
   removed: number
+  unreadable: number
 }
 
 export function PrivacyApprovedListChart({
@@ -72,11 +73,12 @@ export function PrivacyApprovedListChart({
   const chartData = useMemo(
     () =>
       data?.map(
-        ([timestamp, entries, deposits, removed]): ChartRow => ({
+        ([timestamp, entries, deposits, removed, unreadable]): ChartRow => ({
           timestamp,
           entries,
           deposits,
           removed,
+          unreadable,
         }),
       ),
     [data],
@@ -88,12 +90,10 @@ export function PrivacyApprovedListChart({
     isSeriesSelected(interactiveLegend, key),
   )
   // The markers sit on the entries line, so they go when it is switched off.
-  const removals = visibleKeys.includes('entries')
-    ? (chartData ?? []).filter(
-        (row): row is ChartRow & { entries: number } =>
-          row.removed > 0 && row.entries !== null,
-      )
+  const marked = visibleKeys.includes('entries')
+    ? (chartData ?? []).filter((row) => row.removed > 0 || row.unreadable > 0)
     : []
+  const hasUnreadable = chartData?.some((row) => row.unreadable > 0) ?? false
 
   return (
     <ChartContainer
@@ -106,15 +106,23 @@ export function PrivacyApprovedListChart({
       interactiveLegend={interactiveLegend}
       legend
       legendSecondary={
-        <span className="inline-flex items-center gap-1.5 font-medium text-2xs text-primary leading-none">
-          <RemovedMarker />
-          Entries removed in the period
+        <span className="inline-flex items-center gap-x-3 gap-y-1.5 font-medium text-2xs text-primary leading-none max-md:flex-col">
+          <span className="inline-flex items-center gap-1.5">
+            <RemovedMarker />
+            Entries removed in the period
+          </span>
+          {hasUnreadable && (
+            <span className="inline-flex items-center gap-1.5">
+              <UnreadableMarker />
+              List not readable
+            </span>
+          )}
         </span>
       }
     >
       <TimeSeriesChart
         data={chartData}
-        ariaLabel="List entries and deposits made, with the periods in which entries were removed"
+        ariaLabel="List entries and deposits made, with the periods in which entries were removed or a list could not be read"
         margin={{ right: project ? 0 : 1 }}
         series={visibleKeys.map((key) => ({
           key,
@@ -126,12 +134,20 @@ export function PrivacyApprovedListChart({
           tickCount: 4,
           format: (value) => formatInteger(value),
         }}
-        referenceDots={removals.map((row) => ({
+        referenceDots={marked.map((row) => ({
           x: row.timestamp,
           y: row.entries,
           r: 5,
-          fill: REMOVED_COLOR,
-          stroke: 'var(--surface-primary)',
+          // A ring for a list that could not be read, a dot for a removal.
+          ...(row.unreadable > 0
+            ? {
+                fill: 'var(--surface-primary)',
+                stroke: MARKER_COLOR,
+              }
+            : {
+                fill: MARKER_COLOR,
+                stroke: 'var(--surface-primary)',
+              }),
           strokeWidth: 2,
         }))}
         renderTooltip={(row) => (
@@ -188,6 +204,17 @@ function PrivacyApprovedListChartTooltip({
             </span>
           </TooltipRow>
         )}
+        {row.unreadable > 0 && (
+          <TooltipRow
+            gap="gap-x-6"
+            indicator={<UnreadableMarker />}
+            label="Lists not readable"
+          >
+            <span className="font-medium text-label-value-15 text-primary tabular-nums">
+              {formatNumberWithCommas(row.unreadable)}
+            </span>
+          </TooltipRow>
+        )}
       </div>
     </ChartTooltipWrapper>
   )
@@ -197,7 +224,16 @@ function RemovedMarker() {
   return (
     <span
       className="size-2.5 shrink-0 rounded-full"
-      style={{ backgroundColor: REMOVED_COLOR }}
+      style={{ backgroundColor: MARKER_COLOR }}
+    />
+  )
+}
+
+function UnreadableMarker() {
+  return (
+    <span
+      className="size-2.5 shrink-0 rounded-full border-2"
+      style={{ borderColor: MARKER_COLOR }}
     />
   )
 }

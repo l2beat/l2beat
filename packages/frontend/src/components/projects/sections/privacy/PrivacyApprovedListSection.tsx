@@ -72,12 +72,9 @@ export function PrivacyApprovedListSection({
           ))}
           <PrivacyApprovedListStatsRow stats={stats} isLoading={isLoading} />
 
-          <h3 className="mt-8 mb-2 font-bold text-heading-20">
+          <h3 className="mt-8 mb-4 font-bold text-heading-20">
             {copy.chartTitle}
           </h3>
-          <p className="mb-4 text-paragraph-15 text-secondary">
-            {copy.chartDescription}
-          </p>
           <ChartControlsWrapper className="mb-4">
             <ProjectChartTimeRange
               isPlaceholderData={isPlaceholderData}
@@ -131,7 +128,7 @@ function PrivacyApprovedListStatsRow({
 }) {
   const compared = stats?.compared
   return (
-    <ChartStats className="lg:grid-cols-3">
+    <ChartStats className="lg:grid-cols-2">
       <ChartStatsItem
         label={copy.stats.removed.label}
         tooltip={copy.stats.removed.tooltip}
@@ -149,16 +146,6 @@ function PrivacyApprovedListStatsRow({
             </StatNote>
           </StatValue>
         )}
-      </ChartStatsItem>
-      <ChartStatsItem
-        label={copy.stats.longestOff.label}
-        tooltip={copy.stats.longestOff.tooltip}
-        isLoading={isLoading}
-      >
-        {stats &&
-          (stats.longestOffSeconds === undefined
-            ? '—'
-            : formatSeconds(stats.longestOffSeconds))}
       </ChartStatsItem>
       <ChartStatsItem
         label={copy.stats.decoys.label}

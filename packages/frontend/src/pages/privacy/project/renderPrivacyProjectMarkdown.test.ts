@@ -321,7 +321,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(section).toInclude(
       'An association set provider (ASP) decides which deposits can be spent privately.',
     )
-    expect(section).toInclude('### Updates that removed entries')
+    expect(section).toInclude('### Removals')
     expect(section).toInclude(
       'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
     )

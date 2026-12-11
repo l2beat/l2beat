@@ -23,8 +23,6 @@ export interface PrivacyApprovedListStats {
   removalUpdates: number
   /** Removed entries that have not come back. */
   stillOff: number
-  /** The longest an entry was off the list before it came back. */
-  longestOffSeconds: number | undefined
   lastUpdate: number
   /** Lists that could not be read from IPFS. */
   unavailable: number
@@ -60,20 +58,24 @@ export interface PrivacyApprovedListRemoval {
   timestamp: number
   txHash: string
   removed: number
-  /** The removed entries that came back, by the update that listed them again. */
-  returned: { count: number; afterSeconds: number }[]
+  /** The removed entries that no later update has listed again. */
   stillOff: number
 }
 
 /**
- * One period: the size of the list and the deposits made by its end, and the
- * entries removed during it. The size is null before the first verified list.
+ * One period: the size of the list and the deposits made by its end, the
+ * entries removed during it and the lists posted in it that could not be
+ * read. Such a list counts as empty: no entry on it can be checked. A period
+ * with a removal or such a list has the size of the smallest list posted from
+ * then on instead, as a list emptied and filled again before the period ends
+ * would not show otherwise.
  */
 export type PrivacyApprovedListChartPoint = [
   timestamp: number,
-  entries: number | null,
+  entries: number,
   deposits: number,
   removed: number,
+  unreadable: number,
 ]
 
 /**
@@ -92,15 +94,6 @@ export function getApprovedListRemovals(
       if (!removal) continue
       offSince.delete(leaf)
       removal.stillOff--
-      const afterSeconds = update.timestamp - removal.timestamp
-      const group = removal.returned.find(
-        (returned) => returned.afterSeconds === afterSeconds,
-      )
-      if (group) {
-        group.count++
-      } else {
-        removal.returned.push({ count: 1, afterSeconds })
-      }
     }
 
     if (update.removed.length === 0) continue
@@ -108,7 +101,6 @@ export function getApprovedListRemovals(
       timestamp: update.timestamp,
       txHash: update.txHash,
       removed: update.removed.length,
-      returned: [],
       stillOff: update.removed.length,
     }
     removals.push(removal)
@@ -133,15 +125,11 @@ export function getApprovedListStats(
   const lastUpdate = updates.at(-1)
   if (!lastUpdate) return undefined
 
-  const offTimes = removals.flatMap((removal) =>
-    removal.returned.map((returned) => returned.afterSeconds),
-  )
   return {
     updates: updates.length,
     removed: sum(removals.map((removal) => removal.removed)),
     removalUpdates: removals.length,
     stillOff: sum(removals.map((removal) => removal.stillOff)),
-    longestOffSeconds: offTimes.length > 0 ? Math.max(...offTimes) : undefined,
     lastUpdate: lastUpdate.timestamp,
     unavailable: updates.filter((update) => update.status === 'unavailable')
       .length,
@@ -253,23 +241,37 @@ export function getApprovedListChart(
   const chart: PrivacyApprovedListChartPoint[] = []
   let nextUpdate = 0
   let nextDeposit = 0
-  let entries: number | null = null
+  let entries = 0
   let depositsMade = 0
   for (let timestamp = start; timestamp <= end; timestamp += step) {
     const periodEnd = timestamp + step
     let removed = 0
+    let unreadable = 0
+    let smallest: number | undefined
     for (; nextUpdate < updates.length; nextUpdate++) {
       const update = updates[nextUpdate]
       if (!update || update.timestamp >= periodEnd) break
-      if (update.status === 'verified') entries = update.entries
-      if (update.timestamp >= timestamp) removed += update.removed.length
+      entries = update.entries ?? 0
+      // The first period also reads the updates before it, for the list it starts with.
+      if (update.timestamp < timestamp) continue
+      removed += update.removed.length
+      if (update.status !== 'verified') unreadable++
+      if (removed > 0 || unreadable > 0) {
+        smallest = Math.min(smallest ?? entries, entries)
+      }
     }
     for (; nextDeposit < deposits.length; nextDeposit++) {
       const deposit = deposits[nextDeposit]
       if (!deposit || deposit.timestamp >= periodEnd) break
       depositsMade += deposit.count
     }
-    chart.push([timestamp, entries, depositsMade, removed])
+    chart.push([
+      timestamp,
+      smallest ?? entries,
+      depositsMade,
+      removed,
+      unreadable,
+    ])
   }
   return chart
 }

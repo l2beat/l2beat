@@ -33,23 +33,8 @@ describe(getApprovedListRemovals.name, () => {
         timestamp: START + HOUR,
         txHash: tx(HOUR),
         removed: 3,
-        returned: [
-          { count: 1, afterSeconds: HOUR },
-          { count: 1, afterSeconds: 4 * HOUR },
-        ],
         stillOff: 1,
       },
-    ])
-  })
-
-  it('groups the entries one update lists again', () => {
-    const updates = [
-      update(0, 8, { removed: ['a', 'b'] }),
-      update(HOUR, 10, { returned: ['a', 'b'] }),
-    ]
-
-    expect(getApprovedListRemovals(updates)[0]?.returned).toEqual([
-      { count: 2, afterSeconds: HOUR },
     ])
   })
 
@@ -61,14 +46,8 @@ describe(getApprovedListRemovals.name, () => {
     ]
 
     expect(
-      getApprovedListRemovals(updates).map(({ returned, stillOff }) => ({
-        returned,
-        stillOff,
-      })),
-    ).toEqual([
-      { returned: [], stillOff: 1 },
-      { returned: [{ count: 1, afterSeconds: 2 * HOUR }], stillOff: 0 },
-    ])
+      getApprovedListRemovals(updates).map((removal) => removal.stillOff),
+    ).toEqual([1, 0])
   })
 
   it('counts an entry removed again as a new removal', () => {
@@ -159,7 +138,6 @@ describe(getApprovedListStats.name, () => {
       removed: 2,
       removalUpdates: 1,
       stillOff: 1,
-      longestOffSeconds: 5 * HOUR,
       lastUpdate: START + 9 * HOUR,
       unavailable: 1,
       mismatch: 1,
@@ -218,17 +196,6 @@ describe(getApprovedListStats.name, () => {
     )
   })
 
-  it('has no time off the list while nothing came back', () => {
-    const stats = getApprovedListStats(
-      [update(0, 10), update(HOUR, 9, { removed: ['a'] })],
-      [],
-      UNTIL,
-    )
-
-    expect(stats?.longestOffSeconds).toEqual(undefined)
-    expect(stats?.stillOff).toEqual(1)
-  })
-
   it('never reports a negative share of decoys', () => {
     const stats = getApprovedListStats(
       [update(HOUR, 2)],
@@ -282,11 +249,45 @@ describe(getApprovedListChart.name, () => {
         'day',
       ),
     ).toEqual([
-      [START, 20, 3, 0],
-      [START + DAY, 18, 3, 2],
-      [START + 2 * DAY, 18, 6, 0],
-      [START + 3 * DAY, 30, 6, 0],
+      [START, 20, 3, 0, 0],
+      [START + DAY, 18, 3, 2, 0],
+      [START + 2 * DAY, 18, 6, 0, 0],
+      [START + 3 * DAY, 30, 6, 0, 0],
     ])
+  })
+
+  it('shows the smallest list of a period that removed entries', () => {
+    const updates = [
+      update(HOUR, 10),
+      update(DAY + HOUR, 0, { removed: Array(10).fill('a') }),
+      update(DAY + 2 * HOUR, 20, { returned: Array(10).fill('a') }),
+    ]
+
+    expect(
+      getApprovedListChart(
+        updates,
+        [],
+        { from: null, to: START + 2 * DAY },
+        'day',
+      ),
+    ).toEqual([
+      [START, 10, 0, 0, 0],
+      [START + DAY, 0, 0, 10, 0],
+      [START + 2 * DAY, 20, 0, 0, 0],
+    ])
+  })
+
+  it('leaves out the lists a period posted before it removed entries', () => {
+    const updates = [
+      update(HOUR, 30),
+      update(2 * HOUR, 40),
+      update(3 * HOUR, 38, { removed: ['a', 'b'] }),
+      update(4 * HOUR, 45),
+    ]
+
+    expect(
+      getApprovedListChart(updates, [], { from: null, to: START }, 'day'),
+    ).toEqual([[START, 38, 0, 2, 0]])
   })
 
   it('starts at the range and still knows the list from before it', () => {
@@ -303,36 +304,45 @@ describe(getApprovedListChart.name, () => {
         'day',
       ),
     ).toEqual([
-      [START + 2 * DAY, 9, 1, 0],
-      [START + 3 * DAY, 9, 1, 0],
+      [START + 2 * DAY, 9, 1, 0, 0],
+      [START + 3 * DAY, 9, 1, 0, 0],
     ])
   })
 
-  it('keeps the size of the last verified list through lists it could not read', () => {
+  it('counts a list it could not read as empty until the next list', () => {
     const updates = [
       update(HOUR, 10),
       update(DAY + HOUR, null, { status: 'unavailable' }),
+      update(3 * DAY + HOUR, 12),
     ]
 
     expect(
-      getApprovedListChart(updates, [], { from: null, to: START + DAY }, 'day'),
+      getApprovedListChart(
+        updates,
+        [],
+        { from: null, to: START + 3 * DAY },
+        'day',
+      ),
     ).toEqual([
-      [START, 10, 0, 0],
-      [START + DAY, 10, 0, 0],
+      [START, 10, 0, 0, 0],
+      [START + DAY, 0, 0, 0, 1],
+      [START + 2 * DAY, 0, 0, 0, 0],
+      [START + 3 * DAY, 12, 0, 0, 0],
     ])
   })
 
-  it('has no size before the first verified list', () => {
+  it('shows a list it could not read that was replaced within the period', () => {
     const updates = [
-      update(HOUR, null, { status: 'mismatch' }),
-      update(DAY + HOUR, 5),
+      update(HOUR, 10),
+      update(DAY + HOUR, null, { status: 'mismatch' }),
+      update(DAY + 2 * HOUR, 12),
     ]
 
     expect(
       getApprovedListChart(updates, [], { from: null, to: START + DAY }, 'day'),
     ).toEqual([
-      [START, null, 0, 0],
-      [START + DAY, 5, 0, 0],
+      [START, 10, 0, 0, 0],
+      [START + DAY, 0, 0, 0, 1],
     ])
   })
 
@@ -347,9 +357,9 @@ describe(getApprovedListChart.name, () => {
         'six hours',
       ),
     ).toEqual([
-      [START, 10, 0, 0],
-      [START + 6 * HOUR, 12, 0, 0],
-      [START + 12 * HOUR, 12, 0, 0],
+      [START, 10, 0, 0, 0],
+      [START + 6 * HOUR, 12, 0, 0, 0],
+      [START + 12 * HOUR, 12, 0, 0, 0],
     ])
   })
 })

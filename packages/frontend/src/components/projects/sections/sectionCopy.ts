@@ -183,39 +183,32 @@ export const APPROVED_LIST_COPY = {
   indexingNote:
     'The published lists are still being indexed. The section fills once the first one is read.',
   chartTitle: 'List entries and deposits',
-  chartDescription:
-    'The size of the list says little about the deposits on it. Compare it with the deposits made. A marker shows each period in which entries were removed.',
-  removalsTitle: 'Updates that removed entries',
+  removalsTitle: 'Removals',
   removalsDescription:
-    'A deposit whose entry is removed cannot be spent privately until an update lists it again.',
+    'A deposit whose label is removed cannot be spent privately.',
   noRemovals: 'No update has removed an entry.',
   sourceNote:
-    'Each list is fetched from IPFS, checked against the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
+    'Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
   stats: {
     removed: {
       label: 'Entries removed / still off',
       tooltip:
-        'Entries that an update took off the list, and those of them that no later update has listed again.',
-    },
-    longestOff: {
-      label: 'Longest time off the list',
-      tooltip:
-        'The longest that a removed entry stayed off before it came back.',
+        'An update usually removes an entry to ban a deposit and its descendants from the anonymous pool.',
     },
     decoys: {
       label: 'Decoys, at least',
       tooltip:
-        'The share of entries that are decoys, if the label of every deposit is listed.',
+        'Decoys make it harder to link a deposit to its label / entry in the list.',
     },
     singleDeposit: {
       label: 'Updates after one deposit',
       tooltip:
-        'The share of updates posted after exactly one deposit. A label that such an update lists first points to that deposit.',
+        'Recipients see the label of the sender. If a list update is posted after a single deposit, the recipient can link the label to the deposit more easily.',
     },
     depositToUpdate: {
       label: 'Deposit to next update',
       tooltip:
-        'The median time from a deposit to the next update. Updates that closely follow each deposit make a label easier to tie to its deposit.',
+        'Updates that closely follow each deposit make a label easier to tie to its deposit.',
     },
   },
 } as const
