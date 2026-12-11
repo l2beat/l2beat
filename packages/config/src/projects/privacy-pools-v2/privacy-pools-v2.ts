@@ -49,6 +49,7 @@ const RAGEQUIT_EVENT =
   '0x507455b25c1a4595720da5b6a8f6b76e4aa36db987a63b47266112d3cbf2e103'
 
 const POOL_VAULT = discovery.getContract('PoolVault')
+const ASP_REGISTRY = discovery.getContract('ASPRegistry')
 const SHARE_TOKENS = ['ppUSDC', 'ppUSDT', 'ppETH']
 
 const SINCE_TIMESTAMP = getSinceTimestamp(POOL_VAULT)
@@ -248,6 +249,11 @@ export const privacyPoolsV2: BaseProject = {
     relayerTracking: {
       type: 'onchainEvents',
       sources: [relayerSource(POOL_VAULT, 'privacyPoolsV2Withdrawal')],
+    },
+    approvedList: {
+      registry: ASP_REGISTRY.address,
+      sinceTimestamp: getSinceTimestamp(ASP_REGISTRY),
+      extractor: 'privacyPoolsV2AspRootUpdated',
     },
     exitWindow: definePrivacyExitWindow({
       channels: {

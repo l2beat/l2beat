@@ -3,6 +3,7 @@ import type {
   PrivacyAnonymitySetRegistrationSource,
   PrivacyFlowExtractorConfig,
   PrivacyRelayerExtractorConfig,
+  ProjectPrivacyApprovedList,
   ProjectPrivacyInfo,
 } from '@l2beat/config'
 import type { IRpcClient } from '@l2beat/shared'
@@ -20,6 +21,7 @@ export interface PrivacyConfig {
   starknetAnonymitySetConfigs: StarknetPrivacyAnonymitySetIndexerConfig[]
   flowConfigs: PrivacyFlowIndexerConfig[]
   starknetFlowConfigs: StarknetPrivacyFlowIndexerConfig[]
+  approvedListConfigs: PrivacyApprovedListIndexerConfig[]
   relayerConfigs: PrivacyRelayerActivityIndexerConfig[]
   relayerSampleConfigs: PrivacyRelayerSampleConfig[]
   priceConfigs: PrivacyPriceIndexerConfig[]
@@ -126,6 +128,21 @@ export type PrivacyRelayerActivityIndexerConfigProperties = {
   sinceTimestamp: UnixTime
   event: string
 } & PrivacyRelayerExtractorConfig
+
+export type PrivacyApprovedListIndexerConfig = {
+  id: string
+} & PrivacyApprovedListIndexerConfigProperties
+
+export type PrivacyApprovedListIndexerConfigProperties = {
+  projectId: string
+  chain: string
+  /** The registry the lists are posted to. */
+  address: EthereumAddress
+  sinceTimestamp: UnixTime
+  /** Derived from the extractor. */
+  event: string
+  extractor: ProjectPrivacyApprovedList['extractor']
+}
 
 export type PrivacyRelayerSampleConfig = {
   id: string

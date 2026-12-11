@@ -304,6 +304,29 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
+  it('explains the approved list and points to its data', () => {
+    const markdown = renderPrivacyProjectMarkdown({
+      ...ENTRY,
+      sections: [
+        ...SECTIONS,
+        chartSection(
+          'PrivacyApprovedListSection',
+          'privacy-approved-list',
+          'Approved list',
+        ),
+      ],
+    })
+    const section = getSection(markdown, 'Approved list')
+
+    expect(section).toInclude(
+      'An association set provider (ASP) decides which deposits can be spent privately.',
+    )
+    expect(section).toInclude('### Removals')
+    expect(section).toInclude(
+      'https://ethbeat.org/privacy/projects/tornado-cash#privacy-approved-list',
+    )
+  })
+
   describe('privacy section', () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')
@@ -596,8 +619,13 @@ function chartSection(
   type:
     | 'TvsValueSection'
     | 'PrivacyAnonymitySetSection'
+    | 'PrivacyApprovedListSection'
     | 'PrivacyFlowsSection',
-  id: 'privacy-tvl' | 'privacy-anonymity-set' | 'privacy-flows',
+  id:
+    | 'privacy-tvl'
+    | 'privacy-anonymity-set'
+    | 'privacy-approved-list'
+    | 'privacy-flows',
   title: string,
   props: object = {},
 ) {

@@ -176,6 +176,43 @@ export function anonymitySetCoverageNote(
   return `Depositors were identified for ${formatNumberWithCommas(coverage.attributed)} of ${formatNumberWithCommas(coverage.total)} deposits (${percentage}%) during the last ${windowDays} complete UTC days. The remaining deposits are not counted.`
 }
 
+/** The approved list section of a privacy project, shared with its markdown. */
+export const APPROVED_LIST_COPY = {
+  description:
+    "An association set provider (ASP) decides which deposits can be spent privately. Each entry on its list is the hash of a deposit's label, or a decoy.",
+  indexingNote:
+    'The published lists are still being indexed. The section fills once the first one is read.',
+  chartTitle: 'List entries and deposits',
+  removalsTitle: 'Removals',
+  removalsDescription:
+    'A deposit whose label is removed cannot be spent privately.',
+  noRemovals: 'No update has removed an entry.',
+  sourceNote:
+    'Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
+  stats: {
+    removed: {
+      label: 'Entries removed / still off',
+      tooltip:
+        'An update usually removes an entry to ban a deposit and its descendants from the anonymous pool.',
+    },
+    decoys: {
+      label: 'Decoys, at least',
+      tooltip:
+        'Decoys make it harder to link a deposit to its label / entry in the list.',
+    },
+    singleDeposit: {
+      label: 'Updates after one deposit',
+      tooltip:
+        'Recipients see the label of the sender. If a list update is posted after a single deposit, the recipient can link the label to the deposit more easily.',
+    },
+    depositToUpdate: {
+      label: 'Deposit to next update',
+      tooltip:
+        'Updates that closely follow each deposit make a label easier to tie to its deposit.',
+    },
+  },
+} as const
+
 export function gardenVerdictText(listing: GardenListing) {
   switch (listing) {
     case 'listed':

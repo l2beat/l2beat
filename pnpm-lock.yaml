@@ -186,6 +186,12 @@ importers:
 
   packages/backend:
     dependencies:
+      '@ipld/car':
+        specifier: ^6.2.1
+        version: 6.2.1
+      '@ipld/dag-pb':
+        specifier: ^4.2.0
+        version: 4.2.0
       '@koa/router':
         specifier: ^12.0.0
         version: 12.0.2(supports-color@8.1.1)
@@ -237,6 +243,9 @@ importers:
       ethers:
         specifier: ^5.7.2
         version: 5.7.2
+      ipfs-unixfs:
+        specifier: ^13.1.3
+        version: 13.1.3
       jose:
         specifier: ^6.1.0
         version: 6.1.0
@@ -258,6 +267,12 @@ importers:
       lodash:
         specifier: ^4.18.0
         version: 4.18.1
+      multiformats:
+        specifier: ^14.0.5
+        version: 14.0.5
+      poseidon-lite:
+        specifier: 0.3.0
+        version: 0.3.0
       react:
         specifier: ^19.0.0
         version: 19.0.0
@@ -1847,6 +1862,17 @@ packages:
 
   '@hapi/bourne@3.0.0':
     resolution: {integrity: sha512-Waj1cwPXJDucOib4a3bAISsKJVb15MKi9IvmTI/7ssVEm6sywXGjVJDhl6/umt1pK1ZS7PacXU3A1PmFKHEZ2w==}
+
+  '@ipld/car@6.2.1':
+    resolution: {integrity: sha512-F6vrUrVeAHNdWC53d5T0ZtzUcM7gQa+9sQZ1MiY71jlz1Af8hK+iqsu4qdLFqDIGnyI+MdMnTX0LOJf6thkWGw==}
+    engines: {node: '>=16.0.0', npm: '>=7.0.0'}
+
+  '@ipld/dag-cbor@11.0.0':
+    resolution: {integrity: sha512-acQ7PkMIvGvEiMr+Fksl1sLgJKXrTiaKWAEmH1OJZKXwPGttuX5W1evOmH89jyF57yzE7/UqGM/pT05bB3348w==}
+
+  '@ipld/dag-pb@4.2.0':
+    resolution: {integrity: sha512-T2hsy18NNAUkIiQgvtrhKJXIkTjKcGHPJzp6mYp/tx4x0X9wedUTrCNADEP4hAS7Vy4/bJtc37eX4GSDFiKLhw==}
+    engines: {node: '>=16.0.0', npm: '>=7.0.0'}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -3604,6 +3630,10 @@ packages:
   cbor-x@1.6.4:
     resolution: {integrity: sha512-UGKHjp6RHC6QuZ2yy5LCKm7MojM4716DwoSaqwQpaH4DvZvbBTGcoDNTiG9Y2lByXZYFEs9WRkS5tLl96IrF1Q==}
 
+  cborg@7.0.0:
+    resolution: {integrity: sha512-YYXJ+ozY26INm46oz2P+iOww/LhrfgPz2CuHaskDcitt0rKyh6LlWhNCfMlxxcdD+k7m0TspkRvcPPXAGYzZ8w==}
+    hasBin: true
+
   chai@4.5.0:
     resolution: {integrity: sha512-RITGBfijLkBddZvnn8jdqoTypxvqbOLYQkGGxXzeFjVHvudaPw0HNFD9x928/eUwYWd2dPCugVqspGALTZZQKw==}
     engines: {node: '>=4'}
@@ -4546,6 +4576,9 @@ packages:
     resolution: {integrity: sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==}
     engines: {node: '>= 0.10'}
 
+  ipfs-unixfs@13.1.3:
+    resolution: {integrity: sha512-AWinYedyPh6wS8lNx83578PWmFBHt35Vzl/4CUzggd1Yfh9vX4LrVaQxJxtYcqwpQVbwUadKX3W20bi5nt4uJQ==}
+
   is-arrayish@0.2.1:
     resolution: {integrity: sha512-zz06S8t0ozoDXMG+ube26zeCTNXcKIPJZJi8hBrF4idCLms4CG9QtK7qBl1boi5ODzFpjswb5JPmHCbMpjaYzg==}
 
@@ -5441,6 +5474,9 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  poseidon-lite@0.3.0:
+    resolution: {integrity: sha512-ilJj4MIve4uBEG7SrtPqUUNkvpJ/pLVbndxa0WvebcQqeIhe+h72JR4g0EvwchUzm9sOQDlOjiDNmRAgxNZl4A==}
+
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
@@ -5496,6 +5532,9 @@ packages:
 
   protons-runtime@7.0.0:
     resolution: {integrity: sha512-r/e72006xoVND4Uvf1aIs4OQOkJaASBU3ip4DzOWAktoKAkTiOYqKoS3TYMBm8HnnYU8+h0uEzr5gIRwk/pmTg==}
+
+  protons-runtime@8.0.2:
+    resolution: {integrity: sha512-RzXCCgmKls60jsoRbeb2RtbnDTxOqIbL+yupOcpI00IannJRw3H1iFdD5rsX6nGpHtP5Sqc9yKgOg9CJRK93eg==}
 
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
@@ -6182,6 +6221,9 @@ packages:
 
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
+
+  varint@6.0.0:
+    resolution: {integrity: sha512-cXEIW6cfr15lFv563k4GuVuW/fiwjknytD37jIOLSdSWuOI6WnO/oKwmP2FQTU2l01LP8/M5TSAJpzUaGe3uWg==}
 
   vary@1.1.2:
     resolution: {integrity: sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==}
@@ -6981,6 +7023,22 @@ snapshots:
   '@floating-ui/utils@0.2.8': {}
 
   '@hapi/bourne@3.0.0': {}
+
+  '@ipld/car@6.2.1':
+    dependencies:
+      '@ipld/dag-cbor': 11.0.0
+      cborg: 7.0.0
+      multiformats: 14.0.5
+      varint: 6.0.0
+
+  '@ipld/dag-cbor@11.0.0':
+    dependencies:
+      cborg: 7.0.0
+      multiformats: 14.0.5
+
+  '@ipld/dag-pb@4.2.0':
+    dependencies:
+      multiformats: 14.0.5
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -8941,6 +8999,8 @@ snapshots:
     optionalDependencies:
       cbor-extract: 2.2.2
 
+  cborg@7.0.0: {}
+
   chai@4.5.0:
     dependencies:
       assertion-error: 1.1.0
@@ -10032,6 +10092,12 @@ snapshots:
 
   ipaddr.js@1.9.1: {}
 
+  ipfs-unixfs@13.1.3:
+    dependencies:
+      protons-runtime: 8.0.2
+      uint8arraylist: 3.0.2
+      uint8arrays: 6.1.1
+
   is-arrayish@0.2.1: {}
 
   is-binary-path@2.1.0:
@@ -10876,6 +10942,8 @@ snapshots:
     dependencies:
       playwright-core: 1.64.1
 
+  poseidon-lite@0.3.0: {}
+
   postcss-value-parser@4.2.0: {}
 
   postcss@8.5.32:
@@ -10931,6 +10999,12 @@ snapshots:
       uint8arrays: 5.1.1
 
   protons-runtime@7.0.0:
+    dependencies:
+      uint8-varint: 3.0.0
+      uint8arraylist: 3.0.2
+      uint8arrays: 6.1.1
+
+  protons-runtime@8.0.2:
     dependencies:
       uint8-varint: 3.0.0
       uint8arraylist: 3.0.2
@@ -11654,6 +11728,8 @@ snapshots:
     dependencies:
       spdx-correct: 3.2.0
       spdx-expression-parse: 3.0.1
+
+  varint@6.0.0: {}
 
   vary@1.1.2: {}
 
