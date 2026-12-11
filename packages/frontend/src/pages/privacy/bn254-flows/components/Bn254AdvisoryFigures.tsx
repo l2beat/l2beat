@@ -126,7 +126,7 @@ function Figure({
               aria-label="More info"
               className="ml-1.5 inline-flex align-[-1px]"
             >
-              <InfoIcon className="size-3.5" />
+              <InfoIcon variant="blue" className="size-3.5" />
             </TooltipTrigger>
             <TooltipContent>{tooltip}</TooltipContent>
           </Tooltip>
