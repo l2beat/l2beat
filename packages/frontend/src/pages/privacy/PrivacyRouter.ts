@@ -1,6 +1,5 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
-import { v } from '@l2beat/validate'
-import express, { type Request } from 'express'
+import express from 'express'
 import { getBn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import {
   serveMarkdown,
@@ -8,16 +7,10 @@ import {
 } from '~/server/markdown/markdownAlternate'
 import type { RenderFunction } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
-import { validateRoute } from '~/utils/validateRoute'
-import { sendNotFoundPage } from '../not-found/sendNotFoundPage'
 import { getPrivacyArchivedData } from './archived/getPrivacyArchivedData'
 import { BN254_FLOWS_PATH } from './bn254-flows/bn254Advisory'
 import { getBn254FlowsData } from './bn254-flows/getBn254FlowsData'
 import { renderBn254FlowsMarkdown } from './bn254-flows/renderBn254FlowsMarkdown'
-import {
-  getPrivacyProjectData,
-  getPrivacyProjectMarkdown,
-} from './project/getPrivacyProjectData'
 import { getPrivacySummaryData } from './summary/getPrivacySummaryData'
 
 export function createPrivacyRouter(
@@ -76,41 +69,6 @@ export function createPrivacyRouter(
         'Cache-Control',
         'public, max-age=0, s-maxage=60, stale-if-error=3600',
       )
-      res.status(200).send(html)
-    },
-  )
-
-  const getProjectMarkdown = (req: Request<{ slug: string }>) =>
-    getPrivacyProjectMarkdown(manifest, req.params.slug, cache)
-
-  // Before `:slug`, which would otherwise take "tornado-cash.md" as the slug.
-  router.get(
-    '/privacy/projects/:slug.md',
-    validateRoute({ params: v.object({ slug: v.string() }) }),
-    serveMarkdown(getProjectMarkdown),
-  )
-
-  router.get(
-    '/privacy/projects/:slug',
-    validateRoute({
-      params: v.object({ slug: v.string() }),
-      query: v.object({ update: v.string().optional() }),
-    }),
-    serveMarkdownIfPreferred(getProjectMarkdown),
-    async (req, res) => {
-      const data = await getPrivacyProjectData(
-        manifest,
-        req.params.slug,
-        cache,
-        req.query.update,
-      )
-
-      if (!data) {
-        await sendNotFoundPage(manifest, render, req.originalUrl, res)
-        return
-      }
-
-      const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     },
   )
