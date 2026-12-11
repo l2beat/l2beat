@@ -8,11 +8,15 @@ import {
   DialogTitle,
 } from '~/components/core/Dialog'
 import { Drawer, DrawerContent, DrawerTitle } from '~/components/core/Drawer'
+import { TooltipsInPortal } from '~/components/core/tooltip/Tooltip'
+import { linkVariants } from '~/components/link/CustomLink'
+import { useTableFilterReset } from '~/components/table/filters/TableFilterContext'
 import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { CloseIcon } from '~/icons/Close'
 import { SearchIcon } from '~/icons/Search'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { cn } from '~/utils/cn'
 import { POST_QUANTUM_CATEGORY_LABELS } from '../postQuantumConstants'
 import { PostQuantumTable } from './PostQuantumTable'
 
@@ -23,7 +27,7 @@ interface Props {
   allEntries: PostQuantumEntry[]
   /** Entries after applying the active table filters. */
   filteredEntries: PostQuantumEntry[]
-  onCloseAutoFocus: () => void
+  onCloseAutoFocus: (event: Event) => void
 }
 
 export function PostQuantumProjectsDialog({
@@ -34,11 +38,17 @@ export function PostQuantumProjectsDialog({
   onCloseAutoFocus,
 }: Props) {
   const breakpoint = useBreakpoint()
+  const resetFilters = useTableFilterReset()
   const [query, setQuery] = useState('')
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open)
     if (!open) setQuery('')
+  }
+
+  const handleResetAll = () => {
+    setQuery('')
+    resetFilters?.()
   }
 
   const visibleEntries = useMemo(() => {
@@ -83,7 +93,34 @@ export function PostQuantumProjectsDialog({
   )
 
   const tableContent = (
-    <PostQuantumTable entries={visibleEntries} stickyHeader={false} />
+    <TooltipsInPortal>
+      {visibleEntries.length === 0 ? (
+        <div className="mt-4 flex flex-col items-center justify-center gap-1 rounded-lg bg-blue-700/10 px-4 py-6 text-center">
+          <span className="font-medium text-label-value-15">No results</span>
+          <span className="text-label-value-13 text-secondary">
+            There are no results meeting the criteria
+          </span>
+          {(query || resetFilters) && (
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className={cn(
+                'mt-3 cursor-pointer',
+                linkVariants({ variant: 'primary' }),
+              )}
+            >
+              Reset all filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <PostQuantumTable
+          entries={visibleEntries}
+          stickyHeader={false}
+          onThreatLinkClick={() => handleOpenChange(false)}
+        />
+      )}
+    </TooltipsInPortal>
   )
 
   if (breakpoint === 'xs' || breakpoint === 'sm') {

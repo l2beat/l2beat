@@ -4,7 +4,12 @@ import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_COUNTDOWN,
+  POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_KIND_LABELS,
+  POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
+  POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
+  POST_QUANTUM_TVS_CHART_RANGE_ARGS,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getPostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import {
@@ -13,14 +18,8 @@ import {
   type PostQuantumProject,
   type PostQuantumProjects,
 } from '~/server/features/post-quantum/getPostQuantumProjects'
+import type { PostQuantumTvsChartData } from '~/server/features/post-quantum/getPostQuantumTvsChart'
 import { formatTimestamp } from '~/utils/dates'
-import {
-  POST_QUANTUM_DESCRIPTION,
-  POST_QUANTUM_KIND_LABELS,
-  POST_QUANTUM_KIND_TOOLTIPS,
-  POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
-  POST_QUANTUM_TVS_DISCLAIMER,
-} from './postQuantumConstants'
 
 const KIND_LABELS: Record<PostQuantumContractKind, string> = {
   notUpgradeable: POST_QUANTUM_KIND_LABELS.notUpgradeable,
@@ -33,6 +32,7 @@ const KIND_LABELS: Record<PostQuantumContractKind, string> = {
  *  only counts. */
 export function renderPostQuantumMarkdown(
   projects: PostQuantumProjects,
+  tvsChart: PostQuantumTvsChartData,
   /** The activity chart as markdown, placed ahead of the project lists. */
   activity: string,
 ): string {
@@ -41,6 +41,19 @@ export function renderPostQuantumMarkdown(
     summary.contracts.notUpgradeable +
     summary.contracts.upgradeable +
     summary.contracts.safe
+
+  const syncedPoints = tvsChart.chart.filter(
+    (point): point is [number, number] => point[1] !== null,
+  )
+  const oldestTvs = syncedPoints.at(0)?.[1]
+  const newestPoint = syncedPoints.at(-1)
+  const tvsSummaryLine = newestPoint
+    ? formatAggregateTvsLine(
+        newestPoint[1],
+        oldestTvs,
+        tvsChart.syncedUntil ?? newestPoint[0],
+      )
+    : undefined
 
   const lines: string[] = [
     '## PQ smart contract readiness',
@@ -51,14 +64,13 @@ export function renderPostQuantumMarkdown(
     '',
     '### Totals',
     '',
+    ...(tvsSummaryLine ? [tvsSummaryLine] : []),
     `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
     `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
-    `- ${POST_QUANTUM_KIND_LABELS.notUpgradeable}: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}.`,
-    `- ${POST_QUANTUM_KIND_LABELS.upgradeable}: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}.`,
-    `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}.`,
-    '',
-    `${POST_QUANTUM_TVS_DISCLAIMER}.`,
+    `- ${POST_QUANTUM_KIND_LABELS.notUpgradeable}: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}`,
+    `- ${POST_QUANTUM_KIND_LABELS.upgradeable}: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}`,
+    `- Safes: ${summary.contracts.safe} (${share(summary.contracts.safe, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.safe}`,
     '',
     `Projects are listed by value secured (TVS), highest first. ${POST_QUANTUM_PROJECT_TVS_DISCLAIMER}. A project appears here only after its contracts were reviewed.`,
     '',
@@ -109,6 +121,23 @@ export function renderPostQuantumMarkdown(
   }
 
   return lines.join('\n')
+}
+
+function formatAggregateTvsLine(
+  latestUsd: number,
+  oldestUsd: number | undefined,
+  syncedUntil: number,
+): string {
+  const change =
+    oldestUsd !== undefined && oldestUsd > 0
+      ? `, ${formatSignedPercent(latestUsd / oldestUsd - 1)} / ${POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}`
+      : ''
+  return `- Value secured (affected projects): ${formatCurrency(latestUsd, 'usd')} (shared value counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending.`
+}
+
+function formatSignedPercent(ratio: number): string {
+  const pct = (ratio * 100).toFixed(1)
+  return ratio >= 0 ? `+${pct}%` : `${pct}%`
 }
 
 function projectLink(project: PostQuantumProject): string {

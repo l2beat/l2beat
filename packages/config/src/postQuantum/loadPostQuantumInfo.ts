@@ -15,7 +15,10 @@ export function loadPostQuantumInfo(
 ): ProjectPostQuantum | undefined {
   const patch = readPostQuantumPatch(projectId)
   if (patch === undefined) return undefined
-  return getPostQuantumInfo(new ProjectDiscovery(projectId).getEntries(), patch)
+  return getPostQuantumInfo(
+    new ProjectDiscovery(projectId).getReachableEntries(),
+    patch,
+  )
 }
 
 export function readPostQuantumPatch(

@@ -3,6 +3,7 @@ import {
   type PostQuantumSummary,
 } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { getCachedPostQuantumProjects } from '~/server/features/post-quantum/getPostQuantumProjects'
+import { getPostQuantumTvsChart } from '~/server/features/post-quantum/getPostQuantumTvsChart'
 import {
   bulletList,
   heading,
@@ -11,6 +12,7 @@ import {
   note,
   table,
 } from '~/server/markdown/markdown'
+import { optionToRange } from '~/utils/range/range'
 import { getCensus } from './census/getCensus'
 import type { CensusSnapshot } from './census/types'
 import {
@@ -41,6 +43,7 @@ import {
 import {
   POST_QUANTUM_ACTIVITY_NOTE,
   POST_QUANTUM_ACTIVITY_TITLE,
+  POST_QUANTUM_TVS_CHART_RANGE_ARGS,
 } from './dashboard/postQuantumConstants'
 import { renderPostQuantumMarkdown } from './dashboard/renderPostQuantumMarkdown'
 import {
@@ -63,13 +66,18 @@ const STATUS_LABEL: Record<TrackerStatus, string> = {
 }
 
 export async function getPqaiMarkdown() {
-  const projects = await getCachedPostQuantumProjects()
+  const [projects, tvsChart] = await Promise.all([
+    getCachedPostQuantumProjects(),
+    getPostQuantumTvsChart({
+      range: optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS),
+    }),
+  ])
   const summary = getPostQuantumSummary(projects)
   // The dashboard's links are absolute already; the article's are not.
   return `${joinBlocks([
     heading(1, 'PQAI'),
     PQAI_DESCRIPTION,
-    renderPostQuantumMarkdown(projects, renderActivity(getCensus())),
+    renderPostQuantumMarkdown(projects, tvsChart, renderActivity(getCensus())),
     absoluteLinks(renderArticle(summary)),
   ])}\n`
 }

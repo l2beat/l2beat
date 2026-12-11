@@ -14,31 +14,33 @@ export function LeanSphincsPage(props: AppLayoutProps) {
   return (
     <AppLayout {...props}>
       <SideNavLayout>
-        <MainPageHeader>leanSPHINCS</MainPageHeader>
-        <ArticleCard
-          header={
-            <ArticleHeader
-              backToHub
-              meta={`Guide • ${LEVELS.length} levels`}
-              title="How leanSPHINCS works, level by level"
-            />
-          }
-        >
-          <ProgressProvider levels={LEVELS.length - 1}>
-            <InspectedProvider>
-              <Hero />
-              {LEVELS.map((level, i) => (
-                <LevelView
-                  key={level.id}
-                  level={level}
-                  number={i + 1}
-                  total={LEVELS.length}
-                  next={LEVELS[i + 1]}
-                />
-              ))}
-            </InspectedProvider>
-          </ProgressProvider>
-        </ArticleCard>
+        <main>
+          <MainPageHeader>leanSPHINCS</MainPageHeader>
+          <ArticleCard
+            header={
+              <ArticleHeader
+                backToHub
+                meta={`Guide • ${LEVELS.length} levels`}
+                title="How leanSPHINCS works, level by level"
+              />
+            }
+          >
+            <ProgressProvider levels={LEVELS.length - 1}>
+              <InspectedProvider>
+                <Hero />
+                {LEVELS.map((level, i) => (
+                  <LevelView
+                    key={level.id}
+                    level={level}
+                    number={i + 1}
+                    total={LEVELS.length}
+                    next={LEVELS[i + 1]}
+                  />
+                ))}
+              </InspectedProvider>
+            </ProgressProvider>
+          </ArticleCard>
+        </main>
       </SideNavLayout>
     </AppLayout>
   )

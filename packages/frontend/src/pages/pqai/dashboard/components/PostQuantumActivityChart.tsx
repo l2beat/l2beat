@@ -56,15 +56,29 @@ export function PostQuantumActivityChart({
 }: {
   census: CensusSnapshot
 }) {
-  const { coverage, transactions, daily } = census
+  const { coverage, daily } = census
   const rows = useMemo(
     () =>
       daily.map(
         (day): Row => ({
           timestamp: Date.parse(`${day.date}T00:00:00Z`) / 1000,
-          inEvm: (day.withPreQuantum / day.transactions) * 100,
+          inEvm:
+            day.transactions > 0
+              ? (day.withPreQuantum / day.transactions) * 100
+              : 0,
           transactions: day.transactions,
         }),
+      ),
+    [daily],
+  )
+  const { fullDayTotal, fullDayWithPq } = useMemo(
+    () =>
+      daily.reduce(
+        (acc, day) => ({
+          fullDayTotal: acc.fullDayTotal + day.transactions,
+          fullDayWithPq: acc.fullDayWithPq + day.withPreQuantum,
+        }),
+        { fullDayTotal: 0, fullDayWithPq: 0 },
       ),
     [daily],
   )
@@ -72,7 +86,7 @@ export function PostQuantumActivityChart({
 
   const infoText = `${
     !coverage.complete
-      ? `Partial data: ${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} of ${coverage.targetDays} scanned. `
+      ? `Partial data: ${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} of ${coverage.targetDays} days scanned. `
       : ''
   }${POST_QUANTUM_ACTIVITY_NOTE}`
 
@@ -91,7 +105,11 @@ export function PostQuantumActivityChart({
             </TooltipContent>
           </Tooltip>
         }
-        value={formatShare(transactions.withPreQuantum, transactions.total)}
+        value={
+          fullDayTotal > 0
+            ? formatShare(fullDayWithPq, fullDayTotal)
+            : undefined
+        }
         valueLabel={lastDay ? `through ${formatEventDate(lastDay)}` : undefined}
       />
       <ChartContainer

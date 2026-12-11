@@ -45,33 +45,35 @@ export function PqaiPage({
     <AppLayout {...props}>
       <HydrationBoundary state={queryState}>
         <SideNavLayout>
-          <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
-            PQAI
-          </MainPageHeader>
-          <PostQuantumDashboard
-            data={dashboard}
-            census={census}
-            tvsChartRange={tvsChartRange}
-          />
-          <ProjectPreviewsProvider previews={projectPreviews}>
-            <ArticleCard
-              className="max-md:border-divider max-md:border-t md:mt-6"
-              header={
-                <ArticleHeader
-                  meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}
-                  title="Moving Ethereum off elliptic curves"
-                  toc={PQAI_TOC}
-                />
-              }
-            >
-              <Hero census={census} />
-              <ThreatMapSection />
-              <GuidanceSection summary={dashboard.summary} />
-              <NewStackSection />
-              <TrackerSection />
-              <MethodologySection />
-            </ArticleCard>
-          </ProjectPreviewsProvider>
+          <main>
+            <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
+              PQAI
+            </MainPageHeader>
+            <PostQuantumDashboard
+              data={dashboard}
+              census={census}
+              tvsChartRange={tvsChartRange}
+            />
+            <ProjectPreviewsProvider previews={projectPreviews}>
+              <ArticleCard
+                className="max-md:border-divider max-md:border-t md:mt-6"
+                header={
+                  <ArticleHeader
+                    meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}
+                    title="Moving Ethereum off elliptic curves"
+                    toc={PQAI_TOC}
+                  />
+                }
+              >
+                <Hero census={census} />
+                <ThreatMapSection />
+                <GuidanceSection summary={dashboard.summary} />
+                <NewStackSection />
+                <TrackerSection />
+                <MethodologySection />
+              </ArticleCard>
+            </ProjectPreviewsProvider>
+          </main>
         </SideNavLayout>
       </HydrationBoundary>
     </AppLayout>

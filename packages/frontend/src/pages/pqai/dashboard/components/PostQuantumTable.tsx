@@ -1,6 +1,7 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
+import { createContext, useContext } from 'react'
 import { badgeVariants } from '~/components/badge/Badge'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { Callout } from '~/components/Callout'
@@ -132,12 +133,18 @@ const columns = [
   }),
 ]
 
+const ThreatLinkClickContext = createContext<(() => void) | undefined>(
+  undefined,
+)
+
 export function PostQuantumTable({
   entries,
   stickyHeader,
+  onThreatLinkClick,
 }: {
   entries: PostQuantumEntry[]
   stickyHeader?: boolean
+  onThreatLinkClick?: () => void
 }) {
   const table = useTable('PostQuantumTable', {
     data: entries,
@@ -150,7 +157,11 @@ export function PostQuantumTable({
     },
   })
 
-  return <BasicTable table={table} stickyHeader={stickyHeader} />
+  return (
+    <ThreatLinkClickContext value={onThreatLinkClick}>
+      <BasicTable table={table} stickyHeader={stickyHeader} />
+    </ThreatLinkClickContext>
+  )
 }
 
 /** A project's value secured. Every value carries the caveat that not all of
@@ -185,6 +196,7 @@ function TvsCell({ tvsUsd }: { tvsUsd: number | undefined }) {
  *  red for BN254, insecure already, and yellow for the rest. BN254's tooltip
  *  sets the advisory apart from the explanation. */
 function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
+  const onThreatLinkClick = useContext(ThreatLinkClickContext)
   const isBn254 = primitive === 'BN254'
   const threatRow = THREAT_ROW_BY_PRIMITIVE[primitive]
   const label = (
@@ -212,7 +224,13 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
               ],
         )}
       >
-        {threatRow ? <a href={`#${threatRow}`}>{label}</a> : label}
+        {threatRow ? (
+          <a href={`#${threatRow}`} onClick={onThreatLinkClick}>
+            {label}
+          </a>
+        ) : (
+          label
+        )}
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
         <p>{POST_QUANTUM_PRIMITIVE_NOTES[primitive]}</p>

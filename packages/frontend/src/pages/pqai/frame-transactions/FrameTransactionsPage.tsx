@@ -77,264 +77,270 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
   return (
     <AppLayout {...props}>
       <SideNavLayout>
-        <MainPageHeader>Frame transactions</MainPageHeader>
-        <ProjectPreviewsProvider previews={projectPreviews}>
-          <ArticleCard
-            header={
-              <ArticleHeader
-                backToHub
-                meta={`Guide • EIP-8141 as of ${formatEventDate(SPEC_DATE)}`}
-                title="How frame transactions work (EIP-8141)"
-                toc={TOC}
-              />
-            }
-          >
-            <Hero />
-            <Section id="lifecycle" title="Transaction lifecycle">
-              <BeforeAfter />
-              <Prose>{LIFECYCLE_INTRO}</Prose>
-              <FrameStrip />
-              <ol className="grid gap-4 sm:grid-cols-2">
-                {LIFECYCLE.map((step, i) => (
-                  <li key={step.title}>
-                    <span className="font-semibold text-label-value-15">
-                      <span className="mr-1.5 text-(--accent)">{i + 1}</span>
-                      {step.title}
-                    </span>
-                    <Markdown
-                      ignoreGlossary
-                      className="mt-1 text-paragraph-14 [&_code]:text-[0.875em]"
-                    >
-                      {step.body}
-                    </Markdown>
-                  </li>
-                ))}
-              </ol>
-              <Prose>{PREFIX_NOTE}</Prose>
-              <DataTable
-                minWidth="min-w-[640px]"
-                columns={['w-[112px]', 'w-[112px]', '', 'w-[160px]']}
-                headers={['Mode', 'Called by', 'What it does', 'If it fails']}
-                rows={MODES.map((m) => [
-                  <ModeTag key="mode" mode={m.mode} />,
-                  m.caller,
-                  m.does,
-                  m.onFailure,
-                ])}
-              />
-              <DataTable
-                minWidth="min-w-[480px]"
-                columns={['w-[160px]', 'w-[64px]', '']}
-                headers={['Flag', 'Bits', 'Meaning']}
-                rows={FLAGS.map((f) => [f.name, f.bits, f.meaning])}
-              />
-              <SourceLinks sources={LIFECYCLE_SOURCES} />
-            </Section>
-
-            <ExamplesAndBuilder />
-
-            <Section id="proofs" title="Proof frames">
-              <Prose>{PROOFS_INTRO}</Prose>
-              <div>
-                <DataTable
-                  minWidth="min-w-[640px]"
-                  headers={[
-                    'Protocol verifier',
-                    'Address',
-                    'Key',
-                    'Proof',
-                    'Gas',
-                  ]}
-                  numericFrom={4}
-                  rows={PROTOCOL_VERIFIERS.map((v) => [
-                    v.name,
-                    v.address,
-                    v.key,
-                    v.proof,
-                    formatCount(v.gas),
-                  ])}
+        <main>
+          <MainPageHeader>Frame transactions</MainPageHeader>
+          <ProjectPreviewsProvider previews={projectPreviews}>
+            <ArticleCard
+              header={
+                <ArticleHeader
+                  backToHub
+                  meta={`Guide • EIP-8141 as of ${formatEventDate(SPEC_DATE)}`}
+                  title="How frame transactions work (EIP-8141)"
+                  toc={TOC}
                 />
-                <p className="mt-2 text-paragraph-14 text-secondary">
-                  {PROTOCOL_VERIFIERS_NOTE}
-                </p>
-              </div>
-              <Prose>{CONTRACT_VERIFIERS}</Prose>
-              <div>
-                <h3 className="mb-3 font-semibold text-label-value-16">
-                  Design rationale
-                </h3>
-                <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
-                  {PROOF_RATIONALE.map((item) => (
-                    <li key={item.title}>
-                      <h4 className="font-semibold text-label-value-15">
-                        {item.title}
-                      </h4>
+              }
+            >
+              <Hero />
+              <Section id="lifecycle" title="Transaction lifecycle">
+                <BeforeAfter />
+                <Prose>{LIFECYCLE_INTRO}</Prose>
+                <FrameStrip />
+                <ol className="grid gap-4 sm:grid-cols-2">
+                  {LIFECYCLE.map((step, i) => (
+                    <li key={step.title}>
+                      <span className="font-semibold text-label-value-15">
+                        <span className="mr-1.5 text-(--accent)">{i + 1}</span>
+                        {step.title}
+                      </span>
                       <Markdown
                         ignoreGlossary
                         className="mt-1 text-paragraph-14 [&_code]:text-[0.875em]"
                       >
-                        {item.body}
+                        {step.body}
                       </Markdown>
                     </li>
                   ))}
-                </ul>
-              </div>
-              <SourceLinks sources={PROOF_SOURCES} />
-            </Section>
-
-            <TrackHeader
-              label="For wallet and app developers"
-              description="What you need to handle to relay transactions through the public mempool and verify claims safely."
-            />
-
-            <Section id="mempool" title="Public mempool rules">
-              <Prose>{MEMPOOL_INTRO}</Prose>
-              <div>
-                <h3 className="font-semibold text-label-value-16">
-                  Relayed validation prefixes
-                </h3>
-                <PrefixShapes prefixes={MEMPOOL_PREFIXES} />
-                <p className="text-paragraph-14 text-secondary">
-                  {MEMPOOL_PREFIXES_NOTE}
-                </p>
-              </div>
-              <LimitTiles limits={MEMPOOL_LIMITS} />
-              <RuleLists allowed={MEMPOOL_ALLOWED} banned={MEMPOOL_BANNED} />
-              <SourceLinks sources={MEMPOOL_SOURCES} />
-            </Section>
-            <Section id="checklist" title="Wallet and app checklist">
-              <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
-                {CHECKLIST.map((item) => (
-                  <li key={item.title}>
-                    <h3 className="font-semibold text-label-value-15">
-                      {item.title}
-                    </h3>
-                    <MathMarkdown className="text-paragraph-14 [&_code]:text-[0.875em]">
-                      {item.body}
-                    </MathMarkdown>
-                  </li>
-                ))}
-              </ul>
-              <SourceLinks sources={CHECKLIST_SOURCES} />
-            </Section>
-            <Section id="opcodes" title="New opcodes">
-              <Prose>{OPCODES_INTRO}</Prose>
-              <DataTable
-                minWidth="min-w-[640px]"
-                headers={['Opcode', 'Name', 'Gas', 'What it does']}
-                rows={OPCODES.map((o) => [
-                  o.code,
-                  `\`${o.name}\``,
-                  o.gas,
-                  o.does,
-                ])}
-              />
-              <pre className="overflow-x-auto rounded-lg bg-surface-secondary p-3.5 font-mono text-[13px] text-primary leading-relaxed">
-                <code>{OPCODES_SNIPPET}</code>
-              </pre>
-              <p className="text-paragraph-14 text-secondary">{OPCODES_NOTE}</p>
-              <SourceLinks sources={OPCODES_SOURCES} />
-            </Section>
-
-            <TrackHeader
-              label="Spec details and protocol status"
-              description="Transaction format changes, gas accounting, active core-dev debates, and live devnets."
-            />
-
-            <Section id="fields" title="Transaction format changes">
-              <Prose>{FIELDS_INTRO}</Prose>
-              <TxAnatomy
-                today={TODAY_FIELDS}
-                frameTx={FRAME_TX_FIELDS}
-                frameFields={FRAME_FIELDS}
-                frameFieldsNote={FRAME_FIELDS_NOTE}
-              />
-              <SourceLinks sources={FIELD_SOURCES} />
-            </Section>
-            <Section id="gas" title="Gas">
-              <div className="flex flex-col gap-6 [&>*]:min-w-0">
-                <div>
-                  <h3 className="font-semibold text-label-value-16">
-                    Charged on top of what frames use
-                  </h3>
-                  <DataTable
-                    headers={['Charge', 'Gas']}
-                    rows={GAS_RULES.map((r) => [r.charge, r.gas])}
-                  />
-                </div>
-                <div>
-                  <h3 className="mb-3 font-semibold text-label-value-16">
-                    A post-quantum ETH transfer:{' '}
-                    {formatCount(PQ_TRANSFER.total)} gas
-                  </h3>
-                  <CostBreakdown
-                    total={PQ_TRANSFER.total}
-                    rows={PQ_TRANSFER.terms.map((t) => ({
-                      label: t.label,
-                      value: t.gas,
-                    }))}
-                  />
-                </div>
-              </div>
-              <Prose>{GAS_NOTE}</Prose>
-              <SourceLinks sources={GAS_SOURCES} />
-            </Section>
-            <Section id="open-questions" title="Open questions">
-              <div>
-                <ExpandableHeader
-                  className="max-md:hidden"
-                  columns={QUESTION_COLUMNS}
-                  labels={['Question', 'Where it stands']}
-                />
-                {OPEN_QUESTIONS.map((q) => (
-                  <ExpandableRow
-                    key={q.title}
-                    className={QUESTION_COLUMNS}
-                    summary={
-                      <>
-                        <span className="font-semibold text-label-value-15">
-                          {q.title}
-                        </span>
-                        <span className="text-label-value-14">{q.status}</span>
-                      </>
-                    }
-                  >
-                    <p>
-                      <InlineProse text={q.body} />
-                    </p>
-                    <SourceLinks sources={q.sources} />
-                  </ExpandableRow>
-                ))}
-              </div>
-            </Section>
-            <Section id="timeline" title="Timeline and devnets">
-              <Timeline />
-              <div>
-                <h3 className="font-semibold text-label-value-16">Devnets</h3>
+                </ol>
+                <Prose>{PREFIX_NOTE}</Prose>
                 <DataTable
-                  minWidth="min-w-[600px]"
-                  columns={['w-[150px]', 'w-[104px]', 'w-[150px]', '']}
-                  headers={['Devnet', 'Launched', 'Status', 'Adds']}
-                  rows={DEVNETS.map((d) => [
-                    <CustomLink key="name" href={d.spec.href}>
-                      {d.name}
-                    </CustomLink>,
-                    d.launched ? formatEventDate(d.launched) : '',
-                    d.status,
-                    d.adds,
+                  minWidth="min-w-[640px]"
+                  columns={['w-[112px]', 'w-[112px]', '', 'w-[160px]']}
+                  headers={['Mode', 'Called by', 'What it does', 'If it fails']}
+                  rows={MODES.map((m) => [
+                    <ModeTag key="mode" mode={m.mode} />,
+                    m.caller,
+                    m.does,
+                    m.onFailure,
                   ])}
                 />
-                <Markdown
-                  ignoreGlossary
-                  className="mt-2 text-paragraph-14 text-secondary"
-                >
-                  {DEVNETS_NOTE}
-                </Markdown>
-              </div>
-              <SourceLinks sources={DEVNETS.flatMap((d) => d.sources)} />
-            </Section>
-          </ArticleCard>
-        </ProjectPreviewsProvider>
+                <DataTable
+                  minWidth="min-w-[480px]"
+                  columns={['w-[160px]', 'w-[64px]', '']}
+                  headers={['Flag', 'Bits', 'Meaning']}
+                  rows={FLAGS.map((f) => [f.name, f.bits, f.meaning])}
+                />
+                <SourceLinks sources={LIFECYCLE_SOURCES} />
+              </Section>
+
+              <ExamplesAndBuilder />
+
+              <Section id="proofs" title="Proof frames">
+                <Prose>{PROOFS_INTRO}</Prose>
+                <div>
+                  <DataTable
+                    minWidth="min-w-[640px]"
+                    headers={[
+                      'Protocol verifier',
+                      'Address',
+                      'Key',
+                      'Proof',
+                      'Gas',
+                    ]}
+                    numericFrom={4}
+                    rows={PROTOCOL_VERIFIERS.map((v) => [
+                      v.name,
+                      v.address,
+                      v.key,
+                      v.proof,
+                      formatCount(v.gas),
+                    ])}
+                  />
+                  <p className="mt-2 text-paragraph-14 text-secondary">
+                    {PROTOCOL_VERIFIERS_NOTE}
+                  </p>
+                </div>
+                <Prose>{CONTRACT_VERIFIERS}</Prose>
+                <div>
+                  <h3 className="mb-3 font-semibold text-label-value-16">
+                    Design rationale
+                  </h3>
+                  <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+                    {PROOF_RATIONALE.map((item) => (
+                      <li key={item.title}>
+                        <h4 className="font-semibold text-label-value-15">
+                          {item.title}
+                        </h4>
+                        <Markdown
+                          ignoreGlossary
+                          className="mt-1 text-paragraph-14 [&_code]:text-[0.875em]"
+                        >
+                          {item.body}
+                        </Markdown>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <SourceLinks sources={PROOF_SOURCES} />
+              </Section>
+
+              <TrackHeader
+                label="For wallet and app developers"
+                description="What you need to handle to relay transactions through the public mempool and verify claims safely."
+              />
+
+              <Section id="mempool" title="Public mempool rules">
+                <Prose>{MEMPOOL_INTRO}</Prose>
+                <div>
+                  <h3 className="font-semibold text-label-value-16">
+                    Relayed validation prefixes
+                  </h3>
+                  <PrefixShapes prefixes={MEMPOOL_PREFIXES} />
+                  <p className="text-paragraph-14 text-secondary">
+                    {MEMPOOL_PREFIXES_NOTE}
+                  </p>
+                </div>
+                <LimitTiles limits={MEMPOOL_LIMITS} />
+                <RuleLists allowed={MEMPOOL_ALLOWED} banned={MEMPOOL_BANNED} />
+                <SourceLinks sources={MEMPOOL_SOURCES} />
+              </Section>
+              <Section id="checklist" title="Wallet and app checklist">
+                <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+                  {CHECKLIST.map((item) => (
+                    <li key={item.title}>
+                      <h3 className="font-semibold text-label-value-15">
+                        {item.title}
+                      </h3>
+                      <MathMarkdown className="text-paragraph-14 [&_code]:text-[0.875em]">
+                        {item.body}
+                      </MathMarkdown>
+                    </li>
+                  ))}
+                </ul>
+                <SourceLinks sources={CHECKLIST_SOURCES} />
+              </Section>
+              <Section id="opcodes" title="New opcodes">
+                <Prose>{OPCODES_INTRO}</Prose>
+                <DataTable
+                  minWidth="min-w-[640px]"
+                  headers={['Opcode', 'Name', 'Gas', 'What it does']}
+                  rows={OPCODES.map((o) => [
+                    o.code,
+                    `\`${o.name}\``,
+                    o.gas,
+                    o.does,
+                  ])}
+                />
+                <pre className="overflow-x-auto rounded-lg bg-surface-secondary p-3.5 font-mono text-[13px] text-primary leading-relaxed">
+                  <code>{OPCODES_SNIPPET}</code>
+                </pre>
+                <p className="text-paragraph-14 text-secondary">
+                  {OPCODES_NOTE}
+                </p>
+                <SourceLinks sources={OPCODES_SOURCES} />
+              </Section>
+
+              <TrackHeader
+                label="Spec details and protocol status"
+                description="Transaction format changes, gas accounting, active core-dev debates, and live devnets."
+              />
+
+              <Section id="fields" title="Transaction format changes">
+                <Prose>{FIELDS_INTRO}</Prose>
+                <TxAnatomy
+                  today={TODAY_FIELDS}
+                  frameTx={FRAME_TX_FIELDS}
+                  frameFields={FRAME_FIELDS}
+                  frameFieldsNote={FRAME_FIELDS_NOTE}
+                />
+                <SourceLinks sources={FIELD_SOURCES} />
+              </Section>
+              <Section id="gas" title="Gas">
+                <div className="flex flex-col gap-6 [&>*]:min-w-0">
+                  <div>
+                    <h3 className="font-semibold text-label-value-16">
+                      Charged on top of what frames use
+                    </h3>
+                    <DataTable
+                      headers={['Charge', 'Gas']}
+                      rows={GAS_RULES.map((r) => [r.charge, r.gas])}
+                    />
+                  </div>
+                  <div>
+                    <h3 className="mb-3 font-semibold text-label-value-16">
+                      A post-quantum ETH transfer:{' '}
+                      {formatCount(PQ_TRANSFER.total)} gas
+                    </h3>
+                    <CostBreakdown
+                      total={PQ_TRANSFER.total}
+                      rows={PQ_TRANSFER.terms.map((t) => ({
+                        label: t.label,
+                        value: t.gas,
+                      }))}
+                    />
+                  </div>
+                </div>
+                <Prose>{GAS_NOTE}</Prose>
+                <SourceLinks sources={GAS_SOURCES} />
+              </Section>
+              <Section id="open-questions" title="Open questions">
+                <div>
+                  <ExpandableHeader
+                    className="max-md:hidden"
+                    columns={QUESTION_COLUMNS}
+                    labels={['Question', 'Where it stands']}
+                  />
+                  {OPEN_QUESTIONS.map((q) => (
+                    <ExpandableRow
+                      key={q.title}
+                      className={QUESTION_COLUMNS}
+                      summary={
+                        <>
+                          <span className="font-semibold text-label-value-15">
+                            {q.title}
+                          </span>
+                          <span className="text-label-value-14">
+                            {q.status}
+                          </span>
+                        </>
+                      }
+                    >
+                      <p>
+                        <InlineProse text={q.body} />
+                      </p>
+                      <SourceLinks sources={q.sources} />
+                    </ExpandableRow>
+                  ))}
+                </div>
+              </Section>
+              <Section id="timeline" title="Timeline and devnets">
+                <Timeline />
+                <div>
+                  <h3 className="font-semibold text-label-value-16">Devnets</h3>
+                  <DataTable
+                    minWidth="min-w-[600px]"
+                    columns={['w-[150px]', 'w-[104px]', 'w-[150px]', '']}
+                    headers={['Devnet', 'Launched', 'Status', 'Adds']}
+                    rows={DEVNETS.map((d) => [
+                      <CustomLink key="name" href={d.spec.href}>
+                        {d.name}
+                      </CustomLink>,
+                      d.launched ? formatEventDate(d.launched) : '',
+                      d.status,
+                      d.adds,
+                    ])}
+                  />
+                  <Markdown
+                    ignoreGlossary
+                    className="mt-2 text-paragraph-14 text-secondary"
+                  >
+                    {DEVNETS_NOTE}
+                  </Markdown>
+                </div>
+                <SourceLinks sources={DEVNETS.flatMap((d) => d.sources)} />
+              </Section>
+            </ArticleCard>
+          </ProjectPreviewsProvider>
+        </main>
       </SideNavLayout>
     </AppLayout>
   )

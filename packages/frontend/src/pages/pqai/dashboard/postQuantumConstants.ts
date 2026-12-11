@@ -55,8 +55,6 @@ export const POST_QUANTUM_KIND_COLORS = {
   safe: 'var(--chart-ethereum)',
 } as const
 
-export const POST_QUANTUM_KIND_COLORS_CLASS = ''
-
 export const POST_QUANTUM_KIND_TOOLTIPS = {
   notUpgradeable:
     'No actor holds an upgrade permission over this contract in discovery, so replacing its cryptography requires deploying new contracts and migrating.',

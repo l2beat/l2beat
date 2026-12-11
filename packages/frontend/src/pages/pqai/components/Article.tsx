@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
+import { cn } from '~/utils/cn'
 import { ARTICLE_COLUMN } from '../layout'
 
 /**
@@ -19,16 +20,16 @@ export function ArticleCard({
   return (
     <PrimaryCard
       asChild
-      className={`[--accent:var(--color-brand-deep)] md:p-8 ${className ?? ''}`}
+      className={cn('[--accent:var(--color-brand-deep)] md:p-8', className)}
     >
-      <main>
+      <article>
         <div className={ARTICLE_COLUMN}>
           {header}
           <div className="mt-6 border-divider border-t pt-6 md:mt-8 md:pt-8">
             {children}
           </div>
         </div>
-      </main>
+      </article>
     </PrimaryCard>
   )
 }
