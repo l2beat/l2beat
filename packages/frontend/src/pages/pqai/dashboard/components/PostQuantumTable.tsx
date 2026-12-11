@@ -41,6 +41,10 @@ const columns = [
     header: 'Name',
     enableSorting: false,
     enableHiding: false,
+    meta: {
+      cellClassName: 'pl-4',
+      headClassName: 'pl-4',
+    },
     cell: (ctx) => (
       <TableLink href={ctx.row.original.href}>
         <ProjectNameCell
