@@ -161,15 +161,15 @@ function PrivacyApprovedListStatsRow({
             : formatSeconds(stats.longestOffSeconds))}
       </ChartStatsItem>
       <ChartStatsItem
-        label={copy.stats.padding.label}
-        tooltip={copy.stats.padding.tooltip}
+        label={copy.stats.decoys.label}
+        tooltip={copy.stats.decoys.tooltip}
         isLoading={isLoading}
       >
         {stats && (
           <StatValue>
-            {stats.paddingShare === undefined
+            {stats.decoyShare === undefined
               ? '—'
-              : formatShare(stats.paddingShare)}
+              : formatShare(stats.decoyShare)}
             <StatNote>
               {formatNumberWithCommas(stats.entries)} entries,{' '}
               {formatNumberWithCommas(stats.deposits)} deposits
@@ -185,17 +185,18 @@ function PrivacyApprovedListStatsRow({
         {stats && formatShare(stats.singleDepositShare)}
       </ChartStatsItem>
       <ChartStatsItem
-        label={copy.stats.updateGap.label}
-        tooltip={copy.stats.updateGap.tooltip}
+        label={copy.stats.depositToUpdate.label}
+        tooltip={copy.stats.depositToUpdate.tooltip}
         isLoading={isLoading}
       >
         {stats && (
           <StatValue>
-            {stats.medianUpdateGapSeconds === undefined
+            {stats.medianDepositToUpdateSeconds === undefined
               ? '—'
-              : formatSeconds(stats.medianUpdateGapSeconds)}
+              : formatSeconds(stats.medianDepositToUpdateSeconds)}
             <StatNote>
-              last {formatTimestamp(stats.lastUpdate, { mode: 'datetime' })}
+              last update{' '}
+              {formatTimestamp(stats.lastUpdate, { mode: 'datetime' })}
             </StatNote>
           </StatValue>
         )}

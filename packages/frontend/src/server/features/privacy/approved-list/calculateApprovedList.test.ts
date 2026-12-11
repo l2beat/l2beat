@@ -6,6 +6,7 @@ import {
   getApprovedListChart,
   getApprovedListRemovals,
   getApprovedListStats,
+  getDepositToUpdateSeconds,
 } from './calculateApprovedList'
 
 const DAY = UnixTime.DAY
@@ -103,6 +104,34 @@ describe(countDepositsPerUpdate.name, () => {
   })
 })
 
+describe(getDepositToUpdateSeconds.name, () => {
+  it('measures each deposit to the next update, shortest first', () => {
+    const updates = [update(HOUR, 1), update(4 * HOUR, 2)]
+    const deposits = [deposit(0), deposit(HOUR + 60), deposit(3 * HOUR, 2)]
+
+    expect(getDepositToUpdateSeconds(updates, deposits)).toEqual([
+      HOUR,
+      HOUR,
+      HOUR,
+      3 * HOUR - 60,
+    ])
+  })
+
+  it('leaves a deposit in the block of an update to the next update', () => {
+    const updates = [update(HOUR, 1), update(3 * HOUR, 2)]
+
+    expect(getDepositToUpdateSeconds(updates, [deposit(HOUR)])).toEqual([
+      2 * HOUR,
+    ])
+  })
+
+  it('leaves out the deposits after the last update', () => {
+    expect(
+      getDepositToUpdateSeconds([update(HOUR, 1)], [deposit(2 * HOUR)]),
+    ).toEqual([])
+  })
+})
+
 describe(getApprovedListStats.name, () => {
   it('has no stats before a list is verified', () => {
     expect(getApprovedListStats([], [])).toEqual(undefined)
@@ -139,11 +168,11 @@ describe(getApprovedListStats.name, () => {
       removalUpdates: 1,
       stillOff: 1,
       longestOffSeconds: 5 * HOUR,
-      paddingShare: 1 - 4 / 29,
+      decoyShare: 1 - 4 / 29,
       // The first and second update follow one deposit each, and the last.
       singleDepositShare: 3 / 6,
-      // Gaps of 1, 2, 1, 4 and 1 hours.
-      medianUpdateGapSeconds: HOUR,
+      // The deposits wait 1, 0.5, 1, 1 and 1 hours for the next update.
+      medianDepositToUpdateSeconds: HOUR,
       lastUpdate: START + 9 * HOUR,
       unavailable: 1,
       mismatch: 1,
@@ -160,15 +189,16 @@ describe(getApprovedListStats.name, () => {
     expect(stats?.stillOff).toEqual(1)
   })
 
-  it('never reports negative padding', () => {
+  it('never reports a negative share of decoys', () => {
     const stats = getApprovedListStats([update(HOUR, 2)], [deposit(0, 5)])
 
-    expect(stats?.paddingShare).toEqual(0)
+    expect(stats?.decoyShare).toEqual(0)
   })
 
-  it('has no median gap for a single update', () => {
+  it('has no time to the next update while no deposit was followed by one', () => {
     expect(
-      getApprovedListStats([update(0, 1)], [])?.medianUpdateGapSeconds,
+      getApprovedListStats([update(0, 1)], [deposit(HOUR)])
+        ?.medianDepositToUpdateSeconds,
     ).toEqual(undefined)
   })
 })

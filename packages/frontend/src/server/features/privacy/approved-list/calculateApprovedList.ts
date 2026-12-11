@@ -30,13 +30,17 @@ export interface PrivacyApprovedListStats {
   /** The longest an entry was off the list before it came back. */
   longestOffSeconds: number | undefined
   /**
-   * The least share of the list that stands for no deposit: every deposit is
-   * assumed to be on it.
+   * The least share of the list that are decoys, entries that stand for no
+   * deposit: every deposit is assumed to be on it.
    */
-  paddingShare: number | undefined
+  decoyShare: number | undefined
   /** Share of updates posted after exactly one deposit. */
   singleDepositShare: number
-  medianUpdateGapSeconds: number | undefined
+  /**
+   * The median time from a deposit to the next update. Short when the
+   * provider posts a list for each deposit instead of on a schedule.
+   */
+  medianDepositToUpdateSeconds: number | undefined
   lastUpdate: number
   /** Lists no gateway served. */
   unavailable: number
@@ -124,10 +128,7 @@ export function getApprovedListStats(
   const offTimes = removals.flatMap((removal) =>
     removal.returned.map((returned) => returned.afterSeconds),
   )
-  const gaps = updates
-    .slice(1)
-    .map((update, i) => update.timestamp - (updates[i]?.timestamp ?? 0))
-    .sort((a, b) => a - b)
+  const waits = getDepositToUpdateSeconds(updates, deposits)
 
   return {
     updates: updates.length,
@@ -137,14 +138,14 @@ export function getApprovedListStats(
     removalUpdates: removals.length,
     stillOff: sum(removals.map((removal) => removal.stillOff)),
     longestOffSeconds: offTimes.length > 0 ? Math.max(...offTimes) : undefined,
-    paddingShare:
+    decoyShare:
       latest.entries > 0
         ? Math.max(0, 1 - depositsBefore / latest.entries)
         : undefined,
     singleDepositShare:
       countDepositsPerUpdate(updates, deposits).filter((count) => count === 1)
         .length / updates.length,
-    medianUpdateGapSeconds: gaps[Math.floor(gaps.length / 2)],
+    medianDepositToUpdateSeconds: waits[Math.floor(waits.length / 2)],
     lastUpdate: lastUpdate.timestamp,
     unavailable: updates.filter((update) => update.status === 'unavailable')
       .length,
@@ -170,6 +171,34 @@ export function countDepositsPerUpdate(
     }
     return count
   })
+}
+
+/**
+ * For each deposit the time to the next update, shortest first. That update
+ * need not list the deposit: public data does not show which one does.
+ * Deposits after the last update wait still and are left out.
+ */
+export function getDepositToUpdateSeconds(
+  updates: Pick<ApprovedListUpdate, 'timestamp'>[],
+  deposits: ApprovedListDeposits[],
+): number[] {
+  const waits: number[] = []
+  let next = 0
+  for (const deposit of deposits) {
+    // As in `countDepositsPerUpdate`, an update in the deposit's block is not its next.
+    while (
+      next < updates.length &&
+      (updates[next]?.timestamp ?? 0) <= deposit.timestamp
+    ) {
+      next++
+    }
+    const update = updates[next]
+    if (!update) break
+    for (let i = 0; i < deposit.count; i++) {
+      waits.push(update.timestamp - deposit.timestamp)
+    }
+  }
+  return waits.sort((a, b) => a - b)
 }
 
 /**

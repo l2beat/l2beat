@@ -179,7 +179,7 @@ export function anonymitySetCoverageNote(
 /** The approved list section of a privacy project, shared with its markdown. */
 export const APPROVED_LIST_COPY = {
   description:
-    "An association set provider (ASP) decides which deposits can be spent privately. Every private spend proves its deposit is on the ASP's latest list. ETHBEAT reads each list the ASP publishes and compares it with the one before.",
+    "An association set provider (ASP) decides which deposits can be spent privately. Each entry on its list is the hash of a deposit's label, or a decoy. ETHBEAT reads each list the ASP publishes and compares it with the one before.",
   indexingNote:
     'The published lists are still being indexed. The section fills once the first one is read.',
   chartTitle: 'List entries and deposits',
@@ -190,7 +190,7 @@ export const APPROVED_LIST_COPY = {
     'A deposit whose entry is removed cannot be spent privately until an update lists it again.',
   noRemovals: 'No update has removed an entry.',
   sourceNote:
-    'Each list is fetched from IPFS by the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry was a deposit or padding.',
+    'Each list is fetched from IPFS by the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
   stats: {
     removed: {
       label: 'Entries removed',
@@ -202,20 +202,20 @@ export const APPROVED_LIST_COPY = {
       tooltip:
         'The longest that a removed entry stayed off before it came back.',
     },
-    padding: {
-      label: 'Padding, at least',
+    decoys: {
+      label: 'Decoys, at least',
       tooltip:
-        'The share of entries that stand for no deposit, if every deposit is listed.',
+        'The share of entries that are decoys, if the label of every deposit is listed.',
     },
     singleDeposit: {
       label: 'Updates after one deposit',
       tooltip:
-        'The share of updates posted after exactly one deposit. Whoever knows an entry such an update added knows its deposit.',
+        'The share of updates posted after exactly one deposit. A label that such an update lists first points to that deposit.',
     },
-    updateGap: {
-      label: 'Time between updates',
+    depositToUpdate: {
+      label: 'Deposit to next update',
       tooltip:
-        'The median time from one update to the next. A new deposit can be spent privately once an update lists it.',
+        'The median time from a deposit to the next update. Updates that closely follow each deposit make a label easier to tie to its deposit.',
     },
   },
 } as const
