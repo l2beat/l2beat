@@ -4,11 +4,7 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
-import {
-  getPostQuantumTabs,
-  type PostQuantumCategory,
-  type PostQuantumTab,
-} from '~/pages/pqai/dashboard/postQuantumConstants'
+import type { PostQuantumCategory } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
 import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import type { CommonProjectEntry } from '~/server/features/utils/getCommonProjectEntry'
@@ -27,8 +23,6 @@ export interface PostQuantumProject
   > {
   id: string
   category: PostQuantumCategory
-  /** By value secured and by category; the first is the main one. */
-  tabs: PostQuantumTab[]
   /** Project page; absent for DeFi projects without one. */
   href?: `/${string}`
   contracts: ProjectPostQuantumContract[]
@@ -121,7 +115,6 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         backgroundColor: getRowBackgroundColor(statuses),
         statuses,
         ...placement,
-        tabs: getPostQuantumTabs(placement.category, tvsUsd),
         contracts: postQuantum.contracts,
         hasTvs: !!project.tvsConfig,
         tvsUsd,

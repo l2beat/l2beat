@@ -1,34 +1,8 @@
 import type { ProjectPostQuantumContract } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { getPostQuantumTabs } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { toPageData } from './getPostQuantumPageData'
 import type { PostQuantumProject } from './getPostQuantumProjects'
-
-describe(getPostQuantumTabs.name, () => {
-  it('puts any project above the cap on Major', () => {
-    expect(getPostQuantumTabs('layer2s', 100_000_001)).toEqual(['major'])
-    expect(getPostQuantumTabs('interop', 2_000_000_000)).toEqual(['major'])
-  })
-
-  it('keeps a major privacy or DeFi project on its own tab too', () => {
-    expect(getPostQuantumTabs('privacy', 2_000_000_000)).toEqual([
-      'major',
-      'privacyDefi',
-    ])
-    expect(getPostQuantumTabs('defi', 100_000_001)).toEqual([
-      'major',
-      'privacyDefi',
-    ])
-  })
-
-  it('splits the rest by category', () => {
-    expect(getPostQuantumTabs('privacy', 100_000_000)).toEqual(['privacyDefi'])
-    expect(getPostQuantumTabs('defi', undefined)).toEqual(['privacyDefi'])
-    expect(getPostQuantumTabs('layer2s', 99_000_000)).toEqual(['others'])
-    expect(getPostQuantumTabs('interop', undefined)).toEqual(['others'])
-  })
-})
 
 describe(toPageData.name, () => {
   it('counts a contract two projects share once', () => {
@@ -79,39 +53,42 @@ describe(toPageData.name, () => {
       trackedProjects: 1,
     })
 
-    expect(data.entries.major[0]?.notUpgradeable).toEqual({
+    expect(data.entries[0]?.notUpgradeable).toEqual({
       count: 6,
       names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
     })
-    expect(data.entries.major[0]?.safes).toEqual({ count: 0, names: [] })
+    expect(data.entries[0]?.safes).toEqual({ count: 0, names: [] })
   })
 
-  it('lists a project on every tab it is on', () => {
+  it('exposes project type and cryptography as table filters', () => {
     const data = toPageData({
       affected: [
         {
-          ...project('a', [contract(1, 'Pool', 'notUpgradeable')]),
-          tabs: ['major', 'privacyDefi'],
+          ...project('a', [
+            contract(1, 'Pool', 'notUpgradeable', ['BN254', 'ECDSA']),
+          ]),
+          category: 'privacy',
         },
       ],
       migrated: [],
       trackedProjects: 1,
     })
 
-    expect(data.entries.major.map((e) => e.slug)).toEqual(['a'])
-    expect(data.entries.privacyDefi.map((e) => e.slug)).toEqual(['a'])
-    expect(data.entries.others).toEqual([])
-    expect(data.summary.affectedProjects).toEqual(1)
+    expect(data.entries[0]?.filterable).toEqual([
+      { id: 'type', value: 'Privacy' },
+      { id: 'cryptography', value: 'BN254' },
+      { id: 'cryptography', value: 'ECDSA' },
+    ])
   })
 
-  it('lists migrated projects apart from the tabs', () => {
+  it('lists migrated projects apart from affected entries', () => {
     const data = toPageData({
       affected: [],
       migrated: [{ ...project('a', []), migratedAt: 123 }],
       trackedProjects: 1,
     })
 
-    expect(data.entries.major).toEqual([])
+    expect(data.entries).toEqual([])
     expect(data.migrated.map((p) => [p.slug, p.migratedAt])).toEqual([
       ['a', 123],
     ])
@@ -131,7 +108,6 @@ function project(
     backgroundColor: undefined,
     statuses: undefined,
     category: 'layer2s',
-    tabs: ['major'],
     contracts,
     hasTvs: true,
   }

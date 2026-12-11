@@ -89,42 +89,6 @@ export const POST_QUANTUM_CATEGORY_LABELS: Record<PostQuantumCategory, string> =
     defi: 'DeFi',
   }
 
-/** Value secured, in USD, from which a project of any category is Major. */
-export const POST_QUANTUM_MAJOR_TVS_USD = 100_000_000
-
-export const POST_QUANTUM_TABS = ['major', 'privacyDefi', 'others'] as const
-export type PostQuantumTab = (typeof POST_QUANTUM_TABS)[number]
-
-export const POST_QUANTUM_TAB_LABELS: Record<PostQuantumTab, string> = {
-  major: 'Major',
-  privacyDefi: 'Privacy & DeFi',
-  others: 'Others',
-}
-
-/** The rule that puts a project on the tab, stated on the markdown page. */
-export const POST_QUANTUM_TAB_NOTES: Record<PostQuantumTab, string> = {
-  major: 'Projects of any type that secure over $100M.',
-  privacyDefi: 'Every privacy and DeFi project, those on Major included.',
-  others:
-    'Layer 2s and interop protocols that secure $100M or less, or whose value is not tracked.',
-}
-
-/** The tabs a project is on, the first being the one the markdown page lists
- *  it under. A privacy or DeFi project above the cap is on two: without it,
- *  the largest of them would be missing from their own tab. */
-export function getPostQuantumTabs(
-  category: PostQuantumCategory,
-  tvsUsd: number | undefined,
-): PostQuantumTab[] {
-  const isMajor = tvsUsd !== undefined && tvsUsd > POST_QUANTUM_MAJOR_TVS_USD
-  const isPrivacyOrDefi = category === 'privacy' || category === 'defi'
-  return [
-    ...(isMajor ? (['major'] as const) : []),
-    ...(isPrivacyOrDefi ? (['privacyDefi'] as const) : []),
-    ...(!isMajor && !isPrivacyOrDefi ? (['others'] as const) : []),
-  ]
-}
-
 /** What each cryptography tag stands for, in one line. */
 export const POST_QUANTUM_PRIMITIVE_NOTES: Record<
   PostQuantumPrimitive,

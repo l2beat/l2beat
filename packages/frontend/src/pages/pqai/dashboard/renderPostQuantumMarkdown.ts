@@ -5,9 +5,6 @@ import {
   POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_PRIMITIVE_NOTES,
-  POST_QUANTUM_TAB_LABELS,
-  POST_QUANTUM_TAB_NOTES,
-  POST_QUANTUM_TABS,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getPostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import {
@@ -87,25 +84,9 @@ export function renderPostQuantumMarkdown(
     }
   }
 
-  for (const tab of POST_QUANTUM_TABS) {
-    const onTab = projects.affected.filter((p) => p.tabs.includes(tab))
-    if (onTab.length === 0) continue
-    // A project on two tabs has its contracts under the first only.
-    const inTab = onTab.filter((p) => p.tabs[0] === tab)
-    const elsewhere = onTab.filter((p) => p.tabs[0] !== tab)
-    lines.push(
-      '',
-      `### ${POST_QUANTUM_TAB_LABELS[tab]}`,
-      '',
-      POST_QUANTUM_TAB_NOTES[tab],
-    )
-    if (elsewhere.length > 0) {
-      lines.push(
-        '',
-        `Listed above with their contracts: ${elsewhere.map((p) => p.name).join(', ')}.`,
-      )
-    }
-    for (const project of inTab) {
+  if (projects.affected.length > 0) {
+    lines.push('', '### Affected projects')
+    for (const project of projects.affected) {
       lines.push(
         '',
         `#### ${projectLink(project)}`,

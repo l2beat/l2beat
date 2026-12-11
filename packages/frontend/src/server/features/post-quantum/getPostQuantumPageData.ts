@@ -3,10 +3,7 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
-import {
-  POST_QUANTUM_TABS,
-  type PostQuantumTab,
-} from '~/pages/pqai/dashboard/postQuantumConstants'
+import { POST_QUANTUM_CATEGORY_LABELS } from '~/pages/pqai/dashboard/postQuantumConstants'
 import {
   getCachedPostQuantumProjects,
   getPrimitives,
@@ -64,7 +61,7 @@ export interface PostQuantumSummary {
 }
 
 export interface PostQuantumPageData {
-  entries: Record<PostQuantumTab, PostQuantumEntry[]>
+  entries: PostQuantumEntry[]
   migrated: PostQuantumMigratedEntry[]
   summary: PostQuantumSummary
 }
@@ -74,15 +71,8 @@ export async function getPostQuantumPageData(): Promise<PostQuantumPageData> {
 }
 
 export function toPageData(projects: PostQuantumProjects): PostQuantumPageData {
-  const entries = Object.fromEntries(
-    POST_QUANTUM_TABS.map((tab) => [
-      tab,
-      projects.affected.filter((p) => p.tabs.includes(tab)).map(toEntry),
-    ]),
-  ) as Record<PostQuantumTab, PostQuantumEntry[]>
-
   return {
-    entries,
+    entries: projects.affected.map(toEntry),
     migrated: projects.migrated.map((p) => ({
       slug: p.slug,
       name: p.name,
@@ -139,7 +129,10 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     category: project.category,
     tvsUsd: project.tvsUsd,
     primitives,
-    filterable: primitives.map((value) => ({ id: 'cryptography', value })),
+    filterable: [
+      { id: 'type', value: POST_QUANTUM_CATEGORY_LABELS[project.category] },
+      ...primitives.map((value) => ({ id: 'cryptography' as const, value })),
+    ],
     notUpgradeable: toGroup(project.contracts, 'notUpgradeable'),
     upgradeable: toGroup(project.contracts, 'upgradeable'),
     safes: toGroup(project.contracts, 'safe'),
