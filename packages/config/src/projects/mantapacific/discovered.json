@@ -1,6 +1,6 @@
 {
   "name": "mantapacific",
-  "timestamp": 1792012114,
+  "timestamp": 1796906280,
   "configHash": "0x1c5ee19b94b5494094783283ad0ebb7cc9bde4c16ba4724323573552e1324c5b",
   "entries": [
     {
@@ -11,7 +11,31 @@
     {
       "address": "eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A",
       "type": "EOA",
-      "proxyType": "EOA"
+      "sourceHashes": [
+        "0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"
+      ],
+      "proxyType": "EIP7702 EOA",
+      "values": {
+        "$implementation": "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
+        "delegationManager": "eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+        "DOMAIN_VERSION": "1",
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "EIP7702StatelessDeleGator",
+          "version": "1",
+          "chainId": 1,
+          "verifyingContract": "eth:0x12ee26aD74d50a1f6BDD90811387d1e0f3e7C76A",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entryPoint": "eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "getDeposit": 0,
+        "getDomainHash": "0xed60d2a38008eb1e8f38d7c5705b4f8088144e4f4ca6f6725fd30d249f46f8ac",
+        "getNonce": 0,
+        "NAME": "EIP7702StatelessDeleGator",
+        "PACKED_USER_OP_TYPEHASH": "0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18",
+        "VERSION": "1.3.0"
+      }
     },
     {
       "name": "L2OutputOracle",
@@ -58,10 +82,10 @@
         "deletedOutputs": [],
         "FINALIZATION_PERIOD_SECONDS": 259200,
         "L2_BLOCK_TIME": 10,
-        "latestBlockNumber": 9777960,
-        "latestOutputIndex": 81482,
-        "nextBlockNumber": 9778080,
-        "nextOutputIndex": 81483,
+        "latestBlockNumber": 10267440,
+        "latestOutputIndex": 85561,
+        "nextBlockNumber": 10267560,
+        "nextOutputIndex": 85562,
         "PROPOSER": "eth:0x853bDfF715eFeDc280C16241dD30A6d651f90aCa",
         "startingBlockNumber": 0,
         "startingTimestamp": 1694223959,
@@ -229,7 +253,7 @@
         ],
         "$upgradeCount": 2,
         "MESSAGE_VERSION": 1,
-        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292684913",
+        "messageNonce": "1766847064778384329583297500742918515827483896875618958121606201292685059",
         "MIN_GAS_CALLDATA_OVERHEAD": 16,
         "MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR": 63,
         "MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR": 64,
@@ -368,8 +392,8 @@
         "l2Sender": "eth:0x000000000000000000000000000000000000dEaD",
         "params": {
           "prevBaseFee": 1000000000,
-          "prevBoughtGas": 490798,
-          "prevBlockNum": 26190119
+          "prevBoughtGas": 491822,
+          "prevBlockNum": 26599325
         },
         "paused": false,
         "SYSTEM_CONFIG": "eth:0x895E00269A05848F3c9889EfA677D02fF7351a5D",
@@ -786,7 +810,7 @@
     "opstack/OptimismPortal": "0x9965c29a37e54bf5eb2175e2aee7d367fb11669af9b1e358af2c30fd8c9e47b8",
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
-  "usedBlockNumbers": { "ethereum": 26193332 },
+  "usedBlockNumbers": { "ethereum": 26599845 },
   "permissionsConfigHash": "0x981041198eb52478c18b790390889aecbaf9c0ef361ef6d401526ed9d15fa6f6",
   "permissions": {
     "eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E": {

@@ -7,10 +7,11 @@ import { opStackL2 } from '../../templates/opStack'
 
 const discovery = new ProjectDiscovery('nillion')
 const genesisTimestamp = UnixTime(1765911289)
+const archivedAt = UnixTime(1796083200) // 2026-12-01, L2 retirement https://x.com/nillion/status/2122313811055268070
 
 export const nillion: ScalingProject = opStackL2({
   addedAt: UnixTime(1769731200), // 2026-01-30
-  archivedAt: UnixTime(1796083200), // 2026-12-01, L2 retirement https://x.com/nillion/status/2122313811055268070
+  archivedAt,
   additionalBadges: [BADGES.RaaS.Conduit, BADGES.Other.MigratedFromL1],
   discovery,
   reasonsForBeingOther: [
@@ -44,6 +45,7 @@ export const nillion: ScalingProject = opStackL2({
     gasTokens: ['ETH'],
     explorerUrl: 'https://explorer.nillion.network',
     sinceTimestamp: genesisTimestamp,
+    untilTimestamp: archivedAt,
     multicallContracts: [
       {
         address: EthereumAddress('0xcA11bde05977b3631167028862bE2a173976CA11'),
