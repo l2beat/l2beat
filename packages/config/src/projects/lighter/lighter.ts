@@ -339,12 +339,6 @@ export const lighter: ScalingProject = {
         title: 'Verification Keys Generation',
         description:
           "Lighter wraps its validity proof into a Plonk proof over BLS12-381, which requires a trusted setup. Its KZG setup extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter itself, without a public call to participate. The verification keys are hardcoded in the verifier contract on-chain. Lighter prover repo contains a [script](https://github.com/elliottech/lighter-prover/blob/main/build_circuits.sh) that regenerates circuits and verification keys.",
-        risks: [
-          {
-            category: 'Funds can be stolen if',
-            text: "Lighter, the only contributor after Filecoin's ceremony, kept its setup secret and the 19 Filecoin participants collude or leak theirs, allowing forged proofs.",
-          },
-        ],
         references: [
           {
             title: 'Lighter KZG setup ceremony',
