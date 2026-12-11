@@ -24,7 +24,6 @@ export function registerLivePrivacyFlows(
     new LivePrivacyFlowsLoop(
       {
         db,
-        blockProvider: providers.block.getBlockProvider(chain),
         configurations: config.flowConfigs
           .filter((flow) => projectIds.includes(flow.projectId))
           .map((flow) => ({

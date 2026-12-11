@@ -1,6 +1,5 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { Database, LivePrivacyFlows } from '@l2beat/database'
-import type { BlockProvider } from '@l2beat/shared'
 import { assert, UnixTime, unique } from '@l2beat/shared-pure'
 import type { Configuration } from '../../../tools/uif/multi/types'
 import type { ChainHead, Header, HeadReader } from '../../chain-head/ChainHead'
@@ -57,6 +56,7 @@ export class LivePrivacyFlowsLoop implements HeadReader {
   private previous:
     | {
         from: UnixTime
+        value: string
         tip: Header
         hashes: Map<number, string>
         extracted: Map<string, ExtractedPrivacyFlow | undefined>
@@ -66,7 +66,6 @@ export class LivePrivacyFlowsLoop implements HeadReader {
   constructor(
     private readonly $: {
       db: Database
-      blockProvider: BlockProvider
       configurations: Configuration<PrivacyFlowIndexerConfig>[]
     },
     private readonly logger: Logger,
@@ -89,7 +88,7 @@ export class LivePrivacyFlowsLoop implements HeadReader {
       // regression before rebuilding. We also recheck its hash before saving.
       if (!known && (await head.rpc.getLatestBlockNumber()) > number) return
     }
-    if (previous?.tip.hash === hash && previous.from === from) return
+    const unchanged = previous?.tip.hash === hash && previous.from === from
 
     // Rebuild at every hour boundary to evict old entries and check the
     // overlap with hourly indexing. A reorg also discards the whole window.
@@ -98,12 +97,81 @@ export class LivePrivacyFlowsLoop implements HeadReader {
       number > previous.tip.number &&
       previous.from === from &&
       (await head.contains(previous.tip))
-    const blockFrom = extend
-      ? previous.tip.number + 1
-      : await this.$.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
-          LIVE_PRIVACY_FLOWS_CHAIN,
+    // Prices may arrive between two polls of the same block.
+    const extracted = unchanged
+      ? previous.extracted
+      : await this.readBlocks(
+          head,
           from,
+          extend ? previous.tip.number + 1 : undefined,
         )
+    const flows = [...extracted.values()].filter(
+      (flow): flow is ExtractedPrivacyFlow =>
+        flow !== undefined && flow.timestamp >= from,
+    )
+    const getPrice = await this.getPriceLookup(flows)
+    if (!extend && !unchanged) {
+      await checkHourlyFlows(
+        this.$.db,
+        this.$.configurations,
+        flows,
+        from,
+        hour,
+      )
+    }
+    const snapshot: LivePrivacyFlows = {
+      from,
+      head: { number, timestamp },
+      projectIds: unique(
+        this.$.configurations.map((c) => c.properties.projectId),
+      ),
+      hours: sumPerHour(flows, getPrice),
+      recent: getRecent(flows, getPrice, recentFrom),
+      recentFrom,
+    }
+    const value = JSON.stringify(snapshot)
+    if (unchanged && previous.value === value) return
+    assert(
+      (await head.hashAt(number)) === hash,
+      'Chain head changed while reading privacy flows',
+    )
+    await this.$.db.appState.insert({
+      key: 'livePrivacyFlows',
+      value,
+      updatedBy: LivePrivacyFlowsLoop.name,
+    })
+    const hashes = new Map(extend || unchanged ? previous.hashes : undefined)
+    hashes.set(number - 1, parentHash)
+    hashes.set(number, hash)
+    for (const height of hashes.keys()) {
+      if (height <= number - REMEMBERED_HEIGHTS) hashes.delete(height)
+    }
+    this.previous = {
+      from,
+      value,
+      hashes,
+      tip: { number, timestamp, hash, parentHash },
+      extracted,
+    }
+    // A Kibana rule watches for these to stop or fall behind.
+    this.logger.info('Stored live flows', {
+      head: number,
+      delaySeconds: UnixTime.now() - timestamp,
+    })
+  }
+
+  private async readBlocks(
+    head: ChainHead,
+    from: UnixTime,
+    nextBlock: number | undefined,
+  ) {
+    const { number, timestamp } = head.tip
+    const blockFrom =
+      nextBlock ??
+      (await this.$.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
+        LIVE_PRIVACY_FLOWS_CHAIN,
+        from,
+      ))
     assert(blockFrom !== undefined, `Missing block number at ${from}`)
     assert(
       blockFrom <= number && timestamp >= from,
@@ -118,98 +186,17 @@ export class LivePrivacyFlowsLoop implements HeadReader {
         blockFrom,
         blockTo: number,
         logsProvider: head.rpc,
-        blockProvider: this.$.blockProvider,
-        logger: this.logger,
+        getTimestamps: (logs) => head.getLogTimestamps(logs, blockFrom),
       },
     )
-    const extracted = await this.extract(head, matches, blockFrom, !!extend)
-    const flows = [...extracted.values()].filter(
-      (flow): flow is ExtractedPrivacyFlow =>
-        flow !== undefined && flow.timestamp >= from,
-    )
-    const getPrice = await this.getPriceLookup(flows)
-    if (!extend) {
-      await checkHourlyFlows(
-        this.$.db,
-        this.$.configurations,
-        flows,
-        from,
-        hour,
-      )
-    }
-    assert(
-      (await head.hashAt(number)) === hash,
-      'Chain head changed while reading privacy flows',
-    )
-    const snapshot: LivePrivacyFlows = {
-      from,
-      head: { number, timestamp },
-      projectIds: unique(
-        this.$.configurations.map((c) => c.properties.projectId),
-      ),
-      hours: sumPerHour(flows, getPrice),
-      recent: getRecent(flows, getPrice, recentFrom),
-      recentFrom,
-    }
-    await this.$.db.appState.insert({
-      key: 'livePrivacyFlows',
-      value: JSON.stringify(snapshot),
-      updatedBy: LivePrivacyFlowsLoop.name,
-    })
-    const hashes = new Map(extend ? previous.hashes : undefined)
-    hashes.set(number - 1, parentHash)
-    hashes.set(number, hash)
-    for (const height of hashes.keys()) {
-      if (height <= number - REMEMBERED_HEIGHTS) hashes.delete(height)
-    }
-    this.previous = {
-      from,
-      hashes,
-      tip: { number, timestamp, hash, parentHash },
-      extracted,
-    }
-    // A Kibana rule watches for these to stop or fall behind.
-    this.logger.info('Stored live flows', {
-      head: number,
-      delaySeconds: UnixTime.now() - timestamp,
-    })
-  }
-
-  private async extract(
-    head: ChainHead,
-    matches: PrivacyLogMatch<PrivacyFlowIndexerConfig>[],
-    blockFrom: number,
-    extend: boolean,
-  ) {
     const expected = new Map<string, string>()
-    const hashes = new Map<number, string>()
-    for (const { log, timestamp } of matches) {
-      assert(
-        log.blockNumber >= blockFrom &&
-          log.blockNumber <= head.tip.number &&
-          timestamp <= head.tip.timestamp &&
-          log.blockHash,
-        'Invalid live log range or hash',
-      )
+    for (const { log } of matches) {
       const tx = log.transactionHash.toLowerCase()
       assert(
         !expected.has(tx) || expected.get(tx) === log.blockHash,
         'Transaction on multiple forks',
       )
       expected.set(tx, log.blockHash)
-      const hash = hashes.get(log.blockNumber)
-      assert(!hash || hash === log.blockHash, 'Conflicting log block hashes')
-      hashes.set(log.blockNumber, log.blockHash)
-    }
-    // Normal updates cover one or two blocks. Their hashes are already
-    // in the tip. On catch-up check intermediate log blocks as well.
-    for (const [number, hash] of hashes) {
-      if (extend || number >= head.tip.number - 1) {
-        assert(
-          await head.contains({ number, hash }),
-          'Log from a different fork',
-        )
-      }
     }
 
     const cached = this.previous?.extracted
@@ -223,10 +210,12 @@ export class LivePrivacyFlowsLoop implements HeadReader {
         )
       ).map((flow) => [getKey(flow), flow]),
     )
-    const current = new Map(extend ? cached : undefined)
+    const current = new Map(nextBlock !== undefined ? cached : undefined)
     for (const match of matches) {
       const key = getKey(match)
-      current.set(key, flows.get(key) ?? cached?.get(key))
+      const flow = flows.get(key) ?? cached?.get(key)
+      // Only reuse the extraction. A rebuild supplies its own verified timestamp.
+      current.set(key, flow && { ...flow, ...match })
     }
     return current
   }

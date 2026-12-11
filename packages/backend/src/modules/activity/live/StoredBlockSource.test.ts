@@ -84,14 +84,22 @@ describe(StoredBlockSource.name, () => {
       const fallback = mockFallback()
       const recount = mockRecount()
       recount.resolvesToOnce({ ...stored(3), hash: '0x3', uopsCount: 10 })
-      const source = createSource([1, 2, 3, 4], fallback, { recount })
-      expect(await source.getBlocks(1, 3)).toEqual([
+      const source = createSource([1, 2, 3, 4, 5], fallback, {
+        recount,
+        unlinked: [4],
+      })
+      expect(await source.getBlocks(1, 4)).toEqual([
         fetched(1),
         fetched(2),
         fetched(3),
+        fetched(4),
       ])
-      expect(await source.getBlocks(4, 4)).toEqual([fetched(4)])
-      expect(recount).toHaveBeenOnlyCalledWith(3)
+      expect(await source.getBlocks(5, 5)).toEqual([fetched(5)])
+      expect(recount.calls.map((c) => c.args)).toEqual([[3], [4]])
+      expect(fallback.getBlocks.calls.map((c) => c.args)).toEqual([
+        [1, 4],
+        [5, 5],
+      ])
     })
 
     it('checks each run of linked blocks against the chain once', async () => {

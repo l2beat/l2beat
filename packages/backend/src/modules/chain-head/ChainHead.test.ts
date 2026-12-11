@@ -70,6 +70,28 @@ describe(ChainHeadLoop.name, () => {
     expect(rpc.getBlock).not.toHaveBeenCalled()
   })
 
+  it('delivers the header to log readers when the full block is unavailable', async () => {
+    const { rpc, loop } = setup()
+    const logs = reader(false)
+    loop.subscribe(reader(true))
+    loop.subscribe(logs)
+    rpc.getBlockWithTransactions.rejectsWithOnce(
+      new Error('response too large'),
+    )
+    await loop.run()
+    expect(rpc.getBlock).toHaveBeenCalledTimes(1)
+    expect(rpc.getBlock.calls[0].args[0]).toEqual(10)
+    expect(logs.read.calls[0].args[0].tip.hash).toEqual('h10')
+  })
+
+  it('does not retry a failed full block when only activity is listening', async () => {
+    const { rpc, loop } = setup()
+    loop.subscribe(reader(true))
+    rpc.getBlockWithTransactions.rejectsWithOnce(new Error('unavailable'))
+    await expect(loop.run()).toBeRejectedWith('unavailable')
+    expect(rpc.getBlock).not.toHaveBeenCalled()
+  })
+
   it('only fetches headers for log readers, including a replacement at the same height', async () => {
     const { rpc, loop } = setup()
     const logs = reader(false)

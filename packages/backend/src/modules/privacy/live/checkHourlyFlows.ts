@@ -24,10 +24,15 @@ export async function checkHourlyFlows(
     )
     return { heights, sealed }
   }, 'repeatable read')
-  const covered = new Map(heights.map((c) => [c.id, c.currentHeight ?? 0]))
+  const covered = new Map(heights.map((c) => [c.id, c.currentHeight]))
+  // UIF progress includes the last processed second. The query ends at 'to' exclusively.
+  function isCovered(id: string, timestamp: UnixTime) {
+    const height = covered.get(id)
+    return height != null && timestamp <= height && timestamp < to
+  }
   const expected = new Map(
     sealed
-      .filter((row) => row.timestamp < (covered.get(row.configurationId) ?? 0))
+      .filter((row) => isCovered(row.configurationId, row.timestamp))
       .map((row) => [
         `${row.configurationId}:${row.txHash}:${row.logIndex}`,
         row,
@@ -35,7 +40,7 @@ export async function checkHourlyFlows(
   )
   for (const flow of flows) {
     const { configuration, log, timestamp } = flow
-    if (timestamp >= to || timestamp >= (covered.get(configuration.id) ?? 0)) {
+    if (!isCovered(configuration.id, timestamp)) {
       continue
     }
     const key = `${configuration.id}:${log.transactionHash}:${log.logIndex}`

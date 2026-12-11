@@ -59,9 +59,7 @@ export class ChainHeadLoop extends TimeLoop {
           const full =
             number !== this.last?.number &&
             this.readers.some((r) => r.transactions && !this.busy.has(r))
-          const block = full
-            ? await this.rpc.getBlockWithTransactions(number)
-            : await this.rpc.getBlock(number, false)
+          const block = await this.fetchTip(number, full)
           assert(block.number === number, 'Invalid block number in response')
           return block
         },
@@ -87,6 +85,25 @@ export class ChainHeadLoop extends TimeLoop {
       // consecutive idle polls, and never wait more than a minute.
       this.skips = Math.min(5, Math.max(0, this.idle - 1))
     }
+  }
+
+  private async fetchTip(number: number, full: boolean) {
+    if (full) {
+      try {
+        return await this.rpc.getBlockWithTransactions(number)
+      } catch (error) {
+        // A provider can serve logs and headers even when it cannot
+        // return a full block. Keep those readers moving independently.
+        if (!this.readers.some((r) => !r.transactions && !this.busy.has(r))) {
+          throw error
+        }
+        this.logger.warn('Retrying chain head without transactions', {
+          number,
+          error,
+        })
+      }
+    }
+    return this.rpc.getBlock(number, false)
   }
 
   private async deliver(reader: HeadReader, head: ChainHead) {
