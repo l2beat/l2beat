@@ -11,6 +11,10 @@ import {
 } from './costOfExitDescription'
 import { formatDays, formatYield } from './formatLiquidStaking'
 
+/** Where the largest staking companies come from, credited as its licence (CC BY 4.0) asks. */
+export const STAKALYTICS_URL = 'https://pintail.xyz/staking/'
+export const STAKALYTICS_CREDIT = 'Stakalytics (pintail.xyz/staking)'
+
 /** Shown next to the metrics, in the table and on project pages. */
 export const TVL_TOOLTIP = 'Total USD value of assets locked in the protocol.'
 /** For the table, whose TVL column has the TVL in ETH in brackets. */
