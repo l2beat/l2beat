@@ -1,11 +1,9 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
-import { useMemo, useState } from 'react'
 import { badgeVariants } from '~/components/badge/Badge'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { Callout } from '~/components/Callout'
-import { Button } from '~/components/core/Button'
 import {
   Tooltip,
   TooltipContent,
@@ -17,7 +15,6 @@ import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
-import { ChevronIcon } from '~/icons/Chevron'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { cn } from '~/utils/cn'
@@ -135,17 +132,15 @@ const columns = [
   }),
 ]
 
-const INITIAL_ROWS = 10
-
-export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
-  const [showAll, setShowAll] = useState(false)
-  const visibleEntries = useMemo(
-    () => (showAll ? entries : entries.slice(0, INITIAL_ROWS)),
-    [entries, showAll],
-  )
-
+export function PostQuantumTable({
+  entries,
+  stickyHeader,
+}: {
+  entries: PostQuantumEntry[]
+  stickyHeader?: boolean
+}) {
   const table = useTable('PostQuantumTable', {
-    data: visibleEntries,
+    data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
     state: {
@@ -155,27 +150,7 @@ export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
     },
   })
 
-  return (
-    <>
-      <BasicTable table={table} />
-      {entries.length > INITIAL_ROWS && (
-        <Button
-          variant="outline"
-          className="mx-auto mt-4 gap-2.5 text-sm"
-          aria-expanded={showAll}
-          onClick={() => setShowAll((prev) => !prev)}
-        >
-          {showAll ? 'Show fewer' : `Show all ${entries.length}`}
-          <ChevronIcon
-            className={cn(
-              'size-3 transition-transform duration-300',
-              showAll && 'rotate-180',
-            )}
-          />
-        </Button>
-      )}
-    </>
-  )
+  return <BasicTable table={table} stickyHeader={stickyHeader} />
 }
 
 /** A project's value secured. Every value carries the caveat that not all of
