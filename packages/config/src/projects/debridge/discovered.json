@@ -499,6 +499,7 @@
           "eth:0xd725E456D5beD8275E297C4Dd11135e3C5cDe544",
           "eth:0x24C0E1C19c8eC997b781dF4B4A0f812aE9667c96"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x1e756d21e24d2471c566451e17756f6febc40c36cb31d6437730beb1c93c306c",
         "getChainId": 1,
@@ -733,6 +734,7 @@
             ["eth:0xfE7De3c1e1BD252C67667B56347cABFC6df08dF4"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1011,6 +1013,7 @@
       "sinceBlock": 18025232,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "MINTER_ROLE": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
@@ -1048,6 +1051,7 @@
             ["eth:0x87Da5Cb5Ab2d98d4f0C0c9df195f33d08f6caD59"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {

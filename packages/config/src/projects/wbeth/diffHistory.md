@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xe38d8ac19f0f6896c36dcc591def0eec80a9e3d3
+
+# Diff at Mon, 07 Dec 2026 10:12:17 GMT:
+
+- id: 8eaa00e5
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1791381204
+- current timestamp: 1791381204
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791381204 (main branch discovery), not current.
+
+```diff
+    contract wBETH (eth:0xa2E3356610840701BDf5611a53974510Ae27E2e1) [wbeth/WrapTokenV3ETH] {
+    +++ description: Liquid staking token (wBETH) built on Circle's FiatToken code with a staking layer on top. Anyone can mint by sending ETH to deposit(), receiving ETH ÷ exchangeRate tokens; the ETH stays in this contract until the operator moves it to the ethReceiver. Redemption is requestWithdrawEth(): the tokens are burned at the current rate and an ETH claim is recorded in the unwrap contract. Neither path is open while the token is paused or the caller is blacklisted. The exchange rate is a single storage value written by the oracle address, bounded only to be at least 1e18. Configured minters can additionally mint tokens with no ETH backing, up to their allowance.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x03274f8de79da729dcce3d5acc3285cf7915a959
 
 # Diff at Wed, 11 Nov 2026 10:51:50 GMT:

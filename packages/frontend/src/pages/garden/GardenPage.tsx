@@ -3,12 +3,13 @@ import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { CropsAttestationsMeta } from '~/server/features/garden/getAttestationsMeta'
 import { GardenBackground } from './assets/GardenBackground'
 import { AttestationNotice } from './components/AttestationNotice'
+import { CalloutCard } from './components/CalloutCard'
 import { CropsSection } from './components/CropsSection'
-import { GardenCallouts } from './components/GardenCallouts'
 import { GardenPageHeader } from './components/GardenPageHeader'
 import { GardenTable } from './components/GardenTable'
 import { PlantLegendSection } from './components/PlantLegendSection'
 import type { GardenEntry } from './getGardenData'
+import { INTEGRATE_CROPS_PATH, SUBMIT_PROTOCOL_PATH } from './paths'
 
 interface Props extends AppLayoutProps {
   entries: GardenEntry[]
@@ -31,9 +32,25 @@ export function GardenPage({ entries, attestation, ...props }: Props) {
               <GardenTable entries={entries} />
             </div>
             <AttestationNotice attestation={attestation} />
-            <GardenCallouts />
+            <CalloutCard
+              tone="brand"
+              title="Show CROPS ratings in your app"
+              description="A keyless JSON API and a badge for reviewed protocols."
+              cta="Integrate CROPS"
+              href={INTEGRATE_CROPS_PATH}
+              className="mt-4 md:mt-6"
+            />
             <PlantLegendSection />
             <CropsSection />
+            {/* After the criteria, so a reader sees them before the way in. */}
+            <CalloutCard
+              tone="garden"
+              title="Get your protocol reviewed"
+              description="What a review needs and how it works."
+              cta="How to submit"
+              href={SUBMIT_PROTOCOL_PATH}
+              className="mt-8 md:mt-12"
+            />
           </main>
         </div>
       </SideNavLayout>

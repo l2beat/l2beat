@@ -1,6 +1,6 @@
 import type { ProjectAuditScope } from '@l2beat/config'
 import { getDiscoveryPaths } from '@l2beat/discovery'
-import { formatJson } from '@l2beat/shared-pure'
+import { toPrettyJson } from '@l2beat/shared-pure'
 import chalk from 'chalk'
 import { execFileSync } from 'child_process'
 import { command, option, optional, positional, string } from 'cmd-ts'
@@ -91,7 +91,7 @@ export const AuditScope = command({
     const output =
       args.output ??
       path.join(getDiscoveryPaths().discovery, args.project, 'audit-scope.json')
-    writeFileSync(output, formatJson(scope))
+    writeFileSync(output, toPrettyJson(scope))
     cli.log(`Wrote ${output}`)
   },
 })

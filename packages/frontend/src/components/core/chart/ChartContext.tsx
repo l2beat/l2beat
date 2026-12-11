@@ -7,7 +7,7 @@ export type ChartMeta = Record<
   | {
       label: React.ReactNode
       color: string
-      legendLabel?: string
+      legendLabel?: React.ReactNode
       indicatorType: ChartDataIndicatorType
     }
   | undefined

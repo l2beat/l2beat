@@ -114,6 +114,7 @@ export class TokenValueRepository extends BaseRepository {
    */
   async getAtOrBefore(
     targets: { projectId: string; tokenId: string; timestamp: UnixTime }[],
+    options?: { nonZeroOnly?: boolean },
   ): Promise<TokenValueRecord[]> {
     if (targets.length === 0) {
       return []
@@ -127,16 +128,23 @@ export class TokenValueRepository extends BaseRepository {
         )`.as<'t'>(sql`t("projectId", "tokenId", "timestamp")`),
       )
       .innerJoinLateral(
-        (eb) =>
-          eb
+        (eb) => {
+          let subquery = eb
             .selectFrom('TokenValue')
             .selectAll('TokenValue')
             .whereRef('TokenValue.projectId', '=', 't.projectId')
             .whereRef('TokenValue.tokenId', '=', 't.tokenId')
             .whereRef('TokenValue.timestamp', '<=', 't.timestamp')
+
+          if (options?.nonZeroOnly) {
+            subquery = subquery.where('TokenValue.value', '>', 0)
+          }
+
+          return subquery
             .orderBy('TokenValue.timestamp', 'desc')
             .limit(1)
-            .as('v'),
+            .as('v')
+        },
         (join) => join.onTrue(),
       )
       .selectAll('v')

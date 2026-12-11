@@ -1,6 +1,7 @@
 import { InMemoryCache } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getLogger } from '~/server/utils/logger'
+import { runInBackground } from '~/server/utils/requestContext'
 
 export function isFrontendCacheEnabled(): boolean {
   return (
@@ -14,6 +15,7 @@ export class FrontendInMemoryCache extends InMemoryCache {
     super({
       logger: getLogger().for('InMemoryCache').tag({ source }),
       enabled: isFrontendCacheEnabled(),
+      runInBackground,
     })
   }
 }

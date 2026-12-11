@@ -1,3 +1,144 @@
+Generated with discovered.json: 0x148ee47bebf3c1bbf3730999da8bbb7df05e90ca
+
+# Diff at Mon, 07 Dec 2026 10:12:04 GMT:
+
+- id: 69037b0e
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1793883886
+- current timestamp: 1793883886
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793883886 (main branch discovery), not current.
+
+```diff
+    contract OsTokenVaultEscrow (eth:0x09e84205DF7c68907e619D07aFD90143c5763605) [stakewise/OsTokenVaultEscrow] {
+    +++ description: Holds the osToken position of a staker who enters a vault's exit queue with osToken still minted, until the exited assets are claimed. Escrowed positions can be liquidated above the escrow's own threshold or redeemed by the redeemer.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract StakeWise DAO Multisig (eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x25854e2a49A6CDAeC7f0505b4179834509038549) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StakeWise Operations Multisig (eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract FoxVault (eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df) [stakewise/EthFoxVault] {
+    +++ description: First-generation vault with a blocklist and no osToken minting: deposits are open to anyone not barred, the keys manager publishes the root of staking keys that anyone can register with oracle approval, withdrawals return to the vault, and every harvest applies the keeper's root, minting 1500 basis points of gains (fixed at creation) to the fee recipient. Upgrades need the admin and a registry-approved implementation of the next version.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract Keeper (eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5) [stakewise/Keeper] {
+    +++ description: Entry point of the oracle committee: stores the Merkle root of per-vault cumulative rewards that vaults harvest and forwards the osToken reward rate to the vault controller, given 6 of 11 oracle signatures, at least 12h since the previous update and a rate at or below a ceiling fixed at deployment. Staking key registrations, exit signatures and consolidations need 6 oracle signatures over the exact keys.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9e83c6Bf5540f4296D8532e79636993e9eAeD338) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EthPrivErc20Vault_ccmETH (eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8) [stakewise/EthPrivErc20Vault] {
+    +++ description: Staking vault with ERC20 shares (ccmETH) that only whitelisted accounts can deposit, send or receive. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract EthPrivVault_B266 (eth:0xB266274F55e784689e97b7E363B0666d92e6305B) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      values.$precompiles:
++        ["ecrecover"]
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract osETH (eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38) [stakewise/OsToken] {
+    +++ description: ERC20 liquid staking token (osETH). Minted and burned by the vault controller and by the registered controllers. Ownership is renounced, so that set is frozen, and there is no pause, blacklist or upgrade.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Genesis Vault Admin Multisig (eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Fox Vault Admin Multisig (eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0xa1b0a5307785393a83543262a580a64e12aa00bb
 
 # Diff at Wed, 02 Dec 2026 09:18:28 GMT:

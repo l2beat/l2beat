@@ -286,6 +286,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "eth:0x0000000000000000000000000000000000000000",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -415,6 +416,7 @@
           "eth:0xFcB26a1DbFafF84b91f1b7D9026DA63007b88D3c",
           "eth:0x356000Cec4fC967f8FC372381D983426760A0391"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xd91194ba8cca06b67a77df9ba8745b666c7af26af03b914ede155b940b307d6b",
         "getChainId": 1,
@@ -524,6 +526,7 @@
           "eth:0x5E768dd03BD821703ef825e057434De85913EEAC",
           "eth:0xd16384742f34511ade0555bC6312A284Ab1339bA"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xb61a64a7d091903a581a312e3f657ac9cddc938f7ca9a166d6f76e62ebd12e3f",
         "getChainId": 1,
@@ -717,6 +720,7 @@
             ["eth:0x946fb276dFD92b50458170473711fd9C8cbf0FB2"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "espressoNitroTEEVerifier": "eth:0xD2FE79f866eB26c9af134158132aD5c7Fa119699",
         "getGuardians": [],
@@ -759,6 +763,7 @@
           "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904",
           "eth:0x6Dc61D9E366697979f69D89a154f2F8cd2F11dA5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x4b3f058fd5589932da5acd77fb5e38f5c60d0b537b6c44d0990b20915dec4457",
         "getChainId": 1,
@@ -910,7 +915,10 @@
       "deployerAddress": "eth:0x02867114B27d686f3565E2060424e985a1E565f5",
       "sinceTimestamp": 1723493159,
       "sinceBlock": 20514810,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"]
+      },
       "implementationNames": {
         "eth:0xd79fd59b73c814D9607aB93C4A1aDCea06F91692": "OneStepProverHostIo"
       }
@@ -930,6 +938,7 @@
       "sinceBlock": 25187191,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
         "VERSION": "v6.1.0",
         "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"

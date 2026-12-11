@@ -13,7 +13,7 @@ export function DataPostedRangeControls({ range, setRange }: Props) {
       value={range}
       setValue={setRange}
       options={[
-        { value: '1d', label: '1D' },
+        { value: '24h', label: '24H' },
         { value: '7d', label: '7D' },
         { value: '30d', label: '30D' },
         { value: '90d', label: '90D' },

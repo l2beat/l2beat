@@ -19,6 +19,7 @@
       "sinceBlock": 19451970,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "splitWallet",
@@ -55,6 +56,7 @@
       "sinceBlock": 22870483,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "PushSplit",
@@ -92,6 +94,7 @@
       "sinceBlock": 21465085,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "splitWallet",
@@ -151,6 +154,7 @@
       "sinceBlock": 19451970,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "splitWallet",
@@ -253,6 +257,7 @@
       "sinceBlock": 19451952,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "APPROVE_AND_CALL_TYPE_HASH": "0x01eb7e05a16709b6f764150593b828b1110ce9fbd8830ba01c079956b1c9cd7f",
         "decimals": [],
         "DOMAIN_SEPARATOR": "0xa7f1fb37e43df53d046b5c571c7f37732ddb2103e9202d1cb664de8e0567d5e9",
@@ -291,6 +296,7 @@
       "sinceBlock": 22870482,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "PullSplit",
@@ -372,6 +378,7 @@
       "sinceBlock": 21465085,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "splitWallet",

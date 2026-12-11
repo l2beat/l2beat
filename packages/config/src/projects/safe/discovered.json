@@ -79,6 +79,7 @@
       "sinceBlock": 17486982,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0xc61bfcc10c0625e63af2307dbb65d0e91ef047dc3d747772baddd728a64f31b8",
         "getChainId": 1,
         "nonce": 0,
@@ -159,6 +160,7 @@
       "sinceBlock": 12504423,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0x746816214da91c3b04d2915bc259eac5ce0872505fea724bb76e7bf4c01d5cf8",
         "getChainId": 1,
         "nonce": 0,
@@ -222,6 +224,7 @@
       "sinceBlock": 17487000,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0xc4864056e21022913a49884ba9fb4035364d5c2ab8b40f0305583ae419c72f86",
         "getChainId": 1,
         "nonce": 0,
@@ -456,6 +459,7 @@
       "sinceBlock": 12504268,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0xb0d1bc5d61a96b7e642e23eb0d9f7d3d53a1e9b75f5b28b8e68b1bdb8e9faecb",
         "getChainId": 1,
         "nonce": 0,
@@ -482,6 +486,7 @@
       "sinceBlock": 22838494,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0x3e61528df48f1e3c8ac7e9016c07e7371394e374a12d5a27bbb4f9a1f9dea105",
         "nonce": 0,
         "VERSION": "1.5.0"
@@ -548,6 +553,7 @@
       "sinceBlock": 22838493,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "domainSeparator": "0x824fda1cbfa0b495a11cbc37cabbd19e75299d133913ec91cc988c52a559cd64",
         "nonce": 0,
         "VERSION": "1.5.0"

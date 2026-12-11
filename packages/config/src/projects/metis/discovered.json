@@ -469,6 +469,7 @@
           "eth:0xB961047013F974C5b6B6F8dA4402379525316550",
           "eth:0xa6D8941F935932a531A856C2e48046DA73a1098E"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xfb4b712c4b7702310419a72c040b8486f1f9e8b0b84ae19732273a65d3a840c5",
         "getChainId": 1,
@@ -601,6 +602,7 @@
           "eth:0xa6D8941F935932a531A856C2e48046DA73a1098E",
           "eth:0x26eC4FF77DF305d5a9A7660E046dd1c06ce517f6"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x1ff48766fae122adcf2ec1fea38fe30f58b0dc6fde08e8849041ae19278ca567",
         "getChainId": 1,
@@ -634,6 +636,7 @@
       "sinceBlock": 22473198,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -930,6 +933,7 @@
           "eth:0x886d5203cE6EDc8BA719ea5931E689606e84492B",
           "eth:0xDEe0AE49547c50E6B687f9242333E39b904fb2af"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x34c4b27c5ba264662ab3049043eef051f7e27e724a95309d8901a8925ed456a7",
         "getChainId": 1,
@@ -1006,6 +1010,7 @@
           "eth:0x886d5203cE6EDc8BA719ea5931E689606e84492B",
           "eth:0xDEe0AE49547c50E6B687f9242333E39b904fb2af"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x054840cc3cc88ac5a26d146829884ce5e074c5dd31c85a6465a20df751ac3f0a",
         "getChainId": 1,

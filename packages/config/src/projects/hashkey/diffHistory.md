@@ -1,3 +1,62 @@
+Generated with discovered.json: 0xaa86134e3a5b933d9fa7fca58b416fdb3695b674
+
+# Diff at Mon, 07 Dec 2026 10:10:55 GMT:
+
+- id: a83e1c47
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1791965742
+- current timestamp: 1791965742
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791965742 (main branch discovery), not current.
+
+```diff
+    contract NXV (eth:0x3228F00FbFD0e1F4c282601c489664B10932C40f) [NXV] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract NXV (eth:0x391832Fb1884E6772Dbd9f24cE2db35E9B20B696) [NXV] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Hashkey Multisig 1 (eth:0x441F31C4cdf772558D4EA31f3114de59aE145E7c) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x5B9bEf4d8C36FB013c70d0A6F455807c6BD5270b) [opstack/PreimageOracle] {
+    +++ description: The PreimageOracle contract is used to load the required data from L1 for a dispute game.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract NXV (eth:0x6F2b20996ADAf3ae64Da901A67f659C2c48f66C9) [NXV] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x63f695cd6570eb244c360d844f8c706165568b46
 
 # Diff at Fri, 16 Oct 2026 09:37:47 GMT:

@@ -6,6 +6,11 @@ import type {
 import { compiledToSqlQuery, createDatabase } from '@l2beat/database'
 import { env } from '~/env'
 import { getLogger } from './utils/logger'
+import {
+  getQueryName,
+  getRequestContext,
+  wrapDatabaseWithQueryNames,
+} from './utils/requestContext'
 
 let db: Database | undefined
 let liveBlobsDb: Database | undefined
@@ -36,15 +41,17 @@ function connect(
   logTag: string,
 ) {
   return !env.MOCK
-    ? createDatabase({
-        application_name: applicationName,
-        connectionString: env.DATABASE_URL,
-        ssl: ssl(),
-        ...poolConfig,
-        ...statementTimeout(),
-        log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
-        onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
-      })
+    ? wrapDatabaseWithQueryNames(
+        createDatabase({
+          application_name: applicationName,
+          connectionString: env.DATABASE_URL,
+          ssl: ssl(),
+          ...poolConfig,
+          ...statementTimeout(),
+          log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
+          onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
+        }),
+      )
     : createThrowingProxy()
 }
 
@@ -145,33 +152,37 @@ function readErrorCode(error: Error): string | undefined {
   return typeof code === 'string' ? code : undefined
 }
 
-export function makeDbLogger(tag: string) {
-  const logger = getLogger().for(tag)
+export function makeDbLogger(tag: string, baseLogger = getLogger()) {
+  const logger = baseLogger.for(tag)
 
   return (event: KyselyLogEvent) => {
-    if (event.level === 'error') {
-      logger.error('Query failed', {
-        durationMs: event.queryDurationMillis,
-        error: event.error,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
+    const requestContext = getRequestContext()
+    const userWaiting = requestContext?.userWaiting ?? false
+    const failed = event.level === 'error'
+    // Polling and cache refreshes would bury the queries users wait on.
+    if (!failed && !userWaiting) {
+      return
+    }
+
+    const fields = {
+      queryName: getQueryName(),
+      durationMs: event.queryDurationMillis,
+      userWaiting,
+      requestId: requestContext?.requestId,
+      requestPath: requestContext?.requestPath,
+      trpcPath: requestContext?.trpcPath,
+      sql: compiledToSqlQuery(event.query),
+      ...(env.NODE_ENV === 'production'
+        ? {
+            sqlTemplate: event.query.sql,
+            queryParameters: JSON.stringify(event.query.parameters),
+          }
+        : {}),
+    }
+    if (failed) {
+      logger.error('Query failed', { ...fields, error: event.error })
     } else {
-      logger.info('Query executed', {
-        durationMs: event.queryDurationMillis,
-        sql: compiledToSqlQuery(event.query),
-        ...(env.NODE_ENV === 'production'
-          ? {
-              sqlTemplate: event.query.sql,
-              queryParameters: JSON.stringify(event.query.parameters),
-            }
-          : {}),
-      })
+      logger.info('Query executed', fields)
     }
   }
 }

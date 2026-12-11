@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x6eb88a3216d8969949edd7f89e1263b65646faac
+
+# Diff at Mon, 07 Dec 2026 10:10:57 GMT:
+
+- id: 0b186d96
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1785844290
+- current timestamp: 1785844290
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1785844290 (main branch discovery), not current.
+
+```diff
+    contract Hop Multisig (eth:0x1ec078551A5ac8F0f51fAc57Ffc48Ea7d9A86E9d) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Hop Governor (eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x44834f061eec95a8bb9e03c12fd451551b5febb4
 
 # Diff at Tue, 04 Aug 2026 13:19:35 GMT:

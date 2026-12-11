@@ -122,6 +122,7 @@
       "sinceBlock": 25881969,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0xA4512893C5B8BCD8E7AE1cAa56b8402951720D14",
         "getPendingDelegate": {
@@ -877,6 +878,7 @@
           "eth:0x512B58efaef534Af685F7638c177B927650eF995",
           "eth:0xcD0cDa37f68a6758f86a4e2910E60174af1190B5"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x94d937d6fbff3bf501e354c290dc86e231161ecac060974ce5c9a860e8518149",
         "getChainId": 1,
@@ -1189,6 +1191,7 @@
           "eth:0x75b2219E1D68788f0C6f0FdA07D1d3Ab550CfE18",
           "eth:0x08F21e00D9eE3D082cC2a7CcC9C2a5770666e7c2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x23adf5fc78447e36613311253a7a958e8335bd8ea52463e2d748683d3d2406b8",
         "getChainId": 1,
@@ -1264,6 +1267,7 @@
       "sinceBlock": 23933047,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -1700,6 +1704,7 @@
       "sinceBlock": 25890179,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x06d6c4F26354aA1426c0Abd79A5f18A5d5fF684f",
         "getPendingDelegate": {
@@ -1926,6 +1931,7 @@
       "sinceBlock": 25940562,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ATTEST_MESSAGE_PREFIX": "0x3348689a23b894997fda00331dfedcb1c416ef8624150ccef065758e2cc043b2",
         "DEPOSIT_CONTRACT": "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa",
         "getGuardianQuorum": 4,
@@ -2080,6 +2086,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x3A93C17FC82CC33420d1809dDA9Fb715cc89dd37",
+        "$precompiles": ["ecrecover"],
         "ADD_PRESIGNED_HASH_ROLE": "0x0b29780bb523a130b3b01f231ef49ed2fa2781645591a0b0a44ca98f15a5994c",
         "ADD_PROTECTED_TOKEN_ROLE": "0x6eb2a499556bfa2872f5aa15812b956cc4a71b4d64eb3553f7073c7e41415aaa",
         "appId": "0x701a4fd1f5174d12a0f1d9ad2c88d0ad11ab6aad0ac72b7d9ce621815f8016a9",
@@ -2549,6 +2556,7 @@
       "sinceBlock": 25883065,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x3f0dAF0066533bE244dBeF17fDD21fb1F24F41e0",
         "getPendingDelegate": {
@@ -2839,6 +2847,7 @@
       "sinceBlock": 25923686,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5416CAAb6f37BF81cb2dc7ce0a363AfB9DD92d57",
         "getPendingDelegate": {
@@ -3016,6 +3025,7 @@
       "sinceBlock": 25881991,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x2aE828F10DfeE5b4c42f6E61D3d30033D4520753",
         "getPendingDelegate": {
@@ -3492,6 +3502,7 @@
       "sinceBlock": 25877669,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0xc04c1979e37e53FD21E40bd089D311EEfFdb4E00",
         "getPendingDelegate": {
@@ -3520,6 +3531,7 @@
       "sinceBlock": 25897049,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x2df4013EF30b09100A027192E700114cD0D13900",
         "getPendingDelegate": {
@@ -3687,6 +3699,7 @@
           "eth:0x989514afbf073ab4759e920729d93D1e4306d923",
           "eth:0xeF83852FaBd22bda23857abF171e05Bae9463F95"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x04b3963f2168fbce5c17534f14f66399908ec958bec7acbec51f88d822eaf32b",
         "getChainId": 1,
@@ -4085,6 +4098,7 @@
       "sinceBlock": 11888477,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xd4a8ff90a402dc7d4fcbf60f5488291263c743ccff180e139f47d139cedfd5fe",
         "name": "Wrapped liquid staked Ether 2.0",
@@ -4526,6 +4540,7 @@
           "eth:0x912e21CdA3D7012146da4Df33309d860a9eb0bEb",
           "eth:0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x4c7e2a60f9a91c42bc0a80fc6cf84899dcac85acaf7e8f90375d0ccf037dae98",
         "getChainId": 1,
@@ -4575,6 +4590,7 @@
             ["eth:0xE42C659Dc09109566720EA8b2De186c2Be7D94D9"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -4745,6 +4761,7 @@
           "eth:0x62c89F5768D0FeC0915fb614C5eDd9fdeaA2A3fd",
           "eth:0xAe0E06b1B5ecB80f157A7DB8A7c9E83fC1720711"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x849b73bbf1c7a8c8e2ecaf33d5127fe4a58a2fed9389d90868b20baacfaae86e",
         "getChainId": 1,
@@ -4926,6 +4943,7 @@
           "eth:0x8a955ed24FcB3cF71d8A5BC828B7DcFdB2C17101",
           "eth:0xF37FeF00Fe67956E9870114815c42F0Cc18373ce"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x5a27a5235c90bb7540469f50dccc35bf2383002e98358faed640fd42dcc9eb02",
         "getChainId": 1,
@@ -5217,6 +5235,7 @@
       "sinceBlock": 25897049,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5ecf14e7a3831D44e2F7d4542Ba98C6c96E47420",
         "getPendingDelegate": {
@@ -5257,6 +5276,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x9f3b9198911054B122fDb865f8A5Ac516201c339",
+        "$precompilesIncomplete": true,
         "ANY_ENTITY": "eth:0xFFfFfFffFFfffFFfFFfFFFFFffFFFffffFfFFFfF",
         "appId": "0xe3262375f45a6e2026b7e7b18c2b807434f2508fe1a2a3dfb493c7df8f4aad6a",
         "aragonPermissions": {
@@ -5306,6 +5326,7 @@
       "sinceBlock": 25934498,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x375ABa35EA2011Af97b51bd395494C827d1C39BD",
         "getPendingDelegate": {
@@ -5728,6 +5749,7 @@
           "eth:0x83A8B5c6990cBC78FFc45cbbfE5748B895973623",
           "eth:0x6402f26ae319b4edB6c4D459D437Fe274dE29f20"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x04c66ea56effd876ba9d3578c8a92831c7f534638812793e4a00e97ff8f024c8",
         "getChainId": 1,
@@ -6165,6 +6187,7 @@
       "values": {
         "$immutable": false,
         "$implementation": "eth:0x028271E30a695c0527A0C50cA30603feD004cDb0",
+        "$precompiles": ["ecrecover"],
         "appId": "0x3ca7c3e38968823ccb4c78ea688df41356f182ae1d159e4ee608d30d68cef320",
         "aragonPermissions": {
           "0x46b8504718b48a11e89304b407879435528b3cd3af96afde67dfe598e4683bd8": {
@@ -7322,6 +7345,7 @@
       "sinceBlock": 25916582,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x0194Ab59A22b6787ef7529954142B269824551d2",
         "getPendingDelegate": {
@@ -7360,6 +7384,7 @@
           "eth:0x7aFd3C7f16FdBB3AdF331Fcc20A585d768ECf60d",
           "eth:0xCbC39c37Ee315E4A504Cc1AD0D7956A76e20D90d"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xcec75e76fcd10e962bc2a22fc210748e3d5f9f66233cda95f7d5b51fe89638e7",
         "getChainId": 1,
@@ -7452,6 +7477,7 @@
       "sinceBlock": 25890169,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x7abC999C7E1f22a7E12b2A1024bC17676FE18b4b",
         "getPendingDelegate": {
@@ -7491,6 +7517,7 @@
           "eth:0x62c89F5768D0FeC0915fb614C5eDd9fdeaA2A3fd",
           "eth:0xcfc7834eb929e7E621F0Ba71d421A27Eddf6DDA1"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x4ef09a28a971ca58fdef72343eb3dc34bce2f87619adea9a6b45f8587eafbd86",
         "getChainId": 1,
@@ -7519,6 +7546,7 @@
       "sinceBlock": 25900037,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x2d79aBE30287636408dD14B2a3175D37FA4cC9FE",
         "getPendingDelegate": {
@@ -7727,6 +7755,7 @@
       "sinceBlock": 25889777,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x4D3aD7E8e591d389B612Fc063f53837E284d3F86",
         "getPendingDelegate": {
@@ -8806,6 +8835,7 @@
       "sinceBlock": 25888549,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x6aF45f506fD171994D26d014Fc079137532Db219",
         "getPendingDelegate": {
@@ -8969,6 +8999,7 @@
       "sinceBlock": 25883166,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x20aB528Ba6c3323B5a54f0f146f9873aea7f0e96",
         "getPendingDelegate": {
@@ -8997,6 +9028,7 @@
       "sinceBlock": 25914680,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getCooldown": 172800,
         "getDelegate": "eth:0x5595033F304217aFDB8ffB35E42C22B72184730b",
         "getPendingDelegate": {
@@ -9407,6 +9439,12 @@
             ["eth:0xE78717192C45736DF0E4be55c0219Ee7f9aDdd0D"]
           ]
         ],
+        "$precompiles": [
+          "bls12G2Add",
+          "bls12MapFp2ToG2",
+          "bls12PairingCheck",
+          "modexp"
+        ],
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -9595,6 +9633,7 @@
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": ["eth:0xddD80BC94975C10A2f613511F80bd860FcB76818"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x246976a3858717ca5c66deb29457fb477890c17fbfc7bef4b173b64b71cee2d8",
         "getChainId": 1,
@@ -10468,6 +10507,7 @@
           "eth:0x912e21CdA3D7012146da4Df33309d860a9eb0bEb",
           "eth:0xC80C089d5151A7456aaeb116174CB5A8EcC94fF9"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xa8c13cba5089ae8e21765ed822034863c8d92e6009dd08d4432f81cbccddb01a",
         "getChainId": 1,

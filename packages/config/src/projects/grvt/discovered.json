@@ -64,6 +64,7 @@
             ["eth:0xF1d59A0D1eC7C0B66B9E04bCAE0130302b3c599C"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "bridgeHub": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
         "grvtBridgeProxyFeeToken": "eth:0xAB3B124052F0389D1cbED221d912026Ac995bb95",
@@ -106,6 +107,7 @@
             ["eth:0xE6b3bFDcDaB61c9522D8CC43f5Db4Ccee304A4c1"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -421,6 +423,7 @@
           "eth:0xE1Fd2981A9FbAAfBB73Cf253234516ECcaf4AFcE",
           "eth:0x9A4484BBDae765A84c802Cf0A4777D8b16AB1270"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x595c085e1d2c5de315ddc014fe37e43279cdbccafa1bf9295d15b850b2d57550",
         "getChainId": 1,
@@ -717,6 +720,7 @@
           "eth:0xe224125147fB0a3d0e1eC30Ed1573ed0632727CC",
           "eth:0x293d3512083507664Ee5EDe44c0477f600e3A3BE"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x78127ead45fe7340f431e1854f946a33a5b92d95144f7e724bc14b5503d1d22d",
         "getChainId": 1,
@@ -814,6 +818,7 @@
             ["eth:0x7E0ee1A4AF682C50293676a381b854bA8F66165B"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "aavePool": "eth:0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
         "aToken": "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a",
@@ -860,6 +865,7 @@
             ["eth:0xd932BE3129d0D92A9032686734d0661f0250C33D"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1
       },
       "implementationNames": {
@@ -986,6 +992,7 @@
             ["eth:0xca831CA00A0D8D47c5A8b99a22b1503392C24f3C"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "ghoDecimals": 18,
         "ghoGsm": "eth:0x882285E62656b9623AF136Ce3078c6BdCc33F5E3",
@@ -1523,6 +1530,7 @@
             ["eth:0x28F188A3b89f24B838D0a6e37c7602b5F319DbAF"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -1637,6 +1645,7 @@
             ["eth:0x8bc3249fEc4f61440Af91Ea2F3506F156039297C"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 4,
         "baseToken": "eth:0xAB3B124052F0389D1cbED221d912026Ac995bb95",
         "bridgeHub": "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
@@ -2175,6 +2184,7 @@
             ["eth:0xE6b3bFDcDaB61c9522D8CC43f5Db4Ccee304A4c1"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {

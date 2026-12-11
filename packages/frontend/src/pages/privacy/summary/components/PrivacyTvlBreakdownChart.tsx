@@ -1,3 +1,4 @@
+import type { Milestone } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import { useMemo } from 'react'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
@@ -33,6 +34,7 @@ interface Props {
   isLoading: boolean
   isPlaceholderData: boolean
   resolution: ChartResolution
+  milestones?: Milestone[]
 }
 
 export function PrivacyTvlBreakdownChart({
@@ -42,6 +44,7 @@ export function PrivacyTvlBreakdownChart({
   isLoading,
   isPlaceholderData,
   resolution,
+  milestones,
 }: Props) {
   const chartMeta = useMemo<ChartMeta>(() => {
     const colors = generateAccessibleColors(projects.length)
@@ -78,6 +81,7 @@ export function PrivacyTvlBreakdownChart({
       data={chartData}
       meta={chartMeta}
       isLoading={isLoading}
+      milestones={milestones}
       interactiveLegend={{
         dataKeys,
         onItemClick: toggleDataKey,

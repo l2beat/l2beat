@@ -24,9 +24,13 @@ export function ActivityChartRangeControls({
       setValue={setRange}
       options={[
         ...(hourlyRanges
-          ? (['1d', '7d'] as const).map((value) => ({
-              value,
-              label: value.toUpperCase(),
+          ? (
+              [
+                { value: '1d', label: '24H' },
+                { value: '7d', label: '7D' },
+              ] as const
+            ).map((option) => ({
+              ...option,
               disabled: hourlyDisabled,
               disabledReason: 'This project reports its activity per day only',
             }))

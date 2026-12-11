@@ -28,7 +28,7 @@ export function BeltLegend() {
 }
 
 /** One item per line on a phone, as wrapped separators would start lines */
-function Legend({ items }: { items: ReactNode[] }) {
+export function Legend({ items }: { items: ReactNode[] }) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-center gap-x-2 font-medium text-label-value-13 text-primary max-md:hidden">
@@ -48,6 +48,6 @@ function Legend({ items }: { items: ReactNode[] }) {
   )
 }
 
-function LegendValue({ children }: { children: ReactNode }) {
+export function LegendValue({ children }: { children: ReactNode }) {
   return <span className="font-semibold text-brand-deep">{children}</span>
 }

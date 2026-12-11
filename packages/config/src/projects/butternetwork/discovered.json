@@ -707,6 +707,7 @@
           "eth:0xEc624b9A64Be03E2DBAc8B78613A45955C855A87",
           "eth:0xCE148A96B191C05414c9282c2C57e537100b40FE"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xdf365442c680aff08cbc1ec255940e3707b6b30fe88cce7e0d99cfde88d98ff4",
         "getChainId": 1,
@@ -740,6 +741,7 @@
             ["eth:0x5e55955D31eC6632eaC30aa10Ef35185E9cd1cE3"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "authority": "eth:0xACC31A6756B60304C03d6626fc98c062E4539CCA",
         "quorum": 2,
@@ -782,6 +784,7 @@
           "eth:0x0cDAe5da23b64bFeCD421d6487FFEABF6558828d",
           "eth:0x386ce1a187eC7329CFb8E467EB02FB07c698256A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xf26b07c21ad849167e4cbf241236fd906533b0c4ab6e6860836da9228e65aed0",
         "getChainId": 1,
@@ -963,6 +966,7 @@
       "sinceBlock": 26395594,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "authority": "eth:0xcCC7B6cb4BE1E57787e76Ab8989F4C34726aEccC",
         "mos": "eth:0x0000317Bec33Af037b5fAb2028f52d14658F6A56",
         "paused": false,
@@ -1001,6 +1005,7 @@
           "eth:0xe875f05e42ccFAFA8B64CA6344687E5cC60005Be",
           "eth:0xe8D95c201c20d759ed9429195F20767684Ebdf62"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xf44f47c910be99188c55b72c5f61ba1ad94c8ddc79451de3bc8b79d7ce2c0001",
         "GnosisSafe_modules": [],

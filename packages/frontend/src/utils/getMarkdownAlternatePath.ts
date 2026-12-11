@@ -1,6 +1,7 @@
 import { API_MIGRATION_GUIDE_PATH } from '~/consts/publicApi'
 import { env } from '~/env'
 import type { STATIC_PAGE_PATHS } from '~/server/pagePaths'
+import { trimTrailingSlashes } from './trimTrailingSlashes'
 
 /**
  * The one place that knows which pages are also served as markdown, at the
@@ -64,20 +65,16 @@ type ListPagePath =
   | '/ossification'
 
 /** Single documents that are neither a list of projects nor a project. */
-export const DOCUMENT_PAGES_WITH_MARKDOWN = [API_MIGRATION_GUIDE_PATH] as const
+export const DOCUMENT_PAGES_WITH_MARKDOWN = [
+  API_MIGRATION_GUIDE_PATH,
+  '/privacy/bn254-flows',
+] as const
 
 const PAGES_WITH_MARKDOWN: readonly string[] = [
   ...DOCUMENT_PAGES_WITH_MARKDOWN,
   ...LIST_PAGES_WITH_MARKDOWN,
   ...PROJECT_PAGES_WITH_MARKDOWN,
 ]
-
-/** A loop, not `/\/+$/`: the regex is quadratic on a request path of many slashes, and every page request goes through here. */
-function trimTrailingSlashes(path: string) {
-  let end = path.length
-  while (end > 0 && path[end - 1] === '/') end--
-  return path.slice(0, end)
-}
 
 /**
  * Case-insensitive like Express routing, so `/Layer2s/Summary/` finds its

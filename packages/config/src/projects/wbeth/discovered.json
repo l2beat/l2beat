@@ -183,6 +183,7 @@
             ["eth:0x9E021c9607bD3ADB7424D3b25a2D35763ff180BB"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 2,
         "admin": "eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853",
         "blacklister": "eth:0x099d699C07Bbc8eE6eB5703746063E04B2aA62A7",

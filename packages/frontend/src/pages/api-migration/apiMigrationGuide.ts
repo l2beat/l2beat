@@ -242,10 +242,10 @@ Read ${PRODUCTION_ORIGIN}${API_MIGRATION_GUIDE_PATH}.md in full before editing. 
 
 1. Find every use of the old API: URLs and paths containing \`${OLD_PUBLIC_API_PATH}\`, and the code that reads their responses (types, parsers, tests, fixtures, docs).
 2. Rewrite each use as the guide says. Replace every project slug with its id from ${NEW}/v1/projects. Some ids differ from their slugs, so look each one up.
-3. Keep what the code outputs the same wherever the new API allows it: e.g. pass \`excludeRwaRestrictedTokens=true\` where the old default applied, and rebuild removed values (such as \`usdValue\`) and the \`type\` and \`projectIds\` filters the way the guide describes for each endpoint.
+3. Keep what the code outputs the same wherever the new API allows it: e.g. keep restricted RWA tokens excluded where the old default applied (the new TVS charts also exclude them by default), and rebuild removed values (such as \`usdValue\`) and the \`type\` and \`projectIds\` filters the way the guide describes for each endpoint.
 4. Call each new URL the code now uses and check that the code parses the real response. Run the project's build and tests.
 
-You are done when no use of \`${OLD_PUBLIC_API_PATH}\` is left and every changed call has been checked against a live response. Then report the files you changed and every place where the output now differs from before: the guide's differences in the numbers that apply here, and anything the new API cannot reproduce exactly, such as the 30-day \`chart\` of \`/summary\` or a TVS sum over some projects only.`
+You are done when no use of \`${OLD_PUBLIC_API_PATH}\` is left and every changed call has been checked against a live response. Compare TVS chart points at matching timestamps. Report the files you changed, any differences in the output, and any filters without a direct replacement, such as a TVS sum over a custom list of projects.`
 
 const SUMMARY: EndpointGuide = {
   id: 'summary',
@@ -273,7 +273,7 @@ const SUMMARY: EndpointGuide = {
       {
         before: '`category`',
         after: '`type`',
-        note: 'E.g. `"Optimistic Rollup"`. Watch out: the new API also has a `category` field, which means something else (the category of a bridge).',
+        note: 'E.g. `"Optimistic Rollup"`.',
       },
       { before: '`providers`', after: '`stacks`' },
       {
@@ -307,7 +307,7 @@ const SUMMARY: EndpointGuide = {
       },
       {
         before: '`chart`',
-        note: `The 30-day chart. It held 30 days of TVS summed over all layer 2s and layer 3s, and the new API has no chart of that sum. The nearest is [\`/v1/tvs?range=30d&excludeRwaRestrictedTokens=true\`](${NEW}/v1/tvs?range=30d&excludeRwaRestrictedTokens=true), but it sums every project with TVS data, so its numbers are different.`,
+        note: `Use [\`/v1/tvs?range=30d\`](${NEW}/v1/tvs?range=30d) for the 30-day chart over active layer 2s and layer 3s. Both charts exclude restricted RWA tokens by default. Compare \`totalTvs\` with the old sum at matching timestamps: range boundaries and missing points can differ.`,
       },
     ],
   },
@@ -333,8 +333,8 @@ const TVS_POINT_FIELDS: FieldChange[] = [
 
 const TVS_NUMBER_DIFFERENCES: GuideNote[] = [
   {
-    title: 'Restricted RWA tokens are counted by default',
-    text: 'In the old API `excludeRwaRestrictedTokens` defaulted to `true`. In the new one it defaults to `false`. Pass `excludeRwaRestrictedTokens=true` to leave them out, as the old API did by default.',
+    title: 'Restricted RWA tokens stay excluded by default',
+    text: 'Both APIs default `excludeRwaRestrictedTokens` to `true`. Pass `excludeRwaRestrictedTokens=false` to include them.',
   },
   {
     title: 'Parameters',
@@ -369,8 +369,8 @@ const TVS: EndpointGuide = {
   },
   differences: [
     {
-      title: 'It sums more projects',
-      text: 'The old endpoint summed active layer 2s and layer 3s by default. The new one sums every active project with TVS data, which includes projects ETHBEAT does not list under scaling. The total is higher and there is no parameter to narrow it.',
+      title: 'The default still sums active layer 2s and layer 3s',
+      text: 'The new aggregate excludes DeFi and privacy projects. `category=layer2s` is the default, and `category=scaling` is an alias for the same set. Use `/v1/tvs/{projectId}` for a non-scaling project with TVS data.',
     },
     {
       title: '`type` and `projectIds` are gone',

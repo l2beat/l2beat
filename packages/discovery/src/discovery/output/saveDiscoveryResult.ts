@@ -3,7 +3,7 @@ import {
   assert,
   ChainSpecificAddress,
   type EthereumAddress,
-  formatJson,
+  toPrettyJson,
   type UnixTime,
 } from '@l2beat/shared-pure'
 import { mkdir, rm, writeFile } from 'fs/promises'
@@ -84,7 +84,7 @@ export async function saveDiscoveredJson(
 ): Promise<void> {
   const { permissionsConfigHash, modelledAgainst, permissions, ...rest } =
     discoveryOutput
-  const json = formatJson({
+  const json = toPrettyJson({
     ...rest,
     permissionsConfigHash,
     modelledAgainst:

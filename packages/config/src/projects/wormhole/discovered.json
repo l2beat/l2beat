@@ -23,6 +23,7 @@
       "sinceBlock": 15569178,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "chainId": 1,
         "decimals": 8,
         "DOMAIN_SEPARATOR": "0x1c8e76e5f40d08a95d7af41535ef711c3020f4c03c197e1c5c46b8d4295e427e",
@@ -292,6 +293,7 @@
             ["eth:0x3c3d457f1522D3540AB3325Aa5f1864E34cBA9D0"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 13,
         "$upgradeCount": 3,
         "chainId": 2,
@@ -464,6 +466,7 @@
             ["eth:0x381752f5458282d317d12C30D2Bd4D6E1FD8841e"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 10,
         "chainId": 1,
         "decimals": 9,

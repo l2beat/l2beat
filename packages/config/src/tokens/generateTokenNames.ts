@@ -2,7 +2,7 @@ import { getDiscoveryPaths } from '@l2beat/discovery'
 import {
   ChainSpecificAddress,
   type EthereumAddress,
-  formatJson,
+  toPrettyJson,
 } from '@l2beat/shared-pure'
 import { writeFileSync } from 'fs'
 import groupBy from 'lodash/groupBy'
@@ -61,5 +61,5 @@ export function getTokenNamesFilePath() {
 }
 
 export function saveTokenNames(names: Record<string, string>) {
-  writeFileSync(getTokenNamesFilePath(), formatJson({ names }))
+  writeFileSync(getTokenNamesFilePath(), toPrettyJson({ names }))
 }

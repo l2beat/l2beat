@@ -1,0 +1,20 @@
+{
+  "DepositSIPAFactory": {
+    "hash": "0x2471dbf17bba82b6a729f37dae3017b0f91bf12b6bf8d027f03137a705a47138",
+    "address": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+    "chain": "ethereum",
+    "blockNumber": 26598746
+  },
+  "RegistrationSIPAFactory": {
+    "hash": "0x9a0f22e78ec940d6af4474ac70fa6cc6c5ccef6968619f7281e872c96e46bded",
+    "address": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+    "chain": "ethereum",
+    "blockNumber": 26598746
+  },
+  "AddPasskeySIPAFactory": {
+    "hash": "0xb3c2258e3fd5d1c33679be6860d1be241c15299515cbce4f9a04bf65487ad1d8",
+    "address": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+    "chain": "ethereum",
+    "blockNumber": 26598746
+  }
+}

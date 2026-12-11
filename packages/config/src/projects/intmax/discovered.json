@@ -32,6 +32,7 @@
             ["eth:0xef082Ff43805B93Ed375Fd47A964Fe136cCB9021"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "getPolicy": "x-intmax-42efa3d6c0609ea6",
         "getPredicateManager": "eth:0xf6f4A30EeF7cf51Ed4Ee1415fB3bFDAf3694B0d2",
@@ -83,6 +84,7 @@
             ["eth:0x24b880Ee40387dc86e374F707B5081c34Edb5eA3"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getRequest": [],
@@ -123,6 +125,7 @@
             ["eth:0x09665baEFbfaAE3E9b3AC854717C2ab5534d2D25"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "CONTRIBUTOR": "0xa0bb1af1c90aa52ed052b92714ff0087008cc720049bf1af77cca2600b31e80c",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -187,6 +190,7 @@
           "eth:0xFb37A6BC0DC1c52900a8E50A2D6d1b7a59CEa02c",
           "eth:0x110b66ea6F97c0391eEfFDd19CD0cFd73e9871fA"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xfc030b5e742b338845f50173e30aa77912a234fb6b304cbafe55cd8ccb40e44b",
         "getChainId": 1,
@@ -233,6 +237,7 @@
           "eth:0xB89001Ef513E10482B2667a0fC70F06cfF3a7418",
           "eth:0x5C044174cC9bcA35b933a2B5107b494BAFf34Bb6"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x6db3783ecadbc6eb1fce1c7ef4b11829d3a3816c83d50584788361d18881b60a",
         "getChainId": 1,
@@ -279,6 +284,7 @@
           "eth:0xB89001Ef513E10482B2667a0fC70F06cfF3a7418",
           "eth:0x1eB7d5898A9b3dCB8145e37B564ef00bC4cB794D"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xe5ed4b04915a7a7780d4b0883fc23c2e4cd46001417c16e98d6b179b5c963bfc",
         "getChainId": 1,
@@ -337,6 +343,7 @@
             ["eth:0x890662DF84603CcF62b940292252BDd3aa0b5382"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 5,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -416,6 +423,7 @@
             ["eth:0x7FC138988d13deD38FA22aBc4e15e855c92b092E"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 4,
         "aggregator": "eth:0x38f6001e8ac11240f903CBa56aFF72A1425ae371",
         "allowRegistrations": false,

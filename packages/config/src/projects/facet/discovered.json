@@ -1,6 +1,6 @@
 {
   "name": "facet",
-  "timestamp": 1795535453,
+  "timestamp": 1796919961,
   "configHash": "0x1888f3c84a7c8ab0da41cdaadc48256000c1102fdfb911d5ed23c0f3ee2f0e46",
   "entries": [
     {
@@ -27,6 +27,8 @@
         "$admin": "eth:0x0000000000000000000000000000000000000000",
         "$implementation": "eth:0x0490244C989b73952DeaF2AE075DE2E72e877570",
         "$pastUpgrades": [],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 0,
         "depositsClosed": true,
         "getAdmin": "eth:0x0000000000000000000000000000000000000000",
@@ -76,15 +78,15 @@
       "values": {
         "$immutable": true,
         "AGG_VKEY": "0x0083a8b50160475a7a5911c03dfdee30f6c8a83112a71c5c1125cfb96148b8c2",
-        "anchorL2BlockNumber": 5089060,
-        "anchorProposalId": 759,
-        "anchorRoot": "0xfdcf4b419556d27abde134a595414cd81cac1a0fd7684ae8bb6ea67b1a76abef",
+        "anchorL2BlockNumber": 5204260,
+        "anchorProposalId": 823,
+        "anchorRoot": "0x486aa6c8b60b3418b5b3e60d85be8c74f22a61934572a4293a9ab07b512b95c9",
         "canonicalProposalFor": [],
         "canonicalProposalIdFor": [],
         "CHALLENGER_BOND": "10000000000000000000",
         "computeL2Timestamp": [],
         "FALLBACK_TIMEOUT_SECS": 1209600,
-        "getProposalsLength": 788,
+        "getProposalsLength": 852,
         "isInFallbackWindow": [],
         "L2_BLOCK_TIME": 12,
         "L2_START_TIMESTAMP": 1778518859,
@@ -124,6 +126,7 @@
       "sinceBlock": 22590744,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
         "VERSION": "v5.0.0"
       },
@@ -168,6 +171,7 @@
       "sinceBlock": 23084460,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "blacklistedRoots": [],
         "depositNonce": 4,
         "l2Bridge": "facet:0x016bE6d77b783aBdDccaF3fea49ffa9c1CA660D4",
@@ -214,6 +218,7 @@
       "sinceBlock": 22590749,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xa4594c59bbc142f3b81c3ecb7f50a7c34bc9af7c4c444b5d48b795427e285913",
         "VERSION": "v5.0.0"
       },
@@ -418,6 +423,7 @@
       "sinceBlock": 26458664,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "blacklistedRoots": [],
         "depositNonce": 2,
         "l2Bridge": "facet:0x4859513aC3026eA49a86e5D1c73194FC69206013",
@@ -471,6 +477,7 @@
           "eth:0xD66Cb98865181a890ffee5654fAe1D6b4D1827a7",
           "eth:0x75deB70b12689e9CaeF4b316eDD04F213Af06127"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x4a566a7839f4fa7ba86474f484e7e11b96ee4927109cfcfdddad250cd7a3fec3",
         "getChainId": 1,
@@ -500,7 +507,7 @@
       "deployerAddress": "eth:0x23B0caA3782b5CE6Be7A54655A5DD2791335EAFC",
       "sinceTimestamp": 1733593775,
       "sinceBlock": 21352209,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompilesIncomplete": true },
       "implementationNames": {
         "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25": "FacetSafeProxy"
       }
@@ -1172,7 +1179,7 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
-  "usedBlockNumbers": { "ethereum": 26486027, "facet": 5140909 },
+  "usedBlockNumbers": { "ethereum": 26600985, "facet": 5256285 },
   "permissionsConfigHash": "0xd039b2f51592bed52828c2fc843b76d318e2147b8101ae15d8c58a6970cd9327",
   "permissions": {
     "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {

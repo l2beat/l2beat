@@ -1,5 +1,8 @@
+import { UnixTime } from '@l2beat/shared-pure'
+import { install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
 import express from 'express'
+import { OLD_PUBLIC_API_DEPRECATED_AT } from '~/consts/publicApi'
 import { LlmsLinkHeaderMiddleware } from '~/server/middlewares/LlmsLinkHeaderMiddleware'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
 import { createPublicApiRouter } from '.'
@@ -49,8 +52,14 @@ describe(DeprecationHeadersMiddleware.name, () => {
   // Why: an error is when a caller reads the response closely, and the
   // llms.txt middleware used to reset Link on every error.
   // Method: the real routers in the order the app mounts them, asked with
-  // a parameter the old API rejects before it reads any data.
+  // a parameter the old API rejects before it reads any data. The clock is
+  // frozen on the deprecation day, before any brownout answers 410 instead.
   it('keeps the links on a validation error of the old API', async () => {
+    // Only Date, so the HTTP server's own timers keep running
+    const clock = install({
+      now: UnixTime.toDate(OLD_PUBLIC_API_DEPRECATED_AT),
+      toFake: ['Date'],
+    })
     const router = express.Router()
     router.use(LlmsLinkHeaderMiddleware())
     router.use(createPublicApiRouter())
@@ -58,7 +67,7 @@ describe(DeprecationHeadersMiddleware.name, () => {
     const response = await fetchFromRouter(
       router,
       '/api/scaling/tvs?range=invalid',
-    )
+    ).finally(() => clock.uninstall())
 
     expect(response.status).toEqual(400)
     expect(response.headers.get('link') ?? '').toInclude(

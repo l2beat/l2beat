@@ -200,5 +200,5 @@ function makeSnapshot(): PrivacyAnonymitySetChartResponse {
 function makeSeries(
   id: string,
 ): PrivacyAnonymitySetChartResponse['series'][number] {
-  return { id, label: id, minimumAmount: '1' }
+  return { id, label: id, compactLabel: id, minimumAmount: '1' }
 }

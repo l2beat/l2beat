@@ -224,6 +224,7 @@
       "values": {
         "_attestationVerifier": "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B",
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ATTESTATION_MAX_AGE": 3600,
         "ATTESTATION_MAX_SKEW": 300,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -260,6 +261,7 @@
           "eth:0x624Cd730EE0f49c51a150b6e29Ae833DfE2B0C9B",
           "eth:0x9CDFcAB50663169Dcd99597815472E2494f09Fa0"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xa0afde1b69aec91e4a25f088a42bab4b3068ebfacc0007407d96a76710f2c1c0",
         "getChainId": 1,
@@ -707,6 +709,7 @@
       "values": {
         "_attestationVerifier": "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B",
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "ATTESTATION_MAX_AGE": 43200,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "ENCLAVE_ATTESTER_ROLE": "0x8ef080a880cc993d59a173671ed4d7390170750145f20a40ac3d6873cd70a643",

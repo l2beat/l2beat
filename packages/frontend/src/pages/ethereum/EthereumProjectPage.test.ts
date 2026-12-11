@@ -1,5 +1,5 @@
 import { PROJECT_COUNTDOWNS } from '@l2beat/config'
-import { assert } from '@l2beat/shared-pure'
+import { assert, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -95,6 +95,7 @@ function renderPage(): string {
         queryState: { mutations: [], queries: [] },
         whatsNewItem: undefined,
         countdowns: PROJECT_COUNTDOWNS,
+        today: UnixTime.toStartOf(UnixTime.now(), 'day'),
       }),
     ),
   )

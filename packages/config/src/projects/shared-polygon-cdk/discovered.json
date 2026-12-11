@@ -19,6 +19,7 @@
       "sinceBlock": 22590744,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
         "VERSION": "v5.0.0"
       },
@@ -304,6 +305,7 @@
           "eth:0x21618593F7147235aC8D511d68A547C935F9d417",
           "eth:0xFd6F4310817fCa819Fc59671DEFFad218136d56A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0xd8cfae7b548133655e0a54436471b813794d3d208ff7a47b740e06ea90b3d0b8",
         "getChainId": 1,
@@ -444,6 +446,7 @@
           "eth:0x9F7dfAb2222A473284205cdDF08a677726d786A0",
           "eth:0x21887c89368bf918346c62460e0c339113801C28"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x33ea3e28c0dfd2e84cb64bd76585cb4f6ed8e2e6f5fe17293c8c09fa01db36d7",
         "getChainId": 1,
@@ -1161,6 +1164,7 @@
       "sinceBlock": 24878258,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
         "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
@@ -1194,6 +1198,7 @@
           "eth:0xEB5EeE1F1650b821E0d3a87C1341d85b3a16EA72",
           "eth:0xFd6F4310817fCa819Fc59671DEFFad218136d56A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x771bc24f4d160e0eb868dd1295227792c9121e52ca89c5940d820985422c484e",
         "getChainId": 1,

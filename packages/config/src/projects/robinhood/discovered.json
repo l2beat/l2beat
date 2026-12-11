@@ -39,6 +39,7 @@
           "eth:0x026F0df4b04a258207337fBB05790F0E1283e526",
           "eth:0x9b6488FBa4ed8fD4840F37345311eCCA1B09740C"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x44661a22a3662f06d77a5fade029a235f6a8d31026cca7a3b80851ec8302401a",
         "getChainId": 1,
@@ -151,6 +152,7 @@
           "eth:0x2584fd737d35bE395aa979b18602d0dE65f38b2c",
           "eth:0xb89C85BE593e6A8f7e35AC481b5F75Fc4036f31c"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xb4fe12723c9123d9068caf0ac1146fd27b9b2b376d366f0e4ae93814a4e7f69b",
         "getChainId": 1,
@@ -200,6 +202,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "eth:0x0000000000000000000000000000000000000000",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -647,6 +650,7 @@
           "eth:0x2584fd737d35bE395aa979b18602d0dE65f38b2c",
           "eth:0xe94aCAa305ce4DF3862585AD0B8Ed05C8C808d6A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 7,
         "domainSeparator": "0xa22e502d36eac513510d671dd9bd2ca8bdf9e6216c3e5a7b99352c8bf4d38230",
         "getChainId": 1,
@@ -760,6 +764,7 @@
             ["eth:0xb015D78fb9B890e96FD3E23819b2C8D9fffA3cC5"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "batchCount": 423798,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
@@ -849,6 +854,7 @@
           "eth:0xC9514ec78905505B4b3947E586bAeEb88E459353",
           "eth:0xe94aCAa305ce4DF3862585AD0B8Ed05C8C808d6A"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x3a996bcb938a02caa12bbb8659f1c0121d07223fa28260c7c795096c545128d0",
         "getChainId": 1,
@@ -1040,6 +1046,7 @@
       "sinceBlock": 24248449,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
         "customDAValidator": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {

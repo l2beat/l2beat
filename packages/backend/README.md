@@ -220,6 +220,16 @@ to projects, for the live blobs view. Needs the Ethereum layer of `da` (`ETHEREU
 
 - `da.liveBlobs` - enables the live blobs indexers. On whenever `da` is, unless `!da.liveBlobs` is set
 
+### `privacy.liveFlows` feature
+
+Reads the newest Ethereum blocks every 12 seconds and keeps their privacy deposits and withdrawals in the
+`livePrivacyFlows` app state, for the live figures and the list of recent flows on the BN254 flows page. The page falls back to
+hourly figures three minutes after the last block it was given.
+
+**Feature flags:**
+
+- `privacy.liveFlows` - on whenever `privacy` is, unless `!privacy.liveFlows` is set
+
 ### `status` feature
 
 The status feature doesn't require any configuration.

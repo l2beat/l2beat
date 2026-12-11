@@ -165,6 +165,7 @@
       "sinceBlock": 13719989,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "addseq": 6796,
         "delayPeriod": 21600,
         "epochLength": 21600,

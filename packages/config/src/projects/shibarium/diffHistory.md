@@ -1,3 +1,54 @@
+Generated with discovered.json: 0x24170e4031859073ad8e2071c3564678d2fa9a45
+
+# Diff at Mon, 07 Dec 2026 10:12:01 GMT:
+
+- id: 3ffe91a9
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    contract RootChainManager (eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82) [polygonposbridge/RootChainManager] {
+    +++ description: Main configuration contract to manage tokens, token types, escrows (predicates) for given token types. It also serves as an entry point for deposits and withdrawals effectively acting as a token router.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract StakingNFT (eth:0x495eea66B0f8b636D441dC6a98d8F5C3D455C4c0) [polygonposbridge/StakingNFT] {
+    +++ description: NFT that represents each validator slot. The holder controls the validator.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract StakeManager (eth:0x65218A41Fb92637254B4f8c97448d3dF343A3064) [polygonposbridge/StakeManager_shibarium] {
+    +++ description: Main configuration contract to manage stakers and their voting power and validate checkpoint signatures. After the shibarium hack, this contract also includes a validator blacklist managed by eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SlashingManager (eth:0x8ed7d143Ef452316Ab1123d28Ab302dC3b80d3ce) [polygonposbridge/SlashingManager] {
+    +++ description: Contract that allows the consensus supermajority to slash validators.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x51411027372923b505e28b7175c04a4d5599557d
 
 # Diff at Fri, 16 Oct 2026 15:41:18 GMT:

@@ -584,7 +584,7 @@ export const linea: ScalingProject = {
     {
       title: 'Proof system is complete',
       url: 'https://x.com/LineaBuild/status/1932172959587913816',
-      date: '2024-06-09T00:00:00Z',
+      date: '2025-06-09T00:00:00Z',
       description:
         'The Linea proof system and verifier on ethereum covers 100% of the zkEVM.',
       type: 'general',

@@ -405,7 +405,7 @@ Generated with discovered.json: 0x233aafd2cd9977cdb38b10bb04b6d4a0420a4a88
 
 ## Description
 
-Automata paused on 2026-07-13; reason unknown. The guardian EOA (`0xa5822fb7…41F4`) called `pause("shutdown")` on the `SuperchainConfigFake` ([tx](https://etherscan.io/tx/0xe805d831fd737aae90f8313d66da05b7eae1f721f55cda3fbadad22a37deb2a4)); OptimismPortal, L1CrossDomainMessenger, L1StandardBridge, and L1ERC721Bridge all read `paused: true` through it.
+Automata paused on 2026-07-10; reason unknown. The guardian EOA (`0xa5822fb7…41F4`) called `pause("shutdown")` on the `SuperchainConfigFake` ([tx](https://etherscan.io/tx/0xe805d831fd737aae90f8313d66da05b7eae1f721f55cda3fbadad22a37deb2a4)); OptimismPortal, L1CrossDomainMessenger, L1StandardBridge, and L1ERC721Bridge all read `paused: true` through it.
 
 ## Watched changes
 

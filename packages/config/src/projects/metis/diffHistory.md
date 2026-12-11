@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x0488b0a9f41c5cfb337a53b4f02bc0ec2338b9b9
+
+# Diff at Mon, 07 Dec 2026 10:11:17 GMT:
+
+- id: 460e43ac
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1767796662
+- current timestamp: 1767796662
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1767796662 (main branch discovery), not current.
+
+```diff
+    contract Metis Multisig (eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21) [GnosisSafe] {
+    +++ description: Can pause, censor, instantly upgrade the bridge and upgrade other critical contracts in the system.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract RewardEscrowerMultisig (eth:0x62478E4eeb4070fE399866aB05e821AB97200947) [GnosisSafe] {
+    +++ description: Escrows staking rewards for Sequencers.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract PreimageOracle (eth:0x789a64284e29d2225430606D3D89a9336870BBbC) [metis/PreimageOracle] {
+    +++ description: Oracle for providing preimages.
+      values.$precompiles:
++        ["kzgPointEvaluation"]
+    }
+```
+
+```diff
+    contract Metis Security Council Minority (eth:0xAd07701EE9348d2B9e7De061883C10574c543279) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x49dc691de717846d4a0cb8da1049beb0adbb8256
 
 # Diff at Tue, 20 Oct 2026 07:51:36 GMT:

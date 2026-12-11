@@ -182,6 +182,7 @@
             ["eth:0x81be1Bf06cB9B23e8EEDa3145c3366A912DAD9D6"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "activeOutbox": "eth:0x0000000000000000000000000000000000000000",
         "allowedDelayedInboxList": [
@@ -264,6 +265,7 @@
           "eth:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C",
           "eth:0x4D8007a0E9f293e62E2b0F43C6Cf4C4B9e135BAe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x0f634ad56005ddbd68dc52233931a858f740b8ab706671c42b055efef561257e",
         "getChainId": 1,
@@ -323,6 +325,7 @@
             ]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 1,
         "anyTrustFastConfirmer": "eth:0x0000000000000000000000000000000000000000",
         "arbOsFromWmRoot": "ArbOS v61 wasmModuleRoot",
@@ -571,6 +574,7 @@
             ["eth:0x6F2E7F9B5Db5e4e9B5B1181D2Eb0e4972500C324"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 4,
         "batchCount": 79428,
         "batchPosterManager": "eth:0x0000000000000000000000000000000000000000",
@@ -891,7 +895,10 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1744398227,
       "sinceBlock": 22247669,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"]
+      },
       "implementationNames": {
         "eth:0xDdaD5E59D056078A4E67a9d42e21Ce8057F22D60": "OneStepProverHostIo"
       }

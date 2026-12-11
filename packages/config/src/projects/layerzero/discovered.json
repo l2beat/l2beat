@@ -61,6 +61,7 @@
       "sinceBlock": 19093715,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "blockedLibrary": "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862",
         "eid": 30101,
         "EMPTY_PAYLOAD_HASH": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -155,6 +156,7 @@
       "sinceBlock": 19109198,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
@@ -194,6 +196,7 @@
       "sinceBlock": 19093742,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12200,
@@ -365,6 +368,7 @@
       "sinceBlock": 21223166,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
@@ -396,6 +400,7 @@
       "sinceBlock": 19108732,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowlistSize": 0,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultMultiplierBps": 12000,
@@ -445,6 +450,7 @@
           "eth:0x7Da5A697980E53Ecc137c0f7E96F4Cb656130098",
           "eth:0x746d6a9f789999799AE7f5d62Aa70422F86826b6"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x0655f07c5e4870059d3d504f319f9b29efce350208a163197b093c66abf5f8f2",
         "getChainId": 1,
@@ -539,6 +545,7 @@
           "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A",
           "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "executorRequired": true,
         "getExecutors": ["eth:0x39f86ECef62c5bcE23428d6b7c7050D9Ecb0e346"],

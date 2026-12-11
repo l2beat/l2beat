@@ -47,7 +47,7 @@ export function InteropCornerFigures({
       <div className="absolute inset-x-0 bottom-0 flex items-start justify-between">
         <div className={CORNER_CLASS}>
           {figures.topToken}
-          {figures.topProtocol}
+          {protocols.length === 0 && figures.topProtocol}
         </div>
         {protocols.length > 0 && (
           <div

@@ -54,6 +54,7 @@
       "sinceBlock": 16730025,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "attesterManager": "eth:0x358a85e032aA9507a1303683b2B6A1d1cac3c252",
         "getEnabledAttester": [
           "eth:0xb0Ea8E1bE37F346C7EA7ec708834D0db18A17361",
@@ -160,6 +161,8 @@
             ["eth:0xc2ff68068362AEa1ca22a3896d05B2B812ce51B1"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "attestationSigners": [
           "eth:0x311ac5F3a327C18E27eA544694e20AbD15CAa85d"
@@ -460,6 +463,7 @@
             ["eth:0xF7a6D9D7Df917c072ac8987A820c58aA27A0e798"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 5,
         "attestationSigners": [
           "eth:0xB72F2Bb8AD7aDB4e40e3ACD8F34160B4991e7ADe"
@@ -568,6 +572,7 @@
             ["eth:0xa30C41865729C248067704d4DB9F38385Cbe1186"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "admin": "eth:0xB7569E9eB64eaEd5C4166E510b4F6fF54ef42258",
         "attesterManager": "eth:0xc16b03F84563C1467017C9F7216F8ad6098dc95a",
@@ -812,6 +817,7 @@
             ["eth:0x58bAC990b6BAaB92140bC0eFA849e7A0c50237bC"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "addressManager": "eth:0xD8192E257630394aBf289fb350482264aa700cB2",
         "allowedRecipients": [

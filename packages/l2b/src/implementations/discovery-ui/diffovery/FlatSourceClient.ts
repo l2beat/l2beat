@@ -12,7 +12,7 @@ import {
   SQLiteCache,
 } from '@l2beat/discovery'
 import { HttpClient } from '@l2beat/shared'
-import { ChainSpecificAddress, formatJson } from '@l2beat/shared-pure'
+import { ChainSpecificAddress, toPrettyJson } from '@l2beat/shared-pure'
 import { BigNumber, utils } from 'ethers'
 
 export type FlatSource =
@@ -155,7 +155,7 @@ function decodeConstructorArguments(source: ContractSource): string {
 
     const structured = asStructured(rawResult, fragment.inputs)
 
-    return formatJson(structured).trim()
+    return toPrettyJson(structured).trim()
   } catch {
     return 'Error during decoding constructor arguments'
   }

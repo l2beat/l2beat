@@ -1,3 +1,70 @@
+Generated with discovered.json: 0x170ab331cabf92f2f9667e44a3d02e142c5b6f04
+
+# Diff at Mon, 07 Dec 2026 10:12:30 GMT:
+
+- id: a3b9e4be
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1791789247
+- current timestamp: 1791789247
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1791789247 (main branch discovery), not current.
+
+```diff
+    contract ZKFairAdmin (eth:0x0110B1B231aA3b96a94c900eb3056297526AB725) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract FflonkVerifier (eth:0x769E285d2120472c3400A09684B82A842012F46d) [N/A] {
+    +++ description: None
+      values.$precompiles:
++        ["bn254Add","bn254Mul","bn254Pairing"]
+    }
+```
+
+```diff
+    contract ZKFairOwner (eth:0x8933Fa0A97f39cd38f56b1887d5cc56cF04F3A88) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract ZKFairValidiumDAC (eth:0x997CfB0838544f68E59f877EDc905001456F125b) [N/A] {
+    +++ description: Committee attesting that data for a given dataRoot has been published. The DAC Owner can update the member set at any time.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract TokenBridge (eth:0xB66bbf236CE102A1De692f2A034b9dB245986671) [chainsafe/Bridge] {
+    +++ description: Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.
+      values.$precompilesIncomplete:
++        true
+    }
+```
+
+```diff
+    contract BridgeAdminMultiSig (eth:0xcd14BE1959928BB8c160D11817E2BE2129e2F25F) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x63cc424794487dadccb302e83005a50ff0aa1dde
 
 # Diff at Fri, 16 Oct 2026 05:36:55 GMT:

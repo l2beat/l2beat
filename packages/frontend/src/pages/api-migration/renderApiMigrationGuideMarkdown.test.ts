@@ -29,6 +29,18 @@ describe(renderApiMigrationGuideMarkdown.name, () => {
     )
   })
 
+  it('shows how to migrate the default scaling TVS chart', () => {
+    expect(markdown).toInclude(
+      '| `category` | `type` | E.g. `"Optimistic Rollup"`. |',
+      '/v1/tvs?range=30d',
+      'The default still sums active layer 2s and layer 3s',
+      'Both APIs default `excludeRwaRestrictedTokens` to `true`',
+    )
+    expect(guide.agentPrompt.prompt).toInclude(
+      'Compare TVS chart points at matching timestamps.',
+    )
+  })
+
   it('keeps every note and difference', () => {
     const notes = [
       ...guide.benefits.notes,

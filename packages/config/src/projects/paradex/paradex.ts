@@ -328,7 +328,7 @@ export const paradex: ScalingProject = {
     {
       title: 'Paradex starts using blobs',
       url: 'https://twitter.com/tradeparadex/status/1768306190596153799',
-      date: '2024-03-26T00:00:00Z',
+      date: '2024-03-14T00:00:00Z',
       description: 'Paradex starts publishing data to blobs.',
       type: 'general',
     },

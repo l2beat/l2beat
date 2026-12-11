@@ -201,6 +201,7 @@
       "sinceBlock": 25045956,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -448,6 +449,7 @@
           "eth:0x6976498e37E4941E167161fC3BC5191EEDc302ab",
           "eth:0xBEC9D08ddfb46F20f3a847180E6bC04c8Dc8aCb4"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0x3e1e6f01b53c63c1d9a6768542de75a2e5a4de16021b351a4e90bd9a948f99be",
         "getChainId": 1,

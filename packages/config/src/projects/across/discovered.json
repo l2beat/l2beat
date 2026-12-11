@@ -718,6 +718,7 @@
           "eth:0xe767C1fCbeC2F9B3a229B82bBC8aa21baC09BDB4",
           "eth:0x4851ec4e5A5B392328b825ecD94aF1cA93Fd609e"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x5e3d9b515fd99911ce802843a8089a40a3a8ff42f7c1ea93af9c5eed7a0e2ab4",
         "getChainId": 1,
@@ -1005,6 +1006,7 @@
             ["eth:0x456Ac26E5ec083EE9889eBa0d1a0A582502B8e84"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 12,
         "chainId": 1,
         "crossDomainAdmin": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda",
@@ -1240,6 +1242,7 @@
           "eth:0x72b32C1a6A75CBAfAe36c0CA8e763946d370E766",
           "eth:0x837219D7a9C666F5542c4559Bf17D7B804E5c5fe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "domainSeparator": "0xc6747c7ca6899274b3575cd632681f9db9a0788dd1b7c7379382739baa6aa665",
         "getChainId": 1,
@@ -1455,6 +1458,7 @@
             ["eth:0x64cFa63aCd51ab86fF1F4f2ADb3C8dA1D7D42aB0"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 3,
         "currentExecutor": "eth:0x0000000000000000000000000000000000000000",
         "currentPathId": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -1659,6 +1663,7 @@
           "eth:0xcc400c09ecBAC3e0033e4587BdFAABB26223e37d",
           "eth:0x868CF19464e17F76D6419ACC802B122c22D2FD34"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0xbb022dfb1fe065f2a2c6ea647af6240343ff4b980bc3c1183ecd630958c3b59e",
         "getChainId": 1,
@@ -1763,6 +1768,7 @@
       "sinceBlock": 14819537,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "Adapters": {
           "4663": "eth:0xbc5E82035e2C8d4B335Ccb751D6BF47e44Dec678",
           "5042": "eth:0xCA5f9960022078F3585a188e06F910eeC29c7eBD",

@@ -297,7 +297,10 @@ function getChartMeta(series: Series[], mode: AnonymitySetMode): ChartMeta {
     series.map((item, index) => [
       item.id,
       {
-        label: item.label,
+        label: <SeriesLabel iconUrl={item.iconUrl} text={item.label} />,
+        legendLabel: (
+          <SeriesLabel iconUrl={item.iconUrl} text={item.compactLabel} />
+        ),
         color: COLORS[index % COLORS.length] ?? 'var(--chart-emerald)',
         indicatorType:
           mode === 'elliptic-curve-break'
@@ -305,6 +308,28 @@ function getChartMeta(series: Series[], mode: AnonymitySetMode): ChartMeta {
             : { shape: 'line' as const },
       },
     ]),
+  )
+}
+
+function SeriesLabel({
+  iconUrl,
+  text,
+}: {
+  iconUrl: string | undefined
+  text: string
+}) {
+  if (iconUrl === undefined) return text
+  return (
+    <span className="inline-flex items-center gap-1">
+      <img
+        src={iconUrl}
+        alt=""
+        width={14}
+        height={14}
+        className="size-3.5 shrink-0 rounded-full"
+      />
+      {text}
+    </span>
   )
 }
 

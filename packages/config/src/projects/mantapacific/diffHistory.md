@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x792f731789d45144b830774e7437d6a885a8ad49
+
+# Diff at Mon, 07 Dec 2026 10:11:15 GMT:
+
+- id: f6078a9a
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1792012114
+- current timestamp: 1792012114
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1792012114 (main branch discovery), not current.
+
+```diff
+    contract MantaMultisig (eth:0x3c46C05c2eba8eDd0B0f0C8B1D2fBf9fc53ea01E) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x1a9a7dcba2440a3746d387977ab06bd291404f43
 
 # Diff at Fri, 16 Oct 2026 09:37:48 GMT:

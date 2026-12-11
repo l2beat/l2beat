@@ -7,11 +7,12 @@ import {
   type CropCriteria,
   REFERENCE_SLOT,
 } from '../cropCriteria'
+import { CROPS_CRITERIA_ID } from '../paths'
 import { SectionHeading } from './SectionHeading'
 
 export function CropsSection() {
   return (
-    <section className="mt-8 md:mt-12">
+    <section id={CROPS_CRITERIA_ID} className="mt-8 scroll-mt-20 md:mt-12">
       <SectionHeading
         title="The four properties"
         description="What we look for in each property. This is guidance, not a checklist: the rating is our judgment and can weigh things that are not listed here."

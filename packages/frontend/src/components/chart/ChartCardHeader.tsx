@@ -25,8 +25,10 @@ interface Props {
   valueAccessory?: ReactNode
   /** A line under the figure, or under the title when there is no figure. */
   meta?: ReactNode
+  /** Controls opposite `meta`, for a figure that needs the card's width. */
+  metaAccessory?: ReactNode
   /** The headline figure, already formatted. */
-  value?: string
+  value?: ReactNode
   /** Drawn smaller after the figure, e.g. "UOPS". */
   unit?: string
   /** Meta after the figure, e.g. "past day". */
@@ -55,6 +57,7 @@ export function ChartCardHeader({
   accessoryAfterTitle,
   valueAccessory,
   meta,
+  metaAccessory,
   value,
   unit,
   valueLabel,
@@ -78,6 +81,15 @@ export function ChartCardHeader({
     ) : (
       content
     )
+  const metaLine = metaAccessory ? (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      {meta}
+      {/* As tall as the meta line where charts sit side by side, so they start level. */}
+      <div className="lg:-my-1.5 flex shrink-0">{metaAccessory}</div>
+    </div>
+  ) : (
+    meta
+  )
   const accessoryGroup = accessory && (
     <div className="flex shrink-0 items-center gap-2">{accessory}</div>
   )
@@ -117,14 +129,14 @@ export function ChartCardHeader({
             !accessoryAfterTitle && accessoryGroup
           )}
         </div>
-        {!hasFigure && withValueAccessory(meta)}
+        {!hasFigure && withValueAccessory(metaLine)}
       </div>
       {hasFigure && (
         <div className="flex flex-col gap-1">
           {withValueAccessory(
             <div
               className={cn(
-                'flex h-8 items-baseline gap-x-2 whitespace-nowrap',
+                'flex min-h-8 items-baseline gap-x-2 whitespace-nowrap',
                 isPlaceholderData && previousChartDataClassName,
               )}
             >
@@ -162,7 +174,7 @@ export function ChartCardHeader({
               )}
             </div>,
           )}
-          {meta}
+          {metaLine}
         </div>
       )}
     </div>

@@ -31,6 +31,7 @@
       "sinceBlock": 10093341,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0x69c3ee28fa3d92cf21f81e15ae19cda0075ea3221c108e59a8e9d9ed4e34625e",
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
@@ -150,6 +151,7 @@
       "sinceBlock": 10861674,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DELEGATION_TYPEHASH": "0xe48329057bfd03d55e49b547132e39cffd9c1820ad7b9d4c5307691425d15adf",
         "DOMAIN_TYPEHASH": "0x8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a866",
@@ -185,6 +187,7 @@
       "sinceBlock": 13059157,
       "values": {
         "$implementation": "eth:0x53a328F4086d7C0F1Fa19e594c9b842125263026",
+        "$precompiles": ["ecrecover"],
         "admin": "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
         "DOMAIN_TYPEHASH": "0x8cad95687ba82c2ce50e74f7b754645e5117c3a5bec8151c0726d5857980a866",
@@ -326,6 +329,7 @@
       "sinceBlock": 10008355,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xe8d93546d488d196c53f3e93ad73ba237e3fb527bddca6a240f54d03552dc70f",
         "factory": "eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",

@@ -663,6 +663,7 @@ describe(renderL2ProjectMarkdown.name, () => {
       const markdown = render()
       expect(getSection(markdown, 'Milestones & Incidents')).toInclude(
         '- 2023-03-23: [Mainnet launch](https://arbitrum.io/launch). Arbitrum One opened to everyone.',
+        '- 2022-01-10 (disclosure): [Prover advisory](https://arbitrum.io/advisory).',
       )
     })
   })
@@ -997,6 +998,12 @@ const TEXT_SECTIONS: ProjectDetailsSection[] = [
           url: 'https://arbitrum.io/launch',
           date: '2023-03-23T00:00:00Z',
           description: 'Arbitrum One opened to everyone.',
+        },
+        {
+          type: 'disclosure',
+          title: 'Prover advisory',
+          url: 'https://arbitrum.io/advisory',
+          date: '2022-01-10T00:00:00Z',
         },
       ],
     },

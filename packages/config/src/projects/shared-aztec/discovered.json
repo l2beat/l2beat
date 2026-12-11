@@ -51,6 +51,7 @@
       "sinceBlock": 23786828,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "eip712Domain": {
           "fields": "0x0f",
           "name": "EmpireBase",
@@ -123,6 +124,7 @@
       "sinceBlock": 23786829,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "getConfiguration": {
           "proposeConfig": {
@@ -312,6 +314,7 @@
       "sinceBlock": 23282209,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "getATP": "eth:0x000000000000000000000000000000000000dEaD",
         "getImplementation": "eth:0x0000000000000000000000000000000000000000",
         "proxiableUUID": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
@@ -358,6 +361,7 @@
       "sinceBlock": 22823299,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "decimals": 18,
         "DOMAIN_SEPARATOR": "0xa70675fc933c476d0f385b5af801a04433e3d6c4305bc61f5b1e45bc92773525",
         "eip712Domain": {
@@ -477,6 +481,7 @@
           "eth:0x0Fb6215099f48D723CfB89434C2cb887357Bc871",
           "eth:0x7EAbE4F636B937628A7Fe503bD7F06772C047FEe"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "domainSeparator": "0x0ac0f33017c635adbf51e5320e2bb322a70446b7bc0ec2080bc5752ae7286b82",
         "getChainId": 1,

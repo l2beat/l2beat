@@ -9,14 +9,14 @@ import { HOME_ICON_CLASS, HOME_TEXT } from '../../homeStyles'
 
 /**
  * The interop page's general stats: volume, transfers and routes, then the
- * top chain, token and route. The busiest protocols get a list of their own; when
- * there are none, a "Top protocol" slot with dashes stands in for it.
+ * top chain, token, route and protocol.
  */
 export function getInteropFigures(
   stats: InteropFlowsOverview['stats'],
   chains: InteropChainWithIcon[],
 ) {
   const { topChain, topToken, topRoute } = stats
+  const topProtocol = stats.topProtocols[0]
   const topChainWithIcon = topChain
     ? chains.find((c) => c.id === topChain.chainId)
     : undefined
@@ -89,10 +89,19 @@ export function getInteropFigures(
         </span>
       </div>
     ),
-    topProtocol:
-      stats.topProtocols.length === 0 ? (
-        <Top label="Top protocol" item={undefined} value={undefined} />
-      ) : undefined,
+    topProtocol: (
+      <Top
+        label="Top protocol"
+        item={
+          topProtocol && {
+            href: `/interop/protocols/${topProtocol.slug}`,
+            iconUrl: topProtocol.iconUrl,
+            name: topProtocol.name,
+          }
+        }
+        value={topProtocol && formatCurrency(topProtocol.volume, 'usd')}
+      />
+    ),
   }
 }
 

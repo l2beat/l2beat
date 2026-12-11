@@ -1,3 +1,38 @@
+Generated with discovered.json: 0xb926f36bd0d4fb0ad2418d576f0df97b684d8dc6
+
+# Diff at Thu, 10 Dec 2026 16:27:18 GMT:
+
+- id: 36c49ce3
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796379572
+- current timestamp: 1796919975
+
+## Description
+
+Seven new Robinhood stock tokens registered: PEP, KO, MNST, SBUX, DPZ, CMG and DASH.
+
+## Watched changes
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      values.registeredAssets.30:
++        {"assetIndex":32,"tokenAddress":"robinhood:0x9B9C7ef9F0831DD4Af6dE6C525A04A792d577cC4"}
+      values.registeredAssets.31:
++        {"assetIndex":33,"tokenAddress":"robinhood:0xd938E7a9DFC827151815F0caA2Da82dca01De137"}
+      values.registeredAssets.32:
++        {"assetIndex":34,"tokenAddress":"robinhood:0x22D8e3B004288DA6Da60195A17031eba47d537E7"}
+      values.registeredAssets.33:
++        {"assetIndex":35,"tokenAddress":"robinhood:0x176CdE2a6ae48dC6aF7C3b6FFf52b3f15CDda6d2"}
+      values.registeredAssets.34:
++        {"assetIndex":36,"tokenAddress":"robinhood:0x999129F011665F03516186BbF1a61476BC531323"}
+      values.registeredAssets.35:
++        {"assetIndex":37,"tokenAddress":"robinhood:0x677406e6d47a78Dd9416Cad79D93f8551282e5f6"}
+      values.registeredAssets.36:
++        {"assetIndex":38,"tokenAddress":"robinhood:0x9cEEd531991D5C04c69A2497056c4b3e984Bca4d"}
+    }
+```
+
 Generated with discovered.json: 0x5d490fdad19e19c99919b7fb2b4904c8267ffbaa
 
 # Diff at Fri, 04 Dec 2026 10:41:10 GMT:

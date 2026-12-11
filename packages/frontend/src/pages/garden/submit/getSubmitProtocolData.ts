@@ -13,7 +13,7 @@ export async function getSubmitProtocolData(
       metadata: getMetadata(manifest, {
         name: 'Submit your protocol',
         description:
-          'How to get a protocol reviewed against CROPS: what we look for in censorship resistance, open source, privacy and security, and what happens after you submit the form.',
+          'How to get a protocol reviewed against CROPS: what a review needs before it can start, how it works, and where to submit.',
         url,
         openGraph: {
           image: '/meta-images/submit-your-protocol/opengraph-image.png',

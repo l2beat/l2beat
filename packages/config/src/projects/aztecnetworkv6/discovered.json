@@ -65,6 +65,7 @@
       "sinceBlock": 26160100,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "verificationKeyHash": "0x1fd4eb1d14be45e05dc78c448eb4f29d7f63e4de95129c4a5e1058cd9837f8a6"
       },
       "fieldMeta": {
@@ -136,7 +137,7 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611939,
       "sinceBlock": 26160092,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["ecrecover"] },
       "implementationNames": {
         "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E": "AttesterExitExtLib"
       },
@@ -156,7 +157,7 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611975,
       "sinceBlock": 26160095,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$precompiles": ["ecrecover"] },
       "implementationNames": {
         "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e": "RollupOperationsExtLib"
       },
@@ -386,7 +387,11 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611951,
       "sinceBlock": 26160093,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true
+      },
       "implementationNames": {
         "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69": "ValidatorOperationsExtLib"
       },
@@ -416,6 +421,8 @@
       "sinceBlock": 26160102,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "COMMITTEE_SIZE": 48,
         "eip712Domain": {
           "fields": "0x0f",
@@ -561,7 +568,10 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791612023,
       "sinceBlock": 26160099,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover", "kzgPointEvaluation"]
+      },
       "implementationNames": {
         "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d": "EpochProofExtLib"
       },
@@ -628,6 +638,7 @@
           "eth:0xd8cc2cBc696Ce1950C8070571a5359642045ff22",
           "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"
         ],
+        "$precompilesIncomplete": true,
         "archive": "0x08d465822aa437d5f58487ab84c9297bea37c113484f71d1cdd46911da99d1c0",
         "checkBlob": true,
         "constructorArgs": {

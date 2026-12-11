@@ -331,6 +331,27 @@ describeDatabase(TokenValueRepository.name, (db) => {
     it('returns nothing without targets', async () => {
       expect(await repository.getAtOrBefore([])).toEqual([])
     })
+
+    it('skips zero-value records when nonZeroOnly is true', async () => {
+      await repository.upsertMany([
+        tokenValue('b', 'ethereum', UnixTime(150), 0, 0, 0, 0, 10),
+        tokenValue('z', 'ethereum', UnixTime(100), 0, 0, 0, 0, 10),
+      ])
+
+      const result = await repository.getAtOrBefore(
+        [
+          { projectId: 'ethereum', tokenId: 'a', timestamp: UnixTime(170) },
+          { projectId: 'ethereum', tokenId: 'b', timestamp: UnixTime(170) },
+          { projectId: 'ethereum', tokenId: 'z', timestamp: UnixTime(170) },
+        ],
+        { nonZeroOnly: true },
+      )
+
+      expect(result).toEqualUnsorted([
+        tokenValue('a', 'ethereum', UnixTime(150), 5, 5000, 4000, 2500, 10),
+        tokenValue('b', 'ethereum', UnixTime(100), 2, 2000, 1600, 1000, 10),
+      ])
+    })
   })
 
   describe(TokenValueRepository.prototype.getByProjectAtOrBefore.name, () => {

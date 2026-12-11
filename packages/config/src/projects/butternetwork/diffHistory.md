@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x2f2c9d4ca665e41f5cf561317b7c0177154f18f1
+
+# Diff at Mon, 07 Dec 2026 10:10:25 GMT:
+
+- id: fc872a86
+- author: Mateusz Radomski (<radomski.main@protonmail.com>)
+- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794824811
+- current timestamp: 1794824811
+
+## Description
+
+Record the elliptic-curve and pairing precompiles each Ethereum contract calls ($precompiles), read from its bytecode.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794824811 (main branch discovery), not current.
+
+```diff
+    contract SafeL2 (eth:0x9987463102993e177b107e0cE97a0420428D1999) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Butter Verifier (eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B) [N/A] {
+    +++ description: Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract SafeL2 (eth:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Butter Reserve (eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c) [N/A] {
+    +++ description: Liquidity reserve of the Butter Bridge, running unverified code.
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Safe (eth:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF) [GnosisSafe] {
+    +++ description: None
+      values.$precompiles:
++        ["ecrecover"]
+    }
+```
+
 Generated with discovered.json: 0x9ee1550c6d026f9b851993d33a216c3d8723e023
 
 # Diff at Mon, 16 Nov 2026 10:28:08 GMT:

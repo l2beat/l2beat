@@ -420,6 +420,11 @@ interface IncidentMilestone extends BaseMilestone {
   type: 'incident'
 }
 
+/** A published warning or vulnerability report. Nothing has to be exploited. */
+interface DisclosureMilestone extends BaseMilestone {
+  type: 'disclosure'
+}
+
 interface ProjectIconMilestone extends BaseMilestone {
   project: { id: string; name: string; icon: string }
   type: 'project'
@@ -429,6 +434,7 @@ export type Milestone =
   | ProjectIconMilestone
   | GeneralMilestone
   | IncidentMilestone
+  | DisclosureMilestone
 
 export interface ChainConfig {
   /**
@@ -1117,6 +1123,18 @@ export interface ProjectLiquidStaking {
    * the liquid staking page.
    */
   risks?: ProjectLiquidStakingRisks
+  /**
+   * The token the TVL counts, derived from `tracking` when the projects are
+   * built. Not written in a project's config.
+   */
+  tvlToken?: ProjectLiquidStakingTvlToken
+}
+
+export interface ProjectLiquidStakingTvlToken {
+  /** The id of its TVS config. */
+  id: string
+  /** Stays at one ETH, so its rate is not read. */
+  rebasing: boolean
 }
 
 export interface ProjectLiquidStakingTracking {
@@ -1419,6 +1437,10 @@ export type PrivacyRelayerExtractorConfig =
       extractor: 'zkMoneyWithdrawalRelayer'
       params: ZkMoneyWithdrawalRelayerParams
     }
+  | {
+      extractor: 'zkMoneyStablecoinWithdrawalRelayer'
+      params: ZkMoneyStablecoinWithdrawalRelayerParams
+    }
 
 /** Locates a portal deposit's funding transfer and authenticates its sender with the SIPA factory. */
 export type ZkMoneyDepositParams = {
@@ -1463,6 +1485,19 @@ export type ZkMoneyWithdrawalRelayerParams = {
   /** Receives the fixed fee the executor pays before the principal, if it charges one. */
   feeBeneficiary?: EthereumAddress
 }
+
+/** The venues the stablecoin executor's code fixes for its payout routes. */
+export type ZkMoneyStablecoinWithdrawalRelayerParams =
+  ZkMoneyWithdrawalRelayerParams & {
+    /** Sells DAI for the ETH the recipient can request for gas. */
+    gasPair: EthereumAddress
+    /** Sells USDC for DAI and pays it to the recipient from its pocket. */
+    usdcPsm: EthereumAddress
+    usdcAddress: EthereumAddress
+    /** Swaps DAI to USDT, which the executor forwards to the recipient. */
+    usdtPool: EthereumAddress
+    usdtAddress: EthereumAddress
+  }
 
 /** Relayers counted from daily observations of fee advertisements on the Railgun Waku network. */
 export type ProjectPrivacyRailgunWakuRelayerSource = {
@@ -2170,6 +2205,12 @@ export type ProjectLiquidStakingContracts =
        */
       redeemer: ChainSpecificAddress
       previousRedeemer: ChainSpecificAddress
+    }
+  | {
+      type: 'sweth'
+      swETH: ChainSpecificAddress
+      /** swEXIT. Its request counters give the queue wait. */
+      exitQueue: ChainSpecificAddress
     }
   | {
       /**

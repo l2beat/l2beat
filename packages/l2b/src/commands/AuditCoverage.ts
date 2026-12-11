@@ -4,8 +4,8 @@ import { measureOssification } from '@l2beat/shared'
 import {
   asciiProgressBar,
   assert,
-  formatJson,
   ProjectId,
+  toPrettyJson,
   UnixTime,
 } from '@l2beat/shared-pure'
 import chalk from 'chalk'
@@ -144,7 +144,7 @@ export const AuditCoverage = command({
         args.project,
         'audit-coverage.json',
       )
-    writeFileSync(output, formatJson(coverage))
+    writeFileSync(output, toPrettyJson(coverage))
     cli.log(`Wrote ${output}`)
   },
 })

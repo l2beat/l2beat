@@ -27,7 +27,7 @@ export const lisk: ScalingProject = opStackL2({
       'The fault proof system is deployed but is not functional. The chain ID is not included in the superchain registry snapshot embedded in the op-program release that the dispute games commit to, causing the dispute game to panic during execution. Security relies entirely on the permissioned proposer and challengers.',
     slug: 'lisk',
     headerWarning:
-      'Lisk Chain will shut down on October 31, 2026. See the [announcement](https://lisk.com/blog/posts/introducing-the-new-lisk) and withdraw your funds to Ethereum.',
+      'Lisk Chain shut down on November 2, 2026. The Lisk Portal and Lisk Bridge are closed, and Lisk plans a manual claims process for assets left on the chain in January 2027. See the [announcement](https://lisk.com/blog/posts/lisk-chain-has-closed/).',
     description:
       'Lisk is an OP stack rollup on Ethereum that migrated from the L1 blockchain of the same name.',
     links: {
@@ -52,8 +52,16 @@ export const lisk: ScalingProject = opStackL2({
   },
   milestones: [
     {
+      title: 'Lisk Chain shuts down',
+      url: 'https://lisk.com/blog/posts/lisk-chain-has-closed/',
+      date: '2026-11-02T00:00:00Z',
+      description:
+        'The Lisk Portal and Lisk Bridge close, two days after the announced October 31 date.',
+      type: 'general',
+    },
+    {
       title: 'Lisk Chain shutdown announcement',
-      url: 'https://lisk.com/blog/posts/introducing-the-new-lisk',
+      url: 'https://web.archive.org/web/20260906072429/https://lisk.com/blog/posts/introducing-the-new-lisk',
       date: '2026-08-25T00:00:00Z',
       description:
         'Lisk announces its chain will shut down on October 31, 2026. Live projects will migrate to Celo.',

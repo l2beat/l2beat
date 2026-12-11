@@ -4,7 +4,7 @@ import { GROUND_RULES, PROCESS_STEPS } from '../content'
 
 export function ProcessSection() {
   return (
-    <section className="mt-8 md:mt-12">
+    <section className="mt-6 md:mt-8">
       <SectionHeading title="How a review works" size="md" />
       <PrimaryCard className="overflow-hidden p-0 max-md:mx-4 max-md:rounded-xl md:p-0">
         <div className="border-divider border-b bg-surface-secondary/40 p-4 md:px-6 md:py-5">

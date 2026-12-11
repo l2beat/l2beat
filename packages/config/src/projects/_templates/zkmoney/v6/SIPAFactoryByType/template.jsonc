@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "category": "core",
+  "description": "Deploys zk.money deposit addresses (SIPAs) of one type as deterministic clones of IMPLEMENTATION, which its constructor deployed and which routes through FORWARDING_TABLE. Both are immutable and the factory has no owner, so the code of its deposit addresses never changes."
+}

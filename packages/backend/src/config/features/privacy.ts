@@ -224,6 +224,7 @@ export async function getPrivacyConfig(
     priceConfigs,
     blockTimestampConfigs,
     chains,
+    liveFlows: flags.isEnabled('privacy', 'liveFlows'),
   }
 }
 

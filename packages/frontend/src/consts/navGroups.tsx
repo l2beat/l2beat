@@ -53,6 +53,11 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           title: 'Summary',
           href: '/privacy/summary',
         },
+        {
+          title: 'BN254 flows',
+          href: '/privacy/bn254-flows',
+          launchedOn: '2026-12-06',
+        },
       ],
       [
         {
@@ -137,6 +142,7 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
     title: 'Liquid staking',
     match: 'defi',
     href: '/defi/liquid-staking',
+    launchedOn: '2026-12-01',
     // Shown while the page is off, so the domain is visible, but not a link.
     disabled: !env.CLIENT_SIDE_DEFI_ENABLED,
     icon: (

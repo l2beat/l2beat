@@ -7,6 +7,7 @@ import {
 } from '~/components/core/Collapsible'
 import { CustomLink } from '~/components/link/CustomLink'
 import { ChevronIcon } from '~/icons/Chevron'
+import { DisclosureMilestoneIcon } from '~/icons/DisclosureMilestone'
 import { GeneralMilestoneIcon } from '~/icons/GeneralMilestone'
 import { IncidentMilestoneIcon } from '~/icons/IncidentMilestone'
 import { cn } from '~/utils/cn'
@@ -66,10 +67,9 @@ function MilestonesBase(props: {
     <div className="relative">
       <div className="ml-10">
         {props.milestones.map((milestone, i) => {
-          const Icon =
-            milestone.type === 'incident'
-              ? IncidentMilestoneIcon
-              : GeneralMilestoneIcon
+          const style = MILESTONE_STYLES[milestone.type]
+          const nextStyle =
+            milestone.next && MILESTONE_STYLES[milestone.next.type]
           const isLast = i === props.milestones.length - 1
 
           return (
@@ -77,20 +77,8 @@ function MilestonesBase(props: {
               <div
                 className={cn(
                   'absolute top-3 left-[-1.445rem] h-full w-[1.7px] bg-linear-to-b dark:w-px',
-                  milestone.type === 'general' && [
-                    'from-green-400 dark:from-green-500',
-                    milestone.next?.type === 'general' &&
-                      'to-green-400 dark:to-green-500',
-                    milestone.next?.type === 'incident' &&
-                      'to-red-700 dark:to-red-700',
-                  ],
-                  milestone.type === 'incident' && [
-                    'from-red-700 dark:from-red-700',
-                    milestone.next?.type === 'incident' &&
-                      'to-red-700 dark:to-red-700',
-                    milestone.next?.type === 'general' &&
-                      'to-green-400 dark:to-green-500',
-                  ],
+                  style.lineFrom,
+                  nextStyle?.lineTo,
                 )}
               />
               {/* 
@@ -106,7 +94,7 @@ function MilestonesBase(props: {
                   )}
                 />
               )}
-              <Icon className="-left-8 absolute" />
+              <style.Icon className="-left-8 absolute" />
               <p className="font-semibold text-label-value-16 md:text-label-value-18">
                 {milestone.title}
               </p>
@@ -131,6 +119,27 @@ function MilestonesBase(props: {
     </div>
   )
 }
+
+const GENERAL_STYLE = {
+  Icon: GeneralMilestoneIcon,
+  lineFrom: 'from-green-400 dark:from-green-500',
+  lineTo: 'to-green-400 dark:to-green-500',
+}
+
+const MILESTONE_STYLES = {
+  general: GENERAL_STYLE,
+  project: GENERAL_STYLE,
+  incident: {
+    Icon: IncidentMilestoneIcon,
+    lineFrom: 'from-red-700',
+    lineTo: 'to-red-700',
+  },
+  disclosure: {
+    Icon: DisclosureMilestoneIcon,
+    lineFrom: 'from-yellow-200',
+    lineTo: 'to-yellow-200',
+  },
+} satisfies Record<Milestone['type'], unknown>
 
 type MilestoneWithNext = ReturnType<typeof withNext>[number]
 function withNext(milestones: Milestone[]) {

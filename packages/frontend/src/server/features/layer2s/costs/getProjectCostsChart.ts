@@ -87,7 +87,10 @@ export async function getProjectCostsChart(
           costs: costsUopsCount,
         })
       : undefined
-  const days = Math.round((costs.range[1] - costs.range[0]) / UnixTime.DAY)
+  const days = Math.max(
+    1,
+    Math.round((costs.range[1] - costs.range[0]) / UnixTime.DAY),
+  )
   const perDay = getCostPerDay(total, days)
 
   return {

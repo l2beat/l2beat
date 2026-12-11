@@ -129,6 +129,7 @@
           "eth:0xA7Dd0A6AF60ae9Accc7533d016dc7B68Db3324b1",
           "eth:0xC826D6061b5C62237932c834B60a5eFf04D80F30"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x5da08fdea0dbcc8c2e5ff2167841877be4e4105aceec36114c391bed58448056",
         "GnosisSafe_modules": [],

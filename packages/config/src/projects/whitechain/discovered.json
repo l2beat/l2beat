@@ -542,6 +542,7 @@
           "eth:0x0F1709011314648dF65f37c9E0faaAA630679B68",
           "eth:0x2E5350ea36b9889C2DaC2211b9Aa7bF94b7aAc6C"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x50b02df597a21632c928b4883a52199b35b1b84c87611d7ccdae6c71aac5f641",
         "GnosisSafe_modules": [],
@@ -654,6 +655,7 @@
           "eth:0x0F1709011314648dF65f37c9E0faaAA630679B68",
           "eth:0x2E5350ea36b9889C2DaC2211b9Aa7bF94b7aAc6C"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x41b7c7a5325d52b6af4abf2a2359bfd7c14aefdf9bc81695a849e159249c44bf",
         "GnosisSafe_modules": [],
@@ -941,6 +943,7 @@
           "eth:0x0F1709011314648dF65f37c9E0faaAA630679B68",
           "eth:0x2E5350ea36b9889C2DaC2211b9Aa7bF94b7aAc6C"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x437ecf2ede0e8b4b52c9cf8f6f5043c15108937e03724d18a29dba82a50b41cd",
         "GnosisSafe_modules": [],

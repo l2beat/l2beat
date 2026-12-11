@@ -127,6 +127,7 @@
           "eth:0xd6970196Ff8CeF3Cdd61256C1841A085EEcD3ae8",
           "eth:0x223c0EF36fEe905a40175d92704b1d3624218EE7"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x3fbc156f807056fefd55d7d205e03a2cccb9a8d6126d5d352c171d24ae26a182",
         "getChainId": 1,
@@ -217,6 +218,7 @@
       "sinceBlock": 20629574,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "constructorArgs": {
           "name": "Resolver Access Token",
           "symbol": "RES",

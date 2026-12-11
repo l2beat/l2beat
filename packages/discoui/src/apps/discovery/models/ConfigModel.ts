@@ -3,7 +3,7 @@ import type {
   DiscoveryConfigSchema,
   FieldConfigSchema,
 } from '@l2beat/discovery'
-import { type ChainSpecificAddress, formatJson } from '@l2beat/shared-pure'
+import { type ChainSpecificAddress, toPrettyJson } from '@l2beat/shared-pure'
 import { assign, parse, stringify } from 'comment-json'
 import { ContractConfigModel } from './ContractConfigModel'
 import { clone } from './cloneWithComments'
@@ -54,7 +54,7 @@ export class ConfigModel {
     if (this.hasComments()) {
       return text
     }
-    return formatJson(JSON.parse(text))
+    return toPrettyJson(JSON.parse(text))
   }
 
   diff(other: ConfigModel) {

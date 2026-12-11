@@ -1483,6 +1483,7 @@
       "sinceBlock": 20839933,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -1647,6 +1648,7 @@
       "sinceBlock": 22035242,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -2320,6 +2322,7 @@
       "sinceBlock": 16730025,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "attesterManager": "eth:0x358a85e032aA9507a1303683b2B6A1d1cac3c252",
         "getEnabledAttester": [
           "eth:0xb0Ea8E1bE37F346C7EA7ec708834D0db18A17361",
@@ -2585,6 +2588,7 @@
       "sinceBlock": 20839986,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -2705,6 +2709,7 @@
       "sinceBlock": 22291807,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -2815,6 +2820,7 @@
       "sinceBlock": 21376015,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -2920,6 +2926,7 @@
       "sinceBlock": 20835511,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -3030,6 +3037,7 @@
       "sinceBlock": 21623655,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -3202,6 +3210,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 8,
         "config": {
           "summary": "Root: 3-of-3, childGroups=(1,18,19) | Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16",
@@ -3723,6 +3732,7 @@
       "sinceBlock": 21617824,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -4201,6 +4211,7 @@
       "sinceBlock": 20768589,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -4316,6 +4327,7 @@
       "sinceBlock": 23227609,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -4497,6 +4509,8 @@
             ["eth:0xc2ff68068362AEa1ca22a3896d05B2B812ce51B1"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "attestationSigners": [
           "eth:0x311ac5F3a327C18E27eA544694e20AbD15CAa85d"
@@ -4655,6 +4669,7 @@
       "sinceBlock": 22277111,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "feeQuoter": "eth:0x93669Cf8EabE869687544De34B453063fb23Bb69",
           "permissionLessExecutionThresholdSeconds": 3600,
@@ -5180,6 +5195,7 @@
           "eth:0xC81962aA3B3C400B6Db904c0cb8bd646f69B8550",
           "eth:0x3b57Bf5E4418407B4adCC60039Ac8346D78861bE"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x9c6da8c065076f5ca88a1ec3e4efc7dcc16c6e0ec115257e40827c41a0455df5",
         "getChainId": 1,
@@ -5212,6 +5228,7 @@
       "sinceBlock": 21840612,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -6601,6 +6618,7 @@
       "sinceBlock": 22684465,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -6739,6 +6757,7 @@
           "eth:0x950CF96Cd15601265a2130F639Cc76De17A54493",
           "eth:0xD00ebf27Be58eD8961E2Ee5170b92f9793D8E128"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "config": {
           "summary": "Root: 2-of-4, signers=4",
@@ -6851,6 +6870,7 @@
       "sinceBlock": 22315266,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -7793,6 +7813,7 @@
           "eth:0x74ED145adb104CF0c742B7D7df60240CD6239005",
           "eth:0xe2d8761a2a87b06413e39D08C31b683cDD4dF4a4"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xb04c33dddacfa630d86c15cb24a2b67138dacf8c86cf62f7c4d68d5988006545",
         "getChainId": 1,
@@ -7831,6 +7852,7 @@
           "eth:0x95fC45c5eC3FF2893d38911B6bb25233257fa075",
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "config": {
           "summary": "Root: 1-of-7, signers=7",
@@ -8064,6 +8086,7 @@
       "sinceBlock": 21840679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8257,6 +8280,7 @@
       "sinceBlock": 22035134,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8411,6 +8435,7 @@
       "sinceBlock": 20834217,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8561,6 +8586,7 @@
       "sinceBlock": 20885988,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8666,6 +8692,7 @@
       "sinceBlock": 20741132,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8816,6 +8843,7 @@
       "sinceBlock": 22366234,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -8921,6 +8949,7 @@
       "sinceBlock": 22169046,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9209,6 +9238,7 @@
       "sinceBlock": 22333139,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9314,6 +9344,7 @@
       "sinceBlock": 22621688,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9464,6 +9495,7 @@
       "sinceBlock": 21375922,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9623,6 +9655,7 @@
       "sinceBlock": 22291861,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9738,6 +9771,7 @@
       "sinceBlock": 21369081,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9843,6 +9877,7 @@
       "sinceBlock": 21617740,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -9953,6 +9988,7 @@
       "sinceBlock": 23096402,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -10116,6 +10152,7 @@
           "eth:0x950CF96Cd15601265a2130F639Cc76De17A54493",
           "eth:0xD00ebf27Be58eD8961E2Ee5170b92f9793D8E128"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "config": {
           "summary": "Root: 2-of-4, signers=4",
@@ -34806,6 +34843,7 @@
             ["eth:0xF7a6D9D7Df917c072ac8987A820c58aA27A0e798"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 5,
         "attestationSigners": [
           "eth:0xB72F2Bb8AD7aDB4e40e3ACD8F34160B4991e7ADe"
@@ -34911,6 +34949,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "config": {
           "summary": "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7",
@@ -35124,6 +35163,7 @@
           "eth:0x95fC45c5eC3FF2893d38911B6bb25233257fa075",
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "config": {
           "summary": "Root: 1-of-7, signers=7",
@@ -35253,6 +35293,7 @@
       "sinceBlock": 25225129,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "allowedSenders": {},
         "allowlistAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getAllowedFinalityConfig": {
@@ -38446,6 +38487,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "config": {
           "summary": "Root: 1-of-2, childGroups=(1,2) | Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2",
@@ -38803,6 +38845,7 @@
       "sinceBlock": 22168532,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -38924,6 +38967,7 @@
             ["eth:0xa30C41865729C248067704d4DB9F38385Cbe1186"]
           ]
         ],
+        "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "admin": "eth:0xB7569E9eB64eaEd5C4166E510b4F6fF54ef42258",
         "attesterManager": "eth:0xc16b03F84563C1467017C9F7216F8ad6098dc95a",
@@ -38970,6 +39014,7 @@
       "sinceBlock": 20882014,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -39090,6 +39135,7 @@
       "sinceBlock": 21217780,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -39215,6 +39261,7 @@
       "sinceBlock": 21370032,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -39373,6 +39420,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 5,
         "config": {
           "summary": "Root: 2-of-2, childGroups=(1,2) | Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16",
@@ -39709,6 +39757,7 @@
       "sinceBlock": 22315457,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -39861,6 +39910,7 @@
           "eth:0x1F76cC0eF4605f57478f3044e703AF6B0C57A297",
           "eth:0x0AE4eeAFfDA174F84c84c22f03a28F3AAB02FbDC"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 3,
         "domainSeparator": "0x52934dcab32b330faa7170249124fa01754cafdee27a212bcf6eed29613d8864",
         "getChainId": 1,
@@ -39893,6 +39943,7 @@
       "sinceBlock": 22035201,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -40324,6 +40375,7 @@
       "sinceBlock": 21840906,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -46543,6 +46595,7 @@
           "eth:0x95fC45c5eC3FF2893d38911B6bb25233257fa075",
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "config": {
           "summary": "Root: 1-of-7, signers=7",
@@ -46666,6 +46719,7 @@
       "sinceBlock": 20833953,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -46869,6 +46923,7 @@
       "sinceBlock": 22026085,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -46979,6 +47034,7 @@
       "sinceBlock": 20876074,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -47094,6 +47150,7 @@
       "sinceBlock": 20867604,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -47204,6 +47261,7 @@
       "sinceBlock": 20736971,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -47664,6 +47722,7 @@
       "sinceBlock": 20834532,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -47769,6 +47828,7 @@
       "sinceBlock": 20913933,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -47913,6 +47973,7 @@
       "sinceBlock": 21217741,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -48032,6 +48093,7 @@
             ["eth:0x58bAC990b6BAaB92140bC0eFA849e7A0c50237bC"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "addressManager": "eth:0xD8192E257630394aBf289fb350482264aa700cB2",
         "hashUpdater": "eth:0x96cc15F1920E700c2fDC06546071BC44c6D62Ae2",
@@ -48083,6 +48145,7 @@
       "sinceBlock": 22146929,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -48203,6 +48266,7 @@
       "sinceBlock": 20886380,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -48375,6 +48439,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 2,
         "config": {
           "summary": "Root: 1-of-3, childGroups=(1,2,3) | Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2",
@@ -50000,6 +50065,7 @@
           "eth:0x950CF96Cd15601265a2130F639Cc76De17A54493",
           "eth:0xD00ebf27Be58eD8961E2Ee5170b92f9793D8E128"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "config": {
           "summary": "Root: 1-of-4, signers=4",
@@ -50117,6 +50183,7 @@
       "sinceBlock": 22423630,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -50222,6 +50289,7 @@
       "sinceBlock": 22441005,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -51706,6 +51774,7 @@
       "sinceBlock": 21845203,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -51848,6 +51917,7 @@
       "sinceBlock": 21840775,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -52084,6 +52154,7 @@
       "sinceBlock": 22647191,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -52209,6 +52280,7 @@
       "sinceBlock": 21230440,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -52356,6 +52428,7 @@
           "eth:0x06e5891D9b2Ee77740355A309BAF49caaB672f98",
           "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0x4b48316c8545b9cd2ebf3323a3bb90dbc01a898080a791d95fd4f02d8b0660c5",
         "getChainId": 1,
@@ -52408,6 +52481,7 @@
       "sinceBlock": 20979592,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -52558,6 +52632,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "config": {
           "summary": "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7",
@@ -52853,6 +52928,7 @@
       "sinceBlock": 20768518,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -52958,6 +53034,7 @@
       "sinceBlock": 20886510,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -53063,6 +53140,7 @@
       "sinceBlock": 21782497,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -53173,6 +53251,7 @@
       "sinceBlock": 21266943,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -53363,6 +53442,7 @@
       "sinceBlock": 21113425,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -53509,6 +53589,7 @@
           "eth:0xFc660abD73677bb4942f1bDDd1054a975D228d29",
           "eth:0xFccD1128fc823dD78e76240dc206a7A26494F271"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "config": {
           "summary": "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-18, parent=0, signers=18 | Group 3: 2-of-7, parent=0, signers=7",
@@ -54330,6 +54411,7 @@
       "sinceBlock": 22332302,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -54844,6 +54926,7 @@
       "sinceBlock": 20886598,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -54949,6 +55032,7 @@
       "sinceBlock": 21885925,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -55054,6 +55138,7 @@
       "sinceBlock": 20864800,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -55159,6 +55244,7 @@
       "sinceBlock": 22042751,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },
@@ -55346,6 +55432,7 @@
       "sinceBlock": 22424859,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "getDynamicConfig": {
           "priceRegistry": "eth:0x8c9b2Efb7c64C394119270bfecE7f54763b958Ad"
         },

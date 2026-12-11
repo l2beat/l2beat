@@ -23,6 +23,8 @@ export interface NavLink {
   shortTitle?: string
   href: string
   disabled?: boolean
+  /** The day it went live in production: marks it as new for 30 days. */
+  launchedOn?: `${number}-${number}-${number}`
   subLinks?: NavLink[]
   exactMatch?: boolean
 }

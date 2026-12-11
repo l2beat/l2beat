@@ -47,6 +47,7 @@ export const STATIC_PAGE_PATHS = [
   '/privacy/summary',
   '/audits/summary',
   '/privacy/archived',
+  '/privacy/bn254-flows',
   '/projects/ethereum',
   '/zk-catalog',
   '/governance',

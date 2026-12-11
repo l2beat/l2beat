@@ -5,14 +5,21 @@ import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapp
 import { ChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
-import { rangeToOption } from '~/components/core/chart/utils/rangeToOption'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import { useTRPC } from '~/trpc/React'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
-import { rangeToDays } from '~/utils/range/rangeToDays'
+import {
+  getFlowTotals,
+  getRangeLabel,
+  getTvlStats,
+} from '../../privacyChartStats'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
+import {
+  type PrivacyFlowsMetric,
+  PrivacyFlowsMetricControls,
+} from '../../project/components/PrivacyFlowsMetricControls'
 import type { PrivacyTvlBreakdownProject } from './PrivacyTvlBreakdownChart'
 import { PrivacyTvlBreakdownChart } from './PrivacyTvlBreakdownChart'
 
@@ -24,6 +31,7 @@ interface Props {
 export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
   const trpc = useTRPC()
   const [range, setRange] = useState<ChartRange>(defaultRange)
+  const [metric, setMetric] = useState<PrivacyFlowsMetric>('count')
   const projectIds = useMemo(() => projects.map((p) => p.id).sort(), [projects])
   const tvlProjects = useMemo(
     () => projects.filter((p) => p.hasTvl),
@@ -71,17 +79,34 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
   )
 
   const tvlStats = useMemo(() => getTvlStats(tvlData?.chart), [tvlData])
-  const flowsTotal = useMemo(
-    () => getFlowsTotal(flowsData?.chart, flowsData?.syncedUntil),
-    [flowsData],
+  const flowTotals = useMemo(
+    () => getFlowTotals(flowsData?.chart, flowsData?.syncedUntil, metric),
+    [flowsData, metric],
   )
 
-  const countsChart = (
+  const flowsChart = (
     <div className="flex flex-col gap-4">
       <ChartCardHeader
         title="Deposits and withdrawals"
-        value={flowsTotal !== undefined ? formatInteger(flowsTotal) : undefined}
-        valueLabel={getRangeLabels(flowsShownInput.range).past}
+        value={
+          flowTotals && (
+            <span className="flex flex-wrap gap-x-4 gap-y-2">
+              <FlowTotal
+                value={flowTotals.deposits}
+                label="deposits"
+                metric={metric}
+              />
+              <FlowTotal
+                value={flowTotals.withdrawals}
+                label="withdrawals"
+                metric={metric}
+              />
+            </span>
+          )
+        }
+        metaAccessory={
+          <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
+        }
         isLoading={isFlowsLoading}
         isPlaceholderData={isFlowsPlaceholderData}
         meta={
@@ -96,7 +121,7 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
         data={flowsData?.chart}
         syncedUntil={flowsData?.syncedUntil}
         isLoading={isFlowsLoading}
-        metric={'count'}
+        metric={metric}
         resolution={flowsResolution}
       />
     </div>
@@ -111,7 +136,7 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
             : undefined
         }
         change={tvlStats?.change}
-        rangeLabel={getRangeLabels(tvlShownInput.range).change}
+        rangeLabel={getRangeLabel(tvlShownInput.range)}
         isLoading={isTvlLoading}
         isPlaceholderData={isTvlPlaceholderData}
         meta={
@@ -140,71 +165,29 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
       </ChartControlsWrapper>
       <div className="grid grid-cols-2 gap-4 max-lg:hidden">
         <PrimaryCard>{tvlChart}</PrimaryCard>
-        <PrimaryCard>{countsChart}</PrimaryCard>
+        <PrimaryCard>{flowsChart}</PrimaryCard>
       </div>
-      <ChartTabs className="lg:hidden" charts={[tvlChart, countsChart]} />
+      <ChartTabs className="lg:hidden" charts={[tvlChart, flowsChart]} />
     </>
   )
 }
 
-/** How the headline figures name the range, e.g. "1y" and "past 1y". */
-function getRangeLabels(range: ChartRange) {
-  const [from, to] = range
-  // rangeToOption calls a Max range "custom" once its end falls on yesterday.
-  if (from === null) return { change: 'all time', past: 'all time' }
-  const option = rangeToOption(range, ['7d', '30d', '90d', '1y'])
-  if (option !== 'custom' && option !== 'max') {
-    return { change: option, past: `past ${option}` }
-  }
-  const days = rangeToDays([from, to])
-  return { change: `${days}d`, past: `over ${days}d` }
-}
-
-/**
- * The latest total across projects, and its change since the range's first
- * point. Projects index at different times, and a missing value cannot be told
- * apart from a zero balance, so both ends must hold every project with data:
- * a partial closing row would read as a drop, a partial opening one as growth.
- */
-function getTvlStats(
-  chart: [number, Record<string, number | null>][] | undefined,
-) {
-  if (!chart) return undefined
-  const projectsWithData = new Set(
-    chart.flatMap(([, values]) =>
-      Object.keys(values).filter((project) => values[project] !== null),
-    ),
-  )
-  const isComplete = (values: Record<string, number | null>) =>
-    [...projectsWithData].every((project) => values[project] !== null)
-  const sumRow = (values: Record<string, number | null>) =>
-    Object.values(values).reduce<number>((sum, value) => sum + (value ?? 0), 0)
-
-  const last = chart.findLast(([, values]) => isComplete(values))
-  if (projectsWithData.size === 0 || !last) return undefined
-  const total = sumRow(last[1])
-  const first = chart.find(([, values]) =>
-    Object.values(values).some((value) => value !== null),
-  )
-  const start = first && isComplete(first[1]) ? sumRow(first[1]) : 0
-  return { total, change: start > 0 ? total / start - 1 : undefined }
-}
-
-/**
- * Deposits plus withdrawals over the range. Periods after `syncedUntil` are
- * still being indexed, so counting them would understate the total.
- */
-function getFlowsTotal(
-  chart: [number, number | null, number | null, ...unknown[]][] | undefined,
-  syncedUntil: number | undefined,
-) {
-  const synced = chart?.filter(
-    ([timestamp]) => syncedUntil === undefined || timestamp <= syncedUntil,
-  )
-  if (!synced || synced.length === 0) return undefined
-  return synced.reduce(
-    (sum, [, deposits, withdrawals]) =>
-      sum + (deposits ?? 0) + (withdrawals ?? 0),
-    0,
+/** Smaller until the card has room for two full-size figures. */
+function FlowTotal({
+  value,
+  label,
+  metric,
+}: {
+  value: number
+  label: string
+  metric: PrivacyFlowsMetric
+}) {
+  return (
+    <span className="flex items-baseline gap-x-1.5 max-xl:text-heading-24">
+      {metric === 'count' ? formatInteger(value) : formatCurrency(value, 'usd')}
+      <span className="font-medium text-label-value-13 tracking-normal">
+        {label}
+      </span>
+    </span>
   )
 }

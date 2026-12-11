@@ -330,6 +330,7 @@
       "sinceBlock": 21946249,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 86400,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -480,6 +481,7 @@
       "sinceBlock": 23874891,
       "values": {
         "$immutable": true,
+        "$precompiles": ["ecrecover"],
         "cap": 500000000000000,
         "endTime": 1766671200,
         "getDepositStatus": 3,
@@ -577,6 +579,7 @@
           "eth:0xa4C9190ca82c4056FF9CDe6a070424E563BF1D95",
           "eth:0xa4BB3AdFA1bDc0f609eCae7A39eC58e9b2A373e0"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0x8b6e17ec93cff6d892ec0adb63fd447402dd4d283487d0058fd2f8f64fd781db",
         "getChainId": 1,
@@ -683,6 +686,7 @@
             ["eth:0x55400445e384393f9c1BE23e7E734e8d44Ed9fd9"]
           ]
         ],
+        "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "disputeGameFactory": "eth:0x8546840adF796875cD9AAcc5B3B048f6B2c9D563",
         "disputeGameFinalityDelaySeconds": 302400,
@@ -867,6 +871,7 @@
       "sinceBlock": 25044427,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
         "blobsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "childCount": 0,
         "children": [],
@@ -986,6 +991,7 @@
           "eth:0x28B73e18f31Fdb6F9B6EEF8c0050E9994684b9AD",
           "eth:0x0A383fF8387CF07315f476D1686E95b1a97adc97"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 6,
         "domainSeparator": "0xff9081f90d7012fd7fde5c4653904f96bdc0cccdca61f4961393df16b9a99724",
         "getChainId": 1,
@@ -1048,6 +1054,7 @@
       "sinceBlock": 24404410,
       "values": {
         "$immutable": true,
+        "$precompilesIncomplete": true,
         "certVersion": 3,
         "eigenDASignatureVerifier": "eth:0x870679E138bCdf293b7Ff14dD44b70FC97e12fc0",
         "eigenDAThresholdRegistry": "eth:0xdb4c89956eEa6F606135E7d366322F2bDE609F15",
@@ -1104,6 +1111,7 @@
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": ["eth:0x0A383fF8387CF07315f476D1686E95b1a97adc97"],
+        "$precompiles": ["ecrecover"],
         "$threshold": 1,
         "domainSeparator": "0xd704b4635af1e72153fe3833e415854cd1a100c966f945c10e403abd9df8be37",
         "getChainId": 1,
@@ -1253,6 +1261,7 @@
           "eth:0x0A383fF8387CF07315f476D1686E95b1a97adc97",
           "eth:0xC467b03AA487b5661DA1a72dee053c26152f8D90"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x58415cf5aa295ac69611a4039ecf71ad908c2381cc600541712c0a453021bce3",
         "getChainId": 1,
@@ -1298,6 +1307,7 @@
           "eth:0x0f4aDAD56724966285240D1b17Ee54e207786Dc6",
           "eth:0x28B73e18f31Fdb6F9B6EEF8c0050E9994684b9AD"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0x950924d73d356f13c1cc269f146338f8f165dd2f396e7e4939079b2d3a1c5e81",
         "getChainId": 1,

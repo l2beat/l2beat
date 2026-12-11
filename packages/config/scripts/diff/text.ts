@@ -1,5 +1,5 @@
 import { type Difference, diff } from '@l2beat/shared'
-import { formatJson } from '@l2beat/shared-pure'
+import { toPrettyJson } from '@l2beat/shared-pure'
 import { diffWordsWithSpace } from 'diff'
 import type { Project } from './types'
 
@@ -142,7 +142,7 @@ function wholeField(project: Project, field: string, value: unknown) {
   if (field === 'discoveryUpdates') {
     return discoveryUpdates(project).map((e) => discoveryUpdateLine('', e))
   }
-  return formatJson(value, { indentSize: 2, lineSize: 100 })
+  return toPrettyJson(value, { indentSize: 2, lineSize: 100 })
 }
 
 function fieldChanges(
@@ -294,7 +294,7 @@ function renderValueLine(prefix: string, path: string, value: unknown) {
   if (single.length < 120) {
     return [`${prefix} ${path}: ${single}`]
   }
-  const pretty = formatJson(value, { indentSize: 2, lineSize: 100 })
+  const pretty = toPrettyJson(value, { indentSize: 2, lineSize: 100 })
   return [`${prefix} ${path}:`, ...indent(pretty)]
 }
 

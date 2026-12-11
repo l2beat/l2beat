@@ -650,6 +650,7 @@
       "sinceBlock": 22116217,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x4c2d7bb17348241967b0276818329053",
         "CONTROL_ROOT_1": "0x7645843b52b258e94f99b1cf022d2e12",
@@ -677,6 +678,7 @@
       "sinceBlock": 23148334,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x41af18736dc9d7921c859fc95ac84da5",
         "CONTROL_ROOT_1": "0x561f8c992a424deb37ccdf4e19c0e7db",
@@ -817,6 +819,7 @@
       "sinceBlock": 22543063,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x61ee75ec4d335b47328b123e27894388",
         "CONTROL_ROOT_1": "0x60ee46c7447efe2120331cd433cb779b",
@@ -1154,6 +1157,7 @@
       "sinceBlock": 25938986,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation"],
         "challengePeriod": 12343,
         "KECCAK_TREE_DEPTH": 16,
         "MAX_LEAF_COUNT": 65535,
@@ -1927,6 +1931,7 @@
       "sinceBlock": 22834442,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x1b0da5b86dcff31a0242380356bf52ce",
         "CONTROL_ROOT_1": "0x29155a2c00cffdc6221a4fa325c13575",
@@ -1992,6 +1997,7 @@
           "eth:0xefCf0c8faFB425997870f845e26fC6cA6EE6dD5C",
           "eth:0xA0737fea60F0601A192E3d2c98865A883ab0bda2"
         ],
+        "$precompiles": ["ecrecover"],
         "$threshold": 4,
         "domainSeparator": "0xd13aae4320fc999ac2fee9682e98cbad2d45dbfd6a0c461b85455b30b3980418",
         "getChainId": 1,
@@ -2117,6 +2123,7 @@
       "sinceBlock": 25021679,
       "values": {
         "$immutable": true,
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
         "anchorStateRegistry": "eth:0xcA11bde05977b3631167028862bE2a173976CA11",
         "blobsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "childCount": 0,
@@ -2432,6 +2439,7 @@
       "sinceBlock": 20079238,
       "values": {
         "$immutable": true,
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
         "BN254_CONTROL_ID": "0x0eb6febcf06c5df079111be116f79bd8c7e85dc9448776ef9a59aaf2624ab551",
         "CONTROL_ROOT_0": "0x0e8ed4340930069162f5fbc957a016a5",
         "CONTROL_ROOT_1": "0x2e7edecb6fd9ca4733501ee430425d77",

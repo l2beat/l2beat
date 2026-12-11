@@ -21,7 +21,7 @@ export function SectionHeading({ title, description, size = 'lg' }: Props) {
         {title}
       </h2>
       {description && (
-        <p className="mt-2 max-w-2xl text-pretty text-paragraph-15 text-secondary md:text-paragraph-16">
+        <p className="mt-2 text-pretty text-paragraph-15 text-secondary md:text-paragraph-16">
           {description}
         </p>
       )}

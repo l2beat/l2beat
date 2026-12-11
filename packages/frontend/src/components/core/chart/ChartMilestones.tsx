@@ -6,6 +6,7 @@ import { useCanHover } from '~/hooks/useCanHover'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { ChevronIcon } from '~/icons/Chevron'
+import { DisclosureMilestoneIcon } from '~/icons/DisclosureMilestone'
 import { GeneralMilestoneIcon } from '~/icons/GeneralMilestone'
 import { IncidentMilestoneIcon } from '~/icons/IncidentMilestone'
 import { cn } from '~/utils/cn'
@@ -324,6 +325,8 @@ function SingleMilestoneIcon({
       return <GeneralMilestoneIcon className={className} />
     case 'incident':
       return <IncidentMilestoneIcon className={className} />
+    case 'disclosure':
+      return <DisclosureMilestoneIcon className={className} />
     default:
       assertUnreachable(milestone)
   }
