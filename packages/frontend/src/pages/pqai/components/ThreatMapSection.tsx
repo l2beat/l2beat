@@ -6,15 +6,15 @@ import { InlineProse } from './InlineProse'
 
 const TIER_STYLE: Record<
   ThreatTier,
-  { badge: 'error' | 'warning' | 'green'; border?: string; accent: string }
+  { badge?: 'error' | 'green'; badgeClass?: string; accent: string }
 > = {
   classical: {
     badge: 'error',
-    border: 'border border-negative',
+    badgeClass: 'border border-negative',
     accent: 'border-negative',
   },
   quantum: {
-    badge: 'warning',
+    badgeClass: 'border border-icon-warning bg-icon-warning/20 text-warning',
     accent: 'border-icon-warning',
   },
   safe: {
@@ -49,7 +49,7 @@ export function ThreatMapSection() {
                 <Badge
                   type={style.badge}
                   padding="regular"
-                  className={cn('uppercase', style.border)}
+                  className={cn('uppercase', style.badgeClass)}
                 >
                   {row.statusLabel}
                 </Badge>

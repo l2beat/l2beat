@@ -202,7 +202,7 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
               ]
             : [
                 badgeVariants({ size: 'small' }),
-                'border border-icon-warning/60 bg-warning/15 font-medium text-primary',
+                'border border-icon-warning bg-icon-warning/20 font-medium text-warning',
               ],
         )}
       >
