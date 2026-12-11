@@ -1,23 +1,18 @@
 {
   "generatedAt": "2026-12-11",
   "coverage": {
-    "fromBlock": 23973000,
-    "toBlock": 26600999,
-    "fromTimestamp": 1765256375,
-    "toTimestamp": 1796920127,
+    "fromBlock": 23980000,
+    "toBlock": 26607999,
+    "fromTimestamp": 1765341539,
+    "toTimestamp": 1797004451,
     "targetDays": 365,
     "complete": true
   },
   "transactions": {
-    "total": 775999215,
-    "withPreQuantum": 48704853
+    "total": 776412770,
+    "withPreQuantum": 48771062
   },
   "daily": [
-    {
-      "date": "2025-12-10",
-      "transactions": 1602340,
-      "withPreQuantum": 97591
-    },
     {
       "date": "2025-12-11",
       "transactions": 1611771,
@@ -1837,6 +1832,11 @@
       "date": "2026-12-09",
       "transactions": 2085995,
       "withPreQuantum": 162772
+    },
+    {
+      "date": "2026-12-10",
+      "transactions": 1998298,
+      "withPreQuantum": 160554
     }
   ]
 }
