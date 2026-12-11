@@ -10,6 +10,7 @@ import { BlockscoutClient } from './BlockscoutClient'
 import { EtherscanClient } from './EtherscanClient'
 import type {
   ContractSource,
+  ContractSourceOptions,
   ExplorerConfig,
   IEtherscanClient,
   Transaction,
@@ -17,8 +18,13 @@ import type {
 import { RoutescanClient } from './RoutescanClient'
 import { SourcifyClient } from './SourcifyClient'
 
+interface RankedClient {
+  explorer: string
+  client: IEtherscanClient
+}
+
 export class CombiningEtherscanClient implements IEtherscanClient {
-  private clients: IEtherscanClient[]
+  private clients: RankedClient[]
 
   constructor(
     httpClient: HttpClient,
@@ -27,57 +33,16 @@ export class CombiningEtherscanClient implements IEtherscanClient {
   ) {
     assert(configs.length > 0, 'We need at least one explorer configured')
 
-    this.clients = configs.map((config) => {
-      switch (config.type) {
-        case 'etherscan-v1': {
-          return EtherscanClient.createForDiscovery(
-            httpClient,
-            logger,
-            config.url,
-            config.apiKey,
-            config.unsupported,
-          )
-        }
-        case 'etherscan': {
-          return EtherscanClient.createForDiscovery(
-            httpClient,
-            logger,
-            config.url,
-            config.apiKey,
-            config.unsupported,
-            { chainId: config.chainId.toString() },
-          )
-        }
-        case 'routescan': {
-          return RoutescanClient.createForDiscovery(
-            httpClient,
-            logger,
-            config.url,
-            '',
-            config.unsupported,
-          )
-        }
-        case 'blockscout': {
-          return new BlockscoutClient(
-            httpClient,
-            config.url,
-            config.unsupported,
-          )
-        }
-        case 'sourcify': {
-          return new SourcifyClient(httpClient, config.chainId, config.url)
-        }
-        default: {
-          throw new Error('Unknown explorer type')
-        }
-      }
-    })
+    this.clients = configs.map((config) => ({
+      explorer: getExplorerId(config),
+      client: createClient(httpClient, config, logger),
+    }))
   }
 
   private async tryClients<T>(
     fn: (client: IEtherscanClient) => Promise<T | undefined>,
   ): Promise<T | undefined> {
-    for (const client of this.clients) {
+    for (const { client } of this.clients) {
       try {
         const result = await fn(client)
         if (result !== undefined) {
@@ -107,21 +72,30 @@ export class CombiningEtherscanClient implements IEtherscanClient {
   }
 
   async getContractSource(address: EthereumAddress): Promise<ContractSource> {
-    let lastUnverified: ContractSource | undefined
-    for (const client of this.clients) {
-      try {
-        const source = await client.getContractSource(address)
-        if (source.isVerified) {
-          return source
-        }
-        lastUnverified = source
-      } catch {}
+    const source = await findSource(this.clients, address)
+    if (source === undefined) {
+      throw new Error('No client could fetch contract source')
     }
+    return source
+  }
 
-    if (lastUnverified !== undefined) {
-      return lastUnverified
-    }
-    throw new Error('No client could fetch contract source')
+  // A source cached from a fallback explorer goes stale once a preferred
+  // explorer verifies the contract. A source cached before explorers were
+  // recorded ranks last, and one from an explorer no longer configured ranks
+  // below every configured explorer.
+  async getContractSourceRankedAbove(
+    address: EthereumAddress,
+    explorer: string | undefined,
+  ): Promise<ContractSource | undefined> {
+    const rank =
+      explorer === undefined
+        ? this.clients.length - 1
+        : this.clients.findIndex((c) => c.explorer === explorer)
+    const preferred = rank === -1 ? this.clients : this.clients.slice(0, rank)
+    // The caller already holds a source, so an explorer that is down gets one
+    // try instead of minutes of retries, and the next run asks again.
+    const source = await findSource(preferred, address, { maxAttempts: 1 })
+    return source?.isVerified ? source : undefined
   }
 
   getContractDeploymentTx(
@@ -143,5 +117,75 @@ export class CombiningEtherscanClient implements IEtherscanClient {
     return this.tryClientsOrThrow('recent outgoing txs', (c) =>
       c.getAtMost10RecentOutgoingTxs(address, blockNumber),
     )
+  }
+}
+
+async function findSource(
+  rankedClients: RankedClient[],
+  address: EthereumAddress,
+  options?: ContractSourceOptions,
+): Promise<ContractSource | undefined> {
+  let lastUnverified: ContractSource | undefined
+  for (const { explorer, client } of rankedClients) {
+    try {
+      const source = await client.getContractSource(address, options)
+      if (source.isVerified) {
+        return { ...source, explorer }
+      }
+      lastUnverified = source
+    } catch {}
+  }
+  return lastUnverified
+}
+
+function getExplorerId(config: ExplorerConfig): string {
+  return config.type === 'sourcify'
+    ? `sourcify:${config.url ?? 'default'}`
+    : `${config.type}:${config.url}`
+}
+
+function createClient(
+  httpClient: HttpClient,
+  config: ExplorerConfig,
+  logger: Logger,
+): IEtherscanClient {
+  switch (config.type) {
+    case 'etherscan-v1': {
+      return EtherscanClient.createForDiscovery(
+        httpClient,
+        logger,
+        config.url,
+        config.apiKey,
+        config.unsupported,
+      )
+    }
+    case 'etherscan': {
+      return EtherscanClient.createForDiscovery(
+        httpClient,
+        logger,
+        config.url,
+        config.apiKey,
+        config.unsupported,
+        { chainId: config.chainId.toString() },
+      )
+    }
+    case 'routescan': {
+      return RoutescanClient.createForDiscovery(
+        httpClient,
+        logger,
+        config.url,
+        '',
+        config.unsupported,
+      )
+    }
+    case 'blockscout': {
+      return new BlockscoutClient(httpClient, config.url, config.unsupported)
+    }
+    case 'sourcify': {
+      return new SourcifyClient(httpClient, config.chainId, config.url)
+    }
+    default: {
+      throw new Error('Unknown explorer type')
+    }
   }
 }

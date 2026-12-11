@@ -13,10 +13,8 @@ import type {
   UnixTime,
 } from '@l2beat/shared-pure'
 import type { providers, utils } from 'ethers'
-import type {
-  ContractSource,
-  IEtherscanClient,
-} from '../../utils/IEtherscanClient'
+import type { CombiningEtherscanClient } from '../../utils/CombiningEtherscanClient'
+import type { ContractSource } from '../../utils/IEtherscanClient'
 import type { DebugTransactionCallResponse } from './DebugTransactionTrace'
 import type { IStatelessProvider } from './IStatelessProvider'
 
@@ -30,7 +28,7 @@ export interface ContractDeployment {
 export interface RawProviders {
   baseProvider: providers.JsonRpcProvider
   eventProvider: providers.JsonRpcProvider
-  etherscanClient: IEtherscanClient
+  etherscanClient: CombiningEtherscanClient
   coingeckoClient: CoingeckoClient
   celestiaApiClient?: CelestiaApiClient
   blobClient?: BlobClient
