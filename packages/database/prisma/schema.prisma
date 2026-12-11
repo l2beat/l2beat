@@ -395,12 +395,16 @@ model EthereumStakingDaily {
   builderBlockCount Int
 }
 
-/// ETH in existence as each UTC day starts, from CoinGecko: its market cap over its price.
+/// ETH in existence as each UTC day starts, computed: ultrasound.money's supply on the first day (SUPPLY_ANCHOR in EthereumSupplyIndexer), plus issuance and less burn since. A row also keeps the previous day's flows.
 model EthereumSupplyDaily {
   /// Start of the day.
-  timestamp DateTime @id @db.Timestamp(6)
+  timestamp           DateTime @id @db.Timestamp(6)
   /// In ETH; a known supply on the first day, plus issuance and less burn since.
-  supply    Float
+  supply              Float
+  /// What validators earned over the previous day, net of penalties, in ETH: the change in their balances and pending deposits, plus withdrawals, less the deposits credited (from EthereumStakingDaily). Null on the anchor row.
+  previousDayIssuance Float?
+  /// Base fees plus blob fees burned in the previous day's blocks, in ETH, from Dune's ethereum.blocks. Null on the anchor row.
+  previousDayBurn     Float?
 }
 
 model TokenMetadata {
