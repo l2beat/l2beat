@@ -98,6 +98,43 @@ describe(ApiServer.name, () => {
     )
   })
 
+  it('does not log successful health checks', async () => {
+    const logger = mockLogger()
+    const router = new Router()
+    router.get('/other', (ctx) => {
+      ctx.body = 'OK'
+    })
+    const url = await listen(logger, router)
+
+    expect((await fetch(`${url}/health`)).status).toEqual(200)
+    expect((await fetch(`${url}/other`)).status).toEqual(200)
+    await waitForResponseLog(logger, '/other')
+
+    expect(logger.info).toHaveBeenCalledWith({
+      type: 'request',
+      method: 'GET',
+      url: '/other',
+    })
+    expect(loggedEntries(logger).map((e) => e.url)).not.toInclude('/health')
+  })
+
+  it('logs failed health checks', async () => {
+    const logger = mockLogger()
+    const url = await listen(logger, new Router())
+
+    const response = await fetch(`${url}/health`, { method: 'POST' })
+    expect(response.status).toEqual(405)
+    await waitForResponseLog(logger, '/health')
+
+    expect(logger.info).toHaveBeenOnlyCalledWith({
+      type: 'response',
+      status: 405,
+      timeMs: expect.a(Number),
+      method: 'POST',
+      url: '/health',
+    })
+  })
+
   async function listen(logger: Logger, router: Router) {
     const apiServer = new ApiServer(0, logger, [router])
     const listening = createServer(apiServer.getNodeCallback())
@@ -115,6 +152,27 @@ function mockLogger() {
     error: mockFn().returns(undefined),
   })
   return logger
+}
+
+function loggedEntries(logger: ReturnType<typeof mockLogger>) {
+  return logger.info.calls.map(
+    (call) => call.args[0] as { type?: string; url?: string },
+  )
+}
+
+async function waitForResponseLog(
+  logger: ReturnType<typeof mockLogger>,
+  url: string,
+) {
+  const deadline = Date.now() + 1000
+  while (
+    !loggedEntries(logger).some((e) => e.type === 'response' && e.url === url)
+  ) {
+    if (Date.now() > deadline) {
+      throw new Error('No response log', { cause: { url } })
+    }
+    await new Promise((resolve) => setImmediate(resolve))
+  }
 }
 
 function upstreamReset() {

@@ -7,7 +7,11 @@ export function createApiLogger(logger: Logger): Middleware {
     // biome-ignore lint/suspicious/noExplicitAny: generic type
     const start: number = ctx[key as any]?.getTime?.() ?? Date.now()
 
-    logger.info({ type: 'request', method: ctx.method, url: ctx.originalUrl })
+    // Health checks are logged only when they fail
+    const isHealthCheck = ctx.path === '/health'
+    if (!isHealthCheck) {
+      logger.info({ type: 'request', method: ctx.method, url: ctx.originalUrl })
+    }
 
     await next()
 
@@ -18,6 +22,10 @@ export function createApiLogger(logger: Logger): Middleware {
       res.removeListener('close', done)
 
       const timeMs = Date.now() - start
+
+      if (isHealthCheck && ctx.status >= 200 && ctx.status < 300) {
+        return
+      }
 
       logger.info({
         type: 'response',
