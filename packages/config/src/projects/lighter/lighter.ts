@@ -224,7 +224,8 @@ export const lighter: ScalingProject = {
         usersHave7DaysToExit: false,
         usersCanExitWithoutCooperation: false,
         securityCouncilProperlySetUp: false,
-        noRedTrustedSetups: true,
+        // the BLS12-381 KZG setup extends Filecoin's phase 1 with a single contribution by Lighter
+        noRedTrustedSetups: false,
         programHashesReproducible: null,
         proverSourcePublished: true,
         verifierContractsReproducible: false,
@@ -337,15 +338,19 @@ export const lighter: ScalingProject = {
       {
         title: 'Verification Keys Generation',
         description:
-          'Lighter wraps its validity proof into a Plonk-based proof system which requires a trusted setup. The verification keys are hardcoded in the verifier contract on-chain. Lighter prover repo contains a [script](https://github.com/elliottech/lighter-prover/blob/main/build_circuits.sh) that regenerates circuits and verification keys.',
+          "Lighter wraps its validity proof into a Plonk proof over BLS12-381, which requires a trusted setup. Its KZG setup extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter itself, without a public call to participate. The verification keys are hardcoded in the verifier contract on-chain. Lighter prover repo contains a [script](https://github.com/elliottech/lighter-prover/blob/main/build_circuits.sh) that regenerates circuits and verification keys.",
         references: [
           {
+            title: 'Lighter KZG setup ceremony',
+            url: 'https://github.com/elliottech/lighter-prover/tree/main/gnark-plonky2-verifier/trusted_setup/ceremony',
+          },
+          {
             title: 'ZK Lighter verifier verification keys',
-            url: 'https://etherscan.io/address/0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B#code#F1#L54',
+            url: 'https://etherscan.io/address/0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C#code#F1#L68',
           },
           {
             title: 'Desert verifier verification keys',
-            url: 'https://etherscan.io/address/0xEC6B495B02F506FD3027E9235465f3d163C06FDc#code#F1#L55',
+            url: 'https://etherscan.io/address/0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C#code#F1#L59',
           },
         ],
       },
@@ -366,6 +371,14 @@ export const lighter: ScalingProject = {
     ...discovery.getDiscoveredPermissions(),
   },
   milestones: [
+    {
+      title: 'Proofs move to BLS12-381 with own trusted setup',
+      url: 'https://etherscan.io/tx/0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b',
+      date: '2026-12-10T00:00:00Z',
+      description:
+        "Proofs wrapped over BLS12-381; trusted setup extends Filecoin's with one Lighter contribution.",
+      type: 'general',
+    },
     {
       title: 'Security Council redirects stolen withdrawals',
       url: 'https://etherscan.io/tx/0x68d0fc6274acbbacdac97074e05dd7cde056dcfb798a96fe93768d38b738b290',
