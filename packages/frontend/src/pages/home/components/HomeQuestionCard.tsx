@@ -1,9 +1,4 @@
-import { useState } from 'react'
 import { externalLinks } from '~/consts/externalLinks'
-import { useCopyToClipboard } from '~/hooks/useCopyToClipboard'
-import { useTimeout } from '~/hooks/useTimeout'
-import { CheckIcon } from '~/icons/Check'
-import { CopyIcon } from '~/icons/Copy'
 import { CustomLinkIcon } from '~/icons/Outlink'
 import { cn } from '~/utils/cn'
 import { HOME_BUTTON_CLASS, HOME_TEXT } from '../homeStyles'
@@ -14,7 +9,7 @@ const CONTACT_EMAIL = 'hello@ethbeat.org'
 
 /**
  * The page's close: public questions go to the forum (two thirds), anything
- * else to our email (one third), copied on click. Side by side from md, a divider between them.
+ * else to our email (one third). Side by side from md, a divider between them.
  */
 export function HomeQuestionCard({ className }: { className?: string }) {
   return (
@@ -45,35 +40,11 @@ export function HomeQuestionCard({ className }: { className?: string }) {
         description="Comment on an assessment, propose a collaboration, or just say hello."
         className="border-divider max-md:border-t max-md:pt-6 md:border-l md:pl-8"
       >
-        <CopyEmailButton />
+        <a href={`mailto:${CONTACT_EMAIL}`} className={HOME_BUTTON_CLASS}>
+          {CONTACT_EMAIL}
+        </a>
       </QuestionPart>
     </HomeCard>
-  )
-}
-
-/** The address, copied on click, with a check for a moment after. */
-function CopyEmailButton() {
-  const copy = useCopyToClipboard()
-  const [copied, setCopied] = useState(false)
-  useTimeout(() => setCopied(false), copied ? 1400 : null)
-
-  return (
-    <button
-      type="button"
-      onClick={() => void copy(CONTACT_EMAIL).then(setCopied)}
-      aria-label={`Copy ${CONTACT_EMAIL}`}
-      className={HOME_BUTTON_CLASS}
-    >
-      {CONTACT_EMAIL}
-      {copied ? (
-        <CheckIcon className="size-3.5" strokeWidth={2} />
-      ) : (
-        <CopyIcon className="size-3 fill-current" />
-      )}
-      <span className="sr-only" aria-live="polite">
-        {copied ? 'Copied' : ''}
-      </span>
-    </button>
   )
 }
 
