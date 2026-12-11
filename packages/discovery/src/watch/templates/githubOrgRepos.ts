@@ -1,4 +1,4 @@
-import type { json } from '@l2beat/shared-pure'
+import { assert, type json } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type { WatchTemplate } from '../WatchTemplate'
 import { sortDeep } from '../watchedValue'
@@ -37,6 +37,8 @@ export const githubOrgRepos: WatchTemplate<typeof Params> = {
         .array(GithubRepo)
         .validate(await fetchGithubJson(context, url))
       for (const repo of repos) {
+        // Assigning it would set the object's prototype instead of a key.
+        assert(repo.name !== '__proto__', 'Watched key named __proto__')
         result[repo.name] = { archived: repo.archived, fork: repo.fork }
       }
       if (repos.length < PER_PAGE) {

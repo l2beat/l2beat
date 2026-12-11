@@ -39,6 +39,32 @@ describe(httpResource.name, () => {
     })
   })
 
+  it('cancels the body when only headers are kept', async () => {
+    let cancelled = false
+    const body = new ReadableStream(
+      {
+        pull() {
+          throw new Error('Body read')
+        },
+        cancel() {
+          cancelled = true
+        },
+      },
+      { highWaterMark: 0 },
+    )
+    const fetchRaw = mockFn().resolvesTo(
+      new Response(body, { headers: { etag: '"e1"' } }),
+    )
+    const http = mockObject<HttpClient>({ fetchRaw })
+    const result = await httpResource.fetch(
+      { url: 'https://app.example.com', headers: ['etag'] },
+      { http },
+    )
+
+    expect(result).toEqual({ headers: { etag: '"e1"' } })
+    expect(cancelled).toEqual(true)
+  })
+
   it('throws when an extract finds no match', async () => {
     await expect(
       httpResource.fetch(

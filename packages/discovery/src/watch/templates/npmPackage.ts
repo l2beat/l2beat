@@ -23,7 +23,7 @@ export const npmPackage: WatchTemplate<typeof Params> = {
   name: 'npmPackage',
   params: Params,
   async fetch(params, context) {
-    const url = `https://registry.npmjs.org/${params.name.replace('/', '%2F')}/latest`
+    const url = `https://registry.npmjs.org/${encodeURIComponent(params.name)}/latest`
     const manifest = NpmManifest.validate(
       await context.http.fetch(url, {
         headers: { accept: 'application/json' },
