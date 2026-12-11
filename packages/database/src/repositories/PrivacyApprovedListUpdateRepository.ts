@@ -5,8 +5,8 @@ import type { PrivacyApprovedListUpdate } from '../kysely/generated/types'
 
 /**
  * - verified: the file the CID names rebuilds the root posted with it
- * - unavailable: no gateway could find the file
- * - mismatch: the file is not a list or rebuilds another root
+ * - unavailable: no gateway had the file, or it was too large to read
+ * - mismatch: the CID names no list, or one that rebuilds another root
  */
 export type PrivacyApprovedListStatus = 'verified' | 'unavailable' | 'mismatch'
 
