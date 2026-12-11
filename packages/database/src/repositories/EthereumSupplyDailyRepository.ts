@@ -9,6 +9,10 @@ export interface EthereumSupplyDailyRecord {
   timestamp: UnixTime
   /** In ETH; a known supply on the first day, plus issuance and less burn since. */
   supply: number
+  /** In ETH; null on the anchor. */
+  previousDayIssuance: number | null
+  /** In ETH; null on the anchor. */
+  previousDayBurn: number | null
 }
 
 function toRecord(
@@ -17,6 +21,8 @@ function toRecord(
   return {
     timestamp: UnixTime.fromDate(row.timestamp),
     supply: row.supply,
+    previousDayIssuance: row.previousDayIssuance,
+    previousDayBurn: row.previousDayBurn,
   }
 }
 
@@ -26,6 +32,8 @@ function toRow(
   return {
     timestamp: UnixTime.toDate(record.timestamp),
     supply: record.supply,
+    previousDayIssuance: record.previousDayIssuance,
+    previousDayBurn: record.previousDayBurn,
   }
 }
 
@@ -41,6 +49,8 @@ export class EthereumSupplyDailyRepository extends BaseRepository {
         .onConflict((cb) =>
           cb.column('timestamp').doUpdateSet((eb) => ({
             supply: eb.ref('excluded.supply'),
+            previousDayIssuance: eb.ref('excluded.previousDayIssuance'),
+            previousDayBurn: eb.ref('excluded.previousDayBurn'),
           })),
         )
         .execute()
