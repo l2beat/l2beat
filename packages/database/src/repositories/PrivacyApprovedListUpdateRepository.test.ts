@@ -109,31 +109,6 @@ describeDatabase(PrivacyApprovedListUpdateRepository.name, (db) => {
   )
 
   describe(
-    PrivacyApprovedListUpdateRepository.prototype.deleteByConfigInTimeRange
-      .name,
-    () => {
-      it('deletes only matching configuration records in the inclusive range', async () => {
-        const records = [
-          update(0),
-          update(1),
-          update(2),
-          update(1, { configurationId: CONFIG_B }),
-        ]
-        await repository.upsertMany(records)
-
-        expect(
-          await repository.deleteByConfigInTimeRange(CONFIG_A, day(1), day(2)),
-        ).toEqual(2)
-
-        expect(await repository.getAll()).toEqualUnsorted([
-          records[0]!,
-          records[3]!,
-        ])
-      })
-    },
-  )
-
-  describe(
     PrivacyApprovedListUpdateRepository.prototype.deleteByConfigIds.name,
     () => {
       it('deletes records for the requested configurations', async () => {

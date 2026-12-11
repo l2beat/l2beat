@@ -4,8 +4,8 @@ import { BaseRepository } from '../BaseRepository'
 import type { PrivacyApprovedListUpdate } from '../kysely/generated/types'
 
 /**
- * - verified: the list file rebuilds the root posted with it
- * - unavailable: no gateway served the file
+ * - verified: the file the CID names rebuilds the root posted with it
+ * - unavailable: no gateway could find the file
  * - mismatch: the file is not a list or rebuilds another root
  */
 export type PrivacyApprovedListStatus = 'verified' | 'unavailable' | 'mismatch'
@@ -14,6 +14,9 @@ export type PrivacyApprovedListStatus = 'verified' | 'unavailable' | 'mismatch'
  * A list an association set provider posted, stored as its difference to the
  * last verified list. Leaves are 32-byte hex strings. Only a verified list
  * has a difference: the others have no entries and empty leaf arrays.
+ *
+ * A row builds on all the rows before it, so the rows of a configuration are
+ * deleted together and never by time range.
  */
 export interface PrivacyApprovedListUpdateRecord {
   configurationId: string
@@ -40,11 +43,6 @@ export interface PrivacyApprovedListUpdateRecord {
 export type PrivacyApprovedListUpdateSummaryRecord = Omit<
   PrivacyApprovedListUpdateRecord,
   'added'
->
-
-export type PrivacyApprovedListDiffRecord = Pick<
-  PrivacyApprovedListUpdateRecord,
-  'added' | 'removed'
 >
 
 const SUMMARY_COLUMNS = [
@@ -163,7 +161,7 @@ export class PrivacyApprovedListUpdateRepository extends BaseRepository {
   async getDiffsBefore(
     configurationId: string,
     toExclusive: UnixTime,
-  ): Promise<PrivacyApprovedListDiffRecord[]> {
+  ): Promise<Pick<PrivacyApprovedListUpdateRecord, 'added' | 'removed'>[]> {
     return await this.db
       .selectFrom('PrivacyApprovedListUpdate')
       .select(['added', 'removed'])
@@ -174,21 +172,6 @@ export class PrivacyApprovedListUpdateRepository extends BaseRepository {
       .orderBy('blockNumber', 'asc')
       .orderBy('logIndex', 'asc')
       .execute()
-  }
-
-  async deleteByConfigInTimeRange(
-    configurationId: string,
-    fromInclusive: UnixTime,
-    toInclusive: UnixTime,
-  ): Promise<number> {
-    const result = await this.db
-      .deleteFrom('PrivacyApprovedListUpdate')
-      .where('configurationId', '=', configurationId)
-      .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
-      .where('timestamp', '<=', UnixTime.toDate(toInclusive))
-      .executeTakeFirst()
-
-    return Number(result.numDeletedRows)
   }
 
   async deleteByConfigIds(configurationIds: string[]): Promise<number> {
