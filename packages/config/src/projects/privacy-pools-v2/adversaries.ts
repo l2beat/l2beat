@@ -246,15 +246,15 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
   },
   advice: [
     {
-      name: 'Load',
-      text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
-      against: ['privilegedInsider'],
-      outside: true,
-    },
-    {
       name: 'Set up',
       text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.`,
       against: ['networkObserver', 'privilegedInsider'],
+      outside: true,
+    },
+    {
+      name: 'Load',
+      text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+      against: ['privilegedInsider'],
       outside: true,
     },
     {
@@ -272,12 +272,6 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
       text: A.wait,
       against: ['chainAnalyst'],
       randomWait: true,
-    },
-    {
-      name: 'Check',
-      text: "Before withdrawing, find the ASPRegistry's latest root and open the list it names on IPFS. Withdraw only if the list holds many deposits.",
-      against: ['privilegedInsider'],
-      outside: true,
     },
     {
       name: 'Withdraw',
