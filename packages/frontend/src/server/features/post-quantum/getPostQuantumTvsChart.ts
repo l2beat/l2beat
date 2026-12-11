@@ -87,6 +87,7 @@ export function buildPostQuantumTvsChart(
 
   const resolution = rangeToResolution(range)
   const totals = new Map<number, number>()
+  const presentByTimestamp = new Map<number, Set<string>>()
   const firstTsByProject = new Map<string, number>()
   const lastTsByProject = new Map<string, number>()
   let minTimestamp = Number.POSITIVE_INFINITY
@@ -97,6 +98,13 @@ export function buildPostQuantumTvsChart(
       record.timestamp,
       (totals.get(record.timestamp) ?? 0) + record.value,
     )
+    let present = presentByTimestamp.get(record.timestamp)
+    if (!present) {
+      present = new Set()
+      presentByTimestamp.set(record.timestamp, present)
+    }
+    present.add(record.projectId)
+
     minTimestamp = Math.min(minTimestamp, record.timestamp)
     maxRecordTimestamp = Math.max(maxRecordTimestamp, record.timestamp)
 
@@ -113,10 +121,14 @@ export function buildPostQuantumTvsChart(
   const activeLastTimestamps: number[] = []
   for (const project of projects) {
     if (project.untilTimestamp !== undefined) continue
+    if (project.sinceTimestamp > range[1]) continue
     const lastTs = lastTsByProject.get(project.projectId)
-    if (lastTs !== undefined) {
-      activeLastTimestamps.push(lastTs)
+    if (lastTs === undefined) {
+      // An active affected project returned no rows in this window, so no
+      // summed total can be published as complete.
+      return { chart: [], syncedUntil: undefined }
     }
+    activeLastTimestamps.push(lastTs)
   }
 
   const rangeEnd = Math.min(range[1], UnixTime.toStartOf(now, 'hour'))
@@ -138,6 +150,16 @@ export function buildPostQuantumTvsChart(
     resolution,
     { addTarget: true },
   )
+  // Keep the latest complete snapshot in the series even if a lagging project
+  // splits `syncedUntil` from `endTimestamp` on daily/6h resolution.
+  if (
+    syncedUntil >= minTimestamp &&
+    syncedUntil <= endTimestamp &&
+    !timestamps.includes(UnixTime(syncedUntil))
+  ) {
+    timestamps.push(UnixTime(syncedUntil))
+    timestamps.sort((a, b) => a - b)
+  }
 
   const projectsWithRecords = projects.filter((p) =>
     firstTsByProject.has(p.projectId),
@@ -148,19 +170,25 @@ export function buildPostQuantumTvsChart(
       if (timestamp > syncedUntil) {
         return [timestamp, null]
       }
-      const value = totals.get(timestamp)
-      if (value !== undefined) {
-        return [timestamp, value]
-      }
-      const anyExpected = projectsWithRecords.some((p) => {
-        const first = firstTsByProject.get(p.projectId)
-        return (
+      const present = presentByTimestamp.get(timestamp)
+      let anyExpected = false
+      for (const project of projectsWithRecords) {
+        const first = firstTsByProject.get(project.projectId)
+        const expected =
           first !== undefined &&
           timestamp >= first &&
-          (p.untilTimestamp === undefined || timestamp <= p.untilTimestamp)
-        )
-      })
-      return [timestamp, anyExpected ? null : 0]
+          (project.untilTimestamp === undefined ||
+            timestamp <= project.untilTimestamp)
+        if (!expected) continue
+        anyExpected = true
+        if (!present?.has(project.projectId)) {
+          return [timestamp, null]
+        }
+      }
+      if (!anyExpected) {
+        return [timestamp, 0]
+      }
+      return [timestamp, totals.get(timestamp) ?? null]
     }),
     syncedUntil,
   }

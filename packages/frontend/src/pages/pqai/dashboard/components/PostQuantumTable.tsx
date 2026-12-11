@@ -133,9 +133,9 @@ const columns = [
   }),
 ]
 
-const ThreatLinkClickContext = createContext<(() => void) | undefined>(
-  undefined,
-)
+const ThreatLinkClickContext = createContext<
+  ((threatId: string) => void) | undefined
+>(undefined)
 
 export function PostQuantumTable({
   entries,
@@ -144,7 +144,7 @@ export function PostQuantumTable({
 }: {
   entries: PostQuantumEntry[]
   stickyHeader?: boolean
-  onThreatLinkClick?: () => void
+  onThreatLinkClick?: (threatId: string) => void
 }) {
   const table = useTable('PostQuantumTable', {
     data: entries,
@@ -225,7 +225,24 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
         )}
       >
         {threatRow ? (
-          <a href={`#${threatRow}`} onClick={onThreatLinkClick}>
+          <a
+            href={`#${threatRow}`}
+            onClick={
+              onThreatLinkClick
+                ? (event) => {
+                    // Defer until TooltipTrigger's touch handler runs so a
+                    // first-tap tooltip open (`preventDefault()`) does not
+                    // close a parent drawer.
+                    const nativeEvent = event.nativeEvent
+                    queueMicrotask(() => {
+                      if (!nativeEvent.defaultPrevented) {
+                        onThreatLinkClick(threatRow)
+                      }
+                    })
+                  }
+                : undefined
+            }
+          >
             {label}
           </a>
         ) : (

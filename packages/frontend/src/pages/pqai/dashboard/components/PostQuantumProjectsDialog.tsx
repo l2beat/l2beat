@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { CountBadge } from '~/components/badge/CountBadge'
 import {
   Dialog,
@@ -40,10 +40,34 @@ export function PostQuantumProjectsDialog({
   const breakpoint = useBreakpoint()
   const resetFilters = useTableFilterReset()
   const [query, setQuery] = useState('')
+  const pendingThreatIdRef = useRef<string | null>(null)
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open)
     if (!open) setQuery('')
+  }
+
+  const handleThreatLinkClick = (threatId: string) => {
+    pendingThreatIdRef.current = threatId
+    handleOpenChange(false)
+  }
+
+  const handleCloseAutoFocus = (event: Event) => {
+    const threatId = pendingThreatIdRef.current
+    pendingThreatIdRef.current = null
+    if (threatId) {
+      event.preventDefault()
+      const target = document.getElementById(threatId)
+      if (target) {
+        if (!target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1')
+        }
+        target.focus({ preventScroll: true })
+        target.scrollIntoView({ block: 'start' })
+      }
+      return
+    }
+    onCloseAutoFocus(event)
   }
 
   const handleResetAll = () => {
@@ -117,7 +141,7 @@ export function PostQuantumProjectsDialog({
         <PostQuantumTable
           entries={visibleEntries}
           stickyHeader={false}
-          onThreatLinkClick={() => handleOpenChange(false)}
+          onThreatLinkClick={handleThreatLinkClick}
         />
       )}
     </TooltipsInPortal>
@@ -128,7 +152,7 @@ export function PostQuantumProjectsDialog({
       <Drawer open={isOpen} onOpenChange={handleOpenChange}>
         <DrawerContent
           contentClassName="pb-0"
-          onCloseAutoFocus={onCloseAutoFocus}
+          onCloseAutoFocus={handleCloseAutoFocus}
         >
           <DrawerTitle className="mb-2 flex items-center gap-2 text-xl">
             Affected projects
@@ -145,7 +169,7 @@ export function PostQuantumProjectsDialog({
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
         aria-describedby={undefined}
-        onCloseAutoFocus={onCloseAutoFocus}
+        onCloseAutoFocus={handleCloseAutoFocus}
         className="primary-card flex h-[min(820px,88dvh)] w-[1120px] max-w-[calc(100vw-2rem)] flex-col gap-0 overflow-hidden bg-surface-primary px-0 pt-0 pb-0"
       >
         <DialogClose className="top-6 right-6" />

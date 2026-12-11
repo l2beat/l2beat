@@ -60,7 +60,9 @@ function FilteredTable({ entries }: Props) {
           filteredEntries={filtered}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
-            ;(buttonRef.current ?? fallbackFocusRef.current)?.focus()
+            ;(buttonRef.current ?? fallbackFocusRef.current)?.focus({
+              preventScroll: true,
+            })
           }}
         />
       </div>

@@ -48,11 +48,7 @@ export function renderPostQuantumMarkdown(
   const oldestTvs = syncedPoints.at(0)?.[1]
   const newestPoint = syncedPoints.at(-1)
   const tvsSummaryLine = newestPoint
-    ? formatAggregateTvsLine(
-        newestPoint[1],
-        oldestTvs,
-        tvsChart.syncedUntil ?? newestPoint[0],
-      )
+    ? formatAggregateTvsLine(newestPoint[1], oldestTvs, newestPoint[0])
     : undefined
 
   const lines: string[] = [
