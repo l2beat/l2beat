@@ -128,10 +128,8 @@ export class RpcSnapshotClient extends RpcClient {
   }
 
   // RpcReplay answers this from the recorded blocks
-  override async getBlockTimestamps(
-    blockNumbers: number[],
-  ): Promise<Map<number, number>> {
-    const result = new Map<number, number>()
+  override async getBlockHeaders(blockNumbers: number[]): Promise<EVMBlock[]> {
+    const result: EVMBlock[] = []
     for (const blockNumber of blockNumbers) {
       const block = await this.getBlock(blockNumber, false)
       if (block.number !== blockNumber) {
@@ -139,7 +137,7 @@ export class RpcSnapshotClient extends RpcClient {
           cause: { expected: blockNumber, got: block.number },
         })
       }
-      result.set(blockNumber, block.timestamp)
+      result.push(block)
     }
     return result
   }
