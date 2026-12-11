@@ -131,15 +131,53 @@ export function buildPostQuantumTvsChart(
     activeLastTimestamps.push(lastTs)
   }
 
+  const projectsWithRecords = projects.filter((p) =>
+    firstTsByProject.has(p.projectId),
+  )
+
+  const getPointState = (
+    timestamp: number,
+  ): 'complete' | 'empty' | 'incomplete' => {
+    const present = presentByTimestamp.get(timestamp)
+    let anyExpected = false
+    for (const project of projectsWithRecords) {
+      const first = firstTsByProject.get(project.projectId)
+      const expected =
+        first !== undefined &&
+        timestamp >= first &&
+        (project.untilTimestamp === undefined ||
+          timestamp <= project.untilTimestamp)
+      if (!expected) continue
+      anyExpected = true
+      if (!present?.has(project.projectId)) {
+        return 'incomplete'
+      }
+    }
+    return anyExpected ? 'complete' : 'empty'
+  }
+
   const rangeEnd = Math.min(range[1], UnixTime.toStartOf(now, 'hour'))
 
   // When every affected project has migrated, post-migration points are a
-  // confirmed 0. Otherwise, stop publishing totals at the earliest lagging
-  // active project so missing rows never look like a withdrawal.
-  const syncedUntil =
-    activeLastTimestamps.length > 0
-      ? Math.min(...activeLastTimestamps)
-      : Math.max(maxRecordTimestamp, rangeEnd)
+  // confirmed 0. Otherwise, stop publishing totals at the latest timestamp
+  // where every expected project has a snapshot, so lagging or skipped rows
+  // never look like a withdrawal or hide the latest complete snapshot.
+  let syncedUntil: number
+  if (activeLastTimestamps.length > 0) {
+    const ceiling = Math.min(...activeLastTimestamps)
+    const candidateTimestamps = [...presentByTimestamp.keys()]
+      .filter((ts) => ts <= ceiling)
+      .sort((a, b) => b - a)
+    const latestComplete = candidateTimestamps.find(
+      (ts) => getPointState(ts) === 'complete',
+    )
+    if (latestComplete === undefined) {
+      return { chart: [], syncedUntil: undefined }
+    }
+    syncedUntil = latestComplete
+  } else {
+    syncedUntil = Math.max(maxRecordTimestamp, rangeEnd)
+  }
 
   const endTimestamp = isTvsSynced(UnixTime(syncedUntil))
     ? Math.max(syncedUntil, maxRecordTimestamp)
@@ -150,8 +188,8 @@ export function buildPostQuantumTvsChart(
     resolution,
     { addTarget: true },
   )
-  // Keep the latest complete snapshot in the series even if a lagging project
-  // splits `syncedUntil` from `endTimestamp` on daily/6h resolution.
+  // Keep the latest complete snapshot in the series even if a lagging or
+  // skipped project splits `syncedUntil` from `endTimestamp`.
   if (
     syncedUntil >= minTimestamp &&
     syncedUntil <= endTimestamp &&
@@ -161,31 +199,16 @@ export function buildPostQuantumTvsChart(
     timestamps.sort((a, b) => a - b)
   }
 
-  const projectsWithRecords = projects.filter((p) =>
-    firstTsByProject.has(p.projectId),
-  )
-
   return {
     chart: timestamps.map((timestamp) => {
       if (timestamp > syncedUntil) {
         return [timestamp, null]
       }
-      const present = presentByTimestamp.get(timestamp)
-      let anyExpected = false
-      for (const project of projectsWithRecords) {
-        const first = firstTsByProject.get(project.projectId)
-        const expected =
-          first !== undefined &&
-          timestamp >= first &&
-          (project.untilTimestamp === undefined ||
-            timestamp <= project.untilTimestamp)
-        if (!expected) continue
-        anyExpected = true
-        if (!present?.has(project.projectId)) {
-          return [timestamp, null]
-        }
+      const state = getPointState(timestamp)
+      if (state === 'incomplete') {
+        return [timestamp, null]
       }
-      if (!anyExpected) {
+      if (state === 'empty') {
         return [timestamp, 0]
       }
       return [timestamp, totals.get(timestamp) ?? null]

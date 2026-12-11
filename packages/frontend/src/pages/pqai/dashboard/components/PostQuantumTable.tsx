@@ -230,6 +230,15 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
             onClick={
               onThreatLinkClick
                 ? (event) => {
+                    if (
+                      event.button !== 0 ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    ) {
+                      return
+                    }
                     // Defer until TooltipTrigger's touch handler runs so a
                     // first-tap tooltip open (`preventDefault()`) does not
                     // close a parent drawer.
