@@ -62,6 +62,47 @@ model LiveActivityBlock {
   @@index([projectId, timestamp])
 }
 
+/// What the UOPS counter could not read, per chain, UTC day and method, so we
+/// know which standards to add. Summed while activity counts blocks. Within
+/// one run a block counts once; a restart can count a few blocks twice, in
+/// CountedUops alike, so compare the two for shares.
+/// kind "account": an ERC-4337 EntryPoint sent a user operation to a smart
+/// account method no rule reads, and contract is empty.
+/// kind "contract": a transaction called a batching method of a standard the
+/// counter knows by address (EntryPoint, Multicall3, Safe MultiSend) on a
+/// contract not on our list, so it counted the batch as one
+model UnreadUops {
+  chain              String   @db.VarChar(255)
+  timestamp          DateTime @db.Timestamp(6)
+  kind               String   @db.VarChar(16)
+  contract           String   @db.VarChar(42)
+  selector           String   @db.VarChar(10)
+  count              Int
+  /// For kind "contract": the calls or user operations in the batches. Each
+  /// batch counted as one, so entries minus count is what the counter missed
+  entries            Int
+  exampleTxHash      String   @db.VarChar(66)
+  exampleBlockNumber Int
+  /// The smart account the example user operation called
+  exampleAccount     String?  @db.VarChar(42)
+  /// The example's calldata, unless it is too long to keep
+  exampleCalldata    String?
+
+  @@id([chain, timestamp, kind, contract, selector])
+  @@index([timestamp])
+}
+
+/// The user operations the UOPS counter counted per chain and UTC day, from
+/// the same blocks as UnreadUops, for the share of what it could not read
+model CountedUops {
+  chain     String   @db.VarChar(255)
+  timestamp DateTime @db.Timestamp(6)
+  count     Int
+
+  @@id([chain, timestamp])
+  @@index([timestamp])
+}
+
 model AggregatedL2Cost {
   timestamp      DateTime @db.Timestamp(6)
   projectId      String   @db.VarChar(255)
