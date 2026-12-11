@@ -1,18 +1,918 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-11",
   "coverage": {
-    "fromBlock": 25268000,
-    "toBlock": 26566999,
-    "fromTimestamp": 1780865231,
-    "toTimestamp": 1796510087,
+    "fromBlock": 23973000,
+    "toBlock": 26600999,
+    "fromTimestamp": 1765256375,
+    "toTimestamp": 1796920127,
     "targetDays": 365,
-    "complete": false
+    "complete": true
   },
   "transactions": {
-    "total": 374920199,
-    "withPreQuantum": 27255382
+    "total": 775999215,
+    "withPreQuantum": 48704853
   },
   "daily": [
+    {
+      "date": "2025-12-10",
+      "transactions": 1602340,
+      "withPreQuantum": 97591
+    },
+    {
+      "date": "2025-12-11",
+      "transactions": 1611771,
+      "withPreQuantum": 94695
+    },
+    {
+      "date": "2025-12-12",
+      "transactions": 1458943,
+      "withPreQuantum": 88010
+    },
+    {
+      "date": "2025-12-13",
+      "transactions": 1283192,
+      "withPreQuantum": 74141
+    },
+    {
+      "date": "2025-12-14",
+      "transactions": 1197528,
+      "withPreQuantum": 70187
+    },
+    {
+      "date": "2025-12-15",
+      "transactions": 1559887,
+      "withPreQuantum": 97245
+    },
+    {
+      "date": "2025-12-16",
+      "transactions": 1645312,
+      "withPreQuantum": 104287
+    },
+    {
+      "date": "2025-12-17",
+      "transactions": 1644033,
+      "withPreQuantum": 97074
+    },
+    {
+      "date": "2025-12-18",
+      "transactions": 1703217,
+      "withPreQuantum": 107517
+    },
+    {
+      "date": "2025-12-19",
+      "transactions": 1693722,
+      "withPreQuantum": 104837
+    },
+    {
+      "date": "2025-12-20",
+      "transactions": 1617520,
+      "withPreQuantum": 83217
+    },
+    {
+      "date": "2025-12-21",
+      "transactions": 1552206,
+      "withPreQuantum": 76152
+    },
+    {
+      "date": "2025-12-22",
+      "transactions": 1788353,
+      "withPreQuantum": 100735
+    },
+    {
+      "date": "2025-12-23",
+      "transactions": 1913481,
+      "withPreQuantum": 93543
+    },
+    {
+      "date": "2025-12-24",
+      "transactions": 1875438,
+      "withPreQuantum": 94032
+    },
+    {
+      "date": "2025-12-25",
+      "transactions": 1578577,
+      "withPreQuantum": 90325
+    },
+    {
+      "date": "2025-12-26",
+      "transactions": 1732102,
+      "withPreQuantum": 87801
+    },
+    {
+      "date": "2025-12-27",
+      "transactions": 1643744,
+      "withPreQuantum": 78570
+    },
+    {
+      "date": "2025-12-28",
+      "transactions": 1621715,
+      "withPreQuantum": 78265
+    },
+    {
+      "date": "2025-12-29",
+      "transactions": 2230801,
+      "withPreQuantum": 97849
+    },
+    {
+      "date": "2025-12-30",
+      "transactions": 2122776,
+      "withPreQuantum": 105688
+    },
+    {
+      "date": "2025-12-31",
+      "transactions": 2130049,
+      "withPreQuantum": 103570
+    },
+    {
+      "date": "2026-01-01",
+      "transactions": 1941246,
+      "withPreQuantum": 76286
+    },
+    {
+      "date": "2026-01-02",
+      "transactions": 1987000,
+      "withPreQuantum": 94032
+    },
+    {
+      "date": "2026-01-03",
+      "transactions": 2020414,
+      "withPreQuantum": 84571
+    },
+    {
+      "date": "2026-01-04",
+      "transactions": 1727390,
+      "withPreQuantum": 89451
+    },
+    {
+      "date": "2026-01-05",
+      "transactions": 2084513,
+      "withPreQuantum": 110638
+    },
+    {
+      "date": "2026-01-06",
+      "transactions": 2008996,
+      "withPreQuantum": 107713
+    },
+    {
+      "date": "2026-01-07",
+      "transactions": 2030046,
+      "withPreQuantum": 102963
+    },
+    {
+      "date": "2026-01-08",
+      "transactions": 2060683,
+      "withPreQuantum": 106355
+    },
+    {
+      "date": "2026-01-09",
+      "transactions": 2086825,
+      "withPreQuantum": 106173
+    },
+    {
+      "date": "2026-01-10",
+      "transactions": 1891622,
+      "withPreQuantum": 83489
+    },
+    {
+      "date": "2026-01-11",
+      "transactions": 1819598,
+      "withPreQuantum": 79084
+    },
+    {
+      "date": "2026-01-12",
+      "transactions": 2164623,
+      "withPreQuantum": 93691
+    },
+    {
+      "date": "2026-01-13",
+      "transactions": 2319935,
+      "withPreQuantum": 99706
+    },
+    {
+      "date": "2026-01-14",
+      "transactions": 2595176,
+      "withPreQuantum": 104405
+    },
+    {
+      "date": "2026-01-15",
+      "transactions": 2812123,
+      "withPreQuantum": 108186
+    },
+    {
+      "date": "2026-01-16",
+      "transactions": 2885524,
+      "withPreQuantum": 94940
+    },
+    {
+      "date": "2026-01-17",
+      "transactions": 2398473,
+      "withPreQuantum": 81489
+    },
+    {
+      "date": "2026-01-18",
+      "transactions": 1920802,
+      "withPreQuantum": 80969
+    },
+    {
+      "date": "2026-01-19",
+      "transactions": 2528438,
+      "withPreQuantum": 98257
+    },
+    {
+      "date": "2026-01-20",
+      "transactions": 2288096,
+      "withPreQuantum": 120998
+    },
+    {
+      "date": "2026-01-21",
+      "transactions": 2473536,
+      "withPreQuantum": 112817
+    },
+    {
+      "date": "2026-01-22",
+      "transactions": 2372922,
+      "withPreQuantum": 114978
+    },
+    {
+      "date": "2026-01-23",
+      "transactions": 2531327,
+      "withPreQuantum": 106638
+    },
+    {
+      "date": "2026-01-24",
+      "transactions": 2268230,
+      "withPreQuantum": 102682
+    },
+    {
+      "date": "2026-01-25",
+      "transactions": 2181909,
+      "withPreQuantum": 95741
+    },
+    {
+      "date": "2026-01-26",
+      "transactions": 2362952,
+      "withPreQuantum": 97661
+    },
+    {
+      "date": "2026-01-27",
+      "transactions": 2558259,
+      "withPreQuantum": 113079
+    },
+    {
+      "date": "2026-01-28",
+      "transactions": 2726585,
+      "withPreQuantum": 113085
+    },
+    {
+      "date": "2026-01-29",
+      "transactions": 2625095,
+      "withPreQuantum": 111372
+    },
+    {
+      "date": "2026-01-30",
+      "transactions": 2290086,
+      "withPreQuantum": 140625
+    },
+    {
+      "date": "2026-01-31",
+      "transactions": 2047319,
+      "withPreQuantum": 121949
+    },
+    {
+      "date": "2026-02-01",
+      "transactions": 2538407,
+      "withPreQuantum": 108231
+    },
+    {
+      "date": "2026-02-02",
+      "transactions": 2308687,
+      "withPreQuantum": 124499
+    },
+    {
+      "date": "2026-02-03",
+      "transactions": 2563472,
+      "withPreQuantum": 116152
+    },
+    {
+      "date": "2026-02-04",
+      "transactions": 2489539,
+      "withPreQuantum": 110555
+    },
+    {
+      "date": "2026-02-05",
+      "transactions": 2263196,
+      "withPreQuantum": 140762
+    },
+    {
+      "date": "2026-02-06",
+      "transactions": 2418421,
+      "withPreQuantum": 132672
+    },
+    {
+      "date": "2026-02-07",
+      "transactions": 2896853,
+      "withPreQuantum": 99709
+    },
+    {
+      "date": "2026-02-08",
+      "transactions": 2317029,
+      "withPreQuantum": 89819
+    },
+    {
+      "date": "2026-02-09",
+      "transactions": 2709180,
+      "withPreQuantum": 111412
+    },
+    {
+      "date": "2026-02-10",
+      "transactions": 2843652,
+      "withPreQuantum": 95362
+    },
+    {
+      "date": "2026-02-11",
+      "transactions": 2466399,
+      "withPreQuantum": 112262
+    },
+    {
+      "date": "2026-02-12",
+      "transactions": 2190099,
+      "withPreQuantum": 106638
+    },
+    {
+      "date": "2026-02-13",
+      "transactions": 2275538,
+      "withPreQuantum": 101485
+    },
+    {
+      "date": "2026-02-14",
+      "transactions": 1932723,
+      "withPreQuantum": 91732
+    },
+    {
+      "date": "2026-02-15",
+      "transactions": 1747152,
+      "withPreQuantum": 85423
+    },
+    {
+      "date": "2026-02-16",
+      "transactions": 2005852,
+      "withPreQuantum": 86996
+    },
+    {
+      "date": "2026-02-17",
+      "transactions": 1957905,
+      "withPreQuantum": 101773
+    },
+    {
+      "date": "2026-02-18",
+      "transactions": 1996006,
+      "withPreQuantum": 103077
+    },
+    {
+      "date": "2026-02-19",
+      "transactions": 2010885,
+      "withPreQuantum": 100900
+    },
+    {
+      "date": "2026-02-20",
+      "transactions": 1869746,
+      "withPreQuantum": 105670
+    },
+    {
+      "date": "2026-02-21",
+      "transactions": 1686661,
+      "withPreQuantum": 88463
+    },
+    {
+      "date": "2026-02-22",
+      "transactions": 1728437,
+      "withPreQuantum": 85841
+    },
+    {
+      "date": "2026-02-23",
+      "transactions": 2027183,
+      "withPreQuantum": 107642
+    },
+    {
+      "date": "2026-02-24",
+      "transactions": 2068318,
+      "withPreQuantum": 113574
+    },
+    {
+      "date": "2026-02-25",
+      "transactions": 2363418,
+      "withPreQuantum": 117440
+    },
+    {
+      "date": "2026-02-26",
+      "transactions": 2137694,
+      "withPreQuantum": 109422
+    },
+    {
+      "date": "2026-02-27",
+      "transactions": 2051384,
+      "withPreQuantum": 115852
+    },
+    {
+      "date": "2026-02-28",
+      "transactions": 2026162,
+      "withPreQuantum": 104466
+    },
+    {
+      "date": "2026-03-01",
+      "transactions": 1883259,
+      "withPreQuantum": 97001
+    },
+    {
+      "date": "2026-03-02",
+      "transactions": 2201428,
+      "withPreQuantum": 112852
+    },
+    {
+      "date": "2026-03-03",
+      "transactions": 2044346,
+      "withPreQuantum": 119321
+    },
+    {
+      "date": "2026-03-04",
+      "transactions": 2026089,
+      "withPreQuantum": 142551
+    },
+    {
+      "date": "2026-03-05",
+      "transactions": 2182628,
+      "withPreQuantum": 146014
+    },
+    {
+      "date": "2026-03-06",
+      "transactions": 2134644,
+      "withPreQuantum": 115921
+    },
+    {
+      "date": "2026-03-07",
+      "transactions": 1913802,
+      "withPreQuantum": 117365
+    },
+    {
+      "date": "2026-03-08",
+      "transactions": 1724478,
+      "withPreQuantum": 95086
+    },
+    {
+      "date": "2026-03-09",
+      "transactions": 2131079,
+      "withPreQuantum": 111073
+    },
+    {
+      "date": "2026-03-10",
+      "transactions": 2257070,
+      "withPreQuantum": 119827
+    },
+    {
+      "date": "2026-03-11",
+      "transactions": 2149499,
+      "withPreQuantum": 116125
+    },
+    {
+      "date": "2026-03-12",
+      "transactions": 2210735,
+      "withPreQuantum": 114162
+    },
+    {
+      "date": "2026-03-13",
+      "transactions": 2179905,
+      "withPreQuantum": 131111
+    },
+    {
+      "date": "2026-03-14",
+      "transactions": 2027263,
+      "withPreQuantum": 96958
+    },
+    {
+      "date": "2026-03-15",
+      "transactions": 1777105,
+      "withPreQuantum": 107879
+    },
+    {
+      "date": "2026-03-16",
+      "transactions": 2158939,
+      "withPreQuantum": 130663
+    },
+    {
+      "date": "2026-03-17",
+      "transactions": 2434980,
+      "withPreQuantum": 119145
+    },
+    {
+      "date": "2026-03-18",
+      "transactions": 2610981,
+      "withPreQuantum": 127123
+    },
+    {
+      "date": "2026-03-19",
+      "transactions": 2648418,
+      "withPreQuantum": 126255
+    },
+    {
+      "date": "2026-03-20",
+      "transactions": 2417921,
+      "withPreQuantum": 107483
+    },
+    {
+      "date": "2026-03-21",
+      "transactions": 2144976,
+      "withPreQuantum": 81275
+    },
+    {
+      "date": "2026-03-22",
+      "transactions": 1852313,
+      "withPreQuantum": 102066
+    },
+    {
+      "date": "2026-03-23",
+      "transactions": 2495605,
+      "withPreQuantum": 116608
+    },
+    {
+      "date": "2026-03-24",
+      "transactions": 2563255,
+      "withPreQuantum": 113300
+    },
+    {
+      "date": "2026-03-25",
+      "transactions": 2061186,
+      "withPreQuantum": 117352
+    },
+    {
+      "date": "2026-03-26",
+      "transactions": 2449787,
+      "withPreQuantum": 109916
+    },
+    {
+      "date": "2026-03-27",
+      "transactions": 2661907,
+      "withPreQuantum": 111297
+    },
+    {
+      "date": "2026-03-28",
+      "transactions": 2494325,
+      "withPreQuantum": 85591
+    },
+    {
+      "date": "2026-03-29",
+      "transactions": 1806814,
+      "withPreQuantum": 81978
+    },
+    {
+      "date": "2026-03-30",
+      "transactions": 2275599,
+      "withPreQuantum": 105787
+    },
+    {
+      "date": "2026-03-31",
+      "transactions": 2622649,
+      "withPreQuantum": 120799
+    },
+    {
+      "date": "2026-04-01",
+      "transactions": 2363070,
+      "withPreQuantum": 121386
+    },
+    {
+      "date": "2026-04-02",
+      "transactions": 2428667,
+      "withPreQuantum": 114341
+    },
+    {
+      "date": "2026-04-03",
+      "transactions": 2302049,
+      "withPreQuantum": 97024
+    },
+    {
+      "date": "2026-04-04",
+      "transactions": 2076522,
+      "withPreQuantum": 87605
+    },
+    {
+      "date": "2026-04-05",
+      "transactions": 2032528,
+      "withPreQuantum": 80543
+    },
+    {
+      "date": "2026-04-06",
+      "transactions": 2435658,
+      "withPreQuantum": 119081
+    },
+    {
+      "date": "2026-04-07",
+      "transactions": 2566181,
+      "withPreQuantum": 116245
+    },
+    {
+      "date": "2026-04-08",
+      "transactions": 2423150,
+      "withPreQuantum": 164815
+    },
+    {
+      "date": "2026-04-09",
+      "transactions": 2370057,
+      "withPreQuantum": 103570
+    },
+    {
+      "date": "2026-04-10",
+      "transactions": 2415730,
+      "withPreQuantum": 109247
+    },
+    {
+      "date": "2026-04-11",
+      "transactions": 2864662,
+      "withPreQuantum": 90714
+    },
+    {
+      "date": "2026-04-12",
+      "transactions": 3617817,
+      "withPreQuantum": 86010
+    },
+    {
+      "date": "2026-04-13",
+      "transactions": 2526748,
+      "withPreQuantum": 114426
+    },
+    {
+      "date": "2026-04-14",
+      "transactions": 2839336,
+      "withPreQuantum": 122073
+    },
+    {
+      "date": "2026-04-15",
+      "transactions": 2504075,
+      "withPreQuantum": 125669
+    },
+    {
+      "date": "2026-04-16",
+      "transactions": 1872611,
+      "withPreQuantum": 117635
+    },
+    {
+      "date": "2026-04-17",
+      "transactions": 1888757,
+      "withPreQuantum": 139771
+    },
+    {
+      "date": "2026-04-18",
+      "transactions": 2129969,
+      "withPreQuantum": 125208
+    },
+    {
+      "date": "2026-04-19",
+      "transactions": 1736671,
+      "withPreQuantum": 142884
+    },
+    {
+      "date": "2026-04-20",
+      "transactions": 1847934,
+      "withPreQuantum": 153664
+    },
+    {
+      "date": "2026-04-21",
+      "transactions": 1932624,
+      "withPreQuantum": 148189
+    },
+    {
+      "date": "2026-04-22",
+      "transactions": 1952492,
+      "withPreQuantum": 158127
+    },
+    {
+      "date": "2026-04-23",
+      "transactions": 1933746,
+      "withPreQuantum": 159090
+    },
+    {
+      "date": "2026-04-24",
+      "transactions": 2035895,
+      "withPreQuantum": 145720
+    },
+    {
+      "date": "2026-04-25",
+      "transactions": 2114944,
+      "withPreQuantum": 126589
+    },
+    {
+      "date": "2026-04-26",
+      "transactions": 2387950,
+      "withPreQuantum": 125082
+    },
+    {
+      "date": "2026-04-27",
+      "transactions": 3161280,
+      "withPreQuantum": 139693
+    },
+    {
+      "date": "2026-04-28",
+      "transactions": 3627491,
+      "withPreQuantum": 129479
+    },
+    {
+      "date": "2026-04-29",
+      "transactions": 3241629,
+      "withPreQuantum": 130776
+    },
+    {
+      "date": "2026-04-30",
+      "transactions": 3197359,
+      "withPreQuantum": 127062
+    },
+    {
+      "date": "2026-05-01",
+      "transactions": 2896417,
+      "withPreQuantum": 135575
+    },
+    {
+      "date": "2026-05-02",
+      "transactions": 3170691,
+      "withPreQuantum": 112095
+    },
+    {
+      "date": "2026-05-03",
+      "transactions": 2480596,
+      "withPreQuantum": 111561
+    },
+    {
+      "date": "2026-05-04",
+      "transactions": 2138093,
+      "withPreQuantum": 153040
+    },
+    {
+      "date": "2026-05-05",
+      "transactions": 2001403,
+      "withPreQuantum": 145475
+    },
+    {
+      "date": "2026-05-06",
+      "transactions": 2018650,
+      "withPreQuantum": 147867
+    },
+    {
+      "date": "2026-05-07",
+      "transactions": 1950229,
+      "withPreQuantum": 161762
+    },
+    {
+      "date": "2026-05-08",
+      "transactions": 1822874,
+      "withPreQuantum": 143482
+    },
+    {
+      "date": "2026-05-09",
+      "transactions": 1843847,
+      "withPreQuantum": 139927
+    },
+    {
+      "date": "2026-05-10",
+      "transactions": 1782298,
+      "withPreQuantum": 136207
+    },
+    {
+      "date": "2026-05-11",
+      "transactions": 1954445,
+      "withPreQuantum": 170346
+    },
+    {
+      "date": "2026-05-12",
+      "transactions": 1966401,
+      "withPreQuantum": 148459
+    },
+    {
+      "date": "2026-05-13",
+      "transactions": 2313802,
+      "withPreQuantum": 162754
+    },
+    {
+      "date": "2026-05-14",
+      "transactions": 1969580,
+      "withPreQuantum": 142193
+    },
+    {
+      "date": "2026-05-15",
+      "transactions": 1788096,
+      "withPreQuantum": 143539
+    },
+    {
+      "date": "2026-05-16",
+      "transactions": 1972251,
+      "withPreQuantum": 120581
+    },
+    {
+      "date": "2026-05-17",
+      "transactions": 1960969,
+      "withPreQuantum": 109641
+    },
+    {
+      "date": "2026-05-18",
+      "transactions": 1824281,
+      "withPreQuantum": 123438
+    },
+    {
+      "date": "2026-05-19",
+      "transactions": 1932741,
+      "withPreQuantum": 148185
+    },
+    {
+      "date": "2026-05-20",
+      "transactions": 2086396,
+      "withPreQuantum": 136840
+    },
+    {
+      "date": "2026-05-21",
+      "transactions": 2320690,
+      "withPreQuantum": 149636
+    },
+    {
+      "date": "2026-05-22",
+      "transactions": 2311203,
+      "withPreQuantum": 144706
+    },
+    {
+      "date": "2026-05-23",
+      "transactions": 2673568,
+      "withPreQuantum": 116478
+    },
+    {
+      "date": "2026-05-24",
+      "transactions": 2538521,
+      "withPreQuantum": 121974
+    },
+    {
+      "date": "2026-05-25",
+      "transactions": 2217108,
+      "withPreQuantum": 132932
+    },
+    {
+      "date": "2026-05-26",
+      "transactions": 2367627,
+      "withPreQuantum": 144306
+    },
+    {
+      "date": "2026-05-27",
+      "transactions": 2164725,
+      "withPreQuantum": 141325
+    },
+    {
+      "date": "2026-05-28",
+      "transactions": 1968415,
+      "withPreQuantum": 143004
+    },
+    {
+      "date": "2026-05-29",
+      "transactions": 2304638,
+      "withPreQuantum": 128175
+    },
+    {
+      "date": "2026-05-30",
+      "transactions": 2663274,
+      "withPreQuantum": 114265
+    },
+    {
+      "date": "2026-05-31",
+      "transactions": 2112284,
+      "withPreQuantum": 141221
+    },
+    {
+      "date": "2026-06-01",
+      "transactions": 1976494,
+      "withPreQuantum": 142297
+    },
+    {
+      "date": "2026-06-02",
+      "transactions": 1930818,
+      "withPreQuantum": 155522
+    },
+    {
+      "date": "2026-06-03",
+      "transactions": 1832233,
+      "withPreQuantum": 168911
+    },
+    {
+      "date": "2026-06-04",
+      "transactions": 1749070,
+      "withPreQuantum": 162177
+    },
+    {
+      "date": "2026-06-05",
+      "transactions": 1799068,
+      "withPreQuantum": 153054
+    },
+    {
+      "date": "2026-06-06",
+      "transactions": 1708911,
+      "withPreQuantum": 120534
+    },
+    {
+      "date": "2026-06-07",
+      "transactions": 1587962,
+      "withPreQuantum": 114724
+    },
     {
       "date": "2026-06-08",
       "transactions": 2033826,
@@ -912,6 +1812,31 @@
       "date": "2026-12-04",
       "transactions": 2168747,
       "withPreQuantum": 183309
+    },
+    {
+      "date": "2026-12-05",
+      "transactions": 2062657,
+      "withPreQuantum": 175096
+    },
+    {
+      "date": "2026-12-06",
+      "transactions": 1920742,
+      "withPreQuantum": 144956
+    },
+    {
+      "date": "2026-12-07",
+      "transactions": 2031081,
+      "withPreQuantum": 156674
+    },
+    {
+      "date": "2026-12-08",
+      "transactions": 2014954,
+      "withPreQuantum": 151273
+    },
+    {
+      "date": "2026-12-09",
+      "transactions": 2085995,
+      "withPreQuantum": 162772
     }
   ]
 }

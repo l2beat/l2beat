@@ -22,8 +22,8 @@ export const POST_QUANTUM_MILESTONE: Milestone = {
     'Following security advisory for non post-quantum secure cryptography, the Ethereum Foundation urges to accelerate the research and development of post-quantum protocols',
 }
 
-/** Half a year, about what the scan behind the activity chart beside it covers. */
-export const POST_QUANTUM_TVS_CHART_RANGE_ARGS = ['180d'] as const
+/** One year, matching the 365-day scan behind the activity chart beside it. */
+export const POST_QUANTUM_TVS_CHART_RANGE_ARGS = ['1y'] as const
 
 /** Anchors the article below the dashboard links up to. */
 export const POST_QUANTUM_DASHBOARD_ID = 'dashboard'
