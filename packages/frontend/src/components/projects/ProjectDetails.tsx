@@ -12,6 +12,7 @@ import { DefiTvlSection } from './sections/defi/DefiTvlSection'
 import { LiquidStakingSection } from './sections/defi/LiquidStakingSection'
 import type { LiquidStakingYieldAndExitSectionProps } from './sections/defi/LiquidStakingYieldAndExitSection'
 import { ExternalDependenciesSection } from './sections/ExternalDependenciesSection'
+import type { EconomicsSectionProps } from './sections/economics/EconomicsSection'
 import { GardenCropsSection } from './sections/GardenCropsSection'
 import { GrissiniRiskAnalysisSection } from './sections/GrissiniRiskAnalysisSection'
 import { GroupSection } from './sections/GroupSection'
@@ -61,9 +62,12 @@ interface ProjectDetailsProps {
    * Sections that only one page shows, passed in by that page so their code
    * stays out of every other project page (see e2e/nav-perf).
    */
-  pageSections?: {
-    LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
-  }
+  pageSections?: PageSections
+}
+
+interface PageSections {
+  LiquidStakingYieldAndExitSection?: ComponentType<LiquidStakingYieldAndExitSectionProps>
+  EconomicsSection?: ComponentType<EconomicsSectionProps>
 }
 
 export function ProjectDetails(props: ProjectDetailsProps) {
@@ -426,12 +430,17 @@ function renderSection(
         />
       )
     case 'LiquidStakingYieldAndExitSection': {
-      const Section = props.pageSections?.LiquidStakingYieldAndExitSection
-      if (!Section) {
-        throw new Error('Page did not provide the section', {
-          cause: { type: item.type },
-        })
-      }
+      const Section = getPageSection(props, item.type)
+      return (
+        <Section
+          key={item.props.id}
+          {...{ nested, sectionOrder }}
+          {...item.props}
+        />
+      )
+    }
+    case 'EconomicsSection': {
+      const Section = getPageSection(props, item.type)
       return (
         <Section
           key={item.props.id}
@@ -499,4 +508,15 @@ function renderSection(
     default:
       assertUnreachable(item)
   }
+}
+
+function getPageSection<K extends keyof PageSections>(
+  props: ProjectDetailsProps,
+  type: K,
+): NonNullable<PageSections[K]> {
+  const Section = props.pageSections?.[type]
+  if (!Section) {
+    throw new Error('Page did not provide the section', { cause: { type } })
+  }
+  return Section
 }

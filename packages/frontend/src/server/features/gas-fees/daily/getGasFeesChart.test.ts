@@ -1,7 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { utcDay } from '~/utils/dates'
 import { GAS_FEES_CHART_KEYS, type GasFeesChartKey } from '../chains'
-import { utcDay } from '../days'
 import { mockDay } from '../test/mockDay'
 import { toChartData } from './getGasFeesChart'
 import type { GasFeesMetric } from './metrics'

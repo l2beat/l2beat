@@ -2,7 +2,7 @@ import type { Project, ProjectLiquidStakingContracts } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
-import { toEth } from './computeLiquidStakingCharts'
+import { toEth } from '~/server/features/ethereum/toEth'
 import { getLatestAtOrBefore } from './getEthStakedAt'
 
 /** A day's rate stands for the two days after it starts, so a late indexer leaves no gap. */

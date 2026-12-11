@@ -1,7 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
-import { toEth } from './computeLiquidStakingCharts'
+import { toEth } from '~/server/features/ethereum/toEth'
 
 /**
  * A day's stake is read as the day starts but indexed after it ends, so the

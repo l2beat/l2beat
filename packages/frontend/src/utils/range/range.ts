@@ -36,13 +36,22 @@ const BACKEND_OFFSET = -1 * (UnixTime.HOUR + 15 * UnixTime.MINUTE)
 export function optionToRange(option: ChartRangePredefinedOption): ChartRange {
   const days = optionToDays(option)
 
-  const end = UnixTime.toStartOf(UnixTime.now() + BACKEND_OFFSET, 'hour')
+  const end = presetRangesEnd()
   if (option === '24h') return [end - UnixTime.DAY, end]
 
   return [
     days === null ? null : UnixTime.toStartOf(end, 'day') - days * UnixTime.DAY,
     end,
   ]
+}
+
+/** The day the preset ranges end in */
+export function presetRangesEndDay(): UnixTime {
+  return UnixTime.toStartOf(presetRangesEnd(), 'day')
+}
+
+function presetRangesEnd(): UnixTime {
+  return UnixTime.toStartOf(UnixTime.now() + BACKEND_OFFSET, 'hour')
 }
 
 /**

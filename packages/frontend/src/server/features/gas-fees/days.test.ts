@@ -1,6 +1,7 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { toDayRange, utcDay } from './days'
+import { utcDay } from '~/utils/dates'
+import { toDayRange } from './days'
 
 describe(toDayRange.name, () => {
   const today = utcDay('2026-06-10')

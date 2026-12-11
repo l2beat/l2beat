@@ -1,6 +1,6 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { utcDay } from '../days'
+import { utcDay } from '~/utils/dates'
 import { mockDay } from '../test/mockDay'
 import { toGasFeesStats } from './getGasFeesStats'
 import { summarizeChains } from './summarizeChains'
