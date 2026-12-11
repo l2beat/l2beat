@@ -83,8 +83,8 @@ const columns = [
     header: () => <div className="text-center">Affected contracts</div>,
     columns: [
       columnHelper.display({
-        id: 'redeploy',
-        header: 'Redeploy',
+        id: 'immutable',
+        header: 'Immutable',
         meta: {
           align: 'center',
           tooltip: POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable,
@@ -98,8 +98,8 @@ const columns = [
         ),
       }),
       columnHelper.display({
-        id: 'noRedeploy',
-        header: 'No redeploy',
+        id: 'upgradeable',
+        header: 'Upgradeable',
         meta: {
           align: 'center',
           tooltip: POST_QUANTUM_KIND_TOOLTIPS.upgradeable,

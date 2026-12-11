@@ -262,7 +262,7 @@ function renderGuidance(summary: PostQuantumSummary) {
     }),
     heading(4, 'If your contract can’t be upgraded'),
     bulletList([
-      `**On the dashboard:** ${formatCountOf(summary.projectsNeedingRedeploy, 'affected project')} with a contract a fix must redeploy`,
+      `**On the dashboard:** ${formatCountOf(summary.projectsNeedingRedeploy, 'affected project')} with an immutable affected contract`,
       `**Risk:** ${IMMUTABLE_RISK}`,
       `**Today:** ${IMMUTABLE_TODAY}`,
     ]),

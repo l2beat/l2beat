@@ -5,15 +5,10 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import type { PostQuantumContractGroup } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { PostQuantumContractKind } from '~/server/features/post-quantum/getPostQuantumProjects'
-import { cn } from '~/utils/cn'
+import { POST_QUANTUM_KIND_COLORS } from '../postQuantumConstants'
 
-const CELL_STYLES: Record<PostQuantumContractKind, string> = {
-  notUpgradeable: 'border-negative/40 bg-negative/15 text-negative',
-  upgradeable: 'border-positive/40 bg-positive/15 text-positive',
-  safe: 'border-n-sky-500/40 bg-n-sky-500/15 text-n-sky-500 dark:border-n-sky-300/40 dark:bg-n-sky-300/15 dark:text-n-sky-300',
-}
-
-/** The count of a project's contracts of one kind, as a compact ETHBEAT badge. */
+/** The count of a project's affected contracts of one kind, in ETHBEAT's
+ *  primary table typography with a matching category dot and contract tooltip. */
 export function PostQuantumContractsCell({
   group,
   label,
@@ -24,19 +19,18 @@ export function PostQuantumContractsCell({
   kind: PostQuantumContractKind
 }) {
   if (group.count === 0) return null
-  // A fix has to redeploy these, and maybe more: the count gets a plus.
-  const redeploy = kind === 'notUpgradeable'
 
   return (
     <Tooltip>
-      <TooltipTrigger
-        className={cn(
-          'mx-auto inline-flex min-w-9 items-center justify-center rounded border px-2 py-0.5 font-semibold text-label-value-13 tabular-nums',
-          CELL_STYLES[kind],
-        )}
-      >
-        {group.count}
-        {redeploy && '+'}
+      <TooltipTrigger className="mx-auto inline-flex items-center gap-1.5 font-medium text-label-value-14 text-primary tabular-nums">
+        <span
+          aria-hidden
+          className="size-2 shrink-0 rounded-[2px]"
+          style={{ background: POST_QUANTUM_KIND_COLORS[kind] }}
+        />
+        <span className="underline decoration-divider decoration-dotted underline-offset-4">
+          {group.count}
+        </span>
         <span className="sr-only"> {label}</span>
       </TooltipTrigger>
       <TooltipContent>

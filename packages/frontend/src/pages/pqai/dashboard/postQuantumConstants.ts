@@ -37,32 +37,32 @@ export const POST_QUANTUM_ACTIVITY_NOTE =
   'Counts transactions in which a contract calls an elliptic-curve or RSA precompile. Every transaction is also signed with secp256k1, which this does not count.'
 
 export const POST_QUANTUM_DESCRIPTION =
-  'Smart contracts whose security relies on cryptography that a quantum computer could break, the value their projects secure, and how many contracts a fix would have to redeploy.'
+  'Smart contracts whose security relies on cryptography that a quantum computer could break, the value their projects secure, and whether those contracts are immutable, upgradeable, or Safes.'
 
-/** Named by what a fix takes, not by upgradeability: an upgradeable contract
- *  is not better as such. */
+/** Named directly by discovery's contract model without grading upgradeability
+ *  as better than immutability. */
 export const POST_QUANTUM_KIND_LABELS = {
-  notUpgradeable: 'Redeploy',
-  upgradeable: 'No redeploy',
+  notUpgradeable: 'Immutable',
+  upgradeable: 'Upgradeable',
   safe: 'Safes',
 } as const
 
-/** ETHBEAT status and identity tokens, distinguishable with red-green colour blindness:
- *  negative red, positive green, and sky blue for Safes. */
+/** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
+ *  colour blindness and without implying upgradeable is "good" or immutable "bad". */
 export const POST_QUANTUM_KIND_COLORS = {
-  notUpgradeable: 'var(--negative)',
-  upgradeable: 'var(--positive)',
-  safe: 'var(--color-n-sky-500)',
+  notUpgradeable: 'var(--chart-stacked-purple)',
+  upgradeable: 'var(--chart-cyan)',
+  safe: 'var(--chart-ethereum)',
 } as const
 
 export const POST_QUANTUM_KIND_COLORS_CLASS = ''
 
 export const POST_QUANTUM_KIND_TOOLTIPS = {
   notUpgradeable:
-    'Quantum vulnerability could be fixed with redeploying ≥1 contracts',
+    'No actor holds an upgrade permission over this contract in discovery, so replacing its cryptography requires deploying new contracts and migrating.',
   upgradeable:
-    'Quantum vulnerability could be fixed with redeploying 0 contracts',
-  safe: 'Safe owners can change its signature scheme',
+    'An actor holds an upgrade permission over this contract in discovery, so its implementation can be replaced in place.',
+  safe: 'Gnosis Safe holding permissions in the project. Safe owners can change its signer setup or modules.',
 } as const
 
 export const POST_QUANTUM_TVS_DISCLAIMER =
