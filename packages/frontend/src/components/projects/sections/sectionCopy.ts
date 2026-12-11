@@ -176,6 +176,50 @@ export function anonymitySetCoverageNote(
   return `Depositors were identified for ${formatNumberWithCommas(coverage.attributed)} of ${formatNumberWithCommas(coverage.total)} deposits (${percentage}%) during the last ${windowDays} complete UTC days. The remaining deposits are not counted.`
 }
 
+/** The approved list section of a privacy project, shared with its markdown. */
+export const APPROVED_LIST_COPY = {
+  description:
+    "An association set provider (ASP) decides which deposits can be spent privately. Every private spend proves its deposit is on the ASP's latest list. ETHBEAT reads each list the ASP publishes and compares it with the one before.",
+  indexingNote:
+    'The published lists are still being indexed. The section fills once the first one is read.',
+  chartTitle: 'List entries and deposits',
+  chartDescription:
+    'The size of the list says little about the deposits on it. Compare it with the deposits made. A marker shows each period in which entries were removed.',
+  removalsTitle: 'Updates that removed entries',
+  removalsDescription:
+    'A deposit whose entry is removed cannot be spent privately until an update lists it again.',
+  noRemovals: 'No update has removed an entry.',
+  sourceNote:
+    'Each list is fetched from IPFS by the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry was a deposit or padding.',
+  stats: {
+    removed: {
+      label: 'Entries removed',
+      tooltip:
+        'Entries that an update took off the list. Some are listed again by a later update.',
+    },
+    longestOff: {
+      label: 'Longest time off the list',
+      tooltip:
+        'The longest that a removed entry stayed off before it came back.',
+    },
+    padding: {
+      label: 'Padding, at least',
+      tooltip:
+        'The share of entries that stand for no deposit, if every deposit is listed.',
+    },
+    singleDeposit: {
+      label: 'Updates after one deposit',
+      tooltip:
+        'The share of updates posted after exactly one deposit. Whoever knows an entry such an update added knows its deposit.',
+    },
+    updateGap: {
+      label: 'Time between updates',
+      tooltip:
+        'The median time from one update to the next. A new deposit can be spent privately once an update lists it.',
+    },
+  },
+} as const
+
 export function gardenVerdictText(listing: GardenListing) {
   switch (listing) {
     case 'listed':

@@ -1,3 +1,7 @@
+import {
+  getPrivacyApprovedList,
+  PrivacyApprovedListParams,
+} from '~/server/features/privacy/approved-list/getPrivacyApprovedList'
 import { getBn254DayFlows } from '~/server/features/privacy/bn254-flows/getBn254DayFlows'
 import {
   Bn254FlowsPageParams,
@@ -18,6 +22,9 @@ export const privacyRouter = router({
   anonymitySetChart: procedure
     .input(PrivacyAnonymitySetChartParams)
     .query(({ input }) => getPrivacyAnonymitySetChart(input)),
+  approvedList: procedure
+    .input(PrivacyApprovedListParams)
+    .query(({ input }) => getPrivacyApprovedList(input)),
   flowsChart: procedure
     .input(PrivacyFlowsChartParams)
     .query(({ input }) => getPrivacyFlowsChart(input)),

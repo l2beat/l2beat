@@ -178,6 +178,12 @@ export type {
   PrivacyAnonymitySetSenderDayRecord,
 } from './repositories/PrivacyAnonymitySetEventRepository'
 export type {
+  PrivacyApprovedListDiffRecord,
+  PrivacyApprovedListStatus,
+  PrivacyApprovedListUpdateRecord,
+  PrivacyApprovedListUpdateSummaryRecord,
+} from './repositories/PrivacyApprovedListUpdateRepository'
+export type {
   PrivacyFlowBucketRecord,
   PrivacyFlowBucketTotalRecord,
   PrivacyFlowDirection,

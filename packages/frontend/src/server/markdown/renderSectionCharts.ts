@@ -8,7 +8,9 @@ import type { DefiTvlSectionProps } from '~/components/projects/sections/defi/De
 import { anomalySubtypeToLabel } from '~/components/projects/sections/liveness/anomalySubtypeToLabel'
 import type { LivenessSectionProps } from '~/components/projects/sections/liveness/LivenessSection'
 import type { PrivacyAnonymitySetSectionProps } from '~/components/projects/sections/privacy/PrivacyAnonymitySetSection'
+import type { PrivacyApprovedListSectionProps } from '~/components/projects/sections/privacy/PrivacyApprovedListSection'
 import {
+  APPROVED_LIST_COPY,
   anonymitySetCopy,
   COSTS_DESCRIPTION,
   DATA_POSTED_DESCRIPTION,
@@ -182,6 +184,27 @@ export function renderPrivacyAnonymitySetSection(
     ),
     subsection(level, copy.durationTitle, copy.durationDescription),
     htmlPagePointer('The interactive charts are shown', props.id),
+  ])
+}
+
+/** The explanations around the stats, chart and table, which load in the browser. */
+export function renderPrivacyApprovedListSection(
+  props: Pick<PrivacyApprovedListSectionProps, 'id'>,
+  level: number,
+) {
+  const copy = APPROVED_LIST_COPY
+  return joinBlocks([
+    copy.description,
+    subsection(level, copy.chartTitle, copy.chartDescription),
+    subsection(
+      level,
+      copy.removalsTitle,
+      joinBlocks([copy.removalsDescription, copy.sourceNote]),
+    ),
+    htmlPagePointer(
+      'The stats, the chart and the removed entries are shown',
+      props.id,
+    ),
   ])
 }
 

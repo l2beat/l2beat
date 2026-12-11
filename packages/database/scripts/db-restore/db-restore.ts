@@ -107,6 +107,7 @@ const FEATURES: Record<string, string[]> = {
     'IndexerConfiguration',
     'PrivacyBlockTimestamp',
     'PrivacyAnonymitySetEvent',
+    'PrivacyApprovedListUpdate',
     'PrivacyFlowEvent',
     'PrivacyPrice',
     'PrivacyRelayerActivity',
