@@ -6,7 +6,9 @@ Lighter prover is a zk proving system for Lighter L2 based on [Plonky2](https://
 
 [Plonky2](https://github.com/0xPolygonZero/plonky2) implements a circuit aritmetization based on TurboPlonk over Goldilocks field, but it replaces KZG polynomial commitment scheme with a FRI-based polynomial testing scheme. In this way proving Plonky2 circuits requires no trusted setup, i.e. it is a STARK. 
 
-However Lighter wraps these STARK in a [gnark](https://github.com/Consensys/gnark) implementation of Plonk over BN254 curve, which requires a trusted setup.
+However Lighter wraps these STARK in a [gnark](https://github.com/Consensys/gnark) implementation of Plonk, which requires a trusted setup. The last Plonky2 layer hashes with Poseidon over the scalar field of the wrapper's curve, so that the Plonk circuit can verify it cheaply.
+
+Since December 2026 Lighter on Ethereum wraps over the BLS12-381 curve, verified onchain with the EIP-2537 precompiles, and uses a KZG setup that extends Filecoin's phase 1 powers of tau with one contribution by Lighter. Lighter on Robinhood still wraps over the BN254 curve and uses the Aztec Ignition setup.
 
 ### Lighter Circuits
 
@@ -14,7 +16,7 @@ The proof system operates on Lighter STF circuits, desert mode circuits and stat
 
 Lighter proof system defines circuits for proving all transactions, including internal, L1 and L2 transactions. The full list of available transactions that define Lighter STF can be seen [here](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/transactions). 
 
-Transaction circuits use custom implementations for arithmetic operations ([bigint](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/bigint), [uint](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/uint)), cryptographic primitives ([ecdsa](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/ecdsa) on the Secp256k1 curve, [eddsa](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/eddsa) on the ECgFp5 curve, [keccak](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/keccak), [poseidon_bn128](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/poseidon_bn128)) and other helper circuits.
+Transaction circuits use custom implementations for arithmetic operations ([bigint](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/bigint), [uint](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/uint)), cryptographic primitives ([ecdsa](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/ecdsa) on the Secp256k1 curve, [eddsa](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/eddsa) on the ECgFp5 curve, [keccak](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/keccak), [poseidon_bls12381](https://github.com/elliottech/lighter-prover/tree/main/circuit/src/poseidon_bls12381)) and other helper circuits.
 
 ### Desert circuits
 

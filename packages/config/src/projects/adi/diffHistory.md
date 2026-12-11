@@ -1,3 +1,48 @@
+Generated with discovered.json: 0x973ad7900bfe96029f3b3de0eebe97241970acb7
+
+# Diff at Thu, 10 Dec 2026 16:13:04 GMT:
+
+- id: c106a927
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796379533
+- current timestamp: 1796919120
+
+## Description
+
+Two of the three signers of ADI Multisig 1 (chain admin) and ADI Multisig 2 (shared infrastructure admin) were replaced.
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    EOA (eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE)
+    +++ description: None
+```
+
+```diff
+    contract ADI Multisig 2 (eth:0xB272B188855128c10a933Edb62CC64c22B1f3754) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE"
++        "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f"
+      values.$members.2:
+-        "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
++        "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
+    }
+```
+
+```diff
+    contract ADI Multisig 1 (eth:0xF50293Ac52f987122DcD67Eda0cFb34E9d7a0Cf9) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE"
++        "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f"
+      values.$members.2:
+-        "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
++        "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
+    }
+```
+
 Generated with discovered.json: 0x88469395157127c786ade0876d890b377266d041
 
 # Diff at Mon, 07 Dec 2026 10:10:08 GMT:
