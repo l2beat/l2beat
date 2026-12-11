@@ -1,18 +1,15 @@
-import type {
-  EthereumStakingDailyRecord,
-  LiquidStakingSnapshotRecord,
-} from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { UnixTime } from '../types/UnixTime.js'
 import {
-  computeCostOfExitChart,
-  computeTvlChart,
-  computeYieldChart,
+  computeLiquidStakingCostOfExitChart,
+  computeLiquidStakingYieldChart,
+  type EthereumStakingDayLike,
   getLastChartDay,
-  getQueueWaits,
-  trimLeadingIncomplete,
-} from './computeLiquidStakingCharts'
-import { toBreakdown } from './liquidStakingTvlBreakdown'
+  getLiquidStakingChartDays,
+  getLiquidStakingQueueWaits,
+  LIQUID_STAKING_FIRST_DAY,
+  type LiquidStakingSnapshotLike,
+} from './liquidStakingCharts.js'
 
 const DAY = UnixTime.DAY
 const HOUR = UnixTime.HOUR
@@ -20,7 +17,7 @@ const ETH = 10n ** 18n
 const START = UnixTime.fromDate(new Date('2025-01-01T00:00:00Z'))
 const DAY_31 = START + 31 * DAY
 
-describe(computeYieldChart.name, () => {
+describe(computeLiquidStakingYieldChart.name, () => {
   it('annualises the 30-day rate change without compounding', () => {
     const charts = compute(
       ['lido'],
@@ -74,76 +71,7 @@ describe(computeYieldChart.name, () => {
   })
 })
 
-describe(computeTvlChart.name, () => {
-  it("takes each day's own stake, supply and price, leaving the days without one empty", () => {
-    const points = computeTvlChart({
-      days: [UnixTime(START), UnixTime(START + DAY)],
-      tvlByProject: new Map([
-        ['lido', [9, 10]],
-        ['rocketpool', [1, null]],
-      ]),
-      network: [day(START, 31_000n)],
-      ethSupplies: new Map([[START + DAY, 120_000_000]]),
-      ethPrices: new Map([[START, 3_000]]),
-    })
-
-    expect(
-      points.map(({ timestamp, projects, staked, supply, ethPrice }) => ({
-        timestamp,
-        projects,
-        staked,
-        supply,
-        ethPrice,
-      })),
-    ).toEqual([
-      {
-        timestamp: START,
-        projects: { lido: 9, rocketpool: 1 },
-        staked: 30_000,
-        supply: null,
-        ethPrice: 3_000,
-      },
-      {
-        timestamp: UnixTime(START + DAY),
-        projects: { lido: 10, rocketpool: null },
-        staked: null,
-        supply: 120_000_000,
-        ethPrice: null,
-      },
-    ])
-  })
-})
-
-describe(trimLeadingIncomplete.name, () => {
-  const day = (
-    timestamp: number,
-    staked: number | null,
-    projects: Record<string, number | null>,
-  ) =>
-    toBreakdown({ timestamp, projects, staked, supply: null, ethPrice: null })
-
-  it('drops leading days missing a protocol or ETH staked', () => {
-    const days = [
-      day(1, 100, { lido: 30, etherfi: null }),
-      day(2, null, { lido: 30, etherfi: 10 }),
-      day(3, 100, { lido: 30, etherfi: 10 }),
-      day(4, 105, { lido: 31, etherfi: null }),
-    ]
-
-    expect(trimLeadingIncomplete(days)).toEqual(days.slice(2))
-  })
-
-  it('keeps all days when none is complete', () => {
-    const days = [
-      day(1, 100, { lido: 30, etherfi: null }),
-      day(2, 105, { lido: 31, etherfi: null }),
-    ]
-
-    expect(trimLeadingIncomplete(days)).toEqual(days)
-  })
-})
-
-describe(computeCostOfExitChart.name, () => {
+describe(computeLiquidStakingCostOfExitChart.name, () => {
   it('takes the queue wait of the day’s requests, weighted by count', () => {
     // 2 requests in the hour to 01:00, 1 in the hour to 02:00; all three
     // finalized at 05:00, so they waited 4 and 3 hours.
@@ -477,10 +405,10 @@ describe(computeCostOfExitChart.name, () => {
   })
 })
 
-describe(getQueueWaits.name, () => {
+describe(getLiquidStakingQueueWaits.name, () => {
   it('estimates the requests still queued from the finalization pace', () => {
     expect(
-      getQueueWaits([
+      getLiquidStakingQueueWaits([
         { timestamp: 0, lastRequestId: 1, lastFinalizedRequestId: 1 },
         { timestamp: HOUR, lastRequestId: 3, lastFinalizedRequestId: 1 },
         { timestamp: 2 * HOUR, lastRequestId: 5, lastFinalizedRequestId: 3 },
@@ -507,7 +435,7 @@ describe(getQueueWaits.name, () => {
 
   it('paces a queue opened inside the window from its first snapshot', () => {
     expect(
-      getQueueWaits([
+      getLiquidStakingQueueWaits([
         { timestamp: 0, lastRequestId: null, lastFinalizedRequestId: null },
         { timestamp: HOUR, lastRequestId: 0, lastFinalizedRequestId: 0 },
         { timestamp: 2 * HOUR, lastRequestId: 3, lastFinalizedRequestId: 0 },
@@ -535,7 +463,7 @@ describe(getQueueWaits.name, () => {
 
   it('counts only the wait so far when nothing has finalized lately', () => {
     expect(
-      getQueueWaits([
+      getLiquidStakingQueueWaits([
         { timestamp: 0, lastRequestId: 1, lastFinalizedRequestId: 1 },
         { timestamp: HOUR, lastRequestId: 2, lastFinalizedRequestId: 1 },
         { timestamp: 3 * HOUR, lastRequestId: 2, lastFinalizedRequestId: 1 },
@@ -564,22 +492,49 @@ describe(getLastChartDay.name, () => {
   })
 })
 
+describe(getLiquidStakingChartDays.name, () => {
+  it('lists the days from the start of the range to the last one, with a yield window before', () => {
+    const from = UnixTime(LIQUID_STAKING_FIRST_DAY + 10 * DAY)
+    const end = from + 2 * DAY + 5 * UnixTime.HOUR
+
+    const started = getLiquidStakingChartDays([from, end], 'started')
+    const ended = getLiquidStakingChartDays([from, end], 'ended')
+
+    expect(started.days).toEqual([from, from + DAY, from + 2 * DAY])
+    expect(ended.days).toEqual([from, from + DAY])
+    expect(started.lookback).toEqual(UnixTime(from - 30 * DAY))
+  })
+
+  it('starts no earlier than the first day with a full window behind it', () => {
+    const { from } = getLiquidStakingChartDays(
+      [null, LIQUID_STAKING_FIRST_DAY + DAY],
+      'started',
+    )
+
+    expect(from).toEqual(LIQUID_STAKING_FIRST_DAY)
+  })
+})
+
 function compute(
   projectIds: string[],
-  snapshots: LiquidStakingSnapshotRecord[],
-  network: EthereumStakingDailyRecord[] = [],
+  snapshots: LiquidStakingSnapshotLike[],
+  network: EthereumStakingDayLike[] = [],
   ethPrices = new Map<number, number>(),
 ) {
   const days = [UnixTime(DAY_31)]
   return {
-    yield: computeYieldChart({
+    yield: computeLiquidStakingYieldChart({
       days,
       projectIds,
       snapshots,
       network,
       ethPrices,
     }),
-    costOfExit: computeCostOfExitChart({ days, projectIds, snapshots }),
+    costOfExit: computeLiquidStakingCostOfExitChart({
+      days,
+      projectIds,
+      snapshots,
+    }),
   }
 }
 
@@ -587,13 +542,11 @@ function snapshot(
   projectId: string,
   timestamp: number,
   rate: number,
-  exit: Partial<LiquidStakingSnapshotRecord> = {},
-): LiquidStakingSnapshotRecord {
+  exit: Partial<LiquidStakingSnapshotLike> = {},
+): LiquidStakingSnapshotLike {
   return {
-    configurationId: projectId,
     projectId,
     timestamp: UnixTime(timestamp),
-    blockNumber: 0,
     exchangeRate: BigInt(Math.round(rate * 1e9)) * 10n ** 9n,
     lastRequestId: null,
     lastFinalizedRequestId: null,
@@ -612,10 +565,9 @@ function day(
   timestamp: number,
   balanceEth: bigint,
   pendingEth: bigint | null = null,
-): EthereumStakingDailyRecord {
+): EthereumStakingDayLike {
   return {
     timestamp: UnixTime(timestamp),
-    slot: 0,
     totalBalance: balanceEth * ETH,
     // 1,000 ETH of it waits to enter or has exited, and earns nothing.
     activeBalance: (balanceEth - 1_000n) * ETH,
@@ -625,8 +577,6 @@ function day(
     builderPayments: 3n * ETH,
     priorityFees: ETH + ETH / 2n,
     directTransfers: ETH / 2n,
-    blockCount: 7200,
-    builderBlockCount: 6300,
   }
 }
 

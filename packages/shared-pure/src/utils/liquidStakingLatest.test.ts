@@ -1,16 +1,74 @@
-import type { ProjectLiquidStakingRisks } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { buildLiquidStakingSummary } from './getLiquidStakingSummary'
+import { UnixTime } from '../types/UnixTime.js'
+import {
+  computeLiquidStakingTvlInEth,
+  getLiquidStakingLatestValues,
+} from './liquidStakingLatest.js'
 
-describe(buildLiquidStakingSummary.name, () => {
+describe(computeLiquidStakingTvlInEth.name, () => {
+  const DAY = UnixTime.DAY
+
+  it('counts a rebasing token at one ETH', () => {
+    const result = computeLiquidStakingTvlInEth(
+      [DAY],
+      { id: 'lido-stETH', rebasing: true },
+      [{ timestamp: DAY, tokenId: 'lido-stETH', amount: 100 }],
+      [],
+    )
+
+    expect(result).toEqual([100])
+  })
+
+  it('values other tokens at the latest rate, within two days', () => {
+    const result = computeLiquidStakingTvlInEth(
+      [DAY, 2 * DAY, 4 * DAY],
+      { id: 'rocketpool-rETH', rebasing: false },
+      [DAY, 2 * DAY, 4 * DAY].map((timestamp) => ({
+        timestamp,
+        tokenId: 'rocketpool-rETH',
+        amount: 100,
+      })),
+      [{ timestamp: DAY, exchangeRate: 1_200_000_000_000_000_000n }],
+    )
+
+    expect(result).toEqual([120, 120, null])
+  })
+
+  it('treats a zero rate as a bad read', () => {
+    const result = computeLiquidStakingTvlInEth(
+      [DAY],
+      { id: 'rocketpool-rETH', rebasing: false },
+      [{ timestamp: DAY, tokenId: 'rocketpool-rETH', amount: 100 }],
+      [{ timestamp: DAY, exchangeRate: 0n }],
+    )
+
+    expect(result).toEqual([null])
+  })
+
+  it('gives null where the TVL counts another token', () => {
+    const result = computeLiquidStakingTvlInEth(
+      [DAY, 2 * DAY],
+      { id: 'lido-stETH', rebasing: true },
+      [
+        { timestamp: DAY, tokenId: 'lido-stETH', amount: 100 },
+        { timestamp: 2 * DAY, tokenId: 'lido-stETH', amount: 100 },
+        { timestamp: 2 * DAY, tokenId: 'lido-wstETH', amount: 50 },
+      ],
+      [],
+    )
+
+    expect(result).toEqual([100, null])
+  })
+})
+
+describe(getLiquidStakingLatestValues.name, () => {
   it('takes the latest value of each chart, unless it is over 30 days old', () => {
-    const today = UnixTime.toStartOf(UnixTime.now(), 'day')
+    const now = UnixTime.fromDate(new Date('2026-06-15T12:00:00Z'))
+    const today = UnixTime.toStartOf(now, 'day')
     const stale = today - 40 * UnixTime.DAY
 
-    const summary = buildLiquidStakingSummary(
+    const summary = getLiquidStakingLatestValues(
       'lido',
-      {} as ProjectLiquidStakingRisks,
       undefined,
       {
         yield: [point(stale, { lido: 0.03 }), point(today, { lido: null })].map(
@@ -22,6 +80,7 @@ describe(buildLiquidStakingSummary.name, () => {
           { ...point(today, { lido: null }), estimated: [] },
         ],
       },
+      now,
     )
 
     expect(summary.yield).toEqual(undefined)
@@ -36,9 +95,8 @@ describe(buildLiquidStakingSummary.name, () => {
     const today = UnixTime.toStartOf(UnixTime.now(), 'day')
     const yesterday = today - UnixTime.DAY
 
-    const summary = buildLiquidStakingSummary(
+    const summary = getLiquidStakingLatestValues(
       'lido',
-      {} as ProjectLiquidStakingRisks,
       { valueUsd: 30_000_000_000, valueEth: 8_000_000, timestamp: today - 1 },
       {
         yield: [
@@ -78,15 +136,13 @@ describe(buildLiquidStakingSummary.name, () => {
       },
     ]
 
-    const withoutEth = buildLiquidStakingSummary(
+    const withoutEth = getLiquidStakingLatestValues(
       'lido',
-      {} as ProjectLiquidStakingRisks,
       { valueUsd: 30_000_000_000, timestamp: today },
       { yield: yieldChart(today), costOfExit: [] },
     )
-    const stale = buildLiquidStakingSummary(
+    const stale = getLiquidStakingLatestValues(
       'lido',
-      {} as ProjectLiquidStakingRisks,
       { valueUsd: 30_000_000_000, valueEth: 8_000_000, timestamp: today },
       { yield: yieldChart(today - 4 * UnixTime.DAY), costOfExit: [] },
     )

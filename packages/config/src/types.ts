@@ -1121,6 +1121,18 @@ export interface ProjectLiquidStaking {
    * the liquid staking page.
    */
   risks?: ProjectLiquidStakingRisks
+  /**
+   * The token the TVL counts, derived from `tracking` when the projects are
+   * built. Not written in a project's config.
+   */
+  tvlToken?: ProjectLiquidStakingTvlToken
+}
+
+export interface ProjectLiquidStakingTvlToken {
+  /** The id of its TVS config. */
+  id: string
+  /** Stays at one ETH, so its rate is not read. */
+  rebasing: boolean
 }
 
 export interface ProjectLiquidStakingTracking {

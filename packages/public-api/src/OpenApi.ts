@@ -48,7 +48,7 @@ type OpenApiResponse = {
   }
 }
 
-type Tags = 'projects' | 'tvs' | 'activity' | 'interop' | 'crops'
+type Tags = 'projects' | 'tvs' | 'activity' | 'interop' | 'defi' | 'crops'
 
 /** Older integrations still send the key they were given. It is ignored. */
 const LEGACY_QUERY_PARAMS = ['apiKey']

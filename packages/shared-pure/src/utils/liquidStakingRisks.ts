@@ -1,11 +1,9 @@
-import type { ProjectLiquidStakingRisks } from '@l2beat/config'
-
-/** The risk columns of the liquid staking table, also shown on project pages. */
-export const LIQUID_STAKING_RISKS: {
-  key: keyof ProjectLiquidStakingRisks
-  title: string
-  tooltip: string
-}[] = [
+/**
+ * The risks of a liquid staking protocol, in the order the website's table
+ * shows them, also on project pages. The public API lists them in the same
+ * order, under the same keys and titles.
+ */
+export const LIQUID_STAKING_RISKS = [
   {
     key: 'minting',
     title: 'Minting',
@@ -42,4 +40,4 @@ export const LIQUID_STAKING_RISKS: {
     tooltip:
       'Who can change the code, the minimum delay, and whether holders have a veto.',
   },
-]
+] as const
