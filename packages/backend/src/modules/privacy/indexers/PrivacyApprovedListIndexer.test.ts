@@ -115,12 +115,11 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
-  it('replays the stored differences once and then keeps the state', async () => {
+  it('compares the first update with the stored differences before the range', async () => {
     const second = list(2, [1n, 3n])
-    const third = list(3, [1n, 2n, 3n])
-    const { indexer, upsertMany, getDiffsBefore, logsProvider } = await setup({
+    const { indexer, upsertMany, getDiffsBefore } = await setup({
       logs: [await updateLog(second, { block: 101, hour: 1 })],
-      files: [second, third],
+      files: [second],
       diffsBefore: [
         { added: [leaf(1), leaf(2)], removed: [] },
         { added: [leaf(9)], removed: [] },
@@ -131,7 +130,7 @@ describe(PrivacyApprovedListIndexer.name, () => {
     await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
 
     expect(getDiffsBefore).toHaveBeenOnlyCalledWith('config-1', FROM)
-    expect(upsertMany).toHaveBeenLastCalledWith([
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
       {
         ...(await row(second, { block: 101, hour: 1 })),
         status: 'verified',
@@ -139,27 +138,6 @@ describe(PrivacyApprovedListIndexer.name, () => {
         added: [leaf(3)],
         removed: [leaf(2)],
         returned: [],
-      },
-    ])
-
-    logsProvider.getLogs.resolvesToOnce([
-      await updateLog(third, { block: 102, timestamp: TO + UnixTime.HOUR }),
-    ])
-    await (
-      await indexer.multiUpdate(TO + 1, TO + 2 * UnixTime.HOUR, [
-        configuration(),
-      ])
-    )()
-
-    expect(getDiffsBefore).toHaveBeenCalledTimes(1)
-    expect(upsertMany).toHaveBeenLastCalledWith([
-      {
-        ...(await row(third, { block: 102, timestamp: TO + UnixTime.HOUR })),
-        status: 'verified',
-        entries: 3,
-        added: [leaf(2)],
-        removed: [],
-        returned: [leaf(2)],
       },
     ])
   })

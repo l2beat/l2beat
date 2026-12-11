@@ -82,15 +82,10 @@ type Match = PrivacyLogMatch<PrivacyApprovedListIndexerConfig>
  *
  * Rows are differences, so a row is only right after all the rows before it.
  * That is why `trimData` is left out: when a configuration's start moves, the
- * rows are wiped and read again instead of cut.
+ * rows are wiped and read again instead of cut. Reading them again fetches
+ * every list from IPFS, so a list unpinned since is stored as unavailable.
  */
 export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyApprovedListIndexerConfig> {
-  /** The state after the last saved update, and the height it is good from. */
-  private readonly listStates = new Map<
-    string,
-    { from: number; state: ApprovedListState }
-  >()
-
   constructor(
     private readonly $: PrivacyApprovedListIndexerDeps,
     logger: Logger,
@@ -138,10 +133,8 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     })
 
     const records: PrivacyApprovedListUpdateRecord[] = []
-    const states = new Map<string, ApprovedListState>()
     for (const configuration of configurations) {
       const state = await this.getListState(configuration.id, from)
-      states.set(configuration.id, state)
       for (const match of batch) {
         if (match.configuration.id !== configuration.id) continue
         records.push(await this.toRecord(match, state))
@@ -150,9 +143,6 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
 
     return async () => {
       await this.$.db.privacyApprovedListUpdate.upsertMany(records)
-      for (const [id, state] of states) {
-        this.listStates.set(id, { from: adjustedTo + 1, state })
-      }
 
       this.logger.info('Saved privacy approved list updates into DB', {
         from,
@@ -167,7 +157,6 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
   override async wipeData(
     configurations: WipeRemovalConfiguration[],
   ): Promise<void> {
-    this.listStates.clear()
     const deletedRecords =
       await this.$.db.privacyApprovedListUpdate.deleteByConfigIds(
         configurations.map((c) => c.id),
@@ -181,19 +170,11 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     }
   }
 
-  /**
-   * The state to compare the first update from `from` with. It is taken out
-   * of the cache, as the updates change it before they are saved: a failed
-   * update leaves nothing behind and the next one replays the stored rows.
-   */
+  /** The state to compare the first update from `from` with. */
   private async getListState(
     configurationId: string,
     from: number,
   ): Promise<ApprovedListState> {
-    const cached = this.listStates.get(configurationId)
-    this.listStates.delete(configurationId)
-    if (cached?.from === from) return cached.state
-
     const state = emptyApprovedListState()
     const diffs = await this.$.db.privacyApprovedListUpdate.getDiffsBefore(
       configurationId,
