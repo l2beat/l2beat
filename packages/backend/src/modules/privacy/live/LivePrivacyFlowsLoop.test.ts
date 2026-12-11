@@ -171,6 +171,49 @@ describe(LivePrivacyFlowsLoop.name, () => {
     ])
   })
 
+  it('ignores a known ancestor but rebuilds on a shorter fork at the same height', async () => {
+    const { run, read, rpcClient } = createLoop({ logs: [] })
+    await run(998)
+    await run(999)
+    rpcClient.getLogs.resolvesTo([
+      {
+        ...log({ topic: DEPOSIT, timestamp: NOW - 12 }),
+        blockNumber: 1000,
+        blockHash: 'h1000',
+      },
+    ])
+    await run(1000)
+    expect(read().recent?.length).toEqual(1)
+
+    await run(998)
+    expect(read().head.number).toEqual(1000)
+    expect(rpcClient.getLogs).toHaveBeenCalledTimes(3)
+
+    rpcClient.getLogs.resolvesTo([])
+    await run(998, 'shorter')
+    expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
+      FROM_BLOCK,
+      998,
+    ])
+    expect(read().head.number).toEqual(998)
+    expect(read().recent).toEqual([])
+    expect(read().hours).toEqual([])
+  })
+
+  it('rechecks a lower height outside the known history before replacing a snapshot', async () => {
+    const { run, read, rpcClient } = createLoop({ logs: [] })
+    await run()
+    await run(980)
+    expect(read().head.number).toEqual(1000)
+    rpcClient.getLatestBlockNumber.resolvesTo(980)
+    await run(980, 'shorter')
+    expect(read().head.number).toEqual(980)
+    expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
+      FROM_BLOCK,
+      980,
+    ])
+  })
+
   it('only reads new blocks, coalesces skipped heads and ignores repeats', async () => {
     const { run, rpcClient, read } = createLoop({
       logs: [log({ topic: DEPOSIT, timestamp: HOUR + 1 })],
@@ -342,6 +385,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
 function createLoop({ logs }: { logs: Log[] }) {
   const blockProvider = mockObject<BlockProvider>()
   const rpcClient = mockObject<IRpcClient>({
+    getLatestBlockNumber: mockFn().resolvesTo(1000),
     getBlock: mockFn(),
     getLogs: mockFn().resolvesTo(logs),
     getTransaction: mockFn().resolvesTo({ from: EthereumAddress.random() }),

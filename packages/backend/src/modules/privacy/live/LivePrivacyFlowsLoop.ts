@@ -30,6 +30,9 @@ export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
  */
 const HOURS_READ = 12
 
+/** At least three minutes of Ethereum blocks, the page's freshness window. */
+const REMEMBERED_HEIGHTS = 16
+
 /**
  * How many single flows to keep at least of each project and direction. A shared limit
  * would let a rush of withdrawals push out every deposit, or a project the page
@@ -55,6 +58,7 @@ export class LivePrivacyFlowsLoop implements HeadReader {
     | {
         from: UnixTime
         tip: Header
+        hashes: Map<number, string>
         extracted: Map<string, ExtractedPrivacyFlow | undefined>
       }
     | undefined
@@ -76,13 +80,24 @@ export class LivePrivacyFlowsLoop implements HeadReader {
     const from = hour - HOURS_READ * UnixTime.HOUR
     const recentFrom = hour - RECENT_WHOLE_HOURS * UnixTime.HOUR
     const previous = this.previous
-    if (previous && number < previous.tip.number) return
+    if (previous && number < previous.tip.number) {
+      // An ancestor means a node is behind. A different hash at a known
+      // height means we need to replace the abandoned branch immediately.
+      const known = previous.hashes.get(number)
+      if (known === hash) return
+      // We may have skipped this height or only just started. Confirm the
+      // regression before rebuilding. We also recheck its hash before saving.
+      if (!known && (await head.rpc.getLatestBlockNumber()) > number) return
+    }
     if (previous?.tip.hash === hash && previous.from === from) return
 
     // Rebuild at every hour boundary to evict old entries and check the
     // overlap with hourly indexing. A reorg also discards the whole window.
     const extend =
-      previous && previous.from === from && (await head.contains(previous.tip))
+      previous &&
+      number > previous.tip.number &&
+      previous.from === from &&
+      (await head.contains(previous.tip))
     const blockFrom = extend
       ? previous.tip.number + 1
       : await this.$.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
@@ -141,8 +156,15 @@ export class LivePrivacyFlowsLoop implements HeadReader {
       value: JSON.stringify(snapshot),
       updatedBy: LivePrivacyFlowsLoop.name,
     })
+    const hashes = new Map(extend ? previous.hashes : undefined)
+    hashes.set(number - 1, parentHash)
+    hashes.set(number, hash)
+    for (const height of hashes.keys()) {
+      if (height <= number - REMEMBERED_HEIGHTS) hashes.delete(height)
+    }
     this.previous = {
       from,
+      hashes,
       tip: { number, timestamp, hash, parentHash },
       extracted,
     }
