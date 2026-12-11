@@ -48,6 +48,16 @@ describe(githubOrgRepos.name, () => {
     ).toBeRejectedWith('GitHub owner has too many repositories')
   })
 
+  it('throws on a repository named __proto__', async () => {
+    const fetch = mockFn().resolvesTo([{ ...repos(1)[0], name: '__proto__' }])
+    await expect(
+      githubOrgRepos.fetch(
+        { owner: 'org' },
+        { http: mockObject<HttpClient>({ fetch }) },
+      ),
+    ).toBeRejectedWith('Watched key named __proto__')
+  })
+
   it('validates the owner', () => {
     expect(
       githubOrgRepos.params.safeValidate({ owner: 'a/b' }).success,

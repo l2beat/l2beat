@@ -16,7 +16,7 @@ describe(npmPackage.name, () => {
 
     expect(result).toEqual({ version: '1.2.3', integrity: 'sha512-abc' })
     expect(fetch).toHaveBeenOnlyCalledWith(
-      'https://registry.npmjs.org/@scope%2Fpkg/latest',
+      'https://registry.npmjs.org/%40scope%2Fpkg/latest',
       { headers: { accept: 'application/json' }, timeout: 30_000 },
     )
   })

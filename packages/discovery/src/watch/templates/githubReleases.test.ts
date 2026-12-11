@@ -70,6 +70,24 @@ describe(githubReleases.name, () => {
     expect(Object.keys(result as object)).toEqual(['v1.1.0', 'v2.0.0-rc.1'])
   })
 
+  it('throws on a tag or asset named __proto__', async () => {
+    for (const release of [
+      { ...RELEASES[1], tag_name: '__proto__' },
+      { ...RELEASES[1], assets: [{ name: '__proto__', size: 1 }] },
+    ]) {
+      await expect(
+        githubReleases.fetch(
+          { repository: 'org/app' },
+          {
+            http: mockObject<HttpClient>({
+              fetch: mockFn().resolvesTo([release]),
+            }),
+          },
+        ),
+      ).toBeRejectedWith('Watched key named __proto__')
+    }
+  })
+
   it('throws on an unexpected response', async () => {
     await expect(
       githubReleases.fetch(

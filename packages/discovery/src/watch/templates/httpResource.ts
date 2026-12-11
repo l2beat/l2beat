@@ -52,6 +52,7 @@ export const httpResource: WatchTemplate<typeof Params> = {
       for (const name of params.headers) {
         const value = res.headers.get(name)
         if (value === null) {
+          await res.body?.cancel()
           throw new Error('Response header missing', {
             cause: { url: params.url, header: name },
           })
@@ -61,14 +62,20 @@ export const httpResource: WatchTemplate<typeof Params> = {
       result.headers = headers
     }
 
+    const extract = Object.entries(params.extract ?? {})
+    if (params.hash !== true && extract.length === 0) {
+      await res.body?.cancel()
+      return result
+    }
+
     const body = Buffer.from(await res.arrayBuffer())
     if (params.hash === true) {
       result.sha256 = createHash('sha256').update(body).digest('hex')
     }
-    if (params.extract !== undefined) {
+    if (extract.length > 0) {
       const text = body.toString('utf8')
       const extracted: Record<string, string> = {}
-      for (const [name, pattern] of Object.entries(params.extract)) {
+      for (const [name, pattern] of extract) {
         const match = new RegExp(pattern).exec(text)
         if (match === null) {
           throw new Error('Extract found no match', {

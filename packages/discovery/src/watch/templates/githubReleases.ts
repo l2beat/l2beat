@@ -1,4 +1,4 @@
-import type { json } from '@l2beat/shared-pure'
+import { assert, type json } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type { WatchTemplate } from '../WatchTemplate'
 import { sortDeep } from '../watchedValue'
@@ -48,12 +48,15 @@ export const githubReleases: WatchTemplate<typeof Params> = {
       }
       const assets: Record<string, json> = {}
       for (const asset of release.assets) {
+        // Assigning it would set the object's prototype instead of a key.
+        assert(asset.name !== '__proto__', 'Watched key named __proto__')
         assets[asset.name] = {
           size: asset.size,
           // GitHub computes digests only for assets uploaded since mid-2025.
           digest: asset.digest ?? null,
         }
       }
+      assert(release.tag_name !== '__proto__', 'Watched key named __proto__')
       result[release.tag_name] = {
         publishedAt: release.published_at,
         prerelease: release.prerelease,
