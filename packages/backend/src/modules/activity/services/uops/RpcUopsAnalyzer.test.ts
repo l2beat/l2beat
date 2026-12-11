@@ -12,8 +12,8 @@ import {
 } from '@l2beat/shared/uops'
 import { type Block, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { encodeFunctionData, parseAbi } from 'viem'
-import { RpcUopsAnalyzer } from './RpcUopsAnalyzer'
+import { encodeFunctionData, encodePacked, type Hex, parseAbi } from 'viem'
+import { RpcUopsAnalyzer, type UnreadCall } from './RpcUopsAnalyzer'
 
 describe(RpcUopsAnalyzer.name, () => {
   describe(RpcUopsAnalyzer.prototype.calculateUops.name, () => {
@@ -288,7 +288,181 @@ describe(RpcUopsAnalyzer.name, () => {
       ).toEqual(3)
     })
   })
+
+  // Why: nobody reviews UOPS coverage by hand, so the counter itself has to
+  // report each call it counts as one only because it does not read it,
+  // without changing the published count.
+  describe('reporting what it cannot read', () => {
+    it('reports user operations sent to account methods no rule reads', () => {
+      const { analyzer, unread, counted } = observed()
+      const known = encodeFunctionData({
+        abi: parseAbi(['function execute(address,uint256,bytes)']),
+        args: [ADDRESS, 0n, '0x'],
+      })
+      const block = mockObject<Block>({
+        number: 7,
+        timestamp: 0,
+        transactions: [
+          {
+            to: ENTRY_POINT_ADDRESS_0_7_0,
+            data: handleOps([known, '0xdeadbeef00']),
+            hash: '0xbundle',
+          },
+        ],
+      })
+
+      const result = analyzer.calculateUops(block)
+
+      expect(result).toEqual(2)
+      expect(unread).toEqual([
+        {
+          kind: 'account',
+          to: ADDRESS,
+          selector: '0xdeadbeef',
+          calldata: '0xdeadbeef00',
+        },
+      ])
+      expect(counted).toEqual([2])
+    })
+
+    // Why: EntryPoint v0.9 went uncounted because the counter only reads
+    // EntryPoints on its list, and nothing said so.
+    it('reports a bundle sent to an EntryPoint it does not list', () => {
+      const { analyzer, unread } = observed()
+      const data = handleOps(['0xdeadbeef00'])
+
+      const count = analyzer.mapTransaction(
+        { to: UNLISTED, data, hash: '0x1' },
+        (call) => unread.push(call),
+      )
+
+      expect(count).toEqual(1)
+      expect(unread).toEqual([
+        {
+          kind: 'contract',
+          to: UNLISTED,
+          selector: '0x765e827f',
+          calldata: data,
+          entries: 1,
+        },
+      ])
+    })
+
+    // Why: a contract gap's share is what its batches held, so the count of
+    // entries has to hold for every batching method, MultiSend's packed bytes
+    // included.
+    it('counts the entries of an unlisted batch', () => {
+      const { analyzer, unread } = observed()
+      const packed = encodePacked(
+        [
+          'uint8',
+          'address',
+          'uint256',
+          'uint256',
+          'bytes',
+          'uint8',
+          'address',
+          'uint256',
+          'uint256',
+          'bytes',
+        ],
+        [0, ADDRESS, 0n, 2n, '0x1234', 0, ADDRESS, 0n, 0n, '0x'],
+      )
+      const multiSend = encodeFunctionData({
+        abi: parseAbi(['function multiSend(bytes transactions)']),
+        args: [packed],
+      })
+      const tryAggregate = encodeFunctionData({
+        abi: parseAbi([
+          'function tryAggregate(bool requireSuccess, (address target, bytes callData)[] calls)',
+        ]),
+        args: [
+          false,
+          [
+            { target: ADDRESS, callData: '0x' },
+            { target: ADDRESS, callData: '0x' },
+            { target: ADDRESS, callData: '0x' },
+          ],
+        ],
+      })
+
+      for (const data of [multiSend, tryAggregate]) {
+        analyzer.mapTransaction({ to: UNLISTED, data, hash: '0x1' }, (call) =>
+          unread.push(call),
+        )
+      }
+
+      expect(unread.map((call) => call.entries)).toEqual([2, 3])
+    })
+
+    it('does not report a batching method it reads', () => {
+      const { analyzer, unread } = observed()
+
+      analyzer.mapTransaction(
+        {
+          to: MULTICALL_V3,
+          data: MULTICALL_V3_AGGREGATE3_OF_4_CALLS,
+          hash: '0x1',
+        },
+        (call) => unread.push(call),
+      )
+
+      expect(unread).toEqual([])
+    })
+
+    // Why: four bytes clash by chance, and a report should be a real batch.
+    it('does not report a batching selector whose calldata does not decode', () => {
+      const { analyzer, unread } = observed()
+
+      analyzer.mapTransaction(
+        { to: UNLISTED, data: '0x765e827f1234', hash: '0x1' },
+        (call) => unread.push(call),
+      )
+
+      expect(unread).toEqual([])
+    })
+  })
 })
 
 const MULTICALL_V3_AGGREGATE3_OF_4_CALLS =
   '0x82ad56cb0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000280000000000000000000000000000000000000000000000000000000000000042000000000000000000000000000000000000000000000000000000000000005c000000000000000000000000002238bb0085395ae52cd4755456891fc2fd5934d000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000164000000000000000000000000000000000000000000000000000000000075abd795d5418a00000000000000000000000000000000000000000000000000000000673f247b00000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000001bde3868dd9a2ab4288f72284b1a7420d6390db93b5ccec47035c71fe2a98d556c36c863df0c9100b6268a90312c5c1a6a5c4ef1afcbfcf94abbda594818982909743ccd28307a009623a59bd7aff6de4746256859260d30c054fef4fb300f6f3c000000000000000000000000ab2cbae4c5a66eb7c115392e4d15e2cfc877b9e70000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d1d4b60718a8f91a5a8d7dae6fa0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b5130cc30be369afeac34b61d60ddfdef84b7b6300000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000010400000082000000000000000000000000000000000000000000000001a611f1666fe84c6300000000000000000000000000000000000000000000000000000000673f247b000000000000000000000000000000000000000000000000000000000000006018358f517cc6527eabfbaafcdc5ff57de7dbd683cf17a8de7f22900d8db2987300000000000000000000000043349fb50ec2494e285810f3fed2d042015a8f210000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d1d4b6071778f9195a5a8d7dafb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a770582353b573cbfdcc948751750eeb3ccf23cf000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000104000000820000000000000000000000000000000000000000000000d000db0ce74f1fcf8700000000000000000000000000000000000000000000000000000000673f24af000000000000000000000000000000000000000000000000000000000000006035c86360b9308d16cd50b77c72bf76997a9bf33f671fbc4e692b1bfe96aef7f1000000000000000000000000077495fbdd645b3d667d198fc85f97905c61a4720000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d161d608a8fa5a8acd9dae6fafb000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000046ef0071b1e2ff6b42d36e5a177ea43ae5917f4e000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000104000000820000000000000000000000000000000000000000000000af8347ea3f83b4000000000000000000000000000000000000000000000000000000000000673f24af0000000000000000000000000000000000000000000000000000000000000060ea078420052ad4433702241a49911a47a9789f6583865544114e0f9b32322427000000000000000000000000cc0c20e3cbcced39dfcad858f68b5330b476f9980000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000d6071778a8f91a8acd7d9dae6fb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'
+
+const ADDRESS: Hex = '0x0000000000000000000000000000000000000001'
+const UNLISTED = '0x00000000000000000000000000000000000000ee'
+const EMPTY: Hex = '0x'
+const ZERO_WORD: Hex = `0x${'0'.repeat(64)}`
+
+function observed() {
+  const unread: UnreadCall[] = []
+  const counted: number[] = []
+  const analyzer = new RpcUopsAnalyzer({
+    onAnalyzed: (_, uops, calls) => {
+      counted.push(uops)
+      unread.push(...calls.map(({ call }) => call))
+    },
+  })
+  return { analyzer, unread, counted }
+}
+
+function handleOps(callDatas: Hex[]): Hex {
+  return encodeFunctionData({
+    abi: parseAbi([
+      'struct PackedUserOperation { address sender; uint256 nonce; bytes initCode; bytes callData; bytes32 accountGasLimits; uint256 preVerificationGas; bytes32 gasFees; bytes paymasterAndData; bytes signature; }',
+      'function handleOps(PackedUserOperation[] ops, address beneficiary)',
+    ]),
+    args: [
+      callDatas.map((callData) => ({
+        sender: ADDRESS,
+        nonce: 0n,
+        initCode: EMPTY,
+        callData,
+        accountGasLimits: ZERO_WORD,
+        preVerificationGas: 0n,
+        gasFees: ZERO_WORD,
+        paymasterAndData: EMPTY,
+        signature: EMPTY,
+      })),
+      ADDRESS,
+    ],
+  })
+}
