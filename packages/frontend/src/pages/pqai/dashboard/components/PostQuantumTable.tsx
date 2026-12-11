@@ -2,6 +2,7 @@ import type { PostQuantumPrimitive } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
 import { badgeVariants } from '~/components/badge/Badge'
+import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { Callout } from '~/components/Callout'
 import {
   Tooltip,
@@ -13,7 +14,6 @@ import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { TableLink } from '~/components/table/TableLink'
-import { EM_DASH } from '~/consts/characters'
 import { useTable } from '~/hooks/useTable'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
@@ -147,11 +147,20 @@ export function PostQuantumTable({ entries }: { entries: PostQuantumEntry[] }) {
  *  it is at risk, since the figure alone reads as the amount exposed. */
 function TvsCell({ tvsUsd }: { tvsUsd: number | undefined }) {
   if (tvsUsd === undefined) {
-    return <span className="text-secondary text-xs">{EM_DASH}</span>
+    return (
+      <Tooltip>
+        <TooltipTrigger>
+          <NoDataBadge />
+        </TooltipTrigger>
+        <TooltipContent className="max-w-[260px]">
+          Value secured is not tracked for this project.
+        </TooltipContent>
+      </Tooltip>
+    )
   }
   return (
     <Tooltip>
-      <TooltipTrigger className="font-medium">
+      <TooltipTrigger className="font-medium tabular-nums">
         {formatCurrency(tvsUsd, 'usd')}
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
@@ -187,7 +196,10 @@ function PrimitiveBadge({ primitive }: { primitive: PostQuantumPrimitive }) {
                 badgeVariants({ type: 'error', size: 'small' }),
                 'inline-flex items-center gap-1 border border-negative font-bold',
               ]
-            : badgeVariants({ type: 'warning', size: 'small' }),
+            : [
+                badgeVariants({ size: 'small' }),
+                'border border-icon-warning/60 bg-warning/15 font-medium text-primary',
+              ],
         )}
       >
         {threatRow ? <a href={`#${threatRow}`}>{label}</a> : label}

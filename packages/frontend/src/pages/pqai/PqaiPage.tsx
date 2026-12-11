@@ -17,6 +17,7 @@ import type { InternalProjectPreview } from './content/projectLinks'
 import { PQAI_TOC } from './content/prose'
 import { TRACKER_UPDATED_AT } from './content/tracker'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
+import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
 import { formatEventDate } from './format'
 
 interface Props extends AppLayoutProps {
@@ -41,11 +42,13 @@ export function PqaiPage({
     <AppLayout {...props}>
       <HydrationBoundary state={queryState}>
         <SideNavLayout>
-          <MainPageHeader>PQAI</MainPageHeader>
+          <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
+            PQAI
+          </MainPageHeader>
           <PostQuantumDashboard data={dashboard} census={census} />
           <ProjectPreviewsProvider previews={projectPreviews}>
             <ArticleCard
-              className="mt-4 md:mt-6"
+              className="max-md:border-divider max-md:border-t md:mt-6"
               header={
                 <ArticleHeader
                   meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}

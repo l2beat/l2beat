@@ -10,6 +10,12 @@ import {
 } from '~/components/core/chart/ChartTooltip'
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
+import { InfoIcon } from '~/icons/Info'
 import { formatSnapshotTimestamp } from '~/utils/dates'
 import type { CensusSnapshot } from '../../census/types'
 import {
@@ -64,14 +70,29 @@ export function PostQuantumActivityChart({
   )
   const lastDay = daily.at(-1)?.date
 
+  const infoText = `${
+    !coverage.complete
+      ? `Partial data: ${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} of ${coverage.targetDays} scanned. `
+      : ''
+  }${POST_QUANTUM_ACTIVITY_NOTE}`
+
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <ChartCardHeader
-        title={POST_QUANTUM_ACTIVITY_TITLE}
-        value={formatShare(transactions.withPreQuantum, transactions.total)}
-        valueLabel={
-          lastDay ? `scanned through ${formatEventDate(lastDay)}` : undefined
+        title="Curve-verifying txs"
+        subtitle="daily share in EVM"
+        accessory={
+          <Tooltip>
+            <TooltipTrigger aria-label="About this chart">
+              <InfoIcon className="size-4 fill-link" />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-[320px]">
+              {infoText}
+            </TooltipContent>
+          </Tooltip>
         }
+        value={formatShare(transactions.withPreQuantum, transactions.total)}
+        valueLabel={lastDay ? `through ${formatEventDate(lastDay)}` : undefined}
       />
       <ChartContainer
         data={rows}
@@ -79,7 +100,7 @@ export function PostQuantumActivityChart({
         isPlaceholderData={false}
         milestones={MILESTONES}
         clickableMilestones
-        className="mt-auto"
+        className="h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]"
       >
         <TimeSeriesChart
           data={rows}
@@ -110,11 +131,6 @@ export function PostQuantumActivityChart({
           )}
         />
       </ChartContainer>
-      <p className="text-secondary text-xs lg:min-h-8">
-        {!coverage.complete &&
-          `Partial data: ${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} of ${coverage.targetDays} scanned. `}
-        {POST_QUANTUM_ACTIVITY_NOTE}
-      </p>
     </div>
   )
 }

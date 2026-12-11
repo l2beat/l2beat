@@ -6,14 +6,14 @@ import {
 import type { PostQuantumContractGroup } from '~/server/features/post-quantum/getPostQuantumPageData'
 import type { PostQuantumContractKind } from '~/server/features/post-quantum/getPostQuantumProjects'
 import { cn } from '~/utils/cn'
-import {
-  POST_QUANTUM_KIND_COLORS,
-  POST_QUANTUM_KIND_COLORS_CLASS,
-  POST_QUANTUM_KIND_TEXT_COLORS,
-} from '../postQuantumConstants'
 
-/** The count of a project's contracts of one kind, as a pill in the legend's
- *  colour. The column says which kind; the tooltip names the first few. */
+const CELL_STYLES: Record<PostQuantumContractKind, string> = {
+  notUpgradeable: 'border-negative/40 bg-negative/15 text-negative',
+  upgradeable: 'border-positive/40 bg-positive/15 text-positive',
+  safe: 'border-n-sky-500/40 bg-n-sky-500/15 text-n-sky-500 dark:border-n-sky-300/40 dark:bg-n-sky-300/15 dark:text-n-sky-300',
+}
+
+/** The count of a project's contracts of one kind, as a compact ETHBEAT badge. */
 export function PostQuantumContractsCell({
   group,
   label,
@@ -31,14 +31,9 @@ export function PostQuantumContractsCell({
     <Tooltip>
       <TooltipTrigger
         className={cn(
-          'mx-auto flex h-5 w-fit min-w-10 items-center justify-center rounded-full px-2.5 md:h-6',
-          POST_QUANTUM_KIND_COLORS_CLASS,
-          'font-bold font-mono text-xs md:text-sm',
+          'mx-auto inline-flex min-w-9 items-center justify-center rounded border px-2 py-0.5 font-semibold text-label-value-13 tabular-nums',
+          CELL_STYLES[kind],
         )}
-        style={{
-          background: POST_QUANTUM_KIND_COLORS[kind],
-          color: POST_QUANTUM_KIND_TEXT_COLORS[kind],
-        }}
       >
         {group.count}
         {redeploy && '+'}

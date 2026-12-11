@@ -13,6 +13,12 @@ import {
 import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
 import { tinted } from '~/components/core/chart/tint'
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
+import { InfoIcon } from '~/icons/Info'
+import {
   POST_QUANTUM_MILESTONE,
   POST_QUANTUM_TVS_DISCLAIMER,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
@@ -52,9 +58,20 @@ export function PostQuantumTvsChart({
   const newest = synced?.at(-1)?.value
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex flex-col gap-3">
       <ChartCardHeader
-        title="Value secured by affected projects"
+        title="Value secured"
+        subtitle="affected projects"
+        accessory={
+          <Tooltip>
+            <TooltipTrigger aria-label="About this chart">
+              <InfoIcon className="size-4 fill-link" />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-[300px]">
+              {POST_QUANTUM_TVS_DISCLAIMER}
+            </TooltipContent>
+          </Tooltip>
+        }
         value={
           typeof newest === 'number' ? formatCurrency(newest, 'usd') : undefined
         }
@@ -73,7 +90,7 @@ export function PostQuantumTvsChart({
         isLoading={isLoading}
         milestones={MILESTONES}
         clickableMilestones
-        className="mt-auto"
+        className="h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]"
       >
         <TimeSeriesChart
           data={chartData}
@@ -104,9 +121,6 @@ export function PostQuantumTvsChart({
           )}
         />
       </ChartContainer>
-      <p className="text-secondary text-xs lg:min-h-8">
-        {POST_QUANTUM_TVS_DISCLAIMER}
-      </p>
     </div>
   )
 }

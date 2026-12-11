@@ -85,8 +85,7 @@ export const THREAT_MAP: ThreatRow[] = [
     primitive: 'P-384 (TEE attestations)',
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
-    whereUsed:
-      'AWS Nitro enclave attestations verified onchain',
+    whereUsed: 'AWS Nitro enclave attestations verified onchain',
     whatBreaks:
       'Faces the same algebraic discrete-logarithm exposure as secp256k1. An attestation is signed with P-384 keys, so a forged signature would pass off code that never ran in an approved enclave.',
     replacement:
@@ -181,7 +180,7 @@ export const METHODOLOGY: { title: string; body: string }[] = [
     title: 'How the dashboard finds affected contracts',
     body: [
       `For every project we track, discovery records which precompiles each contract’s bytecode calls. A contract is listed when it calls \`ecrecover\`, the BN254 or BLS12-381 precompiles, KZG point evaluation, or \`P256VERIFY\`. A reviewer then corrects that list in the project’s \`pq.json\`: contracts whose flagged cryptography does not protect user funds or the project’s security are excluded, and contracts the bytecode scan cannot see (curves written in plain EVM code, and contracts on chains other than Ethereum) are added. A project appears on the dashboard only after this review. The [code](${PQ_CONFIG_URL}) and every \`pq.json\` are public.`,
-      'A contract counts as a **0-redeploys fix** when some actor holds an upgrade permission over it, so its cryptography could be replaced in place, and as a **≥1-redeploys fix** otherwise. Safes are counted apart, since their owners can change the signature scheme, and only when they hold a permission in the project. A contract that several projects share is counted once.',
+      'A contract counts as **No redeploy** when some actor holds an upgrade permission over it, so its cryptography could be replaced in place, and as **Redeploy** otherwise. Safes are counted apart, since their owners can change the signature scheme, and only when they hold a permission in the project. A contract that several projects share is counted once.',
       'The value chart sums the value secured by every affected project. It is an upper bound on the value at risk, since not all of a project’s value depends on its affected contracts.',
     ].join('\n\n'),
   },

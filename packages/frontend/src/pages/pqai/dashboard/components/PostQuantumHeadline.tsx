@@ -1,5 +1,3 @@
-import type { ChartMeta } from '~/components/core/chart/ChartContext'
-import { DonutChart } from '~/components/core/chart/DonutChart'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import {
   Tooltip,
@@ -7,11 +5,13 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { VerticalSeparator } from '~/components/core/VerticalSeparator'
-import type { PostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
-import { cn } from '~/utils/cn'
+import type {
+  PostQuantumMigratedEntry,
+  PostQuantumSummary,
+} from '~/server/features/post-quantum/getPostQuantumPageData'
+import { formatTimestamp } from '~/utils/dates'
 import {
   POST_QUANTUM_KIND_COLORS,
-  POST_QUANTUM_KIND_COLORS_CLASS,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
 } from '../postQuantumConstants'
@@ -24,92 +24,154 @@ const KINDS = (['notUpgradeable', 'upgradeable', 'safe'] as const).map(
   }),
 )
 
-const chartMeta = Object.fromEntries(
-  KINDS.map((kind) => [
-    kind.label,
-    {
-      label: kind.label,
-      color: kind.color,
-      indicatorType: { shape: 'square' },
-    },
-  ]),
-) as ChartMeta
+const LABEL = 'font-semibold text-label-value-12 text-primary uppercase'
 
-const LABEL = 'font-semibold text-xs uppercase'
-
+/** Compact horizontal summary strip matching ETHBEAT summary pages:
+ *  affected projects, migrated count, and a 100% stacked bar of affected contracts. */
 export function PostQuantumHeadline({
   summary,
+  migrated,
 }: {
   summary: PostQuantumSummary
+  migrated: PostQuantumMigratedEntry[]
 }) {
   const total =
     summary.contracts.notUpgradeable +
     summary.contracts.upgradeable +
     summary.contracts.safe
+  const safeTotal = Math.max(total, 1)
+  const everAffected = summary.affectedProjects + summary.migratedProjects
 
   return (
-    <div
-      className={cn(
-        'flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6',
-        POST_QUANTUM_KIND_COLORS_CLASS,
-      )}
-    >
-      <div className="flex flex-col gap-1 lg:w-44 lg:shrink-0">
-        <div className={LABEL}>Affected projects</div>
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-bold text-[40px] leading-none">
-            {summary.affectedProjects}
-          </span>
-          <span className="text-base">
-            of {summary.trackedProjects} ETHBEAT-tracked projects
-          </span>
-        </div>
-      </div>
-      <HorizontalSeparator className="lg:hidden" />
-      <VerticalSeparator className="h-auto self-stretch max-lg:hidden" />
-      <div className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-        <div className="flex flex-col gap-4">
-          <div className={LABEL}>Affected contracts</div>
-          <div className="flex justify-center">
-            <DonutChart
-              ariaLabel="Affected contracts by the redeploys a fix needs"
-              meta={chartMeta}
-              data={KINDS.map((kind) => ({
-                name: kind.label,
-                value: summary.contracts[kind.key],
-              }))}
-              className="aspect-square h-41 min-h-41"
-              innerRadius={56}
-              outerRadius={82}
-              formatValue={(value) => String(value)}
-              centerLabel={{ lines: ['Contracts'], value: total }}
-            />
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col gap-2 sm:max-w-sm">
-          {KINDS.map((kind) => (
-            <div key={kind.key} className="flex items-center gap-2 text-sm">
-              <span
-                aria-hidden
-                className="size-3 shrink-0 rounded"
-                style={{ background: kind.color }}
-              />
-              <Tooltip>
-                <TooltipTrigger className="flex-1 whitespace-nowrap text-left underline decoration-dotted underline-offset-4">
-                  {kind.label}
-                </TooltipTrigger>
-                <TooltipContent>
-                  {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
-                </TooltipContent>
-              </Tooltip>
-              <span className="font-bold">{summary.contracts[kind.key]}</span>
-              <span className="w-13 text-right">
-                {formatShare(summary.contracts[kind.key], total)}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
+        <div className="flex items-start gap-6 lg:shrink-0">
+          <div className="flex flex-col gap-1">
+            <span className={LABEL}>Affected projects</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-bold text-heading-24 tabular-nums leading-none">
+                {summary.affectedProjects}
+              </span>
+              <span className="text-label-value-13 text-secondary">
+                of {summary.trackedProjects} tracked
               </span>
             </div>
-          ))}
+          </div>
+          <VerticalSeparator className="h-10 self-center" />
+          <div className="flex flex-col gap-1">
+            <span className={LABEL}>Migrated</span>
+            <Tooltip>
+              <TooltipTrigger className="flex items-baseline gap-1.5 text-left">
+                <span className="font-bold text-heading-24 tabular-nums leading-none">
+                  {migrated.length}
+                </span>
+                <span className="text-label-value-13 text-secondary">
+                  of {everAffected}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[280px]">
+                {migrated.length === 0
+                  ? 'No project has replaced its non-post-quantum contract cryptography yet. Projects that do will appear here.'
+                  : 'Projects that were tracked here and now have no affected contracts left.'}
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </div>
+
+        <HorizontalSeparator className="lg:hidden" />
+        <VerticalSeparator className="h-10 self-center max-lg:hidden" />
+
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <div className="flex items-baseline gap-2">
+              <span className={LABEL}>Affected contracts</span>
+              <span className="font-bold text-label-value-14 tabular-nums">
+                {total}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label-value-13">
+              {KINDS.map((kind) => {
+                const count = summary.contracts[kind.key]
+                return (
+                  <Tooltip key={kind.key}>
+                    <TooltipTrigger className="inline-flex items-center gap-1.5">
+                      <span
+                        aria-hidden
+                        className="size-2.5 shrink-0 rounded-[2px]"
+                        style={{ background: kind.color }}
+                      />
+                      <span className="underline decoration-dotted underline-offset-4">
+                        {kind.label}
+                      </span>
+                      <span className="font-semibold tabular-nums">
+                        {count}
+                      </span>
+                      <span className="text-secondary tabular-nums">
+                        ({formatShare(count, total)})
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
+                    </TooltipContent>
+                  </Tooltip>
+                )
+              })}
+            </div>
+          </div>
+          <div
+            className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
+            role="img"
+            aria-label={`Affected contracts (${total}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
+          >
+            {KINDS.map((kind) => {
+              const count = summary.contracts[kind.key]
+              if (count === 0) return null
+              return (
+                <div
+                  key={kind.key}
+                  className="h-full min-w-0.5"
+                  style={{
+                    width: `${(count / safeTotal) * 100}%`,
+                    background: kind.color,
+                  }}
+                  title={`${kind.label}: ${count} (${formatShare(count, total)})`}
+                />
+              )
+            })}
+          </div>
         </div>
       </div>
+
+      {migrated.length > 0 && (
+        <>
+          <HorizontalSeparator />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className={LABEL}>Migrated projects</span>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {migrated.map((project) => (
+                <li key={project.slug} className="flex items-center gap-2">
+                  <img
+                    src={project.icon}
+                    width={18}
+                    height={18}
+                    alt={`${project.name} logo`}
+                  />
+                  {project.href ? (
+                    <a className="font-semibold underline" href={project.href}>
+                      {project.name}
+                    </a>
+                  ) : (
+                    <span className="font-semibold">{project.name}</span>
+                  )}
+                  <span className="text-label-value-13 text-secondary">
+                    {formatTimestamp(project.migratedAt)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
     </div>
   )
 }

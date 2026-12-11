@@ -42,35 +42,20 @@ export const POST_QUANTUM_DESCRIPTION =
 /** Named by what a fix takes, not by upgradeability: an upgradeable contract
  *  is not better as such. */
 export const POST_QUANTUM_KIND_LABELS = {
-  notUpgradeable: '≥1-redeploys fix',
-  upgradeable: '0-redeploys fix',
+  notUpgradeable: 'Redeploy',
+  upgradeable: 'No redeploy',
   safe: 'Safes',
 } as const
 
-/** Red against green, chosen so that readers with red-green colour blindness
- *  can tell them apart too: the red is dark, the green leans to teal, and
- *  Safes, which are upgradeable as well, take a light mint. A plain red and
- *  green of similar lightness look the same to them. Set by the class below. */
+/** ETHBEAT status and identity tokens, distinguishable with red-green colour blindness:
+ *  negative red, positive green, and sky blue for Safes. */
 export const POST_QUANTUM_KIND_COLORS = {
-  notUpgradeable: 'var(--post-quantum-redeploy)',
-  upgradeable: 'var(--post-quantum-no-redeploy)',
-  safe: 'var(--post-quantum-safe)',
+  notUpgradeable: 'var(--negative)',
+  upgradeable: 'var(--positive)',
+  safe: 'var(--color-n-sky-500)',
 } as const
 
-/** The colour of a figure written on the fill above. */
-export const POST_QUANTUM_KIND_TEXT_COLORS = {
-  notUpgradeable: 'var(--post-quantum-redeploy-text)',
-  upgradeable: '#000',
-  safe: '#000',
-} as const
-
-/** Goes on an ancestor of whatever uses the colours above. */
-export const POST_QUANTUM_KIND_COLORS_CLASS = [
-  '[--post-quantum-redeploy:#d70000] dark:[--post-quantum-redeploy:var(--negative)]',
-  '[--post-quantum-redeploy-text:#fff] dark:[--post-quantum-redeploy-text:#000]',
-  '[--post-quantum-no-redeploy:#00a087] dark:[--post-quantum-no-redeploy:#00b89c]',
-  '[--post-quantum-safe:#8ff0c8] dark:[--post-quantum-safe:#a5f5d5]',
-].join(' ')
+export const POST_QUANTUM_KIND_COLORS_CLASS = ''
 
 export const POST_QUANTUM_KIND_TOOLTIPS = {
   notUpgradeable:

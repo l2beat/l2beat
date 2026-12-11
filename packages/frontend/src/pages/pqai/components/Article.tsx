@@ -22,8 +22,12 @@ export function ArticleCard({
       className={`[--accent:var(--color-brand-deep)] md:p-8 ${className ?? ''}`}
     >
       <main>
-        {header}
-        <div className={ARTICLE_COLUMN}>{children}</div>
+        <div className={ARTICLE_COLUMN}>
+          {header}
+          <div className="mt-6 border-divider border-t pt-6 md:mt-8 md:pt-8">
+            {children}
+          </div>
+        </div>
       </main>
     </PrimaryCard>
   )
