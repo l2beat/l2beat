@@ -515,7 +515,7 @@ model PrivacyApprovedListUpdate {
   logIndex        Int
   root            String   @db.VarChar(66)
   cid             String   @db.VarChar(255)
-  /// verified: the file rebuilds the root. unavailable: no gateway could find it. mismatch: it rebuilds another root
+  /// verified: the file rebuilds the root. unavailable: it could not be read from IPFS. mismatch: it is no list or rebuilds another root
   status          String   @db.VarChar(16)
   /// Leaves in the list, null unless verified
   entries         Int?
