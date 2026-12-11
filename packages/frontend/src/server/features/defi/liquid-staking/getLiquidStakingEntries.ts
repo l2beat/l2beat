@@ -4,6 +4,7 @@ import type { LiquidStakingTvl } from '@l2beat/shared-pure'
 import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getInteropTokenUrl } from '~/pages/interop/utils/getInteropTokenUrl'
 import { manifest } from '~/utils/Manifest'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { isUnreviewedLiquidStaking } from '../isListedDefiProject'
 import { getAbstractTokenLookup } from '../project/getDefiTokens'
 import type { LiquidStakingCharts } from './getLiquidStakingCharts'
@@ -98,7 +99,7 @@ function getEntries(
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         href: isUnreviewedLiquidStaking(project)
           ? undefined
-          : `/defi/projects/${project.slug}`,
+          : getProjectPath(project.slug),
         description: project.display?.description,
         isUnderReview: !!project.statuses?.reviewStatus,
         isTracked: synced.has(project.id),

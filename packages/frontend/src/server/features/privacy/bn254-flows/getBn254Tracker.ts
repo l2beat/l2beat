@@ -5,6 +5,7 @@ import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { pinTvsRange } from '../../layer2s/tvs/utils/pinTvsRange'
 import { getPrivacyProjects } from '../getPrivacyProjects'
 import type { PrivacyProject } from '../types'
@@ -62,7 +63,7 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
         id: project.id,
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
-        href: `/privacy/projects/${project.slug}`,
+        href: getProjectPath(project.slug),
         exitWindow: project.privacyInfo.exitWindow.channels.onchain,
         valueSecured: tvs?.values.get(project.id),
         flows: hasIndexedFlows(project)

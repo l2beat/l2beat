@@ -10,6 +10,7 @@ import { ETHEREUM_PROJECT_PATH } from '~/pages/ethereum/paths'
 import { ps } from '~/server/projects'
 import { generateAccessibleColors } from '~/utils/generateColors'
 import { manifest } from '~/utils/Manifest'
+import { getProjectPath } from '~/utils/project/getProjectPath'
 import { GAS_FEES_L2S } from './chains'
 import { FEE_NOTES, type FeeNotes } from './feeNotes'
 
@@ -43,7 +44,7 @@ export async function getGasFeesChains(): Promise<GasFeesChain[]> {
       href:
         id === 'ethereum'
           ? ETHEREUM_PROJECT_PATH
-          : `/layer2s/projects/${project.slug}`,
+          : getProjectPath(project.slug),
       iconUrl: manifest.getUrl(`/icons/${project.slug}.png`),
       color:
         id === 'ethereum'
