@@ -4,23 +4,19 @@ import type { ProjectId } from '@l2beat/shared-pure'
 import type { ActivityBlockSource } from '../indexers/types'
 import type { ActivityBlock } from '../services/txs/types'
 
-export interface BlockHashSource {
-  getBlockHash(number: number): Promise<string>
-}
-
 /**
- * Reads the blocks the head follower stored, counted already, and fetches only
- * the ones it has not: before it started, after a reorg it gave up on, or
- * once they are cleaned up. Stored counts keep the adjustment of when they
- * were stored, so recounting a project also means deleting its stored blocks
+ * The hourly indexer can reuse each contiguous run of live counts after
+ * checking its newest block. Missing or unverifiable runs come from RPC.
  */
 export class StoredBlockSource implements ActivityBlockSource {
+  private mismatch = false
+
   constructor(
     private readonly $: {
       projectId: ProjectId
       db: Database
       fallback: ActivityBlockSource
-      hashes: BlockHashSource
+      recount: (number: number) => Promise<ActivityBlock & { hash: string }>
     },
     private readonly logger: Logger,
   ) {
@@ -28,12 +24,14 @@ export class StoredBlockSource implements ActivityBlockSource {
   }
 
   async getBlocks(from: number, to: number): Promise<ActivityBlock[]> {
+    if (this.mismatch) return this.$.fallback.getBlocks(from, to)
     const stored = await this.$.db.liveActivityBlock.getByProjectNumberRange(
       this.$.projectId,
       from,
       to,
     )
     const onChain = await this.keepOnChain(stored)
+    if (this.mismatch) return this.$.fallback.getBlocks(from, to)
     const missing = getMissingRanges(
       from,
       to,
@@ -77,8 +75,27 @@ export class StoredBlockSource implements ActivityBlockSource {
       runs.map(async (run) => {
         const newest = run[run.length - 1]
         try {
-          const hash = await this.$.hashes.getBlockHash(newest.number)
-          return hash === newest.hash ? run : []
+          // Sample the block we already check for reorgs. An equal hash
+          // with different counts disqualifies this project's buffer for
+          // the rest of the process, including the whole current read.
+          const fresh = await this.$.recount(newest.number)
+          if (fresh.number !== newest.number || fresh.hash !== newest.hash) {
+            return []
+          }
+          if (
+            fresh.txsCount !== newest.count ||
+            fresh.uopsCount !== newest.uopsCount ||
+            fresh.timestamp !== newest.timestamp
+          ) {
+            this.mismatch = true
+            this.logger.error('Live activity disagrees with hourly recount', {
+              number: newest.number,
+              fresh,
+              stored: newest,
+            })
+            return []
+          }
+          return run
         } catch (error) {
           this.logger.warn('Cannot check stored blocks against the chain', {
             number: newest.number,

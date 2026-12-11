@@ -1,12 +1,13 @@
 import { Logger } from '@l2beat/backend-tools'
 import { type Database, LivePrivacyFlows } from '@l2beat/database'
-import type { BlockProvider, IRpcClient, LogsProvider } from '@l2beat/shared'
+import type { BlockProvider, IRpcClient } from '@l2beat/shared'
 import { EthereumAddress, type Log, UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { utils } from 'ethers'
 import { mockDatabase } from '../../../test/database'
 import type { Configuration } from '../../../tools/uif/multi/types'
+import { ChainHead } from '../../chain-head/ChainHead'
 import type { PrivacyFlowIndexerConfig } from '../types'
 import { LivePrivacyFlowsLoop } from './LivePrivacyFlowsLoop'
 
@@ -28,6 +29,7 @@ const vault = new utils.Interface([
 describe(LivePrivacyFlowsLoop.name, () => {
   let time: InstalledClock
   beforeEach(() => {
+    logIndex = 0
     time = install({ now: NOW * 1000 })
   })
   afterEach(() => {
@@ -35,7 +37,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
   })
 
   it('stores the flows up to the newest block, per hour at its price', async () => {
-    const { loop, read, logsProvider } = createLoop({
+    const { run, read, rpcClient } = createLoop({
       logs: [
         // In the last block before the first hour, which the range includes.
         log({ topic: WITHDRAWAL, timestamp: FROM - 1 }),
@@ -46,9 +48,9 @@ describe(LivePrivacyFlowsLoop.name, () => {
       ],
     })
 
-    await loop.run()
+    await run()
 
-    expect(logsProvider.getLogs.calls[0]?.args.slice(0, 2)).toEqual([
+    expect(rpcClient.getLogs.calls[0]?.args.slice(0, 2)).toEqual([
       FROM_BLOCK,
       1000,
     ])
@@ -81,7 +83,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
   })
 
   it('keeps the newest flows one by one, with their amount and value', async () => {
-    const { loop, read } = createLoop({
+    const { run, read } = createLoop({
       logs: [
         log({ topic: WITHDRAWAL, timestamp: FROM - 1 }),
         log({ topic: DEPOSIT, timestamp: HOUR - 10 }),
@@ -89,7 +91,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
       ],
     })
 
-    await loop.run()
+    await run()
 
     expect(read().recent).toEqual([
       {
@@ -116,7 +118,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
   })
 
   it('keeps an older deposit however many withdrawals follow it', async () => {
-    const { loop, read } = createLoop({
+    const { run, read } = createLoop({
       logs: [
         log({ topic: DEPOSIT, timestamp: OLD }),
         ...Array.from({ length: 150 }, (_, i) =>
@@ -125,7 +127,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
       ],
     })
 
-    await loop.run()
+    await run()
 
     const recent = read().recent ?? []
     expect(recent.length).toEqual(51)
@@ -134,7 +136,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
   })
 
   it('keeps every flow of the hours the hourly data may not have yet', async () => {
-    const { loop, read } = createLoop({
+    const { run, read } = createLoop({
       logs: [
         log({ topic: WITHDRAWAL, timestamp: HOUR - 2 * UnixTime.HOUR - 1 }),
         ...Array.from({ length: 150 }, (_, i) =>
@@ -143,7 +145,7 @@ describe(LivePrivacyFlowsLoop.name, () => {
       ],
     })
 
-    await loop.run()
+    await run()
 
     expect(read().recent?.length).toEqual(150)
     expect(read().recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
@@ -152,15 +154,15 @@ describe(LivePrivacyFlowsLoop.name, () => {
   it('drops the flows of a replaced block and reads again only what it has not seen', async () => {
     const kept = transacted({ blockHash: '0xa', transactionHash: '0x1' })
     const replaced = transacted({ blockHash: '0xb', transactionHash: '0x2' })
-    const { loop, read, logsProvider, rpcClient } = createLoop({
+    const { run, read, rpcClient } = createLoop({
       logs: [kept, replaced],
     })
 
-    await loop.run()
+    await run()
     expect(read().hours[0]?.withdrawalsCount).toEqual(2)
 
-    logsProvider.getLogs.resolvesTo([kept])
-    await loop.run()
+    rpcClient.getLogs.resolvesTo([kept])
+    await run(1000, 'replacement')
 
     expect(read().hours[0]?.withdrawalsCount).toEqual(1)
     expect(rpcClient.getTransaction.calls.map((c) => c.args[0])).toEqual([
@@ -169,32 +171,190 @@ describe(LivePrivacyFlowsLoop.name, () => {
     ])
   })
 
-  it('leaves the last snapshot alone when a read fails', async () => {
-    const { loop, appState, logsProvider } = createLoop({ logs: [] })
-    logsProvider.getLogs.rejectsWithOnce(new Error('above indexed height'))
+  it('only reads new blocks, coalesces skipped heads and ignores repeats', async () => {
+    const { run, rpcClient, read } = createLoop({
+      logs: [log({ topic: DEPOSIT, timestamp: HOUR + 1 })],
+    })
+    await run()
+    await run()
+    await run(998)
+    rpcClient.getLogs.resolvesTo([
+      {
+        ...log({ topic: WITHDRAWAL, timestamp: HOUR + 10 }),
+        blockNumber: 1001,
+        blockHash: 'h1001',
+      },
+    ])
+    await run(1001)
+    expect(rpcClient.getLogs.calls.map((c) => c.args.slice(0, 2))).toEqual([
+      [500, 1000],
+      [1001, 1001],
+    ])
+    expect(read().hours[0]?.depositsCount).toEqual(1)
+    expect(read().hours[0]?.withdrawalsCount).toEqual(1)
+    rpcClient.getLogs.resolvesTo([])
+    rpcClient.getBlock.resolvesToOnce(block(1001))
+    await run(1005)
+    expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
+      1002, 1005,
+    ])
+  })
 
-    await expect(loop.run()).toBeRejected()
+  it('rebuilds the window and removes expired flows at an hour boundary', async () => {
+    const { run, read, rpcClient } = createLoop({
+      logs: [log({ topic: DEPOSIT, timestamp: FROM + 1 })],
+    })
+    await run()
+    expect(read().recent?.length).toEqual(1)
+    time.setSystemTime((NOW + UnixTime.HOUR) * 1000)
+    rpcClient.getLogs.resolvesTo([])
+    await run(1001)
+    expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
+      FROM_BLOCK + 100,
+      1001,
+    ])
+    expect(read().from).toEqual(FROM + UnixTime.HOUR)
+    expect(read().recent).toEqual([])
+  })
+
+  it('refuses an intermediate log from a different branch after skipped polls', async () => {
+    const { run, appState, rpcClient } = createLoop({ logs: [] })
+    await run()
+    rpcClient.getBlock.resolvesToOnce(block(1000)).resolvesToOnce(block(1001))
+    rpcClient.getLogs.resolvesTo([
+      {
+        ...log({ topic: DEPOSIT, timestamp: HOUR + 1 }),
+        blockNumber: 1001,
+        blockHash: 'other',
+      },
+    ])
+    await expect(run(1004)).toBeRejectedWith('Log from a different fork')
+    expect(appState.insert).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not advance past a failed publication', async () => {
+    const { run, rpcClient, appState } = createLoop({ logs: [] })
+    await run()
+    appState.insert.rejectsWithOnce(new Error('timeout'))
+    await expect(run(1001)).toBeRejectedWith('timeout')
+    await run(1001)
+    expect(rpcClient.getLogs.calls.map((c) => c.args.slice(0, 2))).toEqual([
+      [500, 1000],
+      [1001, 1001],
+      [1001, 1001],
+    ])
+  })
+
+  it('does not publish when the head moves to a different fork during extraction', async () => {
+    const { run, rpcClient, appState } = createLoop({ logs: [] })
+    rpcClient.getBlock.resolvesToOnce(block(1000, 'other'))
+    await expect(run()).toBeRejectedWith(
+      'Chain head changed while reading privacy flows',
+    )
+    expect(appState.insert).not.toHaveBeenCalled()
+  })
+
+  it('rejects a receipt from a different fork', async () => {
+    const { run, rpcClient, appState } = createLoop({
+      logs: [transacted({ blockHash: '0xaa', transactionHash: '0xbb' })],
+    })
+    rpcClient.getTransactionReceipt.resolvesToOnce({
+      blockHash: '0xcc',
+      logs: [],
+    })
+    await expect(run()).toBeRejectedWith('Receipt from a different block')
+    expect(appState.insert).not.toHaveBeenCalled()
+  })
+
+  it('withholds a snapshot that disagrees with a covered hourly configuration', async () => {
+    const { run, appState, indexerConfiguration } = createLoop({
+      logs: [log({ topic: DEPOSIT, timestamp: HOUR - 1 })],
+    })
+    indexerConfiguration.getByConfigurationIds.resolvesTo([
+      {
+        id: 'deposit-' + POOL,
+        indexerId: 'test',
+        properties: '{}',
+        currentHeight: HOUR,
+        minHeight: 0,
+        maxHeight: null,
+      },
+    ])
+    await expect(run()).toBeRejectedWith(
+      'Live privacy flow differs from hourly data',
+    )
+    expect(appState.insert).not.toHaveBeenCalled()
+  })
+
+  it('compares only covered directions and rejects a missing sealed flow', async () => {
+    const deposit = log({ topic: DEPOSIT, timestamp: HOUR - 1 })
+    const { run, appState, indexerConfiguration, privacyFlowEvent, rpcClient } =
+      createLoop({
+        logs: [deposit, log({ topic: WITHDRAWAL, timestamp: HOUR - 2 })],
+      })
+    indexerConfiguration.getByConfigurationIds.resolvesTo([
+      {
+        id: 'deposit-' + POOL,
+        indexerId: 'test',
+        properties: '{}',
+        currentHeight: HOUR,
+        minHeight: 0,
+        maxHeight: null,
+      },
+    ])
+    privacyFlowEvent.getByTimeRange.resolvesTo([
+      {
+        configurationId: 'deposit-' + POOL,
+        projectId: 'project',
+        bucketId: 'bucket',
+        chain: 'ethereum',
+        direction: 'deposit',
+        timestamp: HOUR - 1,
+        blockNumber: deposit.blockNumber,
+        txHash: deposit.transactionHash,
+        logIndex: deposit.logIndex,
+        count: 1,
+        amount: 10n ** 18n,
+        priceId: 'ethereum',
+        valueUsd: 1000,
+      },
+    ])
+    await run()
+    rpcClient.getLogs.resolvesTo([])
+    await expect(run(1000, 'fork')).toBeRejectedWith(
+      'Missing live privacy flows',
+    )
+    expect(appState.insert).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves the last snapshot alone when a read fails', async () => {
+    const { run, appState, rpcClient } = createLoop({ logs: [] })
+    rpcClient.getLogs.rejectsWithOnce(new Error('above indexed height'))
+
+    await expect(run()).toBeRejected()
     expect(appState.insert).not.toHaveBeenCalled()
 
-    await loop.run()
+    await run()
     expect(appState.insert).toHaveBeenCalledTimes(1)
   })
 })
 
 function createLoop({ logs }: { logs: Log[] }) {
-  const blockProvider = mockObject<BlockProvider>({
-    getLatestBlockNumber: mockFn().resolvesTo(1000),
-    getBlockHeader: mockFn(async (number: number | 'latest') => ({
-      number: Number(number),
-      timestamp: NOW - 12,
+  const blockProvider = mockObject<BlockProvider>()
+  const rpcClient = mockObject<IRpcClient>({
+    getBlock: mockFn(),
+    getLogs: mockFn().resolvesTo(logs),
+    getTransaction: mockFn().resolvesTo({ from: EthereumAddress.random() }),
+    getTransactionReceipt: mockFn(async (hash: string) => ({
+      blockHash: logs.find((log) => log.transactionHash === hash)?.blockHash,
+      logs: [],
     })),
   })
-  const logsProvider = mockObject<LogsProvider>({
-    getLogs: mockFn().resolvesTo(logs),
+  const indexerConfiguration = mockObject<Database['indexerConfiguration']>({
+    getByConfigurationIds: mockFn().resolvesTo([]),
   })
-  const rpcClient = mockObject<IRpcClient>({
-    getTransaction: mockFn().resolvesTo({ from: EthereumAddress.random() }),
-    getTransactionReceipt: mockFn().resolvesTo({ logs: [] }),
+  const privacyFlowEvent = mockObject<Database['privacyFlowEvent']>({
+    getByTimeRange: mockFn().resolvesTo([]),
   })
   const appState = mockObject<Database['appState']>({
     insert: mockFn().resolvesTo(undefined),
@@ -203,10 +363,12 @@ function createLoop({ logs }: { logs: Log[] }) {
     {
       db: mockDatabase({
         appState,
+        indexerConfiguration,
+        privacyFlowEvent,
         privacyBlockTimestamp: mockObject<Database['privacyBlockTimestamp']>({
           findBlockNumberByChainAndTimestamp: mockFn(
             async (_chain: string, timestamp: number) =>
-              timestamp === FROM ? FROM_BLOCK : undefined,
+              timestamp === FROM ? FROM_BLOCK : FROM_BLOCK + 100,
           ),
         }),
         privacyPrice: mockObject<Database['privacyPrice']>({
@@ -218,8 +380,6 @@ function createLoop({ logs }: { logs: Log[] }) {
         }),
       }),
       blockProvider,
-      logsProvider,
-      rpcClient,
       configurations: [
         config('deposit', POOL, DEPOSIT, {
           extractor: 'fixedAmount',
@@ -234,7 +394,6 @@ function createLoop({ logs }: { logs: Log[] }) {
           params: { tokenAddress: ASSET },
         }),
       ],
-      intervalMs: 1,
     },
     Logger.SILENT,
   )
@@ -242,7 +401,31 @@ function createLoop({ logs }: { logs: Log[] }) {
     LivePrivacyFlows.parse(
       JSON.parse(String(appState.insert.calls.at(-1)?.args[0].value)),
     )
-  return { loop, read, appState, logsProvider, rpcClient }
+  function run(number = 1000, hash = 'h' + number) {
+    const tip = block(number, hash)
+    rpcClient.getBlock.resolvesTo({ ...tip, transactions: [] })
+    return loop.read(new ChainHead(tip, rpcClient))
+  }
+  return {
+    run,
+    read,
+    appState,
+    rpcClient,
+    indexerConfiguration,
+    privacyFlowEvent,
+  }
+}
+
+function block(number: number, hash = 'h' + number) {
+  return {
+    number,
+    hash,
+    parentHash: 'h' + (number - 1),
+    timestamp: NOW - 12,
+    logsBloom: '0x',
+    gasUsed: 0,
+    transactions: [],
+  }
 }
 
 function price(timestamp: number, priceUsd: number) {
@@ -282,7 +465,7 @@ function log({ topic, timestamp }: { topic: string; timestamp: number }): Log {
     address: POOL,
     topics: [topic],
     data: '0x',
-    blockNumber: timestamp,
+    blockNumber: FROM_BLOCK + logIndex,
     blockHash: `0x${timestamp}`,
     transactionHash: `0x${timestamp}`,
     logIndex: logIndex++,

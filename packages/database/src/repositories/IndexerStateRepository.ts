@@ -68,11 +68,13 @@ export class IndexerStateRepository extends BaseRepository {
 
   async findByIndexerId(
     indexerId: string,
+    options?: { forUpdate: boolean },
   ): Promise<IndexerStateRecord | undefined> {
     const row = await this.db
       .selectFrom('IndexerState')
       .selectAll()
       .where('indexerId', '=', indexerId)
+      .$if(options?.forUpdate === true, (query) => query.forUpdate())
       .limit(1)
       .executeTakeFirst()
     return row && toRecord(row)

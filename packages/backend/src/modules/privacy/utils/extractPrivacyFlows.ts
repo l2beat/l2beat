@@ -8,6 +8,7 @@ import {
   extractPrivacyLogMatches,
   type PrivacyLogMatch,
 } from './privacyLogIndexerUtils'
+import type { ReceiptLogCache } from './ReceiptLogCache'
 
 export interface ExtractedPrivacyFlow {
   configuration: Configuration<PrivacyFlowIndexerConfig>
@@ -24,6 +25,7 @@ export interface ExtractedPrivacyFlow {
 export function extractPrivacyFlows(
   matches: PrivacyLogMatch<PrivacyFlowIndexerConfig>[],
   rpc: IRpcClient,
+  receipts?: ReceiptLogCache,
 ): Promise<ExtractedPrivacyFlow[]> {
   return extractPrivacyLogMatches(
     matches,
@@ -39,6 +41,7 @@ export function extractPrivacyFlows(
       }
       return { configuration, log, timestamp, ...result }
     },
+    receipts,
   )
 }
 

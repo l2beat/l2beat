@@ -63,7 +63,7 @@ export async function fetchPrivacyLogMatchesInBlocks<
   deps: {
     blockFrom: number
     blockTo: number
-    logsProvider: LogsProvider
+    logsProvider: Pick<LogsProvider, 'getLogs'>
     blockProvider: BlockProvider
     logger: Logger
   },
@@ -125,8 +125,9 @@ export async function extractPrivacyLogMatches<
     match: PrivacyLogMatch<T>,
     context: PrivacyRpcContext,
   ) => Promise<R | undefined>,
+  receipts = new ReceiptLogCache(rpc),
 ): Promise<R[]> {
-  const context = { rpc, receipts: new ReceiptLogCache(rpc) }
+  const context = { rpc, receipts }
   const results: R[] = []
   for (const batch of chunk(matches, EXTRACTION_BATCH_SIZE)) {
     const extracted = await Promise.all(

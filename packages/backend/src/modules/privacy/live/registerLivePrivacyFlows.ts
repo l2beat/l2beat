@@ -2,47 +2,41 @@ import type { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
 import { unique } from '@l2beat/shared-pure'
 import type { Providers } from '../../../providers/Providers'
-import { instrumentCoreFeatureRpcMetricsRun } from '../../../tools/coreFeatureRpcMetrics'
 import type { PrivacyConfig } from '../types'
 import {
   LIVE_PRIVACY_FLOWS_CHAIN,
   LivePrivacyFlowsLoop,
 } from './LivePrivacyFlowsLoop'
 
-/** One Ethereum slot */
-const INTERVAL_MS = 12_000
-
-export function createLivePrivacyFlowsLoop(
+export function registerLivePrivacyFlows(
   config: Pick<PrivacyConfig, 'flowConfigs' | 'starknetFlowConfigs'>,
   db: Database,
   providers: Providers,
   logger: Logger,
-): LivePrivacyFlowsLoop | undefined {
+): void {
   const projectIds = getLiveProjectIds(config)
-  if (projectIds.length === 0) return undefined
+  if (projectIds.length === 0) return
 
   const chain = LIVE_PRIVACY_FLOWS_CHAIN
-  const loop = new LivePrivacyFlowsLoop(
-    {
-      db,
-      blockProvider: providers.block.getBlockProvider(chain),
-      logsProvider: providers.logs.getLogsProvider(chain),
-      rpcClient: providers.clients.getRpcClient(chain),
-      configurations: config.flowConfigs
-        .filter((flow) => projectIds.includes(flow.projectId))
-        .map((flow) => ({
-          id: flow.id,
-          minHeight: flow.sinceTimestamp,
-          maxHeight: null,
-          properties: flow,
-        })),
-      intervalMs: INTERVAL_MS,
-    },
-    logger,
+  const rpcClient = providers.clients.getRpcClient(chain)
+  providers.chainHeads.subscribe(
+    rpcClient,
+    new LivePrivacyFlowsLoop(
+      {
+        db,
+        blockProvider: providers.block.getBlockProvider(chain),
+        configurations: config.flowConfigs
+          .filter((flow) => projectIds.includes(flow.projectId))
+          .map((flow) => ({
+            id: flow.id,
+            minHeight: flow.sinceTimestamp,
+            maxHeight: null,
+            properties: flow,
+          })),
+      },
+      logger,
+    ),
   )
-  return instrumentCoreFeatureRpcMetricsRun(loop, 'privacy.liveFlows', {
-    chain,
-  })
 }
 
 /** A project with flows on another chain too would be live in part only. */
