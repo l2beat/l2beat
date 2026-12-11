@@ -57,13 +57,14 @@ export async function getPqaiData(
 
 async function getDashboard() {
   const helpers = getSsrHelpers()
+  const tvsChartRange = optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS)
   const [dashboard] = await Promise.all([
     getPostQuantumPageData(),
     helpers.queryClient.prefetchQuery(
       helpers.trpc.tvs.postQuantumChart.queryOptions({
-        range: optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS),
+        range: tvsChartRange,
       }),
     ),
   ])
-  return { dashboard, queryState: helpers.dehydrate() }
+  return { dashboard, tvsChartRange, queryState: helpers.dehydrate() }
 }

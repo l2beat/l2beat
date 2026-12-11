@@ -1,7 +1,7 @@
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
-import { optionToRange } from '~/utils/range/range'
+import type { ChartRange } from '~/utils/range/range'
 import type { CensusSnapshot } from '../../census/types'
 import {
   POST_QUANTUM_ACTIVITY_ID,
@@ -21,13 +21,15 @@ import { PostQuantumTvsChart } from './PostQuantumTvsChart'
 export function PostQuantumDashboard({
   data,
   census,
+  tvsChartRange,
 }: {
   data: PostQuantumPageData
   census: CensusSnapshot
+  tvsChartRange: ChartRange
 }) {
   const tvsChart = (
     <PostQuantumTvsChart
-      range={optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS)}
+      range={tvsChartRange}
       rangeLabel={POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}
     />
   )

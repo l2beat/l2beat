@@ -90,7 +90,7 @@ export async function getPostQuantumTvsChart({
   return {
     chart: timestamps.map((timestamp) => [
       timestamp,
-      timestamp > maxTimestamp ? null : (totals.get(timestamp) ?? 0),
+      timestamp > maxTimestamp ? null : (totals.get(timestamp) ?? null),
     ]),
     syncedUntil: maxTimestamp,
   }

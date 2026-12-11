@@ -4,6 +4,7 @@ import { MainPageHeader } from '~/components/MainPageHeader'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import type { ChartRange } from '~/utils/range/range'
 import type { CensusSnapshot } from './census/types'
 import { ArticleCard, ArticleHeader } from './components/Article'
 import { GuidanceSection } from './components/GuidanceSection'
@@ -23,6 +24,7 @@ import { formatEventDate } from './format'
 interface Props extends AppLayoutProps {
   census: CensusSnapshot
   dashboard: PostQuantumPageData
+  tvsChartRange: ChartRange
   queryState: DehydratedState
   projectPreviews: Record<string, InternalProjectPreview>
 }
@@ -34,6 +36,7 @@ interface Props extends AppLayoutProps {
 export function PqaiPage({
   census,
   dashboard,
+  tvsChartRange,
   queryState,
   projectPreviews,
   ...props
@@ -45,7 +48,11 @@ export function PqaiPage({
           <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
             PQAI
           </MainPageHeader>
-          <PostQuantumDashboard data={dashboard} census={census} />
+          <PostQuantumDashboard
+            data={dashboard}
+            census={census}
+            tvsChartRange={tvsChartRange}
+          />
           <ProjectPreviewsProvider previews={projectPreviews}>
             <ArticleCard
               className="max-md:border-divider max-md:border-t md:mt-6"

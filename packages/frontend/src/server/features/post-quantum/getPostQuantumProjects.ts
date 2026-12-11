@@ -50,6 +50,7 @@ type PlacedProject = Project<
   | 'interopConfig'
   | 'defiInfo'
   | 'liquidStaking'
+  | 'ossificationHistory'
 >
 
 const cache = new FrontendInMemoryCache('getPostQuantumProjects')
@@ -76,6 +77,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
       'interopConfig',
       'defiInfo',
       'liquidStaking',
+      'ossificationHistory',
       'tvsConfig',
     ],
     whereNot: ['archivedAt'],
