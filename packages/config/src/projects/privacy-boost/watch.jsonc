@@ -1,0 +1,13 @@
+{
+  "public": true,
+  "watches": {
+    "protocol": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "sunnyside-io/privacy-boost-protocol",
+        "branch": "main",
+        "path": ""
+      }
+    }
+  }
+}

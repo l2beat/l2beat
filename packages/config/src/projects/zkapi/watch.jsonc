@@ -1,0 +1,21 @@
+{
+  "public": true,
+  "watches": {
+    "chatServices": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "OpenAnonymity/oa-chat",
+        "branch": "main",
+        "path": "chat/services"
+      }
+    },
+    "chatZkapi": {
+      "template": "githubDirectory",
+      "params": {
+        "repository": "OpenAnonymity/oa-chat",
+        "branch": "main",
+        "path": "chat/zkapi"
+      }
+    }
+  }
+}
