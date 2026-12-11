@@ -5,6 +5,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
@@ -79,7 +80,9 @@ export const privacyPools: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
     yellowWarning: undefined,
-    redWarning: undefined,
+    redWarning: {
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254, and the pools and their verifiers are immutable, so anyone who can break the curve can forge withdrawals. The multisig can upgrade the Entrypoint, not the pools.`,
+    },
     emergencyWarning: undefined,
     reviewStatus: undefined,
     unverifiedContracts: [],

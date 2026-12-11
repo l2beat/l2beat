@@ -5,6 +5,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
@@ -127,7 +128,9 @@ export const tacitPay: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
     yellowWarning: undefined,
-    redWarning: undefined,
+    redWarning: {
+      text: `${BN254_ADVISORY} The pool checks every Groth16 spend proof on BN254, and the pool and its verifier are immutable and cannot be paused, so anyone who can break the curve can forge spends. A new verifier needs a new pool, which users reach by withdrawing.`,
+    },
     emergencyWarning: undefined,
     reviewStatus: undefined,
     unverifiedContracts: [],

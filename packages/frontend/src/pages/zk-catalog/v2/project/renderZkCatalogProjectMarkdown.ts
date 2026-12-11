@@ -1,4 +1,6 @@
+import type { ZkCatalogTag } from '@l2beat/config'
 import compact from 'lodash/compact'
+import uniq from 'lodash/uniq'
 import type { ProjectZkCatalogEntry } from '~/server/features/zk-catalog/project/getZkCatalogProjectEntry'
 import type { TrustedSetupsByProofSystem } from '~/server/features/zk-catalog/utils/getTrustedSetupsWithVerifiersAndAttesters'
 import { formatChange, formatUsd } from '~/server/markdown/markdown'
@@ -53,12 +55,19 @@ function getFacts({ creator, header }: ProjectZkCatalogEntry) {
     zkVMTags.length > 0 && {
       label: 'Main prover',
       value: zkVMTags.map(formatTag).join(', '),
+      warnings: getTagWarnings(zkVMTags),
     },
     finalWrap.length > 0 && {
       label: 'Final wrap',
       value: finalWrap.map(formatTag).join(', '),
+      warnings: getTagWarnings(finalWrap),
     },
   ])
+}
+
+/** The warning icons the HTML tags carry, e.g. on BN254. */
+function getTagWarnings(tags: ZkCatalogTag[]) {
+  return uniq(compact(tags.map((tag) => tag.warning)))
 }
 
 function getTrustedSetupsFact(
