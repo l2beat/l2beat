@@ -25,6 +25,7 @@ import type { LivenessSectionProps } from './liveness/LivenessSection'
 import type { MarkdownSectionProps } from './MarkdownSection'
 import type { MilestonesAndIncidentsSectionProps } from './MilestonesAndIncidentsSection'
 import type { ExtendedProjectSectionProps } from './ProjectSection'
+import type { PartiesSectionProps } from './parties/PartiesSection'
 import type { PermissionsSectionProps } from './permissions/PermissionsSection'
 import type { PrivacyAdversariesSectionProps } from './privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
@@ -88,6 +89,7 @@ export type SectionId =
   | 'privacy-flows'
   | 'privacy-assets-breakdown'
   | 'privacy-adversaries'
+  | 'powers'
   | 'stay-private'
   | 'exit-window'
   | 'external-dependencies'
@@ -342,6 +344,11 @@ interface ProjectDetailsPrivacyExitWindowSection {
   props: ProjectDetailsProps<PrivacyExitWindowSectionProps>
 }
 
+interface ProjectDetailsPartiesSection {
+  type: 'PartiesSection'
+  props: ProjectDetailsProps<PartiesSectionProps>
+}
+
 interface ProjectDetailsPrivacyAssetsBreakdownSection {
   type: 'PrivacyAssetsBreakdownSection'
   props: ProjectDetailsProps<PrivacyAssetsBreakdownSectionProps>
@@ -404,5 +411,6 @@ export type ProjectDetailsSection = {
   | ProjectDetailsPrivacyAdversariesSection
   | ProjectDetailsPrivacyAdviceSection
   | ProjectDetailsPrivacyExitWindowSection
+  | ProjectDetailsPartiesSection
   | ProjectDetailsExternalDependenciesSection
 )

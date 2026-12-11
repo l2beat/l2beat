@@ -253,6 +253,9 @@ export interface BaseProject {
   // privacy data
   privacyInfo?: ProjectPrivacyInfo
 
+  /** Prototype of the rosette proposal, for any project. Author with defineParties. */
+  parties?: ProjectParties
+
   // defi data
   defiInfo?: ProjectDefiInfo
   /** Only on projects whose DeFi category is "Liquid Staking". */
@@ -1562,6 +1565,76 @@ export interface PrivacyCategory {
   id: PrivacyCategoryId
   label: string
   description: string
+}
+
+// #region parties
+
+/**
+ * A party is a position around the app, never a company: one company can hold
+ * several. App, servers and keyholders stand between the user and their
+ * funds, the public and the codebreaker stand outside.
+ */
+export type PartyId =
+  | 'public'
+  | 'app'
+  | 'servers'
+  | 'keyholders'
+  | 'codebreaker'
+
+/**
+ * see: learn what the app promises to hide.
+ * stop: refuse to serve the user while a way out stays.
+ * take: move or destroy funds the user holds or sends, or block their exit.
+ */
+export type PartyVerb = 'see' | 'stop' | 'take'
+
+/**
+ * neutral: the app promises nothing hidden here, so the cell has no colour.
+ * UnderReview: we have not read enough to rate the cell. Never shown as good.
+ */
+export type PartySentiment =
+  | 'good'
+  | 'warning'
+  | 'bad'
+  | 'neutral'
+  | 'UnderReview'
+
+export interface PartyCell {
+  sentiment: PartySentiment
+  /** One sentence of 25 words at most: who can do what, how fast, and the way around. */
+  text: string
+}
+
+/**
+ * What a project author writes. Each party has only the verbs its position
+ * allows. An app that promises nothing hidden gives the public a neutral see
+ * cell and leaves the other see cells out.
+ */
+export interface PartiesConfig {
+  public: { see: PartyCell }
+  app: { see?: PartyCell; take: PartyCell }
+  servers: { see?: PartyCell; stop: PartyCell; take: PartyCell }
+  keyholders: { see?: PartyCell; stop: PartyCell; take: PartyCell }
+  codebreaker: { see?: PartyCell; take: PartyCell }
+}
+
+export interface PartySlice {
+  id: PartyId
+  label: string
+  /** Who holds the position, as a sentence that completes the label. */
+  description: string
+  /** Derived: the colour of the worst cell. */
+  sentiment: PartySentiment
+  /** Derived: the verb of the worst cell, take before see before stop. None when no cell is worse than good. */
+  verb?: PartyVerb
+  /** Derived: what the slice says in a table, e.g. "Can take". */
+  value: string
+  cells: (PartyCell & { verb: PartyVerb })[]
+}
+
+/** The rosette proposal: what each of five parties can see, stop or take. Author with defineParties. */
+export interface ProjectParties {
+  slices: PartySlice[]
 }
 
 // #region privacy adversaries

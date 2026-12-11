@@ -24,6 +24,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { privacyPoolsAdversaries } from './adversaries'
+import { privacyPoolsParties } from './parties'
 import { privacyPoolsRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('privacy-pools')
@@ -191,6 +192,7 @@ export const privacyPools: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {

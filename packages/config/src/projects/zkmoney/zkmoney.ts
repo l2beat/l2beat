@@ -28,6 +28,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyAdversaries } from './adversaries'
+import { zkmoneyParties } from './parties'
 import { zkMoneyRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zkmoney')
@@ -359,6 +360,7 @@ export const zkmoney: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zkmoneyParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     // Kept at the release the cells were rated on while the portals were live.

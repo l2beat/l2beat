@@ -296,6 +296,7 @@ function layer2Or3ToProject(p: ScalingProject): BaseProject {
     },
     customDa: p.customDa,
     privacyInfo: p.privacyInfo,
+    parties: p.parties,
     tvsInfo: {
       associatedTokens: associatedTokens ?? [],
       warnings: [p.display.tvsWarning].filter((x) => x !== undefined),
