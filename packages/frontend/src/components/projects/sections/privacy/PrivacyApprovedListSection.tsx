@@ -131,7 +131,7 @@ function PrivacyApprovedListStatsRow({
 }) {
   const compared = stats?.compared
   return (
-    <ChartStats className="lg:grid-cols-5">
+    <ChartStats className="lg:grid-cols-3">
       <ChartStatsItem
         label={copy.stats.removed.label}
         tooltip={copy.stats.removed.tooltip}

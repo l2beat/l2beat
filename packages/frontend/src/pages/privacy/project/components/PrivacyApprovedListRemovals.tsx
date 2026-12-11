@@ -52,7 +52,8 @@ function RemovalRow({ removal }: { removal: Removal }) {
       <TableCell align="right" className="font-medium tabular-nums">
         {removal.removed}
       </TableCell>
-      <TableCell className="pl-6!">
+      {/* The one long cell: it wraps where the table would not fit otherwise. */}
+      <TableCell className="pl-6! md:whitespace-normal">
         {describeReturned(removal.returned)}
       </TableCell>
       <TableCell
