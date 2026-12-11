@@ -1,14 +1,13 @@
-import { base32nopad } from '@scure/base'
 import { createHash } from 'crypto'
-
-const RAW = 0x55
-const DAG_PB = 0x70
-const UNIXFS_DIRECTORY = 1
-const UNIXFS_FILE = 2
+import type { UnixFS } from 'ipfs-unixfs'
+import { CID } from 'multiformats/cid'
+import * as raw from 'multiformats/codecs/raw'
+import * as Digest from 'multiformats/hashes/digest'
+import { sha256 } from 'multiformats/hashes/sha2'
 
 interface Block {
-  cid: Uint8Array
-  data: Uint8Array
+  cid: CID
+  bytes: Uint8Array
 }
 
 export interface CarFile {
@@ -17,103 +16,105 @@ export interface CarFile {
   car: Buffer
 }
 
+/** The CID kubo gives a small file stored as one raw block. */
+export function rawCid(content: string): string {
+  return rawBlock(content).cid.toString()
+}
+
 /** A file small enough for one raw block, as `ipfs add --cid-version 1` stores it. */
-export function rawCarFile(content: string): CarFile {
-  const block = toBlock(RAW, Buffer.from(content))
-  return { cid: toText(block.cid), car: toCar([block]) }
+export async function rawCarFile(content: string): Promise<CarFile> {
+  return toCar([rawBlock(content)])
 }
 
 /** A file split into chunks under one dag-pb node, as kubo stores a larger one. */
-export function chunkedCarFile(chunks: string[]): CarFile {
-  const leaves = chunks.map((chunk) => toBlock(RAW, Buffer.from(chunk)))
-  const root = toBlock(
-    DAG_PB,
-    Buffer.concat([
-      ...leaves.map((leaf) => field(2, field(1, leaf.cid))),
-      // The content is in the linked blocks.
-      field(1, unixFs(UNIXFS_FILE, '')),
-    ]),
+export async function chunkedCarFile(chunks: string[]): Promise<CarFile> {
+  const leaves = chunks.map(rawBlock)
+  const root = await dagPbBlock(
+    await fileNode(''),
+    leaves.map((leaf) => leaf.cid),
   )
-  return { cid: toText(root.cid), car: toCar([root, ...leaves]) }
+  return toCar([root, ...leaves])
 }
 
 /** A file kept inside a single dag-pb node, as kubo stores a small one by default. */
-export function inlineCarFile(content: string): CarFile {
-  const root = toBlock(DAG_PB, field(1, unixFs(UNIXFS_FILE, content)))
-  return { cid: toText(root.cid), car: toCar([root]) }
+export async function inlineCarFile(content: string): Promise<CarFile> {
+  return toCar([await dagPbBlock(await fileNode(content), [])])
 }
 
 /**
  * A dag-pb node with content of its own that links to one chunk `times`
  * over: little to send, and `times` chunks once read.
  */
-export function repeatedCarFile(
+export async function repeatedCarFile(
   own: string,
   chunk: string,
   times: number,
-): CarFile {
-  const leaf = toBlock(RAW, Buffer.from(chunk))
-  const link = field(2, field(1, leaf.cid))
-  const root = toBlock(
-    DAG_PB,
-    Buffer.concat([
-      ...Array.from({ length: times }, () => link),
-      field(1, unixFs(UNIXFS_FILE, own)),
-    ]),
+): Promise<CarFile> {
+  const leaf = rawBlock(chunk)
+  const root = await dagPbBlock(
+    await fileNode(own),
+    Array.from({ length: times }, () => leaf.cid),
   )
-  return { cid: toText(root.cid), car: toCar([root, leaf]) }
+  return toCar([root, leaf])
+}
+
+/** A dag-pb node of no UnixFS kind, linking to the chunks of a file. */
+export async function bareDagPbCarFile(chunks: string[]): Promise<CarFile> {
+  const leaves = chunks.map(rawBlock)
+  const root = await dagPbBlock(
+    undefined,
+    leaves.map((leaf) => leaf.cid),
+  )
+  return toCar([root, ...leaves])
 }
 
 /** A UnixFS directory, which a CID can name as well as a file. */
-export function directoryCar(): CarFile {
-  const root = toBlock(DAG_PB, field(1, unixFs(UNIXFS_DIRECTORY, '')))
-  return { cid: toText(root.cid), car: toCar([root]) }
+export async function directoryCar(): Promise<CarFile> {
+  const { UnixFS } = await import('ipfs-unixfs')
+  return toCar([await dagPbBlock(new UnixFS({ type: 'directory' }), [])])
 }
 
-/** A UnixFS node of a type, with the content it holds itself. */
-function unixFs(type: number, content: string): Buffer {
-  return Buffer.concat([
-    Buffer.from([0x08, type]),
-    ...(content ? [field(2, Buffer.from(content))] : []),
-  ])
+async function fileNode(content: string): Promise<UnixFS> {
+  const { UnixFS } = await import('ipfs-unixfs')
+  return new UnixFS({ type: 'file', data: Buffer.from(content) })
 }
 
-function toBlock(codec: number, data: Uint8Array): Block {
-  const digest = createHash('sha256').update(data).digest()
-  return { cid: Buffer.from([1, codec, 0x12, 0x20, ...digest]), data }
+function rawBlock(content: string): Block {
+  const bytes = Buffer.from(content)
+  return { cid: CID.create(1, raw.code, sha256Digest(bytes)), bytes }
 }
 
-function toText(cid: Uint8Array): string {
-  return `b${base32nopad.encode(cid).toLowerCase()}`
+async function dagPbBlock(
+  node: UnixFS | undefined,
+  links: CID[],
+): Promise<Block> {
+  const dagPb = await import('@ipld/dag-pb')
+  const bytes = dagPb.encode(
+    dagPb.prepare({
+      Data: node?.marshal(),
+      Links: links.map((Hash) => ({ Hash })),
+    }),
+  )
+  return { cid: CID.create(1, dagPb.code, sha256Digest(bytes)), bytes }
 }
 
-function toCar(blocks: Block[]): Buffer {
-  // The reader skips the header, which lists the roots in dag-cbor.
-  const header = Buffer.from([0xa0])
-  return Buffer.concat([
-    varint(header.length),
-    header,
-    ...blocks.flatMap(({ cid, data }) => [
-      varint(cid.length + data.length),
-      cid,
-      data,
-    ]),
-  ])
+function sha256Digest(bytes: Uint8Array) {
+  return Digest.create(sha256.code, createHash('sha256').update(bytes).digest())
 }
 
-/** A length-delimited protobuf field. */
-function field(number: number, bytes: Uint8Array): Buffer {
-  return Buffer.concat([
-    Buffer.from([(number << 3) | 2]),
-    varint(bytes.length),
-    bytes,
-  ])
-}
-
-function varint(value: number): Buffer {
-  const bytes: number[] = []
-  for (; value >= 0x80; value = Math.floor(value / 0x80)) {
-    bytes.push((value % 0x80) | 0x80)
-  }
-  return Buffer.from([...bytes, value])
+async function toCar(blocks: Block[]): Promise<CarFile> {
+  const { CarWriter } = await import('@ipld/car')
+  const root = blocks[0]?.cid
+  if (!root) throw new Error('A CAR needs a block')
+  const { writer, out } = CarWriter.create([root], {
+    maxAllowedSectionSize: Number.POSITIVE_INFINITY,
+  })
+  const chunks: Uint8Array[] = []
+  const collected = (async () => {
+    for await (const chunk of out) chunks.push(chunk)
+  })()
+  for (const block of blocks) await writer.put(block)
+  await writer.close()
+  await collected
+  return { cid: root.toString(), car: Buffer.concat(chunks) }
 }

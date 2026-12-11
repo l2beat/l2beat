@@ -1,38 +1,30 @@
-import { base32nopad, base58 } from '@scure/base'
 import { createHash } from 'crypto'
+import { CID } from 'multiformats/cid'
+import * as raw from 'multiformats/codecs/raw'
+import { sha256 } from 'multiformats/hashes/sha2'
 
-const SHA2_256 = 0x12
-const DIGEST_LENGTH = 32
-const RAW = 0x55
+// The code of @ipld/dag-pb, which loads only with import().
 const DAG_PB = 0x70
-/** UnixFS node types that hold file content. */
-const UNIXFS_RAW = 0
-const UNIXFS_FILE = 2
-
-interface Cid {
-  codec: number
-  /** SHA-256 of the block the CID names. */
-  digest: Uint8Array
-}
 
 /**
- * Reads a CID in the forms kubo writes: CIDv0, or CIDv1 in base32, of a raw
- * or dag-pb block hashed with SHA-256. Undefined for any other text.
+ * Reads a CID of a raw or dag-pb block hashed with SHA-256, written as kubo
+ * writes it: CIDv0, or CIDv1 in base32. Undefined for any other text.
  */
-export function parseCid(text: string): Cid | undefined {
+export function parseCid(text: string): CID | undefined {
   try {
-    const isV0 = /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(text)
-    if (!isV0 && !/^b[a-z2-7]{58}$/.test(text)) return undefined
-    const bytes = isV0
-      ? base58.decode(text)
-      : base32nopad.decode(text.slice(1).toUpperCase())
-    // In base32 only a CIDv1 is written, and no text holds more than a CID.
-    if (!isV0 && bytes[0] !== 1) return undefined
-    const { cid, end } = readCid(bytes, 0)
-    return end === bytes.length ? cid : undefined
+    const cid = CID.parse(text)
+    return isSupported(cid) && cid.toString() === text ? cid : undefined
   } catch {
     return undefined
   }
+}
+
+function isSupported(cid: CID): boolean {
+  return (
+    cid.multihash.code === sha256.code &&
+    cid.multihash.size === 32 &&
+    (cid.code === raw.code || cid.code === DAG_PB)
+  )
 }
 
 /** A CAR that does not hold the whole file. Another gateway may send it. */
@@ -56,28 +48,56 @@ const MAX_NODES = 1_000_000
  * The other results are true of the CID, whoever serves it: `too-large` for
  * a file over `maxBytes`, `not-a-file` for anything that is no UnixFS file.
  */
-export function readCarFile(
+export async function readCarFile(
   car: Uint8Array,
   cid: string,
   maxBytes: number,
-): Buffer | 'too-large' | 'not-a-file' {
+): Promise<Buffer | 'too-large' | 'not-a-file'> {
   const root = parseCid(cid)
   if (!root) throw new Error('Not a CID')
-  const blocks = readBlocks(car)
+  // These packages load only with import().
+  const [{ CarBlockIterator }, dagPb, { UnixFS }] = await Promise.all([
+    import('@ipld/car'),
+    import('@ipld/dag-pb'),
+    import('ipfs-unixfs'),
+  ])
+
+  const blocks = new Map<string, Uint8Array>()
+  // The response is already bounded, so a block may be as large as the CAR.
+  const iterator = await CarBlockIterator.fromBytes(car, {
+    maxAllowedSectionSize: car.length,
+  })
+  for await (const block of iterator) {
+    const { code, digest } = block.cid.multihash
+    const hash = createHash('sha256').update(block.bytes).digest()
+    if (code !== sha256.code || !hash.equals(digest)) {
+      throw new Error('CAR block does not match its CID')
+    }
+    blocks.set(toKey(block.cid), block.bytes)
+  }
 
   // A block is parsed once, however often it is linked.
-  const parsed = new Map<string, { content: Uint8Array; links: Cid[] }>()
-  const parse = ({ codec, digest }: Cid) => {
-    const key = toKey(digest)
+  const parsed = new Map<string, { content: Uint8Array; links: CID[] }>()
+  const parse = (cid: CID) => {
+    const key = toKey(cid)
     let node = parsed.get(key)
     if (!node) {
+      if (!isSupported(cid)) throw new Error('Unsupported CID')
       const block = blocks.get(key)
       if (!block) throw new IncompleteCar('CAR lacks a block of the file')
-      if (codec === RAW) {
+      if (cid.code === raw.code) {
         node = { content: block, links: [] }
       } else {
-        const { data, links } = readDagPbNode(block)
-        node = { content: readUnixFsData(data), links }
+        const { Data, Links } = dagPb.decode(block)
+        if (!Data) throw new Error('CID does not name a file')
+        const unixFs = UnixFS.unmarshal(Data)
+        if (unixFs.type !== 'file' && unixFs.type !== 'raw') {
+          throw new Error('CID does not name a file')
+        }
+        node = {
+          content: unixFs.data ?? new Uint8Array(),
+          links: Links.map((link) => link.Hash),
+        }
       }
       parsed.set(key, node)
     }
@@ -87,7 +107,7 @@ export function readCarFile(
   const chunks: Uint8Array[] = []
   let size = 0
   let nodes = 0
-  const read = (cid: Cid, depth: number) => {
+  const read = (cid: CID, depth: number) => {
     if (depth > MAX_DEPTH || ++nodes > MAX_NODES) throw new TooLarge()
     const { content, links } = parse(cid)
     // A node's own content comes before that of the nodes it links to.
@@ -109,129 +129,7 @@ export function readCarFile(
   return Buffer.concat(chunks)
 }
 
-/** The blocks of a CARv1 by their digest, each checked against it. */
-function readBlocks(car: Uint8Array): Map<string, Uint8Array> {
-  const blocks = new Map<string, Uint8Array>()
-  // The header only lists the roots, and the root here is the CID asked for.
-  const header = readVarint(car, 0)
-  let offset = header.end + header.value
-  while (offset < car.length) {
-    const length = readVarint(car, offset)
-    const section = slice(car, length.end, length.value)
-    const { cid, end } = readCid(section, 0)
-    const block = section.subarray(end)
-    if (!createHash('sha256').update(block).digest().equals(cid.digest)) {
-      throw new Error('CAR block does not match its CID')
-    }
-    blocks.set(toKey(cid.digest), block)
-    offset = length.end + length.value
-  }
-  return blocks
-}
-
-function readCid(bytes: Uint8Array, offset: number): { cid: Cid; end: number } {
-  // A CIDv0 is a bare SHA-256 multihash of a dag-pb block.
-  const isV0 = bytes[offset] === SHA2_256 && bytes[offset + 1] === DIGEST_LENGTH
-  let codec = DAG_PB
-  if (!isV0) {
-    const version = readVarint(bytes, offset)
-    const codecField = readVarint(bytes, version.end)
-    if (version.value !== 1) throw new Error('Unsupported CID version')
-    codec = codecField.value
-    offset = codecField.end
-  }
-  if (codec !== RAW && codec !== DAG_PB) throw new Error('Unsupported codec')
-
-  const hash = readVarint(bytes, offset)
-  const length = readVarint(bytes, hash.end)
-  if (hash.value !== SHA2_256 || length.value !== DIGEST_LENGTH) {
-    throw new Error('Unsupported CID hash')
-  }
-  return {
-    cid: { codec, digest: slice(bytes, length.end, DIGEST_LENGTH) },
-    end: length.end + DIGEST_LENGTH,
-  }
-}
-
-/** A dag-pb node: its UnixFS data and the CIDs of the nodes it links to. */
-function readDagPbNode(block: Uint8Array): {
-  links: Cid[]
-  data: Uint8Array
-} {
-  const links: Cid[] = []
-  let data: Uint8Array = new Uint8Array()
-  for (const field of readProtobuf(block)) {
-    if (field.number === 1 && field.bytes) data = field.bytes
-    if (field.number === 2 && field.bytes) {
-      const hash = readProtobuf(field.bytes).find((f) => f.number === 1)?.bytes
-      if (!hash) throw new Error('dag-pb link without a CID')
-      links.push(readCid(hash, 0).cid)
-    }
-  }
-  return { links, data }
-}
-
-/** The content a UnixFS file node holds itself. */
-function readUnixFsData(node: Uint8Array): Uint8Array {
-  const fields = readProtobuf(node)
-  const type = fields.find((field) => field.number === 1)?.value
-  if (type !== UNIXFS_FILE && type !== UNIXFS_RAW) {
-    throw new Error('CID does not name a file')
-  }
-  return fields.find((field) => field.number === 2)?.bytes ?? new Uint8Array()
-}
-
-interface ProtobufField {
-  number: number
-  /** Of a varint field. */
-  value?: number
-  /** Of a length-delimited field. */
-  bytes?: Uint8Array
-}
-
-function readProtobuf(message: Uint8Array): ProtobufField[] {
-  const fields: ProtobufField[] = []
-  let offset = 0
-  while (offset < message.length) {
-    const tag = readVarint(message, offset)
-    const number = tag.value >>> 3
-    const wireType = tag.value & 7
-    const field = readVarint(message, tag.end)
-    if (wireType === 0) {
-      fields.push({ number, value: field.value })
-      offset = field.end
-    } else if (wireType === 2) {
-      fields.push({ number, bytes: slice(message, field.end, field.value) })
-      offset = field.end + field.value
-    } else {
-      throw new Error('Unsupported protobuf field')
-    }
-  }
-  return fields
-}
-
-/** An unsigned LEB128 number, and the offset after it. */
-function readVarint(
-  bytes: Uint8Array,
-  offset: number,
-): { value: number; end: number } {
-  let value = 0
-  // Seven bytes hold 49 bits, enough for any length or code read here.
-  for (let i = 0; i < 7; i++) {
-    const byte = bytes[offset + i]
-    if (byte === undefined) break
-    value += (byte & 0x7f) * 2 ** (7 * i)
-    if (byte < 0x80) return { value, end: offset + i + 1 }
-  }
-  throw new Error('Invalid varint')
-}
-
-/** Like `subarray`, but throws when the bytes are not all there. */
-function slice(bytes: Uint8Array, offset: number, length: number): Uint8Array {
-  if (offset + length > bytes.length) throw new Error('Truncated data')
-  return bytes.subarray(offset, offset + length)
-}
-
-function toKey(digest: Uint8Array): string {
-  return Buffer.from(digest).toString('hex')
+/** A CIDv0 and a CIDv1 of one block share its digest. */
+function toKey(cid: CID): string {
+  return Buffer.from(cid.multihash.digest).toString('hex')
 }

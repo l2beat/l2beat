@@ -13,7 +13,7 @@ import type {
   ApprovedListProvider,
 } from '../approved-list/ApprovedListProvider'
 import { getLeanImtRoot, toFieldHex } from '../approved-list/approvedList'
-import { rawCarFile } from '../approved-list/test/car'
+import { rawCid } from '../approved-list/test/car'
 import type {
   PrivacyApprovedListIndexerConfig,
   PrivacyApprovedListIndexerConfigProperties,
@@ -418,7 +418,7 @@ interface TestList {
 function list(n: number, leaves: bigint[]): TestList {
   return {
     // Any valid CID: the list provider is mocked and serves by it.
-    cid: rawCarFile(`list ${n}`).cid,
+    cid: rawCid(`list ${n}`),
     leaves,
     file: [leaves.map(String)],
   }
