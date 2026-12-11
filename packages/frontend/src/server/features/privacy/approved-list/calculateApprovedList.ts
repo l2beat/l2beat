@@ -26,7 +26,7 @@ export interface PrivacyApprovedListStats {
   /** The longest an entry was off the list before it came back. */
   longestOffSeconds: number | undefined
   lastUpdate: number
-  /** Lists no gateway could find. */
+  /** Lists that could not be read from IPFS. */
   unavailable: number
   /** Lists that do not rebuild the root posted with them. */
   mismatch: number
@@ -177,7 +177,7 @@ function compareWithDeposits(
       countDepositsPerUpdate(compared, deposits).filter((count) => count === 1)
         .length / compared.length,
     medianDepositToUpdateSeconds: median(
-      getDepositToUpdateSeconds(updates, deposits),
+      getDepositToUpdateSeconds(compared, deposits),
     ),
   }
 }

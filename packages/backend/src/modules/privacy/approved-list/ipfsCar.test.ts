@@ -1,6 +1,14 @@
 import { expect } from 'earl'
 import { parseCid, readCarFile } from './ipfsCar'
-import { chunkedCarFile, inlineCarFile, rawCarFile } from './test/car'
+import {
+  chunkedCarFile,
+  directoryCar,
+  inlineCarFile,
+  rawCarFile,
+  repeatedCarFile,
+} from './test/car'
+
+const MAX_BYTES = 1024 * 1024
 
 // What ipfs.filebase.io sent on 2026-12-11 for the first list of Privacy
 // Pools v2, posted in block 25893746.
@@ -12,7 +20,9 @@ const REAL_CAR = Buffer.from(
 
 describe(readCarFile.name, () => {
   it('reads a real list from the CAR a gateway sent for it', () => {
-    const levels = JSON.parse(readCarFile(REAL_CAR, REAL_CID).toString('utf8'))
+    const levels = JSON.parse(
+      readCarFile(REAL_CAR, REAL_CID, MAX_BYTES).toString('utf8'),
+    )
 
     expect(levels[0]).toHaveLength(10)
     expect(levels.at(-1)).toEqual([
@@ -25,19 +35,43 @@ describe(readCarFile.name, () => {
   it('reads a file of one raw block', () => {
     const { cid, car } = rawCarFile('[["1","2"]]')
 
-    expect(readCarFile(car, cid).toString('utf8')).toEqual('[["1","2"]]')
+    expect(readCarFile(car, cid, MAX_BYTES).toString('utf8')).toEqual(
+      '[["1","2"]]',
+    )
   })
 
   it('puts a file together from its chunks in order', () => {
     const { cid, car } = chunkedCarFile(['[["1",', '"2",', '"3"]]'])
 
-    expect(readCarFile(car, cid).toString('utf8')).toEqual('[["1","2","3"]]')
+    expect(readCarFile(car, cid, MAX_BYTES).toString('utf8')).toEqual(
+      '[["1","2","3"]]',
+    )
   })
 
   it('reads a file kept inside its dag-pb node', () => {
     const { cid, car } = inlineCarFile('[["1"]]')
 
-    expect(readCarFile(car, cid).toString('utf8')).toEqual('[["1"]]')
+    expect(readCarFile(car, cid, MAX_BYTES).toString('utf8')).toEqual('[["1"]]')
+  })
+
+  it('reads the content of a node before that of the nodes it links to', () => {
+    const { cid, car } = repeatedCarFile('[', '["1"],', 2)
+
+    expect(readCarFile(car, cid, MAX_BYTES).toString()).toEqual('[["1"],["1"],')
+  })
+
+  it('does not put together a file over the size limit', () => {
+    // 1 KB linked two thousand times: a small CAR of a 2 MB file.
+    const { cid, car } = repeatedCarFile('', 'x'.repeat(1024), 2_000)
+
+    expect(car.length < 100_000).toEqual(true)
+    expect(readCarFile(car, cid, MAX_BYTES)).toEqual('too-large')
+  })
+
+  it('tells a CID that names no file', () => {
+    const { cid, car } = directoryCar()
+
+    expect(readCarFile(car, cid, MAX_BYTES)).toEqual('not-a-file')
   })
 
   it('rejects a block that does not match its CID', () => {
@@ -45,7 +79,7 @@ describe(readCarFile.name, () => {
     const tampered = Buffer.from(car)
     tampered[tampered.length - 4] ^= 1
 
-    expect(() => readCarFile(tampered, cid)).toThrow(
+    expect(() => readCarFile(tampered, cid, MAX_BYTES)).toThrow(
       'CAR block does not match its CID',
     )
   })
@@ -53,9 +87,9 @@ describe(readCarFile.name, () => {
   it('rejects the CAR of another file', () => {
     const { car } = rawCarFile('[["1"]]')
 
-    expect(() => readCarFile(car, rawCarFile('[["2"]]').cid)).toThrow(
-      'CAR lacks a block of the file',
-    )
+    expect(() =>
+      readCarFile(car, rawCarFile('[["2"]]').cid, MAX_BYTES),
+    ).toThrow('CAR lacks a block of the file')
   })
 
   it('rejects a CAR that lacks a chunk', () => {
@@ -63,7 +97,7 @@ describe(readCarFile.name, () => {
     // A section is its length, the 36 bytes of a CID and the block.
     const withoutLastChunk = car.subarray(0, car.length - (1 + 36 + 5))
 
-    expect(() => readCarFile(withoutLastChunk, cid)).toThrow(
+    expect(() => readCarFile(withoutLastChunk, cid, MAX_BYTES)).toThrow(
       'CAR lacks a block of the file',
     )
   })
@@ -71,16 +105,16 @@ describe(readCarFile.name, () => {
   it('rejects a CAR that was cut short', () => {
     const { cid, car } = rawCarFile('[["1","2"]]')
 
-    expect(() => readCarFile(car.subarray(0, car.length - 3), cid)).toThrow(
-      'Truncated data',
-    )
+    expect(() =>
+      readCarFile(car.subarray(0, car.length - 3), cid, MAX_BYTES),
+    ).toThrow('Truncated data')
   })
 
   it('rejects what is not a CAR', () => {
     const { cid } = rawCarFile('[["1"]]')
 
     expect(() =>
-      readCarFile(Buffer.from('<html>not found</html>'), cid),
+      readCarFile(Buffer.from('<html>not found</html>'), cid, MAX_BYTES),
     ).toThrow()
   })
 })
@@ -99,6 +133,11 @@ describe(parseCid.name, () => {
     expect(parseCid(`${REAL_CID}/../x`)).toEqual(undefined)
     expect(parseCid(`${REAL_CID}?x=1`)).toEqual(undefined)
     expect(parseCid(`${REAL_CID}\u0000`)).toEqual(undefined)
+  })
+
+  it('reads no text that holds more than a CID', () => {
+    // Decodes to a CIDv0 with two bytes after it.
+    expect(parseCid(`bciq${'a'.repeat(55)}`)).toEqual(undefined)
   })
 
   it('reads no CID it cannot check a file against', () => {

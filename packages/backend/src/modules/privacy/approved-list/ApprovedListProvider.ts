@@ -17,6 +17,13 @@ const MISSING_STATUSES = [404, 410, 504]
  */
 const MAX_FILE_BYTES = 64 * 1024 * 1024
 
+/**
+ * - a buffer: the file the CID names, checked against it
+ * - not-a-file: the CID names something that is no file
+ * - missing: no gateway has the file, or it is over the size cap
+ */
+export type ApprovedListFile = Buffer | 'not-a-file' | 'missing'
+
 /** A gateway searches for content it lacks for more than a minute. */
 const IDLE_TIMEOUT_MS = 120_000
 
@@ -47,13 +54,13 @@ export class ApprovedListProvider {
   }
 
   /**
-   * The file a CID names, checked against the CID, so no gateway is trusted
-   * with its content. Undefined when every gateway answers that it cannot
-   * find the file. Throws when a gateway fails in another way, as the file
-   * may still be there: a rate limit must not read as a missing file.
+   * Fetches the file a CID names and checks it against the CID, so no gateway
+   * is trusted with its content. Throws when a gateway fails without an
+   * answer on the file, as it may still be there: a rate limit must not read
+   * as a missing file.
    */
-  async fetch(cid: string): Promise<Buffer | undefined> {
-    if (!parseCid(cid)) return undefined
+  async fetch(cid: string): Promise<ApprovedListFile> {
+    if (!parseCid(cid)) return 'missing'
 
     let gateways = this.gateways
     for (const delayMs of this.roundDelaysMs) {
@@ -63,10 +70,10 @@ export class ApprovedListProvider {
       const failed: string[] = []
       for (const gateway of gateways) {
         const result = await this.fetchFrom(gateway, cid)
-        if (result instanceof Buffer) return result
         if (result === 'failed') failed.push(gateway)
+        else if (result !== 'missing') return result
       }
-      if (failed.length === 0) return undefined
+      if (failed.length === 0) return 'missing'
       gateways = failed
     }
     throw new Error('IPFS gateways failed', { cause: { cid, gateways } })
@@ -75,7 +82,7 @@ export class ApprovedListProvider {
   private async fetchFrom(
     gateway: string,
     cid: string,
-  ): Promise<Buffer | 'missing' | 'failed'> {
+  ): Promise<ApprovedListFile | 'failed'> {
     try {
       const response = await this.http.fetchRaw(`${gateway}${cid}?format=car`, {
         timeout: IDLE_TIMEOUT_MS,
@@ -91,13 +98,16 @@ export class ApprovedListProvider {
       let size = 0
       for await (const chunk of response.body) {
         size += chunk.byteLength
-        if (size > this.maxFileBytes) {
+        // A CAR holds each block once, so that of a file under the cap stays
+        // under twice the cap. A longer one is cut off unread.
+        if (size > 2 * this.maxFileBytes) {
           await response.body.cancel().catch(() => undefined)
-          throw new Error('File too large')
+          return 'missing'
         }
         chunks.push(chunk)
       }
-      return readCarFile(Buffer.concat(chunks), cid)
+      const file = readCarFile(Buffer.concat(chunks), cid, this.maxFileBytes)
+      return file === 'too-large' ? 'missing' : file
     } catch (error) {
       this.logger.info('Gateway did not serve the list', {
         gateway,

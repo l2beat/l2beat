@@ -55,7 +55,7 @@ export const APPROVED_LIST_EVENTS: Record<
 const MAX_UPDATES_PER_BATCH = 20
 
 /**
- * A file no gateway can find is looked for again for this long after it was
+ * A file no gateway has is looked for again for this long after it was
  * posted. Then the update is stored as unavailable and the next ones are read.
  */
 const UNAVAILABLE_AFTER = UnixTime.DAY
@@ -228,7 +228,7 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     const unverified = (status: 'unavailable' | 'mismatch') => {
       this.logger.warn(
         status === 'unavailable'
-          ? 'No gateway found the privacy approved list'
+          ? 'No gateway had the privacy approved list'
           : 'Privacy approved list does not rebuild its posted root',
         context,
       )
@@ -245,17 +245,18 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     // What is not a CID names no file, now or later.
     if (cid === undefined) return unverified('unavailable')
     const file = await this.$.listProvider.fetch(cid)
-    if (!file) {
+    if (file === 'missing') {
       if (UnixTime.now() - timestamp < UNAVAILABLE_AFTER) {
-        throw new Error('No gateway found the privacy approved list', {
+        throw new Error('No gateway had the privacy approved list', {
           cause: context,
         })
       }
       return unverified('unavailable')
     }
 
-    // The file is the one the CID names, so a mismatch is the provider's.
-    const leaves = parseApprovedListFile(file)
+    // What was read is what the CID names, so a mismatch is the provider's.
+    const leaves =
+      file === 'not-a-file' ? undefined : parseApprovedListFile(file)
     if (!leaves || (await getLeanImtRoot(leaves)) !== root) {
       return unverified('mismatch')
     }

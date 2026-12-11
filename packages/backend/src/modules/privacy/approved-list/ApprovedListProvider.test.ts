@@ -2,7 +2,12 @@ import { Logger } from '@l2beat/backend-tools'
 import type { HttpClient } from '@l2beat/shared'
 import { expect, mockFn, mockObject } from 'earl'
 import { ApprovedListProvider } from './ApprovedListProvider'
-import { chunkedCarFile, rawCarFile } from './test/car'
+import {
+  chunkedCarFile,
+  directoryCar,
+  rawCarFile,
+  repeatedCarFile,
+} from './test/car'
 
 const GATEWAYS = ['https://one.example/ipfs/', 'https://two.example/ipfs/']
 const FILE = chunkedCarFile(['[["1",', '"2"]]'])
@@ -13,7 +18,7 @@ describe(ApprovedListProvider.name, () => {
 
     const file = await provider.fetch(FILE.cid)
 
-    expect(file?.toString('utf8')).toEqual('[["1","2"]]')
+    expect(file.toString('utf8')).toEqual('[["1","2"]]')
     expect(fetchRaw).toHaveBeenCalledTimes(1)
     expect(fetchRaw.calls[0]?.args[0]).toEqual(
       `${GATEWAYS[0]}${FILE.cid}?format=car`,
@@ -27,7 +32,7 @@ describe(ApprovedListProvider.name, () => {
         : new Response(FILE.car),
     )
 
-    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+    expect((await provider.fetch(FILE.cid)).toString('utf8')).toEqual(
       '[["1","2"]]',
     )
     expect(fetchRaw).toHaveBeenCalledTimes(2)
@@ -41,20 +46,20 @@ describe(ApprovedListProvider.name, () => {
         : new Response(FILE.car),
     )
 
-    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+    expect((await provider.fetch(FILE.cid)).toString('utf8')).toEqual(
       '[["1","2"]]',
     )
     expect(fetchRaw).toHaveBeenCalledTimes(2)
   })
 
-  it('is undefined when every gateway answers that it cannot find the file', async () => {
+  it('is missing when every gateway answers that it cannot find the file', async () => {
     const { provider, fetchRaw } = setup((url) =>
       url.startsWith(GATEWAYS[0] as string)
         ? new Response('timed out', { status: 504 })
         : new Response('not found', { status: 404 }),
     )
 
-    expect(await provider.fetch(FILE.cid)).toEqual(undefined)
+    expect(await provider.fetch(FILE.cid)).toEqual('missing')
     expect(fetchRaw).toHaveBeenCalledTimes(2)
   })
 
@@ -70,7 +75,7 @@ describe(ApprovedListProvider.name, () => {
         : new Response(FILE.car)
     })
 
-    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+    expect((await provider.fetch(FILE.cid)).toString('utf8')).toEqual(
       '[["1","2"]]',
     )
     expect(fetchRaw).toHaveBeenCalledTimes(3)
@@ -99,20 +104,36 @@ describe(ApprovedListProvider.name, () => {
     )
   })
 
-  it('stops reading a file that is too large', async () => {
-    const { provider } = setup(() => new Response(FILE.car), {
+  it('tells a CID that names no file, without asking another gateway', async () => {
+    const directory = directoryCar()
+    const { provider, fetchRaw } = setup(() => new Response(directory.car))
+
+    expect(await provider.fetch(directory.cid)).toEqual('not-a-file')
+    expect(fetchRaw).toHaveBeenCalledTimes(1)
+  })
+
+  it('takes a file over the size limit as missing', async () => {
+    const large = repeatedCarFile('', 'x'.repeat(10), 10)
+    const { provider } = setup(() => new Response(large.car), {
+      maxFileBytes: 50,
+    })
+
+    expect(await provider.fetch(large.cid)).toEqual('missing')
+  })
+
+  it('stops reading a response far over the size limit', async () => {
+    const { provider, fetchRaw } = setup(() => new Response(FILE.car), {
       maxFileBytes: 20,
     })
 
-    await expect(provider.fetch(FILE.cid)).toBeRejectedWith(
-      'IPFS gateways failed',
-    )
+    expect(await provider.fetch(FILE.cid)).toEqual('missing')
+    expect(fetchRaw).toHaveBeenCalledTimes(2)
   })
 
   it('does not ask a gateway for what is not a CID', async () => {
     const { provider, fetchRaw } = setup(() => new Response(FILE.car))
 
-    expect(await provider.fetch('../../etc/passwd')).toEqual(undefined)
+    expect(await provider.fetch('../../etc/passwd')).toEqual('missing')
     expect(fetchRaw).not.toHaveBeenCalled()
   })
 })

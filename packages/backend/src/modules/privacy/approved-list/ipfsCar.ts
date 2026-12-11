@@ -21,38 +21,77 @@ interface Cid {
  */
 export function parseCid(text: string): Cid | undefined {
   try {
-    if (/^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(text)) {
-      return readCid(base58.decode(text), 0).cid
-    }
-    if (/^b[a-z2-7]{58}$/.test(text)) {
-      return readCid(base32nopad.decode(text.slice(1).toUpperCase()), 0).cid
-    }
+    const isV0 = /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(text)
+    if (!isV0 && !/^b[a-z2-7]{58}$/.test(text)) return undefined
+    const bytes = isV0
+      ? base58.decode(text)
+      : base32nopad.decode(text.slice(1).toUpperCase())
+    // In base32 only a CIDv1 is written, and no text holds more than a CID.
+    if (!isV0 && bytes[0] !== 1) return undefined
+    const { cid, end } = readCid(bytes, 0)
+    return end === bytes.length ? cid : undefined
   } catch {
-    // Not a CID after all.
+    return undefined
   }
-  return undefined
 }
+
+/** A CAR that does not hold the whole file. Another gateway may send it. */
+class IncompleteCar extends Error {}
+
+/** A file past the limits set here, which keep one posted in bad faith out of memory. */
+class TooLarge extends Error {}
+
+/** A balanced UnixFS file is a few levels deep at any size read here. */
+const MAX_DEPTH = 64
+/** A block can be linked many times over, so the nodes read are counted too. */
+const MAX_NODES = 1_000_000
 
 /**
  * The bytes of the file a CID names, read from a CAR that a gateway sent for
  * it. Every block is hashed and the file is put together by following the
  * hashes from the CID down, so the result is the named file whatever the
- * gateway sent. Throws when the CAR is not the whole file.
+ * gateway sent.
+ *
+ * Throws when the CAR is not the whole file, which is the gateway's doing.
+ * The other results are true of the CID, whoever serves it: `too-large` for
+ * a file over `maxBytes`, `not-a-file` for anything that is no UnixFS file.
  */
-export function readCarFile(car: Uint8Array, cid: string): Buffer {
+export function readCarFile(
+  car: Uint8Array,
+  cid: string,
+  maxBytes: number,
+): Buffer | 'too-large' | 'not-a-file' {
   const root = parseCid(cid)
   if (!root) throw new Error('Not a CID')
   const blocks = readBlocks(car)
 
-  const readFile = ({ codec, digest }: Cid): Uint8Array[] => {
+  const chunks: Uint8Array[] = []
+  let size = 0
+  let nodes = 0
+  const read = ({ codec, digest }: Cid, depth: number) => {
+    if (depth > MAX_DEPTH || ++nodes > MAX_NODES) throw new TooLarge()
     const block = blocks.get(toKey(digest))
-    if (!block) throw new Error('CAR lacks a block of the file')
-    if (codec === RAW) return [block]
+    if (!block) throw new IncompleteCar('CAR lacks a block of the file')
 
-    const { links, data } = readDagPbNode(block)
-    return links.length > 0 ? links.flatMap(readFile) : [readUnixFsData(data)]
+    const node = codec === RAW ? undefined : readDagPbNode(block)
+    // A node's own content comes before that of the nodes it links to.
+    const content = node ? readUnixFsData(node.data) : block
+    size += content.length
+    if (size > maxBytes) throw new TooLarge()
+    chunks.push(content)
+    for (const link of node?.links ?? []) {
+      read(link, depth + 1)
+    }
   }
-  return Buffer.concat(readFile(root))
+
+  try {
+    read(root, 0)
+  } catch (error) {
+    if (error instanceof IncompleteCar) throw error
+    // The blocks read so far are the true ones, so the fault is the file's.
+    return error instanceof TooLarge ? 'too-large' : 'not-a-file'
+  }
+  return Buffer.concat(chunks)
 }
 
 /** The blocks of a CARv1 by their digest, each checked against it. */
@@ -117,7 +156,7 @@ function readDagPbNode(block: Uint8Array): {
   return { links, data }
 }
 
-/** The content a UnixFS leaf holds itself. */
+/** The content a UnixFS file node holds itself. */
 function readUnixFsData(node: Uint8Array): Uint8Array {
   const fields = readProtobuf(node)
   const type = fields.find((field) => field.number === 1)?.value

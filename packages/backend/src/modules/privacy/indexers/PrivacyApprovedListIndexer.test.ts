@@ -8,7 +8,10 @@ import { mockDatabase } from '../../../test/database'
 import type { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
 import type { Configuration } from '../../../tools/uif/multi/types'
-import type { ApprovedListProvider } from '../approved-list/ApprovedListProvider'
+import type {
+  ApprovedListFile,
+  ApprovedListProvider,
+} from '../approved-list/ApprovedListProvider'
 import { getLeanImtRoot, toFieldHex } from '../approved-list/approvedList'
 import { rawCarFile } from '../approved-list/test/car'
 import type {
@@ -186,26 +189,22 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
-  it('retries a recent list that no gateway can find', async () => {
+  it('retries a recent list that no gateway has', async () => {
     const missing = list(1, [1n])
-    const now = UnixTime.now()
+    // The range starts at the update, so it holds it at any time of day.
+    const from = UnixTime.now() - UnixTime.HOUR
     const { indexer, upsertMany } = await setup({
-      logs: [
-        await updateLog(missing, {
-          block: 100,
-          timestamp: now - UnixTime.HOUR,
-        }),
-      ],
+      logs: [await updateLog(missing, { block: 100, timestamp: from })],
       files: [],
     })
 
     await expect(
-      indexer.multiUpdate(now - 2 * UnixTime.HOUR, now, [configuration()]),
-    ).toBeRejectedWith('No gateway found the privacy approved list')
+      indexer.multiUpdate(from, from + UnixTime.HOUR, [configuration()]),
+    ).toBeRejectedWith('No gateway had the privacy approved list')
     expect(upsertMany).not.toHaveBeenCalled()
   })
 
-  it('stores an old list that no gateway can find and compares the next with the last verified one', async () => {
+  it('stores an old list that no gateway has and compares the next with the last verified one', async () => {
     const missing = list(2, [1n])
     const next = list(3, [2n, 3n])
     const { indexer, upsertMany } = await setup({
@@ -234,6 +233,27 @@ describe(PrivacyApprovedListIndexer.name, () => {
         entries: 2,
         added: [leaf(3)],
         removed: [leaf(1)],
+        returned: [],
+      },
+    ])
+  })
+
+  it('stores a CID that names no file', async () => {
+    const posted = list(1, [1n, 2n])
+    const { indexer, upsertMany } = await setup({
+      logs: [await updateLog(posted, { block: 100, hour: 1 })],
+      files: [{ ...posted, file: 'not-a-file' }],
+    })
+
+    await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
+
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
+      {
+        ...(await row(posted, { block: 100, hour: 1 })),
+        status: 'mismatch',
+        entries: null,
+        added: [],
+        removed: [],
         returned: [],
       },
     ])
@@ -464,9 +484,12 @@ async function setup(options: {
   const getDiffsBefore = mockFn().resolvesTo(options.diffsBefore ?? [])
   const upsertMany = mockFn().resolvesTo(0)
   const deleteByConfigIds = mockFn().resolvesTo(0)
-  const fetch = mockFn(async (cid: string) => {
+  const fetch = mockFn(async (cid: string): Promise<ApprovedListFile> => {
     const served = options.files.find((file) => file.cid === cid)
-    return served && Buffer.from(JSON.stringify(served.file))
+    if (!served) return 'missing'
+    return served.file === 'not-a-file'
+      ? 'not-a-file'
+      : Buffer.from(JSON.stringify(served.file))
   })
 
   const indexer = new PrivacyApprovedListIndexer(

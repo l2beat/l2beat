@@ -232,13 +232,15 @@ function getWarnings(stats: PrivacyApprovedListStats) {
     count === 1
       ? '1 published list'
       : `${formatNumberWithCommas(count)} published lists`
+  const one = (count: number, singular: string, plural: string) =>
+    count === 1 ? singular : plural
   return [
     ...(stats.unavailable > 0
-      ? [`No IPFS gateway could find ${lists(stats.unavailable)}.`]
+      ? [`${lists(stats.unavailable)} could not be read from IPFS.`]
       : []),
     ...(stats.mismatch > 0
       ? [
-          `${lists(stats.mismatch)} ${stats.mismatch === 1 ? 'does' : 'do'} not rebuild the root posted with ${stats.mismatch === 1 ? 'it' : 'them'}.`,
+          `${lists(stats.mismatch)} ${one(stats.mismatch, 'does', 'do')} not rebuild the root posted with ${one(stats.mismatch, 'it', 'them')}.`,
         ]
       : []),
   ]
