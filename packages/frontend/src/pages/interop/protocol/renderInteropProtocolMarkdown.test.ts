@@ -33,7 +33,7 @@ describe(renderInteropProtocolMarkdown.name, () => {
     expect(summary).toInclude(
       '- Last 24h volume: $1.50 M',
       '- Last 24h transfer count: 1.20 K',
-      '- Last 24h top path: Ethereum ↔ Arbitrum One ($900.00 K)',
+      '- Last 24h top path: [Ethereum](https://ethbeat.org/projects/ethereum) ↔ [Arbitrum One](https://ethbeat.org/layer2s/projects/arbitrum) ($900.00 K)',
       '- Last 24h avg. transfer time: 1m 30s',
       '- Last 24h avg. transfer value: $1.25 K',
       '- Last 24h tokens by volume: [USDC](https://ethbeat.org/tokens/usdc-id/usdc) ($800.00 K), [WETH](https://ethbeat.org/tokens/weth-id/weth) ($500.00 K), [USDT](https://ethbeat.org/tokens/usdt-id/usdt) ($100.00 K), and 12 more',
@@ -376,7 +376,21 @@ const PROTOCOL: ProtocolEntry = {
 const PROTOCOL_DATA: InteropProtocolDashboardData = {
   entry: PROTOCOL,
   flows: [],
-  topPath: { chainA: 'ethereum', chainB: 'arbitrum', volume: 900_000 },
+  topPath: {
+    chainA: {
+      id: 'ethereum',
+      name: 'Ethereum',
+      iconUrl: '/icons/ethereum.png',
+      href: '/projects/ethereum',
+    },
+    chainB: {
+      id: 'arbitrum',
+      name: 'Arbitrum One',
+      iconUrl: '/icons/arbitrum.png',
+      href: '/layer2s/projects/arbitrum',
+    },
+    volume: 900_000,
+  },
   transferSize: {
     name: 'Across',
     iconUrl: '/icons/across.png',
