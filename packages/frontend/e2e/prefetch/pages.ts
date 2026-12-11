@@ -43,6 +43,7 @@ export const PAGES: PageToVerify[] = [
     'interop.intentBridges',
   ]),
   page('/privacy/summary', ['privacy.flowsChart', 'tvs.chartByProjects']),
+  page('/post-quantum', ['tvs.postQuantumChart']),
 ]
 
 function page(url: string, expectedQueries: string[]): PageToVerify {

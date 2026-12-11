@@ -1,0 +1,65 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "arb1:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "arb1:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "arb1:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "base:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "base:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "base:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "gno:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "gno:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "gno:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "matic:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "oeth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "oeth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "oeth:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

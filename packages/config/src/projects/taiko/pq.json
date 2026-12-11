@@ -1,0 +1,9 @@
+{
+  "exclude": ["eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800"],
+  "include": [
+    {
+      "address": "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9",
+      "primitives": ["P-256"]
+    }
+  ]
+}

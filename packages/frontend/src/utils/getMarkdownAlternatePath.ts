@@ -68,6 +68,7 @@ type ListPagePath =
 export const DOCUMENT_PAGES_WITH_MARKDOWN = [
   API_MIGRATION_GUIDE_PATH,
   '/privacy/bn254-flows',
+  '/post-quantum',
 ] as const
 
 const PAGES_WITH_MARKDOWN: readonly string[] = [

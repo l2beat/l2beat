@@ -30,6 +30,7 @@ import { createNativeRollupsRouter } from './native-rollups/NativeRollupsRouter'
 import { createNewNameRouter } from './new-name/NewNameRouter'
 import { NotFoundHandler } from './not-found/NotFoundHandler'
 import { createOssificationRouter } from './ossification/OssificationRouter'
+import { createPostQuantumRouter } from './post-quantum/PostQuantumRouter'
 import { createPrivacyRouter } from './privacy/PrivacyRouter'
 import { createPublicationsRouter } from './publications/PublicationsRouter'
 import { createStagesRouter } from './stages/StagesRouter'
@@ -84,6 +85,7 @@ export function createServerPageRouter(
     createPrivacyRouter,
     createDefiRouter,
     createOssificationRouter,
+    createPostQuantumRouter,
     createTermsOfServiceRouter,
     createApiMigrationRouter,
     createStagesRouter,
