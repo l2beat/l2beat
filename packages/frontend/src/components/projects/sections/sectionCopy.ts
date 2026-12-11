@@ -179,7 +179,7 @@ export function anonymitySetCoverageNote(
 /** The approved list section of a privacy project, shared with its markdown. */
 export const APPROVED_LIST_COPY = {
   description:
-    "An association set provider (ASP) decides which deposits can be spent privately. Each entry on its list is the hash of a deposit's label, or a decoy. ETHBEAT reads each list the ASP publishes and compares it with the one before.",
+    "An association set provider (ASP) decides which deposits can be spent privately. Each entry on its list is the hash of a deposit's label, or a decoy.",
   indexingNote:
     'The published lists are still being indexed. The section fills once the first one is read.',
   chartTitle: 'List entries and deposits',
@@ -193,9 +193,9 @@ export const APPROVED_LIST_COPY = {
     'Each list is fetched from IPFS, checked against the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
   stats: {
     removed: {
-      label: 'Entries removed',
+      label: 'Entries removed / still off',
       tooltip:
-        'Entries that an update took off the list. Some are listed again by a later update.',
+        'Entries that an update took off the list, and those of them that no later update has listed again.',
     },
     longestOff: {
       label: 'Longest time off the list',

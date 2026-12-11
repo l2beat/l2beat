@@ -139,16 +139,14 @@ function PrivacyApprovedListStatsRow({
       >
         {stats && (
           <StatValue>
-            {formatNumberWithCommas(stats.removed)}
+            {formatNumberWithCommas(stats.removed)} /{' '}
+            <span className={cn(stats.stillOff > 0 && 'text-negative')}>
+              {formatNumberWithCommas(stats.stillOff)}
+            </span>
             <StatNote>
               in {formatNumberWithCommas(stats.removalUpdates)} of{' '}
               {formatNumberWithCommas(stats.updates)} updates
             </StatNote>
-            {stats.stillOff > 0 && (
-              <StatNote className="font-medium text-negative">
-                {formatNumberWithCommas(stats.stillOff)} still off
-              </StatNote>
-            )}
           </StatValue>
         )}
       </ChartStatsItem>
@@ -213,17 +211,9 @@ function StatValue({ children }: { children: React.ReactNode }) {
   return <span className="block max-md:text-right">{children}</span>
 }
 
-function StatNote({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) {
+function StatNote({ children }: { children: React.ReactNode }) {
   return (
-    <span className={cn('block font-normal text-label-value-13', className)}>
-      {children}
-    </span>
+    <span className="block font-normal text-label-value-13">{children}</span>
   )
 }
 
