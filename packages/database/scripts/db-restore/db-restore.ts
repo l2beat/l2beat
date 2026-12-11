@@ -107,6 +107,7 @@ const FEATURES: Record<string, string[]> = {
     'IndexerConfiguration',
     'PrivacyBlockTimestamp',
     'PrivacyAnonymitySetEvent',
+    'PrivacyApprovedListUpdate',
     'PrivacyFlowEvent',
     'PrivacyPrice',
     'PrivacyRelayerActivity',
@@ -115,8 +116,9 @@ const FEATURES: Record<string, string[]> = {
 }
 
 // Versioned state tables where the latest row per key must survive the
-// cutoff (e.g. InteropConfig, read via latest-per-key) — always copy in full
-const FULL_COPY_OVERRIDES = ['InteropConfig']
+// cutoff (e.g. InteropConfig, read via latest-per-key) — always copy in full.
+// PrivacyApprovedListUpdate stores differences: a row builds on all before it.
+const FULL_COPY_OVERRIDES = ['InteropConfig', 'PrivacyApprovedListUpdate']
 
 function main() {
   const [feature, since] = process.argv.slice(2)

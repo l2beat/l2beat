@@ -393,6 +393,28 @@ export class PrivacyFlowEventRepository extends BaseRepository {
     }))
   }
 
+  /**
+   * When the project's deposits were made, oldest first, with the deposits
+   * counted per timestamp.
+   */
+  async getDepositCountsByTimestamp(
+    projectId: string,
+  ): Promise<{ timestamp: UnixTime; count: number }[]> {
+    const rows = await this.db
+      .selectFrom('PrivacyFlowEvent')
+      .select((eb) => ['timestamp', eb.fn.sum('count').as('count')])
+      .where('projectId', '=', projectId)
+      .where('direction', '=', 'deposit')
+      .groupBy('timestamp')
+      .orderBy('timestamp', 'asc')
+      .execute()
+
+    return rows.map((row) => ({
+      timestamp: UnixTime.fromDate(row.timestamp),
+      count: Number(row.count ?? 0),
+    }))
+  }
+
   async getLatestTimestampByProjectIds(
     projectIds: string[],
   ): Promise<UnixTime | undefined> {
