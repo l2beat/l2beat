@@ -10,6 +10,7 @@ import {
   TableRow,
 } from '~/components/table/Table'
 import type { PrivacyApprovedListResponse } from '~/server/features/privacy/approved-list/getPrivacyApprovedList'
+import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 
 type Removal = PrivacyApprovedListResponse['removals'][number]
@@ -27,9 +28,7 @@ export function PrivacyApprovedListRemovals({
           <TableHead align="right">Removed</TableHead>
           <TableHead className="pl-6!">Came back</TableHead>
           <TableHead align="right">Still off</TableHead>
-          <TableHead align="right" className="max-sm:hidden">
-            Transaction
-          </TableHead>
+          <TableHead align="right">Transaction</TableHead>
         </TableHeaderRow>
       </TableHeader>
       <TableBody>
@@ -42,23 +41,12 @@ export function PrivacyApprovedListRemovals({
 }
 
 function RemovalRow({ removal }: { removal: Removal }) {
-  const time = formatTimestamp(removal.timestamp, { mode: 'datetime' })
   const hash = `${removal.txHash.slice(0, 6)}…${removal.txHash.slice(-4)}`
   return (
     <TableRow highlightId={undefined} className="*:h-10 md:*:h-10">
       <TableCell className="tabular-nums">
         <time dateTime={new Date(removal.timestamp * 1000).toISOString()}>
-          {/* A phone has no transaction column, so there the time is the link */}
-          {removal.txUrl ? (
-            <>
-              <CustomLink href={removal.txUrl} className="sm:hidden">
-                {time}
-              </CustomLink>
-              <span className="max-sm:hidden">{time}</span>
-            </>
-          ) : (
-            time
-          )}
+          {formatTimestamp(removal.timestamp, { mode: 'datetime' })}
         </time>
       </TableCell>
       <TableCell align="right" className="font-medium tabular-nums">
@@ -69,15 +57,14 @@ function RemovalRow({ removal }: { removal: Removal }) {
       </TableCell>
       <TableCell
         align="right"
-        className={
-          removal.stillOff > 0
-            ? 'font-medium text-negative tabular-nums'
-            : 'text-secondary tabular-nums'
-        }
+        className={cn(
+          'tabular-nums',
+          removal.stillOff > 0 && 'font-medium text-negative',
+        )}
       >
         {removal.stillOff}
       </TableCell>
-      <TableCell align="right" className="max-sm:hidden">
+      <TableCell align="right">
         {removal.txUrl ? (
           <CustomLink href={removal.txUrl}>{hash}</CustomLink>
         ) : (

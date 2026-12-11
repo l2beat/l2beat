@@ -13,9 +13,14 @@ const HASHES_PER_TICK = 2_000
  * read, as `getLeanImtRoot` rebuilds the levels above them. Returns undefined
  * for anything else.
  */
-export function parseApprovedListFile(file: unknown): bigint[] | undefined {
-  if (!Array.isArray(file)) return undefined
-  const level: unknown = file[0]
+export function parseApprovedListFile(file: Uint8Array): bigint[] | undefined {
+  let levels: unknown
+  try {
+    levels = JSON.parse(Buffer.from(file).toString('utf8'))
+  } catch {
+    return undefined
+  }
+  const level: unknown = Array.isArray(levels) ? levels[0] : undefined
   if (!Array.isArray(level)) return undefined
 
   const leaves: bigint[] = []

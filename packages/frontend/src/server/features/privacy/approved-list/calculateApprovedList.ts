@@ -1,5 +1,5 @@
 import type { PrivacyApprovedListUpdateSummaryRecord } from '@l2beat/database'
-import { UnixTime } from '@l2beat/shared-pure'
+import { median, UnixTime } from '@l2beat/shared-pure'
 import type { ChartResolution } from '~/utils/range/range'
 
 /** An update of the list, as the calculations read it. */
@@ -17,10 +17,6 @@ export interface ApprovedListDeposits {
 export interface PrivacyApprovedListStats {
   /** Lists posted, of any status. */
   updates: number
-  /** Size of the latest verified list. */
-  entries: number
-  /** Deposits made before that list was posted. */
-  deposits: number
   /** Entries taken off the list, over all updates. */
   removed: number
   /** Updates that took entries off the list. */
@@ -29,23 +25,35 @@ export interface PrivacyApprovedListStats {
   stillOff: number
   /** The longest an entry was off the list before it came back. */
   longestOffSeconds: number | undefined
-  /**
-   * The least share of the list that are decoys, entries that stand for no
-   * deposit: every deposit is assumed to be on it.
-   */
-  decoyShare: number | undefined
-  /** Share of updates posted after exactly one deposit. */
-  singleDepositShare: number
-  /**
-   * The median time from a deposit to the next update. Short when the
-   * provider posts a list for each deposit instead of on a schedule.
-   */
-  medianDepositToUpdateSeconds: number | undefined
   lastUpdate: number
-  /** Lists no gateway served. */
+  /** Lists no gateway could find. */
   unavailable: number
   /** Lists that do not rebuild the root posted with them. */
   mismatch: number
+  /**
+   * What is measured against the deposits, over the updates the deposits are
+   * indexed up to. Undefined before a verified list among them.
+   */
+  compared:
+    | {
+        /** Size of the latest verified list. */
+        entries: number
+        /** Deposits made before that list was posted. */
+        deposits: number
+        /**
+         * The least share of the list that are decoys, entries that stand for
+         * no deposit: every deposit is assumed to be on it.
+         */
+        decoyShare: number | undefined
+        /** Share of updates posted after exactly one deposit. */
+        singleDepositShare: number
+        /**
+         * The median time from a deposit to the next update. Short when the
+         * provider posts a list for each deposit instead of on a schedule.
+         */
+        medianDepositToUpdateSeconds: number | undefined
+      }
+    | undefined
 }
 
 export interface PrivacyApprovedListRemoval {
@@ -112,44 +120,65 @@ export function getApprovedListRemovals(
   return removals
 }
 
-/** Undefined until a list is verified. Updates and deposits are oldest first. */
+/**
+ * Undefined until a list is posted. Updates and deposits are oldest first,
+ * and the deposits are complete up to `depositsUntil`.
+ */
 export function getApprovedListStats(
   updates: ApprovedListUpdate[],
   deposits: ApprovedListDeposits[],
+  depositsUntil: number | undefined,
   removals = getApprovedListRemovals(updates),
 ): PrivacyApprovedListStats | undefined {
-  const latest = updates.findLast(
-    (update) => update.status === 'verified' && update.entries !== null,
-  )
   const lastUpdate = updates.at(-1)
-  if (!latest || latest.entries === null || !lastUpdate) return undefined
+  if (!lastUpdate) return undefined
 
-  const depositsBefore = sumDeposits(deposits, latest.timestamp)
   const offTimes = removals.flatMap((removal) =>
     removal.returned.map((returned) => returned.afterSeconds),
   )
-  const waits = getDepositToUpdateSeconds(updates, deposits)
-
   return {
     updates: updates.length,
-    entries: latest.entries,
-    deposits: depositsBefore,
     removed: sum(removals.map((removal) => removal.removed)),
     removalUpdates: removals.length,
     stillOff: sum(removals.map((removal) => removal.stillOff)),
     longestOffSeconds: offTimes.length > 0 ? Math.max(...offTimes) : undefined,
+    lastUpdate: lastUpdate.timestamp,
+    unavailable: updates.filter((update) => update.status === 'unavailable')
+      .length,
+    mismatch: updates.filter((update) => update.status === 'mismatch').length,
+    compared: compareWithDeposits(updates, deposits, depositsUntil),
+  }
+}
+
+function compareWithDeposits(
+  updates: ApprovedListUpdate[],
+  deposits: ApprovedListDeposits[],
+  depositsUntil: number | undefined,
+): PrivacyApprovedListStats['compared'] {
+  if (depositsUntil === undefined) return undefined
+  // An update past the deposits would seem to follow none.
+  const compared = updates.filter((update) => update.timestamp <= depositsUntil)
+  const latest = compared.findLast((update) => update.status === 'verified')
+  if (!latest || latest.entries === null) return undefined
+
+  const depositsBefore = sum(
+    deposits
+      .filter((deposit) => deposit.timestamp < latest.timestamp)
+      .map((deposit) => deposit.count),
+  )
+  return {
+    entries: latest.entries,
+    deposits: depositsBefore,
     decoyShare:
       latest.entries > 0
         ? Math.max(0, 1 - depositsBefore / latest.entries)
         : undefined,
     singleDepositShare:
-      countDepositsPerUpdate(updates, deposits).filter((count) => count === 1)
-        .length / updates.length,
-    medianDepositToUpdateSeconds: waits[Math.floor(waits.length / 2)],
-    lastUpdate: lastUpdate.timestamp,
-    unavailable: updates.filter((update) => update.status === 'unavailable')
-      .length,
-    mismatch: updates.filter((update) => update.status === 'mismatch').length,
+      countDepositsPerUpdate(compared, deposits).filter((count) => count === 1)
+        .length / compared.length,
+    medianDepositToUpdateSeconds: median(
+      getDepositToUpdateSeconds(updates, deposits),
+    ),
   }
 }
 
@@ -174,9 +203,9 @@ export function countDepositsPerUpdate(
 }
 
 /**
- * For each deposit the time to the next update, shortest first. That update
- * need not list the deposit: public data does not show which one does.
- * Deposits after the last update wait still and are left out.
+ * For each deposit the time to the next update. That update need not list
+ * the deposit: public data does not show which one does. Deposits after the
+ * last update wait still and are left out.
  */
 export function getDepositToUpdateSeconds(
   updates: Pick<ApprovedListUpdate, 'timestamp'>[],
@@ -198,7 +227,7 @@ export function getDepositToUpdateSeconds(
       waits.push(update.timestamp - deposit.timestamp)
     }
   }
-  return waits.sort((a, b) => a - b)
+  return waits
 }
 
 /**
@@ -243,14 +272,6 @@ export function getApprovedListChart(
     chart.push([timestamp, entries, depositsMade, removed])
   }
   return chart
-}
-
-function sumDeposits(deposits: ApprovedListDeposits[], before: number) {
-  return sum(
-    deposits
-      .filter((deposit) => deposit.timestamp < before)
-      .map((deposit) => deposit.count),
-  )
 }
 
 function sum(values: number[]) {

@@ -105,15 +105,15 @@ describe(countDepositsPerUpdate.name, () => {
 })
 
 describe(getDepositToUpdateSeconds.name, () => {
-  it('measures each deposit to the next update, shortest first', () => {
+  it('measures each deposit to the next update', () => {
     const updates = [update(HOUR, 1), update(4 * HOUR, 2)]
     const deposits = [deposit(0), deposit(HOUR + 60), deposit(3 * HOUR, 2)]
 
     expect(getDepositToUpdateSeconds(updates, deposits)).toEqual([
       HOUR,
-      HOUR,
-      HOUR,
       3 * HOUR - 60,
+      HOUR,
+      HOUR,
     ])
   })
 
@@ -133,56 +133,96 @@ describe(getDepositToUpdateSeconds.name, () => {
 })
 
 describe(getApprovedListStats.name, () => {
-  it('has no stats before a list is verified', () => {
-    expect(getApprovedListStats([], [])).toEqual(undefined)
-    expect(
-      getApprovedListStats(
-        [update(0, null, { status: 'unavailable' })],
-        [deposit(0)],
-      ),
-    ).toEqual(undefined)
+  const UPDATES = [
+    update(0, 10),
+    update(HOUR, 20),
+    update(3 * HOUR, 18, { removed: ['a', 'b'] }),
+    update(4 * HOUR, null, { status: 'unavailable' }),
+    update(8 * HOUR, 29, { returned: ['a'] }),
+    update(9 * HOUR, null, { status: 'mismatch' }),
+  ]
+  const DEPOSITS = [
+    deposit(-HOUR),
+    deposit(HOUR / 2),
+    deposit(2 * HOUR, 2),
+    deposit(8 * HOUR),
+  ]
+  const UNTIL = START + DAY
+
+  it('has no stats before a list is posted', () => {
+    expect(getApprovedListStats([], [deposit(0)], UNTIL)).toEqual(undefined)
   })
 
   it('summarises the updates', () => {
-    const updates = [
-      update(0, 10),
-      update(HOUR, 20),
-      update(3 * HOUR, 18, { removed: ['a', 'b'] }),
-      update(4 * HOUR, null, { status: 'unavailable' }),
-      update(8 * HOUR, 29, { returned: ['a'] }),
-      update(9 * HOUR, null, { status: 'mismatch' }),
-    ]
-    const deposits = [
-      deposit(-HOUR),
-      deposit(HOUR / 2),
-      deposit(2 * HOUR, 2),
-      deposit(8 * HOUR),
-    ]
-
-    expect(getApprovedListStats(updates, deposits)).toEqual({
+    expect(getApprovedListStats(UPDATES, DEPOSITS, UNTIL)).toEqual({
       updates: 6,
-      entries: 29,
-      // The deposit in the block of the latest verified list is not on it.
-      deposits: 4,
       removed: 2,
       removalUpdates: 1,
       stillOff: 1,
       longestOffSeconds: 5 * HOUR,
-      decoyShare: 1 - 4 / 29,
-      // The first and second update follow one deposit each, and the last.
-      singleDepositShare: 3 / 6,
-      // The deposits wait 1, 0.5, 1, 1 and 1 hours for the next update.
-      medianDepositToUpdateSeconds: HOUR,
       lastUpdate: START + 9 * HOUR,
       unavailable: 1,
       mismatch: 1,
+      compared: {
+        entries: 29,
+        // The deposit in the block of the latest verified list is not on it.
+        deposits: 4,
+        decoyShare: 1 - 4 / 29,
+        // The first and second update follow one deposit each, and the last.
+        singleDepositShare: 3 / 6,
+        // The deposits wait 1, 0.5, 1, 1 and 1 hours for the next update.
+        medianDepositToUpdateSeconds: HOUR,
+      },
     })
+  })
+
+  it('compares only the updates the deposits are indexed up to', () => {
+    // The deposits are read up to the third update: the later ones would
+    // seem to follow no deposit, and the latest list to hold more decoys.
+    const until = START + 3 * HOUR
+    const stats = getApprovedListStats(
+      UPDATES,
+      DEPOSITS.filter((d) => d.timestamp <= until),
+      until,
+    )
+
+    expect(stats?.compared).toEqual({
+      entries: 18,
+      deposits: 4,
+      decoyShare: 1 - 4 / 18,
+      singleDepositShare: 2 / 3,
+      medianDepositToUpdateSeconds: HOUR,
+    })
+    expect(stats?.removed).toEqual(2)
+    expect(stats?.updates).toEqual(6)
+  })
+
+  it('reports lists it could not verify before any it could', () => {
+    const stats = getApprovedListStats(
+      [
+        update(0, null, { status: 'unavailable' }),
+        update(HOUR, null, { status: 'mismatch' }),
+      ],
+      [deposit(0)],
+      UNTIL,
+    )
+
+    expect(stats?.unavailable).toEqual(1)
+    expect(stats?.mismatch).toEqual(1)
+    expect(stats?.compared).toEqual(undefined)
+  })
+
+  it('compares nothing while the deposits are not indexed', () => {
+    expect(getApprovedListStats(UPDATES, [], undefined)?.compared).toEqual(
+      undefined,
+    )
   })
 
   it('has no time off the list while nothing came back', () => {
     const stats = getApprovedListStats(
       [update(0, 10), update(HOUR, 9, { removed: ['a'] })],
       [],
+      UNTIL,
     )
 
     expect(stats?.longestOffSeconds).toEqual(undefined)
@@ -190,16 +230,31 @@ describe(getApprovedListStats.name, () => {
   })
 
   it('never reports a negative share of decoys', () => {
-    const stats = getApprovedListStats([update(HOUR, 2)], [deposit(0, 5)])
+    const stats = getApprovedListStats(
+      [update(HOUR, 2)],
+      [deposit(0, 5)],
+      UNTIL,
+    )
 
-    expect(stats?.decoyShare).toEqual(0)
+    expect(stats?.compared?.decoyShare).toEqual(0)
+  })
+
+  it('takes the mean of the two middle waits', () => {
+    const stats = getApprovedListStats(
+      [update(HOUR, 1)],
+      [deposit(0), deposit(HOUR - 60)],
+      UNTIL,
+    )
+
+    expect(stats?.compared?.medianDepositToUpdateSeconds).toEqual(
+      (HOUR + 60) / 2,
+    )
   })
 
   it('has no time to the next update while no deposit was followed by one', () => {
-    expect(
-      getApprovedListStats([update(0, 1)], [deposit(HOUR)])
-        ?.medianDepositToUpdateSeconds,
-    ).toEqual(undefined)
+    const stats = getApprovedListStats([update(0, 1)], [deposit(HOUR)], UNTIL)
+
+    expect(stats?.compared?.medianDepositToUpdateSeconds).toEqual(undefined)
   })
 })
 

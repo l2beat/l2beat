@@ -10,33 +10,35 @@ import {
 
 describe(parseApprovedListFile.name, () => {
   it('reads the leaves of a list file', () => {
-    expect(parseApprovedListFile([['1', '2', '3'], ['7', '3'], ['9']])).toEqual(
-      [1n, 2n, 3n],
-    )
+    expect(parse([['1', '2', '3'], ['7', '3'], ['9']])).toEqual([1n, 2n, 3n])
   })
 
   it('reads a list without leaves', () => {
-    expect(parseApprovedListFile([[]])).toEqual([])
+    expect(parse([[]])).toEqual([])
   })
 
   it('rejects what is not a list file', () => {
-    expect(parseApprovedListFile(undefined)).toEqual(undefined)
-    expect(parseApprovedListFile({ leaves: ['1'] })).toEqual(undefined)
-    expect(parseApprovedListFile([])).toEqual(undefined)
-    expect(parseApprovedListFile(['1', '2'])).toEqual(undefined)
-    expect(parseApprovedListFile([[1, 2]])).toEqual(undefined)
-    expect(parseApprovedListFile([['0x01']])).toEqual(undefined)
-    expect(parseApprovedListFile([['-1']])).toEqual(undefined)
+    expect(parseApprovedListFile(Buffer.from('<html>'))).toEqual(undefined)
+    expect(parse({ leaves: ['1'] })).toEqual(undefined)
+    expect(parse([])).toEqual(undefined)
+    expect(parse(['1', '2'])).toEqual(undefined)
+    expect(parse([[1, 2]])).toEqual(undefined)
+    expect(parse([['0x01']])).toEqual(undefined)
+    expect(parse([['-1']])).toEqual(undefined)
   })
 
   it('rejects a leaf outside the field', () => {
     const fieldSize =
       '21888242871839275222246405745257275088548364400416034343698204186575808495617'
-    expect(parseApprovedListFile([[fieldSize]])).toEqual(undefined)
-    expect(
-      parseApprovedListFile([[(BigInt(fieldSize) - 1n).toString()]]),
-    ).toEqual([BigInt(fieldSize) - 1n])
+    expect(parse([[fieldSize]])).toEqual(undefined)
+    expect(parse([[(BigInt(fieldSize) - 1n).toString()]])).toEqual([
+      BigInt(fieldSize) - 1n,
+    ])
   })
+
+  function parse(file: unknown) {
+    return parseApprovedListFile(Buffer.from(JSON.stringify(file)))
+  }
 })
 
 describe(getLeanImtRoot.name, () => {

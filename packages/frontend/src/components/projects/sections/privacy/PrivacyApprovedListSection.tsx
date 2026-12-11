@@ -12,6 +12,7 @@ import { PrivacyApprovedListRemovals } from '~/pages/privacy/project/components/
 import { PrivacyFlowsChartRangeControls } from '~/pages/privacy/project/components/PrivacyFlowsChartRangeControls'
 import type { PrivacyApprovedListStats } from '~/server/features/privacy/approved-list/calculateApprovedList'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { ProjectSection } from '../ProjectSection'
@@ -61,15 +62,15 @@ export function PrivacyApprovedListSection({
         </div>
       ) : (
         <>
-          <PrivacyApprovedListStatsRow stats={stats} isLoading={isLoading} />
           {warnings.map((warning) => (
             <div
               key={warning}
-              className="mt-4 rounded bg-surface-secondary px-4 py-3 font-medium text-negative text-paragraph-15"
+              className="mb-4 rounded bg-surface-secondary px-4 py-3 font-medium text-negative text-paragraph-15"
             >
               {warning}
             </div>
           ))}
+          <PrivacyApprovedListStatsRow stats={stats} isLoading={isLoading} />
 
           <h3 className="mt-8 mb-2 font-bold text-heading-20">
             {copy.chartTitle}
@@ -128,6 +129,7 @@ function PrivacyApprovedListStatsRow({
   stats: PrivacyApprovedListStats | undefined
   isLoading: boolean
 }) {
+  const compared = stats?.compared
   return (
     <ChartStats className="lg:grid-cols-5">
       <ChartStatsItem
@@ -143,7 +145,7 @@ function PrivacyApprovedListStatsRow({
               {formatNumberWithCommas(stats.updates)} updates
             </StatNote>
             {stats.stillOff > 0 && (
-              <StatNote negative>
+              <StatNote className="font-medium text-negative">
                 {formatNumberWithCommas(stats.stillOff)} still off
               </StatNote>
             )}
@@ -165,14 +167,15 @@ function PrivacyApprovedListStatsRow({
         tooltip={copy.stats.decoys.tooltip}
         isLoading={isLoading}
       >
-        {stats && (
+        {compared && (
           <StatValue>
-            {stats.decoyShare === undefined
+            {/* Rounded down, as the share is a lower bound. */}
+            {compared.decoyShare === undefined
               ? '—'
-              : formatShare(stats.decoyShare)}
+              : `${Math.floor(compared.decoyShare * 100)}%`}
             <StatNote>
-              {formatNumberWithCommas(stats.entries)} entries,{' '}
-              {formatNumberWithCommas(stats.deposits)} deposits
+              {formatNumberWithCommas(compared.entries)} entries,{' '}
+              {formatNumberWithCommas(compared.deposits)} deposits
             </StatNote>
           </StatValue>
         )}
@@ -182,7 +185,7 @@ function PrivacyApprovedListStatsRow({
         tooltip={copy.stats.singleDeposit.tooltip}
         isLoading={isLoading}
       >
-        {stats && formatShare(stats.singleDepositShare)}
+        {compared && `${Math.round(compared.singleDepositShare * 100)}%`}
       </ChartStatsItem>
       <ChartStatsItem
         label={copy.stats.depositToUpdate.label}
@@ -191,9 +194,9 @@ function PrivacyApprovedListStatsRow({
       >
         {stats && (
           <StatValue>
-            {stats.medianDepositToUpdateSeconds === undefined
+            {compared?.medianDepositToUpdateSeconds === undefined
               ? '—'
-              : formatSeconds(stats.medianDepositToUpdateSeconds)}
+              : formatSeconds(compared.medianDepositToUpdateSeconds)}
             <StatNote>
               last update{' '}
               {formatTimestamp(stats.lastUpdate, { mode: 'datetime' })}
@@ -212,26 +215,16 @@ function StatValue({ children }: { children: React.ReactNode }) {
 
 function StatNote({
   children,
-  negative,
+  className,
 }: {
   children: React.ReactNode
-  negative?: boolean
+  className?: string
 }) {
   return (
-    <span
-      className={
-        negative
-          ? 'block font-medium text-label-value-13 text-negative'
-          : 'block font-normal text-label-value-13 text-secondary'
-      }
-    >
+    <span className={cn('block font-normal text-label-value-13', className)}>
       {children}
     </span>
   )
-}
-
-function formatShare(share: number) {
-  return `${Math.round(share * 100)}%`
 }
 
 function getWarnings(stats: PrivacyApprovedListStats) {
@@ -241,7 +234,7 @@ function getWarnings(stats: PrivacyApprovedListStats) {
       : `${formatNumberWithCommas(count)} published lists`
   return [
     ...(stats.unavailable > 0
-      ? [`No IPFS gateway served ${lists(stats.unavailable)}.`]
+      ? [`No IPFS gateway could find ${lists(stats.unavailable)}.`]
       : []),
     ...(stats.mismatch > 0
       ? [

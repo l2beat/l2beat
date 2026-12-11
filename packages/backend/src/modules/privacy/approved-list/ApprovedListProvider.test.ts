@@ -1,123 +1,119 @@
 import { Logger } from '@l2beat/backend-tools'
 import type { HttpClient } from '@l2beat/shared'
 import { expect, mockFn, mockObject } from 'earl'
-import { ApprovedListProvider, isCid } from './ApprovedListProvider'
+import { ApprovedListProvider } from './ApprovedListProvider'
+import { chunkedCarFile, rawCarFile } from './test/car'
 
-const CID = 'bafybeidkqnpvabt3thxspjlheeh65dd53lub235mo4mkoqstwxec5kqqpm'
 const GATEWAYS = ['https://one.example/ipfs/', 'https://two.example/ipfs/']
+const FILE = chunkedCarFile(['[["1",', '"2"]]'])
 
 describe(ApprovedListProvider.name, () => {
-  it('returns what the first gateway serves once it is accepted', async () => {
-    const { provider, fetchRaw } = setup(() => json([['1', '2']]))
+  it('returns the file the first gateway serves', async () => {
+    const { provider, fetchRaw } = setup(() => new Response(FILE.car))
 
-    const result = await provider.fetch(CID, acceptAll)
+    const file = await provider.fetch(FILE.cid)
 
-    expect(result).toEqual({ status: 'verified', value: [['1', '2']] })
+    expect(file?.toString('utf8')).toEqual('[["1","2"]]')
     expect(fetchRaw).toHaveBeenCalledTimes(1)
-    expect(fetchRaw.calls[0]?.args[0]).toEqual(`${GATEWAYS[0]}${CID}`)
+    expect(fetchRaw.calls[0]?.args[0]).toEqual(
+      `${GATEWAYS[0]}${FILE.cid}?format=car`,
+    )
   })
 
   it('asks the next gateway when one fails', async () => {
     const { provider, fetchRaw } = setup((url) =>
       url.startsWith(GATEWAYS[0] as string)
         ? new Response('rate limited', { status: 429 })
-        : json({ ok: true }),
+        : new Response(FILE.car),
     )
 
-    expect(await provider.fetch(CID, acceptAll)).toEqual({
-      status: 'verified',
-      value: { ok: true },
-    })
+    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+      '[["1","2"]]',
+    )
     expect(fetchRaw).toHaveBeenCalledTimes(2)
   })
 
-  it('asks the next gateway when one serves a file that is not accepted', async () => {
-    const { provider } = setup((url) =>
-      json(url.startsWith(GATEWAYS[0] as string) ? 'tampered' : 'posted'),
+  it('does not take a file that is not the one the CID names', async () => {
+    const other = rawCarFile('[["9"]]')
+    const { provider, fetchRaw } = setup((url) =>
+      url.startsWith(GATEWAYS[0] as string)
+        ? new Response(other.car)
+        : new Response(FILE.car),
     )
 
-    expect(
-      await provider.fetch(CID, async (file) =>
-        file === 'posted' ? file : undefined,
-      ),
-    ).toEqual({ status: 'verified', value: 'posted' })
-  })
-
-  it('is a mismatch when every gateway serves a file that is not accepted', async () => {
-    const { provider, fetchRaw } = setup(() => json('other'))
-
-    expect(await provider.fetch(CID, rejectAll)).toEqual({ status: 'mismatch' })
-    // No second round: the gateways would serve the same file again.
+    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+      '[["1","2"]]',
+    )
     expect(fetchRaw).toHaveBeenCalledTimes(2)
   })
 
-  it('retries the gateways that failed before it settles on a mismatch', async () => {
+  it('is undefined when every gateway answers that it cannot find the file', async () => {
+    const { provider, fetchRaw } = setup((url) =>
+      url.startsWith(GATEWAYS[0] as string)
+        ? new Response('timed out', { status: 504 })
+        : new Response('not found', { status: 404 }),
+    )
+
+    expect(await provider.fetch(FILE.cid)).toEqual(undefined)
+    expect(fetchRaw).toHaveBeenCalledTimes(2)
+  })
+
+  it('asks a failed gateway again before it gives up', async () => {
     let calls = 0
     const { provider, fetchRaw } = setup((url) => {
       calls++
-      if (url.startsWith(GATEWAYS[0] as string)) return json('tampered')
-      return calls <= 2 ? new Response('', { status: 503 }) : json('posted')
+      if (url.startsWith(GATEWAYS[0] as string)) {
+        return new Response('not found', { status: 404 })
+      }
+      return calls <= 2
+        ? new Response('', { status: 503 })
+        : new Response(FILE.car)
     })
 
-    expect(
-      await provider.fetch(CID, async (file) =>
-        file === 'posted' ? file : undefined,
-      ),
-    ).toEqual({ status: 'verified', value: 'posted' })
+    expect((await provider.fetch(FILE.cid))?.toString('utf8')).toEqual(
+      '[["1","2"]]',
+    )
     expect(fetchRaw).toHaveBeenCalledTimes(3)
   })
 
-  it('is unavailable when no gateway serves the file in any round', async () => {
-    const { provider, fetchRaw } = setup(() => {
+  it('throws when a gateway keeps failing, as the file may be there', async () => {
+    const { provider, fetchRaw } = setup((url) => {
+      if (url.startsWith(GATEWAYS[0] as string)) {
+        return new Response('not found', { status: 404 })
+      }
       throw new Error('socket hang up')
     })
 
-    expect(await provider.fetch(CID, acceptAll)).toEqual({
-      status: 'unavailable',
-    })
-    expect(fetchRaw).toHaveBeenCalledTimes(4)
+    await expect(provider.fetch(FILE.cid)).toBeRejectedWith(
+      'IPFS gateways failed',
+    )
+    // The gateway that answered is not asked again.
+    expect(fetchRaw).toHaveBeenCalledTimes(3)
   })
 
-  it('serves a file that is not JSON as one nobody accepts', async () => {
+  it('throws when a gateway serves a page instead of the file', async () => {
     const { provider } = setup(() => new Response('<html>'))
-    const accept = mockFn(async (file: unknown) => file)
 
-    expect(await provider.fetch(CID, accept)).toEqual({ status: 'mismatch' })
-    expect(accept).toHaveBeenCalledWith(undefined)
-  })
-
-  it('stops reading a file that is too large', async () => {
-    const { provider } = setup(() => json('x'.repeat(100)), {
-      maxFileBytes: 50,
-    })
-
-    expect(await provider.fetch(CID, acceptAll)).toEqual({ status: 'mismatch' })
-  })
-
-  it('does not ask a gateway for what is not a CID', async () => {
-    const { provider, fetchRaw } = setup(() => json('file'))
-
-    expect(await provider.fetch('../../etc/passwd', acceptAll)).toEqual({
-      status: 'unavailable',
-    })
-    expect(fetchRaw).not.toHaveBeenCalled()
-  })
-})
-
-describe(isCid.name, () => {
-  it('takes both CID versions', () => {
-    expect(isCid(CID)).toEqual(true)
-    expect(isCid('QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG')).toEqual(
-      true,
+    await expect(provider.fetch(FILE.cid)).toBeRejectedWith(
+      'IPFS gateways failed',
     )
   })
 
-  it('takes nothing that could change the URL', () => {
-    expect(isCid('')).toEqual(false)
-    expect(isCid(`${CID}/../x`)).toEqual(false)
-    expect(isCid(`${CID}?x=1`)).toEqual(false)
-    expect(isCid(`${CID}\u0000`)).toEqual(false)
-    expect(isCid('a'.repeat(200))).toEqual(false)
+  it('stops reading a file that is too large', async () => {
+    const { provider } = setup(() => new Response(FILE.car), {
+      maxFileBytes: 20,
+    })
+
+    await expect(provider.fetch(FILE.cid)).toBeRejectedWith(
+      'IPFS gateways failed',
+    )
+  })
+
+  it('does not ask a gateway for what is not a CID', async () => {
+    const { provider, fetchRaw } = setup(() => new Response(FILE.car))
+
+    expect(await provider.fetch('../../etc/passwd')).toEqual(undefined)
+    expect(fetchRaw).not.toHaveBeenCalled()
   })
 })
 
@@ -132,16 +128,4 @@ function setup(
     { gateways: GATEWAYS, roundDelaysMs: [0, 1], ...options },
   )
   return { provider, fetchRaw }
-}
-
-function json(value: unknown): Response {
-  return new Response(JSON.stringify(value))
-}
-
-async function acceptAll(file: unknown) {
-  return file
-}
-
-async function rejectAll() {
-  return undefined
 }

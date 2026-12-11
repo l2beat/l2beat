@@ -8,11 +8,9 @@ import { mockDatabase } from '../../../test/database'
 import type { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
 import type { Configuration } from '../../../tools/uif/multi/types'
-import type {
-  ApprovedListFetchResult,
-  ApprovedListProvider,
-} from '../approved-list/ApprovedListProvider'
+import type { ApprovedListProvider } from '../approved-list/ApprovedListProvider'
 import { getLeanImtRoot, toFieldHex } from '../approved-list/approvedList'
+import { rawCarFile } from '../approved-list/test/car'
 import type {
   PrivacyApprovedListIndexerConfig,
   PrivacyApprovedListIndexerConfigProperties,
@@ -30,7 +28,8 @@ const registryInterface = new utils.Interface([
   'event ASPRootUpdated(uint256 indexed _root, bytes _ipfsCID)',
 ])
 
-const FROM = UnixTime.toStartOf(UnixTime(1_800_000_000), 'day')
+// Days ago, so a list no gateway can find is past its time for retries.
+const FROM = UnixTime.toStartOf(UnixTime.now(), 'day') - 3 * UnixTime.DAY
 const TO = FROM + 5 * UnixTime.HOUR
 
 describe(PrivacyApprovedListIndexer.name, () => {
@@ -187,39 +186,42 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
-  it('retries a recent list that no gateway serves', async () => {
+  it('retries a recent list that no gateway can find', async () => {
     const missing = list(1, [1n])
+    const now = UnixTime.now()
     const { indexer, upsertMany } = await setup({
-      logs: [await updateLog(missing, { block: 100, hour: 1 })],
+      logs: [
+        await updateLog(missing, {
+          block: 100,
+          timestamp: now - UnixTime.HOUR,
+        }),
+      ],
       files: [],
     })
 
     await expect(
-      indexer.multiUpdate(FROM, TO, [configuration()]),
-    ).toBeRejectedWith('No gateway served the privacy approved list')
+      indexer.multiUpdate(now - 2 * UnixTime.HOUR, now, [configuration()]),
+    ).toBeRejectedWith('No gateway found the privacy approved list')
     expect(upsertMany).not.toHaveBeenCalled()
   })
 
-  it('stores an old list that no gateway serves and compares the next with the last verified one', async () => {
+  it('stores an old list that no gateway can find and compares the next with the last verified one', async () => {
     const missing = list(2, [1n])
     const next = list(3, [2n, 3n])
-    // The sync target is more than a day past the first update.
-    const from = FROM
-    const to = FROM + UnixTime.DAY
     const { indexer, upsertMany } = await setup({
       logs: [
-        await updateLog(missing, { block: 100, timestamp: from }),
+        await updateLog(missing, { block: 100, hour: 1 }),
         await updateLog(next, { block: 101, hour: 2 }),
       ],
       files: [next],
       diffsBefore: [{ added: [leaf(1), leaf(2)], removed: [] }],
     })
 
-    await (await indexer.multiUpdate(from, to, [configuration()]))()
+    await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
 
     expect(upsertMany).toHaveBeenOnlyCalledWith([
       {
-        ...(await row(missing, { block: 100, timestamp: from })),
+        ...(await row(missing, { block: 100, hour: 1 })),
         status: 'unavailable',
         entries: null,
         added: [],
@@ -232,6 +234,27 @@ describe(PrivacyApprovedListIndexer.name, () => {
         entries: 2,
         added: [leaf(3)],
         removed: [leaf(1)],
+        returned: [],
+      },
+    ])
+  })
+
+  it('stores a file that is not a list', async () => {
+    const posted = list(1, [1n, 2n])
+    const { indexer, upsertMany } = await setup({
+      logs: [await updateLog(posted, { block: 100, hour: 1 })],
+      files: [{ ...posted, file: { leaves: ['1', '2'] } }],
+    })
+
+    await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
+
+    expect(upsertMany).toHaveBeenOnlyCalledWith([
+      {
+        ...(await row(posted, { block: 100, hour: 1 })),
+        status: 'mismatch',
+        entries: null,
+        added: [],
+        removed: [],
         returned: [],
       },
     ])
@@ -283,19 +306,12 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
-  it('wipes and trims its rows', async () => {
-    const { indexer, deleteByConfigIds, deleteByConfigInTimeRange } =
-      await setup({ logs: [], files: [] })
+  it('wipes its rows', async () => {
+    const { indexer, deleteByConfigIds } = await setup({ logs: [], files: [] })
 
     await indexer.wipeData([{ id: 'config-1' }])
-    await indexer.trimData([{ id: 'config-1', range: [FROM, TO] }])
 
     expect(deleteByConfigIds).toHaveBeenOnlyCalledWith(['config-1'])
-    expect(deleteByConfigInTimeRange).toHaveBeenOnlyCalledWith(
-      'config-1',
-      FROM,
-      TO,
-    )
   })
 
   describe(PrivacyApprovedListIndexer.idToConfigurationId.name, () => {
@@ -381,7 +397,8 @@ interface TestList {
 
 function list(n: number, leaves: bigint[]): TestList {
   return {
-    cid: `bafybei${n.toString().padStart(52, 'a')}`,
+    // Any valid CID: the list provider is mocked and serves by it.
+    cid: rawCarFile(`list ${n}`).cid,
     leaves,
     file: [leaves.map(String)],
   }
@@ -447,20 +464,10 @@ async function setup(options: {
   const getDiffsBefore = mockFn().resolvesTo(options.diffsBefore ?? [])
   const upsertMany = mockFn().resolvesTo(0)
   const deleteByConfigIds = mockFn().resolvesTo(0)
-  const deleteByConfigInTimeRange = mockFn().resolvesTo(0)
-  const fetch = mockFn(
-    async (
-      cid: string,
-      accept: (file: unknown) => Promise<unknown>,
-    ): Promise<ApprovedListFetchResult<unknown>> => {
-      const served = options.files.find((file) => file.cid === cid)
-      if (!served) return { status: 'unavailable' }
-      const value = await accept(served.file)
-      return value === undefined
-        ? { status: 'mismatch' }
-        : { status: 'verified', value }
-    },
-  )
+  const fetch = mockFn(async (cid: string) => {
+    const served = options.files.find((file) => file.cid === cid)
+    return served && Buffer.from(JSON.stringify(served.file))
+  })
 
   const indexer = new PrivacyApprovedListIndexer(
     {
@@ -471,7 +478,7 @@ async function setup(options: {
       }),
       logsProvider,
       listProvider: mockObject<ApprovedListProvider>({
-        fetch: fetch as ApprovedListProvider['fetch'],
+        fetch,
       }),
       db: mockDatabase({
         privacyBlockTimestamp: mockObject<Database['privacyBlockTimestamp']>({
@@ -483,7 +490,6 @@ async function setup(options: {
           getDiffsBefore,
           upsertMany,
           deleteByConfigIds,
-          deleteByConfigInTimeRange,
         }),
       }),
       parents: [],
@@ -499,7 +505,6 @@ async function setup(options: {
     getDiffsBefore,
     upsertMany,
     deleteByConfigIds,
-    deleteByConfigInTimeRange,
   }
 }
 

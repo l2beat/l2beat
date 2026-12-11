@@ -1,4 +1,7 @@
-import type { ProjectPrivacyApprovedList } from '@l2beat/config'
+import type {
+  ProjectPrivacyApprovedList,
+  ProjectPrivacyInfo,
+} from '@l2beat/config'
 import { createPrivacyApprovedListConfigurationId } from '@l2beat/shared'
 import { ChainSpecificAddress, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
@@ -7,6 +10,10 @@ import { getDb } from '~/server/database'
 import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
+import {
+  getPrivacyFlowBuckets,
+  getPrivacyFlowSync,
+} from '../utils/getPrivacyFlowSync'
 import {
   type ApprovedListDeposits,
   type ApprovedListUpdate,
@@ -29,7 +36,7 @@ export type PrivacyApprovedListParams = v.infer<
 
 export interface PrivacyApprovedListResponse {
   chart: PrivacyApprovedListChartPoint[]
-  /** Over every update, whatever the range. Undefined until a list is verified. */
+  /** Over every update, whatever the range. Undefined until a list is posted. */
   stats: PrivacyApprovedListStats | undefined
   /** Every update that removed entries, newest first. */
   removals: (PrivacyApprovedListRemoval & { txUrl: string | undefined })[]
@@ -41,7 +48,10 @@ interface Snapshot {
   updates: ApprovedListUpdate[]
   deposits: ApprovedListDeposits[]
   explorerUrl: string | undefined
+  /** The time up to which the lists are read. */
   syncedUntil: number | undefined
+  /** The time up to which both the lists and the deposits are read. */
+  comparedUntil: number | undefined
 }
 
 const cache = new FrontendInMemoryCache('getPrivacyApprovedList')
@@ -64,7 +74,7 @@ export async function getPrivacyApprovedList(
           ttl: 10 * UnixTime.MINUTE,
           staleWhileRevalidate: 15 * UnixTime.MINUTE,
         },
-        () => getSnapshot(project.id, approvedList),
+        () => getSnapshot(project.id, project.privacyInfo, approvedList),
       )
 
   return toResponse(snapshot, params)
@@ -72,6 +82,7 @@ export async function getPrivacyApprovedList(
 
 async function getSnapshot(
   projectId: ProjectId,
+  privacyInfo: ProjectPrivacyInfo,
   approvedList: ProjectPrivacyApprovedList,
 ): Promise<Snapshot> {
   const db = getDb()
@@ -83,19 +94,37 @@ async function getSnapshot(
     extractor: approvedList.extractor,
   })
 
-  const [updates, deposits, configurations, chains] = await Promise.all([
-    db.privacyApprovedListUpdate.getSummariesByProjectId(projectId),
-    db.privacyFlowEvent.getDepositCountsByTimestamp(projectId),
-    db.indexerConfiguration.getByConfigurationIds([configurationId]),
-    ps.getProjects({ select: ['chainConfig'] }),
-  ])
+  const buckets = getPrivacyFlowBuckets([{ privacyInfo }])
+  const [updates, deposits, configurations, flowRecords, chains] =
+    await Promise.all([
+      db.privacyApprovedListUpdate.getSummariesByProjectId(projectId),
+      db.privacyFlowEvent.getDepositCountsByTimestamp(projectId),
+      db.indexerConfiguration.getByConfigurationIds([configurationId]),
+      db.syncMetadata.getByFeatureAndIds(
+        'privacy',
+        buckets.map((bucket) => bucket.id),
+      ),
+      ps.getProjects({ select: ['chainConfig'] }),
+    ])
+
+  // The lists and the deposits have an indexer each, and one can fall behind.
+  const syncedUntil = configurations[0]?.currentHeight ?? undefined
+  const depositsUntil = getPrivacyFlowSync(buckets, flowRecords)?.slowest
+  const comparedUntil =
+    syncedUntil !== undefined && depositsUntil !== undefined
+      ? Math.min(syncedUntil, depositsUntil)
+      : undefined
 
   return {
     updates,
-    deposits,
+    deposits: deposits.filter(
+      (deposit) =>
+        comparedUntil !== undefined && deposit.timestamp <= comparedUntil,
+    ),
     explorerUrl: chains.find((c) => c.chainConfig.name === chain)?.chainConfig
       .explorerUrl,
-    syncedUntil: configurations[0]?.currentHeight ?? undefined,
+    syncedUntil,
+    comparedUntil,
   }
 }
 
@@ -103,20 +132,23 @@ function toResponse(
   snapshot: Snapshot,
   { range }: PrivacyApprovedListParams,
 ): PrivacyApprovedListResponse {
-  const { updates, deposits, explorerUrl, syncedUntil } = snapshot
+  const { updates, deposits, explorerUrl, syncedUntil, comparedUntil } =
+    snapshot
   const removals = getApprovedListRemovals(updates)
-  // The list is unknown past the time it was read to, and a line carried on
-  // from there would show a list that stopped growing.
-  const to = Math.min(range[1], syncedUntil ?? range[1])
 
   return {
-    chart: getApprovedListChart(
-      updates,
-      deposits,
-      { from: range[0], to },
-      rangeToResolution(range),
-    ),
-    stats: getApprovedListStats(updates, deposits, removals),
+    // The chart compares the list with the deposits, so it ends where one of
+    // them does: a line carried on from there would show it standing still.
+    chart:
+      comparedUntil === undefined
+        ? []
+        : getApprovedListChart(
+            updates.filter((update) => update.timestamp <= comparedUntil),
+            deposits,
+            { from: range[0], to: Math.min(range[1], comparedUntil) },
+            rangeToResolution(range),
+          ),
+    stats: getApprovedListStats(updates, deposits, comparedUntil, removals),
     removals: removals
       .map((removal) => ({
         ...removal,
@@ -133,6 +165,7 @@ function emptySnapshot(): Snapshot {
     deposits: [],
     explorerUrl: undefined,
     syncedUntil: undefined,
+    comparedUntil: undefined,
   }
 }
 
@@ -167,5 +200,6 @@ function getMockSnapshot(): Snapshot {
     deposits,
     explorerUrl: 'https://etherscan.io',
     syncedUntil: now,
+    comparedUntil: now,
   }
 }

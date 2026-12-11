@@ -190,7 +190,7 @@ export const APPROVED_LIST_COPY = {
     'A deposit whose entry is removed cannot be spent privately until an update lists it again.',
   noRemovals: 'No update has removed an entry.',
   sourceNote:
-    'Each list is fetched from IPFS by the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
+    'Each list is fetched from IPFS, checked against the CID posted with it and rebuilt to its posted root. Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
   stats: {
     removed: {
       label: 'Entries removed',

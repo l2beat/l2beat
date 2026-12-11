@@ -1,25 +1,15 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { HttpClient } from '@l2beat/shared'
+import { parseCid, readCarFile } from './ipfsCar'
 
-/**
- * Public gateways, tried in this order. The first served every list of
- * Privacy Pools v2 when this was written.
- */
+/** Public gateways that serve content as a CAR, tried in this order. */
 export const IPFS_GATEWAYS = [
   'https://ipfs.filebase.io/ipfs/',
   'https://gateway.pinata.cloud/ipfs/',
-  'https://ipfs.io/ipfs/',
 ]
 
-const CID_PATTERN = /^[A-Za-z0-9]{46,128}$/
-
-/**
- * Whether the text has the form of a CIDv0 or CIDv1. The registry takes any
- * bytes as a CID, and only this form may reach a URL or the database.
- */
-export function isCid(text: string): boolean {
-  return CID_PATTERN.test(text)
-}
+/** How a gateway says that it cannot find the content, after its search timed out. */
+const MISSING_STATUSES = [404, 410, 504]
 
 /**
  * A list of 10,000 entries is 1.6 MB with all its levels. The cap keeps a
@@ -27,17 +17,11 @@ export function isCid(text: string): boolean {
  */
 const MAX_FILE_BYTES = 64 * 1024 * 1024
 
-const IDLE_TIMEOUT_MS = 30_000
+/** A gateway searches for content it lacks for more than a minute. */
+const IDLE_TIMEOUT_MS = 120_000
 
 /** Waits before each round over the gateways, which rate limit by address. */
 const ROUND_DELAYS_MS = [0, 5_000, 30_000]
-
-export type ApprovedListFetchResult<T> =
-  | { status: 'verified'; value: T }
-  /** A gateway served the file and none served one that was accepted. */
-  | { status: 'mismatch' }
-  /** No gateway served the file. */
-  | { status: 'unavailable' }
 
 interface ApprovedListProviderOptions {
   gateways?: string[]
@@ -63,61 +47,44 @@ export class ApprovedListProvider {
   }
 
   /**
-   * Fetches the file a CID names and hands it to `accept`, which returns
-   * undefined for a file that is not the expected one. A gateway is not
-   * trusted to serve the right bytes: when `accept` turns a file down, the
-   * next gateway is asked before the result is a mismatch.
+   * The file a CID names, checked against the CID, so no gateway is trusted
+   * with its content. Undefined when every gateway answers that it cannot
+   * find the file. Throws when a gateway fails in another way, as the file
+   * may still be there: a rate limit must not read as a missing file.
    */
-  async fetch<T>(
-    cid: string,
-    accept: (file: unknown) => Promise<T | undefined>,
-  ): Promise<ApprovedListFetchResult<T>> {
-    if (!isCid(cid)) return { status: 'unavailable' }
+  async fetch(cid: string): Promise<Buffer | undefined> {
+    if (!parseCid(cid)) return undefined
 
-    // A gateway that served a rejected file would serve the same one again.
-    const rejected = new Set<string>()
+    let gateways = this.gateways
     for (const delayMs of this.roundDelaysMs) {
       if (delayMs > 0) {
         await new Promise((resolve) => setTimeout(resolve, delayMs))
       }
-      for (const gateway of this.gateways) {
-        if (rejected.has(gateway)) continue
-        const response = await this.fetchFile(`${gateway}${cid}`)
-        if (!response.served) {
-          this.logger.info('Gateway did not serve the list', {
-            gateway,
-            cid,
-            reason: response.reason,
-          })
-          continue
-        }
-        const value = await accept(response.file)
-        if (value !== undefined) return { status: 'verified', value }
-        rejected.add(gateway)
+      const failed: string[] = []
+      for (const gateway of gateways) {
+        const result = await this.fetchFrom(gateway, cid)
+        if (result instanceof Buffer) return result
+        if (result === 'failed') failed.push(gateway)
       }
-      if (rejected.size === this.gateways.length) break
+      if (failed.length === 0) return undefined
+      gateways = failed
     }
-    return { status: rejected.size > 0 ? 'mismatch' : 'unavailable' }
+    throw new Error('IPFS gateways failed', { cause: { cid, gateways } })
   }
 
-  /**
-   * A file is served once the gateway sent all of it. One that is too large
-   * or not JSON is served as undefined, which no caller accepts.
-   */
-  private async fetchFile(
-    url: string,
-  ): Promise<
-    { served: true; file: unknown } | { served: false; reason: string | number }
-  > {
-    let bytes: Buffer
+  private async fetchFrom(
+    gateway: string,
+    cid: string,
+  ): Promise<Buffer | 'missing' | 'failed'> {
     try {
-      const response = await this.http.fetchRaw(url, {
+      const response = await this.http.fetchRaw(`${gateway}${cid}?format=car`, {
         timeout: IDLE_TIMEOUT_MS,
-        headers: { accept: 'application/json' },
+        headers: { accept: 'application/vnd.ipld.car' },
       })
       if (!response.ok || !response.body) {
         await response.body?.cancel()
-        return { served: false, reason: response.status }
+        if (MISSING_STATUSES.includes(response.status)) return 'missing'
+        throw new Error('HTTP error', { cause: { status: response.status } })
       }
 
       const chunks: Uint8Array[] = []
@@ -126,22 +93,18 @@ export class ApprovedListProvider {
         size += chunk.byteLength
         if (size > this.maxFileBytes) {
           await response.body.cancel().catch(() => undefined)
-          return { served: true, file: undefined }
+          throw new Error('File too large')
         }
         chunks.push(chunk)
       }
-      bytes = Buffer.concat(chunks)
+      return readCarFile(Buffer.concat(chunks), cid)
     } catch (error) {
-      return {
-        served: false,
-        reason: error instanceof Error ? error.message : String(error),
-      }
-    }
-
-    try {
-      return { served: true, file: JSON.parse(bytes.toString('utf8')) }
-    } catch {
-      return { served: true, file: undefined }
+      this.logger.info('Gateway did not serve the list', {
+        gateway,
+        cid,
+        error,
+      })
+      return 'failed'
     }
   }
 }

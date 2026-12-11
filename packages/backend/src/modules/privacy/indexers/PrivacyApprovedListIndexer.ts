@@ -14,13 +14,9 @@ import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexe
 import type {
   Configuration,
   ManagedMultiIndexerOptions,
-  TrimRemovalConfiguration,
   WipeRemovalConfiguration,
 } from '../../../tools/uif/multi/types'
-import {
-  type ApprovedListProvider,
-  isCid,
-} from '../approved-list/ApprovedListProvider'
+import type { ApprovedListProvider } from '../approved-list/ApprovedListProvider'
 import {
   type ApprovedListState,
   applyApprovedListDiff,
@@ -30,6 +26,7 @@ import {
   parseApprovedListFile,
   toFieldHex,
 } from '../approved-list/approvedList'
+import { parseCid } from '../approved-list/ipfsCar'
 import type {
   PrivacyApprovedListIndexerConfig,
   PrivacyApprovedListIndexerConfigProperties,
@@ -58,8 +55,8 @@ export const APPROVED_LIST_EVENTS: Record<
 const MAX_UPDATES_PER_BATCH = 20
 
 /**
- * A file no gateway serves is retried for this long after it was posted.
- * Then the update is stored as unavailable and the next ones are read.
+ * A file no gateway can find is looked for again for this long after it was
+ * posted. Then the update is stored as unavailable and the next ones are read.
  */
 const UNAVAILABLE_AFTER = UnixTime.DAY
 
@@ -79,9 +76,13 @@ type Match = PrivacyLogMatch<PrivacyApprovedListIndexerConfig>
 
 /**
  * Follows the lists an association set provider posts to its registry. Each
- * list is fetched by the CID posted with it, checked to rebuild the posted
- * root and compared with the last verified list. The difference is stored,
- * not the list.
+ * list is fetched by the CID posted with it, checked against that CID and to
+ * rebuild the posted root, and compared with the last verified list. The
+ * difference is stored, not the list.
+ *
+ * Rows are differences, so a row is only right after all the rows before it.
+ * That is why `trimData` is left out: when a configuration's start moves, the
+ * rows are wiped and read again instead of cut.
  */
 export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyApprovedListIndexerConfig> {
   /** The state after the last saved update, and the height it is good from. */
@@ -143,7 +144,7 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
       states.set(configuration.id, state)
       for (const match of batch) {
         if (match.configuration.id !== configuration.id) continue
-        records.push(await this.toRecord(match, state, to))
+        records.push(await this.toRecord(match, state))
       }
     }
 
@@ -180,30 +181,6 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     }
   }
 
-  override async trimData(
-    configurations: TrimRemovalConfiguration[],
-  ): Promise<void> {
-    this.listStates.clear()
-    for (const configuration of configurations) {
-      const [from, to] = configuration.range
-      const deletedRecords =
-        await this.$.db.privacyApprovedListUpdate.deleteByConfigInTimeRange(
-          configuration.id,
-          from,
-          to,
-        )
-
-      if (deletedRecords > 0) {
-        this.logger.info('Trimmed privacy approved list updates', {
-          configurationId: configuration.id,
-          from,
-          to,
-          deletedRecords,
-        })
-      }
-    }
-  }
-
   /**
    * The state to compare the first update from `from` with. It is taken out
    * of the cache, as the updates change it before they are saved: a failed
@@ -231,7 +208,6 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
   private async toRecord(
     { log, timestamp, configuration }: Match,
     state: ApprovedListState,
-    syncTarget: number,
   ): Promise<PrivacyApprovedListUpdateRecord> {
     const { projectId, chain } = configuration.properties
     const { root, cid } = decodeUpdate(log)
@@ -249,56 +225,49 @@ export class PrivacyApprovedListIndexer extends ManagedMultiIndexer<PrivacyAppro
     }
     const context = { projectId, txHash: log.transactionHash, cid: base.cid }
 
-    const result =
-      cid === undefined
-        ? ({ status: 'unavailable' } as const)
-        : await this.$.listProvider.fetch(cid, async (file) => {
-            const leaves = parseApprovedListFile(file)
-            if (!leaves) return undefined
-            return (await getLeanImtRoot(leaves)) === root ? leaves : undefined
-          })
-
-    if (result.status === 'verified') {
-      const diff = diffApprovedList(state, result.value.map(toFieldHex))
-      if (diff.removed.length > 0) {
-        this.logger.warn('Privacy approved list update removed entries', {
-          ...context,
-          removed: diff.removed.length,
-        })
-      }
+    const unverified = (status: 'unavailable' | 'mismatch') => {
+      this.logger.warn(
+        status === 'unavailable'
+          ? 'No gateway found the privacy approved list'
+          : 'Privacy approved list does not rebuild its posted root',
+        context,
+      )
       return {
         ...base,
-        status: 'verified',
-        entries: result.value.length,
-        ...diff,
+        status,
+        entries: null,
+        added: [],
+        removed: [],
+        returned: [],
       }
     }
 
-    // What is not a CID will not be served later either, so it is not retried.
-    if (
-      cid !== undefined &&
-      result.status === 'unavailable' &&
-      syncTarget - timestamp < UNAVAILABLE_AFTER
-    ) {
-      throw new Error('No gateway served the privacy approved list', {
-        cause: context,
-      })
+    // What is not a CID names no file, now or later.
+    if (cid === undefined) return unverified('unavailable')
+    const file = await this.$.listProvider.fetch(cid)
+    if (!file) {
+      if (UnixTime.now() - timestamp < UNAVAILABLE_AFTER) {
+        throw new Error('No gateway found the privacy approved list', {
+          cause: context,
+        })
+      }
+      return unverified('unavailable')
     }
 
-    this.logger.warn(
-      result.status === 'unavailable'
-        ? 'No gateway served the privacy approved list'
-        : 'Privacy approved list does not rebuild its posted root',
-      context,
-    )
-    return {
-      ...base,
-      status: result.status,
-      entries: null,
-      added: [],
-      removed: [],
-      returned: [],
+    // The file is the one the CID names, so a mismatch is the provider's.
+    const leaves = parseApprovedListFile(file)
+    if (!leaves || (await getLeanImtRoot(leaves)) !== root) {
+      return unverified('mismatch')
     }
+
+    const diff = diffApprovedList(state, leaves.map(toFieldHex))
+    if (diff.removed.length > 0) {
+      this.logger.warn('Privacy approved list update removed entries', {
+        ...context,
+        removed: diff.removed.length,
+      })
+    }
+    return { ...base, status: 'verified', entries: leaves.length, ...diff }
   }
 
   static idToConfigurationId(
@@ -353,6 +322,6 @@ function decodeUpdate(log: Log): { root: bigint; cid: string | undefined } {
   }
   return {
     root: BigInt(args._root.toString()),
-    cid: cid !== undefined && isCid(cid) ? cid : undefined,
+    cid: cid !== undefined && parseCid(cid) ? cid : undefined,
   }
 }
