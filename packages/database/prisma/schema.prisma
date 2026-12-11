@@ -504,6 +504,33 @@ model PrivacyRelayerSample {
   @@index([projectId, timestamp])
 }
 
+/// A list an association set provider posted to its registry, as the difference to the last verified one
+model PrivacyApprovedListUpdate {
+  configurationId String   @db.Char(12)
+  projectId       String   @db.VarChar(255)
+  chain           String   @db.VarChar(32)
+  timestamp       DateTime @db.Timestamp(6)
+  blockNumber     Int
+  txHash          String   @db.VarChar(66)
+  logIndex        Int
+  root            String   @db.VarChar(66)
+  cid             String   @db.VarChar(255)
+  /// verified: the file rebuilds the root. unavailable: no gateway served it. mismatch: it rebuilds another root
+  status          String   @db.VarChar(16)
+  /// Leaves in the list, null unless verified
+  entries         Int?
+  /// Leaves the list has and the last verified list did not
+  added           String[] @db.VarChar(66)
+  /// Leaves the last verified list had and the list does not
+  removed         String[] @db.VarChar(66)
+  /// Those of added that an earlier update had removed
+  returned        String[] @db.VarChar(66)
+
+  @@id([configurationId, txHash, logIndex])
+  @@index([projectId, timestamp])
+  @@index([configurationId, timestamp])
+}
+
 model UpdateDiff {
   projectId         String   @db.VarChar(255)
   address           String   @db.VarChar(255)

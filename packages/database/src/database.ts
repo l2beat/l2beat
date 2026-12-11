@@ -47,6 +47,7 @@ import { LiveBlockRepository } from './repositories/LiveBlockRepository'
 import { LivenessRepository } from './repositories/LivenessRepository'
 import { NotificationsRepository } from './repositories/NotificationsRepository'
 import { PrivacyAnonymitySetEventRepository } from './repositories/PrivacyAnonymitySetEventRepository'
+import { PrivacyApprovedListUpdateRepository } from './repositories/PrivacyApprovedListUpdateRepository'
 import { PrivacyBlockTimestampRepository } from './repositories/PrivacyBlockTimestampRepository'
 import { PrivacyFlowEventRepository } from './repositories/PrivacyFlowEventRepository'
 import { PrivacyPriceRepository } from './repositories/PrivacyPriceRepository'
@@ -165,6 +166,7 @@ export function createDatabase(
 
     // #region Privacy
     privacyAnonymitySetEvent: new PrivacyAnonymitySetEventRepository(db),
+    privacyApprovedListUpdate: new PrivacyApprovedListUpdateRepository(db),
     privacyBlockTimestamp: new PrivacyBlockTimestampRepository(db),
     privacyFlowEvent: new PrivacyFlowEventRepository(db),
     privacyPrice: new PrivacyPriceRepository(db),
