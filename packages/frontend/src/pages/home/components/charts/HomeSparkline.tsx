@@ -31,6 +31,9 @@ interface Props {
   formatValue: (value: number) => string
   /** Overrides the home cards' height, e.g. for a one-line strip. */
   className?: string
+  /** Leaves out the hairline at the period's high, for a strip too short
+   *  for labels, where it reads as a stray rule above the line. */
+  hideHighLine?: boolean
 }
 
 /** Every home sparkline shares the brand colour, so the cards read as a set. */
@@ -52,6 +55,7 @@ export function HomeSparkline({
   label,
   formatValue,
   className,
+  hideHighLine,
 }: Props) {
   const data = useMemo(
     () =>
@@ -83,6 +87,7 @@ export function HomeSparkline({
             series={series}
             label={label}
             formatValue={formatValue}
+            hideHighLine={hideHighLine}
           />
         </ChartContainer>
       </div>
@@ -95,6 +100,7 @@ function SparklineChart({
   series,
   label,
   formatValue,
+  hideHighLine,
 }: Props & { data: SparklinePoint[] }) {
   // The scrub area maps points to pixels with the last rendered scales. It
   // is a sibling, so scrubbing does not render the chart again.
@@ -102,10 +108,12 @@ function SparklineChart({
   const { perDay } = series
   const definition = useMemo(
     () =>
-      getDefinition(data, (value) =>
-        perDay ? `${formatValue(value)}/day` : formatValue(value),
+      getDefinition(
+        data,
+        (value) => (perDay ? `${formatValue(value)}/day` : formatValue(value)),
+        hideHighLine,
       ),
-    [data, formatValue, perDay],
+    [data, formatValue, perDay, hideHighLine],
   )
 
   return (
@@ -300,15 +308,19 @@ const CURVE = d3Curve(curveMonotoneX)
 function getDefinition(
   data: SparklinePoint[],
   formatLabel: (value: number) => string,
+  hideHighLine?: boolean,
 ) {
   // Built per size: the line's inset is in pixels, the domain in values.
-  return defineChart(({ height }) => getSpec(data, formatLabel, height))
+  return defineChart(({ height }) =>
+    getSpec(data, formatLabel, height, hideHighLine),
+  )
 }
 
 function getSpec(
   data: SparklinePoint[],
   formatLabel: (value: number) => string,
   height: number,
+  hideHighLine?: boolean,
 ) {
   // A chart too short for them keeps the hairlines; the tooltip has values.
   const labelHeight = height >= MIN_LABELED_HEIGHT ? LABEL_HEIGHT : 0
@@ -332,7 +344,7 @@ function getSpec(
         // The low is the plot's baseline, the high a gridline.
         { key: 'max', value: domain[1], stroke: 'var(--chart-grid)' },
         { key: 'min', value: domain[0], stroke: 'var(--chart-baseline)' },
-      ]
+      ].filter((e) => !(hideHighLine && e.key === 'max'))
     : []
 
   return {

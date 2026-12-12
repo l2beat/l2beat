@@ -88,39 +88,43 @@ export function PostQuantumBn254Flows({
         {details('lg:hidden')}
       </div>
       <VerticalSeparator className="h-10 max-lg:hidden" />
-      <div className="flex min-w-0 items-center gap-6 lg:flex-1">
-        <Figure label="Value secured">
-          {valueSecured !== undefined ? formatUsd(valueSecured) : undefined}
-        </Figure>
-        <div className="min-w-0 flex-1">
-          <ValueLine tracker={tracker} range={range} />
+      {/* On phones the figures share one panel under the title, so they read
+          as its figures; from lg they sit in the strip's own row. */}
+      <div className="flex flex-col gap-4 max-lg:rounded-lg max-lg:bg-surface-secondary max-lg:p-3 lg:contents">
+        <div className="flex min-w-0 items-center gap-6 lg:flex-1">
+          <Figure label="Value secured">
+            {valueSecured !== undefined ? formatUsd(valueSecured) : undefined}
+          </Figure>
+          <div className="min-w-0 flex-1">
+            <ValueLine tracker={tracker} range={range} />
+          </div>
         </div>
-      </div>
-      <VerticalSeparator className="h-10 max-lg:hidden" />
-      <div className="grid grid-cols-3 gap-4 max-lg:border-divider max-lg:border-t max-lg:pt-4 lg:flex lg:gap-6">
-        <Figure label="Net flow" tooltip={NET_FLOW_DESCRIPTION}>
-          {flows && <NetFlow flows={flows} />}
-        </Figure>
-        <Figure
-          label="Withdrawn"
-          tooltip={
-            flows
-              ? `${formatCount(flows.withdrawalsCount)} withdrawals. ${FLOWS_TOOLTIP}`
-              : FLOWS_TOOLTIP
-          }
-        >
-          {flows && formatUsd(flows.withdrawalsUsd)}
-        </Figure>
-        <Figure
-          label="Deposited"
-          tooltip={
-            flows
-              ? `${formatCount(flows.depositsCount)} deposits. ${FLOWS_TOOLTIP}`
-              : FLOWS_TOOLTIP
-          }
-        >
-          {flows && formatUsd(flows.depositsUsd)}
-        </Figure>
+        <VerticalSeparator className="h-10 max-lg:hidden" />
+        <div className="grid grid-cols-3 gap-4 lg:flex lg:gap-6">
+          <Figure label="Net flow" tooltip={NET_FLOW_DESCRIPTION}>
+            {flows && <NetFlow flows={flows} />}
+          </Figure>
+          <Figure
+            label="Withdrawn"
+            tooltip={
+              flows
+                ? `${formatCount(flows.withdrawalsCount)} withdrawals. ${FLOWS_TOOLTIP}`
+                : FLOWS_TOOLTIP
+            }
+          >
+            {flows && formatUsd(flows.withdrawalsUsd)}
+          </Figure>
+          <Figure
+            label="Deposited"
+            tooltip={
+              flows
+                ? `${formatCount(flows.depositsCount)} deposits. ${FLOWS_TOOLTIP}`
+                : FLOWS_TOOLTIP
+            }
+          >
+            {flows && formatUsd(flows.depositsUsd)}
+          </Figure>
+        </div>
       </div>
       {details('max-lg:hidden')}
     </div>
@@ -176,6 +180,7 @@ function ValueLine({
       series={series}
       formatValue={formatUsd}
       className="h-12"
+      hideHighLine
     />
   )
 }

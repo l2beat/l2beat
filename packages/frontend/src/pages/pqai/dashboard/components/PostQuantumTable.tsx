@@ -101,7 +101,9 @@ const columns = [
     id: 'cryptography',
     header: 'Cryptography',
     cell: (ctx) => (
-      <div className="flex flex-wrap items-center gap-1">
+      // One line, so every row keeps one height where the table scrolls
+      // sideways and its columns shrink to their narrowest.
+      <div className="flex items-center gap-1">
         {ctx.row.original.primitives.map((primitive) => (
           <PrimitiveBadge key={primitive} primitive={primitive} />
         ))}
@@ -229,6 +231,7 @@ function TvsCell({
           className="font-medium md:text-label-value-15"
           change={change}
           changePeriod="7D"
+          containerClassName="flex-nowrap justify-end"
           disabledOnTouch
         >
           {formatCurrency(tvsUsd, 'usd')}

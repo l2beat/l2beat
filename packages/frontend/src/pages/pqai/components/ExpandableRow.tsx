@@ -20,17 +20,19 @@ export function ExpandableRow({
 }) {
   return (
     <details className="group border-divider border-b last:border-b-0">
-      <summary className="group/summary flex cursor-pointer list-none items-center gap-3 py-3 marker:hidden md:gap-4 [&::-webkit-details-marker]:hidden">
+      {/* On phones a row runs to several lines, so the toggle sits level
+          with its title rather than in the middle of the row. */}
+      <summary className="group/summary flex cursor-pointer list-none items-start gap-3 py-3 marker:hidden md:items-center md:gap-4 [&::-webkit-details-marker]:hidden">
         <div
           className={cn(
-            'grid min-w-0 flex-1 items-center gap-x-4 gap-y-1',
+            'grid min-w-0 flex-1 items-start gap-x-4 gap-y-1 md:items-center',
             className,
           )}
         >
           {summary}
         </div>
         {/* Sticky so it stays in view when a list scrolls sideways. */}
-        <span className="sticky right-0 shrink-0 bg-surface-primary">
+        <span className="max-md:-mt-1 sticky right-0 shrink-0 bg-surface-primary">
           <span className="flex size-7 items-center justify-center rounded-md bg-surface-secondary transition-colors group-hover/summary:bg-surface-tertiary">
             <ChevronIcon className="size-3 fill-primary transition-transform group-open:rotate-180" />
           </span>

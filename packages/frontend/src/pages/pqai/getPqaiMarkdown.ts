@@ -23,6 +23,7 @@ import {
   IMMUTABLE_TODAY,
 } from './content/guidance'
 import {
+  BN254_FLOWS_PATH,
   BN254_WARNING,
   INTRO,
   METHODOLOGY,
@@ -93,7 +94,9 @@ function renderArticle(summary: PostQuantumSummary) {
   return joinBlocks([
     heading(2, 'Moving Ethereum off elliptic curves'),
     INTRO,
-    note(BN254_WARNING),
+    note(
+      `${BN254_WARNING} Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`,
+    ),
     renderThreatMap(),
     renderGuidance(summary),
     renderNewStack(),
