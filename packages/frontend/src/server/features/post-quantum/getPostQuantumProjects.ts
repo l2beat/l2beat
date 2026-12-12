@@ -29,6 +29,8 @@ export interface PostQuantumProject
   hasTvs: boolean
   /** Value secured, in USD; absent when we don't track it. */
   tvsUsd?: number
+  /** Change in value secured over the last 7 days, as a ratio. */
+  tvsChange7d?: number
   sinceTimestamp?: number
   migratedAt?: number
 }
@@ -101,6 +103,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
   const entries = reviewed.map(
     ({ project, placement, postQuantum }): PostQuantumProject => {
       const tvsUsd = tvs.projects[project.id]?.breakdown.total
+      const tvsChange7d = tvs.projects[project.id]?.change.total
       const statuses = {
         yellowWarning: project.statuses?.yellowWarning,
         redWarning: project.statuses?.redWarning,
@@ -120,6 +123,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         contracts: postQuantum.contracts,
         hasTvs: !!project.tvsConfig,
         tvsUsd,
+        tvsChange7d,
         sinceTimestamp: postQuantum.sinceTimestamp,
         migratedAt: postQuantum.migratedAt,
       }

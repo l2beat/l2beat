@@ -1,63 +1,98 @@
 import { type ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
+import {
+  POST_QUANTUM_CATEGORIES,
+  POST_QUANTUM_CATEGORY_LABELS,
+  type PostQuantumCategory,
+} from '~/pages/pqai/dashboard/postQuantumConstants'
 import { getDb } from '~/server/database'
 import { isTvsSynced } from '~/server/features/layer2s/tvs/utils/isTvsSynced'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
-import { getCachedPostQuantumProjects } from './getPostQuantumProjects'
+import {
+  getCachedPostQuantumProjects,
+  type PostQuantumProject,
+} from './getPostQuantumProjects'
 
 export const PostQuantumTvsChartParams = v.object({
   range: ChartRange,
+  /** Without it, the chart stacks the categories; with it, the projects of
+   *  that category. */
+  category: v.enum(POST_QUANTUM_CATEGORIES).optional(),
 })
 export type PostQuantumTvsChartParams = v.infer<
   typeof PostQuantumTvsChartParams
 >
 
+/** How many projects a category's chart stacks before it groups the rest. */
+export const POST_QUANTUM_TVS_MAX_PROJECTS = 8
+export const POST_QUANTUM_TVS_OTHERS_ID = 'others'
+
+export interface PostQuantumTvsSeries {
+  id: string
+  name: string
+}
+
 export interface PostQuantumTvsChartData {
-  /** Null where the value is not synced yet. */
-  chart: [timestamp: number, value: number | null][]
+  /** What the chart stacks, largest first by the latest synced value. */
+  series: PostQuantumTvsSeries[]
+  /** Values by series id. Null where the total is not synced yet. */
+  chart: [timestamp: number, values: Record<string, number> | null][]
   syncedUntil: number | undefined
 }
 
 interface TvsProjectRange {
   projectId: ProjectId
+  /** The series the project's value adds up into. */
+  seriesId: string
   sinceTimestamp: UnixTime
   untilTimestamp?: UnixTime
 }
 
+const EMPTY: PostQuantumTvsChartData = {
+  series: [],
+  chart: [],
+  syncedUntil: undefined,
+}
+
 /**
- * The value secured by every project on the dashboard, summed. A project
- * counts for its whole history, as if its contracts had always been what they
- * are now, and stops counting on the day it migrated. Value two projects share
- * is counted once.
+ * The value secured by the projects on the dashboard, stacked by category, or
+ * by project within one category. A project counts for its whole history, as
+ * if its contracts had always been what they are now, and stops counting on
+ * the day it migrated. Value two projects share is counted once.
  */
 export async function getPostQuantumTvsChart({
   range: requestedRange,
+  category,
 }: PostQuantumTvsChartParams): Promise<PostQuantumTvsChartData> {
   const range = pinTvsRange(requestedRange)
   const resolution = rangeToResolution(range)
   const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
 
   const { affected, migrated } = await getCachedPostQuantumProjects()
-  const projects: TvsProjectRange[] = [...affected, ...migrated]
-    .filter((p) => p.hasTvs && !excluded.has(p.id))
-    .map((p) => ({
-      projectId: p.id as ProjectId,
-      sinceTimestamp: UnixTime.toStartOf(
-        UnixTime(p.sinceTimestamp ?? 0),
-        resolution,
-      ),
-      untilTimestamp:
-        p.migratedAt !== undefined ? UnixTime(p.migratedAt) : undefined,
-    }))
-  if (projects.length === 0) {
-    return { chart: [], syncedUntil: undefined }
-  }
+  const counted = [...affected, ...migrated].filter(
+    (p) =>
+      p.hasTvs &&
+      !excluded.has(p.id) &&
+      (category === undefined || p.category === category),
+  )
+  const projects: TvsProjectRange[] = counted.map((p) => ({
+    projectId: p.id as ProjectId,
+    seriesId: category === undefined ? p.category : p.id,
+    sinceTimestamp: UnixTime.toStartOf(
+      UnixTime(p.sinceTimestamp ?? 0),
+      resolution,
+    ),
+    untilTimestamp:
+      p.migratedAt !== undefined ? UnixTime(p.migratedAt) : undefined,
+  }))
+  if (projects.length === 0) return EMPTY
 
+  const series = getSeries(counted, category)
   if (env.MOCK) {
-    return getMockPostQuantumTvsChart(range)
+    return getMockPostQuantumTvsChart(range, series, category)
   }
 
   const records =
@@ -72,21 +107,43 @@ export async function getPostQuantumTvsChart({
       },
     )
 
-  return buildPostQuantumTvsChart(records, projects, range, UnixTime.now())
+  const chart = buildPostQuantumTvsChart(
+    records,
+    projects,
+    series,
+    range,
+    UnixTime.now(),
+  )
+  return category === undefined
+    ? chart
+    : groupSmallSeries(chart, POST_QUANTUM_TVS_MAX_PROJECTS)
+}
+
+/** The categories, or one category's projects, that have value to show. */
+function getSeries(
+  projects: PostQuantumProject[],
+  category: PostQuantumCategory | undefined,
+): PostQuantumTvsSeries[] {
+  if (category !== undefined) {
+    return projects.map((p) => ({ id: p.id, name: p.name }))
+  }
+  return POST_QUANTUM_CATEGORIES.filter((c) =>
+    projects.some((p) => p.category === c),
+  ).map((c) => ({ id: c, name: POST_QUANTUM_CATEGORY_LABELS[c] }))
 }
 
 export function buildPostQuantumTvsChart(
   records: { projectId: string; timestamp: number; value: number }[],
   projects: TvsProjectRange[],
+  series: PostQuantumTvsSeries[],
   range: ChartRange,
   now: UnixTime,
 ): PostQuantumTvsChartData {
-  if (records.length === 0) {
-    return { chart: [], syncedUntil: undefined }
-  }
+  if (records.length === 0) return EMPTY
 
   const resolution = rangeToResolution(range)
-  const totals = new Map<number, number>()
+  const seriesOf = new Map(projects.map((p) => [p.projectId, p.seriesId]))
+  const totals = new Map<number, Map<string, number>>()
   const presentByTimestamp = new Map<number, Set<string>>()
   const firstTsByProject = new Map<string, number>()
   const lastTsByProject = new Map<string, number>()
@@ -94,10 +151,14 @@ export function buildPostQuantumTvsChart(
   let maxRecordTimestamp = Number.NEGATIVE_INFINITY
 
   for (const record of records) {
-    totals.set(
-      record.timestamp,
-      (totals.get(record.timestamp) ?? 0) + record.value,
-    )
+    const seriesId = seriesOf.get(record.projectId as ProjectId)
+    if (seriesId === undefined) continue
+    let values = totals.get(record.timestamp)
+    if (!values) {
+      values = new Map()
+      totals.set(record.timestamp, values)
+    }
+    values.set(seriesId, (values.get(seriesId) ?? 0) + record.value)
     let present = presentByTimestamp.get(record.timestamp)
     if (!present) {
       present = new Set()
@@ -126,7 +187,7 @@ export function buildPostQuantumTvsChart(
     if (lastTs === undefined) {
       // An active affected project returned no rows in this window, so no
       // summed total can be published as complete.
-      return { chart: [], syncedUntil: undefined }
+      return EMPTY
     }
     activeLastTimestamps.push(lastTs)
   }
@@ -171,9 +232,7 @@ export function buildPostQuantumTvsChart(
     const latestComplete = candidateTimestamps.find(
       (ts) => getPointState(ts) === 'complete',
     )
-    if (latestComplete === undefined) {
-      return { chart: [], syncedUntil: undefined }
-    }
+    if (latestComplete === undefined) return EMPTY
     syncedUntil = latestComplete
   } else {
     syncedUntil = Math.max(maxRecordTimestamp, rangeEnd)
@@ -199,36 +258,100 @@ export function buildPostQuantumTvsChart(
     timestamps.sort((a, b) => a - b)
   }
 
-  return {
-    chart: timestamps.map((timestamp) => {
-      if (timestamp > syncedUntil) {
-        return [timestamp, null]
-      }
+  // Every series is in every synced point, at 0 where it holds nothing then.
+  const toValues = (timestamp: number) => {
+    const values: Record<string, number> = {}
+    for (const { id } of series) {
+      values[id] = totals.get(timestamp)?.get(id) ?? 0
+    }
+    return values
+  }
+
+  const chart = timestamps.map(
+    (timestamp): PostQuantumTvsChartData['chart'][number] => {
+      if (timestamp > syncedUntil) return [timestamp, null]
       const state = getPointState(timestamp)
-      if (state === 'incomplete') {
+      if (state === 'incomplete') return [timestamp, null]
+      if (state === 'complete' && !totals.has(timestamp)) {
         return [timestamp, null]
       }
-      if (state === 'empty') {
-        return [timestamp, 0]
-      }
-      return [timestamp, totals.get(timestamp) ?? null]
+      return [timestamp, toValues(timestamp)]
+    },
+  )
+  return { series: sortByLatest(series, chart), chart, syncedUntil }
+}
+
+/** Largest first by the latest synced point, so the stack and legend match
+ *  the table's order. */
+function sortByLatest(
+  series: PostQuantumTvsSeries[],
+  chart: PostQuantumTvsChartData['chart'],
+): PostQuantumTvsSeries[] {
+  const latest = chart.findLast((point) => point[1] !== null)?.[1] ?? {}
+  return [...series].sort(
+    (a, b) =>
+      (latest[b.id] ?? 0) - (latest[a.id] ?? 0) || a.name.localeCompare(b.name),
+  )
+}
+
+/**
+ * Keeps the largest `max` series and adds up the rest into one, so a category
+ * with dozens of projects still reads as a chart. Expects series sorted
+ * largest first.
+ */
+export function groupSmallSeries(
+  data: PostQuantumTvsChartData,
+  max: number,
+): PostQuantumTvsChartData {
+  if (data.series.length <= max + 1) return data
+  const kept = data.series.slice(0, max)
+  const grouped = data.series.slice(max)
+  return {
+    ...data,
+    series: [
+      ...kept,
+      {
+        id: POST_QUANTUM_TVS_OTHERS_ID,
+        name: `${grouped.length} others`,
+      },
+    ],
+    chart: data.chart.map(([timestamp, values]) => {
+      if (values === null) return [timestamp, null]
+      const next: Record<string, number> = {}
+      for (const { id } of kept) next[id] = values[id] ?? 0
+      next[POST_QUANTUM_TVS_OTHERS_ID] = grouped.reduce(
+        (sum, { id }) => sum + (values[id] ?? 0),
+        0,
+      )
+      return [timestamp, next]
     }),
-    syncedUntil,
   }
 }
 
 function getMockPostQuantumTvsChart(
   range: ChartRange,
+  series: PostQuantumTvsSeries[],
+  category: PostQuantumCategory | undefined,
 ): PostQuantumTvsChartData {
   const timestamps = generateTimestamps(
     [range[0] ?? 1573776000, range[1]],
     rangeToResolution(range),
   )
-  return {
-    chart: timestamps.map((timestamp, i) => [
+  // Falling sizes, so the stack has a clear order.
+  const base = (index: number) => 30_000_000_000 / (index + 1) ** 1.6
+  const chart = timestamps.map(
+    (timestamp, i): PostQuantumTvsChartData['chart'][number] => [
       timestamp,
-      40_000_000_000 + 10_000_000 * i,
-    ]),
-    syncedUntil: timestamps.at(-1),
-  }
+      Object.fromEntries(
+        series.map(({ id }, index) => [
+          id,
+          base(index) * (1 + 0.0004 * i + 0.02 * Math.sin(i / 9 + index)),
+        ]),
+      ),
+    ],
+  )
+  const data = { series, chart, syncedUntil: timestamps.at(-1) }
+  return category === undefined
+    ? data
+    : groupSmallSeries(data, POST_QUANTUM_TVS_MAX_PROJECTS)
 }

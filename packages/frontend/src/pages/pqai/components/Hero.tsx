@@ -1,9 +1,15 @@
 import { Callout } from '~/components/Callout'
 import { Markdown } from '~/components/markdown/Markdown'
+import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { cn } from '~/utils/cn'
 import type { CensusSnapshot } from '../census/types'
-import { BN254_WARNING, INTRO } from '../content/prose'
+import {
+  BN254_FLOWS_PATH,
+  BN254_TRACKER_CTA,
+  BN254_WARNING,
+  INTRO,
+} from '../content/prose'
 import { SCOPE_DECISION_DATE } from '../content/tracker'
 import { getCosts } from '../costs/getCosts'
 import { POST_QUANTUM_ACTIVITY_ID } from '../dashboard/postQuantumConstants'
@@ -35,12 +41,22 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           />
         }
         body={
-          <p className="text-paragraph-14 md:text-paragraph-15">
-            <InlineProse text={BN254_WARNING} />
-          </p>
+          <>
+            <p className="text-paragraph-14 md:text-paragraph-15">
+              <InlineProse text={BN254_WARNING} />
+            </p>
+            <a
+              href={BN254_FLOWS_PATH}
+              // Inline, so the arrow follows the last word when it wraps.
+              className="mt-2.5 inline-block text-pretty font-semibold text-label-value-15 text-link hover:underline"
+            >
+              {BN254_TRACKER_CTA}
+              <ArrowRightIcon className="ml-1.5 inline size-3.5 fill-current align-[-0.1em]" />
+            </a>
+          </>
         }
       />
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Stat
           value={formatShare(transactions.withPreQuantum, transactions.total)}
           label="of transactions verify elliptic curves or RSA in the EVM"
@@ -60,7 +76,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           label="target date to finalize Hegotá’s scope"
           detail="no mainnet date yet"
           href="#core-development"
-          className="max-lg:col-span-2"
+          className="sm:max-lg:col-span-2"
         />
       </div>
     </div>

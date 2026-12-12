@@ -7,5 +7,14 @@
     ],
     "chain": "arbitrum",
     "blockNumber": 486499024
+  },
+  "ZkLink_Arb1_v2": {
+    "hash": "0xb4e4b8f2c7045771290582abff153a5661d3c9fa94f0f30b2de3f87d0058884b",
+    "address": [
+      "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28",
+      "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
+    ],
+    "chain": "arbitrum",
+    "blockNumber": 532318363
   }
 }

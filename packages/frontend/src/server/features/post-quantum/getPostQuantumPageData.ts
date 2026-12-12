@@ -32,6 +32,7 @@ export interface PostQuantumEntry
       | 'href'
       | 'category'
       | 'tvsUsd'
+      | 'tvsChange7d'
     >,
     FilterableEntry {
   primitives: PostQuantumPrimitive[]
@@ -128,6 +129,7 @@ function toEntry(project: PostQuantumProject): PostQuantumEntry {
     href: project.href,
     category: project.category,
     tvsUsd: project.tvsUsd,
+    tvsChange7d: project.tvsChange7d,
     primitives,
     filterable: [
       { id: 'type', value: POST_QUANTUM_CATEGORY_LABELS[project.category] },

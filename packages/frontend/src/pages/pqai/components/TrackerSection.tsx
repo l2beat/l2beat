@@ -30,7 +30,10 @@ const STATUS: Record<
   later: { label: 'After Hegotá', type: 'gray' },
 }
 
-const ROW_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[200px_120px_1fr]'
+// On phones the status note wraps in a capped column, so the proposal's name
+// keeps most of the row.
+const ROW_COLUMNS =
+  'grid-cols-[minmax(0,1fr)_minmax(0,8.5rem)] md:grid-cols-[200px_120px_1fr]'
 
 export function TrackerSection() {
   const hegota = TRACKER_ITEMS.filter(
@@ -98,8 +101,8 @@ function ProposalGroup({
                   {STATUS[item.status].label}
                 </Badge>
                 {item.statusNote && (
-                  <span className="text-label-value-12 text-secondary max-md:text-right">
-                    {item.statusNote}
+                  <span className="text-balance text-label-value-12 text-secondary max-md:text-right">
+                    <KeepIdentifiersWhole text={item.statusNote} />
                   </span>
                 )}
               </span>
@@ -152,5 +155,19 @@ function Timeline() {
         </li>
       ))}
     </ol>
+  )
+}
+
+/** Text that wraps only between words, so a narrow column never splits an
+ *  identifier such as EIP-8298 or hegota-devnet-0 at its hyphen. */
+function KeepIdentifiersWhole({ text }: { text: string }) {
+  return text.split(/(\s+)/).map((part, i) =>
+    part.includes('-') ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   )
 }

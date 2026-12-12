@@ -1,3 +1,231 @@
+Generated with discovered.json: 0xfacfadb4cad829ed8126ba3a96f594b4e76040ba
+
+# Diff at Fri, 11 Dec 2026 10:49:23 GMT:
+
+- id: d7b51c6e
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1790850905
+- current timestamp: 1796982407
+
+## Description
+
+ZkLink contracts upgraded on all five chains to remove withdrawals with an arbitrary external call (`withdrawPendingBalanceWithCall`). The ZkLink logic is redeployed unchanged, only ZkLinkPeriphery changed, identically on every chain: https://disco.ethbeat.org/diff/arb1:0x3203E813930bD710043c1d899fE38dD359307352/arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb.
+
+Probable tho unconfirmed reason is hardening after zkLink Nova hack.
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      values.versionId:
+-        1
++        2
+    }
+```
+
+```diff
+    contract ZkLink Main (arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a) [apex-omni/ZkLink_main] {
+    +++ description: The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.
+      sourceHashes.1:
+-        "0xcf3306c0d9416ebe68af3181926165561803001f786494a95183295fdf54fe86"
++        "0xb4e4b8f2c7045771290582abff153a5661d3c9fa94f0f30b2de3f87d0058884b"
+      values.$implementation.0:
+-        "arb1:0x23871561330080828507dED34d23FEF5EdE7053C"
++        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28"
+      values.$implementation.1:
+-        "arb1:0x3203E813930bD710043c1d899fE38dD359307352"
++        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "arb1:0x23871561330080828507dED34d23FEF5EdE7053C"
++        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "arb1:0x3203E813930bD710043c1d899fE38dD359307352"
++        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
+      implementationNames.arb1:0x23871561330080828507dED34d23FEF5EdE7053C:
+-        "ZkLink"
+      implementationNames.arb1:0x3203E813930bD710043c1d899fE38dD359307352:
+-        "ZkLinkPeriphery"
+      implementationNames.arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28:
++        "ZkLink"
+      implementationNames.arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb:
++        "ZkLinkPeriphery"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (base:0x72343e8e448Fa539A1F118f870A1De1132f2fcaD) [N/A] {
+    +++ description: None
+      values.versionId:
+-        0
++        1
+    }
+```
+
+```diff
+    contract ZkLink Base (base:0xeE7981C4642dE8d19AeD11dA3bac59277DfD59D7) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      sourceHashes.1:
+-        "0x4f84b4144d82c5e3bc213ee815ea64739305006ceab666a6b4e1c650dd871e61"
++        "0x6ffcadc054ee8537c0fccd487d30b427e4645db62bfa7178ef8faf4c9ed6a812"
+      values.$implementation.0:
+-        "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66"
++        "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
+      values.$implementation.1:
+-        "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12"
++        "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "base:0xD923B6479006623303f180fA149A3b5C3bf5ff66"
++        "base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "base:0x502C848E6f88CD018153712a68Ee518C7F34AF12"
++        "base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+      implementationNames.base:0xD923B6479006623303f180fA149A3b5C3bf5ff66:
+-        "ZkLink"
+      implementationNames.base:0x502C848E6f88CD018153712a68Ee518C7F34AF12:
+-        "ZkLinkPeriphery"
+      implementationNames.base:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1:
++        "ZkLink"
+      implementationNames.base:0xb4fF6eA19acB9cF10761dae2E016cf96db902616:
++        "ZkLinkPeriphery"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (bnb:0x81DEE5B8BfFa75Cc1ec729533EeD30CfE4F81F8C) [N/A] {
+    +++ description: None
+      values.versionId:
+-        1
++        2
+    }
+```
+
+```diff
+    contract ZkLink BNB (bnb:0xb8D9F005654b7b127b34dae8F973Ba729ca3A2D9) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      sourceHashes.1:
+-        "0x6376298a0e414f91406f4069cdaea39f0fc6280e7e7f9a07371f8cdba7f6d265"
++        "0xc8e1614d2eaece008e5b457c7365fbfb156f079f9bb16fa2ccd417002126cf6f"
+      values.$implementation.0:
+-        "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028"
++        "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
+      values.$implementation.1:
+-        "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716"
++        "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028"
++        "bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716"
++        "bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+      implementationNames.bnb:0x3EC0ad3000b13188c235E23D549F1A1bBd25B028:
+-        "ZkLink"
+      implementationNames.bnb:0x04bF7cf48a68dfC744fc22662B90e2ecaf14D716:
+-        "ZkLinkPeriphery"
+      implementationNames.bnb:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1:
++        "ZkLink"
+      implementationNames.bnb:0xb4fF6eA19acB9cF10761dae2E016cf96db902616:
++        "ZkLinkPeriphery"
+    }
+```
+
+```diff
+    contract ZkLink Ethereum (eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      sourceHashes.1:
+-        "0xb4138259cf80065144e8d21d34b6ed64c712eb7cb3b14889a51a8bacf0ce219e"
++        "0x6a794a0dc17d3cb1963090a37f7b96d7a0ac88e12506aa7ec39fa74eb7bddfc4"
+      values.$implementation.0:
+-        "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c"
++        "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
+      values.$implementation.1:
+-        "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F"
++        "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c"
++        "eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F"
++        "eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+      implementationNames.eth:0xa9B4AB2E78f93B340Bbd6541B713B29B6B3BEe3c:
+-        "ZkLink"
+      implementationNames.eth:0x070fC04F6Ce2cd1FFBC2aE1d6a381E46f467284F:
+-        "ZkLinkPeriphery"
+      implementationNames.eth:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1:
++        "ZkLink"
+      implementationNames.eth:0xb4fF6eA19acB9cF10761dae2E016cf96db902616:
++        "ZkLinkPeriphery"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0xFBD68679271fDa6ca9bf6F20993Cd39E20072753) [N/A] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule, cancel, and complete upgrades after the main contract's notice period.
+      values.versionId:
+-        1
++        2
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (mantle:0x2B9BA259F24965a81Fa0c4E477e3791673744059) [N/A] {
+    +++ description: None
+      values.versionId:
+-        0
++        1
+    }
+```
+
+```diff
+    contract ZkLink Mantle (mantle:0x3C7c0ebFCD5786ef48df5ed127cdDEb806db976c) [apex-omni/ZkLink_LZEscrow] {
+    +++ description: A secondary cross-chain ZkLink rollup contract. It only escrows user deposits, and synchronizes deposit data with the main zkLink chain.
+      sourceHashes.1:
+-        "0xb1ce2609627d70aae43da70e3afe85837f4884708a70f8e9e9062549b310432e"
++        "0x9ec2dd2f10288f1828744187b4ae99825ad9227a0c8d960f4b88838cdcb5d6ce"
+      values.$implementation.0:
+-        "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca"
++        "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
+      values.$implementation.1:
+-        "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2"
++        "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca"
++        "mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2"
++        "mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616"
+      implementationNames.mantle:0x067c7126a83560Ed2Fc345d25799F696B7Ea47Ca:
+-        "ZkLink"
+      implementationNames.mantle:0xf04Af2e7AbCd011459a01A4A250ece46969c84F2:
+-        "ZkLinkPeriphery"
+      implementationNames.mantle:0x93cEfbFd9FAfd07377F85db5DB9D2e012C854CC1:
++        "ZkLink"
+      implementationNames.mantle:0xb4fF6eA19acB9cF10761dae2E016cf96db902616:
++        "ZkLinkPeriphery"
+    }
+```
+
+## Source code changes
+
+```diff
+.../ZkLink BNB/ZkLinkPeriphery.2.sol               | 40 ++--------------------
+ .../ZkLink Base/ZkLinkPeriphery.2.sol              | 40 ++--------------------
+ .../ZkLink Ethereum/ZkLinkPeriphery.2.sol          | 40 ++--------------------
+ .../ZkLink Main/ZkLinkPeriphery.2.sol              | 40 ++--------------------
+ .../ZkLink Mantle/ZkLinkPeriphery.2.sol            | 40 ++--------------------
+ 5 files changed, 15 insertions(+), 185 deletions(-)
+```
+
 Generated with discovered.json: 0xf99d4763b6f17219876225a5aa527259ea1393bc
 
 # Diff at Mon, 07 Dec 2026 10:10:09 GMT:

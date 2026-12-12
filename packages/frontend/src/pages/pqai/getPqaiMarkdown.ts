@@ -4,6 +4,7 @@ import {
 } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { getCachedPostQuantumProjects } from '~/server/features/post-quantum/getPostQuantumProjects'
 import { getPostQuantumTvsChart } from '~/server/features/post-quantum/getPostQuantumTvsChart'
+import { getBn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import {
   bulletList,
   heading,
@@ -22,6 +23,7 @@ import {
   IMMUTABLE_TODAY,
 } from './content/guidance'
 import {
+  BN254_FLOWS_PATH,
   BN254_WARNING,
   INTRO,
   METHODOLOGY,
@@ -66,18 +68,24 @@ const STATUS_LABEL: Record<TrackerStatus, string> = {
 }
 
 export async function getPqaiMarkdown() {
-  const [projects, tvsChart] = await Promise.all([
+  const [projects, tvsChart, bn254Tracker] = await Promise.all([
     getCachedPostQuantumProjects(),
     getPostQuantumTvsChart({
       range: optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS),
     }),
+    getBn254Tracker().catch(() => undefined),
   ])
   const summary = getPostQuantumSummary(projects)
   // The dashboard's links are absolute already; the article's are not.
   return `${joinBlocks([
     heading(1, 'PQAI'),
     PQAI_DESCRIPTION,
-    renderPostQuantumMarkdown(projects, tvsChart, renderActivity(getCensus())),
+    renderPostQuantumMarkdown(
+      projects,
+      tvsChart,
+      renderActivity(getCensus()),
+      bn254Tracker,
+    ),
     absoluteLinks(renderArticle(summary)),
   ])}\n`
 }
@@ -86,7 +94,9 @@ function renderArticle(summary: PostQuantumSummary) {
   return joinBlocks([
     heading(2, 'Moving Ethereum off elliptic curves'),
     INTRO,
-    note(BN254_WARNING),
+    note(
+      `${BN254_WARNING} Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`,
+    ),
     renderThreatMap(),
     renderGuidance(summary),
     renderNewStack(),

@@ -1,13 +1,13 @@
 import { definePrivacyAdversaries } from '../../common/privacyAdversaries'
 
 const GOV =
-  'https://github.com/theinterfold/the-interfold-governance/blob/870c40599fdb0e8dd73e225aa2dab44ac06477e5/'
+  'https://github.com/theinterfold/the-interfold-governance/blob/79c39e5c24d082b8556f15298236d98ed4cfcff4/'
 // Its two ballot verifiers compile byte for byte to the deployed ones (solc 0.8.28,
 // 1 optimizer run, paris), so a re-pin must keep that true.
 const CRISP =
-  'https://github.com/theinterfold/CRISP/blob/35dbda14c4026510ba91e15d700399df115900ab/'
+  'https://github.com/theinterfold/CRISP/blob/5f3ddfd895fa968a46df8928039c913a9f62a754/'
 const INTERFOLD =
-  'https://github.com/theinterfold/interfold/blob/c2a28ae6b277aa72a62c34c07142bfadf7c4b4e1/'
+  'https://github.com/theinterfold/interfold/blob/a2d7e854570e45655111a879179e3813c0202ba5/'
 
 /**
  * @param decryptionThreshold committee members that can rebuild the BFV secret key, asserted against discovery
@@ -39,7 +39,7 @@ export function interfoldAdversaries(
           'A mask looks like a vote, so an input to an address does not prove that its owner voted.',
         sources: [
           {
-            contract: 'CRISPProgram',
+            contract: 'CRISPProgramV4',
             title: 'Inputs carry only a commitment to the ciphertext',
           },
           {
@@ -57,7 +57,7 @@ export function interfoldAdversaries(
         sources: [
           {
             title: 'Random weight against subset-sum matching',
-            url: `${GOV}app/plugins/crispVoting/utils/ballotWeight.ts#L36-L55`,
+            url: `${GOV}app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65`,
           },
           {
             title: 'Interfold: the public result can show how a voter voted',
@@ -74,11 +74,11 @@ export function interfoldAdversaries(
         sources: [
           {
             title: 'Chain reads go to the CRISP server first',
-            url: `${GOV}app/constants.ts#L70-L82`,
+            url: `${GOV}app/constants.ts#L73-L85`,
           },
           {
             title: 'Ballots are sent to the CRISP server',
-            url: `${GOV}app/plugins/crispVoting/hooks/useCrispServer.ts#L700-L712`,
+            url: `${GOV}app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202`,
           },
         ],
       },
@@ -94,7 +94,7 @@ export function interfoldAdversaries(
           },
           {
             title: 'Committee sizes and decryption thresholds (T + 1)',
-            url: `${INTERFOLD}packages/interfold-contracts/contracts/lib/ActiveCryptoConfig.sol#L29-L42`,
+            url: `${INTERFOLD}packages/interfold-contracts/contracts/lib/BfvProtocol.sol#L51-L64`,
           },
           {
             contract: 'CiphernodeRegistry',
@@ -116,15 +116,15 @@ export function interfoldAdversaries(
           },
           {
             title: 'The ballot verifier is a zero-knowledge Honk verifier',
-            url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2485`,
+            url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510`,
           },
           {
             title: 'The prover masks each witness with three random rows',
-            url: 'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/barretenberg/cpp/src/barretenberg/constants.hpp#L39-L43',
+            url: 'https://github.com/AztecProtocol/aztec-packages/blob/0219f11d8133970df3974fe5ae65e006bf8c193a/barretenberg/cpp/src/barretenberg/constants.hpp#L39-L44',
           },
           {
             title: 'Each ballot is encrypted with fresh randomness',
-            url: `${INTERFOLD}crates/zk-helpers/src/circuits/threshold/user_data_encryption/computation.rs#L315-L317`,
+            url: `${INTERFOLD}crates/zk/witness/src/threshold/user_data_encryption.rs#L285-L287`,
           },
         ],
       },

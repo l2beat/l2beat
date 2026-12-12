@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "FPCFunderFeePool",
+  "category": "non-critical",
+  "description": "Spender of the FEE_POOL. Anyone can make it pull AZTEC from the pool and bridge it as Fee Juice to the zk.money fee-paying contract on Aztec (L2_BENEFICIARY), which pays L2 fees for users.",
+  "ignoreRelatives": ["FEE_ASSET", "FEE_JUICE_PORTAL", "REGISTRY", "ROLLUP"],
+  "ignoreInWatchMode": ["fundableBalance"]
+}

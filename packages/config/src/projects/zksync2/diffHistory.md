@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x3e168b7375dc80d62d3a681b9f32a1bfc22271d1
+
+# Diff at Thu, 10 Dec 2026 16:13:24 GMT:
+
+- id: 1a160f99
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1794319619
+- current timestamp: 1796919141
+
+## Description
+
+Validators got `UPGRADER_ROLE` permission for the main Diamond that allows them to execute a governance-approved and admin-scheduled upgrade. 
+
+## Watched changes
+
+```diff
+    contract ValidatorTimelock (eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776) [shared-zk-stack/ValidatorTimelock_v31] {
+    +++ description: Intermediary contract between the *Validators* and the central diamond contract that delays block execution (ie withdrawals and other L2 --> L1 messages) by at least 3h. Duration could be configured individually for zk stack chains by chain admins. All delays are capped at 30 days.
+      values.upgraderVTL.UPGRADER_ROLE:
++        {"adminRole":"DEFAULT_ADMIN_ROLE","members":["eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d"]}
+    }
+```
+
+```diff
+    contract EraMultisigValidator (eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d) [shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable] {
+    +++ description: A multisig wrapper around `ValidatorTimelock` that requires a threshold of approvals before batch execution can proceed, provides additional security through 2FA.
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776","description":"Permissioned to call `upgradeChainFromVersion()` through the ValidatorTimelock, executing the protocol upgrade (diamond cut) of the main Diamond contract that is pre-approved for its current protocol version in the ChainTypeManager.","role":".upgraderVTL"}
+    }
+```
+
 Generated with discovered.json: 0xb1f1986c223695fb8f0f8b186e5fae92053da8bf
 
 # Diff at Thu, 03 Dec 2026 12:03:46 GMT:

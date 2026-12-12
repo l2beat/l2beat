@@ -1,6 +1,11 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
-import { createColumnHelper, getCoreRowModel } from '@tanstack/react-table'
+import {
+  createColumnHelper,
+  getCoreRowModel,
+  type OnChangeFn,
+  type SortingState,
+} from '@tanstack/react-table'
 import { createContext, useContext } from 'react'
 import { badgeVariants } from '~/components/badge/Badge'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
@@ -10,10 +15,14 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { TooltipFootnote } from '~/components/core/tooltip/TooltipParts'
 import { CustomLink } from '~/components/link/CustomLink'
+import { PercentageChangeTooltipContent } from '~/components/PercentChange'
 import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
+import { ValueWithPercentageChange } from '~/components/table/cells/ValueWithPercentageChange'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
+import { withChangeSort } from '~/components/table/sorting/changeSortColumn'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
@@ -34,8 +43,9 @@ import { PostQuantumContractsCell } from './PostQuantumContractsCell'
 
 const columnHelper = createColumnHelper<PostQuantumEntry>()
 
-// The server sorts by value secured, and the table keeps that order: no
-// column sorts.
+// The server sorts by value secured. The numeric columns sort too, but the
+// parent sorts the whole list (`sortPostQuantumEntries`) before it cuts it to
+// the rows shown, so the table only keeps the sort state.
 const columns = [
   ...getCommonProjectColumns(columnHelper, (entry) => entry.href),
   columnHelper.accessor('name', {
@@ -66,17 +76,34 @@ const columns = [
     header: 'Type',
     cell: (ctx) => POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
   }),
-  columnHelper.display({
-    id: 'tvs',
-    header: 'TVS',
-    meta: { align: 'right' },
-    cell: (ctx) => <TvsCell tvsUsd={ctx.row.original.tvsUsd} />,
-  }),
+  ...withChangeSort(
+    columnHelper,
+    columnHelper.accessor('tvsUsd', {
+      id: 'tvs',
+      header: 'TVS',
+      sortUndefined: 'last',
+      sortDescFirst: true,
+      meta: {
+        align: 'right',
+        tooltip:
+          'Value secured by the project, shown together with a percentage change compared to 7 days ago.',
+      },
+      cell: (ctx) => (
+        <TvsCell
+          tvsUsd={ctx.row.original.tvsUsd}
+          change={ctx.row.original.tvsChange7d}
+        />
+      ),
+    }),
+    (entry) => ({ change: entry.tvsChange7d, period: '7D' }),
+  ),
   columnHelper.display({
     id: 'cryptography',
     header: 'Cryptography',
     cell: (ctx) => (
-      <div className="flex flex-wrap items-center gap-1">
+      // One line, so every row keeps one height where the table scrolls
+      // sideways and its columns shrink to their narrowest.
+      <div className="flex items-center gap-1">
         {ctx.row.original.primitives.map((primitive) => (
           <PrimitiveBadge key={primitive} primitive={primitive} />
         ))}
@@ -87,8 +114,9 @@ const columns = [
     id: 'contracts',
     header: () => <div className="text-center">Affected contracts</div>,
     columns: [
-      columnHelper.display({
+      columnHelper.accessor((entry) => entry.notUpgradeable.count, {
         id: 'immutable',
+        sortDescFirst: true,
         header: 'Immutable',
         meta: {
           align: 'center',
@@ -102,8 +130,9 @@ const columns = [
           />
         ),
       }),
-      columnHelper.display({
+      columnHelper.accessor((entry) => entry.upgradeable.count, {
         id: 'upgradeable',
+        sortDescFirst: true,
         header: 'Upgradeable',
         meta: {
           align: 'center',
@@ -117,8 +146,9 @@ const columns = [
           />
         ),
       }),
-      columnHelper.display({
+      columnHelper.accessor((entry) => entry.safes.count, {
         id: 'safes',
+        sortDescFirst: true,
         header: 'Safes',
         meta: { align: 'center', tooltip: POST_QUANTUM_KIND_TOOLTIPS.safe },
         cell: (ctx) => (
@@ -139,10 +169,15 @@ const ThreatLinkClickContext = createContext<
 
 export function PostQuantumTable({
   entries,
+  sorting,
+  onSortingChange,
   stickyHeader,
   onThreatLinkClick,
 }: {
+  /** Already sorted by `sorting`. */
   entries: PostQuantumEntry[]
+  sorting: SortingState
+  onSortingChange: OnChangeFn<SortingState>
   stickyHeader?: boolean
   onThreatLinkClick?: (threatId: string) => void
 }) {
@@ -150,7 +185,10 @@ export function PostQuantumTable({
     data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    manualSorting: true,
+    onSortingChange,
     state: {
+      sorting,
       columnPinning: {
         left: ['#', 'logo'],
       },
@@ -166,7 +204,14 @@ export function PostQuantumTable({
 
 /** A project's value secured. Every value carries the caveat that not all of
  *  it is at risk, since the figure alone reads as the amount exposed. */
-function TvsCell({ tvsUsd }: { tvsUsd: number | undefined }) {
+function TvsCell({
+  tvsUsd,
+  change,
+}: {
+  tvsUsd: number | undefined
+  /** Over the last 7 days, as a ratio. */
+  change: number | undefined
+}) {
   if (tvsUsd === undefined) {
     return (
       <Tooltip>
@@ -181,11 +226,24 @@ function TvsCell({ tvsUsd }: { tvsUsd: number | undefined }) {
   }
   return (
     <Tooltip>
-      <TooltipTrigger className="font-medium tabular-nums">
-        {formatCurrency(tvsUsd, 'usd')}
+      <TooltipTrigger disabledOnTouch className="tabular-nums">
+        <ValueWithPercentageChange
+          className="font-medium md:text-label-value-15"
+          change={change}
+          changePeriod="7D"
+          containerClassName="flex-nowrap justify-end"
+          disabledOnTouch
+        >
+          {formatCurrency(tvsUsd, 'usd')}
+        </ValueWithPercentageChange>
       </TooltipTrigger>
-      <TooltipContent className="max-w-[320px]">
-        {POST_QUANTUM_PROJECT_TVS_DISCLAIMER}
+      <TooltipContent className="flex max-w-[320px] flex-col gap-2">
+        <span>{POST_QUANTUM_PROJECT_TVS_DISCLAIMER}</span>
+        {change !== undefined && (
+          <TooltipFootnote>
+            <PercentageChangeTooltipContent period="7D" />
+          </TooltipFootnote>
+        )}
       </TooltipContent>
     </Tooltip>
   )

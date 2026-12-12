@@ -16,6 +16,7 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { InfoIcon } from '~/icons/Info'
+import { BN254_ADVISORY_MILESTONE } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { formatSnapshotTimestamp } from '~/utils/dates'
 import type { CensusSnapshot } from '../../census/types'
 import {
@@ -38,7 +39,7 @@ const chartMeta = {
   },
 } satisfies ChartMeta
 
-const MILESTONES = [POST_QUANTUM_MILESTONE]
+const MILESTONES = [POST_QUANTUM_MILESTONE, BN254_ADVISORY_MILESTONE]
 
 interface Row {
   timestamp: number

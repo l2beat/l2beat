@@ -1,3 +1,4 @@
+import { LIQUID_STAKING_RISKS } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import type { ProjectDefiEntry } from '~/server/features/defi/project/getDefiProjectEntry'
 import { formatUsd } from '~/server/markdown/markdown'
@@ -10,7 +11,6 @@ import {
   getProjectMetrics,
   STAKED_ETH_SHARE_TOOLTIP,
 } from '../liquid-staking/liquidStakingMetrics'
-import { LIQUID_STAKING_RISKS } from '../liquid-staking/liquidStakingRisks'
 
 /**
  * The markdown alternate of the DeFi project page, from the entry the HTML

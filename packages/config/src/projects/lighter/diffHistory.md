@@ -1,3 +1,118 @@
+Generated with discovered.json: 0x8af57a2d8f464bd0d1b217aced7cbaedcc720827
+
+# Diff at Fri, 11 Dec 2026 11:32:49 GMT:
+
+- id: de4f0be2
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796379566
+- current timestamp: 1796982478
+
+## Description
+
+Lighter switched its proof wrapper from BN254 to BLS12-381: new ZkLighterVerifier and DesertVerifier (gnark Plonk over BLS12-381, verified with the EIP-2537 precompiles, new trusted setup with 20 contributions). ZkLighter and AdditionalZkLighter now reduce verifier inputs modulo the BLS12-381 scalar field and accept a new ECDSA public-key change request from L1CoreMessaging: https://disco.ethbeat.org/diff/eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F/eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A.
+
+## Watched changes
+
+```diff
+    contract Lighter (eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7) [lighter/ZkLighterWithCoreMessaging] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, keeps the priority queue (deposits are submitted here, all other L1 requests only through eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) and controls desert mode (escape hatch). Logic is split between two contracts because of code-size limits, many operations are delegated to AdditionalZKLighter.
+      sourceHashes.1:
+-        "0x1ee76354e1289060084fba1a560431820a1e56bab23959a9308ca827f21a27e8"
++        "0xed266f6f90c932a3ef30c02254717a0064d80c0c6c763292cde01e6e6e433b43"
+      values.$implementation.0:
+-        "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F"
++        "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A"
+      values.$implementation.1:
+-        "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6"
++        "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE"
+      values.$pastUpgrades.27:
++        ["2026-12-10T23:38:23.000Z","0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b",["eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A"]]
+      values.$upgradeCount:
+-        27
++        28
+      values.additionalZkLighter:
+-        "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6"
++        "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE"
+      values.desertVerifier:
+-        "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc"
++        "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C"
+      values.getTarget:
+-        "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F"
++        "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A"
+      implementationNames.eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F:
+-        "ZkLighter"
+      implementationNames.eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6:
+-        "AdditionalZkLighter"
+      implementationNames.eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A:
++        "ZkLighter"
+      implementationNames.eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE:
++        "AdditionalZkLighter"
+    }
+```
+
+```diff
+    contract UpgradeGatekeeper (eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.versionId:
+-        82
++        83
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      sourceHashes.1:
+-        "0x0cd18461515739d79d7bca801793c519d6694792a62ab67238f8d1bb5898d7d5"
++        "0x0e5232a8d6974689bb4e9fe23cb6f91cba762417d71d887f9badd7ac59bd85b4"
+      values.$implementation:
+-        "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"
++        "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"
+      values.$pastUpgrades.72:
++        ["2026-12-10T23:38:23.000Z","0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b",["eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"]]
+      values.$precompiles.0:
+-        "bn254Add"
+      values.$precompiles.1:
+-        "bn254Mul"
++        "bls12G1Msm"
+      values.$precompiles.2:
+-        "bn254Pairing"
++        "bls12PairingCheck"
+      values.$upgradeCount:
+-        72
++        73
+      values.getTarget:
+-        "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"
++        "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"
+      implementationNames.eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B:
+-        "ZkLighterVerifier"
+      implementationNames.eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C:
++        "ZkLighterVerifier"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DesertVerifier (eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc) [N/A]
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    contract DesertVerifier (eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C) [N/A]
+    +++ description: Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).
+```
+
+## Source code changes
+
+```diff
+.../{.flat@1796379566 => .flat}/DesertVerifier.sol | 833 ++++++++++-----------
+ .../Lighter/AdditionalZkLighter.2.sol              |  28 +-
+ .../Lighter/ZkLighter.1.sol                        |  34 +-
+ .../ZkLighterVerifier/ZkLighterVerifier.sol        | 822 ++++++++++----------
+ 4 files changed, 817 insertions(+), 900 deletions(-)
+```
+
 Generated with discovered.json: 0x55772c1da31a796270ecc099783926a08fd690f3
 
 # Diff at Mon, 07 Dec 2026 10:11:09 GMT:

@@ -4,6 +4,7 @@ import { MainPageHeader } from '~/components/MainPageHeader'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
 import type { CensusSnapshot } from './census/types'
 import { ArticleCard, ArticleHeader } from './components/Article'
@@ -25,6 +26,9 @@ interface Props extends AppLayoutProps {
   census: CensusSnapshot
   dashboard: PostQuantumPageData
   tvsChartRange: ChartRange
+  bn254Tracker: Bn254Tracker | undefined
+  /** The BN254 flows page's default range, for the flows strip's line. */
+  bn254Range: ChartRange
   queryState: DehydratedState
   projectPreviews: Record<string, InternalProjectPreview>
 }
@@ -37,6 +41,8 @@ export function PqaiPage({
   census,
   dashboard,
   tvsChartRange,
+  bn254Tracker,
+  bn254Range,
   queryState,
   projectPreviews,
   ...props
@@ -53,6 +59,8 @@ export function PqaiPage({
               data={dashboard}
               census={census}
               tvsChartRange={tvsChartRange}
+              bn254Tracker={bn254Tracker}
+              bn254Range={bn254Range}
             />
             <ProjectPreviewsProvider previews={projectPreviews}>
               <ArticleCard

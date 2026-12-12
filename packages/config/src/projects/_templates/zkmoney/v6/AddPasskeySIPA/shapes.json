@@ -4,5 +4,11 @@
     "address": "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4",
     "chain": "ethereum",
     "blockNumber": 26405958
+  },
+  "AddPasskeySIPA_2": {
+    "hash": "0x19f4a454582348e9c03edb785d0bf63d9c32d3a0526afbe32b1255d48f0b9958",
+    "address": "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b",
+    "chain": "ethereum",
+    "blockNumber": 26598746
   }
 }

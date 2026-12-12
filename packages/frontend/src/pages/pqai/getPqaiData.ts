@@ -1,11 +1,13 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { getPostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { getBn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
 import type { Manifest } from '~/utils/Manifest'
 import { optionToRange } from '~/utils/range/range'
+import { getAdvisoryWindowRange } from '../privacy/bn254-flows/getBn254FlowsData'
 import { getCensus } from './census/getCensus'
 import { getProjectPreviews } from './content/getProjectPreviews'
 import { POST_QUANTUM_TVS_CHART_RANGE_ARGS } from './dashboard/postQuantumConstants'
@@ -58,13 +60,35 @@ export async function getPqaiData(
 async function getDashboard() {
   const helpers = getSsrHelpers()
   const tvsChartRange = optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS)
-  const [dashboard] = await Promise.all([
+  const bn254Range = getAdvisoryWindowRange()
+  const [dashboard, bn254Tracker] = await Promise.all([
     getPostQuantumPageData(),
+    // The BN254 flows page has the full picture, so the dashboard can do
+    // without its strip when the data cannot be read.
+    getBn254Tracker()
+      .then(async (tracker) => {
+        // The strip's line: the flows page's value-secured query.
+        await helpers.queryClient.prefetchQuery(
+          helpers.trpc.tvs.chartByProjects.queryOptions({
+            projectIds: tracker.protocols.map((p) => p.id).sort(),
+            range: bn254Range,
+            forSummary: false,
+          }),
+        )
+        return tracker
+      })
+      .catch(() => undefined),
     helpers.queryClient.prefetchQuery(
       helpers.trpc.tvs.postQuantumChart.queryOptions({
         range: tvsChartRange,
       }),
     ),
   ])
-  return { dashboard, tvsChartRange, queryState: helpers.dehydrate() }
+  return {
+    dashboard,
+    tvsChartRange,
+    bn254Tracker,
+    bn254Range,
+    queryState: helpers.dehydrate(),
+  }
 }

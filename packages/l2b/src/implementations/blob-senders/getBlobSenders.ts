@@ -131,7 +131,7 @@ export async function getBlobSenders(
 }
 
 // Topic-tracked projects are matched by the events their blob txs emit, so
-// the logs for those topics are fetched once for the whole range (RpcClient
+// the logs for those topics are fetched once for the whole range (the client
 // splits it only if the provider reports a range limit). Configured topics
 // are event signatures, hence the topic0 filter.
 async function getTrackedTopicsByTx(
@@ -145,7 +145,7 @@ async function getTrackedTopicsByTx(
   if (topics.length === 0) {
     return { topicsByTx, topicsChecked: true }
   }
-  const rpc = new RpcClient({
+  const rpc = RpcClient.create({
     url: rpcUrl,
     chain: 'ethereum',
     http: new HttpClient(),

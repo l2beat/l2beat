@@ -375,8 +375,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_6KjdoNq4WWiQ8Z7BZ9x3sxNRD1px',
-      checked: '2026-12-02',
+      build: 'dpl_Es6ksr6cYA2kzPJm9pRLYUfiH1m4',
+      checked: '2026-12-10',
       checkedApps: [
         {
           name: 'Zerion',

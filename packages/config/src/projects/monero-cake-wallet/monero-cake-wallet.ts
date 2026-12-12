@@ -81,7 +81,7 @@ export const moneroCakeWallet: BaseProject = {
             "Routes every swap through Unstoppable's own server, which records each leg's payout and refund addresses and deposit transaction hash.",
           fix: 'Request quotes and create orders with each swap service directly.',
           source:
-            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/d6661c8d0dc02d259767f58b7cd73cabb877da18/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
+            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
         },
         {
           name: 'Coin Wallet',
@@ -90,7 +90,7 @@ export const moneroCakeWallet: BaseProject = {
             "Creates every swap on Coin Wallet's server, signed by the wallet's device key, so Coin Wallet can link the deposit and exit addresses.",
           fix: 'Create swap orders with each service directly, without the device key.',
           source:
-            'https://github.com/CoinSpace/CoinSpace/blob/d2dff4227d37e33d22856b57e9e50bf8689d8f34/web/src/lib/exchanges/BaseExchange.js#L167-L181',
+            'https://github.com/CoinSpace/CoinSpace/blob/360dd36d5712e48af97a8dd7d758b567bf76bc18/web/src/lib/exchanges/BaseExchange.js#L168-L182',
         },
         {
           name: 'Stack Wallet',

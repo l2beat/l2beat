@@ -1,4 +1,4 @@
-import { formatCurrency } from '@l2beat/shared-pure'
+import { formatCurrency, formatInteger } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import {
   POST_QUANTUM_BN254_ADVISORY,
@@ -11,6 +11,12 @@ import {
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
   POST_QUANTUM_TVS_CHART_RANGE_ARGS,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
+import {
+  BN254_ADVISORY,
+  BN254_FLOWS_PATH,
+} from '~/pages/privacy/bn254-flows/bn254Advisory'
+import { getFreshnessNote } from '~/pages/privacy/bn254-flows/bn254FlowsCopy'
+import { formatNetFlowMarkdown } from '~/pages/privacy/bn254-flows/renderBn254FlowsMarkdown'
 import { getPostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import {
   getPrimitives,
@@ -19,6 +25,7 @@ import {
   type PostQuantumProjects,
 } from '~/server/features/post-quantum/getPostQuantumProjects'
 import type { PostQuantumTvsChartData } from '~/server/features/post-quantum/getPostQuantumTvsChart'
+import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { formatTimestamp } from '~/utils/dates'
 
 const KIND_LABELS: Record<PostQuantumContractKind, string> = {
@@ -35,6 +42,8 @@ export function renderPostQuantumMarkdown(
   tvsChart: PostQuantumTvsChartData,
   /** The activity chart as markdown, placed ahead of the project lists. */
   activity: string,
+  /** The BN254 privacy protocols' flows; absent when they cannot be read. */
+  bn254Tracker: Bn254Tracker | undefined,
 ): string {
   const summary = getPostQuantumSummary(projects)
   const total =
@@ -42,14 +51,24 @@ export function renderPostQuantumMarkdown(
     summary.contracts.upgradeable +
     summary.contracts.safe
 
-  const syncedPoints = tvsChart.chart.filter(
-    (point): point is [number, number] => point[1] !== null,
+  const syncedPoints = tvsChart.chart.flatMap(([timestamp, values]) =>
+    values ? [{ timestamp, values }] : [],
   )
-  const oldestTvs = syncedPoints.at(0)?.[1]
-  const newestPoint = syncedPoints.at(-1)
-  const tvsSummaryLine = newestPoint
-    ? formatAggregateTvsLine(newestPoint[1], oldestTvs, newestPoint[0])
-    : undefined
+  const oldestTvs = syncedPoints.at(0)
+  const newestTvs = syncedPoints.at(-1)
+  const tvsLines = newestTvs
+    ? [
+        formatAggregateTvsLine(
+          sumValues(newestTvs.values),
+          oldestTvs && sumValues(oldestTvs.values),
+          newestTvs.timestamp,
+        ),
+        ...tvsChart.series.map(
+          (series) =>
+            `  - ${series.name}: ${formatCurrency(newestTvs.values[series.id] ?? 0, 'usd')}`,
+        ),
+      ]
+    : []
 
   const lines: string[] = [
     '## PQ smart contract readiness',
@@ -60,7 +79,7 @@ export function renderPostQuantumMarkdown(
     '',
     '### Totals',
     '',
-    ...(tvsSummaryLine ? [tvsSummaryLine] : []),
+    ...tvsLines,
     `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
     `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
@@ -83,6 +102,10 @@ export function renderPostQuantumMarkdown(
 
   lines.push('', activity)
 
+  if (bn254Tracker) {
+    lines.push('', ...renderBn254Flows(bn254Tracker))
+  }
+
   if (projects.migrated.length > 0) {
     lines.push('', '### Migrated projects', '')
     for (const project of projects.migrated) {
@@ -101,7 +124,7 @@ export function renderPostQuantumMarkdown(
         '',
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
         '',
-        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : formatCurrency(project.tvsUsd, 'usd')}`,
+        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : `${formatCurrency(project.tvsUsd, 'usd')}${project.tvsChange7d === undefined ? '' : ` (${formatSignedPercent(project.tvsChange7d)} / 7d)`}`}`,
         '',
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         '',
@@ -128,7 +151,29 @@ function formatAggregateTvsLine(
     oldestUsd !== undefined && oldestUsd > 0
       ? `, ${formatSignedPercent(latestUsd / oldestUsd - 1)} / ${POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}`
       : ''
-  return `- Value secured (affected projects): ${formatCurrency(latestUsd, 'usd')} (shared value counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending.`
+  return `- Value secured (affected projects): ${formatCurrency(latestUsd, 'usd')} (shared value counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending. By type:`
+}
+
+/** In brief: the BN254 flows page has every protocol and the charts. */
+function renderBn254Flows(tracker: Bn254Tracker): string[] {
+  const { valueSecured, flows } = tracker.totals
+  const awaiting = 'awaiting data'
+  return [
+    '### BN254 privacy protocols since the advisory',
+    '',
+    `Deposits and withdrawals of the ${tracker.protocols.length} privacy protocols that verify BN254 proofs, since the ${BN254_ADVISORY.publisher} advisory of ${formatTimestamp(BN254_ADVISORY.timestamp, { mode: 'datetime' })}. Every protocol, the charts and each flow: ${PRODUCTION_ORIGIN}${BN254_FLOWS_PATH}.md`,
+    '',
+    `- Value secured: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
+    `- Net flow: ${flows ? formatNetFlowMarkdown(flows) : awaiting}`,
+    `- Withdrawn: ${flows ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals` : awaiting}`,
+    `- Deposited: ${flows ? `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits` : awaiting}`,
+    '',
+    getFreshnessNote(tracker),
+  ]
+}
+
+function sumValues(values: Record<string, number>): number {
+  return Object.values(values).reduce((a, b) => a + b, 0)
 }
 
 function formatSignedPercent(ratio: number): string {

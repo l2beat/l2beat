@@ -273,16 +273,16 @@ export const railgun: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'RailOxide-v0.3.0-rc.2-x86_64.flatpak',
-          hash: 'c174d43b0aca21e46ca505b48715fd9e58796acee89af0ac5dd6fd4e6a49a4bb',
+          file: 'RailOxide-v0.3.0-rc.3-x86_64.flatpak',
+          hash: 'd24b3216c6ba7a76a8bf4fcf29536bcfa0d6e890672e31f6fa1a484e7844024c',
         },
         rebuild:
-          'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/.github/workflows/flatpak-release.yml',
+          'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/.github/workflows/flatpak-release.yml',
       },
-      version: '0.3.0-rc.2',
+      version: '0.3.0-rc.3',
       source: {
         repository: 'https://github.com/triamazikamno/railoxide',
-        commit: 'd9e244c059d01fb52c21b878cb596971f8c1208c',
+        commit: 'ef96f15b6d288c17643dc541179f44bf2cf6bb47',
       },
       checkedApps: [
         {
@@ -329,12 +329,12 @@ export const railgun: BaseProject = {
             'Unshields only through its own paymaster contract, which marks each unshield onchain as made with this app, among few others.',
           fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L341-L357',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L342-L358',
         },
       ],
     },
     trackedOn: ['ethereum'],
-    // Chains RailOxide v0.3.0-rc.2 serves (railgun-rust crates/core/src/deployment.rs).
+    // Chains RailOxide v0.3.0-rc.3 serves (railgun-rust crates/core/src/deployment.rs).
     runsOn: [
       ProjectId('arbitrum'),
       ProjectId('base'),
