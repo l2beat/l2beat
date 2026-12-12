@@ -44,7 +44,9 @@ import { LiquidStakingSnapshotRepository } from './repositories/LiquidStakingSna
 import { LiveActivityBlockRepository } from './repositories/LiveActivityBlockRepository'
 import { LiveBlobBatchRepository } from './repositories/LiveBlobBatchRepository'
 import { LiveBlockRepository } from './repositories/LiveBlockRepository'
+import { LiveChainHeadRepository } from './repositories/LiveChainHeadRepository'
 import { LivenessRepository } from './repositories/LivenessRepository'
+import { LivePrivacyRepository } from './repositories/LivePrivacyRepository'
 import { NotificationsRepository } from './repositories/NotificationsRepository'
 import { PrivacyAnonymitySetEventRepository } from './repositories/PrivacyAnonymitySetEventRepository'
 import { PrivacyBlockTimestampRepository } from './repositories/PrivacyBlockTimestampRepository'
@@ -84,6 +86,8 @@ export function createDatabase(
     activity: new ActivityRepository(db),
     hourlyActivity: new HourlyActivityRepository(db),
     liveActivityBlock: new LiveActivityBlockRepository(db),
+    liveChainHead: new LiveChainHeadRepository(db),
+    livePrivacy: new LivePrivacyRepository(db),
     // #endregion
 
     // #region Interop
