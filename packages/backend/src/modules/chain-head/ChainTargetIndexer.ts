@@ -161,11 +161,12 @@ export class ChainTargetIndexer extends RootIndexer {
         if (!evidence) continue
         compare = evidence
       }
+      // An active reader's only evidence below the tip may itself be expired.
       if (
         !needEvidence &&
         anchor !== root &&
         compare.number < number &&
-        !retained(compare, buffers)
+        !retained(anchor, buffers)
       )
         continue
       if (await observed.contains(compare)) {

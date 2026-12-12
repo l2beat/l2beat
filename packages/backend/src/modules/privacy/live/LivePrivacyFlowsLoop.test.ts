@@ -580,6 +580,29 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
   })
 
+  it('checks expired fork evidence for an active reader even when the RPC lags the root', async () => {
+    await createLoop({ logs: [] }).observe(1005, 'h1005')
+    // Privacy last ran on another branch. Only its earlier range has expired.
+    for (const number of [1000, 1007]) {
+      await db.livePrivacy.append(
+        {
+          number,
+          hash: 'old' + number,
+          parentHash: 'old' + (number - 1),
+          timestamp: HOUR + (number - 1001) * 12,
+          windowFrom: FROM,
+        },
+        [],
+      )
+    }
+    time.setSystemTime((NOW + 12 * UnixTime.HOUR) * 1000)
+
+    const restarted = createLoop({ logs: [] })
+    expect(await restarted.observe(1004, 'h1004')).toEqual(0)
+    expect(await db.livePrivacy.checkpoint()).toEqual(undefined)
+    expect((await db.liveChainHead.find('ethereum'))?.hash).toEqual('h1004')
+  })
+
   for (const expired of [false, true]) {
     it(
       expired
