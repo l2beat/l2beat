@@ -49,60 +49,80 @@ export function PostQuantumBn254Flows({
   range: ChartRange
 }) {
   const { valueSecured, flows } = tracker.totals
+  const details = (className: string) => (
+    <a
+      href={BN254_FLOWS_PATH}
+      className={cn(
+        'flex shrink-0 items-center gap-1 whitespace-nowrap font-medium text-label-value-14 text-link hover:underline',
+        className,
+      )}
+    >
+      Details
+      <ArrowRightIcon className="size-3 fill-current" />
+    </a>
+  )
   return (
-    <div className="grid grid-cols-2 items-center gap-x-6 gap-y-4 md:grid-cols-4 lg:flex lg:gap-6">
-      <div className="col-span-full flex flex-col gap-1 lg:w-44 lg:shrink-0">
-        <span className={cn(LABEL, 'flex items-center gap-1')}>
-          BN254 privacy flows
-          <Tooltip>
-            <TooltipTrigger
-              aria-label="About these figures"
-              className="inline-flex"
-            >
-              <InfoIcon variant="blue" className="size-3" />
-            </TooltipTrigger>
-            <TooltipContent className="max-w-[300px]">
-              {getFreshnessNote(tracker)}
-            </TooltipContent>
-          </Tooltip>
-        </span>
-        <span className="text-label-value-13 text-secondary">
-          {tracker.protocols.length} privacy protocols, since the{' '}
-          {formatTimestamp(BN254_ADVISORY.timestamp)} advisory
-        </span>
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
+      {/* On phones the link sits opposite the title, as on the chart cards. */}
+      <div className="flex items-start justify-between gap-4 lg:w-44 lg:shrink-0">
+        <div className="flex flex-col gap-1">
+          <span className={cn(LABEL, 'flex items-center gap-1')}>
+            BN254 privacy flows
+            <Tooltip>
+              <TooltipTrigger
+                aria-label="About these figures"
+                className="inline-flex"
+              >
+                <InfoIcon variant="blue" className="size-3" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[300px]">
+                {getFreshnessNote(tracker)}
+              </TooltipContent>
+            </Tooltip>
+          </span>
+          <span className="text-label-value-13 text-secondary">
+            {tracker.protocols.length} privacy protocols, since the{' '}
+            {formatTimestamp(BN254_ADVISORY.timestamp)} advisory
+          </span>
+        </div>
+        {details('lg:hidden')}
       </div>
       <VerticalSeparator className="h-10 max-lg:hidden" />
-      <Figure label="Value secured">
-        {valueSecured !== undefined ? formatUsd(valueSecured) : undefined}
-      </Figure>
-      <div className="col-span-full min-w-0 lg:min-w-24 lg:flex-1">
-        <ValueLine tracker={tracker} range={range} />
+      <div className="flex min-w-0 items-center gap-6 lg:flex-1">
+        <Figure label="Value secured">
+          {valueSecured !== undefined ? formatUsd(valueSecured) : undefined}
+        </Figure>
+        <div className="min-w-0 flex-1">
+          <ValueLine tracker={tracker} range={range} />
+        </div>
       </div>
       <VerticalSeparator className="h-10 max-lg:hidden" />
-      <Figure label="Net flow" tooltip={NET_FLOW_DESCRIPTION}>
-        {flows && <NetFlow flows={flows} />}
-      </Figure>
-      <Figure
-        label="Withdrawn"
-        tooltip={FLOWS_TOOLTIP}
-        note={flows && `${formatCount(flows.withdrawalsCount)} withdrawals`}
-      >
-        {flows && formatUsd(flows.withdrawalsUsd)}
-      </Figure>
-      <Figure
-        label="Deposited"
-        tooltip={FLOWS_TOOLTIP}
-        note={flows && `${formatCount(flows.depositsCount)} deposits`}
-      >
-        {flows && formatUsd(flows.depositsUsd)}
-      </Figure>
-      <a
-        href={BN254_FLOWS_PATH}
-        className="flex shrink-0 items-center gap-1 whitespace-nowrap font-medium text-label-value-14 text-link hover:underline max-lg:col-span-full"
-      >
-        Details
-        <ArrowRightIcon className="size-3 fill-current" />
-      </a>
+      <div className="grid grid-cols-3 gap-4 max-lg:border-divider max-lg:border-t max-lg:pt-4 lg:flex lg:gap-6">
+        <Figure label="Net flow" tooltip={NET_FLOW_DESCRIPTION}>
+          {flows && <NetFlow flows={flows} />}
+        </Figure>
+        <Figure
+          label="Withdrawn"
+          tooltip={
+            flows
+              ? `${formatCount(flows.withdrawalsCount)} withdrawals. ${FLOWS_TOOLTIP}`
+              : FLOWS_TOOLTIP
+          }
+        >
+          {flows && formatUsd(flows.withdrawalsUsd)}
+        </Figure>
+        <Figure
+          label="Deposited"
+          tooltip={
+            flows
+              ? `${formatCount(flows.depositsCount)} deposits. ${FLOWS_TOOLTIP}`
+              : FLOWS_TOOLTIP
+          }
+        >
+          {flows && formatUsd(flows.depositsUsd)}
+        </Figure>
+      </div>
+      {details('max-lg:hidden')}
     </div>
   )
 }
@@ -163,12 +183,10 @@ function ValueLine({
 function Figure({
   label,
   tooltip,
-  note,
   children,
 }: {
   label: string
   tooltip?: string
-  note?: string
   children: ReactNode
 }) {
   return (
@@ -191,9 +209,6 @@ function Figure({
       ) : (
         <span className="font-medium text-label-value-14">{AWAITING_DATA}</span>
       )}
-      <span className="h-4 font-medium text-label-value-12 text-primary">
-        {note}
-      </span>
     </div>
   )
 }

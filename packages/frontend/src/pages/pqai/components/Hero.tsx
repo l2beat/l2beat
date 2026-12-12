@@ -40,7 +40,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           </p>
         }
       />
-      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Stat
           value={formatShare(transactions.withPreQuantum, transactions.total)}
           label="of transactions verify elliptic curves or RSA in the EVM"
@@ -60,7 +60,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
           label="target date to finalize Hegotá’s scope"
           detail="no mainnet date yet"
           href="#core-development"
-          className="max-lg:col-span-2"
+          className="sm:max-lg:col-span-2"
         />
       </div>
     </div>

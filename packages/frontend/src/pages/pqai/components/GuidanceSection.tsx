@@ -13,7 +13,10 @@ import { InlineProse } from './InlineProse'
 import { SourceLinks } from './SourceLinks'
 
 const ACCOUNT_COLUMNS = 'grid-cols-1 md:grid-cols-[180px_1fr_1fr]'
-const APP_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[1fr_150px_1fr]'
+// On phones the count's caption wraps in a capped column, so the pattern's
+// name keeps most of the row.
+const APP_COLUMNS =
+  'grid-cols-[minmax(0,1fr)_minmax(0,7.5rem)] md:grid-cols-[1fr_150px_1fr]'
 
 export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
   return (
@@ -176,7 +179,9 @@ function ProjectCount({ value, detail }: { value: number; detail: string }) {
       <span className="block font-semibold text-label-value-16 tabular-nums">
         {formatCountOf(value, 'project')}
       </span>
-      <span className="block text-label-value-12 text-secondary">{detail}</span>
+      <span className="block text-balance text-label-value-12 text-secondary">
+        {detail}
+      </span>
     </span>
   )
 }

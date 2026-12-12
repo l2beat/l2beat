@@ -83,35 +83,48 @@ export function PostQuantumTvsChart({
       <ChartCardHeader
         title="Value secured"
         // The switch already names the type shown.
-        subtitle="affected projects"
-        accessory={
-          <>
-            {categories.length > 1 && (
-              <RadioGroup
-                name="postQuantumTvsScope"
-                aria-label="Break value secured down by"
-                // As tall as the title, so the header matches the card beside it.
-                className="-my-1"
-                value={scope}
-                onValueChange={(value) => setScope(value as Scope)}
-              >
-                <RadioGroupItem value="all">All</RadioGroupItem>
-                {categories.map((category) => (
-                  <RadioGroupItem key={category} value={category}>
-                    {POST_QUANTUM_CATEGORY_LABELS[category]}
-                  </RadioGroupItem>
-                ))}
-              </RadioGroup>
-            )}
+        subtitle={
+          <span className="inline-flex items-center gap-1">
+            affected projects
             <Tooltip>
-              <TooltipTrigger aria-label="About this chart">
-                <InfoIcon className="size-4 fill-link" />
+              <TooltipTrigger
+                aria-label="About this chart"
+                className="inline-flex"
+              >
+                <InfoIcon className="size-3.5 fill-link" />
               </TooltipTrigger>
-              <TooltipContent className="max-w-[300px]">
+              <TooltipContent className="max-w-[300px] whitespace-normal">
                 {POST_QUANTUM_TVS_DISCLAIMER}
               </TooltipContent>
             </Tooltip>
-          </>
+          </span>
+        }
+        subtitleBelowOnMobile
+        accessory={
+          categories.length > 1 && (
+            <RadioGroup
+              name="postQuantumTvsScope"
+              aria-label="Break value secured down by"
+              // As tall as the title, so the header matches the card beside it.
+              // Tighter on phones, to fit beside the title.
+              className="-my-1 max-md:gap-0.5"
+              value={scope}
+              onValueChange={(value) => setScope(value as Scope)}
+            >
+              <RadioGroupItem value="all" className="max-md:px-1.5">
+                All
+              </RadioGroupItem>
+              {categories.map((category) => (
+                <RadioGroupItem
+                  key={category}
+                  value={category}
+                  className="max-md:px-1.5"
+                >
+                  {POST_QUANTUM_CATEGORY_LABELS[category]}
+                </RadioGroupItem>
+              ))}
+            </RadioGroup>
+          )
         }
         value={newest !== undefined ? formatCurrency(newest, 'usd') : undefined}
         change={
