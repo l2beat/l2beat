@@ -124,7 +124,7 @@ export function renderPostQuantumMarkdown(
         '',
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
         '',
-        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : formatCurrency(project.tvsUsd, 'usd')}`,
+        `TVS: ${project.tvsUsd === undefined ? 'not tracked' : `${formatCurrency(project.tvsUsd, 'usd')}${project.tvsChange7d === undefined ? '' : ` (${formatSignedPercent(project.tvsChange7d)} / 7d)`}`}`,
         '',
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         '',

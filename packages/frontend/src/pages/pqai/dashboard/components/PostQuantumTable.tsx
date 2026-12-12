@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import { CustomLink } from '~/components/link/CustomLink'
+import { PercentChange } from '~/components/PercentChange'
 import { BasicTable } from '~/components/table/BasicTable'
 import { ProjectNameCell } from '~/components/table/cells/ProjectNameCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
@@ -71,6 +72,24 @@ const columns = [
     header: 'TVS',
     meta: { align: 'right' },
     cell: (ctx) => <TvsCell tvsUsd={ctx.row.original.tvsUsd} />,
+  }),
+  columnHelper.display({
+    id: 'tvsChange7d',
+    header: '7D',
+    meta: {
+      align: 'right',
+      tooltip: 'Change in value secured over the last 7 days.',
+    },
+    cell: (ctx) =>
+      ctx.row.original.tvsChange7d === undefined ? (
+        <NoDataBadge />
+      ) : (
+        <PercentChange
+          value={ctx.row.original.tvsChange7d}
+          period="7D"
+          className="font-medium"
+        />
+      ),
   }),
   columnHelper.display({
     id: 'cryptography',
