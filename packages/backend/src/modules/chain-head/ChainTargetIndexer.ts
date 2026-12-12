@@ -2,13 +2,14 @@ import { randomUUID } from 'node:crypto'
 import type { Logger } from '@l2beat/backend-tools'
 import type { Database, LiveChainHeadRecord } from '@l2beat/database'
 import type { IRpcClient } from '@l2beat/shared'
-import { assert } from '@l2beat/shared-pure'
+import { assert, type UnixTime } from '@l2beat/shared-pure'
 import { withCoreFeatureRpcMetricsContext } from '../../tools/coreFeatureRpcMetrics'
 import { RootIndexer } from '../../tools/uif/indexers/RootIndexer'
 import { Retries } from '../../tools/uif/Retries'
 import { ChainHead, type Header } from './ChainHead'
 
 export interface LiveBuffer {
+  retainedFrom(): UnixTime
   checkpoint(): Promise<Header | undefined>
   // Only a contiguous block store can help locate the fork point.
   stored?(number: number): Promise<Header | undefined>
@@ -86,9 +87,26 @@ export class ChainTargetIndexer extends RootIndexer {
     const number = await rpc.getLatestBlockNumber()
     const tip = await rpc.getBlock(number, false)
     assert(tip.number === number, 'Invalid block number in response')
-    const observed = new ChainHead(tip, rpc, previous?.revision ?? randomUUID())
+    // If every reader would start fresh, fence old writes instead of
+    // proving a path back through an arbitrarily long outage.
+    const expired =
+      previous &&
+      previous.number < number &&
+      this.buffers.every((buffer) => previous.timestamp < buffer.retainedFrom())
+    const observed = new ChainHead(
+      tip,
+      rpc,
+      expired ? randomUUID() : (previous?.revision ?? randomUUID()),
+    )
 
-    const anchors = await this.getAnchors(previous)
+    const anchors = await this.getAnchors(
+      expired ? undefined : previous,
+      number,
+    )
+    const oldest = Math.min(
+      number,
+      ...anchors.map(({ anchor }) => anchor.number),
+    )
     const verified = new Map<LiveBuffer, number>()
     let forked = false
     let behind = false
@@ -121,6 +139,9 @@ export class ChainTargetIndexer extends RootIndexer {
         compare = at
       }
       if (await observed.contains(compare)) {
+        if (this.head && compare.hash === this.head.tip.hash) {
+          observed.inheritAncestry(this.head, oldest)
+        }
         for (const buffer of buffers) verified.set(buffer, compare.number)
         continue
       }
@@ -174,7 +195,7 @@ export class ChainTargetIndexer extends RootIndexer {
     }
     this.idle =
       this.head?.tip.hash === tip.hash ? Math.min(this.idle + 1, 6) : 0
-    if (switched || forked) this.recent.clear()
+    if (switched || forked || expired) this.recent.clear()
     this.recent.set(number - 1, tip.parentHash)
     this.recent.set(number, tip.hash)
     for (const height of this.recent.keys()) {
@@ -191,7 +212,7 @@ export class ChainTargetIndexer extends RootIndexer {
   /** The persisted head and sparse readers can share a contiguous history
    * only with a reader that committed the same block. A re-enabled project
    * may have followed a different branch while it was last running. */
-  private async getAnchors(previous: Header | undefined) {
+  private async getAnchors(previous: Header | undefined, number: number) {
     const anchors = new Map<string, { anchor: Header; buffers: LiveBuffer[] }>()
     if (previous) anchors.set(previous.hash, { anchor: previous, buffers: [] })
     const checkpoints = await Promise.all(
@@ -201,18 +222,22 @@ export class ChainTargetIndexer extends RootIndexer {
       })),
     )
     for (const { buffer, anchor } of checkpoints) {
-      if (!anchor) continue
+      if (
+        !anchor ||
+        (anchor.number < number && anchor.timestamp < buffer.retainedFrom())
+      )
+        continue
       const group = anchors.get(anchor.hash) ?? { anchor, buffers: [] }
       group.buffers.push(buffer)
       anchors.set(anchor.hash, group)
     }
-    return anchors.values()
+    return [...anchors.values()]
   }
 
   private async stored(buffers: LiveBuffer[], number: number) {
     for (const buffer of buffers) {
       const block = await buffer.stored?.(number)
-      if (block) return block
+      if (block && block.timestamp >= buffer.retainedFrom()) return block
     }
   }
 }

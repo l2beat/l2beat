@@ -133,6 +133,7 @@ describeDatabase(LiveActivity.name, (db) => {
     await current.read(100)
     const rewind = mockFn(async (_height: number) => {})
     current.target.register({
+      retainedFrom: () => 0,
       checkpoint: async () => ({ ...current.block(100), hash: 'abandoned' }),
       rewind,
     })
@@ -168,6 +169,49 @@ describeDatabase(LiveActivity.name, (db) => {
     expect((await rows()).map((b) => b.number)).toEqual([100])
   })
 
+  it('reuses verified links while a reader stalls, including across head advances', async () => {
+    const { read, target, rpc, reorg, rows } = await setup(db)
+    await read(100)
+    rpc.getLatestBlockNumber.resolvesTo(3700)
+    await target.poll()
+    const count = () =>
+      rpc.getBlockHeaders.calls.flatMap((c) => c.args[0]).length
+    expect(count()).toEqual(3599)
+    await target.poll()
+    expect(count()).toEqual(3599)
+    rpc.getLatestBlockNumber.resolvesTo(3703)
+    await target.poll()
+    expect(count()).toEqual(3601)
+    // An extension on a different branch cannot use the old proof.
+    reorg(100)
+    rpc.getLatestBlockNumber.resolvesTo(3704)
+    expect(await target.poll()).toEqual(0)
+    expect(await rows()).toEqual([])
+  })
+
+  it('fences expired roots on a cold poll without downloading discarded history', async () => {
+    const first = await setup(db)
+    const expired = {
+      ...first.block(1),
+      timestamp: UnixTime.now() - UnixTime.DAY,
+    }
+    first.rpc.getBlock.resolvesToOnce(expired)
+    first.rpc.getBlockWithTransactions.resolvesToOnce(expired)
+    await first.read(1)
+    const old = first.target.current()
+    await db.liveActivityBlock.deleteByProject(projectId)
+
+    const { target, rpc, block } = await setup(db)
+    rpc.getLatestBlockNumber.resolvesTo(345601)
+    rpc.getBlock.resolvesTo({ ...block(345601), timestamp: UnixTime.now() })
+    rpc.getBlockHeaders.rejectsWith(new Error('unexpected history download'))
+    expect(await target.poll()).toEqual(345601)
+    expect(rpc.getBlockHeaders).not.toHaveBeenCalled()
+    await expect(first.target.commit(old, async () => {})).toBeRejectedWith(
+      'Chain revision changed',
+    )
+  })
+
   it('does not backfill an expired buffer', async () => {
     const { block, rpc, read, rows } = await setup(db)
     const expired = {
@@ -178,6 +222,7 @@ describeDatabase(LiveActivity.name, (db) => {
     rpc.getBlockWithTransactions.resolvesToOnce(expired)
     await read(1)
     await read(99)
+    expect(rpc.getBlockHeaders).not.toHaveBeenCalled()
     expect((await rows()).at(-1)?.number).toEqual(99)
     expect(rpc.getBlockWithTransactions.calls.map((c) => c.args[0])).toEqual([
       1, 99,
@@ -229,7 +274,11 @@ describeDatabase(LiveActivity.name, (db) => {
     const { read, target, reorg, rpc, block, rows } = await setup(db)
     await read(98)
     const rewind = mockFn(async (_height: number) => {})
-    target.register({ checkpoint: async () => block(97), rewind })
+    target.register({
+      retainedFrom: () => 0,
+      checkpoint: async () => block(97),
+      rewind,
+    })
     rpc.getLatestBlockNumber.resolvesTo(101)
     await target.poll()
     const old = target.current()
@@ -315,6 +364,7 @@ describeDatabase(LiveActivity.name, (db) => {
     await read(100)
     const original = target.current()
     target.register({
+      retainedFrom: () => 0,
       checkpoint: async () => undefined,
       rewind: async () => {
         throw new Error('failed cleanup')

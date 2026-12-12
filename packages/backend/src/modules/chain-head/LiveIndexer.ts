@@ -1,5 +1,5 @@
 import type { Logger } from '@l2beat/backend-tools'
-import { assert } from '@l2beat/shared-pure'
+import { assert, type UnixTime } from '@l2beat/shared-pure'
 import { withCoreFeatureRpcMetricsContext } from '../../tools/coreFeatureRpcMetrics'
 import { ChildIndexer } from '../../tools/uif/indexers/ChildIndexer'
 import type { ChainHead, Header } from './ChainHead'
@@ -47,6 +47,7 @@ export abstract class LiveIndexer extends ChildIndexer implements LiveBuffer {
     )
   }
 
+  abstract retainedFrom(): UnixTime
   abstract checkpoint(): Promise<Header | undefined>
   abstract rewind(height: number): Promise<void>
   protected abstract sync(head: ChainHead, to: number): Promise<number>

@@ -28,6 +28,21 @@ export class ChainHead {
     this.ancestors.set(tip.number - 1, tip.parentHash)
   }
 
+  /** Inherit only the part still needed by lagging readers, and only
+   * after the new tip has proven the link to the previous observation. */
+  inheritAncestry(previous: ChainHead, from: number) {
+    if (
+      previous.revision !== this.revision ||
+      this.ancestors.get(previous.tip.number) !== previous.tip.hash
+    )
+      return
+    for (let n = previous.tip.number - 1; n >= from; n--) {
+      const hash = previous.ancestors.get(n)
+      if (hash === undefined) break
+      this.ancestors.set(n, hash)
+    }
+  }
+
   async getBlock(number: number): Promise<EVMBlockWithTransactions> {
     assert(number <= this.tip.number, 'Block above chain head')
     const block = await this.rpc.getBlockWithTransactions(number)

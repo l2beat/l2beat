@@ -60,12 +60,16 @@ export class LiveActivity extends LiveIndexer {
     })
   }
 
+  override retainedFrom() {
+    return UnixTime.now() - LIVE_BUFFER_SECONDS
+  }
+
   override async sync(head: ChainHead, to: number) {
     const { projectId, batchSize, counter, uopsAnalyzer } = this.$
     const tip = await this.checkpoint()
     if (tip && tip.number >= to) return to
 
-    const resume = tip && tip.timestamp >= UnixTime.now() - LIVE_BUFFER_SECONDS
+    const resume = tip && tip.timestamp >= this.retainedFrom()
     const next = resume ? tip.number + 1 : to
     const end = Math.min(next + batchSize - 1, to)
     const blocks = await head.getBlocks(next, end)
