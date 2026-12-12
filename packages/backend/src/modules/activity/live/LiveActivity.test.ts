@@ -149,6 +149,10 @@ describeDatabase(LiveActivity.name, (db) => {
     await read(151)
     expect((await rows()).map((b) => b.number)).toEqual([1, 2, 3, 4])
     expect(rpc.getBlock.calls.length - before < 24).toEqual(true)
+    // Each observed branch needs one path, even with multiple batches
+    // and a fork search. A verified link is never requested twice.
+    const probes = rpc.getBlockHeaders.calls.flatMap((c) => c.args[0])
+    expect(probes.length <= 2 * 150).toEqual(true)
     await read(151)
     expect((await rows()).at(-1)?.hash).toEqual('fork151')
   })
@@ -188,6 +192,54 @@ describeDatabase(LiveActivity.name, (db) => {
     expect((await rows()).map((b) => b.number)).toEqual([90])
     await read(95)
     expect((await rows()).map((b) => b.number)).toEqual(range(90, 96))
+  })
+
+  it('rejects a stale numbered root when the accepted tip has different ancestors', async () => {
+    const { read, target, reorg, rpc, block } = await setup(db)
+    await read(100)
+    const old = target.current()
+    const stale = block(100)
+    reorg(100)
+    rpc.getBlock.executes(async (n) => (n === 100 ? stale : block(Number(n))))
+    rpc.getLatestBlockNumber.resolvesTo(103)
+    await expect(target.poll()).toBeRejectedWith(
+      'Inconsistent fork observation',
+    )
+    expect((await db.liveChainHead.find(rpc.chain))?.hash).toEqual(old.tip.hash)
+  })
+
+  it('rejects an internally linked batch and numbered response from the same abandoned fork', async () => {
+    const { read, reader, target, reorg, rpc, block, rows } = await setup(db)
+    await read(98)
+    const stale = [block(99), block(100)]
+    reorg(99)
+    rpc.getLatestBlockNumber.resolvesTo(103)
+    await target.poll()
+    rpc.getBlockWithTransactions
+      .resolvesToOnce(stale[0])
+      .resolvesToOnce(stale[1])
+    rpc.getBlock.resolvesToOnce(stale[1])
+    await expect(reader.update(99, 100)).toBeRejectedWith(
+      'Batch ends on a different fork',
+    )
+    expect((await rows()).map((b) => b.hash)).toEqual(['h98'])
+  })
+
+  it('keeps each verified reader when only the persisted head forked', async () => {
+    const { read, target, reorg, rpc, block, rows } = await setup(db)
+    await read(98)
+    const rewind = mockFn(async (_height: number) => {})
+    target.register({ checkpoint: async () => block(97), rewind })
+    rpc.getLatestBlockNumber.resolvesTo(101)
+    await target.poll()
+    const old = target.current()
+    reorg(101)
+    expect(await target.poll()).toEqual(97)
+    expect((await rows()).map((b) => b.hash)).toEqual(['h98'])
+    expect(rewind).toHaveBeenOnlyCalledWith(97)
+    await expect(target.commit(old, async () => {})).toBeRejectedWith(
+      'Chain revision changed',
+    )
   })
 
   it('does not delete the tip on an inconsistent response', async () => {
@@ -299,6 +351,7 @@ async function setup(
     chain: chain + projectId,
     getLatestBlockNumber: mockFn(async () => latest),
     getBlock: mockFn(async (n: number | 'latest') => block(Number(n))),
+    getBlockHeaders: mockFn(async (numbers: number[]) => numbers.map(block)),
     getBlockWithTransactions: mockFn(async (n: number | 'latest') =>
       block(Number(n)),
     ),

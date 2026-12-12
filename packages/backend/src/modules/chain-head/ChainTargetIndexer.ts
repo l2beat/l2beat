@@ -89,7 +89,8 @@ export class ChainTargetIndexer extends RootIndexer {
     const observed = new ChainHead(tip, rpc, previous?.revision ?? randomUUID())
 
     const anchors = await this.getAnchors(previous)
-    let rewind: number | undefined
+    const verified = new Map<LiveBuffer, number>()
+    let forked = false
     let behind = false
     for (const { anchor, buffers } of anchors) {
       let compare = anchor
@@ -107,37 +108,45 @@ export class ChainTargetIndexer extends RootIndexer {
         if (!known || known === tip.hash) {
           // A lagging node for one project can still prove a different
           // project's checkpoint is on an abandoned branch.
+          if (known === tip.hash) {
+            for (const buffer of buffers) verified.set(buffer, number)
+          }
           behind = true
           continue
         }
         if (!at) {
-          rewind = 0
-          break
+          forked = true
+          continue
         }
         compare = at
       }
-      if (await observed.contains(compare)) continue
+      if (await observed.contains(compare)) {
+        for (const buffer of buffers) verified.set(buffer, compare.number)
+        continue
+      }
       const fork = await observed.findFork(compare, (n) =>
         this.stored(buffers, n),
       )
       assert(fork, 'Inconsistent fork observation')
-      rewind = Math.min(rewind ?? number, fork.ancestor?.number ?? 0)
+      forked = true
+      for (const buffer of buffers)
+        verified.set(buffer, fork.ancestor?.number ?? 0)
     }
 
-    if (behind && rewind === undefined) {
+    if (behind && !forked) {
       assert(this.head, 'RPC behind stored checkpoint')
       return this.head.tip.number
     }
 
     const switched = this.head && previous?.revision !== this.head.revision
-    if (rewind !== undefined) {
+    if (forked) {
       assert(
         (await observed.hashAt(number)) === tip.hash,
         'Unstable chain head',
       )
     }
-    const revision = rewind === undefined ? observed.revision : randomUUID()
-    if (previous?.hash !== tip.hash || rewind !== undefined) {
+    const revision = forked ? randomUUID() : observed.revision
+    if (previous?.hash !== tip.hash || forked) {
       const record: LiveChainHeadRecord = {
         chain,
         revision,
@@ -155,23 +164,28 @@ export class ChainTargetIndexer extends RootIndexer {
         )
         if (previous) await db.liveChainHead.update(record)
         else await db.liveChainHead.insert(record)
-        if (rewind !== undefined) {
-          for (const buffer of this.buffers) await buffer.rewind(rewind)
+        if (forked) {
+          // A fork can replace the root while all readers are still on
+          // valid, different heights. Trim each to its own verified prefix.
+          for (const buffer of this.buffers)
+            await buffer.rewind(verified.get(buffer) ?? 0)
         }
       })
     }
     this.idle =
       this.head?.tip.hash === tip.hash ? Math.min(this.idle + 1, 6) : 0
-    if (switched || rewind !== undefined) this.recent.clear()
+    if (switched || forked) this.recent.clear()
     this.recent.set(number - 1, tip.parentHash)
     this.recent.set(number, tip.hash)
     for (const height of this.recent.keys()) {
       if (height < number - 64) this.recent.delete(height)
     }
-    this.head = new ChainHead(tip, rpc, revision)
+    this.head = forked ? new ChainHead(tip, rpc, revision) : observed
     // A different writer repaired the buffers while this process was asleep.
     // Reset local scheduling only. The next update resumes from durable rows.
-    return switched ? 0 : (rewind ?? number)
+    if (switched) return 0
+    if (!forked) return number
+    return Math.min(number, ...this.buffers.map((b) => verified.get(b) ?? 0))
   }
 
   /** The persisted head and sparse readers can share a contiguous history

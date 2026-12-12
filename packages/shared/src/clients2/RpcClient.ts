@@ -83,6 +83,7 @@ export interface IRpcClient extends BlockClient, LogsClient {
     blockNumber: 'latest' | number,
     includeTxs: true,
   ): Promise<EVMBlockWithTransactions>
+  getBlockHeaders(blockNumbers: number[]): Promise<EVMBlock[]>
   getBlockTimestamps(blockNumbers: number[]): Promise<Map<number, number>>
   getTransaction(txHash: string): Promise<EVMTransaction>
   getTransactionReceipt(txHash: string): Promise<Receipt>
@@ -201,11 +202,15 @@ export class RpcClient implements IRpcClient {
   async getBlockTimestamps(
     blockNumbers: number[],
   ): Promise<Map<number, number>> {
+    const headers = await this.getBlockHeaders(blockNumbers)
+    return new Map(headers.map((block) => [block.number, block.timestamp]))
+  }
+
+  async getBlockHeaders(blockNumbers: number[]): Promise<EVMBlock[]> {
     const blocks = await this.ethRpcClient.getBlocksByNumber(
       blockNumbers.map(BigInt),
     )
-    const result = new Map<number, number>()
-    for (const [index, rpcBlock] of blocks.entries()) {
+    return blocks.map((rpcBlock, index) => {
       const expectedBlockNumber = blockNumbers[index]
       assert(expectedBlockNumber !== undefined)
       const block = toEVMBlock(expectedBlockNumber, rpcBlock)
@@ -214,9 +219,8 @@ export class RpcClient implements IRpcClient {
           cause: { expected: expectedBlockNumber, got: block.number },
         })
       }
-      result.set(expectedBlockNumber, block.timestamp)
-    }
-    return result
+      return block
+    })
   }
 
   async getTransaction(txHash: string): Promise<EVMTransaction> {

@@ -56,6 +56,7 @@ function setup() {
     chain: 'ethereum',
     getLatestBlockNumber: mockFn().resolvesTo(10),
     getBlock: mockFn(async (n: number | 'latest') => block(Number(n))),
+    getBlockHeaders: mockFn(async (numbers: number[]) => numbers.map(block)),
     getBlockWithTransactions: mockFn(async (n: number | 'latest') =>
       block(Number(n)),
     ),

@@ -13,11 +13,20 @@ export type Header = Pick<
 
 // A numbered observation bound to the revision that accepted it.
 export class ChainHead {
+  // Keep only hashes for the verified path. Fork probes and successive
+  // activity batches can reuse the same proof until the target changes.
+  private readonly ancestors = new Map<number, string>()
+  private oldest: EVMBlock
+
   constructor(
     readonly tip: EVMBlock,
     readonly rpc: IRpcClient,
     readonly revision: string,
-  ) {}
+  ) {
+    this.oldest = tip
+    this.ancestors.set(tip.number, tip.hash)
+    this.ancestors.set(tip.number - 1, tip.parentHash)
+  }
 
   async getBlock(number: number): Promise<EVMBlockWithTransactions> {
     assert(number <= this.tip.number, 'Block above chain head')
@@ -38,11 +47,51 @@ export class ChainHead {
   }
 
   async contains(block: Pick<Header, 'number' | 'hash'>): Promise<boolean> {
-    if (block.number === this.tip.number) return block.hash === this.tip.hash
-    if (block.number === this.tip.number - 1) {
-      return block.hash === this.tip.parentHash
+    assert(
+      block.number >= 0 && block.number <= this.tip.number,
+      'Invalid ancestor height',
+    )
+    if (!this.ancestors.has(block.number)) {
+      // A load balancer can serve the same stale hash for both a full
+      // block and a numbered header. Only parent links bind it to the tip.
+      const last = await this.walkBack(
+        block.number + 1,
+        (header) => {
+          this.ancestors.set(header.number - 1, header.parentHash)
+        },
+        this.oldest,
+      )
+      if (last.number < this.oldest.number) this.oldest = last
     }
-    return block.hash === (await this.hashAt(block.number))
+    return this.ancestors.get(block.number) === block.hash
+  }
+
+  private async walkBack(
+    oldest: number,
+    visit?: (header: Header) => void,
+    startBlock = this.tip,
+  ) {
+    assert(oldest >= 0 && oldest <= this.tip.number, 'Invalid ancestry range')
+    let child = startBlock
+    visit?.(child)
+    // Fetch headers in bounded batches and verify them from newest to oldest.
+    while (child.number > oldest) {
+      const start = Math.max(oldest, child.number - 128)
+      const numbers = range(start, child.number)
+      const headers = await this.rpc.getBlockHeaders(numbers)
+      assert(headers.length === numbers.length, 'Missing block header')
+      for (let i = headers.length - 1; i >= 0; i--) {
+        const parent = headers[i]
+        assert(
+          parent.number === child.number - 1 &&
+            child.parentHash === parent.hash,
+          'Broken chain ancestry',
+        )
+        visit?.(parent)
+        child = parent
+      }
+    }
+    return child
   }
 
   async getBlocks(from: number, to: number) {
