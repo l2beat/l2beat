@@ -3,7 +3,7 @@ import type {
   EVMBlockWithTransactions,
   IRpcClient,
 } from '@l2beat/shared'
-import { assert } from '@l2beat/shared-pure'
+import { assert, type Log, type UnixTime } from '@l2beat/shared-pure'
 import range from 'lodash/range'
 
 export type Header = Pick<
@@ -43,6 +43,76 @@ export class ChainHead {
       return block.hash === this.tip.parentHash
     }
     return block.hash === (await this.hashAt(block.number))
+  }
+
+  /** A numbered header and its logs can both come from a stale node. Walk
+   * parent hashes from the accepted tip through the oldest matched block.
+   * On a gap, also connect the new range to the previous checkpoint. */
+  async getLogTimestamps(logs: Log[], from: number, anchor?: Header) {
+    const hashes = new Map<number, string>()
+    let oldest = anchor ? anchor.number + 1 : this.tip.number
+    for (const { blockNumber, blockHash } of logs) {
+      assert(
+        blockNumber >= from && blockNumber <= this.tip.number && blockHash,
+        'Invalid live log range or hash',
+      )
+      const hash = hashes.get(blockNumber)
+      assert(!hash || hash === blockHash, 'Conflicting log block hashes')
+      hashes.set(blockNumber, blockHash)
+      oldest = Math.min(oldest, blockNumber)
+    }
+
+    const timestamps = new Map<number, UnixTime>()
+    const verify = (header: Header) => {
+      if (anchor && header.number === anchor.number) {
+        assert(header.hash === anchor.hash, 'Chain anchor changed')
+      }
+      const hash = hashes.get(header.number)
+      if (!hash) return
+      assert(header.hash === hash, 'Log from a different fork')
+      assert(
+        header.timestamp <= this.tip.timestamp,
+        'Log timestamp after chain head',
+      )
+      timestamps.set(header.number, header.timestamp)
+    }
+    const child = await this.walkBack(oldest, verify)
+    if (anchor && oldest === anchor.number + 1) {
+      assert(child.parentHash === anchor.hash, 'Chain anchor changed')
+    }
+    return timestamps
+  }
+
+  /** UIF can still be processing the earlier target when the root advances. */
+  async at(number: number) {
+    if (number === this.tip.number) return this
+    const tip = await this.walkBack(number)
+    return new ChainHead(tip, this.rpc, this.revision)
+  }
+
+  private async walkBack(oldest: number, visit?: (header: Header) => void) {
+    assert(oldest >= 0 && oldest <= this.tip.number, 'Invalid ancestry range')
+    let child = this.tip
+    visit?.(child)
+    // Bound memory on a cold window. Only headers are batched here. The log
+    // filter still queries its whole range in a single call to RpcClient.
+    while (child.number > oldest) {
+      const start = Math.max(oldest, child.number - 128)
+      const numbers = range(start, child.number)
+      const headers = await this.rpc.getBlockHeaders(numbers)
+      assert(headers.length === numbers.length, 'Missing log block header')
+      for (let i = headers.length - 1; i >= 0; i--) {
+        const parent = headers[i]
+        assert(
+          parent.number === child.number - 1 &&
+            child.parentHash === parent.hash,
+          'Log from a different fork',
+        )
+        visit?.(parent)
+        child = parent
+      }
+    }
+    return child
   }
 
   async getBlocks(from: number, to: number) {

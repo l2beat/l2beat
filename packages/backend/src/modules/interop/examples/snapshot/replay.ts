@@ -120,12 +120,24 @@ export class RpcReplay implements Omit<RpcClient, 'ethRpcClient'> {
     throw new ReplayError(key)
   }
 
+  getBlockHeaders(blockNumbers: number[]): Promise<EVMBlock[]> {
+    return Promise.all(
+      blockNumbers.map(async (blockNumber) => {
+        const block = await this.getBlock(blockNumber, false)
+        if (block.number !== blockNumber) {
+          throw new Error('Unexpected block number', {
+            cause: { expected: blockNumber, got: block.number },
+          })
+        }
+        return block
+      }),
+    )
+  }
+
   async getBlockTimestamps(
     blockNumbers: number[],
   ): Promise<Map<number, number>> {
-    const blocks = await Promise.all(
-      blockNumbers.map((blockNumber) => this.getBlock(blockNumber, false)),
-    )
+    const blocks = await this.getBlockHeaders(blockNumbers)
     return new Map(blocks.map((block) => [block.number, block.timestamp]))
   }
 

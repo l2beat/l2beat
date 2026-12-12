@@ -40,6 +40,27 @@ describe(ChainHead.name, () => {
     )
   })
 
+  it('keeps an earlier UIF target tied to the accepted branch', async () => {
+    const { rpc } = setup()
+    const head = new ChainHead(block(10), rpc, 'rev')
+    rpc.getBlockHeaders.resolvesToOnce([
+      { ...block(8), hash: 'orphan' },
+      block(9),
+    ])
+    await expect(head.at(8)).toBeRejectedWith('Log from a different fork')
+    rpc.getBlockHeaders.resolvesToOnce([block(8), block(9)])
+    expect((await head.at(8)).tip.hash).toEqual('h8')
+  })
+
+  it('validates the checkpoint across a skipped range even if there are no logs', async () => {
+    const { rpc } = setup()
+    const head = new ChainHead(block(10), rpc, 'rev')
+    rpc.getBlockHeaders.resolvesToOnce([block(8), block(9)])
+    await expect(
+      head.getLogTimestamps([], 5, { ...block(7), hash: 'old' }),
+    ).toBeRejectedWith('Chain anchor changed')
+  })
+
   it('rejects transactions fetched from a different fork for a header-only tip', async () => {
     const { rpc } = setup()
     const { transactions: _, ...header } = block(10)
@@ -55,6 +76,7 @@ function setup() {
   const rpc = mockObject<IRpcClient>({
     chain: 'ethereum',
     getLatestBlockNumber: mockFn().resolvesTo(10),
+    getBlockHeaders: mockFn(),
     getBlock: mockFn(async (n: number | 'latest') => block(Number(n))),
     getBlockWithTransactions: mockFn(async (n: number | 'latest') =>
       block(Number(n)),
