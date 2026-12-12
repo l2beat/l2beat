@@ -5,6 +5,7 @@ export function getInitialState(parentCount: number): IndexerState {
     status: 'init',
     height: 0,
     invalidateToHeight: 0,
+    updateCeiling: undefined,
     forceInvalidate: false,
     safeHeight: 0,
     initializedSelf: false,

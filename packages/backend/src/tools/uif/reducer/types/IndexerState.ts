@@ -8,6 +8,8 @@ export interface IndexerState {
     | 'errored'
   readonly height: number
   readonly invalidateToHeight: number
+  // Lowest parent rewind seen while the current update was in flight.
+  readonly updateCeiling?: number
   readonly forceInvalidate: boolean
   // When we change safe height to a lower value we become waiting
   // and we mark all children as not ready
