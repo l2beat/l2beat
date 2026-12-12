@@ -44,7 +44,7 @@ export const LEVEL_2: Level = {
     { kind: 'heading', text: 'Finding a codeword with a counter' },
     {
       kind: 'prose',
-      text: 'Of course, an arbitrary 18-byte value’s digits almost never happen to sum to 340. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 36 base-16 digits of the first 18 bytes of that hash. Random 4-bit digits average `7.5`, so 36 of them average a sum of **270**, and only about **1 in 1,719** hashes sums to exactly **340**. The signer keeps incrementing `c` until it hits a sum of 340, signs those 36 digits, and includes the winning 4-byte counter `c` in the signature.',
+      text: 'Of course, an arbitrary 18-byte value’s digits almost never happen to sum to 340. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 36 base-16 digits of the first 18 bytes of that hash. Random 4-bit digits average `7.5`, so 36 of them average a sum of **270**, and only about **1 in 1,719** hashes sums to exactly **340**. The signer keeps incrementing `c` until it hits a sum of 340, signs those 36 digits, and includes the winning 4-byte counter `c` in the signature. Across all $2^{32}$ values of a 4-byte counter, roughly 2.5 million hit 340 on average, so running out of counters has probability about $2^{-3{,}605{,}284}$, like picking the same atom in the observable universe 13,500 times in a row.',
     },
     {
       kind: 'prose',
