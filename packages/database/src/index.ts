@@ -173,6 +173,10 @@ export type {
 export type { LiveChainHeadRecord } from './repositories/LiveChainHeadRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
 export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
+export type {
+  LivePrivacyCheckpointRecord,
+  LivePrivacyEventRecord,
+} from './repositories/LivePrivacyRepository'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
 export type {
   PrivacyAnonymitySetEventRecord,

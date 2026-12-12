@@ -1196,3 +1196,31 @@ model LiveChainHead {
   parentHash String   @db.VarChar(66)
   timestamp  DateTime @db.Timestamp(6)
 }
+
+/// Ethereum ranges successfully read by every active log filter, including
+/// those without events. Number and hash identify the inclusive end block.
+model LivePrivacyCheckpoint {
+  number     Int      @id
+  hash       String   @db.VarChar(66)
+  parentHash String   @db.VarChar(66)
+  timestamp  DateTime @db.Timestamp(6)
+  windowFrom DateTime @db.Timestamp(6)
+
+  @@index([timestamp])
+}
+
+/// Provisional Ethereum events. Token amounts stay unpriced until read.
+model LivePrivacyEvent {
+  configurationId String   @db.VarChar(255)
+  blockNumber     Int
+  blockHash       String   @db.VarChar(66)
+  timestamp       DateTime @db.Timestamp(6)
+  txHash          String   @db.VarChar(66)
+  logIndex        Int
+  count           Int
+  amount          Decimal  @db.Decimal(80, 0)
+
+  @@id([configurationId, txHash, logIndex])
+  @@index([blockNumber])
+  @@index([timestamp])
+}
