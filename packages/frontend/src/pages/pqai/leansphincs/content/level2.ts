@@ -58,7 +58,7 @@ export const LEVEL_2: Level = {
     { kind: 'heading', text: 'Still strictly one-time' },
     {
       kind: 'prose',
-      text: 'Even with the sum rule, a WOTS+C key must never sign two different values. If it does, a forger sees two positions on every chain and can always start from the *lower* of the two. Those lower positions add up to less than 340, giving the forger free headroom to hash chains forward into brand-new valid codewords. You can test this with the “Key signs a second value” button in the toy key above. Level 3 shows how leanSPHINCS combines millions of these one-time keys under a single public key.',
+      text: 'Even with the sum rule, a WOTS+C key must never sign two different values. If it does, a forger sees two positions on every chain and can always start from the *lower* of the two. Those lower positions add up to less than 340, giving the forger free headroom to hash chains forward into brand-new valid codewords. You can test this with the “Key signs a second value” toggle in the toy key above. Level 3 shows how leanSPHINCS combines millions of these one-time keys under a single public key.',
     },
     {
       kind: 'sources',

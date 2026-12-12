@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Checkbox } from '~/components/core/Checkbox'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { cn } from '~/utils/cn'
 import { toHex } from '../../crypto/bytes'
 import { keccak256 } from '../../crypto/keccak'
 import { LockIcon } from '../LockIcon'
-import { Pill, Verdict, WidgetFrame } from './ui'
+import { Verdict, WidgetFrame } from './ui'
 
 type Bit = 0 | 1
 type Bits = readonly [Bit, Bit, Bit, Bit]
@@ -97,15 +98,6 @@ export function LamportKey() {
   )
   const forged = forgeableMessages(signed)
 
-  const toggleTwice = () => {
-    if (!twice) {
-      setSecond(makeSecondFrom(first))
-      setTwice(true)
-    } else {
-      setTwice(false)
-    }
-  }
-
   return (
     <WidgetFrame
       title="Inside a Lamport signature"
@@ -124,9 +116,21 @@ export function LamportKey() {
             onToggle={(i) => setSecond((prev) => flipBit(prev, i))}
           />
         )}
-        <Pill selected={twice} onClick={toggleTwice}>
+        <Checkbox
+          name="lamportKeySecondMessage"
+          checked={twice}
+          onCheckedChange={(checked) => {
+            if (checked === true) {
+              setSecond(makeSecondFrom(first))
+              setTwice(true)
+            } else {
+              setTwice(false)
+            }
+          }}
+          className="bg-surface-primary"
+        >
           Key signs a second message
-        </Pill>
+        </Checkbox>
       </div>
 
       <div className="overflow-x-auto">
