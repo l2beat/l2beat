@@ -16,34 +16,34 @@ import { createRpc, type Rpc } from '../pq-census/scan'
 
 const OUTPUT = path.join(__dirname, '../../src/pages/pqai/costs/costs.json')
 
-// leanSPHINCS parameters, from crates/lean_sphincs/src/lib.rs in
-// leanEthereum/leanVM at f26be5b12a353776deca4bd44c5834c9bc773691, the
+// leanSPHINCS parameters, from formal/Scheme/Spec.lean in
+// ethereum/lean-sphincs at e03316dff00781c6e11a9ddaba15d3f6b63a87d5, the
 // implementation EIP-8141 pins.
-const HASH_BYTES = 16
-const FORS_TREES = 24
+const HASH_BYTES = 18
+const FORS_TREES = 16
 const FORS_HEIGHT = 10
-const WOTS_CHAINS = 64
+const WOTS_CHAINS = 36
 const COUNTER_BYTES = 4
-const LAYER_HEIGHTS = [8, 8, 10]
+const LAYER_HEIGHTS = [18, 5, 5]
 
 // v, r and s.
 const SECP256K1_SIGNATURE_BYTES = 65
 
-// EIP-8141 at ethereum/EIPs 8f98797088b5383c6ed99727c44322bf453a813d, the pin
+// EIP-8141 at ethereum/EIPs 2a8d5a46622e01fe04eb602965c33fdd1cc6d57f, the pin
 // of src/pages/pqai/content/eip8141.ts.
 const FRAME_TX_INTRINSIC_COST = 12_000
 const FRAME_TX_PER_FRAME_COST = 475
 const TX_VALUE_COST = 6_000
 const STANDARD_TOKEN_COST = 4
-const TOTAL_COST_FLOOR_PER_TOKEN = 16
-const FLOOR_TOKENS_PER_BYTE = 4
+const FLOOR_GAS_PER_BYTE = 64
 const NONZERO_BYTE_TOKENS = 4
-const LEANSPHINCS_SIGNATURE_SIZE = 7_740
-const LEANSPHINCS_VERIFICATION_GAS = 13_200
-// A proof frame's data: the claim's key and msg, then the proof.
+const LEANSPHINCS_PUBLIC_KEY_SIZE = 36
+const LEANSPHINCS_SIGNATURE_SIZE = 5_646
+const LEANSPHINCS_VERIFICATION_GAS = 21_200
+// A proof frame's data: the claim's key and msg, then the proof (pk || sig).
 const CLAIM_BYTES = 64
-// The key is the 32-byte public key, taken to have no zero bytes, and a zero
-// msg stands for the transaction's signature hash.
+// The key is keccak256(pk), taken to have no zero bytes, and a zero msg stands
+// for the transaction's signature hash.
 const CLAIM_ZERO_BYTES = 32
 // The public mempool's cap on the validation prefix's execution limits, proof
 // frames included.
@@ -115,44 +115,85 @@ async function main() {
   }
 
   // The fewest frames a transfer from a leanSPHINCS account takes: a proof
-  // frame with its signature, a VERIFY frame in which the account approves,
-  // and a SENDER frame carrying the value to an existing address with no code.
-  // A transaction pays the larger of its standard gas and its calldata floor.
-  const proofFrameBytes = CLAIM_BYTES + leanSphincsBytes
+  // frame with its public key and signature, a VERIFY frame in which the
+  // account approves, and a SENDER frame carrying 1 ETH to an existing address
+  // with no code. A transaction pays the larger of its standard gas and its
+  // floor gas (EIP-8141 prices all RLP-encoded frame bytes at 64 gas/byte).
+  const proofPayloadBytes = LEANSPHINCS_PUBLIC_KEY_SIZE + leanSphincsBytes
+  const proofFrameDataBytes = CLAIM_BYTES + proofPayloadBytes
   const overhead =
     FRAME_TX_INTRINSIC_COST + 3 * FRAME_TX_PER_FRAME_COST + TX_VALUE_COST
   // Proof bytes are priced as non-zero, whatever they hold.
   const dataTokens =
     (CLAIM_BYTES - CLAIM_ZERO_BYTES) * NONZERO_BYTE_TOKENS +
     CLAIM_ZERO_BYTES +
-    leanSphincsBytes * NONZERO_BYTE_TOKENS
+    proofPayloadBytes * NONZERO_BYTE_TOKENS
   const checkGas = MINIMAL_CHECK.reduce((sum, [, gas]) => sum + gas, 0)
   // A proof frame pays its whole limit: the verifier's cost and its access,
   // warm since protocol verifiers start in the frame's access set.
   const proofFrameGas = WARM_ACCESS + LEANSPHINCS_VERIFICATION_GAS
-  const validationGas = proofFrameGas + WARM_ACCESS + checkGas
+  const verifyFrameGas = WARM_ACCESS + checkGas
+  const validationGas = proofFrameGas + verifyFrameGas
   const standardGas =
     overhead +
     STANDARD_TOKEN_COST * dataTokens +
     validationGas +
     COLD_ACCOUNT_ACCESS
-  const signatureGas =
-    proofFrameBytes * FLOOR_TOKENS_PER_BYTE * TOTAL_COST_FLOOR_PER_TOKEN
-  const floorGas = overhead + signatureGas
+
+  const proofFrameRlpBytes = rlpFrameLength({
+    mode: 3,
+    flags: 0,
+    hasTarget: true,
+    executionLimit: proofFrameGas,
+    stateLimit: 0,
+    valueWei: 0n,
+    dataLength: proofFrameDataBytes,
+  })
+  const otherFramesRlpBytes =
+    rlpFrameLength({
+      mode: 1,
+      flags: 3,
+      hasTarget: false,
+      executionLimit: verifyFrameGas,
+      stateLimit: 0,
+      valueWei: 0n,
+      dataLength: 0,
+    }) +
+    rlpFrameLength({
+      mode: 2,
+      flags: 0,
+      hasTarget: true,
+      executionLimit: COLD_ACCOUNT_ACCESS,
+      stateLimit: 0,
+      valueWei: 10n ** 18n,
+      dataLength: 0,
+    })
+  const proofFrameFloorGas = proofFrameRlpBytes * FLOOR_GAS_PER_BYTE
+  const otherFramesFloorGas = otherFramesRlpBytes * FLOOR_GAS_PER_BYTE
+  const signatureGas = proofFrameFloorGas
+  const floorGas =
+    FRAME_TX_INTRINSIC_COST + proofFrameFloorGas + otherFramesFloorGas
   const terms = [
     { label: 'Frame transaction base cost', gas: FRAME_TX_INTRINSIC_COST },
-    { label: 'Three frames', gas: 3 * FRAME_TX_PER_FRAME_COST },
-    { label: 'Value transfer', gas: TX_VALUE_COST },
     {
-      label: `Proof frame data, ${proofFrameBytes.toLocaleString('en-US')} bytes at the calldata floor`,
-      gas: signatureGas,
+      label: `Proof frame, ${proofFrameRlpBytes.toLocaleString('en-US')} RLP bytes at the floor`,
+      gas: proofFrameFloorGas,
+    },
+    {
+      label: `Verify and sender frames, ${otherFramesRlpBytes.toLocaleString('en-US')} RLP bytes at the floor`,
+      gas: otherFramesFloorGas,
     },
   ]
   if (standardGas > floorGas) {
     throw new Error(`The standard gas (${standardGas}) sets the charge`)
   }
   const total = floorGas
-  if (Math.floor(MAX_RLP_BLOCK_SIZE / proofFrameBytes) < GAS_LIMIT / total) {
+  if (
+    Math.floor(
+      MAX_RLP_BLOCK_SIZE / (proofFrameRlpBytes + otherFramesRlpBytes),
+    ) <
+    GAS_LIMIT / total
+  ) {
     throw new Error('Block size, not gas, limits transfers per block')
   }
   // With the account's check at the mempool cap: still under the floor?
@@ -197,6 +238,50 @@ async function main() {
   }
   writeFileSync(OUTPUT, `${JSON.stringify(snapshot, null, 2)}\n`)
   console.log(snapshot)
+}
+
+function rlpUintLength(value: bigint): number {
+  if (value === 0n) return 1
+  if (value < 128n) return 1
+  const hex = value.toString(16)
+  const byteLen = Math.ceil(hex.length / 2)
+  return 1 + byteLen
+}
+
+function rlpBytesLength(byteLen: number): number {
+  if (byteLen === 0) return 1
+  if (byteLen <= 55) return 1 + byteLen
+  const lenBytes = Math.ceil(byteLen.toString(16).length / 2)
+  return 1 + lenBytes + byteLen
+}
+
+function rlpListLength(payloadBytes: number): number {
+  if (payloadBytes <= 55) return 1 + payloadBytes
+  const lenBytes = Math.ceil(payloadBytes.toString(16).length / 2)
+  return 1 + lenBytes + payloadBytes
+}
+
+/** Exact RLP byte length of [mode, flags, target, [execution, state], value, data]. */
+function rlpFrameLength(frame: {
+  mode: number
+  flags: number
+  hasTarget: boolean
+  executionLimit: number
+  stateLimit: number
+  valueWei: bigint
+  dataLength: number
+}): number {
+  const limitsPayload =
+    rlpUintLength(BigInt(frame.executionLimit)) +
+    rlpUintLength(BigInt(frame.stateLimit))
+  const framePayload =
+    rlpUintLength(BigInt(frame.mode)) +
+    rlpUintLength(BigInt(frame.flags)) +
+    (frame.hasTarget ? rlpBytesLength(20) : 1) +
+    rlpListLength(limitsPayload) +
+    rlpUintLength(frame.valueWei) +
+    rlpBytesLength(frame.dataLength)
+  return rlpListLength(framePayload)
 }
 
 /**

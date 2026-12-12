@@ -89,7 +89,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `Verification gas is only part of the bill. Carrying 7,740 bytes of signature data onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatCount(TRANSFER.total)} gas in total, of which ${formatCount(TRANSFER.signatureGas)} gas pays for the proof frame’s data. See the [cost breakdown](/pqai#costs) for the full math.`,
+      text: `Verification gas is only part of the bill. Carrying the frozen 5,646-byte signature onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatCount(TRANSFER.total)} gas in total, of which ${formatCount(TRANSFER.signatureGas)} gas pays for the proof frame at the floor. See the [cost breakdown](/pqai#costs) for the full math.`,
     },
     { kind: 'heading', text: 'Where it fits in Ethereum' },
     {
@@ -102,7 +102,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'EIP-8141 itself does not spell out leanSPHINCS’s math. Instead, it pins leanVM’s `crates/lean_sphincs` crate at a specific commit, so updating the scheme means moving that pin. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for Hegotá, whose final execution-layer scope core developers plan to ratify on December 17, 2026. The newer 5,646-byte execution-layer candidate in [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/e03316d) uses 36-byte public keys, proves 143-bit single-user and 143 minus k bit multi-user security in Lean 4, and sets limits of 340,000 standard or 32,610,000 automated signatures. On December 11, [PR #12912](https://github.com/ethereum/EIPs/pull/12912) opened to move EIP-8141 to this scheme at 21,200 verification gas, so signature size and gas figures will update once that PR merges.',
+      text: 'EIP-8141 itself does not spell out leanSPHINCS’s math. On December 11, [PR #12912](https://github.com/ethereum/EIPs/pull/12912) merged into EIP-8141 to freeze `LEANSPHINCS_VERIFIER` on [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/ed97c8c), which uses 5,646-byte signatures, 36-byte public keys, 21,200 verification gas, 143-bit single-user and 143 minus k bit multi-user security proved in Lean 4, and key limits of 340,000 standard or 32,610,000 automated signatures. This interactive walkthrough and in-browser signer still demonstrate the earlier 7,740-byte `leanVM` parameter set (`n=16`, 13,200 gas), which uses the same FORS, hypertree, and WOTS+C construction. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for Hegotá, whose final execution-layer scope core developers plan to ratify on December 17, 2026.',
     },
     { kind: 'heading', text: 'What is formally proved' },
     {

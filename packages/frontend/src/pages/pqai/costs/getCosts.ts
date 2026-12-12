@@ -25,7 +25,7 @@ const SEPOLIA_CONFIG: Source = {
 
 /** Shown with the figures wherever they appear. */
 export const COSTS_DRAFT_NOTE =
-  'Based on the current EIP-8141 draft. Final leanSPHINCS parameters are due to freeze in December 2026, so these figures may shift.'
+  'Based on EIP-8141 as frozen for hegota-devnet-0 (PR #12912, Dec 11, 2026). Figures remain subject to final Hegotá ratification and audit.'
 
 export function getCostsSnapshot(): CostsSnapshot {
   return costs as CostsSnapshot
@@ -52,7 +52,7 @@ export function getCosts(): CostFigure[] {
       values: [c.plainTransfer.gas, c.pqTransfer.total],
       note:
         c.pqTransfer.maxInMempool === c.pqTransfer.total
-          ? 'From a minimal smart account. Because carrying 7,740 bytes of signature triggers the calldata gas floor, verifying the signature itself adds no extra gas on top.'
+          ? `From a minimal smart account. Because carrying ${formatCount(c.signatureBytes.leanSphincs)} bytes of signature triggers the frame-byte gas floor, verifying the signature itself adds no extra gas on top.`
           : `From a minimal smart account. At most ${formatCount(c.pqTransfer.maxInMempool)} gas in the public mempool.`,
       sources: [eip(8141), block],
     },

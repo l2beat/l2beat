@@ -182,7 +182,7 @@ function renderCosts() {
         linkList(cost.sources),
       ]),
     ),
-    'A plain ETH transfer from a minimal leanSPHINCS account uses three frames: a PROOF frame, a VERIFY frame, and a SENDER frame. Because a transaction pays whichever is larger of its standard execution gas and its calldata floor, carrying 7,740 bytes of signature triggers the calldata floor:',
+    `A plain ETH transfer from a minimal leanSPHINCS account uses three frames: a PROOF frame, a VERIFY frame, and a SENDER frame. Because a transaction pays whichever is larger of its standard execution gas and its frame-byte floor, carrying ${formatCount(c.signatureBytes.leanSphincs)} bytes of signature triggers the floor:`,
     table(
       ['Term', 'Gas'],
       [

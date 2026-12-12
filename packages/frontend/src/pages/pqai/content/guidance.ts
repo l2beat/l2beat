@@ -127,9 +127,9 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for a hand-tuned Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~495,000 gas for a 7,740-byte leanSPHINCS signature or ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain unaudited. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
+      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for ethereum/lean-sphincs (exact worst-case bound 82,952 gas) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~361,000 gas for a 5,646-byte leanSPHINCS signature, or 390,040 gas with full EVM calldata, versus ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain under audit. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
     later:
-      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (13,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
+      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (21,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
     sources: [SPHINCS_REPO, eip(7976), eip(8141), BUNKER_MODE],
   },
   {
@@ -174,9 +174,9 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for a Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~495,000 or ~247,000 gas for the signature, and remain unaudited.',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for ethereum/lean-sphincs (82,952 gas worst case) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~361,000 or ~247,000 gas for the signature, and remain under audit.',
     later:
-      'In frame transactions, leanSPHINCS signatures will verify natively for 13,200 gas.',
+      'In frame transactions, leanSPHINCS signatures will verify natively for 21,200 gas.',
     sources: [SPHINCS_REPO, eip(7976), eip(8141)],
   },
   {
