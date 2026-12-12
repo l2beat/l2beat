@@ -107,13 +107,16 @@ export class ChainTargetIndexer extends RootIndexer {
       number,
       ...anchors.map(({ anchor }) => anchor.number),
     )
+    // A peer may have advanced the stored root beyond our last observation.
+    // Prove the link to the local tip before checking any stalled readers.
+    if (this.head) await observed.inheritAncestry(this.head, oldest)
     const verified = new Map<LiveBuffer, number>()
     let forked = false
     let behind = false
     for (const { anchor, buffers } of anchors) {
       let compare = anchor
       if (anchor.number > number) {
-        const at = await this.stored(buffers, number)
+        const at = await this.stored(buffers, number, 'evidence')
         // With only log consumers there may be no contiguous block store.
         // A shorter branch still has to contradict an observed hash.
         const known =
@@ -127,7 +130,10 @@ export class ChainTargetIndexer extends RootIndexer {
           // A lagging node for one project can still prove a different
           // project's checkpoint is on an abandoned branch.
           if (known === tip.hash) {
-            for (const buffer of buffers) verified.set(buffer, number)
+            for (const buffer of buffers) {
+              if (tip.timestamp >= buffer.retainedFrom())
+                verified.set(buffer, number)
+            }
           }
           behind = true
           continue
@@ -139,14 +145,14 @@ export class ChainTargetIndexer extends RootIndexer {
         compare = at
       }
       if (await observed.contains(compare)) {
-        if (this.head && compare.hash === this.head.tip.hash) {
-          observed.inheritAncestry(this.head, oldest)
+        for (const buffer of buffers) {
+          if (compare.timestamp >= buffer.retainedFrom())
+            verified.set(buffer, compare.number)
         }
-        for (const buffer of buffers) verified.set(buffer, compare.number)
         continue
       }
       const fork = await observed.findFork(compare, (n) =>
-        this.stored(buffers, n),
+        this.stored(buffers, n, 'retain'),
       )
       assert(fork, 'Inconsistent fork observation')
       forked = true
@@ -222,9 +228,12 @@ export class ChainTargetIndexer extends RootIndexer {
       })),
     )
     for (const { buffer, anchor } of checkpoints) {
+      if (!anchor) continue
+      // An expired checkpoint can still contradict a shorter branch.
       if (
-        !anchor ||
-        (anchor.number < number && anchor.timestamp < buffer.retainedFrom())
+        (previous?.number ?? 0) <= number &&
+        anchor.number < number &&
+        anchor.timestamp < buffer.retainedFrom()
       )
         continue
       const group = anchors.get(anchor.hash) ?? { anchor, buffers: [] }
@@ -234,10 +243,18 @@ export class ChainTargetIndexer extends RootIndexer {
     return [...anchors.values()]
   }
 
-  private async stored(buffers: LiveBuffer[], number: number) {
+  private async stored(
+    buffers: LiveBuffer[],
+    number: number,
+    use: 'evidence' | 'retain',
+  ) {
     for (const buffer of buffers) {
       const block = await buffer.stored?.(number)
-      if (block && block.timestamp >= buffer.retainedFrom()) return block
+      if (
+        block &&
+        (use === 'evidence' || block.timestamp >= buffer.retainedFrom())
+      )
+        return block
     }
   }
 }

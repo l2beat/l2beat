@@ -30,10 +30,12 @@ export class ChainHead {
 
   /** Inherit only the part still needed by lagging readers, and only
    * after the new tip has proven the link to the previous observation. */
-  inheritAncestry(previous: ChainHead, from: number) {
+  async inheritAncestry(previous: ChainHead, from: number) {
     if (
       previous.revision !== this.revision ||
-      this.ancestors.get(previous.tip.number) !== previous.tip.hash
+      previous.tip.number <= from ||
+      previous.tip.number > this.tip.number ||
+      !(await this.contains(previous.tip))
     )
       return
     for (let n = previous.tip.number - 1; n >= from; n--) {

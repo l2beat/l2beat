@@ -189,6 +189,39 @@ describeDatabase(LiveActivity.name, (db) => {
     expect(await rows()).toEqual([])
   })
 
+  it('reuses the local proof after a peer advances the persisted root', async () => {
+    const { read, target, rpc } = await setup(db)
+    await read(100)
+    rpc.getLatestBlockNumber.resolvesTo(3700)
+    await target.poll()
+    const peer = await setup(db)
+    peer.rpc.getLatestBlockNumber.resolvesTo(3703)
+    await peer.target.poll()
+    const before = rpc.getBlockHeaders.calls.length
+    rpc.getLatestBlockNumber.resolvesTo(3703)
+    expect(await target.poll()).toEqual(3703)
+    expect(
+      rpc.getBlockHeaders.calls.slice(before).flatMap((c) => c.args[0]),
+    ).toEqual([3701, 3702])
+  })
+
+  it('uses expired activity as fork evidence without retaining it', async () => {
+    const { read, rows } = await setup(db)
+    await read(95)
+    await read(100)
+    await db.liveActivityBlock.upsertMany(
+      (await rows()).map((row) => ({
+        ...row,
+        timestamp: UnixTime.now() - UnixTime.DAY,
+      })),
+    )
+    const restarted = await setup(db)
+    restarted.reorg(98)
+    restarted.rpc.getLatestBlockNumber.resolvesTo(98)
+    expect(await restarted.target.poll()).toEqual(0)
+    expect(await rows()).toEqual([])
+  })
+
   it('fences expired roots on a cold poll without downloading discarded history', async () => {
     const first = await setup(db)
     const expired = {
