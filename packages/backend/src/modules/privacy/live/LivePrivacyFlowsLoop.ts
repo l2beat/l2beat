@@ -8,7 +8,7 @@ import {
   getPrivacyFlowTokenAmount,
   getPrivacyFlowValueUsd,
 } from '../utils/extractPrivacyFlows'
-import { checkHourlyFlows } from './checkHourlyFlows'
+import { checkHourlyFlows, HourlyFlowMismatch } from './checkHourlyFlows'
 import { HOURS_READ, type LivePrivacyIndexer } from './LivePrivacyIndexer'
 
 type Flow = LivePrivacyEventRecord & {
@@ -49,6 +49,7 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       return { ...row, configuration }
     })
 
+    const published = await db.appState.findByKey('livePrivacyFlows')
     try {
       await checkHourlyFlows(
         db,
@@ -58,10 +59,18 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
         Math.min(hour, checkpoint.timestamp + 1),
       )
     } catch (error) {
-      // A disputed live window must fall back to hourly data.
-      await this.indexer.commit(head, checkpoint, async () => {
-        await db.appState.deleteByKey('livePrivacyFlows')
-      })
+      if (error instanceof HourlyFlowMismatch && published) {
+        // A same-branch append can advance the cursor during validation.
+        // Remove only the publication we saw before the comparison.
+        try {
+          await this.indexer.removeDisputedSnapshot(head, published.value)
+        } catch (cleanupError) {
+          this.logger.error(
+            'Failed to remove disputed live flows',
+            cleanupError,
+          )
+        }
+      }
       throw error
     }
     const getPrice = await this.getPriceLookup(flows)

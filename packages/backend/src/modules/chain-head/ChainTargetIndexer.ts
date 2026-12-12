@@ -10,8 +10,10 @@ import { ChainHead, type Header } from './ChainHead'
 
 export interface LiveBuffer {
   checkpoint(): Promise<Header | undefined>
-  // Only a contiguous block store can help locate the fork point.
+  // Contiguous histories support bisection. A range reader can only offer
+  // the last completed checkpoint at or before a given height.
   stored?(number: number): Promise<Header | undefined>
+  checkpointAtOrBefore?(height: number): Promise<Header | undefined>
   // Runs inside the short branch switch transaction. No RPC here.
   rewind(height: number): Promise<void>
 }
@@ -111,8 +113,9 @@ export class ChainTargetIndexer extends RootIndexer {
           continue
         }
         if (!at) {
-          rewind = 0
-          break
+          const ancestor = await this.sparseAncestor(observed, buffers, number)
+          rewind = Math.min(rewind ?? number, ancestor)
+          continue
         }
         compare = at
       }
@@ -121,7 +124,10 @@ export class ChainTargetIndexer extends RootIndexer {
         this.stored(buffers, n),
       )
       assert(fork, 'Inconsistent fork observation')
-      rewind = Math.min(rewind ?? number, fork.ancestor?.number ?? 0)
+      const ancestor =
+        fork.ancestor?.number ??
+        (await this.sparseAncestor(observed, buffers, fork.replaced.number))
+      rewind = Math.min(rewind ?? number, ancestor)
     }
 
     if (behind && rewind === undefined) {
@@ -193,6 +199,35 @@ export class ChainTargetIndexer extends RootIndexer {
       anchors.set(anchor.hash, group)
     }
     return anchors.values()
+  }
+
+  private async sparseAncestor(
+    head: ChainHead,
+    buffers: LiveBuffer[],
+    before: number,
+  ) {
+    // The persisted root can be ahead of its only reader. In that case
+    // the reader's verified checkpoint bounds every row we can retain.
+    if (buffers.length === 0 && this.buffers.length === 1) {
+      buffers = this.buffers
+    }
+    // Follow the observed branch through gaps between complete ranges.
+    // These reads happen before acquiring the revision lock.
+    while (before > 0) {
+      let latest: Header | undefined
+      for (const buffer of buffers) {
+        const checkpoint = await buffer.checkpointAtOrBefore?.(before - 1)
+        if (checkpoint && (!latest || checkpoint.number > latest.number)) {
+          latest = checkpoint
+        }
+      }
+      if (!latest) return 0
+      assert(latest.number < before, 'Invalid checkpoint height')
+      head = await head.at(latest.number)
+      if (head.tip.hash === latest.hash) return latest.number
+      before = latest.number
+    }
+    return 0
   }
 
   private async stored(buffers: LiveBuffer[], number: number) {

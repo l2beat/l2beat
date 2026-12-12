@@ -3,6 +3,8 @@ import type { UnixTime } from '@l2beat/shared-pure'
 import type { Configuration } from '../../../tools/uif/multi/types'
 import type { PrivacyFlowIndexerConfig } from '../types'
 
+export class HourlyFlowMismatch extends Error {}
+
 /** Compare raw amounts and counts, since the current hour uses a provisional
  * price. Each configuration has its own progress during a backfill. */
 export async function checkHourlyFlows(
@@ -51,14 +53,17 @@ export async function checkHourlyFlows(
       row.amount !== flow.amount ||
       row.count !== flow.count
     ) {
-      throw new Error('Live privacy flow differs from hourly data', {
-        cause: { key },
-      })
+      throw new HourlyFlowMismatch(
+        'Live privacy flow differs from hourly data',
+        {
+          cause: { key },
+        },
+      )
     }
     expected.delete(key)
   }
   if (expected.size > 0) {
-    throw new Error('Missing live privacy flows', {
+    throw new HourlyFlowMismatch('Missing live privacy flows', {
       cause: { missing: expected.size },
     })
   }

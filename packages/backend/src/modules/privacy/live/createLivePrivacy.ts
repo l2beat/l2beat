@@ -35,7 +35,6 @@ export function createLivePrivacy(
   const view = new LivePrivacyFlowsLoop(indexer, logger)
   return {
     async start() {
-      await indexer.prepare()
       await indexer.start()
       view.start()
     },

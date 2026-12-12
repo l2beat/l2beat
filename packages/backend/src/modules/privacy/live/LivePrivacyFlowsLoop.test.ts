@@ -361,6 +361,85 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(appState.insert).toHaveBeenCalledTimes(1)
   })
 
+  it('retries failed preparation on update before reading logs or publishing', async () => {
+    const { run, indexerState, appState, rpcClient, target } = createLoop({
+      logs: [],
+    })
+    indexerState.findByIndexerId.rejectsWithOnce(new Error('database busy'))
+    await expect(run()).toBeRejectedWith('database busy')
+    expect(target.current().tip.number).toEqual(1000)
+    expect(rpcClient.getLogs).not.toHaveBeenCalled()
+    expect(appState.insert).not.toHaveBeenCalled()
+
+    await run()
+    expect(rpcClient.getLogs).toHaveBeenCalledTimes(1)
+    expect(appState.insert).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the previous snapshot when hourly validation times out', async () => {
+    const { run, indexerConfiguration } = createLoop({ logs: [] })
+    await run()
+    const published = await db.appState.findByKey('livePrivacyFlows')
+    expect(published).not.toEqual(undefined)
+    indexerConfiguration.getByConfigurationIds.rejectsWithOnce(
+      new Error('timeout'),
+    )
+    await expect(run(1001)).toBeRejectedWith('timeout')
+    expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(published)
+  })
+
+  for (const replace of [false, true]) {
+    it(
+      replace
+        ? 'keeps a replacement published during hourly validation'
+        : 'removes a disputed snapshot even when ingestion advanced',
+      async () => {
+        const { run, indexerConfiguration } = createLoop({
+          logs: [log({ topic: DEPOSIT, timestamp: HOUR - 1 })],
+        })
+        await run()
+        expect(await db.appState.findByKey('livePrivacyFlows')).not.toEqual(
+          undefined,
+        )
+        indexerConfiguration.getByConfigurationIds.executesOnce(async () => {
+          await db.livePrivacy.append(
+            {
+              number: 1001,
+              hash: 'h1001',
+              parentHash: 'h1000',
+              timestamp: NOW,
+              windowFrom: FROM,
+            },
+            [],
+          )
+          if (replace) {
+            await db.appState.insert({
+              key: 'livePrivacyFlows',
+              value: 'replacement',
+              updatedBy: LivePrivacyFlowsLoop.name,
+            })
+          }
+          return [
+            {
+              id: 'deposit-' + POOL,
+              indexerId: 'test',
+              properties: '{}',
+              currentHeight: HOUR - 1,
+              minHeight: 0,
+              maxHeight: null,
+            },
+          ]
+        })
+        await expect(run()).toBeRejectedWith(
+          'Live privacy flow differs from hourly data',
+        )
+        expect(
+          (await db.appState.findByKey('livePrivacyFlows'))?.value,
+        ).toEqual(replace ? 'replacement' : undefined)
+      },
+    )
+  }
+
   it('leaves the last snapshot alone when a read fails', async () => {
     const { run, appState, rpcClient } = createLoop({ logs: [] })
     rpcClient.getLogs.rejectsWithOnce(new Error('above indexed height'))
@@ -412,13 +491,65 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     ])
     await run(1001)
     expect(read().recent?.length).toEqual(1)
-    await observe(1001, 'fork')
+    expect(await observe(1001, 'fork')).toEqual(1000)
     expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
     expect(await db.livePrivacy.events(FROM, 1001)).toEqual([])
     rpcClient.getLogs.resolvesTo([])
     await run(1001, 'fork')
     expect(read().recent).toEqual([])
     expect(target.current().tip.hash).toEqual('fork')
+  })
+
+  it('retains the last matching sparse range through a privacy-only fork', async () => {
+    const { run, observe, rpcClient, read } = createLoop({
+      logs: [log({ topic: DEPOSIT, timestamp: HOUR + 10 })],
+    })
+    await run()
+    await run(1005)
+    expect(await observe(1005, 'fork')).toEqual(1000)
+    expect((await db.livePrivacy.checkpoint())?.number).toEqual(1000)
+    expect((await db.livePrivacy.events(FROM, 1005)).length).toEqual(1)
+    expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
+    await run(1005, 'fork')
+    expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
+      985, 1005,
+    ])
+    expect(read().recent?.length).toEqual(1)
+  })
+
+  it('keeps verified coverage when the root forked ahead of the only reader', async () => {
+    const { run, observe } = createLoop({ logs: [] })
+    await run()
+    expect(await observe(1005, 'h1005')).toEqual(1005)
+    expect(await observe(1005, 'fork')).toEqual(1000)
+    expect((await db.livePrivacy.checkpoint())?.number).toEqual(1000)
+  })
+
+  it('skips orphaned range ends until a sparse checkpoint matches', async () => {
+    const { run, observe } = createLoop({ logs: [] })
+    await run()
+    await db.livePrivacy.append(
+      {
+        number: 1002,
+        hash: 'old1002',
+        parentHash: 'h1001',
+        timestamp: NOW,
+        windowFrom: FROM,
+      },
+      [],
+    )
+    await db.livePrivacy.append(
+      {
+        number: 1003,
+        hash: 'old1003',
+        parentHash: 'old1002',
+        timestamp: NOW,
+        windowFrom: FROM,
+      },
+      [],
+    )
+    expect(await observe(1003, 'h1003')).toEqual(1000)
+    expect((await db.livePrivacy.checkpoint())?.number).toEqual(1000)
   })
 
   it('does not save a range if its end changed during extraction', async () => {
@@ -444,18 +575,19 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
   })
 
   it('clears incompatible coverage and fences a writer using an old configuration', async () => {
-    const { run, indexer, target } = createLoop({
+    const { run, indexer, target, rpcClient } = createLoop({
       logs: [log({ topic: DEPOSIT, timestamp: HOUR + 10 })],
     })
     await run()
     const old = await indexer.checkpoint()
     const next = new LivePrivacyIndexer(
       target,
-      db,
+      indexer.db,
       indexer.configurations.slice(1),
       Logger.SILENT,
     )
-    await next.prepare()
+    rpcClient.getLogs.rejectsWithOnce(new Error('RPC offline'))
+    await expect(next.update(1, 1000)).toBeRejectedWith('RPC offline')
     expect(await db.livePrivacy.events(FROM, 1000)).toEqual([])
     expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
     expect(await db.livePrivacy.checkpoint()).toEqual(undefined)
@@ -532,8 +664,15 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
         price(HOUR - UnixTime.HOUR, 2000),
       ]),
     })
+    const indexerState = mockObject<Database['indexerState']>({
+      findByIndexerId: mockFn(
+        db.indexerState.findByIndexerId.bind(db.indexerState),
+      ),
+      upsert: db.indexerState.upsert.bind(db.indexerState),
+    })
     const store = {
       ...db,
+      indexerState,
       appState,
       indexerConfiguration,
       privacyFlowEvent,
@@ -585,7 +724,6 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       return await target.poll()
     }
     async function run(number = 1000, hash = 'h' + number) {
-      await indexer.prepare()
       const to = await observe(number, hash)
       if (to !== number) throw new Error('Unexpected rewind')
       height = await indexer.update(1, to)
@@ -593,6 +731,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     }
     return {
       run,
+      indexerState,
       indexer,
       observe,
       target,

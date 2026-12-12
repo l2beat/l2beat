@@ -25,6 +25,7 @@ const REPLAY_BLOCKS = 16
 
 export class LivePrivacyIndexer extends LiveIndexer {
   private readonly configHash: string
+  private prepared = false
   constructor(
     target: ChainTargetIndexer,
     readonly db: Database,
@@ -36,7 +37,7 @@ export class LivePrivacyIndexer extends LiveIndexer {
     this.configHash = hashJson(JSON.stringify(configurations))
   }
 
-  async prepare() {
+  private async prepare() {
     const indexerId = INDEXER_NAMES.LIVE_PRIVACY
     await this.db.transaction(async () => {
       const state = await this.db.indexerState.findByIndexerId(indexerId, {
@@ -50,10 +51,15 @@ export class LivePrivacyIndexer extends LiveIndexer {
       })
       await this.rewind(0)
     })
+    this.prepared = true
   }
 
   override checkpoint() {
     return this.db.livePrivacy.checkpoint()
+  }
+
+  checkpointAtOrBefore(height: number) {
+    return this.db.livePrivacy.checkpoint(height)
   }
 
   override async rewind(height: number) {
@@ -67,6 +73,26 @@ export class LivePrivacyIndexer extends LiveIndexer {
     expected: LivePrivacyCheckpointRecord | undefined,
     write: () => Promise<void>,
   ) {
+    await this.withConfiguration(head, async () => {
+      const actual = await this.checkpoint()
+      assert(
+        actual?.hash === expected?.hash && actual?.number === expected?.number,
+        'Privacy checkpoint changed',
+      )
+      await write()
+    })
+  }
+
+  async removeDisputedSnapshot(head: ChainHead, value: string) {
+    await this.withConfiguration(head, async () => {
+      const current = await this.db.appState.findByKey('livePrivacyFlows')
+      if (current?.value === value) {
+        await this.db.appState.deleteByKey('livePrivacyFlows')
+      }
+    })
+  }
+
+  private async withConfiguration(head: ChainHead, write: () => Promise<void>) {
     await this.target.commit(head, async () => {
       const state = await this.db.indexerState.findByIndexerId(
         INDEXER_NAMES.LIVE_PRIVACY,
@@ -75,11 +101,6 @@ export class LivePrivacyIndexer extends LiveIndexer {
       assert(
         state?.configHash === this.configHash,
         'Privacy configuration changed',
-      )
-      const actual = await this.checkpoint()
-      assert(
-        actual?.hash === expected?.hash && actual?.number === expected?.number,
-        'Privacy checkpoint changed',
       )
       await write()
     })
@@ -90,6 +111,9 @@ export class LivePrivacyIndexer extends LiveIndexer {
   }
 
   protected override async sync(head: ChainHead, to: number) {
+    // UIF retries a failed update independently of application startup.
+    // The view stays idle at safeHeight zero until the first update succeeds.
+    if (!this.prepared) await this.prepare()
     const previous = await this.checkpoint()
     if (previous && previous.number >= to) return to
     head = await head.at(to)
