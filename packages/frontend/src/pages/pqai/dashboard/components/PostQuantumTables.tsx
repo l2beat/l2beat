@@ -1,9 +1,11 @@
+import type { SortingState } from '@tanstack/react-table'
 import { useMemo, useRef, useState } from 'react'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableFilterContextProvider } from '~/components/table/filters/TableFilterContext'
 import { TableFilters } from '~/components/table/filters/TableFilters'
 import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
+import { sortPostQuantumEntries } from '../sortPostQuantumEntries'
 import { PostQuantumProjectsDialog } from './PostQuantumProjectsDialog'
 import { PostQuantumTable } from './PostQuantumTable'
 
@@ -24,12 +26,15 @@ export function PostQuantumTables(props: Props) {
 function FilteredTable({ entries }: Props) {
   const filterEntries = useFilterEntries()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
+  // Shared with the dialog, so both list the projects in one order.
+  const [sorting, setSorting] = useState<SortingState>([])
   const buttonRef = useRef<HTMLButtonElement>(null)
   const fallbackFocusRef = useRef<HTMLDivElement>(null)
 
+  // Sorted before the first rows are cut, so a sort reaches every project.
   const filtered = useMemo(
-    () => entries.filter(filterEntries),
-    [entries, filterEntries],
+    () => sortPostQuantumEntries(entries.filter(filterEntries), sorting),
+    [entries, filterEntries, sorting],
   )
   const previewEntries = useMemo(
     () => filtered.slice(0, INITIAL_ROWS),
@@ -42,7 +47,11 @@ function FilteredTable({ entries }: Props) {
     <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
       <div ref={fallbackFocusRef} tabIndex={-1} className="focus:outline-none">
         <TableFilters className="mb-3" entries={entries} />
-        <PostQuantumTable entries={previewEntries} />
+        <PostQuantumTable
+          entries={previewEntries}
+          sorting={sorting}
+          onSortingChange={setSorting}
+        />
         {filtered.length > INITIAL_ROWS && (
           <button
             ref={buttonRef}
@@ -58,6 +67,8 @@ function FilteredTable({ entries }: Props) {
           setIsOpen={setIsDialogOpen}
           allEntries={entries}
           filteredEntries={filtered}
+          sorting={sorting}
+          onSortingChange={setSorting}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             ;(buttonRef.current ?? fallbackFocusRef.current)?.focus({

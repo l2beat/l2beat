@@ -1,3 +1,4 @@
+import type { OnChangeFn, SortingState } from '@tanstack/react-table'
 import { useMemo, useRef, useState } from 'react'
 import { CountBadge } from '~/components/badge/CountBadge'
 import {
@@ -25,8 +26,10 @@ interface Props {
   setIsOpen: (open: boolean) => void
   /** Unfiltered entries, used to populate filter options. */
   allEntries: PostQuantumEntry[]
-  /** Entries after applying the active table filters. */
+  /** Entries after applying the active table filters, sorted by `sorting`. */
   filteredEntries: PostQuantumEntry[]
+  sorting: SortingState
+  onSortingChange: OnChangeFn<SortingState>
   onCloseAutoFocus: (event: Event) => void
 }
 
@@ -35,6 +38,8 @@ export function PostQuantumProjectsDialog({
   setIsOpen,
   allEntries,
   filteredEntries,
+  sorting,
+  onSortingChange,
   onCloseAutoFocus,
 }: Props) {
   const breakpoint = useBreakpoint()
@@ -140,6 +145,8 @@ export function PostQuantumProjectsDialog({
       ) : (
         <PostQuantumTable
           entries={visibleEntries}
+          sorting={sorting}
+          onSortingChange={onSortingChange}
           stickyHeader={false}
           onThreatLinkClick={handleThreatLinkClick}
         />
