@@ -24,23 +24,23 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'leanSPHINCS puts **$2^{28}$ one-time keys** at the bottom, over 268 million. Placing all 268 million keys in one flat Merkle tree of height 28 would force key generation to compute every single leaf up front, taking roughly 148 billion Keccak permutations.',
+      text: 'leanSPHINCS puts **$2^{28}$ one-time keys** at the bottom, over 268 million. In a single flat Merkle tree of height 28, every bottom leaf is **hashed** into `PK.root`. Because a hash depends on all of its inputs, generating your public key would force you to compute all 268 million bottom leaves up front, taking roughly 148 billion Keccak permutations.',
     },
     {
       kind: 'prose',
-      text: 'Instead, leanSPHINCS splits the 28 levels into a **hypertree** of three stacked layers, keeping the two lower layers tiny so signing stays fast:',
+      text: 'To avoid building 268 million leaves at key generation, leanSPHINCS splits the 28 levels into a **hypertree** of three stacked layers linked by **signatures** instead of hashes. `PK.root` only hashes the leaves of the **top tree**, so no middle or bottom tree affects `PK.root` and none of them are computed at key generation. Instead, whenever you sign a message, you build only the one middle tree and one bottom tree on that message’s path on the fly, and have the upper keys sign their roots:',
     },
     {
       kind: 'prose',
       text: [
-        '- **Top layer (height 18):** 1 tree of up to $2^{18}$ (262,144) one-time keys. Its root is `PK.root`, the second half of your public key. Each top key signs the root of one middle tree.',
-        '- **Middle layer (height 5):** $2^{18}$ trees of just 32 one-time keys each. Each middle key signs the root of one bottom tree.',
+        '- **Top layer (height 18):** 1 tree of up to $2^{18}$ (262,144) one-time keys. Its root is `PK.root`, the second half of your public key. Each top key signs the root of one middle tree at signing time.',
+        '- **Middle layer (height 5):** $2^{18}$ trees of just 32 one-time keys each. Built on demand when signing, each middle key signs the root of one bottom tree.',
         '- **Bottom layer (height 5):** $2^{23}$ (8,388,608) trees of 32 one-time keys each, giving $2^{28}$ bottom keys in total.',
       ].join('\n'),
     },
     {
       kind: 'prose',
-      text: 'Because each lower tree has only 32 leaves, rebuilding both lower trees during signing takes just 35,326 permutations. That leaves one question: how does a normal user generate a key without building all 262,144 leaves of the height-18 top tree?',
+      text: 'The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures (1,304 bytes). In exchange, key generation never touches the 268 million bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 35,326 permutations. That leaves one question: how does a normal user generate a key without building all 262,144 leaves of the height-18 top tree?',
     },
     {
       kind: 'prose',
