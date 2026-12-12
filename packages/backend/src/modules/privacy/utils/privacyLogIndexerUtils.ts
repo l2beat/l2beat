@@ -49,9 +49,11 @@ export async function fetchPrivacyLogMatches<T extends PrivacyLogIndexerConfig>(
     deps.to,
   )
   return fetchPrivacyLogMatchesInBlocks(configurations, {
-    ...deps,
+    logsProvider: deps.logsProvider,
     blockFrom,
     blockTo,
+    getTimestamps: (logs) =>
+      buildPrivacyBlockTimestampLookup(logs, deps.blockProvider, deps.logger),
   })
 }
 
@@ -63,9 +65,8 @@ export async function fetchPrivacyLogMatchesInBlocks<
   deps: {
     blockFrom: number
     blockTo: number
-    logsProvider: LogsProvider
-    blockProvider: BlockProvider
-    logger: Logger
+    logsProvider: Pick<LogsProvider, 'getLogs'>
+    getTimestamps: (logs: Log[]) => Promise<Map<number, UnixTime>>
   },
 ): Promise<PrivacyLogMatch<T>[]> {
   // eth_getLogs ORs the values at a topic position, so configurations that
@@ -83,13 +84,7 @@ export async function fetchPrivacyLogMatchesInBlocks<
     }),
   )
 
-  const blockTimestampLookup = await buildPrivacyBlockTimestampLookup(
-    groups.flatMap((group) => group.logs),
-    deps.blockProvider,
-    deps.logger,
-  )
-  const matches: PrivacyLogMatch<T>[] = []
-
+  const matches: { log: Log; configuration: Configuration<T> }[] = []
   for (const group of groups) {
     const configMap = buildPrivacyLogConfigMap(group.configurations)
     for (const log of group.logs) {
@@ -97,18 +92,18 @@ export async function fetchPrivacyLogMatchesInBlocks<
       const matching = (configMap.get(key) ?? []).filter((configuration) =>
         hasTopics(log, configuration.properties.topics),
       )
-      if (matching.length === 0) continue
-
-      const timestamp = blockTimestampLookup.get(log.blockNumber)
-      assert(timestamp, `Missing block timestamp for block ${log.blockNumber}`)
-
       for (const configuration of matching) {
-        matches.push({ log, timestamp, configuration })
+        matches.push({ log, configuration })
       }
     }
   }
 
-  return matches
+  const timestamps = await deps.getTimestamps(matches.map((m) => m.log))
+  return matches.map(({ log, configuration }) => {
+    const timestamp = timestamps.get(log.blockNumber)
+    assert(timestamp, `Missing block timestamp for block ${log.blockNumber}`)
+    return { log, configuration, timestamp }
+  })
 }
 
 /**
@@ -125,8 +120,9 @@ export async function extractPrivacyLogMatches<
     match: PrivacyLogMatch<T>,
     context: PrivacyRpcContext,
   ) => Promise<R | undefined>,
+  receipts = new ReceiptLogCache(rpc),
 ): Promise<R[]> {
-  const context = { rpc, receipts: new ReceiptLogCache(rpc) }
+  const context = { rpc, receipts }
   const results: R[] = []
   for (const batch of chunk(matches, EXTRACTION_BATCH_SIZE)) {
     const extracted = await Promise.all(

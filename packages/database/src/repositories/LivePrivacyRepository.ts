@@ -21,10 +21,14 @@ export interface LivePrivacyEventRecord {
 }
 
 export class LivePrivacyRepository extends BaseRepository {
-  async checkpoint(): Promise<LivePrivacyCheckpointRecord | undefined> {
-    const row = await this.db
-      .selectFrom('LivePrivacyCheckpoint')
-      .selectAll()
+  async checkpoint(
+    atOrBefore?: number,
+  ): Promise<LivePrivacyCheckpointRecord | undefined> {
+    let query = this.db.selectFrom('LivePrivacyCheckpoint').selectAll()
+    if (atOrBefore !== undefined) {
+      query = query.where('number', '<=', atOrBefore)
+    }
+    const row = await query
       .orderBy('number', 'desc')
       .limit(1)
       .executeTakeFirst()

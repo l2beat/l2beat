@@ -12,8 +12,10 @@ export interface LiveBuffer {
   readonly name?: string
   retainedFrom(): UnixTime
   checkpoint(): Promise<Header | undefined>
-  // Only a contiguous block store can help locate the fork point.
+  // Contiguous histories support bisection. A range reader can only offer
+  // the last completed checkpoint at or before a given height.
   stored?(number: number): Promise<Header | undefined>
+  checkpointAtOrBefore?(height: number): Promise<Header | undefined>
   // Runs inside the short branch switch transaction. No RPC here.
   rewind(height: number): Promise<void>
 }
@@ -137,24 +139,27 @@ export class ChainTargetIndexer extends RootIndexer {
             : this.recent.get(anchor.number) === anchor.hash
               ? this.recent.get(number)
               : undefined)
-        if (!known || known === tip.hash) {
-          // A lagging node for one project can still prove a different
-          // project's checkpoint is on an abandoned branch.
-          if (known === tip.hash) {
-            if (anchor === root) needEvidence = false
-            for (const buffer of buffers) {
-              if (tip.timestamp >= buffer.retainedFrom())
-                verified.set(buffer, number)
-            }
+        behind = true
+        if (known === tip.hash) {
+          if (anchor === root) needEvidence = false
+          for (const buffer of buffers) {
+            if (tip.timestamp >= buffer.retainedFrom())
+              verified.set(buffer, number)
           }
-          behind = true
           continue
         }
-        if (!at) {
+        if (!at && known) {
           forks.add(anchor)
+          const ancestor = await this.sparseAncestor(observed, buffers, number)
+          for (const buffer of buffers) verified.set(buffer, ancestor)
           continue
         }
-        compare = at
+        // After restart the recent map is empty. Even a checkpoint below
+        // the shorter tip can prove that the branch has changed.
+        const evidence =
+          at ?? (await this.latestCheckpoint(buffers, number, 'evidence'))
+        if (!evidence) continue
+        compare = evidence
       }
       if (
         !needEvidence &&
@@ -164,6 +169,7 @@ export class ChainTargetIndexer extends RootIndexer {
       )
         continue
       if (await observed.contains(compare)) {
+        if (anchor === root && compare.number === number) needEvidence = false
         for (const buffer of buffers) {
           if (compare.timestamp >= buffer.retainedFrom())
             verified.set(buffer, compare.number)
@@ -175,8 +181,10 @@ export class ChainTargetIndexer extends RootIndexer {
       )
       assert(fork, 'Inconsistent fork observation')
       forks.add(anchor)
-      for (const buffer of buffers)
-        verified.set(buffer, fork.ancestor?.number ?? 0)
+      const ancestor =
+        fork.ancestor?.number ??
+        (await this.sparseAncestor(observed, buffers, fork.replaced.number))
+      for (const buffer of buffers) verified.set(buffer, ancestor)
     }
 
     const forked = forks.size > 0
@@ -283,6 +291,41 @@ export class ChainTargetIndexer extends RootIndexer {
       anchors.set(anchor.hash, group)
     }
     return [...anchors.values()]
+  }
+
+  private async sparseAncestor(
+    head: ChainHead,
+    buffers: LiveBuffer[],
+    before: number,
+  ) {
+    while (before > 0) {
+      const latest = await this.latestCheckpoint(buffers, before - 1, 'retain')
+      if (!latest) return 0
+      if (await head.contains(latest)) return latest.number
+      before = latest.number
+    }
+    return 0
+  }
+
+  private async latestCheckpoint(
+    buffers: LiveBuffer[],
+    height: number,
+    use: 'evidence' | 'retain',
+  ) {
+    let latest: Header | undefined
+    for (const buffer of buffers) {
+      const checkpoint = await buffer.checkpointAtOrBefore?.(height)
+      if (
+        !checkpoint ||
+        (use === 'retain' && checkpoint.timestamp < buffer.retainedFrom())
+      )
+        continue
+      if (!latest || checkpoint.number > latest.number) {
+        assert(checkpoint.number <= height, 'Invalid checkpoint height')
+        latest = checkpoint
+      }
+    }
+    return latest
   }
 
   private async stored(
