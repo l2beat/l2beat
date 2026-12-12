@@ -16,7 +16,6 @@ export type ApprovalScope = 'execution' | 'payment' | 'both'
 /** What a frame calls, as far as the rules care. */
 export type FrameTarget =
   | 'secp256k1'
-  | 'p256'
   | 'leanSphincs'
   | 'stark'
   | 'sender'
@@ -45,7 +44,6 @@ export const TARGETS: Record<
 > = {
   PROOF: [
     { target: 'secp256k1', label: 'secp256k1 verifier' },
-    { target: 'p256', label: 'P-256 verifier' },
     { target: 'leanSphincs', label: 'leanSPHINCS verifier' },
     { target: 'stark', label: 'STARK verifier contract' },
   ],
@@ -71,8 +69,7 @@ export const SCOPE_LABELS: Record<ApprovalScope, string> = {
 /** Gas of the protocol verifiers. A STARK checked by a contract needs more than MAX_VERIFY_GAS. */
 const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
   secp256k1: 3_000,
-  p256: 6_900,
-  leanSphincs: 13_200,
+  leanSphincs: 21_200,
 }
 
 /**

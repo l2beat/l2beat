@@ -5,8 +5,8 @@ import type { Source } from './sources'
  * explainers follow. When the spec changes, re-read it, update both
  * explainers and move the pin.
  */
-const SPEC_COMMIT = '8f98797088b5383c6ed99727c44322bf453a813d'
-export const SPEC_DATE = '2026-12-09'
+const SPEC_COMMIT = '2a8d5a46622e01fe04eb602965c33fdd1cc6d57f'
+export const SPEC_DATE = '2026-12-11'
 const SPEC_URL = `https://github.com/ethereum/EIPs/blob/${SPEC_COMMIT}/EIPS/eip-8141.md`
 
 /** A section of EIP-8141 at the pinned commit. */

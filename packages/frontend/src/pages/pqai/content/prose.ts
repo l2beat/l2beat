@@ -167,7 +167,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
     title: 'leanSPHINCS',
     role: 'The hash-based signature scheme built on Keccak-256',
     summary:
-      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 13,200 gas, with 7,740-byte signatures until block-wide aggregation ships.',
+      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 21,200 gas, with 5,646-byte signatures until block-wide aggregation ships.',
     href: '/pqai/leansphincs',
     cta: 'Explore leanSPHINCS level by level',
   },

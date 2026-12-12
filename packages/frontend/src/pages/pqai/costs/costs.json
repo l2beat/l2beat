@@ -1,42 +1,38 @@
 {
-  "measuredAt": "2026-12-09",
-  "block": 26592079,
+  "measuredAt": "2026-12-12",
+  "block": 26613440,
   "gasTarget": 100000000,
   "plainTransfer": {
     "gas": 21000,
-    "sampled": 83
+    "sampled": 107
   },
   "signatureBytes": {
     "secp256k1": 65,
-    "leanSphincs": 7740
+    "leanSphincs": 5646
   },
   "pqTransfer": {
-    "total": 518881,
-    "standardGas": 160340,
-    "verificationGas": 13200,
-    "maxInMempool": 518881,
-    "signatureGas": 499456,
+    "total": 385120,
+    "standardGas": 135412,
+    "verificationGas": 21200,
+    "maxInMempool": 385120,
+    "signatureGas": 369984,
     "terms": [
       {
         "label": "Frame transaction base cost",
         "gas": 12000
       },
       {
-        "label": "Three frames",
-        "gas": 1425
+        "label": "Proof frame, 5,781 RLP bytes at the floor",
+        "gas": 369984
       },
       {
-        "label": "Value transfer",
-        "gas": 6000
-      },
-      {
-        "label": "Proof frame data, 7,804 bytes at the calldata floor",
-        "gas": 499456
+        "label": "Verify and sender frames, 49 RLP bytes at the floor",
+        "gas": 3136
       }
     ]
   },
   "transfersPerBlock": {
     "today": 4761,
-    "postQuantum": 192
+    "postQuantum": 259
   }
 }

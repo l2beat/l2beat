@@ -10,7 +10,7 @@ const PIPELINE_STEPS = [
   {
     tag: 'PROOF FRAME',
     title: 'leanSPHINCS signature',
-    detail: '7,740 B verified natively for 13,200 gas',
+    detail: '5,646 B verified natively for 21,200 gas',
     accent: true,
   },
   {
