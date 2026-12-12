@@ -88,28 +88,27 @@ export class ChainTargetIndexer extends RootIndexer {
     assert(tip.number === number, 'Invalid block number in response')
     const observed = new ChainHead(tip, rpc, previous?.revision ?? randomUUID())
 
-    const checkpoints = await Promise.all(
-      this.buffers.map((b) => b.checkpoint()),
-    )
-    const anchors = [previous, ...checkpoints].filter((h): h is Header => !!h)
-    const seen = new Set<string>()
+    const anchors = await this.getAnchors(previous)
     let rewind: number | undefined
-    for (const anchor of anchors) {
-      if (seen.has(anchor.hash)) continue
-      seen.add(anchor.hash)
+    let behind = false
+    for (const { anchor, buffers } of anchors) {
       let compare = anchor
       if (anchor.number > number) {
-        const at = await this.stored(number)
+        const at = await this.stored(buffers, number)
         // With only log consumers there may be no contiguous block store.
         // A shorter branch still has to contradict an observed hash.
         const known =
           at?.hash ??
           (anchor.number === number + 1
             ? anchor.parentHash
-            : this.recent.get(number))
+            : this.recent.get(anchor.number) === anchor.hash
+              ? this.recent.get(number)
+              : undefined)
         if (!known || known === tip.hash) {
-          assert(this.head, 'RPC behind stored checkpoint')
-          return this.head.tip.number
+          // A lagging node for one project can still prove a different
+          // project's checkpoint is on an abandoned branch.
+          behind = true
+          continue
         }
         if (!at) {
           rewind = 0
@@ -118,9 +117,16 @@ export class ChainTargetIndexer extends RootIndexer {
         compare = at
       }
       if (await observed.contains(compare)) continue
-      const fork = await observed.findFork(compare, (n) => this.stored(n))
+      const fork = await observed.findFork(compare, (n) =>
+        this.stored(buffers, n),
+      )
       assert(fork, 'Inconsistent fork observation')
       rewind = Math.min(rewind ?? number, fork.ancestor?.number ?? 0)
+    }
+
+    if (behind && rewind === undefined) {
+      assert(this.head, 'RPC behind stored checkpoint')
+      return this.head.tip.number
     }
 
     const switched = this.head && previous?.revision !== this.head.revision
@@ -168,8 +174,29 @@ export class ChainTargetIndexer extends RootIndexer {
     return switched ? 0 : (rewind ?? number)
   }
 
-  private async stored(number: number) {
-    for (const buffer of this.buffers) {
+  /** The persisted head and sparse readers can share a contiguous history
+   * only with a reader that committed the same block. A re-enabled project
+   * may have followed a different branch while it was last running. */
+  private async getAnchors(previous: Header | undefined) {
+    const anchors = new Map<string, { anchor: Header; buffers: LiveBuffer[] }>()
+    if (previous) anchors.set(previous.hash, { anchor: previous, buffers: [] })
+    const checkpoints = await Promise.all(
+      this.buffers.map(async (buffer) => ({
+        buffer,
+        anchor: await buffer.checkpoint(),
+      })),
+    )
+    for (const { buffer, anchor } of checkpoints) {
+      if (!anchor) continue
+      const group = anchors.get(anchor.hash) ?? { anchor, buffers: [] }
+      group.buffers.push(buffer)
+      anchors.set(anchor.hash, group)
+    }
+    return anchors.values()
+  }
+
+  private async stored(buffers: LiveBuffer[], number: number) {
+    for (const buffer of buffers) {
       const block = await buffer.stored?.(number)
       if (block) return block
     }
