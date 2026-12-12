@@ -19,6 +19,8 @@ import { ReceiptLogCache } from '../utils/ReceiptLogCache'
 export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
 export const HOURS_READ = 12
 
+export class PrivacyCheckpointChanged extends Error {}
+
 // A node can answer eth_getLogs before all of a numbered block's logs are
 // indexed. Revisit at least three minutes of Ethereum blocks on each advance.
 const REPLAY_BLOCKS = 16
@@ -81,10 +83,12 @@ export class LivePrivacyIndexer extends LiveIndexer {
   ) {
     await this.withConfiguration(head, async () => {
       const actual = await this.checkpoint()
-      assert(
-        actual?.hash === expected?.hash && actual?.number === expected?.number,
-        'Privacy checkpoint changed',
-      )
+      if (
+        actual?.hash !== expected?.hash ||
+        actual?.number !== expected?.number
+      ) {
+        throw new PrivacyCheckpointChanged('Privacy checkpoint changed')
+      }
       await write()
     })
   }

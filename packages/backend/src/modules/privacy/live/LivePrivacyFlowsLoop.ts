@@ -1,5 +1,5 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { LivePrivacyEventRecord, LivePrivacyFlows } from '@l2beat/database'
+import { type LivePrivacyEventRecord, LivePrivacyFlows } from '@l2beat/database'
 import { assert, UnixTime, unique } from '@l2beat/shared-pure'
 import { TimeLoop } from '../../../tools/TimeLoop'
 import type { Configuration } from '../../../tools/uif/multi/types'
@@ -9,7 +9,11 @@ import {
   getPrivacyFlowValueUsd,
 } from '../utils/extractPrivacyFlows'
 import { checkHourlyFlows, HourlyFlowMismatch } from './checkHourlyFlows'
-import { HOURS_READ, type LivePrivacyIndexer } from './LivePrivacyIndexer'
+import {
+  HOURS_READ,
+  type LivePrivacyIndexer,
+  PrivacyCheckpointChanged,
+} from './LivePrivacyIndexer'
 
 type Flow = LivePrivacyEventRecord & {
   configuration: Configuration<PrivacyFlowIndexerConfig>
@@ -32,9 +36,21 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
   }
 
   async run() {
+    try {
+      await this.project()
+    } catch (error) {
+      if (!(error instanceof PrivacyCheckpointChanged)) throw error
+      // An append can fill gaps in earlier blocks. Retry once with fresh rows.
+      await this.project()
+    }
+  }
+
+  private async project() {
     if (!this.indexer.safeHeight) return
     const { db, configurations } = this.indexer
     const head = this.indexer.current()
+    // Capture the publication before reading any facts it might disagree with.
+    const published = await db.appState.findByKey('livePrivacyFlows')
     const checkpoint = await this.indexer.checkpoint()
     if (!checkpoint || checkpoint.number > this.indexer.safeHeight) return
     const hour = UnixTime.toStartOf(UnixTime.now(), 'hour')
@@ -49,7 +65,6 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
       return { ...row, configuration }
     })
 
-    const published = await db.appState.findByKey('livePrivacyFlows')
     try {
       await checkHourlyFlows(
         db,
@@ -63,7 +78,10 @@ export class LivePrivacyFlowsLoop extends TimeLoop {
         // A same-branch append can advance the cursor during validation.
         // Remove only the publication we saw before the comparison.
         try {
-          await this.indexer.removeDisputedSnapshot(head, published.value)
+          const previous = LivePrivacyFlows.parse(JSON.parse(published.value))
+          if (error.firstBlock <= previous.head.number) {
+            await this.indexer.removeDisputedSnapshot(head, published.value)
+          }
         } catch (cleanupError) {
           this.logger.error(
             'Failed to remove disputed live flows',
