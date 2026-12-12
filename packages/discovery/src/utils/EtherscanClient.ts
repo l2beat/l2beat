@@ -26,6 +26,13 @@ function isRateLimitError(error: unknown): boolean {
   return typeof message === 'string' && message.includes('rate limit reached')
 }
 
+function isNoClosestBlockError(error: unknown): boolean {
+  return (
+    error instanceof EtherscanError &&
+    error.message.includes('No closest block found')
+  )
+}
+
 export class EtherscanClient implements IEtherscanClient {
   protected readonly rateLimiter = new RateLimiter({
     callsPerMinute: 150,
@@ -37,7 +44,6 @@ export class EtherscanClient implements IEtherscanClient {
     protected readonly logger: Logger,
     protected readonly url: string,
     protected readonly apiKey: string,
-    protected readonly minTimestamp: UnixTime,
     protected readonly unsupportedMethods: EtherscanUnsupportedMethods = {},
     protected readonly defaultParams: Record<string, string> = {},
   ) {
@@ -47,7 +53,7 @@ export class EtherscanClient implements IEtherscanClient {
   }
 
   /**
-   * Creates a client that can be used for discovery so does not need a minTimestamp.
+   * Creates a client that can be used for discovery.
    */
   static createForDiscovery(
     httpClient: HttpClient,
@@ -62,51 +68,21 @@ export class EtherscanClient implements IEtherscanClient {
       logger,
       url,
       apiKey,
-      0,
       unsupportedMethods,
       defaultParams,
     )
   }
 
-  // Etherscan API is not stable enough to trust it to return "closest" block.
-  // There is a case when there is not enough activity on a given chain
-  // so that blocks come in a greater than 10 minutes intervals,
-  // e.g block 0 @ 22:45 and block 1 @ 23:15
-  // if you query for 23:00 Etherscan API returns "No closes block found".
-  //
-  // To mitigate this, we need to go back in time by 10 minutes until we find a block
+  // Throws when Etherscan has no block near the timestamp, so that the caller
+  // can search for the block over RPC. Why not ask for an earlier timestamp:
+  // when the index of a chain is behind, that returns a block that is too old.
   async getBlockNumberAtOrBefore(timestamp: UnixTime): Promise<number> {
-    let current = UnixTime(timestamp)
+    const result = await this.callWithRetries('block', 'getblocknobytime', {
+      timestamp: timestamp.toString(),
+      closest: 'before',
+    })
 
-    while (current >= this.minTimestamp) {
-      try {
-        const result = await this.callWithRetries('block', 'getblocknobytime', {
-          timestamp: current.toString(),
-          closest: 'before',
-        })
-
-        return v
-          .string()
-          .transform(Number)
-          .check(Number.isInteger)
-          .parse(result)
-      } catch (error) {
-        if (typeof error !== 'object') {
-          const errorString =
-            typeof error === 'string' ? error : 'Unknown error type caught'
-          throw new Error(errorString)
-        }
-
-        const errorObject = error as EtherscanError
-        if (!errorObject.message.includes('No closest block found')) {
-          throw new Error(errorObject.message)
-        }
-
-        current = current - 10 * UnixTime.MINUTE
-      }
-    }
-
-    throw new Error('Could not fetch block number')
+    return v.string().transform(Number).check(Number.isInteger).parse(result)
   }
 
   private parseContractName(name: string): string {
@@ -246,7 +222,8 @@ export class EtherscanClient implements IEtherscanClient {
   ): Promise<unknown> {
     return await callWithBackoff(() => this.callRaw(module, action, params), {
       random: Math.random,
-      isPermanentError: isPermanentHttpError,
+      isPermanentError: (error) =>
+        isPermanentHttpError(error) || isNoClosestBlockError(error),
       retryCallback: (attempts, error) => {
         if (!isRateLimitError(error)) {
           this.logger.warn('Retrying', { attempts, error })

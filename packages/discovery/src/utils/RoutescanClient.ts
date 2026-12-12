@@ -1,6 +1,5 @@
 import { type Logger, redactUrl } from '@l2beat/backend-tools'
 import type { HttpClient } from '@l2beat/shared'
-import type { UnixTime } from '@l2beat/shared-pure'
 import { callWithBackoff, isPermanentHttpError } from './callWithBackoff'
 import { EtherscanClient } from './EtherscanClient'
 import { tryParseEtherscanResponse } from './EtherscanModels'
@@ -19,14 +18,13 @@ export class RoutescanClient
     httpClient: HttpClient,
     logger: Logger,
     url: string,
-    minTimestamp: UnixTime,
     unsupportedMethods: EtherscanUnsupportedMethods = {},
   ) {
-    super(httpClient, logger, url, '', minTimestamp, unsupportedMethods, {})
+    super(httpClient, logger, url, '', unsupportedMethods, {})
   }
 
   /**
-   * Creates a client that can be used for discovery so does not need a minTimestamp.
+   * Creates a client that can be used for discovery.
    */
   static override createForDiscovery(
     httpClient: HttpClient,
@@ -35,7 +33,7 @@ export class RoutescanClient
     _apiKey: string,
     unsupportedMethods: EtherscanUnsupportedMethods = {},
   ): RoutescanClient {
-    return new RoutescanClient(httpClient, logger, url, 0, unsupportedMethods)
+    return new RoutescanClient(httpClient, logger, url, unsupportedMethods)
   }
 
   public override async callWithRetries(
