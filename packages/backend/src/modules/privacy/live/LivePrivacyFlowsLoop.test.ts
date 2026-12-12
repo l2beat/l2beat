@@ -357,8 +357,12 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     await run()
     rpcClient.getLogs.resolvesTo([])
     await db.livePrivacy.rewind(0)
+    expect(await db.appState.findByKey('livePrivacyFlows')).not.toEqual(
+      undefined,
+    )
     await expect(run()).toBeRejectedWith('Missing live privacy flows')
     expect(appState.insert).toHaveBeenCalledTimes(1)
+    expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
   })
 
   it('retries failed preparation on update before reading logs or publishing', async () => {
