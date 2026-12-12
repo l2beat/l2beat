@@ -109,12 +109,14 @@ export class ChainTargetIndexer extends RootIndexer {
     // Prove the link to the local tip before checking any stalled readers.
     if (this.head) await observed.inheritAncestry(this.head, oldest)
     const verified = new Map<LiveBuffer, number>()
-    let forked = false
+    const forks = new Set<Header>()
     let behind = false
     // getAnchors puts the persisted root first. Once it proves RPC lag,
     // independent readers only need verification if they can still resume.
     let needEvidence = root && root.number > number
     for (const { anchor, buffers } of anchors) {
+      // An unrelated reader cannot establish which branch the root is on.
+      if (root && anchor !== root && needEvidence && !forks.has(root)) break
       let compare = anchor
       if (anchor.number > number) {
         const at = await this.stored(buffers, number, 'evidence')
@@ -141,7 +143,7 @@ export class ChainTargetIndexer extends RootIndexer {
           continue
         }
         if (!at) {
-          forked = true
+          forks.add(anchor)
           continue
         }
         compare = at
@@ -164,11 +166,12 @@ export class ChainTargetIndexer extends RootIndexer {
         this.stored(buffers, n, 'retain'),
       )
       assert(fork, 'Inconsistent fork observation')
-      forked = true
+      forks.add(anchor)
       for (const buffer of buffers)
         verified.set(buffer, fork.ancestor?.number ?? 0)
     }
 
+    const forked = forks.size > 0
     if (behind && !forked) {
       assert(this.head, 'RPC behind stored checkpoint')
       return this.head.tip.number
@@ -181,15 +184,24 @@ export class ChainTargetIndexer extends RootIndexer {
         'Unstable chain head',
       )
     }
+    // A lagging RPC can expose a re-enabled reader on another branch.
+    // Fence its writes without moving the root or trimming healthy readers.
+    const readerOnly = root && forked && !forks.has(root)
+    const accepted = readerOnly && root.number > number ? root : tip
+    const rewind = readerOnly
+      ? anchors
+          .filter(({ anchor }) => forks.has(anchor))
+          .flatMap(({ buffers }) => buffers)
+      : this.buffers
     const revision = forked ? randomUUID() : observed.revision
     if (previous?.hash !== tip.hash || forked) {
       const record: LiveChainHeadRecord = {
         chain,
         revision,
-        number,
-        hash: tip.hash,
-        parentHash: tip.parentHash,
-        timestamp: tip.timestamp,
+        number: accepted.number,
+        hash: accepted.hash,
+        parentHash: accepted.parentHash,
+        timestamp: accepted.timestamp,
       }
       await db.transaction(async () => {
         const locked = await db.liveChainHead.find(chain, true)
@@ -203,7 +215,7 @@ export class ChainTargetIndexer extends RootIndexer {
         if (forked) {
           // A fork can replace the root while all readers are still on
           // valid, different heights. Trim each to its own verified prefix.
-          for (const buffer of this.buffers)
+          for (const buffer of rewind)
             await buffer.rewind(verified.get(buffer) ?? 0)
         }
       })
@@ -211,17 +223,17 @@ export class ChainTargetIndexer extends RootIndexer {
     this.idle =
       this.head?.tip.hash === tip.hash ? Math.min(this.idle + 1, 6) : 0
     if (switched || forked || expired) this.recent.clear()
-    this.recent.set(number - 1, tip.parentHash)
-    this.recent.set(number, tip.hash)
+    this.recent.set(accepted.number - 1, accepted.parentHash)
+    this.recent.set(accepted.number, accepted.hash)
     for (const height of this.recent.keys()) {
-      if (height < number - 64) this.recent.delete(height)
+      if (height < accepted.number - 64) this.recent.delete(height)
     }
-    this.head = forked ? new ChainHead(tip, rpc, revision) : observed
+    this.head = forked ? new ChainHead(accepted, rpc, revision) : observed
     // A different writer repaired the buffers while this process was asleep.
     // Reset local scheduling only. The next update resumes from durable rows.
     if (switched) return 0
     if (!forked) return number
-    return Math.min(number, ...this.buffers.map((b) => verified.get(b) ?? 0))
+    return Math.min(number, ...rewind.map((b) => verified.get(b) ?? 0))
   }
 
   /** The persisted head and sparse readers can share a contiguous history

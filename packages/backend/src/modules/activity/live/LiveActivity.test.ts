@@ -105,6 +105,8 @@ describeDatabase(LiveActivity.name, (db) => {
       const current = await setup(db)
       await current.read(60)
       await current.read(100)
+      const healthy = await current.rows()
+      const before = current.target.current()
 
       // The second project was offline when the chain switched at block 50.
       const id = ProjectId('returning-' + chain)
@@ -116,6 +118,13 @@ describeDatabase(LiveActivity.name, (db) => {
 
       current.rpc.getLatestBlockNumber.resolvesTo(observed)
       expect(await current.target.poll()).toEqual(49)
+      expect((await db.liveChainHead.find(current.rpc.chain))?.hash).toEqual(
+        'h100',
+      )
+      expect(await current.rows()).toEqual(healthy)
+      await expect(
+        current.target.commit(before, async () => {}),
+      ).toBeRejectedWith('Chain revision changed')
       expect((await returning.rows()).map((row) => row.hash)).toEqual([
         'h45',
         'h46',
@@ -123,7 +132,7 @@ describeDatabase(LiveActivity.name, (db) => {
         'h48',
         'h49',
       ])
-      expect(await current.target.poll()).toEqual(observed)
+      expect(await current.target.poll()).toEqual(100)
     })
   }
 
@@ -224,13 +233,12 @@ describeDatabase(LiveActivity.name, (db) => {
     expect(rewind).not.toHaveBeenCalled()
   })
 
-  it('checks expired readers when the persisted parent cannot prove RPC lag', async () => {
+  it('keeps the root and healthy data when a shorter tip cannot be linked to the root', async () => {
     await (await setup(db)).read(105)
-    const { target, rpc, block, reorg } = await setup(db)
-    const checkpoint = {
-      ...block(100),
-      timestamp: UnixTime.now() - UnixTime.DAY,
-    }
+    const { target, rpc, block, reorg, rows } = await setup(db)
+    const checkpoint = block(100)
+    const healthy = await rows()
+    const root = await db.liveChainHead.find(rpc.chain)
     const rewind = mockFn(async (_height: number) => {})
     target.register({
       retainedFrom: () => UnixTime.now() - LIVE_BUFFER_SECONDS,
@@ -239,9 +247,10 @@ describeDatabase(LiveActivity.name, (db) => {
     })
     reorg(100)
     rpc.getLatestBlockNumber.resolvesTo(103)
-    expect(await target.poll()).toEqual(0)
-    expect(rewind).toHaveBeenOnlyCalledWith(0)
-    expect(target.current().tip.hash).toEqual('fork103')
+    await expect(target.poll()).toBeRejectedWith('RPC behind stored checkpoint')
+    expect(await db.liveChainHead.find(rpc.chain)).toEqual(root)
+    expect(await rows()).toEqual(healthy)
+    expect(rewind).not.toHaveBeenCalled()
   })
 
   it('uses expired activity as fork evidence without retaining it', async () => {

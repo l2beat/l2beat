@@ -16,10 +16,10 @@ export class ChainHead {
   // Keep only hashes for the verified path. Fork probes and successive
   // activity batches can reuse the same proof until the target changes.
   private readonly ancestors = new Map<number, string>()
-  private oldest: EVMBlock
+  private oldest: Header
 
   constructor(
-    readonly tip: EVMBlock,
+    readonly tip: Header,
     readonly rpc: IRpcClient,
     readonly revision: string,
   ) {
