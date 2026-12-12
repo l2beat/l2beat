@@ -9,6 +9,9 @@ export function handleUpdateSucceeded(
   action: UpdateSucceededAction,
 ): IndexerReducerResult {
   assertStatus(state.status, 'updating')
+  // A parent may already be back at the original target when the write finishes.
+  const { updateCeiling } = state
+  state = { ...state, updateCeiling: undefined }
   if (action.newHeight >= state.height) {
     state = {
       ...state,
@@ -16,7 +19,10 @@ export function handleUpdateSucceeded(
       height: action.newHeight,
       invalidateToHeight:
         state.invalidateToHeight === state.height && !state.forceInvalidate
-          ? action.newHeight
+          ? Math.min(
+              action.newHeight,
+              updateCeiling ?? Number.POSITIVE_INFINITY,
+            )
           : state.invalidateToHeight,
     }
   } else {
