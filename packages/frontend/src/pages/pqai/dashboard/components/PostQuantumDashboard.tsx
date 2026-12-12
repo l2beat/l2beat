@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ChartTabs } from '~/pages/layer2s/summary/components/ChartTabs'
 import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
 import type { CensusSnapshot } from '../../census/types'
 import {
   POST_QUANTUM_ACTIVITY_ID,
+  POST_QUANTUM_CATEGORIES,
   POST_QUANTUM_DASHBOARD_ID,
   POST_QUANTUM_TVS_CHART_RANGE_ARGS,
 } from '../postQuantumConstants'
 import { PostQuantumActivityChart } from './PostQuantumActivityChart'
+import { PostQuantumBn254Flows } from './PostQuantumBn254Flows'
 import { PostQuantumHeadline } from './PostQuantumHeadline'
 import { PostQuantumTables } from './PostQuantumTables'
 import { PostQuantumTvsChart } from './PostQuantumTvsChart'
@@ -19,16 +22,20 @@ const ACTIVITY_HASHES = new Set([`#${POST_QUANTUM_ACTIVITY_ID}`, '#census'])
 /**
  * What relies on quantum-vulnerable cryptography today, structured like the
  * other ETHBEAT summary dashboards: value secured and activity side by side
- * (tabbed on mobile), a compact contract summary strip, then the project table.
+ * (tabbed on mobile), a compact contract summary strip, what moved in and out
+ * of the BN254 privacy protocols since the advisory, then the project table.
  */
 export function PostQuantumDashboard({
   data,
   census,
   tvsChartRange,
+  bn254Tracker,
 }: {
   data: PostQuantumPageData
   census: CensusSnapshot
   tvsChartRange: ChartRange
+  /** Absent when its data could not be read: the section is left out. */
+  bn254Tracker: Bn254Tracker | undefined
 }) {
   const [mobileChart, setMobileChart] = useState<'tvs' | 'activity'>('tvs')
   // Read before child effects (e.g. TableFilters' useQueryParam) can strip the hash.
@@ -48,10 +55,14 @@ export function PostQuantumDashboard({
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
+  const tvsCategories = POST_QUANTUM_CATEGORIES.filter((category) =>
+    data.entries.some((e) => e.category === category && e.tvsUsd !== undefined),
+  )
   const tvsChart = (
     <PostQuantumTvsChart
       range={tvsChartRange}
       rangeLabel={POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}
+      categories={tvsCategories}
     />
   )
   const activityChart = <PostQuantumActivityChart census={census} />
@@ -75,6 +86,11 @@ export function PostQuantumDashboard({
       <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
         <PostQuantumHeadline summary={data.summary} migrated={data.migrated} />
       </PrimaryCard>
+      {bn254Tracker && (
+        <PrimaryCard className="max-md:border-divider max-md:border-t md:mt-4">
+          <PostQuantumBn254Flows tracker={bn254Tracker} />
+        </PrimaryCard>
+      )}
       <PostQuantumTables entries={data.entries} />
     </section>
   )

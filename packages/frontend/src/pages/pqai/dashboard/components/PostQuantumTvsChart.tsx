@@ -1,17 +1,8 @@
 import { formatCurrency } from '@l2beat/shared-pure'
-import { useQuery } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useMemo, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
-import { ChartContainer } from '~/components/core/chart/ChartContainer'
-import type { ChartMeta } from '~/components/core/chart/ChartContext'
-import {
-  ChartTooltipRow,
-  ChartTooltipTitle,
-  ChartTooltipValue,
-  ChartTooltipWrapper,
-} from '~/components/core/chart/ChartTooltip'
-import { TimeSeriesChart } from '~/components/core/chart/TimeSeriesChart'
-import { tinted } from '~/components/core/chart/tint'
+import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import {
   Tooltip,
   TooltipContent,
@@ -19,49 +10,68 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import { InfoIcon } from '~/icons/Info'
 import {
+  POST_QUANTUM_CATEGORY_LABELS,
   POST_QUANTUM_MILESTONE,
   POST_QUANTUM_TVS_DISCLAIMER,
+  type PostQuantumCategory,
 } from '~/pages/pqai/dashboard/postQuantumConstants'
+import { BN254_ADVISORY_MILESTONE } from '~/pages/privacy/bn254-flows/bn254Advisory'
+import { PrivacyTvlBreakdownChart } from '~/pages/privacy/summary/components/PrivacyTvlBreakdownChart'
+import type { PostQuantumTvsChartData } from '~/server/features/post-quantum/getPostQuantumTvsChart'
 import { useTRPC } from '~/trpc/React'
-import { formatSnapshotTimestamp } from '~/utils/dates'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 
-const chartMeta = {
-  value: {
-    label: 'Value secured',
-    color: 'var(--chart-pink)',
-    indicatorType: { shape: 'line' },
-  },
-} satisfies ChartMeta
+const MILESTONES = [POST_QUANTUM_MILESTONE, BN254_ADVISORY_MILESTONE]
 
-const MILESTONES = [POST_QUANTUM_MILESTONE]
+type Scope = 'all' | PostQuantumCategory
 
 export function PostQuantumTvsChart({
   range,
   rangeLabel,
+  categories,
 }: {
   range: ChartRange
   /** Written after the change, e.g. "1y". */
   rangeLabel: string
+  /** The categories with value to show, each one a view of its projects. */
+  categories: PostQuantumCategory[]
 }) {
   const trpc = useTRPC()
-  const { data, isLoading } = useQuery(
-    trpc.tvs.postQuantumChart.queryOptions({ range }),
+  const [scope, setScope] = useState<Scope>('all')
+  const { data, isLoading, isPlaceholderData } = useQuery(
+    trpc.tvs.postQuantumChart.queryOptions(
+      { range, category: scope === 'all' ? undefined : scope },
+      { placeholderData: keepPreviousData },
+    ),
   )
 
-  const chartData = useMemo(
-    () => data?.chart.map(([timestamp, value]) => ({ timestamp, value })),
+  const series = useMemo(
+    () =>
+      data?.series.map((s) => ({ id: s.id, name: s.name, hasTvl: true })) ?? [],
     [data],
   )
-  const synced = chartData?.filter((point) => point.value !== null)
-  const oldest = synced?.at(0)?.value
-  const newest = synced?.at(-1)?.value
+  const chartData = useMemo(
+    () =>
+      data?.chart.map(
+        ([timestamp, values]) =>
+          [timestamp, values ?? {}] satisfies [
+            number,
+            Record<string, number | null>,
+          ],
+      ),
+    [data],
+  )
+  const { oldest, newest } = getTotals(data)
 
   return (
     <div className="flex flex-col gap-3">
       <ChartCardHeader
         title="Value secured"
-        subtitle="affected projects"
+        subtitle={
+          scope === 'all'
+            ? 'affected projects'
+            : `affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`
+        }
         accessory={
           <Tooltip>
             <TooltipTrigger aria-label="About this chart">
@@ -72,55 +82,58 @@ export function PostQuantumTvsChart({
             </TooltipContent>
           </Tooltip>
         }
-        value={
-          typeof newest === 'number' ? formatCurrency(newest, 'usd') : undefined
-        }
+        value={newest !== undefined ? formatCurrency(newest, 'usd') : undefined}
         change={
-          typeof newest === 'number' && typeof oldest === 'number' && oldest > 0
+          newest !== undefined && oldest !== undefined && oldest > 0
             ? newest / oldest - 1
             : undefined
         }
         rangeLabel={rangeLabel}
         isLoading={isLoading}
+        isPlaceholderData={isPlaceholderData}
+        metaAccessory={
+          categories.length > 1 && (
+            <RadioGroup
+              name="postQuantumTvsScope"
+              aria-label="Break value secured down by"
+              value={scope}
+              onValueChange={(value) => setScope(value as Scope)}
+            >
+              <RadioGroupItem value="all">All</RadioGroupItem>
+              {categories.map((category) => (
+                <RadioGroupItem key={category} value={category}>
+                  {POST_QUANTUM_CATEGORY_LABELS[category]}
+                </RadioGroupItem>
+              ))}
+            </RadioGroup>
+          )
+        }
       />
-      <ChartContainer
-        isPlaceholderData={false}
-        meta={chartMeta}
+      <PrivacyTvlBreakdownChart
+        // The legend keeps which series are shown, so a view with other
+        // series starts afresh with all of them.
+        key={series.map((s) => s.id).join()}
         data={chartData}
+        projects={series}
+        syncedUntil={data?.syncedUntil}
         isLoading={isLoading}
+        isPlaceholderData={isPlaceholderData}
+        resolution={rangeToResolution(range)}
         milestones={MILESTONES}
-        clickableMilestones
-        className="h-[172px] min-h-[172px] md:h-[196px] md:min-h-[196px] 2xl:h-[210px] 2xl:min-h-[210px]"
-      >
-        <TimeSeriesChart
-          data={chartData}
-          ariaLabel="Value secured by affected projects"
-          series={[{ key: 'value', ...tinted(chartMeta.value.color) }]}
-          yAxis={{
-            domain: 'autoIfSingle',
-            format: (value: number) => formatCurrency(value, 'usd'),
-          }}
-          syncedUntil={data?.syncedUntil}
-          renderTooltip={(row) => (
-            <ChartTooltipWrapper>
-              <div className="flex w-45 flex-col gap-2">
-                <ChartTooltipTitle>
-                  {formatSnapshotTimestamp(
-                    row.timestamp,
-                    rangeToResolution(range),
-                  )}
-                </ChartTooltipTitle>
-                <ChartTooltipRow name="value" gap="gap-x-1">
-                  <ChartTooltipValue
-                    value={row.value}
-                    format={(value) => formatCurrency(value, 'usd')}
-                  />
-                </ChartTooltipRow>
-              </div>
-            </ChartTooltipWrapper>
-          )}
-        />
-      </ChartContainer>
+        ariaLabel={
+          scope === 'all'
+            ? 'Value secured by affected projects, by type'
+            : `Value secured by affected ${POST_QUANTUM_CATEGORY_LABELS[scope]} projects`
+        }
+      />
     </div>
   )
+}
+
+/** The summed value at the first and last synced points. */
+function getTotals(data: PostQuantumTvsChartData | undefined) {
+  const synced = data?.chart.filter((point) => point[1] !== null) ?? []
+  const sum = (values: Record<string, number> | null | undefined) =>
+    values ? Object.values(values).reduce((a, b) => a + b, 0) : undefined
+  return { oldest: sum(synced.at(0)?.[1]), newest: sum(synced.at(-1)?.[1]) }
 }

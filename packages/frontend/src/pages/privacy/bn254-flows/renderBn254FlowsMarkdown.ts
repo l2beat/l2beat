@@ -37,7 +37,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
   const awaiting = AWAITING_DATA.toLowerCase()
   lines.push(
     `- Value secured: ${valueSecured !== undefined ? formatCurrency(valueSecured, 'usd') : 'no data'}`,
-    `- Net flow since advisory: ${flows ? formatNetFlow(flows) : awaiting}`,
+    `- Net flow since advisory: ${flows ? formatNetFlowMarkdown(flows) : awaiting}`,
     `- Withdrawn since advisory: ${flows ? `${formatCurrency(flows.withdrawalsUsd, 'usd')} in ${formatInteger(flows.withdrawalsCount)} withdrawals` : awaiting}`,
     `- Deposited since advisory: ${flows ? `${formatCurrency(flows.depositsUsd, 'usd')} in ${formatInteger(flows.depositsCount)} deposits` : awaiting}`,
   )
@@ -56,7 +56,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
         protocol.valueSecured !== undefined
           ? formatCurrency(protocol.valueSecured, 'usd')
           : 'no data'
-      } | ${formatFlow(protocol.flows, formatNetFlow)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`)} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
+      } | ${formatFlow(protocol.flows, formatNetFlowMarkdown)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`)} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
     )
   }
 
@@ -79,7 +79,10 @@ function formatFlow(
   return format(flows)
 }
 
-function formatNetFlow({ depositsUsd, withdrawalsUsd }: Bn254Flows) {
+export function formatNetFlowMarkdown({
+  depositsUsd,
+  withdrawalsUsd,
+}: Bn254Flows) {
   const value = depositsUsd - withdrawalsUsd
   const amount = formatCurrency(Math.abs(value), 'usd')
   if (amount === formatCurrency(0, 'usd')) return amount

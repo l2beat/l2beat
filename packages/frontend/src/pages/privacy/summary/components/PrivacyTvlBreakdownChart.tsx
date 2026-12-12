@@ -35,6 +35,8 @@ interface Props {
   isPlaceholderData: boolean
   resolution: ChartResolution
   milestones?: Milestone[]
+  /** What the stacked series are, for screen readers. */
+  ariaLabel?: string
 }
 
 export function PrivacyTvlBreakdownChart({
@@ -45,6 +47,7 @@ export function PrivacyTvlBreakdownChart({
   isPlaceholderData,
   resolution,
   milestones,
+  ariaLabel = 'Value secured by project',
 }: Props) {
   const chartMeta = useMemo<ChartMeta>(() => {
     const colors = generateAccessibleColors(projects.length)
@@ -96,7 +99,7 @@ export function PrivacyTvlBreakdownChart({
     >
       <TimeSeriesChart
         data={chartData}
-        ariaLabel="Value secured by project"
+        ariaLabel={ariaLabel}
         series={projects.map((project) => ({
           key: project.id,
           stack: true,
