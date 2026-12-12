@@ -2,7 +2,7 @@ import { eip8141 } from '../../content/eip8141'
 import { call, pr } from '../../content/sources'
 import { getCostsSnapshot } from '../../costs/getCosts'
 import { formatCount } from '../../format'
-import { SPEC_README } from './sources'
+import { EVM_VERIFIER, SPEC_FILE } from './sources'
 import type { Level } from './types'
 
 const TRANSFER = getCostsSnapshot().pqTransfer
@@ -23,7 +23,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'That changes the moment your account signs anything. In Ethereum, transactions do not even include an explicit sender field: nodes mathematically recover the public key from the signature and message, then hash that key to find out who sent the transaction. Once an account has signed even a single transaction (or an offchain permit submitted onchain), its public key is permanently public.',
+      text: 'That changes the moment your account signs anything. In Ethereum, transactions do not even include an explicit sender field: nodes mathematically recover the public key from the signature and message, then hash that key to find out who sent the transaction. Once an account has signed even a single transaction or an offchain permit submitted onchain, its public key is permanently public.',
     },
     {
       kind: 'prose',
@@ -32,11 +32,11 @@ export const LEVEL_1: Level = {
     { kind: 'heading', text: 'Shrinking assumptions down to a hash' },
     {
       kind: 'prose',
-      text: 'leanSPHINCS drops elliptic curves and algebraic hardness assumptions altogether. It is a tailored variant of SPHINCS+ (the stateless, hash-based signature scheme NIST standardized as SLH-DSA in FIPS 205), built exclusively on Keccak-256, the hash function Ethereum already uses everywhere.',
+      text: 'leanSPHINCS drops elliptic curves and algebraic hardness assumptions altogether. It is a tailored variant of SPHINCS+ (the stateless, hash-based signature scheme NIST standardized as SLH-DSA in FIPS 205), built exclusively on the `Keccak-f[1600]` permutation: Keccak-256 for public hashing and verification, and SHAKE256 for deriving secrets from the seed.',
     },
     {
       kind: 'prose',
-      text: 'Its security rests only on the one-wayness of an unstructured hash function, which hedges against both classical mathematical shortcuts and quantum computers at once. Against a hash function, the best known quantum attack is Grover’s algorithm, which offers only a square-root speedup rather than an exponential break. leanSPHINCS truncates its internal hashes to 16 bytes (128 bits), so reversing a single hash would take roughly $2^{128}$ classical steps or $2^{64}$ quantum steps, matching NIST’s smallest SLH-DSA security tier. The main trade-off is size: a leanSPHINCS signature is 7,740 bytes, compared to 65 bytes for `secp256k1`.',
+      text: 'Its security rests only on the one-wayness of an unstructured permutation, hedging against both classical mathematical shortcuts and quantum computers at once. Against a hash function, the best known quantum attack is Grover’s algorithm, which offers only a square-root speedup rather than an exponential break. leanSPHINCS truncates its internal hashes to 18 bytes (144 bits), giving 143 bits of proved single-user classical security and a comfortable post-quantum margin. The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
     },
     { kind: 'heading', text: 'The core idea: hashing only goes forward' },
     {
@@ -45,11 +45,11 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 32-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. Forging a signature on a different message would require revealing secret inputs the signer never disclosed, which means walking Keccak backward.',
+      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 36-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. Forging a signature on a different message would require revealing secret inputs the signer never disclosed, which means walking Keccak backward.',
     },
     {
       kind: 'prose',
-      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, the core mixing step Keccak runs once for every 136 bytes of input (so any input up to 135 bytes costs 1 permutation, and larger inputs cost more).',
+      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, the core mixing step `Keccak-f[1600]` runs once for every 136 bytes of input absorbed or output squeezed. Any input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
     },
     { kind: 'architecture', focus: 'all' },
     {
@@ -57,65 +57,66 @@ export const LEVEL_1: Level = {
       items: [
         {
           label: 'Public key',
-          value: '32 bytes',
-          note: '16-byte PK.seed plus 16-byte PK.root, the root everything hashes up to',
+          value: '36 bytes',
+          note: '18-byte P (PK.seed) plus 18-byte PK.root, the root everything hashes up to',
         },
         {
           label: 'Signature',
-          value: '7,740 bytes',
-          note: 'roughly 119× larger than a 65-byte secp256k1 signature',
+          value: '5,646 bytes',
+          note: 'roughly 87× larger than a 65-byte secp256k1 signature',
         },
         {
           label: 'Gas to verify',
-          value: '13,200',
-          note: 'natively in a frame transaction, compared to 3,000 for secp256k1',
+          value: '21,200',
+          note: 'natively in EIP-8141 (up to 82,952 warm in pure EVM assembly)',
         },
         {
           label: 'Keccak permutations to verify',
-          value: '515',
-          note: 'identical for every valid signature',
+          value: '829',
+          note: 'across 812 Keccak-256 calls, identical for every valid signature',
         },
         {
           label: 'Signatures per key',
-          value: '$2^{30}$',
-          note: '1,073,741,824 max. Not enforced onchain, so the signer must count',
+          value: '340K / 32.6M',
+          note: 'standard users vs automated users, enforced by the signer',
         },
         {
           label: 'Secret key',
           value: '32 bytes',
-          note: 'a single seed from which every secret is derived',
+          note: 'a single seed from which every secret and public key is derived',
         },
       ],
     },
     {
       kind: 'prose',
-      text: `Verification gas is only part of the bill. Carrying the frozen 5,646-byte signature onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatCount(TRANSFER.total)} gas in total, of which ${formatCount(TRANSFER.signatureGas)} gas pays for the proof frame at the floor. See the [cost breakdown](/pqai#costs) for the full math.`,
+      text: `Verification gas is only part of the bill. Carrying 5,646 bytes of signature data onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatCount(TRANSFER.total)} gas in total, of which ${formatCount(TRANSFER.signatureGas)} gas pays for the proof frame at the calldata floor. See the [cost breakdown](/pqai#costs) for the full math.`,
     },
     { kind: 'heading', text: 'Where it fits in Ethereum' },
     {
       kind: 'prose',
-      text: 'In a [frame transaction](/pqai/frame-transactions) (EIP-8141), an account places its leanSPHINCS signature in a dedicated proof frame. The Ethereum client verifies the signature natively against the 32-byte public key named in the frame, and the account’s smart-contract code simply checks that the verified key matches the one it stores.',
+      text: 'In a [frame transaction](/pqai/frame-transactions) (EIP-8141), an account places its leanSPHINCS signature in a dedicated proof frame. The Ethereum client verifies the signature natively against the 36-byte public key named in the frame (padding the 32-byte signature hash with 4 zero bytes to form the 36-byte message), and the account’s smart-contract code simply checks that the verified key matches the one it stores.',
     },
     {
       kind: 'prose',
-      text: 'Crucially, leanSPHINCS is **stateless**: the signer never needs to remember anything between signatures beyond its 32-byte secret seed. You can back up one seed, restore it safely, or even sign from multiple devices at once. By contrast, stateful hash-based schemes such as XMSS produce much smaller signatures, but they shatter if the signer ever accidentally reuses a one-time key, a notorious hazard whenever wallets sync across devices or restore from backups.',
+      text: 'Crucially, leanSPHINCS is **stateless**: the signer never needs to remember which leaves it used between signatures. You can back up one 32-byte seed, restore it safely, or even sign from multiple devices at once. By contrast, stateful hash-based schemes such as XMSS produce much smaller signatures, but they shatter if the signer ever accidentally reuses a one-time key, a notorious hazard whenever wallets sync across devices or restore from backups.',
     },
     {
       kind: 'prose',
-      text: 'EIP-8141 itself does not spell out leanSPHINCS’s math. On December 11, [PR #12912](https://github.com/ethereum/EIPs/pull/12912) merged into EIP-8141 to freeze `LEANSPHINCS_VERIFIER` on [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/ed97c8c), which uses 5,646-byte signatures, 36-byte public keys, 21,200 verification gas, 143-bit single-user and 143 minus k bit multi-user security proved in Lean 4, and key limits of 340,000 standard or 32,610,000 automated signatures. This interactive walkthrough and in-browser signer still demonstrate the earlier 7,740-byte `leanVM` parameter set (`n=16`, 13,200 gas), which uses the same FORS, hypertree, and WOTS+C construction. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for Hegotá, whose final execution-layer scope core developers plan to ratify on December 17, 2026.',
+      text: 'On December 11, 2026, [PR #12912](https://github.com/ethereum/EIPs/pull/12912) merged into EIP-8141 to freeze `LEANSPHINCS_VERIFIER` on [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5). That repo is currently undergoing a formal audit and ships a pure EVM assembly verifier alongside the Lean specification, proving an exact worst-case execution cost of 82,952 warm gas even without a precompile. An open alternative, [EIP-8504](https://github.com/ethereum/EIPs/pull/12672), proposes carrying leanSPHINCS signatures alongside transactions and verifying them outside the EVM. EIP-8141 is scheduled for Hegotá, whose final execution-layer scope core developers plan to ratify on December 17, 2026.',
     },
     { kind: 'heading', text: 'What is formally proved' },
     {
       kind: 'prose',
-      text: 'Alongside the Rust crate, leanVM ships machine-checked Lean 4 security proofs in the random-permutation model (modeling Keccak’s permutation directly rather than as a black-box random oracle). Those proofs establish that an adversary making up to $q$ permutation calls itself and requesting signatures on up to 1,182,000,000 chosen messages (above the $2^{30}$ operational cap) can forge a new signature with probability at most $(q + 2^{19}) / 2^{127}$. For example, an attacker making $2^{80}$ permutation calls succeeds with probability at most ~$2^{-47}$. This bound covers a single key and is classical rather than quantum. Level 7 unpacks every assumption and remaining gap in detail.',
+      text: 'In `ethereum/lean-sphincs`, the Lean 4 specification itself is authoritative, paired with machine-checked proofs in the random-permutation model (modeling `Keccak-f[1600]` directly rather than as a black-box random oracle). Those proofs establish 143-bit single-user strong unforgeability (SUF-CMA) for up to 340,000 signatures under the standard profile and 32,610,000 signatures under the automated profile, plus `143 − k`-bit multi-user security for up to $2^k$ users, honest-signature correctness, and exact worst-case cost bounds. Level 7 unpacks every theorem, assumption, and open audit question in detail.',
     },
     {
       kind: 'sources',
       sources: [
         eip8141('leanSPHINCS signatures', 'leansphincs-signatures'),
         eip8141('protocol verifiers', 'protocol-verifiers'),
-        SPEC_README,
-        pr(12826),
+        SPEC_FILE,
+        EVM_VERIFIER,
+        pr(12912),
         call('pqel', 1, '00:20:57'),
       ],
     },
@@ -146,11 +147,11 @@ export const LEVEL_1: Level = {
         {
           text: 'It hashes the revealed values forward and checks that the result matches the public key',
           correct: true,
-          why: 'Every verification step is a public Keccak call. Only the holder of the secret seed could have revealed intermediate inputs that hash forward to the public key.',
+          why: 'Every verification step is a public Keccak-256 call. Only the holder of the secret seed could have revealed intermediate inputs that hash forward to the public key.',
         },
         {
           text: 'It verifies an algebraic equation on an elliptic curve, just like secp256k1',
-          why: 'leanSPHINCS uses no elliptic curves at all. Its sole cryptographic primitive is Keccak-256.',
+          why: 'leanSPHINCS uses no elliptic curves at all. Its sole cryptographic primitive is Keccak-f[1600].',
         },
         {
           text: 'It decrypts the signature using the public key and compares it against the message',
@@ -169,11 +170,11 @@ export const LEVEL_1: Level = {
         {
           text: 'Signing is stateless: the message itself determines which values to reveal',
           correct: true,
-          why: 'Each device needs only the 32-byte seed. Together they still need to stay below $2^{30}$ distinct messages, since nothing in the protocol enforces that cap.',
+          why: 'Each device needs only the 32-byte seed and profile. Together they still need to stay below the profile’s signature limit (340,000 standard or 32,610,000 automated), since nothing onchain counts signatures.',
         },
         {
           text: 'Each signature injects fresh randomness so two devices never collide',
-          why: 'leanSPHINCS signing is completely deterministic, so both devices produce the exact same signature for the same message. Safety comes from letting the message, not a counter of past signatures, pick what to reveal.',
+          why: 'leanSPHINCS signing is completely deterministic, so both devices produce the exact same signature for the same message. Safety comes from letting the message, not a mutable counter, pick what to reveal.',
         },
       ],
     },

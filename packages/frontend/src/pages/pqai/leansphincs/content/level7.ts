@@ -1,9 +1,13 @@
 import {
-  FORMAL_LIMITATIONS,
+  AUDIT_SCOPE,
+  EVM_VERIFIER,
   FORMAL_README,
-  NOTE,
-  proofFile,
-  SPEC_README,
+  PYTHON_SIGNER,
+  SECURITY_MODEL,
+  SPEC_FILE,
+  STATEMENTS_CORRECTNESS,
+  STATEMENTS_COSTS,
+  STATEMENTS_SECURITY,
 } from './sources'
 import type { Level } from './types'
 
@@ -11,45 +15,57 @@ export const LEVEL_7: Level = {
   id: 'level-7',
   title: 'What is proved, and what isn’t',
   summary:
-    'What leanVM’s machine-checked Lean 4 proofs establish, what they assume, and which gaps remain open.',
+    'What ethereum/lean-sphincs’s machine-checked Lean 4 proofs establish, what they assume, and which gaps remain open.',
   blocks: [
-    { kind: 'heading', text: 'Rust spec crate and Lean 4 proofs side by side' },
+    { kind: 'heading', text: 'Lean 4 specification as the source of truth' },
     {
       kind: 'prose',
-      text: 'In `leanEthereum/leanVM`, the normative specification that EIP-8141 pins is the `crates/lean_sphincs` Rust crate, while the security proofs live alongside it in `formal/lean_sphincs` and `formal/Statement/LeanSphincs.lean`. The Lean suite models the exact key-generation, signing, and verification calls in the **random-permutation model**, replacing `Keccak-f[1600]` with an ideal random permutation $\\pi$ and its inverse $\\pi^{-1}$ rather than treating Keccak as an unstructured random oracle.',
+      text: 'In `ethereum/lean-sphincs`, `formal/Scheme/Spec.lean` is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer (`evm/sphincs.py`) and the pure EVM assembly verifier (`evm/src/LeanSphincs.sol`) follow it definition by definition and are cross-checked against it via known-answer tests in `formal/Tests/` and `scripts/check.py`.',
+    },
+    {
+      kind: 'prose',
+      text: 'The formal proofs live in the **random-permutation model**, replacing `Keccak-f[1600]` with an ideal random permutation $\\pi$ and its inverse $\\pi^{-1}$ rather than treating Keccak-256 and SHAKE256 as black-box random oracles. Every theorem is kernel-checked using only Lean’s three standard axioms (`propext`, `Classical.choice`, and `Quot.sound`), enforced automatically by `AxiomsCheck.lean` and `StatementsCheck.lean`.',
     },
     { kind: 'heading', text: 'What is proved' },
     {
       kind: 'table',
-      headers: ['Claim', 'Source'],
+      headers: ['Claim', 'Theorem'],
       rows: [
         [
-          'Strong unforgeability in the random-permutation model: an adversary making at most $q$ calls of $\\pi$ and $\\pi^{-1}$ itself and up to 1,182,000,000 signing requests forges with probability at most $(q + 2^{19}) \\cdot 2^{-127}$.',
-          '`Sphincs.leanSphincsStronglyUnforgeable`',
+          'Single-user strong unforgeability (SUF-CMA) in the RPM: up to 340,000 signatures (standard) or 32,610,000 (automated), an adversary with work $q$ in `{direct, verifier}` forges with probability at most $q \\cdot 2^{-143}$ (or $(q + 829) \\cdot 2^{-143}$ in `{direct}` mode).',
+          '`unforgeabilityStandardUsers`, `unforgeabilityAutomatedUsers`',
         ],
         [
-          'Random-oracle unforgeability at the deployed $h = 26$ layered configuration: $(q + 265{,}072) / 2^{127}$ for an adversary’s own query budget $q$, lifted to the random-permutation model via sponge indifferentiability.',
-          '`FORS.Lifetimes.h26_layered_adversary`',
+          'Multi-user strong unforgeability for up to $2^k$ users: forgery probability at most $q \\cdot 2^{-(143 - k)}$ in `{direct, keygen, signer, verifier}` mode, capping only the forged target user’s signings.',
+          '`multiUserUnforgeabilityStandardUsers`, `multiUserUnforgeabilityAutomatedUsers`',
         ],
         [
-          'Formal transport from the abstract FORS and hypertree model to the concrete Lean specification of leanSPHINCS keys, signatures, and hash calls.',
-          '`Sphincs.Model.stronglyUnforgeableAdv_of_model`',
+          'Honest-signature correctness: even for a seed and message chosen by an adversary after $q$ permutation calls, honest signing returns a verifying signature except with probability at most $q^2 / 2^{436}$ (the chance a search hits $2^{32}$ attempts).',
+          '`correctness`',
         ],
         [
-          'Compile-time crate assertions locking in the 32-byte public key, 7,740-byte signature, and exact 515 Keccak permutations per valid verification.',
-          '`crates/lean_sphincs/src/lib.rs`',
+          'Worst-case key generation and verification costs: at most 565,258 (standard) or 144,703,488 (automated) permutation calls for keygen, and at most 829 calls for verification.',
+          '`fixedCostsStandardUsers`, `fixedCostsAutomatedUsers`',
+        ],
+        [
+          'Adversarial signing cost: for a message chosen after $q$ calls, signing finishes within 289,468 (standard) or 297,222 (automated) permutation calls except with probability $(q + 1) \\cdot 2^{-144}$.',
+          '`signingCostStandardUsers`, `signingCostAutomatedUsers`',
+        ],
+        [
+          'Model equivalence: the lazy random-permutation oracle used across the proofs is mathematically equivalent to sampling a uniformly random bijection of `KeccakState` up front.',
+          '`randomPermutationModelEquiv`',
         ],
       ],
       minWidth: 'min-w-[640px]',
     },
-    { kind: 'heading', text: 'Reading the unforgeability bound carefully' },
+    { kind: 'heading', text: 'Reading the unforgeability bounds carefully' },
     {
       kind: 'prose',
-      text: '**Strong unforgeability** means the attacker cannot produce *any* new valid `(message, signature)` pair, not even a second, different signature for a message the key already signed. In `Sphincs.leanSphincsStronglyUnforgeable`, the budget $q$ counts only the **adversary’s own** calls to $\\pi$ and $\\pi^{-1}$. Unlike earlier random-oracle bounds that charged the signer’s WOTS+C counter searches to $q$, key generation and signing work are not billed against the adversary’s budget, leaving only a fixed additive slack of $2^{19}$ (covering key generation’s 264,193 hash calls, verification, and indifferentiability).',
+      text: '**Strong unforgeability** means the attacker cannot produce *any* new valid `(message, signature)` pair, not even a second, different signature for a message the key already signed. In the single-user theorems, the counting mode `{direct, verifier}` charges $q$ for the adversary’s own calls to $\\pi$ and $\\pi^{-1}$ plus the 829 calls of the final verification, without charging key generation or honest signing work to $q$. Against an adversary spending $2^{80}$ permutation calls, the winning probability is at most $(2^{80} + 829) / 2^{143} \\approx 2^{-63}$.',
     },
     {
       kind: 'prose',
-      text: 'Against a realistic adversary spending $2^{80}$ permutation calls, the winning probability is at most $(2^{80} + 2^{19}) / 2^{127} \\approx 2^{-47}$. The theorem covers up to 1,182,000,000 signing requests, safely above the $2^{30}$ (1,073,741,824) operational ceiling documented in `crates/lean_sphincs`.',
+      text: 'The multi-user theorems prove `143 − k` bits for up to $2^k$ users in `{direct, keygen, signer, verifier}` mode. As `formal/SECURITYMODEL.md` explains, that `k`-bit loss is a generic hybrid bound rather than a tight direct multi-user proof (for example, $2^{30}$ users leaves 113 proved bits), and a tighter direct multi-user proof in the RPM is still work in progress.',
     },
     { kind: 'heading', text: 'What is assumed, or not proved' },
     {
@@ -57,60 +73,53 @@ export const LEVEL_7: Level = {
       headers: ['Gap', 'What it means'],
       rows: [
         [
+          'Active audit in progress',
+          'The `ethereum/lean-sphincs` README explicitly warns that the scheme is under audit and may still change for security reasons. Do not use in production yet.',
+        ],
+        [
           'The random-permutation model',
-          'The security proofs treat `Keccak-f[1600]` as an ideal random permutation. Real Keccak is a concrete permutation, so the proofs say nothing about structural cryptanalysis of Keccak itself.',
+          'The proofs replace `Keccak-f[1600]` with an ideal random permutation. Structural cryptanalysis of concrete Keccak is outside what the Lean proofs can rule out.',
         ],
         [
           'Quantum attackers',
-          'Classical adversaries only. No theorem yet covers an attacker who queries the permutation in quantum superposition. The design note estimates ~64 bits of quantum security and leaves a quantum proof as future work.',
+          'Classical adversaries only. No theorem yet covers an attacker who queries the permutation in quantum superposition (QROM / QRPM).',
         ],
         [
-          'Multiple keys',
-          'The proved bound covers a single key (`Statement/SufCma.lean`). Ethereum will have millions of keys, and no multi-key security bound is proved yet.',
+          'Tight multi-user and mixed-profile proofs',
+          'The current multi-user theorem loses $k$ bits for $2^k$ users and assumes all users share one profile. `SECURITYMODEL.md` sketches how mixed standard and automated users compose with 1 bit of loss, but that composition lemma is not formalized yet.',
         ],
         [
-          'More than 1,182,000,000 signatures',
-          'The proof stops at 1,182,000,000 signing requests (and the crate sets a $2^{30}$ cap). Beyond that cap no proof applies, and Level 4 shows how quickly the cover attack gains ground.',
-        ],
-        [
-          'Honest-signature correctness',
-          'As `formal/LIMITATIONS.md` notes, no end statement in leanVM proves that an honest signature always verifies (a theorem that existed in the earlier EthLib suite).',
+          'More than 340K / 32.6M signatures',
+          'The security theorems stop at 340,000 (standard) and 32,610,000 (automated) signing requests per target key. Nothing onchain enforces those limits.',
         ],
         [
           'Implementation equivalence and side channels',
-          'At the commit EIP-8141 pins (`f26be5b12a`), the Rust crate is cross-checked against the Lean model via known-answer test vectors rather than proved equal (though a December 9 follow-up, leanVM PR #946, added machine-code proofs for the verifier’s x86-64 and AArch64 Linux bindings). Constant-time signing to prevent timing leaks is also outside the model, while verification touches only public data.',
+          'The EVM verifier (`LeanSphincs.sol`), Python signer (`evm/sphincs.py`), and Ethereum client implementations are linked to `Spec.lean` via generated tests and known-answer vectors rather than formal code-equivalence proofs. Constant-time signing against timing leaks is also outside the model, while verification touches only public data.',
         ],
         [
           'Auditing the theorem statements',
-          'Lean’s kernel verifies that each proof follows logically from its statement, not that the statement captures real-world security. Read `formal/Statement/LeanSphincs.lean` directly: if the security game is misstated, the proof proves the wrong thing.',
+          'Lean’s kernel verifies that each proof follows logically from its statement, not that the game matches real-world expectations. Read `formal/Model/SufCma.lean` and `formal/Statements/Security.lean` directly.',
         ],
       ],
       minWidth: 'min-w-[640px]',
     },
-    {
-      kind: 'prose',
-      text: 'One final note on provenance: earlier drafts of the parameter design note described themselves as mostly AI-written. Wherever a claim is not backed by a checked Lean theorem, such as the quantum security estimate, that note is currently the only source.',
-    },
     { kind: 'heading', text: 'Verify it yourself' },
     {
       kind: 'prose',
-      text: 'You can check out `leanEthereum/leanVM` at the exact commit EIP-8141 pins and run `./check-all.sh lean` and `./check-all.sh vectors` in `formal/` to kernel-check every Lean proof and compare against the Rust crate. This page’s TypeScript implementation reproduces the known-answer key and signature byte for byte.',
+      text: 'You can check out `ethereum/lean-sphincs` at the commit EIP-8141 pins (`e03316dff0`) and run `cd formal && lake exe cache get && lake build` to kernel-check every proof, axiom check, statement check, and known-answer test, `cd evm && forge test` to test the EVM verifier and measure gas, and `python3 scripts/check.py` to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the `formal/Tests/Spec.lean` key and 5,646-byte signature byte for byte.',
     },
     {
       kind: 'sources',
       sources: [
-        SPEC_README,
+        SPEC_FILE,
         FORMAL_README,
-        FORMAL_LIMITATIONS,
-        proofFile(
-          'Statement/LeanSphincs.lean',
-          'End statement, LeanSphincs.lean',
-        ),
-        proofFile(
-          'lean_sphincs/Sphincs/Security.lean',
-          'Security proof, Security.lean',
-        ),
-        NOTE,
+        SECURITY_MODEL,
+        AUDIT_SCOPE,
+        STATEMENTS_SECURITY,
+        STATEMENTS_CORRECTNESS,
+        STATEMENTS_COSTS,
+        EVM_VERIFIER,
+        PYTHON_SIGNER,
         {
           label: 'This page’s implementation',
           href: 'https://github.com/l2beat/l2beat/tree/main/packages/frontend/src/pages/pqai/leansphincs/crypto',

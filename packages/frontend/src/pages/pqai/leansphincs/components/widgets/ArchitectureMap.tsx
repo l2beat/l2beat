@@ -15,48 +15,49 @@ const LAYERS: StackLayer[] = [
   {
     id: 'pk',
     tag: 'PUBLIC KEY',
-    title: 'PK.root (16 bytes)',
-    detail: 'Root of the single top Merkle tree, paired with 16-byte PK.seed',
-    size: '32 B public key',
+    title: 'PK.root (18 bytes)',
+    detail:
+      'Root of the height-18 top Merkle tree, paired with 18-byte P (PK.seed)',
+    size: '36 B public key',
   },
   {
     id: 'hypertree',
     tag: '3-LAYER HYPERTREE',
-    title: 'Top (height 10) -> Middle (height 8) -> Bottom (height 8)',
+    title: 'Top (height 18) -> Middle (height 5) -> Bottom (height 5)',
     detail:
-      '$2^{26}$ bottom leaves. Each upper tree certifies the root of the tree below it.',
-    size: '3 Merkle paths (416 B)',
+      '$2^{28}$ bottom leaves. Standard keys prune the top tree to $2^{10}$ kept leaves plus 8 surrogates.',
+    size: '3 Merkle paths (504 B)',
   },
   {
     id: 'wots',
     tag: 'ONE-TIME SIGNATURES',
     title: 'WOTS+C leaf keys (inside every tree layer)',
     detail:
-      '64 hash chains of 4 positions (3 hash steps), and a 4-byte counter chosen so the 64 digits of the hashed message and counter sum to 128.',
-    size: '3 × 1,028 B = 3,084 B',
+      '36 hash chains of 16 positions (15 hash steps), and a 4-byte counter chosen so the 36 base-16 digits sum to 340.',
+    size: '3 × 652 B = 1,956 B',
   },
   {
     id: 'fors',
     tag: 'FEW-TIME SIGNATURE',
     title: 'FORS instance (under each bottom leaf)',
     detail:
-      '24 Merkle trees of 1,024 leaves each. Safely signs ~16 random messages per leaf.',
-    size: '24 × 176 B = 4,224 B',
+      '16 Merkle trees of 1,024 leaves each. Safely absorbs multiple random messages landing on the same bottom leaf.',
+    size: '16 × 198 B = 3,168 B',
   },
   {
     id: 'digest',
     tag: 'MESSAGE + R',
-    title: '34-byte digest from Keccak-256',
+    title: '32-byte digest from 1 Keccak-256 call',
     detail:
-      'Picks the 26-bit index idx (which FORS instance and tree path) plus 24 FORS leaves.',
-    size: '16 B randomizer R',
+      'Bytes 0–23 pick the 28-bit index idx (which FORS instance and tree path) plus 16 FORS leaves.',
+    size: '18 B randomizer R',
   },
 ]
 
 const TITLES: Record<ArchitectureFocus, { title: string; hint: string }> = {
   all: {
     title: 'The full leanSPHINCS stack',
-    hint: 'Verification climbs from the bottom to the top: hash the message into a digest, open FORS, verify three layers of WOTS+C and Merkle paths, and compare with PK.root.',
+    hint: 'Verification climbs from bottom to top: hash the message into a digest, open FORS, verify three layers of WOTS+C and Merkle paths, and compare with PK.root.',
   },
   wots: {
     title: 'Where one-time keys sit in the stack',
@@ -64,7 +65,7 @@ const TITLES: Record<ArchitectureFocus, { title: string; hint: string }> = {
   },
   hypertree: {
     title: 'Where the hypertree sits in the stack',
-    hint: 'Level 3 zooms into the three stacked layers of Merkle trees connecting $2^{26}$ bottom leaves up to PK.root.',
+    hint: 'Level 3 zooms into the three stacked layers of Merkle trees connecting $2^{28}$ bottom leaves up to PK.root.',
   },
   fors: {
     title: 'Where FORS sits in the stack',

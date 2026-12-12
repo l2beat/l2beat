@@ -5,7 +5,7 @@ import { WidgetFrame } from './ui'
 /** Segments at least this share of the bar carry their name. */
 const LABELLED_SHARE = 0.2
 
-/** The 515 permutations of a verification, step by step. */
+/** The 829 permutations of a verification, step by step. */
 export function PermutationBars() {
   const total = VERIFY_COST.reduce((sum, row) => sum + row.permutations, 0)
   return (

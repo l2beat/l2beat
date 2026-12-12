@@ -1,17 +1,17 @@
-import { NOTE, specFile } from './sources'
+import { COST_MODEL, HYPERTREE_PRUNING, SPEC_FILE } from './sources'
 import type { Level } from './types'
 
 export const LEVEL_3: Level = {
   id: 'level-3',
   title: 'Trees of one-time keys',
   summary:
-    'How one 16-byte root commits to $2^{26}$ one-time keys across three stacked layers of trees.',
+    'How one 18-byte root commits to $2^{28}$ one-time keys across three stacked layers, and how top-tree pruning keeps key generation fast.',
   blocks: [
     { kind: 'architecture', focus: 'hypertree' },
     { kind: 'heading', text: 'Bundling keys into a Merkle tree' },
     {
       kind: 'prose',
-      text: 'A single WOTS+C key can safely sign only one value. To let one tiny public key cover millions of one-time keys, leanSPHINCS organizes them into **Merkle trees**. Each leaf is the hash of one WOTS+C key’s 64 chain ends. Pairs of leaves hash together into parent nodes, and pairs of parents hash upward until everything collapses into a single 16-byte root.',
+      text: 'A single WOTS+C key can safely sign only one value. To let one tiny public key cover millions of one-time keys, leanSPHINCS organizes them into **Merkle trees**. Each leaf is the hash of one WOTS+C key’s 36 chain ends. Pairs of leaves hash together into parent nodes, and pairs of parents hash upward until everything collapses into a single 18-byte root.',
     },
     {
       kind: 'prose',
@@ -20,32 +20,43 @@ export const LEVEL_3: Level = {
     { kind: 'widget', widget: 'merklePath' },
     {
       kind: 'heading',
-      text: 'Why three stacked layers instead of one giant tree',
+      text: 'Why three stacked layers and a pruned top tree',
     },
     {
       kind: 'prose',
-      text: 'leanSPHINCS puts **$2^{26}$ one-time keys** at the bottom, about 67 million. If you placed all 67 million keys into one giant Merkle tree of height 26, generating a public key would force you to compute every single leaf up front, because the root depends on all of them. That would take roughly **17.8 billion Keccak permutations**, or about **35 days** on a Ledger Nano S+ (at the 5,800 permutations/second figure in the design note).',
+      text: 'leanSPHINCS puts **$2^{28}$ one-time keys** at the bottom, over 268 million. Placing all 268 million keys in one flat Merkle tree of height 28 would force key generation to compute every single leaf up front, taking roughly 148 billion Keccak permutations.',
     },
     {
       kind: 'prose',
-      text: 'To avoid building 67 million keys at key generation, leanSPHINCS splits the 26 levels into a **hypertree** of three stacked layers:',
+      text: 'Instead, leanSPHINCS splits the 28 levels into a **hypertree** of three stacked layers, keeping the two lower layers tiny so signing stays fast:',
     },
     {
       kind: 'prose',
       text: [
-        '- **Top layer (height 10):** 1 tree with 1,024 one-time keys. Its root is `PK.root`, the second half of your public key. Each top key signs the root of one middle tree.',
-        '- **Middle layer (height 8):** 1,024 trees of 256 one-time keys each. Each middle key signs the root of one bottom tree.',
-        '- **Bottom layer (height 8):** $2^{18}$ (262,144) trees of 256 one-time keys each, giving $2^{26}$ bottom keys in total.',
+        '- **Top layer (height 18):** 1 tree of up to $2^{18}$ (262,144) one-time keys. Its root is `PK.root`, the second half of your public key. Each top key signs the root of one middle tree.',
+        '- **Middle layer (height 5):** $2^{18}$ trees of just 32 one-time keys each. Each middle key signs the root of one bottom tree.',
+        '- **Bottom layer (height 5):** $2^{23}$ (8,388,608) trees of 32 one-time keys each, giving $2^{28}$ bottom keys in total.',
       ].join('\n'),
     },
     {
       kind: 'prose',
-      text: 'Now key generation only builds the single top tree: just 1,024 one-time keys and **271,361 permutations** (about **47 seconds** on a Ledger Nano S+). When you actually sign a message, the signer computes only the three small trees along that message’s path. The trade-off is signature size and verification work: each extra layer adds another WOTS+C signature (1,028 bytes) and 73 verification permutations.',
+      text: 'Because each lower tree has only 32 leaves, rebuilding both lower trees during signing takes just 35,326 permutations. That leaves one question: how does a normal user generate a key without building all 262,144 leaves of the height-18 top tree?',
     },
-    { kind: 'heading', text: 'Turning a 26-bit index into three keys' },
     {
       kind: 'prose',
-      text: 'Every bottom leaf has a unique 26-bit address called `idx`. Reading `idx` from left to right splits directly into the three layers: the top 10 bits name the leaf in the top tree, the next 8 bits name the leaf in the middle tree, and the final 8 bits name the leaf in the bottom tree. The bits *above* a layer’s leaf tell you which tree you are in, so the top 10 bits also select which of the 1,024 middle trees is used, and the top 18 bits select which of the $2^{18}$ bottom trees is used.',
+      text: 'The answer is **hypertree pruning** (an idea from Conduition). The verifier always verifies a height-18 top path and never even knows whether the signer built the full top tree. At key generation, the signer chooses one of two profiles:',
+    },
+    {
+      kind: 'prose',
+      text: [
+        '- **Standard profile ($b = 10$):** builds only the first $2^{10} = 1{,}024$ leaves of the top tree (565,258 permutations total, keeping 36,990 bytes of tree nodes). The 8 missing sibling subtrees above height 10 are replaced with pseudorandom **surrogate** hashes derived from SHAKE256. When signing, the signer grinds the randomizer `R` about 256 times until the digest lands inside those 1,024 kept top leaves.',
+        '- **Automated profile ($b = 18$):** builds all $2^{18} = 262{,}144$ top leaves up front (144.7 million permutations, 9.4 MB of cached tree nodes) for high-volume keys such as paymasters, needing zero randomizer grinding and supporting nearly 100× more signatures.',
+      ].join('\n'),
+    },
+    { kind: 'heading', text: 'Turning a 28-bit index into three keys' },
+    {
+      kind: 'prose',
+      text: 'Every bottom leaf has a unique 28-bit address called `idx`. Reading `idx` from left to right splits directly into the three layers: the top 18 bits name the leaf in the top tree, the next 5 bits name the leaf in the middle tree, and the final 5 bits name the leaf in the bottom tree. The bits *above* a layer’s leaf tell you which tree you are in, so the top 18 bits select the middle tree and the top 23 bits select the bottom tree. For a standard-profile signature, grinding forces the top 8 bits of `idx` to be zero.',
     },
     { kind: 'widget', widget: 'hypertreeIndex' },
     {
@@ -54,66 +65,62 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: 'Every message whose index begins with the same 10 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the public key of the few-time signature sitting directly beneath it (covered in Level 4).',
+      text: 'Every message whose index begins with the same 18 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the public key of the few-time signature sitting directly beneath it (covered in Level 4).',
     },
     {
       kind: 'prose',
-      text: 'Those roots never change, and the counter search is deterministic (it always picks the smallest valid counter). So no matter how many messages pass through the same upper key, it produces the exact same signature and reveals the exact same chain positions every single time.',
+      text: 'Those roots never change, and the counter search is deterministic, always picking the smallest valid counter. So no matter how many messages pass through the same upper key, it produces the exact same signature and reveals the exact same chain positions every single time.',
     },
     { kind: 'heading', text: 'How a stateless signer picks a leaf' },
     {
       kind: 'prose',
-      text: 'Because leanSPHINCS keeps no list of previously used leaves, it lets the message pick its own leaf. The signer hashes the message into a pseudorandom bit string (the **digest**) and takes 26 bits of it as `idx`. The same message always maps to the same index, while distinct messages scatter randomly across the $2^{26}$ bottom leaves.',
-    },
-    {
-      kind: 'prose',
-      text: 'Here is the catch: when a key signs up to **$2^{30}$ distinct messages** across **$2^{26}$ bottom leaves**, each bottom leaf gets picked **16 times on average** (and some unlucky leaves get picked even more). A one-time WOTS+C key cannot survive signing 16 different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS**, the subject of Level 4.',
+      text: 'Because leanSPHINCS keeps no list of previously used leaves, it lets the message and randomizer pick the leaf. The signer hashes them into a pseudorandom 32-byte **digest** and reads 28 bits as `idx`. Even under the standard profile’s 340,000-signature cap (spread across $2^{20} = 1{,}048{,}576$ reachable bottom leaves), the birthday paradox guarantees many bottom leaves will get picked multiple times. A one-time WOTS+C key cannot survive signing two different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS**, the subject of Level 4.',
     },
     {
       kind: 'sources',
-      sources: [specFile('scheme.rs'), specFile('lib.rs'), NOTE],
+      sources: [SPEC_FILE, COST_MODEL, HYPERTREE_PRUNING],
     },
   ],
   quiz: [
     {
       prompt:
-        'A Merkle tree has 256 leaves. How many sibling hashes does one leaf’s authentication path carry?',
+        'A lower Merkle tree in leanSPHINCS has height 5 (32 leaves). How many sibling hashes does one leaf’s authentication path carry?',
       options: [
         {
           text: '1',
-          why: 'One sibling only climbs one level. A 256-leaf tree has 8 levels above its leaves.',
+          why: 'One sibling only climbs one level. A 32-leaf tree has 5 levels above its leaves.',
         },
         {
-          text: '8',
+          text: '5',
           correct: true,
-          why: 'Since $2^8 = 256$, the path carries one sibling hash per level: 8 siblings, or 128 bytes.',
+          why: 'Since $2^5 = 32$, the path carries one 18-byte sibling hash per level: 5 siblings, or 90 bytes.',
         },
         {
-          text: '128',
+          text: '16',
           why: 'That is half the leaves. Because the verifier hashes its own way up, it only needs the single missing sibling at each level.',
         },
         {
-          text: '255',
+          text: '31',
           why: 'That is every internal node in the whole tree. A Merkle path needs just one sibling per level.',
         },
       ],
     },
     {
       prompt:
-        'Why does leanSPHINCS stack three trees (heights 10, 8, and 8) instead of using one Merkle tree of height 26?',
+        'How does a standard-profile key avoid computing all 262,144 leaves of the height-18 top tree during key generation?',
       options: [
         {
-          text: 'So key generation only builds 1,024 one-time keys instead of 67 million',
+          text: 'It builds only the first 1,024 top leaves, fills the 8 levels above with surrogate hashes, and grinds R to land inside those 1,024 leaves',
           correct: true,
-          why: 'Only the top tree is required to compute PK.root, while lower trees are built on the fly during signing. The trade-off is two extra WOTS+C signatures (2,056 bytes) per signature.',
+          why: 'The verifier sees a normal 18-sibling path and does not even need to know the signer pruned the top tree. Grinding costs only ~256 digest hashes per signature.',
         },
         {
-          text: 'Because three shorter Merkle paths make signatures smaller than one tall path',
-          why: 'Stacking layers actually makes signatures larger, since each extra layer adds a 1,028-byte WOTS+C signature. One height-26 tree would only need one WOTS+C signature and 26 siblings.',
+          text: 'It tells the verifier to skip the top 8 levels of the top Merkle path',
+          why: 'Both standard and automated keys produce identical 5,646-byte signatures verified by the exact same height-18 verifier.',
         },
         {
-          text: 'Because three layers hold more bottom one-time keys than one height-26 tree',
-          why: 'Both layouts have exactly $2^{26}$ bottom leaves. The $2^{30}$ signature capacity comes from the few-time signature layer beneath the bottom leaves.',
+          text: 'It shrinks the bottom two layers to height 1',
+          why: 'Both profiles share the exact same 18 + 5 + 5 layer heights. Pruning only reduces how much of the top tree the signer builds.',
         },
       ],
     },
@@ -123,7 +130,7 @@ export const LEVEL_3: Level = {
       options: [
         {
           text: 'Middle-layer keys use a different hash function than bottom-layer keys',
-          why: 'Every layer hashes with Keccak-256. Safety comes from what the middle key signs, which never varies.',
+          why: 'Every layer verifies with Keccak-256. Safety comes from what the middle key signs, which never varies.',
         },
         {
           text: 'A fresh counter makes each signature from that key look different',
@@ -138,20 +145,20 @@ export const LEVEL_3: Level = {
     },
     {
       prompt:
-        'How does a stateless leanSPHINCS signer choose which bottom leaf to use for a message?',
+        'Why do both lower layers use height 5 (32 leaves) instead of height 8 (256 leaves)?',
       options: [
         {
-          text: 'By incrementing a stored counter so no leaf is ever reused',
-          why: 'Tracking a counter across signatures would make the scheme stateful, which leanSPHINCS deliberately avoids.',
-        },
-        {
-          text: 'From bits of the message digest, allowing multiple messages to land on the same leaf',
+          text: 'Rebuilding two 32-leaf trees during signing is 8× faster than rebuilding two 256-leaf trees',
           correct: true,
-          why: 'Across $2^{30}$ signatures, each of the $2^{26}$ bottom leaves is hit 16 times on average, which is why each bottom leaf certifies a few-time signature instead of signing messages directly.',
+          why: 'Lower trees are rebuilt on the fly for every signature, so keeping them at 32 leaves cuts lower-tree signing work down to 35,326 permutations while the height-18 top tree carries the capacity.',
         },
         {
-          text: 'By drawing fresh random bits so every signature picks an independent leaf',
-          why: 'The digest is derived deterministically from the key and message, so signing the same message twice always lands on the same leaf.',
+          text: 'Shorter lower trees make the total signature smaller',
+          why: 'Moving 6 levels from the bottom two layers up to the top layer keeps the total path height at 28 siblings, so signature size depends on the total height.',
+        },
+        {
+          text: 'Merkle trees above height 5 cannot verify WOTS+C keys',
+          why: 'The top layer itself is a Merkle tree of height 18 over WOTS+C keys.',
         },
       ],
     },

@@ -96,7 +96,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
     case 'architecture':
       return block.focus === 'all'
         ? onPage(
-            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the 34-byte digest (from message + 16-byte randomizer R) picks a FORS instance (24 trees of 1,024 leaves, 4,224 bytes), which is signed by three stacked layers of WOTS+C one-time keys (3,084 bytes) and Merkle paths (heights 8, 8, and 10, totaling 416 bytes) climbing up to the 16-byte PK.root.',
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the single-call 32-byte Keccak-256 digest (from the 36-byte framed message + 18-byte randomizer R) picks a FORS instance (16 trees of 1,024 leaves, 3,168 bytes), which is signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths (heights 5, 5, and 18, totaling 504 bytes) climbing up to the 18-byte PK.root.',
           )
         : ''
     case 'widget':
@@ -131,18 +131,18 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       )
     case 'singleChain':
       return onPage(
-        'an interactive single 4-step Winternitz hash chain (positions 0 to 3). Picking digit d reveals position d while hiding positions below d behind Keccak, and the verifier hashes forward 3 − d times to reach position 3 (the public key).',
+        'an interactive 16-position Winternitz hash chain (positions 0 to 15). Picking a 4-bit digit d reveals position d while hiding positions below d behind Keccak, and the verifier hashes forward 15 − d times to reach position 15 (the public key end).',
       )
     case 'chainForge': {
       const { target, first, second } = CHAIN_TOY
       const floor = first.map((x, i) => Math.min(x, second[i] ?? x))
       return onPage(
-        `a toy key of 8 chains whose codewords sum to ${target}, and its signature of the codeword ${list(first)}. Hashing forward from it reaches ${formatCount(raisedWords(first))} other digit strings. Without the sum rule each of them is a forgery. With it, none is, since raising a digit raises the sum. Once the key also signs ${list(second)}, a forger starts every chain from the lower of the two revealed positions, ${list(floor)}, which sum to ${floor.reduce((s, x) => s + x, 0)}, and ${forgeableCodewords(floor, [first, second])} other codewords summing to ${target} are reachable.`,
+        `a miniature toy key of 8 chains whose codewords sum to ${target}, and its signature of the codeword ${list(first)}. Hashing forward from it reaches ${formatCount(raisedWords(first))} other digit strings. Without the sum rule each of them is a forgery. With it, none is, since raising a digit raises the sum. Once the key also signs ${list(second)}, a forger starts every chain from the lower of the two revealed positions, ${list(floor)}, which sum to ${floor.reduce((s, x) => s + x, 0)}, and ${forgeableCodewords(floor, [first, second])} other codewords summing to ${target} are reachable.`,
       )
     }
     case 'counterSearch':
       return onPage(
-        `a counter search on real Keccak for a value you type, with a histogram of the digit sums it tries. One try in ${formatCount(Math.round(EXPECTED_TRIALS))} sums to ${TARGET_SUM}, on average.`,
+        `a live counter search on real Keccak-256 for a value you type, with a histogram of the digit sums it tries. One try in ${formatCount(Math.round(EXPECTED_TRIALS))} sums to ${TARGET_SUM}, on average.`,
       )
     case 'merklePath': {
       const leaf = 6
@@ -154,7 +154,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       const idx = trace.fields?.idx ?? 0
       return joinBlocks([
         onPage(
-          `the index of leanVM’s known answer, ${formatCount(idx)}, or ${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits, split into one key per layer.`,
+          `the 28-bit index of the Spec.lean known answer, ${formatCount(idx)}, or ${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits, split into one key per layer.`,
         ),
         table(
           ['Layer', 'Tree', 'Leaf', 'Its key signs'],
@@ -189,10 +189,15 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     }
     case 'lifetime':
       return table(
-        ['Signatures from one key', 'Bits against the cover attack'],
-        [20, 24, 28, 29, 30, 31, 32, 33, 34, 36].map((e) => [
+        [
+          'Signatures from one key',
+          'Standard bits (b = 10)',
+          'Automated bits (b = 18)',
+        ],
+        [16, 18, 20, 22, 24, 25, 26, 28].map((e) => [
           pow2(e),
-          coverBits(2 ** e).toFixed(1),
+          coverBits(2 ** e, 'standard').toFixed(1),
+          coverBits(2 ** e, 'automated').toFixed(1),
         ]),
       )
     case 'signatureMap':
@@ -209,11 +214,13 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       return verifierMarkdown(trace)
     case 'signer':
       return onPage(
-        'you make a key and sign a message of your own in your browser, with the same implementation, and inspect the result in the map and the verifier.',
+        'you make a standard-profile key and sign a message of your own in your browser, with the same implementation, and inspect the result in the map and the verifier.',
       )
     case 'addresses':
       return joinBlocks([
-        onPage('one real address of each type, from leanVM’s known answer.'),
+        onPage(
+          'one real 22-byte compressed address of each of the 10 types, from the Spec.lean known answer.',
+        ),
         table(
           ['Code', 'Type', 'What the call computes', 'Address'],
           addressExamples(trace).map((e) => [
@@ -228,7 +235,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       const { digest, fields } = trace
       if (!digest || !fields) return ''
       return onPage(
-        `the digest of leanVM’s known answer, \`${toHex(digest)}\`. Its ${FORS_TREES} FORS leaves, tree 0 first: ${list(fields.leaves)}. Bits 240 to 245 are unread. The bottom tree is ${formatCount(fields.tree)} and the bottom leaf ${fields.leaf}, so idx = ${formatCount(fields.tree)} × ${2 ** LOWER_HEIGHT} + ${fields.leaf} = ${formatCount(fields.idx)}.`,
+        `the 32-byte Keccak-256 digest of the Spec.lean known answer, \`${toHex(digest)}\`. Bytes 0–19 hold its ${FORS_TREES} FORS leaves, tree 0 first: ${list(fields.leaves)}. Bit 160 and bits 184–186 are unread, and bytes 24–31 are ignored. The bottom tree is ${formatCount(fields.tree)} and the bottom leaf ${fields.leaf}, so idx = ${formatCount(fields.tree)} × ${2 ** LOWER_HEIGHT} + ${fields.leaf} = ${formatCount(fields.idx)}.`,
       )
     }
     case 'permutations':
@@ -253,7 +260,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
 function verifierMarkdown(trace: VerifyTrace) {
   return joinBlocks([
     onPage(
-      'every step of verifying leanVM’s known answer, on real values, and what happens when one bit changes.',
+      'every step of verifying the Spec.lean known answer, on real values, and what happens when one bit changes.',
     ),
     table(
       ['Layer', 'Counter', 'Digit sum', 'Root it computes'],

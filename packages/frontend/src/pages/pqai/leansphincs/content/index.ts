@@ -1,8 +1,9 @@
 /**
  * The leanSPHINCS explainer, shared by the page and its markdown version.
- * Follows the spec at the leanVM commit pinned in `sources.ts`. Prose is
- * Markdown. Each level ends with a quiz that unlocks the next on the page;
- * the markdown version has every level and the answers.
+ * Follows `formal/Scheme/Spec.lean` in `ethereum/lean-sphincs` at the commit
+ * pinned in `sources.ts`. Prose is Markdown. Each level ends with a quiz that
+ * unlocks the next on the page, while the markdown version has every level and
+ * the answers.
  */
 
 import { LEVEL_1 } from './level1'
@@ -17,7 +18,7 @@ import type { Level } from './types'
 export type { Block, Level, Option, Question, Stat, WidgetId } from './types'
 
 export const INTRO =
-  'leanSPHINCS is a hash-based signature scheme designed for post-quantum Ethereum accounts. Defined by the lean_sphincs Rust crate in leanEthereum/leanVM alongside machine-checked Lean 4 security proofs, it is the scheme EIP-8141 proposes for native verification in every Ethereum client. This guide walks through how it works in seven progressive levels, starting from the core intuition and building down to every single hash call in the specification.'
+  'leanSPHINCS is a stateless hash-based signature scheme designed for post-quantum Ethereum accounts. Specified in Lean 4 inside ethereum/lean-sphincs alongside machine-checked security, correctness, and cost proofs, it is the scheme EIP-8141 proposes for native verification in every Ethereum client. This guide walks through how it works in seven progressive levels, starting from the core intuition and building down to every hash call in the specification.'
 
 export const HOW_IT_WORKS =
   'Each level ends with a short check-in quiz that unlocks the next layer, letting you go as deep as you want once the layer above clicks. Every answer explains why it is right or wrong, you can retry freely, or you can unlock all seven levels right away.'

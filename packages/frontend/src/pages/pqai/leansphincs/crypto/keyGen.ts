@@ -1,77 +1,148 @@
 /**
- * Key generation (`KeyGen.lean`, FIPS 205 Algorithm 18). The secret key is
- * `SK.seed` alone: two hashes of it under the scheme's name give `PK.seed`
- * and `SK.prf`, and it regenerates every chain, every FORS secret and the
- * public key.
+ * Key generation (`keygen` in `formal/Scheme/Spec.lean`). The secret key starts
+ * from a 32-byte seed `S` and a pruning profile `b` (`10` standard, `18`
+ * automated). One SHAKE256 call derives `P` (18 bytes) and `SK.prf` (32 bytes),
+ * then the signer builds the first `2^b` leaves of the height-18 top tree and
+ * replaces the `18 - b` sibling subtrees above height `b` with SHAKE256
+ * surrogates. Because `b` enters the key-derivation call and surrogates, the
+ * two profiles yield distinct public keys from the same seed.
  */
 
+import { adrsKeys, adrsSurrogate } from './address'
 import { concatBytes } from './bytes'
-import { N, SEED_LEN, SEED_TAG } from './constants'
-import { KEYGEN_PERMUTATIONS, progressHash } from './cost'
+import {
+  HASH_LEN,
+  N,
+  PROFILE_KEPT_HEIGHT,
+  type Profile,
+  SEED_LEN,
+  SEED_TAG,
+  TOP_HEIGHT,
+} from './constants'
+import { keygenPermutations, progressOracles } from './cost'
 import { SphincsError } from './errors'
+import type { Built } from './merkle'
 import { encodePublicKey } from './serialization'
-import { treeRoot } from './tree'
-import { type Hash, type Prf, prf, trunc } from './tweakableHash'
+import { buildTree, nodeHash } from './tree'
+import { deriveSecrets, type Hash, type Xof } from './tweakableHash'
 import type { PublicKey } from './verify'
 
-/** `ExpandedKey`: what `SK.seed` expands to. */
+/** What `SK.seed` expands to under a pruning profile `b`. */
 export interface ExpandedKey {
-  /** The first 16 bytes of the hash under domain 0. */
+  /** `P` (`PK.seed`): the first 18 bytes of the SHAKE256 output. */
   pkSeed: Uint8Array
-  /** The whole 32-byte hash under domain 1, the key of `PRF_msg`. */
-  skPrf: Uint8Array
-}
-
-/** `expandInput`: the 44 bytes `"leanSPHINCS" | SK.seed | BE_8(domain)`. */
-export function expandInput(seed: Uint8Array, domain: number): Uint8Array {
-  return concatBytes(SEED_TAG, seed, new Uint8Array([domain]))
-}
-
-/** `expandKey`: `PK.seed` from domain 0, then `SK.prf` from domain 1. */
-export function expandKey(H: Hash, seed: Uint8Array): ExpandedKey {
-  const pkSeed = trunc(N, H(expandInput(seed, 0)))
-  const skPrf = H(expandInput(seed, 1))
-  return { pkSeed, skPrf }
-}
-
-/** `publicKeyOf`: `PK.seed`, then the root of the top tree (`2^10` one-time keys). */
-export function publicKeyOf(
-  H: Hash,
-  pkSeed: Uint8Array,
-  secrets: Prf,
-): PublicKey {
-  return { pkSeed, root: treeRoot(H, pkSeed, secrets, 'top', 0) }
-}
-
-export interface KeyGenResult {
-  /** `PK.seed | PK.root`, 32 bytes. */
-  publicKey: Uint8Array
-  pkSeed: Uint8Array
-  root: Uint8Array
-  /** Secret, like the seed: the key of `PRF_msg`. */
+  /** `SK.prf`: the remaining 32 bytes, keying the initial randomizer `R0`. */
   skPrf: Uint8Array
 }
 
 /**
- * `Gen` (`keyGenWith` over Keccak-256): the public key of a 32-byte seed.
- * Builds the top tree, 271,361 permutations. `onProgress` gets the fraction
- * done.
+ * The 72-byte input to the `KEYS` SHAKE256 derivation:
+ * `"leanSPHINCS" | 0x00^6 | b | adrs(0, 0, KEYS) | S`.
+ */
+export function expandInput(seed: Uint8Array, keptHeight: number): Uint8Array {
+  return concatBytes(
+    SEED_TAG,
+    new Uint8Array([0, 0, 0, 0, 0, 0, keptHeight]),
+    adrsKeys(),
+    seed,
+  )
+}
+
+/** Derive `P` (18 bytes) and `SK.prf` (32 bytes) in one SHAKE256 call. */
+export function expandKey(
+  xof: Xof,
+  seed: Uint8Array,
+  keptHeight: number,
+): ExpandedKey {
+  const out = xof(expandInput(seed, keptHeight), N + HASH_LEN)
+  return {
+    pkSeed: out.slice(0, N),
+    skPrf: out.slice(N, N + HASH_LEN),
+  }
+}
+
+/**
+ * The full prepared `SecretKey` of `formal/Scheme/Spec.lean`: keeps the built
+ * top-tree subtree (`2^b` leaves) and the `18 - b` surrogates so signing does
+ * not rebuild the top tree on every signature.
+ */
+export interface SecretKey {
+  seed: Uint8Array
+  pkSeed: Uint8Array
+  skPrf: Uint8Array
+  root: Uint8Array
+  profile: Profile
+  keptHeight: number
+  kept: Built<Uint8Array>
+  surrogates: Uint8Array[]
+}
+
+export interface KeyGenResult {
+  /** `P | PK.root`, 36 bytes. */
+  publicKey: Uint8Array
+  pkSeed: Uint8Array
+  root: Uint8Array
+  skPrf: Uint8Array
+  secretKey: SecretKey
+}
+
+/** `keygen` over explicit `(H, xof)` oracles. */
+export function keyGenWith(
+  H: Hash,
+  xof: Xof,
+  seed: Uint8Array,
+  profile: Profile = 'standard',
+): { pk: PublicKey; secretKey: SecretKey } {
+  const b = PROFILE_KEPT_HEIGHT[profile]
+  const { pkSeed, skPrf } = expandKey(xof, seed, b)
+  const secrets = deriveSecrets(xof, pkSeed, seed)
+  const kept = buildTree(H, pkSeed, secrets, 'top', 0, b)
+  const surrogates =
+    b < TOP_HEIGHT ? secrets(TOP_HEIGHT - b, adrsSurrogate()) : []
+  const node = nodeHash(H, pkSeed, 'top', 0)
+  let root = kept.value
+  for (let j = 0; j < surrogates.length; j++) {
+    const surrogate = surrogates[j]
+    if (!surrogate) continue
+    root = node({ level: b + j + 1, index: 0 }, root, surrogate)
+  }
+  const pk: PublicKey = { pkSeed, root }
+  return {
+    pk,
+    secretKey: {
+      seed,
+      pkSeed,
+      skPrf,
+      root,
+      profile,
+      keptHeight: b,
+      kept,
+      surrogates,
+    },
+  }
+}
+
+/**
+ * Generate a leanSPHINCS key pair from a 32-byte seed. Defaults to the
+ * `standard` pruning profile (`b = 10`, 1,024 kept top leaves, 565,258
+ * permutations).
  */
 export function keyGen(
   seed: Uint8Array,
   onProgress?: (fraction: number) => void,
+  profile: Profile = 'standard',
 ): KeyGenResult {
   if (seed.length !== SEED_LEN) {
     throw new SphincsError('badSeedSize', seed.length)
   }
-  const H = progressHash(KEYGEN_PERMUTATIONS, onProgress)
-  const key = expandKey(H, seed)
-  const pk = publicKeyOf(H, key.pkSeed, prf(H, key.pkSeed, seed))
+  const { H, xof } = progressOracles(keygenPermutations(profile), onProgress)
+  const { pk, secretKey } = keyGenWith(H, xof, seed, profile)
   onProgress?.(1)
   return {
     publicKey: encodePublicKey(pk),
     pkSeed: pk.pkSeed,
     root: pk.root,
-    skPrf: key.skPrf,
+    skPrf: secretKey.skPrf,
+    secretKey,
   }
 }

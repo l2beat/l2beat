@@ -1,7 +1,7 @@
 /**
- * Keccak-256 as Ethereum uses it: FIPS 202's Keccak[c = 512] with Keccak's
- * original padding byte 0x01, not SHA3-256's 0x06 (EthLib's
- * `Hash.Keccak.keccak256`).
+ * Keccak-f[1600] and the two sponges over it (rate 136 bytes):
+ * - Keccak-256 (Ethereum's hash, domain suffix 0x01, 32-byte output)
+ * - SHAKE256 (FIPS 202 extendable-output function, domain suffix 0x1f)
  *
  * Each 64-bit lane is a pair of 32-bit words, low word (`L`) and high word
  * (`H`), so the permutation runs on plain JavaScript numbers. The state lives
@@ -9,12 +9,27 @@
  * `a{x}{y}H` hold `A[x, y]`.
  */
 
-/** The bytes absorbed per permutation: 1600 - 512 bits = 136 bytes. */
+/** The bytes absorbed or squeezed per permutation: 1600 - 512 bits = 136 bytes. */
 export const RATE = 136
 
 /** The permutations Keccak-256 makes on `length` bytes: `floor(length / 136) + 1`. */
 export function keccakPermutations(length: number): number {
   return Math.floor(length / RATE) + 1
+}
+
+/**
+ * The permutations SHAKE256 makes to absorb `inputLength` bytes and squeeze
+ * `outputLength` bytes: one per absorbed block, plus one per extra 136-byte
+ * output block past the first.
+ */
+export function shake256Permutations(
+  inputLength: number,
+  outputLength: number,
+): number {
+  const absorb = Math.floor(inputLength / RATE) + 1
+  const extraSqueeze =
+    outputLength > RATE ? Math.ceil(outputLength / RATE) - 1 : 0
+  return absorb + extraSqueeze
 }
 
 /** `rc(t)` of FIPS 202 Algorithm 5: one output bit of an 8-bit LFSR. */
@@ -46,9 +61,15 @@ const ROUND_CONSTANTS: readonly (readonly [number, number])[] = Array.from(
 
 const PAD = new Uint8Array(RATE)
 const PAD_VIEW = new DataView(PAD.buffer)
+const SQUEEZE = new Uint8Array(RATE)
+const SQUEEZE_VIEW = new DataView(SQUEEZE.buffer)
 
-/** Keccak-256 of `input`: 32 bytes. */
-export function keccak256(input: Uint8Array): Uint8Array {
+/** Sponge over Keccak-f[1600] with capacity 512 (rate 136). */
+function sponge(
+  input: Uint8Array,
+  suffix: number,
+  outputLength: number,
+): Uint8Array {
   // biome-ignore format: one row of lanes per line
   // biome-ignore lint/style/useSingleVarDeclarator: the state reads as a 5 x 5 grid of lanes
   let a00L = 0, a00H = 0, a10L = 0, a10H = 0, a20L = 0, a20H = 0, a30L = 0, a30H = 0, a40L = 0, a40H = 0,
@@ -57,67 +78,7 @@ export function keccak256(input: Uint8Array): Uint8Array {
     a03L = 0, a03H = 0, a13L = 0, a13H = 0, a23L = 0, a23H = 0, a33L = 0, a33H = 0, a43L = 0, a43H = 0,
     a04L = 0, a04H = 0, a14L = 0, a14H = 0, a24L = 0, a24H = 0, a34L = 0, a34H = 0, a44L = 0, a44H = 0
 
-  const inputView = new DataView(
-    input.buffer,
-    input.byteOffset,
-    input.byteLength,
-  )
-  const fullBlocks = Math.floor(input.length / RATE)
-  for (let block = 0; block <= fullBlocks; block++) {
-    let view = inputView
-    let offset = block * RATE
-    if (block === fullBlocks) {
-      // pad10*1 with Keccak's domain byte: 0x01 after the input, 0x80 at the
-      // end of the block, 0x81 when both fall on the last byte.
-      const rest = input.length - offset
-      PAD.fill(0)
-      PAD.set(input.subarray(offset))
-      if (rest === RATE - 1) {
-        PAD[rest] = 0x81
-      } else {
-        PAD[rest] = 0x01
-        PAD[RATE - 1] = 0x80
-      }
-      view = PAD_VIEW
-      offset = 0
-    }
-
-    // Absorb: lane i = x + 5y takes bytes 8i to 8i + 7, little-endian.
-    a00L ^= view.getUint32(offset + 0, true)
-    a00H ^= view.getUint32(offset + 4, true)
-    a10L ^= view.getUint32(offset + 8, true)
-    a10H ^= view.getUint32(offset + 12, true)
-    a20L ^= view.getUint32(offset + 16, true)
-    a20H ^= view.getUint32(offset + 20, true)
-    a30L ^= view.getUint32(offset + 24, true)
-    a30H ^= view.getUint32(offset + 28, true)
-    a40L ^= view.getUint32(offset + 32, true)
-    a40H ^= view.getUint32(offset + 36, true)
-    a01L ^= view.getUint32(offset + 40, true)
-    a01H ^= view.getUint32(offset + 44, true)
-    a11L ^= view.getUint32(offset + 48, true)
-    a11H ^= view.getUint32(offset + 52, true)
-    a21L ^= view.getUint32(offset + 56, true)
-    a21H ^= view.getUint32(offset + 60, true)
-    a31L ^= view.getUint32(offset + 64, true)
-    a31H ^= view.getUint32(offset + 68, true)
-    a41L ^= view.getUint32(offset + 72, true)
-    a41H ^= view.getUint32(offset + 76, true)
-    a02L ^= view.getUint32(offset + 80, true)
-    a02H ^= view.getUint32(offset + 84, true)
-    a12L ^= view.getUint32(offset + 88, true)
-    a12H ^= view.getUint32(offset + 92, true)
-    a22L ^= view.getUint32(offset + 96, true)
-    a22H ^= view.getUint32(offset + 100, true)
-    a32L ^= view.getUint32(offset + 104, true)
-    a32H ^= view.getUint32(offset + 108, true)
-    a42L ^= view.getUint32(offset + 112, true)
-    a42H ^= view.getUint32(offset + 116, true)
-    a03L ^= view.getUint32(offset + 120, true)
-    a03H ^= view.getUint32(offset + 124, true)
-    a13L ^= view.getUint32(offset + 128, true)
-    a13H ^= view.getUint32(offset + 132, true)
-
+  const permute = () => {
     // Keccak-f[1600]: 24 rounds of θ, ρ, π, χ and ι (FIPS 202 §3.2).
     for (const [rcL, rcH] of ROUND_CONSTANTS) {
       // θ
@@ -299,16 +260,137 @@ export function keccak256(input: Uint8Array): Uint8Array {
     }
   }
 
-  // Squeeze the first 32 bytes: lanes A[0, 0] to A[3, 0], little-endian.
-  const output = new Uint8Array(32)
-  const outputView = new DataView(output.buffer)
-  outputView.setUint32(0, a00L, true)
-  outputView.setUint32(4, a00H, true)
-  outputView.setUint32(8, a10L, true)
-  outputView.setUint32(12, a10H, true)
-  outputView.setUint32(16, a20L, true)
-  outputView.setUint32(20, a20H, true)
-  outputView.setUint32(24, a30L, true)
-  outputView.setUint32(28, a30H, true)
+  const inputView = new DataView(
+    input.buffer,
+    input.byteOffset,
+    input.byteLength,
+  )
+  const fullBlocks = Math.floor(input.length / RATE)
+  for (let block = 0; block <= fullBlocks; block++) {
+    let view = inputView
+    let offset = block * RATE
+    if (block === fullBlocks) {
+      // pad10*1 with domain byte `suffix`: `suffix` after the input, 0x80 at
+      // the end of the block, `suffix | 0x80` when both fall on the last byte.
+      const rest = input.length - offset
+      PAD.fill(0)
+      PAD.set(input.subarray(offset))
+      if (rest === RATE - 1) {
+        PAD[rest] = suffix | 0x80
+      } else {
+        PAD[rest] = suffix
+        PAD[RATE - 1] = 0x80
+      }
+      view = PAD_VIEW
+      offset = 0
+    }
+
+    // Absorb: lane i = x + 5y takes bytes 8i to 8i + 7, little-endian.
+    a00L ^= view.getUint32(offset + 0, true)
+    a00H ^= view.getUint32(offset + 4, true)
+    a10L ^= view.getUint32(offset + 8, true)
+    a10H ^= view.getUint32(offset + 12, true)
+    a20L ^= view.getUint32(offset + 16, true)
+    a20H ^= view.getUint32(offset + 20, true)
+    a30L ^= view.getUint32(offset + 24, true)
+    a30H ^= view.getUint32(offset + 28, true)
+    a40L ^= view.getUint32(offset + 32, true)
+    a40H ^= view.getUint32(offset + 36, true)
+    a01L ^= view.getUint32(offset + 40, true)
+    a01H ^= view.getUint32(offset + 44, true)
+    a11L ^= view.getUint32(offset + 48, true)
+    a11H ^= view.getUint32(offset + 52, true)
+    a21L ^= view.getUint32(offset + 56, true)
+    a21H ^= view.getUint32(offset + 60, true)
+    a31L ^= view.getUint32(offset + 64, true)
+    a31H ^= view.getUint32(offset + 68, true)
+    a41L ^= view.getUint32(offset + 72, true)
+    a41H ^= view.getUint32(offset + 76, true)
+    a02L ^= view.getUint32(offset + 80, true)
+    a02H ^= view.getUint32(offset + 84, true)
+    a12L ^= view.getUint32(offset + 88, true)
+    a12H ^= view.getUint32(offset + 92, true)
+    a22L ^= view.getUint32(offset + 96, true)
+    a22H ^= view.getUint32(offset + 100, true)
+    a32L ^= view.getUint32(offset + 104, true)
+    a32H ^= view.getUint32(offset + 108, true)
+    a42L ^= view.getUint32(offset + 112, true)
+    a42H ^= view.getUint32(offset + 116, true)
+    a03L ^= view.getUint32(offset + 120, true)
+    a03H ^= view.getUint32(offset + 124, true)
+    a13L ^= view.getUint32(offset + 128, true)
+    a13H ^= view.getUint32(offset + 132, true)
+
+    permute()
+  }
+
+  // Fast path for 32-byte Keccak-256 outputs.
+  if (outputLength === 32) {
+    const output = new Uint8Array(32)
+    const outputView = new DataView(output.buffer)
+    outputView.setUint32(0, a00L, true)
+    outputView.setUint32(4, a00H, true)
+    outputView.setUint32(8, a10L, true)
+    outputView.setUint32(12, a10H, true)
+    outputView.setUint32(16, a20L, true)
+    outputView.setUint32(20, a20H, true)
+    outputView.setUint32(24, a30L, true)
+    outputView.setUint32(28, a30H, true)
+    return output
+  }
+
+  const output = new Uint8Array(outputLength)
+  let written = 0
+  while (written < outputLength) {
+    SQUEEZE_VIEW.setUint32(0, a00L, true)
+    SQUEEZE_VIEW.setUint32(4, a00H, true)
+    SQUEEZE_VIEW.setUint32(8, a10L, true)
+    SQUEEZE_VIEW.setUint32(12, a10H, true)
+    SQUEEZE_VIEW.setUint32(16, a20L, true)
+    SQUEEZE_VIEW.setUint32(20, a20H, true)
+    SQUEEZE_VIEW.setUint32(24, a30L, true)
+    SQUEEZE_VIEW.setUint32(28, a30H, true)
+    SQUEEZE_VIEW.setUint32(32, a40L, true)
+    SQUEEZE_VIEW.setUint32(36, a40H, true)
+    SQUEEZE_VIEW.setUint32(40, a01L, true)
+    SQUEEZE_VIEW.setUint32(44, a01H, true)
+    SQUEEZE_VIEW.setUint32(48, a11L, true)
+    SQUEEZE_VIEW.setUint32(52, a11H, true)
+    SQUEEZE_VIEW.setUint32(56, a21L, true)
+    SQUEEZE_VIEW.setUint32(60, a21H, true)
+    SQUEEZE_VIEW.setUint32(64, a31L, true)
+    SQUEEZE_VIEW.setUint32(68, a31H, true)
+    SQUEEZE_VIEW.setUint32(72, a41L, true)
+    SQUEEZE_VIEW.setUint32(76, a41H, true)
+    SQUEEZE_VIEW.setUint32(80, a02L, true)
+    SQUEEZE_VIEW.setUint32(84, a02H, true)
+    SQUEEZE_VIEW.setUint32(88, a12L, true)
+    SQUEEZE_VIEW.setUint32(92, a12H, true)
+    SQUEEZE_VIEW.setUint32(96, a22L, true)
+    SQUEEZE_VIEW.setUint32(100, a22H, true)
+    SQUEEZE_VIEW.setUint32(104, a32L, true)
+    SQUEEZE_VIEW.setUint32(108, a32H, true)
+    SQUEEZE_VIEW.setUint32(112, a42L, true)
+    SQUEEZE_VIEW.setUint32(116, a42H, true)
+    SQUEEZE_VIEW.setUint32(120, a03L, true)
+    SQUEEZE_VIEW.setUint32(124, a03H, true)
+    SQUEEZE_VIEW.setUint32(128, a13L, true)
+    SQUEEZE_VIEW.setUint32(132, a13H, true)
+
+    const take = Math.min(RATE, outputLength - written)
+    output.set(SQUEEZE.subarray(0, take), written)
+    written += take
+    if (written < outputLength) permute()
+  }
   return output
+}
+
+/** Keccak-256 of `input`: 32 bytes. */
+export function keccak256(input: Uint8Array): Uint8Array {
+  return sponge(input, 0x01, 32)
+}
+
+/** SHAKE256 of `input`, read to `length` bytes. */
+export function shake256(input: Uint8Array, length: number): Uint8Array {
+  return sponge(input, 0x1f, length)
 }

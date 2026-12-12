@@ -1,52 +1,105 @@
 import { useMemo, useState } from 'react'
 import { InlineMarkdown } from '../../../components/DataTable'
-import { coverBits, TARGET_BITS } from '../../cover'
-import { formatLarge, pow2, pow2Plain } from '../../format'
-import { useWidth, Verdict, WidgetFrame } from './ui'
+import { formatCount } from '../../../format'
+import { coverBits, PROVED_LIMITS, TARGET_BITS } from '../../cover'
+import type { Profile } from '../../crypto/constants'
+import { formatLarge, pow2 } from '../../format'
+import { Pill, useWidth, Verdict, WidgetFrame } from './ui'
 
-const FROM = 20
-const TO = 36
-const MAX_BITS = 250
+const PROFILE_META: Record<
+  Profile,
+  {
+    label: string
+    from: number
+    to: number
+    xTicks: number[]
+    limit: number
+    limitExp: number
+    defaultExp: number
+  }
+> = {
+  standard: {
+    label: 'Standard (340k limit)',
+    from: 13,
+    to: 24,
+    xTicks: [14, 16, 18, 20, 22, 24],
+    limit: PROVED_LIMITS.standard,
+    limitExp: Math.log2(PROVED_LIMITS.standard),
+    defaultExp: 18,
+  },
+  automated: {
+    label: 'Automated (32.6M limit)',
+    from: 19,
+    to: 30,
+    xTicks: [20, 22, 24, 26, 28, 30],
+    limit: PROVED_LIMITS.automated,
+    limitExp: Math.log2(PROVED_LIMITS.automated),
+    defaultExp: 25,
+  },
+}
+
+const MAX_BITS = 180
 const HEIGHT = 240
 const LEFT = 34
 const BOTTOM = 26
 const TOP = 8
-const LIMIT_EXP = 30
 
 /** Bits of security against the cover attack as the signature count grows. */
 export function LifetimeChart() {
   const [setRef, width] = useWidth<HTMLDivElement>(640)
-  const [exp, setExp] = useState(LIMIT_EXP)
+  const [profile, setProfile] = useState<Profile>('standard')
+  const meta = PROFILE_META[profile]
+  const [exp, setExp] = useState(meta.defaultExp)
+
   const points = useMemo(() => {
     const result: { exp: number; bits: number }[] = []
-    for (let e = FROM; e <= TO; e += 0.25) {
-      result.push({ exp: e, bits: Math.max(coverBits(2 ** e), 0) })
+    for (let e = meta.from; e <= meta.to; e += 0.25) {
+      result.push({ exp: e, bits: Math.max(coverBits(2 ** e, profile), 0) })
     }
     return result
-  }, [])
-  const bits = useMemo(() => coverBits(2 ** exp), [exp])
+  }, [meta.from, meta.to, profile])
+
+  const clampedExp = Math.min(Math.max(exp, meta.from), meta.to)
+  const count = Math.round(2 ** clampedExp)
+  const bits = useMemo(() => coverBits(count, profile), [count, profile])
 
   const plotWidth = Math.max(width - LEFT - 8, 100)
   const plotHeight = HEIGHT - BOTTOM - TOP
-  const x = (e: number) => LEFT + ((e - FROM) / (TO - FROM)) * plotWidth
+  const x = (e: number) =>
+    LEFT + ((e - meta.from) / (meta.to - meta.from)) * plotWidth
   const y = (b: number) => TOP + (1 - b / MAX_BITS) * plotHeight
   const line = points
     .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.exp)},${y(p.bits)}`)
     .join(' ')
-  const xTicks = [20, 24, 28, 32, 36]
-  const yTicks = [0, 50, 100, 150, 200]
+  const yTicks = [0, 40, 80, 120, 160]
+
+  function switchProfile(next: Profile) {
+    setProfile(next)
+    setExp(PROFILE_META[next].defaultExp)
+  }
 
   return (
     <WidgetFrame
       title="Security against the cover attack"
-      hint="Single-key security bits against the FORS cover attack as the key signs more distinct messages. Drag the slider to inspect any point along the curve."
+      hint="Single-user security bits against the FORS cover attack as the key signs more distinct messages. Switch between the two pruning profiles or drag the slider."
     >
+      <div className="flex flex-wrap gap-1.5">
+        {(['standard', 'automated'] as const).map((p) => (
+          <Pill
+            key={p}
+            selected={profile === p}
+            onClick={() => switchProfile(p)}
+          >
+            {PROFILE_META[p].label}
+          </Pill>
+        ))}
+      </div>
       <div ref={setRef} className="min-w-0">
         <svg
           width={width}
           height={HEIGHT}
           role="img"
-          aria-label={`Security falls by about 20 bits per doubling of signatures, crossing ${TARGET_BITS} bits just above ${pow2Plain(LIMIT_EXP)}.`}
+          aria-label={`Single-user cover-attack security for the ${profile} profile, crossing ${TARGET_BITS} bits past the ${formatCount(meta.limit)} proved limit.`}
           className="block overflow-visible"
         >
           {yTicks.map((b) => (
@@ -68,7 +121,7 @@ export function LifetimeChart() {
               </text>
             </g>
           ))}
-          {xTicks.map((e) => (
+          {meta.xTicks.map((e) => (
             <text
               key={e}
               x={x(e)}
@@ -81,7 +134,7 @@ export function LifetimeChart() {
           ))}
           <line
             x1={LEFT}
-            x2={x(LIMIT_EXP)}
+            x2={x(meta.limitExp)}
             y1={y(TARGET_BITS)}
             y2={y(TARGET_BITS)}
             strokeDasharray="4 3"
@@ -92,22 +145,22 @@ export function LifetimeChart() {
             y={y(TARGET_BITS) - 6}
             className="fill-primary font-medium text-[11px]"
           >
-            Proved: {TARGET_BITS} bits up to <SvgPow2 exp={LIMIT_EXP} />
+            Proved: {TARGET_BITS} bits up to {formatLarge(meta.limit)}
           </text>
           <line
-            x1={x(LIMIT_EXP)}
-            x2={x(LIMIT_EXP)}
+            x1={x(meta.limitExp)}
+            x2={x(meta.limitExp)}
             y1={TOP}
             y2={TOP + plotHeight}
             strokeDasharray="4 3"
             className="stroke-primary"
           />
           <text
-            x={x(LIMIT_EXP) + 6}
+            x={x(meta.limitExp) + 6}
             y={TOP + 12}
             className="fill-primary font-medium text-[11px]"
           >
-            The limit, <SvgPow2 exp={LIMIT_EXP} />
+            Limit: {formatCount(meta.limit)}
           </text>
           <path
             d={line}
@@ -116,7 +169,7 @@ export function LifetimeChart() {
             className="stroke-brand"
           />
           <circle
-            cx={x(exp)}
+            cx={x(clampedExp)}
             cy={y(Math.max(bits, 0))}
             r={5}
             className="fill-brand stroke-2 stroke-surface-secondary"
@@ -128,34 +181,31 @@ export function LifetimeChart() {
       </div>
       <label className="flex flex-col gap-1">
         <span className="font-semibold text-label-value-12 uppercase">
-          Signatures from one key: <InlineMarkdown>{pow2(exp)}</InlineMarkdown>
+          Signatures from one key:{' '}
+          <InlineMarkdown>{pow2(clampedExp)}</InlineMarkdown> (
+          {formatCount(count)})
         </span>
         <input
           type="range"
-          min={FROM}
-          max={TO}
+          min={meta.from}
+          max={meta.to}
           step={1}
-          value={exp}
+          value={clampedExp}
           onChange={(e) => setExp(Number(e.target.value))}
           className="w-full accent-brand"
         />
       </label>
-      <Verdict ok={bits >= TARGET_BITS}>
+      <Verdict ok={count <= meta.limit && bits >= TARGET_BITS}>
         <span className="font-semibold">
-          <InlineMarkdown>{pow2(exp)}</InlineMarkdown> signatures,{' '}
-          {formatLarge(2 ** exp)}: {bits.toFixed(1)} bits.
+          <InlineMarkdown>{pow2(clampedExp)}</InlineMarkdown> signatures,{' '}
+          {formatLarge(count)}: {bits.toFixed(1)} bits.
         </span>{' '}
         A forger needs about{' '}
         <InlineMarkdown>{pow2(Math.round(bits))}</InlineMarkdown> tries.
-        {exp > LIMIT_EXP && (
-          <>
-            {' '}
-            Past <InlineMarkdown>{pow2(LIMIT_EXP)}</InlineMarkdown> signatures
-            no proof applies: this is an estimate for the cover attack.
-          </>
-        )}
-        {bits > 128 &&
-          ' Above 128 bits, other attacks on the 16-byte hashes cost less than this one.'}
+        {count > meta.limit &&
+          ` Past ${formatCount(meta.limit)} signatures no proof applies: this is an estimate for the cover attack.`}
+        {bits > 144 &&
+          ' Above 144 bits, brute-forcing a single 18-byte hash costs less than the cover attack.'}
       </Verdict>
     </WidgetFrame>
   )
