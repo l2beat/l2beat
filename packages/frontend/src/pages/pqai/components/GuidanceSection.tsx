@@ -7,8 +7,8 @@ import {
   IMMUTABLE_TODAY,
 } from '../content/guidance'
 import { formatCountOf } from '../format'
-import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
+import { GuideSection } from './GuideSection'
 import { InlineProse } from './InlineProse'
 import { SourceLinks } from './SourceLinks'
 
@@ -17,11 +17,11 @@ const APP_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[1fr_150px_1fr]'
 
 export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
   return (
-    <section id="guidance" className="mt-12 scroll-mt-4 md:mt-16">
-      <ArticleSectionHeading
-        title="What accounts and apps can do"
-        description="Migration depends on whether you hold funds in an account or maintain a smart contract. Expand any row for what works today and what changes after Hegotá."
-      />
+    <GuideSection
+      id="guidance"
+      title="What accounts and apps can do"
+      description="Migration depends on whether you hold funds in an account or maintain a smart contract. Expand any row for what works today and what changes after Hegotá."
+    >
       <div>
         <h3 className="font-semibold text-label-value-16">Accounts</h3>
         <Header
@@ -146,7 +146,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
           </Field>
         </ExpandableRow>
       </div>
-    </section>
+    </GuideSection>
   )
 }
 

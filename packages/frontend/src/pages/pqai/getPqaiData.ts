@@ -7,6 +7,7 @@ import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
 import type { Manifest } from '~/utils/Manifest'
 import { optionToRange } from '~/utils/range/range'
+import { getAdvisoryWindowRange } from '../privacy/bn254-flows/getBn254FlowsData'
 import { getCensus } from './census/getCensus'
 import { getProjectPreviews } from './content/getProjectPreviews'
 import { POST_QUANTUM_TVS_CHART_RANGE_ARGS } from './dashboard/postQuantumConstants'
@@ -59,11 +60,24 @@ export async function getPqaiData(
 async function getDashboard() {
   const helpers = getSsrHelpers()
   const tvsChartRange = optionToRange(...POST_QUANTUM_TVS_CHART_RANGE_ARGS)
+  const bn254Range = getAdvisoryWindowRange()
   const [dashboard, bn254Tracker] = await Promise.all([
     getPostQuantumPageData(),
-    // The BN254 flows page has the full picture, so the dashboard can do
-    // without its summary when the data cannot be read.
-    getBn254Tracker().catch(() => undefined),
+    // The BN254 flows page has the full picture, so the guide can do
+    // without its figures when the data cannot be read.
+    getBn254Tracker()
+      .then(async (tracker) => {
+        // The advisory panel's chart: the flows page's value-secured query.
+        await helpers.queryClient.prefetchQuery(
+          helpers.trpc.tvs.chartByProjects.queryOptions({
+            projectIds: tracker.protocols.map((p) => p.id).sort(),
+            range: bn254Range,
+            forSummary: false,
+          }),
+        )
+        return tracker
+      })
+      .catch(() => undefined),
     helpers.queryClient.prefetchQuery(
       helpers.trpc.tvs.postQuantumChart.queryOptions({
         range: tvsChartRange,
@@ -74,6 +88,7 @@ async function getDashboard() {
     dashboard,
     tvsChartRange,
     bn254Tracker,
+    bn254Range,
     queryState: helpers.dehydrate(),
   }
 }

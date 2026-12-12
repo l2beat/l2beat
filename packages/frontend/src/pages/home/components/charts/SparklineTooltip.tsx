@@ -6,7 +6,7 @@ import {
   WEEK_DAYS,
 } from '~/server/features/home/homeSeries'
 import { cn } from '~/utils/cn'
-import { formatRange } from '~/utils/dates'
+import { formatRange, formatSnapshotTimestamp } from '~/utils/dates'
 import type { SparklinePoint } from './sparklineScale'
 
 /**
@@ -34,15 +34,19 @@ export function SparklineTooltip({
   return (
     <PointTooltip anchorX={anchorX} side={side}>
       <div className="whitespace-nowrap text-label-value-13 text-primary">
-        {formatRange(label, label + WEEK_DAYS * UnixTime.DAY)}
+        {series.snapshots
+          ? formatSnapshotTimestamp(label, series.snapshots)
+          : formatRange(label, label + WEEK_DAYS * UnixTime.DAY)}
       </div>
       <div className="flex items-baseline gap-1.5 whitespace-nowrap">
         <span className="font-semibold text-label-value-15 tabular-nums">
           {format(point.value)}
         </span>
-        <span className="text-label-value-13 text-secondary">
-          daily average
-        </span>
+        {!series.snapshots && (
+          <span className="text-label-value-13 text-secondary">
+            daily average
+          </span>
+        )}
       </div>
       {series.partLabels?.map((partLabel, index) => (
         <div

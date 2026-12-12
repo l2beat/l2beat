@@ -7,7 +7,6 @@ import type { PostQuantumPageData } from '~/server/features/post-quantum/getPost
 import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ChartRange } from '~/utils/range/range'
 import type { CensusSnapshot } from './census/types'
-import { ArticleCard, ArticleHeader } from './components/Article'
 import { GuidanceSection } from './components/GuidanceSection'
 import { Hero } from './components/Hero'
 import { ProjectPreviewsProvider } from './components/InlineProse'
@@ -16,17 +15,16 @@ import { NewStackSection } from './components/NewStackSection'
 import { ThreatMapSection } from './components/ThreatMapSection'
 import { TrackerSection } from './components/TrackerSection'
 import type { InternalProjectPreview } from './content/projectLinks'
-import { PQAI_TOC } from './content/prose'
-import { TRACKER_UPDATED_AT } from './content/tracker'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
 import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
-import { formatEventDate } from './format'
 
 interface Props extends AppLayoutProps {
   census: CensusSnapshot
   dashboard: PostQuantumPageData
   tvsChartRange: ChartRange
   bn254Tracker: Bn254Tracker | undefined
+  /** The BN254 flows page's default range, for the advisory's chart. */
+  bn254Range: ChartRange
   queryState: DehydratedState
   projectPreviews: Record<string, InternalProjectPreview>
 }
@@ -40,6 +38,7 @@ export function PqaiPage({
   dashboard,
   tvsChartRange,
   bn254Tracker,
+  bn254Range,
   queryState,
   projectPreviews,
   ...props
@@ -56,26 +55,21 @@ export function PqaiPage({
               data={dashboard}
               census={census}
               tvsChartRange={tvsChartRange}
-              bn254Tracker={bn254Tracker}
             />
             <ProjectPreviewsProvider previews={projectPreviews}>
-              <ArticleCard
-                className="max-md:border-divider max-md:border-t md:mt-6"
-                header={
-                  <ArticleHeader
-                    meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}
-                    title="Moving Ethereum off elliptic curves"
-                    toc={PQAI_TOC}
-                  />
-                }
-              >
-                <Hero census={census} />
+              {/* The guide's eyebrows and timeline take the brand's deep tone. */}
+              <div className="[--accent:var(--color-brand-deep)]">
+                <Hero
+                  census={census}
+                  bn254Tracker={bn254Tracker}
+                  bn254Range={bn254Range}
+                />
                 <ThreatMapSection />
                 <GuidanceSection summary={dashboard.summary} />
                 <NewStackSection />
                 <TrackerSection />
                 <MethodologySection />
-              </ArticleCard>
+              </div>
             </ProjectPreviewsProvider>
           </main>
         </SideNavLayout>
