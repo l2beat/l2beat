@@ -100,6 +100,46 @@ describeDatabase(LiveActivity.name, (db) => {
     expect((await rows()).map((b) => b.hash)).toEqual(['h95', 'h96'])
   })
 
+  for (const observed of [100, 97]) {
+    it(`repairs a re-enabled buffer from its own history at head ${observed}`, async () => {
+      const current = await setup(db)
+      await current.read(60)
+      await current.read(100)
+
+      // The second project was offline when the chain switched at block 50.
+      const id = ProjectId('returning-' + chain)
+      const returning = await setup(db, 'current', id)
+      returning.reorg(50)
+      await returning.read(45)
+      await returning.read(100)
+      current.target.register(returning.reader)
+
+      current.rpc.getLatestBlockNumber.resolvesTo(observed)
+      expect(await current.target.poll()).toEqual(49)
+      expect((await returning.rows()).map((row) => row.hash)).toEqual([
+        'h45',
+        'h46',
+        'h47',
+        'h48',
+        'h49',
+      ])
+      expect(await current.target.poll()).toEqual(observed)
+    })
+  }
+
+  it('resets a divergent checkpoint with no history instead of borrowing another buffer’s rows', async () => {
+    const current = await setup(db)
+    await current.read(98)
+    await current.read(100)
+    const rewind = mockFn(async (_height: number) => {})
+    current.target.register({
+      checkpoint: async () => ({ ...current.block(100), hash: 'abandoned' }),
+      rewind,
+    })
+    expect(await current.target.poll()).toEqual(0)
+    expect(rewind).toHaveBeenOnlyCalledWith(0)
+  })
+
   it('retains the common prefix even beyond 64 blocks and bounds the search', async () => {
     const { read, rows, reorg, rpc } = await setup(db)
     await read(1)
