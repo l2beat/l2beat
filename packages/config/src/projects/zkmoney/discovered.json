@@ -1,6 +1,6 @@
 {
   "name": "zkmoney",
-  "timestamp": 1796203599,
+  "timestamp": 1796890997,
   "configHash": "0xecec7778b303e21fe15a35b3893d022506f3ecec150288e8b32e2b55644c5957",
   "entries": [
     {
@@ -356,7 +356,7 @@
         "$immutable": true,
         "ensNode": "0xf605999a299a7229da9f2a3c65acf5cb829ae965cfe467f053e1b97c50b0eec2",
         "ensNodeOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "ensResolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
+        "ensResolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
         "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
         "SIPA_FACTORY": "eth:0xc357E34D4C7520a83C9Ec0a242Ba52b4ecABa1Fc",
         "VERIFIER": "eth:0xbF058D54c5033F4cB45c6E1Eba103CaeF232E451"
@@ -695,8 +695,8 @@
           "extensions": []
         },
         "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
-        "registrationController": "eth:0xeC4DDC3B27fFfc9593eE63085CbF05BfFAB6be37",
-        "resolver": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e"
+        "registrationController": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
+        "resolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1058,7 +1058,7 @@
             ],
             "0x1847cc9b9248ca3a57e3c90c91188c2c41262b860b6be229966d843956f00ae7",
             "https://rop-v6.zk.money/{sender}/{data}.json",
-            "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd"
+            "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
           ]
         }
       },
@@ -2275,8 +2275,8 @@
     "zkmoney/UnprocessedDepositRefundVerifier": "0x973590db53f201980888f82d4c8ccc44430edb76a016489d94d133c448daaf8d",
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
-  "usedBlockNumbers": { "ethereum": 26541527 },
-  "permissionsConfigHash": "0x60d7677d3e8ec52df80ea33848cb8348b3af7871c21ffa59f693ad708cb59bfb",
+  "usedBlockNumbers": { "ethereum": 26598575 },
+  "permissionsConfigHash": "0x992045bd69da4ac88c365f80a9bff74468d0648b4edde2b5f4195b4aaf8a50e5",
   "permissions": {
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
       "receivedPermissions": [
@@ -2329,7 +2329,7 @@
         {
           "permission": "interact",
           "from": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-          "description": "replace the RegistrationController and the AccountMetadataRegistry, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry decides where future payments to zk.money names resolve to.",
+          "description": "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to.",
           "role": ".owner"
         },
         {

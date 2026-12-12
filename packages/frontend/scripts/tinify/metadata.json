@@ -1651,5 +1651,8 @@
   "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02",
   "static/meta-images/pqai/opengraph-image.png": "5a4071152522d609be2b7c5a4cfb5738",
   "static/meta-images/pqai/frame-transactions/opengraph-image.png": "9c0725b097b47b6f204f8e59d269ffba",
-  "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4"
+  "static/meta-images/pqai/leansphincs/opengraph-image.png": "fe30f119d54811fb6d149e652c17dcf4",
+  "static/images/architecture/sweth-deposits.png": "38bf5b5567f2bc4adb6e77a0233dc3f4",
+  "static/images/architecture/sweth-withdrawals.png": "28b07e59537cd34bc22befe077813736",
+  "static/meta-images/defi/projects/sweth/opengraph-image.png": "ffd91f90bcd2b57674dbb40d6949265f"
 }

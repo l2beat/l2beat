@@ -1,11 +1,11 @@
 import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type { RpcClient } from '../../clients'
 import {
   type MulticallV3Client,
   multicallInterface,
 } from '../../clients/rpc/multicall/MulticallV3Client'
+import type { IRpcClient } from '../../clients2'
 import { BalanceProvider, encodeErc20Balance } from './BalanceProvider'
 
 describe(BalanceProvider.name, () => {
@@ -36,7 +36,7 @@ describe(BalanceProvider.name, () => {
           ),
         }),
       })
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: multicallClient,
         multicall: mockFn().resolvesToOnce([
@@ -57,7 +57,7 @@ describe(BalanceProvider.name, () => {
       })
 
       const balanceProvider = new BalanceProvider(
-        [rpc, mockObject<RpcClient>({ chain: 'random' })], // test rpcs filtering
+        [rpc, mockObject<IRpcClient>({ chain: 'random' })], // test rpcs filtering
         Logger.SILENT,
       )
 
@@ -84,7 +84,7 @@ describe(BalanceProvider.name, () => {
     })
 
     it('performs single calls if multicall not deployed', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         getBalance: mockFn().resolvesToOnce(Bytes.fromNumber(123_456)),
         call: mockFn()
@@ -94,7 +94,7 @@ describe(BalanceProvider.name, () => {
       })
 
       const balanceProvider = new BalanceProvider(
-        [rpc, mockObject<RpcClient>({ chain: 'random' })], // test rpcs filtering
+        [rpc, mockObject<IRpcClient>({ chain: 'random' })], // test rpcs filtering
         Logger.SILENT,
       )
 
@@ -128,7 +128,7 @@ describe(BalanceProvider.name, () => {
           input: Bytes.fromHex('0x'),
         }),
       })
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: multicallClient,
         multicall: mockFn().resolvesToOnce([
@@ -153,7 +153,7 @@ describe(BalanceProvider.name, () => {
           input: Bytes.fromHex('0x'),
         }),
       })
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: multicallClient,
         multicall: mockFn().resolvesToOnce([
@@ -172,7 +172,7 @@ describe(BalanceProvider.name, () => {
     })
 
     it('tries next RPC client if a single call fails', async () => {
-      const failingRpc = mockObject<RpcClient>({
+      const failingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         getBalance: mockFn().rejectsWithOnce(new Error('RPC failure')),
         call: mockFn()
@@ -181,7 +181,7 @@ describe(BalanceProvider.name, () => {
         chain: CHAIN,
       })
 
-      const workingRpc = mockObject<RpcClient>({
+      const workingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         getBalance: mockFn().resolvesToOnce(Bytes.fromNumber(123)),
         call: mockFn()
@@ -201,7 +201,7 @@ describe(BalanceProvider.name, () => {
     })
 
     it('tries next RPC client if first one fails', async () => {
-      const failingRpc = mockObject<RpcClient>({
+      const failingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: mockObject<MulticallV3Client>({
           encodeGetEthBalance: () => ({
@@ -213,7 +213,7 @@ describe(BalanceProvider.name, () => {
         chain: CHAIN,
       })
 
-      const workingRpc = mockObject<RpcClient>({
+      const workingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: mockObject<MulticallV3Client>({
           encodeGetEthBalance: (holder: EthereumAddress) => ({
@@ -245,7 +245,7 @@ describe(BalanceProvider.name, () => {
 
     it('throws error if all RPC clients fail', async () => {
       const error = new Error('RPC failure')
-      const failingRpc1 = mockObject<RpcClient>({
+      const failingRpc1 = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: mockObject<MulticallV3Client>({
           encodeGetEthBalance: () => ({
@@ -257,7 +257,7 @@ describe(BalanceProvider.name, () => {
         chain: CHAIN,
       })
 
-      const failingRpc2 = mockObject<RpcClient>({
+      const failingRpc2 = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicallClient: mockObject<MulticallV3Client>({
           encodeGetEthBalance: () => ({
@@ -283,7 +283,7 @@ describe(BalanceProvider.name, () => {
     })
 
     it('throws error if no RPC client for chain', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         chain: 'other-chain',
       })
 

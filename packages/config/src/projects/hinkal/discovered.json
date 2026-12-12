@@ -1,6 +1,6 @@
 {
   "name": "hinkal",
-  "timestamp": 1796035337,
+  "timestamp": 1796886461,
   "configHash": "0x02b056e96208430cede6e7eb9d4350d35a70817cf9436f395a45eca37ab14e50",
   "entries": [
     {
@@ -2305,7 +2305,7 @@
     "hinkal/SwapVerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170",
     "hinkal/VerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170"
   },
-  "usedBlockNumbers": { "ethereum": 26527563 },
+  "usedBlockNumbers": { "ethereum": 26598198 },
   "permissionsConfigHash": "0xc9963bb20422137097126a61ae4f6b604a61e12fca95258c02db5e185e1e8dea",
   "permissions": {
     "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {

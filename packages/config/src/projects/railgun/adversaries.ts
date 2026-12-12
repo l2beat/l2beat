@@ -9,10 +9,10 @@ import type { PrivacyExposureMap } from '../../types'
 // Railgun names no reference wallet. The cells are rated with RailOxide, the
 // most private released open-source client we found.
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/'
+  'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/'
 // The Railgun library the pinned RailOxide release builds on.
 const RAILGUN_RUST =
-  'https://github.com/triamazikamno/railgun-rust/blob/95e05b0cc06bb6ee6d0d44d5112540b26da947c3/crates/'
+  'https://github.com/triamazikamno/railgun-rust/blob/f5b18218b59f040b611ff6fe7bc14fd34423c412/crates/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -38,8 +38,10 @@ export function railgunAdversaries(upgradeDelay: string) {
         interior: INTERIOR,
         sources: [
           { contract: 'RailgunSmartWallet', title: 'Shield and unshield' },
-          { contract: 'RelayAdapt', title: 'DeFi bundles' },
-          { contract: 'RelayAdapt7702_1F74', title: 'Swap accounts' },
+          {
+            contract: 'RelayAdapt7702_1F74',
+            title: 'DeFi bundles and swap accounts',
+          },
           {
             title: "A note to the sender's own address carries two equal keys",
             url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
@@ -80,11 +82,11 @@ export function railgunAdversaries(upgradeDelay: string) {
         sources: [
           {
             title: 'An endpoint can bypass Tor',
-            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L800-L808`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L831-L839`,
           },
           {
             title: 'Each request goes only to endpoints whose roles allow it',
-            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L830-L869`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L861-L900`,
           },
           {
             title: 'Sensitive reads go over their own isolated route',
@@ -92,11 +94,11 @@ export function railgunAdversaries(upgradeDelay: string) {
           },
           {
             title: 'An isolated route never shares a Tor circuit',
-            url: `${RAILOXIDE}crates/wallet-ops/src/http.rs#L844-L857`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/http/context.rs#L197-L210`,
           },
           {
             title: 'A custom RPC list replaces the public pool',
-            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L267-L278`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L274-L285`,
           },
         ],
       },
@@ -136,12 +138,12 @@ export function railgunAdversaries(upgradeDelay: string) {
         sources: [
           {
             title: 'The shield key is a hash of a wallet signature',
-            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L179-L200`,
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L182-L203`,
           },
           {
             title:
               "A shield stores the recipient's viewing key under the shield key",
-            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L202-L242`,
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L205-L245`,
           },
           {
             title: 'One scalar blinds both viewing keys of a note',
@@ -149,7 +151,7 @@ export function railgunAdversaries(upgradeDelay: string) {
           },
           {
             title: "The sender's viewing key opens sent notes too",
-            url: `${RAILGUN_RUST}railgun-wallet/src/notes.rs#L118-L131`,
+            url: `${RAILGUN_RUST}railgun-wallet/src/notes.rs#L174-L187`,
           },
         ],
       },

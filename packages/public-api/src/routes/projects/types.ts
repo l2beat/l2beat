@@ -1,6 +1,6 @@
 import { v } from '@l2beat/validate'
 
-const RiskSentimentSchema = v.enum([
+export const RiskSentimentSchema = v.enum([
   'bad',
   'warning',
   'good',

@@ -182,7 +182,7 @@ export const interfold: BaseProject = {
       delivery: { type: 'hosted' },
       source: {
         repository: 'https://github.com/theinterfold/the-interfold-governance',
-        commit: '870c40599fdb0e8dd73e225aa2dab44ac06477e5',
+        commit: '79c39e5c24d082b8556f15298236d98ed4cfcff4',
       },
     },
     trackedOn: ['ethereum'],

@@ -25,7 +25,7 @@ export async function readAttestationsMeta(
   if (!rpcUrl) {
     throw new Error('CROPS_ATTESTATIONS_RPC_URL is required')
   }
-  const rpc = new RpcClient({
+  const rpc = RpcClient.create({
     chain: source.network,
     url: rpcUrl,
     http: new HttpClient(),

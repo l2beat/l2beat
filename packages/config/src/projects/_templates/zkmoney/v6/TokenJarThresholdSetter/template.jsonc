@@ -1,0 +1,8 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TokenJarThresholdSetter",
+  "category": "non-critical",
+  "description": "Config setter of the fee releaser, without an owner. Anyone can set the release threshold to the amount of AZTEC worth TARGET_USD, priced from the Aztec rollup's fee asset price and Chainlink's ETH/USD feed, paid to RECIPIENT. Without a fresh price, or once the rollup is no longer canonical, it closes releases.",
+  "ignoreRelatives": ["AZTEC", "ETH_USD_FEED", "REGISTRY", "ROLLUP"],
+  "ignoreInWatchMode": ["quote"]
+}

@@ -101,13 +101,13 @@ const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
 )
 
-// The IPFS app pinned on tornadocash.eth by proposal 73. ETHBEAT rebuilt this
-// CID from torndao777-eng/classic-ui 8af0abd with verificationSteps-app.md
-// (the DAO's recipe with two download fixes) on 2026-11-13. A new pin fails
+// The IPFS app pinned on tornadocash.eth by proposal 75. ETHBEAT rebuilt this
+// CID from torndao777-eng/classic-ui 4b1fbc4 with verificationSteps-app.md
+// (the DAO's recipe with two download fixes) on 2026-12-10. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
 // reproducibility text is checked.
 const REBUILT_APP_CID =
-  'bafybeiayu2srl6owm6tdbik6uabcpjlji4u32dtph4yrwakreklcfprkou'
+  'bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace'
 const appCid = contenthashToCid(
   discovery.getContractValue<string>(
     'GovernanceProposalStateUpgrade',
@@ -204,7 +204,7 @@ export const tornadoCash: BaseProject = {
       repositories: [
         'https://github.com/tornadocash/tornado-core',
         // the fork that holds the pinned app's commit, linked at that commit
-        'https://github.com/torndao777-eng/classic-ui/tree/8af0abd14d7eeb734f943b968ce687cb5946eac6',
+        'https://github.com/torndao777-eng/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       ],
       socialMedia: ['https://t.me/TornadoCashOfficialDAO'],
     },
@@ -346,29 +346,29 @@ export const tornadoCash: BaseProject = {
       },
       source: {
         repository: 'https://github.com/torndao777-eng/classic-ui',
-        commit: '8af0abd14d7eeb734f943b968ce687cb5946eac6',
+        commit: '4b1fbc421fbee5b9450e61f455c47686d70bb18a',
       },
       checkedApps: [
         {
           name: 'Tornado CLI',
           icon: 'tornado-cash',
-          // Also uses @tornado/websnark 0.0.4 in Node (cli.js#L511-L514), where
+          // Also uses @tornado/websnark 0.0.4 in Node (cli.js#L553-L556), where
           // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
           // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
             "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
           fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
-            'https://github.com/tornado-dao/tornado-cli/blob/662dc0ea769bc72a785c29faa0269c866d34757f/cli.js#L1726',
+            'https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1943',
         },
         {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app, among few others.',
-          fix: 'Offer the registered relayers as a withdrawal path, as the classic app does.',
+            "With the user's own Ethereum node, everything else goes through built-in Tor, and it can withdraw through the classic app's relayers. By default it withdraws through its own paymaster contract, which marks each withdrawal onchain as made with this app.",
+          fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L408-L441',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',
         },
       ],
     },
@@ -494,9 +494,10 @@ export const tornadoCash: BaseProject = {
       ],
     },
     security: {
-      sentiment: 'good',
+      sentiment: 'warning',
       points: ['Simple design.'],
       missing: [
+        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool, and nobody can pause the pools to stop it.',
         'Brittle onchain governance (token voting) controls the official frontend (ENS+IPFS).',
       ],
       notReviewed: ['Formal verification.'],

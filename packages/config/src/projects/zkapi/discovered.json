@@ -1,6 +1,6 @@
 {
   "name": "zkapi",
-  "timestamp": 1791373302,
+  "timestamp": 1796886549,
   "configHash": "0xe2b85351410fade62831257bdf31f4063b99380a9ad92de8cc0cb94fba8cbe17",
   "entries": [
     {
@@ -24,13 +24,13 @@
         "challengePeriod": 86400,
         "clearanceSigningKeyX": "8513913750309181534008235846459118226424698599790706716052128440749190831340",
         "clearanceSigningKeyY": "8050192682323929383212454306316051320934799180645974083504169946352558452098",
-        "currentRoot": "17609754474164442212454010361878317157510693566825049999876975678726304638546",
+        "currentRoot": "18379831846426508336788664202267689586626838766393292270906058674957958836735",
         "DEFAULT_CHALLENGE_PERIOD": 86400,
         "EXPIRY_BUCKET": 86400,
         "MAX_NATIVE_UNITS": 9007199254740991,
         "MERKLE_DEPTH": 32,
         "nativeAssetWeiPerUnit": 1000000000,
-        "nextNoteId": 75,
+        "nextNoteId": 133,
         "noteTtl": 2592000,
         "owner": "eth:0x83f7eA47811A288f2052Bc31aaAE0803c761D156",
         "paused": false,
@@ -217,7 +217,7 @@
     "zkapi/Groth16ProofAdapter": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "zkapi/ZkApiVault": "0x4ab3118d4ca7d02cf2582aa2e1615065159a6d2ac8823750cd1531a45348fcf8"
   },
-  "usedBlockNumbers": { "ethereum": 26140275 },
+  "usedBlockNumbers": { "ethereum": 26598205 },
   "permissionsConfigHash": "0x12a82f707c0127556e68ed70f7d6290975d19f7c44229ab18781cfb9eec31357",
   "permissions": {
     "eth:0x83f7eA47811A288f2052Bc31aaAE0803c761D156": {
