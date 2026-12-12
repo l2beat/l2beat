@@ -8,7 +8,7 @@ import { hashJson } from '@l2beat/shared'
 import { assert, UnixTime } from '@l2beat/shared-pure'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import type { Configuration } from '../../../tools/uif/multi/types'
-import { ChainHead } from '../../chain-head/ChainHead'
+import type { ChainHead } from '../../chain-head/ChainHead'
 import type { ChainTargetIndexer } from '../../chain-head/ChainTargetIndexer'
 import { LiveIndexer } from '../../chain-head/LiveIndexer'
 import type { PrivacyFlowIndexerConfig } from '../types'
@@ -18,6 +18,10 @@ import { ReceiptLogCache } from '../utils/ReceiptLogCache'
 
 export const LIVE_PRIVACY_FLOWS_CHAIN = 'ethereum'
 export const HOURS_READ = 12
+
+// A node can answer eth_getLogs before all of a numbered block's logs are
+// indexed. Revisit at least three minutes of Ethereum blocks on each advance.
+const REPLAY_BLOCKS = 16
 
 export class LivePrivacyIndexer extends LiveIndexer {
   private readonly configHash: string
@@ -88,32 +92,33 @@ export class LivePrivacyIndexer extends LiveIndexer {
   protected override async sync(head: ChainHead, to: number) {
     const previous = await this.checkpoint()
     if (previous && previous.number >= to) return to
-    if (to !== head.tip.number) {
-      const tip = await head.rpc.getBlock(to, false)
-      assert(
-        tip.number === to && (await head.contains(tip)),
-        'Inconsistent range end',
-      )
-      head = new ChainHead(tip, head.rpc, head.revision)
-    }
+    head = await head.at(to)
     const { number, timestamp, hash, parentHash } = head.tip
     const windowFrom =
       UnixTime.toStartOf(UnixTime.now(), 'hour') - HOURS_READ * UnixTime.HOUR
-    const resume = previous && previous.timestamp >= windowFrom
-    if (resume) assert(await head.contains(previous), 'Privacy anchor changed')
-    const blockFrom = resume
-      ? previous.number + 1
-      : await this.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
-          LIVE_PRIVACY_FLOWS_CHAIN,
-          windowFrom,
-        )
+    const anchor =
+      previous && previous.timestamp >= windowFrom ? previous : undefined
+    const windowStart =
+      await this.db.privacyBlockTimestamp.findBlockNumberByChainAndTimestamp(
+        LIVE_PRIVACY_FLOWS_CHAIN,
+        windowFrom,
+      )
+    // Start the overlap at the previous cursor even after downtime. A late
+    // hourly timestamp mapping must not interrupt a continuous live read.
+    const blockFrom = anchor
+      ? Math.max(windowStart ?? 0, anchor.number - REPLAY_BLOCKS + 1)
+      : windowStart
     assert(blockFrom !== undefined, 'Missing block at privacy window start')
+    assert(
+      !anchor || blockFrom <= anchor.number + 1,
+      'Gap after privacy checkpoint',
+    )
     assert(
       blockFrom <= number && timestamp >= windowFrom,
       'Head behind privacy window',
     )
 
-    const events = await this.fetch(head, blockFrom, windowFrom)
+    const events = await this.fetch(head, blockFrom, windowFrom, anchor)
     assert(
       (await head.hashAt(number)) === hash,
       'Chain head changed during log read',
@@ -131,12 +136,13 @@ export class LivePrivacyIndexer extends LiveIndexer {
     head: ChainHead,
     blockFrom: number,
     windowFrom: UnixTime,
+    anchor?: LivePrivacyCheckpointRecord,
   ) {
     const matches = await fetchPrivacyLogMatchesInBlocks(this.configurations, {
       blockFrom,
       blockTo: head.tip.number,
       logsProvider: head.rpc,
-      getTimestamps: (logs) => head.getLogTimestamps(logs, blockFrom),
+      getTimestamps: (logs) => head.getLogTimestamps(logs, blockFrom, anchor),
     })
     const expected = new Map<string, string>()
     for (const { log } of matches) {
@@ -147,11 +153,30 @@ export class LivePrivacyIndexer extends LiveIndexer {
       )
       expected.set(tx, log.blockHash)
     }
+    // Merge the overlap by event identity. A partial response must never
+    // remove a verified event or cause it to be counted a second time.
+    const seen = new Set<string>()
+    if (anchor && matches.some((m) => m.log.blockNumber <= anchor.number)) {
+      for (const event of await this.db.livePrivacy.events(
+        windowFrom,
+        anchor.number,
+      )) {
+        seen.add(eventKey(event.configurationId, event.txHash, event.logIndex))
+      }
+    }
     const flows = await extractPrivacyFlows(
-      matches.filter(
-        (m) =>
-          m.timestamp >= windowFrom && m.timestamp >= m.configuration.minHeight,
-      ),
+      matches.filter(({ log, timestamp, configuration }) => {
+        if (timestamp < windowFrom || timestamp < configuration.minHeight)
+          return false
+        const key = eventKey(
+          configuration.id,
+          log.transactionHash,
+          log.logIndex,
+        )
+        if (seen.has(key)) return false
+        seen.add(key)
+        return true
+      }),
       head.rpc,
       new ReceiptLogCache(head.rpc, expected),
     )
@@ -174,4 +199,8 @@ export class LivePrivacyIndexer extends LiveIndexer {
       }),
     )
   }
+}
+
+function eventKey(configurationId: string, txHash: string, logIndex: number) {
+  return `${configurationId}:${txHash}:${logIndex}`
 }

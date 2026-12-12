@@ -54,7 +54,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
         log({ topic: WITHDRAWAL, timestamp: FROM - 1 }),
         log({ topic: WITHDRAWAL, timestamp: HOUR - 10 }),
         log({ topic: DEPOSIT, timestamp: HOUR + 10 }),
-        log({ topic: WITHDRAWAL, timestamp: HOUR + 10 }),
+        log({ topic: WITHDRAWAL, timestamp: HOUR + 11 }),
         log({ topic: WITHDRAWAL, timestamp: HOUR + 20 }),
       ],
     })
@@ -174,7 +174,9 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(read().hours[0]?.depositsUsd).toEqual(2500)
     expect(read().recent?.[0]?.valueUsd).toEqual(2500)
     expect(rpcClient.getLogs).toHaveBeenCalledTimes(1)
-    expect(rpcClient.getBlockHeaders).toHaveBeenCalledTimes(1)
+    expect(
+      rpcClient.getBlockHeaders.calls.flatMap((c) => c.args[0]).length,
+    ).toEqual(500)
     expect(appState.insert).toHaveBeenCalledTimes(2)
   })
 
@@ -182,19 +184,25 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     const deposit = {
       ...log({ topic: DEPOSIT, timestamp: HOUR + 1 }),
       blockNumber: 997,
+      blockHash: 'h997',
     }
     const { run, appState, rpcClient } = createLoop({ logs: [deposit] })
-    rpcClient.getBlockHeaders.resolvesToOnce([block(997)])
+    rpcClient.getBlockHeaders.resolvesToOnce([
+      block(997, 'fork'),
+      block(998),
+      block(999),
+    ])
     await expect(run()).toBeRejectedWith('Log from a different fork')
     expect(appState.insert).not.toHaveBeenCalled()
     await run()
     expect(appState.insert).toHaveBeenCalledTimes(1)
   })
 
-  it('checks one header per distinct older block and uses the tip directly', async () => {
+  it('connects each distinct log block to the tip through intervening headers', async () => {
     const deposit = {
       ...log({ topic: DEPOSIT, timestamp: HOUR + 10 }),
       blockNumber: 997,
+      blockHash: 'h997',
     }
     const { run, read, rpcClient } = createLoop({
       logs: [
@@ -210,7 +218,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       ],
     })
     await run()
-    expect(rpcClient.getBlockHeaders).toHaveBeenOnlyCalledWith([997])
+    expect(rpcClient.getBlockHeaders).toHaveBeenOnlyCalledWith([997, 998, 999])
     expect(read().hours[0]?.depositsCount).toEqual(3)
     expect(read().recent?.[0]?.timestamp).toEqual(NOW - 12)
   })
@@ -229,9 +237,61 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(appState.insert).not.toHaveBeenCalled()
   })
 
+  it('rejects an abandoned log and matching header two blocks behind the accepted tip', async () => {
+    const { run } = createLoop({
+      logs: [
+        {
+          ...log({ topic: DEPOSIT, timestamp: HOUR + 1 }),
+          blockNumber: 998,
+          blockHash: 'abandoned998',
+        },
+      ],
+    })
+    await expect(run()).toBeRejectedWith('Log from a different fork')
+    expect(await db.livePrivacy.checkpoint()).toEqual(undefined)
+    expect(await db.livePrivacy.events(FROM, 1000)).toEqual([])
+  })
+
+  it('recovers delayed logs after an empty response, restart and skipped heads', async () => {
+    const first = createLoop({ logs: [] })
+    await first.run()
+    const late = {
+      ...log({ topic: DEPOSIT, timestamp: NOW - 12 }),
+      blockNumber: 1000,
+      blockHash: 'h1000',
+    }
+    const second = createLoop({ logs: [late] })
+    await second.run(1004)
+    expect(second.read().hours[0]?.depositsCount).toEqual(1)
+    await second.run(1005)
+    expect((await db.livePrivacy.events(FROM, 1005)).length).toEqual(1)
+  })
+
+  it('merges a partially indexed block without removing events from an earlier response', async () => {
+    const deposit = {
+      ...log({ topic: DEPOSIT, timestamp: NOW - 12 }),
+      blockNumber: 1000,
+      blockHash: 'h1000',
+    }
+    const withdrawal = {
+      ...log({ topic: WITHDRAWAL, timestamp: NOW - 12 }),
+      blockNumber: 1000,
+      blockHash: 'h1000',
+    }
+    const { run, read, rpcClient } = createLoop({ logs: [deposit, withdrawal] })
+    rpcClient.getLogs.resolvesToOnce([deposit])
+    await run()
+    rpcClient.getLogs.resolvesToOnce([withdrawal])
+    await run(1001)
+    await run(1002)
+    expect(read().hours[0]?.depositsCount).toEqual(1)
+    expect(read().hours[0]?.withdrawalsCount).toEqual(1)
+    expect((await db.livePrivacy.events(FROM, 1002)).length).toEqual(2)
+  })
+
   it('rejects a receipt from a different fork', async () => {
     const { run, rpcClient, appState } = createLoop({
-      logs: [transacted({ blockHash: '0xaa', transactionHash: '0xbb' })],
+      logs: [transacted({ blockHash: 'h500', transactionHash: '0xbb' })],
     })
     rpcClient.getTransactionReceipt.resolvesToOnce({
       blockHash: '0xcc',
@@ -312,7 +372,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(appState.insert).toHaveBeenCalledTimes(1)
   })
 
-  it('resumes empty ranges after restarting without repeating any queries', async () => {
+  it('replays the recent tail only when the head advances after restart', async () => {
     const first = createLoop({ logs: [] })
     await first.run()
     const second = createLoop({ logs: [] })
@@ -320,7 +380,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(second.rpcClient.getLogs).not.toHaveBeenCalled()
     await second.run(1004)
     expect(second.rpcClient.getLogs.calls[0].args.slice(0, 2)).toEqual([
-      1001, 1004,
+      985, 1004,
     ])
     expect((await db.livePrivacy.checkpoint())?.number).toEqual(1004)
   })
@@ -379,7 +439,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     await run(1001)
     expect(rpcClient.getLogs.calls.map((c) => c.args.slice(0, 2))).toEqual([
       [500, 1000],
-      [1001, 1001],
+      [985, 1001],
     ])
   })
 
@@ -442,7 +502,9 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
           }
         }),
       ),
-      getLogs: mockFn().resolvesTo(logs),
+      getLogs: mockFn(async (from: number, to: number) =>
+        logs.filter((l) => l.blockNumber >= from && l.blockNumber <= to),
+      ),
       getTransaction: mockFn().resolvesTo({ from: EthereumAddress.random() }),
       getTransactionReceipt: mockFn(async (hash: string) => ({
         blockHash: logs.find((log) => log.transactionHash === hash)?.blockHash,
@@ -594,7 +656,7 @@ function log({ topic, timestamp }: { topic: string; timestamp: number }): Log {
     topics: [topic],
     data: '0x',
     blockNumber: FROM_BLOCK + logIndex,
-    blockHash: `0x${timestamp}`,
+    blockHash: 'h' + (FROM_BLOCK + logIndex),
     transactionHash: `0x${timestamp}`,
     logIndex: logIndex++,
     blockTimestamp: timestamp,
