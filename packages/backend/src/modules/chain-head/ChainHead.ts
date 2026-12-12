@@ -3,7 +3,7 @@ import type {
   EVMBlockWithTransactions,
   IRpcClient,
 } from '@l2beat/shared'
-import { assert } from '@l2beat/shared-pure'
+import { assert, type Log, type UnixTime } from '@l2beat/shared-pure'
 import range from 'lodash/range'
 
 export type Header = Pick<
@@ -43,6 +43,43 @@ export class ChainHead {
       return block.hash === this.tip.parentHash
     }
     return block.hash === (await this.hashAt(block.number))
+  }
+
+  /** Verify every log-bearing height, including older blocks in a rebuild.
+   * Take the timestamp from the very header whose hash we verified. */
+  async getLogTimestamps(logs: Log[], from: number) {
+    const hashes = new Map<number, string>()
+    for (const { blockNumber, blockHash } of logs) {
+      assert(
+        blockNumber >= from && blockNumber <= this.tip.number && blockHash,
+        'Invalid live log range or hash',
+      )
+      const hash = hashes.get(blockNumber)
+      assert(!hash || hash === blockHash, 'Conflicting log block hashes')
+      hashes.set(blockNumber, blockHash)
+    }
+
+    const numbers = [...hashes.keys()].filter((n) => n !== this.tip.number)
+    const headers = numbers.length
+      ? await this.rpc.getBlockHeaders(numbers)
+      : []
+    const timestamps = new Map<number, UnixTime>()
+    for (const header of [...headers, this.tip]) {
+      if (!hashes.has(header.number)) continue
+      assert(
+        header.hash === hashes.get(header.number) &&
+          (header.number !== this.tip.number - 1 ||
+            header.hash === this.tip.parentHash),
+        'Log from a different fork',
+      )
+      assert(
+        header.timestamp <= this.tip.timestamp,
+        'Log timestamp after chain head',
+      )
+      timestamps.set(header.number, header.timestamp)
+    }
+    assert(timestamps.size === hashes.size, 'Missing log block header')
+    return timestamps
   }
 
   async getBlocks(from: number, to: number) {

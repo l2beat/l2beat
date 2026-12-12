@@ -8,6 +8,7 @@ import {
   extractPrivacyLogMatches,
   type PrivacyLogMatch,
 } from './privacyLogIndexerUtils'
+import type { ReceiptLogCache } from './ReceiptLogCache'
 
 export interface ExtractedPrivacyFlow {
   configuration: Configuration<PrivacyFlowIndexerConfig>
@@ -24,6 +25,7 @@ export interface ExtractedPrivacyFlow {
 export function extractPrivacyFlows(
   matches: PrivacyLogMatch<PrivacyFlowIndexerConfig>[],
   rpc: IRpcClient,
+  receipts?: ReceiptLogCache,
 ): Promise<ExtractedPrivacyFlow[]> {
   return extractPrivacyLogMatches(
     matches,
@@ -39,17 +41,20 @@ export function extractPrivacyFlows(
       }
       return { configuration, log, timestamp, ...result }
     },
+    receipts,
   )
 }
 
 export function getPrivacyFlowValueUsd(
-  flow: ExtractedPrivacyFlow,
+  flow: Pick<ExtractedPrivacyFlow, 'amount' | 'configuration'>,
   priceUsd: number,
 ): number {
   return getPrivacyFlowTokenAmount(flow) * priceUsd
 }
 
-export function getPrivacyFlowTokenAmount(flow: ExtractedPrivacyFlow): number {
+export function getPrivacyFlowTokenAmount(
+  flow: Pick<ExtractedPrivacyFlow, 'amount' | 'configuration'>,
+): number {
   return bigintToFloat(flow.amount, flow.configuration.properties.decimals)
 }
 
