@@ -66,7 +66,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       1000,
     ])
     const hour = { projectId: 'project', priceId: 'ethereum' }
-    const { recent: _, recentFrom: __, ...snapshot } = read()
+    const { recent: _, recentFrom: __, ...snapshot } = await read()
     expect(snapshot).toEqual({
       from: FROM,
       head: { number: 1000, timestamp: NOW - 12 },
@@ -104,7 +104,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
 
     await run()
 
-    expect(read().recent).toEqual([
+    expect((await read()).recent).toEqual([
       {
         projectId: 'project',
         bucketId: 'bucket',
@@ -140,7 +140,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
 
     await run()
 
-    const recent = read().recent ?? []
+    const recent = (await read()).recent ?? []
     expect(recent.length).toEqual(51)
     expect(recent[0]?.timestamp).toEqual(OLD + 150)
     expect(recent.at(-1)?.direction).toEqual('deposit')
@@ -158,8 +158,8 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
 
     await run()
 
-    expect(read().recent?.length).toEqual(150)
-    expect(read().recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
+    expect((await read()).recent?.length).toEqual(150)
+    expect((await read()).recentFrom).toEqual(HOUR - 2 * UnixTime.HOUR)
   })
 
   it('refreshes prices on a repeated head without refetching logs or rewriting unchanged snapshots', async () => {
@@ -167,12 +167,12 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       logs: [log({ topic: DEPOSIT, timestamp: HOUR + 10 })],
     })
     await run()
-    expect(read().recent?.[0]?.valueUsd).toEqual(2000)
+    expect((await read()).recent?.[0]?.valueUsd).toEqual(2000)
     privacyPrice.getPricesByPriceIdsInRange.resolvesTo([price(HOUR, 2500)])
     await run()
     await run()
-    expect(read().hours[0]?.depositsUsd).toEqual(2500)
-    expect(read().recent?.[0]?.valueUsd).toEqual(2500)
+    expect((await read()).hours[0]?.depositsUsd).toEqual(2500)
+    expect((await read()).recent?.[0]?.valueUsd).toEqual(2500)
     expect(rpcClient.getLogs).toHaveBeenCalledTimes(1)
     expect(
       rpcClient.getBlockHeaders.calls.flatMap((c) => c.args[0]).length,
@@ -219,12 +219,12 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     })
     await run()
     expect(rpcClient.getBlockHeaders).toHaveBeenOnlyCalledWith([997, 998, 999])
-    expect(read().hours[0]?.depositsCount).toEqual(3)
-    expect(read().recent?.[0]?.timestamp).toEqual(NOW - 12)
+    expect((await read()).hours[0]?.depositsCount).toEqual(3)
+    expect((await read()).recent?.[0]?.timestamp).toEqual(NOW - 12)
   })
 
-  it('rejects a parent that agrees with the log but disagrees with the tip', async () => {
-    const { run, appState } = createLoop({
+  it('rejects an orphan log even when the header chain is valid', async () => {
+    const { run, appState, rpcClient } = createLoop({
       logs: [
         {
           ...log({ topic: DEPOSIT, timestamp: HOUR + 1 }),
@@ -233,7 +233,9 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
         },
       ],
     })
-    await expect(run()).toBeRejectedWith('Broken chain ancestry')
+    rpcClient.getBlockHeaders.resolvesToOnce([block(999)])
+    await expect(run()).toBeRejectedWith('Log from a different fork')
+    expect(await db.livePrivacy.checkpoint()).toEqual(undefined)
     expect(appState.insert).not.toHaveBeenCalled()
   })
 
@@ -262,7 +264,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     }
     const second = createLoop({ logs: [late] })
     await second.run(1004)
-    expect(second.read().hours[0]?.depositsCount).toEqual(1)
+    expect((await second.read()).hours[0]?.depositsCount).toEqual(1)
     await second.run(1005)
     expect((await db.livePrivacy.events(FROM, 1005)).length).toEqual(1)
   })
@@ -283,9 +285,12 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     await run()
     rpcClient.getLogs.resolvesToOnce([withdrawal])
     await run(1001)
+    expect((await read()).hours[0]?.depositsCount).toEqual(1)
+    expect((await read()).hours[0]?.withdrawalsCount).toEqual(1)
+    expect((await db.livePrivacy.events(FROM, 1001)).length).toEqual(2)
     await run(1002)
-    expect(read().hours[0]?.depositsCount).toEqual(1)
-    expect(read().hours[0]?.withdrawalsCount).toEqual(1)
+    expect((await read()).hours[0]?.depositsCount).toEqual(1)
+    expect((await read()).hours[0]?.withdrawalsCount).toEqual(1)
     expect((await db.livePrivacy.events(FROM, 1002)).length).toEqual(2)
   })
 
@@ -305,16 +310,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     const { run, appState, indexerConfiguration } = createLoop({
       logs: [log({ topic: DEPOSIT, timestamp: HOUR - 1 })],
     })
-    indexerConfiguration.getByConfigurationIds.resolvesTo([
-      {
-        id: 'deposit-' + POOL,
-        indexerId: 'test',
-        properties: '{}',
-        currentHeight: HOUR - 1,
-        minHeight: 0,
-        maxHeight: null,
-      },
-    ])
+    indexerConfiguration.getByConfigurationIds.resolvesTo([coveredDeposit()])
     await expect(run()).toBeRejectedWith(
       'Live privacy flow differs from hourly data',
     )
@@ -327,16 +323,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       createLoop({
         logs: [deposit, log({ topic: WITHDRAWAL, timestamp: HOUR - 2 })],
       })
-    indexerConfiguration.getByConfigurationIds.resolvesTo([
-      {
-        id: 'deposit-' + POOL,
-        indexerId: 'test',
-        properties: '{}',
-        currentHeight: HOUR - 1,
-        minHeight: 0,
-        maxHeight: null,
-      },
-    ])
+    indexerConfiguration.getByConfigurationIds.resolvesTo([coveredDeposit()])
     privacyFlowEvent.getByTimeRange.resolvesTo([
       {
         configurationId: 'deposit-' + POOL,
@@ -392,6 +379,66 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(published)
   })
 
+  it('keeps a replacement published just after reading the checkpoint', async () => {
+    const { run, loop, read, indexer, indexerConfiguration } = createLoop({
+      logs: [log({ topic: DEPOSIT, timestamp: HOUR - 1 })],
+    })
+    await run()
+    const replacement = JSON.stringify({
+      ...(await read()),
+      head: { number: 1001, timestamp: NOW },
+      hours: [],
+      recent: [],
+    })
+    indexer.checkpoint = async () => {
+      const checkpoint = await db.livePrivacy.checkpoint()
+      await db.appState.insert({
+        key: 'livePrivacyFlows',
+        value: replacement,
+        updatedBy: LivePrivacyFlowsLoop.name,
+      })
+      return checkpoint
+    }
+    indexerConfiguration.getByConfigurationIds.resolvesTo([coveredDeposit()])
+    await expect(loop.run()).toBeRejectedWith(
+      'Live privacy flow differs from hourly data',
+    )
+    expect((await db.appState.findByKey('livePrivacyFlows'))?.value).toEqual(
+      replacement,
+    )
+  })
+
+  it('keeps a valid view when only a later block disagrees with hourly data', async () => {
+    const { run, indexerConfiguration } = createLoop({
+      logs: [
+        {
+          ...log({ topic: DEPOSIT, timestamp: HOUR - 1 }),
+          blockNumber: 1001,
+          blockHash: 'h1001',
+        },
+      ],
+    })
+    await run()
+    const published = await db.appState.findByKey('livePrivacyFlows')
+    expect(published).not.toEqual(undefined)
+    indexerConfiguration.getByConfigurationIds.resolvesTo([coveredDeposit()])
+    await expect(run(1002)).toBeRejectedWith(
+      'Live privacy flow differs from hourly data',
+    )
+    expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(published)
+  })
+
+  it('refreshes the projection once if ingestion advances during pricing', async () => {
+    const { run, ingest, read, privacyPrice } = createLoop({ logs: [] })
+    privacyPrice.getPricesByPriceIdsInRange.executesOnce(async () => {
+      await ingest(1001)
+      return []
+    })
+    await run()
+    expect((await read()).head.number).toEqual(1001)
+    expect(privacyPrice.getPricesByPriceIdsInRange).toHaveBeenCalledTimes(2)
+  })
+
   for (const replace of [false, true]) {
     it(
       replace
@@ -423,16 +470,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
               updatedBy: LivePrivacyFlowsLoop.name,
             })
           }
-          return [
-            {
-              id: 'deposit-' + POOL,
-              indexerId: 'test',
-              properties: '{}',
-              currentHeight: HOUR - 1,
-              minHeight: 0,
-              maxHeight: null,
-            },
-          ]
+          return [coveredDeposit()]
         })
         await expect(run()).toBeRejectedWith(
           'Live privacy flow differs from hourly data',
@@ -479,7 +517,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       10n ** 18n,
     )
     await run()
-    expect(read().recent?.[0].valueUsd).toEqual(2000)
+    expect((await read()).recent?.[0].valueUsd).toEqual(2000)
     expect(rpcClient.getLogs).toHaveBeenCalledTimes(1)
   })
 
@@ -494,13 +532,13 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       },
     ])
     await run(1001)
-    expect(read().recent?.length).toEqual(1)
+    expect((await read()).recent?.length).toEqual(1)
     expect(await observe(1001, 'fork')).toEqual(1000)
     expect(await db.appState.findByKey('livePrivacyFlows')).toEqual(undefined)
     expect(await db.livePrivacy.events(FROM, 1001)).toEqual([])
     rpcClient.getLogs.resolvesTo([])
     await run(1001, 'fork')
-    expect(read().recent).toEqual([])
+    expect((await read()).recent).toEqual([])
     expect(target.current().tip.hash).toEqual('fork')
   })
 
@@ -518,7 +556,7 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     expect(rpcClient.getLogs.calls.at(-1)?.args.slice(0, 2)).toEqual([
       985, 1005,
     ])
-    expect(read().recent?.length).toEqual(1)
+    expect((await read()).recent?.length).toEqual(1)
   })
 
   it('keeps verified coverage when the root forked ahead of the only reader', async () => {
@@ -600,7 +638,8 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
     const restarted = createLoop({ logs: [] })
     expect(await restarted.observe(1004, 'h1004')).toEqual(0)
     expect(await db.livePrivacy.checkpoint()).toEqual(undefined)
-    expect((await db.liveChainHead.find('ethereum'))?.hash).toEqual('h1004')
+    expect((await db.liveChainHead.find('ethereum'))?.hash).toEqual('h1005')
+    expect(restarted.target.current().tip.hash).toEqual('h1005')
   })
 
   for (const expired of [false, true]) {
@@ -710,11 +749,11 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       logs: [log({ topic: DEPOSIT, timestamp: FROM + 1 })],
     })
     await run()
-    expect(read().recent?.length).toEqual(1)
+    expect((await read()).recent?.length).toEqual(1)
     time.setSystemTime((HOUR + UnixTime.HOUR) * 1000)
     await run()
-    expect(read().recent).toEqual([])
-    expect(read().from).toEqual(FROM + UnixTime.HOUR)
+    expect((await read()).recent).toEqual([])
+    expect((await read()).from).toEqual(FROM + UnixTime.HOUR)
     expect(rpcClient.getLogs).toHaveBeenCalledTimes(1)
   })
 
@@ -810,10 +849,11 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       Logger.SILENT,
     )
     const loop = new LivePrivacyFlowsLoop(indexer, Logger.SILENT)
-    const read = () =>
-      LivePrivacyFlows.parse(
-        JSON.parse(String(appState.insert.calls.at(-1)?.args[0].value)),
-      )
+    async function read() {
+      const row = await db.appState.findByKey('livePrivacyFlows')
+      if (!row) throw new Error('Missing published snapshot')
+      return LivePrivacyFlows.parse(JSON.parse(row.value))
+    }
     async function observe(number: number, hash: string) {
       rpcClient.getLatestBlockNumber.resolvesTo(number)
       rpcClient.getBlock.executes(async (n) =>
@@ -821,14 +861,19 @@ describeDatabase(LivePrivacyFlowsLoop.name, (db) => {
       )
       return await target.poll()
     }
-    async function run(number = 1000, hash = 'h' + number) {
+    async function ingest(number: number, hash = 'h' + number) {
       const to = await observe(number, hash)
       if (to !== number) throw new Error('Unexpected rewind')
       height = await indexer.update(1, to)
+    }
+    async function run(number = 1000, hash = 'h' + number) {
+      await ingest(number, hash)
       await loop.run()
     }
     return {
       run,
+      loop,
+      ingest,
       indexerState,
       indexer,
       observe,
@@ -852,6 +897,17 @@ function block(number: number, hash = 'h' + number) {
     logsBloom: '0x',
     gasUsed: 0,
     transactions: [],
+  }
+}
+
+function coveredDeposit() {
+  return {
+    id: 'deposit-' + POOL,
+    indexerId: 'test',
+    properties: '{}',
+    currentHeight: HOUR - 1,
+    minHeight: 0,
+    maxHeight: null,
   }
 }
 
