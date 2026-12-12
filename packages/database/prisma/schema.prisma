@@ -1185,3 +1185,14 @@ model GasFeesTipPayersDaily {
   nonOrdinaryTxCount Int?
   nonOrdinaryTipEth  Float?
 }
+
+/// The last accepted branch. A revision survives ordinary advances and changes
+/// on a fork, including a reset beyond the retained history.
+model LiveChainHead {
+  chain      String   @id @db.VarChar(255)
+  revision   String   @db.Uuid
+  number     Int
+  hash       String   @db.VarChar(66)
+  parentHash String   @db.VarChar(66)
+  timestamp  DateTime @db.Timestamp(6)
+}

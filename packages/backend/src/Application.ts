@@ -43,7 +43,7 @@ export class Application {
       config.clock.minBlockTimestamp,
       config.clock.safeTimeOffsetSeconds,
     )
-    const providers = new Providers(config, logger)
+    const providers = new Providers(config, logger, db)
     const deps: ModuleDependencies = {
       config,
       logger,
@@ -128,6 +128,7 @@ export class Application {
       for (const module of modules) {
         await module?.start?.()
       }
+      await providers.chainHeads.start()
       // Kibana alerts on a Starting with no Started after it (a hung module start)
       appLogger.info('Started')
     }

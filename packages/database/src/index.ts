@@ -170,6 +170,7 @@ export type {
   LiveBlockRecord,
   LiveSlotRange,
 } from './repositories/LiveBlockRepository'
+export type { LiveChainHeadRecord } from './repositories/LiveChainHeadRepository'
 export type { LivenessRecord } from './repositories/LivenessRepository'
 export { LivePrivacyFlows } from './repositories/LivePrivacyFlows'
 export type { NotificationRecord } from './repositories/NotificationsRepository'
