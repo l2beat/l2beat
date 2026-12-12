@@ -31,10 +31,28 @@ export function MobileSelectedLink({
     selectedSideLink?.title
   if (!title) return null
 
+  // A group without tabs on phones names its page here instead, e.g.
+  // "Security | PQAI".
+  const selectedLink =
+    selectedGroup?.type === 'multiple' && selectedGroup.disableMobileTabs
+      ? selectedGroup.links
+          .flat()
+          .find((link) => isLinkActive({ href: link.href, pathname }))
+      : undefined
+  const pageTitle = selectedLink?.shortTitle ?? selectedLink?.title
+
   return (
     <>
       <VerticalSeparator className="h-10" />
-      <span className="font-bold text-base">{title}</span>
+      <span className="truncate font-bold text-base">
+        {title}
+        {pageTitle && (
+          <>
+            <span className="mx-1.5 font-normal text-secondary">|</span>
+            {pageTitle}
+          </>
+        )}
+      </span>
     </>
   )
 }
