@@ -29,6 +29,8 @@ interface Props {
   /** What the chart shows, for screen readers: the figure's label. */
   label: string
   formatValue: (value: number) => string
+  /** Overrides the home cards' height, e.g. for a one-line strip. */
+  className?: string
 }
 
 /** Every home sparkline shares the brand colour, so the cards read as a set. */
@@ -45,7 +47,12 @@ const META: ChartMeta = {
  * The high and low hairlines bound the plot; their values sit outside it,
  * above and below, so the line never runs through them.
  */
-export function HomeSparkline({ series, label, formatValue }: Props) {
+export function HomeSparkline({
+  series,
+  label,
+  formatValue,
+  className,
+}: Props) {
   const data = useMemo(
     () =>
       series.points.map(
@@ -59,7 +66,7 @@ export function HomeSparkline({ series, label, formatValue }: Props) {
   )
 
   return (
-    <div className={cn('relative', HOME_CHART_HEIGHT_CLASS)}>
+    <div className={cn('relative', HOME_CHART_HEIGHT_CLASS, className)}>
       {/* Filling an absolutely positioned box keeps the chart from ever
           pushing its wrapper taller. */}
       <div className="absolute inset-0">

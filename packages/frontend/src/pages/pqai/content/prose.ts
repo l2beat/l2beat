@@ -173,13 +173,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
   },
 ]
 
-/** The advisory itself; the page dates it in the panel's eyebrow. */
-export const BN254_WARNING_TEXT = `Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
-
-/** Where the tracker's figures cannot be read, the panel only links to it. */
-export const BN254_TRACKER_FALLBACK = `Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`
-
-export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** ${BN254_WARNING_TEXT} ${BN254_TRACKER_FALLBACK}`
+export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth. Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`
 
 export const METHODOLOGY: { title: string; body: string }[] = [
   {

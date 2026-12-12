@@ -63,11 +63,11 @@ async function getDashboard() {
   const bn254Range = getAdvisoryWindowRange()
   const [dashboard, bn254Tracker] = await Promise.all([
     getPostQuantumPageData(),
-    // The BN254 flows page has the full picture, so the guide can do
-    // without its figures when the data cannot be read.
+    // The BN254 flows page has the full picture, so the dashboard can do
+    // without its strip when the data cannot be read.
     getBn254Tracker()
       .then(async (tracker) => {
-        // The advisory panel's chart: the flows page's value-secured query.
+        // The strip's line: the flows page's value-secured query.
         await helpers.queryClient.prefetchQuery(
           helpers.trpc.tvs.chartByProjects.queryOptions({
             projectIds: tracker.protocols.map((p) => p.id).sort(),

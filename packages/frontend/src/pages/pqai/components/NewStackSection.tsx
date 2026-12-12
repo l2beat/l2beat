@@ -3,7 +3,7 @@ import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { NEW_STACK_CARDS } from '../content/prose'
 import { COSTS_DRAFT_NOTE, type CostFigure, getCosts } from '../costs/getCosts'
-import { GuideSection } from './GuideSection'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { SourceLinks } from './SourceLinks'
 
 const PIPELINE_STEPS = [
@@ -29,11 +29,11 @@ const PIPELINE_STEPS = [
 
 export function NewStackSection() {
   return (
-    <GuideSection
-      id="new-stack"
-      title="How the new stack works"
-      description="Moving accounts off secp256k1 takes two pieces working together: frame transactions decouple validation from secp256k1, and leanSPHINCS supplies the hash-based signature clients verify natively."
-    >
+    <section id="new-stack" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
+        title="How the new stack works"
+        description="Moving accounts off secp256k1 takes two pieces working together: frame transactions decouple validation from secp256k1, and leanSPHINCS supplies the hash-based signature clients verify natively."
+      />
       <div className="space-y-6">
         <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
           {PIPELINE_STEPS.map((step, i) => (
@@ -93,7 +93,7 @@ export function NewStackSection() {
       </div>
 
       <CostsCard />
-    </GuideSection>
+    </section>
   )
 }
 
@@ -107,7 +107,7 @@ function CostsCard() {
         Without signature aggregation, post-quantum signatures are far larger
         than today’s secp256k1 signatures. {COSTS_DRAFT_NOTE}
       </p>
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4 grid gap-4">
         {getCosts().map((cost) => (
           <CostTile key={cost.label} cost={cost} />
         ))}

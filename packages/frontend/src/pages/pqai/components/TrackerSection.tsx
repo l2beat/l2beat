@@ -9,8 +9,8 @@ import {
   type TrackerStatus,
 } from '../content/tracker'
 import { formatEventDate } from '../format'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
-import { GuideSection } from './GuideSection'
 import { InlineProse } from './InlineProse'
 import { SourceLinks } from './SourceLinks'
 
@@ -44,17 +44,17 @@ export function TrackerSection() {
   )
 
   return (
-    <GuideSection
-      id="core-development"
-      title="What core developers are building"
-      description={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks. Updated ${formatEventDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not yet final.`}
-    >
+    <section id="core-development" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
+        title="What core developers are building"
+        description={`Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks. Updated ${formatEventDate(TRACKER_UPDATED_AT)}. Hegotá’s scope is not yet final.`}
+      />
       <div className="space-y-6">
         <Timeline />
         <ProposalGroup title="Hegotá scope & active drafts" items={hegota} />
         <ProposalGroup title="After Hegotá & declined" items={beyond} />
       </div>
-    </GuideSection>
+    </section>
   )
 }
 
@@ -133,7 +133,7 @@ function ProposalGroup({
 
 function Timeline() {
   return (
-    <ol className="grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ol className="grid gap-3 sm:grid-cols-2">
       {DECISIONS_DUE.map((event) => (
         <li
           key={event.title}

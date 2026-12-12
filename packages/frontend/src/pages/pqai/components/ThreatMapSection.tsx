@@ -1,7 +1,7 @@
 import { Badge } from '~/components/badge/Badge'
 import { cn } from '~/utils/cn'
 import { THREAT_MAP, type ThreatTier } from '../content/prose'
-import { GuideSection } from './GuideSection'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { InlineProse } from './InlineProse'
 
 const TIER_STYLE: Record<
@@ -25,12 +25,12 @@ const TIER_STYLE: Record<
 
 export function ThreatMapSection() {
   return (
-    <GuideSection
-      id="what-breaks"
-      title="What breaks, and what survives"
-      description="Not all cryptography carries the same attack surface. Pairing-based BN254 already carries a classical security warning, elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, and hash-based primitives minimize assumptions."
-    >
-      <div className="grid gap-3 lg:grid-cols-2">
+    <section id="what-breaks" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
+        title="What breaks, and what survives"
+        description="Not all cryptography carries the same attack surface. Pairing-based BN254 already carries a classical security warning, elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, and hash-based primitives minimize assumptions."
+      />
+      <div className="divide-y divide-divider overflow-hidden rounded-lg border border-divider">
         {THREAT_MAP.map((row) => {
           const style = TIER_STYLE[row.tier]
           return (
@@ -38,8 +38,7 @@ export function ThreatMapSection() {
               key={row.primitive}
               id={row.id}
               className={cn(
-                // An odd last tile spans the row, so the grid ends square.
-                'scroll-mt-4 rounded-lg border-l-4 bg-surface-secondary p-4 target:bg-surface-tertiary md:px-5 lg:last:odd:col-span-2',
+                'scroll-mt-4 border-l-4 p-4 target:bg-surface-secondary md:px-6 md:py-5',
                 style.accent,
               )}
             >
@@ -80,6 +79,6 @@ export function ThreatMapSection() {
           )
         })}
       </div>
-    </GuideSection>
+    </section>
   )
 }

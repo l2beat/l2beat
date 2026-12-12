@@ -1,6 +1,6 @@
 # /pqai
 
-Opens with the PQ readiness dashboard (`dashboard/`), then a guide to Ethereum’s move off elliptic curves, in cards as wide as the dashboard. The overview card holds the BN254 advisory with our BN254 flows tracker’s figures. `/pqai.md` renders the same content as markdown (`getPqaiMarkdown.ts`), so edit the content files, never the components, for copy changes.
+Opens with the PQ readiness dashboard (`dashboard/`), then tracks Ethereum's move off elliptic curves as an article. `/pqai.md` renders the same content as markdown (`getPqaiMarkdown.ts`), so edit the content files, never the components, for copy changes.
 
 - `content/tracker.ts`: core development items and decisions due.
 - `content/guidance.ts`: what each account type and app pattern can do.
