@@ -1,30 +1,28 @@
 import type { ReactNode } from 'react'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import type { PageCensus } from '../census/getCensus'
-import { PRIMITIVE_INFO } from '../census/labels'
+import type { PostQuantumSummary } from '~/server/features/post-quantum/getPostQuantumPageData'
 import {
   ACCOUNT_GUIDANCE,
   APP_PATTERNS,
   IMMUTABLE_RISK,
   IMMUTABLE_TODAY,
 } from '../content/guidance'
-import { formatCount } from '../format'
+import { formatCountOf } from '../format'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { ExpandableHeader, ExpandableRow } from './ExpandableRow'
 import { InlineProse } from './InlineProse'
-import { SectionHeading } from './SectionHeading'
 import { SourceLinks } from './SourceLinks'
 
 const ACCOUNT_COLUMNS = 'grid-cols-1 md:grid-cols-[180px_1fr_1fr]'
-const APP_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[1fr_120px_1fr]'
+const APP_COLUMNS = 'grid-cols-[1fr_auto] md:grid-cols-[1fr_150px_1fr]'
 
-export function GuidanceSection({ census }: { census: PageCensus }) {
+export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
   return (
-    <section id="guidance" className="mt-8 md:mt-12">
-      <SectionHeading
+    <section id="guidance" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
         title="What accounts and apps can do"
         description="Migration depends on whether you hold funds in an account or maintain a smart contract. Expand any row for what works today and what changes after Hegotá."
       />
-      <PrimaryCard>
+      <div>
         <h3 className="font-semibold text-label-value-16">Accounts</h3>
         <Header
           columns={ACCOUNT_COLUMNS}
@@ -62,18 +60,15 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
             <SourceLinks sources={account.sources} />
           </ExpandableRow>
         ))}
-      </PrimaryCard>
+      </div>
 
-      <PrimaryCard className="mt-4 md:mt-6">
+      <div className="mt-8">
         <h3 className="font-semibold text-label-value-16">Apps</h3>
         <Header
           columns={APP_COLUMNS}
-          labels={['If your contract', 'In our scan', 'What to do']}
+          labels={['If your contract', 'On our dashboard', 'What to do']}
         />
         {APP_PATTERNS.map((pattern) => {
-          const counts = pattern.primitive
-            ? census.primitives.find((p) => p.id === pattern.primitive)
-            : undefined
           return (
             <ExpandableRow
               key={pattern.title}
@@ -88,20 +83,17 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                       {pattern.examples}
                     </span>
                   </span>
-                  <ScanCount
-                    value={
-                      pattern.topMetric === 'committee'
-                        ? census.committeeContracts.count
-                        : counts?.callers
-                    }
-                    unit={
-                      pattern.topMetric === 'committee'
-                        ? `of top ${census.committeeContracts.of} trust a committee`
-                        : pattern.primitive
-                          ? `${PRIMITIVE_INFO[pattern.primitive].name} callers`
-                          : undefined
-                    }
-                  />
+                  {pattern.primitive ? (
+                    <ProjectCount
+                      value={
+                        summary.projectsByPrimitive[pattern.primitive] ?? 0
+                      }
+                      detail={`relying on ${pattern.primitive}`}
+                    />
+                  ) : (
+                    // The dashboard does not tell this pattern apart.
+                    <span />
+                  )}
                   <span className="text-paragraph-15 max-md:col-span-2">
                     {pattern.actionShort}
                   </span>
@@ -135,9 +127,9 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
                   No proxy or other way to change its code.
                 </span>
               </span>
-              <ScanCount
-                value={census.fixedCode.count}
-                unit={`of top ${census.fixedCode.of} whose code can never change`}
+              <ProjectCount
+                value={summary.projectsNeedingRedeploy}
+                detail="with an immutable affected contract"
               />
               <span className="text-paragraph-15 max-md:col-span-2">
                 Find where it verifies. If that can’t change, plan a new
@@ -153,7 +145,7 @@ export function GuidanceSection({ census }: { census: PageCensus }) {
             <InlineProse text={IMMUTABLE_TODAY} />
           </Field>
         </ExpandableRow>
-      </PrimaryCard>
+      </div>
     </section>
   )
 }
@@ -177,20 +169,14 @@ function PhoneLabel({ children }: { children: ReactNode }) {
   )
 }
 
-function ScanCount({ value, unit }: { value?: number; unit?: string }) {
-  if (value === undefined || unit === undefined) {
-    return (
-      <span className="text-paragraph-13 text-secondary">
-        Not separately counted
-      </span>
-    )
-  }
+/** Affected projects on the dashboard above. */
+function ProjectCount({ value, detail }: { value: number; detail: string }) {
   return (
     <span className="text-right md:text-left">
       <span className="block font-semibold text-label-value-16 tabular-nums">
-        {formatCount(value)}
+        {formatCountOf(value, 'project')}
       </span>
-      <span className="block text-label-value-12 text-secondary">{unit}</span>
+      <span className="block text-label-value-12 text-secondary">{detail}</span>
     </span>
   )
 }

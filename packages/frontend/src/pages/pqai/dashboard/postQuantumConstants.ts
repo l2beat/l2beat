@@ -1,0 +1,114 @@
+import type { Milestone, PostQuantumPrimitive } from '@l2beat/config'
+import { UnixTime } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
+
+/**
+ * The moment the dashboard counts from. The time is that of the X post,
+ * decoded from its id (X ids carry their creation time in milliseconds).
+ */
+export const POST_QUANTUM_COUNTDOWN = {
+  url: 'https://x.com/drakefjustin/status/2128545577956782355',
+  // 2026-12-03 17:43:06 UTC
+  timestamp: UnixTime(1796319786),
+}
+
+export const POST_QUANTUM_MILESTONE: Milestone = {
+  type: 'disclosure',
+  title: 'Post-quantum countdown',
+  date: new Date(POST_QUANTUM_COUNTDOWN.timestamp * 1000).toISOString(),
+  url: POST_QUANTUM_COUNTDOWN.url,
+  linkLabel: 'Read the post',
+  description:
+    'Following security advisory for non post-quantum secure cryptography, the Ethereum Foundation urges to accelerate the research and development of post-quantum protocols',
+}
+
+/** One year, matching the 365-day scan behind the activity chart beside it. */
+export const POST_QUANTUM_TVS_CHART_RANGE_ARGS = ['1y'] as const
+
+/** Anchors the article below the dashboard links up to. */
+export const POST_QUANTUM_DASHBOARD_ID = 'dashboard'
+export const POST_QUANTUM_ACTIVITY_ID = 'activity'
+
+export const POST_QUANTUM_ACTIVITY_TITLE =
+  'Daily share of transactions verifying elliptic curves or RSA in the EVM'
+
+/** Under the activity chart, and with its table on the markdown page. */
+export const POST_QUANTUM_ACTIVITY_NOTE =
+  'Counts transactions in which a contract calls an elliptic-curve or RSA precompile. Every transaction is also signed with secp256k1, which this does not count.'
+
+export const POST_QUANTUM_DESCRIPTION =
+  'Smart contracts whose security relies on cryptography that a quantum computer could break, the value their projects secure, and whether those contracts are immutable, upgradeable, or Safes.'
+
+/** Named directly by discovery's contract model without grading upgradeability
+ *  as better than immutability. */
+export const POST_QUANTUM_KIND_LABELS = {
+  notUpgradeable: 'Immutable',
+  upgradeable: 'Upgradeable',
+  safe: 'Safes',
+} as const
+
+/** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
+ *  colour blindness and without implying upgradeable is "good" or immutable "bad". */
+export const POST_QUANTUM_KIND_COLORS = {
+  notUpgradeable: 'var(--chart-stacked-purple)',
+  upgradeable: 'var(--chart-cyan)',
+  safe: 'var(--chart-ethereum)',
+} as const
+
+export const POST_QUANTUM_KIND_TOOLTIPS = {
+  notUpgradeable:
+    'No actor holds an upgrade permission over this contract in discovery, so replacing its cryptography requires deploying new contracts and migrating.',
+  upgradeable:
+    'An actor holds an upgrade permission over this contract in discovery, so its implementation can be replaced in place.',
+  safe: 'Gnosis Safe holding permissions in the project. Safe owners can change its signer setup or modules.',
+} as const
+
+export const POST_QUANTUM_TVS_DISCLAIMER =
+  'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'
+
+/** On every value in the table's TVS column, and on the markdown page. */
+export const POST_QUANTUM_PROJECT_TVS_DISCLAIMER =
+  'TVS by a project is not necessarily fully exploitable by a quantum attacker'
+
+/** What kind of project it is: decides its page and its Type in the table. */
+export const POST_QUANTUM_CATEGORIES = [
+  'layer2s',
+  'interop',
+  'privacy',
+  'defi',
+] as const
+export type PostQuantumCategory = (typeof POST_QUANTUM_CATEGORIES)[number]
+
+export const POST_QUANTUM_CATEGORY_LABELS: Record<PostQuantumCategory, string> =
+  {
+    layer2s: 'Layer 2',
+    interop: 'Interop',
+    privacy: 'Privacy',
+    defi: 'DeFi',
+  }
+
+/** What each cryptography tag stands for, in one line. */
+export const POST_QUANTUM_PRIMITIVE_NOTES: Record<
+  PostQuantumPrimitive,
+  string
+> = {
+  ECDSA:
+    'ECDSA signatures on the secp256k1 curve, the kind Ethereum accounts make.',
+  BN254:
+    'Pairing-friendly elliptic curve (alt_bn128), used to verify SNARK proofs.',
+  'BLS12-381':
+    'Pairing-friendly elliptic curve, used for BLS signatures and SNARK proofs.',
+  KZG: 'KZG polynomial commitments on the BLS12-381 curve, used to check blob data (EIP-4844).',
+  'P-256': 'ECDSA signatures on the NIST P-256 curve (secp256r1).',
+  'P-384': 'ECDSA signatures on the NIST P-384 curve (secp384r1).',
+  'STARK curve': 'Elliptic curve native to Starknet, used for its signatures.',
+  Ed25519: 'EdDSA signatures on the Curve25519 elliptic curve.',
+}
+
+/** BN254 is marked apart from the other primitives: the Ethereum Foundation
+ *  advises against it for attackers without a quantum computer too. */
+export const POST_QUANTUM_BN254_ADVISORY = {
+  url: BN254_ADVISORY.url,
+  timestamp: BN254_ADVISORY.timestamp,
+  text: 'The Ethereum Foundation advises treating BN254 as insecure already, against classical (non-quantum) attackers.',
+}

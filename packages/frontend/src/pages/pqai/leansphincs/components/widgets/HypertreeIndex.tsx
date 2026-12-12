@@ -2,7 +2,12 @@ import { useState } from 'react'
 import { cn } from '~/utils/cn'
 import { InlineMarkdown } from '../../../components/DataTable'
 import { formatCount } from '../../../format'
-import { HEIGHT, LOWER_HEIGHT, TOP_HEIGHT } from '../../crypto/constants'
+import {
+  HEIGHT,
+  LOWER_HEIGHT,
+  STANDARD_KEPT_HEIGHT,
+  TOP_HEIGHT,
+} from '../../crypto/constants'
 import { type Layer, otsKeyOfIndex } from '../../crypto/types'
 import { pow2 } from '../../format'
 import { useInspected } from '../Inspected'
@@ -51,18 +56,20 @@ function column(i: number) {
   )
 }
 
-/** A 26-bit index split into the one-time keys that sign on its way up. */
+/** A 28-bit index split into the one-time keys that sign on its way up. */
 export function HypertreeIndex() {
   const { trace, inspected } = useInspected()
   const signatureIdx = trace.fields?.idx ?? 0
   const [random, setRandom] = useState<number>()
   const idx = random ?? signatureIdx
   const bits = idx.toString(2).padStart(HEIGHT, '0').split('')
+  const topLeaf = otsKeyOfIndex('top', idx).leaf
+  const inStandardSlice = topLeaf < 2 ** STANDARD_KEPT_HEIGHT
 
   return (
     <WidgetFrame
-      title="From an index to three one-time keys"
-      hint="The index of a message picks one leaf on every layer. Draw another to see the split change."
+      title="From a 28-bit index to three one-time keys"
+      hint="The 28-bit index picks one leaf on every layer (18 + 5 + 5 bits). Standard keys grind R until the first 8 bits are zero, keeping the top leaf below 1,024."
     >
       <div className="flex flex-wrap gap-2">
         <Pill
@@ -77,15 +84,19 @@ export function HypertreeIndex() {
           selected={random !== undefined}
           onClick={() => setRandom(Math.floor(Math.random() * 2 ** HEIGHT))}
         >
-          Random index
+          Random full index
         </Pill>
       </div>
-      <div>
+      <div className="overflow-x-auto">
         <p className="text-label-value-14">
           <span className="font-semibold">idx = {formatCount(idx)}</span> of{' '}
-          <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>, in bits:
+          <InlineMarkdown>{pow2(HEIGHT)}</InlineMarkdown>
+          {inStandardSlice
+            ? ' (inside the standard profile’s kept slice)'
+            : ' (outside standard’s kept slice, reachable by automated keys)'}
+          :
         </p>
-        <div className="mt-2 grid grid-cols-[repeat(10,minmax(0,11px))_6px_repeat(8,minmax(0,11px))_6px_repeat(8,minmax(0,11px))] gap-x-px gap-y-1 sm:grid-cols-[repeat(10,16px)_8px_repeat(8,16px)_8px_repeat(8,16px)]">
+        <div className="mt-2 grid grid-cols-[repeat(18,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))_6px_repeat(5,minmax(12px,1fr))] gap-x-px gap-y-1 sm:grid-cols-[repeat(18,16px)_8px_repeat(5,16px)_8px_repeat(5,16px)]">
           {LAYERS.map((l, g) => {
             const start = g === 0 ? 0 : TOP_HEIGHT + (g - 1) * LOWER_HEIGHT
             return bits.slice(start, start + l.height).map((bit, i) => (

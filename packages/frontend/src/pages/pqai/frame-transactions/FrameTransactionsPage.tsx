@@ -3,18 +3,17 @@ import { CustomLink } from '~/components/link/CustomLink'
 import { MainPageHeader } from '~/components/MainPageHeader'
 import { Markdown } from '~/components/markdown/Markdown'
 import { MathMarkdown } from '~/components/markdown/MathMarkdown'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
+import { ArticleCard, ArticleHeader } from '../components/Article'
+import { ArticleSectionHeading } from '../components/ArticleSectionHeading'
 import { DataTable } from '../components/DataTable'
 import { ExpandableHeader, ExpandableRow } from '../components/ExpandableRow'
 import { InlineProse, ProjectPreviewsProvider } from '../components/InlineProse'
-import { SectionHeading } from '../components/SectionHeading'
 import { SourceLinks } from '../components/SourceLinks'
+import { SPEC_DATE } from '../content/eip8141'
 import type { InternalProjectPreview } from '../content/projectLinks'
 import { formatCount, formatEventDate } from '../format'
-import { PAGE_SURFACE, READING_COLUMN } from '../layout'
 import { BeforeAfter } from './components/BeforeAfter'
 import { ExamplesAndBuilder } from './components/ExamplesAndBuilder'
 import { FrameStrip } from './components/FrameStrip'
@@ -78,10 +77,19 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
   return (
     <AppLayout {...props}>
       <SideNavLayout>
-        <div className={READING_COLUMN}>
+        <main>
           <MainPageHeader>Frame transactions</MainPageHeader>
           <ProjectPreviewsProvider previews={projectPreviews}>
-            <main className={PAGE_SURFACE}>
+            <ArticleCard
+              header={
+                <ArticleHeader
+                  backToHub
+                  meta={`Guide • EIP-8141 as of ${formatEventDate(SPEC_DATE)}`}
+                  title="How frame transactions work (EIP-8141)"
+                  toc={TOC}
+                />
+              }
+            >
               <Hero />
               <Section id="lifecycle" title="Transaction lifecycle">
                 <BeforeAfter />
@@ -330,9 +338,9 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                 </div>
                 <SourceLinks sources={DEVNETS.flatMap((d) => d.sources)} />
               </Section>
-            </main>
+            </ArticleCard>
           </ProjectPreviewsProvider>
-        </div>
+        </main>
       </SideNavLayout>
     </AppLayout>
   )
@@ -346,7 +354,7 @@ function TrackHeader({
   description: string
 }) {
   return (
-    <div className="mt-12 border-divider border-t pt-6 max-md:px-4 md:mt-14">
+    <div className="mt-12 border-divider border-t pt-6 md:mt-16">
       <span className="block font-semibold text-(--accent) text-label-value-13 uppercase">
         {label}
       </span>
@@ -357,42 +365,18 @@ function TrackHeader({
 
 function Hero() {
   return (
-    <PrimaryCard className="md:p-8">
-      <a
-        href="/pqai"
-        className="inline-flex items-center gap-1.5 font-semibold text-label-value-13 text-link hover:underline"
-      >
-        <ArrowRightIcon className="size-3.5 rotate-180 fill-current" />
-        Back to PQAI
-      </a>
-      <h2 className="mt-2 text-balance font-semibold text-heading-28 md:text-heading-36">
-        How frame transactions work (EIP-8141)
-      </h2>
+    <div>
       <Markdown
         ignoreGlossary
-        className="mt-3 space-y-3 text-pretty text-paragraph-16 md:text-paragraph-18"
+        className="space-y-4 text-pretty text-paragraph-16 md:text-paragraph-18"
       >
         {INTRO}
       </Markdown>
-      <p className="mt-3 text-paragraph-14 text-secondary">
+      <p className="mt-4 text-paragraph-14 text-secondary">
         {STATUS}{' '}
         <CustomLink href={SPEC_SOURCE.href}>{SPEC_SOURCE.label}</CustomLink>
       </p>
-      <nav aria-label="On this page" className="mt-5">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {TOC.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                className="text-label-value-14 text-link hover:underline"
-              >
-                {l.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </PrimaryCard>
+    </div>
   )
 }
 
@@ -520,10 +504,10 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section id={id} className="mt-8 scroll-mt-4 md:mt-12">
-      <SectionHeading title={title} />
+    <section id={id} className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading title={title} />
       {/* Gap, not space-y: Markdown blocks reset their own margins. */}
-      <PrimaryCard className="flex flex-col gap-5">{children}</PrimaryCard>
+      <div className="flex flex-col gap-5">{children}</div>
     </section>
   )
 }

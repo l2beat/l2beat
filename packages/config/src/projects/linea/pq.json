@@ -1,0 +1,13 @@
+{
+  "exclude": ["eth:0x36f274C1C197F277EA3C57859729398FCc8a3763"],
+  "include": [
+    {
+      "address": "linea:0xf5cc7604a5ef3565b4D2050D65729A06B68AA0bD",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "linea:0xB8F5524D73f549Cf14A0587a3C7810723f9c0051",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

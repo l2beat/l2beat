@@ -1,12 +1,11 @@
 /**
  * Verification (`Verify.lean`, FIPS 205 Algorithm 20).
- * 1. Hash `R` and `M` into the digest `H_msg(R, PK.seed, PK.root, M)`, and
- *    read `idx` and the 24 FORS leaves from it.
- * 2. Recover the FORS public key `M_0 = Fors.recover(idx, s, openings)`.
- * 3. For `l = 0, 1, 2`: `X_l = Wots.leaf(K_l(idx), M_l, c_l, sigma_l)`, then
- *    `M_{l+1} = Tree.fold(K_l(idx), X_l, P_l)`.
- * 4. Accept when no `Wots.leaf` fails and `M_3` is `PK.root`.
- * A valid signature costs 491 hash calls and 515 Keccak-f[1600] permutations.
+ * 1. Hash `R`, `P`, `root`, `FRAME` and `M` into the 32-byte digest, and
+ *    read the 28-bit `idx` and 16 FORS leaves from bytes 0..23.
+ * 2. Recover the FORS public key `M_0 = forsPkFromSig(P, tree, leaf, indices, openings)`.
+ * 3. For `l = 0, 1, 2`: `X_l = wotsPkFromSig(...)`, then climb `path_l`.
+ * 4. Accept when no layer fails and `M_3` equals `PK.root`.
+ * A valid signature costs 812 hash calls and 829 Keccak-f[1600] permutations.
  */
 
 import { bytesEqual } from './bytes'
@@ -21,7 +20,7 @@ import { fold } from './tree'
 import type { Hash } from './tweakableHash'
 import { type Layer, otsKeyOfIndex } from './types'
 
-/** `PublicKey`: `PK = (PK.seed, PK.root)`, 16 bytes each. */
+/** `PublicKey`: `PK = (P, PK.root)`, 18 bytes each (36 bytes total). */
 export interface PublicKey {
   pkSeed: Uint8Array
   root: Uint8Array
@@ -31,9 +30,9 @@ export interface PublicKey {
 export interface LayerSignature {
   /** The counter under which the signed message encodes to a codeword. */
   counter: number
-  /** 64 values, chain `i` revealed at the position its digit names. */
+  /** 36 values, chain `i` revealed at the position its digit names. */
   chainValues: Uint8Array[]
-  /** The key's path from the leaf up: 8 nodes, or 10 on the top layer. */
+  /** The key's path from the leaf up: 5 nodes on bottom/middle, 18 on top. */
   path: Uint8Array[]
 }
 

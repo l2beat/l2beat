@@ -251,7 +251,7 @@ const SIGNATURE_PROOF: ExampleFrame = {
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '7,740-byte signature',
+  data: '36-byte public key + 5,646-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -285,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 5,646-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
@@ -431,18 +431,11 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
     gas: 3_000,
   },
   {
-    name: 'P-256 (passkeys)',
-    address: '0x81a2',
-    key: 'Address of the public key',
-    proof: 'Signature and public key, 128 bytes',
-    gas: 6_900,
-  },
-  {
     name: 'leanSPHINCS',
     address: '0x81a3',
-    key: 'Public key, 32 bytes',
-    proof: '7,740-byte signature',
-    gas: 13_200,
+    key: 'Public key hash (keccak256 of 36-byte pk)',
+    proof: '36-byte public key + 5,646-byte signature',
+    gas: 21_200,
   },
 ]
 
@@ -539,7 +532,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'EIP-8141’s pinned draft specifies at most $2^{30}$ distinct signatures per leanSPHINCS key, while the new 5,646-byte candidate sets limits of 340,000 for standard users and 32,610,000 for automated users. Neither Ethereum nor leanVM enforces this limit onchain.',
+    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanVM enforces this limit onchain.',
   },
 ]
 
@@ -705,10 +698,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Proof frames, claim lists, and witness-free transaction hashes',
-    status: 'In the spec, PR #12882 under review',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 proposes dropping `witness_hash` so transaction hashes omit proof bytes without changing `HASCLAIM` or claim layouts. Whether to keep the native P-256 verifier is also under discussion.',
+    status: 'P256_VERIFIER removed, PRs #12882 and #12907 open',
+    body: 'PR #12912 removed `P256_VERIFIER` (`0x81a2`) on December 11, leaving two native verifiers (`secp256k1` and `leanSPHINCS`). Meanwhile, PR #12882 proposes dropping `witness_hash` so transaction hashes omit proof bytes without changing `HASCLAIM` or claim layouts, and PR #12907 restricts `APPROVE` scope flags to `VERIFY` frames.',
     sources: [
+      pr(12912),
       pr(12882),
+      pr(12907),
       call('acdt', 105, '00:53:55'),
       call('acdt', 105, '01:04:59'),
       discord('pq-el', '2026-12-04'),
@@ -716,13 +711,17 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Final leanSPHINCS parameters',
-    status: 'Candidate under audit, freeze Dec 11',
-    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 36-byte public keys, 143-bit security proved in Lean 4, key limits of 340,000 signatures for standard users and 32,610,000 for automated users, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
+    status: 'Frozen in PR #12912, under audit',
+    body: 'On December 11, PR #12912 merged into EIP-8141, freezing `LEANSPHINCS_VERIFIER` on `ethereum/lean-sphincs` (`5,646`-byte signatures, `36`-byte public keys, `21,200` verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final `leanVM bindings-v0.23.0` release. The verifier also has an 82,952 exact worst-case internal EVM gas bound, verified across 36 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and remains under security audit.',
     sources: [
-      pr(12826),
+      pr(12912),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/1758c48',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/ed97c8c',
+      },
+      {
+        label: 'leanVM bindings-v0.23.0',
+        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0',
       },
       discord('allcoredevs', '2026-12-09'),
       call('pqel', 1, '00:20:57'),
@@ -731,12 +730,14 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'EOA key retirement',
     status: 'EIP-7851 chosen for devnet-0',
-    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Formal ratification to reverse EIP-7851’s earlier Hegotá DFI is scheduled for ACDE #251 on December 17, while PR #12858 to ban DELEGATECALL access was deferred past hegota-devnet-0.',
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851) over SETCODEFROM (EIP-8298) for hegota-devnet-0. Opcode 0xA7 merged via PR #12871, the EIP-8141 default-code set-delegate path merged on December 10 via PR #12853, stealth wallet sweep clarifications (PR #12884) and EIP-8425’s switch to EIP-7851 (PR #12903) merged on December 11, and PR #12858 was closed. Formal ratification to reverse EIP-7851’s earlier Hegotá DFI is scheduled for ACDE #251 on December 17.',
     sources: [
       eip(7851),
       eip(8298),
       pr(12871),
-      pr(12858),
+      pr(12853),
+      pr(12884),
+      pr(12903),
       call('pqel', 1, '01:19:44'),
     ],
   },
@@ -755,12 +756,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Companion EIPs and SSZ framing',
     status: 'Dropped from devnet-0, SSZ debated',
-    body: 'Non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906), along with SELFDESTRUCT refund changes and TCREATE, were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 to switch to SHA-256 SSZ framing drew client pushback on December 9 as too rushed for an emergency fork.',
+    body: 'Non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906), along with SELFDESTRUCT refund changes and TCREATE, were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 to switch to SHA-256 SSZ framing remains under active client discussion outside devnet-0.',
     sources: [
       pr(12852),
       pr(12845),
       call('acdt', 106, '00:38:36'),
-      discord('pq-el', '2026-12-09'),
+      discord('pq-el', '2026-12-10'),
     ],
   },
   {
@@ -817,10 +818,10 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: SPEC_DATE,
-    title: 'leanVM crate pin and EL leanSPHINCS audit start',
+    title: 'leanSPHINCS frozen and P256_VERIFIER removed',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12882 proposes witness-free transaction hashes, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
-    sources: [pr(12826), pr(12882)],
+      'PR #12912 froze LEANSPHINCS_VERIFIER on 5,646-byte ethereum/lean-sphincs at 21,200 gas and removed P256_VERIFIER, following set-delegate default code (PR #12853) and unified frame-byte floor pricing.',
+    sources: [pr(12853), pr(12912)],
   },
   {
     date: '2026-12',

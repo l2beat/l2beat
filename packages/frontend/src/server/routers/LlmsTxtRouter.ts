@@ -187,7 +187,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
         name: 'PQAI',
         path: '/pqai.md',
         description:
-          'Ethereum’s move off elliptic curves: Hegotá upgrades, onchain census, and migration guide.',
+          'Ethereum’s move off elliptic curves: dashboard of projects and contracts relying on quantum-vulnerable cryptography, Hegotá upgrades, and migration guide.',
       },
       {
         name: 'Frame transactions',

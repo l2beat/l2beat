@@ -6,7 +6,12 @@ export * from './digest'
 export * from './encoding'
 export * from './errors'
 export * from './fors'
-export { keccak256, keccakPermutations } from './keccak'
+export {
+  keccak256,
+  keccakPermutations,
+  shake256,
+  shake256Permutations,
+} from './keccak'
 export * from './keyGen'
 export * from './merkle'
 export * from './ots'

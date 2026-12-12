@@ -1,8 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatCount } from '../../../format'
-import { bytesEqual } from '../../crypto/bytes'
-import { SEED_LEN } from '../../crypto/constants'
+import { bytesEqual, concatBytes } from '../../crypto/bytes'
 import {
+  MESSAGE_LEN,
+  PUB_KEY_SIZE,
+  SEED_LEN,
+  SIG_SIZE,
+} from '../../crypto/constants'
+import {
+  GRIND_TRIAL_PERMUTATIONS,
   KEYGEN_PERMUTATIONS,
   SIGN_FIXED_PERMUTATIONS,
   TRIAL_PERMUTATIONS,
@@ -20,7 +26,9 @@ interface Signed {
   publicKey: Uint8Array
   signature: Uint8Array
   trials: [number, number, number]
+  randomizerTrials: number
   keyGenMs: number
+  reusedKey: boolean
   signMs: number
   valid: boolean
   /** The previous signature had the same seed and text, and the same bytes. */
@@ -31,7 +39,9 @@ type Progress = { keyGen: number; sign: number }
 
 const LAYERS = ['Bottom', 'Middle', 'Top'] as const
 
-const messageOf = (text: string) => keccak256(new TextEncoder().encode(text))
+/** EIP-8141 pads a 32-byte message hash with 4 trailing zero bytes to 36 bytes. */
+const messageOf = (text: string) =>
+  concatBytes(keccak256(new TextEncoder().encode(text)), new Uint8Array(4))
 
 function randomSeed() {
   const seed = new Uint8Array(SEED_LEN)
@@ -39,7 +49,7 @@ function randomSeed() {
   return seed
 }
 
-/** A key and a signature made in the reader's browser, by a worker running this page's implementation. */
+/** A standard-profile key and signature made in the reader's browser by a worker. */
 export function Signer() {
   const { inspect } = useInspected()
   const [text, setText] = useState('Send 1 ETH to Alice')
@@ -51,36 +61,37 @@ export function Signer() {
 
   useEffect(() => () => worker.current?.terminate(), [])
 
+  function getWorker() {
+    if (worker.current) return worker.current
+    const next = new Worker(new URL('./signer.worker.ts', import.meta.url), {
+      type: 'module',
+    })
+    worker.current = next
+    return next
+  }
+
   function run() {
     const key = seed ?? randomSeed()
     setSeed(key)
     const message = messageOf(text)
     const signedText = text
-    worker.current?.terminate()
-    const next = new Worker(new URL('./signer.worker.ts', import.meta.url), {
-      type: 'module',
-    })
-    worker.current = next
+    const active = getWorker()
     setProgress({ keyGen: 0, sign: 0 })
     setError(undefined)
-    // The worker failed to load or threw outside its own error handling, so
-    // it will never post a result.
-    next.onerror = (event) => {
+    active.onerror = (event) => {
       event.preventDefault()
-      next.terminate()
-      if (worker.current !== next) return
+      active.terminate()
+      if (worker.current !== active) return
       worker.current = undefined
       setProgress(undefined)
       setError('The signer could not run in this browser.')
     }
-    next.onmessage = (event: MessageEvent<SignerMessage>) => {
+    active.onmessage = (event: MessageEvent<SignerMessage>) => {
       const data = event.data
       if (data.type === 'progress') {
         setProgress((p) => p && { ...p, [data.phase]: data.fraction })
         return
       }
-      next.terminate()
-      worker.current = undefined
       setProgress(undefined)
       if (data.type === 'error') {
         setError(data.message)
@@ -93,7 +104,9 @@ export function Signer() {
         publicKey: data.publicKey,
         signature: data.signature,
         trials: data.trials,
+        randomizerTrials: data.randomizerTrials,
         keyGenMs: data.keyGenMs,
+        reusedKey: data.reusedKey,
         signMs: data.signMs,
         valid: verify(data.publicKey, message, data.signature),
         repeated:
@@ -104,7 +117,7 @@ export function Signer() {
       }))
     }
     const request: SignRequest = { seed: key, message }
-    next.postMessage(request)
+    active.postMessage(request)
   }
 
   function newKey() {
@@ -131,12 +144,13 @@ export function Signer() {
   const signPermutations =
     signed &&
     SIGN_FIXED_PERMUTATIONS +
+      signed.randomizerTrials * GRIND_TRIAL_PERMUTATIONS +
       TRIAL_PERMUTATIONS * signed.trials.reduce((s, t) => s + t, 0)
 
   return (
     <WidgetFrame
       title="Make a key and sign"
-      hint="Runs in your browser on this page’s implementation of the spec. Nothing is sent anywhere."
+      hint="Runs the standard profile (b = 10) in your browser on this page’s implementation of formal/Scheme/Spec.lean. Nothing is sent anywhere."
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
@@ -178,11 +192,11 @@ export function Signer() {
       {progress && (
         <div className="flex flex-col gap-2">
           <Bar
-            label={`Public key: building the top tree, ${formatCount(KEYGEN_PERMUTATIONS)} permutations`}
+            label={`Public key: building the 1,024 kept top leaves + 8 surrogates, ${formatCount(KEYGEN_PERMUTATIONS)} permutations`}
             fraction={progress.keyGen}
           />
           <Bar
-            label="Signing: the top tree again, a FORS instance, two lower trees and three counter searches"
+            label="Signing: grinding R, building a FORS instance and two height-5 lower trees, and three counter searches"
             fraction={progress.sign}
           />
         </div>
@@ -193,11 +207,11 @@ export function Signer() {
           <div className="grid gap-2 md:grid-cols-2">
             <Field
               label="Message"
-              detail={`the Keccak-256 of “${signed.text}”, 32 bytes`}
+              detail={`Keccak-256 of “${signed.text}” || 4 zero bytes, ${MESSAGE_LEN} bytes`}
             >
               <Hex bytes={signed.message} />
             </Field>
-            <Field label="Public key" detail="32 bytes">
+            <Field label="Public key" detail={`${PUB_KEY_SIZE} bytes`}>
               <Hex bytes={signed.publicKey} />
             </Field>
           </div>
@@ -205,19 +219,27 @@ export function Signer() {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-divider border-b font-medium text-[13px] uppercase">
-                  <th className="py-1.5 pr-4 font-medium">Layer</th>
-                  <th className="py-1.5 text-right font-medium">
-                    Counters tried
-                  </th>
+                  <th className="py-1.5 pr-4 font-medium">Search</th>
+                  <th className="py-1.5 text-right font-medium">Tries</th>
                 </tr>
               </thead>
               <tbody>
+                <tr className="border-divider border-b text-label-value-14">
+                  <td className="py-1.5 pr-4">
+                    Randomizer R (grinding into kept top leaves)
+                  </td>
+                  <td className="py-1.5 text-right tabular-nums">
+                    {formatCount(signed.randomizerTrials)}
+                  </td>
+                </tr>
                 {LAYERS.map((layer, i) => (
                   <tr
                     key={layer}
                     className="border-divider border-b text-label-value-14 last:border-b-0"
                   >
-                    <td className="py-1.5 pr-4">{layer}</td>
+                    <td className="py-1.5 pr-4">
+                      {layer} layer WOTS+C counter
+                    </td>
                     <td className="py-1.5 text-right tabular-nums">
                       {formatCount(signed.trials[i] ?? 0)}
                     </td>
@@ -227,9 +249,12 @@ export function Signer() {
             </table>
           </div>
           <p className="text-paragraph-14 md:text-paragraph-15">
-            The key took {formatSeconds(signed.keyGenMs)} and the signature{' '}
-            {formatSeconds(signed.signMs)}: {formatCount(signPermutations ?? 0)}{' '}
-            permutations, of which{' '}
+            {signed.reusedKey
+              ? 'Reused the cached 36,990-byte top-tree state from this key. '
+              : `Key generation took ${formatSeconds(signed.keyGenMs)} (${formatCount(KEYGEN_PERMUTATIONS)} permutations). `}
+            Signing took {formatSeconds(signed.signMs)}:{' '}
+            {formatCount(signPermutations ?? 0)} permutations, of which{' '}
+            {formatCount(signed.randomizerTrials)} were randomizer tries and{' '}
             {formatCount(signed.trials.reduce((s, t) => s + t, 0))} were counter
             tries.
           </p>
@@ -239,7 +264,7 @@ export function Signer() {
                 <span className="font-semibold">Valid.</span> Verified in your
                 browser.
                 {signed.repeated &&
-                  ' The same 7,740 bytes as the last signature: signing the same message with the same key is deterministic.'}
+                  ` The same ${formatCount(SIG_SIZE)} bytes as the last signature: signing the same message with the same key is deterministic.`}
               </>
             ) : (
               <span className="font-semibold">

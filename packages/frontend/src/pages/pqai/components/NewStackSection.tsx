@@ -1,17 +1,16 @@
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { ViewDetailsLink } from '~/components/ViewDetailsLink'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { NEW_STACK_CARDS } from '../content/prose'
 import { COSTS_DRAFT_NOTE, type CostFigure, getCosts } from '../costs/getCosts'
-import { SectionHeading } from './SectionHeading'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { SourceLinks } from './SourceLinks'
 
 const PIPELINE_STEPS = [
   {
     tag: 'PROOF FRAME',
     title: 'leanSPHINCS signature',
-    detail: '7,740 B verified natively for 13,200 gas',
+    detail: '5,646 B verified natively for 21,200 gas',
     accent: true,
   },
   {
@@ -30,12 +29,12 @@ const PIPELINE_STEPS = [
 
 export function NewStackSection() {
   return (
-    <section id="new-stack" className="mt-8 md:mt-12">
-      <SectionHeading
+    <section id="new-stack" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
         title="How the new stack works"
         description="Moving accounts off secp256k1 takes two pieces working together: frame transactions decouple validation from secp256k1, and leanSPHINCS supplies the hash-based signature clients verify natively."
       />
-      <PrimaryCard className="space-y-6">
+      <div className="space-y-6">
         <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch">
           {PIPELINE_STEPS.map((step, i) => (
             <div key={step.tag} className="contents">
@@ -91,7 +90,7 @@ export function NewStackSection() {
             </div>
           ))}
         </div>
-      </PrimaryCard>
+      </div>
 
       <CostsCard />
     </section>
@@ -100,7 +99,7 @@ export function NewStackSection() {
 
 function CostsCard() {
   return (
-    <PrimaryCard id="costs" className="mt-4 md:mt-6">
+    <div id="costs" className="mt-8 scroll-mt-4">
       <h3 className="font-semibold text-label-value-16 md:text-label-value-18">
         What a post-quantum signature costs
       </h3>
@@ -113,7 +112,7 @@ function CostsCard() {
           <CostTile key={cost.label} cost={cost} />
         ))}
       </div>
-    </PrimaryCard>
+    </div>
   )
 }
 

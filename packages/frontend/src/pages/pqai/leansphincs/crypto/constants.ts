@@ -1,88 +1,118 @@
 /**
- * The leanSPHINCS parameter set (`Constants.lean`): lifetime 2^30,
- * Keccak-256, FORS of 24 trees of height 10, WOTS+C of 64 chains of 4
- * positions with target sum 128, and three layers of heights 8, 8 and 10.
+ * The frozen leanSPHINCS parameter set (`formal/Scheme/Spec.lean` in
+ * ethereum/lean-sphincs): Keccak-256 + SHAKE256, n = 18 bytes, FORS of 16
+ * trees of height 10, WOTS+C of 36 chains of 16 positions with target sum 340,
+ * and three hypertree layers of heights 5, 5 and 18 (bottom to top).
  */
+
+import { concatBytes } from './bytes'
 
 // Hash and object sizes
 
-/** `n`: the bytes of a hash value, of `PK.seed` and of a Merkle node. */
-export const N = 16
-/** The bytes of an address `ADRS`: eight 32-bit words (FIPS 205 §4.2). */
-export const ADRS_LEN = 32
-/** The bytes before the payload of an addressed hash: `PK.seed | ADRS`. */
+/** `N`: the bytes of a hash value, of `P` (`PK.seed`) and of a Merkle node. */
+export const N = 18
+/** The bytes of a compressed address `ADRSc` (FIPS 205 §11.2): 1 + 8 + 1 + 4 + 4 + 4. */
+export const ADRS_LEN = 22
+/** The bytes before the payload of an addressed hash: `P | ADRS`. */
 export const PREFIX_LEN = N + ADRS_LEN
-/** The message is a 256-bit message hash; the caller hashes the real message. */
-export const MESSAGE_LEN = 32
+/** `MSG_LEN`: the bytes of a message (in EIP-8141, 32-byte sighash || 4 zero bytes). */
+export const MESSAGE_LEN = 36
 /** The bytes of the randomizer `R`. */
 export const RANDOMIZER_LEN = N
 /** The bytes of `SK.seed`, the whole secret key. */
 export const SEED_LEN = 32
-/** `"leanSPHINCS"` in ASCII: hashed before `SK.seed`, and the context of `PRF_msg`. */
+/** `"leanSPHINCS"` in ASCII: prefix of the key-derivation SHAKE256 call. */
 export const SEED_TAG: Uint8Array = new TextEncoder().encode('leanSPHINCS')
+/** The 40-byte parameter-set context string. */
+export const CONTEXT_STRING = 'leanSPHINCS:n18:h5.5.18:k16a10w16v36T340'
+export const CONTEXT: Uint8Array = new TextEncoder().encode(CONTEXT_STRING)
+/** FIPS 205 message framing under `CONTEXT`: `0x00 || len(CONTEXT) || CONTEXT` (42 bytes). */
+export const FRAME: Uint8Array = concatBytes(
+  new Uint8Array([0x00, CONTEXT.length]),
+  CONTEXT,
+)
 /** The bytes of a WOTS+C counter, a big-endian 32-bit word. */
 export const COUNTER_LEN = 4
 /** The bytes of one Keccak-256 output, and of `SK.prf`. */
 export const HASH_LEN = 32
-/** The bytes of `M' = 0x00 | len(ctx) | ctx | M`, the framed message of `PRF_msg`. */
-export const FRAMED_LEN = 2 + SEED_TAG.length + MESSAGE_LEN
+/** The bytes of `FRAME | M`: 42 + 36 = 78 bytes. */
+export const FRAMED_LEN = FRAME.length + MESSAGE_LEN
 
 // WOTS+C
 
-/** `w`: the bits of a chain position. */
-export const W = 2
-/** The positions of one hash chain, `2^w = 4`, from 0 to 3. */
-export const CHAIN_LENGTH = 4
-/** `v`: the chains of one one-time key, `8n / w`. */
-export const V = 64
+/** `w`: the bits of a chain digit (4-bit nibbles, 0..15). */
+export const W = 4
+/** `W`: the positions of one hash chain, `2^w = 16`, from 0 to 15. */
+export const CHAIN_LENGTH = 16
+/** `V`: the chains of one one-time key, `8n / w = 144 / 4 = 36`. */
+export const V = 36
 /** `T`: the digit sum of a codeword, which replaces the Winternitz checksum. */
-export const TARGET_SUM = 128
-/** Chain steps one verification walks per one-time signature, `(2^w - 1) v - T`. */
-export const CHAIN_HASHES = 64
-/** `C_max`: every 32-bit counter. */
+export const TARGET_SUM = 340
+/** Chain steps one verification walks per one-time signature, `(16 - 1) * 36 - 340 = 200`. */
+export const CHAIN_HASHES = (CHAIN_LENGTH - 1) * V - TARGET_SUM
+/** `ATTEMPTS`: every 32-bit counter (and randomizer search limit). */
 export const MAX_COUNTER_TRIALS = 2 ** 32
 
 // The hypertree
 
 /** `h_2`: the height of the top layer's one tree. */
-export const TOP_HEIGHT = 10
+export const TOP_HEIGHT = 18
 /** `h_0 = h_1`: the height of each tree on the two lower layers. */
-export const LOWER_HEIGHT = 8
+export const LOWER_HEIGHT = 5
 /** `d`: the layers of the hypertree. */
 export const LAYERS = 3
-/** `h = h_0 + h_1 + h_2`: the bits of an index. */
+/** `h = h_0 + h_1 + h_2`: the bits of an index (28). */
 export const HEIGHT = TOP_HEIGHT + 2 * LOWER_HEIGHT
+
+// Pruning profiles (`Profile` in `formal/Scheme/Spec.lean`)
+
+export type Profile = 'standard' | 'automated'
+
+/** Kept top-tree height `b` for each pruning profile: `2^b` leaves kept. */
+export const PROFILE_KEPT_HEIGHT: Record<Profile, number> = {
+  standard: 10,
+  automated: 18,
+}
+
+export const STANDARD_KEPT_HEIGHT = PROFILE_KEPT_HEIGHT.standard
+export const AUTOMATED_KEPT_HEIGHT = PROFILE_KEPT_HEIGHT.automated
+
+/** Proved signature limits at 143 bits (`Statements/Security.lean`). */
+export const PROFILE_SIGNATURE_LIMIT: Record<Profile, number> = {
+  standard: 340_000,
+  automated: 32_610_000,
+}
+
+export const STANDARD_SIGNATURE_LIMIT = PROFILE_SIGNATURE_LIMIT.standard
+export const AUTOMATED_SIGNATURE_LIMIT = PROFILE_SIGNATURE_LIMIT.automated
 
 // FORS
 
-/** `k`: the trees of one FORS instance. */
-export const FORS_TREES = 24
-/** `a`: the height of each FORS tree, 1024 leaves. */
+/** `K`: the trees of one FORS instance. */
+export const FORS_TREES = 16
+/** `A`: the height of each FORS tree, 1,024 leaves. */
 export const FORS_HEIGHT = 10
 
-// The message digest (FIPS 205 Algorithm 19 splits it into whole bytes)
+// The message digest (`digest` in `formal/Scheme/Spec.lean`, 1 Keccak-256 call)
 
-/** The bytes of `md`, the FORS leaves: `ceil(k a / 8) = 30`. */
+/** The bytes of the FORS leaves: `16 * 10 / 8 = 20`. */
 export const MD_BYTES = Math.ceil((FORS_TREES * FORS_HEIGHT) / 8)
-/** The bytes of the tree index: `ceil((h - h_0) / 8) = 3`. */
+/** The bytes of the tree index: `ceil((28 - 5) / 8) = 3` (1 unread top bit). */
 export const TREE_INDEX_BYTES = Math.ceil((HEIGHT - LOWER_HEIGHT) / 8)
-/** The bytes of the bottom leaf index: `ceil(h_0 / 8) = 1`. */
+/** The bytes of the bottom leaf index: `ceil(5 / 8) = 1` (3 unread top bits). */
 export const LEAF_INDEX_BYTES = Math.ceil(LOWER_HEIGHT / 8)
-/** `m`: the bytes of `H_msg`, 34. */
-export const DIGEST_BYTES = MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES
-/** The Keccak-256 calls of `H_msg`, `ceil(m / 32) = 2`. */
-export const DIGEST_CALLS = Math.ceil(DIGEST_BYTES / HASH_LEN)
-
-// The signature limit
-
-/** The signatures one key may make. The signer does not count; the caller must. */
-export const SIGNATURE_LIMIT = 2 ** 30
+/** The bytes read from the 32-byte Keccak-256 digest: 24 (bytes 24..31 unused). */
+export const DIGEST_READ_BYTES = MD_BYTES + TREE_INDEX_BYTES + LEAF_INDEX_BYTES
+/** Full output length of the single Keccak-256 digest call: 32 bytes. */
+export const DIGEST_BYTES = HASH_LEN
+/** The Keccak-256 calls of `digest`: 1. */
+export const DIGEST_CALLS = 1
 
 // Serialized sizes
 
-/** Bytes in a public key: `PK.seed`, then `PK.root`. */
+/** Bytes in a public key: `P` (`PK.seed`), then `PK.root` (36 bytes). */
 export const PUB_KEY_SIZE = 2 * N
-/** Bytes in one FORS tree's opening: the secret, then `a` path nodes. */
+/** Bytes in one FORS tree's opening: the secret, then `A` path nodes (198 bytes). */
 export const TREE_OPENING_SIZE = N + FORS_HEIGHT * N
 
 /** Bytes in one layer's signature of height `height`: counter, chain values, path. */
@@ -90,7 +120,7 @@ export function layerSigSize(height: number): number {
   return COUNTER_LEN + V * N + height * N
 }
 
-/** Bytes in a signature: randomizer, FORS openings, then the three layers. */
+/** Bytes in a signature: randomizer, FORS openings, then the three layers (5,646). */
 export const SIG_SIZE =
   RANDOMIZER_LEN +
   FORS_TREES * TREE_OPENING_SIZE +
@@ -99,7 +129,7 @@ export const SIG_SIZE =
 
 // The cost of verification
 
-/** The bytes Keccak-256 absorbs per permutation of Keccak-f[1600]. */
+/** The bytes Keccak-256 / SHAKE256 absorbs per permutation of Keccak-f[1600]. */
 export const KECCAK_RATE = 136
 
 /** The permutations Keccak-256 makes on `len` bytes: `floor(len / 136) + 1`. */
@@ -107,13 +137,23 @@ export function permutations(len: number): number {
   return Math.floor(len / KECCAK_RATE) + 1
 }
 
-/** The permutations of one verification, counted call by call: 515. */
+/** The hash calls of one valid verification: 812. */
+export const VERIFY_HASH_CALLS =
+  DIGEST_CALLS +
+  FORS_TREES * (1 + FORS_HEIGHT) +
+  1 +
+  LAYERS * (1 + CHAIN_HASHES + 1) +
+  HEIGHT
+
+/** The permutations of one valid verification, counted call by call: 829. */
 export const VERIFY_PERMUTATIONS =
-  DIGEST_CALLS * permutations(3 * N + MESSAGE_LEN + COUNTER_LEN) +
+  DIGEST_CALLS * permutations(3 * N + FRAMED_LEN) +
   FORS_TREES *
     (permutations(PREFIX_LEN + N) +
       FORS_HEIGHT * permutations(PREFIX_LEN + 2 * N)) +
   permutations(PREFIX_LEN + FORS_TREES * N) +
   LAYERS * permutations(PREFIX_LEN + N + COUNTER_LEN) +
-  LAYERS * (CHAIN_HASHES + permutations(PREFIX_LEN + V * N)) +
+  LAYERS *
+    (CHAIN_HASHES * permutations(PREFIX_LEN + N) +
+      permutations(PREFIX_LEN + V * N)) +
   HEIGHT * permutations(PREFIX_LEN + 2 * N)

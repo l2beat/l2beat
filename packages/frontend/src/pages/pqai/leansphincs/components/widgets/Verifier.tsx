@@ -2,7 +2,15 @@ import { type ReactNode, useMemo, useState } from 'react'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 import { formatCount } from '../../../format'
-import { CHAIN_LENGTH, TARGET_SUM } from '../../crypto/constants'
+import {
+  CHAIN_LENGTH,
+  FORS_TREES,
+  N,
+  PREFIX_LEN,
+  permutations,
+  TARGET_SUM,
+  V,
+} from '../../crypto/constants'
 import {
   type LayerTrace,
   type VerifyTrace,
@@ -19,6 +27,8 @@ const LAYER_NAMES: Record<Layer, string> = {
   middle: 'Middle',
   top: 'Top',
 }
+
+const WOTS_PK_PERMUTATIONS = permutations(PREFIX_LEN + V * N)
 
 /** Verification of the inspected signature, every step on real values, with one bit flipped on demand. */
 export function Verifier() {
@@ -93,22 +103,26 @@ function VerdictText({ trace }: { trace: VerifyTrace }) {
 function Steps({ trace }: { trace: VerifyTrace }) {
   const fields = trace.fields
   const reached = (layer: Layer) => trace.layers.find((l) => l.layer === layer)
+  const forsPermutations =
+    trace.steps.forsLeavesAndPaths.permutations +
+    trace.steps.forsPublicKey.permutations
+
   return (
     <ol className="flex flex-col gap-1.5">
       <Step
         number={1}
         title="Digest"
         state="computed"
-        permutations={2}
+        permutations={trace.steps.digest.permutations}
         summary={
           fields &&
-          `idx ${formatCount(fields.idx)}: bottom tree ${formatCount(fields.tree)}, leaf ${fields.leaf}, and one leaf in each FORS tree.`
+          `idx ${formatCount(fields.idx)}: bottom tree ${formatCount(fields.tree)}, leaf ${fields.leaf}, and one leaf in each of the ${FORS_TREES} FORS trees.`
         }
       >
         {trace.digest && (
           <Row
             label="Digest"
-            detail="34 bytes from R, the public key and the message"
+            detail="32 bytes from R, the public key, the parameter frame and the message (bytes 0–23 read)"
           >
             <Hex bytes={trace.digest} />
           </Row>
@@ -123,8 +137,8 @@ function Steps({ trace }: { trace: VerifyTrace }) {
         number={2}
         title="FORS"
         state="computed"
-        permutations={268}
-        summary="24 secrets hashed into leaves and climbed to their roots, and the roots into the FORS public key. FORS has no check of its own: a wrong FORS public key shows up at the bottom layer."
+        permutations={forsPermutations}
+        summary={`${FORS_TREES} secrets hashed into leaves and climbed to their roots, and the roots hashed into the FORS public key. FORS has no check of its own: a wrong FORS public key shows up at the bottom layer.`}
       >
         <ul className="grid gap-x-4 gap-y-0.5 sm:grid-cols-2 lg:grid-cols-3">
           {trace.fors.map((tree) => (
@@ -216,7 +230,9 @@ function LayerStep({
       number={number}
       title={`${LAYER_NAMES[layer]} layer`}
       state={trace.isCodeword ? 'done' : 'failed'}
-      permutations={trace.isCodeword ? 1 + steps + 8 + height : 1}
+      permutations={
+        trace.isCodeword ? 1 + steps + WOTS_PK_PERMUTATIONS + height : 1
+      }
       summary={
         trace.isCodeword
           ? `Signs ${signs}: digits sum to ${TARGET_SUM}, ${steps} chain steps, ${height} siblings.`
@@ -233,11 +249,11 @@ function LayerStep({
       >
         <Hex bytes={trace.encoding} />
       </Row>
-      <Row label="Digits" detail={`64 digits, sum ${trace.digitSum}`}>
+      <Row label="Digits" detail={`${V} digits, sum ${trace.digitSum}`}>
         <DigitStrip digits={trace.digits} />
       </Row>
       {trace.leaf && (
-        <Row label="Leaf" detail="from the 64 chain ends">
+        <Row label="Leaf" detail={`from the ${V} chain ends`}>
           <Hex bytes={trace.leaf} />
         </Row>
       )}

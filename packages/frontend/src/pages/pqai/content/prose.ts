@@ -1,3 +1,5 @@
+import type { PostQuantumPrimitive } from '@l2beat/config'
+
 /**
  * Prose shared by the page and its markdown version, so the two can't drift.
  * Markdown, rendered with the Markdown component on the page.
@@ -6,11 +8,8 @@
 export const CENSUS_SCRIPTS_URL =
   'https://github.com/l2beat/l2beat/tree/main/packages/frontend/scripts/pq-census'
 
-const CENSUS_EXPOSURE_URL =
-  'https://github.com/l2beat/l2beat/blob/main/packages/frontend/scripts/pq-census/exposure.ts'
-
-const CENSUS_KEYS_URL =
-  'https://github.com/l2beat/l2beat/blob/main/packages/frontend/scripts/pq-census/keys.ts'
+const PQ_CONFIG_URL =
+  'https://github.com/l2beat/l2beat/tree/main/packages/config/src/postQuantum'
 
 export const BN254_WARNING_URL =
   'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
@@ -21,7 +20,7 @@ export const PQAI_2_URL = 'https://blog.ethereum.org/2026/12/08/pqai-2'
 
 export const INTRO = [
   'Every Ethereum transaction today relies on a secp256k1 elliptic-curve key, and many smart contracts verify elliptic-curve signatures or pairing-based proofs inside the EVM. Elliptic curves and pairings are compact because they depend on rich algebraic structure, which also makes them vulnerable to two converging threats: classical mathematical breakthroughs accelerated by frontier AI (already underscored by the December 6 BN254 advisory), and future quantum computers running Shor’s algorithm.',
-  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack. This page maps what is at risk, what accounts and apps can do now, how the new stack works, what is shipping for Hegotá, and what our mainnet census measures onchain.',
+  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack. This page maps what is at risk, what accounts and apps can do now, how the new stack works, and what is shipping for Hegotá. The dashboard above tracks which projects rely on quantum-vulnerable cryptography today.',
 ].join('\n\n')
 
 export const PQAI_TOC: { id: string; title: string }[] = [
@@ -29,13 +28,14 @@ export const PQAI_TOC: { id: string; title: string }[] = [
   { id: 'guidance', title: 'What to do' },
   { id: 'new-stack', title: 'The new stack' },
   { id: 'core-development', title: 'Core dev roadmap' },
-  { id: 'census', title: 'Onchain census' },
-  { id: 'methodology', title: 'How the scan works' },
+  { id: 'methodology', title: 'How we measure' },
 ]
 
 export type ThreatTier = 'classical' | 'quantum' | 'safe'
 
 export interface ThreatRow {
+  /** The row's anchor on the page. */
+  id: string
   primitive: string
   tier: ThreatTier
   statusLabel: string
@@ -46,6 +46,7 @@ export interface ThreatRow {
 
 export const THREAT_MAP: ThreatRow[] = [
   {
+    id: 'threat-bn254',
     primitive: 'BN254 pairings',
     tier: 'classical',
     statusLabel: 'Insecure now',
@@ -57,6 +58,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based STARKs (no cheap L1 verifier yet, so review defence in depth and upgradeability now).',
   },
   {
+    id: 'threat-secp256k1',
     primitive: 'secp256k1',
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
@@ -68,6 +70,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Frame transactions (EIP-8141) with hash-based leanSPHINCS signatures, plus permanent key retirement.',
   },
   {
+    id: 'threat-p256',
     primitive: 'P-256 (passkeys)',
     tier: 'quantum',
     statusLabel: 'Algebraic curve',
@@ -78,6 +81,18 @@ export const THREAT_MAP: ThreatRow[] = [
       'Add a hash-based signer (such as leanSPHINCS via frame transactions) alongside passkeys.',
   },
   {
+    id: 'threat-p384',
+    primitive: 'P-384 (TEE attestations)',
+    tier: 'quantum',
+    statusLabel: 'Algebraic curve',
+    whereUsed: 'AWS Nitro enclave attestations verified onchain',
+    whatBreaks:
+      'Faces the same algebraic discrete-logarithm exposure as secp256k1. An attestation is signed with P-384 keys, so a forged signature would pass off code that never ran in an approved enclave.',
+    replacement:
+      'The signing keys belong to the enclave vendor, so a fix needs the vendor to sign attestations with a post-quantum scheme and the contracts to verify it.',
+  },
+  {
+    id: 'threat-kzg',
     primitive: 'KZG (BLS12-381)',
     tier: 'quantum',
     statusLabel: 'Pairing curve',
@@ -88,6 +103,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based blob commitments and STARK proofs (EIP-8479, targeted after Hegotá).',
   },
   {
+    id: 'threat-bls12-381',
     primitive: 'BLS12-381 signatures',
     tier: 'quantum',
     statusLabel: 'Pairing curve',
@@ -98,6 +114,7 @@ export const THREAT_MAP: ThreatRow[] = [
       'Hash-based consensus signatures on the beacon chain (targeted after Hegotá).',
   },
   {
+    id: 'threat-hash-based',
     primitive: 'Keccak-256 & STARKs',
     tier: 'safe',
     statusLabel: 'Hash-based',
@@ -109,6 +126,22 @@ export const THREAT_MAP: ThreatRow[] = [
       'The conservative foundation of Ethereum’s post-quantum, post-AI stack.',
   },
 ]
+
+/**
+ * The threat map row that covers each of the dashboard's cryptography tags,
+ * which link to it. A tag without a row of its own (the STARK curve, Ed25519)
+ * is left out and stays plain.
+ */
+export const THREAT_ROW_BY_PRIMITIVE: Partial<
+  Record<PostQuantumPrimitive, string>
+> = {
+  BN254: 'threat-bn254',
+  ECDSA: 'threat-secp256k1',
+  'P-256': 'threat-p256',
+  'P-384': 'threat-p384',
+  KZG: 'threat-kzg',
+  'BLS12-381': 'threat-bls12-381',
+}
 
 export interface ExplainerCard {
   eyebrow: string[]
@@ -134,7 +167,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
     title: 'leanSPHINCS',
     role: 'The hash-based signature scheme built on Keccak-256',
     summary:
-      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 13,200 gas, with 7,740-byte signatures until block-wide aggregation ships.',
+      'A stateless post-quantum signature scheme with machine-checked Lean proofs. Verified natively in a proof frame for 21,200 gas, with 5,646-byte signatures until block-wide aggregation ships.',
     href: '/pqai/leansphincs',
     cta: 'Explore leanSPHINCS level by level',
   },
@@ -142,56 +175,35 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
 
 export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_WARNING_URL}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth. Track live outflows in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`
 
-/** Under the census' precompile counts, next to KZG. */
-export const BLOBS_NOTE =
-  'Every blob also depends on KZG: nodes verify each blob against its KZG commitment outside the EVM, where this precompile scan cannot see it. The count above only captures smart contracts that inspect a blob’s contents through the point-evaluation precompile. See [Blobs](/blobs) for how much blob data L2s post.'
-
-/** Under the ETH held by each group of accounts. */
-export function exposureNote(block: number, date: string) {
-  return `Measured at block ${block} (${date}). “Never sent a transaction” is an upper bound: an account’s public key is also exposed if someone else submits one of its signatures onchain, such as a gasless token permit. This snapshot excludes the beacon deposit contract, whose balance reflects all historical deposits rather than withdrawable ETH.`
-}
-
 export const METHODOLOGY: { title: string; body: string }[] = [
   {
-    title: 'What the scan records',
+    title: 'How the dashboard finds affected contracts',
     body: [
-      'We replay every block on an archive node using `debug_traceBlockByNumber` with a custom tracer. The tracer logs every call to `ecrecover` (`0x01`), `modexp` (`0x05`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`), and `P256VERIFY` (`0x100`). For each call, we attribute it to the contract executing the call, meaning a proxy is credited rather than its implementation. A `modexp` call is counted only when its modulus matches a known elliptic-curve field or is at least 1,024 bits long (RSA). Calls over the STARK field used by hash-based provers are ignored.',
-      'Each transaction is counted at most once per cryptographic primitive and caller, regardless of how many precompile calls it makes. Precompile calls that revert are excluded. A call that returns nothing, as `ecrecover` and `P256VERIFY` do for an invalid signature, still counts, since the contract checked with that curve. A call also counts if the surrounding transaction reverts later.',
-      'We classify each caller from its code at the final block of the scan window. ERC-4337 paymasters are counted as regular contracts rather than accounts. An address with empty code and a non-zero nonce is an EOA that previously delegated via EIP-7702 and later cleared its delegation, so we classify it as an EIP-7702 account.',
+      `For every project we track, discovery records which precompiles each contract’s bytecode calls. A contract is listed when it calls \`ecrecover\`, the BN254 or BLS12-381 precompiles, KZG point evaluation, or \`P256VERIFY\`. A reviewer then corrects that list in the project’s \`pq.json\`: contracts whose flagged cryptography does not protect user funds or the project’s security are excluded, and contracts the bytecode scan cannot see (curves written in plain EVM code, and contracts on chains other than Ethereum) are added. A project appears on the dashboard only after this review. The [code](${PQ_CONFIG_URL}) and every \`pq.json\` are public.`,
+      'A contract counts as **Upgradeable** when some actor holds an upgrade permission over it in discovery, so its implementation can be replaced in place, and as **Immutable** otherwise. Safes are counted apart, since their owners can change the signer setup, and only when they hold a permission in the project. A contract that several projects share is counted once.',
+      'The value chart sums the value secured by every affected project. It is an upper bound on the value at risk, since not all of a project’s value depends on its affected contracts.',
     ].join('\n\n'),
   },
   {
-    title: 'Whose key a contract trusts',
+    title: 'What the transaction scan records',
     body: [
-      `For the most active contracts, we inspect the source code (or an example transaction when the code is unverified) to identify whose signature or proof the contract checks. All classifications and supporting notes live in [keys.ts](${CENSUS_KEYS_URL}):`,
-      [
-        '- **User keys:** the end users whose assets are being moved, such as token permits and signed swap orders.',
-        '- **Operator key:** keys controlled by a single entity, such as a solver or relayer.',
-        '- **Committee keys:** keys held by independent signers, such as oracle networks or bridge multisigs.',
-        '- **Proof system:** no signing key, just a cryptographic proof verified over an elliptic curve.',
-      ].join('\n'),
+      'We replay every block on an archive node using `debug_traceBlockByNumber` with a custom tracer. The tracer logs every call to `ecrecover` (`0x01`), `modexp` (`0x05`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`), and `P256VERIFY` (`0x100`). A `modexp` call is counted only when its modulus matches a known elliptic-curve field or is at least 1,024 bits long (RSA). Calls over the STARK field used by hash-based provers are ignored.',
+      'A transaction is counted once, however many precompile calls it makes. Precompile calls that revert are excluded. A call that returns nothing, as `ecrecover` and `P256VERIFY` do for an invalid signature, still counts, since the contract checked with that curve. A call also counts if the surrounding transaction reverts later. The daily chart covers full UTC days only.',
     ].join('\n\n'),
   },
   {
-    title: 'Whether a contract’s code can change',
-    body: 'Since EIP-6780 removed the ability to destroy and redeploy contracts in separate transactions, a contract’s code can only change if it delegates execution elsewhere. We mark a contract as upgradeable (**Yes**) if it sits behind a proxy (EIP-1967, EIP-1822, or ZeppelinOS) or allows someone to change its `delegatecall` target. We mark it **No** if it makes no `delegatecall` at all, or only delegates to itself, to an address fixed at deployment, or inside a simulation that always reverts. Expanding any row shows the exact basis. Keep in mind that an immutable contract may still allow updating which keys it trusts, or call out to other contracts that are upgradeable.',
-  },
-  {
-    title: 'How we measure ETH behind exposed keys',
-    body: `We iterate over every account at a single finalized block using Erigon’s \`debug_accountRange\` ([exposure.ts](${CENSUS_EXPOSURE_URL})). An EOA’s public key becomes visible onchain as soon as it signs a transaction or an EIP-7702 authorization, both of which increment its nonce. Therefore, an account without code has an exposed key whenever its nonce is greater than zero, and an EIP-7702 account always does. An account with a nonce of zero still hides its public key behind its address hash, unless someone else submitted one of its offchain signatures, such as a gasless permit. Burn addresses (which have no known private key) also land in the zero-nonce bucket. We exclude the beacon deposit contract because its ETH balance is an accounting record of historical deposits that cannot be withdrawn directly. Staked ETH lives on the beacon chain.`,
-  },
-  {
-    title: 'What the scan misses',
+    title: 'What the measurements miss',
     body: [
-      '- Signature or proof verification implemented directly in Solidity without calling a precompile (for example, some passkey or SNARK verifiers).',
-      '- Contracts that did not run any cryptographic checks during the scanned window.',
+      '- Projects we do not track, and tracked projects whose contracts have not been reviewed yet.',
+      '- In the transaction scan, signature or proof verification implemented directly in Solidity without calling a precompile (for example, some passkey or SNARK verifiers).',
       '- Signatures verified entirely offchain, such as oracle or bridge committee signatures aggregated before reaching Ethereum.',
-      '- Governance analysis of who holds the keys authorized to upgrade each contract.',
+      '- Externally owned accounts: every one that has signed a transaction has its secp256k1 public key onchain, and the dashboard counts contracts only.',
+      '- Governance analysis of who holds the keys authorized to upgrade each contract. See each project’s page for that.',
     ].join('\n'),
   },
   {
     title: 'Reproducibility and cross-checks',
-    body: `Both the scanner and aggregation pipeline are [open source](${CENSUS_SCRIPTS_URL}), so anyone running an archive node can reproduce these figures. We cross-check our results against [pq-chain-analysis](https://kevaundray.github.io/pq-chain-analysis/), an independent census built with different methods, rather than copying its numbers. If you want to audit your own Solidity codebase for quantum exposure, see [Certora’s PostQuantumExposureChecker](https://github.com/Certora/PostQuantumExposureChecker).`,
+    body: `Both the scanner and aggregation pipeline are [open source](${CENSUS_SCRIPTS_URL}), so anyone running an archive node can reproduce the transaction figures. We cross-check them against [pq-chain-analysis](https://kevaundray.github.io/pq-chain-analysis/), an independent census built with different methods, rather than copying its numbers. If you want to audit your own Solidity codebase for quantum exposure, see [Certora’s PostQuantumExposureChecker](https://github.com/Certora/PostQuantumExposureChecker).`,
   },
   {
     title: 'Further reading',

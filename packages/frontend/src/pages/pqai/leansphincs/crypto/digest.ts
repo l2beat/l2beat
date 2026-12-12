@@ -1,49 +1,50 @@
 /**
- * The message digest and the randomizer (`Digest.lean`). `H_msg` is MGF1 of
- * RFC 8017 on Keccak-256, and FIPS 205 Algorithm 19 splits its 34 bytes into
- * `md` (30 bytes: the 24 FORS leaves), `tree` (3 bytes, cut to 18 bits) and
- * `leaf` (1 byte), each read most significant bit first.
+ * The message digest and randomizer (`digest` in `formal/Scheme/Spec.lean`).
+ * `digest(R, P, root, m)` is a single Keccak-256 call over
+ * `R | P | root | FRAME | m` (132 bytes, 1 permutation). Bytes 0..19 (160 bits)
+ * hold the 16 FORS leaf indices (10 bits each), bytes 20..22 mod 2^23 hold the
+ * 23-bit bottom tree index (1 top bit unread), and byte 23 mod 2^5 holds the
+ * 5-bit bottom leaf index (3 top bits unread). Bytes 24..31 are unread.
  */
 
 import { concatBytes } from './bytes'
 import {
   DIGEST_BYTES,
-  DIGEST_CALLS,
   FORS_HEIGHT,
   FORS_TREES,
+  FRAME,
   HEIGHT,
   LEAF_INDEX_BYTES,
   LOWER_HEIGHT,
   MD_BYTES,
   N,
-  SEED_TAG,
   TREE_INDEX_BYTES,
 } from './constants'
 import { type Hash, trunc } from './tweakableHash'
-import { toByte, toInt } from './types'
+import { toInt } from './types'
 
-/** `framedMessage`: `M' = 0x00 | 0x0b | "leanSPHINCS" | M`, 45 bytes (Algorithm 22, line 8). */
+/** `FRAME | m`: 42-byte FIPS 205 context frame followed by the 36-byte message (78 bytes). */
 export function framedMessage(msg: Uint8Array): Uint8Array {
-  return concatBytes(new Uint8Array([0, SEED_TAG.length]), SEED_TAG, msg)
+  return concatBytes(FRAME, msg)
 }
 
 /**
- * `prfMsg`: `R = PRF_msg(SK.prf, opt_rand, M') = Trunc_n(H(SK.prf | opt_rand | M'))`.
- * Signing passes `opt_rand = PK.seed`, so the input has 32 + 16 + 45 = 93 bytes.
+ * Initial randomizer `R0 = Trunc_N(Keccak-256(SK.prf | P | FRAME | m))`
+ * (128 bytes in, 1 permutation). When `b < 18`, signing increments `R` modulo
+ * `2^(8N)` until the top leaf lands in `[0, 2^b)`.
  */
-export function prfMsg(
+export function initialRandomizer(
   H: Hash,
   skPrf: Uint8Array,
-  optRand: Uint8Array,
+  pkSeed: Uint8Array,
   msg: Uint8Array,
 ): Uint8Array {
-  return trunc(N, H(concatBytes(skPrf, optRand, framedMessage(msg))))
+  return trunc(N, H(concatBytes(skPrf, pkSeed, framedMessage(msg))))
 }
 
 /**
- * `H_msg(R, PK.seed, PK.root, M)` (`hMsg`): the first 34 bytes of two
- * Keccak-256 calls. Call `i` hashes `Z | BE_32(i)` with
- * `Z = R | PK.seed | PK.root | M`, 84 bytes, with no inner hash of `Z`.
+ * `digest`: `Keccak-256(R | P | root | FRAME | m)` (132 bytes, 1 permutation).
+ * Returns the full 32-byte Keccak-256 output; bytes 0..23 are read.
  */
 export function hMsg(
   H: Hash,
@@ -52,11 +53,7 @@ export function hMsg(
   pkRoot: Uint8Array,
   msg: Uint8Array,
 ): Uint8Array {
-  const z = concatBytes(rho, pkSeed, pkRoot, msg)
-  const calls = Array.from({ length: DIGEST_CALLS }, (_, i) =>
-    H(concatBytes(z, toByte(4, i))),
-  )
-  return trunc(DIGEST_BYTES, concatBytes(...calls))
+  return H(concatBytes(rho, pkSeed, pkRoot, framedMessage(msg)))
 }
 
 /** `msbBit`: bit `p` of a byte string, most significant first; 0 past the end. */
@@ -64,21 +61,21 @@ export function msbBit(x: Uint8Array, p: number): number {
   return ((x[Math.floor(p / 8)] ?? 0) >> (7 - (p % 8))) % 2
 }
 
-/** `msbField`: the `width` bits from bit `offset`, most significant first, one integer of `base_2b`. */
+/** `msbField`: the `width` bits from bit `offset`, most significant first. */
 export function msbField(x: Uint8Array, offset: number, width: number): number {
   let value = 0
   for (let j = 0; j < width; j++) value = 2 * value + msbBit(x, offset + j)
   return value
 }
 
-/** `digestLeaves`: `(s_0, ..., s_23) = base_2b(md, a, k)`, leaf `s_kappa` at bits `10 kappa` to `10 kappa + 9`. */
+/** The 16 FORS leaf indices, 10 bits each from bytes 0..19, MSB first. */
 export function digestLeaves(d: Uint8Array): number[] {
   return Array.from({ length: FORS_TREES }, (_, kappa) =>
     msbField(d, FORS_HEIGHT * kappa, FORS_HEIGHT),
   )
 }
 
-/** `digestTree`: bytes 30 to 32 as a big-endian integer, cut to `h - h_0 = 18` bits. */
+/** Bytes 20..22 as a big-endian integer, cut to `28 - 5 = 23` bits (1 top bit unread). */
 export function digestTree(d: Uint8Array): number {
   return (
     toInt(d.subarray(MD_BYTES, MD_BYTES + TREE_INDEX_BYTES)) %
@@ -86,32 +83,32 @@ export function digestTree(d: Uint8Array): number {
   )
 }
 
-/** `digestLeaf`: byte 33, cut to `h_0 = 8` bits. */
+/** Byte 23, cut to `5` bits (3 top bits unread). */
 export function digestLeaf(d: Uint8Array): number {
   const start = MD_BYTES + TREE_INDEX_BYTES
   return toInt(d.subarray(start, start + LEAF_INDEX_BYTES)) % 2 ** LOWER_HEIGHT
 }
 
-/** `digestIndex`: `idx = tree * 2^h_0 + leaf`, the bottom leaf the digest names, below 2^26. */
+/** `index = tree * 2^5 + leaf`, the 28-bit hypertree leaf index, below 2^28. */
 export function digestIndex(d: Uint8Array): number {
   return digestTree(d) * 2 ** LOWER_HEIGHT + digestLeaf(d)
 }
 
 export interface DigestFields {
-  /** The leaf of each FORS tree, `s_0` to `s_23`, each below 1024. */
+  /** The leaf of each FORS tree, `s_0` to `s_15`, each below 1,024. */
   leaves: number[]
-  /** The bottom tree, below 2^18. */
+  /** The bottom tree, below 2^23. */
   tree: number
-  /** The leaf in that tree, below 2^8. */
+  /** The leaf in that tree, below 2^5 (32). */
   leaf: number
-  /** `tree * 2^8 + leaf`, below 2^26. */
+  /** `tree * 32 + leaf`, below 2^28. */
   idx: number
 }
 
-/** The fields a 34-byte digest names. Its bits 240 to 245 are not read (`digest_fields`). */
+/** The fields a 32-byte digest names. Bit 160, bits 184..186 and bytes 24..31 are unread. */
 export function digestFields(d: Uint8Array): DigestFields {
   if (d.length !== DIGEST_BYTES) {
-    throw new Error('A message digest has 34 bytes')
+    throw new Error(`A message digest has ${DIGEST_BYTES} bytes`)
   }
   const tree = digestTree(d)
   const leaf = digestLeaf(d)

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { formatCount } from '../../../format'
-import { N, TARGET_SUM } from '../../crypto/constants'
+import { N, TARGET_SUM, V } from '../../crypto/constants'
 import { EXPECTED_TRIALS } from '../../crypto/cost'
 import { codewordDigits, digitSum } from '../../crypto/encoding'
 import { keccak256 } from '../../crypto/keccak'
@@ -12,11 +12,11 @@ import { Field, Hex, Pill, useWidth, WidgetFrame } from './ui'
 
 const PK_SEED = KAT.publicKey.subarray(0, N)
 const KEY = otsKeyOfIndex('bottom', 0)
-/** Counters tried per animation frame: about a second for an average search. */
-const PER_FRAME = 250
-const MIN_SUM = 56
-const MAX_SUM = 136
-const AVERAGE = 96
+/** Counters tried per animation frame: about half a second for an average search. */
+const PER_FRAME = 60
+const MIN_SUM = 190
+const MAX_SUM = 350
+const AVERAGE = 270
 
 interface Search {
   counter: number
@@ -33,7 +33,7 @@ function signedValue(text: string) {
   return keccak256(new TextEncoder().encode(text)).slice(0, N)
 }
 
-/** The counter search of one WOTS+C signature, on real Keccak. */
+/** The counter search of one WOTS+C signature, on real Keccak-256. */
 export function CounterSearch() {
   const [text, setText] = useState('Hello, leanSPHINCS')
   const [search, setSearch] = useState(emptySearch)
@@ -109,7 +109,7 @@ export function CounterSearch() {
   return (
     <WidgetFrame
       title="Search for a valid counter"
-      hint={`Each step hashes your value with the next counter through real Keccak-256 in your browser and sums the 64 base-4 digits. The search halts at the first sum of ${TARGET_SUM}.`}
+      hint={`Each step hashes your 18-byte value with the next counter through real Keccak-256 in your browser and sums the ${V} base-16 digits. The search halts at the first sum of ${TARGET_SUM}.`}
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <label className="flex min-w-0 flex-1 flex-col gap-1">
@@ -145,7 +145,7 @@ export function CounterSearch() {
       </div>
       <Field
         label="Value it signs"
-        detail="the first 16 bytes of the Keccak-256 of your text"
+        detail={`the first ${N} bytes of the Keccak-256 of your text`}
       >
         <Hex bytes={value} />
       </Field>
@@ -162,7 +162,7 @@ export function CounterSearch() {
             <span className="font-semibold">
               Counter {formatCount(search.found.counter)}.
             </span>{' '}
-            Its 64 digits sum to {TARGET_SUM}, so the signature reveals each
+            Its {V} digits sum to {TARGET_SUM}, so the signature reveals each
             chain at its digit’s position and attaches this 4-byte counter. A
             verifier checks it with a single hash. Because the search always
             starts at 0, the same value always yields the same counter.
@@ -205,7 +205,7 @@ function Histogram({ histogram }: { histogram: number[] }) {
   const slot = width / bins
   const x = (sum: number) => (sum - MIN_SUM + 0.5) * slot
   const plot = HEIGHT - AXIS
-  const ticks = [64, 80, 96, 112, 128]
+  const ticks = [200, 235, 270, 305, 340]
   return (
     <div ref={ref} className="min-w-0">
       <svg
@@ -223,7 +223,7 @@ function Histogram({ histogram }: { histogram: number[] }) {
               key={sum}
               x={i * slot + slot * 0.1}
               y={plot - h}
-              width={slot * 0.8}
+              width={Math.max(slot * 0.8, 1)}
               height={h}
               className={sum === TARGET_SUM ? 'fill-primary' : 'fill-brand'}
             />

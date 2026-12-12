@@ -33,6 +33,7 @@ export function ChartContainer<T extends { timestamp: number }>({
   isLoading,
   isPlaceholderData,
   milestones,
+  clickableMilestones,
   size = 'regular',
   interactiveLegend,
   legend = false,
@@ -58,6 +59,8 @@ export function ChartContainer<T extends { timestamp: number }>({
   logoClassName?: string
   noDataSourceMessage?: string
   milestones?: Milestone[]
+  /** A marker with one linked milestone opens its link on click. */
+  clickableMilestones?: boolean
   isLoading?: boolean
   /** The data is a previous query's, kept on screen while this one loads. */
   isPlaceholderData: boolean
@@ -174,6 +177,7 @@ export function ChartContainer<T extends { timestamp: number }>({
           <ChartMilestones
             data={data}
             milestones={milestones}
+            clickable={clickableMilestones}
             isPlaceholderData={isPlaceholderData}
           />
         )}
