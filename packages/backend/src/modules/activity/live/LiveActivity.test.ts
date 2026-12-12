@@ -205,6 +205,45 @@ describeDatabase(LiveActivity.name, (db) => {
     ).toEqual([3701, 3702])
   })
 
+  it('skips expired readers when the persisted parent proves RPC lag', async () => {
+    await (await setup(db)).read(100005)
+    const { target, rpc, block } = await setup(db)
+    const rewind = mockFn(async (_height: number) => {})
+    target.register({
+      retainedFrom: () => UnixTime.now() - LIVE_BUFFER_SECONDS,
+      checkpoint: async () => ({
+        ...block(1000),
+        timestamp: UnixTime.now() - UnixTime.DAY,
+      }),
+      rewind,
+    })
+    rpc.getLatestBlockNumber.resolvesTo(100004)
+    rpc.getBlockHeaders.rejectsWith(new Error('unexpected history download'))
+    await expect(target.poll()).toBeRejectedWith('RPC behind stored checkpoint')
+    expect(rpc.getBlockHeaders).not.toHaveBeenCalled()
+    expect(rewind).not.toHaveBeenCalled()
+  })
+
+  it('checks expired readers when the persisted parent cannot prove RPC lag', async () => {
+    await (await setup(db)).read(105)
+    const { target, rpc, block, reorg } = await setup(db)
+    const checkpoint = {
+      ...block(100),
+      timestamp: UnixTime.now() - UnixTime.DAY,
+    }
+    const rewind = mockFn(async (_height: number) => {})
+    target.register({
+      retainedFrom: () => UnixTime.now() - LIVE_BUFFER_SECONDS,
+      checkpoint: async () => checkpoint,
+      rewind,
+    })
+    reorg(100)
+    rpc.getLatestBlockNumber.resolvesTo(103)
+    expect(await target.poll()).toEqual(0)
+    expect(rewind).toHaveBeenOnlyCalledWith(0)
+    expect(target.current().tip.hash).toEqual('fork103')
+  })
+
   it('uses expired activity as fork evidence without retaining it', async () => {
     const { read, rows } = await setup(db)
     await read(95)

@@ -93,19 +93,17 @@ export class ChainTargetIndexer extends RootIndexer {
       previous &&
       previous.number < number &&
       this.buffers.every((buffer) => previous.timestamp < buffer.retainedFrom())
-    const observed = new ChainHead(
-      tip,
-      rpc,
-      expired ? randomUUID() : (previous?.revision ?? randomUUID()),
-    )
+    const root = expired ? undefined : previous
+    const observed = new ChainHead(tip, rpc, root?.revision ?? randomUUID())
 
-    const anchors = await this.getAnchors(
-      expired ? undefined : previous,
-      number,
-    )
+    const anchors = await this.getAnchors(root)
+    const retained = (block: Header, buffers: LiveBuffer[]) =>
+      buffers.some((buffer) => block.timestamp >= buffer.retainedFrom())
     const oldest = Math.min(
       number,
-      ...anchors.map(({ anchor }) => anchor.number),
+      ...anchors.map(({ anchor, buffers }) =>
+        retained(anchor, buffers) ? anchor.number : number,
+      ),
     )
     // A peer may have advanced the stored root beyond our last observation.
     // Prove the link to the local tip before checking any stalled readers.
@@ -113,6 +111,9 @@ export class ChainTargetIndexer extends RootIndexer {
     const verified = new Map<LiveBuffer, number>()
     let forked = false
     let behind = false
+    // getAnchors puts the persisted root first. Once it proves RPC lag,
+    // independent readers only need verification if they can still resume.
+    let needEvidence = root && root.number > number
     for (const { anchor, buffers } of anchors) {
       let compare = anchor
       if (anchor.number > number) {
@@ -130,6 +131,7 @@ export class ChainTargetIndexer extends RootIndexer {
           // A lagging node for one project can still prove a different
           // project's checkpoint is on an abandoned branch.
           if (known === tip.hash) {
+            if (anchor === root) needEvidence = false
             for (const buffer of buffers) {
               if (tip.timestamp >= buffer.retainedFrom())
                 verified.set(buffer, number)
@@ -144,6 +146,13 @@ export class ChainTargetIndexer extends RootIndexer {
         }
         compare = at
       }
+      if (
+        !needEvidence &&
+        anchor !== root &&
+        compare.number < number &&
+        !retained(compare, buffers)
+      )
+        continue
       if (await observed.contains(compare)) {
         for (const buffer of buffers) {
           if (compare.timestamp >= buffer.retainedFrom())
@@ -218,7 +227,7 @@ export class ChainTargetIndexer extends RootIndexer {
   /** The persisted head and sparse readers can share a contiguous history
    * only with a reader that committed the same block. A re-enabled project
    * may have followed a different branch while it was last running. */
-  private async getAnchors(previous: Header | undefined, number: number) {
+  private async getAnchors(previous: Header | undefined) {
     const anchors = new Map<string, { anchor: Header; buffers: LiveBuffer[] }>()
     if (previous) anchors.set(previous.hash, { anchor: previous, buffers: [] })
     const checkpoints = await Promise.all(
@@ -229,13 +238,6 @@ export class ChainTargetIndexer extends RootIndexer {
     )
     for (const { buffer, anchor } of checkpoints) {
       if (!anchor) continue
-      // An expired checkpoint can still contradict a shorter branch.
-      if (
-        (previous?.number ?? 0) <= number &&
-        anchor.number < number &&
-        anchor.timestamp < buffer.retainedFrom()
-      )
-        continue
       const group = anchors.get(anchor.hash) ?? { anchor, buffers: [] }
       group.buffers.push(buffer)
       anchors.set(anchor.hash, group)
