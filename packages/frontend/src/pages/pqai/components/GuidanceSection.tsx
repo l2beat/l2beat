@@ -34,6 +34,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
         {ACCOUNT_GUIDANCE.map((account) => (
           <ExpandableRow
             key={account.account}
+            label={account.account.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}
             className={ACCOUNT_COLUMNS}
             summary={
               <>
@@ -75,6 +76,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
           return (
             <ExpandableRow
               key={pattern.title}
+              label={pattern.title}
               className={APP_COLUMNS}
               summary={
                 <>
@@ -119,6 +121,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
           )
         })}
         <ExpandableRow
+          label="Can’t be upgraded"
           className={APP_COLUMNS}
           summary={
             <>

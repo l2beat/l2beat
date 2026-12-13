@@ -53,7 +53,7 @@ export function getCosts(): CostFigure[] {
       note:
         c.pqTransfer.maxInMempool === c.pqTransfer.total
           ? `From a minimal smart account. Because carrying ${formatCount(c.signatureBytes.leanSphincs)} bytes of signature triggers the frame-byte gas floor, verifying the signature itself adds no extra gas on top.`
-          : `From a minimal smart account. At most ${formatCount(c.pqTransfer.maxInMempool)} gas in the public mempool.`,
+          : `From a minimal smart account. Because carrying ${formatCount(c.signatureBytes.leanSphincs)} bytes of signature triggers the frame-byte gas floor, verifying it adds no extra gas on top (up to ${formatCount(c.pqTransfer.maxInMempool)} gas at the public mempool cap).`,
       sources: [eip(8141), block],
     },
     {

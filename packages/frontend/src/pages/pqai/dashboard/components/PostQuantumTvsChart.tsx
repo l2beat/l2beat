@@ -44,12 +44,16 @@ export function PostQuantumTvsChart({
   range,
   rangeLabel,
   categories,
+  coveredProjects,
+  affectedProjects,
 }: {
   range: ChartRange
   /** Written after the change, e.g. "1y". */
   rangeLabel: string
   /** The categories with value to show, each one a view of its projects. */
   categories: PostQuantumCategory[]
+  coveredProjects: number
+  affectedProjects: number
 }) {
   const trpc = useTRPC()
   const [scope, setScope] = useState<Scope>('all')
@@ -77,6 +81,15 @@ export function PostQuantumTvsChart({
     [data],
   )
   const { oldest, newest } = getTotals(data)
+  const subtitleText =
+    scope === 'all' && coveredProjects < affectedProjects
+      ? `${coveredProjects} of ${affectedProjects} affected projects`
+      : 'affected projects'
+  const infoText = `${POST_QUANTUM_TVS_DISCLAIMER}.${
+    coveredProjects < affectedProjects
+      ? ` Covers the ${coveredProjects} of ${affectedProjects} affected projects with tracked TVS.`
+      : ''
+  } L2/L3 canonical overlap is counted once.`
 
   return (
     <div className="flex flex-col gap-3">
@@ -85,7 +98,7 @@ export function PostQuantumTvsChart({
         // The switch already names the type shown.
         subtitle={
           <span className="inline-flex items-center gap-1">
-            affected projects
+            {subtitleText}
             <Tooltip>
               <TooltipTrigger
                 aria-label="About this chart"
@@ -94,7 +107,7 @@ export function PostQuantumTvsChart({
                 <InfoIcon className="size-3.5 fill-link" />
               </TooltipTrigger>
               <TooltipContent className="max-w-[300px] whitespace-normal">
-                {POST_QUANTUM_TVS_DISCLAIMER}
+                {infoText}
               </TooltipContent>
             </Tooltip>
           </span>

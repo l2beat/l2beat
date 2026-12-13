@@ -22,8 +22,8 @@ Then check the manual items the script cannot read:
 1. **Advisories and threat map (`content/prose.ts`, `content/guidance.ts`, `components/Hero.tsx`):** check [blog.ethereum.org](https://blog.ethereum.org), NIST/NSA/ONCD notices, and major cryptanalysis updates for BN254, secp256k1, BLS12-381, and P-256.
 2. **Core development tracker (`content/tracker.ts`):** review new call artifacts, upcoming `ethereum/pm` agendas, open EIP PRs, and `eth-rnd-archive` Discord threads reported by `pq-check.ts`.
 3. **Frame transactions (`frame-transactions/content.ts`):** if EIP-8141 moved past `SPEC_COMMIT` in `content/eip8141.ts`, diff it, update copy/tables/builder rules, and move the pin. Also check `STATUS_ROWS`, `OPEN_QUESTIONS`, and `TIMELINE`.
-4. **leanSPHINCS (`leansphincs/`):** if EIP-8141 moved `LEANVM_COMMIT` in `leansphincs/content/sources.ts`, follow the update steps below.
-5. **Costs (`scripts/pq-costs/costs.ts`):** check the pins in `costs.ts` (`leanVM`, `EIP-8038`, `eth-clients/sepolia`, `eth-clients/mainnet`) and rerun `costs.ts` (and `measure-signature.sh`) if parameters, gas formulas, or mainnet's scheduled gas limit changed.
+4. **leanSPHINCS (`leansphincs/`):** if EIP-8141 moved `LEAN_SPHINCS_COMMIT` in `leansphincs/content/sources.ts`, follow the update steps below.
+5. **Costs (`scripts/pq-costs/costs.ts`):** check the pins in `costs.ts` (`ethereum/lean-sphincs`, `EIP-8038`, `eth-clients/sepolia`, `eth-clients/mainnet`) and rerun `costs.ts` (and `measure-signature.sh`) if parameters, gas formulas, or mainnet's scheduled gas limit changed.
 6. **Census (`scripts/pq-census/`):** refresh `census.json` after new blocks are scanned.
 7. **Verification:** run `pnpm --filter @l2beat/frontend lint`, `pnpm --filter @l2beat/frontend test` (including `LlmsTxtRouter.test.ts` byte ceiling), and check `/pqai.md`, `/pqai/frame-transactions.md`, and `/pqai/leansphincs.md`.
 
@@ -49,16 +49,16 @@ Rules:
 
 `/pqai/leansphincs` explains the spec in seven levels, each opened by the quiz at the end of the one above. Copy, tables, and quizzes live in `leansphincs/content/`, and `/pqai/leansphincs.md` renders every level and quiz from the same files (`getLeanSphincsMarkdown.ts`), with each widget as text.
 
-- `leansphincs/crypto/`: a TypeScript port of the spec. Its tests reproduce leanVM's known-answer key and signature (`crypto/kat.json`) byte for byte. Widgets and computed tables run on it, so their values come from running the spec.
+- `leansphincs/crypto/`: a TypeScript port of the spec. Its tests reproduce the `ethereum/lean-sphincs` known-answer key and signature (`crypto/kat.json`) byte for byte. Widgets and computed tables run on it, so their values come from running the spec.
 - `leansphincs/cover.ts`: the cover-attack estimate behind the security figures around and past $2^{30}$ signatures.
 - `leansphincs/examples.ts`: the toy keys, bit flips, and addresses the widgets show, shared with the markdown version.
 
-When EIP-8141 pins another leanVM commit (`LEANVM_COMMIT` in `leansphincs/content/sources.ts`):
+When EIP-8141 pins another `ethereum/lean-sphincs` commit (`LEAN_SPHINCS_COMMIT` in `leansphincs/content/sources.ts`):
 
-1. Diff `crates/lean_sphincs/`, `formal/lean_sphincs/`, and `formal/Statement/LeanSphincs.lean` between the two commits.
-2. Port each change to its file in `crypto/`, refresh `crypto/kat.json` from `crates/lean_sphincs/tests/lean_sphincs`, and run the tests.
+1. Diff `formal/Scheme/Spec.lean`, `formal/Statements/`, `scripts/scheme.py`, and `evm/gas.json` between the two commits.
+2. Port each change to its file in `crypto/`, refresh `crypto/kat.json` from `formal/Tests/Spec.lean`, and run the tests.
 3. Reread every level for claims the change touches: parameters, sizes, costs, and the theorem names and limitations in level 7.
-4. Move `LEANVM_COMMIT`.
+4. Move `LEAN_SPHINCS_COMMIT`.
 
 ## Refreshing the census
 

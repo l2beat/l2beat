@@ -1,24 +1,24 @@
 /**
- * WOTS+C one-time signatures (`Ots.lean`): 64 hash chains of 4 positions,
- * hashed as FIPS 205's WOTS+ (§5). Key `K = (l, tau, e)` signs a 16-byte
- * message `M` with the least counter `c` whose digest is a codeword, and
+ * WOTS+C one-time signatures (`formal/Scheme/Spec.lean`): 36 hash chains of
+ * 16 positions (0..15). Key `K = (l, tau, e)` signs an 18-byte value `M` with
+ * the least 4-byte counter `c` whose 36 4-bit digits sum to `T = 340`, and
  * reveals chain `i` at the position its digit names.
  */
 
-import { adrsChain, adrsEnc, adrsPk, adrsPrf } from './address'
+import { adrsChain, adrsEnc, adrsPk, adrsWotsPrf } from './address'
 import { at, concatBytes } from './bytes'
 import { CHAIN_LENGTH, COUNTER_LEN, MAX_COUNTER_TRIALS, V } from './constants'
 import { codeword } from './encoding'
-import { type Hash, type Prf, th } from './tweakableHash'
+import { type Hash, type Secrets, th } from './tweakableHash'
 import { type OtsKey, packDigests, toByte } from './types'
 import { findFirst, chain as wotsChain } from './wots'
 
-/** `chainStarts`: `C_{i,0} = PRF(PK.seed, SK.seed, ADRS_prf(K, i))`, chain 0 first. */
-export function chainStarts(prf: Prf, key: OtsKey): Uint8Array[] {
-  return Array.from({ length: V }, (_, i) => prf(adrsPrf(key, i)))
+/** `wotsSecrets`: all `V = 36` chain starts from one SHAKE256 call. */
+export function chainStarts(secrets: Secrets, key: OtsKey): Uint8Array[] {
+  return secrets(V, adrsWotsPrf(key))
 }
 
-/** `chainStep`: `C_{i,mu+1} = F(PK.seed, ADRS_chain(K, i, mu), C_{i,mu})`. */
+/** One step of chain `i` from position `mu` to `mu + 1`. */
 export function chainStep(
   H: Hash,
   pkSeed: Uint8Array,
@@ -30,7 +30,7 @@ export function chainStep(
   return th(H, pkSeed, adrsChain(key, i, mu), value)
 }
 
-/** `chain`: walk chain `i` for `steps` steps from position `start`, FIPS 205's `chain`. */
+/** Walk chain `i` for `steps` steps from position `start`. */
 export function chain(
   H: Hash,
   pkSeed: Uint8Array,
@@ -49,7 +49,7 @@ export function chain(
   )
 }
 
-/** `otsLeafHash`: `T_v(PK.seed, ADRS_pk(K), C_{0,3} | ... | C_{63,3})`, the key's Merkle leaf. */
+/** `WOTS_PK`: hash the 36 chain ends into the one-time key's Merkle leaf. */
 export function otsLeafHash(
   H: Hash,
   pkSeed: Uint8Array,
@@ -59,14 +59,14 @@ export function otsLeafHash(
   return th(H, pkSeed, adrsPk(key), packDigests(ends))
 }
 
-/** `otsPublicLeaf`: the leaf of a key from its secrets, FIPS 205's `wots_pkGen`. */
+/** `wotsPk`: the Merkle leaf of a one-time key from its secrets. */
 export function otsPublicLeaf(
   H: Hash,
   pkSeed: Uint8Array,
-  prf: Prf,
+  secrets: Secrets,
   key: OtsKey,
 ): Uint8Array {
-  const starts = chainStarts(prf, key)
+  const starts = chainStarts(secrets, key)
   const ends = starts.map((start, i) =>
     chain(H, pkSeed, key, i, 0, CHAIN_LENGTH - 1, start),
   )
@@ -74,8 +74,8 @@ export function otsPublicLeaf(
 }
 
 /**
- * The digest inside `encode`: `D = Th(PK.seed, ADRS_enc(K), M | BE_32(c))`,
- * 68 bytes in all.
+ * The 18-byte prefix (144 bits = 36 4-bit digits) of
+ * `Keccak-256(P | adrs(layer, tree, ENCODING, leaf) | M | BE_32(c))` (62 bytes in).
  */
 export function encodingDigest(
   H: Hash,
@@ -92,7 +92,7 @@ export function encodingDigest(
   )
 }
 
-/** `Enc(K, M, c)` (`encode`): the codeword a counter gives a message, or `null`. */
+/** The 36-digit codeword a counter gives `msg`, or `null` if the digits do not sum to 340. */
 export function encode(
   H: Hash,
   pkSeed: Uint8Array,
@@ -103,7 +103,7 @@ export function encode(
   return codeword(encodingDigest(H, pkSeed, key, msg, counter))
 }
 
-/** `Internal.findCounter`: the first counter from `c`, of at most `fuel`, that gives a codeword. */
+/** The first counter from `c`, of at most `fuel`, whose digits sum to `TARGET_SUM`. */
 export function findCounter(
   H: Hash,
   pkSeed: Uint8Array,
@@ -121,23 +121,20 @@ export function findCounter(
 }
 
 /**
- * `Wots.sign(K, M)` (`otsSign`): the least counter `c < 2^32` whose encoding
- * is a codeword `x`, and chain `i` revealed at position `x_i`. `null` when no
- * counter gives a codeword.
+ * `wotsSign`: the least counter `c < 2^32` whose digits sum to `T = 340`, and
+ * chain `i` revealed at position `x_i`. Returns `null` if none is found.
  */
 export function otsSign(
   H: Hash,
   pkSeed: Uint8Array,
-  prf: Prf,
+  secrets: Secrets,
   key: OtsKey,
   msg: Uint8Array,
 ): { counter: number; chainValues: Uint8Array[] } | null {
-  // Step 1: search the counter until the encoding is a codeword.
   const found = findCounter(H, pkSeed, key, msg, 0, MAX_COUNTER_TRIALS)
   if (found === null) return null
-  // Step 2: reveal each chain at the position its digit names, chain 0 first.
   const x = found.codeword
-  const starts = chainStarts(prf, key)
+  const starts = chainStarts(secrets, key)
   const chainValues = starts.map((start, i) =>
     chain(H, pkSeed, key, i, 0, at(x, i), start),
   )
@@ -145,9 +142,8 @@ export function otsSign(
 }
 
 /**
- * `Wots.leaf(K, M, c, y)` (`otsLeaf`): the leaf a claimed one-time signature
- * leads to, FIPS 205's `wots_pkFromSig`. `null` when the counter does not
- * encode the message as a codeword.
+ * `wotsPkFromSig`: the Merkle leaf a claimed one-time signature leads to, or
+ * `null` when the counter's digits do not sum to `T = 340`.
  */
 export function otsLeaf(
   H: Hash,
@@ -157,13 +153,10 @@ export function otsLeaf(
   counter: number,
   y: readonly Uint8Array[],
 ): Uint8Array | null {
-  // Step 1: recompute the codeword.
   const x = encode(H, pkSeed, key, msg, counter)
   if (x === null) return null
-  // Step 2: walk chain `i` from position `x_i` to position 3, chain 0 first.
   const ends = y.map((value, i) =>
     chain(H, pkSeed, key, i, at(x, i), CHAIN_LENGTH - 1 - at(x, i), value),
   )
-  // Step 3: hash the ends into the leaf.
   return otsLeafHash(H, pkSeed, key, ends)
 }

@@ -13,6 +13,7 @@ import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import {
   getCachedPostQuantumProjects,
+  isIncludedInPostQuantumTvs,
   type PostQuantumProject,
 } from './getPostQuantumProjects'
 
@@ -74,8 +75,7 @@ export async function getPostQuantumTvsChart({
   const { affected, migrated } = await getCachedPostQuantumProjects()
   const counted = [...affected, ...migrated].filter(
     (p) =>
-      p.hasTvs &&
-      !excluded.has(p.id) &&
+      isIncludedInPostQuantumTvs(p, excluded) &&
       (category === undefined || p.category === category),
   )
   const projects: TvsProjectRange[] = counted.map((p) => ({

@@ -65,6 +65,8 @@ export function PostQuantumDashboard({
       range={tvsChartRange}
       rangeLabel={POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}
       categories={tvsCategories}
+      coveredProjects={data.summary.affectedProjectsWithTvs}
+      affectedProjects={data.summary.affectedProjects}
     />
   )
   const activityChart = <PostQuantumActivityChart census={census} />

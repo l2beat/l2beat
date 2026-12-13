@@ -48,14 +48,23 @@ export function PostQuantumHeadline({
         <div className="flex items-start gap-6 lg:shrink-0">
           <div className="flex flex-col gap-1">
             <span className={LABEL}>Affected projects</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-bold text-heading-24 tabular-nums leading-none">
-                {summary.affectedProjects}
-              </span>
-              <span className="text-label-value-13 text-secondary">
-                of {summary.trackedProjects} tracked
-              </span>
-            </div>
+            <Tooltip>
+              <TooltipTrigger className="flex items-baseline gap-1.5 text-left">
+                <span className="font-bold text-heading-24 tabular-nums leading-none">
+                  {summary.affectedProjects}
+                </span>
+                <span className="text-label-value-13 text-secondary underline decoration-dotted underline-offset-4">
+                  of {summary.reviewedProjects} reviewed
+                </span>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-[280px]">
+                {summary.reviewedProjects} of {summary.trackedProjects}{' '}
+                ETHBEAT-listed projects have been reviewed so far.
+                {summary.reviewedProjects < summary.trackedProjects
+                  ? ' Unreviewed projects are not counted as unaffected.'
+                  : ''}
+              </TooltipContent>
+            </Tooltip>
           </div>
           <VerticalSeparator className="h-10 self-center" />
           <div className="flex flex-col gap-1">
@@ -82,41 +91,11 @@ export function PostQuantumHeadline({
         <VerticalSeparator className="h-10 self-center max-lg:hidden" />
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <div className="flex items-baseline gap-2">
-              <span className={LABEL}>Affected contracts</span>
-              <span className="font-bold text-label-value-14 tabular-nums">
-                {total}
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-label-value-13">
-              {KINDS.map((kind) => {
-                const count = summary.contracts[kind.key]
-                return (
-                  <Tooltip key={kind.key}>
-                    <TooltipTrigger className="inline-flex items-center gap-1.5">
-                      <span
-                        aria-hidden
-                        className="size-2.5 shrink-0 rounded-[2px]"
-                        style={{ background: kind.color }}
-                      />
-                      <span className="underline decoration-dotted underline-offset-4">
-                        {kind.label}
-                      </span>
-                      <span className="font-semibold tabular-nums">
-                        {count}
-                      </span>
-                      <span className="text-secondary tabular-nums">
-                        ({formatShare(count, total)})
-                      </span>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
-                    </TooltipContent>
-                  </Tooltip>
-                )
-              })}
-            </div>
+          <div className="flex items-baseline gap-2">
+            <span className={LABEL}>Affected contracts</span>
+            <span className="font-bold text-label-value-14 tabular-nums">
+              {total}
+            </span>
           </div>
           <div
             className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
@@ -136,6 +115,32 @@ export function PostQuantumHeadline({
                   }}
                   title={`${kind.label}: ${count} (${formatShare(count, total)})`}
                 />
+              )
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-label-value-13">
+            {KINDS.map((kind) => {
+              const count = summary.contracts[kind.key]
+              return (
+                <Tooltip key={kind.key}>
+                  <TooltipTrigger className="inline-flex items-center gap-1.5">
+                    <span
+                      aria-hidden
+                      className="size-2.5 shrink-0 rounded-[2px]"
+                      style={{ background: kind.color }}
+                    />
+                    <span className="underline decoration-dotted underline-offset-4">
+                      {kind.label}
+                    </span>
+                    <span className="font-semibold tabular-nums">{count}</span>
+                    <span className="text-secondary tabular-nums">
+                      ({formatShare(count, total)})
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
+                  </TooltipContent>
+                </Tooltip>
               )
             })}
           </div>

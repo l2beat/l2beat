@@ -11,14 +11,14 @@ import { KAT } from '../kat'
 
 /** The key, message and signature the byte-level widgets show. */
 export interface Inspected extends SignedMessage {
-  /** Says whose signature it is, e.g. "leanVM's known answer". */
+  /** Says whose signature it is, e.g. "the Spec.lean known answer". */
   label: string
   /** What the reader typed, when they signed it themselves. */
   text?: string
 }
 
 export const KNOWN_ANSWER: Inspected = {
-  label: 'leanVM’s known answer',
+  label: 'the Spec.lean known answer',
   publicKey: KAT.publicKey,
   message: KAT.message,
   signature: KAT.signature,

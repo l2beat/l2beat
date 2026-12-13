@@ -163,7 +163,7 @@ export const NEW_STACK_CARDS: ExplainerCard[] = [
     cta: 'Read the frame transactions guide',
   },
   {
-    eyebrow: ['leanVM spec & proofs', '7 levels'],
+    eyebrow: ['Lean 4 spec & proofs', '7 levels'],
     title: 'leanSPHINCS',
     role: 'The hash-based signature scheme built on Keccak-256',
     summary:
@@ -186,13 +186,13 @@ export const METHODOLOGY: { title: string; body: string }[] = [
     body: [
       `For every project we track, discovery records which precompiles each contract’s bytecode calls. A contract is listed when it calls \`ecrecover\`, the BN254 or BLS12-381 precompiles, KZG point evaluation, or \`P256VERIFY\`. A reviewer then corrects that list in the project’s \`pq.json\`: contracts whose flagged cryptography does not protect user funds or the project’s security are excluded, and contracts the bytecode scan cannot see (curves written in plain EVM code, and contracts on chains other than Ethereum) are added. A project appears on the dashboard only after this review. The [code](${PQ_CONFIG_URL}) and every \`pq.json\` are public.`,
       'A contract counts as **Upgradeable** when some actor holds an upgrade permission over it in discovery, so its implementation can be replaced in place, and as **Immutable** otherwise. Safes are counted apart, since their owners can change the signer setup, and only when they hold a permission in the project. A contract that several projects share is counted once.',
-      'The value chart sums the value secured by every affected project. It is an upper bound on the value at risk, since not all of a project’s value depends on its affected contracts.',
+      'The value chart sums the value secured by every affected project that has tracked TVS on ETHBEAT (projects without tracked TVS are omitted from the sum, and L2/L3 canonical overlap is counted once). Within those tracked projects, not all value necessarily depends on their affected contracts.',
     ].join('\n\n'),
   },
   {
     title: 'What the transaction scan records',
     body: [
-      'We replay every block on an archive node using `debug_traceBlockByNumber` with a custom tracer. The tracer logs every call to `ecrecover` (`0x01`), `modexp` (`0x05`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`), and `P256VERIFY` (`0x100`). A `modexp` call is counted only when its modulus matches a known elliptic-curve field or is at least 1,024 bits long (RSA). Calls over the STARK field used by hash-based provers are ignored.',
+      'We replay every block on an archive node using `debug_traceBlockByNumber` with the native `callTracer`. The scanner logs every call to `ecrecover` (`0x01`), `modexp` (`0x05`), the BN254 precompiles (`0x06`–`0x08`), KZG point evaluation (`0x0a`), the BLS12-381 precompiles (`0x0b`–`0x11`), and `P256VERIFY` (`0x100`). A `modexp` call is counted only when its modulus matches a known elliptic-curve field or is at least 1,024 bits long (RSA). Calls over the STARK field used by hash-based provers are ignored.',
       'A transaction is counted once, however many precompile calls it makes. Precompile calls that revert are excluded. A call that returns nothing, as `ecrecover` and `P256VERIFY` do for an invalid signature, still counts, since the contract checked with that curve. A call also counts if the surrounding transaction reverts later. The daily chart covers full UTC days only.',
     ].join('\n\n'),
   },

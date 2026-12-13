@@ -9,7 +9,7 @@ import { call, discord, discordThread, eip, pr, type Source } from './sources'
 /** The #pq-cl thread where core developers discussed post-quantum blobs. */
 export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
-export const TRACKER_UPDATED_AT = '2026-12-12'
+export const TRACKER_UPDATED_AT = '2026-12-13'
 
 const PQAI_2_POST: Source = {
   label: 'EF PQAI #2 (Dec 8, 2026)',
@@ -75,6 +75,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12852),
       pr(12853),
       pr(12912),
+      {
+        label: 'tests-hegota-devnet@v0.1.0',
+        href: 'https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0',
+      },
       pr(12882),
       pr(12907),
       pr(12919),
@@ -96,13 +100,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on Keccak-256. Because it uses no elliptic curves, its security relies only on Keccak. EIP-8141 pins the ethereum/lean-sphincs specification with 5,646-byte signatures and 36-byte public keys (compared to 65 bytes for secp256k1 today), verified natively for 21,200 gas.',
     latest:
-      'On December 11, PR #12912 merged into EIP-8141 to freeze LEANSPHINCS_VERIFIER on ethereum/lean-sphincs (5,646-byte signatures, 36-byte public keys, 21,200 verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final leanVM bindings-v0.23.0 release. The ethereum/lean-sphincs repo also added tighter multi-user SUF-CMA Lean 4 proofs (143 minus k bits for up to 2^k users), seed-recovery resistance, and its audit scope, with an 82,952 exact worst-case internal EVM gas bound verified across 36 passing local Foundry tests and a 390,040-gas Glamsterdam calldata floor.',
+      'On December 11, PR #12912 merged into EIP-8141 to freeze LEANSPHINCS_VERIFIER on ethereum/lean-sphincs at commit e03316dff0 (5,646-byte signatures, 36-byte public keys, 21,200 verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final leanVM bindings-v0.23.0 release. The pinned commit includes Lean 4 multi-user SUF-CMA proofs (143 minus k bits for up to 2^k users), 236-bit seed-recovery resistance, and an 82,952 exact worst-case internal EVM gas bound verified across 36 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor. Follow-up PR #74 (commit 5790aba, December 11) added tighter direct multi-user proofs on the same frozen scheme.',
     sources: [
       pr(12714),
       pr(12912),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/ed97c8c',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5',
       },
       {
         label: 'leanVM bindings-v0.23.0',
@@ -276,39 +280,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 ]
 
 export const DECISIONS_DUE: DatedEvent[] = [
-  {
-    date: '2026-12-10',
-    title: 'Consensus Hegotá scope settled and Izar named',
-    description:
-      'ACDC #193 formally scheduled EIP-8483 and EIP-8365 alongside EIP-8015, declined FOCIL (EIP-7805), EIP-8334, EIP-8383, and EIP-8411, and named the post-Hegotá upgrade Izar. EIP-8081 updated on December 11 via PR #12908.',
-    sources: [
-      {
-        label: 'ACDC #193',
-        href: 'https://forkcast.org/calls/acdc/193/',
-      },
-      pr(12908),
-      eip(8483),
-      eip(8365),
-      eip(7805),
-    ],
-  },
-  {
-    date: '2026-12-11',
-    title: 'Parameter freeze and hegota-devnet-0 spec',
-    description:
-      'EIP-8141 merged PR #12912 freezing LEANSPHINCS_VERIFIER on 5,646-byte ethereum/lean-sphincs (removing P256_VERIFIER), leanVM shipped bindings-v0.23.0, and execution-specs tagged tests-hegota-devnet@v0.1.0.',
-    sources: [
-      pr(12912),
-      {
-        label: 'leanVM bindings-v0.23.0',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0',
-      },
-      {
-        label: 'tests-hegota-devnet@v0.1.0',
-        href: 'https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0',
-      },
-    ],
-  },
   {
     date: SCOPE_DECISION_DATE,
     title: 'Final Hegotá execution scope',

@@ -4,6 +4,7 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import { getRowBackgroundColor } from '~/components/table/utils/rowType'
+import { env } from '~/env'
 import type { PostQuantumCategory } from '~/pages/pqai/dashboard/postQuantumConstants'
 import { hasDefiProjectPage } from '~/server/features/defi/project/hasDefiProjectPage'
 import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
@@ -40,8 +41,18 @@ export interface PostQuantumProjects {
   affected: PostQuantumProject[]
   /** Once affected, now without any affected contract, newest first. */
   migrated: PostQuantumProject[]
+  /** Reviewed projects (with a pq.json), whether affected, migrated, or unaffected. */
+  reviewedProjects?: number
   /** Active projects of the kinds the dashboard covers, reviewed or not. */
   trackedProjects: number
+}
+
+/** Shared eligibility predicate so chart totals and coverage counts always agree. */
+export function isIncludedInPostQuantumTvs(
+  project: Pick<PostQuantumProject, 'id' | 'hasTvs'>,
+  excluded: ReadonlySet<string> = new Set(env.EXCLUDED_TVS_PROJECTS ?? []),
+): boolean {
+  return project.hasTvs && !excluded.has(project.id)
 }
 
 type PlacedProject = Project<
@@ -139,6 +150,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
     migrated: entries
       .filter((e) => e.contracts.length === 0 && e.migratedAt !== undefined)
       .sort((a, b) => (b.migratedAt ?? 0) - (a.migratedAt ?? 0)),
+    reviewedProjects: entries.length,
     trackedProjects: placed.length,
   }
 }

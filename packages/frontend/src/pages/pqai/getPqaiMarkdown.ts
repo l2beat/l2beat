@@ -14,7 +14,7 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { optionToRange } from '~/utils/range/range'
-import { getCensus } from './census/getCensus'
+import { getCensus, getFullDayTotals } from './census/getCensus'
 import type { CensusSnapshot } from './census/types'
 import {
   ACCOUNT_GUIDANCE,
@@ -181,7 +181,7 @@ function renderCosts() {
   return joinBlocks([
     heading(3, 'What a post-quantum signature costs'),
     note(COSTS_DRAFT_NOTE),
-    `Without aggregation. The leanSPHINCS column uses the draft's current parameters, Glamsterdam's gas prices and the gas target Sepolia runs with Glamsterdam (half the 200M limit in its config). ${link('Scripts', COSTS_SCRIPTS_URL)}.`,
+    `Without aggregation. The leanSPHINCS column uses the frozen leanSPHINCS parameters, Glamsterdam's gas prices and the gas target Sepolia runs with Glamsterdam (half the 200M limit in its config). ${link('Scripts', COSTS_SCRIPTS_URL)}.`,
     table(
       ['', 'secp256k1', 'leanSPHINCS', 'Note', 'Sources'],
       getCosts().map((cost) => [
@@ -206,28 +206,41 @@ function renderCosts() {
     `Its standard gas, the ${formatCount(c.pqTransfer.verificationGas)} gas leanSPHINCS check included, comes to ${formatCount(c.pqTransfer.standardGas)}. ${
       c.pqTransfer.maxInMempool === c.pqTransfer.total
         ? "Even an account check at the public mempool's 100,000 gas cap on validation stays under the floor, so the cost is the same."
-        : `With an account check at the public mempool's 100,000 gas cap on validation, it costs at most ${formatCount(c.pqTransfer.maxInMempool)}.`
+        : `With an account check at the public mempool's 100,000 gas cap on validation, standard gas stays under the floor and raising the VERIFY execution limit lengthens its RLP encoding, bringing the floor to ${formatCount(c.pqTransfer.maxInMempool)} gas.`
     } Assumes a public key with no zero bytes and a recipient that exists but was not yet touched.`,
   ])
 }
 
 function renderActivity(census: CensusSnapshot) {
   const { coverage, transactions } = census
+  const fullDay = getFullDayTotals(census)
+  const useFullDays = fullDay.transactions > 0
   const span = coverage.toTimestamp - coverage.fromTimestamp
   const window = formatWindow(coverage.fromTimestamp, coverage.toTimestamp)
+  const fullDayWindow =
+    fullDay.firstDay && fullDay.lastDay
+      ? `${formatEventDate(fullDay.firstDay)} to ${formatEventDate(fullDay.lastDay)}`
+      : window
 
   return joinBlocks([
     heading(3, POST_QUANTUM_ACTIVITY_TITLE),
     `Our own scan of Ethereum mainnet. ${POST_QUANTUM_ACTIVITY_NOTE}`,
-    coverage.complete
-      ? `Covers the last ${coverage.targetDays} days, ${window} (blocks ${coverage.fromBlock} to ${coverage.toBlock}).`
+    coverage.complete && useFullDays
+      ? `Covers ${fullDay.days} full UTC days, ${fullDayWindow} (full scan blocks ${formatCount(coverage.fromBlock)} to ${formatCount(coverage.toBlock)}, ${window}).`
       : note(
-          `Partial data. Covers ${formatSpan(span)} of blocks, ${window} (blocks ${coverage.fromBlock} to ${coverage.toBlock}). The scan is filling the last ${coverage.targetDays} days, newest first, and these numbers change as it goes.`,
+          `Partial data. Covers ${formatSpan(span)} of blocks, ${window} (blocks ${formatCount(coverage.fromBlock)} to ${formatCount(coverage.toBlock)}). The scan is filling ${coverage.targetDays} days, newest first, and these numbers change as it goes.`,
         ),
-    bulletList([
-      `Transactions scanned: ${formatCount(transactions.total)}`,
-      `Verifying an elliptic curve or RSA in the EVM: ${formatCount(transactions.withPreQuantum)} (${formatShare(transactions.withPreQuantum, transactions.total)})`,
-    ]),
+    bulletList(
+      useFullDays
+        ? [
+            `Transactions across ${fullDay.days} full UTC days: ${formatCount(fullDay.transactions)}`,
+            `Verifying an elliptic curve or RSA in the EVM (${fullDay.days}-day average): ${formatCount(fullDay.withPreQuantum)} (${formatShare(fullDay.withPreQuantum, fullDay.transactions)})`,
+          ]
+        : [
+            `Transactions scanned: ${formatCount(transactions.total)}`,
+            `Verifying an elliptic curve or RSA in the EVM: ${formatCount(transactions.withPreQuantum)} (${formatShare(transactions.withPreQuantum, transactions.total)})`,
+          ],
+    ),
     'By day, full UTC days only. The share also moves with the mix of onchain activity.',
     census.daily.length === 0
       ? 'The scan covers no full UTC day yet.'

@@ -58,15 +58,15 @@ export const INTERNAL_PROJECT_LINKS: Record<string, InternalProjectLink> = {
     iconPath: '/icons/openvmprover.png',
     section: 'ZK catalog',
   },
-  '/scaling/projects/starknet': {
+  '/layer2s/projects/starknet': {
     slug: 'starknet',
-    href: '/scaling/projects/starknet',
+    href: '/layer2s/projects/starknet',
     iconPath: '/icons/starknet.png',
     section: 'Scaling',
   },
-  '/scaling/projects/paradex': {
+  '/layer2s/projects/paradex': {
     slug: 'paradex',
-    href: '/scaling/projects/paradex',
+    href: '/layer2s/projects/paradex',
     iconPath: '/icons/paradex.png',
     section: 'Scaling',
   },

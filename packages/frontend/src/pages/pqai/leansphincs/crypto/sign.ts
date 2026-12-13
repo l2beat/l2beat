@@ -1,40 +1,79 @@
 /**
- * Signing (`Sign.lean`, FIPS 205 Algorithm 19): stateless and deterministic.
- * The digest picks the FORS instance `idx`, and each layer signs what the
- * layer below gives: the bottom key the FORS public key, the middle key the
- * root of bottom tree `idx >> 8`, the top key the root of middle tree
- * `idx >> 16`. One key must sign at most 2^30 messages.
+ * Signing (`sign` in `formal/Scheme/Spec.lean`): stateless and deterministic.
+ * Starting from `R0 = Trunc_18(Keccak-256(SK.prf | P | FRAME | m))`, the signer
+ * increments `R` modulo `2^144` until `digest(R, P, root, m)` lands in the
+ * kept `2^b` top-tree leaves (~256 tries for standard, 1 for automated). It
+ * then signs the FORS instance, rebuilds the two height-5 lower trees, and
+ * attaches the cached top-tree path plus the `18 - b` surrogates.
  */
 
-import { MESSAGE_LEN, SEED_LEN } from './constants'
+import {
+  MAX_COUNTER_TRIALS,
+  MESSAGE_LEN,
+  type Profile,
+  SEED_LEN,
+} from './constants'
 import {
   EXPECTED_TRIALS,
-  progressHash,
+  expectedGrindPermutations,
+  keygenPermutations,
+  progressOracles,
   SIGN_FIXED_PERMUTATIONS,
   TRIAL_PERMUTATIONS,
 } from './cost'
-import { digestIndex, digestLeaves, hMsg, prfMsg } from './digest'
+import { digestIndex, digestLeaves, hMsg, initialRandomizer } from './digest'
 import { SphincsError } from './errors'
 import { forsSign } from './fors'
-import { expandKey } from './keyGen'
+import { keyGenWith, type SecretKey } from './keyGen'
 import { type Built, builtPath } from './merkle'
 import { otsSign } from './ots'
 import { encodeSignature } from './serialization'
 import { buildTree } from './tree'
-import { type Hash, type Prf, prf } from './tweakableHash'
+import {
+  deriveSecrets,
+  type Hash,
+  type Secrets,
+  type Xof,
+} from './tweakableHash'
 import { type Layer, layerHeight, otsKeyOfIndex } from './types'
 import type { LayerSignature, Signature } from './verify'
 
-/**
- * `signLayer`: the one-time signature of the layer's key on the way from
- * `idx` up, with the key's path read from its built tree. Throws when no
- * counter gives a codeword, with probability below `exp(-2^18)`.
- */
-export function signLayer(
+/** Increment an 18-byte big-endian unsigned integer by 1 modulo 2^144. */
+function incrementBe(bytes: Uint8Array): Uint8Array {
+  const out = bytes.slice()
+  for (let i = out.length - 1; i >= 0; i--) {
+    const next = ((out[i] ?? 0) + 1) & 0xff
+    out[i] = next
+    if (next !== 0) break
+  }
+  return out
+}
+
+/** Grind `R0, R0 + 1, ...` until the digest's top leaf lands below `2^b`. */
+function grindRandomizer(
+  H: Hash,
+  sk: SecretKey,
+  msg: Uint8Array,
+): { randomizer: Uint8Array; digest: Uint8Array; trials: number } {
+  let R = initialRandomizer(H, sk.skPrf, sk.pkSeed, msg)
+  const keptLeaves = 2 ** sk.keptHeight
+  for (let attempt = 0; attempt < MAX_COUNTER_TRIALS; attempt++) {
+    const d = hMsg(H, R, sk.pkSeed, sk.root, msg)
+    const idx = digestIndex(d)
+    if (otsKeyOfIndex('top', idx).leaf < keptLeaves) {
+      return { randomizer: R, digest: d, trials: attempt + 1 }
+    }
+    R = incrementBe(R)
+  }
+  throw new SphincsError('noAdmissibleEncoding', undefined, 'top')
+}
+
+/** One-time signature plus path for a lower layer (`bottom` or `middle`). */
+function signLowerLayer(
   H: Hash,
   pkSeed: Uint8Array,
-  secrets: Prf,
-  layer: Layer,
+  secrets: Secrets,
+  layer: 'bottom' | 'middle',
   idx: number,
   tree: Built<Uint8Array>,
   msg: Uint8Array,
@@ -51,119 +90,103 @@ export function signLayer(
   }
 }
 
-/**
- * `signDerived`: sign from a source of secrets, `PK.seed`, the built top tree
- * (whose root is `PK.root`) and the randomizer `R`. Each tree is built once,
- * for both the key's path and the root the layer above signs.
- */
-export function signDerived(
+/** One-time signature plus cached kept-subtree path and surrogates for the top layer. */
+function signTopLayer(
   H: Hash,
-  secrets: Prf,
-  pkSeed: Uint8Array,
-  top: Built<Uint8Array>,
-  rho: Uint8Array,
+  sk: SecretKey,
+  secrets: Secrets,
+  idx: number,
   msg: Uint8Array,
-): Signature {
-  // Step 1: the digest of the message under `R`.
-  const d = hMsg(H, rho, pkSeed, top.value, msg)
-  const idx = digestIndex(d)
-  // Step 2: open the FORS instance at the digest's leaves.
-  const fors = forsSign(H, pkSeed, secrets, idx, digestLeaves(d))
-  // Step 3: sign up the hypertree, each layer what the layer below gives.
+): LayerSignature {
+  const key = otsKeyOfIndex('top', idx)
+  const ots = otsSign(H, sk.pkSeed, secrets, key, msg)
+  if (ots === null) {
+    throw new SphincsError('noAdmissibleEncoding', undefined, 'top')
+  }
+  const keptPath = builtPath(sk.kept, sk.keptHeight, key.leaf)
+  return {
+    counter: ots.counter,
+    chainValues: ots.chainValues,
+    path: [...keptPath, ...sk.surrogates],
+  }
+}
+
+/** `sign` over explicit `(H, xof)` oracles given a prepared `SecretKey`. */
+export function signWithKey(
+  H: Hash,
+  xof: Xof,
+  sk: SecretKey,
+  msg: Uint8Array,
+): { signature: Signature; randomizerTrials: number } {
+  const {
+    randomizer,
+    digest,
+    trials: randomizerTrials,
+  } = grindRandomizer(H, sk, msg)
+  const idx = digestIndex(digest)
+  const secrets = deriveSecrets(xof, sk.pkSeed, sk.seed)
+  const fors = forsSign(H, sk.pkSeed, secrets, idx, digestLeaves(digest))
+
   const bottomTree = buildTree(
     H,
-    pkSeed,
+    sk.pkSeed,
     secrets,
     'bottom',
     otsKeyOfIndex('bottom', idx).tree,
   )
-  const bottom = signLayer(
+  const bottom = signLowerLayer(
     H,
-    pkSeed,
+    sk.pkSeed,
     secrets,
     'bottom',
     idx,
     bottomTree,
     fors.key,
   )
+
   const middleTree = buildTree(
     H,
-    pkSeed,
+    sk.pkSeed,
     secrets,
     'middle',
     otsKeyOfIndex('middle', idx).tree,
   )
-  const middle = signLayer(
+  const middle = signLowerLayer(
     H,
-    pkSeed,
+    sk.pkSeed,
     secrets,
     'middle',
     idx,
     middleTree,
     bottomTree.value,
   )
-  // The top key's tree is the one top tree, already built.
-  const topSig = signLayer(
-    H,
-    pkSeed,
-    secrets,
-    'top',
-    idx,
-    top,
-    middleTree.value,
-  )
-  return { randomizer: rho, fors: fors.openings, bottom, middle, top: topSig }
-}
 
-/** `Sign(SK, M)` over a hash `H` (`signWith`), FIPS 205's `slh_sign_internal`. */
-export function signWith(
-  H: Hash,
-  seed: Uint8Array,
-  msg: Uint8Array,
-): Signature {
-  // Step 1: the expanded key, then the top tree, for `PK.root` and the top path.
-  const key = expandKey(H, seed)
-  const secrets = prf(H, key.pkSeed, seed)
-  const top = buildTree(H, key.pkSeed, secrets, 'top', 0)
-  // Step 2: the randomizer, deterministic, with `opt_rand = PK.seed`.
-  const rho = prfMsg(H, key.skPrf, key.pkSeed, msg)
-  // Step 3: the digest, FORS and the three layers.
-  return signDerived(H, secrets, key.pkSeed, top, rho, msg)
+  const top = signTopLayer(H, sk, secrets, idx, middleTree.value)
+
+  return {
+    signature: {
+      randomizer,
+      fors: fors.openings,
+      bottom,
+      middle,
+      top,
+    },
+    randomizerTrials,
+  }
 }
 
 export interface SignResult {
-  /** 7740 bytes. */
+  /** 5,646 bytes. */
   signature: Uint8Array
-  /** The counter of the bottom, middle and top layer. */
+  /** The WOTS+C counter of the bottom, middle and top layer. */
   counters: [number, number, number]
-  /** The encodings each layer tried, `counter + 1`, since the search starts at 0. */
+  /** The WOTS+C encodings each layer tried, `counter + 1`. */
   trials: [number, number, number]
+  /** Digest attempts needed for the randomizer `R` to land in the kept top leaves. */
+  randomizerTrials: number
 }
 
-/**
- * `Sign(SK, M)` (`sign` over Keccak-256): sign a 32-byte message with the key
- * of a 32-byte seed. Rebuilds the top tree, the FORS instance and both lower
- * trees: 481,350 permutations plus one per counter trial, about 525,000 on
- * average. `onProgress` gets the fraction done, estimated with the average
- * counter search.
- */
-export function sign(
-  seed: Uint8Array,
-  message: Uint8Array,
-  onProgress?: (fraction: number) => void,
-): SignResult {
-  if (seed.length !== SEED_LEN) {
-    throw new SphincsError('badSeedSize', seed.length)
-  }
-  if (message.length !== MESSAGE_LEN) {
-    throw new SphincsError('badMessageSize', message.length)
-  }
-  const H = progressHash(
-    SIGN_FIXED_PERMUTATIONS + 3 * EXPECTED_TRIALS * TRIAL_PERMUTATIONS,
-    onProgress,
-  )
-  const sig = signWith(H, seed, message)
-  onProgress?.(1)
+function toSignResult(sig: Signature, randomizerTrials: number): SignResult {
   const counters: [number, number, number] = [
     sig.bottom.counter,
     sig.middle.counter,
@@ -173,5 +196,68 @@ export function sign(
     signature: encodeSignature(sig),
     counters,
     trials: [counters[0] + 1, counters[1] + 1, counters[2] + 1],
+    randomizerTrials,
   }
 }
+
+/**
+ * Sign a 36-byte message using a prepared `SecretKey` (without rebuilding the
+ * top tree). Averages ~76,707 permutations for the standard profile.
+ */
+export function signWithSecretKey(
+  secretKey: SecretKey,
+  message: Uint8Array,
+  onProgress?: (fraction: number) => void,
+): SignResult {
+  if (message.length !== MESSAGE_LEN) {
+    throw new SphincsError('badMessageSize', message.length)
+  }
+  const expected =
+    SIGN_FIXED_PERMUTATIONS +
+    expectedGrindPermutations(secretKey.profile) +
+    3 * EXPECTED_TRIALS * TRIAL_PERMUTATIONS
+  const { H, xof } = progressOracles(expected, onProgress)
+  const { signature, randomizerTrials } = signWithKey(
+    H,
+    xof,
+    secretKey,
+    message,
+  )
+  onProgress?.(1)
+  return toSignResult(signature, randomizerTrials)
+}
+
+/**
+ * Sign a 36-byte message directly from a 32-byte seed. Builds the kept top-tree
+ * subtree once (`keygen`) and then signs.
+ */
+export function sign(
+  seed: Uint8Array,
+  message: Uint8Array,
+  onProgress?: (fraction: number) => void,
+  profile: Profile = 'standard',
+): SignResult {
+  if (seed.length !== SEED_LEN) {
+    throw new SphincsError('badSeedSize', seed.length)
+  }
+  if (message.length !== MESSAGE_LEN) {
+    throw new SphincsError('badMessageSize', message.length)
+  }
+  const expected =
+    keygenPermutations(profile) +
+    SIGN_FIXED_PERMUTATIONS +
+    expectedGrindPermutations(profile) +
+    3 * EXPECTED_TRIALS * TRIAL_PERMUTATIONS
+  const { H, xof } = progressOracles(expected, onProgress)
+  const { secretKey } = keyGenWith(H, xof, seed, profile)
+  const { signature, randomizerTrials } = signWithKey(
+    H,
+    xof,
+    secretKey,
+    message,
+  )
+  onProgress?.(1)
+  return toSignResult(signature, randomizerTrials)
+}
+
+export type { Layer }

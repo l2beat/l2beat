@@ -81,6 +81,7 @@ function ProposalGroup({
       {items.map((item) => (
         <ExpandableRow
           key={item.title}
+          label={item.title}
           className={ROW_COLUMNS}
           summary={
             <>

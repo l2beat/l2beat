@@ -3,10 +3,12 @@ import type {
   ProjectPostQuantumContract,
 } from '@l2beat/config'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
+import { env } from '~/env'
 import { POST_QUANTUM_CATEGORY_LABELS } from '~/pages/pqai/dashboard/postQuantumConstants'
 import {
   getCachedPostQuantumProjects,
   getPrimitives,
+  isIncludedInPostQuantumTvs,
   type PostQuantumContractKind,
   type PostQuantumProject,
   type PostQuantumProjects,
@@ -48,7 +50,11 @@ export interface PostQuantumMigratedEntry
 
 export interface PostQuantumSummary {
   affectedProjects: number
+  /** Affected projects included in the TVS chart (tracked TVS and not excluded). */
+  affectedProjectsWithTvs: number
   migratedProjects: number
+  /** Reviewed projects (with a pq.json), whether affected, migrated, or unaffected. */
+  reviewedProjects: number
   /** Active projects of the kinds the dashboard covers, reviewed or not. */
   trackedProjects: number
   /** Affected contracts by kind. One that several projects share counts once. */
@@ -106,9 +112,16 @@ export function getPostQuantumSummary(
     }
   }
 
+  const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
   return {
     affectedProjects: projects.affected.length,
+    affectedProjectsWithTvs: projects.affected.filter((p) =>
+      isIncludedInPostQuantumTvs(p, excluded),
+    ).length,
     migratedProjects: projects.migrated.length,
+    reviewedProjects:
+      projects.reviewedProjects ??
+      projects.affected.length + projects.migrated.length,
     trackedProjects: projects.trackedProjects,
     contracts,
     projectsByPrimitive,

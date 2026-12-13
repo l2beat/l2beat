@@ -28,7 +28,7 @@ import { ALL_LAYERS, type Layer, type OtsKey, otsKeyOfIndex } from './types'
 import type { PublicKey, Signature } from './verify'
 
 export interface ForsTreeTrace {
-  /** `kappa`, 0 to 23. */
+  /** `kappa`, 0 to 15. */
   tree: number
   /** `s_kappa`, the leaf the digest picked, below 1024. */
   leafIndex: number
@@ -46,19 +46,19 @@ export interface LayerTrace {
   layer: Layer
   /** `K_l(idx)`: the signing key's tree and leaf. */
   key: OtsKey
-  /** `M_l`: the 16 bytes this layer signs (FORS public key, or the root below). */
+  /** `M_l`: the 18 bytes this layer signs (FORS public key, or the root below). */
   message: Uint8Array
   counter: number
-  /** `D = Th(PK.seed, ADRS_enc(K), M | BE_32(c))`. */
+  /** `D = th(P, adrs(l, tau, ENCODING, e), M | BE_32(c))` (18 bytes). */
   encoding: Uint8Array
-  /** The 64 digits of `D`, most significant first. */
+  /** The 36 4-bit digits of `D`, most significant nibble first. */
   digits: number[]
   digitSum: number
-  /** Whether the digit sum is 128. If not, verification ends here. */
+  /** Whether the digit sum is 340. If not, verification ends here. */
   isCodeword: boolean
-  /** The 64 revealed chain values from the signature. */
+  /** The 36 revealed chain values from the signature. */
   chainValues: Uint8Array[]
-  /** Each chain walked from its digit to position 3; `null` past a failure. */
+  /** Each chain walked from its digit to position 15; `null` past a failure. */
   chainEnds: Uint8Array[] | null
   /** `X_l = T_v` of the chain ends, the key's one-time leaf. */
   leaf: Uint8Array | null
@@ -107,10 +107,10 @@ export interface VerifyTrace {
   /** The decoded inputs; `null` on a size error. */
   publicKey: PublicKey | null
   signature: Signature | null
-  /** The 34-byte `H_msg`. */
+  /** The 32-byte Keccak-256 digest (bytes 0..23 are read). */
   digest: Uint8Array | null
   fields: DigestFields | null
-  /** All 24 trees, tree 0 first. */
+  /** All 16 trees, tree 0 first. */
   fors: ForsTreeTrace[]
   forsPublicKey: Uint8Array | null
   /** The layers verification reached, bottom first; the last one failed if `failedAt` is a layer. */

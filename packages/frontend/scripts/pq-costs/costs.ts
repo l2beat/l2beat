@@ -149,25 +149,25 @@ async function main() {
     valueWei: 0n,
     dataLength: proofFrameDataBytes,
   })
-  const otherFramesRlpBytes =
-    rlpFrameLength({
-      mode: 1,
-      flags: 3,
-      hasTarget: false,
-      executionLimit: verifyFrameGas,
-      stateLimit: 0,
-      valueWei: 0n,
-      dataLength: 0,
-    }) +
-    rlpFrameLength({
-      mode: 2,
-      flags: 0,
-      hasTarget: true,
-      executionLimit: COLD_ACCOUNT_ACCESS,
-      stateLimit: 0,
-      valueWei: 10n ** 18n,
-      dataLength: 0,
-    })
+  const senderFrameRlpBytes = rlpFrameLength({
+    mode: 2,
+    flags: 0,
+    hasTarget: true,
+    executionLimit: COLD_ACCOUNT_ACCESS,
+    stateLimit: 0,
+    valueWei: 10n ** 18n,
+    dataLength: 0,
+  })
+  const verifyFrameRlpBytes = rlpFrameLength({
+    mode: 1,
+    flags: 3,
+    hasTarget: false,
+    executionLimit: verifyFrameGas,
+    stateLimit: 0,
+    valueWei: 0n,
+    dataLength: 0,
+  })
+  const otherFramesRlpBytes = verifyFrameRlpBytes + senderFrameRlpBytes
   const proofFrameFloorGas = proofFrameRlpBytes * FLOOR_GAS_PER_BYTE
   const otherFramesFloorGas = otherFramesRlpBytes * FLOOR_GAS_PER_BYTE
   const signatureGas = proofFrameFloorGas
@@ -196,9 +196,23 @@ async function main() {
   ) {
     throw new Error('Block size, not gas, limits transfers per block')
   }
-  // With the account's check at the mempool cap: still under the floor?
+  // With the account's check at the mempool cap: raising VERIFY's execution
+  // limit increases its RLP byte length, which raises the floor slightly too.
+  const maxVerifyFrameRlpBytes = rlpFrameLength({
+    mode: 1,
+    flags: 3,
+    hasTarget: false,
+    executionLimit: MAX_VERIFY_GAS - proofFrameGas,
+    stateLimit: 0,
+    valueWei: 0n,
+    dataLength: 0,
+  })
+  const maxFloorGas =
+    FRAME_TX_INTRINSIC_COST +
+    (proofFrameRlpBytes + maxVerifyFrameRlpBytes + senderFrameRlpBytes) *
+      FLOOR_GAS_PER_BYTE
   const maxStandard = standardGas - validationGas + MAX_VERIFY_GAS
-  const maxInMempool = Math.max(floorGas, maxStandard)
+  const maxInMempool = Math.max(maxFloorGas, maxStandard)
 
   const mainnetResponse = await fetch(MAINNET_CONFIG)
   if (!mainnetResponse.ok) {

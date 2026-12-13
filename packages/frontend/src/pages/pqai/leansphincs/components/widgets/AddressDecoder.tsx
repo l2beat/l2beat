@@ -7,7 +7,7 @@ import { addressExamples } from '../../examples'
 import { useInspected } from '../Inspected'
 import { Pill, WidgetFrame } from './ui'
 
-/** One real address of each type, from the inspected signature. */
+/** One real 22-byte compressed address of each type, from the inspected signature. */
 export function AddressDecoder() {
   const { trace, inspected } = useInspected()
   const examples = addressExamples(trace)
@@ -17,21 +17,46 @@ export function AddressDecoder() {
 
   const fields = decodeAdrs(example.adrs)
   const hex = toHex(example.adrs).slice(2)
-  const word = (from: number, words = 1) =>
-    hex.slice(from * 8, (from + words) * 8)
+  const sliceBytes = (start: number, length: number) =>
+    hex.slice(start * 2, (start + length) * 2)
   const cells = [
-    { label: 'Layer', hex: word(0), value: fields.layer, span: 1 },
-    { label: 'Tree', hex: word(1, 3), value: fields.tree, span: 3 },
-    { label: 'Type', hex: word(4), value: fields.typeCode, span: 1 },
-    { label: 'Key pair', hex: word(5), value: fields.keyPair, span: 1 },
-    { label: example.words[0], hex: word(6), value: fields.word2, span: 1 },
-    { label: example.words[1], hex: word(7), value: fields.word3, span: 1 },
+    {
+      label: 'Layer (1 B)',
+      hex: sliceBytes(0, 1),
+      value: fields.layer,
+      span: 1,
+    },
+    { label: 'Tree (8 B)', hex: sliceBytes(1, 8), value: fields.tree, span: 2 },
+    {
+      label: 'Type (1 B)',
+      hex: sliceBytes(9, 1),
+      value: fields.typeCode,
+      span: 1,
+    },
+    {
+      label: 'Key pair (4 B)',
+      hex: sliceBytes(10, 4),
+      value: fields.keyPair,
+      span: 1,
+    },
+    {
+      label: `${example.words[0]} (4 B)`,
+      hex: sliceBytes(14, 4),
+      value: fields.word2,
+      span: 1,
+    },
+    {
+      label: `${example.words[1]} (4 B)`,
+      hex: sliceBytes(18, 4),
+      value: fields.word3,
+      span: 2,
+    },
   ]
 
   return (
     <WidgetFrame
       title={`Addresses from ${inspected.label}`}
-      hint="One real address of each type, from this signature. Pick a type to decode its 32 bytes."
+      hint="One real 22-byte compressed address (ADRSc) of each type, from this signature. Pick a type to inspect its six fields."
     >
       <div className="flex flex-wrap gap-1.5">
         {examples.map((e) => (
@@ -52,7 +77,7 @@ export function AddressDecoder() {
             key={cell.label}
             className={cn(
               'flex min-w-0 flex-col gap-0.5 rounded-md bg-surface-primary p-2',
-              cell.span === 3 && 'col-span-2 md:col-span-3',
+              cell.span === 2 && 'col-span-2',
             )}
           >
             <span className="font-semibold text-label-value-12 uppercase">

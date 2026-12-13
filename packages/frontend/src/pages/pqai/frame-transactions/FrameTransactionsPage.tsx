@@ -156,7 +156,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                     ])}
                   />
                   <p className="mt-2 text-paragraph-14 text-secondary">
-                    {PROTOCOL_VERIFIERS_NOTE}
+                    <InlineProse text={PROTOCOL_VERIFIERS_NOTE} />
                   </p>
                 </div>
                 <Prose>{CONTRACT_VERIFIERS}</Prose>
@@ -196,7 +196,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                   </h3>
                   <PrefixShapes prefixes={MEMPOOL_PREFIXES} />
                   <p className="text-paragraph-14 text-secondary">
-                    {MEMPOOL_PREFIXES_NOTE}
+                    <InlineProse text={MEMPOOL_PREFIXES_NOTE} />
                   </p>
                 </div>
                 <LimitTiles limits={MEMPOOL_LIMITS} />
@@ -208,7 +208,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                   {CHECKLIST.map((item) => (
                     <li key={item.title}>
                       <h3 className="font-semibold text-label-value-15">
-                        {item.title}
+                        <InlineProse text={item.title} />
                       </h3>
                       <MathMarkdown className="text-paragraph-14 [&_code]:text-[0.875em]">
                         {item.body}
@@ -292,6 +292,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                   {OPEN_QUESTIONS.map((q) => (
                     <ExpandableRow
                       key={q.title}
+                      label={q.title}
                       className={QUESTION_COLUMNS}
                       summary={
                         <>
