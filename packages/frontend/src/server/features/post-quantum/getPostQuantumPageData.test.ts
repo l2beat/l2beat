@@ -20,6 +20,7 @@ describe(toPageData.name, () => {
       affectedProjects: 2,
       affectedProjectsWithTvs: 2,
       migratedProjects: 0,
+      reviewedProjects: 2,
       trackedProjects: 10,
       contracts: { notUpgradeable: 1, upgradeable: 1, safe: 1 },
       projectsByPrimitive: { ECDSA: 2 },

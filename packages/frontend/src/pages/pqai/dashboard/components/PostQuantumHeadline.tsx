@@ -54,13 +54,13 @@ export function PostQuantumHeadline({
                   {summary.affectedProjects}
                 </span>
                 <span className="text-label-value-13 text-secondary underline decoration-dotted underline-offset-4">
-                  of {everAffected} reviewed
+                  of {summary.reviewedProjects} reviewed
                 </span>
               </TooltipTrigger>
               <TooltipContent className="max-w-[280px]">
-                {everAffected} of {summary.trackedProjects} ETHBEAT-listed
-                projects have been reviewed so far.
-                {everAffected < summary.trackedProjects
+                {summary.reviewedProjects} of {summary.trackedProjects}{' '}
+                ETHBEAT-listed projects have been reviewed so far.
+                {summary.reviewedProjects < summary.trackedProjects
                   ? ' Unreviewed projects are not counted as unaffected.'
                   : ''}
               </TooltipContent>

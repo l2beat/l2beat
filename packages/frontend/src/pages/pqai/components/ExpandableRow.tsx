@@ -8,11 +8,14 @@ import { cn } from '~/utils/cn'
  */
 export function ExpandableRow({
   summary,
+  label,
   children,
   className,
   detailsClassName,
 }: {
   summary: ReactNode
+  /** Row title for the toggle button's accessible name. */
+  label: string
   children: ReactNode
   /** Grid columns of the summary, shared with the list's header. */
   className: string
@@ -51,7 +54,11 @@ export function ExpandableRow({
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
-            aria-label={open ? 'Collapse details' : 'Expand details'}
+            aria-label={
+              open
+                ? `Collapse details for ${label}`
+                : `Expand details for ${label}`
+            }
             onClick={() => setOpen((prev) => !prev)}
             className="flex size-7 cursor-pointer items-center justify-center rounded-md bg-surface-secondary transition-colors hover:bg-surface-tertiary group-hover/summary:bg-surface-tertiary"
           >
@@ -64,14 +71,13 @@ export function ExpandableRow({
           </button>
         </span>
       </div>
-      {open && (
-        <div
-          id={panelId}
-          className={cn('space-y-2 pb-4 text-paragraph-15', detailsClassName)}
-        >
-          {children}
-        </div>
-      )}
+      <div
+        id={panelId}
+        hidden={!open}
+        className={cn('space-y-2 pb-4 text-paragraph-15', detailsClassName)}
+      >
+        {children}
+      </div>
     </div>
   )
 }

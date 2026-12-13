@@ -45,7 +45,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 36-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. As long as a key stays within its signature limit (so prior signatures have not exposed enough secrets for a cover attack, explained in Level 4), forging a new signature requires finding preimages the signer never disclosed, which means inverting truncated Keccak-256.',
+      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 36-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. Within the key’s signature limit, a random cover attack from previously revealed secrets has negligible probability (at most $2^{-143}$ per adversary query, explained in Level 4), so forging a signature otherwise requires finding preimages the signer never disclosed by inverting truncated Keccak-256.',
     },
     {
       kind: 'prose',

@@ -45,9 +45,11 @@ export function DepthMap({ levels }: { levels: Level[] }) {
               <span
                 className={cn(
                   'relative flex size-7 shrink-0 items-center justify-center rounded-full font-semibold text-label-value-13',
-                  done && 'bg-positive text-white',
-                  open && !done && 'bg-brand text-white',
-                  !open && 'bg-surface-tertiary text-secondary',
+                  !open
+                    ? 'bg-surface-tertiary text-secondary'
+                    : done
+                      ? 'bg-positive text-white'
+                      : 'bg-brand text-white',
                 )}
               >
                 {done ? (

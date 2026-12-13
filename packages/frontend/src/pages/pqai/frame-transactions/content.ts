@@ -507,7 +507,7 @@ export const GAS_SOURCES = [
 export const CHECKLIST: { title: string; body: string }[] = [
   {
     title: 'Estimate gas per frame',
-    body: 'Compute separate execution gas and state gas limits for every frame. Raising frame limits increases the upfront deposit whenever standard gas exceeds the calldata floor or changes a frame’s RLP byte length.',
+    body: 'Compute separate execution gas and state gas limits for every frame. Every state limit raises the upfront deposit. Execution limits raise it when standard gas exceeds the calldata floor plus state gas, or when they lengthen a frame’s RLP encoding.',
   },
   {
     title: 'Read per-frame receipt statuses',

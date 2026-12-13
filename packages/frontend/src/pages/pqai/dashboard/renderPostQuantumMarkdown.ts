@@ -47,7 +47,7 @@ export function renderPostQuantumMarkdown(
   )
   const oldestTvs = syncedPoints.at(0)?.[1]
   const newestPoint = syncedPoints.at(-1)
-  const reviewedProjects = summary.affectedProjects + summary.migratedProjects
+  const everAffected = summary.affectedProjects + summary.migratedProjects
   const tvsSummaryLine = newestPoint
     ? formatAggregateTvsLine(
         newestPoint[1],
@@ -68,8 +68,8 @@ export function renderPostQuantumMarkdown(
     '### Totals',
     '',
     ...(tvsSummaryLine ? [tvsSummaryLine] : []),
-    `- Affected projects: ${summary.affectedProjects} of ${reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
-    `- Migrated projects: ${summary.migratedProjects} of ${reviewedProjects}`,
+    `- Affected projects: ${summary.affectedProjects} of ${summary.reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${summary.reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
+    `- Migrated projects: ${summary.migratedProjects} of ${everAffected}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
     `- ${POST_QUANTUM_KIND_LABELS.notUpgradeable}: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}`,
     `- ${POST_QUANTUM_KIND_LABELS.upgradeable}: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}`,

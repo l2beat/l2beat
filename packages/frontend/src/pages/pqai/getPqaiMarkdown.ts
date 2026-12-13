@@ -196,7 +196,7 @@ function renderCosts() {
     `Its standard gas, the ${formatCount(c.pqTransfer.verificationGas)} gas leanSPHINCS check included, comes to ${formatCount(c.pqTransfer.standardGas)}. ${
       c.pqTransfer.maxInMempool === c.pqTransfer.total
         ? "Even an account check at the public mempool's 100,000 gas cap on validation stays under the floor, so the cost is the same."
-        : `With an account check at the public mempool's 100,000 gas cap on validation, standard gas stays under the floor and raising the VERIFY execution limit adds 2 RLP bytes, bringing the floor to ${formatCount(c.pqTransfer.maxInMempool)} gas.`
+        : `With an account check at the public mempool's 100,000 gas cap on validation, standard gas stays under the floor and raising the VERIFY execution limit lengthens its RLP encoding, bringing the floor to ${formatCount(c.pqTransfer.maxInMempool)} gas.`
     } Assumes a public key with no zero bytes and a recipient that exists but was not yet touched.`,
   ])
 }

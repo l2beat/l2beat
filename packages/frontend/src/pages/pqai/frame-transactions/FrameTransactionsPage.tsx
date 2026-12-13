@@ -292,6 +292,7 @@ export function FrameTransactionsPage({ projectPreviews, ...props }: Props) {
                   {OPEN_QUESTIONS.map((q) => (
                     <ExpandableRow
                       key={q.title}
+                      label={q.title}
                       className={QUESTION_COLUMNS}
                       summary={
                         <>

@@ -6,7 +6,10 @@ import { isTvsSynced } from '~/server/features/layer2s/tvs/utils/isTvsSynced'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
-import { getCachedPostQuantumProjects } from './getPostQuantumProjects'
+import {
+  getCachedPostQuantumProjects,
+  isIncludedInPostQuantumTvs,
+} from './getPostQuantumProjects'
 
 export const PostQuantumTvsChartParams = v.object({
   range: ChartRange,
@@ -42,7 +45,7 @@ export async function getPostQuantumTvsChart({
 
   const { affected, migrated } = await getCachedPostQuantumProjects()
   const projects: TvsProjectRange[] = [...affected, ...migrated]
-    .filter((p) => p.hasTvs && !excluded.has(p.id))
+    .filter((p) => isIncludedInPostQuantumTvs(p, excluded))
     .map((p) => ({
       projectId: p.id as ProjectId,
       sinceTimestamp: UnixTime.toStartOf(

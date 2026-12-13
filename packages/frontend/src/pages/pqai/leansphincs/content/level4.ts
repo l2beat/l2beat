@@ -159,7 +159,7 @@ export const LEVEL_4: Level = {
         {
           text: 'Its signatures keep verifying normally, while its security steadily degrades',
           correct: true,
-          why: 'Nothing stops signing onchain, and past the proved cap no Lean theorem applies as revealed FORS leaves accumulate.',
+          why: 'Nothing stops signing onchain, and past the proved cap the Lean unforgeability bound no longer applies as revealed FORS leaves accumulate (even though seed-recovery resistance still holds).',
         },
         {
           text: 'Ethereum rejects signatures past the cap automatically',
