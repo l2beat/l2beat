@@ -5,6 +5,13 @@
   "category": "shared",
   "ignoreRelatives": ["ZKSYNC_ERA"],
   "canActIndependently": false,
+  "dependencies": {
+    "emergencyUpgradeBoard": {
+      "kind": "mutable",
+      "operation": "overwrite",
+      "controlledBy": ["$self"]
+    }
+  },
   "fields": {
     "emergencyUpgradeBoard": {
       "severity": "HIGH",

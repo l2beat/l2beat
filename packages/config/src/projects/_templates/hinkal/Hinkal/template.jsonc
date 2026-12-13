@@ -16,6 +16,12 @@
   ],
   "ignoreInWatchMode": ["getRootHash", "m_index"],
   "ignoreRelatives": ["accessControl"],
+  "dependencies": {
+    "verifiers": "owner",
+    "hinkalHelper": "helperManagers",
+    "externalActions": "defaultAdmins",
+    "externalActionRegistrations": false
+  },
   "fields": {
     "owner": {
       "severity": "HIGH",

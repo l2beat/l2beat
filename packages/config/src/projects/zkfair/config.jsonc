@@ -93,7 +93,22 @@
         "PROPOSER_ROLE",
         "TIMELOCK_ADMIN_ROLE"
       ],
-      "fields": { "accessControl": { "handler": { "type": "accessControl" } } }
+      "fields": {
+        "accessControl": { "handler": { "type": "accessControl" } },
+        "timelockAdminAC": {
+          "severity": "MEDIUM",
+          "handler": {
+            "type": "accessControl",
+            "pickRoleMembers": "TIMELOCK_ADMIN_ROLE"
+          },
+          "permissions": [
+            {
+              "type": "act",
+              "delay": "{{getMinDelay}}"
+            }
+          ]
+        }
+      }
     },
     "eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b": {
       "ignoreMethods": [

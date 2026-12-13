@@ -2,6 +2,16 @@
   "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "OPSuccinctFaultDisputeGame",
   "description": "Logic of the dispute game. When a state root is proposed, a dispute game contract is deployed. Challengers can use such contracts to challenge the proposed state root.",
+  "retirement": {
+    "kind": "settle",
+    "bound": "dispute game duration",
+    "trigger": "game resolution",
+    "reason": "In-flight dispute games run against their deployment-time verifier until resolved."
+  },
+  "dependencies": {
+    "SP1_VERIFIER": { "kind": "fixed", "selectorPinned": false },
+    "sp1Verifier": { "kind": "fixed", "selectorPinned": false }
+  },
   "ignoreMethods": [
     "getNumToResolve",
     "resolutionCheckpoints",

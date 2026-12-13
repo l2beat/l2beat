@@ -21,6 +21,7 @@ export function generateClingoFromPermissionsConfig(
   templateService: TemplateService,
   addressToNameMap: Record<string, string>,
   descriptions: DescriptionTable,
+  allAddresses?: Set<string>,
 ) {
   const permissionTemplate =
     entry.template !== undefined
@@ -39,6 +40,7 @@ export function generateClingoFromPermissionsConfig(
     entry,
     addressToNameMap,
     descriptions,
+    allAddresses,
   )
 }
 

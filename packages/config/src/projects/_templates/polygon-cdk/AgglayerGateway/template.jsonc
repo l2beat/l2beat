@@ -5,6 +5,15 @@
   // routes pessimistic-proof verification and holds the verifier keys (routes,
   // default aggchain vkeys) that define valid state transitions for aggchains.
   "critical": true,
+  "dependencies": {
+    "routes": {
+      "kind": "mutable",
+      "operation": "removeOrFreeze",
+      "controlledBy": ["freezePpRouteAC"],
+      "selectorPinned": false
+    },
+    "allRoutes": false
+  },
   "fields": {
     "getAggchainMultisigHash": {
       "severity": "MEDIUM"

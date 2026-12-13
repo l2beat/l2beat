@@ -1,7 +1,10 @@
 import type { ChainSpecificAddress, Hash256 } from '@l2beat/shared-pure'
 import type { Analysis } from '../analysis/AddressAnalyzer'
 import type { ContractValueType, CriticalFlag } from '../config/ColorConfig'
-import type { Permission } from '../config/PermissionConfig'
+import type {
+  DependencyOperation,
+  Permission,
+} from '../config/PermissionConfig'
 import type { ContractFieldSeverity } from '../config/StructureConfig'
 
 export type ContractValue =
@@ -22,6 +25,68 @@ export interface StructureOutput {
   usedBlockNumbers: Record<string, number>
 }
 
+export type AuthorityStatus = 'live' | 'dead' | 'unverified'
+
+export interface AuthoritySummary {
+  status: AuthorityStatus
+  operation?: DependencyOperation
+  actors?: ChainSpecificAddress[]
+}
+
+export interface ContractAuthority {
+  generalUpgrade?: AuthoritySummary
+  fields?: Record<string, AuthoritySummary>
+}
+
+export type MutabilityVerdict =
+  | 'upgradeable'
+  | 'replaceable'
+  | 'immutable'
+  | 'unknown'
+
+export interface ReplacementStep {
+  via: ChainSpecificAddress
+  field: string
+  operation: 'upgrade' | DependencyOperation
+  actors?: ChainSpecificAddress[]
+}
+
+export type MutabilityReason =
+  | { kind: 'staleAuthority' }
+  | { kind: 'missingRetirementScope' }
+  | { kind: 'explicitUnknownRetirement'; reason?: string }
+  | { kind: 'unverifiedGeneralUpgrade' }
+  | { kind: 'untypedReference'; caller: string; field: string }
+  | { kind: 'unverifiedFieldAuthority'; caller: string; field: string }
+  | {
+      kind: 'unverifiedRemoveOrFreeze'
+      caller: string
+      field: string
+      status: AuthorityStatus
+      selectorPinned?: boolean
+    }
+  | { kind: 'unprovenCaller'; caller: string; field: string }
+  | { kind: 'noModeledCallerPath' }
+  | { kind: 'bytecodeLiteral'; caller: string }
+  | { kind: 'erroredField'; caller: string; field: string }
+  | { kind: 'unseenReferenceStub'; contract: string }
+  | { kind: 'proxyShellPrecompile' }
+  | { kind: 'missingMutabilityAnalysis' }
+
+export interface SettlementConstraint {
+  bound: string
+  trigger?: string
+}
+
+export interface ContractMutabilityOutput {
+  verdict: MutabilityVerdict
+  actors?: ChainSpecificAddress[]
+  replacedVia?: ReplacementStep[]
+  blockedBy?: ChainSpecificAddress[]
+  settlements?: SettlementConstraint[]
+  reasons?: MutabilityReason[]
+}
+
 export interface DiscoveryOutput {
   name: string
   blockNumber?: number
@@ -34,6 +99,7 @@ export interface DiscoveryOutput {
   permissionsConfigHash?: Hash256
   modelledAgainst: Record<string, Hash256>
   permissions?: Record<ChainSpecificAddress, PermissionEntry>
+  mutability?: Record<ChainSpecificAddress, ContractMutabilityOutput>
 }
 
 export interface DiscoveryCustomType {
@@ -121,6 +187,8 @@ export type PermissionsOutput = {
   eoasWithUpgradePermissions?: ChainSpecificAddress[]
   permissionsConfigHash: Hash256
   modelledAgainst: Record<string, Hash256>
+  authority?: Record<ChainSpecificAddress, ContractAuthority>
+  mutability?: Record<ChainSpecificAddress, ContractMutabilityOutput>
   permissions: {
     receiver: ChainSpecificAddress
     permission: Permission

@@ -2,6 +2,10 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Collects report hashes from an enumerable oracle committee and forwards a report to its processor once quorum agrees. It defines report frames, quorum, fast-lane members, and the report processor.",
   "category": "core",
+  "dependencies": {
+    "getMembers": "memberAndQuorumManagers",
+    "members": "memberAndQuorumManagers"
+  },
   "ignoreMethods": [
     "getConsensusState",
     "getCurrentFrame",

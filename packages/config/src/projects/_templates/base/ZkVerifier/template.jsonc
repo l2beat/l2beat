@@ -3,6 +3,10 @@
   "displayName": "ZkVerifier",
   "critical": true,
   "description": "Thin router that forwards SP1 ZK proof verification to the {{SP1_VERIFIER}}. Can be permanently nullified.",
+  "retirement": { "kind": "immediate" },
+  "dependencies": {
+    "SP1_VERIFIER": { "kind": "fixed", "selectorPinned": false }
+  },
   "fields": {
     // MEDIUM: a one-way kill switch, the other proof type then resolves alone.
     "nullified": {

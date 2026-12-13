@@ -743,7 +743,9 @@
           ]
         ],
         "$upgradeCount": 1,
-        "owner": "eth:0xd3132d052C9045D7cB0236586C9E2276e654343D"
+        "owner": "eth:0xd3132d052C9045D7cB0236586C9E2276e654343D",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6Ab7A2f1a4febCD40A58b0205bFDA9CAf614b779"]
       },
       "implementationNames": {
         "eth:0x1732BE6738117e9d22A84181AF68C8d09Cd4FF23": "TransparentUpgradeableProxy",
@@ -863,7 +865,12 @@
         "setIsBatchPosterCount": 3,
         "totalDelayedMessagesRead": 631272,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
-        "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
+        "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x15b25E3fb8419dA4848a6f193bb9b43519D0d4ca",
+          "eth:0x98a58ADAb0f8A66A1BF4544d804bc0475dff32c7"
+        ]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -917,7 +924,8 @@
         "inbox": "eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949",
         "owner": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
         "router": "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48",
-        "whitelist": "eth:0x0000000000000000000000000000000000000000"
+        "whitelist": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0x23122da8C581AA7E0d07A36Ff1f16F799650232f": "TransparentUpgradeableProxy",
@@ -951,7 +959,9 @@
           ]
         ],
         "$upgradeCount": 1,
-        "owner": "eth:0x9de97C570c1214f6c0ba08c2321d6a5F20D85a47"
+        "owner": "eth:0x9de97C570c1214f6c0ba08c2321d6a5F20D85a47",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6Ab7A2f1a4febCD40A58b0205bFDA9CAf614b779"]
       },
       "implementationNames": {
         "eth:0x24Ca61c31C7f9Af3ab104dB6B9A444F28e9071e3": "TransparentUpgradeableProxy",
@@ -996,7 +1006,9 @@
         ],
         "$upgradeCount": 2,
         "bridge": "eth:0xC1Ebd02f738644983b6C4B2d440b8e77DdE276Bd",
-        "rollup": "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd"
+        "rollup": "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6D576E220Cb44C3E8eF75D0EfBeb1Ff041e2E4A5"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -1027,7 +1039,8 @@
         "PAUSER_ROLE": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
         "pauserAdmins": ["eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"],
         "pausers": ["eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c"],
-        "upgradeExecutor": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"
+        "upgradeExecutor": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+        "$bytecodeAddresses": ["eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"]
       },
       "implementationNames": {
         "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9": "PauseExecutor"
@@ -1054,7 +1067,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1734397379,
       "sinceBlock": 21418842,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0x35FBC5F03d86E88973B06Fb9C5a913D54AbdF731": "OneStepProver0"
       }
@@ -1082,7 +1095,8 @@
         "$pastUpgrades": [],
         "$upgradeCount": 0,
         "isMaster": false,
-        "owner": "eth:0x5B3E4404d05339D41A7E672BC912CBf511Cca294"
+        "owner": "eth:0x5B3E4404d05339D41A7E672BC912CBf511Cca294",
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0x3B0369CAD35d257793F51c28213a4Cf4001397AC": "TransparentUpgradeableProxy",
@@ -1146,7 +1160,8 @@
           "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
           "eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85",
           "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9"
-        ]
+        ],
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1250,7 +1265,9 @@
           ]
         ],
         "$upgradeCount": 1,
-        "owner": "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941"
+        "owner": "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6Ab7A2f1a4febCD40A58b0205bFDA9CAf614b779"]
       },
       "implementationNames": {
         "eth:0x57004b440Cc4eb2FEd8c4d1865FaC907F9150C76": "TransparentUpgradeableProxy",
@@ -1290,7 +1307,9 @@
           ]
         ],
         "$upgradeCount": 1,
-        "owner": "eth:0xDfB23DFE9De7dcC974467195C8B7D5cd21C9d7cB"
+        "owner": "eth:0xDfB23DFE9De7dcC974467195C8B7D5cd21C9d7cB",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6Ab7A2f1a4febCD40A58b0205bFDA9CAf614b779"]
       },
       "implementationNames": {
         "eth:0x658e8123722462F888b6fa01a7dbcEFe1D6DD709": "TransparentUpgradeableProxy",
@@ -1315,7 +1334,13 @@
         "$immutable": true,
         "pe": "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9",
         "rollup": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
-        "shadowImpl": "eth:0x2f742528672b81a1Cb1127909c349e69De7BFA33"
+        "shadowImpl": "eth:0x2f742528672b81a1Cb1127909c349e69De7BFA33",
+        "$bytecodeAddresses": [
+          "eth:0x2f742528672b81a1Cb1127909c349e69De7BFA33",
+          "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9",
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0"
+        ]
       },
       "implementationNames": {
         "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c": "OspSoundnessGuard"
@@ -1407,7 +1432,15 @@
         "l1Escrow": "eth:0xA2e996f0cb33575FA0E36e8f62fCd4a9b897aAd3",
         "l1Router": "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48",
         "l2Counterpart": "eth:0x10E6593CDda8c58a1d0f14C5164B376352a55f2F",
-        "l2Dai": "eth:0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1"
+        "l2Dai": "eth:0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+        "$bytecodeAddresses": [
+          "eth:0x10E6593CDda8c58a1d0f14C5164B376352a55f2F",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA2e996f0cb33575FA0E36e8f62fCd4a9b897aAd3",
+          "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48",
+          "eth:0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1",
+          "eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949"
+        ]
       },
       "implementationNames": {
         "eth:0x97f63339374fCe157Aa8Ee27830172d2AF76A786": "L1DaiGateway"
@@ -1434,7 +1467,8 @@
       "sinceBlock": 21418875,
       "values": {
         "$immutable": true,
-        "$precompiles": ["kzgPointEvaluation", "modexp"]
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf": "OneStepProverHostIo"
@@ -1504,7 +1538,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1734397631,
       "sinceBlock": 21418863,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0xaB9596a0aaF28bc798c453434EC2DC0F8F0bF921": "OneStepProverMath"
       }
@@ -1566,7 +1600,8 @@
         "inbox": "eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949",
         "l2BeaconProxyFactory": "eth:0xD9D66e55227c7558f0dB52adD059057Eb9bd90a3",
         "router": "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48",
-        "whitelist": "eth:0x0000000000000000000000000000000000000000"
+        "whitelist": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0xB2535b988dcE19f9D71dfB22dB6da744aCac21bf": "TransparentUpgradeableProxy",
@@ -1691,7 +1726,9 @@
         "rollup": "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd",
         "sequencerInbox": "eth:0x211E1c4c7f1bF5351Ac850Ed10FD68CFfCF6c21b",
         "sequencerMessageCount": 384783,
-        "sequencerReportedSubMessageCount": 85286607
+        "sequencerReportedSubMessageCount": 85286607,
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x93e8f92327bFa8096F5F6ee5f2a49183D3B3b898"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -1752,7 +1789,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
         "nonce": 203,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941": "GnosisSafeProxy",
@@ -1810,7 +1849,13 @@
         "getProxyAdmin": "eth:0x71D78dC7cCC0e037e12de1E50f5470903ce37148",
         "maxDataSize": 117964,
         "paused": false,
-        "sequencerInbox": "eth:0x211E1c4c7f1bF5351Ac850Ed10FD68CFfCF6c21b"
+        "sequencerInbox": "eth:0x211E1c4c7f1bF5351Ac850Ed10FD68CFfCF6c21b",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001110",
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x7C058ad1D0Ee415f7e7f30e62DB1BCf568470a10"
+        ]
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -1866,7 +1911,9 @@
         "inbox": "eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949",
         "owner": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
         "router": "eth:0x0000000000000000000000000000000000000000",
-        "whitelist": "eth:0x0000000000000000000000000000000000000000"
+        "whitelist": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x27A7262caFa7AAAA2127aaa7222fA927aaAa22a9"]
       },
       "fieldMeta": {
         "defaultGateway": { "severity": "HIGH" },
@@ -1918,7 +1965,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
         "nonce": 2,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xd0FDA6925f502a3a94986dfe7C92FE19EBbD679B": "GnosisSafeProxy",
@@ -1974,7 +2023,9 @@
         "l2ToL1Sender": "eth:0x0000000000000000000000000000000000000000",
         "l2ToL1Timestamp": 0,
         "OUTBOX_VERSION": 2,
-        "rollup": "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd"
+        "rollup": "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x3FFf9BdC3ce99d3D587b0d06Aa7C4a10075193b4"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -2011,7 +2062,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1734397511,
       "sinceBlock": 21418853,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0xe0ba77e0E24de5369e3B268Ea79fDe716e2EC48b": "OneStepProverMemory"
       }
@@ -2039,7 +2090,9 @@
           ]
         ],
         "$upgradeCount": 1,
-        "owner": "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941"
+        "owner": "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6Ab7A2f1a4febCD40A58b0205bFDA9CAf614b779"]
       },
       "implementationNames": {
         "eth:0xE27d4Ed355e5273A3D4855c8e11BC4a8d3e39b87": "TransparentUpgradeableProxy",
@@ -6172,7 +6225,9 @@
           }
         ],
         "TIMELOCK_ADMIN_ROLE": "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
-        "timelockAdminAC": ["eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"]
+        "timelockAdminAC": ["eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"],
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0xa723C008e76E379c55599D2E4d93879BeaFDa79C"]
       },
       "fieldMeta": {
         "governanceChainInbox": { "severity": "HIGH" },
@@ -6275,7 +6330,15 @@
         "validatorAfkBlocks": 201600,
         "validatorWalletCreator": "eth:0xe05465Aab36ba1277dAE36aa27a7B74830e74DE4",
         "validatorWhitelistDisabled": false,
-        "wasmModuleRoot": "0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97"
+        "wasmModuleRoot": "0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97",
+        "$bytecodeAddresses": [
+          "eth:0x0869E9c8c928ebe9082A690bE9A92A69a82A8869",
+          "eth:0x10D210525397D25117D393d517d0d2105391D151",
+          "eth:0x494E56414c49445f4245464F52455F5354415445",
+          "eth:0x4E4F5f46554E44535F544f5f5749544844524157",
+          "eth:0x6490bA0a60Cc7d3a59C9eeE135D9eeD24553a60d",
+          "eth:0x7FC126FF51183a78C5E0437467f325f661D8Df17"
+        ]
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -6406,7 +6469,9 @@
         ],
         "multisigThreshold": "9 of 12 (75%)",
         "nonce": 7,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85": "GnosisSafeProxy",
@@ -6480,7 +6545,9 @@
         "NUM_BIGSTEP_LEVEL": 1,
         "oneStepProofEntry": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
         "stakeAmounts": [0, "1000000000000000000", "1000000000000000000"],
-        "stakeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "stakeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x05072652D73697A652063616E6e6f74206265203"]
       },
       "fieldMeta": {
         "excessStakeReceiver": { "severity": "HIGH" },
@@ -8015,7 +8082,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26246975, "nova": 85286609 },
-  "permissionsConfigHash": "0xfb5c717834e22d431e182ac727a4cb39e89596adf4b9e735fe39ce8c09c9f0a3",
+  "permissionsConfigHash": "0xa9da012f57301eec18d4b77ce60a88f9b164b4240d19bc3b792fb8122b52fdc6",
   "permissions": {
     "arb-nova:0x86a02dD71363c440b21F4c0E5B2Ad01Ffe1A7482": {
       "directlyReceivedPermissions": [
@@ -9028,6 +9095,399 @@
           "permission": "act",
           "from": "eth:0xAd3a14Fc16751d9E7FCa2A99aF85bf4d135e878d",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "arb-nova:0x0000000000000000000000000000000000000074": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2UpgradeExecutor",
+          "field": "transactionFilteringPrecompile"
+        }
+      ]
+    },
+    "arb-nova:0x21903d3F8176b1a0c17E953Cd896610Be9fFDFa8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2WethGateway",
+          "field": "router"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L2ARBGateway",
+          "field": "router"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L2ERC20Gateway",
+          "field": "router"
+        }
+      ]
+    },
+    "arb-nova:0x509386DbF5C0BE6fd68Df97A05fdB375136c32De": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb-nova:0x53923A0d1f4805463584c91b2E55d6c600A94E91": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "arb-nova:0x7626841cB6113412F9c88D3ADC720C9FAC88D9eD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb-nova:0x86a02dD71363c440b21F4c0E5B2Ad01Ffe1A7482": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2SurplusFee",
+          "field": "owner"
+        },
+        { "kind": "untypedReference", "caller": "L2BaseFee", "field": "owner" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2SecurityCouncilEmergency",
+          "field": "GnosisSafe_modules"
+        }
+      ]
+    },
+    "arb-nova:0x9fCB6F75D99029f28F6F4a1d277bae49c5CAC79f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb-nova:0xD9D66e55227c7558f0dB52adD059057Eb9bd90a3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2ERC20Gateway",
+          "field": "beaconProxyFactory"
+        }
+      ]
+    },
+    "arb-nova:0xada790b026097BfB36a5ed696859b97a96CEd92C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb-nova:0xbf544970E6BD77b21C6492C281AB60d0770451F4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2ArbitrumToken",
+          "field": "l2Gateway"
+        }
+      ]
+    },
+    "arb-nova:0xc232ee726E3C51B86778BB4dBe61C52cC07A60F3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2UpgradeExecutor",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "arb-nova:0xcF9bAb7e53DDe48A6DC4f286CB14e05298799257": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2GatewayRouter",
+          "field": "defaultGateway"
+        }
+      ]
+    },
+    "arb-nova:0xd31Ed16a8CeCe0A5070AC26024674eB680E3e639": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "BeaconProxyFactory",
+          "field": "beacon"
+        }
+      ]
+    },
+    "arb-nova:0xf58eA15B20983116c21b05c876cc8e6CDAe5C2b9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb-nova:0xf823C3cD3CeBE0a1fA952ba88Dc9EEf8e0Bf46AD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x1732BE6738117e9d22A84181AF68C8d09Cd4FF23": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xd3132d052C9045D7cB0236586C9E2276e654343D"]
+    },
+    "eth:0x211E1c4c7f1bF5351Ac850Ed10FD68CFfCF6c21b": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0x23122da8C581AA7E0d07A36Ff1f16F799650232f": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0x24Ca61c31C7f9Af3ab104dB6B9A444F28e9071e3": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x9de97C570c1214f6c0ba08c2321d6a5F20D85a47"]
+    },
+    "eth:0x304807A7ed6c1296df2128E6ff3836e477329CD2": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OspSoundnessGuard",
+          "field": "pe"
+        }
+      ]
+    },
+    "eth:0x35FBC5F03d86E88973B06Fb9C5a913D54AbdF731": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+        }
+      ]
+    },
+    "eth:0x3B0369CAD35d257793F51c28213a4Cf4001397AC": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x5B3E4404d05339D41A7E672BC912CBf511Cca294"]
+    },
+    "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+        }
+      ]
+    },
+    "eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x57004b440Cc4eb2FEd8c4d1865FaC907F9150C76": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941"]
+    },
+    "eth:0x658e8123722462F888b6fa01a7dbcEFe1D6DD709": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xDfB23DFE9De7dcC974467195C8B7D5cd21C9d7cB"]
+    },
+    "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x71D78dC7cCC0e037e12de1E50f5470903ce37148": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x8f6b82D007C0Ff4fd85fE84a5BFa89C00A4e6d2B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x97f63339374fCe157Aa8Ee27830172d2AF76A786": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xA2e996f0cb33575FA0E36e8f62fCd4a9b897aAd3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1DaiGateway",
+          "field": "l1Escrow"
+        }
+      ]
+    },
+    "eth:0xAd3a14Fc16751d9E7FCa2A99aF85bf4d135e878d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xB2535b988dcE19f9D71dfB22dB6da744aCac21bf": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xC1Ebd02f738644983b6C4B2d440b8e77DdE276Bd": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xC840838Bc438d73C16c2f8b22D2Ce3669963cD48": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xD4B80C3D7240325D18E645B49e6535A3Bf95cc58": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xE27d4Ed355e5273A3D4855c8e11BC4a8d3e39b87": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xC234E41AE2cb00311956Aa7109fC801ae8c80941"]
+    },
+    "eth:0xE4d0Ba69d082Fdf6f51b8fc8F92c19bF00B1a1B4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xE7E8cCC7c381809BDC4b213CE44016300707B7Bd": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xF32e5B5Ad94c0c0F83E0023b0AC48A93A8a2a428": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+        }
+      ]
+    },
+    "eth:0xa8f7DdEd54a726eB873E98bFF2C95ABF2d03e560": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xaB9596a0aaF28bc798c453434EC2DC0F8F0bF921": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+        }
+      ]
+    },
+    "eth:0xb31407BCf91d54AbFC0B7ef61bFc71b8b71F0678": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb85e18C8F552c823CdA4DCd9056213bDc970f9AE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xc4448b71118c9071Bcb9734A0EAc55D18A153949": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
+    },
+    "eth:0xd0FDA6925f502a3a94986dfe7C92FE19EBbD679B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xe0ba77e0E24de5369e3B268Ea79fDe716e2EC48b": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xFE66b18Ef1B943F8594A2710376Af4B01AcfA688",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0xF06E95eF589D9c38af242a8AAee8375f14023F85"]
         }
       ]
     }

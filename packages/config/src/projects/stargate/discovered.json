@@ -402,7 +402,11 @@
             ["eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0"]
           ]
         ],
-        "$upgradeCount": 4
+        "$upgradeCount": 4,
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3"
+        ]
       },
       "implementationNames": {
         "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": "OptimizedTransparentUpgradeableProxy",
@@ -446,7 +450,8 @@
         "lzToken": "eth:0x0000000000000000000000000000000000000000",
         "nativeToken": "eth:0x0000000000000000000000000000000000000000",
         "NIL_PAYLOAD_HASH": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478"
+        "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
+        "$bytecodeAddresses": ["eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"]
       },
       "fieldMeta": {
         "getRegisteredLibraries": {
@@ -479,7 +484,8 @@
           "major": "18446744073709551615",
           "minor": 255,
           "endpointVersion": 2
-        }
+        },
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862": "BlockedMessageLib"
@@ -532,7 +538,12 @@
         "token": "eth:0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 570145,
-        "tvl": 7299000000000000
+        "tvl": 7299000000000000,
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xD646CD9Dff77097b454a5a148BeaE6615e3bC2e2",
+          "eth:0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa"
+        ]
       },
       "implementationNames": {
         "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D": "StargatePool"
@@ -645,7 +656,8 @@
           "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
           "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c"
         ],
-        "preCrime": "eth:0x0000000000000000000000000000000000000000"
+        "preCrime": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "maxAssetId": {
@@ -681,7 +693,8 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "preCrime": "eth:0x0000000000000000000000000000000000000000",
-        "queueCapacity": 512
+        "queueCapacity": 512,
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "implementationNames": {
         "eth:0x6d6620eFa72948C5f68A3C8646d58C00d3f4A980": "TokenMessaging"
@@ -718,7 +731,8 @@
         ],
         "messageLibType": 2,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
-        "version": { "major": 10, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 10, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "implementationNames": {
         "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D": "ReadLib1002"
@@ -781,7 +795,11 @@
         "token": "eth:0x0000000000000000000000000000000000000000",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 74919848,
-        "tvl": "189958552000000000000"
+        "tvl": "189958552000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xfcb42A0e352a08AbD50b8EE68d01f581B6Dfd80A"
+        ]
       },
       "implementationNames": {
         "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931": "StargatePoolNative"
@@ -836,7 +854,12 @@
         "token": "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 0,
-        "tvl": 2000000
+        "tvl": 2000000,
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
+          "eth:0xBb363939D8B8C492c529c7c80D69fec4619e5d3a"
+        ]
       },
       "implementationNames": {
         "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c": "StargatePoolEURC"
@@ -896,7 +919,12 @@
         "token": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 312349296958,
-        "tvl": 1096819851760
+        "tvl": 1096819851760,
+        "$bytecodeAddresses": [
+          "eth:0x17BBC9BD51A52aAf4d2CC6652630DaF4fdB358F7",
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973": "StargatePoolMigratable"
@@ -988,7 +1016,8 @@
           "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D",
           "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c"
         ],
-        "preCrime": "eth:0x0000000000000000000000000000000000000000"
+        "preCrime": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "maxAssetId": {
@@ -1115,7 +1144,8 @@
         "messageLibType": 0,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
         "treasury": "eth:0x5ebB3f2feaA15271101a927869B3A56837e73056",
-        "version": { "major": 3, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 3, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "getExecutorConfig": {
@@ -1268,7 +1298,12 @@
         "token": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 305941831756,
-        "tvl": 2094440056576
+        "tvl": 2094440056576,
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x5DaAee9EF143faFF495B581e9863570e83F99d31",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7": "StargatePoolUSDC"
@@ -1303,7 +1338,8 @@
         },
         "messageLibType": 1,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
-        "version": { "major": 3, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 3, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "getUlnConfig": {
@@ -1367,7 +1403,12 @@
         "token": "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
         "treasuryFee": 5557,
-        "tvl": "305525000000000000"
+        "tvl": "305525000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
+          "eth:0xF14EEe033D8b00101aB147F87cB238a2d3E74940"
+        ]
       },
       "implementationNames": {
         "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3": "StargatePool"
@@ -3776,7 +3817,7 @@
     "ethereum": 26478002,
     "optimism": 159920066
   },
-  "permissionsConfigHash": "0x2b2b21238be971eb2df41761c92c231590089dba940e5d1670ce7a49fe7715c1",
+  "permissionsConfigHash": "0x183b46df9c6e02542046496da1e9328b38e2c02cb1b881b446650a2f5b64da9c",
   "permissions": {
     "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [
@@ -4137,6 +4178,475 @@
           "from": "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3",
           "description": "pause the pool and set deficit offsets (affects crosschain liquidity and fees).",
           "role": ".planner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "arb1:0x19cFCE47eD54a88614648DC3f19A5980097007dD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "arb1:0xA45B5130f36CDcA45667738e2a258AB09f4A5f7F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingArbitrum",
+          "field": "pools"
+        }
+      ]
+    },
+    "arb1:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingArbitrum",
+          "field": "pools"
+        }
+      ]
+    },
+    "base:0x27a16dc786820B16E5c9028b75B99F6f604b5d26": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingBase",
+          "field": "pools"
+        }
+      ]
+    },
+    "base:0x5634c4a5FEd09819E3c46D86A965Dd9447d86e47": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "base:0xdc181Bd607330aeeBEF6ea62e03e5e1Fb4B6F7C7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingBase",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0x1041D127b2d4BC700F0F563883bC689502606918": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePool",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolEURC",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolMigratable",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5"]
+    },
+    "eth:0x1a44076050125825900e736c501f859c50fE728c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePool",
+          "field": "endpoint"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "endpoint"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingEthereum",
+          "field": "endpoint"
+        },
+        { "kind": "bytecodeLiteral", "caller": "ReadLib1002" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "endpoint"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolEURC",
+          "field": "endpoint"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolMigratable",
+          "field": "endpoint"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "endpoint"
+        },
+        { "kind": "bytecodeLiteral", "caller": "SendUln302" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "endpoint"
+        },
+        { "kind": "bytecodeLiteral", "caller": "ReceiveUln302" }
+      ]
+    },
+    "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "blockedLibrary"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        }
+      ]
+    },
+    "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6b8aD17795d89B283e6D0362A87A403f3544bb9d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6d6620eFa72948C5f68A3C8646d58C00d3f4A980": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePool",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolEURC",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolMigratable",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        }
+      ]
+    },
+    "eth:0x77b2043768d28E9C9aB44E1aBfC95944bcE57931": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0x783129E4d7bA0Af0C896c239E57C06DF379aAE8c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0x933597a323Eb81cAe705C5bC29985172fd5A3973": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0x9b4D17b45d60B8173a5904b85a7bAaeC291E9173": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePool",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolEURC",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolMigratable",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "eth:0xBE634B030FEAaB661300667EaF82510a3a025413": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "delegatesCreditMessaging"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "delegatesTokenMessaging"
+        }
+      ]
+    },
+    "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "LayerZero Executor" }
+      ]
+    },
+    "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getSendLibrary"
+        }
+      ]
+    },
+    "eth:0xc026395860Db2d07ee33e05fE50ed7bD583189C7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessagingMintableBurnable",
+          "field": "pools"
+        }
+      ]
+    },
+    "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getReceiveLibrary"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        }
+      ]
+    },
+    "eth:0xcDafB1b2dB43f366E48e6F614b8DCCBFeeFEEcD3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CreditMessaging",
+          "field": "pools"
+        }
+      ]
+    },
+    "oeth:0xF1fCb4CBd57B67d683972A59B6a7b1e2E8Bf27E6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolUSDC",
+          "field": "getAddressConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StargatePoolNative",
+          "field": "getAddressConfig"
+        }
+      ]
+    },
+    "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingOptimism",
+          "field": "pools"
+        }
+      ]
+    },
+    "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenMessagingOptimism",
+          "field": "pools"
         }
       ]
     }

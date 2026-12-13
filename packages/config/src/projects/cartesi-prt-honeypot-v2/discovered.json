@@ -16,7 +16,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445519,
       "sinceBlock": 23741349,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ]
+      },
       "implementationNames": {
         "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9": "MiddleTournament"
       }
@@ -53,7 +59,14 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445555,
       "sinceBlock": 23741352,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$stateless": true,
+        "$bytecodeAddresses": [
+          "eth:0x31a7AE6095516f78a30a8991aee2881D429AfECF",
+          "eth:0x6288F737D7B18594b3092aEF13aB47071281A8b0"
+        ]
+      },
       "implementationNames": {
         "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6": "CartesiStateTransition"
       }
@@ -71,7 +84,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762446467,
       "sinceBlock": 23741427,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ]
+      },
       "implementationNames": {
         "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53": "TopTournament"
       },
@@ -93,7 +112,8 @@
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9"
-        }
+        },
+        "$bytecodeAddresses": ["eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9"]
       },
       "implementationNames": {
         "eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79": "MiddleTournamentFactory"
@@ -135,7 +155,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 339,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": "Proxy",
@@ -158,7 +180,8 @@
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962"
-        }
+        },
+        "$bytecodeAddresses": ["eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962"]
       },
       "implementationNames": {
         "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6": "BottomTournamentFactory"
@@ -186,7 +209,14 @@
           "_bottomFactory": "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6",
           "_tournamentParametersProvider": "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113",
           "_stateTransition": "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6"
-        }
+        },
+        "$bytecodeAddresses": [
+          "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6",
+          "eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79",
+          "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6",
+          "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113",
+          "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF"
+        ]
       },
       "implementationNames": {
         "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b": "MultiLevelTournamentFactory"
@@ -238,7 +268,8 @@
           "_level": 0,
           "_log2step": 44,
           "_height": 48
-        }
+        },
+        "$bytecodeAddresses": ["eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"]
       },
       "implementationNames": {
         "eth:0xA2835312696Afa86c969e40831857dbB1412627f": "TopTournament",
@@ -266,7 +297,8 @@
       "sinceBlock": 23726349,
       "values": {
         "$immutable": true,
-        "getInputBox": "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac"
+        "getInputBox": "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac",
+        "$bytecodeAddresses": ["eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac"]
       },
       "implementationNames": {
         "eth:0xACA6586A0Cf05bD831f2501E7B4aea550dA6562D": "ERC20Portal"
@@ -299,7 +331,8 @@
           "height": 48,
           "matchEffort": 2300,
           "maxAllowance": 50700
-        }
+        },
+        "$stateless": true
       },
       "fieldMeta": {
         "topTournamentParameters": {
@@ -328,7 +361,13 @@
       "deployerAddress": "eth:0x0e28A8f88C6266dF0FE274c15c1d4b27f8B373C0",
       "sinceTimestamp": 1762445471,
       "sinceBlock": 23741346,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ]
+      },
       "implementationNames": {
         "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962": "BottomTournament"
       }
@@ -363,7 +402,13 @@
         },
         "getDeploymentBlockNumber": 23751050,
         "getInputBox": "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac",
-        "getTournamentFactory": "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b"
+        "getTournamentFactory": "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b",
+        "$bytecodeAddresses": [
+          "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac",
+          "eth:0x486569676874206f7574206F6620626f756E6473",
+          "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b",
+          "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998"
+        ]
       },
       "implementationNames": {
         "eth:0xF0D8374F8446E87e013Ec1435C7245E05f439259": "DaveConsensus"
@@ -419,7 +464,8 @@
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"
-        }
+        },
+        "$bytecodeAddresses": ["eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53"]
       },
       "implementationNames": {
         "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF": "TopTournamentFactory"
@@ -828,7 +874,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26096908 },
-  "permissionsConfigHash": "0x07d318e1bcd3ea2d11b7db3c52963bd9f975e9aaca89f78a99fc789e955cb616",
+  "permissionsConfigHash": "0xf60945589d9b8060151743331e27a49254fc9f4c427e91ec0bee49493356c5c9",
   "permissions": {
     "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": {
       "receivedPermissions": [
@@ -837,6 +883,170 @@
           "from": "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998",
           "description": "withdraw the entire balance in the escrow.",
           "role": ".withdrawer"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0a88360f41D0f643ea63ade00c0A1a795395d2D9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MiddleTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x1b51e2992A2755Ba4D6F7094032DF91991a0Cfac": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20Portal",
+          "field": "getInputBox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DaveConsensus",
+          "field": "getInputBox"
+        }
+      ]
+    },
+    "eth:0x31EEaeC2A8d855B13B376b72C172F0c20A2910F6": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "MultiLevelTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x367Ff3c21E189645aaf17bDD41D4C186686CfE53": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "TopTournament_example" },
+        {
+          "kind": "untypedReference",
+          "caller": "TopTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x47c7f40841F842f7691cB9Fd6Cd63673B79dCe79": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MultiLevelTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x60247492F1538Ed4520e61aE41ca2A8447592Ff5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6ccb8955afFA2aE4A88a4fC30916b41074d1F2B6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MultiLevelTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0xA2835312696Afa86c969e40831857dbB1412627f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xACA6586A0Cf05bD831f2501E7B4aea550dA6562D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xF0D8374F8446E87e013Ec1435C7245E05f439259": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TopTournament_example",
+          "field": "tournamentArguments"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Application",
+          "field": "getOutputsMerkleRootValidator"
+        }
+      ]
+    },
+    "eth:0xa02997f69Dc5F1A727abE12ee36f87E28BBdEa6b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DaveConsensus",
+          "field": "getTournamentFactory"
+        }
+      ]
+    },
+    "eth:0xc8d8639C3ec8925A00d4F262299807DC632c3113": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "MultiLevelTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0xe6B4444d324E0B403c9C43C5d7c8B2C3d5d02962": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "BottomTournamentFactory",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0xfDDF68726a28e418fA0c2a52c3134904a8c3e998": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DaveConsensus",
+          "field": "getApplicationContract"
+        }
+      ]
+    },
+    "eth:0xfdF16a7D9143f5E3B7B056b761a7eF8Ce18dc6eF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MultiLevelTournamentFactory",
+          "field": "constructorArgs"
         }
       ]
     }

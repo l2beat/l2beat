@@ -541,7 +541,7 @@
     "wbeth/WrapTokenV3ETH": "0x49732aee04baa0e994a33265af990039b9b2e38aeff872b635d167a9a49c1b68"
   },
   "usedBlockNumbers": { "ethereum": 26140932 },
-  "permissionsConfigHash": "0x4d6a4316ed6e3de3f6f04524c793416970bd092fa74e8590b67c407245bd9232",
+  "permissionsConfigHash": "0xee72805c789b2549bbcc1c43b60db3b6c595038f7c2c7a6032caad06111defc6",
   "permissions": {
     "eth:0x099d699C07Bbc8eE6eB5703746063E04B2aA62A7": {
       "receivedPermissions": [
@@ -680,6 +680,31 @@
           "description": "mint wBETH to itself or to any address with no ETH backing, up to its minter allowance, and burn its own balance.",
           "role": ".minters"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x79973d557CD9dd87eb61E250cc2572c990e20196": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853"]
+    },
+    "eth:0x81720695e43A39C52557Ce6386feB3FAAC215f06": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa2E3356610840701BDf5611a53974510Ae27E2e1": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xA3eE6926edcce93BacF05F4222c243c4d9F6d853"]
+    },
+    "eth:0xb05a6449f383a1A43A172970858B97394FEcDAD6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

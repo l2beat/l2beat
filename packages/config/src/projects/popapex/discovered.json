@@ -1478,7 +1478,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 423632525 },
-  "permissionsConfigHash": "0xc22fc20eaf1c0b56e4f7824b36489c4dbf0fc5f17af73a749d216f2ab2dcae51",
+  "permissionsConfigHash": "0x456a36697af80375600e5909aaf4039d4dc8f2012040de7dc88469b4c88f1261",
   "permissions": {
     "arb1:0x026919DbCFab70a2A45775088C933331A7B25Ac6": {
       "receivedPermissions": [
@@ -1976,6 +1976,157 @@
           "from": "arb1:0x65AD139061B3f6DDb16170a07b925337ddf42407",
           "description": "Can propose new state roots (called nodes) and challenge state roots on the host chain.",
           "role": ".validators"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "arb1:0x074fFD20C6D8865752C997f4980Cf70F2a3Fbac6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Outbox", "field": "bridge" },
+        {
+          "kind": "untypedReference",
+          "caller": "SequencerInbox",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ChallengeManager",
+          "field": "bridge"
+        },
+        { "kind": "untypedReference", "caller": "Inbox", "field": "bridge" }
+      ]
+    },
+    "arb1:0x0cD85675897B7020d7121e63AB250d3F47ff3Ff2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" }
+      ]
+    },
+    "arb1:0x33c1514Bf90e202d242C299b37C60f908aa206D4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverHostIo"
+        }
+      ]
+    },
+    "arb1:0x3d0b021E1d2A8747411E3724d5165716B35448f3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb1:0x54E0923782b701044444De5d8c3A45aC890b0881": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "prover0"
+        }
+      ]
+    },
+    "arb1:0x65AD139061B3f6DDb16170a07b925337ddf42407": {
+      "verdict": "upgradeable",
+      "actors": ["arb1:0xF57362969fe0d5fcaeB8a3Cf2d185eF39A5b3BD6"]
+    },
+    "arb1:0x6c21303F5986180B1394d2C89f3e883890E2867b": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "arb1:0x79C2abE3eBA9dc119318FdAaA48118e1CDB53F56": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "UpgradeExecutor",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "arb1:0xC3874bE54E3f25BBC6B4fB582654fd9294f485a1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" }
+      ]
+    },
+    "arb1:0xCC6f49cff395c4d160C61112522700dcB007c41d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "getProxyAdmin"
+        }
+      ]
+    },
+    "arb1:0xD89d54007079071cBA859127318b9F34eeB78049": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "ChallengeManager",
+          "field": "osp"
+        }
+      ]
+    },
+    "arb1:0xE58a2dEb5718F9aAF2C1DdD0E366ED076D204cc4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverMath"
+        }
+      ]
+    },
+    "arb1:0xa58F38102579dAE7C584850780dDA55744f67DF1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ChallengeManager",
+          "field": "sequencerInbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "sequencerInbox"
+        }
+      ]
+    },
+    "arb1:0xaF57dD96a0c0E8757329D55C56De6eC50Aac73Ea": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" }
+      ]
+    },
+    "arb1:0xf8E5e5562c2c12d8690786f5C9FA65F20F6bD881": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverMem"
         }
       ]
     }

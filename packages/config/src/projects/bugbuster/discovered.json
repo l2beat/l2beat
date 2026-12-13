@@ -178,5 +178,55 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "optimism": 125928338 },
-  "permissionsConfigHash": "0xc1337bba1b5a8448650136079d47c38edcd344036151becf88e2f45ab9eb2383"
+  "permissionsConfigHash": "0x69c0bcbfdc883f444d057c88a225d93346f8abd3c268c1471103fae5be1d6fdc",
+  "mutability": {
+    "oeth:0x04395d494624D2B6e30C0dfDB74498a2839f805d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Authority",
+          "field": "getHistory"
+        }
+      ]
+    },
+    "oeth:0x3FF5C7383F614256053c3F6B86A47bA974937299": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x4246F5b1E52Fef1C52c96a9b1B679AE818d4fb35": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "History", "field": "owner" },
+        {
+          "kind": "untypedReference",
+          "caller": "BugBuster",
+          "field": "getConsensus"
+        }
+      ]
+    },
+    "oeth:0x59b22D57D4f067708AB0c00552767405926dc768": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20Portal",
+          "field": "getInputBox"
+        }
+      ]
+    },
+    "oeth:0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    }
+  }
 }

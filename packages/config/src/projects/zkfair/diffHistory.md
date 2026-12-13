@@ -1,10 +1,10 @@
-Generated with discovered.json: 0x170ab331cabf92f2f9667e44a3d02e142c5b6f04
+Generated with discovered.json: 0xf4cb0f7803912d7a13e1fae48ed3ce33be8d5a3a
 
-# Diff at Mon, 07 Dec 2026 10:12:30 GMT:
+# Diff at Sun, 13 Dec 2026 21:26:48 GMT:
 
 - id: a3b9e4be
-- author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1791789247
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@6bac0aec45e5c9becf8d39b72957a714c419afac block: 1791789247
 - current timestamp: 1791789247
 
 ## Description
@@ -22,6 +22,59 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+      values.$safeModuleGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ZKFairValidium (eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x6dfAF52259d494C29596F5Eb16573B105693E78f","eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","eth:0x769E285d2120472c3400A09684B82A842012F46d","eth:0x997CfB0838544f68E59f877EDc905001456F125b","eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"]
+    }
+```
+
+```diff
+    contract Timelock (eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5"]
++++ severity: MEDIUM
+      values.timelockAdminAC:
++        ["eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527"]
+      receivedPermissions:
+-        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"}]}]
+      directlyReceivedPermissions.0:
++        {"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdminAC"}
+      fieldMeta:
++        {"timelockAdminAC":{"severity":"MEDIUM"}}
+    }
+```
+
+```diff
+    contract GlobalExitRoot (eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861"]
+    }
+```
+
+```diff
+    EOA (eth:0x75575Dc1adD71eA794A52D83f836a13F7891C527) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x1CbC08bf0D48b18F9f97796c61352b192d1850A5","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x72abD6416Ea2d99ad30C86B90e7409Dc2d1ba40b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x997CfB0838544f68E59f877EDc905001456F125b","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]},{"permission":"upgrade","from":"eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861","role":"admin","via":[{"address":"eth:0xb57b9101dEc7dC1635B576fFf71F2f522C970EF3"},{"address":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400}]}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17","delay":86400,"role":".timelockAdminAC"}]
+      eoaWithUpgradePermissions:
++        true
     }
 ```
 
@@ -30,6 +83,8 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["bn254Add","bn254Mul","bn254Pairing"]
+      values.$stateless:
++        true
     }
 ```
 
@@ -38,20 +93,52 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+      values.$safeModuleGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract FeeHandlerRouter (eth:0x899b97352c91cC21384944350Ba8bf00fCAbCd53) [chainsafe/FeeHandlerRouter] {
+    +++ description: Routes bridge deposit fees to a configured fee handler for each token resource.
+      values.$bytecodeAddresses:
++        ["eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
     }
 ```
 
 ```diff
     contract ZKFairValidiumDAC (eth:0x997CfB0838544f68E59f877EDc905001456F125b) [N/A] {
     +++ description: Committee attesting that data for a given dataRoot has been published. The DAC Owner can update the member set at any time.
+      values.$adminProvenance:
++        "slot"
       values.$precompiles:
 +        ["ecrecover"]
     }
 ```
 
 ```diff
+    contract OldBridge (eth:0x9cb4706e20A18E59a48ffa7616d700A3891e1861) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract Bridge (eth:0xb10f60B4Ea978CA02aFBAC57fa84907e8439766e) [chainsafe/ERC20Handler] {
+    +++ description: Escrow holding ERC20 tokens and ETH for the configured bridge. Only that bridge can execute releases, withdraw funds or configure token mappings. Its own admin can set deposit limits.
+      values.$bytecodeAddresses:
++        ["eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
+    }
+```
+
+```diff
     contract TokenBridge (eth:0xB66bbf236CE102A1De692f2A034b9dB245986671) [chainsafe/Bridge] {
     +++ description: Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.
+      values.$bytecodeAddresses:
++        ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0xB66bbf236CE102A1De692f2A034b9dB245986671"]
       values.$precompilesIncomplete:
 +        true
     }
@@ -62,6 +149,10 @@ discovery. Values are for block 1791789247 (main branch discovery), not current.
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+      values.$safeModuleGuard:
++        "eth:0x0000000000000000000000000000000000000000"
     }
 ```
 

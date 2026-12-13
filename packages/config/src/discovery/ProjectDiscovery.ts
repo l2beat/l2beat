@@ -1,4 +1,5 @@
 import type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -728,6 +729,57 @@ export class ProjectDiscovery {
 
   getReachableEntries(): EntryParameters[] {
     return this.reachableEntries
+  }
+
+  getContractMutability(): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+    const result = new Map<ChainSpecificAddress, ContractMutabilityOutput>()
+    const baseDiscovery = this.discoveries[0]
+    if (baseDiscovery === undefined) {
+      return result
+    }
+
+    const modelledAgainst = baseDiscovery.modelledAgainst ?? {}
+    let fresh = baseDiscovery.mutability !== undefined
+    if (fresh) {
+      for (const refDiscovery of this.discoveries.slice(1)) {
+        const expected = modelledAgainst[refDiscovery.name]
+        if (
+          expected === undefined ||
+          expected !== refDiscovery.permissionsConfigHash
+        ) {
+          fresh = false
+          break
+        }
+      }
+    }
+
+    const persistedByLower = new Map<string, ContractMutabilityOutput>()
+    if (fresh && baseDiscovery.mutability) {
+      for (const [addr, mut] of Object.entries(baseDiscovery.mutability)) {
+        persistedByLower.set(addr.toLowerCase(), mut)
+      }
+    }
+
+    for (const entry of this.reachableEntries) {
+      if (entry.type !== 'Contract') continue
+      if (!fresh) {
+        result.set(entry.address, {
+          verdict: 'unknown',
+          reasons: [{ kind: 'staleAuthority' }],
+        })
+        continue
+      }
+      const persisted = persistedByLower.get(entry.address.toLowerCase())
+      result.set(
+        entry.address,
+        persisted ?? {
+          verdict: 'unknown',
+          reasons: [{ kind: 'missingMutabilityAnalysis' }],
+        },
+      )
+    }
+
+    return result
   }
 
   getPrefixedContracts(): {

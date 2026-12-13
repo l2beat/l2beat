@@ -25,7 +25,12 @@
         "MULTICALL_TYPEHASH": "0x8bc0c0cf848c4ed87fd79dd13bc882697157c33ae51240463630f848bc06cd18",
         "nonce": 0,
         "railgun": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-        "wBase": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "wBase": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9"
+        ]
       },
       "implementationNames": {
         "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963": "RelayAdapt7702"
@@ -53,7 +58,12 @@
         "MULTICALL_TYPEHASH": "0x8bc0c0cf848c4ed87fd79dd13bc882697157c33ae51240463630f848bc06cd18",
         "nonce": 0,
         "railgun": "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
-        "wBase": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "wBase": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9"
+        ]
       },
       "implementationNames": {
         "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e": "RelayAdapt7702"
@@ -80,7 +90,12 @@
         "startTime": 1669625000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 3,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+          "eth:0xaE8A17EB859E024cF6B541802B08932B2268dcEe"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -228,7 +243,12 @@
         "startTime": 1657800000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 1,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x5a02474A3083Bc969f20F92E7a8bd3824EC607f0",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -295,7 +315,12 @@
         "startTime": 1657800000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 1,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+          "eth:0xaE8A17EB859E024cF6B541802B08932B2268dcEe"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -507,7 +532,8 @@
           ]
         ],
         "$paused": true,
-        "$upgradeCount": 2
+        "$upgradeCount": 2,
+        "$bytecodeAddresses": ["eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"]
       },
       "fieldMeta": {
         "$admin": {
@@ -553,7 +579,12 @@
         "startTime": 1657800000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 1,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA4f2eA0a81179362558eBC1d2Bc817c9a0134ee3",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -794,7 +825,11 @@
         ],
         "VOTING_NAY_END_OFFSET": 518400,
         "VOTING_START_OFFSET": 172800,
-        "VOTING_YAY_END_OFFSET": 432000
+        "VOTING_YAY_END_OFFSET": 432000,
+        "$bytecodeAddresses": [
+          "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+          "eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20"
+        ]
       },
       "fieldMeta": {
         "proposalCount": {
@@ -872,7 +907,12 @@
         "startTime": 1669625000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 3,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA4f2eA0a81179362558eBC1d2Bc817c9a0134ee3",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -935,7 +975,8 @@
         "name": "Rail",
         "owner": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
         "symbol": "RAIL",
-        "totalSupply": "60000000000000000000000000"
+        "totalSupply": "60000000000000000000000000",
+        "$bytecodeAddresses": ["eth:0x897BD7Ffae52BFB0F841Fab69ce97a50F6a74BbB"]
       },
       "fieldMeta": {
         "owner": {
@@ -1130,7 +1171,12 @@
         "startTime": 1669625000,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "totalPayouts": 3,
-        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
+        "$bytecodeAddresses": [
+          "eth:0x5a02474A3083Bc969f20F92E7a8bd3824EC607f0",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40"
+        ]
       },
       "fieldMeta": {
         "treasury": {
@@ -1234,7 +1280,13 @@
         "treasury": "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40",
         "unshieldFee": 25,
         "verificationKeyChangeCount": 150,
-        "ZERO_VALUE": "0x0488f89b25bc7011eaf6a5edce71aeafb9fe706faa3c0a5cd9cbe868ae3b9ffc"
+        "ZERO_VALUE": "0x0488f89b25bc7011eaf6a5edce71aeafb9fe706faa3c0a5cd9cbe868ae3b9ffc",
+        "$bytecodeAddresses": [
+          "eth:0x02930B4b633baB729b6B0b93a2BB0b63632BA1d1",
+          "eth:0xCC29DBF69896278a0C6B886Ef8Cc30A56fA6164a",
+          "eth:0xF5fE83643dd42d408c19B938866fA441C6c52563",
+          "eth:0xafd3fC0396f793B35e433BBE0E1160329BF0ABD3"
+        ]
       },
       "fieldMeta": {
         "$admin": {
@@ -1806,7 +1858,7 @@
     "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x0ad4b020142c6516aa3fd10a1e068768851caebfa05399eafcf07058109f09cc",
+  "permissionsConfigHash": "0x816136df219b8e6a02f38b663c43aeb10ac3503bd5b48ecbbd60b6578badc35f",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [
@@ -2286,6 +2338,158 @@
           "role": ".transferRoleMembers"
         }
       ]
+    }
+  },
+  "mutability": {
+    "eth:0x05ae73c5925d843864ae6F261f3175De2ebCd963": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x1F74b4339990Db761bC0168F20D294A3a141497e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "criticalDelegatedPermissions"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "delegatedCallers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "delegatedPermissions"
+        }
+      ]
+    },
+    "eth:0x7673e2E62435D25EDBcb58fD0d88c4C95806b10F": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x859E0C1790b8a721F4943742603cDB685A73BA5D": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "criticalDelegatedPermissions"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "delegatedCallers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Delegator",
+          "field": "delegatedPermissions"
+        }
+      ]
+    },
+    "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
+    },
+    "eth:0xAc9f360Ae85469B27aEDdEaFC579Ef2d052aD405": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Voting",
+          "field": "DELEGATOR_CONTRACT"
+        }
+      ]
+    },
+    "eth:0xCA9A2894e814305fAfc2BA83a70B34295b1DdE9D": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xE8A8B458BcD1Ececc6b6b58F80929b29cCecFF40": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
+    },
+    "eth:0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Voting",
+          "field": "STAKING_CONTRACT"
+        }
+      ]
+    },
+    "eth:0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
+    },
+    "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC"]
+    },
+    "eth:0xa863262Bf5E97e8CFeC47a71402aC360C0983060": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xe76C6c83af64e4C60245D8C7dE953DF673a7A33D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Staking",
+          "field": "stakingToken"
+        }
+      ]
+    },
+    "eth:0xf5F9d74FbFd04801DFf83425ff6C2002f60B921A": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

@@ -3,5 +3,8 @@
   "displayName": "NitroValidator",
   "critical": true,
   "category": "core",
-  "description": "Validates AWS Nitro enclave attestations against the certificate chain verified by the CertManager."
+  "description": "Validates AWS Nitro enclave attestations against the certificate chain verified by the CertManager.",
+  "dependencies": {
+    "certManager": "fixed"
+  }
 }

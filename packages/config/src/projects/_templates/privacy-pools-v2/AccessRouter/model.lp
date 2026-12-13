@@ -1,0 +1,1 @@
+accessRouterUpgrader(@self, &upgraders).

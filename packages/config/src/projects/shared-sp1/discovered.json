@@ -74,7 +74,8 @@
             "verifier": "arb1:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A"
           }
         ],
-        "owner": "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"
+        "owner": "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878",
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "activeVerifiers": {
@@ -123,7 +124,11 @@
         "$immutable": true,
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
-        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352",
+        "$bytecodeAddresses": [
+          "arb1:0x4ebb326341EFa19b0361d9130cD47B26b7488dC6",
+          "arb1:0x6572726f722072616E646F6D2067656e206B7a67"
+        ]
       },
       "implementationNames": {
         "arb1:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": "SP1Verifier"
@@ -157,7 +162,10 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 15,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "arb1:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": []
       },
       "implementationNames": {
         "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": "GnosisSafeProxy",
@@ -235,7 +243,8 @@
             "verifier": "base:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A"
           }
         ],
-        "owner": "base:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"
+        "owner": "base:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878",
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "activeVerifiers": {
@@ -284,7 +293,11 @@
         "$immutable": true,
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
-        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352",
+        "$bytecodeAddresses": [
+          "base:0x4ebb326341EFa19b0361d9130cD47B26b7488dC6",
+          "base:0x6572726f722072616E646F6D2067656e206B7a67"
+        ]
       },
       "implementationNames": {
         "base:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": "SP1Verifier"
@@ -318,7 +331,10 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 15,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "base:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": []
       },
       "implementationNames": {
         "base:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": "GnosisSafeProxy",
@@ -502,7 +518,8 @@
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
         "VERSION": "v6.1.0",
-        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2": "SP1Verifier"
@@ -532,7 +549,12 @@
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
-        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352",
+        "$stateless": true,
+        "$bytecodeAddresses": [
+          "eth:0x4ebb326341EFa19b0361d9130cD47B26b7488dC6",
+          "eth:0x6572726f722072616E646F6D2067656e206B7a67"
+        ]
       },
       "implementationNames": {
         "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": "SP1Verifier"
@@ -567,7 +589,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 16,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": "GnosisSafeProxy",
@@ -871,7 +895,7 @@
     "base": 52500115,
     "ethereum": 26174851
   },
-  "permissionsConfigHash": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b",
+  "permissionsConfigHash": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5",
   "permissions": {
     "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [
@@ -906,6 +930,103 @@
           "from": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
           "description": "affect the liveness and safety of the gateway - can transfer ownership, add and freeze verifier routes.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "arb1:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb1:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unverifiedRemoveOrFreeze",
+          "caller": "SP1VerifierGatewayArb",
+          "field": "activeVerifiers",
+          "status": "live"
+        }
+      ]
+    },
+    "base:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unverifiedRemoveOrFreeze",
+          "caller": "SP1VerifierGatewayBase",
+          "field": "activeVerifiers",
+          "status": "live"
+        }
+      ]
+    },
+    "eth:0x397A5f7f3dBd538f23DE225B51f532c34448dA9B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unverifiedRemoveOrFreeze",
+          "caller": "SP1VerifierGatewayOlder",
+          "field": "activeVerifiers",
+          "status": "live"
+        }
+      ]
+    },
+    "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unverifiedRemoveOrFreeze",
+          "caller": "SP1VerifierGateway",
+          "field": "activeVerifiers",
+          "status": "live"
         }
       ]
     }

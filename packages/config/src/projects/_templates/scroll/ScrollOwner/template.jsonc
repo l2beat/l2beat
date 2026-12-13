@@ -59,6 +59,80 @@
         }
       ]
     },
+    "verifierUpdateTargets": {
+      "description": "Target contracts on which SECURITY_COUNCIL_NO_DELAY_ROLE is authorized to call updateVerifier(uint256,uint64,address).",
+      "copy": "accessControl",
+      "edit": [
+        "pipe",
+        ["get", "targets"],
+        ["to_entries"],
+        [
+          "filter",
+          [
+            "pipe",
+            ["get", 1],
+            ["to_entries"],
+            [
+              "filter",
+              [
+                "and",
+                ["=", ["get", 0], "updateVerifier(uint256,uint64,address)"],
+                [
+                  "!=",
+                  0,
+                  [
+                    "pipe",
+                    ["get", 1],
+                    ["filter", ["=", "SECURITY_COUNCIL_NO_DELAY_ROLE"]],
+                    ["length"]
+                  ]
+                ]
+              ]
+            ],
+            ["length"],
+            ["!=", 0]
+          ]
+        ],
+        ["map", ["get", 0]]
+      ]
+    },
+    "upgradeTargets": {
+      "description": "Target contracts on which SECURITY_COUNCIL_NO_DELAY_ROLE is authorized to call upgrade(address,address).",
+      "copy": "accessControl",
+      "edit": [
+        "pipe",
+        ["get", "targets"],
+        ["to_entries"],
+        [
+          "filter",
+          [
+            "pipe",
+            ["get", 1],
+            ["to_entries"],
+            [
+              "filter",
+              [
+                "and",
+                ["=", ["get", 0], "upgrade(address,address)"],
+                [
+                  "!=",
+                  0,
+                  [
+                    "pipe",
+                    ["get", 1],
+                    ["filter", ["=", "SECURITY_COUNCIL_NO_DELAY_ROLE"]],
+                    ["length"]
+                  ]
+                ]
+              ]
+            ],
+            ["length"],
+            ["!=", 0]
+          ]
+        ],
+        ["map", ["get", 0]]
+      ]
+    },
     "opsFast": {
       "severity": "MEDIUM",
       "copy": "accessControl",

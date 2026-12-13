@@ -269,5 +269,67 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 16154924 },
-  "permissionsConfigHash": "0x4145add9f09546a74cd0e84d83f387e13d0e16cdcae05ae6d71b87d4853b133f"
+  "permissionsConfigHash": "0x08f63ab73aad98995e734dc3e459ca2fb8c528ffde6cc0423bfa79d119653c10",
+  "mutability": {
+    "eth:0x070cB1270A4B2bA53c81CeF89d0FD584Ed4F430B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x0D4C1222f5e839a911e2053860e45F18921D72ac": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3Eed23eA148D356a72CA695DBCe2fceb40a32ce0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x48d7A6bbc428bca019A560cF3e8EA5364395Aad3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x649f37203c365DE759c8fc8CA35beBF5448F70Be": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EthVault",
+          "field": "depositVerifiers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EthVault",
+          "field": "getEffectiveDepositVerifier"
+        }
+      ]
+    },
+    "eth:0xD876aeb3a443FBC03B7349AAc115E9054563CD82": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Erc20Vault",
+          "field": "depositVerifiers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Erc20Vault",
+          "field": "getEffectiveDepositVerifier"
+        }
+      ]
+    }
+  }
 }

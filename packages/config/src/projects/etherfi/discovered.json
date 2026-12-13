@@ -90,7 +90,16 @@
         "stakingManagerContractAddress": "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
         "treasury": "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
         "whitelistBidAmount": 1000000000000000,
-        "whitelistEnabled": true
+        "whitelistEnabled": true,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
+          "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
+          "eth:0x3311c72A04D2779f4425c036dBC40d14fEc0162b",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xd5edf7730ABAd812247F6F54D7bd31a52554e35E"
+        ]
       },
       "implementationNames": {
         "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9": "UUPSProxy",
@@ -132,7 +141,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 8 (38%)",
         "nonce": 122,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA": "SafeProxy",
@@ -243,7 +254,22 @@
         "stakingManager": "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
         "STALE_REPORT_FINALIZATION_COOLDOWN": 7200,
         "staleOracleReportBlockWindow": 100800,
-        "withdrawRequestNft": "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c"
+        "withdrawRequestNft": "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9",
+          "eth:0x206D61784574686572466941646D696E3a207375",
+          "eth:0x2077726F6E672060726566426C6F636B46726f6d",
+          "eth:0x2077726F6E672060726566536C6F7446726f6d60",
+          "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA",
+          "eth:0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c",
+          "eth:0x841fA691AA6E30E97c817608F90111701a3D0Ac8",
+          "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F"
+        ]
       },
       "implementationNames": {
         "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705": "UUPSProxy",
@@ -332,7 +358,21 @@
         "rateLimiter": "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8",
         "rewardsCoordinator": "eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda",
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "STETH_REQUEST_WITHDRAWAL_LIMIT_ID": "0xf8372fe39c0d8925e57be67f85ee2988918cce0621718c981d23a0d193ce6378"
+        "STETH_REQUEST_WITHDRAWAL_LIMIT_ID": "0xf8372fe39c0d8925e57be67f85ee2988918cce0621718c981d23a0d193ce6378",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A",
+          "eth:0x51357a700B309637F109A897a6479A563D5AFb8E",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8",
+          "eth:0x7750d328b314EfFa365A0402CcfD489B80B0adda",
+          "eth:0x858646372CC42E1A627fcE94aa7A7033e7CF075A",
+          "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
+          "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F",
+          "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ]
       },
       "implementationNames": {
         "eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf": "UUPSProxy",
@@ -431,7 +471,13 @@
         "paused": false,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "slashingRegistrationDisabled": false,
-        "upgradableBeacon": "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9"
+        "upgradableBeacon": "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6f6C634300081C0033416464726573733A206C6f",
+          "eth:0xA4C83200e0c9a61296C63333F2Bd22559058852E"
+        ]
       },
       "implementationNames": {
         "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a": "UUPSProxy",
@@ -526,7 +572,17 @@
         "MAX_VALIDATOR_SIZE_WEI": "2048000000000000000000",
         "MIN_VALIDATOR_SIZE_WEI": "32000000000000000000",
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "VALIDATOR_PUBKEY_LENGTH": 48
+        "VALIDATOR_PUBKEY_LENGTH": 48,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x3c55986Cfee455E2533F4D29006634EcF9B7c03F",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6515B41BDcf83BE5543B88591BC0bC34d844c9c2",
+          "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F",
+          "eth:0xa98F0A109dDC86c4A1dB974256d106C4B237171A"
+        ]
       },
       "implementationNames": {
         "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d": "UUPSProxy",
@@ -593,7 +649,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
         "nonce": 852,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x2aCA71020De61bb532008049e1Bd41E451aE8AdC": "GnosisSafeProxy",
@@ -681,7 +739,9 @@
         ],
         "$precompilesIncomplete": true,
         "$upgradeCount": 12,
-        "owner": "eth:0xf8a86ea1Ac39EC529814c377Bd484387D395421e"
+        "owner": "eth:0xf8a86ea1Ac39EC529814c377Bd484387D395421e",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0x19C10a7E39D5457C4A3cB2c8909297D6020594d7"]
       },
       "implementationNames": {
         "eth:0x2ecd155405cA52a5ca0e552981fF44A8252FAb81": "UUPSProxy",
@@ -834,7 +894,22 @@
         "totalValueInLp": "143995847607592969318",
         "totalValueOutOfLp": "2278076282618219637385561",
         "validatorSizeWei": "1901000000000000000000",
-        "withdrawRequestNFT": "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c"
+        "withdrawRequestNFT": "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705",
+          "eth:0x17A16747D03006c9754548AC0d0afF48783A4a45",
+          "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
+          "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c",
+          "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F",
+          "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F",
+          "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0"
+        ]
       },
       "implementationNames": {
         "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216": "UUPSProxy",
@@ -899,7 +974,16 @@
         "pauseUntilDuration": 86400,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "totalActiveRequests": 0,
-        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x77b929bEFe793367712C0c28Ca8E857bf23A2296",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        ]
       },
       "implementationNames": {
         "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA": "UUPSProxy",
@@ -978,7 +1062,15 @@
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "symbol": "eETH",
         "totalShares": "2055590012529646579009420",
-        "totalSupply": "2278220278465827230354879"
+        "totalSupply": "2278220278465827230354879",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8",
+          "eth:0xd1901dD36CBf4a81386d0162DF2707f7dDb60527"
+        ]
       },
       "implementationNames": {
         "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2": "UUPSProxy",
@@ -1095,7 +1187,16 @@
           ["574424453903615159729", "548038576635359476204"]
         ],
         "topUpCooltimePeriod": 2419200,
-        "withdrawalLockBlocks": 3600
+        "withdrawalLockBlocks": 3600,
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xa9DbE5C7C8172ef83a30c143892E0010420e6307",
+          "eth:0xb49e4420eA6e35F98060Cd133842DbeA9c27e479"
+        ]
       },
       "implementationNames": {
         "eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000": "UUPSProxy",
@@ -1139,7 +1240,12 @@
         ],
         "$precompilesIncomplete": true,
         "$upgradeCount": 1,
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x5a765826700CF3a918eB713b3a7978e9333085Df",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        ]
       },
       "implementationNames": {
         "eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e": "UUPSProxy",
@@ -1185,7 +1291,12 @@
         "$upgradeCount": 1,
         "BLACKLIST_DURATION": 259200,
         "getImplementation": "eth:0xBC870C47c6eB10009A0720e76F166f104C124ecF",
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xBC870C47c6eB10009A0720e76F166f104C124ecF"
+        ]
       },
       "implementationNames": {
         "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18": "UUPSProxy",
@@ -1275,7 +1386,13 @@
         "reportPeriodSlot": 1280,
         "reportStartSlot": 7749600,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "slotForNextReport": 15670303
+        "slotForNextReport": 15670303,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0565c8Ea133fF27ba9D471330A52068a268A2b9e",
+          "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        ]
       },
       "implementationNames": {
         "eth:0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41": "UUPSProxy",
@@ -1336,7 +1453,12 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "revokeAdmin": "eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e",
         "SUPER_GUARDIAN_ROLE": "0xd79525443f4852b5f09ad4110de858f17068636090fc71aac61dd76a51bc2d1a",
-        "UPGRADE_TIMELOCK_ROLE": "0x5ba17a247620ef8426ae0fffc28eee4ee4b18eb3b8bcfa95664565c35371dfb5"
+        "UPGRADE_TIMELOCK_ROLE": "0x5ba17a247620ef8426ae0fffc28eee4ee4b18eb3b8bcfa95664565c35371dfb5",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x3B44A093b9736af765f98F3245998f63bc757970",
+          "eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e"
+        ]
       },
       "implementationNames": {
         "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9": "UUPSProxy",
@@ -1383,7 +1505,15 @@
         "eETH": "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
         "paused": false,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x4F9a642789a4F0254f5f02bdAC39664c174233b3",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x9Ea4D0Fd09B628E23B1998F2153e27E5261B1B67",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        ]
       },
       "implementationNames": {
         "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8": "UUPSProxy",
@@ -1443,7 +1573,14 @@
         },
         "pendingDefaultAdminDelay": { "newDelay": 0, "schedule": 0 },
         "token": "eth:0x8F08B70456eb22f6109F57b8fafE862ED28E6040",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x4c8A4521F2431b0aC003829ac4e6dBC4Ed97707d",
+          "eth:0x5E226B1De8b0F387d7C77f78CBa2571D2a1be511",
+          "eth:0x8F08B70456eb22f6109F57b8fafE862ED28E6040"
+        ]
       },
       "implementationNames": {
         "eth:0x6Db24Ee656843E3fE03eb8762a54D86186bA6B64": "UUPSProxy",
@@ -1474,7 +1611,14 @@
         "etherFiNodesManager": "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F",
         "getEigenPod": "eth:0x0000000000000000000000000000000000000000",
         "liquidityPool": "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
-        "WITHDRAWAL_REQUEST_PREDEPLOY": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002"
+        "WITHDRAWAL_REQUEST_PREDEPLOY": "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x39053D51B77DC0d36036Fc1fCc8Cb819df8Ef37A",
+          "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F",
+          "eth:0x91E677b07F7AF907ec9a428aafA9fc14a0d3A338",
+          "eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"
+        ]
       },
       "implementationNames": {
         "eth:0x73Df4a005332525fB0A0B2cf067352a9b706f233": "EtherFiNode"
@@ -1525,7 +1669,14 @@
         "getImplementation": "eth:0xCB9614b005F11F7781e92fF2B4a9AEBfAEB33E76",
         "liquidityPool": "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "treasury": "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA"
+        "treasury": "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xCB9614b005F11F7781e92fF2B4a9AEBfAEB33E76"
+        ]
       },
       "implementationNames": {
         "eth:0x73f7b1184B5cD361cC0f7654998953E2a251dd58": "UUPSProxy",
@@ -1617,7 +1768,15 @@
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "SHARE_UNIT": "1000000000000000000",
         "symbol": "WithdrawRequestNFT",
-        "tokenURI": []
+        "tokenURI": [],
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x41617D01362770ebAAC10311aB899FBc8a4E4A7E",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        ]
       },
       "implementationNames": {
         "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c": "UUPSProxy",
@@ -1694,7 +1853,14 @@
         "liquidityPool": "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
         "recipientAddress": "eth:0x4277a6d2313B1aE16D17099bfE5FEf3510C9aBe7",
         "rewardTokenAddress": "eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83",
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6BF6AcD4b22795080c719D987BAa8F4FCb1Ab3F8",
+          "eth:0xec53bF9167f50cDEB3Ae105f56099aaaB9061F83"
+        ]
       },
       "implementationNames": {
         "eth:0x89E45081437c959A827d2027135bC201Ab33a2C8": "UUPSProxy",
@@ -1838,7 +2004,15 @@
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "stakingManager": "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
         "UNRESTAKING_LIMIT_ID": "0x720837b54cbf988e535e1d4cd78ea8b86135f54e35e9bd90ec3979114c84f124",
-        "VALIDATOR_PUBKEY_LENGTH": 48
+        "VALIDATOR_PUBKEY_LENGTH": 48,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x020016Fa077515451975712595EB3e984907ad3b",
+          "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8",
+          "eth:0xbeaC0eeEeeeeEEeEeEEEEeeEEeEeeeEeeEEBEaC0"
+        ]
       },
       "implementationNames": {
         "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F": "UUPSProxy",
@@ -1896,7 +2070,13 @@
         "pausedUntil": 0,
         "PAUSER_UNTIL_COOLDOWN": 604800,
         "pauseUntilDuration": 172800,
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x9eb91bD087Ff6381E2497e54Fd796c6a166e6a8a",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x9A8c5046a290664Bf42D065d33512fe403484534": "UUPSProxy",
@@ -2025,7 +2205,20 @@
         "stalePriceWindow": 90000,
         "stEth_Eth_Pool": "eth:0xDC24316b9AE028F1497c275EB9192a3Ea0f67022",
         "stEthPriceFeed": "eth:0x86392dC19c0b719886221c78AB11eb8Cf5c52812",
-        "timeBoundCapRefreshInterval": 1800
+        "timeBoundCapRefreshInterval": 1800,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf",
+          "eth:0x263A74E56EB07C2A2A84FD510615a17b66e10E70",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x86392dC19c0b719886221c78AB11eb8Cf5c52812",
+          "eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1",
+          "eth:0xD789870beA40D056A4d26055d0bEFcC8755DA146",
+          "eth:0xDC24316b9AE028F1497c275EB9192a3Ea0f67022",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ]
       },
       "implementationNames": {
         "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F": "UUPSProxy",
@@ -2066,7 +2259,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 7 (43%)",
         "nonce": 150,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xA000244b4a36D57Ea1ECB39b5F02f255e4C8cd52": "SafeProxy",
@@ -2111,7 +2306,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 7 (29%)",
         "nonce": 0,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xA195D4A57C4802651F67fB56349e10a7adDADD82": "SafeProxy",
@@ -2199,7 +2396,15 @@
         "nextMintTokenId": 10001,
         "owner": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
         "requiredEapPointsPerEapDeposit": [0, 0, 5348, 7002],
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xD43D99Df3D42675ce126a7CfF8F7DfF037620851"
+        ]
       },
       "implementationNames": {
         "eth:0xb49e4420eA6e35F98060Cd133842DbeA9c27e479": "UUPSProxy",
@@ -2264,7 +2469,15 @@
         "SEND_AND_CALL": 2,
         "sharedDecimals": 6,
         "token": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
-        "UNPAUSER_ROLE": "0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a"
+        "UNPAUSER_ROLE": "0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xa9E9bBf04F95688D7fd82036f83544630E463CAc"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        ]
       },
       "implementationNames": {
         "eth:0xcd2eb13D6831d4602D80E5db9230A57596CDCA63": "TransparentUpgradeableProxy",
@@ -2364,7 +2577,15 @@
         "pauseUntilDuration": 28800,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
         "symbol": "weETH",
-        "totalSupply": "1991921965340088875572618"
+        "totalSupply": "1991921965340088875572618",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xA6Ca0607190d03CF16fe6F2865Cf40c3D160ccf3"
+        ]
       },
       "implementationNames": {
         "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee": "UUPSProxy",
@@ -2408,7 +2629,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 10 (60%)",
         "nonce": 185,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xcdd57D11476c22d265722F68390b036f3DA48c21": "GnosisSafeProxy",
@@ -2454,7 +2677,20 @@
         "stETH": "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
         "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
         "wETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-        "wstETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+        "wstETH": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "eth:0xE774E19f087523EA316fCCb4B156169153f18b9d",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ]
       },
       "implementationNames": {
         "eth:0xcfC6d9Bd7411962Bfe7145451A7EF71A24b6A7A2": "UUPSProxy",
@@ -2494,7 +2730,9 @@
         "$precompilesIncomplete": true,
         "$upgradeCount": 2,
         "getImplementation": "eth:0xd6E217bf5083e4AF4046979E926DC486BaFd1C6a",
-        "owner": "eth:0x2aCA71020De61bb532008049e1Bd41E451aE8AdC"
+        "owner": "eth:0x2aCA71020De61bb532008049e1Bd41E451aE8AdC",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0xd6E217bf5083e4AF4046979E926DC486BaFd1C6a"]
       },
       "implementationNames": {
         "eth:0xD0Ff8996DB4bDB46870b7E833b7532f484fEad1A": "UUPSProxy",
@@ -2536,7 +2774,13 @@
         "auctionManagerContractAddress": "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9",
         "getImplementation": "eth:0x2474d68d6E9f7Be77C9A343ce21DBE16F0743BD3",
         "paused": false,
-        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9",
+          "eth:0x2474d68d6E9f7Be77C9A343ce21DBE16F0743BD3",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9"
+        ]
       },
       "implementationNames": {
         "eth:0xd5edf7730ABAd812247F6F54D7bd31a52554e35E": "UUPSProxy",
@@ -2604,7 +2848,17 @@
         "owner": "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
         "pausedUntil": 1794245567,
         "PAUSER_UNTIL_COOLDOWN": 86400,
-        "pauseUntilDuration": 86400
+        "pauseUntilDuration": 86400,
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xDBf6bE120D4dc72f01534673a1223182D9F6261D"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed"
+        ]
       },
       "implementationNames": {
         "eth:0xD789870beA40D056A4d26055d0bEFcC8755DA146": "TransparentUpgradeableProxy",
@@ -2685,7 +2939,23 @@
         "stalePriceWindow": 90000,
         "stEthPriceFeed": "eth:0x86392dC19c0b719886221c78AB11eb8Cf5c52812",
         "treasury": "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
-        "weEth": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        "weEth": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA",
+          "eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf",
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x4F9a642789a4F0254f5f02bdAC39664c174233b3",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x5D53B303D62a7861f88650045b8D5DeB59dfb3Dc",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0x86392dC19c0b719886221c78AB11eb8Cf5c52812",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+        ]
       },
       "implementationNames": {
         "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0": "UUPSProxy",
@@ -2831,7 +3101,16 @@
         "PAUSER_UNTIL_COOLDOWN": 604800,
         "pauseUntilDuration": 86400,
         "roleRegistry": "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
-        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+        "weETH": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216",
+          "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+          "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18",
+          "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+          "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+          "eth:0xbe386B1Fb51ffAcAE0522a5dA099371cd4a2AAeA"
+        ]
       },
       "implementationNames": {
         "eth:0xFbfe6b9cEe0E555Bad7e2E7309EFFC75200cBE38": "UUPSProxy",
@@ -5474,7 +5753,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26430603 },
-  "permissionsConfigHash": "0x9497a454e9f3bedc1beca407a72d3cb189378eeb3c9621b63f5a3646b61b33de",
+  "permissionsConfigHash": "0x75c67d5012541141fa16e4ae2c1d9ba1f605ee007c27385197b3498e08045c22",
   "permissions": {
     "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a": {
       "directlyReceivedPermissions": [
@@ -5660,6 +5939,917 @@
           "permission": "upgrade",
           "from": "eth:0x2ecd155405cA52a5ca0e552981fF44A8252FAb81",
           "role": "admin"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x00000000219ab540356cBB839Cbe05303d7705Fa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "depositContractEth2"
+        }
+      ]
+    },
+    "eth:0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "auctionManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "auctionManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NodeOperatorManager",
+          "field": "auctionManagerContractAddress"
+        }
+      ]
+    },
+    "eth:0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "etherFiAdminContract"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiOracle",
+          "field": "etherFiAdmin"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawRequestNFT",
+          "field": "etherFiAdmin"
+        }
+      ]
+    },
+    "eth:0x0c83EAe1FE72c390A02E426572854931EefF93BA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuctionManager",
+          "field": "treasury"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "feeRecipient"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRewardsRouter",
+          "field": "treasury"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "treasury"
+        }
+      ]
+    },
+    "eth:0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Liquifier",
+          "field": "etherfiRestaker"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "etherFiRestaker"
+        }
+      ]
+    },
+    "eth:0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x25e821b7197B146F7713C3b89B6A4D83516B912d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuctionManager",
+          "field": "stakingManagerContractAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "stakingManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "stakingManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiNodesManager",
+          "field": "stakingManager"
+        }
+      ]
+    },
+    "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AvsOperatorManager",
+          "field": "upgradableBeacon"
+        }
+      ]
+    },
+    "eth:0x2aCA71020De61bb532008049e1Bd41E451aE8AdC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiOperationParameters",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0x2ecd155405cA52a5ca0e552981fF44A8252FAb81": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x308861A430be4cce5502d0A12724771Fc6DaF216": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRestaker",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PriorityWithdrawalQueue",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "eETH",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiNode",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRewardsRouter",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawRequestNFT",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RestakingRewardsRouter",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Liquifier",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipNFT",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "weETH",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "liquidityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WeETHWithdrawAdapter",
+          "field": "liquidityPool"
+        }
+      ]
+    },
+    "eth:0x35e7D6feF6f72aDd3c3e39dEc6d9CCc29e3345FA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "priorityWithdrawalQueue"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "priorityWithdrawalQueue"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "priorityWithdrawalQueue"
+        }
+      ]
+    },
+    "eth:0x35fA164735182de50811E8e2E824cFb9B6118ac2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "eETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PriorityWithdrawalQueue",
+          "field": "eETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "eETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRateLimiter",
+          "field": "eETH"
+        },
+        { "kind": "untypedReference", "caller": "weETH", "field": "eETH" },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "eETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "eEth"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WeETHWithdrawAdapter",
+          "field": "eETH"
+        }
+      ]
+    },
+    "eth:0x3c55986Cfee455E2533F4D29006634EcF9B7c03F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "etherFiNodeBeacon"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "getEtherFiNodeBeacon"
+        }
+      ]
+    },
+    "eth:0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "membershipManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipNFT",
+          "field": "membershipManager"
+        }
+      ]
+    },
+    "eth:0x4A84BA0b5e716b37C78D0F5094757205626C7C1e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RoleRegistry",
+          "field": "revokeAdmin"
+        }
+      ]
+    },
+    "eth:0x5585996E7cFE95f2D99e61168B8b35C66Ff99B18": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuctionManager",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PriorityWithdrawalQueue",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "eETH",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawRequestNFT",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Liquifier",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipNFT",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "weETH",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "blacklister"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WeETHWithdrawAdapter",
+          "field": "blacklister"
+        }
+      ]
+    },
+    "eth:0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "etherFiOracle"
+        }
+      ]
+    },
+    "eth:0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuctionManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRestaker",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AvsOperatorManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PriorityWithdrawalQueue",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "eETH",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RevokeAdmin",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Blacklister",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiOracle",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRateLimiter",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRewardsRouter",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawRequestNFT",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RestakingRewardsRouter",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiNodesManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CumulativeMerkleRewardsDistributor",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Liquifier",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipNFT",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "weETH",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NodeOperatorManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "roleRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WeETHWithdrawAdapter",
+          "field": "roleRegistry"
+        }
+      ]
+    },
+    "eth:0x6C7c54cfC2225fA985cD25F04d923B93c60a02F8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRestaker",
+          "field": "rateLimiter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "eETH",
+          "field": "rateLimiter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiNodesManager",
+          "field": "rateLimiter"
+        }
+      ]
+    },
+    "eth:0x6Db24Ee656843E3fE03eb8762a54D86186bA6B64": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x73Df4a005332525fB0A0B2cf067352a9b706f233": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "implementation"
+        },
+        {
+          "kind": "unverifiedFieldAuthority",
+          "caller": "UpgradeableBeacon",
+          "field": "implementation"
+        }
+      ]
+    },
+    "eth:0x73f7b1184B5cD361cC0f7654998953E2a251dd58": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "withdrawRequestNft"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "withdrawRequestNFT"
+        }
+      ]
+    },
+    "eth:0x8487c5F8550E3C3e7734Fe7DCF77DB2B72E4A848": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x89E45081437c959A827d2027135bC201Ab33a2C8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiAdmin",
+          "field": "etherFiNodesManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakingManager",
+          "field": "etherFiNodesManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "nodesManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiNode",
+          "field": "etherFiNodesManager"
+        }
+      ]
+    },
+    "eth:0x9A8c5046a290664Bf42D065d33512fe403484534": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9FFDF407cDe9a93c47611799DA23924Af3EF764F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRestaker",
+          "field": "liquifier"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "liquifier"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "liquifier"
+        }
+      ]
+    },
+    "eth:0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AvsOperatorManager",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RoleRegistry",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressProvider",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipNFT",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0xA000244b4a36D57Ea1ECB39b5F02f255e4C8cd52": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CumulativeMerkleDrop",
+          "field": "defaultAdmin"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CumulativeMerkleDrop",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0xA195D4A57C4802651F67fB56349e10a7adDADD82": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PriorityWithdrawalQueue",
+          "field": "weETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRateLimiter",
+          "field": "weETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositAdapter",
+          "field": "weETH"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRedemptionManager",
+          "field": "weEth"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WeETHWithdrawAdapter",
+          "field": "weETH"
+        }
+      ]
+    },
+    "eth:0xD0Ff8996DB4bDB46870b7E833b7532f484fEad1A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xD789870beA40D056A4d26055d0bEFcC8755DA146": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xcdd57D11476c22d265722F68390b036f3DA48c21"]
+    },
+    "eth:0xDBf6bE120D4dc72f01534673a1223182D9F6261D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "EtherfiL1SyncPoolETH" }
+      ]
+    },
+    "eth:0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherFiRestaker",
+          "field": "etherFiRedemptionManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LiquidityPool",
+          "field": "etherFiRedemptionManager"
+        }
+      ]
+    },
+    "eth:0xFbfe6b9cEe0E555Bad7e2E7309EFFC75200cBE38": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa9E9bBf04F95688D7fd82036f83544630E463CAc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "EtherfiOFTAdapterUpgradeable" }
+      ]
+    },
+    "eth:0xb49e4420eA6e35F98060Cd133842DbeA9c27e479": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MembershipManager",
+          "field": "membershipNFT"
+        }
+      ]
+    },
+    "eth:0xcD425f44758a08BaAB3C4908f3e3dE5776e45d7a": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xcd2eb13D6831d4602D80E5db9230A57596CDCA63": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xcdd57D11476c22d265722F68390b036f3DA48c21"]
+    },
+    "eth:0xcdd57D11476c22d265722F68390b036f3DA48c21": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xcfC6d9Bd7411962Bfe7145451A7EF71A24b6A7A2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xd5edf7730ABAd812247F6F54D7bd31a52554e35E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuctionManager",
+          "field": "nodeOperatorManager"
+        }
+      ]
+    },
+    "eth:0xf4718766a7fc8c81F788669B0985FAC03D064D29": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x29b1C223be35CCB6bfBd43154528cD0B881756e9",
+          "field": "implementation",
+          "operation": "overwrite",
+          "actors": ["eth:0xcdd57D11476c22d265722F68390b036f3DA48c21"]
         }
       ]
     }

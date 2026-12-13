@@ -26,6 +26,16 @@
         "method": "function roleHolderCount(uint256 role) view returns (uint256)",
         "indices": [0, 1, 2, 3]
       }
+    },
+    "proposers": {
+      "description": "Addresses holding PROPOSER_ROLE (role 1).",
+      "copy": "roleHolders",
+      "edit": ["get", 1]
+    },
+    "executors": {
+      "description": "Addresses holding EXECUTOR_ROLE (role 2).",
+      "copy": "roleHolders",
+      "edit": ["get", 2]
     }
   }
 }

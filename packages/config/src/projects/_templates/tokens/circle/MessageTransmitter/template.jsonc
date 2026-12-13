@@ -2,6 +2,10 @@
   "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Part of CCTP",
   "category": "non-critical",
+  "retirement": {
+    "kind": "migrate",
+    "reason": "Immutable CCTP v1 message transmitter verifying ECDSA attester signatures."
+  },
   "ignoreInWatchMode": ["nextAvailableNonce"],
   "fields": {
     "owner": {

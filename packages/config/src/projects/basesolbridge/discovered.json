@@ -25,7 +25,10 @@
         "name": "",
         "remoteToken": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "symbol": "",
-        "totalSupply": 0
+        "totalSupply": 0,
+        "$bytecodeAddresses": [
+          "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188"
+        ]
       },
       "implementationNames": {
         "base:0x0c39C78Dc31082187D8D7de9937bA46Ddba3c043": "CrossChainERC20"
@@ -70,7 +73,14 @@
         "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
         "paused": false,
         "REMOTE_BRIDGE": "0xf32983e871bc87d15a994f95f5f5054d98498c80cf09b3bafa91cb9507143b36",
-        "TWIN_BEACON": "base:0xb326c02150bb0De265Bb0eCeDA53531ab0163bf6"
+        "TWIN_BEACON": "base:0xb326c02150bb0De265Bb0eCeDA53531ab0163bf6",
+        "$adminProvenance": "ownerFallback",
+        "$proxyShellBytecodeAddresses": [],
+        "$bytecodeAddresses": [
+          "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
+          "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2",
+          "base:0xb326c02150bb0De265Bb0eCeDA53531ab0163bf6"
+        ]
       },
       "fieldMeta": {
         "guardians": { "description": "Accounts holding the guardian role." },
@@ -165,7 +175,8 @@
           "base:0xa379f170d6461365E720cAE4B6512Ec8657875c4",
           "base:0xbAB7077c1a5b2071A32554A14d2D688dCdA01b70"
         ],
-        "typeAndVersion": "SignerRegistry 1.0.0"
+        "typeAndVersion": "SignerRegistry 1.0.0",
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "getSigners": {
@@ -268,7 +279,8 @@
         "proposerRoleMembers": [
           "base:0xF9f0a7B42202fAE9F5c03610dd9eE4Cf48FCc3DA",
           "base:0xA68B757d60B5542F09A3123b72B96A03d07c50aB"
-        ]
+        ],
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "accessControl": {
@@ -351,7 +363,13 @@
         "MAX_PARTNER_VALIDATOR_THRESHOLD": 5,
         "nextNonce": 4886,
         "PARTNER_VALIDATORS": "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a",
-        "partnerValidatorThreshold": 3
+        "partnerValidatorThreshold": 3,
+        "$adminProvenance": "zero",
+        "$proxyShellBytecodeAddresses": [],
+        "$bytecodeAddresses": [
+          "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188",
+          "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a"
+        ]
       },
       "fieldMeta": {
         "nextNonce": {
@@ -392,7 +410,10 @@
       "sinceBlock": 38692776,
       "values": {
         "$immutable": true,
-        "BRIDGE": "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188"
+        "BRIDGE": "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188",
+        "$bytecodeAddresses": [
+          "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188"
+        ]
       },
       "implementationNames": {
         "base:0xb0887e4793d944Cf7bA674B3b3FA5C15900ddaA7": "Twin"
@@ -414,7 +435,8 @@
       "values": {
         "$immutable": true,
         "implementation": "base:0xb0887e4793d944Cf7bA674B3b3FA5C15900ddaA7",
-        "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
+        "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "implementation": { "severity": "HIGH" },
@@ -453,7 +475,12 @@
         "$implementation": "base:0x92Fc5119dC6a68eD161AFfBe59792AA04d8C375c",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
-        "BEACON": "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552"
+        "BEACON": "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552",
+        "$adminProvenance": "zero",
+        "$proxyShellBytecodeAddresses": [],
+        "$bytecodeAddresses": [
+          "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552"
+        ]
       },
       "implementationNames": {
         "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2": "CrossChainERC20Factory",
@@ -481,7 +508,8 @@
       "values": {
         "$immutable": true,
         "implementation": "base:0x0c39C78Dc31082187D8D7de9937bA46Ddba3c043",
-        "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2"
+        "owner": "base:0xa966054731540a48b28990b63Dcf4f33d8aE57B2",
+        "$bytecodeAddresses": []
       },
       "fieldMeta": {
         "implementation": { "severity": "HIGH" },
@@ -898,7 +926,7 @@
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
   "usedBlockNumbers": { "base": 65568271 },
-  "permissionsConfigHash": "0x324f82dd48efe10203f36024788f8d37fa80d8982912c0404d23659f3ad407c7",
+  "permissionsConfigHash": "0x0230b8c0f918d61a5b2fd216fda50a3d1d10661b2bcd2c66d84f564b9cc4bf7a",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {
       "receivedPermissions": [
@@ -1071,6 +1099,97 @@
           "from": "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B",
           "description": "attest messages passed from Solana to Base by co-signing message batches (2 of 2 signatures required, alongside 3 partner validator signatures). Attested messages are executable on the Bridge without further verification.",
           "role": ".baseValidators"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "base:0x0c39C78Dc31082187D8D7de9937bA46Ddba3c043": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "base:0x3eff766C76a1be2Ce1aCF2B69c78bCae257D5188": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CrossChainERC20",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BridgeValidator",
+          "field": "BRIDGE"
+        },
+        { "kind": "untypedReference", "caller": "Twin", "field": "BRIDGE" }
+      ]
+    },
+    "base:0x50Ea62F44f44C17d48390cc9fd235dac8E5e127a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "BridgeValidator",
+          "field": "PARTNER_VALIDATORS"
+        }
+      ]
+    },
+    "base:0x7B0328745A01634c32eFAf041d91432a075B308D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xAF24c1c24Ff3BF1e6D882518120fC25442d6794B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "BRIDGE_VALIDATOR"
+        }
+      ]
+    },
+    "base:0xDD56781d0509650f8C2981231B6C917f2d5d7dF2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "CROSS_CHAIN_ERC20_FACTORY"
+        }
+      ]
+    },
+    "base:0xb0887e4793d944Cf7bA674B3b3FA5C15900ddaA7": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "base:0xb326c02150bb0De265Bb0eCeDA53531ab0163bf6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "TWIN_BEACON"
+        }
+      ]
+    },
+    "base:0xdDc41fdA4B758728d07F4686DbE7D1C75C6b2552": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CrossChainERC20Factory",
+          "field": "BEACON"
         }
       ]
     }

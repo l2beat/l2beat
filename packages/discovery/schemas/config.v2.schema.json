@@ -714,7 +714,8 @@
                       },
                       "description": { "type": "string" },
                       "condition": { "type": "string" },
-                      "role": { "type": "string" }
+                      "role": { "type": "string" },
+                      "scope": { "enum": ["general", "scoped"] }
                     },
                     "required": ["type"]
                   }
@@ -792,6 +793,49 @@
               }
             ]
           },
+          "retirement": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "immediate" },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false,
+                "required": ["kind"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "settle" },
+                  "reason": { "type": "string" },
+                  "bound": { "type": "string" },
+                  "trigger": { "type": "string" },
+                  "standalone": { "type": "boolean" }
+                },
+                "additionalProperties": false,
+                "required": ["kind", "reason", "bound", "trigger"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "migrate" },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false,
+                "required": ["kind", "reason"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": { "const": "unknown" },
+                  "reason": { "type": "string" }
+                },
+                "additionalProperties": false,
+                "required": ["kind", "reason"]
+              }
+            ]
+          },
           "description": { "type": "string" },
           "references": {
             "type": "array",
@@ -802,6 +846,40 @@
                 "href": { "type": "string" }
               },
               "required": ["text", "href"]
+            }
+          },
+          "canOriginate": { "type": "boolean" },
+          "dependencies": {
+            "type": "object",
+            "propertyNames": { "type": "string" },
+            "additionalProperties": {
+              "anyOf": [
+                { "const": false },
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": { "const": "fixed" },
+                    "selectorPinned": { "type": "boolean" }
+                  },
+                  "additionalProperties": false,
+                  "required": ["kind"]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": { "const": "mutable" },
+                    "operation": { "enum": ["overwrite", "removeOrFreeze"] },
+                    "controlledBy": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    },
+                    "selectorPinned": { "type": "boolean" }
+                  },
+                  "additionalProperties": false,
+                  "required": ["kind", "controlledBy"]
+                }
+              ]
             }
           }
         }

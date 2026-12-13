@@ -1,6 +1,10 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "CCIP 2.0 verifier resolver. On source chains it selects a verifier implementation by destination chain; on destination chains it selects an implementation from the version tag prefixed to verifier results. This lets a stable CCV address route messages across verifier versions and remote chains.",
+  "dependencies": {
+    "getAllInboundImplementations": "owner",
+    "getAllOutboundImplementations": "owner"
+  },
   "fields": {
     "owner": {
       "permissions": [

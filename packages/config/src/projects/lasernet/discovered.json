@@ -51,7 +51,8 @@
         "ADMIN_ROLE": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "EXECUTOR_ROLE": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
-        "executors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        "executors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"],
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -123,7 +124,9 @@
         "rollup": "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783",
         "sequencerInbox": "eth:0x661b39a5EB200dFcbb436d98453BdBf88Da02AA1",
         "sequencerMessageCount": 20356,
-        "sequencerReportedSubMessageCount": 66592283
+        "sequencerReportedSubMessageCount": 66592283,
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x81be1Bf06cB9B23e8EEDa3145c3366A912DAD9D6"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -171,7 +174,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1744398023,
       "sinceBlock": 22247652,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0x29efff3EfE3E01A3F69011a054C33410edFc2283": "OneStepProverMemory"
       }
@@ -218,7 +221,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 11 (36%)",
         "nonce": 403,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": "GnosisSafeProxy",
@@ -330,7 +335,12 @@
         "setIsBatchPosterCount": 3,
         "totalDelayedMessagesRead": 533,
         "TREE_DAS_MESSAGE_HEADER_FLAG": "0x08",
-        "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20"
+        "ZERO_HEAVY_MESSAGE_HEADER_FLAG": "0x20",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x6F2E7F9B5Db5e4e9B5B1181D2Eb0e4972500C324",
+          "eth:0xB1F1A77AB63671a6355Fa5c8423f436118943411"
+        ]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -369,7 +379,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1744397915,
       "sinceBlock": 22247643,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0x7368F782E109518fD3914e8b315eE45E51C15835": "OneStepProver0"
       }
@@ -445,7 +455,15 @@
         "validatorAfkBlocks": 1125899906842624,
         "validatorWalletCreator": "eth:0x0A5eC2286bB15893d5b8f320aAbc823B2186BA09",
         "validatorWhitelistDisabled": false,
-        "wasmModuleRoot": "0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97"
+        "wasmModuleRoot": "0xc10cd7ec6acaf1c441a3f6bd0900ad20f15855ba775a96f1939118cbc629dc97",
+        "$bytecodeAddresses": [
+          "eth:0x0869E9c8c928ebe9082A690bE9A92A69a82A8869",
+          "eth:0x10D210525397D25117D393d517d0d2105391D151",
+          "eth:0x16aD566aaa05fe6977A033DE2472c05C84CAB724",
+          "eth:0x494E56414c49445f4245464F52455F5354415445",
+          "eth:0x4E4F5f46554E44535F544f5f5749544844524157",
+          "eth:0xA4892FFE3Deab25337D7D1A5b94b35dABa255451"
+        ]
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -623,7 +641,12 @@
         "getProxyAdmin": "eth:0xF815C4c8A671395dAF5706DCB917CfA60DE7B3f9",
         "maxDataSize": 117964,
         "paused": false,
-        "sequencerInbox": "eth:0x661b39a5EB200dFcbb436d98453BdBf88Da02AA1"
+        "sequencerInbox": "eth:0x661b39a5EB200dFcbb436d98453BdBf88Da02AA1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0xD210b64eD9D47Ef8Acf1A3284722FcC7Fc6A1f4e"
+        ]
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -680,7 +703,9 @@
         ],
         "$upgradeCount": 2,
         "bridge": "eth:0x1eeE9b9F024188E54930D2927d7a28e66E7649a7",
-        "rollup": "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783"
+        "rollup": "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x0d079b22B0B4083b9b0bDc62Bf1a4EAF4a95bDEe"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -732,7 +757,9 @@
         "NUM_BIGSTEP_LEVEL": 1,
         "oneStepProofEntry": "eth:0x91cB57F200Bd5F897E41C164425Ab4DB0991A64f",
         "stakeAmounts": [0, "100000000000000000", "100000000000000000"],
-        "stakeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "stakeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x05072652D73697A652063616E6e6f74206265203"]
       },
       "fieldMeta": {
         "excessStakeReceiver": { "severity": "HIGH" },
@@ -778,7 +805,7 @@
       "deployerAddress": "eth:0x10590a5c93E8695bDb134c22f04C4d5b50755DC4",
       "sinceTimestamp": 1744398143,
       "sinceBlock": 22247662,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0xD1D75248ed95450B793d80F9fb418C2eD4c5F5e4": "OneStepProverMath"
       }
@@ -823,7 +850,9 @@
         "l2ToL1Timestamp": 0,
         "l2ToL1WithdrawalAmount": 0,
         "OUTBOX_VERSION": 2,
-        "rollup": "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783"
+        "rollup": "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x17E0C5fE0dFF2AE4cfC9E96d9Ccd112DaF5c0386"]
       },
       "fieldMeta": {
         "rollup": { "severity": "HIGH" },
@@ -852,7 +881,8 @@
       "sinceBlock": 22247669,
       "values": {
         "$immutable": true,
-        "$precompiles": ["kzgPointEvaluation", "modexp"]
+        "$precompiles": ["kzgPointEvaluation", "modexp"],
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xDdaD5E59D056078A4E67a9d42e21Ce8057F22D60": "OneStepProverHostIo"
@@ -1599,7 +1629,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26538050 },
-  "permissionsConfigHash": "0x9604d9f97f21459d7c4cf810b376f40e7d5782c9441f57ed2a67ea1ad88a7267",
+  "permissionsConfigHash": "0x6e76033eab9f576fdb26dc15849f00320512b0d08d4f0c2fa8b595adee53b22d",
   "permissions": {
     "eth:0x0F8cF337D5A0A45e61559f6Ab1999FF8aA0eACD5": {
       "directlyReceivedPermissions": [
@@ -1850,6 +1880,103 @@
           "role": ".batchPosters"
         }
       ]
+    }
+  },
+  "mutability": {
+    "eth:0x0F8cF337D5A0A45e61559f6Ab1999FF8aA0eACD5": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0x1eeE9b9F024188E54930D2927d7a28e66E7649a7": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0x29efff3EfE3E01A3F69011a054C33410edFc2283": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        }
+      ]
+    },
+    "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x661b39a5EB200dFcbb436d98453BdBf88Da02AA1": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0x7368F782E109518fD3914e8b315eE45E51C15835": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        }
+      ]
+    },
+    "eth:0x769b70b6b1fA281ab5c99e9C5A284BE4117e4783": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0x91cB57F200Bd5F897E41C164425Ab4DB0991A64f": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        }
+      ]
+    },
+    "eth:0xD1D75248ed95450B793d80F9fb418C2eD4c5F5e4": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        }
+      ]
+    },
+    "eth:0xDb5abc57397530DddC1e33BC023F2ef73Db6A86A": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0xDdaD5E59D056078A4E67a9d42e21Ce8057F22D60": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B",
+          "field": "oneStepProofEntry",
+          "operation": "upgrade",
+          "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+        }
+      ]
+    },
+    "eth:0xF815C4c8A671395dAF5706DCB917CfA60DE7B3f9": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xa2809b5f031bf91d2408B3e2464774A28B0F4949": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0xb343522e5663E0cE1060dd50EF04b12820F84890": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
+    },
+    "eth:0xbB31B4eD64fFF7ee149a8c7F7FA3E6BF35E8363B": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
     }
   }
 }

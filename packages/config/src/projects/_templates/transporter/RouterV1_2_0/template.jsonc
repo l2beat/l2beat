@@ -4,6 +4,11 @@
   "canActIndependently": false,
   "ignoreMethods": ["getOffRamps"],
   "ignoreRelatives": ["getWrappedNative", "owner"],
+  "dependencies": {
+    "arbitrumOffRamps": "owner",
+    "getOffRamps": "owner",
+    "onRamps": "owner"
+  },
   "fields": {
     "onRamps": {
       "description": "All OnRamp registrations the Router knows about, keyed by destination chain name. Each maps to the OnRamp contract address that ccipSend() will delegate to for that destination. Replayed from OnRampSet events. Relatives are ignored here because a shared per-chain OnRamp can serve many destinations; individual ramp deployments must be tracked separately rather than crawled once per route.",

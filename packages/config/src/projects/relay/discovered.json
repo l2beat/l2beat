@@ -242,7 +242,7 @@
     "relay/RelayRouterV3": "0x049fbaf102429afdd380204496e7d58fc9629baef7742f72b31a8d94b111a21c"
   },
   "usedBlockNumbers": { "base": 49962920 },
-  "permissionsConfigHash": "0x5fdb84831a0c9e20361a3dc4fe3a16034591ef3300667b78556c6532a25e0026",
+  "permissionsConfigHash": "0x7d6feb51449077d7b743364335012889576a8d723e8ce3617eb8b06d56bf949f",
   "permissions": {
     "base:0x463cB782c8dd0a1887b77336DfF74D60F006F56E": {
       "receivedPermissions": [
@@ -282,6 +282,33 @@
           "description": "receive all user funds deposited through the RelayReceiver, with no onchain obligation to fill the associated orders.",
           "role": ".solver"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "base:0x4cD00E387622C35bDDB9b4c962C136462338BC31": {
+      "verdict": "immutable",
+      "blockedBy": ["base:0x4cD00E387622C35bDDB9b4c962C136462338BC31"]
+    },
+    "base:0xCcC88a9d1B4ED6b0EABA998850414b24f1c315bE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xa5F565650890fBA1824Ee0F21EbBbF660a179934": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

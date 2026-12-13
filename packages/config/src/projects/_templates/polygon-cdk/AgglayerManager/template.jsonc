@@ -25,6 +25,10 @@
     "totalVerifiedBatches"
   ],
   "ignoreRelatives": ["pol"],
+  "dependencies": {
+    "rollupTypes": "defaultAdminAC",
+    "rollupsDataV2": "defaultAdminAC"
+  },
   "fields": {
     "_HALT_AGGREGATION_TIMEOUT": {
       "handler": {

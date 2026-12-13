@@ -8,6 +8,13 @@
   ],
   "ignoreInWatchMode": ["tokensMapped"],
   "category": "core",
+  "dependencies": {
+    "getSlashingManagerAddress": {
+      "kind": "mutable",
+      "operation": "overwrite",
+      "controlledBy": ["governance"]
+    }
+  },
   "fields": {
     "tokensMapped": {
       "handler": {

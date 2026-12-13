@@ -1,6 +1,13 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "A beacon with an upgradeable implementation currently set as {{implementation}}. Beacon proxy contracts pointing to this beacon will all use its implementation.",
+  "dependencies": {
+    "implementation": {
+      "kind": "mutable",
+      "operation": "overwrite",
+      "controlledBy": ["owner"]
+    }
+  },
   "fields": {
     "implementation": {
       // a beacon implementation change upgrades the code of every proxy

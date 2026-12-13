@@ -24,7 +24,8 @@
         "DEPLOYMENT_TIME": 1762995131,
         "mintAvailable": "2070000000000000000000000000",
         "NOMINAL_ANNUAL_PERCENTAGE_CAP": "200000000000000000",
-        "owner": "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a"
+        "owner": "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a",
+        "$bytecodeAddresses": ["eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"]
       },
       "fieldMeta": {
         "ASSET": { "description": "AZTEC token minted by this issuer." },
@@ -70,7 +71,12 @@
         "QUORUM_SIZE": 600,
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "ROUND_SIZE": 1000,
-        "SIGNAL_TYPEHASH": "0xdec0bfc6a67146d790874e4994d7a4662b60c6400491f3d945793c73ea05ebb7"
+        "SIGNAL_TYPEHASH": "0xdec0bfc6a67146d790874e4994d7a4662b60c6400491f3d945793c73ea05ebb7",
+        "$bytecodeAddresses": [
+          "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f"
+        ]
       },
       "fieldMeta": {
         "getGovernance": {
@@ -143,7 +149,8 @@
         "isAllBeneficiariesAllowed": true,
         "proposalCount": 7,
         "totalPowerNow": "641644182238093417873412053",
-        "withdrawalCount": 6676
+        "withdrawalCount": 6676,
+        "$bytecodeAddresses": ["eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"]
       },
       "fieldMeta": {
         "ASSET": {
@@ -233,7 +240,11 @@
         "canonicalRollup": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "registryOwner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
-        "totalEarmarkedBalance": "794600000000000000000000"
+        "totalEarmarkedBalance": "794600000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ]
       },
       "fieldMeta": {
         "ASSET": {
@@ -278,7 +289,11 @@
         "getActivationTimestamp": 1795150800,
         "GOVERNANCE": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
         "markedProposalsCount": 0,
-        "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"
+        "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+        "$bytecodeAddresses": [
+          "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+          "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80"
+        ]
       },
       "fieldMeta": {
         "GOVERNANCE": {
@@ -318,7 +333,8 @@
         "getATP": "eth:0x000000000000000000000000000000000000dEaD",
         "getImplementation": "eth:0x0000000000000000000000000000000000000000",
         "proxiableUUID": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "$bytecodeAddresses": ["eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d"]
       },
       "implementationNames": {
         "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d": "BaseStaker"
@@ -377,7 +393,8 @@
         "owner": "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "AZTEC",
-        "totalSupply": "10350000000000000000000000000"
+        "totalSupply": "10350000000000000000000000000",
+        "$bytecodeAddresses": ["eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"]
       },
       "fieldMeta": {
         "owner": { "description": "Owner of the AZTEC token." },
@@ -415,7 +432,12 @@
         "getLatestRollup": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
         "proofOfPossessionGasLimit": 300000,
-        "totalSupply": "640212000000000000000000000"
+        "totalSupply": "640212000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x656F9140B9e2d3769D47b575512d46039dCab4D3",
+          "eth:0x9064Fb41156D300196d5Eb95E0B3c1f08eBc39a8",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        ]
       },
       "fieldMeta": {
         "proofOfPossessionGasLimit": {
@@ -488,7 +510,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "5 of 9 (56%)",
         "nonce": 6,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480": "SafeProxy",
@@ -1002,7 +1026,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26405657 },
-  "permissionsConfigHash": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53",
+  "permissionsConfigHash": "0xb06d2e221abf5905f3d87131b9bc013ec20e1ecba5f188bff07b67265d5da3f3",
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
       "directlyReceivedPermissions": [
@@ -1091,6 +1115,141 @@
           "from": "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80",
           "description": "add and resolve milestones, register staker implementations, set revoker roles, only decrease the execution and token unlock timestamps, and transfer or renounce ownership.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"]
+    },
+    "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "getGovernance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getGovernance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ProtocolTreasury",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GSE",
+          "field": "getGovernance"
+        }
+      ]
+    },
+    "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "REGISTRY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RewardDistributor",
+          "field": "REGISTRY"
+        }
+      ]
+    },
+    "eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getRewardDistributor"
+        }
+      ]
+    },
+    "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AztecTokenPositionRegistry_ProtocolTreasury",
+          "field": "getStakerImplementation"
+        }
+      ]
+    },
+    "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CoinIssuer",
+          "field": "ASSET"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Governance",
+          "field": "ASSET"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RewardDistributor",
+          "field": "ASSET"
+        },
+        { "kind": "untypedReference", "caller": "GSE", "field": "ASSET" }
+      ]
+    },
+    "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProtocolTreasury",
+          "field": "ATP_REGISTRY"
+        }
+      ]
+    },
+    "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "GSE"
         }
       ]
     }

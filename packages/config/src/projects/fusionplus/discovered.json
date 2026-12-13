@@ -25,7 +25,12 @@
           "owner": "eth:0x9ceef06f7042D6FF7F7F0EE4BbCa41E4B0989A0b"
         },
         "feeToken": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "owner": "eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a"
+        "owner": "eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ]
       },
       "fieldMeta": {
         "constructorArgs": {
@@ -82,7 +87,11 @@
         "FACTORY": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",
         "PROXY_BYTECODE_HASH": "0xecbf051d115fa5ccc1177d7a547bf60561f699139f67c74f72f5fd67efde9155",
         "RESCUE_DELAY": 691200,
-        "rescueDelayFmt": "8d"
+        "rescueDelayFmt": "8d",
+        "$bytecodeAddresses": [
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ]
       },
       "fieldMeta": {
         "FACTORY": {
@@ -134,7 +143,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 4 (75%)",
         "nonce": 35,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a": "GnosisSafeProxy",
@@ -169,7 +180,14 @@
         "ESCROW_SRC_IMPLEMENTATION": "eth:0xcD70bf33cFE59759851dB21c83ea47b6B83beF6A",
         "FEE_BANK": "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b",
         "feeToken": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "limitOrderProtocol": "eth:0x111111125421cA6dc452d289314280a0f8842A65"
+        "limitOrderProtocol": "eth:0x111111125421cA6dc452d289314280a0f8842A65",
+        "$bytecodeAddresses": [
+          "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b",
+          "eth:0x111111125421cA6dc452d289314280a0f8842A65",
+          "eth:0x9c3e06659f1c34F930cE97fCbce6e04ae88e535B",
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xcD70bf33cFE59759851dB21c83ea47b6B83beF6A"
+        ]
       },
       "fieldMeta": {
         "constructorArgs": {
@@ -339,7 +357,11 @@
         "FACTORY": "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A",
         "PROXY_BYTECODE_HASH": "0x94ceddb3ecb51b710deaccad4ebe7e21d64bc128c185721f55651bfa1e104e3a",
         "RESCUE_DELAY": 691200,
-        "rescueDelayFmt": "8d"
+        "rescueDelayFmt": "8d",
+        "$bytecodeAddresses": [
+          "eth:0xACCe550000159e70908C0499a1119D04e7039C28",
+          "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A"
+        ]
       },
       "fieldMeta": {
         "FACTORY": {
@@ -566,7 +588,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26385012 },
-  "permissionsConfigHash": "0xf776191904a655b09eba0a3445e8d622e0d2f9f186c49f07c7b1c6d5b2dfa049",
+  "permissionsConfigHash": "0x0ec6ccc0943db8bb9cd8e9c1a1cff4b09b854b31ef4bcaba879ebc884d22cd9c",
   "permissions": {
     "eth:0x89C8eeC57bD474816d407fe38354B8410B567Da3": {
       "receivedPermissions": [
@@ -585,6 +607,74 @@
           "from": "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b",
           "description": "collect fee-token credit consumed from resolver accounts, rescue arbitrary ERC20 or native-token balances (including funds backing unused resolver credit), and transfer ownership.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0AafA51a3F792e1fd2766c2E7cAb1E6710e94b3b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EscrowFactory",
+          "field": "FEE_BANK"
+        }
+      ]
+    },
+    "eth:0x9F8102b1bB05785BaD2874f2C7B1aaea4c6D976a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9c3e06659f1c34F930cE97fCbce6e04ae88e535B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EscrowFactory",
+          "field": "ESCROW_DST_IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0xACCe550000159e70908C0499a1119D04e7039C28": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xACCe550000159e70908C0499a1119D04e7039C28"]
+    },
+    "eth:0xa7bCb4EAc8964306F9e3764f67Db6A7af6DdF99A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "FeeBank", "field": "charger" },
+        {
+          "kind": "untypedReference",
+          "caller": "FeeBank",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EscrowDst",
+          "field": "FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EscrowSrc",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0xcD70bf33cFE59759851dB21c83ea47b6B83beF6A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EscrowFactory",
+          "field": "ESCROW_SRC_IMPLEMENTATION"
         }
       ]
     }

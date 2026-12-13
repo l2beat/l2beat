@@ -2675,7 +2675,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "arbitrum": 517185793, "ethereal": 5650112 },
-  "permissionsConfigHash": "0x5785b83baf4d0e79bf8b54116ba921766aae9a7e7c42258907cddac451c48f96",
+  "permissionsConfigHash": "0xc9dd7a633750a7371edca467511d9181fa38430eb5ef0ecc6573499f939c3921",
   "permissions": {
     "arb1:0x12473dC3cBefb64337B6c7A772F25f4d2d9b45c3": {
       "receivedPermissions": [
@@ -2914,6 +2914,386 @@
           "from": "ethereal:0xB3cDC82035C495c484C9fF11eD5f3Ff6d342e3cc",
           "description": "trusted off-chain operator that bundles user actions and submits them for on-chain execution, only role that can call the core state-transition function processActions in the Exchange contract.",
           "role": ".registeredSequencers"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "arb1:0x0E2480384E3703FDf84c7A0448658E8C7543b3a8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "sequencerInbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "sequencerInbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "sequencerInbox"
+        }
+      ]
+    },
+    "arb1:0x18Cc27B3a95a6FdEf9EAA391eff28F48F42fFe3F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverHostIo"
+        }
+      ]
+    },
+    "arb1:0x33Fbf4E75d54bBec0e432B6dc27bDEa0ca5DEdf9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20MigrationOutbox",
+          "field": "destination"
+        }
+      ]
+    },
+    "arb1:0x3515ad5D3D904Cb2731A7d6E5DB9f35D6CAFEB14": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "allowedOutboxList"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "outboxHistory"
+        }
+      ]
+    },
+    "arb1:0x574b121c469583c3a46cd88bBCC9Ac5c8C907d06": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "inbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "allowedDelayedInboxList"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "inboxHistory"
+        }
+      ]
+    },
+    "arb1:0x583F8BA007580c83EFB4B02C66694096cD5c56d1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverMem"
+        }
+      ]
+    },
+    "arb1:0x5D6bec85F093Eb49bD6913aCe7e9A081c41aed8F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "rollupEventInbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "allowedDelayedInboxList"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "inboxHistory"
+        }
+      ]
+    },
+    "arb1:0x61006c8566fac9a3315F646dA4624C00BbCF15E4": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "EdgeChallengeManager",
+          "field": "oneStepProofEntry"
+        }
+      ]
+    },
+    "arb1:0x75c070fe237817Bd027d402327069e9cd07De078": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SequencerInbox",
+          "field": "rollup"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupEventInbox",
+          "field": "rollup"
+        },
+        { "kind": "untypedReference", "caller": "Outbox", "field": "rollup" },
+        {
+          "kind": "untypedReference",
+          "caller": "EdgeChallengeManager",
+          "field": "assertionChain"
+        },
+        { "kind": "untypedReference", "caller": "Bridge", "field": "rollup" }
+      ]
+    },
+    "arb1:0x78B101eC9736c4Ab06b0833f01Fd4c011f7CA612": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "prover0"
+        }
+      ]
+    },
+    "arb1:0x79C2abE3eBA9dc119318FdAaA48118e1CDB53F56": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "UpgradeExecutor",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "arb1:0xA2A5DCA414e3AaBD48B9CA97426f7e3Fba967492": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "outbox"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "allowedOutboxList"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "outboxHistory"
+        }
+      ]
+    },
+    "arb1:0xA4444d9536595d35967206b86067a90aD053e1EF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "challengeManager"
+        }
+      ]
+    },
+    "arb1:0xB08Ca18499389ABfDF7b14b09BD2Bd4d56D7fbbb": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "OneStepProofEntry",
+          "field": "proverMath"
+        }
+      ]
+    },
+    "arb1:0xDde7f92D0f2225f5951564D387e158b9b57f95F3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "arb1:0xc1136ea5F91f82cb468Fc7650579A95605D9f5C2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "getProxyAdmin"
+        }
+      ]
+    },
+    "arb1:0xd86f5ad3fa5becbB07e565DbD4b70DBd817A43A8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SequencerInbox",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20MigrationOutbox",
+          "field": "bridge"
+        },
+        { "kind": "untypedReference", "caller": "Inbox", "field": "bridge" },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupEventInbox",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RollupProxy",
+          "field": "bridge"
+        },
+        { "kind": "untypedReference", "caller": "Outbox", "field": "bridge" }
+      ]
+    },
+    "ethereal:0x0f17d8468c49d6C80E4ee10Cc87a767085A4B9A8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
+        }
+      ]
+    },
+    "ethereal:0x14Fb412e1B692Cfc8C56ec285169e8bF27A7a351": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "ethereal:0x3F93bCc6201558aE2d7528a85575cF07679Bb50e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "ethereal:0x58a16791037dF85CCbc3A65DE5a8401Fd04C8aC8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "ethereal:0x638D6DaC0550f30f37aC5784260309Ac89302faA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
+        }
+      ]
+    },
+    "ethereal:0x719256070f9Ec31DFa8df58791FDB80602e431A4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
+        }
+      ]
+    },
+    "ethereal:0x80F981abC18A48CfdbDe5556F9B72e6a726F0FF3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "ethereal:0xACeA761c27A909d4D3895128EBe6370FDE2dF481": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "getExchangePythLazer"
+        }
+      ]
+    },
+    "ethereal:0xB3cDC82035C495c484C9fF11eD5f3Ff6d342e3cc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "ethereal:0xD540F47F214dC7D6D244E62A6aE7e06B586Ef44A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
+        }
+      ]
+    },
+    "ethereal:0xEB9a61e37A28828E84D97e1487D66b444800a280": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
+        }
+      ]
+    },
+    "ethereal:0xfC25F9d15cbfEe81d8238Eb2fD7D3f16a6b2f469": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeGateway",
+          "field": "registry"
         }
       ]
     }

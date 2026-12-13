@@ -58,7 +58,12 @@
         "UINT64_MAX": "18446744073709551615",
         "unstakeCoolDown": 604800,
         "voteTiming": 86400,
-        "votingToken": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828"
+        "votingToken": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+        "$bytecodeAddresses": [
+          "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+          "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3",
+          "eth:0x8B1631ab830d11531aE83725fDa4D86012eCCd77"
+        ]
       },
       "implementationNames": {
         "eth:0x004395edb43EFca9885CEdad51EC9fAf93Bd34ac": "VotingV2"
@@ -90,7 +95,12 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0xdC40a14d9abd6F410226f1E6de71aE03441ca506",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0x0000000000000000000000000000000000000000"
+        "usdcToken": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x3e2Ea9B92B7E48A52296fD261dc26fd995284631",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xdC40a14d9abd6F410226f1E6de71aE03441ca506"
+        ]
       },
       "implementationNames": {
         "eth:0x024F2fC31CBDD8de17194b1892c834f98Ef5169b": "Zora_Adapter"
@@ -123,7 +133,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x9CF951E3F74B644e621b36Ca9cea147a78D4c39f",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xC67A8c5f22b40274Ca7C4A56Db89569Ee2AD3FAb",
+          "eth:0xeb9bf100225c214Efc3E7C651ebbaDcF85177607"
+        ]
       },
       "implementationNames": {
         "eth:0x0c9d064523177dBB55CFE52b9D0c485FBFc35FD2": "OP_Adapter"
@@ -153,7 +170,13 @@
         "OFT_DST_EID": 30367,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 19,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0x0ec70777Ac388774041dD5A1778Cdf3AF3134D2B": "Universal_Adapter"
@@ -185,7 +208,12 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x592C1299e0F8331D81A28C0FC7352Da24eDB444a",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0x0000000000000000000000000000000000000000"
+        "usdcToken": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x592C1299e0F8331D81A28C0FC7352Da24eDB444a",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xc473ca7E02af24c129c2eEf51F2aDf0411c1Df69"
+        ]
       },
       "implementationNames": {
         "eth:0x188F8C95B7cfB7993B53a4F643efa687916f73fA": "Redstone_Adapter"
@@ -207,7 +235,8 @@
       "sinceBlock": 22368469,
       "values": {
         "$immutable": true,
-        "hubPool": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda"
+        "hubPool": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda",
+        "$bytecodeAddresses": ["eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda"]
       },
       "implementationNames": {
         "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61": "HubPoolStore"
@@ -237,7 +266,13 @@
         "OFT_DST_EID": 30106,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 1,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0x1af659333172DC502bD71Cf5b889521C97751838": "Universal_Adapter"
@@ -277,7 +312,12 @@
         "L1_SCROLL_MESSENGER": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
         "L2_GAS_PRICE_ORACLE": "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
         "L2_MESSAGE_RELAY_GAS_LIMIT": 2000000,
-        "L2_TOKEN_RELAY_GAS_LIMIT": 250000
+        "L2_TOKEN_RELAY_GAS_LIMIT": 250000,
+        "$bytecodeAddresses": [
+          "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
+          "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
+          "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6"
+        ]
       },
       "implementationNames": {
         "eth:0x2DA799c2223c6ffB595e578903AE6b95839160d8": "Scroll_Adapter"
@@ -306,7 +346,12 @@
         "l1StandardBridge": "eth:0xdc1664458d2f0B6090bEa60A8793A4E66c2F1c00",
         "l1Weth": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "l2GasLimit": 2000000,
-        "messenger": "eth:0x6D4528d192dB72E282265D6092F4B872f9Dff69e"
+        "messenger": "eth:0x6D4528d192dB72E282265D6092F4B872f9Dff69e",
+        "$bytecodeAddresses": [
+          "eth:0x6D4528d192dB72E282265D6092F4B872f9Dff69e",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xdc1664458d2f0B6090bEa60A8793A4E66c2F1c00"
+        ]
       },
       "implementationNames": {
         "eth:0x33B0Ec794c15D6Cc705818E70d4CaCe7bCfB5Af3": "Boba_Adapter"
@@ -343,7 +388,18 @@
         "recipientCircleDomainId": 2,
         "SNX": "eth:0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F",
         "SNX_OPTIMISM_BRIDGE": "eth:0x39Ea01a0298C315d149a490E34B59Dbf2EC7e48F",
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x10E6593CDda8c58a1d0f14C5164B376352a55f2F",
+          "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x39Ea01a0298C315d149a490E34B59Dbf2EC7e48F",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x99C9fc46f92E8a1c0deC1b1747d010903E884bE1",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x3562e309C6C79626E5F0Cf746FB5Bf4f6b8EebE5": "Optimism_Adapter"
@@ -682,7 +738,12 @@
         "OFT_DST_EID": 30410,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0x4577980eBFCC6fC8ff516aC06dA9e729c40cA57c": "Universal_Adapter"
@@ -725,7 +786,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 4,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x4c45F70B1d9a7A6D1984daccAd74D0E973B73F01": "SafeProxy",
@@ -754,7 +817,12 @@
         "getCurrentTime": 1794568151,
         "governor": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
         "owner": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
-        "token": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828"
+        "token": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+        "$bytecodeAddresses": [
+          "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+          "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3",
+          "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8"
+        ]
       },
       "implementationNames": {
         "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC": "ProposerV2"
@@ -817,7 +885,18 @@
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 7,
         "ROOT_CHAIN_MANAGER": "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77",
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x401F6c983eA34274ec46f84D70b31C151321188b",
+          "eth:0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xA0c68C638235ee32657e8f720a23ceC1bFc77C77",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xfe5e5D361b2ad62c541bAb87C45a0B9B018389a2"
+        ]
       },
       "implementationNames": {
         "eth:0x537abE038C223066B50312474409924487D2E655": "Polygon_Adapter"
@@ -851,7 +930,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x69d3Cf86B2Bf1a9e99875B7e2D9B6a84426c171f",
         "recipientCircleDomainId": 21,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x69d3Cf86B2Bf1a9e99875B7e2D9B6a84426c171f",
+          "eth:0x88FF1e5b602916615391F55854588EFcBB7663f0",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x545E43B6eC2f9a44CAa531298699Ff05958670B5": "OP_Adapter"
@@ -914,7 +1000,14 @@
         "L1_TOKEN_BRIDGE": "eth:0x051F1D88f0aF5763fB888eC4378b4D8B29ea3319",
         "L1_WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "recipientCircleDomainId": 11,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x051F1D88f0aF5763fB888eC4378b4D8B29ea3319",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xd19d4B5d358258f05D7B411E21A1460D11B0876F"
+        ]
       },
       "implementationNames": {
         "eth:0x5A44A32c13e2C43416bFDE5dDF5DCb3880c42787": "Linea_Adapter"
@@ -1029,7 +1122,13 @@
         "UPDATE_BYTES32_DEPOSIT_DETAILS_HASH": "0x8d1994e2bbbd77564cdca06dd819e7ee2a5efa06c80dcb59a4a7b6e39edc538f",
         "V5_MAGIC_PREFIX": "0x89ae4bc75915265a3f10e926c3894a29534f1d6362ee8959cb0e5be00f3527fd",
         "withdrawalRecipient": "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda",
-        "wrappedNativeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "wrappedNativeToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x456Ac26E5ec083EE9889eBa0d1a0A582502B8e84",
+          "eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": { "crossDomainAdmin": { "severity": "HIGH" } },
       "implementationNames": {
@@ -1072,7 +1171,16 @@
         "L2_REFUND_ADDRESS": "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
         "recipientCircleDomainId": 4294967295,
         "USDC_SHARED_BRIDGE": "eth:0xf553E6D903AA43420ED7e3bc2313bE9286A8F987",
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
+          "eth:0x0d57392895Db5aF3280e9223323e20F3951E81B1",
+          "eth:0x1ff1dC3cB9eeDbC6Eb2d99C03b30A05cA625fB5a",
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xf553E6D903AA43420ED7e3bc2313bE9286A8F987"
+        ]
       },
       "implementationNames": {
         "eth:0x5e0B7e20a77BDf11812837D30F1326068Bcf24Cf": "ZkStack_CustomGasToken_Adapter"
@@ -1102,7 +1210,12 @@
         "OFT_DST_EID": 30102,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0x6f1C9d3bcDF51316E7b515a62C02F601500b084b": "Universal_Adapter"
@@ -1141,7 +1254,14 @@
         "recipientCircleDomainId": 4294967295,
         "RELAY_MESSAGE_L2_GAS_LIMIT": 2000000,
         "RELAY_TOKENS_L2_GAS_LIMIT": 300000,
-        "usdcToken": "eth:0x0000000000000000000000000000000000000000"
+        "usdcToken": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
+          "eth:0x0d57392895Db5aF3280e9223323e20F3951E81B1",
+          "eth:0x56D8EC76a421063e1907503aDd3794c395256AEb",
+          "eth:0xdD0ae774F7E300CdAA4EA371cD55169665Ee6AFe",
+          "eth:0xeBb17f398ed30d02F2e8733e7c1e5cf566e17812"
+        ]
       },
       "implementationNames": {
         "eth:0x6F4083304C2cA99B077ACE06a5DcF670615915Af": "Arbitrum_CustomGasToken_Adapter"
@@ -1179,7 +1299,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x866E82a600A1414e583f7F13623F1aC5d58b0Afa",
         "recipientCircleDomainId": 6,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x3154Cf16ccdb4C6d922629664174b904d80F2C35",
+          "eth:0x866E82a600A1414e583f7F13623F1aC5d58b0Afa",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x799BDC55d91864b14B2eD63A34DeF5d502AA897f": "Base_Adapter"
@@ -1212,7 +1339,8 @@
         ],
         "numProposals": 218,
         "owner": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
-        "proposer": "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC"
+        "proposer": "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC",
+        "$bytecodeAddresses": ["eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3"]
       },
       "implementationNames": {
         "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8": "GovernorV2"
@@ -1249,7 +1377,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 1056,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x8180D59b7175d4064bDFA8138A58e9baBFFdA44a": "Proxy",
@@ -1306,7 +1436,8 @@
         "ZodiacModule_avatar": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
         "ZodiacModule_guard": "eth:0x0000000000000000000000000000000000000000",
         "ZodiacModule_modules": [],
-        "ZodiacModule_target": "eth:0xB524735356985D2f267FA010D681f061DfF03715"
+        "ZodiacModule_target": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
+        "$bytecodeAddresses": ["eth:0x28CeBFE94a03DbCA9d17143e9d2Bd1155DC26D5d"]
       },
       "fieldMeta": {
         "rules": {
@@ -1346,7 +1477,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x9A3D64E386C18Cb1d6d5179a9596A4B5736e98A6",
         "recipientCircleDomainId": 10,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA",
+          "eth:0x9A3D64E386C18Cb1d6d5179a9596A4B5736e98A6",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x8956eFa31572E1d7ed5c8e36772F214A57DFA0D1": "DoctorWho_Adapter"
@@ -1379,7 +1517,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0xf931a81D18B1766d15695ffc7c1920a62b7e710a",
         "recipientCircleDomainId": 14,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x470458C91978D2d929704489Ad730DC3E3001113",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xf931a81D18B1766d15695ffc7c1920a62b7e710a"
+        ]
       },
       "implementationNames": {
         "eth:0x8bbdD67102D743b8533c1277a4ffdA04Dea158D1": "WorldChain_Adapter"
@@ -1411,7 +1556,11 @@
         "minimumWaitTime": 864000,
         "owner": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
         "quorum": "5000000000000000000000000",
-        "token": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828"
+        "token": "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+        "$bytecodeAddresses": [
+          "eth:0x04Fa0d235C4abf4BcF4787aF4CF447DE572eF828",
+          "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8"
+        ]
       },
       "implementationNames": {
         "eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748": "EmergencyProposer"
@@ -1477,7 +1626,12 @@
         "multicall3": "eth:0xcA11bde05977b3631167028862bE2a173976CA11",
         "owner": "eth:0x4c45F70B1d9a7A6D1984daccAd74D0E973B73F01",
         "permit2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x64cFa63aCd51ab86fF1F4f2ADb3C8dA1D7D42aB0",
+          "eth:0xcA11bde05977b3631167028862bE2a173976CA11"
+        ]
       },
       "implementationNames": {
         "eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707": "ERC1967Proxy",
@@ -1501,7 +1655,8 @@
       "values": {
         "$immutable": true,
         "baseSlashAmount": 1000000000000000,
-        "governanceSlashAmount": 0
+        "governanceSlashAmount": 0,
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x9a406ba5a99983250Fd663947b3c968D387ce5cd": "FixedSlashSlashingLibrary"
@@ -1540,7 +1695,14 @@
         "SOLANA_SPOKE_POOL_BYTES32": "0xb7664086de37ee70821c10445b162f2c7ec8795bd0800c1462949e2328d1dd5a",
         "SOLANA_SPOKE_POOL_USDC_VAULT": "0xf5d9ddc2b5d994277e15ea380117a3f8ef04ce1e37e2c678c3be4d11b2a5d034",
         "SOLANA_USDC_ADDRESS": "eth:0xaBc97431B1Bbe4C2D2f6E0E47ca60203452f5d61",
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x0a992d191DEeC32aFe36203Ad87D7d289a738F81",
+          "eth:0x5b162F2c7EC8795BD0800C1462949E2328D1DD5a",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xBd3fa81B58Ba92a82136038B25aDec7066af3155",
+          "eth:0xaBc97431B1Bbe4C2D2f6E0E47ca60203452f5d61"
+        ]
       },
       "implementationNames": {
         "eth:0x9F788694934fD2Ed34D5340B9a76EB34f2bFD7B3": "Solana_Adapter"
@@ -1570,7 +1732,12 @@
         "OFT_DST_EID": 0,
         "OFT_FEE_CAP": 0,
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xA1da1A70cc9F27F4aEDff1d515B1a0C47fb6c3Db": "Universal_Adapter"
@@ -1602,7 +1769,13 @@
         "L1_WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "L2_GAS_LIMIT": 2000000,
         "L2_REFUND_ADDRESS": "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
-        "SHARED_BRIDGE": "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56"
+        "SHARED_BRIDGE": "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56",
+        "$bytecodeAddresses": [
+          "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+          "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0xA374585E6062517Ee367ee5044946A6fBe17724f": "ZkStack_Adapter"
@@ -1632,7 +1805,12 @@
         "OFT_DST_EID": 30383,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xb47fD69FE25878F4E43aAF2F9ad7D0A3A0B22363": "Universal_Adapter"
@@ -1672,7 +1850,9 @@
         ],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 495,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xB524735356985D2f267FA010D681f061DfF03715": "GnosisSafeProxy",
@@ -1703,7 +1883,12 @@
         "OFT_DST_EID": 0,
         "OFT_FEE_CAP": 0,
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xbc5E82035e2C8d4B335Ccb751D6BF47e44Dec678": "Universal_Adapter"
@@ -1745,7 +1930,16 @@
         "recipientCircleDomainId": 3,
         "RELAY_MESSAGE_L2_GAS_LIMIT": 2000000,
         "RELAY_TOKENS_L2_GAS_LIMIT": 300000,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x07aE8551Be970cB1cCa11Dd7a11F47Ae82e70E67",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xc0b6d2f794cc787C71f2cA5ceCD57102C32379B3": "Arbitrum_Adapter"
@@ -2442,7 +2636,12 @@
         },
         "spokePool": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
         "timerAddress": "eth:0x0000000000000000000000000000000000000000",
-        "weth": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "weth": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3",
+          "eth:0x7dB69eb9F52eD773E9b03f5068A1ea0275b2fD9d",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "HIGH" },
@@ -2514,7 +2713,13 @@
         "OFT_DST_EID": 30390,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 15,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xC29a3Ba0fBf477F16Fd53d2C438Eade024FD8452": "Universal_Adapter"
@@ -2544,7 +2749,13 @@
         "OFT_DST_EID": 0,
         "OFT_FEE_CAP": "1000000000000000000",
         "recipientCircleDomainId": 26,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "implementationNames": {
         "eth:0xCA5f9960022078F3585a188e06F910eeC29c7eBD": "Universal_Adapter"
@@ -3181,7 +3392,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x6C7198250087B29A8040eC63903Bc130f4831Cc9",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75",
+          "eth:0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+          "eth:0x6C7198250087B29A8040eC63903Bc130f4831Cc9",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0xE1f04404b74F996A311F13aE291849fC153578Ac": "OP_Adapter"
@@ -3215,7 +3433,8 @@
         "owner": "eth:0xB524735356985D2f267FA010D681f061DfF03715",
         "proposers": ["eth:0xf7bAc63fc7CEaCf0589F25454Ecf5C2ce904997c"],
         "symbol": "ABT",
-        "totalSupply": "42591000000000000000"
+        "totalSupply": "42591000000000000000",
+        "$bytecodeAddresses": ["eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda"]
       },
       "fieldMeta": { "proposers": { "severity": "HIGH" } },
       "implementationNames": {
@@ -3275,7 +3494,14 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x31B72D76FB666844C41EdF08dF0254875Dbb7edB",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x2658723Bf70c7667De6B25F99fcce13A16D25d08",
+          "eth:0x31B72D76FB666844C41EdF08dF0254875Dbb7edB",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xE3622468Ea7dD804702B56ca2a4f88C0936995e6"
+        ]
       },
       "implementationNames": {
         "eth:0xF039AdCC74936F90fE175e8b3FE0FdC8b8E0c73b": "OP_Adapter"
@@ -3307,7 +3533,13 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x95bDCA6c8EdEB69C98Bd5bd17660BaCef1298A6f",
         "recipientCircleDomainId": 0,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x735aDBbE72226BD52e818E7181953f42E3b0FF21",
+          "eth:0x95bDCA6c8EdEB69C98Bd5bd17660BaCef1298A6f",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0xf1B59868697f3925b72889ede818B9E7ba0316d0": "Mode_Adapter"
@@ -3341,7 +3573,15 @@
         "L2_GAS_LIMIT": 200000,
         "MESSENGER": "eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0",
         "recipientCircleDomainId": 4294967295,
-        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        "usdcToken": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "$bytecodeAddresses": [
+          "eth:0x3a05E5d33d7Ab3864D53aaEc93c8301C1Fa49115",
+          "eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0",
+          "eth:0x697402166Fbf2F22E970df8a6486Ef171dbfc524",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0xF2bEf5E905AAE0295003ab14872F811E914EdD81": "Blast_Adapter"
@@ -3375,7 +3615,8 @@
         "defaultLiveness": 7200,
         "finder": "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3",
         "numericalTrue": "1000000000000000000",
-        "owner": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8"
+        "owner": "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8",
+        "$bytecodeAddresses": ["eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3"]
       },
       "implementationNames": {
         "eth:0xfb55F43fB9F48F63f9269DB7Dde3BbBe1ebDC0dE": "OptimisticOracleV3"
@@ -5399,7 +5640,7 @@
     "uma/VotingV2": "0x8f7872c0ad9d4612ce7305fb6318475b85db06d8406d8e835e88e5afc8367f64"
   },
   "usedBlockNumbers": { "ethereum": 26405648, "optimism": 159484690 },
-  "permissionsConfigHash": "0x5ebe6a714b4870a2e8c0b68a8d3aaae06eb21181080bbab183154141d775bfcf",
+  "permissionsConfigHash": "0xb617f63b6822abf51def84c298f6a6a50851d1bc0901e4178fc8203f36ab7a98",
   "permissions": {
     "eth:0x2bAaA41d155ad8a4126184950B31F50A1513cE25": {
       "receivedPermissions": [
@@ -5789,6 +6030,635 @@
           "from": "oeth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707",
           "role": "admin"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x004395edb43EFca9885CEdad51EC9fAf93Bd34ac": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticOracleV3",
+          "field": "cachedOracle"
+        }
+      ]
+    },
+    "eth:0x024F2fC31CBDD8de17194b1892c834f98Ef5169b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x0c9d064523177dBB55CFE52b9D0c485FBFc35FD2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x0ec70777Ac388774041dD5A1778Cdf3AF3134D2B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x188F8C95B7cfB7993B53a4F643efa687916f73fA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x1Ace3BbD69b63063F859514Eca29C9BDd8310E61": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HyperEVM_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Avalance_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Tempo_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BNBSmartChain_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Tron_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Plasma_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Universal_Adapter",
+          "field": "DATA_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Monad_Adapter",
+          "field": "DATA_STORE"
+        }
+      ]
+    },
+    "eth:0x1af659333172DC502bD71Cf5b889521C97751838": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x2DA799c2223c6ffB595e578903AE6b95839160d8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x33B0Ec794c15D6Cc705818E70d4CaCe7bCfB5Af3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x3562e309C6C79626E5F0Cf746FB5Bf4f6b8EebE5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x3B03509645713718B78951126E0A6de6f10043f5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3e532e6222afe9Bcf02DCB87216802c75D5113aE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0x40f941E48A552bF496B154Af6bf55725f18D77c3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "VotingV2", "field": "finder" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProposerV2",
+          "field": "finder"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernorV2",
+          "field": "finder"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "finder"
+        },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "finder" },
+        {
+          "kind": "untypedReference",
+          "caller": "SkinnyOptimisticOracle",
+          "field": "finder"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticOracleV3",
+          "field": "finder"
+        }
+      ]
+    },
+    "eth:0x42df4D71f35ffBD28ae217d52E83C1DA0007D63b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HyperEVM_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Avalance_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Tempo_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Polygon_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BNBSmartChain_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Tron_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Plasma_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Universal_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Arbitrum_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Monad_Adapter",
+          "field": "OFT_ADAPTER_STORE"
+        }
+      ]
+    },
+    "eth:0x4577980eBFCC6fC8ff516aC06dA9e729c40cA57c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x4c45F70B1d9a7A6D1984daccAd74D0E973B73F01": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Gateway", "field": "owner" }
+      ]
+    },
+    "eth:0x50efaC9619225d7fB4703C5872da978849B6E7cC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getAllRegisteredContracts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernorV2",
+          "field": "getMember"
+        }
+      ]
+    },
+    "eth:0x527E872a5c3f0C7c24Fe33F2593cFB890a285084": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x537abE038C223066B50312474409924487D2E655": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x545E43B6eC2f9a44CAa531298699Ff05958670B5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x54f44eA3D2e7aA0ac089c4d8F7C93C27844057BF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0x5A44A32c13e2C43416bFDE5dDF5DCb3880c42787": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xB524735356985D2f267FA010D681f061DfF03715"]
+    },
+    "eth:0x5e0B7e20a77BDf11812837D30F1326068Bcf24Cf": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x6F4083304C2cA99B077ACE06a5DcF670615915Af": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x6f1C9d3bcDF51316E7b515a62C02F601500b084b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x799BDC55d91864b14B2eD63A34DeF5d502AA897f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x7b292034084A41B9D441B71b6E3557Edd0463fa8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getAllRegisteredContracts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getMember"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ProposerV2",
+          "field": "governor"
+        },
+        { "kind": "untypedReference", "caller": "Store", "field": "getMember" },
+        {
+          "kind": "untypedReference",
+          "caller": "EmergencyProposer",
+          "field": "governor"
+        }
+      ]
+    },
+    "eth:0x8180D59b7175d4064bDFA8138A58e9baBFFdA44a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x8956eFa31572E1d7ed5c8e36772F214A57DFA0D1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x8bbdD67102D743b8533c1277a4ffdA04Dea158D1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x91F1804aCaf87C2D34A34A70be1bb16bB85D6748": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernorV2",
+          "field": "getMember"
+        }
+      ]
+    },
+    "eth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9F788694934fD2Ed34D5340B9a76EB34f2bFD7B3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0x9a406ba5a99983250Fd663947b3c968D387ce5cd": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "VotingV2",
+          "field": "slashingLibrary"
+        }
+      ]
+    },
+    "eth:0xA1da1A70cc9F27F4aEDff1d515B1a0C47fb6c3Db": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xA374585E6062517Ee367ee5044946A6fBe17724f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xB524735356985D2f267FA010D681f061DfF03715": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "avatar"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "target"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "ZodiacModule_avatar"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "ZodiacModule_target"
+        }
+      ]
+    },
+    "eth:0xC29a3Ba0fBf477F16Fd53d2C438Eade024FD8452": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xCA5f9960022078F3585a188e06F910eeC29c7eBD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xE1f04404b74F996A311F13aE291849fC153578Ac": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xF039AdCC74936F90fE175e8b3FE0FdC8b8E0c73b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xF2bEf5E905AAE0295003ab14872F811E914EdD81": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xb47fD69FE25878F4E43aAF2F9ad7D0A3A0B22363": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xbc5E82035e2C8d4B335Ccb751D6BF47e44Dec678": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xc0b6d2f794cc787C71f2cA5ceCD57102C32379B3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xc186fA914353c44b2E33eBE05f21846F1048bEda": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HubPoolStore",
+          "field": "hubPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AcrossBondToken (ABT)",
+          "field": "hubPool"
+        }
+      ]
+    },
+    "eth:0xcF649d9Da4D1362C4DAEa67573430Bd6f945e570": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0xdBF90434dF0B98219f87d112F37d74B1D90758c7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0xeE3Afe347D5C74317041E2618C49534dAf887c24": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getAllRegisteredContracts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0xee1DC6BCF1Ee967a350e9aC6CaaAA236109002ea": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HubPool",
+          "field": "bondToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressWhitelist",
+          "field": "getWhitelist"
+        }
+      ]
+    },
+    "eth:0xf1B59868697f3925b72889ede818B9E7ba0316d0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "HubPool", "field": "Adapters" }
+      ]
+    },
+    "eth:0xfb55F43fB9F48F63f9269DB7Dde3BbBe1ebDC0dE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getAllRegisteredContracts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticGovernor",
+          "field": "optimisticOracleV3"
+        }
+      ]
+    },
+    "oeth:0x6f26Bf09B1C792e3228e5467807a900A503c0281": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xB524735356985D2f267FA010D681f061DfF03715"]
+    },
+    "oeth:0x998d7c178A1F9607b47eA3A8e22426451b3ce707": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0xd396CcB6770EAB84045c9Bce2939c478639E2A7F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Gateway", "field": "owner" }
       ]
     }
   }

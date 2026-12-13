@@ -1,7 +1,9 @@
-import type {
+import {
+  type Bytes,
   ChainSpecificAddress,
-  Hash256,
-  UnixTime,
+  type Hash256,
+  type UnixTime,
+  unique,
 } from '@l2beat/shared-pure'
 
 import type { DiscoveryCustomType } from '../config/StructureConfig'
@@ -22,7 +24,11 @@ import {
   get$Implementations,
   get$PastUpgrades,
 } from '../utils/extractors'
-import { codeIsEOA } from './bytecode'
+import {
+  codeIsEOA,
+  extractBytecodeAddresses,
+  isStatelessBytecode,
+} from './bytecode'
 import { getPrecompileValues } from './getPrecompileValues'
 import {
   getFollowedParameters,
@@ -194,12 +200,29 @@ export class AddressAnalyzer {
       config.ignoreRelatives,
     ).map((param) => param.field)
 
+    const uniqueImpls = isEOA
+      ? []
+      : unique(implementations).filter((i) => i !== address)
+    const implCodes = isEOA
+      ? []
+      : await Promise.all(uniqueImpls.map((impl) => provider.getBytecode(impl)))
+
     const precompileValues = isEOA
       ? {}
-      : await getPrecompileValues(provider, address, code, implementations)
+      : await getPrecompileValues(
+          provider,
+          address,
+          code,
+          implementations,
+          implCodes,
+        )
+    const bytecodeValues = isEOA
+      ? {}
+      : getBytecodeAnalysisValues(provider.chain, code, implCodes)
     const mergedValues = {
       ...proxy.values,
       ...precompileValues,
+      ...bytecodeValues,
       ...values,
     }
 
@@ -262,4 +285,41 @@ export class AddressAnalyzer {
         this.templateService.getTemplateHash(now) !== used?.templateHash)
     )
   }
+}
+
+function getBytecodeAnalysisValues(
+  chain: string,
+  code: Bytes,
+  implCodes: Bytes[],
+): Record<string, ContractValue> {
+  const format = (addrs: string[]) =>
+    addrs.map((a) => ChainSpecificAddress.fromLong(chain, a).toString())
+
+  const result: Record<string, ContractValue> = {}
+  if (implCodes.length === 0) {
+    const addrs = format(extractBytecodeAddresses(code))
+    if (addrs.length > 0) {
+      result.$bytecodeAddresses = addrs
+    }
+    if (isStatelessBytecode(code)) {
+      result.$stateless = true
+    }
+    return result
+  }
+
+  const shellAddrs = format(extractBytecodeAddresses(code))
+  if (shellAddrs.length > 0) {
+    result.$proxyShellBytecodeAddresses = shellAddrs
+  }
+  const implAddresses = new Set<string>()
+  for (const implCode of implCodes) {
+    for (const found of extractBytecodeAddresses(implCode)) {
+      implAddresses.add(found)
+    }
+  }
+  const formattedImplAddrs = format([...implAddresses].sort())
+  if (formattedImplAddrs.length > 0) {
+    result.$bytecodeAddresses = formattedImplAddrs
+  }
+  return result
 }

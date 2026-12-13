@@ -182,6 +182,11 @@
     // Chain-level native token predeploy, not part of the protocol.
     "matic:0x0000000000000000000000000000000000001010": {
       "ignoreDiscovery": true
+    },
+    // ZeroDev Kernel v0.3.1 smart account: supportsModule(uint256) reverts on
+    // out-of-range module type probes during array discovery.
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "ignoreMethods": ["supportsModule"]
     }
   }
 }

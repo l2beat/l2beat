@@ -71,7 +71,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "8 of 15 (53%)",
         "nonce": 93,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6": "Proxy",
@@ -192,7 +194,14 @@
         "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
         "validatorContract": "eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E",
         "version": 10,
-        "versionRecipient": "1.0.1"
+        "versionRecipient": "1.0.1",
+        "$bytecodeAddresses": [
+          "eth:0x125B9d195c995CDd081b9BdD08115B98589B1959",
+          "eth:0x2edB0ffE32efd33A6B9d24D46B16EB34A4D07cE2",
+          "eth:0x83F20F44975D03b1b09e64809B757c47f942BEeA",
+          "eth:0xDE56D1e6e4B714ba8Df5c48c6B6e11d97548Adc8",
+          "eth:0xe3EC169d2276ddAb16f1E407384fF215aff72F0A"
+        ]
       },
       "fieldMeta": {
         "HASHI_IS_MANDATORY": {
@@ -243,7 +252,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 31,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x4b5F5231e2F08Ad49d79Ce5672A8339a63Cfbd43": "GnosisSafeProxy",
@@ -531,7 +542,12 @@
         "requestGasLimit": 2000000,
         "tokenFactory": "eth:0x71d5ba4e37de72415F685490B684538Aae8f0424",
         "upgradeabilityOwner": "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6",
-        "version": 6
+        "version": 6,
+        "$bytecodeAddresses": [
+          "eth:0x0Ae055097C6d159879521C384F1D2123D1f195e6",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "fieldMeta": {
         "bridgeContract": {
@@ -596,7 +612,21 @@
         "FOREIGN_XDAIBRIDGE": "eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016",
         "owner": "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6",
         "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
-        "WETH_OMNIBRIDGE_ROUTER": "eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a"
+        "WETH_OMNIBRIDGE_ROUTER": "eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xD7e65A32bEd4ce8cc57Ec188F2bBb8016dc4b1cd"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e",
+          "eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x6B175474e89094C44da98b954EEdeAC495271D0e",
+          "eth:0x88ad09518695c6c3712AC10a214bE5109a655671",
+          "eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a",
+          "eth:0xdC035D45D973E3eC169D2276dDAb16F1E407384e",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        ]
       },
       "fieldMeta": {
         "FOREIGN_XDAIBRIDGE": {
@@ -649,7 +679,11 @@
         "$immutable": true,
         "bridge": "eth:0x88ad09518695c6c3712AC10a214bE5109a655671",
         "owner": "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x88ad09518695c6c3712AC10a214bE5109a655671",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "bridge": {
@@ -787,7 +821,13 @@
         "proxyOwner": "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6",
         "upgradeabilityOwner": "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6",
         "validatorCount": 7,
-        "version": 2
+        "version": 2,
+        "$bytecodeAddresses": [
+          "eth:0x491FC792e78CDadd7D31446Bb7bDDef876a69AD6",
+          "eth:0x4D1c96B9A49C4469A0b720a22b74b034EDdFe051",
+          "eth:0x9ad83402C19Af24F76afa1930a2B2EEC2F47A8C5",
+          "eth:0xc073C8E5ED9Aa11CF6776C69b3e13b259Ba9F506"
+        ]
       },
       "fieldMeta": {
         "$members": {
@@ -2561,7 +2601,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25982580, "gnosis": 48262424 },
-  "permissionsConfigHash": "0xc3ccd8fca71f2304a7c707d70ff85a671c9ae5940158c57123675e579a2f79c6",
+  "permissionsConfigHash": "0x1fdc4cd41f7bb40d40722a3cc7245d3ce39f4dddada1c1aa424fea15ec63389e",
   "permissions": {
     "eth:0x1312E98995bbCc30fc63Db3cef807e20CDd33dca": {
       "receivedPermissions": [
@@ -3014,6 +3054,193 @@
           "from": "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb",
           "description": "mint the token, update the designated bridge contract, recover unsupported tokens accidentally sent to the contract and set the `mintingFinished` state, which disallows further minting.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x4C36d2919e407f0Cc2Ee3c993ccF8ac26d9CE64e": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "eth:0x4b5F5231e2F08Ad49d79Ce5672A8339a63Cfbd43": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x71d5ba4e37de72415F685490B684538Aae8f0424": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x88ad09518695c6c3712AC10a214bE5109a655671": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "eth:0x9a873656c19Efecbfb4f9FAb5B7acdeAb466a0B0": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "eth:0xD7e65A32bEd4ce8cc57Ec188F2bBb8016dc4b1cd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "BridgeRouter" }
+      ]
+    },
+    "eth:0xa6439Ca0FCbA1d0F80df0bE6A17220feD9c9038a": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "eth:0xed84a648b3c51432ad0fD1C2cD2C45677E9d4064": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x42F38ec5A75acCEc50054671233dfAC9C0E7A3F6"]
+    },
+    "gno:0x0B98057eA310F4d31F2a452B414647007d1645d9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "gno:0x5dbC897aEf6B18394D845A922BF107FA98E3AC55": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge",
+          "field": "feeManager"
+        }
+      ]
+    },
+    "gno:0x68A3674028a785A8BCE19bA81B9ab7c9942BA3ED": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge",
+          "field": "gasLimitManager"
+        }
+      ]
+    },
+    "gno:0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge Gas Limit Manager",
+          "field": "bridge"
+        }
+      ]
+    },
+    "gno:0x77bcb57ba7037e39063f1567ce734452bbD7a5F0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge Fee Manager",
+          "field": "rewardAddressList"
+        }
+      ]
+    },
+    "gno:0x7a48Dac683DA91e4faa5aB13D91AB5fd170875bd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SBCDepositContract",
+          "field": "admin"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeAMB Validators",
+          "field": "upgradeabilityOwner"
+        }
+      ]
+    },
+    "gno:0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SBCDepositContract",
+          "field": "stake_token"
+        }
+      ]
+    },
+    "gno:0xA280feD8D7CaD9a76C8b50cA5c33c2534fFa5008": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "gno:0xEAAE83ac10f975a6456f4C4E48c45Ea2d8e1b5d2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge",
+          "field": "tokenFactory"
+        }
+      ]
+    },
+    "gno:0xEF138856d0581641A57245Ee5CFfc9ceaA059623": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "gno:0xd4D8c07097F9b87EcC4C1a838C4b71DBebcd2286": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge",
+          "field": "forwardingRulesManager"
+        }
+      ]
+    },
+    "gno:0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HomeOmnibridge Fee Manager",
+          "field": "mediator"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GNO token",
+          "field": "bridgeContract"
         }
       ]
     }

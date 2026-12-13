@@ -379,9 +379,9 @@
     "polygon-cdk/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 24268056 },
-  "permissionsConfigHash": "0x95547072f53180739bc29666176cba36175a107a18ae9c51d13b5fd290b51d43",
+  "permissionsConfigHash": "0x9b991334b286099423550105866453f5daa7b38ff72f1589a31f005c390705b4",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x2b01a21f2facb60eb34137e255be78fc4ff5ad7f156454e2886c4290de5b9ddf"
+    "shared-polygon-cdk": "0x98fad0a063f726cfb1fc3a0136ab00300cc5d09aeb1082c65c09527cbcb30e1c"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
@@ -700,6 +700,116 @@
           "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC",
           "condition": "(no delay if in emergency state)"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "field": "routes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+        },
+        {
+          "via": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "field": "rollupTypes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+        }
+      ]
+    },
+    "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x7fF0B5fF6Eb8B789456639AC2A02487c338c1789": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" }
+      ]
+    },
+    "eth:0x9B9671dB83CfcB4508bF361942488C5cA2b1286D": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xB408a216927d31A27fd96176dbF1B825630f0301": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Validium",
+          "field": "dataAvailabilityProtocol"
+        }
+      ]
+    },
+    "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xE390FB0dd0Ea7684F59210d791D63E7fc28BbF9b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "field": "routes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
         }
       ]
     }

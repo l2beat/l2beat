@@ -24,7 +24,11 @@
         "getDomainSeparator": "0x1b86e1aefca1c2cc067f67f9d06e2f79c85094c488f7c6b8d7bc828a69952348",
         "getRevokeTypeHash": "0xa98d02348410c9c76735e0d0bb1396f4015ac2bb9615f9c2611d19d7a8a99650",
         "getSchemaRegistry": "eth:0xA7b39296258348C78294F95B872b282326A97BDF",
-        "VERSION": "0.26"
+        "VERSION": "0.26",
+        "$bytecodeAddresses": [
+          "eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587",
+          "eth:0xA7b39296258348C78294F95B872b282326A97BDF"
+        ]
       },
       "implementationNames": {
         "eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587": "EAS"
@@ -113,5 +117,22 @@
     "eas/SchemaRegistry": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26427762 },
-  "permissionsConfigHash": "0x7cc81333f8dabf5b68e5aaf2a4b042cd46dfa30c0214838451416d453141732b"
+  "permissionsConfigHash": "0xcb7ab42ebb2477b9e80d1ce89aab46d4929db436ab68179060aa253c9c4edf6f",
+  "mutability": {
+    "eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587"]
+    },
+    "eth:0xA7b39296258348C78294F95B872b282326A97BDF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EAS",
+          "field": "getSchemaRegistry"
+        }
+      ]
+    }
+  }
 }

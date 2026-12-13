@@ -34,7 +34,13 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8"
+        "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+        "$bytecodeAddresses": [
+          "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xaDC87646f736d6A82e9a6539cddC488b2aA07f38"
+        ]
       },
       "implementationNames": {
         "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34": "PushSplit"
@@ -72,7 +78,13 @@
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
-        "updateBlockNumber": 0
+        "updateBlockNumber": 0,
+        "$bytecodeAddresses": [
+          "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708",
+          "eth:0x8E8eB0cC6AE34A38B67D5Cf91ACa38f60bc3Ecf4",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708": "PushSplit"
@@ -110,7 +122,13 @@
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
-        "updateBlockNumber": 0
+        "updateBlockNumber": 0,
+        "$bytecodeAddresses": [
+          "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xDc6259E13ec0621e6F19026b2e49D846525548Ed",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214": "PushSplit"
@@ -132,7 +150,8 @@
       "sinceBlock": 21465085,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0xF9C25250523Df26343222fC46de932355B850c97"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0xF9C25250523Df26343222fC46de932355B850c97",
+        "$bytecodeAddresses": ["eth:0xF9C25250523Df26343222fC46de932355B850c97"]
       },
       "implementationNames": {
         "eth:0x5cbA88D55Cec83caD5A105Ad40C8c9aF20bE21d1": "PullSplitFactory"
@@ -169,7 +188,13 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8"
+        "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+        "$bytecodeAddresses": [
+          "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99",
+          "eth:0x80f1B766817D04870f115fEBbcCADF8DBF75E017",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99": "PullSplit"
@@ -191,7 +216,8 @@
       "sinceBlock": 22870482,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244",
+        "$bytecodeAddresses": ["eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244"]
       },
       "implementationNames": {
         "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1": "PullSplitFactory"
@@ -213,7 +239,8 @@
       "sinceBlock": 19451970,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99",
+        "$bytecodeAddresses": ["eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99"]
       },
       "implementationNames": {
         "eth:0x80f1B766817D04870f115fEBbcCADF8DBF75E017": "PullSplitFactory"
@@ -235,7 +262,8 @@
       "sinceBlock": 22870483,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708",
+        "$bytecodeAddresses": ["eth:0x1e2086A7e84a32482ac03000D56925F607CCB708"]
       },
       "implementationNames": {
         "eth:0x8E8eB0cC6AE34A38B67D5Cf91ACa38f60bc3Ecf4": "PushSplitFactory"
@@ -274,7 +302,11 @@
         "NATIVE_TOKEN": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
         "NATIVE_TOKEN_ID": "1364068194842176056990105843868530818345537040110",
         "PERCENTAGE_SCALE": 1000000,
-        "symbol": []
+        "symbol": [],
+        "$bytecodeAddresses": [
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8": "SplitsWarehouse"
@@ -312,7 +344,13 @@
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
-        "updateBlockNumber": 0
+        "updateBlockNumber": 0,
+        "$bytecodeAddresses": [
+          "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244": "PullSplit"
@@ -334,7 +372,8 @@
       "sinceBlock": 19451970,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34",
+        "$bytecodeAddresses": ["eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34"]
       },
       "implementationNames": {
         "eth:0xaDC87646f736d6A82e9a6539cddC488b2aA07f38": "PushSplitFactory"
@@ -356,7 +395,8 @@
       "sinceBlock": 21465085,
       "values": {
         "$immutable": true,
-        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214"
+        "SPLIT_WALLET_IMPLEMENTATION": "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214",
+        "$bytecodeAddresses": ["eth:0x3f81D81e0884abD8Cc4583a704a9397972623214"]
       },
       "implementationNames": {
         "eth:0xDc6259E13ec0621e6F19026b2e49D846525548Ed": "PushSplitFactory"
@@ -394,7 +434,13 @@
         "paused": false,
         "splitHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "SPLITS_WAREHOUSE": "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
-        "updateBlockNumber": 0
+        "updateBlockNumber": 0,
+        "$bytecodeAddresses": [
+          "eth:0x5cbA88D55Cec83caD5A105Ad40C8c9aF20bE21d1",
+          "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xF9C25250523Df26343222fC46de932355B850c97"
+        ]
       },
       "implementationNames": {
         "eth:0xF9C25250523Df26343222fC46de932355B850c97": "PullSplit"
@@ -776,5 +822,133 @@
     "splits/SplitsWarehouse": "0x285e9eadf2f33177d8c2e21c1079b9dd2af8de104bcbf0a7f4ba1363d08de8d4"
   },
   "usedBlockNumbers": { "ethereum": 26384750 },
-  "permissionsConfigHash": "0x80c3067348f5a263f3e5127b97a615b8ddd616d4aa400733d951c21eb6ad70d5"
+  "permissionsConfigHash": "0x5d3f3c7da9c7bca337f4c68cbe9eec58aad8d7d26f6334e8f6340ec71bffb03a",
+  "mutability": {
+    "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34"]
+    },
+    "eth:0x1e2086A7e84a32482ac03000D56925F607CCB708": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x1e2086A7e84a32482ac03000D56925F607CCB708"]
+    },
+    "eth:0x3f81D81e0884abD8Cc4583a704a9397972623214": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x3f81D81e0884abD8Cc4583a704a9397972623214"]
+    },
+    "eth:0x5cbA88D55Cec83caD5A105Ad40C8c9aF20bE21d1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_1",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x6291497D1206618fC810900d2e7e9AF6Aa1F1b99"]
+    },
+    "eth:0x6B9118074aB15142d7524E8c4ea8f62A3Bdb98f1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_2",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x80f1B766817D04870f115fEBbcCADF8DBF75E017": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_0",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x8E8eB0cC6AE34A38B67D5Cf91ACa38f60bc3Ecf4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_2",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x8fb66F38cF86A3d5e8768f8F1754A24A6c661Fb8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_0",
+          "field": "SPLITS_WAREHOUSE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_2",
+          "field": "SPLITS_WAREHOUSE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_1",
+          "field": "SPLITS_WAREHOUSE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_0",
+          "field": "SPLITS_WAREHOUSE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_2",
+          "field": "SPLITS_WAREHOUSE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PullSplit_v2_1",
+          "field": "SPLITS_WAREHOUSE"
+        }
+      ]
+    },
+    "eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x98254AeDb6B2c30b70483064367f0BA24ca86244"]
+    },
+    "eth:0xDc6259E13ec0621e6F19026b2e49D846525548Ed": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_1",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0xF9C25250523Df26343222fC46de932355B850c97": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xF9C25250523Df26343222fC46de932355B850c97"]
+    },
+    "eth:0xaDC87646f736d6A82e9a6539cddC488b2aA07f38": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PushSplit_v2_0",
+          "field": "FACTORY"
+        }
+      ]
+    }
+  }
 }

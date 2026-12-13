@@ -1774,7 +1774,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26342122 },
-  "permissionsConfigHash": "0x8bb3a21f804dfdc87db8b30faa5feb44a1f6eb3b47b33a0bc5b090f18de2a954",
+  "permissionsConfigHash": "0x3e0a3419d8512e0f299241c3c104d495b38dba1f3ecefa1d94fce8c97d28b391",
   "permissions": {
     "eth:0x082b616Ec99167B2FEdee053F07db6795D4dA821": {
       "receivedPermissions": [
@@ -2022,6 +2022,321 @@
           "permission": "upgrade",
           "from": "eth:0x5F6AE08B8AeB7078cf2F96AFb089D7c9f51DA47d",
           "role": "admin"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0733F618118bF420b6b604c969498ecf143681a8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x0Ec68c5B10F21EFFb74f2A5C61DFe6b08C0Db6Cb": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1BlastBridge",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismPortal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "PORTAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ETHYieldManager",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "USDYieldManager",
+          "field": "portal"
+        }
+      ]
+    },
+    "eth:0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x364289230b8cc7d9120eF962AF37ebCFe23cE883": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3a05E5d33d7Ab3864D53aaEc93c8301C1Fa49115": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LaunchBridge",
+          "field": "getMainnetBridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ETHYieldManager",
+          "field": "blastBridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "USDYieldManager",
+          "field": "blastBridge"
+        }
+      ]
+    },
+    "eth:0x4316A00D31da1313617DbB04fD92F9fF8D1aF7Db": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x4f72ee94B8ba3Be7F886565d3583A7F636c58B05": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ETHYieldManager",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "USDYieldManager",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0x5531DcfF39EC1ec727C4c5D2fc49835368F805a9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "SYSTEM_CONFIG"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "systemConfig"
+        }
+      ]
+    },
+    "eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1BlastBridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1BlastBridge",
+          "field": "MESSENGER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1CrossDomainMessenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "MESSENGER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "MESSENGER"
+        }
+      ]
+    },
+    "eth:0x5F6AE08B8AeB7078cf2F96AFb089D7c9f51DA47d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x67CA7Ca75b69711cfd48B44eC3F64E469BaF608C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LaunchBridge",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0x697402166Fbf2F22E970df8a6486Ef171dbfc524": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1StandardBridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "BRIDGE"
+        }
+      ]
+    },
+    "eth:0x6B916DcCa661d23794e78509723A6f4348564847": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismMintableERC20Factory"
+        }
+      ]
+    },
+    "eth:0x826D1B0D4111Ad9146Eb8941D7Ca2B6a44215c76": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "L2_ORACLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "l2Oracle"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l2OutputOracle"
+        }
+      ]
+    },
+    "eth:0x98078db053902644191f93988341E31289E1C8FE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "yieldManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1BlastBridge",
+          "field": "ethYieldManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LidoYieldProvider",
+          "field": "YIELD_MANAGER"
+        }
+      ]
+    },
+    "eth:0x9D31771458B421C7EA8A06CB8D12663E91617869": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xE064B565Cf2A312a3e66Fe4118890583727380C0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProxyAdmin",
+          "field": "addressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "ResolvedDelegateProxy_addressManager"
+        }
+      ]
+    },
+    "eth:0xa230285d5683C74935aD14c446e137c8c8828438": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DSRYieldProvider",
+          "field": "YIELD_MANAGER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1BlastBridge",
+          "field": "usdYieldManager"
+        }
+      ]
+    },
+    "eth:0xa45A0c7C47DB8C6e99b2d7C4939F7f7Cf69C8975": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1ERC721Bridge"
         }
       ]
     }

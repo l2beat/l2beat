@@ -381,7 +381,7 @@
     "shared-wrapped-tokens/ExchangeRateUpdater": "0x6c0385a2cde573ea7fa7d39dfb64644d8a553877f5abdaf55c2e0671bb5ac020"
   },
   "usedBlockNumbers": { "ethereum": 26233157 },
-  "permissionsConfigHash": "0xb9d3702303dc39852391502cca845a04d9af4d79c63363a79fa7e7acff950226",
+  "permissionsConfigHash": "0xc506430f7944d58c96ee3b35e6d0e74d358ac5fb9d6ce97d0836e17559d8e75b",
   "permissions": {
     "eth:0x1812156465601d025A82e2eDC55175bd8D16Bbe6": {
       "receivedPermissions": [
@@ -522,6 +522,23 @@
           "role": ".callers"
         }
       ]
+    }
+  },
+  "mutability": {
+    "eth:0x6D44bfB8432d17882bB6e84652f5C3B36fcC8280": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x9b37180d847B27ADC13C2277299045C1237Ae281": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xBe9895146f7AF43049ca1c1AE358B0541Ea49704": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xEeE4Ac8A22a6b310c53d59a7d59b3E0336C19577"]
     }
   }
 }

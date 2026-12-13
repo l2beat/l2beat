@@ -21,6 +21,7 @@
       "permissions": [
         {
           "type": "upgrade",
+          "scope": "scoped",
           "description": "change the programHash, replacing the L2 execution logic whose proofs are accepted, directly or through appointed admins.",
           "condition": "if the adapter is not finalized"
         }

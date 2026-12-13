@@ -1780,7 +1780,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 25575015 },
-  "permissionsConfigHash": "0xfebce2ab797376396b1792119cd944c82cf9ca53b98ab6f0608481d14b7eb3e9",
+  "permissionsConfigHash": "0x79fcd11fd3f920e76e190563c9f452ff4de6c06856645004ada65e296d6d2033",
   "permissions": {
     "eth:0x4380709Fc7fd626ad17a63A1819F39A82978E3BF": {
       "receivedPermissions": [
@@ -2005,6 +2005,261 @@
           "from": "eth:0x542102Bb35C32ADa5D72cB791295d97574A71C84",
           "description": "Allowed to post new state roots of the current layer to the host chain.",
           "role": ".proposer"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0225304877a2C700f8f03BC50344467FCf8271BF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PermissionedDisputeGame",
+          "field": "anchorStateRegistry"
+        }
+      ]
+    },
+    "eth:0x097f99768A0a4a0A81bAbbCB1ea18193bA9D53cC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AnchorStateRegistry",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal2",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DelayedWETH",
+          "field": "config"
+        }
+      ]
+    },
+    "eth:0x1fb8cdFc6831fc866Ed9C51aF8817Da5c287aDD3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unprovenCaller", "caller": "MIPS", "field": "oracle" }
+      ]
+    },
+    "eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SuperchainConfig",
+          "field": "proxyAdminOwner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal2",
+          "field": "guardian"
+        }
+      ]
+    },
+    "eth:0x542102Bb35C32ADa5D72cB791295d97574A71C84": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "DisputeGameFactory",
+          "field": "gameImpls"
+        }
+      ]
+    },
+    "eth:0x6c10d7e5750b21729Eb863Cf89E5b48850E6d97D": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x4380709Fc7fd626ad17a63A1819F39A82978E3BF"]
+    },
+    "eth:0x9C93982cb4861311179aE216d1B7fD61232DE1f0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AnchorStateRegistry",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "getAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismPortal"
+        }
+      ]
+    },
+    "eth:0x9bF59F099d4306B52C7624c90B6d5FD75ab8513b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "getAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1ERC721Bridge"
+        }
+      ]
+    },
+    "eth:0x9cF613c19371eFf26c94c0d4F62197d2C0ab60bc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProxyAdmin",
+          "field": "addressManager"
+        }
+      ]
+    },
+    "eth:0xA6b2b6B6E621482aF877F304D46B94123a942Ae9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xEe136B6087070d35D98b1bb1B33C3a00D907F0c1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AnchorStateRegistry",
+          "field": "disputeGameFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal2",
+          "field": "disputeGameFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "disputeGameFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "getAddresses"
+        }
+      ]
+    },
+    "eth:0xF027F4A985560fb13324e943edf55ad6F1d15Dc1": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unprovenCaller",
+          "caller": "PermissionedDisputeGame",
+          "field": "vm"
+        }
+      ]
+    },
+    "eth:0xFb252d6199AEfeE6938a1c57213AAd96ecD2650c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal2",
+          "field": "systemConfig"
+        }
+      ]
+    },
+    "eth:0xb4899FF43Ae727B1E9CB19AC44660e4A43Fad0b5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SuperchainConfig",
+          "field": "proxyAdmin"
+        }
+      ]
+    },
+    "eth:0xccc6Fc5B866D34a7A4C40455a3cCfaa0cbFc145B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "getAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismMintableERC20Factory"
+        }
+      ]
+    },
+    "eth:0xdB5C6b73CB1c5875995a42D64C250BF8BC69a8bc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "BRIDGE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "getAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1StandardBridge"
+        }
+      ]
+    },
+    "eth:0xf8f9625a95b8fCbED76d1De537B71035997E44c8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PermissionedDisputeGame",
+          "field": "weth"
         }
       ]
     }

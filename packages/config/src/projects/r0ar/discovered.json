@@ -1683,7 +1683,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 23997239 },
-  "permissionsConfigHash": "0x48abd918e624e9a9d06a32848128e40296bac2cd901a9a98f42a01dc1d1983bf",
+  "permissionsConfigHash": "0x5d6d7d218587edde7b1d16e04b0c594e0f66f9bc52ca975265c951d0fdec8068",
   "permissions": {
     "eth:0x0F7A7ca8f7673D9D219766a962856371e1Ed27FF": {
       "receivedPermissions": [
@@ -1981,6 +1981,297 @@
           "description": "set the dispute game implementation and initial bond for any game type.",
           "role": ".owner"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x192668f6b57DeB9D46e6DE87caD7065a052fe1b4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "untypedReference", "caller": "MIPS", "field": "oracle" }
+      ]
+    },
+    "eth:0x2c6AF306F8D0Cd6d9E76D43b2DC9a4E60a7f446e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "PORTAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismPortal"
+        }
+      ]
+    },
+    "eth:0x465833609d9ff2Cb9A070b0d71b700F318C97293": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PermissionedDisputeGame",
+          "field": "weth"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "FaultDisputeGame",
+          "field": "weth"
+        }
+      ]
+    },
+    "eth:0x5b0e75a52862881b4077C865B244CC17cD2b531b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "MESSENGER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1CrossDomainMessenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "MESSENGER"
+        }
+      ]
+    },
+    "eth:0x66e58c9D0b42110E956F54aA850C0d629f4B56C5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "ResolvedDelegateProxy_addressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ProxyAdmin",
+          "field": "addressManager"
+        }
+      ]
+    },
+    "eth:0x683ca289a8418Cb090E42929A73a263d7b81DfC2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1StandardBridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "BRIDGE"
+        }
+      ]
+    },
+    "eth:0x689db31D7C367ed2c264994c0838a82EdD6Bc9AA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "systemConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "systemConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "systemConfig"
+        }
+      ]
+    },
+    "eth:0x73bD898CD5b1dE0Ad1ED5Bf51aaEb52129F697d8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismMintableERC20Factory"
+        }
+      ]
+    },
+    "eth:0x82e66E285aeAd8C06D8b5d6f2a46fd6fAb9097e6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "PermissionedDisputeGame",
+          "field": "vm"
+        },
+        {
+          "kind": "unprovenCaller",
+          "caller": "FaultDisputeGame",
+          "field": "vm"
+        }
+      ]
+    },
+    "eth:0x8E2dF5BfA8F8840C588662eE2D1b727b3982CdCA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9bB00Bc6388Ec810d79cD0e8D5C33edFD4Fd1fa8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DelayedWETH",
+          "field": "config"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "superchainConfig"
+        }
+      ]
+    },
+    "eth:0xC5D5B6fCD5FdBdA41Ae640aC9881dC949aEd36d0": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "DisputeGameFactory",
+          "field": "gameImpls"
+        }
+      ]
+    },
+    "eth:0xF014d8028A7028352baD6226A4894Ae596e2846c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "disputeGameFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AnchorStateRegistry",
+          "field": "disputeGameFactory"
+        }
+      ]
+    },
+    "eth:0xF24e68552ED9F4024E1cEBa8ECB8715F62Bb9259": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1ERC721Bridge"
+        }
+      ]
+    },
+    "eth:0xFED2F84E3e18e24EE6aa5f375edBA79782FDA6D2": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "DisputeGameFactory",
+          "field": "gameImpls"
+        }
+      ]
+    },
+    "eth:0xb7850CFa577332EB839840e1411962AC3Dd2f183": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "l2Oracle"
+        }
+      ]
+    },
+    "eth:0xe7C8a3Dd5A03E01e92bD019bBd89bd67aCeC036F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PermissionedDisputeGame",
+          "field": "anchorStateRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "FaultDisputeGame",
+          "field": "anchorStateRegistry"
+        }
+      ]
+    },
+    "eth:0xf758e2272FCe1330d8a1De38D5128A47B4041752": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

@@ -1,4 +1,4 @@
-Generated with discovered.json: 0x5dc9e988e6f119b569b9c498bc5d46e5661be27c
+Generated with discovered.json: 0xaefcbf0e54af7dc53d91777249904a2746d29602
 
 # Diff at Mon, 07 Dec 2026 10:11:02 GMT:
 

@@ -3,6 +3,9 @@
   "displayName": "OsTokenVaultController",
   "category": "core",
   "description": "Share accounting behind the osToken. Registered vaults on an approved implementation mint, and registered vaults burn. Total assets grow at the reward rate written by the keeper, {{feePercent}} basis points of each increment go to the treasury, and the exchange rate is total assets over total shares. Minting is capped at {{capacityFormatted}} units of total assets.",
+  "dependencies": {
+    "keeper": "owner"
+  },
   "ignoreMethods": ["convertToAssets", "convertToShares"],
   "ignoreInWatchMode": [
     "avgRewardPerSecond",

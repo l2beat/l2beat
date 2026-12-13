@@ -75,7 +75,7 @@
     "cloaked/OffchainResolver": "0x8c8955e33f4e4e5947ed4b54b0ad488ade506cc3354a3ebad0c2b2b745b7ffaf"
   },
   "usedBlockNumbers": { "ethereum": 26598196 },
-  "permissionsConfigHash": "0xdb3349569bba7611213f2035148d5b1b7f51ce7d1af66beaec85387f338c75ff",
+  "permissionsConfigHash": "0x279ec405d06054dd98fb455c04a3da0a4ce741a59e5452e4bebcbe021af5c63c",
   "permissions": {
     "eth:0xDFc622F06EfDD0E830d82f30679A3C9302BC7940": {
       "receivedPermissions": [
@@ -92,6 +92,12 @@
           "role": ".signer"
         }
       ]
+    }
+  },
+  "mutability": {
+    "eth:0x77fEF66b77d6a44AeCcCCf911f9864c7b7ca392C": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x77fEF66b77d6a44AeCcCCf911f9864c7b7ca392C"]
     }
   }
 }

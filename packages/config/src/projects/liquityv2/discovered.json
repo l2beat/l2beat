@@ -26,7 +26,11 @@
         "isEmpty": false,
         "NAME": "SortedTroves",
         "size": 12,
-        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ]
       },
       "implementationNames": {
         "eth:0x14d8d8011dF2b396Ed2bbC4959bb73250324F386": "SortedTroves"
@@ -60,7 +64,13 @@
         "ownerOf": [],
         "symbol": "LV2_WETH",
         "tokenURI": [],
-        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x9B36C3B16299D68c79F174df7e728E35b6AF4A12",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013": "TroveNFT"
@@ -146,7 +156,12 @@
       "sinceBlock": 22516113,
       "values": {
         "$immutable": true,
-        "assetReader": "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e"
+        "assetReader": "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e",
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e"
+        ]
       },
       "implementationNames": {
         "eth:0x3400874305E1547020fb8e80eAF1308B757171Af": "MetadataNFT"
@@ -222,7 +237,12 @@
       "sinceBlock": 22516094,
       "values": {
         "$immutable": true,
-        "assetReader": "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237"
+        "assetReader": "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237",
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237"
+        ]
       },
       "implementationNames": {
         "eth:0x362f822dF79790C8077e61110484Fffa48F682A1": "MetadataNFT"
@@ -248,7 +268,12 @@
         "collToken": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
         "getCollBalance": "2483525218092038514",
         "NAME": "CollSurplusPool",
-        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ]
       },
       "implementationNames": {
         "eth:0x36e6CBdf68f64CF00fC3a6c634A25be32Dd0A235": "CollSurplusPool"
@@ -291,7 +316,11 @@
         "sortedTroves": "eth:0xA25269E41BD072513849F2E64Ad221e84f3063F4",
         "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
         "troveNFT": "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "SCR": {
@@ -377,7 +406,16 @@
         "shutdownTime": 0,
         "spYieldSplit": 75,
         "stabilityPool": "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B",
-        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ]
       },
       "fieldMeta": {
         "spYieldSplit": {
@@ -441,7 +479,12 @@
         "priceFeed": "eth:0xCC5F8102eb670c89a4a3c567C13851260303c24F",
         "SCALE_FACTOR": 1000000000,
         "SCALE_SPAN": 2,
-        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF": "StabilityPool"
@@ -467,7 +510,12 @@
         "getBoldDebt": 0,
         "getCollBalance": 0,
         "NAME": "DefaultPool",
-        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ]
       },
       "implementationNames": {
         "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b": "DefaultPool"
@@ -485,7 +533,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646315,
       "sinceBlock": 22516072,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ]
+      },
       "implementationNames": {
         "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0": ""
       },
@@ -621,7 +707,8 @@
           "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
           "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
           "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0x6440f144b7e50D6a8439336510312d2F54beB01D"]
       },
       "fieldMeta": {
         "borrowerOperationsAddresses": {
@@ -664,7 +751,13 @@
         "lusd": "eth:0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
         "staked": 0,
         "stakingV1": "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
-        "stakingV2": "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1"
+        "stakingV2": "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+        "$bytecodeAddresses": [
+          "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
+          "eth:0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
+          "eth:0x6DEA81C8171D0bA574754EF6F8b412F2Ed88c54D",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1"
+        ]
       },
       "implementationNames": {
         "eth:0x65f9A98009Aecaa3fc8A3A83FEF44e2b6931A7b2": "UserProxy"
@@ -698,7 +791,13 @@
         "ownerOf": [],
         "symbol": "LV2_rETH",
         "tokenURI": [],
-        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0x3400874305E1547020fb8e80eAF1308B757171Af",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ]
       },
       "implementationNames": {
         "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873": "TroveNFT"
@@ -766,7 +865,11 @@
         "stabilityPool": "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF",
         "troveNFT": "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013",
         "urgentRedemptionBonus": 2,
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "CCR": { "description": "Critical Collateral Ratio (%)." },
@@ -854,7 +957,15 @@
           "votes": "1409981623430546204728957361825263",
           "forEpoch": 76
         },
-        "VOTING_THRESHOLD_FACTOR": "20000000000000000"
+        "VOTING_THRESHOLD_FACTOR": "20000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x135D5Cdd0818994818481dDa5d1A191c985DD85B",
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0x4f9Fbb3f1E99B56e0Fe2892e623Ed36A76Fc605d",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x65f9A98009Aecaa3fc8A3A83FEF44e2b6931A7b2",
+          "eth:0x6DEA81C8171D0bA574754EF6F8b412F2Ed88c54D"
+        ]
       },
       "fieldMeta": {
         "EPOCH_DURATION": {
@@ -884,7 +995,8 @@
       "sinceBlock": 22516073,
       "values": {
         "$immutable": true,
-        "pointer": "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0"
+        "pointer": "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0",
+        "$bytecodeAddresses": ["eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0"]
       },
       "implementationNames": {
         "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258": "FixedAssetReader"
@@ -913,7 +1025,11 @@
         "isEmpty": false,
         "NAME": "SortedTroves",
         "size": 51,
-        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3"
+        ]
       },
       "implementationNames": {
         "eth:0x84eb85a8C25049255614F0536Bea8F31682e86F1": "SortedTroves"
@@ -947,7 +1063,13 @@
         "ownerOf": [],
         "symbol": "LV2_wstETH",
         "tokenURI": [],
-        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0x362f822dF79790C8077e61110484Fffa48F682A1",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ]
       },
       "implementationNames": {
         "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04": "TroveNFT"
@@ -965,7 +1087,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646783,
       "sinceBlock": 22516111,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ]
+      },
       "implementationNames": {
         "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42": ""
       },
@@ -1108,7 +1268,16 @@
         "shutdownTime": 0,
         "spYieldSplit": 75,
         "stabilityPool": "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695",
-        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ]
       },
       "fieldMeta": {
         "spYieldSplit": {
@@ -1165,7 +1334,12 @@
         "priceFeed": "eth:0xe7Aa2Ba9E086A379d3beb224098bC634a46e314E",
         "SCALE_FACTOR": 1000000000,
         "SCALE_SPAN": 2,
-        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ]
       },
       "implementationNames": {
         "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B": "StabilityPool"
@@ -1186,7 +1360,12 @@
       "sinceBlock": 22516074,
       "values": {
         "$immutable": true,
-        "assetReader": "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258"
+        "assetReader": "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258",
+        "$bytecodeAddresses": [
+          "eth:0x74796c653d22666f6E742D66616D696c793A2047",
+          "eth:0x7667224D32323820323637433232302E35373420",
+          "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258"
+        ]
       },
       "implementationNames": {
         "eth:0x9B36C3B16299D68c79F174df7e728E35b6AF4A12": "MetadataNFT"
@@ -1215,7 +1394,11 @@
         "isEmpty": false,
         "NAME": "SortedTroves",
         "size": 96,
-        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManager": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        ]
       },
       "implementationNames": {
         "eth:0xA25269E41BD072513849F2E64Ad221e84f3063F4": "SortedTroves"
@@ -1265,7 +1448,11 @@
         "stabilityPool": "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B",
         "troveNFT": "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04",
         "urgentRedemptionBonus": 2,
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "CCR": { "description": "Critical Collateral Ratio (%)." },
@@ -1299,7 +1486,8 @@
       "sinceBlock": 22516093,
       "values": {
         "$immutable": true,
-        "pointer": "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4"
+        "pointer": "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4",
+        "$bytecodeAddresses": ["eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4"]
       },
       "implementationNames": {
         "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237": "FixedAssetReader"
@@ -1342,7 +1530,12 @@
         "sortedTroves": "eth:0x84eb85a8C25049255614F0536Bea8F31682e86F1",
         "troveManager": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
         "troveNFT": "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "SCR": {
@@ -1405,7 +1598,11 @@
         "stabilityPool": "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695",
         "troveNFT": "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873",
         "urgentRedemptionBonus": 2,
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x863B12C7B8463f3fA2F9b0CB1d534c573cdeC5B5",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "fieldMeta": {
         "CCR": { "description": "Critical Collateral Ratio (%)." },
@@ -1444,7 +1641,12 @@
         "collToken": "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
         "getCollBalance": "566820139660138705",
         "NAME": "CollSurplusPool",
-        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManagerAddress": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+          "eth:0xe8119fC02953B27a1b48D2573855738485A17329"
+        ]
       },
       "implementationNames": {
         "eth:0xba4A2bD8b76DF84CaC98eBa3f4b967D8423192bF": "CollSurplusPool"
@@ -1506,7 +1708,8 @@
       "sinceBlock": 22516112,
       "values": {
         "$immutable": true,
-        "pointer": "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42"
+        "pointer": "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42",
+        "$bytecodeAddresses": ["eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42"]
       },
       "implementationNames": {
         "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e": "FixedAssetReader"
@@ -1565,7 +1768,12 @@
         "priceFeed": "eth:0x34F1E9c7dcc279ec70d3c4488EB2D80FBa8B7b2B",
         "SCALE_FACTOR": 1000000000,
         "SCALE_SPAN": 2,
-        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
+        "$bytecodeAddresses": [
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ]
       },
       "implementationNames": {
         "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695": "StabilityPool"
@@ -1591,7 +1799,12 @@
         "getBoldDebt": 0,
         "getCollBalance": 0,
         "NAME": "DefaultPool",
-        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE"
+        ]
       },
       "implementationNames": {
         "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0": "DefaultPool"
@@ -1617,7 +1830,12 @@
         "getBoldDebt": 0,
         "getCollBalance": 0,
         "NAME": "DefaultPool",
-        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        "troveManagerAddress": "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+        "$bytecodeAddresses": [
+          "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22"
+        ]
       },
       "implementationNames": {
         "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1": "DefaultPool"
@@ -1711,7 +1929,12 @@
         "sortedTroves": "eth:0x14d8d8011dF2b396Ed2bbC4959bb73250324F386",
         "troveManager": "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e",
         "troveNFT": "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393"
+        ]
       },
       "fieldMeta": {
         "SCR": {
@@ -1779,7 +2002,16 @@
         "shutdownTime": 0,
         "spYieldSplit": 75,
         "stabilityPool": "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF",
-        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0"
+        ]
       },
       "fieldMeta": {
         "spYieldSplit": {
@@ -1810,7 +2042,12 @@
         "collToken": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
         "getCollBalance": "4362196499183594150",
         "NAME": "CollSurplusPool",
-        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A"
+        "troveManagerAddress": "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+        "$bytecodeAddresses": [
+          "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
       },
       "implementationNames": {
         "eth:0xedbE2509E502c0320D2e7f8b6746a49b4B50E2bF": "CollSurplusPool"
@@ -1832,7 +2069,9 @@
       "values": {
         "$immutable": true,
         "collateralRegistry": "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684",
-        "NAME": "HintHelpers"
+        "NAME": "HintHelpers",
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"]
       },
       "implementationNames": {
         "eth:0xF0caE19C96E572234398d6665cC1147A16cBe657": "HintHelpers"
@@ -1850,7 +2089,45 @@
       "deployerAddress": "eth:0x83Cfa33A2ee969F8aDd9a2AcdcdC0D7e556E5ED0",
       "sinceTimestamp": 1747646555,
       "sinceBlock": 22516092,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x2f386b716D73457656304479554d69616C776D72",
+          "eth:0x4151756a634C624141424E67496B413446554243",
+          "eth:0x437768516B7645745671546E47576C2B71482b49",
+          "eth:0x446A6C63777A6778496a544F715845706A63746F",
+          "eth:0x466471463358794A44736930344E426645486F53",
+          "eth:0x4C71575A545946426548782B6f517a474a50624F",
+          "eth:0x4F5158754e45626854346b6a2f6275516A434556",
+          "eth:0x5053496A526B5A43517a5a46496942766347466A",
+          "eth:0x5053496a526b5a454e446b30496942766347466a",
+          "eth:0x5146374874473357643364547A626d782f535663",
+          "eth:0x5163426C4b6E303364426154666853384E6c5961",
+          "eth:0x51773468674A6a43524743694F4e6B6348495976",
+          "eth:0x52334a685A476C6c626e516761575139496D4569",
+          "eth:0x5553542f4E5078394E322F76422B3750335a3950",
+          "eth:0x574d71497932495643434F71455A71382B306931",
+          "eth:0x5a5430695A585A6C626d396B5a43496759327870",
+          "eth:0x61584174634746306144306964584A734B434E6e",
+          "eth:0x615842515958526f49476c6b50534A6e496a344B",
+          "eth:0x6233493949694D324E546777525549694943382B",
+          "eth:0x6233493949694E45526A4D324d4441694947396D",
+          "eth:0x6233493949694e45526A4D324d44416949484e30",
+          "eth:0x6233493949694e47526b55774F54416949484E30",
+          "eth:0x6244306949305a474f5463334E69496762334268",
+          "eth:0x624a3055744b78594F7879777247743777626D73",
+          "eth:0x626E4d39496D6830644841364c79393364336375",
+          "eth:0x67375076362B325A776B4D6c66714354704D3576",
+          "eth:0x6771304461342F78554B49326d764c4e7441334B",
+          "eth:0x6867666654455771592f4D6e342F50563361752f",
+          "eth:0x6A6A302F616471622F4A50416a315A524f774476",
+          "eth:0x6F30754d75735547466572416C75425753795247",
+          "eth:0x6c545174713770336F6A436151374F7871533347",
+          "eth:0x756A6E55773967454a7046544E6737694E4c4D30",
+          "eth:0x767a5830684b4a6272784834395065757069304d",
+          "eth:0x77593461397676482b2b64635335387576666B75"
+        ]
+      },
       "implementationNames": {
         "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4": ""
       },
@@ -1898,7 +2175,17 @@
         ],
         "lastFeeOperationTime": 1793194619,
         "redemptionFeeFloor": "0.5",
-        "totalCollaterals": 3
+        "totalCollaterals": 3,
+        "$bytecodeAddresses": [
+          "eth:0x62652067726561746572207468616e207a65726F",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xae78736Cd615f374D3085123A210448E74Fc6393",
+          "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e"
+        ]
       },
       "fieldMeta": {
         "redemptionFeeFloor": {
@@ -1924,7 +2211,9 @@
       "sinceBlock": 22516071,
       "values": {
         "$immutable": true,
-        "collateralRegistry": "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"
+        "collateralRegistry": "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684",
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684"]
       },
       "implementationNames": {
         "eth:0xFA61dB085510C64B83056Db3A7Acf3b6f631D235": "MultiTroveGetter"
@@ -3374,9 +3663,9 @@
     "liquityv2/WSTETHPriceFeed": "0x2950a7e278e191e5814c929bfcb2492613a84ec4d4a443f43e2803988e695dcd"
   },
   "usedBlockNumbers": { "ethereum": 26291966 },
-  "permissionsConfigHash": "0x340f9759fc7e2f14ba010b35bbf0fe5c13945eecfc14e29bb1899b8d49e37f31",
+  "permissionsConfigHash": "0xf5c47cbdca59e82ddc265e53f7434aff4565da70ca06cfe51bb03a7d124e8e19",
   "modelledAgainst": {
-    "chainlink": "0x620d5c59e86a365f7f8c6b74a86fd6a58980b1a9a8a6964247a1cf5d6adb278a"
+    "chainlink": "0x2bd5bb7d3b265590e5c15f0ec83e6bb1bc04667604f510042643571ac947ae01"
   },
   "permissions": {
     "eth:0x05FD2a0Ce04700375e475a12d2708F1632992D32": {
@@ -4810,6 +5099,1791 @@
           "from": "eth:0x26f196806f43E88FD27798C9e3fb8fdF4618240f",
           "description": "sign price reports. A quorum of f+1 of these signing keys must sign each update, so their signatures, not the submitter, authorize the reported price.",
           "role": ".ocrConfig"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0613A20e394593c2aEB627760e6d6Fb816D77fbB": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x0C46Dc0BA85eAb5A515f819F1a705eD324dA687B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x14d8d8011dF2b396Ed2bbC4959bb73250324F386": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "sortedTroves"
+        }
+      ]
+    },
+    "eth:0x1A0FC0b843aFD9140267D25d4E575Cb37a838013": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "troveNFT"
+        }
+      ]
+    },
+    "eth:0x1B586bcad859a265592e7A10856AEd85B344eEb2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x1d36A4c2ab15CcD29B312991176D85622299cc11": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x1d5804aE896c64ECc88E15379061CE6230F11895": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x20F7C9ad66983F6523a0881d0f82406541417526": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_WETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_WETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x21f73D42Eb58Ba49dDB685dc29D3bF5c0f0373CA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ConfirmedTransactionModule",
+          "field": "manager"
+        }
+      ]
+    },
+    "eth:0x243205E5c413534d0702ea981A35256E6853857F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x26f196806f43E88FD27798C9e3fb8fdF4618240f": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8",
+          "field": "aggregator",
+          "operation": "overwrite",
+          "actors": ["eth:0x21f73D42Eb58Ba49dDB685dc29D3bF5c0f0373CA"]
+        }
+      ]
+    },
+    "eth:0x2DBbD12Bf0f6A23Cf4455cC6BE874b7a246288Ce": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x2e1B5a40Edc922bCE489668b11749B8eAbd67f6b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ChainlinkOracleMultisig",
+          "field": "getModules"
+        }
+      ]
+    },
+    "eth:0x30B18F1c425123314C82b0236D7a349433755386": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x30d872350Fe74f47C85847D6784B42f9b0816f04": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3400874305E1547020fb8e80eAF1308B757171Af": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "metadataNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_rETH",
+          "field": "metadataNFT"
+        }
+      ]
+    },
+    "eth:0x34F1E9c7dcc279ec70d3c4488EB2D80FBa8B7b2B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "priceFeed"
+        }
+      ]
+    },
+    "eth:0x35a06994a99B335b700bB3c875408489a9F8BbeF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x362f822dF79790C8077e61110484Fffa48F682A1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_wstETH",
+          "field": "metadataNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "metadataNFT"
+        }
+      ]
+    },
+    "eth:0x36e6CBdf68f64CF00fC3a6c634A25be32Dd0A235": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "collSurplusPool"
+        }
+      ]
+    },
+    "eth:0x372ABD1810eAF23Cb9D941BbE7596DFb2c46BC65": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "borrowerOperationsAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_WETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WETHPriceFeed",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WETHPriceFeed",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_WETH",
+          "field": "borrowerOperationsAddress"
+        }
+      ]
+    },
+    "eth:0x42Afc2F6aE88678296EcB2eBA34cCfbd1Adc5F93": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x45c81dcE308389e1Bee63ae30A04Fb1e148dad41": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "gasPoolAddress"
+        }
+      ]
+    },
+    "eth:0x4CB67cfee180B6B73B70c7B3fC162E5FCF6532f1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x522bB49bE4fB6E3ceC18df911C2A66457E6Fc3e2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x531a8f99c70D6A56A7CEe02d6B4281650d7919a0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "activePoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_wstETH",
+          "field": "activePoolAddress"
+        }
+      ]
+    },
+    "eth:0x536218f9E9Eb48863970252233c8F271f554C2d0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RETHPriceFeed",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x5721cbbd64fc7Ae3Ef44A0A3F9a790A9264Cf9BF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "stabilityPoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "stabilityPool"
+        }
+      ]
+    },
+    "eth:0x585B3e95EEdd03AF221F724557D03384864Da3ca": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x5C026B7107f1F92a9768CF64f8B2a22252B0788d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x5CcA549ca706C39D68156e5E0a72CcBC95f563d0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FixedAssetReader_WETH",
+          "field": "pointer"
+        }
+      ]
+    },
+    "eth:0x5Dc428646BF9a29A4d623E0CDB57384E811f6F77": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x5cc5ceFD034Fdc4728D487a72Ca58A410CDdCD6b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "defaultPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "defaultPool"
+        }
+      ]
+    },
+    "eth:0x5eA7eAe0EBC1f4256806C8bf234F672d410Fc988": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RETHPriceFeed",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WETHPriceFeed",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WSTETHPriceFeed",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x5fdf4ABaF24d8229deFBD28890cb01E0d8108e96": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6106046F031a22713697e04C08B330dDaf3e8789": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_rETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_rETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_WETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "boldToken"
+        },
+        { "kind": "untypedReference", "caller": "Governance", "field": "bold" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "boldToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralRegistry",
+          "field": "boldToken"
+        }
+      ]
+    },
+    "eth:0x65a43936d7e1295CcA6f30F6a0B25fe49cAb32c8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x65f9A98009Aecaa3fc8A3A83FEF44e2b6931A7b2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Governance",
+          "field": "userProxyImplementation"
+        }
+      ]
+    },
+    "eth:0x6D53d5E35F5226a1613877e071b81217387aC6B5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7A13cD97D442856FF5387d55a7b3F09bf680102B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7B740d24396B09F992B655A590139D7Fbb5C73c8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7ae430E25b67f19B431e1D1Dc048a5BCF24C0873": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "troveNFT"
+        }
+      ]
+    },
+    "eth:0x7b9ab3DE4036caE51F1fa4ec0a2C2fd606bCF921": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "gasPoolAddress"
+        }
+      ]
+    },
+    "eth:0x7bcb64B2c9206a5B699eD43363f6F98D4776Cf5A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_WETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "troveManagerAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_WETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_WETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_WETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralRegistry",
+          "field": "getTroveManager"
+        }
+      ]
+    },
+    "eth:0x7d4E742018fb52E48b08BE73d041C18B21de6Fb5": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "field": "aggregator",
+          "operation": "overwrite",
+          "actors": ["eth:0x21f73D42Eb58Ba49dDB685dc29D3bF5c0f0373CA"]
+        }
+      ]
+    },
+    "eth:0x807DEf5E7d057DF05C796F4bc75C3Fe82Bd6EeE1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "interestRouter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "interestRouter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "interestRouter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UserProxy",
+          "field": "stakingV2"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "interestRouter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "interestRouter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "interestRouter"
+        }
+      ]
+    },
+    "eth:0x84087689B0D6a8A8f11C297e9e7f8De99f398258": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetadataNFT_WETH",
+          "field": "assetReader"
+        }
+      ]
+    },
+    "eth:0x84eb85a8C25049255614F0536Bea8F31682e86F1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "sortedTroves"
+        }
+      ]
+    },
+    "eth:0x857aECeBF75f1012DC18E15020C97096aeA31b04": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "troveNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "troveNFT"
+        }
+      ]
+    },
+    "eth:0x87B331d3bb9Cf70Dd85c3dc606B684a0bd61c772": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x884Acfa4593a6FdbA0a9373007E48Ea9AF881C42": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FixedAssetReader_rETH",
+          "field": "pointer"
+        }
+      ]
+    },
+    "eth:0x8AaDF849561DcCeC75DA44d1147E736E0cc0134E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x8C44FBa379D8A8608C0e29B2729DeB75a981Db1f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "gasPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "gasPoolAddress"
+        }
+      ]
+    },
+    "eth:0x8d733F7ea7c23Cbea7C613B6eBd845d46d3aAc54": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_wstETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_wstETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "addressesRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0x9074D72cc82DaD1e13E454755Aa8f144c479532F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_rETH",
+          "field": "activePoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "activePoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "activePool"
+        }
+      ]
+    },
+    "eth:0x9502b7c397E9aa22FE9dB7EF7DAF21cD2AEBe56B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "stabilityPoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "stabilityPool"
+        }
+      ]
+    },
+    "eth:0x97360A89B5adb7D82Dbde6C66A49de8a48D550E6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x990cfBBDc5aeB794B657b4309017F84479e8Eb7D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9A5B545aA8B6289288E529c4099B0CcA62bcB708": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9B36C3B16299D68c79F174df7e728E35b6AF4A12": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_WETH",
+          "field": "metadataNFT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "metadataNFT"
+        }
+      ]
+    },
+    "eth:0xA25269E41BD072513849F2E64Ad221e84f3063F4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "sortedTroves"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "sortedTroves"
+        }
+      ]
+    },
+    "eth:0xA2895d6A3bf110561Dfe4b71cA539d84e1928B22": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_wstETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "troveManagerAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_wstETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_wstETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_wstETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralRegistry",
+          "field": "getTroveManager"
+        }
+      ]
+    },
+    "eth:0xAE80A59ba821544cB508808942C20C11442d8A9b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xBa4555a80E47477BBf23B721563D38B10eb65dFa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xC0C7eB4A39BAa77fD52715BD1dcE2246Df85E489": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xC917E3BF6c211b326ffD4ed13E7D9a67682095CA": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xCC5F8102eb670c89a4a3c567C13851260303c24F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "priceFeed"
+        }
+      ]
+    },
+    "eth:0xCfE54B5cD566aB89272946F602D76Ea879CAb4a8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WSTETHPriceFeed",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0xD4558240d50C2E219a21c9d25afD513Bb6e5B1A0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_WETH",
+          "field": "defaultPoolAddress"
+        }
+      ]
+    },
+    "eth:0xD796e1648526400386CC4d12FA05E5F11e6a22A1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "defaultPoolAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "defaultPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "defaultPool"
+        }
+      ]
+    },
+    "eth:0xDb0f470c2e87A645b1d7f8900b9a8F5aDe9aF259": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xE62Efa5462961055757C63931a15601545E4d273": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xE9DcbaCc91dB0e37562a8455c80d0734D7CF3bd1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xF0caE19C96E572234398d6665cC1147A16cBe657": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "hintHelpers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "hintHelpers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "hintHelpers"
+        }
+      ]
+    },
+    "eth:0xF38326579519377178725A741C35999E8051e907": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFA61dB085510C64B83056Db3A7Acf3b6f631D235": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "multiTroveGetter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "multiTroveGetter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "multiTroveGetter"
+        }
+      ]
+    },
+    "eth:0xFe31f3EcfDE29Fc4915d80Eb8A9d67bFF14180B3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa5224865040034A9f8E5C60e0a616c9c8A63f237": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetadataNFT_wstETH",
+          "field": "assetReader"
+        }
+      ]
+    },
+    "eth:0xa741A32f9dcFe6aDBa088fD0f97e90742d7d5DA3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_wstETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_wstETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "borrowerOperationsAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_wstETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WSTETHPriceFeed",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WSTETHPriceFeed",
+          "field": "constructorArgs"
+        }
+      ]
+    },
+    "eth:0xb2B2ABEb5C357a234363FF5D180912D319e3e19e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_rETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_rETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "troveManagerAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveNFT_rETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_rETH",
+          "field": "troveManagerAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_rETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "troveManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralRegistry",
+          "field": "getTroveManager"
+        }
+      ]
+    },
+    "eth:0xba4A2bD8b76DF84CaC98eBa3f4b967D8423192bF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_rETH",
+          "field": "collSurplusPool"
+        }
+      ]
+    },
+    "eth:0xc77904CD2CA0806CC3DB0819E9630FF3e2f6093d": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x536218f9E9Eb48863970252233c8F271f554C2d0",
+          "field": "aggregator",
+          "operation": "overwrite",
+          "actors": ["eth:0x21f73D42Eb58Ba49dDB685dc29D3bF5c0f0373CA"]
+        }
+      ]
+    },
+    "eth:0xcC77baf5706BDf7CFA7FefD5337833e2e1fd0d8e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetadataNFT_rETH",
+          "field": "assetReader"
+        }
+      ]
+    },
+    "eth:0xd442E41019B7F5C4dD78F50dc03726C446148695": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "stabilityPoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "stabilityPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "stabilityPool"
+        }
+      ]
+    },
+    "eth:0xd8D2297bDf4a84569bCec83C92A81549bE9c51E6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xe7Aa2Ba9E086A379d3beb224098bC634a46e314E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_wstETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "priceFeed"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_wstETH",
+          "field": "priceFeed"
+        }
+      ]
+    },
+    "eth:0xe7b837A55df42eCc95bf893C3c31750264932596": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xe8119fC02953B27a1b48D2573855738485A17329": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SortedTroves_rETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RETHPriceFeed",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RETHPriceFeed",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "borrowerOperationsAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ActivePool_rETH",
+          "field": "borrowerOperationsAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "borrowerOperations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollSurplusPool_rETH",
+          "field": "borrowerOperationsAddress"
+        }
+      ]
+    },
+    "eth:0xe9E4D87B0e7f97dd622439c26605b3b038c276C4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xeB5A8C825582965f1d84606E078620a84ab16AfE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StabilityPool_WETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "activePoolAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "activePool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultPool_WETH",
+          "field": "activePoolAddress"
+        }
+      ]
+    },
+    "eth:0xedbE2509E502c0320D2e7f8b6746a49b4B50E2bF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BorrowerOperations_WETH",
+          "field": "collSurplusPool"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "collSurplusPool"
+        }
+      ]
+    },
+    "eth:0xf4a3fE99227F6060e4C1c62b557EEE050B6483E4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FixedAssetReader_wstETH",
+          "field": "pointer"
+        }
+      ]
+    },
+    "eth:0xf949982B91C8c61e952B3bA942cbbfaef5386684": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_WETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_rETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BOLD Stablecoin Token",
+          "field": "collateralRegistryAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_WETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressesRegistry_wstETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_wstETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TroveManager_rETH",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "HintHelpers",
+          "field": "collateralRegistry"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MultiTroveGetter",
+          "field": "collateralRegistry"
         }
       ]
     }

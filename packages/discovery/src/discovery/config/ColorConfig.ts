@@ -49,11 +49,35 @@ export const CriticalWindow = v.union([
 export type CriticalFlag = v.infer<typeof CriticalFlag>
 export const CriticalFlag = v.union([v.literal(true), CriticalWindow])
 
+export type RetirementScope = v.infer<typeof RetirementScope>
+export const RetirementScope = v.union([
+  v.strictObject({
+    kind: v.literal('immediate'),
+    reason: v.string().optional(),
+  }),
+  v.strictObject({
+    kind: v.literal('settle'),
+    reason: v.string(),
+    bound: v.string(),
+    trigger: v.string(),
+    standalone: v.boolean().optional(),
+  }),
+  v.strictObject({
+    kind: v.literal('migrate'),
+    reason: v.string(),
+  }),
+  v.strictObject({
+    kind: v.literal('unknown'),
+    reason: v.string(),
+  }),
+])
+
 export const _ColorContract = {
   displayName: v.string().optional(),
   categories: v.record(v.string(), DiscoveryCategory).optional(),
   category: v.string().optional(),
   critical: CriticalFlag.optional(),
+  retirement: RetirementScope.optional(),
   description: v.string().optional(),
   references: v.array(ExternalReference).optional(),
   fields: v.record(v.string(), ColorContractField).optional(),

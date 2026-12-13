@@ -3026,7 +3026,7 @@
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
   "usedBlockNumbers": { "base": 68480516 },
-  "permissionsConfigHash": "0x3b93d53f79aabf8ef4ffe4c49d657c059d1d5fb2e157be3c5f3f6abbdfe63a8e",
+  "permissionsConfigHash": "0xbc76d387a696b83558bf6fb288a00a9757faf3a61227575ce46689d2bb1e2afb",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {
       "directlyReceivedPermissions": [
@@ -3234,6 +3234,182 @@
           "from": "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40",
           "role": "admin"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "base:0x02Eb6E5779f5780A5ABB354341962d9312b7ABe6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "gateways"
+        }
+      ]
+    },
+    "base:0x04484B6065A43fa286e05E9C28a6c4Db77d917f8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "treasury"
+        }
+      ]
+    },
+    "base:0x0c8bb018a3d8DF4c5fC86518ca57F8E1445BCF63": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "portalDepositVerifier"
+        }
+      ]
+    },
+    "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x32b0998c86d33b1b6898F486dC78D80FaA27095f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x3A0bea3a715881793cFD698dDEBcF03784f0bE03": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "tokenRegistry"
+        }
+      ]
+    },
+    "base:0x40e93d3357A5A3d249437717Da936f6141ba85cE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "forcedVerifier"
+        }
+      ]
+    },
+    "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "authRegistry"
+        }
+      ]
+    },
+    "base:0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExternalCallGateway",
+          "field": "pool"
+        }
+      ]
+    },
+    "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x7Bb891f7D7c78A8d6770cb273aBC603A148824b6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x8b72188D4A15661E0a3D232ACecCA7A26757C42D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AuthRegistry",
+          "field": "authPoseidon"
+        }
+      ]
+    },
+    "base:0x8f394a08A7544daf39aF38FEA5B2E348180bDC05": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "giftClaimVerifier"
+        }
+      ]
+    },
+    "base:0xB144eb785E2CCe17681395Cd475093C01AEeb11e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "epochVerifier"
+        }
+      ]
+    },
+    "base:0xB32ef2884794999e1E260a3f68368A24CEF25b35": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0xac60252EF8dbC139e0da63cE7F2a13D25a5B627d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PrivacyBoost",
+          "field": "depositVerifier"
+        }
+      ]
+    },
+    "base:0xd4C0599a5d9A2CcA46Ee05a03405B3ad3407b15e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

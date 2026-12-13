@@ -1,7 +1,7 @@
 {
   "name": "axelar",
   "timestamp": 1794569221,
-  "configHash": "0xd16e4da1008523feaf7b4dc1e12ac7a678e2e25ab6f344a03f37570202dca984",
+  "configHash": "0xbab07f9f6577a357132c3d51c6bd38bef7babc37edd44089d21504f39f9c4762",
   "entries": [
     {
       "address": "eth:0x027c1882B975E2cd771AE068b0389FA38B9dda73",
@@ -32,6 +32,11 @@
       "sinceBlock": 15448318,
       "values": {
         "$admin": "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC",
+          "eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b"
+        ],
         "$implementation": "eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b",
         "$pastUpgrades": [
           [
@@ -104,6 +109,11 @@
       "sinceTimestamp": 1640210870,
       "sinceBlock": 13857570,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960",
+          "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0",
+          "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"
+        ],
         "$implementation": "eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960",
         "$pastUpgrades": [
           [
@@ -190,6 +200,9 @@
       "sinceTimestamp": 1780505243,
       "sinceBlock": 25238151,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"
+        ],
         "$immutable": true,
         "gateway": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
         "governanceAddress": "axelar10d07y265gmmuvt4z0w9aw880jnsr700j7v9daj",
@@ -584,7 +597,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x1948b872eafe8d689acf750ca6091b39d59f477676be5de7cb29147c823d4e18",
+  "permissionsConfigHash": "0x7460fd06ca34a82e97bd06f309495f259c2acaca323c06009f6441e02def066d",
   "permissions": {
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
@@ -594,6 +607,66 @@
           "role": "admin"
         }
       ]
+    },
+    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "role": ".governance"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "field": "authModule",
+          "operation": "upgrade",
+          "actors": ["eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525"]
+        }
+      ]
+    },
+    "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525"]
+    },
+    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AxelarGasService",
+          "field": "gasCollector"
+        }
+      ]
+    },
+    "eth:0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xb28478319B64f8D47e19A120209A211D902F8b8f": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

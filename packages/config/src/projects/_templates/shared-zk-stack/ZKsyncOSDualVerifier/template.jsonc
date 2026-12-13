@@ -4,6 +4,12 @@
   "category": "shared",
   "description": "A router contract for verifiers of ZKsync OS chains. Routes verification requests to the PLONK verifier of the version selected in the proof, currently {{plonkVerifier0}} (version 0). The owner can add and remove verifier versions without a chain upgrade.",
   "ignoreMethods": ["fflonkVerifiers", "plonkVerifiers"],
+  "dependencies": {
+    "fflonkVerifier0": "owner",
+    "plonkVerifier0": "owner",
+    "fflonkVerifier1": "owner",
+    "plonkVerifier1": "owner"
+  },
   "fields": {
     "owner": {
       "severity": "MEDIUM",

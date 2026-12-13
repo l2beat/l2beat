@@ -32,7 +32,17 @@
         "$upgradeCount": 0,
         "depositsClosed": true,
         "getAdmin": "eth:0x0000000000000000000000000000000000000000",
-        "isLocked": true
+        "isLocked": true,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x0490244C989b73952DeaF2AE075DE2E72e877570",
+          "eth:0x0B39aa0121f3c9D873BE01C6A54422477fa926E7",
+          "eth:0x1673540243E793B0e77C038D4a88448efF524DcE",
+          "eth:0x314d660b083675f415cCAA9c545FeedF377d1006",
+          "eth:0x70DdEe29E1f8FbF9A0c67f2726A3fdEBBa1F391d",
+          "eth:0xE4ddF79B5FbFF2A7c862c2783f9ac585842eecEb",
+          "eth:0xe4DDf79B5abFf2a7c862c2783F9ac585842eeceb"
+        ]
       },
       "fieldMeta": {
         "getAdmin": {
@@ -104,7 +114,8 @@
         "version": "1.0.0",
         "whitelistedProposers": [
           "eth:0x615452db5467849689E98a8C5C242A96cF768a94"
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1"]
       },
       "implementationNames": {
         "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE": "Rollup"
@@ -128,7 +139,8 @@
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
-        "VERSION": "v5.0.0"
+        "VERSION": "v5.0.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459": "SP1Verifier"
@@ -149,7 +161,8 @@
       "sinceBlock": 21352215,
       "values": {
         "$immutable": true,
-        "facetProxyAddress": "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"
+        "facetProxyAddress": "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25",
+        "$bytecodeAddresses": ["eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"]
       },
       "implementationNames": {
         "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": "FacetSafeModule"
@@ -178,7 +191,8 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "paused": false,
         "rollup": "eth:0x686E7d01C7BFCB563721333A007699F154C04eb4",
-        "withdrawalDelay": 0
+        "withdrawalDelay": 0,
+        "$bytecodeAddresses": ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
       },
       "fieldMeta": {
         "rollup": {
@@ -220,7 +234,8 @@
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xa4594c59bbc142f3b81c3ecb7f50a7c34bc9af7c4c444b5d48b795427e285913",
-        "VERSION": "v5.0.0"
+        "VERSION": "v5.0.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x50ACFBEdecf4cbe350E1a86fC6f03a821772f1e5": "SP1Verifier"
@@ -277,7 +292,8 @@
         "sequencerInbox": "eth:0x00000000000000000000000000000000000face7",
         "VERIFIER": "eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66",
         "version": "1.0.0",
-        "whitelistedProposers": []
+        "whitelistedProposers": [],
+        "$bytecodeAddresses": ["eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66"]
       },
       "implementationNames": {
         "eth:0x686E7d01C7BFCB563721333A007699F154C04eb4": "Rollup"
@@ -430,7 +446,8 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "paused": false,
         "rollup": "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE",
-        "withdrawalDelay": 0
+        "withdrawalDelay": 0,
+        "$bytecodeAddresses": ["eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959"]
       },
       "fieldMeta": {
         "rollup": {
@@ -487,7 +504,9 @@
         ],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 367,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525": "GnosisSafeProxy",
@@ -507,7 +526,11 @@
       "deployerAddress": "eth:0x23B0caA3782b5CE6Be7A54655A5DD2791335EAFC",
       "sinceTimestamp": 1733593775,
       "sinceBlock": 21352209,
-      "values": { "$immutable": true, "$precompilesIncomplete": true },
+      "values": {
+        "$immutable": true,
+        "$precompilesIncomplete": true,
+        "$bytecodeAddresses": ["eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25"]
+      },
       "implementationNames": {
         "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25": "FacetSafeProxy"
       }
@@ -1180,7 +1203,7 @@
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
   "usedBlockNumbers": { "ethereum": 26600985, "facet": 5256285 },
-  "permissionsConfigHash": "0xd039b2f51592bed52828c2fc843b76d318e2147b8101ae15d8c58a6970cd9327",
+  "permissionsConfigHash": "0x92b1108eb3d197840648bcbfe3671bef39307a507343695544d8660e5b4088da",
   "permissions": {
     "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {
       "directlyReceivedPermissions": [
@@ -1208,6 +1231,143 @@
           "from": "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE",
           "description": "can set the whitelisted proposers.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0000000000000b07ED001607f5263D85bf28Ce4C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE"]
+    },
+    "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE",
+        "eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"
+      ]
+    },
+    "eth:0x3235AdE33cF7013f5b5A51089390396e931e6BCF": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x4E2eBa30a786c0643699b92234d74a71e958C08E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2Bridge",
+          "field": "aliasedL1Bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L2Bridge",
+          "field": "l1Bridge"
+        }
+      ]
+    },
+    "eth:0x50ACFBEdecf4cbe350E1a86fC6f03a821772f1e5": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"]
+    },
+    "eth:0x686E7d01C7BFCB563721333A007699F154C04eb4": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"]
+    },
+    "eth:0x70C7FdB9e543bD15cd392df04e6d4BD05AfD8A66": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x686E7d01C7BFCB563721333A007699F154C04eb4"]
+    },
+    "eth:0x8F75466D69a52EF53C7363F38834bEfC027A2909": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xC9F2d55C56Ef9fE4262c4d5b48d8032241AF4d25": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FacetSafeModule",
+          "field": "facetProxyAddress"
+        }
+      ]
+    },
+    "eth:0xa236E6E31d94b613923d18313f534CE5b6b98eE1": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x026902EF5a0931F25cbB78b5dd7a72EE998569AE"]
+    },
+    "eth:0xaE00fb77048Af97E40b01aA812c6B4827cca1E71": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2NoAdminEtherBridge",
+          "field": "aliasedL1Bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L2NoAdminEtherBridge",
+          "field": "l1Bridge"
+        }
+      ]
+    },
+    "eth:0xb2B01DeCb6cd36E7396b78D3744482627F22C525": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "facet:0x016bE6d77b783aBdDccaF3fea49ffa9c1CA660D4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1Bridge",
+          "field": "l2Bridge"
+        }
+      ]
+    },
+    "facet:0x4200000000000000000000000000000000000016": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2Bridge",
+          "field": "MESSAGE_PASSER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L2NoAdminEtherBridge",
+          "field": "MESSAGE_PASSER"
+        }
+      ]
+    },
+    "facet:0x4859513aC3026eA49a86e5D1c73194FC69206013": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1NoAdminEtherBridge",
+          "field": "l2Bridge"
         }
       ]
     }

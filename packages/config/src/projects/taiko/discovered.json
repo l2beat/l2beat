@@ -17,7 +17,7 @@
       "deployerAddress": "eth:0x56706F118e42AE069F20c5636141B844D1324AE1",
       "sinceTimestamp": 1714550639,
       "sinceBlock": 19773966,
-      "values": { "$immutable": true },
+      "values": { "$immutable": true, "$stateless": true },
       "implementationNames": {
         "eth:0x02772b7B3a5Bea0141C993Dbb8D0733C19F46169": "PEMCertChainLib"
       },
@@ -46,7 +46,8 @@
         "trustedImages": [
           "0x88712dad7dc78126ee7bb592282d3102569c706f1b9db80580a582e5ffd1dfb0",
           "0x04480b22e244d60165f3d0898bc61ea084d9c76221464a8a3c3343c74889040a"
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -588,7 +589,12 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e"
+        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x611f3Dc278A14b6ED14410Cd9d56E1721cf33802",
+          "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -650,7 +656,8 @@
         "settings": {
           "encryptionRegistry": "eth:0x2eFDb93a3B87b930E553d504db67Ee41c69C42d1",
           "minSignerListLength": 4
-        }
+        },
+        "$adminProvenance": "zero"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -714,7 +721,9 @@
           "mrsigner": "0x8c4f5775d796503e96137f77c68a829a0056ac8ded70140b081b094490c57bff"
         },
         "resolver": "eth:0x0000000000000000000000000000000000000000",
-        "sigVerifyLib": "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9"
+        "sigVerifyLib": "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0x5e46443bd131eB6d4c6Fb4849bAD29af9596dd72"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -823,7 +832,14 @@
         "TAIKO_DAO_CONTROLLER": "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3",
         "TAIKO_ERC20_VAULT": "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab",
         "TAIKO_FOUNDATION_TREASURY": "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da",
-        "totalSupply": "1000000000000000000000000000"
+        "totalSupply": "1000000000000000000000000000",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da",
+          "eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106",
+          "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab",
+          "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -857,7 +873,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9"
+        "verifier": "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9",
+        "$bytecodeAddresses": ["eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -890,7 +907,8 @@
         "CONTROL_ROOT_0": "0x4c2d7bb17348241967b0276818329053",
         "CONTROL_ROOT_1": "0x7645843b52b258e94f99b1cf022d2e12",
         "SELECTOR": "0x9f39696c",
-        "VERSION": "2.0.0-rc.3"
+        "VERSION": "2.0.0-rc.3",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97": "RiscZeroGroth16Verifier"
@@ -921,7 +939,8 @@
         "CONTROL_ROOT_0": "0x41af18736dc9d7921c859fc95ac84da5",
         "CONTROL_ROOT_1": "0x561f8c992a424deb37ccdf4e19c0e7db",
         "SELECTOR": "0x73c457ba",
-        "VERSION": "3.0.0"
+        "VERSION": "3.0.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D": "RiscZeroGroth16Verifier"
@@ -968,7 +987,9 @@
         "pluginType": 0,
         "proposalCount": 35,
         "UPDATE_MULTISIG_SETTINGS_PERMISSION_ID": "0xb1750e46d35a0069c8465b8643e7838d2149a842a2db8ee233d9835590040cad",
-        "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5"
+        "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0x437E450452E8Bc142bd5317199296EcB187c514b"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1017,7 +1038,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 196,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da": "GnosisSafeProxy",
@@ -1071,7 +1094,11 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registrar": "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
-        "taikoChainId": 167000
+        "taikoChainId": 167000,
+        "$bytecodeAddresses": [
+          "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261",
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1101,7 +1128,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C"
+        "verifier": "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C",
+        "$bytecodeAddresses": ["eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1133,7 +1161,11 @@
       "deployerAddress": "eth:0x56706F118e42AE069F20c5636141B844D1324AE1",
       "sinceTimestamp": 1714550639,
       "sinceBlock": 19773966,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0x11A9ebA17EbF92b40fcf9a640Ebbc47Db6fBeab0"]
+      },
       "implementationNames": {
         "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9": "SigVerifyLib"
       },
@@ -1164,7 +1196,8 @@
         ],
         "SELECTOR": "0x242f9d5b",
         "VERIFIER": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
-        "VERSION": "0.9.0"
+        "VERSION": "0.9.0",
+        "$bytecodeAddresses": ["eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"]
       },
       "implementationNames": {
         "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85": "RiscZeroSetVerifier"
@@ -1189,7 +1222,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x8c915b5071206C6E328BC18529586c513408aB3b"
+        "verifier": "eth:0x8c915b5071206C6E328BC18529586c513408aB3b",
+        "$bytecodeAddresses": ["eth:0x8c915b5071206C6E328BC18529586c513408aB3b"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1222,7 +1256,8 @@
         "CONTROL_ROOT_0": "0x61ee75ec4d335b47328b123e27894388",
         "CONTROL_ROOT_1": "0x60ee46c7447efe2120331cd433cb779b",
         "SELECTOR": "0xf536085a",
-        "VERSION": "2.0.3"
+        "VERSION": "2.0.3",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF": "RiscZeroGroth16Verifier"
@@ -1252,7 +1287,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97"
+        "verifier": "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97",
+        "$bytecodeAddresses": ["eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1348,7 +1384,18 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x0000000000000000000000000000000000000000"
+        "resolver": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800",
+          "eth:0x511e1E5D9b9E23958076ccF1dD0033237a8cE4f8",
+          "eth:0x526957d1a25E9D3F5ab5a4926d07eEE5d612ED42",
+          "eth:0x7284aaC05555Ae6559bdAd8B4221eC9584254Eec",
+          "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C",
+          "eth:0xA18431d42C8dF9778905fBEa912aCF1881b49D2e",
+          "eth:0xEa798547d97e345395dA071a0D7ED8144CD612Ae",
+          "eth:0xFD019460881e6EeC632258222393d5821029b2ac"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1387,7 +1434,14 @@
         "sgxGethVerifier": "eth:0x41e79EB4F03aBB5DF8716B759528dc5d8f6a84Ee",
         "sgxRethVerifier": "eth:0x9D3C595BFf6Ff7D2b2CbdEcF94aD917eB2fCFFd8",
         "sp1RethVerifier": "eth:0x73A0Db393ef87ce781ac7957bE10D6628432100F",
-        "tdxGethVerifier": "eth:0x0000000000000000000000000000000000000000"
+        "tdxGethVerifier": "eth:0x0000000000000000000000000000000000000000",
+        "$stateless": true,
+        "$bytecodeAddresses": [
+          "eth:0x059dAF31F571da48Ab4e74Ae12F64f907681Cd8b",
+          "eth:0x41e79EB4F03aBB5DF8716B759528dc5d8f6a84Ee",
+          "eth:0x73A0Db393ef87ce781ac7957bE10D6628432100F",
+          "eth:0x9D3C595BFf6Ff7D2b2CbdEcF94aD917eB2fCFFd8"
+        ]
       },
       "fieldMeta": {
         "sgxGethVerifier": {
@@ -1445,7 +1499,8 @@
           "0x095cb91a3967c8c63a8840587b093fed4e4d28d901a38e344cc4b8271d668c97",
           "0x0017912dfd72308e2e2cd4211b05ed73a97eb7f576816adec2606a37507de51e",
           "0x0bc896fe5c8c238b459a8423305ed73a4bf5bfab5a05ab7b04c0d46e507de51e"
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1492,7 +1547,9 @@
         "owner": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x0000000000000000000000000000000000000000"
+        "resolver": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0x4347df63bdC82b8835fC9FF47bC5a71a12cC0f06"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1538,7 +1595,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85"
+        "verifier": "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85",
+        "$bytecodeAddresses": ["eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1578,7 +1636,8 @@
         "CONTROL_ROOT_0": "0x5c1fde52087b1c734aed7adb13effee6",
         "CONTROL_ROOT_1": "0x1d553a4d183353d025f673607237b189",
         "SELECTOR": "0xe71e6620",
-        "VERSION": "3.1.0"
+        "VERSION": "3.1.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x8c915b5071206C6E328BC18529586c513408aB3b": "RiscZeroGroth16Verifier"
@@ -1647,7 +1706,9 @@
           "attributesMask": "0xfbffffffffffffff0000000000000000",
           "mrsigner": "0x8c4f5775d796503e96137f77c68a829a0056ac8ded70140b081b094490c57bff"
         },
-        "sigVerifyLib": "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9"
+        "sigVerifyLib": "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0x5f73f0AdC7dAA6134Fe751C4a78d524f9384e0B5"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1827,7 +1888,9 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e"
+        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0xFca4F0Ab7B95EEf2e3A60EF2Bc0c42DdAA62E66D"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1900,7 +1963,8 @@
         "CONTROL_ROOT_0": "0x08e0aea34ee0012c27b502f03d039fd0",
         "CONTROL_ROOT_1": "0x5805d95969c9992a0b11d85a07f59dd6",
         "SELECTOR": "0x8b38038c",
-        "VERSION": "3.1.0"
+        "VERSION": "3.1.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e": "RiscZeroGroth16Verifier"
@@ -1929,7 +1993,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e"
+        "verifier": "eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e",
+        "$bytecodeAddresses": ["eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -2035,7 +2100,9 @@
         "taikoL1": "eth:0x06a9Ab27c7e2255df1815E6CC0168d7755Feb19a",
         "UPDATE_OPTIMISTIC_GOVERNANCE_SETTINGS_PERMISSION_ID": "0x3dc194e23158bc1a3f2c26e18c8c910b557388bad663356cd4fc49c11477a4a4",
         "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5",
-        "votingToken": "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800"
+        "votingToken": "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0x5B0Da2FB08754a5dDf32e28887D2F5437485f085"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -2142,7 +2209,13 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "PERMIT2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
         "quotaManager": "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC",
-        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e"
+        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+          "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC",
+          "eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -2196,7 +2269,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
         "nonce": 154,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F": "GnosisSafeProxy",
@@ -2433,7 +2508,9 @@
         "SET_SIGNATURE_VALIDATOR_PERMISSION_ID": "0x0dcbfb19b09fb8ff4e9af583d4b8e9c8127cc1b26529b4d96dd3b7e778088372",
         "SET_TRUSTED_FORWARDER_PERMISSION_ID": "0x06d294bc8cbad2e393408b20dd019a772661f60b8d633e56761157cb1ec85f8c",
         "signatureValidator": "eth:0x0000000000000000000000000000000000000000",
-        "UPGRADE_DAO_PERMISSION_ID": "0x1f53edd44352e5d15bad2b29233baa93bcd595e09457780bc7c5445bbbe751cc"
+        "UPGRADE_DAO_PERMISSION_ID": "0x1f53edd44352e5d15bad2b29233baa93bcd595e09457780bc7c5445bbbe751cc",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0x52Af16664155608b845BE18aa29620EbF6eA2D3a"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -2477,7 +2554,11 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "registrar": "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
-        "taikoChainId": 167000
+        "taikoChainId": 167000,
+        "$bytecodeAddresses": [
+          "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3",
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -2573,7 +2654,14 @@
         "pauser": "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "resolver": "eth:0x0000000000000000000000000000000000000000",
-        "VERSION": 1
+        "VERSION": 1,
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x1670000000000000000000000000000000000005",
+          "eth:0x1A06832992785766a105838C95c1E13a0045AC85",
+          "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f",
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -2610,7 +2698,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D"
+        "verifier": "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D",
+        "$bytecodeAddresses": ["eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -2701,7 +2790,12 @@
         "owner": "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e"
+        "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+          "eth:0xca775D0Bb8CEFe388E344f75De91Aebd0E73c58E"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -2741,7 +2835,8 @@
         "CONTROL_ROOT_0": "0x1b0da5b86dcff31a0242380356bf52ce",
         "CONTROL_ROOT_1": "0x29155a2c00cffdc6221a4fa325c13575",
         "SELECTOR": "0xbb001d44",
-        "VERSION": "2.2.0"
+        "VERSION": "2.2.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9": "RiscZeroGroth16Verifier"
@@ -2777,7 +2872,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 5,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xb284810536C0dAB6A8e48153B58588A9B9e0F701": "SafeProxy",
@@ -2816,7 +2913,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 5 (80%)",
         "nonce": 75,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xb47fE76aC588101BFBdA9E68F66433bA51E8029a": "SafeProxy",
@@ -2852,7 +2951,11 @@
           { "name": "USDT", "quota": "250,000" },
           { "name": "USDC", "quota": "250,000" }
         ],
-        "UNLIMITED_QUOTA": "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        "UNLIMITED_QUOTA": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "$bytecodeAddresses": [
+          "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab",
+          "eth:0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -3006,7 +3109,15 @@
         "recallEnabled": false,
         "RELAYER_MAX_PROOF_BYTES": 200000,
         "resolver": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
-        "signalService": "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C"
+        "signalService": "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
+          "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C",
+          "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC",
+          "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -3074,7 +3185,9 @@
         "pluginType": 0,
         "proposalCount": 30,
         "UPDATE_MULTISIG_SETTINGS_PERMISSION_ID": "0xb1750e46d35a0069c8465b8643e7838d2149a842a2db8ee233d9835590040cad",
-        "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5"
+        "UPGRADE_PLUGIN_PERMISSION_ID": "0x821b6e3a557148015a918c89e5d092e878a69854a2d1a410635f771bd5a8a3f5",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0x8510d389236d7213eE9B9C38CAaBc0aD24853C25"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -3105,7 +3218,8 @@
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF"
+        "verifier": "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF",
+        "$bytecodeAddresses": ["eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -3173,6 +3287,11 @@
         "whitelisted": [
           "eth:0x91982D80b132a422Ba85D192E927f16E09D120f9",
           "eth:0x905F16Cb84E08885431D00f01ba69717c3284068"
+        ],
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
+          "eth:0xebb393746A4Eee84Ad14EDFf3764c3F839D1034b"
         ]
       },
       "fieldMeta": {
@@ -3213,7 +3332,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 1 (100%)",
         "nonce": 5,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xf1cF63589A1e012F9124182c9eAa36B5333e5f06": "SafeProxy",
@@ -3248,7 +3369,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
         "nonce": 88,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xF28C8D6b44361255FA7C116d09ccD5F914398C10": "SafeProxy",
@@ -3279,7 +3402,8 @@
         "BN254_CONTROL_ID": "0x0eb6febcf06c5df079111be116f79bd8c7e85dc9448776ef9a59aaf2624ab551",
         "CONTROL_ROOT_0": "0x0e8ed4340930069162f5fbc957a016a5",
         "CONTROL_ROOT_1": "0x2e7edecb6fd9ca4733501ee430425d77",
-        "SELECTOR": "0x310fe598"
+        "SELECTOR": "0x310fe598",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C": "RiscZeroGroth16Verifier"
@@ -3328,7 +3452,9 @@
         "owner": "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261",
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "resolver": "eth:0x0000000000000000000000000000000000000000"
+        "resolver": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": ["eth:0xd1934807041B168f383870A0d8F565aDe2DF9D7D"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -3406,7 +3532,12 @@
         "paused": false,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "RANDOMNESS_DELAY": 2,
-        "resolver": "eth:0x0000000000000000000000000000000000000000"
+        "resolver": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F",
+          "eth:0xDBae46E35C18719E6c78aaBF9c8869c4eC84c149"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -6380,9 +6511,9 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
-  "permissionsConfigHash": "0xced6622e43b21505ec5d5f8f2223e4f925137a2681cc22063ca1787afcefcd6a",
+  "permissionsConfigHash": "0xc6f5b26d7077cadbde68bd56ad246f0abda278bb8823e7c575bb0c54bd661330",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5"
   },
   "permissions": {
     "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
@@ -7666,6 +7797,768 @@
           "from": "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C",
           "role": "admin"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x02772b7B3a5Bea0141C993Dbb8D0733C19F46169": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "AutomataDcapV3Attestation",
+          "field": "pemCertLib"
+        }
+      ]
+    },
+    "eth:0x059dAF31F571da48Ab4e74Ae12F64f907681Cd8b": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unprovenCaller",
+          "caller": "ZkRequiredVerifier",
+          "field": "risc0RethVerifier"
+        }
+      ]
+    },
+    "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EmergencyMultisig",
+          "field": "multisigSettings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DAO",
+          "field": "permsGranted"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DAO",
+          "field": "permsRevoked"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Multisig",
+          "field": "multisigSettings"
+        }
+      ]
+    },
+    "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x0b470dd3A0e1C41228856Fb319649E7c08f419Aa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0x0ffa4A625ED9DB32B70F99180FD00759fc3e9261": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SecureSgxVerifier",
+          "field": "automataDcapAttestation"
+        }
+      ]
+    },
+    "eth:0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MainnetInbox",
+          "field": "getConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticTokenVotingPlugin",
+          "field": "votingToken"
+        }
+      ]
+    },
+    "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_bb001d44",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_9f39696c",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
+      ]
+    },
+    "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        },
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_73c457ba",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x363e846B91AF677Fb82f709b6c35BD1AaFc6B3Da": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "getNonVotingAccounts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "TAIKO_FOUNDATION_TREASURY"
+        }
+      ]
+    },
+    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "TaikoSP1Verifier",
+          "field": "sp1RemoteVerifier"
+        }
+      ]
+    },
+    "eth:0x41e79EB4F03aBB5DF8716B759528dc5d8f6a84Ee": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unprovenCaller",
+          "caller": "ZkRequiredVerifier",
+          "field": "sgxGethVerifier"
+        }
+      ]
+    },
+    "eth:0x44c220f0598345195cE99AD6A57aDfFcb9Ea33e7": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_310fe598",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x47bB416ee947fE4a4b655011aF7d6E3A1B80E6e9": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unverifiedFieldAuthority",
+          "caller": "AutomataDcapV3Attestation",
+          "field": "sigVerifyLib"
+        }
+      ]
+    },
+    "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_242f9d5b",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x5144A37e65fd032F628663Cb21E16490378a8630": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_e71e6620",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_f536085a",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x68dC2cB4e61774873971c499D9b239ec5Ac540E3": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_9f39696c",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x6f21C543a4aF5189eBdb0723827577e1EF57ef1f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "SignalService" }
+      ]
+    },
+    "eth:0x7284aaC05555Ae6559bdAd8B4221eC9584254Eec": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "MainnetInbox",
+          "field": "getConfig"
+        }
+      ]
+    },
+    "eth:0x73A0Db393ef87ce781ac7957bE10D6628432100F": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unprovenCaller",
+          "caller": "ZkRequiredVerifier",
+          "field": "sp1RethVerifier"
+        }
+      ]
+    },
+    "eth:0x75Ba76403b13b26AD1beC70D6eE937314eeaCD0a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_242f9d5b",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "unprovenCaller",
+          "caller": "TaikoRisc0Verifier",
+          "field": "riscoGroth16Verifier"
+        }
+      ]
+    },
+    "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC721Vault",
+          "field": "resolver"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20Vault",
+          "field": "resolver"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC1155Vault",
+          "field": "resolver"
+        },
+        { "kind": "untypedReference", "caller": "Bridge", "field": "resolver" }
+      ]
+    },
+    "eth:0x8c915b5071206C6E328BC18529586c513408aB3b": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_e71e6620",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x8d7C954960a36a7596d7eA4945dDf891967ca8A3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SecureSgxVerifier",
+          "field": "automataDcapAttestation"
+        }
+      ]
+    },
+    "eth:0x953814e6dfC46d007557B511Dc4F2954dAaf2c9e": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_8b38038c",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x9660bD6dCDf455DCFb30c07c642Ab22E7Cb89F50": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_8b38038c",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x989E348275b659d36f8751ea1c10D146211650BE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
+      ]
+    },
+    "eth:0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "getNonVotingAccounts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "TAIKO_ERC20_VAULT"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0x9CBeE534B5D8a6280e01a14844Ee8aF350399C7F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9CDf589C941ee81D75F34d3755671d614f7cf261": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9D3C595BFf6Ff7D2b2CbdEcF94aD917eB2fCFFd8": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "unprovenCaller",
+          "caller": "ZkRequiredVerifier",
+          "field": "sgxRethVerifier"
+        }
+      ]
+    },
+    "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        },
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_73c457ba",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0x9e0a24964e5397B566c1ed39258e21aB5E35C77C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MainnetInbox",
+          "field": "getConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "signalService"
+        }
+      ]
+    },
+    "eth:0xBaCb003f0B13CeAF09Eb9Baf5915A640BD4Bc6cC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20Vault",
+          "field": "quotaManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "quotaManager"
+        }
+      ]
+    },
+    "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xD7dA1C25E915438720692bC55eb3a7170cA90321": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "DAO", "field": "permsGranted" }
+      ]
+    },
+    "eth:0xDa8f3de6fBBdb261Ac771B813a578A7aBdA6B2b1": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_f536085a",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0xEa798547d97e345395dA071a0D7ED8144CD612Ae": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MainnetInbox",
+          "field": "getConfig"
+        }
+      ]
+    },
+    "eth:0xF28C8D6b44361255FA7C116d09ccD5F914398C10": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFD019460881e6EeC632258222393d5821029b2ac": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MainnetInbox",
+          "field": "getConfig"
+        }
+      ]
+    },
+    "eth:0xaf145913EA4a56BE22E120ED9C24589659881702": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_bb001d44",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0xb284810536C0dAB6A8e48153B58588A9B9e0F701": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb47fE76aC588101BFBdA9E68F66433bA51E8029a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
+          "field": "activeVerifiers",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
+        }
+      ]
+    },
+    "eth:0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticTokenVotingPlugin",
+          "field": "taikoBridge"
+        }
+      ]
+    },
+    "eth:0xf1cF63589A1e012F9124182c9eAa36B5333e5f06": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+          "field": "verifier_310fe598",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412"]
+        }
+      ]
+    },
+    "eth:0xfC3C4ca95a8C4e5a587373f1718CD91301d6b2D3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "getNonVotingAccounts"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Taiko Token",
+          "field": "TAIKO_DAO_CONTROLLER"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000000001": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DelegateController",
+          "field": "l2Bridge"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000000002": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000000003": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000000004": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000000005": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultResolver",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Bridge",
+          "field": "signalService"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Anchor",
+          "field": "checkpointStore"
+        }
+      ]
+    },
+    "taiko:0x1670000000000000000000000000000000010001": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Bridge", "field": "resolver" },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC20Vault",
+          "field": "resolver"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC721Vault",
+          "field": "resolver"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ERC1155Vault",
+          "field": "resolver"
+        }
+      ]
+    },
+    "taiko:0xfA06E15B8b4c5BF3FC5d9cfD083d45c53Cbe8C7C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Anchor", "field": "owner" }
       ]
     }
   }

@@ -48,7 +48,11 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "paused": false,
         "ResolvedDelegateProxy_addressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
-        "ResolvedDelegateProxy_implementationName": "OVM_L1CrossDomainMessenger"
+        "ResolvedDelegateProxy_implementationName": "OVM_L1CrossDomainMessenger",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x4200000000000000000000000000000000000007"
+        ]
       },
       "implementationNames": {
         "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": "Lib_ResolvedDelegateProxy",
@@ -98,7 +102,8 @@
         "proxiableUUID": "EXPECT_REVERT",
         "rewardPayer": "eth:0x62478E4eeb4070fE399866aB05e821AB97200947",
         "totalLocked": "377903051541486363875196",
-        "totalRewardsLiquidated": "52813485122743068876180"
+        "totalRewardsLiquidated": "52813485122743068876180",
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": "TransparentUpgradeableProxy",
@@ -215,7 +220,12 @@
         ],
         "initBonds": ["4000000000000000000", 0, 0, 0, 0],
         "METIS": "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x918778e825747a892b17C66fe7D24C618262867d",
+          "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"
+        ]
       },
       "implementationNames": {
         "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3": "TransparentUpgradeableProxy",
@@ -300,7 +310,8 @@
         "owner": "eth:0xbf1752DE62d825aF0634F514226F881a449874b6",
         "slashRatio": 1000,
         "token": "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
-        "totalLocked": 0
+        "totalLocked": 0,
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb": "TransparentUpgradeableProxy",
@@ -390,7 +401,12 @@
         "status": 0,
         "version": "1.3.0-rc.1",
         "vm": "eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057",
-        "wmetis": "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738"
+        "wmetis": "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738",
+        "$bytecodeAddresses": [
+          "eth:0x918778e825747a892b17C66fe7D24C618262867d",
+          "eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057",
+          "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738"
+        ]
       },
       "implementationNames": {
         "eth:0x388DEfE576077257074F77c727aA5F2e3B815E21": "FaultDisputeGame"
@@ -420,7 +436,12 @@
         "l2TokenBridge": "metis-andromeda:0x4200000000000000000000000000000000000010",
         "messenger": "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff",
         "metis": "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e",
-        "proxiableUUID": "EXPECT_REVERT"
+        "proxiableUUID": "EXPECT_REVERT",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x420000000000000000000000000000000000000A",
+          "eth:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000"
+        ]
       },
       "implementationNames": {
         "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b": "L1ChugSplashProxy",
@@ -476,7 +497,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 9 (44%)",
         "nonce": 45,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "fieldMeta": {
         "getOwners": { "severity": "LOW", "type": "PERMISSION" },
@@ -549,7 +572,8 @@
         "MAX_ROLLUP_TX_SIZE": 50000,
         "maxTransactionGasLimit": 1100000000,
         "MIN_ROLLUP_TX_GAS": 100000,
-        "queue": "eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57"
+        "queue": "eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57",
+        "$bytecodeAddresses": ["eth:0x1111000000000000000000000000000000001111"]
       },
       "implementationNames": {
         "eth:0x56a76bcC92361f6DF8D75476feD8843EdC70e1C9": "CanonicalTransactionChain"
@@ -609,7 +633,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 22,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": "GnosisSafeProxy",
@@ -710,7 +736,8 @@
         "blobBatcher": "eth:0xaE4d46bD9117Cb017C5185844699c51107cB28a9",
         "blockNumbers": [],
         "CONFIG_OWNER_KEY": "METIS_MANAGER",
-        "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d"
+        "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0": "L1ChugSplashProxy",
@@ -813,7 +840,12 @@
         "name": "Metis Token",
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "Metis",
-        "totalSupply": "10000000000000000000000000"
+        "totalSupply": "10000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x20616c6C6f77616e6365526F6c65733A20616363",
+          "eth:0x45524332303a207472616E7366657220616d6F75",
+          "eth:0x656420616C6C6F77616E63652062656c6F77207A"
+        ]
       },
       "implementationNames": {
         "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e": "MToken"
@@ -860,7 +892,8 @@
         "getTotalElementsByChainId": 21927808,
         "libAddressManager": "eth:0x918778e825747a892b17C66fe7D24C618262867d",
         "MVM_PROPOSER_REGISTRY_NAME": "MVM_ProposerRegistry",
-        "SEQUENCER_PUBLISH_WINDOW": 12592000
+        "SEQUENCER_PUBLISH_WINDOW": 12592000,
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6": "L1ChugSplashProxy",
@@ -940,7 +973,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 8 (25%)",
         "nonce": 0,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xAd07701EE9348d2B9e7De061883C10574c543279": "SafeProxy",
@@ -967,7 +1002,9 @@
       "values": {
         "$immutable": true,
         "oracle": "eth:0x789a64284e29d2225430606D3D89a9336870BBbC",
-        "version": "1.1.0-rc.1"
+        "version": "1.1.0-rc.1",
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0x789a64284e29d2225430606D3D89a9336870BBbC"]
       },
       "implementationNames": {
         "eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057": "MIPS"
@@ -1017,7 +1054,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 8 (75%)",
         "nonce": 3,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": "SafeProxy",
@@ -1154,7 +1193,8 @@
         ],
         "signerUpdateThrottle": 1,
         "totalSequencers": 10,
-        "WITHDRAWAL_DELAY": 1814400
+        "WITHDRAWAL_DELAY": 1814400,
+        "$adminProvenance": "slot"
       },
       "implementationNames": {
         "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": "TransparentUpgradeableProxy",
@@ -1215,7 +1255,9 @@
         "owner": "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21",
         "symbol": "WMETIS",
         "totalSupply": 0,
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e"]
       },
       "implementationNames": {
         "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738": "TransparentUpgradeableProxy",
@@ -2541,7 +2583,7 @@
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
   "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x7de92948bdf60008d0af3e360fcf8a9fc8cecc44e837d06bc9c36ef339a6977b",
+  "permissionsConfigHash": "0xfa862f7e0a0cbefdcb4b42cf10b9e910727590a412189d122ac9106f1ebb6d43",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [
@@ -2697,6 +2739,344 @@
           "description": "Allowed to post new state roots of the current layer to the host chain.",
           "role": "._1088_MVM_Proposer"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x2CA48fF3bBC59Bff859543E63233116ecdA3DCBb": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x2aA4E192994757c5fAB87Ba13812B89564EA57Ff": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x38473Feb3A6366757A249dB2cA4fBB2C663416B7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CanonicalTransactionChain",
+          "field": "batches"
+        }
+      ]
+    },
+    "eth:0x388DEfE576077257074F77c727aA5F2e3B815E21": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3",
+          "field": "gameImpls",
+          "operation": "upgrade",
+          "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+        }
+      ],
+      "settlements": [
+        { "bound": "dispute game duration", "trigger": "game resolution" }
+      ]
+    },
+    "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "METIS_MANAGER"
+        }
+      ]
+    },
+    "eth:0x5669d0C8C28B7E2c3d10eD246bEb042bDdd12E18": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "MVM_ProposerRegistry"
+        }
+      ]
+    },
+    "eth:0x56a76bcC92361f6DF8D75476feD8843EdC70e1C9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "CanonicalTransactionChain"
+        }
+      ]
+    },
+    "eth:0x595801b85628ec6979C420988b8843A40F850528": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "BondManager"
+        }
+      ]
+    },
+    "eth:0x62478E4eeb4070fE399866aB05e821AB97200947": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x789a64284e29d2225430606D3D89a9336870BBbC": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3",
+          "field": "gameImpls",
+          "operation": "upgrade",
+          "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+        }
+      ],
+      "settlements": [
+        { "bound": "challengePeriod", "trigger": "proposal finalization" },
+        { "bound": "dispute game duration", "trigger": "game resolution" }
+      ]
+    },
+    "eth:0x7f6B0b7589febc40419a8646EFf9801b87397063": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "MVM_DiscountOracle"
+        }
+      ]
+    },
+    "eth:0x8FbB8D00f7621B68F219B0B18738F07aF513D5C8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x8b0d1D3557aF524351FCd09eE8E7a48adcB712e0": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0x918778e825747a892b17C66fe7D24C618262867d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ChainStorageContainer-SCC-batches",
+          "field": "libAddressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ChainStorageContainer-CTC-batches",
+          "field": "libAddressManager"
+        },
+        { "kind": "bytecodeLiteral", "caller": "FaultDisputeGame" },
+        {
+          "kind": "untypedReference",
+          "caller": "CanonicalTransactionChain",
+          "field": "libAddressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "BondManager",
+          "field": "libAddressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MVM_DiscountOracle",
+          "field": "libAddressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ChainStorageContainer-CTC-queue",
+          "field": "libAddressManager"
+        }
+      ]
+    },
+    "eth:0x9E32b13ce7f2E80A01932B42553652E053D6ed8e": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0xA91Ea6F5d1EDA8e6686639d6C88b309cF35D2E57": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CanonicalTransactionChain",
+          "field": "queue"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "ChainStorageContainer_CTC_queue"
+        }
+      ]
+    },
+    "eth:0xAFD640204D73B02C3521eA8ea3771182527Ff057": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x1C2f0A08762f0aD4598fB5de8f9D6626a4e4aeE3",
+          "field": "gameImpls",
+          "operation": "upgrade",
+          "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+        }
+      ],
+      "settlements": [
+        { "bound": "dispute game duration", "trigger": "game resolution" }
+      ]
+    },
+    "eth:0xAd07701EE9348d2B9e7De061883C10574c543279": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MVM_ProposerRegistry",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "_1088_MVM_FraudVerifier"
+        }
+      ]
+    },
+    "eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "eth:0xbf1752DE62d825aF0634F514226F881a449874b6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Lib_AddressManager",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0xfA947f70c3509d5b70A606e871aE0C85397D0738": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000000": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000002": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000005": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000007": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L2StandardBridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OVM_SequencerFeeVault",
+          "field": "messenger"
+        }
+      ]
+    },
+    "metis-andromeda:0x420000000000000000000000000000000000000A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x420000000000000000000000000000000000000F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000010": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Ether Token",
+          "field": "l2Bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MVM_Coinbase",
+          "field": "l2Bridge"
+        }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000011": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0x4200000000000000000000000000000000000012": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "metis-andromeda:0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

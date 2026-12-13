@@ -3,6 +3,11 @@
   "displayName": "Miner",
   "description": "Anonymity Mining - Mining and reward-distribution contract for Tornado anonymity mining. It verifies reward and withdrawal proofs, maintains account roots, and routes TORN rewards through the swap contract.",
   "category": "bridge-external",
+  "dependencies": {
+    "rewardVerifier": "governance",
+    "withdrawVerifier": "governance",
+    "treeUpdateVerifier": "governance"
+  },
   "ignoreMethods": ["accountRoots"],
   "fields": {
     "governance": {

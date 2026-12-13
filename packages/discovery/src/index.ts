@@ -16,7 +16,10 @@ export type {
   DiscoveryChainConfig,
   DiscoveryModuleConfig,
 } from './config/types'
-export { codeIsEOA } from './discovery/analysis/bytecode'
+export {
+  codeIsEOA,
+  extractBytecodeAddresses,
+} from './discovery/analysis/bytecode'
 export { getShapeFromOutputEntry } from './discovery/analysis/findShape'
 export {
   findPrecompileCalls,
@@ -33,6 +36,7 @@ export type {
   ColorConfig,
   ColorContract,
   CriticalFlag,
+  RetirementScope,
 } from './discovery/config/ColorConfig'
 export {
   ConfigHealthService,
@@ -51,6 +55,14 @@ export {
   getDiscoveryPaths,
 } from './discovery/config/getDiscoveryPaths'
 export { hashJsonStable } from './discovery/config/hashJsonStable'
+export type {
+  ContractPermission,
+  DependencyOperation,
+  FieldDependency,
+  PermissionsConfig,
+  UpgradeScope,
+} from './discovery/config/PermissionConfig'
+export { mergePermissionContract } from './discovery/config/permissionUtils'
 export { ShapeSchema } from './discovery/config/ShapeSchema'
 export {
   makeEntryStructureConfig,
@@ -59,6 +71,10 @@ export {
 export { DiscoveryEngine } from './discovery/engine/DiscoveryEngine'
 export { getDiscoveryEngine } from './discovery/getDiscoveryEngine'
 export { UserHandlers } from './discovery/handlers/user'
+export {
+  isAlias,
+  isBurnAddress,
+} from './discovery/modelling/addressClassification'
 export { combinePermissionsIntoDiscovery } from './discovery/modelling/combinePermissionsIntoDiscovery'
 export {
   addReferencedDiscoveries,
@@ -66,8 +82,10 @@ export {
   DiscoveryRegistry,
   generateClingoForDiscoveries,
   generatePermissionConfigHash,
+  hashPermissionsConfigInOwnCluster,
   loadDiscoveriesForModelling,
   modelPermissions,
+  readModelPermissionsClingoFile,
 } from './discovery/modelling/modelPermissions'
 export { attachPermissions } from './discovery/output/attachPermissions'
 export {
@@ -100,11 +118,19 @@ export {
   toRawDiscoveryOutput,
 } from './discovery/output/toDiscoveryOutput'
 export type {
+  AuthorityStatus,
+  AuthoritySummary,
+  ContractAuthority,
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
+  MutabilityReason,
+  MutabilityVerdict,
   ReceivedPermission,
+  ReplacementStep,
   ResolvedPermissionPath,
+  SettlementConstraint,
 } from './discovery/output/types'
 export {
   parsePastUpgrades,
@@ -124,6 +150,10 @@ export { getMulticall3Config } from './discovery/provider/multicall/MulticallCon
 export type { MulticallConfig } from './discovery/provider/multicall/types'
 export { SQLiteCache } from './discovery/provider/SQLiteCache'
 export { ProxyDetector } from './discovery/proxies/ProxyDetector'
+export {
+  getProxyAdminUpgradeAuthority,
+  isDetectedProxyType,
+} from './discovery/proxies/proxyUpgradeAuthority'
 export { getDiscoveryTimestamp } from './discovery/runDiscovery'
 export { generateEntrypointsCommand } from './discovery/shared-modules/generateEntrypoints'
 export { asStructured } from './discovery/type-casters/asStructured'
@@ -132,6 +162,12 @@ export {
   get$Implementations,
   toAddressArray,
 } from './discovery/utils/extractors'
+export { findDuplicateJsoncKeys } from './discovery/utils/findDuplicateJsoncKeys'
+export {
+  type ContractMutability,
+  getContractMutability,
+  type MutabilityOptions,
+} from './discovery/utils/mutability'
 export { getReachableEntries } from './discovery/utils/reachable'
 export { readJsonc } from './discovery/utils/readJsonc'
 export { sortBySeverity } from './discovery/utils/sortDiffs'

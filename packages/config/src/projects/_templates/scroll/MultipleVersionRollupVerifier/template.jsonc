@@ -4,6 +4,10 @@
   "critical": true,
   "category": "core",
   "ignoreMethods": ["getVerifier"],
+  "dependencies": {
+    "latestVerifier": "owner",
+    "legacyVerifiersLength": false
+  },
   "fields": {
     "owner": { "severity": "MEDIUM" },
     "verifierVersions": {

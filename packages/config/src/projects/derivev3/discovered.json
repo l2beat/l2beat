@@ -81,7 +81,8 @@
         "getMinDelay": 14400,
         "getMinDelayFormatted": "4h",
         "Proposer": ["eth:0x169a99B9958386a5D91E732Ed08B344946A92391"],
-        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
+        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "$bytecodeAddresses": ["eth:0x6082B6819Cc1D8aA0F3194971a2A116679F7C209"]
       },
       "fieldMeta": {
         "getMinDelay": { "severity": "HIGH" },
@@ -130,7 +131,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 174,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x169a99B9958386a5D91E732Ed08B344946A92391": "SafeProxy",
@@ -212,7 +215,12 @@
         "$upgradeCount": 5,
         "OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
         "owner": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7",
-        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D"
+        ],
+        "$bytecodeAddresses": ["eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63"]
       },
       "implementationNames": {
         "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42": "TransparentUpgradeableProxy",
@@ -296,7 +304,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 8 (75%)",
         "nonce": 1,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x5F8D40613d49179376a200cc808d322f4331453a": "SafeProxy",
@@ -335,7 +345,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
         "nonce": 30,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7": "SafeProxy",
@@ -374,7 +386,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 7 (29%)",
         "nonce": 18,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8": "SafeProxy",
@@ -580,7 +594,16 @@
           "eth:0x7C276e409Aa8eb3Cd1E3C31Bd5fc49F58415aE39": 3060000
         },
         "VERIFIABLE_APP": "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB",
-        "WRAPPED_ETH_ASSET": "eth:0xE201fCEfD4852f96810C069f66560dc25B2C7A55"
+        "WRAPPED_ETH_ASSET": "eth:0xE201fCEfD4852f96810C069f66560dc25B2C7A55",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0xE201fCEfD4852f96810C069f66560dc25B2C7A55",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB"
+        ]
       },
       "fieldMeta": {
         "assets": {
@@ -635,7 +658,11 @@
       "values": {
         "$immutable": true,
         "FACTORY": "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e",
-        "NATIVE_ETH_TOKEN": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        "NATIVE_ETH_TOKEN": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e"
+        ]
       },
       "implementationNames": {
         "eth:0xA20f87a5443E3Be4925109cA189134c825932560": "DepositEscrow"
@@ -709,7 +736,15 @@
         "stateRoot": "0x1eccb2d488c9b0a5683279f1fcfc9c1febd9a071d1b636f7d8b6d700393e8462",
         "submitterStallTimeout": 2419200,
         "verifier": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
-        "WITHDRAWAL_OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63"
+        "WITHDRAWAL_OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
+          "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3"
+        ]
       },
       "fieldMeta": {
         "submitterStallTimeout": {
@@ -810,7 +845,12 @@
         "publicHeadIndex": 8086,
         "WITHDRAWAL_FEE": 2000000000000000,
         "WITHDRAWAL_OUTBOX": "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63",
-        "WITHDRAWAL_TYPE": 3
+        "WITHDRAWAL_TYPE": 3,
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811"
+        ],
+        "$bytecodeAddresses": ["eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63"]
       },
       "implementationNames": {
         "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3": "TransparentUpgradeableProxy",
@@ -867,7 +907,13 @@
         "NATIVE_ETH_TOKEN": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
         "owner": "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0xA20f87a5443E3Be4925109cA189134c825932560",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ]
       },
       "implementationNames": {
         "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e": "WithdrawFactory"
@@ -1418,9 +1464,9 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26429143 },
-  "permissionsConfigHash": "0xbb62609efb6774af2a6565cf14a6669a8e1062908be5bb22586ecd618316ccae",
+  "permissionsConfigHash": "0x0a910eba86a6071b49756fe88bdc2eefe539875c18013780ea80b71344502e76",
   "modelledAgainst": {
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-sp1": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5"
   },
   "permissions": {
     "eth:0x000000c88C2C8A7F8317783f2268eB2B9b41257E": {
@@ -1949,6 +1995,135 @@
           "from": "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3",
           "role": "admin"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x12D612647e8bcacec9148e477CAdE67bD07abc78": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x169a99B9958386a5D91E732Ed08B344946A92391": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DeriveTimelock",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "VerifiableApp" }
+      ]
+    },
+    "eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"]
+    },
+    "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "SpotVault" }
+      ]
+    },
+    "eth:0x5F8D40613d49179376a200cc808d322f4331453a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"]
+    },
+    "eth:0xA20f87a5443E3Be4925109cA189134c825932560": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawFactory",
+          "field": "ESCROW_IMPL"
+        }
+      ]
+    },
+    "eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "WithdrawalOutbox" }
+      ]
+    },
+    "eth:0xE366CcA474968e33b777E13905829A3b800CFAD3": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"]
+    },
+    "eth:0xFec48bBC648bd2284520d862Ec67fc68F709915e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositEscrow",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x3B6041173B80E77f038f3F2C0f9744f04837185e",
+          "field": "activeVerifiers",
+          "operation": "removeOrFreeze",
+          "actors": ["eth:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878"]
+        }
+      ]
+    },
+    "eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7"]
+    },
+    "eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "OnchainActionManager" }
       ]
     }
   }

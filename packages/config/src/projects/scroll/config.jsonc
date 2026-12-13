@@ -234,18 +234,37 @@
     "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": {
       // plonk verifier used by the active v10 ZkEvmVerifierPostFeynman (OpenVM v2.0.0, proof verification path)
       "critical": { "sinceTimestamp": 1790041547 },
+      "retirement": { "kind": "immediate" },
       "manualSourcePaths": {
         "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": "https://l2beat.com/zk-catalog/openvmprover#verifiers"
       }
     },
 
-    "eth:0x585DfaD7bF4099E011D185E266907A8ab60DAD2D": { "category": "spam" },
-    "eth:0xCAECeE2E815e7f758c2477f900AFA14bDDce54B3": { "category": "spam" },
-    "eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3": { "category": "spam" },
+    "eth:0x585DfaD7bF4099E011D185E266907A8ab60DAD2D": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0xCAECeE2E815e7f758c2477f900AFA14bDDce54B3": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x0112315Fa1c81c35ac9a477e161B52Ae4D1466B3": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
     "eth:0xd1638c0C7Bd6bf49D655D855d353aC8b4f949582": { "category": "spam" },
-    "eth:0x2d6e16d8e8a0C3Bc7750E774B108Ec39Ab0C18fB": { "category": "spam" },
-    "eth:0x4b289E4A5331bAFBc6cCb2F10C39B8EDceCDb247": { "category": "spam" },
-    "eth:0x63FB51C55d9605a75F8872C80De260a00fACfaA2": { "category": "spam" },
+    "eth:0x2d6e16d8e8a0C3Bc7750E774B108Ec39Ab0C18fB": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x4b289E4A5331bAFBc6cCb2F10C39B8EDceCDb247": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
+    "eth:0x63FB51C55d9605a75F8872C80De260a00fACfaA2": {
+      "category": "spam",
+      "dependencies": { "plonkVerifier": "fixed" }
+    },
     "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": {
       "ignoreDiscovery": true
     },
@@ -623,15 +642,18 @@
     },
     "eth:0xc084a6De8b0F2742396572d6f110eC87ca9329bA": {
       // ZkEvmVerifierPostEuclid-2: registered verifier version 7 (>= 7 usable to verify Scroll STF)
-      "critical": { "sinceTimestamp": 1754761103 }
+      "critical": { "sinceTimestamp": 1754761103 },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0xa8d4702Aa5c09AF5dD1323E1842a43789021F485": {
       // ZkEvmVerifierPostFeynman: registered verifier version 8
-      "critical": { "sinceTimestamp": 1755485183 }
+      "critical": { "sinceTimestamp": 1755485183 },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0x4AF7f3aBd780Fbd319c4356a219100A45F85DDb5": {
       // ZkEvmVerifierPostFeynman: registered verifier version 9
-      "critical": { "sinceTimestamp": 1765784711 }
+      "critical": { "sinceTimestamp": 1765784711 },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "eth:0x808297224e86b1a6055B5F790a2cE07Ed611f955": {
       // ZkEvmVerifierPostFeynman: previous verifier version 10 (OpenVM v1.6.0)
@@ -649,7 +671,8 @@
     },
     "eth:0xb15417122fB6E853d84e498517268d33d7301e74": {
       // ZkEvmVerifierPostFeynman: registered verifier version 10 (latest, OpenVM v2.0.0)
-      "critical": { "sinceTimestamp": 1794326591 }
+      "critical": { "sinceTimestamp": 1794326591 },
+      "dependencies": { "plonkVerifier": "fixed" }
     },
     "scr:0x8aE8f22226B9d789A36AC81474e633f8bE2856c9": {
       "fields": {

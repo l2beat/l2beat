@@ -320,7 +320,12 @@
         ],
         "NATIVE_TOKEN": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
         "owner": "eth:0x9E3eba321427941868cB4123De97DAB145C9e7CD",
-        "wrappedNative": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "wrappedNative": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed"
+        ]
       },
       "fieldMeta": {
         "owner": { "description": "Owner of the earn module." },
@@ -364,7 +369,8 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["ecrecover"],
-        "authorizedCaller": "eth:0xe78288221aaE3A0D3ddf8Fa08D3602C3014eeD7a"
+        "authorizedCaller": "eth:0xe78288221aaE3A0D3ddf8Fa08D3602C3014eeD7a",
+        "$bytecodeAddresses": ["eth:0xe78288221aaE3A0D3ddf8Fa08D3602C3014eeD7a"]
       },
       "fieldMeta": {
         "authorizedCaller": {
@@ -440,7 +446,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
         "nonce": 7,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9E3eba321427941868cB4123De97DAB145C9e7CD": "SafeProxy",
@@ -488,7 +496,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 15,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xdcC34c0da55cEF7AeD38Bb749AD97DAC12A9936C": "GnosisSafeProxy",
@@ -1676,7 +1686,7 @@
     "optimism": 160643833,
     "polygonpos": 98787291
   },
-  "permissionsConfigHash": "0x371809e28349e048c51f6e732bb69ecf4593111970edb74312c87cb44f07946e",
+  "permissionsConfigHash": "0x861495b185e32bebd6214706e76c6b63e1c76358eed7eb5fc474a499b0166556",
   "permissions": {
     "arb1:0x53d92eCe145696ff27A7d1F8746632C3deBB151D": {
       "receivedPermissions": [
@@ -1887,6 +1897,117 @@
           "description": "authorize every call this contract forwards.",
           "role": ".authorizedCaller"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "arb1:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["arb1:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "arb1:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["arb1:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "arb1:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["base:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "base:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["base:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "base:0x894c663757f6953544548EFA1aebc0846AC08bEa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "base:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "eth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "eth:0x9AcF316290AaA62edafdDDaC48B124032C36EB3c": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x9AcF316290AaA62edafdDDaC48B124032C36EB3c"]
+    },
+    "eth:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xdcC34c0da55cEF7AeD38Bb749AD97DAC12A9936C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "gno:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["gno:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "gno:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["gno:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "gno:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "matic:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["matic:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "matic:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["matic:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "matic:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9": {
+      "verdict": "immutable",
+      "blockedBy": ["oeth:0x3BDb857AFe9b51d8916D80240d2ADe40D4d3f2f9"]
+    },
+    "oeth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0": {
+      "verdict": "immutable",
+      "blockedBy": ["oeth:0x8090a9DB6Aca56fFA186C75Ca0787B18af1058a0"]
+    },
+    "oeth:0x9E3eba321427941868cB4123De97DAB145C9e7CD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

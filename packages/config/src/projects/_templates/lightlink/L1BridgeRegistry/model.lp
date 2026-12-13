@@ -1,0 +1,1 @@
+lightlinkRegistryMultisig(@self, &getMultisig).

@@ -23,7 +23,11 @@
         "liqBonusPercent": "1000068000000000000",
         "liqThresholdPercent": "999860000000000000",
         "owner": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
-        "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "HIGH" },
@@ -87,7 +91,16 @@
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2144,
-        "subVaultsTotalAssets": "6852294300181782592731"
+        "subVaultsTotalAssets": "6852294300181782592731",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x43677C04822631eA9E0Fb5De34C84166aD241C0d",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C"
+        ]
       },
       "fieldMeta": {
         "getSubVaults": {
@@ -140,7 +153,9 @@
         ],
         "multisigThreshold": "4 of 7 (57%)",
         "nonce": 87,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": "Proxy",
@@ -196,7 +211,18 @@
         "subVaultsRegistry": "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4",
         "totalAssets": "6852295301072090172468",
         "totalShares": "6661522867782227583920",
-        "version": 7
+        "version": 7,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -261,7 +287,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x52f109E42B4f762b361e67a30CE07615F981677E"
+        "implementation": "eth:0x52f109E42B4f762b361e67a30CE07615F981677E",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x52f109E42B4f762b361e67a30CE07615F981677E"
+        ]
       },
       "implementationNames": {
         "eth:0x1831834dC4Bf88B9d9183015e1285B105Ec2FdC9": "EthVaultFactory"
@@ -288,7 +318,8 @@
       "sinceBlock": 18640259,
       "values": {
         "$immutable": true,
-        "vault": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08"
+        "vault": "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08",
+        "$bytecodeAddresses": ["eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08"]
       },
       "fieldMeta": {
         "vault": { "description": "The vault allowed to harvest." }
@@ -358,7 +389,8 @@
       "sinceBlock": 19719449,
       "values": {
         "$immutable": true,
-        "vault": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df"
+        "vault": "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df",
+        "$bytecodeAddresses": ["eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df"]
       },
       "fieldMeta": {
         "vault": { "description": "The vault allowed to harvest." }
@@ -400,7 +432,9 @@
         ],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 307,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549": "Proxy",
@@ -435,7 +469,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 2 (100%)",
         "nonce": 663,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae": "GnosisSafeProxy",
@@ -568,7 +604,16 @@
         "pendingMetaSubVault": "eth:0x0000000000000000000000000000000000000000",
         "subVaultsCurator": "eth:0xD30E7e4bDbd396cfBe72Ad2f4856769C54eA6b0b",
         "subVaultsRewardsNonce": 2144,
-        "subVaultsTotalAssets": "6852294300180753841239"
+        "subVaultsTotalAssets": "6852294300180753841239",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x43677C04822631eA9E0Fb5De34C84166aD241C0d",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C"
+        ]
       },
       "fieldMeta": {
         "getSubVaults": {
@@ -617,7 +662,11 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "totalAssets": "160494080295873282661466",
         "totalShares": "148279431210735459693556",
-        "treasury": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+        "treasury": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "HIGH" },
@@ -694,7 +743,18 @@
         "subVaultsRegistry": "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7",
         "totalAssets": "6852294300181782592731",
         "totalShares": "6660786745384008724913",
-        "version": 7
+        "version": 7,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -730,7 +790,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0xd70f1ca0Ff6E4944BCEd43972500D9cFb22A1578"
+        "implementation": "eth:0xd70f1ca0Ff6E4944BCEd43972500D9cFb22A1578",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0xd70f1ca0Ff6E4944BCEd43972500D9cFb22A1578"
+        ]
       },
       "implementationNames": {
         "eth:0x39c6eef5f955bcC280966504bc5c82F2394Fa368": "EthVaultFactory"
@@ -858,7 +922,11 @@
       "sinceBlock": 25347405,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0xeBF52C2d940F46f2dbFB4982447D15cf589711AD"
+        "implementation": "eth:0xeBF52C2d940F46f2dbFB4982447D15cf589711AD",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0xeBF52C2d940F46f2dbFB4982447D15cf589711AD"
+        ]
       },
       "implementationNames": {
         "eth:0x42427acFf6DdC93f73Fcb53d1a03AA26A292bA1A": "EthMetaVaultFactory"
@@ -906,7 +974,25 @@
         "totalShares": "4998031153264930959802",
         "validatorsManager": "eth:0x314dC8be0272B821b9055d24c9C46914F933aEFA",
         "version": 5,
-        "whitelister": "eth:0x0000000000000000000000000000000000000000"
+        "whitelister": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74",
+          "eth:0xd2037CA73ed58B3f97f471Ade4384ac52ee7BEcc"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -940,7 +1026,10 @@
       "deployerAddress": "eth:0x229f53eF905545Aa53a721D82DBfE4cEd7AFf65d",
       "sinceTimestamp": 1698754955,
       "sinceBlock": 18470081,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": ["eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E"]
+      },
       "implementationNames": {
         "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86": "SharedMevEscrow"
       },
@@ -997,7 +1086,25 @@
         "totalAssets": "7868821685004867218993",
         "totalShares": "7777785174237834923076",
         "validatorsManager": "eth:0x4981331c3E7D60f2bf0884BdaACD7fCA2F0b4dBD",
-        "version": 5
+        "version": 5,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -1032,7 +1139,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0xd2037CA73ed58B3f97f471Ade4384ac52ee7BEcc"
+        "implementation": "eth:0xd2037CA73ed58B3f97f471Ade4384ac52ee7BEcc",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0xd2037CA73ed58B3f97f471Ade4384ac52ee7BEcc"
+        ]
       },
       "implementationNames": {
         "eth:0x4C958642F1CD735F13aed02A4FB015153edDf8Fd": "EthVaultFactory"
@@ -1090,7 +1201,14 @@
         "totalShares": "71813268280837742243390",
         "validatorIndex": 0,
         "validatorsRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "version": 1
+        "version": 1,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0xAEaE7d602b537b2065f3dA05DCCE754fB23A968d"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -1144,7 +1262,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x068Ce8F13EB9Ce282c6ce243a2832F2de9aB3016"
+        "implementation": "eth:0x068Ce8F13EB9Ce282c6ce243a2832F2de9aB3016",
+        "$bytecodeAddresses": [
+          "eth:0x068Ce8F13EB9Ce282c6ce243a2832F2de9aB3016",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E"
+        ]
       },
       "implementationNames": {
         "eth:0x608d8Ca6916b96edf63Dd429e62Fe1366ae6f3B5": "EthVaultFactory"
@@ -1213,7 +1335,25 @@
         "totalShares": "8467737400839009898535",
         "validatorsManager": "eth:0xC38332FACB8E7fb79Ca4205f117B17d431694428",
         "version": 5,
-        "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da"
+        "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74",
+          "eth:0xd2037CA73ed58B3f97f471Ade4384ac52ee7BEcc"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -1305,7 +1445,13 @@
         "rewardsNonce": 2144,
         "rewardsRoot": "0xd66f2bd225c96f89edc1b62a26208adbbe6eba3acc011ce823af707b306af8e5",
         "totalOracles": 11,
-        "validatorsMinOracles": 6
+        "validatorsMinOracles": 6,
+        "$bytecodeAddresses": [
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+        ]
       },
       "fieldMeta": {
         "constructorArgs": {
@@ -1348,7 +1494,10 @@
       "deployerAddress": "eth:0x229f53eF905545Aa53a721D82DBfE4cEd7AFf65d",
       "sinceTimestamp": 1720133147,
       "sinceBlock": 20236212,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": ["eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E"]
+      },
       "implementationNames": {
         "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e": "DepositDataRegistry"
       },
@@ -1374,7 +1523,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC"
+        "implementation": "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC"
+        ]
       },
       "implementationNames": {
         "eth:0x7A8cbBf690084E43De778173cfAcf7313c9122DD": "EthVaultFactory"
@@ -1420,7 +1573,8 @@
         },
         "latestTimestamp": 1793883875,
         "osTokenVaultController": "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
-        "version": 0
+        "version": 0,
+        "$bytecodeAddresses": ["eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306"]
       },
       "implementationNames": {
         "eth:0x8023518b2192FB5384DAdc596765B3dD1cdFe471": "PriceFeed"
@@ -1455,7 +1609,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 2 (100%)",
         "nonce": 0,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2": "SafeProxy",
@@ -1510,7 +1666,11 @@
       "sinceBlock": 25347405,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x70E1238e3eb4bda45C0E93e114bD5C7d9c512126"
+        "implementation": "eth:0x70E1238e3eb4bda45C0E93e114bD5C7d9c512126",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x70E1238e3eb4bda45C0E93e114bD5C7d9c512126"
+        ]
       },
       "implementationNames": {
         "eth:0x8f347eb308707DC1FA1acCF3ea889CF554b6B8A5": "EthMetaVaultFactory"
@@ -1551,7 +1711,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 8,
-        "VERSION": "1.5.0"
+        "VERSION": "1.5.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89": "SafeProxy",
@@ -1583,7 +1745,11 @@
       "sinceBlock": 23370770,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x36F3584391023A566fC1394a6Aa5FF2975a8aBf7"
+        "implementation": "eth:0x36F3584391023A566fC1394a6Aa5FF2975a8aBf7",
+        "$bytecodeAddresses": [
+          "eth:0x36F3584391023A566fC1394a6Aa5FF2975a8aBf7",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E"
+        ]
       },
       "implementationNames": {
         "eth:0x97795DA27138BD8d79204D37F3A2e80fA4d30488": "EthVaultFactory"
@@ -1633,7 +1799,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
         "nonce": 64,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222": "GnosisSafeProxy",
@@ -1670,7 +1838,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 40,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x9e83c6Bf5540f4296D8532e79636993e9eAeD338": "GnosisSafeProxy",
@@ -1729,7 +1899,13 @@
         "redemptionFeePercent": 0,
         "swappedAssets": 0,
         "swappedShares": 0,
-        "unclaimedAssets": 0
+        "unclaimedAssets": 0,
+        "$bytecodeAddresses": [
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "HIGH" },
@@ -1842,7 +2018,25 @@
         "totalAssets": "5329565612216766444005",
         "totalShares": "4998795246102882531443",
         "validatorsManager": "eth:0x233a61830d3F707565b5E7d18700A60F2241A50D",
-        "version": 5
+        "version": 5,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -1933,7 +2127,27 @@
         "totalAssets": "161521378893172977285656",
         "totalShares": "148299231753403412896936",
         "validatorsManager": "eth:0xAcdC961c6DDEE379B0771d19F08dD9E5D949D7db",
-        "version": 5
+        "version": 5,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x20BC832ca081b91433ff6c17f85701B6e92486c5",
+          "eth:0x2296e122c1a20Fca3CAc3371357BdAd3be0dF079",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74",
+          "eth:0xf113BfD6423291b1dD2cA76f897bFf54456e7c88"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -1973,7 +2187,8 @@
       "sinceBlock": 19906510,
       "values": {
         "$immutable": true,
-        "vault": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97"
+        "vault": "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97",
+        "$bytecodeAddresses": ["eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97"]
       },
       "fieldMeta": {
         "vault": { "description": "The vault allowed to harvest." }
@@ -2034,7 +2249,25 @@
         "totalSupply": "5483103134351838437726",
         "validatorsManager": "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96",
         "version": 5,
-        "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da"
+        "whitelister": "eth:0x1578eD833D986c1188D1a998aA5FEcD418beF5da",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x52f109E42B4f762b361e67a30CE07615F981677E",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -2100,7 +2333,18 @@
         "totalShares": "23514226995319181406278",
         "validatorsManager": "eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57",
         "version": 3,
-        "whitelister": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"
+        "whitelister": "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0xfe076029B7D46fbe2ad4B9CBf377aA10B309e560"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -2156,7 +2400,8 @@
         "ZodiacModule_avatar": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
         "ZodiacModule_guard": "eth:0x0000000000000000000000000000000000000000",
         "ZodiacModule_modules": [],
-        "ZodiacModule_target": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+        "ZodiacModule_target": "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934",
+        "$bytecodeAddresses": ["eth:0x6f628F0c3A3Ff75c39CF310901f10d79692Ed889"]
       },
       "fieldMeta": {
         "questionTimeoutFormatted": { "severity": "HIGH" },
@@ -2247,7 +2492,13 @@
         "redeemedShares": 0,
         "swappedAssets": 0,
         "swappedShares": 0,
-        "unclaimedAssets": 107913546123485
+        "unclaimedAssets": 107913546123485,
+        "$bytecodeAddresses": [
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "HIGH" },
@@ -2290,7 +2541,11 @@
       "sinceBlock": 25347405,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x3F2c0a621369fc54f6DeEC6C9534e980fd2E98d5"
+        "implementation": "eth:0x3F2c0a621369fc54f6DeEC6C9534e980fd2E98d5",
+        "$bytecodeAddresses": [
+          "eth:0x3F2c0a621369fc54f6DeEC6C9534e980fd2E98d5",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E"
+        ]
       },
       "implementationNames": {
         "eth:0xCd191DfDF52ae7aa2B1AD7B4a6A9D4d4FFB837B5": "EthMetaVaultFactory"
@@ -2312,7 +2567,11 @@
       "sinceBlock": 25347405,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
+        "implementation": "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed",
+        "$bytecodeAddresses": [
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
+        ]
       },
       "implementationNames": {
         "eth:0xE51eE4200510498d5964627B25FE7D4685CB858c": "EthMetaVaultFactory"
@@ -2379,7 +2638,25 @@
         "totalAssets": "58942473096277000000000",
         "totalShares": "53893579420047628191542",
         "validatorsManager": "eth:0x624D55aB24b490cE416Ee1F7EE1468527076639f",
-        "version": 5
+        "version": 5,
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x00000961Ef480Eb55e80D19ad83579A64c007002",
+          "eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251",
+          "eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F",
+          "eth:0x09e84205DF7c68907e619D07aFD90143c5763605",
+          "eth:0x2319ace2793561520Fb600dA1C4B09a660A4ADb5",
+          "eth:0x26314bD892ceA77e2731EbBFb7C47Af0BDcFE773",
+          "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59",
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E",
+          "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86",
+          "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5",
+          "eth:0x723399c5a3503a53aF1BDF89BDa7d6d1025cAB97",
+          "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e",
+          "eth:0x927A83c679A5e1a6435D6BfaEF7F20D4db23e2cC",
+          "eth:0xb3cE222b28fDA660c1375246A179d2aCCe4A0F74"
+        ]
       },
       "fieldMeta": {
         "admin": { "severity": "HIGH" },
@@ -2412,7 +2689,10 @@
       "deployerAddress": "eth:0x229f53eF905545Aa53a721D82DBfE4cEd7AFf65d",
       "sinceTimestamp": 1729761503,
       "sinceBlock": 21034511,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": ["eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38"]
+      },
       "implementationNames": {
         "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2": "OsTokenFlashLoans"
       },
@@ -2457,7 +2737,11 @@
         "owner": "eth:0x0000000000000000000000000000000000000000",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "osETH",
-        "totalSupply": "148279431210735459693556"
+        "totalSupply": "148279431210735459693556",
+        "$bytecodeAddresses": [
+          "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306",
+          "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38"
+        ]
       },
       "fieldMeta": {
         "owner": { "description": "Renounced." },
@@ -2499,7 +2783,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 2 (100%)",
         "nonce": 337,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802": "GnosisSafeProxy",
@@ -2547,7 +2833,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 4,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788": "GnosisSafeProxy",
@@ -4577,7 +4865,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26348814 },
-  "permissionsConfigHash": "0xf1734b51f449d336db00a23581a394635adf9de6cfce52de8f6b893555549d92",
+  "permissionsConfigHash": "0x7d83a6d5e338903927217ce2fd6c9ba2ce7c9b624b40b09f0e14b3374313bd45",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [
@@ -5106,6 +5394,661 @@
           "from": "eth:0x9Fc8C7F3C1ff6d0DF39EcB5870884d59777Ea2Bb",
           "description": "redeem any osToken position listed in the current root at the protocol rate, burning queued osToken against the position's debt and moving the matching ETH from the vault into the redemption queue.",
           "role": ".positionsManager"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x09e84205DF7c68907e619D07aFD90143c5763605": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_1563" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_3428" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetaVault_3428",
+          "field": "subVaultsRegistry"
+        }
+      ]
+    },
+    "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenVaultController",
+          "field": "treasury"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "avatar"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "target"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "ZodiacModule_avatar"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "ZodiacModule_target"
+        }
+      ]
+    },
+    "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenConfig",
+          "field": "vaultConfigs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SubVaultsRegistry_1563",
+          "field": "metaVault"
+        }
+      ]
+    },
+    "eth:0x1831834dC4Bf88B9d9183015e1285B105Ec2FdC9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x1d80A09B60f4A65dfb8Dd3035b1812DCa95FFfe4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EthVault_e6d8",
+          "field": "mevEscrow"
+        }
+      ]
+    },
+    "eth:0x2577609ab927EF4a2Cee449e36cFe156c5aA43B8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FoxVault",
+          "field": "mevEscrow"
+        }
+      ]
+    },
+    "eth:0x25854e2a49A6CDAeC7f0505b4179834509038549": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetaVault_1563",
+          "field": "feeRecipient"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "MetaVault_3428",
+          "field": "feeRecipient"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RetiredOsTokenRedeemer",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultEscrow" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_3428" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_1563" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_1563" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_3428" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MetaVault_1563",
+          "field": "subVaultsRegistry"
+        }
+      ]
+    },
+    "eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultEscrow" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_3428" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_1563" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_1563" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_3428" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        {
+          "kind": "untypedReference",
+          "caller": "Keeper",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PriceFeed",
+          "field": "osTokenVaultController"
+        },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" },
+        { "kind": "bytecodeLiteral", "caller": "osETH" }
+      ]
+    },
+    "eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SubVaultsRegistry_3428",
+          "field": "metaVault"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenConfig",
+          "field": "vaultConfigs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SubVaultsRegistry_1563",
+          "field": "getSubVaults"
+        }
+      ]
+    },
+    "eth:0x39c6eef5f955bcC280966504bc5c82F2394Fa368": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_3428" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_1563" },
+        { "kind": "bytecodeLiteral", "caller": "PrivErc20VaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_1563" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultController" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVault_3428" },
+        { "kind": "bytecodeLiteral", "caller": "BlocklistErc20VaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "PrivMetaVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "SharedMevEscrow" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "PrivVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "FoxVault" },
+        { "kind": "bytecodeLiteral", "caller": "BlocklistVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        {
+          "kind": "untypedReference",
+          "caller": "Keeper",
+          "field": "constructorArgs"
+        },
+        { "kind": "bytecodeLiteral", "caller": "DepositDataRegistry" },
+        { "kind": "bytecodeLiteral", "caller": "VaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "PrivErc20MetaVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "Erc20VaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "Erc20MetaVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "MetaVaultFactory" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x42427acFf6DdC93f73Fcb53d1a03AA26A292bA1A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        {
+          "kind": "untypedReference",
+          "caller": "EthVault_4aAf",
+          "field": "mevEscrow"
+        },
+        { "kind": "bytecodeLiteral", "caller": "FoxVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        {
+          "kind": "untypedReference",
+          "caller": "Keeper",
+          "field": "constructorArgs"
+        },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        {
+          "kind": "untypedReference",
+          "caller": "GenesisVault",
+          "field": "mevEscrow"
+        },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        {
+          "kind": "untypedReference",
+          "caller": "EthPrivVault_B266",
+          "field": "mevEscrow"
+        },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x4AafdB911085dd7703e57951279744DD713f744d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x4C958642F1CD735F13aed02A4FB015153edDf8Fd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OwnMevEscrow",
+          "field": "vault"
+        }
+      ]
+    },
+    "eth:0x5b7dD1E86623548AF054A4985F7fc8Ccbb554E2c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "questionArbitrator"
+        }
+      ]
+    },
+    "eth:0x608d8Ca6916b96edf63Dd429e62Fe1366ae6f3B5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_3428" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_1563" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "FoxVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_47fD" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_4aAf" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_663a" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_A8cB" },
+        { "kind": "bytecodeLiteral", "caller": "GenesisVault" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivErc20Vault_ccmETH" },
+        { "kind": "bytecodeLiteral", "caller": "EthPrivVault_B266" },
+        { "kind": "bytecodeLiteral", "caller": "EthVault_e6d8" }
+      ]
+    },
+    "eth:0x7A8cbBf690084E43De778173cfAcf7313c9122DD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x8023518b2192FB5384DAdc596765B3dD1cdFe471": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x867092A32bC16816F12Fb326EfF7A2865E1ec138": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "StakeWise DAO RealityModule",
+          "field": "oracle"
+        }
+      ]
+    },
+    "eth:0x8f347eb308707DC1FA1acCF3ea889CF554b6B8A5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x97795DA27138BD8d79204D37F3A2e80fA4d30488": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9Fc8C7F3C1ff6d0DF39EcB5870884d59777Ea2Bb": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9e83c6Bf5540f4296D8532e79636993e9eAeD338": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OwnMevEscrow",
+          "field": "vault"
+        }
+      ]
+    },
+    "eth:0xAC0F906E433d58FA868F936E8A43230473652885": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SubVaultsRegistry_3428",
+          "field": "getSubVaults"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenConfig",
+          "field": "vaultConfigs"
+        }
+      ]
+    },
+    "eth:0xB013b4F660108E16514245543f52eA6398202507": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EthVault_A8cB",
+          "field": "mevEscrow"
+        }
+      ]
+    },
+    "eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xB266274F55e784689e97b7E363B0666d92e6305B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenConfig",
+          "field": "vaultConfigs"
+        }
+      ]
+    },
+    "eth:0xB5cF5363c3e766e64B37b2fB9554bFE8D48ED1A0": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xCd191DfDF52ae7aa2B1AD7B4a6A9D4d4FFB837B5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0xE51eE4200510498d5964627B25FE7D4685CB858c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "VaultsRegistry",
+          "field": "factories"
+        }
+      ]
+    },
+    "eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_3428" },
+        { "kind": "bytecodeLiteral", "caller": "SubVaultsRegistry_1563" }
+      ]
+    },
+    "eth:0xc43A7b16A7a167c0318390Cba16787C11e9e1FD0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OwnMevEscrow",
+          "field": "vault"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OsTokenConfig",
+          "field": "vaultConfigs"
+        }
+      ]
+    },
+    "eth:0xeBe12d858E55DDc5FC5A8153dC3e117824fbf5d2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xf1C9acDc66974dFB6dEcB12aA385b9cD01190E38": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenVaultController" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "RetiredOsTokenRedeemer" },
+        { "kind": "bytecodeLiteral", "caller": "OsTokenFlashLoans" }
+      ]
+    },
+    "eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GenesisVault",
+          "field": "feeRecipient"
         }
       ]
     }

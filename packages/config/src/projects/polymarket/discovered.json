@@ -1,7 +1,7 @@
 {
   "name": "polymarket",
   "timestamp": 1785484385,
-  "configHash": "0x2393085a665c262d7cf5abd574e58a2630cf94de1b7cd151a1986f395223d0e4",
+  "configHash": "0xdb92bdb49614fda962711ffcc104822de49c3704e11d768b0662e3708f8b5cc8",
   "entries": [
     {
       "address": "matic:0x0000000000000000000000000000000000000000",
@@ -24,6 +24,12 @@
       "sinceBlock": 84902847,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x528CC05EFac2B0d255e423272187efD41248aBd7",
+          "matic:0x58CA52ebe0DadfdF531Cde7062e76746de4Db1eB",
+          "matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a"
+        ],
         "$implementation": "matic:0x528CC05EFac2B0d255e423272187efD41248aBd7",
         "$pastUpgrades": [
           [
@@ -582,6 +588,27 @@
       }
     },
     {
+      "name": "EntryPoint",
+      "address": "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xe1c7be95259b923330a33cdcb10f4b7805ba8625ffd0b3547276d237fdf7ad69"
+      ],
+      "proxyType": "immutable",
+      "deployerAddress": "matic:0x81ead4918134AE386dbd04346216E20AB8F822C4",
+      "sinceTimestamp": 1708520814,
+      "sinceBlock": 53784988,
+      "values": {
+        "$bytecodeAddresses": [
+          "matic:0xEFC2c1444eBCC4Db75e7613d20C6a62fF67A167C"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032": "EntryPoint"
+      }
+    },
+    {
       "address": "matic:0x00447A08bf275b7FB3D5d832387a54Be1090d281",
       "type": "EOA",
       "proxyType": "EOA"
@@ -602,6 +629,11 @@
       "sinceBlock": 87479409,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x30c038F0Dae8dcC3E6AD51D016F50821D32Cb87e",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$implementation": "matic:0x30c038F0Dae8dcC3E6AD51D016F50821D32Cb87e",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -782,6 +814,14 @@
       "sinceBlock": 87479502,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x492FEc596eC347459E1Ebe30b9245EB3B49B1BBa",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$implementation": "matic:0x492FEc596eC347459E1Ebe30b9245EB3B49B1BBa",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -876,6 +916,8 @@
           "matic:0x80AbC332FD22e06B74eA1e248FD3D60fb94a855A",
           "matic:0x00447A08bf275b7FB3D5d832387a54Be1090d281"
         ],
+        "$safeGuard": "matic:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "matic:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0xa425c2df574f4dd28fab88606c0709df15bdcdd2d793dfbe6d8bc32a80829058",
         "getChainId": 137,
@@ -905,6 +947,16 @@
       "sinceBlock": 87479533,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xA61e7ca374F721D5b9FD5b0FEe6Fb90f27d448d7",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$implementation": "matic:0xA61e7ca374F721D5b9FD5b0FEe6Fb90f27d448d7",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1530,6 +1582,18 @@
       "sinceBlock": 5013591,
       "values": {
         "$admin": "matic:0x355b8E02e7F5301E6fac9b7cAc1D6D9c86C0343f",
+        "$bytecodeAddresses": [
+          "matic:0x616374696f6E3A20494E56414C49445F5349474E",
+          "matic:0x656420616C6C6F77616E63652062656c6F77207A",
+          "matic:0x66657220616D6F756E7420657863656564732062",
+          "matic:0x66657220746f20746865207A65726f2061646472",
+          "matic:0x69676e617475726520646f206e6F74206d617463",
+          "matic:0x73436F6e74726F6C3A2063616E206F6e6C792072",
+          "matic:0x7345524332303a207472616e736665722066726f",
+          "matic:0x7420626520616E2061646D696e20746F20726576",
+          "matic:0x7420626520616e2061646D696E20746F20677261",
+          "matic:0x756363656564426C61636b6c69737461626C653a"
+        ],
         "$implementation": "matic:0xDD9185DB084f5C4fFf3b4f70E7bA62123b812226",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -1582,6 +1646,9 @@
       "sinceTimestamp": 1774924699,
       "sinceBlock": 84902331,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "owner": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
@@ -1628,6 +1695,11 @@
       "sinceBlock": 74677419,
       "values": {
         "$admin": "matic:0x7FB4492Ff58E4326a99D7d4F66aE1f47c8286Fc6",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x7d660195eD02AC61A42408780233F06dDd6A2E42",
+          "matic:0xa600a26677D83EB2fb5302dD7bC7DEC4DCeEDDA7"
+        ],
         "$implementation": "matic:0x7d660195eD02AC61A42408780233F06dDd6A2E42",
         "$pastUpgrades": [
           [
@@ -1740,6 +1812,12 @@
       "sinceBlock": 87479439,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "matic:0x03CC063e6F9552E3842136538092134EdC8962DE",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$implementation": "matic:0x03CC063e6F9552E3842136538092134EdC8962DE",
         "$pastUpgrades": [
           [
@@ -1815,6 +1893,10 @@
       "sinceTimestamp": 1701203266,
       "sinceBlock": 50505403,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$immutable": true,
         "decimals": 6,
         "DOMAIN_SEPARATOR": "0xb0f9944913bd21a9b0a91a0e2c121c78dc1ce6a11e46a84736a1c67cdb29f0b9",
@@ -1860,6 +1942,13 @@
       "sinceBlock": 45319261,
       "values": {
         "$admin": "matic:0x9238E612387eBBA4D4Fa0d76DbFbA99b453417b3",
+        "$bytecodeAddresses": [
+          "matic:0x03Da5A1AE03B5F60B162A098c617c13b4dC2dA69",
+          "matic:0x20616c6c6f77616E636546696174546f6B656e3A",
+          "matic:0x2062616C616E636546696174546f6b656E3a2063",
+          "matic:0x656420616C6C6F77616E63652062656c6F77207A",
+          "matic:0x75636365656446696174546F6b656E3a206e6577"
+        ],
         "$immutable": false,
         "$implementation": "matic:0x235AE97b28466Db30469b89A9fe4cFf0659f82Cb",
         "$pastUpgrades": [
@@ -1868,6 +1957,9 @@
             "0x31b67b0b97abd94f532654a8e750eb82f29bd2aec6399e680ad1a55daa402a52",
             ["matic:0x235AE97b28466Db30469b89A9fe4cFf0659f82Cb"]
           ]
+        ],
+        "$proxyShellBytecodeAddresses": [
+          "matic:0x657420612070726F787920696d706C656d656e74"
         ],
         "$upgradeCount": 1,
         "blacklister": "matic:0xe99Cf1D0418302535936F96eA6625C71BF1695b6",
@@ -1952,6 +2044,8 @@
           "matic:0xD09b1E6F140fC3D602AD9984A4De5005D9F5279E",
           "matic:0x00447A08bf275b7FB3D5d832387a54Be1090d281"
         ],
+        "$safeGuard": "matic:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "matic:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x5b8e8342cb21560535ef84cfc703071530c76fef78425e8a9612a35ab2f26fd9",
         "getChainId": 137,
@@ -2003,15 +2097,23 @@
       "sinceTimestamp": 1774924763,
       "sinceBlock": 84902363,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x0303030303030303030303030303030303030303",
+          "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+          "matic:0x4e59b44847b379578588920cA78FbF26c0B4956C",
+          "matic:0xcA71EA69c54c163D17beB90BeB8D001E1Eb538A1"
+        ],
         "$immutable": true,
         "ADMIN_ROLE": 0,
         "CANCELLER_ROLE": 3,
         "EXECUTOR_ROLE": 2,
+        "executors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
         "MAX_ROLE": 3,
         "minDelay": 43200,
         "minDelayFormatted": "12h",
         "OPEN_ROLE_HOLDER": "matic:0x0303030303030303030303030303030303030303",
         "PROPOSER_ROLE": 1,
+        "proposers": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
         "roleHolderCount": [1, 1, 1, 1],
         "roleHolders": [
           ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
@@ -2024,6 +2126,12 @@
         "roleHolders": {
           "severity": "HIGH",
           "description": "Holders of each role: 0 admin, 1 proposer, 2 executor, 3 canceller."
+        },
+        "proposers": {
+          "description": "Addresses holding PROPOSER_ROLE (role 1)."
+        },
+        "executors": {
+          "description": "Addresses holding EXECUTOR_ROLE (role 2)."
         }
       },
       "implementationNames": {
@@ -2043,7 +2151,14 @@
       "deployerAddress": "matic:0x4Df6f457ae69c9310Fa34C4b64f15582EA6e1fc8",
       "sinceTimestamp": 1599156443,
       "sinceBlock": 4023686,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "matic:0x20616E642076616c756573206D75737420686176",
+          "matic:0x7061796F757420697320616c6c207A65726F6573",
+          "matic:0x7420686176652073616D65206c656e6774687345"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045": "ConditionalTokens"
       },
@@ -2068,6 +2183,9 @@
       "sinceTimestamp": 1774925329,
       "sinceBlock": 84902646,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x58CA52ebe0DadfdF531Cde7062e76746de4Db1eB"
+        ],
         "$immutable": true,
         "eip712Domain": {
           "fields": "0x0f",
@@ -2102,6 +2220,11 @@
       "sinceTimestamp": 1754329625,
       "sinceBlock": 74797879,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55",
+          "matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045"
+        ],
         "$immutable": true,
         "admins": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
         "adminsEverObserved": [
@@ -2149,6 +2272,9 @@
       "sinceTimestamp": 1768250801,
       "sinceBlock": 81565425,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$immutable": true,
         "admins": [
           "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
@@ -2204,6 +2330,11 @@
       "sinceTimestamp": 1768250807,
       "sinceBlock": 81565428,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55",
+          "matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1",
+          "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93"
+        ],
         "$immutable": true,
         "admins": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"],
         "adminsEverObserved": [
@@ -2251,6 +2382,11 @@
       "sinceTimestamp": 1666901703,
       "sinceBlock": 34876144,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xeE3Afe347D5C74317041E2618C49534dAf887c24"
+        ],
         "$immutable": true,
         "admins": [
           "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
@@ -2311,6 +2447,8 @@
           "matic:0x363605C0bdE9F1F5053aDA30618d95dbFc109Bf5",
           "matic:0xcc400c09ecBAC3e0033e4587BdFAABB26223e37d"
         ],
+        "$safeGuard": "matic:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "matic:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x77f7407a3ae65bbf079cca1a8830ad1a83bbb950a2c04e42e99537dd99cd8a61",
         "getChainId": 137,
@@ -2428,6 +2566,8 @@
           "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
           "matic:0x6ee4D971142afadEa1828445124D6137080B4146"
         ],
+        "$safeGuard": "matic:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "matic:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x391baaa6cb05c89c81d5c729308aeab3d965c37aba78896d4cfcb5da41e0b13e",
         "getChainId": 137,
@@ -2484,6 +2624,9 @@
       "sinceTimestamp": 1774924687,
       "sinceBlock": 84902325,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "owner": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
@@ -2970,6 +3113,17 @@
       "sinceBlock": 87479597,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0x64860bFD14fCcaAc09cd36f347784a9616AfB66C",
+          "matic:0x93070a847efEf7F70739046A929D47a521F5B8ee",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$implementation": "matic:0x64860bFD14fCcaAc09cd36f347784a9616AfB66C",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -3058,7 +3212,7 @@
       "type": "Contract",
       "template": "polymarket/SafeProxyFactory",
       "sourceHashes": [
-        "0x8b864829d6f20f028f7d08e36530cd234b5da9f58e632213562d0c57986962a6"
+        "0x998ed3f6989f7e714bd9b0ee695ba44a357e1c23845e1e4f173fafe9256b96e7"
       ],
       "proxyType": "immutable",
       "description": "Deterministic factory for single-owner Safe proxies. Anyone can submit an EIP-712 creation signature to deploy a wallet owned by the recovered signer at an address derived from that signer.",
@@ -3095,7 +3249,7 @@
       "type": "Contract",
       "template": "polymarket/ProxyWalletFactory",
       "sourceHashes": [
-        "0xad93efe85422a298afbf8524d6f7673af59710cf56843344c5543cac431d798f"
+        "0xb694942288881131b005912d5ac3bd17871e95c4a61a0ba60636b093856cc811"
       ],
       "proxyType": "immutable",
       "description": "Deterministic factory that associates each effective caller with one minimal-proxy wallet and forwards batched calls to it. The constructor deploys and stores the wallet implementation, with no direct setter. The owner can replace the gas-relay module, whose code executes by delegatecall and can modify factory storage.",
@@ -3147,20 +3301,42 @@
       "name": "OperationsAccount",
       "address": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
       "type": "Contract",
-      "unverified": true,
+      "sourceHashes": [
+        "0x106e4ed89bb73a61965e8c8f4a7f15316123a26f4023737e7e22dd95a7e40acb",
+        "0x106e4ed89bb73a61965e8c8f4a7f15316123a26f4023737e7e22dd95a7e40acb"
+      ],
       "proxyType": "EIP1967 proxy",
       "deployerAddress": "matic:0x3f68D7f32d163d3044f93BD75816765222EedB89",
       "sinceTimestamp": 1775594059,
       "sinceBlock": 85237011,
       "values": {
         "$admin": "matic:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "matic:0x496e76616c69642073656C6563746f7244617461",
+          "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D"
+        ],
         "$implementation": "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D",
         "$pastUpgrades": [],
-        "$upgradeCount": 0
+        "$upgradeCount": 0,
+        "accountId": "kernel.advanced.v0.3.1",
+        "currentNonce": 1,
+        "eip712Domain": {
+          "fields": "0x0f",
+          "name": "Kernel",
+          "version": "0.3.1",
+          "chainId": 137,
+          "verifyingContract": "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294",
+          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "extensions": []
+        },
+        "entrypoint": "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+        "rootValidator": "0x01845adb2c711129d4f3966735ed98a9f09fc4ce57",
+        "validNonceFrom": 0
       },
       "implementationNames": {
-        "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "",
-        "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": ""
+        "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": "Kernel",
+        "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": "Kernel"
       }
     },
     {
@@ -3177,6 +3353,11 @@
       "sinceTimestamp": 1774924719,
       "sinceBlock": 84902341,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "CONDITIONAL_TOKENS": "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
@@ -3214,6 +3395,11 @@
       "sinceTimestamp": 1777479696,
       "sinceBlock": 86179826,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "CONDITIONAL_TOKENS": "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
@@ -3251,6 +3437,13 @@
       "sinceTimestamp": 1774924731,
       "sinceBlock": 84902347,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "CONDITIONAL_TOKENS": "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
@@ -3290,6 +3483,13 @@
       "sinceTimestamp": 1777479828,
       "sinceBlock": 86179892,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "CONDITIONAL_TOKENS": "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
@@ -3350,7 +3550,10 @@
       "sinceTimestamp": 1766891753,
       "sinceBlock": 80886255,
       "values": {
-        "$implementation": "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f"
+        "$implementation": "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f",
+        "$proxyShellBytecodeAddresses": [
+          "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f"
+        ]
       },
       "implementationNames": {
         "matic:0xB7B9D7c6627714523F2Bf612Ef8AE17Fc77A19D0": "ProxyWallet",
@@ -3374,6 +3577,13 @@
       "sinceBlock": 84902320,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+          "matic:0x6bBCef9f7ef3B6C592c99e0f206a0DE94Ad0925f",
+          "matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1"
+        ],
         "$implementation": "matic:0x6bBCef9f7ef3B6C592c99e0f206a0DE94Ad0925f",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -3465,6 +3675,8 @@
         "$immutable": false,
         "$implementation": "matic:0xE51abdf814f8854941b9Fe8e3A4F65CAB4e7A4a8",
         "$members": ["matic:0x21aF9d975CcebACcdA5c2E4d2fFB28b27679CC43"],
+        "$safeGuard": "matic:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "matic:0x0000000000000000000000000000000000000000",
         "$threshold": 1,
         "domainSeparator": "0xd1364d038d93feea73bca5591f043f1a9f3939c03e54b4506ff2349846562626",
         "getChainId": 137,
@@ -3496,6 +3708,12 @@
       "sinceBlock": 83171268,
       "values": {
         "$admin": "matic:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "matic:0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+          "matic:0xD206aC7fEf53d83ED4563E770b28Dba90D0D9eC8",
+          "matic:0xc93D6559Fe4dB59742751A857d11a04861a50CCC"
+        ],
         "$implementation": "matic:0xD206aC7fEf53d83ED4563E770b28Dba90D0D9eC8",
         "$pastUpgrades": [
           [
@@ -3566,6 +3784,13 @@
       "sinceTimestamp": 1701203266,
       "sinceBlock": 50505403,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0x7f67327E88c258932D7d8f72950bE0d46975E11D",
+          "matic:0xa5Ef39C3D3e10d0B270233af41CaC69796B12966"
+        ],
         "$immutable": true,
         "admins": [
           "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
@@ -3632,6 +3857,17 @@
       "sinceTimestamp": 1774924743,
       "sinceBlock": 84902353,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174",
+          "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xADa100874d00e3331D00F2007a9c336a65009718",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xE111180000d2663C0091e4f400237545B87B996B",
+          "matic:0xE51abdf814f8854941b9Fe8e3A4F65CAB4e7A4a8",
+          "matic:0xaB45c5A4B0c941a2F231C04C3f49182e1A254052",
+          "matic:0xaacFeEa03eb1561C4e67d661e40682Bd20E3541b"
+        ],
         "$immutable": true,
         "admin": "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
         "admins": [],
@@ -5936,6 +6172,17 @@
       "sinceTimestamp": 1775236389,
       "sinceBlock": 85058176,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2",
+          "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f",
+          "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045",
+          "matic:0xAdA200001000ef00D07553cEE7006808F895c6F1",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xE51abdf814f8854941b9Fe8e3A4F65CAB4e7A4a8",
+          "matic:0xaB45c5A4B0c941a2F231C04C3f49182e1A254052",
+          "matic:0xaacFeEa03eb1561C4e67d661e40682Bd20E3541b",
+          "matic:0xe2222d279d744050d28e00520010520000310F59"
+        ],
         "$immutable": true,
         "admin": "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952",
         "admins": [],
@@ -8210,6 +8457,16 @@
       "sinceBlock": 87479471,
       "values": {
         "$admin": "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C",
+        "$adminProvenance": "ownerFallback",
+        "$bytecodeAddresses": [
+          "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF",
+          "matic:0x115F48DC2A731aA16251c6d6e1BEfC42f92Accc9",
+          "matic:0x30000034706C7d8e12009DAB006Be20000c031A8",
+          "matic:0x7345C6842b244926125ed4054905cAc49620B5dc",
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xaB45c5A4B0c941a2F231C04C3f49182e1A254052",
+          "matic:0xaacFeEa03eb1561C4e67d661e40682Bd20E3541b"
+        ],
         "$implementation": "matic:0x7345C6842b244926125ed4054905cAc49620B5dc",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -16382,6 +16639,10 @@
       "sinceTimestamp": 1774924709,
       "sinceBlock": 84902336,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
+          "matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08"
+        ],
         "$immutable": true,
         "COLLATERAL_TOKEN": "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB",
         "eip712Domain": {
@@ -16468,6 +16729,9 @@
       "sinceTimestamp": 1783529957,
       "sinceBlock": 89883308,
       "values": {
+        "$bytecodeAddresses": [
+          "matic:0xf7f27C29e60fe6325beF8dA7F93250353d2e3294"
+        ],
         "$immutable": true,
         "eip712Domain": {
           "fields": "0x0f",
@@ -16567,6 +16831,45 @@
       "function transferOwnership(address newOwner) payable",
       "function unauthorizeImplementation(address _implementation)",
       "function upgradeToAndCall(address newImplementation, bytes data) payable"
+    ],
+    "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032": [
+      "error DelegateAndRevert(bool success, bytes ret)",
+      "error FailedOp(uint256 opIndex, string reason)",
+      "error FailedOpWithRevert(uint256 opIndex, string reason, bytes inner)",
+      "error PostOpReverted(bytes returnData)",
+      "error ReentrancyGuardReentrantCall()",
+      "error SenderAddressResult(address sender)",
+      "error SignatureValidationFailed(address aggregator)",
+      "event AccountDeployed(bytes32 indexed userOpHash, address indexed sender, address factory, address paymaster)",
+      "event BeforeExecution()",
+      "event Deposited(address indexed account, uint256 totalDeposit)",
+      "event PostOpRevertReason(bytes32 indexed userOpHash, address indexed sender, uint256 nonce, bytes revertReason)",
+      "event SignatureAggregatorChanged(address indexed aggregator)",
+      "event StakeLocked(address indexed account, uint256 totalStaked, uint256 unstakeDelaySec)",
+      "event StakeUnlocked(address indexed account, uint256 withdrawTime)",
+      "event StakeWithdrawn(address indexed account, address withdrawAddress, uint256 amount)",
+      "event UserOperationEvent(bytes32 indexed userOpHash, address indexed sender, address indexed paymaster, uint256 nonce, bool success, uint256 actualGasCost, uint256 actualGasUsed)",
+      "event UserOperationPrefundTooLow(bytes32 indexed userOpHash, address indexed sender, uint256 nonce)",
+      "event UserOperationRevertReason(bytes32 indexed userOpHash, address indexed sender, uint256 nonce, bytes revertReason)",
+      "event Withdrawn(address indexed account, address withdrawAddress, uint256 amount)",
+      "function addStake(uint32 unstakeDelaySec) payable",
+      "function balanceOf(address account) view returns (uint256)",
+      "function delegateAndRevert(address target, bytes data)",
+      "function depositTo(address account) payable",
+      "function deposits(address) view returns (uint256 deposit, bool staked, uint112 stake, uint32 unstakeDelaySec, uint48 withdrawTime)",
+      "function getDepositInfo(address account) view returns (tuple(uint256 deposit, bool staked, uint112 stake, uint32 unstakeDelaySec, uint48 withdrawTime) info)",
+      "function getNonce(address sender, uint192 key) view returns (uint256 nonce)",
+      "function getSenderAddress(bytes initCode)",
+      "function getUserOpHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp) view returns (bytes32)",
+      "function handleAggregatedOps(tuple(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature)[] userOps, address aggregator, bytes signature)[] opsPerAggregator, address beneficiary)",
+      "function handleOps(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature)[] ops, address beneficiary)",
+      "function incrementNonce(uint192 key)",
+      "function innerHandleOp(bytes callData, tuple(tuple(address sender, uint256 nonce, uint256 verificationGasLimit, uint256 callGasLimit, uint256 paymasterVerificationGasLimit, uint256 paymasterPostOpGasLimit, uint256 preVerificationGas, address paymaster, uint256 maxFeePerGas, uint256 maxPriorityFeePerGas) mUserOp, bytes32 userOpHash, uint256 prefund, uint256 contextOffset, uint256 preOpGas) opInfo, bytes context) returns (uint256 actualGasCost)",
+      "function nonceSequenceNumber(address, uint192) view returns (uint256)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function unlockStake()",
+      "function withdrawStake(address withdrawAddress)",
+      "function withdrawTo(address withdrawAddress, uint256 withdrawAmount)"
     ],
     "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF": [
       "constructor(address _collateralToken)",
@@ -18802,6 +19105,77 @@
       "function resolveLegacyRequest(bytes32 identifier, uint256 time, bytes ancillaryData, address childRequester)",
       "function setFxRootTunnel(address _fxRootTunnel)"
     ],
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": [
+      "constructor(address _entrypoint)",
+      "error EnableNotApproved()",
+      "error ExecutionReverted()",
+      "error InitConfigError(uint256 idx)",
+      "error InvalidCallType()",
+      "error InvalidCaller()",
+      "error InvalidExecutor()",
+      "error InvalidFallback()",
+      "error InvalidMode()",
+      "error InvalidModuleType()",
+      "error InvalidNonce()",
+      "error InvalidSelector()",
+      "error InvalidSignature()",
+      "error InvalidValidationType()",
+      "error InvalidValidator()",
+      "error NonceInvalidationError()",
+      "error NotSupportedCallType()",
+      "error OnlyExecuteUserOp()",
+      "error PermissionDataLengthMismatch()",
+      "error PermissionNotAlllowedForSignature()",
+      "error PermissionNotAlllowedForUserOp()",
+      "error PolicyDataTooLarge()",
+      "error PolicyFailed(uint256 i)",
+      "error PolicySignatureOrderError()",
+      "error RootValidatorCannotBeRemoved()",
+      "error SignerPrefixNotPresent()",
+      "event ModuleInstalled(uint256 moduleTypeId, address module)",
+      "event ModuleUninstallResult(address module, bool result)",
+      "event ModuleUninstalled(uint256 moduleTypeId, address module)",
+      "event NonceInvalidated(uint32 nonce)",
+      "event PermissionInstalled(bytes4 permission, uint32 nonce)",
+      "event PermissionUninstalled(bytes4 permission)",
+      "event Received(address sender, uint256 amount)",
+      "event RootValidatorUpdated(bytes21 rootValidator)",
+      "event SelectorSet(bytes4 selector, bytes21 vId, bool allowed)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "event Upgraded(address indexed implementation)",
+      "event ValidatorInstalled(address validator, uint32 nonce)",
+      "event ValidatorUninstalled(address validator)",
+      "function accountId() pure returns (string accountImplementationId)",
+      "function changeRootValidator(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData) payable",
+      "function currentNonce() view returns (uint32)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function entrypoint() view returns (address)",
+      "function execute(bytes32 execMode, bytes executionCalldata) payable",
+      "function executeFromExecutor(bytes32 execMode, bytes executionCalldata) payable returns (bytes[] returnData)",
+      "function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash) payable",
+      "function executorConfig(address executor) view returns (tuple(address hook))",
+      "function initialize(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData, bytes[] initConfig)",
+      "function installModule(uint256 moduleType, address module, bytes initData) payable",
+      "function installValidations(bytes21[] vIds, tuple(uint32 nonce, address hook)[] configs, bytes[] validationData, bytes[] hookData) payable",
+      "function invalidateNonce(uint32 nonce) payable",
+      "function isAllowedSelector(bytes21 vId, bytes4 selector) view returns (bool)",
+      "function isModuleInstalled(uint256 moduleType, address module, bytes additionalContext) view returns (bool)",
+      "function isValidSignature(bytes32 hash, bytes signature) view returns (bytes4)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) pure returns (bytes4)",
+      "function permissionConfig(bytes4 pId) view returns (tuple(bytes2 permissionFlag, address signer, bytes22[] policyData))",
+      "function rootValidator() view returns (bytes21)",
+      "function selectorConfig(bytes4 selector) view returns (tuple(address hook, address target, bytes1 callType))",
+      "function supportsExecutionMode(bytes32 mode) pure returns (bool)",
+      "function supportsModule(uint256 moduleTypeId) pure returns (bool)",
+      "function uninstallModule(uint256 moduleType, address module, bytes deInitData) payable",
+      "function uninstallValidation(bytes21 vId, bytes deinitData, bytes hookDeinitData) payable",
+      "function upgradeTo(address _newImplementation) payable",
+      "function validNonceFrom() view returns (uint32)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash, uint256 missingAccountFunds) payable returns (uint256 validationData)",
+      "function validationConfig(bytes21 vId) view returns (tuple(uint32 nonce, address hook))"
+    ],
     "matic:0xADa100874d00e3331D00F2007a9c336a65009718": [
       "constructor(address _owner, address _admin, address _conditionalTokens, address _collateralToken, address _usdce)",
       "error AlreadyInitialized()",
@@ -19009,6 +19383,77 @@
       "function initialize()",
       "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
       "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)"
+    ],
+    "matic:0xBAC849bB641841b44E965fB01A4Bf5F074f84b4D": [
+      "constructor(address _entrypoint)",
+      "error EnableNotApproved()",
+      "error ExecutionReverted()",
+      "error InitConfigError(uint256 idx)",
+      "error InvalidCallType()",
+      "error InvalidCaller()",
+      "error InvalidExecutor()",
+      "error InvalidFallback()",
+      "error InvalidMode()",
+      "error InvalidModuleType()",
+      "error InvalidNonce()",
+      "error InvalidSelector()",
+      "error InvalidSignature()",
+      "error InvalidValidationType()",
+      "error InvalidValidator()",
+      "error NonceInvalidationError()",
+      "error NotSupportedCallType()",
+      "error OnlyExecuteUserOp()",
+      "error PermissionDataLengthMismatch()",
+      "error PermissionNotAlllowedForSignature()",
+      "error PermissionNotAlllowedForUserOp()",
+      "error PolicyDataTooLarge()",
+      "error PolicyFailed(uint256 i)",
+      "error PolicySignatureOrderError()",
+      "error RootValidatorCannotBeRemoved()",
+      "error SignerPrefixNotPresent()",
+      "event ModuleInstalled(uint256 moduleTypeId, address module)",
+      "event ModuleUninstallResult(address module, bool result)",
+      "event ModuleUninstalled(uint256 moduleTypeId, address module)",
+      "event NonceInvalidated(uint32 nonce)",
+      "event PermissionInstalled(bytes4 permission, uint32 nonce)",
+      "event PermissionUninstalled(bytes4 permission)",
+      "event Received(address sender, uint256 amount)",
+      "event RootValidatorUpdated(bytes21 rootValidator)",
+      "event SelectorSet(bytes4 selector, bytes21 vId, bool allowed)",
+      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
+      "event Upgraded(address indexed implementation)",
+      "event ValidatorInstalled(address validator, uint32 nonce)",
+      "event ValidatorUninstalled(address validator)",
+      "function accountId() pure returns (string accountImplementationId)",
+      "function changeRootValidator(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData) payable",
+      "function currentNonce() view returns (uint32)",
+      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
+      "function entrypoint() view returns (address)",
+      "function execute(bytes32 execMode, bytes executionCalldata) payable",
+      "function executeFromExecutor(bytes32 execMode, bytes executionCalldata) payable returns (bytes[] returnData)",
+      "function executeUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash) payable",
+      "function executorConfig(address executor) view returns (tuple(address hook))",
+      "function initialize(bytes21 _rootValidator, address hook, bytes validatorData, bytes hookData, bytes[] initConfig)",
+      "function installModule(uint256 moduleType, address module, bytes initData) payable",
+      "function installValidations(bytes21[] vIds, tuple(uint32 nonce, address hook)[] configs, bytes[] validationData, bytes[] hookData) payable",
+      "function invalidateNonce(uint32 nonce) payable",
+      "function isAllowedSelector(bytes21 vId, bytes4 selector) view returns (bool)",
+      "function isModuleInstalled(uint256 moduleType, address module, bytes additionalContext) view returns (bool)",
+      "function isValidSignature(bytes32 hash, bytes signature) view returns (bytes4)",
+      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) pure returns (bytes4)",
+      "function onERC1155Received(address, address, uint256, uint256, bytes) pure returns (bytes4)",
+      "function onERC721Received(address, address, uint256, bytes) pure returns (bytes4)",
+      "function permissionConfig(bytes4 pId) view returns (tuple(bytes2 permissionFlag, address signer, bytes22[] policyData))",
+      "function rootValidator() view returns (bytes21)",
+      "function selectorConfig(bytes4 selector) view returns (tuple(address hook, address target, bytes1 callType))",
+      "function supportsExecutionMode(bytes32 mode) pure returns (bool)",
+      "function supportsModule(uint256 moduleTypeId) pure returns (bool)",
+      "function uninstallModule(uint256 moduleType, address module, bytes deInitData) payable",
+      "function uninstallValidation(bytes21 vId, bytes deinitData, bytes hookDeinitData) payable",
+      "function upgradeTo(address _newImplementation) payable",
+      "function validNonceFrom() view returns (uint32)",
+      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) userOp, bytes32 userOpHash, uint256 missingAccountFunds) payable returns (uint256 validationData)",
+      "function validationConfig(bytes21 vId) view returns (tuple(uint32 nonce, address hook))"
     ],
     "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB": [
       "constructor(address _usdc, address _usdce, address _vault)",
@@ -19842,7 +20287,7 @@
     "polymarket/ProxyWallet": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "polymarket/ProxyWalletFactory": "0xec953070100fa946fdd1595a83c5082d7e378f60baa4d24055e32aebfbf9aaec",
     "polymarket/SafeProxyFactory": "0x7a754736c407d853299dac9286d604ade9c58e51a3d3b473ec3d52134322254a",
-    "polymarket/Timelock": "0xd8d97a0af1ca24e169845f5c380a8ec4289acc92bdcc7a1f1de6c3fcb691cf41",
+    "polymarket/Timelock": "0xc85ccaa6ddc886a1896d1b3a6eb9f93cbe67081292bd957c702de12ee6c99919",
     "polymarket/UmaAddressWhitelist": "0x69e6632f3173e459b6788df25788c8e5a53fc171a191bcdc60dbf6573a17ef38",
     "polymarket/UmaCtfAdapter": "0xac924499b4f7945869a8b352fecbe36ebd681c0e92e98e66fdeb888864cb5fe8",
     "polymarket/UmaCtfAdapterLegacy": "0x04448403a97e5e8221d7377e2022864cecdcdb13c30b6cc77ad344500bf90a73",
@@ -19855,7 +20300,7 @@
     "uma/OptimisticOracleV2": "0xdb25a0cd206ef5646439b0ddbabcb9a6834c1c3c0f395b01803b7e38944859dc"
   },
   "usedBlockNumbers": { "polygonpos": 91186243 },
-  "permissionsConfigHash": "0x6b915222e9d344bf1cbd536765876dc51b125b8efe81f2cedd12cb28aa07a88f",
+  "permissionsConfigHash": "0x301110ecb1eb1212c8e6193ba39ae38973eee276a0534a2c265bea3eb7834a24",
   "permissions": {
     "matic:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [
@@ -20211,6 +20656,729 @@
           "role": ".requestManagers"
         }
       ]
+    }
+  },
+  "mutability": {
+    "matic:0x00000000000Fb5C9ADea0298D729A0CB3823Cc07": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x0000000071727De22E5E9d8BAf0edAc6f37da032": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OperationsAccount",
+          "field": "entrypoint"
+        }
+      ]
+    },
+    "matic:0x006F54F7f9A22e0000CC2AB60031000000ae9fEF": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OracleChildTunnel",
+          "field": "finder"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticOracleV2",
+          "field": "finder"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimisticOracleV2",
+          "field": "umaFinder"
+        }
+      ]
+    },
+    "matic:0x0f79d0039956D58a7d5d006a6Dd64a35616Aa2c6": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x1000008dD9001B968442c1000017eaE6E0dA00Ba": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x1020Ae36548ab28Bc0c41Fd2a08D24132C82cc55": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "collateralWhitelist"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterBinary",
+          "field": "collateralWhitelist"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterNegRisk",
+          "field": "collateralWhitelist"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterLegacy",
+          "field": "collateralWhitelist"
+        }
+      ]
+    },
+    "matic:0x115F48DC2A731aA16251c6d6e1BEfC42f92Accc9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getFeeReceiver"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getFeeReceiver"
+        }
+      ]
+    },
+    "matic:0x200000900045e3B6259600682756002200028933": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x2271a5E74eA8A29764ab10523575b41AA52455f0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "identifierWhitelist"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        }
+      ]
+    },
+    "matic:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressWhitelist",
+          "field": "getWhitelist"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WrappedCollateral",
+          "field": "underlying"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter",
+          "field": "USDCE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter2",
+          "field": "USDCE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter",
+          "field": "USDCE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter2",
+          "field": "USDCE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskAdapter",
+          "field": "col"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getCtfCollateral"
+        }
+      ]
+    },
+    "matic:0x2957922Eb93258b93368531d39fAcCA3B4dC5854": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x2C0367a9DB231dDeBd88a94b4f6461a6e47C58B1": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x7FB4492Ff58E4326a99D7d4F66aE1f47c8286Fc6"]
+    },
+    "matic:0x30000034706C7d8e12009DAB006Be20000c031A8": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x3A3BD7bb9528E159577F7C2e685CC81A765002E2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter",
+          "field": "WRAPPED_COLLATERAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter2",
+          "field": "WRAPPED_COLLATERAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskAdapter",
+          "field": "wcol"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getCtfCollateral"
+        }
+      ]
+    },
+    "matic:0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressWhitelist",
+          "field": "getWhitelist"
+        }
+      ]
+    },
+    "matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralOfframp",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock",
+          "field": "executors"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock",
+          "field": "proposers"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskOperator",
+          "field": "adminsEverObserved"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterLegacy",
+          "field": "adminsEverObserved"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralOnramp",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter2",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter2",
+          "field": "roleHolders"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskAdapter",
+          "field": "adminsEverObserved"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "adminsEverObserved"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "adminsEverObserved"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PermissionedRamp",
+          "field": "roleHolders"
+        }
+      ]
+    },
+    "matic:0x44e999d5c2F66Ef0861317f9A4805AC2e90aEB4f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProxyWalletFactory",
+          "field": "getImplementation"
+        },
+        { "kind": "bytecodeLiteral", "caller": "ProxyWallet" },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getProxyImplementation"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getProxyImplementation"
+        }
+      ]
+    },
+    "matic:0x47EbFAC3353314C788B96CDCbf41daadfE03629C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "matic:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterBinary",
+          "field": "ctf"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterLegacy",
+          "field": "ctf"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter",
+          "field": "CONDITIONAL_TOKENS"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CtfCollateralAdapter2",
+          "field": "CONDITIONAL_TOKENS"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter",
+          "field": "CONDITIONAL_TOKENS"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter2",
+          "field": "CONDITIONAL_TOKENS"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskAdapter",
+          "field": "ctf"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getCtf"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getCtf"
+        }
+      ]
+    },
+    "matic:0x58CA52ebe0DadfdF531Cde7062e76746de4Db1eB": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x65070BE91477460D8A7AeEb94ef92fe056C2f2A7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressWhitelist",
+          "field": "getWhitelist"
+        }
+      ]
+    },
+    "matic:0x661992aebf6BecF7BA5abB66f6b0Bf62Aa7a2E93": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterNegRisk",
+          "field": "ctf"
+        }
+      ]
+    },
+    "matic:0x69c47De9D4D3Dad79590d61b9e05918E03775f24": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddressWhitelist",
+          "field": "getWhitelist"
+        }
+      ]
+    },
+    "matic:0x6A9D222616C90FcA5754cd1333cFD9b7fb6a4F74": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "matic:0x6ee4D971142afadEa1828445124D6137080B4146": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x7A18EDfe055488A3128f01F563e5B479D92ffc3a": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0x7FB4492Ff58E4326a99D7d4F66aE1f47c8286Fc6": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x7f67327E88c258932D7d8f72950bE0d46975E11D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskAdapter",
+          "field": "vault"
+        }
+      ]
+    },
+    "matic:0x8397259c983751DAf40400790063935a11afa28a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OracleChildTunnel",
+          "field": "fxChild"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernorChildTunnel",
+          "field": "fxChild"
+        }
+      ]
+    },
+    "matic:0x93070a847efEf7F70739046A929D47a521F5B8ee": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0x9F35885CE8f67a942D7B2f4Fbf937987DA08c463": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0xAC9930b2AE455a671b62dE86876A7e8587825294": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" }
+      ]
+    },
+    "matic:0xADa100874d00e3331D00F2007a9c336a65009718": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getOutcomeTokenFactory"
+        }
+      ]
+    },
+    "matic:0xAdA100Db00Ca00073811820692005400218FcE1f": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0xAdA200001000ef00D07553cEE7006808F895c6F1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getOutcomeTokenFactory"
+        }
+      ]
+    },
+    "matic:0xB7B9D7c6627714523F2Bf612Ef8AE17Fc77A19D0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CollateralOnramp",
+          "field": "roleHolders"
+        }
+      ]
+    },
+    "matic:0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0xC193b33ff5E8A68F422a5d36A2dEf1D196b15160": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0xC417fD8E9661c0d2120B64a04Bb3278C17E99DB1": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0xE111180000d2663C0091e4f400237545B87B996B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "matic:0xE51abdf814f8854941b9Fe8e3A4F65CAB4e7A4a8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SafeProxyFactory",
+          "field": "masterCopy"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getSafeImplementation"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getSafeImplementation"
+        }
+      ]
+    },
+    "matic:0xE58480CA74f1A819faFd777BEDED4E2D5629943d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        { "kind": "untypedReference", "caller": "Finder", "field": "store" }
+      ]
+    },
+    "matic:0xa1200000d0002264C9a1698e001292D00E1b00af": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0xaB45c5A4B0c941a2F231C04C3f49182e1A254052": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getProxyFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getProxyFactory"
+        }
+      ]
+    },
+    "matic:0xaacFeEa03eb1561C4e67d661e40682Bd20E3541b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "constructorArgs"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CTFExchange",
+          "field": "getSafeFactory"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfExchange",
+          "field": "getSafeFactory"
+        }
+      ]
+    },
+    "matic:0xac60353a54873c446101216829a6A98cDbbC3f3D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        { "kind": "untypedReference", "caller": "Finder", "field": "oracle" }
+      ]
+    },
+    "matic:0xadA2005600Dec949baf300f4C6120000bDB6eAab": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0xb4AeaD497FCbEAA3C37919032d42C29682f46376": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Store", "field": "getMember" }
+      ]
+    },
+    "matic:0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskOperator",
+          "field": "nrAdapter"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter",
+          "field": "NEG_RISK_ADAPTER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "NegRiskCtfCollateralAdapter2",
+          "field": "NEG_RISK_ADAPTER"
+        }
+      ]
+    },
+    "matic:0xe16bA5bF81E5BB113e4752E4fdC20351d796fB24": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SafeProxyFactory",
+          "field": "fallbackHandler"
+        }
+      ]
+    },
+    "matic:0xe2222d279d744050d28e00520010520000310F59": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "matic:0xe3333700cA9d93003F00f0F71f8515005F6c00Aa": {
+      "verdict": "upgradeable",
+      "actors": ["matic:0x3dcE0a29139A851Da1dFCa56Af8e8a6440b4D952"]
+    },
+    "matic:0xeE3Afe347D5C74317041E2618C49534dAf887c24": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Finder",
+          "field": "namedAddresses"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "UmaCtfAdapterLegacy",
+          "field": "optimisticOracle"
+        }
+      ]
+    },
+    "matic:0xebC2459Ec962869ca4c0bd1E06368272732BCb08": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "matic:0xf7f27C29e60fe6325beF8dA7F93250353d2e3294": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
     }
   }
 }

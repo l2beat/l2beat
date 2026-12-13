@@ -734,7 +734,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 24016547 },
-  "permissionsConfigHash": "0x30e8e53be9ea2144a7605b030c253fda4d6e0ecf21a570dfe7ebf580d6988cc5",
+  "permissionsConfigHash": "0x1e10fb31f658ae27c0db2ca45b6d99c6de3de7c89c5d4ab931a122ed2bed5469",
   "permissions": {
     "eth:0x07a00a617e1DaB02Aa31887Eb5d521d4529a32E3": {
       "receivedPermissions": [
@@ -748,6 +748,142 @@
           "from": "eth:0xA68D85dF56E733A06443306A095646317B5Fa633",
           "role": "admin"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x07a00a617e1DaB02Aa31887Eb5d521d4529a32E3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x15468b45eD46C8383F5c0b1b6Cf2EcF403C2AeC2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "hermezAuctionContract"
+        }
+      ]
+    },
+    "eth:0x1DC4b451DFcD0e848881eDE8c7A99978F00b1342": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "rollupVerifiers"
+        }
+      ]
+    },
+    "eth:0x392361427Ef5e17b69cFDd1294F31ab555c86124": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "withdrawDelayerContract"
+        }
+      ]
+    },
+    "eth:0x3DAa0B2a994b1BC60dB9e312aD0a8d87a1Bb16D2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "rollupVerifiers"
+        }
+      ]
+    },
+    "eth:0x4464A1E499cf5443541da6728871af1D5C4920ca": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "withdrawVerifier"
+        }
+      ]
+    },
+    "eth:0x6D85D79D69b7e190E671C16e8611997152bD3e95": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x9D62Cdc389caaB35ada830A7C6Ae847D5E8512C6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xA68D85dF56E733A06443306A095646317B5Fa633": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HermezAuctionProtocol",
+          "field": "hermezRollup"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawalDelayer",
+          "field": "hermezRollupAddress"
+        }
+      ]
+    },
+    "eth:0xe1bbC673E537053c3536310851C6554BcfcF11Cd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawalDelayer",
+          "field": "getEmergencyCouncil"
+        }
+      ]
+    },
+    "eth:0xf1B3b124842555782F98bE08d1357ABb8013F11c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HermezAuctionProtocol",
+          "field": "governanceAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WithdrawalDelayer",
+          "field": "getHermezGovernanceAddress"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Hermez",
+          "field": "hermezGovernanceAddress"
+        },
+        { "kind": "untypedReference", "caller": "Timelock", "field": "admin" }
+      ]
+    },
+    "eth:0xf7b20368Fe3Da5CD40EA43d61F52B23145544Ec3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "ProxyAdmin", "field": "owner" }
       ]
     }
   }

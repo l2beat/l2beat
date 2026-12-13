@@ -981,7 +981,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 23525066 },
-  "permissionsConfigHash": "0x609434a7eb4c59a530c9dfdb82ed50e0298889cc7b676c6e74daa8c3cd9ac101",
+  "permissionsConfigHash": "0xa4bbaec17dcbaaf73be3ac407ccb8a120b8b9ef1a56bbe25a8fcabbd31ceee12",
   "permissions": {
     "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904": {
       "receivedPermissions": [
@@ -1174,6 +1174,199 @@
           "permission": "upgrade",
           "from": "eth:0xF333158DCCad1dF6C3F0a3aEe8BC31fA94d9eD5c",
           "role": "admin"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x15c249E46A2F924C2dB3A1560CF86729bAD1f07B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ProxyAdmin",
+          "field": "addressManager"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "ResolvedDelegateProxy_addressManager"
+        }
+      ]
+    },
+    "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x4E259Ee5F4136408908160dD32295A5031Fa426F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismPortal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "portal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "PORTAL"
+        }
+      ]
+    },
+    "eth:0x4ccAAF69F41c5810cA875183648B577CaCf1F67E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "l2Oracle"
+        }
+      ]
+    },
+    "eth:0x6161C14A37Bc428401A011E5941330cD169a0255": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1ERC721Bridge"
+        }
+      ]
+    },
+    "eth:0x65f0819c647E06C3191a8b2dd59031259746FB4F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "optimismMintableERC20Factory"
+        }
+      ]
+    },
+    "eth:0x7280d2BFd18aa1383C2218E6Bb2964bA8287c66e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "superchainConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "superchainConfig"
+        }
+      ]
+    },
+    "eth:0x806d48562C224a1332F2De8CCb02DDe8E8a5549E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismPortal",
+          "field": "systemConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "systemConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1CrossDomainMessenger",
+          "field": "systemConfig"
+        }
+      ]
+    },
+    "eth:0xF333158DCCad1dF6C3F0a3aEe8BC31fA94d9eD5c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1ERC721Bridge",
+          "field": "MESSENGER"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1CrossDomainMessenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "messenger"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "L1StandardBridge",
+          "field": "MESSENGER"
+        }
+      ]
+    },
+    "eth:0xb7e0a0507cAfD755B3527Aa1F8b7449222A79Cf8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xdc20aA63D3DE59574E065957190D8f24e0F7B8Ba": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "bridge"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "OptimismMintableERC20Factory",
+          "field": "BRIDGE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SystemConfig",
+          "field": "l1StandardBridge"
         }
       ]
     }

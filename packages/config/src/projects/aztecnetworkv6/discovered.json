@@ -25,7 +25,11 @@
         "SLASHING_DISABLE_DURATION": 259200,
         "SLASHING_DISABLE_DURATION_fmt": "3d",
         "slashingDisabledUntil": 0,
-        "VETOER": "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480"
+        "VETOER": "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480",
+        "$bytecodeAddresses": [
+          "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+          "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480"
+        ]
       },
       "fieldMeta": {
         "PROPOSER": {
@@ -66,7 +70,8 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
-        "verificationKeyHash": "0x1fd4eb1d14be45e05dc78c448eb4f29d7f63e4de95129c4a5e1058cd9837f8a6"
+        "verificationKeyHash": "0x1fd4eb1d14be45e05dc78c448eb4f29d7f63e4de95129c4a5e1058cd9837f8a6",
+        "$stateless": true
       },
       "fieldMeta": {
         "verificationKeyHash": {
@@ -108,7 +113,8 @@
           "minimum": 10000,
           "k": 1000000
         },
-        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+        "$bytecodeAddresses": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
       },
       "fieldMeta": {
         "ROLLUP": {
@@ -137,7 +143,11 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611939,
       "sinceBlock": 26160092,
-      "values": { "$immutable": true, "$precompiles": ["ecrecover"] },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$bytecodeAddresses": ["eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E"]
+      },
       "implementationNames": {
         "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E": "AttesterExitExtLib"
       },
@@ -157,7 +167,15 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611975,
       "sinceBlock": 26160095,
-      "values": { "$immutable": true, "$precompiles": ["ecrecover"] },
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "$bytecodeAddresses": [
+          "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e",
+          "eth:0x656C656374696f6e2e7472616e7369656E742E70",
+          "eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
       "implementationNames": {
         "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e": "RollupOperationsExtLib"
       },
@@ -183,7 +201,12 @@
         "L2_TOKEN_ADDRESS": "0x0000000000000000000000000000000000000000000000000000000000000003",
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
         "UNDERLYING": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
-        "VERSION": 2070860440
+        "VERSION": 2070860440,
+        "$bytecodeAddresses": [
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ]
       },
       "fieldMeta": {
         "UNDERLYING": {
@@ -250,7 +273,11 @@
         },
         "getTotalMessagesInserted": 1509,
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
-        "VERSION": 2070860440
+        "VERSION": 2070860440,
+        "$bytecodeAddresses": [
+          "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ]
       },
       "fieldMeta": {
         "FEE_ASSET_PORTAL": {
@@ -304,7 +331,11 @@
         "getWithdrawalTax": "1660000000000000000000000",
         "getWithdrawalTaxFmt": "1,660,000",
         "LAG_IN_EPOCHS_FOR_RANDAO": 1,
-        "LAG_IN_EPOCHS_FOR_SET_SIZE": 2
+        "LAG_IN_EPOCHS_FOR_SET_SIZE": 2,
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ]
       },
       "fieldMeta": {
         "getBondSizeFmt": {
@@ -367,7 +398,13 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791611987,
       "sinceBlock": 26160096,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": [
+          "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1",
+          "eth:0x7109709ECfa91a80626fF3989D68f67F5b1DD12D"
+        ]
+      },
       "implementationNames": {
         "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1": "RewardExtLib"
       },
@@ -390,7 +427,11 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["ecrecover"],
-        "$precompilesIncomplete": true
+        "$precompilesIncomplete": true,
+        "$bytecodeAddresses": [
+          "eth:0x656C656374696f6e2e7472616e7369656E742E70",
+          "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69"
+        ]
       },
       "implementationNames": {
         "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69": "ValidatorOperationsExtLib"
@@ -448,7 +489,13 @@
         "SLASH_OFFSET_IN_ROUNDS": 2,
         "SLASH_PAYLOAD_IMPLEMENTATION": "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B",
         "SLASHER": "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7",
-        "VOTE_TYPEHASH": "0x18b6b90f234e6d028d4c9800043cedef34624eedddd14e60eba01934728014fe"
+        "VOTE_TYPEHASH": "0x18b6b90f234e6d028d4c9800043cedef34624eedddd14e60eba01934728014fe",
+        "$bytecodeAddresses": [
+          "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+          "eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295",
+          "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B"
+        ]
       },
       "fieldMeta": {
         "INSTANCE": {
@@ -543,7 +590,8 @@
             "registry": "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80",
             "sequencerReward": 0
           }
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f"]
       },
       "fieldMeta": {
         "registryRewards": {
@@ -570,7 +618,8 @@
       "sinceBlock": 26160099,
       "values": {
         "$immutable": true,
-        "$precompiles": ["ecrecover", "kzgPointEvaluation"]
+        "$precompiles": ["ecrecover", "kzgPointEvaluation"],
+        "$bytecodeAddresses": ["eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"]
       },
       "implementationNames": {
         "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d": "EpochProofExtLib"
@@ -590,7 +639,11 @@
       "deployerAddress": "eth:0x060c0BEB977BAEe8E57B62741A152d72e57Cde27",
       "sinceTimestamp": 1791612059,
       "sinceBlock": 26160102,
-      "values": { "$immutable": true, "getURI": "SlashPayload" },
+      "values": {
+        "$immutable": true,
+        "getURI": "SlashPayload",
+        "$stateless": true
+      },
       "implementationNames": {
         "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B": "SlashPayloadCloneable"
       },
@@ -784,7 +837,19 @@
         "getVersion": 2070860440,
         "getVkTreeRoot": "0x22fff5de6ce590153df4468f7f0b152188a803d91b3c9c648b91d93d5913f219",
         "L1_BLOCK_AT_GENESIS": 26160102,
-        "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e"
+        "owner": "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e",
+        "$bytecodeAddresses": [
+          "eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db",
+          "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E",
+          "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e",
+          "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1",
+          "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d"
+        ]
       },
       "fieldMeta": {
         "owner": {
@@ -912,7 +977,8 @@
       "values": {
         "$immutable": true,
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
-        "VERSION": 2070860440
+        "VERSION": 2070860440,
+        "$bytecodeAddresses": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
       },
       "fieldMeta": {
         "ROLLUP": {
@@ -1622,9 +1688,9 @@
     "aztecnetwork/ValidatorOperationsExtLib": "0x85a15d05fdc1ce926a97e31cd9f09ae813b449a9982a9e5a8d7bf37cc56a95f5"
   },
   "usedBlockNumbers": { "ethereum": 26478004 },
-  "permissionsConfigHash": "0x52abf3ff1bcc7319d170003edd48aec5d32a563a96a13e5b0a71897683acb009",
+  "permissionsConfigHash": "0xb472b2de0ede27a6afa64f2b199871c128d3e10f92c15fc6b28474b85bafcafd",
   "modelledAgainst": {
-    "shared-aztec": "0x27a6035460a134e8dbe4b7f29cb65a4c98c189bad449abf0f432726c70595b53"
+    "shared-aztec": "0xb06d2e221abf5905f3d87131b9bc013ec20e1ecba5f188bff07b67265d5da3f3"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
@@ -1853,6 +1919,313 @@
           "description": "execute payload actions produced from validator ballots, including validator slashes.",
           "role": ".PROPOSER",
           "condition": "matching ballots meet the proposer quorum, the execution delay has elapsed, the voting round is still within its lifetime, slashing is enabled, and the payload has not been vetoed."
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x06Ef1DcF87E419C48B94a331B252819FADbD63ef"]
+    },
+    "eth:0x08B364720b6E4C2089FBdD8A6A722F474013a2B7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SlashingProposer",
+          "field": "SLASHER"
+        }
+      ]
+    },
+    "eth:0x09ae3B0362bCce6E447ce4130c4963630b5a67db": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0x1102471Eb3378FEE427121c9EfcEa452E4B6B75e": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "getGovernance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getGovernance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ProtocolTreasury",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "GSE",
+          "field": "getGovernance"
+        }
+      ]
+    },
+    "eth:0x1b0bDD2Da1bD5Ea8541631A3F8647d8C178e4BCe": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getRewardBooster"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getRewardConfig"
+        }
+      ]
+    },
+    "eth:0x234D45DcA7b39EA927C581B9e7E32c1Ed05B773E": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0x33AF347ef0C7C94Fe013514b2b6D976Ce11Beb7e": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "REGISTRY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RewardDistributor",
+          "field": "REGISTRY"
+        }
+      ]
+    },
+    "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "FEE_ASSET_PORTAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Inbox",
+          "field": "getFeeAssetPortal"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getFeeAssetPortal"
+        }
+      ]
+    },
+    "eth:0x555bAAc4757A89f1CE0c84fA35afE9dD7aa8E1d3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getRewardConfig"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getRewardDistributor"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Registry",
+          "field": "getRewardDistributor"
+        }
+      ]
+    },
+    "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FeeJuicePortal",
+          "field": "INBOX"
+        },
+        { "kind": "untypedReference", "caller": "Rollup", "field": "getInbox" }
+      ]
+    },
+    "eth:0x613fF7D166C834816384FeaeA2B48568363A4D57": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getEscapeHatch"
+        }
+      ]
+    },
+    "eth:0x662De311f94bdbB571D95B5909e9cC6A25a6802a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x6A76197044f6FFcA086523b1A89654E626778bf1": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0x79075C8E314Ab4A84d54F90b1c7032Dc5469082d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AztecTokenPositionRegistry_ProtocolTreasury",
+          "field": "getStakerImplementation"
+        }
+      ]
+    },
+    "eth:0x89ed816dfa4125Efd40AB978AC986446a4Cd8c69": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FeeJuicePortal",
+          "field": "UNDERLYING"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EscapeHatch",
+          "field": "getBondToken"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getFeeAsset"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getStakingAsset"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "CoinIssuer",
+          "field": "ASSET"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Governance",
+          "field": "ASSET"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RewardDistributor",
+          "field": "ASSET"
+        },
+        { "kind": "untypedReference", "caller": "GSE", "field": "ASSET" }
+      ]
+    },
+    "eth:0xBbB4aF368d02827945748b28CD4b2D42e4A37480": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xD938bE4A2cB41105Bc2FbE707dca124A2e5d0c80": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistryReductionCalculator",
+          "field": "registryRewards"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ProtocolTreasury",
+          "field": "ATP_REGISTRY"
+        }
+      ]
+    },
+    "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Rollup", "field": "getOutbox" }
+      ]
+    },
+    "eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xa2Ff1BF784D6B1D7Ba1BfD67c3538B85F9f85295"]
+    },
+    "eth:0xa92ecFD0E70c9cd5E5cd76c50Af0F7Da93567a4f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistryReductionCalculator",
+          "field": "GSE"
+        },
+        { "kind": "untypedReference", "caller": "Rollup", "field": "getGSE" },
+        {
+          "kind": "untypedReference",
+          "caller": "GovernanceProposer",
+          "field": "GSE"
+        }
+      ]
+    },
+    "eth:0xbfa4597532b2bac2b7429EDe41da29E2fe3Ee43D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Rollup",
+          "field": "getSequencerRewardCalculator"
+        }
+      ]
+    },
+    "eth:0xc9D215533Ab9397950a775f037F70CF56d646c5d": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"]
+    },
+    "eth:0xe27d563BCeEa9b11d759609Cf40E2b4D8001117B": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "SlashingProposer",
+          "field": "SLASH_PAYLOAD_IMPLEMENTATION"
         }
       ]
     }

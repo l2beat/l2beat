@@ -258,7 +258,7 @@
     "umbra/UmbraBatchSend": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26598202 },
-  "permissionsConfigHash": "0xab55eb85474eab8b6990483f1e14707c3342e450bc4a8d1af85af36fe4775e11",
+  "permissionsConfigHash": "0x0ac05c81abfdde20fce4aa613f7da668a6cb6294ad2220b7c69d17d33dafc3f1",
   "permissions": {
     "eth:0x5777Aa6F437399Af6cef2Fce0BE8D4B4eD7C7232": {
       "receivedPermissions": [
@@ -277,6 +277,33 @@
           "from": "eth:0xDbD0f5EBAdA6632Dde7d47713ea200a7C2ff91EB",
           "description": "approve new tokens so that batch sends can route them to the Umbra contract.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x31fe56609C65Cd0C510E7125f051D440424D38f3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xDbD0f5EBAdA6632Dde7d47713ea200a7C2ff91EB": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFb2dc580Eed955B528407b4d36FfaFe3da685401": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "UmbraBatchSend",
+          "field": "UMBRA"
         }
       ]
     }

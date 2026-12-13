@@ -31,7 +31,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "1 of 2 (50%)",
         "nonce": 0,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed": "GnosisSafeProxy",
@@ -84,7 +86,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
         "nonce": 33,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x4720342419C1D316B948690d12C86D5b485C64E0": "GnosisSafeProxy",
@@ -158,6 +162,11 @@
         "withdrawAuthorityAC": [
           "eth:0x4720342419C1D316B948690d12C86D5b485C64E0",
           "eth:0x1a84163249B2909f746C725F23D5ae2a66D7C4fE"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x2B08D7cF7EafF0f5f6623d9fB09b080726D4be11",
+          "eth:0x867A8FcD5Bb6774d4d37fb342D669A35FF789a51",
+          "eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644"
         ]
       },
       "fieldMeta": {
@@ -206,7 +215,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 8,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC": "GnosisSafeProxy",
@@ -255,7 +266,9 @@
         "MIN_DEPOSIT": 2000000000000000,
         "paused": true,
         "proxiableUUID": "EXPECT_REVERT",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0x338017E0f208b4EAF8Cd4BbDc8bdabEFd0e39bE9"]
       },
       "implementationNames": {
         "eth:0x83cB71D80078bf670b3EfeC6AD9E5E6407cD0fd1": "ERC1967Proxy",
@@ -312,7 +325,12 @@
         "MODULE_ROLE": "0x5098275140f5753db46c42f6e139939968848633a1298402189fdfdafa69b453",
         "proxiableUUID": "EXPECT_REVERT",
         "TRUSTED_RELAYER_ROLE": "0xe8a0628d2ba937241981f34311d9db59dd5cf223365e8b6132bca13fc7ae519c",
-        "UPGRADE_INTERFACE_VERSION": "5.0.0"
+        "UPGRADE_INTERFACE_VERSION": "5.0.0",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x4ceF0fA54dC06CE0eA198DAb2F57D28A9deE712B",
+          "eth:0x65737320746F2072656D6f76652f7265766F6B65"
+        ]
       },
       "implementationNames": {
         "eth:0xb23B2492f7A9631104A5877F7FFA00633660968d": "ERC1967Proxy",
@@ -480,7 +498,9 @@
         "withdrawerAC": [
           "eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC",
           "eth:0x504392F02ee64D6B51aD3bCf7999E69EBe28b30a"
-        ]
+        ],
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": ["eth:0xF1F7a359C3f33EE8A66bdCbf4c897D25Caf90978"]
       },
       "implementationNames": {
         "eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644": "ERC1967Proxy",
@@ -832,7 +852,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26440401 },
-  "permissionsConfigHash": "0xa76f8be073f865c4cbaf5fafbc7ca48e181d034302e0a5396cd58909348827bd",
+  "permissionsConfigHash": "0xb0f07fabd3c503d1dca290373e8a48a8ae874d54d99a8a5306063b6c2241ebe4",
   "permissions": {
     "eth:0x1a84163249B2909f746C725F23D5ae2a66D7C4fE": {
       "receivedPermissions": [
@@ -928,6 +948,77 @@
           "from": "eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644",
           "role": ".upgraderAC"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0706Ffc1722D53a85ba90f32807880ccee968Fed": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x4720342419C1D316B948690d12C86D5b485C64E0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "CanonicalBridgeV3",
+          "field": "accessControl"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EtherBridge",
+          "field": "accessControl"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Mailbox",
+          "field": "accessControl"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Upgrader0to1",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0x504392F02ee64D6B51aD3bCf7999E69EBe28b30a": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x83cB71D80078bf670b3EfeC6AD9E5E6407cD0fd1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Mailbox",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0xD02f545d57536BC1E8F12D867731F006AacE71E3": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xD7E4b67E735733aC98a88F13d087D8aac670E644": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x7B2c1CbB33c53c3C6a695e36096AD2cfCE1c0efC"]
+    },
+    "eth:0xb23B2492f7A9631104A5877F7FFA00633660968d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

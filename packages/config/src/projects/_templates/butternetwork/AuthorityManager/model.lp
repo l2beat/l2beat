@@ -1,0 +1,1 @@
+butterAuthorityAdmin(@self, &adminRole).

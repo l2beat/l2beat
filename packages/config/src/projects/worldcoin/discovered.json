@@ -1998,7 +1998,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25638270, "optimism": 154863342 },
-  "permissionsConfigHash": "0xe6aa4308bc4410cc985b6cb5d11e61e054b8166994bc55ab48f5f7119e39d7a6",
+  "permissionsConfigHash": "0x7f2ef67ccfa55409f55065d02dc88203b3d567341e3a53c01914dd8db72fd636",
   "permissions": {
     "eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
       "receivedPermissions": [
@@ -2025,6 +2025,390 @@
           "permission": "upgrade",
           "from": "oeth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611",
           "role": "admin"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0897316DFE7141DB1E182551c3e8077cf5dd9695": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x140C0227Cbe493A56868DDF4ea582E92ef3e9744": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x39CcB3b670651a14da8b3835f42924f49C2C5986": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIdIdentityManager2",
+          "field": "getDeleteIdentitiesVerifierLookupTableAddress"
+        }
+      ]
+    },
+    "eth:0x3Ba8e8e561798e5194c898f3a2303986A7d1e901": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x4055B6d4018e92e4d000865e61e87B57A4E5Ab49": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIdIdentityManager2",
+          "field": "getRegisterIdentitiesVerifierLookupTableAddress"
+        }
+      ]
+    },
+    "eth:0x43B68ccBa7FC726540768fD1537c3179283140ed": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DeleteIdentitiesVerifierLookupTable",
+          "field": "initialVerifiers"
+        }
+      ]
+    },
+    "eth:0x6BBf4f7478824482F0cE2861d003bf0Ef61CdBD6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xCA7d6822b9c6913B1A1416cE30eF14c4e7f0bFb1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DeleteIdentitiesVerifierLookupTable",
+          "field": "initialVerifiers"
+        }
+      ]
+    },
+    "eth:0xE44c83b9e1971A24EC698829297A0C4026B0CeF9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegisterIdentitiesVerifierLookupTable",
+          "field": "additionalVerifiers"
+        }
+      ]
+    },
+    "eth:0xF0fCdb037718E1B2b52f109Ae776713F9c1f730c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFC1c26E964F791f81a33F49D91f79456891AA1c1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegisterIdentitiesVerifierLookupTable",
+          "field": "additionalVerifiers"
+        }
+      ]
+    },
+    "eth:0xb5f23A0c92F2f4aeE506FA3B1Cc2813820d13258": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegisterIdentitiesVerifierLookupTable",
+          "field": "initialVerifiers"
+        }
+      ]
+    },
+    "eth:0xb67ac19693fB89880Ca5873f6a890E865b259c26": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DeleteIdentitiesVerifierLookupTable",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegisterIdentitiesVerifierLookupTable",
+          "field": "owner"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIdIdentityManager2",
+          "field": "owner"
+        }
+      ]
+    },
+    "eth:0xcDBbcd1cb0B642F8E324aB29C73A967b0C80Bad5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIdIdentityManager2",
+          "field": "getSemaphoreVerifierAddress"
+        }
+      ]
+    },
+    "eth:0xf7134CE138832c1456F2a91D64621eE90c2bddEa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x0897316DFE7141DB1E182551c3e8077cf5dd9695": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x140C0227Cbe493A56868DDF4ea582E92ef3e9744": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x31b0e17db1D02B079177698dF2eD7037Fc1d0B2c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDIdentityManagerV2",
+          "field": "getSemaphoreVerifierAddress"
+        }
+      ]
+    },
+    "oeth:0x3Ba8e8e561798e5194c898f3a2303986A7d1e901": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x3D40F9b177aFb9BF7e41999FFaF5aBA6cb3847eF": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OpWorldID_One",
+          "field": "verifier"
+        }
+      ]
+    },
+    "oeth:0x42FF98C4E85212a5D31358ACbFe76a621b50fC02": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDRouterV1",
+          "field": "routeFor"
+        }
+      ]
+    },
+    "oeth:0x57f928158C3EE7CDad1e4D8642503c4D0201f611": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RecurringGrantDrop",
+          "field": "worldIdRouter"
+        }
+      ]
+    },
+    "oeth:0x59a0f98345f54bAB245A043488ECE7FCecD7B596": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RecurringGrantDrop",
+          "field": "owner"
+        }
+      ]
+    },
+    "oeth:0x5eB2c4a34A82a329C3E5D9F97F78Dc5446C3A9FB": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OpWorldID_Zero",
+          "field": "verifier"
+        }
+      ]
+    },
+    "oeth:0x6BBf4f7478824482F0cE2861d003bf0Ef61CdBD6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x6d8C0fc9C86a0506E9FC8B4D104A8F0a7EeC0674": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RecurringGrantDrop",
+          "field": "grant"
+        }
+      ]
+    },
+    "oeth:0x7B46fFbC976db2F94C3B3CDD9EbBe4ab50E3d77d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0x7f26A7572E8B877654eeDcBc4E573657619FA3CE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RecurringGrantDrop",
+          "field": "holder"
+        }
+      ]
+    },
+    "oeth:0x86D26Ed31556EA7694BD0cC4e674D7526f70511a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "unverifiedGeneralUpgrade" },
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OpWorldID_Zero",
+          "field": "owner"
+        }
+      ]
+    },
+    "oeth:0xA8710B3ba329fc7B80a49F7C82E889D1340C99fb": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDIdentityManagerV2",
+          "field": "getRegisterIdentitiesVerifierLookupTableAddress"
+        }
+      ]
+    },
+    "oeth:0xB3E7771a6e2d7DD8C0666042B7a07C39b938eb7d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDRouterV1",
+          "field": "routeFor"
+        }
+      ]
+    },
+    "oeth:0xF0fCdb037718E1B2b52f109Ae776713F9c1f730c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0xF1d0E74D4a54aBfeA3777d89cef7f7445acd992A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0xa6d85F3b3bE6Ff6DC52C3aaBe9A35d0ce252b79F": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OpWorldID_One",
+          "field": "owner"
+        }
+      ]
+    },
+    "oeth:0xb67ac19693fB89880Ca5873f6a890E865b259c26": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "oeth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDRouterV1",
+          "field": "owner"
+        }
+      ]
+    },
+    "oeth:0xdC6fF44d5d932Cbd77B52E5612Ba0529DC6226F1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RecurringGrantDrop",
+          "field": "token"
+        }
+      ]
+    },
+    "oeth:0xfEab49fEEfefCB4b39dF640B66e7AcaC9B392A86": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "WorldIDIdentityManagerV2",
+          "field": "getDeleteIdentitiesVerifierLookupTableAddress"
         }
       ]
     }

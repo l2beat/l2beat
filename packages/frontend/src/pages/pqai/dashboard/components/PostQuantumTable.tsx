@@ -34,12 +34,14 @@ import { THREAT_ROW_BY_PRIMITIVE } from '../../content/prose'
 import {
   POST_QUANTUM_BN254_ADVISORY,
   POST_QUANTUM_CATEGORY_LABELS,
-  POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
 } from '../postQuantumConstants'
-import { PostQuantumContractsCell } from './PostQuantumContractsCell'
+import {
+  PostQuantumContractsBreakdownCell,
+  PostQuantumSignersCell,
+} from './PostQuantumContractsCell'
 
 const columnHelper = createColumnHelper<PostQuantumEntry>()
 
@@ -61,6 +63,8 @@ const columns = [
         <ProjectNameCell
           project={{
             name: ctx.row.original.name,
+            nameSecondLine:
+              POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
             slug: ctx.row.original.slug,
             icon: ctx.row.original.icon,
             detailsHref: ctx.row.original.href,
@@ -70,11 +74,6 @@ const columns = [
         />
       </TableLink>
     ),
-  }),
-  columnHelper.display({
-    id: 'type',
-    header: 'Type',
-    cell: (ctx) => POST_QUANTUM_CATEGORY_LABELS[ctx.row.original.category],
   }),
   ...withChangeSort(
     columnHelper,
@@ -107,59 +106,44 @@ const columns = [
         {ctx.row.original.primitives.map((primitive) => (
           <PrimitiveBadge key={primitive} primitive={primitive} />
         ))}
+        {ctx.row.original.hasIncompletePrecompileScan && (
+          <Tooltip>
+            <TooltipTrigger className="ml-0.5 inline-flex items-center">
+              <RoundedWarningIcon
+                className="size-3.5 fill-icon-warning"
+                aria-label="Incomplete precompile scan"
+              />
+            </TooltipTrigger>
+            <TooltipContent className="max-w-[280px]">
+              At least one contract in this project hit dynamic jump tables
+              during precompile scanning, so additional curve calls may exist.
+            </TooltipContent>
+          </Tooltip>
+        )}
       </div>
     ),
   }),
-  columnHelper.group({
+  columnHelper.accessor('tier', {
     id: 'contracts',
-    header: () => <div className="text-center">Affected contracts</div>,
-    columns: [
-      columnHelper.accessor((entry) => entry.notUpgradeable.count, {
-        id: 'immutable',
-        sortDescFirst: true,
-        header: 'Immutable',
-        meta: {
-          align: 'center',
-          tooltip: POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable,
-        },
-        cell: (ctx) => (
-          <PostQuantumContractsCell
-            group={ctx.row.original.notUpgradeable}
-            label={POST_QUANTUM_KIND_LABELS.notUpgradeable}
-            kind="notUpgradeable"
-          />
-        ),
-      }),
-      columnHelper.accessor((entry) => entry.upgradeable.count, {
-        id: 'upgradeable',
-        sortDescFirst: true,
-        header: 'Upgradeable',
-        meta: {
-          align: 'center',
-          tooltip: POST_QUANTUM_KIND_TOOLTIPS.upgradeable,
-        },
-        cell: (ctx) => (
-          <PostQuantumContractsCell
-            group={ctx.row.original.upgradeable}
-            label={POST_QUANTUM_KIND_LABELS.upgradeable}
-            kind="upgradeable"
-          />
-        ),
-      }),
-      columnHelper.accessor((entry) => entry.safes.count, {
-        id: 'safes',
-        sortDescFirst: true,
-        header: 'Safes',
-        meta: { align: 'center', tooltip: POST_QUANTUM_KIND_TOOLTIPS.safe },
-        cell: (ctx) => (
-          <PostQuantumContractsCell
-            group={ctx.row.original.safes}
-            label={POST_QUANTUM_KIND_LABELS.safe}
-            kind="safe"
-          />
-        ),
-      }),
-    ],
+    header: 'Contracts',
+    sortDescFirst: true,
+    meta: {
+      tooltip:
+        'Remaining non-signer contract work grouped by action required (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade mechanisms.',
+    },
+    cell: (ctx) => (
+      <PostQuantumContractsBreakdownCell entry={ctx.row.original} />
+    ),
+  }),
+  columnHelper.accessor((entry) => entry.signers.count, {
+    id: 'signers',
+    sortDescFirst: true,
+    header: 'Signers',
+    meta: {
+      align: 'center',
+      tooltip: POST_QUANTUM_KIND_TOOLTIPS.signerMigration,
+    },
+    cell: (ctx) => <PostQuantumSignersCell group={ctx.row.original.signers} />,
   }),
 ]
 

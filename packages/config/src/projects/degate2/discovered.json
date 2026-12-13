@@ -453,5 +453,77 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 18554408 },
-  "permissionsConfigHash": "0x8b7a63e3b10bcfadfda3d1bfa30aed3df547299a89de7293eeaf50a2438fd676"
+  "permissionsConfigHash": "0xb0ec9780929ecf671bfa5dff35382e59e6728ba03560999cb72b8957132646db",
+  "mutability": {
+    "eth:0x2CFd271e9b4d0344Fd2Aa0cb1ffd4f6b85c0B215": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "ExchangeV3", "field": "owner" }
+      ]
+    },
+    "eth:0x5F412bf72ceE6ceB3e9f8b0F966429b59255a9B7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeV3",
+          "field": "loopringV3"
+        },
+        { "kind": "untypedReference", "caller": "ExchangeV3", "field": "state" }
+      ]
+    },
+    "eth:0x707B12e8921b442D4015eb03c86E66F3b8042Dd2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LoopringV3",
+          "field": "blockVerifierAddress"
+        },
+        { "kind": "untypedReference", "caller": "ExchangeV3", "field": "state" }
+      ]
+    },
+    "eth:0x7B0d44D5b2eF3A8B168FAfdcc321FAb0D9d5d08C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LoopringV3",
+          "field": "protocolFeeVault"
+        }
+      ]
+    },
+    "eth:0x9C8f884B15a1fcd5B4bcEb8647DC2D15165906c7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LoopringIOExchangeOwner",
+          "field": "target"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DefaultDepositContract",
+          "field": "exchange"
+        }
+      ]
+    },
+    "eth:0xF13e21653AEB763595D5E4baA1dC115689Da49b9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeV3",
+          "field": "getDepositContract"
+        },
+        { "kind": "untypedReference", "caller": "ExchangeV3", "field": "state" }
+      ]
+    }
+  }
 }

@@ -78,7 +78,12 @@
         "rollupContract": "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
         "slashRemaining": 0,
         "stakingValue": "1000000000000000000",
-        "withdrawalLockBlocks": 3
+        "withdrawalLockBlocks": 3,
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x5300000000000000000000000000000000000015",
+          "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304"
+        ]
       },
       "fieldMeta": {
         "rewardPercentage": { "severity": "MEDIUM" },
@@ -144,7 +149,9 @@
         "counterpart": "eth:0x5300000000000000000000000000000000000006",
         "messenger": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
-        "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a"
+        "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -205,7 +212,13 @@
         "owner": "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887",
         "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a",
         "totalBridgedUSDC": 510237368547,
-        "withdrawPaused": false
+        "withdrawPaused": false,
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xe34c91815d7fc18A9e2148bcD4241d0a5848b693"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -306,7 +319,14 @@
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "pendingQueueIndex": 27788,
         "ROLLUP_CONTRACT": "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
-        "whitelistChecker": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984"
+        "whitelistChecker": "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
+          "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
+          "eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7"
+        ]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -360,7 +380,12 @@
         "l2TokenImplementation": "eth:0x530000000000000000000000000000000000000D",
         "messenger": "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
-        "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a"
+        "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -475,7 +500,12 @@
         "getMinDelay": 0,
         "getMinDelayFormatted": "0s",
         "Proposer": ["eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377"],
-        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
+        "PROPOSER_ROLE": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0x8654061457582c867B77A3a9f4ca714dFc84Ec17"
+        ],
+        "$bytecodeAddresses": ["eth:0x6082B6819Cc1D8aA0F3194971a2A116679F7C209"]
       },
       "fieldMeta": {
         "getMinDelay": { "severity": "HIGH" },
@@ -625,7 +655,8 @@
         "ethGateway": "eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68",
         "gatewayInContext": "eth:0x0000000000000000000000000000000000000000",
         "gateways": ["eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68"],
-        "owner": "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"
+        "owner": "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887",
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -783,7 +814,14 @@
         "revertReqIndex": 0,
         "rollupDelayPeriod": 604800,
         "submitterContract": "eth:0xf2d50000C994565A4742059802fdbb0BEE1CBef6",
-        "verifier": "eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1"
+        "verifier": "eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x0D2Dcc6deE4E4Cac6E840C4C2e8c6D040d0C2e6D",
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959",
+          "eth:0x34b73b30B634B2103732bb903B32b934b334B2b9",
+          "eth:0x616c726561647920696e206368616c6c656e6765"
+        ]
       },
       "fieldMeta": {
         "rollupDelayPeriod": { "severity": "HIGH" },
@@ -941,7 +979,9 @@
           "eth:0x72AC573d601FD21959c700d70c63A7b627ff03A5": "eth:0x72AC573d601FD21959c700d70c63A7b627ff03A5",
           "eth:0xC7c542d4c390ed29e976e5BaDAE27b9FfaC82504": "eth:0xf57433187228892506a93f73C014f967F5C085A7",
           "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F": "eth:0xef8A24599229D002B28bA2F5C0eBdD3c0EFFbed4"
-        }
+        },
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1031,7 +1071,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
         "nonce": 83,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377": "SafeProxy",
@@ -1118,7 +1160,8 @@
         "feeVault": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "messageQueue": "eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF",
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
-        "paused": false
+        "paused": false,
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1186,7 +1229,13 @@
         "owner": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "router": "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a",
         "totalBridgedUSDC": 1182305879,
-        "withdrawPaused": false
+        "withdrawPaused": false,
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1199E23C0baE9710cCd9F645FA57794e5D469D06",
+          "eth:0x6f297C61B5C92eF107fFD30CD56AFFE5A273e841",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1266,7 +1315,9 @@
         "paused": false,
         "rateLimitAdmin": "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377",
         "rollup": "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
-        "xDomainMessageSender": "eth:0x000000000000000000000000000000000000dEaD"
+        "xDomainMessageSender": "eth:0x000000000000000000000000000000000000dEaD",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": ["eth:0x5300000000000000000000000000000000000007"]
       },
       "fieldMeta": {
         "$admin": { "severity": "MEDIUM" },
@@ -1342,7 +1393,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
         "nonce": 32,
-        "VERSION": "1.4.1"
+        "VERSION": "1.4.1",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887": "SafeProxy",
@@ -1385,7 +1438,8 @@
           "eth:0x6aB0E960911b50f6d14f249782ac12EC3E7584A0",
           "eth:0xBBA36CdF020788f0D08D5688c0Bee3fb30ce1C80",
           "eth:0x34E387B37d3ADEAa6D5B92cE30dE3af3DCa39796"
-        ]
+        ],
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "submitters": {
@@ -2277,7 +2331,7 @@
     "morph/ZkEvmVerifierV1": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26549891 },
-  "permissionsConfigHash": "0x892b6b039beb0a34189b5d34acce423d569cca726242588cb436be1b55bbbce1",
+  "permissionsConfigHash": "0xb02a5618d54ba072d3415c7012e3884e8b560c9311f6fb5cbb08cf3ef9afe954",
   "permissions": {
     "eth:0x0092bC49078f130D27e70dBeee441E227280B97D": {
       "receivedPermissions": [
@@ -3049,6 +3103,112 @@
           "role": ".challengers"
         }
       ]
+    }
+  },
+  "mutability": {
+    "eth:0x0Dc417F8AF88388737c5053FF73f345f080543F7": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x2C8314f5AADa5D7a9D32eeFebFc43aCCAbe1b289": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x31110622D6CA24c9FF307d6ae1715F16E47F16A0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x44c28f61A5C2Dd24Fc71D7Df8E85e18af4ab2Bd8": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x542675E90E269F20ecbb9e0095d4751ac155B530": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x7497756ADA7e656aE9f00781aF49Fc0fD08f8A8a": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x759894Ced0e6af42c26668076Ffa84d02E3CeF60": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0x8654061457582c867B77A3a9f4ca714dFc84Ec17": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "TimelockController" }
+      ]
+    },
+    "eth:0x9774CE99E8Ab3f13582bC6c2Bd2832e5A25C4624": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1",
+          "field": "latestVerifier",
+          "operation": "overwrite",
+          "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+        }
+      ]
+    },
+    "eth:0xA534BAdd09b4C62B7B1C32C41dF310AA17b52ef1": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0xB822319ab7848b7cC4537c8409e50f85BFb04377": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xFF31F579F723e0493D969B46095FE718ebf4401A": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x5d1584c27b4aD233283c6da1ca1B825d6f220EC1",
+          "field": "latestVerifier",
+          "operation": "overwrite",
+          "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+        }
+      ]
+    },
+    "eth:0xFFafDd9167777C0e5421e0B6789D6d7A5E386984": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xc5Fa3b8968c7FAbEeA2B530a20b88d0C2eD8abb7": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0xc9045350712A1DCC3A74Eca18Bc985424Bbe7535": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
+    },
+    "eth:0xf2d50000C994565A4742059802fdbb0BEE1CBef6": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887"]
     }
   }
 }

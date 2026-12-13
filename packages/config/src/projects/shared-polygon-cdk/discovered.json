@@ -21,7 +21,8 @@
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0xd4e8ecd2357dd882209800acd6abb443d231cf287d77ba62b732ce937c8b56e7",
-        "VERSION": "v5.0.0"
+        "VERSION": "v5.0.0",
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459": "SP1Verifier"
@@ -198,7 +199,8 @@
             }
           ]
         },
-        "version": "v1.1.0"
+        "version": "v1.1.0",
+        "$adminProvenance": "slot"
       },
       "fieldMeta": {
         "getAggchainMultisigHash": { "severity": "MEDIUM" },
@@ -312,7 +314,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "5 of 9 (56%)",
         "nonce": 110,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": "GnosisSafeProxy",
@@ -377,7 +381,13 @@
         "proxiedTokensManager": "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
         "version": "v1.1.0",
         "WETHToken": "eth:0x0000000000000000000000000000000000000000",
-        "wrappedTokenBytecodeStorer": "eth:0xD4D47e9106EE78178d17201d59F83B1b4626DfDf"
+        "wrappedTokenBytecodeStorer": "eth:0xD4D47e9106EE78178d17201d59F83B1b4626DfDf",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3",
+          "eth:0x83D7B775de608e6e5566E86a307AE65548F341F4",
+          "eth:0xD4D47e9106EE78178d17201d59F83B1b4626DfDf"
+        ]
       },
       "fieldMeta": {
         "isEmergencyState": {
@@ -453,7 +463,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 8 (75%)",
         "nonce": 10,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": "GnosisSafeProxy",
@@ -1035,7 +1047,14 @@
           "eth:0x20A53dCb196cD2bcc14Ece01F358f1C849aA51dE"
         ],
         "tweakParametersAC": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"],
-        "version": "v1.0.0"
+        "version": "v1.0.0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "eth:0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
+          "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb"
+        ]
       },
       "fieldMeta": {
         "defaultAdminAC": { "severity": "MEDIUM" },
@@ -1120,7 +1139,12 @@
         "GER_VERSION": "v1.0.0",
         "getRoot": "0x1e31bedb19a1e8bd658adbafabcc710006a370eb149b1e49e8b52fb22eb7bffa",
         "rollupManager": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
-        "version": "v1.0.0"
+        "version": "v1.0.0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe",
+          "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+        ]
       },
       "implementationNames": {
         "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": "TransparentUpgradeableProxy",
@@ -1167,7 +1191,12 @@
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
         "VERSION": "v6.1.0",
-        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352"
+        "VK_ROOT": "0x002f850ee998974d6cc00e50cd0814b098c05bfade466d28573240d057f25352",
+        "$stateless": true,
+        "$bytecodeAddresses": [
+          "eth:0x4ebb326341EFa19b0361d9130cD47B26b7488dC6",
+          "eth:0x6572726f722072616E646F6D2067656e206B7a67"
+        ]
       },
       "implementationNames": {
         "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": "SP1Verifier"
@@ -1205,7 +1234,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 6 (50%)",
         "nonce": 35,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": "GnosisSafeProxy",
@@ -1956,7 +1987,8 @@
         "timelockAdminAC": [
           "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF",
           "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"
-        ]
+        ],
+        "$bytecodeAddresses": ["eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"]
       },
       "fieldMeta": {
         "getMinDelay": { "severity": "HIGH" },
@@ -2524,7 +2556,7 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26549858 },
-  "permissionsConfigHash": "0x3b832d98bfe6cc400dfb664a3456b5c9ca932a8a3e580b3edf39192f2ed04f9c",
+  "permissionsConfigHash": "0x98fad0a063f726cfb1fc3a0136ab00300cc5d09aeb1082c65c09527cbcb30e1c",
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
       "directlyReceivedPermissions": [
@@ -2776,6 +2808,86 @@
           "description": "propose, cancel and execute transactions in the timelock, manage all access control roles and change the minimum delay.",
           "role": ".timelockAdminAC",
           "condition": "(no delay if in emergency state)"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0459d576A6223fEeA177Fb3DF53C9c77BF84C459": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "field": "routes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+        },
+        {
+          "via": "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2",
+          "field": "rollupTypes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+        }
+      ]
+    },
+    "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x3622Fcf450ca40a340b7492Ae5F60E7c7Ea68aB3": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x37c58Dfa7BF0A165C5AAEdDf3e2EdB475ac6Dcb6": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0x580bda1e7A0CFAe92Fa7F6c20A3794F169CE3CFb": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
+    },
+    "eth:0xC74eFc7fdb3BeC9c6930E91FFDF761b160dF79dB": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xEf1462451C30Ea7aD8555386226059Fe837CA4EF": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0x046Bb8bb98Db4ceCbB2929542686B74b516274b3",
+          "field": "routes",
+          "operation": "upgrade",
+          "actors": ["eth:0x242daE44F5d8fb54B198D03a94dA45B5a4413e21"]
         }
       ]
     }

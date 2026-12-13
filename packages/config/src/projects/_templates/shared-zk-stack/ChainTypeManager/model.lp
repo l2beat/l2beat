@@ -1,0 +1,1 @@
+ctmOwner(@self, &owner).

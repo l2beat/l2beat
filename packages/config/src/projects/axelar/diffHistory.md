@@ -1,10 +1,10 @@
-Generated with discovered.json: 0xe9c9d12f845b3af72f258e14383a764ec47a665b
+Generated with discovered.json: 0x55ae2351a1310d8a6e7515a725cfedc64528c702
 
-# Diff at Mon, 07 Dec 2026 10:10:13 GMT:
+# Diff at Sun, 13 Dec 2026 22:37:28 GMT:
 
 - id: 36e2c3b1
-- author: Mateusz Radomski (<radomski.main@protonmail.com>)
-- comparing to: main@c44faea7804bc8996532f18a4393eccd11ed52b7 block: 1794569221
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@6bac0aec45e5c9becf8d39b72957a714c419afac block: 1794569221
 - current timestamp: 1794569221
 
 ## Description
@@ -18,10 +18,38 @@ or/and contracts becoming verified, not from differences found during
 discovery. Values are for block 1794569221 (main branch discovery), not current.
 
 ```diff
+    contract AxelarGasService (eth:0x2d5d7d31F671F86C782533cc367F14109a082712) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x7DdB2d76b80B0AA19bDEa48EB1301182F4CeefbC","eth:0xcb5C784DCf8FF342625DbC53B356ed0Cbb0EBB9b"]
+    }
+```
+
+```diff
     contract AxelarAuthWeighted (eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0) [N/A] {
     +++ description: None
       values.$precompiles:
 +        ["ecrecover"]
+    }
+```
+
+```diff
+    contract Gateway (eth:0x4F4495243837681061C4743b74B3eEdf548D56A5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x16C22cbDD77350b1AC88AdDA344F691c12f41960","eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0","eth:0xb28478319B64f8D47e19A120209A211D902F8b8f"]
+    }
+```
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"]
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","role":".governance"}]
     }
 ```
 

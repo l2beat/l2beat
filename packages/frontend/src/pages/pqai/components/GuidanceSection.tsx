@@ -135,7 +135,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
               </span>
               <ProjectCount
                 value={summary.projectsNeedingRedeploy}
-                detail="with an immutable affected contract"
+                detail="proven to require user migration"
               />
               <span className="text-paragraph-15 max-md:col-span-2">
                 Find where it verifies. If that can’t change, plan a new

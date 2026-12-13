@@ -38,7 +38,8 @@
         "VERIFIER": "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153",
         "VERSION": "2",
         "WITNESS_PROGRAM_SHA256": "0x02dd5e84970e5bc629a7a3cd4d7eae5fc9ca05579fa22c9b39b5ea70c8d8a6c1",
-        "ZAP": "eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c"
+        "ZAP": "eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c",
+        "$bytecodeAddresses": ["eth:0x000000BC9db0D5091853bFBf6D062C1410Bc3745"]
       },
       "fieldMeta": {
         "anonWeiTarget": {
@@ -143,7 +144,12 @@
         "POOL": "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9",
         "POSEIDON4": "eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767",
         "V1": "eth:0x000000000Ed1eabD231Be41d93b719056F7febFC",
-        "ZROUTER": "eth:0x000000000000FB114709235f1ccBFfb925F600e4"
+        "ZROUTER": "eth:0x000000000000FB114709235f1ccBFfb925F600e4",
+        "$bytecodeAddresses": [
+          "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9",
+          "eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea",
+          "eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767"
+        ]
       },
       "implementationNames": {
         "eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5": "TacitEvmPoolRouter"
@@ -167,7 +173,8 @@
         "$immutable": true,
         "PERMIT2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
         "POOL": "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9",
-        "ZROUTER": "eth:0x000000000000FB114709235f1ccBFfb925F600e4"
+        "ZROUTER": "eth:0x000000000000FB114709235f1ccBFfb925F600e4",
+        "$bytecodeAddresses": ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
       },
       "implementationNames": {
         "eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c": "TacitEvmPoolZap"
@@ -190,7 +197,8 @@
       "sinceBlock": 26069244,
       "values": {
         "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153": "TransactVerifier"
@@ -222,7 +230,8 @@
         ],
         "nextIndex": 4300,
         "root": "0x2fc10f7d83d90cd5930d1e1cd9ac6404177ce33116db3cd89bdc17781809c007",
-        "VERIFIER": "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153"
+        "VERIFIER": "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153",
+        "$bytecodeAddresses": ["eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153"]
       },
       "implementationNames": {
         "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9": "TacitEvmPool"
@@ -251,7 +260,8 @@
         "previousAppOwnerVotes": "1705739758967531553592299",
         "symbol": "Z",
         "totalSupply": "9218636707833049044057604",
-        "transfersLocked": false
+        "transfersLocked": false,
+        "$bytecodeAddresses": ["eth:0x71E9b38d301b5A58cb998C1295045FE276Acf600"]
       },
       "fieldMeta": {
         "previousAppOwnerVotes": {
@@ -277,7 +287,10 @@
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1790517551,
       "sinceBlock": 26069246,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$bytecodeAddresses": ["eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5"]
+      },
       "implementationNames": {
         "eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea": "TacitBox"
       },
@@ -297,7 +310,11 @@
       "deployerAddress": "eth:0x0105290a57F8c700A4D14CE0B4155b7Bcab8789c",
       "sinceTimestamp": 1746231299,
       "sinceBlock": 22399618,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767"]
+      },
       "implementationNames": {
         "eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767": "PoseidonT5"
       },
@@ -340,7 +357,8 @@
           "minting": true,
           "active": true,
           "isLoot": false
-        }
+        },
+        "$bytecodeAddresses": ["eth:0x643A45B599D81be3f3A68F37EB3De55fF10673C1"]
       },
       "fieldMeta": {
         "timelockDelay": {
@@ -761,7 +779,7 @@
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x6b7a294843f82845c15d0af9c22ca1437718177d28b900f0b5ae6ec20c051001",
+  "permissionsConfigHash": "0x8c2ec906a8783b98c1908cf8a063dce81649771909409d33a60089ef02d9468a",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
       "receivedPermissions": [
@@ -789,6 +807,91 @@
           "description": "replace the RPC URLs apps read from this list, effective at their next read.",
           "role": ".owner"
         }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x0000000d42137547140b0812E1178F025e08bc49": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x00000051F365d898132f4ebF345Cd3968e02F288": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x0000006C96Afa6f1cD4DF8FE19bc0d8B6A6Cd7B5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TacitPay8244",
+          "field": "ROUTER"
+        },
+        { "kind": "bytecodeLiteral", "caller": "TacitBox" }
+      ]
+    },
+    "eth:0x0000008EbBF2323f95c4fBc18254f3D65C53998c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "TacitPay8244", "field": "ZAP" }
+      ]
+    },
+    "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
+    },
+    "eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x000000c2A20657CE25f2Ba99737933D031AFBEE9"]
+    },
+    "eth:0x00a6bA94BBb5474725515De88fE04F854f2dCb12": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Moloch", "field": "shares" }
+      ]
+    },
+    "eth:0x4618B85d52F0d5b4a5540961F98b180b4313a0ea": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TacitEvmPoolRouter",
+          "field": "boxImpl"
+        }
+      ]
+    },
+    "eth:0x555333f3f677Ca3930Bf7c56ffc75144c51D9767": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "TacitEvmPoolRouter",
+          "field": "POSEIDON4"
+        }
+      ]
+    },
+    "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Shares", "field": "DAO" }
+      ]
+    },
+    "eth:0x8C7348D039f58C4e9cfA936EF410eec759213b12": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
       ]
     }
   }

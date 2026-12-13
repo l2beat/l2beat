@@ -1,11 +1,22 @@
 import {
   assert,
+  Bytes,
   ChainSpecificAddress,
   type EthereumAddress,
 } from '@l2beat/shared-pure'
 import type { IProvider } from '../../provider/IProvider'
 import { getModules } from '../../utils/getSafeModules'
 import type { ProxyDetails } from '../types'
+
+// keccak256("guard_manager.guard.address")
+export const SAFE_GUARD_STORAGE_SLOT = Bytes.fromHex(
+  '0x4a204f620c8c5ccdca3fd54d003badd85ba500436a431f0cbda4f558c93c34c8',
+)
+
+// keccak256("module_manager.module_guard.address") (Safe 1.5.0+)
+export const SAFE_MODULE_GUARD_STORAGE_SLOT = Bytes.fromHex(
+  '0xb104e0b93118902c651344349b610029d694cfdec91c589c91ebafbcd0289947',
+)
 
 async function getMasterCopy(
   provider: IProvider,
@@ -69,6 +80,11 @@ export async function detectGnosisSafe(
   const threshold = await getThreshold(provider, address)
   assert(threshold !== undefined, 'Cannot retrieve threshold')
 
+  const [safeGuard, safeModuleGuard] = await Promise.all([
+    provider.getStorageAsAddress(address, SAFE_GUARD_STORAGE_SLOT),
+    provider.getStorageAsAddress(address, SAFE_MODULE_GUARD_STORAGE_SLOT),
+  ])
+
   const thresholdString = `${threshold} of ${ownerCount} (${(
     (threshold / ownerCount) * 100
   ).toFixed()}%)`
@@ -84,6 +100,8 @@ export async function detectGnosisSafe(
       $threshold: Number(threshold),
       $members: owners.map((o) => o.toString()),
       GnosisSafe_modules: modules.map((m) => m.toString()),
+      $safeGuard: safeGuard.toString(),
+      $safeModuleGuard: safeModuleGuard.toString(),
     },
   }
 }

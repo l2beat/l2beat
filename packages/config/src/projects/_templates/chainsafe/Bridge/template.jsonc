@@ -3,6 +3,10 @@
   "displayName": "Bridge",
   "critical": true,
   "description": "Routes token deposits and releases to asset handlers. Releases require an EIP-712 signature recovering to the configured signing address. The contract checks no source-chain proof or signer threshold. Per-function authorities can withdraw escrow funds, remap handlers and replace access control.",
+  "retirement": {
+    "kind": "migrate",
+    "reason": "Immutable ChainSafe token bridge holding user deposits."
+  },
   "ignoreMethods": ["isProposalExecuted"],
   "fields": {
     "paused": { "severity": "MEDIUM" },

@@ -82,8 +82,13 @@ export async function saveDiscoveredJson(
   rootPath: string,
   discoveryFilename: string | undefined = undefined,
 ): Promise<void> {
-  const { permissionsConfigHash, modelledAgainst, permissions, ...rest } =
-    discoveryOutput
+  const {
+    permissionsConfigHash,
+    modelledAgainst,
+    permissions,
+    mutability,
+    ...rest
+  } = discoveryOutput
   const json = toPrettyJson({
     ...rest,
     permissionsConfigHash,
@@ -92,6 +97,10 @@ export async function saveDiscoveredJson(
         ? modelledAgainst
         : undefined,
     permissions,
+    mutability:
+      mutability !== undefined && Object.keys(mutability).length > 0
+        ? mutability
+        : undefined,
   })
   const outputPath = discoveryFilename ?? 'discovered.json'
   await writeFile(posix.join(rootPath, outputPath), json)

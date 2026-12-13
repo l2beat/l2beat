@@ -1,6 +1,7 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Attestation registry for messages passed from Solana to Base: batches of message hashes become valid for execution in the Bridge after being co-signed by at least {{getBaseThreshold}} of {{getBaseValidatorCount}} Base validators and {{partnerValidatorThreshold}} partner validators listed in the SignerRegistry. The validator set and thresholds are fixed at initialization: the contract exposes no functions to change them and its proxy has no admin.",
+  "retirement": { "kind": "immediate" },
   "ignoreInWatchMode": ["nextNonce"],
   "fields": {
     "nextNonce": {

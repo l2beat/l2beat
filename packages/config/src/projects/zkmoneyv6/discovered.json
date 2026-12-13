@@ -111,7 +111,15 @@
       "values": {
         "$immutable": true,
         "INTENT": 2,
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "$bytecodeAddresses": [
+          "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93": "RegistrationSIPA"
@@ -142,7 +150,18 @@
         "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "ROUTE_DAI": 2,
         "ROUTE_USDC": 0,
-        "ROUTE_USDT": 1
+        "ROUTE_USDT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -182,7 +201,8 @@
         "PCRS_KEY": "0x61585f8bc67a4b6d5891a4639a074964ac66fc2241dc0b36c157dc101325367a",
         "PUBLIC_KEY_KEY": "0xc7b28019ccfdbd30ffc65951d94bb85c9e2b8434111a000b5afd533ce65f57a4",
         "TIMESTAMP_KEY": "0x4ebf727c48eac2c66272456b06a885c5cc03e54d140f63b63b6fd10c1227958e",
-        "USER_DATA_KEY": "0x5e4ea5393e4327b3014bc32f2264336b0d1ee84a4cfd197c8ad7e1e16829a16a"
+        "USER_DATA_KEY": "0x5e4ea5393e4327b3014bc32f2264336b0d1ee84a4cfd197c8ad7e1e16829a16a",
+        "$bytecodeAddresses": ["eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86"]
       },
       "implementationNames": {
         "eth:0x13114c5C847a414D20755DBc2eCbe00cc98039DF": "NitroValidator"
@@ -206,7 +226,12 @@
         "$immutable": true,
         "ACCOUNT_FACTORY": "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
         "AZTEC_REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "$bytecodeAddresses": [
+          "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        ]
       },
       "implementationNames": {
         "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2": "NamePortal"
@@ -285,7 +310,8 @@
       "sinceBlock": 26051082,
       "values": {
         "$immutable": true,
-        "implementation": "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"
+        "implementation": "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844",
+        "$bytecodeAddresses": ["eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"]
       },
       "implementationNames": {
         "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee": "OxideAccountFactory"
@@ -312,7 +338,18 @@
         "ENTRY_POINT": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
         "INTENT": 4,
         "NAME_PORTAL": "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "$bytecodeAddresses": [
+          "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
+          "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+          "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4",
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4": "AddPasskeySIPA"
@@ -345,7 +382,29 @@
         "R1_INSTALL_CALL_GAS_PER_WORD": 145000,
         "R1_INSTALL_MAX_KEYS": 2,
         "R1_INSTALL_VERIFICATION_GAS": 155000,
-        "SIPA_FACTORY": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc"
+        "SIPA_FACTORY": "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
+          "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+          "eth:0x1cd084Cf20F87693FdC3f662544148d751487377",
+          "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCBb7c0000ab88B473B1F5afd9ef808440eED33be",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "implementationNames": {
         "eth:0x1cd084Cf20F87693FdC3f662544148d751487377": "RegistrationSIPA"
@@ -395,7 +454,18 @@
         "TEE_REGISTRY": "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
         "TX_AMOUNT_CAP": "5166000000000000000000",
         "UNDERLYING": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
-        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a"
+        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
+          "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+          "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3"
+        ]
       },
       "fieldMeta": {
         "L2_TOKEN": {
@@ -442,7 +512,18 @@
         "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "ROUTE_DAI": 2,
         "ROUTE_USDC": 0,
-        "ROUTE_USDT": 1
+        "ROUTE_USDT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -471,7 +552,11 @@
       "values": {
         "$immutable": true,
         "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
-        "IMPLEMENTATION": "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b"
+        "IMPLEMENTATION": "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b"
+        ]
       },
       "implementationNames": {
         "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": "AddPasskeySIPAFactory"
@@ -527,7 +612,15 @@
         },
         "TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "TOKEN_DECIMALS": 18,
-        "TX_INTRINSIC_GAS": 21000
+        "TX_INTRINSIC_GAS": 21000,
+        "$bytecodeAddresses": [
+          "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47"
+        ]
       },
       "fieldMeta": {
         "_$depositConfig": {
@@ -558,7 +651,11 @@
       "values": {
         "$immutable": true,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "IMPLEMENTATION": "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6"
+        "IMPLEMENTATION": "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6",
+        "$bytecodeAddresses": [
+          "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F"
+        ]
       },
       "implementationNames": {
         "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142": "AcrossBridgeEscrowFactory"
@@ -588,7 +685,16 @@
         "SPOKE_POOL": "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
         "THREE_POOL": "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
         "USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-        "USDT": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        "USDT": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "$bytecodeAddresses": [
+          "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142",
+          "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6",
+          "eth:0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6": "AcrossBridgeEscrow"
@@ -638,7 +744,18 @@
         "TEE_REGISTRY": "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
         "TX_AMOUNT_CAP": "5166000000000000000000",
         "UNDERLYING": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
-        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a"
+        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
+          "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+          "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
+          "eth:0xbeef088055857739C12CD3765F20b7679Def0f51"
+        ]
       },
       "fieldMeta": {
         "L2_TOKEN": {
@@ -740,7 +857,15 @@
       "values": {
         "$immutable": true,
         "ENTRY_POINT": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
-        "INTENT": 3
+        "INTENT": 3,
+        "$bytecodeAddresses": [
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0x5180f0659D021368CDF5c4499967B9A329C775A0",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x5180f0659D021368CDF5c4499967B9A329C775A0": "UserOpSIPA"
@@ -796,7 +921,15 @@
         },
         "TOKEN": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
         "TOKEN_DECIMALS": 18,
-        "TX_INTRINSIC_GAS": 21000
+        "TX_INTRINSIC_GAS": 21000,
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+        ]
       },
       "fieldMeta": {
         "_$depositConfig": {
@@ -854,7 +987,11 @@
             "protectedReserves": 0
           }
         ],
-        "TOKEN": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2"
+        "TOKEN": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+        "$bytecodeAddresses": [
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xFa3Eb0bea439F1Dccc317946Ca11fB3E2d61A666"
+        ]
       },
       "fieldMeta": {
         "spenderConfigs": {
@@ -936,7 +1073,11 @@
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1794398483,
       "sinceBlock": 26391546,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82"]
+      },
       "implementationNames": {
         "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82": "ZKTranscriptLib"
       },
@@ -962,7 +1103,13 @@
         "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
         "FEE": "100000000000000000",
         "PORTAL": "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
-        "SUBSIDY": "eth:0x809B50F34E245A93E4759E1aC4a2A366B8849C59"
+        "SUBSIDY": "eth:0x809B50F34E245A93E4759E1aC4a2A366B8849C59",
+        "$bytecodeAddresses": [
+          "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0x809B50F34E245A93E4759E1aC4a2A366B8849C59",
+          "eth:0xbeef088055857739C12CD3765F20b7679Def0f51"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -1050,7 +1197,11 @@
       "values": {
         "$immutable": true,
         "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
-        "IMPLEMENTATION": "eth:0x1cd084Cf20F87693FdC3f662544148d751487377"
+        "IMPLEMENTATION": "eth:0x1cd084Cf20F87693FdC3f662544148d751487377",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0x1cd084Cf20F87693FdC3f662544148d751487377"
+        ]
       },
       "implementationNames": {
         "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": "RegistrationSIPAFactory"
@@ -1076,7 +1227,13 @@
         "DESTINATION_PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
         "PAYOUT_TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "SOURCE_PORTAL": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
-        "SUBSIDY": "eth:0x2988ce414CA04787E081634793a3c09041829ABf"
+        "SUBSIDY": "eth:0x2988ce414CA04787E081634793a3c09041829ABf",
+        "$bytecodeAddresses": [
+          "eth:0x2988ce414CA04787E081634793a3c09041829ABf",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449"
+        ]
       },
       "fieldMeta": {
         "SUBSIDY": {
@@ -1117,7 +1274,18 @@
         "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "ROUTE_DAI": 2,
         "ROUTE_USDC": 0,
-        "ROUTE_USDT": 1
+        "ROUTE_USDT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x88ef976262BF715a3B0D24146fC3bb1B18464e61",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -1149,7 +1317,13 @@
         "BENEFICIARY": "eth:0x88ef976262BF715a3B0D24146fC3bb1B18464e61",
         "FEE": "100000000000000000",
         "PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
-        "SUBSIDY": "eth:0xa53659a22e3d5b55d2301691A97f42ff663199D6"
+        "SUBSIDY": "eth:0xa53659a22e3d5b55d2301691A97f42ff663199D6",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x88ef976262BF715a3B0D24146fC3bb1B18464e61",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xa53659a22e3d5b55d2301691A97f42ff663199D6"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -1184,7 +1358,15 @@
         "IMPLEMENTATION": "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b",
         "SKY_EXECUTOR": "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5",
         "SUSDS": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
-        "SUSDS_PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8"
+        "SUSDS_PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+        ]
       },
       "implementationNames": {
         "eth:0x7F890e5DF3B4165D1cE4E9A42e97C44f1d7dCc09": "SkyEscrowFactory"
@@ -1247,6 +1429,11 @@
         "teeSigners": [
           "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e",
           "eth:0xCb88D07F5d30837d3dE8a10fCDb7bA8aBb3fbeC6"
+        ],
+        "$bytecodeAddresses": [
+          "eth:0x13114c5C847a414D20755DBc2eCbe00cc98039DF",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86"
         ]
       },
       "fieldMeta": {
@@ -1286,7 +1473,11 @@
       "values": {
         "$immutable": true,
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "IMPLEMENTATION": "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9"
+        "IMPLEMENTATION": "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9"
+        ]
       },
       "implementationNames": {
         "eth:0x8F4105a55C457D796Adab90d5D9E649861E81625": "SwapEscrowFactory"
@@ -1313,7 +1504,13 @@
         "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
         "FEE": "100000000000000000",
         "PORTAL": "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
-        "SUBSIDY": "eth:0x3b79392F26797A03D8AA44d2740C7544F7adaBD2"
+        "SUBSIDY": "eth:0x3b79392F26797A03D8AA44d2740C7544F7adaBD2",
+        "$bytecodeAddresses": [
+          "eth:0x3b79392F26797A03D8AA44d2740C7544F7adaBD2",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -1347,7 +1544,14 @@
         "DESTINATION_PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
         "PAYOUT_TOKEN": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "SOURCE_PORTAL": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
-        "SUBSIDY": "eth:0x1CDdB370320AF73dD871f28193Ff394D11e38453"
+        "SUBSIDY": "eth:0x1CDdB370320AF73dD871f28193Ff394D11e38453",
+        "$bytecodeAddresses": [
+          "eth:0x1CDdB370320AF73dD871f28193Ff394D11e38453",
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+        ]
       },
       "fieldMeta": {
         "SUBSIDY": {
@@ -1376,7 +1580,15 @@
       "values": {
         "$immutable": true,
         "INTENT": 2,
-        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x96A52ed47Af73423D4b8a920913e5c1ceFdC1319",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0x96A52ed47Af73423D4b8a920913e5c1ceFdC1319": "RegistrationSIPA"
@@ -1403,7 +1615,13 @@
         "ensNodeOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
         "ensResolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
         "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-        "VERIFIER": "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE"
+        "VERIFIER": "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE",
+        "$stateless": true,
+        "$bytecodeAddresses": [
+          "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+          "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"
+        ]
       },
       "fieldMeta": {
         "ensNode": { "description": "ENS node of zk.money." },
@@ -1447,7 +1665,11 @@
         "resource": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "resourceRecipient": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
         "threshold": "5701250045394702664592",
-        "TOKEN_JAR": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8"
+        "TOKEN_JAR": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+        "$bytecodeAddresses": [
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0xfEeC0FEE579Be52a5409cd75a42bCc9E6b149EF8"
+        ]
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -1514,7 +1736,8 @@
         },
         "owner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
         "registrationController": "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB",
-        "resolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2"
+        "resolver": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
+        "$bytecodeAddresses": ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1555,7 +1778,18 @@
         "SUSDS": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
         "SUSDS_PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
         "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
-        "WITHDRAW_IN_SHARES_TYPEHASH": "0xfd2e9745785c8f68bd6ab5b124ff529d97e3c470a0d4e7e33c2cdbe48e8fdb3a"
+        "WITHDRAW_IN_SHARES_TYPEHASH": "0xfd2e9745785c8f68bd6ab5b124ff529d97e3c470a0d4e7e33c2cdbe48e8fdb3a",
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x7F890e5DF3B4165D1cE4E9A42e97C44f1d7dCc09",
+          "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b",
+          "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042",
+          "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        ]
       },
       "implementationNames": {
         "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b": "SkyEscrow"
@@ -1585,7 +1819,14 @@
         "L2_BENEFICIARY": "0x15cd6b14759b315baf74cd8f5934fa951ad9a2336e2968038835e84e1261612b",
         "MIN_FUNDABLE_BALANCE": "1000000000000000000000",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
-        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+          "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ]
       },
       "implementationNames": {
         "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D": "FPCFunderFeePool"
@@ -1606,7 +1847,17 @@
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1793021231,
       "sinceBlock": 26277154,
-      "values": { "$immutable": true, "INTENT": 1 },
+      "values": {
+        "$immutable": true,
+        "INTENT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
+      },
       "implementationNames": {
         "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401": "DepositSIPA"
       },
@@ -1625,7 +1876,11 @@
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1794398447,
       "sinceBlock": 26391543,
-      "values": { "$immutable": true },
+      "values": {
+        "$immutable": true,
+        "$stateless": true,
+        "$bytecodeAddresses": ["eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe"]
+      },
       "implementationNames": {
         "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe": "RelationsLib"
       },
@@ -1664,7 +1919,19 @@
         "UNISWAP_UNIVERSAL_ROUTER": "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
         "USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "USDT": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
-        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        "WETH": "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "$bytecodeAddresses": [
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x8F4105a55C457D796Adab90d5D9E649861E81625",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
       },
       "implementationNames": {
         "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9": "SwapEscrow"
@@ -1719,7 +1986,18 @@
         "TEE_REGISTRY": "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
         "TX_AMOUNT_CAP": "5166000000000000000000",
         "UNDERLYING": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
-        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a"
+        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
+          "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
+          "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+          "eth:0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1",
+          "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3"
+        ]
       },
       "fieldMeta": {
         "L2_TOKEN": {
@@ -1770,7 +2048,14 @@
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "ROLLUP_VERSION": 2070860440,
         "TEE_REGISTRY": "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
-        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a"
+        "UNPROCESSED_DEPOSIT_REFUND_VERIFIER": "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
+          "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
+          "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a",
+          "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3"
+        ]
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1798,7 +2083,11 @@
       "values": {
         "$immutable": true,
         "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
-        "IMPLEMENTATION": "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa"
+        "IMPLEMENTATION": "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa"
+        ]
       },
       "implementationNames": {
         "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": "DepositSIPAFactory"
@@ -1819,7 +2108,17 @@
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1794398327,
       "sinceBlock": 26391533,
-      "values": { "$immutable": true, "INTENT": 1 },
+      "values": {
+        "$immutable": true,
+        "INTENT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+        ]
+      },
       "implementationNames": {
         "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE": "DepositSIPA"
       },
@@ -1846,7 +2145,29 @@
         "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
         "NAME_PORTAL": "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
         "NAME_REGISTRY": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
-        "SIPA_FACTORY": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC"
+        "SIPA_FACTORY": "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2",
+          "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee",
+          "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC",
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCBb7c0000ab88B473B1F5afd9ef808440eED33be",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+          "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "implementationNames": {
         "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b": "AddPasskeySIPA"
@@ -1876,7 +2197,14 @@
         "RECIPIENT": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
-        "TARGET_USD": "50000000000000000000"
+        "TARGET_USD": "50000000000000000000",
+        "$bytecodeAddresses": [
+          "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
+          "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+          "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f"
+        ]
       },
       "implementationNames": {
         "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": "TokenJarThresholdSetter"
@@ -1907,7 +2235,18 @@
         "PRICE_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
         "ROUTE_DAI": 2,
         "ROUTE_USDC": 0,
-        "ROUTE_USDT": 1
+        "ROUTE_USDT": 1,
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0xA478c2975Ab1Ea89e8196811F51A7B7Ade33eB11",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -1947,7 +2286,11 @@
         },
         "entryPoint": "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
         "getAuthKeys": [],
-        "getNonce": 0
+        "getNonce": 0,
+        "$bytecodeAddresses": [
+          "eth:0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+          "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844"
+        ]
       },
       "implementationNames": {
         "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844": "OxideAccount"
@@ -1980,7 +2323,8 @@
             "https://rop-v6.zk.money/{sender}/{data}.json",
             "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B"
           ]
-        }
+        },
+        "$bytecodeAddresses": ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
       },
       "fieldMeta": {
         "resolverOperators": {
@@ -2019,7 +2363,8 @@
         "ROOT_CA_CERT_NOT_AFTER": 2519044085,
         "ROOT_CA_CERT_PUB_KEY": "0xfc0254eba608c1f36870e29ada90be46383292736e894bfff672d989444b5051e534a4b1f6dbe3c0bc581a32b7b176070ede12d69a3fea211b66e752cf7dd1dd095f6f1370f4170843d9dc100121e4cf63012809664487c9796284304dc53ff4",
         "ROOT_CA_CERT_SUBJECT_HASH": "0x3c3e2e5f1dd14dee5db88341ba71521e939afdb7881aa24c9f1e1c007a2fa8b6",
-        "SECP_384_R1_OID": "0xbd74344bb507daeb9ed315bc535f24a236ccab72c5cd6945fb0efe5c037e2097"
+        "SECP_384_R1_OID": "0xbd74344bb507daeb9ed315bc535f24a236ccab72c5cd6945fb0efe5c037e2097",
+        "$bytecodeAddresses": ["eth:0x1A5b9d985b1A590818d95C9D08185b19DbC81A59"]
       },
       "implementationNames": {
         "eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86": "CertManager"
@@ -2075,7 +2420,15 @@
         },
         "TOKEN": "eth:0xbeef088055857739C12CD3765F20b7679Def0f51",
         "TOKEN_DECIMALS": 18,
-        "TX_INTRINSIC_GAS": 21000
+        "TX_INTRINSIC_GAS": 21000,
+        "$bytecodeAddresses": [
+          "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+          "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c",
+          "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47",
+          "eth:0xbeef088055857739C12CD3765F20b7679Def0f51"
+        ]
       },
       "fieldMeta": {
         "_$depositConfig": {
@@ -2110,7 +2463,11 @@
           "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82"
         ],
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
-        "verificationKeyHash": "0x012486c74ac5045c0bd91bde9cbbf5f815d2d4761eb54601f0b0c5840dac28ff"
+        "verificationKeyHash": "0x012486c74ac5045c0bd91bde9cbbf5f815d2d4761eb54601f0b0c5840dac28ff",
+        "$bytecodeAddresses": [
+          "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82",
+          "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe"
+        ]
       },
       "fieldMeta": {
         "verificationKeyHash": {
@@ -2194,7 +2551,12 @@
         "registrationFactories": [
           "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc"
         ],
-        "registryOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"
+        "registryOwner": "eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601",
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB"
+        ]
       },
       "fieldMeta": {
         "registryOwner": {
@@ -2230,7 +2592,13 @@
         "BENEFICIARY": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
         "FEE": "100000000000000000",
         "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
-        "SUBSIDY": "eth:0xdF60c79657B15077a66381Be2236208f0440d420"
+        "SUBSIDY": "eth:0xdF60c79657B15077a66381Be2236208f0440d420",
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xdF60c79657B15077a66381Be2236208f0440d420"
+        ]
       },
       "fieldMeta": {
         "FEE": {
@@ -2266,7 +2634,15 @@
         "PORTAL": "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
         "SUBSIDY": "eth:0xaCB0900f218D5c4d0590dC82bab0FdFaA2459f35",
         "SUSDS": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
-        "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+        "$bytecodeAddresses": [
+          "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+          "eth:0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xaCB0900f218D5c4d0590dC82bab0FdFaA2459f35",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+        ]
       },
       "implementationNames": {
         "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5": "SkyWithdrawalExecutor"
@@ -2290,7 +2666,25 @@
       "values": {
         "$immutable": true,
         "FORWARDING_TABLE": "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
-        "SIPA_FACTORY": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54"
+        "SIPA_FACTORY": "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+        "$bytecodeAddresses": [
+          "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B",
+          "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "eth:0x66a9893cC07D91D95644AEDD05D03f95e1dBA8Af",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "eth:0xCBb7c0000ab88B473B1F5afd9ef808440eED33be",
+          "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54",
+          "eth:0xDAc17f958d2ee523a2206206994597C13d831eC6",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed",
+          "eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xf6e72Db5454dd049d0788e411b06CfAF16853042",
+          "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa"
+        ]
       },
       "implementationNames": {
         "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa": "DepositSIPA"
@@ -4236,7 +4630,7 @@
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
   "usedBlockNumbers": { "ethereum": 26599238 },
-  "permissionsConfigHash": "0xdc4b744ce8a050e7b5126f5d9637076019fd325a66639899a2be0fabf53acc36",
+  "permissionsConfigHash": "0x9f23587c1c07ef7d2129eef4488f343d1a82aacd7960f141b08b87099b113ba9",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [
@@ -4361,6 +4755,784 @@
           "from": "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39",
           "description": "change the release configuration: the token a release pays, its recipient, the threshold and the number of assets per release.",
           "role": ".configSetter"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x001D88C87593a4E7D8A11787609C51063728fd0B": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPA",
+          "field": "FORWARDING_TABLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPAFactory",
+          "field": "FORWARDING_TABLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPAFactory",
+          "field": "FORWARDING_TABLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSIPAFactory",
+          "field": "FORWARDING_TABLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPA",
+          "field": "FORWARDING_TABLE"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AccountMetadataRegistry",
+          "field": "resolverOperators"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSIPA",
+          "field": "FORWARDING_TABLE"
+        }
+      ]
+    },
+    "eth:0x0dfaF0E5521CB1aEFfcA4458888e39374095eF93": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0x13010e90e7F565f3b8244dc7D742D36215F75937": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x13010e90e7F565f3b8244dc7D742D36215F75937"]
+    },
+    "eth:0x13114c5C847a414D20755DBc2eCbe00cc98039DF": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0x158161B257f9bAD34C12Dd8D52638424b216c3a2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousAddPasskeySIPA",
+          "field": "NAME_PORTAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPA",
+          "field": "NAME_PORTAL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPA",
+          "field": "NAME_PORTAL"
+        }
+      ]
+    },
+    "eth:0x186C20F0F294378E1DecA7419c667e44c73E992C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x187d19EccBf2909AD3d71B798A8704D950b9C3ee": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "NamePortal",
+          "field": "ACCOUNT_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousAddPasskeySIPA",
+          "field": "ACCOUNT_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPA",
+          "field": "ACCOUNT_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPA",
+          "field": "ACCOUNT_FACTORY"
+        }
+      ]
+    },
+    "eth:0x1890474918E04447B0aB718fFE60DF749d953DC4": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0x1cd084Cf20F87693FdC3f662544148d751487377": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPAFactory",
+          "field": "IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8"]
+    },
+    "eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x36988Cca06290292485D8Ce52b8b55E30de99Ff3"]
+    },
+    "eth:0x39d79fBA684ee93DD2B416eA3f919709ef6C79BC": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ForwardingTable",
+          "field": "rows"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_sUSDS",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPA",
+          "field": "SIPA_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_steakUSDC",
+          "field": "sweepGasCeilings"
+        }
+      ]
+    },
+    "eth:0x3bE0A2FFfD04E7331e5a585e886707f82DF1a088": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x482fCB714Eb34075453a9e5954EbEe9c85BC9142": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AcrossBridgeEscrow",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x49e5A38c822E22222D1c7A7445e73B33B484EfF6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AcrossBridgeEscrowFactory",
+          "field": "IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf"]
+    },
+    "eth:0x4cb0082B40d3CeE3Cf5237282d34B51129FF49Bd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "approvedTables"
+        }
+      ]
+    },
+    "eth:0x5180f0659D021368CDF5c4499967B9A329C775A0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0x51EBFD028D05398eA8Af6EdF90B3af435b49C286": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeReleaser",
+          "field": "resourceRecipient"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "FPCFunderFeePool",
+          "field": "FEE_POOL"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenJarThresholdSetter",
+          "field": "RECIPIENT"
+        }
+      ]
+    },
+    "eth:0x532eDc4A4113602c18029d80d9770d959c52AEd7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x53a5471615868c8C82595ed1EEA2bb66e4beCF82": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "field": "resolver",
+          "operation": "overwrite",
+          "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
+        }
+      ]
+    },
+    "eth:0x5773073834628C430276Da525aDf48D9CF657689": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x5ecE3b4EBE7137b1b6f92406dE17d9816D585c1c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy",
+          "field": "EXECUTOR"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_sUSDS",
+          "field": "EXECUTOR"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_steakUSDC",
+          "field": "EXECUTOR"
+        }
+      ]
+    },
+    "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ForwardingTable",
+          "field": "_$beneficiary"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StablecoinWithdrawalExecutor",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StablecoinWithdrawalExecutor_steakUSDC",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PlainWithdrawalExecutor_steakUSDC",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PlainWithdrawalExecutor",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ExchangeReleaser",
+          "field": "TOKEN_JAR"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "StablecoinWithdrawalExecutor_sUSDS",
+          "field": "BENEFICIARY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PlainWithdrawalExecutor_sUSDS",
+          "field": "BENEFICIARY"
+        }
+      ]
+    },
+    "eth:0x66e270bC4ED9c742dBf95BF5cE1aB3e868dDe4cc": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ForwardingTable",
+          "field": "rows"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationSIPA",
+          "field": "SIPA_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_sUSDS",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_steakUSDC",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "RegistrationController",
+          "field": "registrationFactories"
+        }
+      ]
+    },
+    "eth:0x70E9c762B02Ec645DF4BC2456271805cba80126c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0x7929694e5353ebE5908305aD680Dd600B08a99Ff"]
+    },
+    "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x7F890e5DF3B4165D1cE4E9A42e97C44f1d7dCc09": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SkyEscrow",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x880F3C8356A930522896A7c539157D4c87F95377": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0x8F4105a55C457D796Adab90d5D9E649861E81625": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SwapEscrow",
+          "field": "FACTORY"
+        }
+      ]
+    },
+    "eth:0x8b705C3519169F29850D156574ec377B686bd9CD": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0x91446a27F07441677503CcE9e09FD052Eb404241": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x92270578f3A311B3ced0019a4E15701e7405b4AE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x96A52ed47Af73423D4b8a920913e5c1ceFdC1319": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "field": "resolver",
+          "operation": "overwrite",
+          "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
+        }
+      ]
+    },
+    "eth:0x997498659ec4363BBbe7F2eae07CdC21CC146D39": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "TokenJar",
+          "field": "releaser"
+        }
+      ]
+    },
+    "eth:0xB61D97Faf96ec8de617aAF54F4764d01cfd25b8b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SkyEscrowFactory",
+          "field": "IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0xBFe3dE3C4466cbC5803A756847208c69B3BAe401": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0xBcF4EEE4193449C877E7Ce2e0B029BBC31c4501D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "FeePool",
+          "field": "spenderConfigs"
+        },
+        { "kind": "untypedReference", "caller": "FeePool", "field": "spenders" }
+      ]
+    },
+    "eth:0xC4b631c02Aa134D83237D798aF501B3389e0ebAe": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "field": "resolver",
+          "operation": "overwrite",
+          "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
+        }
+      ]
+    },
+    "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"]
+    },
+    "eth:0xCEC2AB6BEDBf11AF9faCfB78d96DDC0d63683f54": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "ForwardingTable",
+          "field": "rows"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_sUSDS",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Resolver",
+          "field": "DEPOSIT_SIPA_FACTORY"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSubsidy_steakUSDC",
+          "field": "sweepGasCeilings"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSIPA",
+          "field": "SIPA_FACTORY"
+        }
+      ]
+    },
+    "eth:0xCeae64c7211a2208afFc4F396ADD1D46996Cd2A2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xCf6B670FEbDf61C4b52c30a9958631161d7294FE": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "blessedImplementations"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "PreviousSIPAFactory",
+          "field": "implementations"
+        }
+      ]
+    },
+    "eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xD9a52180cf5f0F8378Df03bb7Bb54d23413CA2B5"]
+    },
+    "eth:0xDA79Bae4485c40291363D885Aae5B543d2D0Efa9": {
+      "verdict": "unknown",
+      "reasons": [{ "kind": "missingRetirementScope" }]
+    },
+    "eth:0xE57D6F3aaf05087Fb66aCFC3B5682Be54599d088": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "field": "resolver",
+          "operation": "overwrite",
+          "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
+        }
+      ]
+    },
+    "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFE0B2B24cca52D1680103E258985A5aCA33742d5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SkyEscrowFactory",
+          "field": "SKY_EXECUTOR"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SkyEscrow",
+          "field": "SKY_EXECUTOR"
+        }
+      ]
+    },
+    "eth:0xFf839a8Be7c90c804F42563f352324cEBcDfe41C": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "LegacySIPAFactory",
+          "field": "approvedTables"
+        }
+      ]
+    },
+    "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a": {
+      "verdict": "immutable",
+      "blockedBy": ["eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a"]
+    },
+    "eth:0xc953308e66DA19881d8ddD240E6369Db8Ef72Ab9": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "SwapEscrowFactory",
+          "field": "IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0xd52D9A0aCdA8971eea8dA24bB78770d4b9b06a0b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "AddPasskeySIPAFactory",
+          "field": "IMPLEMENTATION"
+        }
+      ]
+    },
+    "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xdA0D7cD0f49cE7b1D04bf03eE56374a8981c2844": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "OxideAccountFactory",
+          "field": "implementation"
+        }
+      ]
+    },
+    "eth:0xe3DDDf3D4B624F49B4CeB81807338CCa14f5dd86": {
+      "verdict": "immutable",
+      "blockedBy": [
+        "eth:0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8",
+        "eth:0x4a29C4b0ED569621f0B38Aa2EF7633A950207bDf",
+        "eth:0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042"
+      ]
+    },
+    "eth:0xf456283cb012617053cb6D5bA699B1Fac7152eAB": {
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
+          "field": "registrationController",
+          "operation": "overwrite",
+          "actors": ["eth:0x8c5EE3f90cA6D24eD2e2c1817f0caEE89e521601"]
+        }
+      ]
+    },
+    "eth:0xfF7F1a6356f5d2D801837a1F562dD1667d8509Aa": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "DepositSIPAFactory",
+          "field": "IMPLEMENTATION"
         }
       ]
     }

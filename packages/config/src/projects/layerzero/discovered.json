@@ -38,7 +38,11 @@
             ["eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0"]
           ]
         ],
-        "$upgradeCount": 4
+        "$upgradeCount": 4,
+        "$adminProvenance": "slot",
+        "$proxyShellBytecodeAddresses": [
+          "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3"
+        ]
       },
       "implementationNames": {
         "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": "OptimizedTransparentUpgradeableProxy",
@@ -82,7 +86,8 @@
           "lib": "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2",
           "isDefault": false
         },
-        "rsETHSendLibraryToUnichain": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1"
+        "rsETHSendLibraryToUnichain": "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
+        "$bytecodeAddresses": ["eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862"]
       },
       "fieldMeta": {
         "rsETHAdapterDelegate": {
@@ -120,7 +125,8 @@
           "major": "18446744073709551615",
           "minor": 255,
           "endpointVersion": 2
-        }
+        },
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862": "BlockedMessageLib"
@@ -267,7 +273,8 @@
         ],
         "messageLibType": 2,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
-        "version": { "major": 10, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 10, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "implementationNames": {
         "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D": "ReadLib1002"
@@ -317,7 +324,11 @@
         "SEND": 1,
         "SEND_AND_CALL": 2,
         "sharedDecimals": 6,
-        "token": "eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+        "token": "eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+        "$bytecodeAddresses": [
+          "eth:0x1a44076050125825900e736c501f859c50fE728c",
+          "eth:0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+        ]
       },
       "fieldMeta": {
         "peerUnichain": {
@@ -457,7 +468,9 @@
         "GnosisSafe_modules": [],
         "multisigThreshold": "6 of 11 (55%)",
         "nonce": 172,
-        "VERSION": "1.3.0"
+        "VERSION": "1.3.0",
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
       },
       "implementationNames": {
         "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d": "GnosisSafeProxy",
@@ -504,7 +517,8 @@
         "messageLibType": 0,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
         "treasury": "eth:0x5ebB3f2feaA15271101a927869B3A56837e73056",
-        "version": { "major": 3, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 3, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "getUlnConfig": {
@@ -596,7 +610,8 @@
         },
         "messageLibType": 1,
         "owner": "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478",
-        "version": { "major": 3, "minor": 0, "endpointVersion": 2 }
+        "version": { "major": 3, "minor": 0, "endpointVersion": 2 },
+        "$bytecodeAddresses": ["eth:0x1a44076050125825900e736c501f859c50fE728c"]
       },
       "fieldMeta": {
         "getUlnConfig": {
@@ -1431,7 +1446,7 @@
     "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e"
   },
   "usedBlockNumbers": { "ethereum": 26478001 },
-  "permissionsConfigHash": "0xc6cf140b18ca91fa6ae5609999f05e0df9df78494926fcb9bf4c0ed468c9783e",
+  "permissionsConfigHash": "0x2d89a3d2c989773bcba53c550806a6a86b0b3264a8a9ef494560d606e0f3a3b2",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [
@@ -1576,6 +1591,140 @@
           "from": "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
           "description": "can configure the OFT adapter, including LayerZero peer and delegate settings.",
           "role": ".owner"
+        }
+      ]
+    }
+  },
+  "mutability": {
+    "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
+      "verdict": "upgradeable",
+      "actors": ["eth:0x76F6d257CEB5736CbcAAb5c48E4225a45F74d6e5"]
+    },
+    "eth:0x1a44076050125825900e736c501f859c50fE728c": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "ReadLib1002" },
+        {
+          "kind": "untypedReference",
+          "caller": "RsETHOFTAdapter",
+          "field": "endpoint"
+        },
+        { "kind": "bytecodeLiteral", "caller": "SendUln302" },
+        { "kind": "bytecodeLiteral", "caller": "ReceiveUln302" }
+      ]
+    },
+    "eth:0x1ccBf0db9C192d969de57E25B3fF09A25bb1D862": {
+      "verdict": "unknown",
+      "reasons": [
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "blockedLibrary"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        }
+      ]
+    },
+    "eth:0x380275805876Ff19055EA900CDb2B46a94ecF20D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x74F55Bc2a79A27A0bF1D1A35dB5d0Fc36b9FDB9D": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        }
+      ]
+    },
+    "eth:0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa36797bA947b378AefE5f726Cd87766CD3c25Ee3": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "bytecodeLiteral", "caller": "Executor" }
+      ]
+    },
+    "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb3696a817D01C8623E66D156B6798291fa10a46d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "rsETHSendLibraryToUnichain"
+        }
+      ]
+    },
+    "eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "getRegisteredLibraries"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "EndpointV2",
+          "field": "rsETHReceiveLibraryFromUnichain"
         }
       ]
     }

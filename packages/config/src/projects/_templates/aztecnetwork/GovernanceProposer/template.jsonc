@@ -1,6 +1,10 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Intermediary contract through which the designated proposer for each L2 slot can signal support for an L1 payload. A signalling round comprises {{ROUND_SIZE}} slots. A payload that receives at least {{QUORUM_SIZE}} signals can be submitted to the L1 Governance contract within the configured lifetime.",
+  "retirement": {
+    "kind": "migrate",
+    "reason": "Immutable Aztec governance proposer verifying validator ECDSA signals."
+  },
   "ignoreMethods": ["computeRound", "getProposalProposer"],
   "ignoreInWatchMode": ["getCurrentRound"],
   "category": "gov",

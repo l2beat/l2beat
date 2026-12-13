@@ -3,6 +3,10 @@
   "displayName": "SmartAccountRelayer",
   "description": "Immutable contract through which Fluidkey submits Safe deployments, sends, auto-earn deposits and score transfers. Anyone can submit an operation, but each needs a signature from the authorized caller. It holds no rights over Safes, so a send still needs the Safe owner's signature.",
   "category": "core",
+  "retirement": {
+    "kind": "migrate",
+    "reason": "Immutable relayer verifying authorized ECDSA signatures for user Safe operations."
+  },
   "ignoreMethods": ["usedOperationIds"],
   "fields": {
     "authorizedCaller": {

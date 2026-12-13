@@ -5,6 +5,9 @@
   "category": "core",
   "ignoreRelatives": ["owner", "getFeeTokens"],
   "ignoreMethods": ["getAllDestChainConfigs", "getAllTokenTransferFeeConfigs"],
+  "dependencies": {
+    "getAllAuthorizedCallers": "owner"
+  },
   "types": {
     "CCIPChainFamily": {
       "typeCaster": "Mapping",

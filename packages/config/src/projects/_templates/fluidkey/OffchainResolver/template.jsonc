@@ -3,6 +3,10 @@
   "displayName": "OffchainResolver",
   "description": "Immutable ENS CCIP-Read resolver used by Fluidkey. Every query redirects to a configurable gateway and accepts the returned ENS record if it is unexpired and signed by an accepted signer. It does not verify that a returned payment address was derived for the named recipient.",
   "category": "core",
+  "retirement": {
+    "kind": "migrate",
+    "reason": "Immutable ENS CCIP-Read resolver bound directly by user ENS names."
+  },
   "fields": {
     "url": {
       "description": "URL used for offchain ENS resolution. The owner can replace it immediately."

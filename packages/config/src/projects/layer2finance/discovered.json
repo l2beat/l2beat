@@ -158,5 +158,28 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 21322782 },
-  "permissionsConfigHash": "0x00aec7ba38e590fd4f0452598dcf90dcc056aa581c2a6fde4de563288dc64c6c"
+  "permissionsConfigHash": "0x541742ffc7600aeda0d5a0facddea41ea6dac7337e4c855dd09ff27debb87cdc",
+  "mutability": {
+    "eth:0x5D3c0F4cA5EE99f8E8F59Ff9A5fAb04F6a7e007f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xFe81ab6930A30BdaE731fe7b6C6ABFbEAFc014a8": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xf86FD6735f88d5b6aa709B357AD5Be22CEDf1A05": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    }
+  }
 }

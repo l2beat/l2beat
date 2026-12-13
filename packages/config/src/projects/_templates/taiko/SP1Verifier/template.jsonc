@@ -4,6 +4,10 @@
   "critical": true,
   "description": "Gating router contract to verify batches using SP1.",
   "category": "core",
+  "retirement": { "kind": "immediate" },
+  "dependencies": {
+    "sp1RemoteVerifier": { "kind": "fixed", "selectorPinned": false }
+  },
   "fields": {
     "owner": {
       "severity": "MEDIUM",

@@ -1017,5 +1017,138 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25681366 },
-  "permissionsConfigHash": "0xe9566105e5487f9558a0c8fb1e1c6be0101497e57bdd0e8f55fb5483677e3390"
+  "permissionsConfigHash": "0x37126680686d7c32cd8c07927ee9624271134b3f4175831a29b776d8a2eb16a9",
+  "mutability": {
+    "eth:0x1ec078551A5ac8F0f51fAc57Ffc48Ea7d9A86E9d": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "untypedReference", "caller": "Timelock", "field": "admin" }
+      ]
+    },
+    "eth:0x22B1Cbb8D98a01a3B71D034BB899775A76Eb1cc2": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x22e3F828b3f47dAcFACd875D20bd5cc0879C96e7": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "MATIC Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "USDC Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "DAI Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "USDT Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "SNX Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "HOP Bridge",
+          "field": "governance"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "ETH Bridge",
+          "field": "governance"
+        }
+      ]
+    },
+    "eth:0x3666f603Cc164936C1b87e207F36BEBa4AC5f18a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3E4a3a4796d16c0Cd582C382691998f7c06420B6": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x3d4Cc8A61c7528Fd86C55cfe061a78dCBA48EDd1": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x893246FACF345c99e4235E5A7bbEE7404c988b96": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0x914f986a44AcB623A277d6Bd17368171FCbe4273": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb8901acB165ed027E32754E0FFe830802919727f": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xb98454270065A31D71Bf635F6F7Ee6A518dFb849": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        { "kind": "noModeledCallerPath" }
+      ]
+    },
+    "eth:0xed8Bdb5895B8B7f9Fdb3C087628FD8410E853D48": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "Timelock Controller",
+          "field": "accessControl"
+        }
+      ]
+    },
+    "eth:0xeeA8422a08258e73c139Fc32a25e10410c14bd7a": {
+      "verdict": "unknown",
+      "reasons": [
+        { "kind": "missingRetirementScope" },
+        {
+          "kind": "untypedReference",
+          "caller": "HOP Bridge",
+          "field": "migrator"
+        },
+        {
+          "kind": "untypedReference",
+          "caller": "Hop Governor",
+          "field": "timelock"
+        }
+      ]
+    }
+  }
 }
