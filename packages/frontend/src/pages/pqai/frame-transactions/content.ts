@@ -21,7 +21,7 @@ export const INTRO = [
 ].join('\n\n')
 
 export const STATUS =
-  'Draft specification scheduled for Hegotá. Names, gas costs, and precompile addresses may still change.'
+  'Draft specification scheduled for Hegotá. Names, gas costs, and reserved verifier addresses may still change.'
 
 export const TOC: { id: string; title: string }[] = [
   { id: 'lifecycle', title: 'Lifecycle' },
@@ -117,14 +117,14 @@ export const FRAME_TX_FIELDS: FieldGroup[] = [
   },
 ]
 
-/** The fields of each frame. */
+/** The fields of each frame, in RLP order. */
 export const FRAME_FIELDS = [
   'mode',
   'flags',
   'target',
+  'limits',
   'value',
   'data',
-  'limits',
 ]
 
 export const FRAME_FIELDS_NOTE =
@@ -245,13 +245,13 @@ export interface FrameExample {
 const SIGNATURE_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'secp256k1',
-  data: '65-byte signature',
+  data: '64-byte claim + 65-byte signature',
 }
 
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '7,740-byte signature',
+  data: '64-byte claim + 36-byte public key + 5,646-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -285,7 +285,7 @@ export const EXAMPLES: FrameExample[] = [
     short: 'Post-quantum transfer',
     frames: [PQ_PROOF, SENDER_APPROVES, SEND_ETH],
     explanation:
-      'Frame 0 verifies the 7,740-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
+      'Frame 0 verifies the 5,646-byte leanSPHINCS signature natively, using the proof-frame mechanism covered in the next section. In frame 1, the account’s code checks that verified claim and executes the `APPROVE` opcode, allowing frame 2 to transfer ETH. Note that the account is only truly post-quantum once no old secp256k1 key can act for it.',
     mempool: 'Relayed.',
   },
   {
@@ -362,7 +362,7 @@ export const EXAMPLES: FrameExample[] = [
       },
     ],
     explanation:
-      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
+      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. A canonical paymaster uses an owner secp256k1 proof frame with empty payment-frame data instead of custom sponsor data. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
     mempool:
       'Relayed one pending transaction at a time per sponsor, unless the sponsor is a canonical paymaster.',
   },
@@ -431,23 +431,16 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
     gas: 3_000,
   },
   {
-    name: 'P-256 (passkeys)',
-    address: '0x81a2',
-    key: 'Address of the public key',
-    proof: 'Signature and public key, 128 bytes',
-    gas: 6_900,
-  },
-  {
     name: 'leanSPHINCS',
     address: '0x81a3',
-    key: 'Public key, 32 bytes',
-    proof: '7,740-byte signature',
-    gas: 13_200,
+    key: 'Public key hash (keccak256 of 36-byte pk)',
+    proof: '36-byte public key + 5,646-byte signature',
+    gas: 21_200,
   },
 ]
 
 export const PROOFS_INTRO = [
-  'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
+  'Instead of passing raw signature bytes into an account contract, frame transactions can place any signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Proof frames are optional, since accounts can also pass proofs directly into `VERIFY` or `SENDER` frames. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
   'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` opcode, listed in the opcodes section below, to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
@@ -461,7 +454,7 @@ export const PROOF_RATIONALE: { title: string; body: string }[] = [
   },
   {
     title: 'Claim-only protocol verifiers',
-    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` and `P256VERIFY` precompile pricing evolve independently.',
+    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` precompile pricing evolve independently.',
   },
   {
     title: 'Pure verification and isolated gas',
@@ -490,9 +483,12 @@ export const PROOF_SOURCES = [
 export const GAS_RULES: { charge: string; gas: string }[] = [
   { charge: 'Every transaction', gas: '12,000' },
   { charge: 'Each frame', gas: '475' },
-  { charge: 'Each frame that sends ETH', gas: '6,000' },
+  {
+    charge: 'Each frame that sends ETH to another address',
+    gas: '6,000',
+  },
   { charge: 'Data', gas: 'EIP-7976 rates, proofs as non-zero bytes' },
-  { charge: 'Floor, paid if larger', gas: '64 per data byte' },
+  { charge: 'Floor, paid if larger', gas: '12,000 + 64 per RLP frame byte' },
 ]
 
 /** The minimal leanSPHINCS transfer from our cost scripts, term by term. */
@@ -511,7 +507,7 @@ export const GAS_SOURCES = [
 export const CHECKLIST: { title: string; body: string }[] = [
   {
     title: 'Estimate gas per frame',
-    body: 'Compute separate execution gas and state gas limits for every frame. Every limit increases the upfront deposit the payer must hold.',
+    body: 'Compute separate execution gas and state gas limits for every frame. Raising a state gas limit always raises `max_gas`. Raising an execution gas limit raises it when standard gas exceeds the calldata floor plus state gas, or when it lengthens a frame’s RLP encoding. The upfront deposit remains capped by `max_fee`.',
   },
   {
     title: 'Read per-frame receipt statuses',
@@ -535,11 +531,11 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Queue one transaction per sender',
-    body: 'The public mempool allows only one pending frame transaction per sender at a time. Replacing it requires bumping both fee parameters by at least 10%.',
+    body: 'The public mempool allows only one pending frame transaction per sender at a time. Replacing it typically requires bumping both fee parameters by at least 10%, the conventional node-configured default.',
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'EIP-8141’s pinned draft specifies at most $2^{30}$ distinct signatures per leanSPHINCS key, while the new 5,646-byte candidate sets limits of 340,000 for standard users and 32,610,000 for automated users. Neither Ethereum nor leanVM enforces this limit onchain.',
+    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
   },
 ]
 
@@ -615,7 +611,7 @@ export const MEMPOOL_BANNED = [
   'Balances, through `BALANCE` or `SELFBALANCE`',
   'Other accounts’ storage',
   'Writes, except a deploy frame installing the account',
-  '`GAS`, except right before a call',
+  '`GAS`, except right before a call or inside a `PROOF` frame',
 ]
 
 export const MEMPOOL_SOURCES = [
@@ -696,7 +692,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, a hand-tuned Yul leanSPHINCS prototype takes ~82,000, and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
+    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, the `ethereum/lean-sphincs` reference EVM verifier takes ~82,000 (82,952 worst case, below the cap), and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting most contract-verified schemes above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
     sources: [
       pr(12644),
       call('aa', 8, '00:45:47'),
@@ -705,10 +701,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Proof frames, claim lists, and witness-free transaction hashes',
-    status: 'In the spec, PR #12882 under review',
-    body: 'Some developers prefer replacing `PROOF` frames with a simpler list of claims, while PR #12882 proposes dropping `witness_hash` so transaction hashes omit proof bytes without changing `HASCLAIM` or claim layouts. Whether to keep the native P-256 verifier is also under discussion.',
+    status: 'P256_VERIFIER removed, PRs #12882 and #12907 open',
+    body: 'PR #12912 removed `P256_VERIFIER` (`0x81a2`) on December 11, leaving two native verifiers (`secp256k1` and `leanSPHINCS`). Meanwhile, PR #12882 proposes dropping `witness_hash` so transaction hashes omit proof bytes without changing `HASCLAIM` or claim layouts, and PR #12907 restricts `APPROVE` scope flags to `VERIFY` frames.',
     sources: [
+      pr(12912),
       pr(12882),
+      pr(12907),
       call('acdt', 105, '00:53:55'),
       call('acdt', 105, '01:04:59'),
       discord('pq-el', '2026-12-04'),
@@ -716,13 +714,17 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   },
   {
     title: 'Final leanSPHINCS parameters',
-    status: 'Candidate under audit, freeze Dec 11',
-    body: 'EIP-8141 currently pins leanVM’s 7,740-byte leanSPHINCS draft at 13,200 verification gas. On December 9, researchers published a new execution-layer candidate in ethereum/lean-sphincs with 5,646-byte signatures, 36-byte public keys, 143-bit security proved in Lean 4, key limits of 340,000 signatures for standard users and 32,610,000 for automated users, and an 82,988 exact worst-case internal EVM gas bound, verified across 35 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and began its first security audit ahead of the December 11 parameter freeze.',
+    status: 'Frozen in PR #12912, under audit',
+    body: 'On December 11, PR #12912 merged into EIP-8141, freezing `LEANSPHINCS_VERIFIER` on `ethereum/lean-sphincs` (`5,646`-byte signatures, `36`-byte public keys, `21,200` verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final `leanVM bindings-v0.23.0` release. The verifier also has an 82,952 exact worst-case internal EVM gas bound, verified across 36 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor, and remains under security audit.',
     sources: [
-      pr(12826),
+      pr(12912),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/1758c48',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5',
+      },
+      {
+        label: 'leanVM bindings-v0.23.0',
+        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0',
       },
       discord('allcoredevs', '2026-12-09'),
       call('pqel', 1, '00:20:57'),
@@ -731,12 +733,14 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'EOA key retirement',
     status: 'EIP-7851 chosen for devnet-0',
-    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851), whose 0xA7 opcode merged via PR #12871, over SETCODEFROM (EIP-8298) as the candidate path for hegota-devnet-0. Formal ratification to reverse EIP-7851’s earlier Hegotá DFI is scheduled for ACDE #251 on December 17, while PR #12858 to ban DELEGATECALL access was deferred past hegota-devnet-0.',
+    body: 'At PQ-EL Breakout #1 on December 8, core developers chose SETSELFDELEGATE (EIP-7851) over SETCODEFROM (EIP-8298) for hegota-devnet-0. Opcode 0xA7 merged via PR #12871, the EIP-8141 default-code set-delegate path merged on December 10 via PR #12853, stealth wallet sweep clarifications (PR #12884) and EIP-8425’s switch to EIP-7851 (PR #12903) merged on December 11, and PR #12858 was closed. Formal ratification to reverse EIP-7851’s earlier Hegotá DFI is scheduled for ACDE #251 on December 17.',
     sources: [
       eip(7851),
       eip(8298),
       pr(12871),
-      pr(12858),
+      pr(12853),
+      pr(12884),
+      pr(12903),
       call('pqel', 1, '01:19:44'),
     ],
   },
@@ -755,12 +759,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Companion EIPs and SSZ framing',
     status: 'Dropped from devnet-0, SSZ debated',
-    body: 'Non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906), along with SELFDESTRUCT refund changes and TCREATE, were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 to switch to SHA-256 SSZ framing drew client pushback on December 9 as too rushed for an emergency fork.',
+    body: 'Non-PQ companion EIPs covering keyed nonces (EIP-8250), recent roots (EIP-8272), and transaction assertions (EIP-7906), along with SELFDESTRUCT refund changes and TCREATE, were left out of hegota-devnet-0. EIP-8141 reserves an empty `nonce_keys` field for future keyed nonces, while PR #12845 to switch to SHA-256 SSZ framing remains under active client discussion outside devnet-0.',
     sources: [
       pr(12852),
       pr(12845),
       call('acdt', 106, '00:38:36'),
-      discord('pq-el', '2026-12-09'),
+      discord('pq-el', '2026-12-10'),
     ],
   },
   {
@@ -817,10 +821,10 @@ export const TIMELINE: DatedEvent[] = [
   },
   {
     date: SPEC_DATE,
-    title: 'leanVM crate pin and EL leanSPHINCS audit start',
+    title: 'leanSPHINCS frozen and P256_VERIFIER removed',
     description:
-      'EIP-8141 pins leanSPHINCS to leanVM’s crates/lean_sphincs, PR #12882 proposes witness-free transaction hashes, and the 5,646-byte ethereum/lean-sphincs candidate entered audit.',
-    sources: [pr(12826), pr(12882)],
+      'PR #12912 froze LEANSPHINCS_VERIFIER on 5,646-byte ethereum/lean-sphincs at 21,200 gas and removed P256_VERIFIER, following set-delegate default code (PR #12853) and unified frame-byte floor pricing.',
+    sources: [pr(12853), pr(12912)],
   },
   {
     date: '2026-12',

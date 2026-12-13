@@ -25,6 +25,7 @@ import type {
   ProjectScalingRiskView,
   ScalingProject,
 } from '../internalTypes'
+import { loadPostQuantumInfo } from '../postQuantum/loadPostQuantumInfo'
 import { versionGroups } from '../projects/versions'
 import { asArray, emptyArrayToUndefined } from '../templates/utils'
 import {
@@ -87,6 +88,7 @@ function buildProjects(): BaseProject[] {
     .concat(ecosystems)
     .map(withDiscoveryUpdates)
     .map(withAuditCoverage)
+    .map(withPostQuantum)
     .map(withGarden)
     .map(withVersions)
     .map(withPrivacyScalingProjects)
@@ -100,6 +102,11 @@ function withDiscoveryUpdates(project: BaseProject): BaseProject {
 function withAuditCoverage(project: BaseProject): BaseProject {
   const auditCoverage = loadAuditCoverage(project.id)
   return auditCoverage ? { ...project, auditCoverage } : project
+}
+
+function withPostQuantum(project: BaseProject): BaseProject {
+  const postQuantum = loadPostQuantumInfo(project.id)
+  return postQuantum ? { ...project, postQuantum } : project
 }
 
 function withGarden(project: BaseProject): BaseProject {

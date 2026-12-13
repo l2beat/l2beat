@@ -16,7 +16,6 @@ export type ApprovalScope = 'execution' | 'payment' | 'both'
 /** What a frame calls, as far as the rules care. */
 export type FrameTarget =
   | 'secp256k1'
-  | 'p256'
   | 'leanSphincs'
   | 'stark'
   | 'sender'
@@ -45,7 +44,6 @@ export const TARGETS: Record<
 > = {
   PROOF: [
     { target: 'secp256k1', label: 'secp256k1 verifier' },
-    { target: 'p256', label: 'P-256 verifier' },
     { target: 'leanSphincs', label: 'leanSPHINCS verifier' },
     { target: 'stark', label: 'STARK verifier contract' },
   ],
@@ -71,8 +69,7 @@ export const SCOPE_LABELS: Record<ApprovalScope, string> = {
 /** Gas of the protocol verifiers. A STARK checked by a contract needs more than MAX_VERIFY_GAS. */
 const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
   secp256k1: 3_000,
-  p256: 6_900,
-  leanSphincs: 13_200,
+  leanSphincs: 21_200,
 }
 
 /**
@@ -86,6 +83,15 @@ const COLD_ACCOUNT_ACCESS = 3_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
+const MAX_TX_GAS = 16_777_216
+const FRAME_TX_INTRINSIC_COST = 12_000
+const FLOOR_GAS_PER_BYTE = 64
+/** Minimum RLP byte lengths of protocol proof frames (64-byte claim + proof + RLP framing). */
+const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
+  secp256k1: 162,
+  leanSphincs: 5_781,
+}
+const MIN_OTHER_FRAME_RLP_BYTES = 9
 
 export function targetLabel(frame: FrameSpec) {
   return (
@@ -134,6 +140,21 @@ export function simulate(frames: FrameSpec[]): Verdict {
           frame: i,
           reason:
             'A SENDER frame runs before any frame approves execution, so the transaction is invalid.',
+        },
+      }
+    }
+    if (
+      frame.mode === 'VERIFY' &&
+      frame.target === 'canonicalPaymaster' &&
+      !frames
+        .slice(0, i)
+        .some((f) => f.mode === 'PROOF' && f.target === 'secp256k1')
+    ) {
+      return {
+        invalid: {
+          frame: i,
+          reason:
+            'A canonical paymaster checks its owner’s secp256k1 claim, so it reverts without a secp256k1 PROOF frame before it and makes the transaction invalid.',
         },
       }
     }
@@ -215,6 +236,22 @@ function checkStatic(
     }
     if (frame.batch && next?.mode === 'VERIFY') {
       return error('An atomic batch can’t contain a VERIFY frame.')
+    }
+  }
+  const minFloorGas =
+    FRAME_TX_INTRINSIC_COST +
+    frames.reduce(
+      (sum, f) =>
+        sum +
+        (f.mode === 'PROOF'
+          ? (MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES)
+          : MIN_OTHER_FRAME_RLP_BYTES),
+      0,
+    ) *
+      FLOOR_GAS_PER_BYTE
+  if (minFloorGas > MAX_TX_GAS) {
+    return {
+      reason: `Its minimum calldata floor (${minFloorGas.toLocaleString('en-US')} gas) exceeds the ${MAX_TX_GAS.toLocaleString('en-US')}-gas transaction limit.`,
     }
   }
   return undefined

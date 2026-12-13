@@ -58,7 +58,7 @@ export function ForsCover() {
       hint={`A miniature instance of ${TREES} trees with ${LEAVES} leaves each. Every signature exposes one leaf’s secret in each tree. A forgery succeeds when a random digest lands exclusively on already-revealed leaves.`}
     >
       <div className="flex flex-wrap gap-1.5">
-        <Pill selected onClick={sign}>
+        <Pill variant="primary" onClick={sign}>
           Sign a message
         </Pill>
         <Pill disabled={signatures === 0} onClick={tryOnce}>

@@ -1,0 +1,9 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "arb-nova:0xc232ee726E3C51B86778BB4dBe61C52cC07A60F3",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

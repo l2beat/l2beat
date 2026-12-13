@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { cn } from '~/utils/cn'
 import { formatCount } from '../../../format'
-import { FORS_TREES, N } from '../../crypto/constants'
+import { FORS_TREES, N, TARGET_SUM } from '../../crypto/constants'
 import { SIGNATURE_PARTS as PARTS, type PartId } from '../../examples'
 import { KNOWN_ANSWER, useInspected } from '../Inspected'
 import { Hex, Label, Pill, WidgetFrame } from './ui'
@@ -14,7 +14,7 @@ const TINTS: Record<PartId, string> = {
   top: 'bg-brand/25',
 }
 
-/** The 7,740 bytes of a signature, part by part. */
+/** The 5,646 bytes of a signature, part by part. */
 export function SignatureMap() {
   const { inspected, inspect, trace } = useInspected()
   const [selected, setSelected] = useState<PartId>('fors')
@@ -40,12 +40,15 @@ export function SignatureMap() {
       {inspected !== KNOWN_ANSWER && (
         <div>
           <Pill onClick={() => inspect(KNOWN_ANSWER)}>
-            Back to leanVM’s known answer
+            Back to the Spec.lean known answer
           </Pill>
         </div>
       )}
       <div className="grid gap-2 sm:grid-cols-2">
-        <KeyPart label="PK.seed" bytes={inspected.publicKey.subarray(0, N)} />
+        <KeyPart
+          label="P (PK.seed)"
+          bytes={inspected.publicKey.subarray(0, N)}
+        />
         <KeyPart label="PK.root" bytes={inspected.publicKey.subarray(N)} />
       </div>
       <div className="flex h-7 gap-px overflow-hidden rounded-md">
@@ -132,7 +135,7 @@ export function SignatureMap() {
           <p className="text-paragraph-14">
             Counter {formatCount(layer.counter)}: the signer tried{' '}
             {formatCount(layer.counter + 1)} counters to find one whose digits
-            sum to 128.
+            sum to {TARGET_SUM}.
           </p>
         )}
         <Hex bytes={bytes} head={64} className="text-secondary" />

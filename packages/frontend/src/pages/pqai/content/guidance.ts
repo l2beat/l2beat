@@ -1,4 +1,4 @@
-import type { CensusPrimitive } from '../census/types'
+import type { PostQuantumPrimitive } from '@l2beat/config'
 import { BN254_FLOWS_PATH, BN254_WARNING_URL } from './prose'
 import {
   BUNKER_MODE,
@@ -26,12 +26,10 @@ export interface AppPattern {
   title: string
   examples: string
   /**
-   * Ties the pattern to the census row whose numbers show how common it is.
-   * Left out when the pattern is a subset no precompile tells apart.
+   * The dashboard's cryptography whose affected projects show how common the
+   * pattern is. Left out when the dashboard does not tell the pattern apart.
    */
-  primitive?: CensusPrimitive
-  /** When no precompile tells the pattern apart, count it over the assessed top contracts. */
-  topMetric?: 'committee'
+  primitive?: PostQuantumPrimitive
   actionShort: string
   risk: string
   /** What a team can do now, or that nothing can be done yet and why. */
@@ -116,7 +114,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Checks user signatures with ecrecover',
     examples: 'Token permits, Permit2, signed swap orders, meta-transactions.',
-    primitive: 'secp256k1',
+    primitive: 'ECDSA',
     actionShort: 'Support ERC-1271 and ERC-7913 alongside ecrecover.',
     risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and unless EIP-8151 ships, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
     today:
@@ -126,24 +124,23 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Trusts an offchain signer committee',
     examples: 'Oracles, bridges, cross-chain messaging verifiers.',
-    topMetric: 'committee',
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for a hand-tuned Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~495,000 gas for a 7,740-byte leanSPHINCS signature or ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain unaudited. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
+      'Design a path to swap out the verification scheme, either via an upgrade or a pluggable verifier contract. In our local EVM benchmarks, verifying a hash-based signature in contract code takes ~82,000 execution gas for ethereum/lean-sphincs (exact worst-case bound 82,952 gas) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24 (versus 3,000 for ecrecover). Under Glamsterdam’s 64-gas-per-byte calldata floor (EIP-7976), carrying the signature dominates total transaction cost (~361,000 gas for a 5,646-byte leanSPHINCS signature, or 390,040 gas with full EVM calldata, versus ~247,000 gas for a 3,856-byte SLH-DSA signature), and current EVM verifiers remain under audit. As an interim bunker mode, committee members can rotate to a fresh key after every signature.',
     later:
-      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (13,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
+      'Once frame transactions ship, committee signatures can travel in proof frames verified natively (21,200 gas for leanSPHINCS) and checked by your contract via HASCLAIM.',
     sources: [SPHINCS_REPO, eip(7976), eip(8141), BUNKER_MODE],
   },
   {
     title: 'Verifies BN254 SNARKs',
     examples: 'Rollup proof verifiers, privacy pools, ZK identity.',
-    primitive: 'bn254',
+    primitive: 'BN254',
     actionShort:
       'Treat BN254 as insecure now (classical risk too). Audit defence in depth and verifier upgrades.',
     risk: 'On December 6, 2026, Ethereum Foundation researchers warned that BN254 should now be treated as insecure, even against classical, non-quantum attackers. Pairing-based SNARKs such as Groth16 and KZG-backed PLONK are also broken by quantum computers. Anyone able to break BN254 can forge proofs for false state transitions or unauthorized withdrawals. Ethereum L1 and ordinary wallets are not affected, but privacy protocols (including [Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), and [Privacy Pools](/privacy/projects/privacy-pools)), rollups, and bridges using BN254 proofs are.',
     today:
-      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends [Tornado Cash](/privacy/projects/tornado-cash) users calmly withdraw over the coming weeks and [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users check those apps for guidance (track live outflows in our [BN254 flows tracker](/privacy/bn254-flows)). There is still no cheap onchain post-quantum replacement. zkVMs such as [SP1](/zk-catalog/sp1turbo), [RISC Zero](/zk-catalog/risc0), and [OpenVM](/zk-catalog/openvmprover) already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by [Starknet](/scaling/projects/starknet) and [Paradex](/scaling/projects/paradex)), which spreads verification across 12 transactions per proof: ~5.7M gas on mainnet today and ~10.0M gas under Glamsterdam pricing (EIP-7976’s 64-gas-per-byte calldata floor across 10 data-heavy fact transactions plus EIP-8037’s state gas across 23 new storage slots), compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full [Tornado Cash](/privacy/projects/tornado-cash) verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
+      'Review defence in depth immediately, and audit whether your verifier can be replaced, who controls the upgrade, and what timelock protects users. For users, the Ethereum Foundation recommends [Tornado Cash](/privacy/projects/tornado-cash) users calmly withdraw over the coming weeks and [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users check those apps for guidance (track live outflows in our [BN254 flows tracker](/privacy/bn254-flows)). There is still no cheap onchain post-quantum replacement. zkVMs such as [SP1](/zk-catalog/sp1turbo), [RISC Zero](/zk-catalog/risc0), and [OpenVM](/zk-catalog/openvmprover) already generate hash-based STARK proofs internally and only wrap them in a BN254 SNARK to cut verification gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s (used by [Starknet](/layer2s/projects/starknet) and [Paradex](/layer2s/projects/paradex)), which spreads verification across 12 transactions per proof: ~5.7M gas on mainnet today and ~10.0M gas under Glamsterdam pricing (EIP-7976’s 64-gas-per-byte calldata floor across 10 data-heavy fact transactions plus EIP-8037’s state gas across 23 new storage slots), compared to 181,000 gas for Groth16 pairings (~241,000 gas for a full [Tornado Cash](/privacy/projects/tornado-cash) verifyProof call). Privacy pools built directly on Groth16 circuits will need to rewrite their circuits for a hash-based proof system.',
     later:
       'Nothing scheduled for Hegotá reduces onchain STARK verification costs. EIP-8288 (targeted for the fork after Hegotá) reserves a slot for protocol-verified STARK proofs but leaves the format unspecified. A separate research proposal explores letting contracts verify that a transaction carries a proof for their own circuit without running a full verifier in the EVM.',
     sources: [
@@ -173,19 +170,19 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Verifies passkeys',
     examples: 'Passkey smart wallets, hardware secure enclaves.',
-    primitive: 'p256',
+    primitive: 'P-256',
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for a Yul leanSPHINCS prototype or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~495,000 or ~247,000 gas for the signature, and remain unaudited.',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and eventually switch over. In our local benchmarks, hash-based verifiers written in contract code take ~82,000 execution gas for ethereum/lean-sphincs (82,952 gas worst case) or ~146,000 gas for FIPS-aligned SLH-DSA-SHA2-128-24, with Glamsterdam’s 64-gas-per-byte calldata floor setting a minimum of ~361,000 or ~247,000 gas for the signature, and remain under audit.',
     later:
-      'In frame transactions, leanSPHINCS signatures will verify natively for 13,200 gas.',
+      'In frame transactions, leanSPHINCS signatures will verify natively for 21,200 gas.',
     sources: [SPHINCS_REPO, eip(7976), eip(8141)],
   },
   {
     title: 'Checks blobs with KZG',
     examples: 'Rollups proving data posted in blobs.',
-    primitive: 'kzg',
+    primitive: 'KZG',
     actionShort: 'Prepare to update blob checks once Ethereum replaces KZG.',
     risk: 'KZG commitments rely on BLS12-381 pairings and a trusted setup. A quantum attacker could recover the trusted setup’s secret from its public parameters and open any blob commitment to arbitrary fake data, tricking contracts that rely on the point-evaluation precompile.',
     today: 'No action yet: the Ethereum protocol must replace KZG first.',
@@ -200,7 +197,7 @@ export const APP_PATTERNS: AppPattern[] = [
   {
     title: 'Verifies BLS signatures',
     examples: 'Beacon chain light clients, threshold signatures.',
-    primitive: 'bls12381',
+    primitive: 'BLS12-381',
     actionShort: 'Prepare to follow consensus’s move to hash-based signatures.',
     risk: 'BLS12-381 relies on elliptic-curve pairings and is vulnerable to quantum attacks.',
     today:

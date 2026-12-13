@@ -1,0 +1,17 @@
+{
+  "exclude": [],
+  "include": [
+    {
+      "address": "base:0x9987463102993e177b107e0cE97a0420428D1999",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "base:0xAAAaEE7549a61282F2B4Ca1766f46249D9e71aaA",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "base:0xfF0d780312BE250abA9Ef3Ba85166D3F7807CFFF",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

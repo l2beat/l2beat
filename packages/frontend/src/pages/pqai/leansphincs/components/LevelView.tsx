@@ -1,4 +1,3 @@
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
 import { InlineMarkdown } from '../../components/DataTable'
 import type { Level } from '../content'
@@ -30,8 +29,8 @@ export function LevelView({
   const open = unlockedAll || number <= passed + 1
 
   return (
-    <section id={level.id} className="mt-8 scroll-mt-4 md:mt-12">
-      <div className="mb-4 max-md:px-4 md:mb-6">
+    <section id={level.id} className="mt-12 scroll-mt-4 md:mt-16">
+      <div className="mb-5 md:mb-6">
         <span
           className={cn(
             'flex items-center gap-1.5 font-semibold text-label-value-13 uppercase',
@@ -43,7 +42,7 @@ export function LevelView({
         </span>
         <h2
           className={cn(
-            'mt-1 font-semibold text-heading-24 md:text-heading-32',
+            'mt-1 text-balance font-semibold text-heading-24 md:text-heading-28',
             !open && 'text-secondary',
           )}
         >
@@ -51,7 +50,7 @@ export function LevelView({
         </h2>
       </div>
       {open ? (
-        <PrimaryCard className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
           <Blocks blocks={level.blocks} />
           {level.quiz && next && (
             <Quiz
@@ -61,9 +60,9 @@ export function LevelView({
               next={next}
             />
           )}
-        </PrimaryCard>
+        </div>
       ) : (
-        <PrimaryCard className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 rounded-lg bg-surface-secondary p-4">
           <p className="text-paragraph-15 md:text-paragraph-16">
             <InlineMarkdown>{level.summary}</InlineMarkdown>
           </p>
@@ -78,7 +77,7 @@ export function LevelView({
             </button>
             .
           </p>
-        </PrimaryCard>
+        </div>
       )}
     </section>
   )

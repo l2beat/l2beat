@@ -21,7 +21,7 @@ export function Quiz({
   questions: Question[]
   next: Level
 }) {
-  const { passed, unlockedAll, pass } = useProgress()
+  const { hasPassed, unlockedAll, pass } = useProgress()
   const [tried, setTried] = useState<number[][]>(() => questions.map(() => []))
   const [answeredHere, setAnsweredHere] = useState(false)
   const [showAnswers, setShowAnswers] = useState(false)
@@ -29,7 +29,7 @@ export function Quiz({
   const solved = (q: number) =>
     (tried[q] ?? []).some((o) => questions[q]?.options[o]?.correct)
   const solvedCount = questions.filter((_, q) => solved(q)).length
-  const passedBefore = passed >= number && !answeredHere
+  const passedBefore = hasPassed(number) && !answeredHere
 
   const pick = (q: number, o: number) => {
     const next = tried.map((picks, i) => (i === q ? [...picks, o] : picks))

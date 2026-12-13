@@ -167,6 +167,11 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
           title: 'ZK Catalog',
           href: '/zk-catalog',
         },
+        {
+          title: 'PQAI',
+          href: '/pqai',
+          launchedOn: '2026-12-10',
+        },
         // Behind a flag: listed, but not a link.
         {
           title: 'Ossification',

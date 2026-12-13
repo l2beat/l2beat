@@ -1,10 +1,12 @@
 /**
- * Makes a key and signs off the main thread: key generation and signing take
- * about a second of hashing together, which would freeze the page.
+ * Makes a standard-profile key and signs off the main thread. Keeps the
+ * prepared `SecretKey` (the 36,990-byte kept top subtree + 8 surrogates) in
+ * memory so signing additional messages with the same seed skips keygen.
  */
 
-import { keyGen } from '../../crypto/keyGen'
-import { sign } from '../../crypto/sign'
+import { bytesEqual } from '../../crypto/bytes'
+import { keyGen, type SecretKey } from '../../crypto/keyGen'
+import { signWithSecretKey } from '../../crypto/sign'
 
 export interface SignRequest {
   seed: Uint8Array
@@ -19,31 +21,54 @@ export type SignerMessage =
       signature: Uint8Array
       counters: [number, number, number]
       trials: [number, number, number]
+      randomizerTrials: number
       keyGenMs: number
+      reusedKey: boolean
       signMs: number
     }
   | { type: 'error'; message: string }
 
 const post = (message: SignerMessage) => self.postMessage(message)
 
+let cached: {
+  seed: Uint8Array
+  publicKey: Uint8Array
+  secretKey: SecretKey
+} | null = null
+
 self.onmessage = (event: MessageEvent<SignRequest>) => {
   const { seed, message } = event.data
   try {
-    const keyGenStart = performance.now()
-    const key = keyGen(seed, (fraction) =>
-      post({ type: 'progress', phase: 'keyGen', fraction }),
-    )
+    let keyGenMs = 0
+    let reusedKey = false
+    if (cached && bytesEqual(cached.seed, seed)) {
+      reusedKey = true
+      post({ type: 'progress', phase: 'keyGen', fraction: 1 })
+    } else {
+      const keyGenStart = performance.now()
+      const key = keyGen(seed, (fraction) =>
+        post({ type: 'progress', phase: 'keyGen', fraction }),
+      )
+      keyGenMs = performance.now() - keyGenStart
+      cached = {
+        seed: seed.slice(),
+        publicKey: key.publicKey,
+        secretKey: key.secretKey,
+      }
+    }
     const signStart = performance.now()
-    const result = sign(seed, message, (fraction) =>
+    const result = signWithSecretKey(cached.secretKey, message, (fraction) =>
       post({ type: 'progress', phase: 'sign', fraction }),
     )
     post({
       type: 'done',
-      publicKey: key.publicKey,
+      publicKey: cached.publicKey,
       signature: result.signature,
       counters: result.counters,
       trials: result.trials,
-      keyGenMs: signStart - keyGenStart,
+      randomizerTrials: result.randomizerTrials,
+      keyGenMs,
+      reusedKey,
       signMs: performance.now() - signStart,
     })
   } catch (error) {

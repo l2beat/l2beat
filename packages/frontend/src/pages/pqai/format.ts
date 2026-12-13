@@ -22,8 +22,8 @@ export function formatCount(value: number) {
 
 /** One decimal, never rounded up to 100% or down to 0%. */
 export function formatShare(part: number, total: number) {
-  if (part === total) return '100%'
-  if (part === 0) return '0%'
+  if (total <= 0 || part <= 0) return '0%'
+  if (part >= total) return '100%'
   const share = Math.min(99.9, Math.max(0.1, (part / total) * 100))
   return `${share.toFixed(1)}%`
 }

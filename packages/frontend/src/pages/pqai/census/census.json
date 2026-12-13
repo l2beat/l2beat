@@ -1,82 +1,913 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-11",
   "coverage": {
-    "fromBlock": 25268000,
-    "toBlock": 26566999,
-    "fromTimestamp": 1780865231,
-    "toTimestamp": 1796510087,
+    "fromBlock": 23980000,
+    "toBlock": 26607999,
+    "fromTimestamp": 1765341539,
+    "toTimestamp": 1797004451,
     "targetDays": 365,
-    "complete": false
+    "complete": true
   },
   "transactions": {
-    "total": 374920199,
-    "withPreQuantum": 27255382
+    "total": 776412770,
+    "withPreQuantum": 48771062
   },
-  "primitives": [
-    {
-      "id": "secp256k1",
-      "transactions": 26541576,
-      "callers": 1963191
-    },
-    {
-      "id": "bn254",
-      "transactions": 708848,
-      "callers": 380
-    },
-    {
-      "id": "kzg",
-      "transactions": 345477,
-      "callers": 9
-    },
-    {
-      "id": "p256",
-      "transactions": 130029,
-      "callers": 33740
-    },
-    {
-      "id": "bls12381",
-      "transactions": 10323,
-      "callers": 36
-    },
-    {
-      "id": "ed25519",
-      "transactions": 4168,
-      "callers": 3
-    },
-    {
-      "id": "rsa",
-      "transactions": 334,
-      "callers": 26
-    }
-  ],
-  "callerRoles": [
-    {
-      "role": "contract",
-      "callers": 101697,
-      "transactions": 26750777
-    },
-    {
-      "role": "eip7702",
-      "callers": 1655754,
-      "transactions": 8064820
-    },
-    {
-      "role": "multisig",
-      "callers": 163235,
-      "transactions": 763490
-    },
-    {
-      "role": "smart-account",
-      "callers": 70808,
-      "transactions": 584840
-    },
-    {
-      "role": "no-code",
-      "callers": 38,
-      "transactions": 55
-    }
-  ],
   "daily": [
+    {
+      "date": "2025-12-11",
+      "transactions": 1611771,
+      "withPreQuantum": 94695
+    },
+    {
+      "date": "2025-12-12",
+      "transactions": 1458943,
+      "withPreQuantum": 88010
+    },
+    {
+      "date": "2025-12-13",
+      "transactions": 1283192,
+      "withPreQuantum": 74141
+    },
+    {
+      "date": "2025-12-14",
+      "transactions": 1197528,
+      "withPreQuantum": 70187
+    },
+    {
+      "date": "2025-12-15",
+      "transactions": 1559887,
+      "withPreQuantum": 97245
+    },
+    {
+      "date": "2025-12-16",
+      "transactions": 1645312,
+      "withPreQuantum": 104287
+    },
+    {
+      "date": "2025-12-17",
+      "transactions": 1644033,
+      "withPreQuantum": 97074
+    },
+    {
+      "date": "2025-12-18",
+      "transactions": 1703217,
+      "withPreQuantum": 107517
+    },
+    {
+      "date": "2025-12-19",
+      "transactions": 1693722,
+      "withPreQuantum": 104837
+    },
+    {
+      "date": "2025-12-20",
+      "transactions": 1617520,
+      "withPreQuantum": 83217
+    },
+    {
+      "date": "2025-12-21",
+      "transactions": 1552206,
+      "withPreQuantum": 76152
+    },
+    {
+      "date": "2025-12-22",
+      "transactions": 1788353,
+      "withPreQuantum": 100735
+    },
+    {
+      "date": "2025-12-23",
+      "transactions": 1913481,
+      "withPreQuantum": 93543
+    },
+    {
+      "date": "2025-12-24",
+      "transactions": 1875438,
+      "withPreQuantum": 94032
+    },
+    {
+      "date": "2025-12-25",
+      "transactions": 1578577,
+      "withPreQuantum": 90325
+    },
+    {
+      "date": "2025-12-26",
+      "transactions": 1732102,
+      "withPreQuantum": 87801
+    },
+    {
+      "date": "2025-12-27",
+      "transactions": 1643744,
+      "withPreQuantum": 78570
+    },
+    {
+      "date": "2025-12-28",
+      "transactions": 1621715,
+      "withPreQuantum": 78265
+    },
+    {
+      "date": "2025-12-29",
+      "transactions": 2230801,
+      "withPreQuantum": 97849
+    },
+    {
+      "date": "2025-12-30",
+      "transactions": 2122776,
+      "withPreQuantum": 105688
+    },
+    {
+      "date": "2025-12-31",
+      "transactions": 2130049,
+      "withPreQuantum": 103570
+    },
+    {
+      "date": "2026-01-01",
+      "transactions": 1941246,
+      "withPreQuantum": 76286
+    },
+    {
+      "date": "2026-01-02",
+      "transactions": 1987000,
+      "withPreQuantum": 94032
+    },
+    {
+      "date": "2026-01-03",
+      "transactions": 2020414,
+      "withPreQuantum": 84571
+    },
+    {
+      "date": "2026-01-04",
+      "transactions": 1727390,
+      "withPreQuantum": 89451
+    },
+    {
+      "date": "2026-01-05",
+      "transactions": 2084513,
+      "withPreQuantum": 110638
+    },
+    {
+      "date": "2026-01-06",
+      "transactions": 2008996,
+      "withPreQuantum": 107713
+    },
+    {
+      "date": "2026-01-07",
+      "transactions": 2030046,
+      "withPreQuantum": 102963
+    },
+    {
+      "date": "2026-01-08",
+      "transactions": 2060683,
+      "withPreQuantum": 106355
+    },
+    {
+      "date": "2026-01-09",
+      "transactions": 2086825,
+      "withPreQuantum": 106173
+    },
+    {
+      "date": "2026-01-10",
+      "transactions": 1891622,
+      "withPreQuantum": 83489
+    },
+    {
+      "date": "2026-01-11",
+      "transactions": 1819598,
+      "withPreQuantum": 79084
+    },
+    {
+      "date": "2026-01-12",
+      "transactions": 2164623,
+      "withPreQuantum": 93691
+    },
+    {
+      "date": "2026-01-13",
+      "transactions": 2319935,
+      "withPreQuantum": 99706
+    },
+    {
+      "date": "2026-01-14",
+      "transactions": 2595176,
+      "withPreQuantum": 104405
+    },
+    {
+      "date": "2026-01-15",
+      "transactions": 2812123,
+      "withPreQuantum": 108186
+    },
+    {
+      "date": "2026-01-16",
+      "transactions": 2885524,
+      "withPreQuantum": 94940
+    },
+    {
+      "date": "2026-01-17",
+      "transactions": 2398473,
+      "withPreQuantum": 81489
+    },
+    {
+      "date": "2026-01-18",
+      "transactions": 1920802,
+      "withPreQuantum": 80969
+    },
+    {
+      "date": "2026-01-19",
+      "transactions": 2528438,
+      "withPreQuantum": 98257
+    },
+    {
+      "date": "2026-01-20",
+      "transactions": 2288096,
+      "withPreQuantum": 120998
+    },
+    {
+      "date": "2026-01-21",
+      "transactions": 2473536,
+      "withPreQuantum": 112817
+    },
+    {
+      "date": "2026-01-22",
+      "transactions": 2372922,
+      "withPreQuantum": 114978
+    },
+    {
+      "date": "2026-01-23",
+      "transactions": 2531327,
+      "withPreQuantum": 106638
+    },
+    {
+      "date": "2026-01-24",
+      "transactions": 2268230,
+      "withPreQuantum": 102682
+    },
+    {
+      "date": "2026-01-25",
+      "transactions": 2181909,
+      "withPreQuantum": 95741
+    },
+    {
+      "date": "2026-01-26",
+      "transactions": 2362952,
+      "withPreQuantum": 97661
+    },
+    {
+      "date": "2026-01-27",
+      "transactions": 2558259,
+      "withPreQuantum": 113079
+    },
+    {
+      "date": "2026-01-28",
+      "transactions": 2726585,
+      "withPreQuantum": 113085
+    },
+    {
+      "date": "2026-01-29",
+      "transactions": 2625095,
+      "withPreQuantum": 111372
+    },
+    {
+      "date": "2026-01-30",
+      "transactions": 2290086,
+      "withPreQuantum": 140625
+    },
+    {
+      "date": "2026-01-31",
+      "transactions": 2047319,
+      "withPreQuantum": 121949
+    },
+    {
+      "date": "2026-02-01",
+      "transactions": 2538407,
+      "withPreQuantum": 108231
+    },
+    {
+      "date": "2026-02-02",
+      "transactions": 2308687,
+      "withPreQuantum": 124499
+    },
+    {
+      "date": "2026-02-03",
+      "transactions": 2563472,
+      "withPreQuantum": 116152
+    },
+    {
+      "date": "2026-02-04",
+      "transactions": 2489539,
+      "withPreQuantum": 110555
+    },
+    {
+      "date": "2026-02-05",
+      "transactions": 2263196,
+      "withPreQuantum": 140762
+    },
+    {
+      "date": "2026-02-06",
+      "transactions": 2418421,
+      "withPreQuantum": 132672
+    },
+    {
+      "date": "2026-02-07",
+      "transactions": 2896853,
+      "withPreQuantum": 99709
+    },
+    {
+      "date": "2026-02-08",
+      "transactions": 2317029,
+      "withPreQuantum": 89819
+    },
+    {
+      "date": "2026-02-09",
+      "transactions": 2709180,
+      "withPreQuantum": 111412
+    },
+    {
+      "date": "2026-02-10",
+      "transactions": 2843652,
+      "withPreQuantum": 95362
+    },
+    {
+      "date": "2026-02-11",
+      "transactions": 2466399,
+      "withPreQuantum": 112262
+    },
+    {
+      "date": "2026-02-12",
+      "transactions": 2190099,
+      "withPreQuantum": 106638
+    },
+    {
+      "date": "2026-02-13",
+      "transactions": 2275538,
+      "withPreQuantum": 101485
+    },
+    {
+      "date": "2026-02-14",
+      "transactions": 1932723,
+      "withPreQuantum": 91732
+    },
+    {
+      "date": "2026-02-15",
+      "transactions": 1747152,
+      "withPreQuantum": 85423
+    },
+    {
+      "date": "2026-02-16",
+      "transactions": 2005852,
+      "withPreQuantum": 86996
+    },
+    {
+      "date": "2026-02-17",
+      "transactions": 1957905,
+      "withPreQuantum": 101773
+    },
+    {
+      "date": "2026-02-18",
+      "transactions": 1996006,
+      "withPreQuantum": 103077
+    },
+    {
+      "date": "2026-02-19",
+      "transactions": 2010885,
+      "withPreQuantum": 100900
+    },
+    {
+      "date": "2026-02-20",
+      "transactions": 1869746,
+      "withPreQuantum": 105670
+    },
+    {
+      "date": "2026-02-21",
+      "transactions": 1686661,
+      "withPreQuantum": 88463
+    },
+    {
+      "date": "2026-02-22",
+      "transactions": 1728437,
+      "withPreQuantum": 85841
+    },
+    {
+      "date": "2026-02-23",
+      "transactions": 2027183,
+      "withPreQuantum": 107642
+    },
+    {
+      "date": "2026-02-24",
+      "transactions": 2068318,
+      "withPreQuantum": 113574
+    },
+    {
+      "date": "2026-02-25",
+      "transactions": 2363418,
+      "withPreQuantum": 117440
+    },
+    {
+      "date": "2026-02-26",
+      "transactions": 2137694,
+      "withPreQuantum": 109422
+    },
+    {
+      "date": "2026-02-27",
+      "transactions": 2051384,
+      "withPreQuantum": 115852
+    },
+    {
+      "date": "2026-02-28",
+      "transactions": 2026162,
+      "withPreQuantum": 104466
+    },
+    {
+      "date": "2026-03-01",
+      "transactions": 1883259,
+      "withPreQuantum": 97001
+    },
+    {
+      "date": "2026-03-02",
+      "transactions": 2201428,
+      "withPreQuantum": 112852
+    },
+    {
+      "date": "2026-03-03",
+      "transactions": 2044346,
+      "withPreQuantum": 119321
+    },
+    {
+      "date": "2026-03-04",
+      "transactions": 2026089,
+      "withPreQuantum": 142551
+    },
+    {
+      "date": "2026-03-05",
+      "transactions": 2182628,
+      "withPreQuantum": 146014
+    },
+    {
+      "date": "2026-03-06",
+      "transactions": 2134644,
+      "withPreQuantum": 115921
+    },
+    {
+      "date": "2026-03-07",
+      "transactions": 1913802,
+      "withPreQuantum": 117365
+    },
+    {
+      "date": "2026-03-08",
+      "transactions": 1724478,
+      "withPreQuantum": 95086
+    },
+    {
+      "date": "2026-03-09",
+      "transactions": 2131079,
+      "withPreQuantum": 111073
+    },
+    {
+      "date": "2026-03-10",
+      "transactions": 2257070,
+      "withPreQuantum": 119827
+    },
+    {
+      "date": "2026-03-11",
+      "transactions": 2149499,
+      "withPreQuantum": 116125
+    },
+    {
+      "date": "2026-03-12",
+      "transactions": 2210735,
+      "withPreQuantum": 114162
+    },
+    {
+      "date": "2026-03-13",
+      "transactions": 2179905,
+      "withPreQuantum": 131111
+    },
+    {
+      "date": "2026-03-14",
+      "transactions": 2027263,
+      "withPreQuantum": 96958
+    },
+    {
+      "date": "2026-03-15",
+      "transactions": 1777105,
+      "withPreQuantum": 107879
+    },
+    {
+      "date": "2026-03-16",
+      "transactions": 2158939,
+      "withPreQuantum": 130663
+    },
+    {
+      "date": "2026-03-17",
+      "transactions": 2434980,
+      "withPreQuantum": 119145
+    },
+    {
+      "date": "2026-03-18",
+      "transactions": 2610981,
+      "withPreQuantum": 127123
+    },
+    {
+      "date": "2026-03-19",
+      "transactions": 2648418,
+      "withPreQuantum": 126255
+    },
+    {
+      "date": "2026-03-20",
+      "transactions": 2417921,
+      "withPreQuantum": 107483
+    },
+    {
+      "date": "2026-03-21",
+      "transactions": 2144976,
+      "withPreQuantum": 81275
+    },
+    {
+      "date": "2026-03-22",
+      "transactions": 1852313,
+      "withPreQuantum": 102066
+    },
+    {
+      "date": "2026-03-23",
+      "transactions": 2495605,
+      "withPreQuantum": 116608
+    },
+    {
+      "date": "2026-03-24",
+      "transactions": 2563255,
+      "withPreQuantum": 113300
+    },
+    {
+      "date": "2026-03-25",
+      "transactions": 2061186,
+      "withPreQuantum": 117352
+    },
+    {
+      "date": "2026-03-26",
+      "transactions": 2449787,
+      "withPreQuantum": 109916
+    },
+    {
+      "date": "2026-03-27",
+      "transactions": 2661907,
+      "withPreQuantum": 111297
+    },
+    {
+      "date": "2026-03-28",
+      "transactions": 2494325,
+      "withPreQuantum": 85591
+    },
+    {
+      "date": "2026-03-29",
+      "transactions": 1806814,
+      "withPreQuantum": 81978
+    },
+    {
+      "date": "2026-03-30",
+      "transactions": 2275599,
+      "withPreQuantum": 105787
+    },
+    {
+      "date": "2026-03-31",
+      "transactions": 2622649,
+      "withPreQuantum": 120799
+    },
+    {
+      "date": "2026-04-01",
+      "transactions": 2363070,
+      "withPreQuantum": 121386
+    },
+    {
+      "date": "2026-04-02",
+      "transactions": 2428667,
+      "withPreQuantum": 114341
+    },
+    {
+      "date": "2026-04-03",
+      "transactions": 2302049,
+      "withPreQuantum": 97024
+    },
+    {
+      "date": "2026-04-04",
+      "transactions": 2076522,
+      "withPreQuantum": 87605
+    },
+    {
+      "date": "2026-04-05",
+      "transactions": 2032528,
+      "withPreQuantum": 80543
+    },
+    {
+      "date": "2026-04-06",
+      "transactions": 2435658,
+      "withPreQuantum": 119081
+    },
+    {
+      "date": "2026-04-07",
+      "transactions": 2566181,
+      "withPreQuantum": 116245
+    },
+    {
+      "date": "2026-04-08",
+      "transactions": 2423150,
+      "withPreQuantum": 164815
+    },
+    {
+      "date": "2026-04-09",
+      "transactions": 2370057,
+      "withPreQuantum": 103570
+    },
+    {
+      "date": "2026-04-10",
+      "transactions": 2415730,
+      "withPreQuantum": 109247
+    },
+    {
+      "date": "2026-04-11",
+      "transactions": 2864662,
+      "withPreQuantum": 90714
+    },
+    {
+      "date": "2026-04-12",
+      "transactions": 3617817,
+      "withPreQuantum": 86010
+    },
+    {
+      "date": "2026-04-13",
+      "transactions": 2526748,
+      "withPreQuantum": 114426
+    },
+    {
+      "date": "2026-04-14",
+      "transactions": 2839336,
+      "withPreQuantum": 122073
+    },
+    {
+      "date": "2026-04-15",
+      "transactions": 2504075,
+      "withPreQuantum": 125669
+    },
+    {
+      "date": "2026-04-16",
+      "transactions": 1872611,
+      "withPreQuantum": 117635
+    },
+    {
+      "date": "2026-04-17",
+      "transactions": 1888757,
+      "withPreQuantum": 139771
+    },
+    {
+      "date": "2026-04-18",
+      "transactions": 2129969,
+      "withPreQuantum": 125208
+    },
+    {
+      "date": "2026-04-19",
+      "transactions": 1736671,
+      "withPreQuantum": 142884
+    },
+    {
+      "date": "2026-04-20",
+      "transactions": 1847934,
+      "withPreQuantum": 153664
+    },
+    {
+      "date": "2026-04-21",
+      "transactions": 1932624,
+      "withPreQuantum": 148189
+    },
+    {
+      "date": "2026-04-22",
+      "transactions": 1952492,
+      "withPreQuantum": 158127
+    },
+    {
+      "date": "2026-04-23",
+      "transactions": 1933746,
+      "withPreQuantum": 159090
+    },
+    {
+      "date": "2026-04-24",
+      "transactions": 2035895,
+      "withPreQuantum": 145720
+    },
+    {
+      "date": "2026-04-25",
+      "transactions": 2114944,
+      "withPreQuantum": 126589
+    },
+    {
+      "date": "2026-04-26",
+      "transactions": 2387950,
+      "withPreQuantum": 125082
+    },
+    {
+      "date": "2026-04-27",
+      "transactions": 3161280,
+      "withPreQuantum": 139693
+    },
+    {
+      "date": "2026-04-28",
+      "transactions": 3627491,
+      "withPreQuantum": 129479
+    },
+    {
+      "date": "2026-04-29",
+      "transactions": 3241629,
+      "withPreQuantum": 130776
+    },
+    {
+      "date": "2026-04-30",
+      "transactions": 3197359,
+      "withPreQuantum": 127062
+    },
+    {
+      "date": "2026-05-01",
+      "transactions": 2896417,
+      "withPreQuantum": 135575
+    },
+    {
+      "date": "2026-05-02",
+      "transactions": 3170691,
+      "withPreQuantum": 112095
+    },
+    {
+      "date": "2026-05-03",
+      "transactions": 2480596,
+      "withPreQuantum": 111561
+    },
+    {
+      "date": "2026-05-04",
+      "transactions": 2138093,
+      "withPreQuantum": 153040
+    },
+    {
+      "date": "2026-05-05",
+      "transactions": 2001403,
+      "withPreQuantum": 145475
+    },
+    {
+      "date": "2026-05-06",
+      "transactions": 2018650,
+      "withPreQuantum": 147867
+    },
+    {
+      "date": "2026-05-07",
+      "transactions": 1950229,
+      "withPreQuantum": 161762
+    },
+    {
+      "date": "2026-05-08",
+      "transactions": 1822874,
+      "withPreQuantum": 143482
+    },
+    {
+      "date": "2026-05-09",
+      "transactions": 1843847,
+      "withPreQuantum": 139927
+    },
+    {
+      "date": "2026-05-10",
+      "transactions": 1782298,
+      "withPreQuantum": 136207
+    },
+    {
+      "date": "2026-05-11",
+      "transactions": 1954445,
+      "withPreQuantum": 170346
+    },
+    {
+      "date": "2026-05-12",
+      "transactions": 1966401,
+      "withPreQuantum": 148459
+    },
+    {
+      "date": "2026-05-13",
+      "transactions": 2313802,
+      "withPreQuantum": 162754
+    },
+    {
+      "date": "2026-05-14",
+      "transactions": 1969580,
+      "withPreQuantum": 142193
+    },
+    {
+      "date": "2026-05-15",
+      "transactions": 1788096,
+      "withPreQuantum": 143539
+    },
+    {
+      "date": "2026-05-16",
+      "transactions": 1972251,
+      "withPreQuantum": 120581
+    },
+    {
+      "date": "2026-05-17",
+      "transactions": 1960969,
+      "withPreQuantum": 109641
+    },
+    {
+      "date": "2026-05-18",
+      "transactions": 1824281,
+      "withPreQuantum": 123438
+    },
+    {
+      "date": "2026-05-19",
+      "transactions": 1932741,
+      "withPreQuantum": 148185
+    },
+    {
+      "date": "2026-05-20",
+      "transactions": 2086396,
+      "withPreQuantum": 136840
+    },
+    {
+      "date": "2026-05-21",
+      "transactions": 2320690,
+      "withPreQuantum": 149636
+    },
+    {
+      "date": "2026-05-22",
+      "transactions": 2311203,
+      "withPreQuantum": 144706
+    },
+    {
+      "date": "2026-05-23",
+      "transactions": 2673568,
+      "withPreQuantum": 116478
+    },
+    {
+      "date": "2026-05-24",
+      "transactions": 2538521,
+      "withPreQuantum": 121974
+    },
+    {
+      "date": "2026-05-25",
+      "transactions": 2217108,
+      "withPreQuantum": 132932
+    },
+    {
+      "date": "2026-05-26",
+      "transactions": 2367627,
+      "withPreQuantum": 144306
+    },
+    {
+      "date": "2026-05-27",
+      "transactions": 2164725,
+      "withPreQuantum": 141325
+    },
+    {
+      "date": "2026-05-28",
+      "transactions": 1968415,
+      "withPreQuantum": 143004
+    },
+    {
+      "date": "2026-05-29",
+      "transactions": 2304638,
+      "withPreQuantum": 128175
+    },
+    {
+      "date": "2026-05-30",
+      "transactions": 2663274,
+      "withPreQuantum": 114265
+    },
+    {
+      "date": "2026-05-31",
+      "transactions": 2112284,
+      "withPreQuantum": 141221
+    },
+    {
+      "date": "2026-06-01",
+      "transactions": 1976494,
+      "withPreQuantum": 142297
+    },
+    {
+      "date": "2026-06-02",
+      "transactions": 1930818,
+      "withPreQuantum": 155522
+    },
+    {
+      "date": "2026-06-03",
+      "transactions": 1832233,
+      "withPreQuantum": 168911
+    },
+    {
+      "date": "2026-06-04",
+      "transactions": 1749070,
+      "withPreQuantum": 162177
+    },
+    {
+      "date": "2026-06-05",
+      "transactions": 1799068,
+      "withPreQuantum": 153054
+    },
+    {
+      "date": "2026-06-06",
+      "transactions": 1708911,
+      "withPreQuantum": 120534
+    },
+    {
+      "date": "2026-06-07",
+      "transactions": 1587962,
+      "withPreQuantum": 114724
+    },
     {
       "date": "2026-06-08",
       "transactions": 2033826,
@@ -976,819 +1807,36 @@
       "date": "2026-12-04",
       "transactions": 2168747,
       "withPreQuantum": 183309
-    }
-  ],
-  "topContracts": [
-    {
-      "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
-      "name": "Uniswap Permit2",
-      "primitives": ["secp256k1"],
-      "transactions": 2279444,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Checks token owners’ signatures on permits and signature transfers."
-      }
     },
     {
-      "address": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
-      "name": "KyberSwap executor",
-      "primitives": ["secp256k1"],
-      "transactions": 1733343,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It delegatecalls code at addresses kept in its storage, which its owner can set.",
-        "tx": "0x1afea386fce6dc157a3a0aee1f311c6e6e6a5e6129d5e4296a6bec6b39ed8f21"
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks a route signature from a KyberSwap key before running a swap route. Its code is unverified.",
-        "tx": "0x22f27cb6e3663e5455e85b8eace2a9b570fd335366c313ebf67d4e7e4f1bda94"
-      }
+      "date": "2026-12-05",
+      "transactions": 2062657,
+      "withPreQuantum": 175096
     },
     {
-      "address": "0x777777777777aec03fd955926dbf81597e66834c",
-      "name": "Pimlico paymaster, EntryPoint v0.7",
-      "primitives": ["secp256k1"],
-      "transactions": 1573801,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Pays gas for ERC-4337 accounts from its deposit, or for tokens at a price it is given, when one of Pimlico’s signers signs the operation."
-      }
+      "date": "2026-12-06",
+      "transactions": 1920742,
+      "withPreQuantum": 144956
     },
     {
-      "address": "0x0000000000000068f116a894984e2db1123eb395",
-      "name": "OpenSea Seaport 1.6",
-      "primitives": ["secp256k1"],
-      "transactions": 965490,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Checks offerers’ signatures on orders."
-      }
+      "date": "2026-12-07",
+      "transactions": 2031081,
+      "withPreQuantum": 156674
     },
     {
-      "address": "0x000056f7000000ece9003ca63978907a00ffd100",
-      "name": "OpenSea SignedZone",
-      "primitives": ["secp256k1"],
-      "transactions": 778609,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks an OpenSea signer’s approval before Seaport fills a restricted order."
-      }
+      "date": "2026-12-08",
+      "transactions": 2014954,
+      "withPreQuantum": 151273
     },
     {
-      "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
-      "name": "CoW Protocol settlement",
-      "primitives": ["secp256k1"],
-      "transactions": 728780,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its only delegatecall runs in a simulation that always reverts, so its code can never change."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Recovers each order’s owner from the order signature."
-      }
+      "date": "2026-12-09",
+      "transactions": 2085995,
+      "withPreQuantum": 162772
     },
     {
-      "address": "0x0000000aa232009084bd71a5797d089aa4edfad4",
-      "name": "Angstrom",
-      "primitives": ["secp256k1"],
-      "transactions": 678783,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["user", "operator"],
-        "why": "Checks users’ order signatures, and a node’s signature that unlocks swaps on its pools."
-      }
-    },
-    {
-      "address": "0x696ada227454bd0bf38e8605ab7bacc02a293605",
-      "name": "Unidentified EIP-7702 wallet validator",
-      "primitives": ["secp256k1"],
-      "transactions": 670410,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["user", "operator"],
-        "why": "Requires the account’s own signature and a service cosignature before a delegated account pays. Its code is unverified.",
-        "tx": "0xf934a6ad6a365cd6ecc7dd60004356e51639e2ffb1cccfe7d70fc153bdc7673e"
-      }
-    },
-    {
-      "address": "0xbee3211ab312a8d065c4fef0247448e17a8da000",
-      "name": "Unidentified market maker",
-      "primitives": ["secp256k1"],
-      "transactions": 667187,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Its signature check accepts one key, which signs RFQ fills that pull the contract’s tokens through Permit2. Its code is unverified.",
-        "tx": "0x95acc8242841b84b8b4ca791d72b62d8a72bcf5545add7ab15542db15bb09fa2"
-      }
-    },
-    {
-      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-      "name": "USDC",
-      "primitives": ["secp256k1"],
-      "transactions": 654147,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind a ZeppelinOS proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Checks holders’ signatures on permits and transfer authorizations."
-      }
-    },
-    {
-      "address": "0x111111125421ca6dc452d289314280a0f8842a65",
-      "name": "1inch Aggregation Router V6",
-      "primitives": ["secp256k1"],
-      "transactions": 606863,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "It delegatecalls only itself, or in a simulation that always reverts, so its code can never change."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Checks makers’ signatures on limit orders."
-      }
-    },
-    {
-      "address": "0x00005ea00ac477b1030ce78506496e8c2de24bf5",
-      "name": "OpenSea SeaDrop",
-      "primitives": ["secp256k1"],
-      "transactions": 499671,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks signatures from the signers each NFT drop configures, for signed mints."
-      }
-    },
-    {
-      "address": "0x2cc0c7981d846b9f2a16276556f6e8cb52bfb633",
-      "name": "Alchemy paymaster, EntryPoint v0.7",
-      "primitives": ["secp256k1"],
-      "transactions": 457018,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Pays gas for ERC-4337 accounts from its deposit, or for tokens at a price it is given, when Alchemy’s signer signs the operation."
-      }
-    },
-    {
-      "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
-      "name": "LayerZero Labs DVN",
-      "primitives": ["secp256k1"],
-      "transactions": 380464,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "A 2 of 3 multisig run by LayerZero Labs that attests LayerZero messages. Apps such as Stargate and USDT0 require it, alongside other DVNs.",
-        "project": "layerzero"
-      }
-    },
-    {
-      "address": "0x81d40f21f12a8f0e3252bccb954d722d4c464b64",
-      "name": "Circle CCTP V2",
-      "primitives": ["secp256k1"],
-      "transactions": 368064,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks 2 of Circle’s attester signatures on crosschain messages, which mint USDC.",
-        "project": "cctpv2"
-      }
-    },
-    {
-      "address": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
-      "name": "Relay depository",
-      "primitives": ["secp256k1"],
-      "transactions": 359175,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Runs calls, including transfers of deposited funds, that Relay’s allocator key signs.",
-        "project": "relay"
-      }
-    },
-    {
-      "address": "0xd7f86b4b8cae7d942340ff628f82735b7a20893a",
-      "name": "Chainlink VRF coordinator",
-      "primitives": ["secp256k1"],
-      "transactions": 329443,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks VRF proofs made with an oracle’s registered key before passing random numbers to consumer contracts."
-      }
-    },
-    {
-      "address": "0x888888888888ec68a58ab8094cc1ad20ba3d2402",
-      "name": "Pimlico paymaster, EntryPoint v0.8",
-      "primitives": ["secp256k1"],
-      "transactions": 319109,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Pays gas for ERC-4337 accounts from its deposit, or for tokens at a price it is given, when one of Pimlico’s signers signs the operation."
-      }
-    },
-    {
-      "address": "0x91ff8bbd8ebb07893010d50a48a1609e5ebd8e34",
-      "name": "Aztec rollup, previous version",
-      "primitives": ["secp256k1", "kzg"],
-      "transactions": 292277,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its delegatecalls go to libraries fixed at deployment, so its code can never change."
-      },
-      "key": {
-        "holders": ["committee", "proof"],
-        "why": "The previous Aztec rollup, still producing blocks. Checks committee attestations and KZG openings, like the current one.",
-        "project": "aztecnetwork"
-      }
-    },
-    {
-      "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
-      "name": "Canary DVN",
-      "primitives": ["secp256k1"],
-      "transactions": 278132,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "A multisig that attests LayerZero messages. Apps such as XAUt0 require it, and LayerZero’s default config uses it on some pathways.",
-        "project": "layerzero"
-      }
-    },
-    {
-      "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
-      "name": "Nethermind DVN",
-      "primitives": ["secp256k1"],
-      "transactions": 265173,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "A multisig run by Nethermind that attests LayerZero messages. Apps such as Stargate require it, alongside other DVNs.",
-        "project": "layerzero"
-      }
-    },
-    {
-      "address": "0xacea761c27a909d4d3895128ebe6370fde2df481",
-      "name": "Pyth Lazer verifier",
-      "primitives": ["secp256k1"],
-      "transactions": 262688,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks that price updates were signed by a key Pyth Lazer trusts."
-      }
-    },
-    {
-      "address": "0x2c158bc456e027b2affccadf1bdbd9f5fc4c5c8c",
-      "name": "Ondo Global Markets token manager",
-      "primitives": ["secp256k1"],
-      "transactions": 248793,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its verified source makes no delegatecall, so its code can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks a quote signed by Ondo’s attestation key before minting or redeeming tokenized stocks."
-      }
-    },
-    {
-      "address": "0x26d3681dfc9e4c8c79cfbf461adec8a21d5d73c5",
-      "name": "Chainlink CCIP OffRamp",
-      "primitives": ["secp256k1"],
-      "transactions": 240671,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["committee"],
-        "why": "Checks Chainlink node operators’ signatures on the roots of messages from other chains.",
-        "project": "ccip"
-      }
-    },
-    {
-      "address": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
-      "name": "Unidentified market maker",
-      "primitives": ["secp256k1"],
-      "transactions": 214828,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Its signature check accepts one RFQ signer key, which signs Bebop fills that trade the contract’s tokens."
-      }
-    },
-    {
-      "address": "0x2cba4739a9703ba57d5f50476d51c3a9bcc86de8",
-      "name": "Mayan Swift auction verifier",
-      "primitives": ["secp256k1"],
-      "transactions": 212879,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks the auction result signed by Mayan’s auction key before a solver fills an order.",
-        "project": "mayan"
-      }
-    },
-    {
-      "address": "0xbbbbbbb520d69a9775e85b458c58c648259fad5f",
-      "name": "Bebop settlement",
-      "primitives": ["secp256k1"],
-      "transactions": 211334,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["user"],
-        "why": "Checks maker and taker signatures, or a signer the maker registered."
-      }
-    },
-    {
-      "address": "0xd72a6ba4a87ddb33e801b3f1c7750b2d0911fc6c",
-      "name": "RedStone price feeds",
-      "primitives": ["secp256k1"],
-      "transactions": 195393,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks a threshold of RedStone’s authorised signers before storing prices."
-      }
-    },
-    {
-      "address": "0x00000011f84b9aa48e5f8aa8b9897600006289be",
-      "name": "UniswapX Dutch order reactor",
-      "primitives": ["secp256k1"],
-      "transactions": 186002,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks the order cosigner’s signature, which may only improve the amounts the swapper signed. Permit2 checks the swapper’s own signature."
-      }
-    },
-    {
-      "address": "0x20f6ee51340adeed01a59b0e65cb3703f3dc860c",
-      "name": "DexAggregator",
-      "primitives": ["secp256k1"],
-      "transactions": 184789,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "It delegatecalls only itself, in its multicall function, so its code can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Requires a signature from a whitelisted backend key over the swap terms."
-      }
-    },
-    {
-      "address": "0x8a2ddc0461fcf96f81a05529bed540d4f1eb2a00",
-      "name": "Native router, earlier version",
-      "primitives": ["secp256k1"],
-      "transactions": 166579,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "It delegatecalls only itself, to batch calls, so its code can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks Native’s signature on each RFQ quote before calling the Native pool."
-      }
-    },
-    {
-      "address": "0xc419e67388df0c0cfad15584fc5fc7e67a234c17",
-      "name": "Native RFQ pool, earlier version",
-      "primitives": ["secp256k1"],
-      "transactions": 166109,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks the market maker’s signature on a quote, then pays the taker from Native’s CreditVault."
-      }
-    },
-    {
-      "address": "0x183e9b247521fe2149516c98ce2dd0e2367bb6fa",
-      "name": "Decent fee manager",
-      "primitives": ["secp256k1"],
-      "transactions": 149047,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks Decent’s signature over swap and fee terms."
-      }
-    },
-    {
-      "address": "0xf9280799c85d376e0425f6fb38e4a674e8bedb56",
-      "primitives": ["secp256k1"],
-      "transactions": 136787,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks a signature from one stored signer key before taking fees and routing swaps across DEXs. Its code is unverified.",
-        "tx": "0x07409a900de5091f07018387df1bc8993ae5287138946eee5eb2598f56570622"
-      },
-      "name": "Unidentified swap router"
-    },
-    {
-      "address": "0x098f47c00f4df22a8030746eb11378236c24b4bc",
-      "name": "Aztec Honk verifier, previous version",
-      "primitives": ["bn254"],
-      "transactions": 132627,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["proof"],
-        "why": "Verifies BN254 Honk epoch validity proofs for the previous Aztec rollup.",
-        "project": "aztecnetwork"
-      }
-    },
-    {
-      "address": "0x69a52a0570636ca391175ce619bbb9d348040bbc",
-      "name": "OKX DEX dynamic route",
-      "primitives": ["secp256k1"],
-      "transactions": 132549,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Runs a swap through the best of several candidate routes only with an authorization signed by one backend key, fixed at deployment."
-      }
-    },
-    {
-      "address": "0x2e69797d37e888d62974a1ffa20816a5f55f898d",
-      "name": "Unidentified market maker",
-      "primitives": ["secp256k1"],
-      "transactions": 129860,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Its signature check accepts one signer key, which lets Permit2 and RFQ settlers fill quotes against its tokens. Its code is unverified.",
-        "tx": "0xe95f7976848409b30316200fd3160f65fb408d6e82e41e65b6f9a48a36b47060"
-      }
-    },
-    {
-      "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
-      "name": "Horizen DVN",
-      "primitives": ["secp256k1"],
-      "transactions": 115756,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "A multisig that attests LayerZero messages. Apps such as USAT require it, and LayerZero’s default config uses it on some pathways.",
-        "project": "layerzero"
-      }
-    },
-    {
-      "address": "0x6442f4729ee8c890d310ef92845d43184a12ee6a",
-      "name": "ShieldedVerifyingPaymasterV6",
-      "primitives": ["secp256k1"],
-      "transactions": 115017,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Pays gas for ERC-4337 EntryPoint v0.6 operations signed by an allowlisted paymaster signer."
-      }
-    },
-    {
-      "address": "0x6ddab021daedcfba8c4e12911b906a69da0e6795",
-      "name": "Unidentified market maker",
-      "primitives": ["secp256k1"],
-      "transactions": 113687,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Pays out its own inventory on quotes signed by one key, after reading an oracle price. Its code is unverified.",
-        "tx": "0x69dc52ddbfdef7e54f33ec254783a40f9e7c8b8949352a1e77644ec154ab1039"
-      }
-    },
-    {
-      "address": "0x98f3c9e6e3face36baad05fe09d375ef1464288b",
-      "name": "Wormhole Core Bridge",
-      "primitives": ["secp256k1"],
-      "transactions": 113505,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["committee"],
-        "why": "Checks 13 of 19 guardian signatures on the messages every Wormhole app on Ethereum trusts.",
-        "project": "wormhole"
-      }
-    },
-    {
-      "address": "0x4777a6b3a9a889abfd4c7666bdd2a7ab633293be",
-      "name": "Native router",
-      "primitives": ["secp256k1"],
-      "transactions": 108084,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "It delegatecalls only itself, to batch calls, so its code can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks Native’s signature on each RFQ quote before calling the Native pool. Its code is unverified.",
-        "tx": "0xefdfbad86e3e2bc3bee7e8f9a355db41306b378c4dbd83e3396aefbb8f992c65"
-      }
-    },
-    {
-      "address": "0xef435b99c2108d0309211d0cc05b70d202c0b5df",
-      "name": "Native RFQ pool",
-      "primitives": ["secp256k1"],
-      "transactions": 108011,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks the market maker’s signature on a quote, then pays the taker from Native’s CreditVault. Its code is unverified.",
-        "tx": "0xefdfbad86e3e2bc3bee7e8f9a355db41306b378c4dbd83e3396aefbb8f992c65"
-      }
-    },
-    {
-      "address": "0xbeb0009aca35087ce7ccf11637e24dd1aad3bf2a",
-      "name": "Bebop router",
-      "primitives": ["secp256k1"],
-      "transactions": 107451,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator", "user"],
-        "why": "Checks Bebop’s router signature, and in gasless trades the token owner’s signature."
-      }
-    },
-    {
-      "address": "0xac3ce44b6ff4e402858c99d5699ff63131572baa",
-      "name": "Lighter verifier",
-      "primitives": ["bn254"],
-      "transactions": 101309,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["proof"],
-        "why": "Verifies the validity proofs that Lighter’s rollup contract needs to accept state updates.",
-        "project": "lighter"
-      }
-    },
-    {
-      "address": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
-      "name": "Lighter rollup",
-      "primitives": ["kzg"],
-      "transactions": 100615,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "It sits behind an EIP-1967 proxy, so its code can be replaced."
-      },
-      "key": {
-        "holders": ["proof"],
-        "why": "Checks that each batch’s data matches its blob, with the KZG point evaluation precompile.",
-        "project": "lighter"
-      }
-    },
-    {
-      "address": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
-      "name": "LI.FI diamond",
-      "primitives": ["secp256k1"],
-      "transactions": 98850,
-      "upgradeability": {
-        "upgradeable": true,
-        "basis": "A diamond (EIP-2535): its owner can add, replace and remove the code it delegatecalls."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks a LI.FI backend signature on bridge quotes."
-      }
-    },
-    {
-      "address": "0x11111605ef067242653c980b8f6f1ffe50305afe",
-      "name": "Unidentified swap executor",
-      "primitives": ["secp256k1"],
-      "transactions": 97671,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Executes swaps passed to it by the 1inch router after recovering the same signer key every time. Its code is unverified.",
-        "tx": "0x5d868187967190db7d0bffe604bc45cc00c1560512c50ff597298023ff49469d"
-      }
-    },
-    {
-      "address": "0x0b93082d9b3c7c97facd250082899bacf3af3885",
-      "name": "Chainlink CRE forwarder",
-      "primitives": ["secp256k1"],
-      "transactions": 91398,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "Its code makes no delegatecall, so it can never change."
-      },
-      "key": {
-        "holders": ["committee"],
-        "why": "Checks signatures from a Chainlink DON on reports before forwarding them to receiver contracts."
-      }
-    },
-    {
-      "address": "0x741c939c644576433ca03c368ade3352e3252b35",
-      "name": "Hashflow pool",
-      "primitives": ["secp256k1"],
-      "transactions": 89815,
-      "upgradeability": {
-        "upgradeable": false,
-        "basis": "A minimal proxy (EIP-1167) of code that makes no delegatecall, so its code can never change."
-      },
-      "key": {
-        "holders": ["operator"],
-        "why": "Checks the pool’s market maker signer key on RFQ quotes before trading from the pool’s liquidity."
-      }
-    }
-  ],
-  "topDelegates": [
-    {
-      "address": "0xd2e28229f6f2c235e57de2ebc727025a1d0530fb",
-      "name": "Biz",
-      "accounts": 312219,
-      "transactions": 1599306
-    },
-    {
-      "address": "0xe6cae83bde06e4c305530e199d7217f42808555b",
-      "name": "Simple7702Account",
-      "accounts": 280483,
-      "transactions": 1157765
-    },
-    {
-      "address": "0x0000fb7702036ff9f76044a501ac1aa74cbab16b",
-      "name": "UniversalGaslessDelegate",
-      "accounts": 243769,
-      "transactions": 1353750
-    },
-    {
-      "address": "0x63c0c19a282a1b52b07dd5a65b58948a07dae32b",
-      "name": "EIP7702StatelessDeleGator",
-      "accounts": 117211,
-      "transactions": 456894
-    },
-    {
-      "address": "0x69007702764179f14f51cdce752f4f775d74e139",
-      "name": "SemiModularAccount7702",
-      "accounts": 99663,
-      "transactions": 356977
-    },
-    {
-      "address": "0x69e6bd1c4082403fc7917a61f6216552fc1a541d",
-      "accounts": 92371,
-      "transactions": 474677
-    },
-    {
-      "address": "0x7702cb554e6bfb442cb743a7df23154544a7176c",
-      "name": "EIP7702Proxy",
-      "accounts": 88214,
-      "transactions": 281118
-    },
-    {
-      "address": "0x000000009b1d0af20d8c6d0a44e162d11f9b8f00",
-      "name": "CaliburEntry",
-      "accounts": 53303,
-      "transactions": 215240
-    },
-    {
-      "address": "0xd6cedde84be40893d153be9d467cd6ad37875b28",
-      "name": "Kernel",
-      "accounts": 51293,
-      "transactions": 258804
-    },
-    {
-      "address": "0x77021100bd87b7008e5e1989d0eb38555d0d0000",
-      "name": "SemiModularAccount7702",
-      "accounts": 35449,
-      "transactions": 205237
-    },
-    {
-      "address": "0x027f5eed8c0f8b9d8e68f60dc437175af7b52ff9",
-      "accounts": 34856,
-      "transactions": 65350
-    },
-    {
-      "address": "0xff26b51fb5a6420453f362e26dc5e3d5adbfa208",
-      "accounts": 26679,
-      "transactions": 26863
-    },
-    {
-      "address": "0x000000005c84f8fd50b21cac312528a64437030e",
-      "name": "CaliburEntry",
-      "accounts": 25443,
-      "transactions": 67876
-    },
-    {
-      "address": "0x34fff33dc9c0ead473a1878923b3858d8ed04dfb",
-      "accounts": 20641,
-      "transactions": 136329
-    },
-    {
-      "address": "0xb94b392b61c16ddb7118849d4970570c07f75dd1",
-      "name": "Tangem7702GaslessExecutorL1",
-      "accounts": 16191,
-      "transactions": 89964
+      "date": "2026-12-10",
+      "transactions": 1998298,
+      "withPreQuantum": 160554
     }
   ]
 }

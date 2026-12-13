@@ -117,8 +117,9 @@ describe(simulate.name, () => {
     const relayed = (proofs: number) =>
       simulate([...Array<FrameSpec>(proofs).fill(pq), SELF_VERIFY]).mempool
         ?.relayed
-    expect(relayed(7)).toEqual(true)
-    expect(relayed(8)).toEqual(false)
+    // 21,200 to verify and 100 to enter each proof, plus 100 for the sender.
+    expect(relayed(4)).toEqual(true)
+    expect(relayed(5)).toEqual(false)
   })
 
   it('counts each frame’s entry toward the cap', () => {
@@ -128,12 +129,9 @@ describe(simulate.name, () => {
     // 3,000 to verify and 100 to enter each proof, then 100 for the sender.
     expect(relayed(secp(32), [SELF_VERIFY])).toEqual(true)
     expect(relayed(secp(33), [SELF_VERIFY])).toEqual(false)
-    // 30 × 3,100 + 7,000 is exactly 100,000, before the sender's frame.
-    const p256: FrameSpec = { mode: 'PROOF', target: 'p256' }
-    expect(relayed([...secp(30), p256], [SELF_VERIFY])).toEqual(false)
-    // A paymaster's first access is cold.
+    // A paymaster's first access is cold (3,000 gas).
     expect(relayed(secp(31), [ONLY_VERIFY, PAY])).toEqual(true)
-    expect(relayed([...secp(30), p256], [ONLY_VERIFY, PAY])).toEqual(false)
+    expect(relayed(secp(32), [ONLY_VERIFY, PAY])).toEqual(false)
   })
 
   it('does not relay a VERIFY frame after the validation prefix', () => {
@@ -141,6 +139,29 @@ describe(simulate.name, () => {
     expect(verdict.invalid?.frame).toEqual(2)
     const late: FrameSpec = { mode: 'VERIFY', target: 'sender' }
     expect(simulate([SELF_VERIFY, late]).mempool?.relayed).toEqual(false)
+  })
+
+  it('rejects a canonical paymaster without a preceding secp256k1 proof frame', () => {
+    const canonicalPay: FrameSpec = {
+      mode: 'VERIFY',
+      target: 'canonicalPaymaster',
+      scope: 'payment',
+    }
+    const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
+    expect(simulate([ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(1)
+    expect(simulate([pq, ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(2)
+    expect(
+      simulate([PROOF, ONLY_VERIFY, canonicalPay]).mempool?.relayed,
+    ).toEqual(true)
+  })
+
+  it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {
+    const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
+    const valid = simulate([...Array<FrameSpec>(45).fill(pq), SELF_VERIFY])
+    expect(valid.invalid).toEqual(undefined)
+    const overCap = simulate([...Array<FrameSpec>(46).fill(pq), SELF_VERIFY])
+    expect(overCap.invalid).not.toEqual(undefined)
+    expect(overCap.invalid?.frame).toEqual(undefined)
   })
 })
 

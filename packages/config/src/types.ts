@@ -294,6 +294,9 @@ export interface BaseProject {
    *  contract in their discovery config. */
   ossificationHistory?: OssificationHistory
   auditCoverage?: ProjectAuditCoverage
+  /** Contracts relying on cryptography that is not post-quantum secure, for
+   *  projects reviewed in a `pq.json`. */
+  postQuantum?: ProjectPostQuantum
 
   /** For projects that ship each version as new contracts, with its own
    *  page. Built from `projects/versions.ts` when config builds. */
@@ -2905,3 +2908,38 @@ export const ProjectTvsConfigSchema = v.object({
   projectId: v.string(),
   tokens: v.array(TvsTokenSchema),
 })
+
+// #region post-quantum data
+
+/** Cryptography a contract can rely on that a quantum computer breaks. */
+export const POST_QUANTUM_PRIMITIVES = [
+  'ECDSA',
+  'BN254',
+  'BLS12-381',
+  'KZG',
+  'P-256',
+  'P-384',
+  'STARK curve',
+  'Ed25519',
+] as const
+export type PostQuantumPrimitive = (typeof POST_QUANTUM_PRIMITIVES)[number]
+
+export interface ProjectPostQuantum {
+  /** Empty once the project has migrated. */
+  contracts: ProjectPostQuantumContract[]
+  /** When the project entered the dashboard, if later than the default. */
+  sinceTimestamp?: UnixTime
+  /** When the last affected contract was replaced. */
+  migratedAt?: UnixTime
+}
+
+export interface ProjectPostQuantumContract {
+  address: ChainSpecificAddress
+  name: string
+  primitives: PostQuantumPrimitive[]
+  /** `upgradeable` is a proxy that some actor can upgrade in place. A Safe is
+   *  its own kind: its owners can always change it. */
+  kind: 'safe' | 'upgradeable' | 'notUpgradeable'
+}
+
+// #endregion

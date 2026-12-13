@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Badge } from '~/components/badge/Badge'
 import { Markdown } from '~/components/markdown/Markdown'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
-import { SectionHeading } from '../../components/SectionHeading'
+import { ArticleSectionHeading } from '../../components/ArticleSectionHeading'
 import { SourceLinks } from '../../components/SourceLinks'
 import {
   BUILDER_INTRO,
@@ -41,9 +40,9 @@ export function ExamplesAndBuilder() {
 
   return (
     <>
-      <section id="examples" className="mt-8 md:mt-12">
-        <SectionHeading title="Walkthroughs" />
-        <PrimaryCard className="flex flex-col gap-5">
+      <section id="examples" className="mt-12 scroll-mt-4 md:mt-16">
+        <ArticleSectionHeading title="Walkthroughs" />
+        <div className="flex flex-col gap-5">
           <Markdown
             ignoreGlossary
             className="text-paragraph-15 md:text-paragraph-16"
@@ -128,12 +127,12 @@ export function ExamplesAndBuilder() {
           </div>
 
           <SourceLinks sources={EXAMPLE_SOURCES} />
-        </PrimaryCard>
+        </div>
       </section>
 
-      <section id="builder" className="mt-8 scroll-mt-4 md:mt-12">
-        <SectionHeading title="Build your own" />
-        <PrimaryCard className="flex flex-col gap-5">
+      <section id="builder" className="mt-12 scroll-mt-4 md:mt-16">
+        <ArticleSectionHeading title="Build your own" />
+        <div className="flex flex-col gap-5">
           <Markdown
             ignoreGlossary
             className="text-paragraph-15 md:text-paragraph-16"
@@ -145,7 +144,7 @@ export function ExamplesAndBuilder() {
             examples={EXAMPLES}
             initialId={builderSeed.id}
           />
-        </PrimaryCard>
+        </div>
       </section>
     </>
   )

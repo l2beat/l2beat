@@ -30,12 +30,15 @@ interface Props<T extends { timestamp: number }> {
   data: T[] | undefined
   milestones: Milestone[]
   isPlaceholderData: boolean
+  /** A marker with one linked milestone opens its link on click. */
+  clickable?: boolean
 }
 
 export function ChartMilestones<T extends { timestamp: number }>({
   data,
   milestones,
   isPlaceholderData,
+  clickable,
 }: Props<T>) {
   const ref = useRef<HTMLDivElement>(null)
   // A ResizeObserver reports after layout. Reading the width in an effect
@@ -64,6 +67,7 @@ export function ChartMilestones<T extends { timestamp: number }>({
             left={x * width - 10}
             milestonesAtPoint={data.milestones}
             allMilestones={milestones}
+            clickable={clickable}
           />
         )
       })}
@@ -75,10 +79,12 @@ function ChartMilestone({
   left,
   milestonesAtPoint,
   allMilestones,
+  clickable,
 }: {
   left: number
   milestonesAtPoint: Milestone[]
   allMilestones: Milestone[]
+  clickable?: boolean
 }) {
   const canHover = useCanHover()
   const triggerMilestone = milestonesAtPoint[0]
@@ -100,12 +106,30 @@ function ChartMilestone({
   )
   // A tooltip needs hover, so touch gets the drawer at any width.
   if (canHover !== false) {
+    // On touch the marker opens the drawer, which has the link.
+    const href =
+      clickable && milestonesAtPoint.length === 1
+        ? triggerMilestone.url
+        : undefined
     return (
       <Tooltip delayDuration={0} disableHoverableContent={false}>
         <TooltipTrigger asChild>
-          <div className={cn(common, 'cursor-pointer')} style={{ left }}>
-            <MilestoneMarker milestones={milestonesAtPoint} />
-          </div>
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={triggerMilestone.title}
+              className={cn(common, 'cursor-pointer')}
+              style={{ left }}
+            >
+              <MilestoneMarker milestones={milestonesAtPoint} />
+            </a>
+          ) : (
+            <div className={cn(common, 'cursor-pointer')} style={{ left }}>
+              <MilestoneMarker milestones={milestonesAtPoint} />
+            </div>
+          )}
         </TooltipTrigger>
         <TooltipContent side="bottom">
           <MilestoneTooltipContent milestones={milestonesAtPoint} />

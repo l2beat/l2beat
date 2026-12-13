@@ -37,16 +37,16 @@ export function splitChunks(bytes: Uint8Array, size: number): Uint8Array[] {
   )
 }
 
-/** Cut a byte field into consecutive 16-byte digests (`splitDigests`). */
+/** Cut a byte field into consecutive 18-byte digests (`splitDigests`). */
 export function splitDigests(bytes: Uint8Array): Uint8Array[] {
   return splitChunks(bytes, N)
 }
 
 /**
  * One of the three layers of the hypertree (`Layer`), counted from the bottom.
- * - bottom: 2^18 trees of height 8, whose one-time keys sign FORS public keys.
- * - middle: 2^10 trees of height 8, whose keys sign roots of bottom trees.
- * - top: one tree of height 10, whose keys sign roots of middle trees.
+ * - bottom: 2^23 trees of height 5 (32 leaves), whose one-time keys sign FORS public keys.
+ * - middle: 2^18 trees of height 5 (32 leaves), whose keys sign roots of bottom trees.
+ * - top: one tree of height 18 (262,144 leaves), whose keys sign roots of middle trees.
  */
 export type Layer = 'bottom' | 'middle' | 'top'
 
@@ -80,9 +80,10 @@ export interface OtsKey {
 }
 
 /**
- * `K_l(idx)` (`OtsKey.ofIndex`): the key of a layer on the way from index
- * `idx` up to the root. Bottom: tree `idx >> 8`, leaf `idx mod 2^8`. Middle:
- * tree `idx >> 16`, leaf `(idx >> 8) mod 2^8`. Top: tree 0, leaf `idx >> 16`.
+ * `position(idx, layer)` in `formal/Scheme/Spec.lean`: the key of a layer on
+ * the way from 28-bit index `idx` up to the root. Bottom: tree `idx >> 5`,
+ * leaf `idx mod 32`. Middle: tree `idx >> 10`, leaf `(idx >> 5) mod 32`. Top:
+ * tree 0, leaf `idx >> 10`.
  */
 export function otsKeyOfIndex(layer: Layer, idx: number): OtsKey {
   const below = layerBelow(layer)

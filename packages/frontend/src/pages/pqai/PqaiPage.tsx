@@ -1,9 +1,12 @@
+import type { DehydratedState } from '@tanstack/react-query'
+import { HydrationBoundary } from '@tanstack/react-query'
 import { MainPageHeader } from '~/components/MainPageHeader'
 import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
-import type { PageCensus } from './census/getCensus'
-import type { ExposureSnapshot } from './census/types'
-import { CensusSection } from './components/CensusSection'
+import type { PostQuantumPageData } from '~/server/features/post-quantum/getPostQuantumPageData'
+import type { ChartRange } from '~/utils/range/range'
+import type { CensusSnapshot } from './census/types'
+import { ArticleCard, ArticleHeader } from './components/Article'
 import { GuidanceSection } from './components/GuidanceSection'
 import { Hero } from './components/Hero'
 import { ProjectPreviewsProvider } from './components/InlineProse'
@@ -12,38 +15,67 @@ import { NewStackSection } from './components/NewStackSection'
 import { ThreatMapSection } from './components/ThreatMapSection'
 import { TrackerSection } from './components/TrackerSection'
 import type { InternalProjectPreview } from './content/projectLinks'
-import { PAGE_SURFACE, READING_COLUMN } from './layout'
+import { PQAI_TOC } from './content/prose'
+import { TRACKER_UPDATED_AT } from './content/tracker'
+import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
+import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
+import { formatEventDate } from './format'
 
 interface Props extends AppLayoutProps {
-  census: PageCensus
-  exposure: ExposureSnapshot
+  census: CensusSnapshot
+  dashboard: PostQuantumPageData
+  tvsChartRange: ChartRange
+  queryState: DehydratedState
   projectPreviews: Record<string, InternalProjectPreview>
 }
 
+/**
+ * The dashboard spans the page, as the other dashboards do. The article under
+ * it is laid out as a publication: one card, its text in the reading column.
+ */
 export function PqaiPage({
   census,
-  exposure,
+  dashboard,
+  tvsChartRange,
+  queryState,
   projectPreviews,
   ...props
 }: Props) {
   return (
     <AppLayout {...props}>
-      <SideNavLayout>
-        <div className={READING_COLUMN}>
-          <MainPageHeader>PQAI</MainPageHeader>
-          <ProjectPreviewsProvider previews={projectPreviews}>
-            <main className={PAGE_SURFACE}>
-              <Hero census={census} />
-              <ThreatMapSection />
-              <GuidanceSection census={census} />
-              <NewStackSection />
-              <TrackerSection />
-              <CensusSection census={census} exposure={exposure} />
-              <MethodologySection />
-            </main>
-          </ProjectPreviewsProvider>
-        </div>
-      </SideNavLayout>
+      <HydrationBoundary state={queryState}>
+        <SideNavLayout>
+          <main>
+            <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
+              PQAI
+            </MainPageHeader>
+            <PostQuantumDashboard
+              data={dashboard}
+              census={census}
+              tvsChartRange={tvsChartRange}
+            />
+            <ProjectPreviewsProvider previews={projectPreviews}>
+              <ArticleCard
+                className="max-md:border-divider max-md:border-t md:mt-6"
+                header={
+                  <ArticleHeader
+                    meta={`Guide • Updated ${formatEventDate(TRACKER_UPDATED_AT)}`}
+                    title="Moving Ethereum off elliptic curves"
+                    toc={PQAI_TOC}
+                  />
+                }
+              >
+                <Hero census={census} />
+                <ThreatMapSection />
+                <GuidanceSection summary={dashboard.summary} />
+                <NewStackSection />
+                <TrackerSection />
+                <MethodologySection />
+              </ArticleCard>
+            </ProjectPreviewsProvider>
+          </main>
+        </SideNavLayout>
+      </HydrationBoundary>
     </AppLayout>
   )
 }

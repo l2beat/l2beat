@@ -1,3 +1,4 @@
+import type { InMemoryCache } from '@l2beat/shared-pure'
 import express from 'express'
 import {
   serveMarkdown,
@@ -18,7 +19,11 @@ import {
 } from './leansphincs/getLeanSphincsData'
 import { getLeanSphincsMarkdown } from './leansphincs/getLeanSphincsMarkdown'
 
-export function createPqaiRouter(manifest: Manifest, render: RenderFunction) {
+export function createPqaiRouter(
+  manifest: Manifest,
+  render: RenderFunction,
+  cache: InMemoryCache,
+) {
   const router = express.Router()
   const getMarkdown = () => getPqaiMarkdown()
 
@@ -28,7 +33,7 @@ export function createPqaiRouter(manifest: Manifest, render: RenderFunction) {
     '/pqai',
     serveMarkdownIfPreferred(getMarkdown),
     async (req, res) => {
-      const data = await getPqaiData(manifest, req.originalUrl)
+      const data = await getPqaiData(manifest, cache, req.originalUrl)
       const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     },

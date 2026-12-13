@@ -7,16 +7,30 @@ interface Props {
   /** Names the two charts for screen readers, in the order of `charts`. */
   labels?: [string, string]
   className?: string
+  value?: 'tvs' | 'activity'
+  onValueChange?: (value: 'tvs' | 'activity') => void
 }
 
 export function ChartTabs({
   charts,
   labels = ['Value secured chart', 'Activity chart'],
   className,
+  value,
+  onValueChange,
 }: Props) {
   return (
     <PrimaryCard className={cn(className, 'pb-1')}>
-      <Tabs.Root defaultValue="tvs">
+      <Tabs.Root
+        defaultValue="tvs"
+        value={value}
+        onValueChange={
+          onValueChange
+            ? (next) => {
+                if (next === 'tvs' || next === 'activity') onValueChange(next)
+              }
+            : undefined
+        }
+      >
         <Tabs.Content value="tvs">{charts[0]}</Tabs.Content>
         <Tabs.Content value="activity">{charts[1]}</Tabs.Content>
         <Tabs.List className="flex gap-1.5">

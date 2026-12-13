@@ -160,27 +160,14 @@ async function main() {
   const sinceIso = `${updatedAt}T00:00:00Z`
 
   const census = JSON.parse(read('src/pages/pqai/census/census.json'))
-  const exposure = JSON.parse(read('src/pages/pqai/census/exposure.json'))
   const costs = JSON.parse(read('src/pages/pqai/costs/costs.json'))
-
-  const unassessed = census.topContracts.filter(
-    (c: { key: { holders: string[] } }) => c.key.holders.length === 0,
-  ).length
-  const unknownUpgrade = census.topContracts.filter(
-    (c: { upgradeability: { upgradeable?: boolean } }) =>
-      c.upgradeability.upgradeable === undefined,
-  ).length
 
   console.log('1. Local snapshots & dates')
   console.log(
     `  tracker.ts    updated ${updatedAt} (${daysBetween(updatedAt, today)}d ago)`,
   )
   console.log(
-    `  census.json   generated ${census.generatedAt} (${census.daily.length}/${census.coverage.targetDays}d, complete=${census.coverage.complete}, unassessed=${unassessed}, unknownUpgrade=${unknownUpgrade})`,
-  )
-  const exposureAge = daysBetween(exposure.measuredAt, today)
-  console.log(
-    `  exposure.json measured ${exposure.measuredAt} (${exposureAge}d ago${exposureAge > 30 ? ', DUE FOR MONTHLY REFRESH' : ''})`,
+    `  census.json   generated ${census.generatedAt} (${census.daily.length}/${census.coverage.targetDays}d, complete=${census.coverage.complete})`,
   )
   console.log(
     `  costs.json    measured ${costs.measuredAt} (block ${costs.block})`,
@@ -204,10 +191,10 @@ async function main() {
     'EIP-8141 SPEC_COMMIT',
   )
   const sphincsSources = read('src/pages/pqai/leansphincs/content/sources.ts')
-  const sphincsLeanVmSha = extract(
+  const sphincsSha = extract(
     sphincsSources,
-    /LEANVM_COMMIT\s*=\s*'([0-9a-f]{40})'/,
-    'LEANVM_COMMIT',
+    /LEAN_SPHINCS_COMMIT\s*=\s*'([0-9a-f]{40})'/,
+    'LEAN_SPHINCS_COMMIT',
   )
   const costsSrc = read('scripts/pq-costs/costs.ts')
   const costsEip8141Sha = extract(
@@ -215,10 +202,10 @@ async function main() {
     /EIP-8141 at ethereum\/EIPs ([0-9a-f]{40})/,
     'costs.ts EIP-8141 commit',
   )
-  const costsLeanVmSha = extract(
+  const costsSphincsSha = extract(
     costsSrc,
-    /leanEthereum\/leanVM at ([0-9a-f]{40})/,
-    'costs.ts leanVM commit',
+    /ethereum\/lean-sphincs at ([0-9a-f]{40})/,
+    'costs.ts lean-sphincs commit',
   )
   const sepoliaSha = extract(
     costsSrc,
@@ -233,35 +220,35 @@ async function main() {
       : `  CHECK costs.ts EIP-8141 pin ${costsEip8141Sha.slice(0, 10)} differs from eip8141.ts ${eip8141Sha.slice(0, 10)}: update its constants and rerun it`,
   )
   await checkPin(
-    'leanVM lean_sphincs crate',
-    'leanEthereum/leanVM',
-    sphincsLeanVmSha,
-    'crates/lean_sphincs',
+    'lean-sphincs formal/Scheme/Spec.lean',
+    'ethereum/lean-sphincs',
+    sphincsSha,
+    'formal/Scheme/Spec.lean',
   )
   await checkPin(
-    'leanVM formal/lean_sphincs',
-    'leanEthereum/leanVM',
-    sphincsLeanVmSha,
-    'formal/lean_sphincs',
+    'lean-sphincs formal/Statements',
+    'ethereum/lean-sphincs',
+    sphincsSha,
+    'formal/Statements',
   )
   await checkPin(
-    'leanVM formal/Statement/LeanSphincs.lean',
-    'leanEthereum/leanVM',
-    sphincsLeanVmSha,
-    'formal/Statement/LeanSphincs.lean',
+    'lean-sphincs scripts/scheme.py',
+    'ethereum/lean-sphincs',
+    sphincsSha,
+    'scripts/scheme.py',
   )
   await checkPin(
-    'leanVM doc/lean_sphincs',
-    'leanEthereum/leanVM',
-    sphincsLeanVmSha,
-    'doc/lean_sphincs',
+    'lean-sphincs evm/gas.json',
+    'ethereum/lean-sphincs',
+    sphincsSha,
+    'evm/gas.json',
   )
-  if (costsLeanVmSha !== sphincsLeanVmSha) {
+  if (costsSphincsSha !== sphincsSha) {
     await checkPin(
-      'costs.ts leanVM pin',
-      'leanEthereum/leanVM',
-      costsLeanVmSha,
-      'crates/lean_sphincs/src/lib.rs',
+      'costs.ts lean-sphincs pin',
+      'ethereum/lean-sphincs',
+      costsSphincsSha,
+      'formal/Scheme/Spec.lean',
     )
   }
   await checkPin(

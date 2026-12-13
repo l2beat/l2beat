@@ -4,16 +4,16 @@ import {
   DIGEST_CALLS,
   FORS_HEIGHT,
   FORS_TREES,
+  FRAMED_LEN,
   HEIGHT,
   LAYERS,
-  MESSAGE_LEN,
   N,
   PREFIX_LEN,
   permutations,
   V,
 } from './crypto/constants'
 
-/** The permutations of one verification, grouped as `VERIFY_PERMUTATIONS` counts them. */
+/** The 829 permutations of one valid verification, grouped as `VERIFY_PERMUTATIONS` counts them. */
 export const VERIFY_COST: {
   label: string
   detail: string
@@ -21,13 +21,12 @@ export const VERIFY_COST: {
 }[] = [
   {
     label: 'Digest',
-    detail: '2 calls of 84 bytes',
-    permutations:
-      DIGEST_CALLS * permutations(3 * N + MESSAGE_LEN + COUNTER_LEN),
+    detail: '1 call of 132 bytes',
+    permutations: DIGEST_CALLS * permutations(3 * N + FRAMED_LEN),
   },
   {
     label: 'FORS trees',
-    detail: '24 leaves and 240 nodes',
+    detail: '16 leaves and 160 nodes',
     permutations:
       FORS_TREES *
       (permutations(PREFIX_LEN + N) +
@@ -35,27 +34,27 @@ export const VERIFY_COST: {
   },
   {
     label: 'FORS public key',
-    detail: '432 bytes',
+    detail: '1 call of 328 bytes',
     permutations: permutations(PREFIX_LEN + FORS_TREES * N),
   },
   {
     label: 'Encodings',
-    detail: '1 per layer',
+    detail: '1 call of 62 bytes per layer',
     permutations: LAYERS * permutations(PREFIX_LEN + N + COUNTER_LEN),
   },
   {
     label: 'Chain steps',
-    detail: '64 per layer',
-    permutations: LAYERS * CHAIN_HASHES,
+    detail: '200 steps per layer',
+    permutations: LAYERS * CHAIN_HASHES * permutations(PREFIX_LEN + N),
   },
   {
     label: 'One-time key leaves',
-    detail: '1,072 bytes, 1 per layer',
+    detail: '688 bytes, 1 per layer',
     permutations: LAYERS * permutations(PREFIX_LEN + V * N),
   },
   {
     label: 'Hypertree paths',
-    detail: '8, 8 and 10 nodes',
+    detail: '5, 5 and 18 nodes',
     permutations: HEIGHT * permutations(PREFIX_LEN + 2 * N),
   },
 ]

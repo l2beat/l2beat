@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cn } from '~/utils/cn'
 import { InlineMarkdown } from '../../../components/DataTable'
+import { N } from '../../crypto/constants'
 import { pathSiblings } from '../../examples'
 import { useWidth, WidgetFrame } from './ui'
 
@@ -39,7 +40,7 @@ export function MerklePath() {
         <svg
           width={width}
           height={y(0) + RADIUS + 4}
-          role="img"
+          role="group"
           aria-label={`Merkle tree of ${LEAVES} leaves with the path of leaf ${leaf}`}
         >
           {nodes
@@ -118,13 +119,13 @@ export function MerklePath() {
       </ul>
       <p className="text-paragraph-14 md:text-paragraph-15">
         For leaf {leaf}, the signature carries {HEIGHT} sibling hashes (
-        {HEIGHT * 16} bytes), and the verifier runs {HEIGHT} hashes to reach
-        root R. Counting nodes from 0 at each height{' '}
+        {HEIGHT * N} bytes), and the verifier runs {HEIGHT} hashes to reach root
+        R. Counting nodes from 0 at each height{' '}
         <InlineMarkdown>$z$</InlineMarkdown>, the sibling is node{' '}
         <InlineMarkdown>{`$\\lfloor ${leaf} / 2^z \\rfloor \\oplus 1$`}</InlineMarkdown>
         : nodes {pathSiblings(leaf, HEIGHT).join(', ')} from the bottom up.
-        leanSPHINCS’s real trees have heights 8 and 10, so their paths carry 8
-        and 10 siblings.
+        leanSPHINCS’s real trees have heights 5 and 18 (plus 10 in FORS), so
+        their paths carry 5, 10, or 18 siblings.
       </p>
     </WidgetFrame>
   )

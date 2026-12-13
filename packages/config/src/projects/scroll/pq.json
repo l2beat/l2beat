@@ -1,0 +1,21 @@
+{
+  "exclude": ["eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d"],
+  "include": [
+    {
+      "address": "scr:0x1FF1fc1BB4d1f081f6E0a7E7E3240F3ECC5B236f",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "scr:0xbdA143d49da40C2cDA27c40edfBbe8A0D4AE0cBc",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "scr:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761",
+      "primitives": ["ECDSA"]
+    },
+    {
+      "address": "scr:0xEfc9D1096fb65c832207E5e7F13C2D1102244dbe",
+      "primitives": ["ECDSA"]
+    }
+  ]
+}

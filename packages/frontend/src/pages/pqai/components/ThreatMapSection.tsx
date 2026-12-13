@@ -1,21 +1,20 @@
 import { Badge } from '~/components/badge/Badge'
-import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { cn } from '~/utils/cn'
 import { THREAT_MAP, type ThreatTier } from '../content/prose'
+import { ArticleSectionHeading } from './ArticleSectionHeading'
 import { InlineProse } from './InlineProse'
-import { SectionHeading } from './SectionHeading'
 
 const TIER_STYLE: Record<
   ThreatTier,
-  { badge: 'error' | 'warning' | 'green'; border?: string; accent: string }
+  { badge?: 'error' | 'green'; badgeClass?: string; accent: string }
 > = {
   classical: {
     badge: 'error',
-    border: 'border border-negative',
+    badgeClass: 'border border-negative',
     accent: 'border-negative',
   },
   quantum: {
-    badge: 'warning',
+    badgeClass: 'border border-icon-warning bg-icon-warning/20 text-warning',
     accent: 'border-icon-warning',
   },
   safe: {
@@ -26,18 +25,22 @@ const TIER_STYLE: Record<
 
 export function ThreatMapSection() {
   return (
-    <section id="what-breaks" className="mt-8 md:mt-12">
-      <SectionHeading
+    <section id="what-breaks" className="mt-12 scroll-mt-4 md:mt-16">
+      <ArticleSectionHeading
         title="What breaks, and what survives"
         description="Not all cryptography carries the same attack surface. Pairing-based BN254 already carries a classical security warning, elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, and hash-based primitives minimize assumptions."
       />
-      <PrimaryCard className="divide-y divide-divider p-0 md:p-0">
+      <div className="divide-y divide-divider overflow-hidden rounded-lg border border-divider">
         {THREAT_MAP.map((row) => {
           const style = TIER_STYLE[row.tier]
           return (
             <div
               key={row.primitive}
-              className={cn('border-l-4 p-4 md:px-6 md:py-5', style.accent)}
+              id={row.id}
+              className={cn(
+                'scroll-mt-4 border-l-4 p-4 target:bg-surface-secondary md:px-6 md:py-5',
+                style.accent,
+              )}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-semibold text-label-value-16 md:text-label-value-18">
@@ -46,7 +49,7 @@ export function ThreatMapSection() {
                 <Badge
                   type={style.badge}
                   padding="regular"
-                  className={cn('uppercase', style.border)}
+                  className={cn('uppercase', style.badgeClass)}
                 >
                   {row.statusLabel}
                 </Badge>
@@ -75,7 +78,7 @@ export function ThreatMapSection() {
             </div>
           )
         })}
-      </PrimaryCard>
+      </div>
     </section>
   )
 }
