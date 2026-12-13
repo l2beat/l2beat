@@ -125,11 +125,11 @@ const columns = [
   }),
   columnHelper.accessor('tier', {
     id: 'contracts',
-    header: 'Contracts',
+    header: 'Contract migration',
     sortDescFirst: true,
     meta: {
       tooltip:
-        'Remaining non-signer contract work grouped by action required (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade mechanisms.',
+        'Migration action required across affected non-signer contracts (user migration, unreviewed, or protocol upgrade). Hover any item for the exact contracts and upgrade paths.',
     },
     cell: (ctx) => (
       <PostQuantumContractsBreakdownCell entry={ctx.row.original} />

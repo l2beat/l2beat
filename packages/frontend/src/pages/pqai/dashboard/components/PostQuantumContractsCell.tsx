@@ -25,7 +25,7 @@ function formatInlineLabel(kind: NonSignerKind, displayCount: number): string {
   if (kind === 'unknown') {
     return `${displayCount} unreviewed`
   }
-  return `${displayCount} ${displayCount === 1 ? 'upgrade' : 'upgrades'}`
+  return `${displayCount} ${displayCount === 1 ? 'protocol upgrade' : 'protocol upgrades'}`
 }
 
 function ContractBucketTrigger({
@@ -38,16 +38,12 @@ function ContractBucketTrigger({
   inline?: boolean
 }) {
   const label = POST_QUANTUM_KIND_LABELS[kind]
-  const showMechanisms =
+  const hasGroupedMechanisms =
     kind === 'protocolUpgrade' &&
     group.mechanismCount !== undefined &&
     group.mechanismCount > 0 &&
     group.mechanismCount < group.count
 
-  const displayCount =
-    showMechanisms && group.mechanismCount !== undefined
-      ? group.mechanismCount
-      : group.count
   const items =
     group.details && group.details.length > 0 ? group.details : group.names
   const totalForMore =
@@ -66,21 +62,16 @@ function ContractBucketTrigger({
         />
         <span className="underline decoration-divider decoration-dotted underline-offset-4">
           {inline && kind !== 'signerMigration'
-            ? formatInlineLabel(kind, displayCount)
-            : displayCount}
+            ? formatInlineLabel(kind, group.count)
+            : group.count}
         </span>
-        {showMechanisms && (
-          <span className="text-label-value-12 text-secondary">
-            ({group.count})
-          </span>
-        )}
         {!inline && <span className="sr-only"> {label}</span>}
       </TooltipTrigger>
       <TooltipContent className="max-w-[340px]">
         <div className="font-bold">
           {label}
-          {showMechanisms
-            ? `: ${group.mechanismCount} ${group.mechanismCount === 1 ? 'mechanism' : 'mechanisms'} covering ${group.count} contracts`
+          {hasGroupedMechanisms
+            ? `: ${group.count} contracts (${group.mechanismCount} ${group.mechanismCount === 1 ? 'upgrade path' : 'upgrade paths'})`
             : ` (${group.count})`}
         </div>
         <ul className="mt-1 list-disc space-y-0.5 pl-4 text-paragraph-12">

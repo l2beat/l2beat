@@ -17,8 +17,7 @@ function getContractsSortValue(entry: PostQuantumEntry): number {
       : entry.tier === 'unknown'
         ? entry.unknown.count
         : entry.tier === 'protocolUpgrade'
-          ? (entry.protocolUpgrade.mechanismCount ??
-            entry.protocolUpgrade.count)
+          ? entry.protocolUpgrade.count
           : 0
   return rank * 1_000_000 + primaryCount
 }
