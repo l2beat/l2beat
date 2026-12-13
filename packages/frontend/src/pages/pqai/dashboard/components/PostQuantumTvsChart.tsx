@@ -1,5 +1,5 @@
 import { formatCurrency } from '@l2beat/shared-pure'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { ChartCardHeader } from '~/components/chart/ChartCardHeader'
 import { ChartContainer } from '~/components/core/chart/ChartContainer'
@@ -58,10 +58,10 @@ export function PostQuantumTvsChart({
   const trpc = useTRPC()
   const [scope, setScope] = useState<Scope>('all')
   const { data, isLoading, isPlaceholderData } = useQuery(
-    trpc.tvs.postQuantumChart.queryOptions(
-      { range, category: scope === 'all' ? undefined : scope },
-      { placeholderData: keepPreviousData },
-    ),
+    trpc.tvs.postQuantumChart.queryOptions({
+      range,
+      category: scope === 'all' ? undefined : scope,
+    }),
   )
 
   const series = useMemo(
