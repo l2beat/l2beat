@@ -8,6 +8,7 @@ import {
   STATEMENTS_CORRECTNESS,
   STATEMENTS_COSTS,
   STATEMENTS_SECURITY,
+  STATEMENTS_SEED_RECOVERY,
 } from './sources'
 import type { Level } from './types'
 
@@ -40,15 +41,19 @@ export const LEVEL_7: Level = {
           '`multiUserUnforgeabilityStandardUsers`, `multiUserUnforgeabilityAutomatedUsers`',
         ],
         [
-          'Honest-signature correctness: even for a seed and message chosen by an adversary after $q$ permutation calls, honest signing returns a verifying signature except with probability at most $q^2 / 2^{436}$ (the chance a search hits $2^{32}$ attempts).',
+          'Honest-signature correctness: even for a seed and message chosen by an adversary after $q \\ge 1$ permutation calls, honest signing returns a verifying signature except with probability at most $q^2 / 2^{436}$ (the chance a search hits $2^{32}$ attempts).',
           '`correctness`',
+        ],
+        [
+          'Seed-recovery resistance under chosen-message attacks: in `{direct, signer, verifier}` mode with no separate signing cap, recovering any 32-byte seed that re-derives `pk` with work $q \\ge 1$ succeeds with probability at most $q \\cdot 2^{-236}$.',
+          '`seedRecoveryStandardUsers`, `seedRecoveryAutomatedUsers`',
         ],
         [
           'Worst-case key generation and verification costs: at most 565,258 (standard) or 144,703,488 (automated) permutation calls for keygen, and at most 829 calls for verification.',
           '`fixedCostsStandardUsers`, `fixedCostsAutomatedUsers`',
         ],
         [
-          'Adversarial signing cost: for a message chosen after $q$ calls, signing finishes within 289,468 (standard) or 297,222 (automated) permutation calls except with probability $(q + 1) \\cdot 2^{-144}$.',
+          'Adversarial signing cost: for a message chosen after at most $q$ calls and at most 340,000 (standard) or 32,610,000 (automated) prior signatures, signing finishes within 289,468 (standard) or 297,222 (automated) permutation calls except with probability $(q + 1) \\cdot 2^{-144}$.',
           '`signingCostStandardUsers`, `signingCostAutomatedUsers`',
         ],
         [
@@ -65,7 +70,7 @@ export const LEVEL_7: Level = {
     },
     {
       kind: 'prose',
-      text: 'The multi-user theorems prove `143 − k` bits for up to $2^k$ users in `{direct, keygen, signer, verifier}` mode. As `formal/SECURITYMODEL.md` explains, that `k`-bit loss is a generic hybrid bound rather than a tight direct multi-user proof (for example, $2^{30}$ users leaves 113 proved bits), and a tighter direct multi-user proof in the RPM is still work in progress.',
+      text: 'At the EIP-8141 pinned commit (`e03316dff0`), the multi-user theorems prove `143 − k` bits for up to $2^k$ users in `{direct, keygen, signer, verifier}` mode. As `formal/SECURITYMODEL.md` explains, that `k`-bit loss is a generic hybrid bound (for example, $2^{30}$ users leaves 113 proved bits). On December 11, follow-up commit [`5790aba116`](https://github.com/ethereum/lean-sphincs/commit/5790aba116) (PR #74) added tighter direct multi-user theorems on the same frozen scheme without changing any parameter or signature byte.',
     },
     { kind: 'heading', text: 'What is assumed, or not proved' },
     {
@@ -85,8 +90,8 @@ export const LEVEL_7: Level = {
           'Classical adversaries only. No theorem yet covers an attacker who queries the permutation in quantum superposition (QROM / QRPM).',
         ],
         [
-          'Tight multi-user and mixed-profile proofs',
-          'The current multi-user theorem loses $k$ bits for $2^k$ users and assumes all users share one profile. `SECURITYMODEL.md` sketches how mixed standard and automated users compose with 1 bit of loss, but that composition lemma is not formalized yet.',
+          'Multi-user pin lag and mixed-profile composition',
+          'At the pinned commit `e03316dff0`, the multi-user theorem loses $k$ bits for $2^k$ users (tighter direct multi-user theorems landed later in PR #74) and assumes all users share one profile. `SECURITYMODEL.md` sketches how mixed standard and automated users compose with 1 bit of loss, but that composition lemma is not formalized yet.',
         ],
         [
           'More than 340K / 32.6M signatures',
@@ -116,6 +121,7 @@ export const LEVEL_7: Level = {
         SECURITY_MODEL,
         AUDIT_SCOPE,
         STATEMENTS_SECURITY,
+        STATEMENTS_SEED_RECOVERY,
         STATEMENTS_CORRECTNESS,
         STATEMENTS_COSTS,
         EVM_VERIFIER,

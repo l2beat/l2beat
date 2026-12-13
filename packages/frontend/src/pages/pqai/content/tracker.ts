@@ -96,13 +96,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on Keccak-256. Because it uses no elliptic curves, its security relies only on Keccak. EIP-8141 pins the ethereum/lean-sphincs specification with 5,646-byte signatures and 36-byte public keys (compared to 65 bytes for secp256k1 today), verified natively for 21,200 gas.',
     latest:
-      'On December 11, PR #12912 merged into EIP-8141 to freeze LEANSPHINCS_VERIFIER on ethereum/lean-sphincs (5,646-byte signatures, 36-byte public keys, 21,200 verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final leanVM bindings-v0.23.0 release. The ethereum/lean-sphincs repo also added tighter multi-user SUF-CMA Lean 4 proofs (143 minus k bits for up to 2^k users), seed-recovery resistance, and its audit scope, with an 82,952 exact worst-case internal EVM gas bound verified across 36 passing local Foundry tests and a 390,040-gas Glamsterdam calldata floor.',
+      'On December 11, PR #12912 merged into EIP-8141 to freeze LEANSPHINCS_VERIFIER on ethereum/lean-sphincs at commit e03316dff0 (5,646-byte signatures, 36-byte public keys, 21,200 verification gas, and key limits of 340,000 standard or 32,610,000 automated signatures) alongside the final leanVM bindings-v0.23.0 release. The pinned commit includes Lean 4 multi-user SUF-CMA proofs (143 minus k bits for up to 2^k users), 236-bit seed-recovery resistance, and an 82,952 exact worst-case internal EVM gas bound verified across 36 passing local Foundry tests alongside a 390,040-gas Glamsterdam calldata floor. Follow-up PR #74 (commit 5790aba, December 11) added tighter direct multi-user proofs on the same frozen scheme.',
     sources: [
       pr(12714),
       pr(12912),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/ed97c8c',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5',
       },
       {
         label: 'leanVM bindings-v0.23.0',

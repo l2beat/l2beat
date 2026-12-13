@@ -69,6 +69,11 @@ export const STATEMENTS_CORRECTNESS = repoFile(
   'Correctness theorem (Statements/Correctness.lean)',
 )
 
+export const STATEMENTS_SEED_RECOVERY = repoFile(
+  'formal/Statements/SeedRecovery.lean',
+  'Seed-recovery theorems (Statements/SeedRecovery.lean)',
+)
+
 export const FIPS_205: Source = {
   label: 'FIPS 205 (SLH-DSA)',
   href: 'https://doi.org/10.6028/NIST.FIPS.205',

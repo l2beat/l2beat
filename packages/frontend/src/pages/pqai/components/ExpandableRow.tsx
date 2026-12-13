@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import { type MouseEvent, type ReactNode, useId, useState } from 'react'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 
 /**
- * A row that opens to its details, with a toggle at its end. Native <details>,
- * so it works before hydration and without JavaScript.
+ * A row that opens to its details, with a dedicated toggle button at its end
+ * so links inside the summary are never nested inside an interactive element.
  */
 export function ExpandableRow({
   summary,
@@ -18,9 +18,25 @@ export function ExpandableRow({
   className: string
   detailsClassName?: string
 }) {
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+
+  const handleRowClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.closest('a, button')) {
+      return
+    }
+    if (window.getSelection()?.toString()) {
+      return
+    }
+    setOpen((prev) => !prev)
+  }
+
   return (
-    <details className="group border-divider border-b last:border-b-0">
-      <summary className="group/summary flex cursor-pointer list-none items-center gap-3 py-3 marker:hidden md:gap-4 [&::-webkit-details-marker]:hidden">
+    <div className="border-divider border-b last:border-b-0">
+      <div
+        onClick={handleRowClick}
+        className="group/summary flex cursor-pointer items-center gap-3 py-3 md:gap-4"
+      >
         <div
           className={cn(
             'grid min-w-0 flex-1 items-center gap-x-4 gap-y-1',
@@ -31,15 +47,32 @@ export function ExpandableRow({
         </div>
         {/* Sticky so it stays in view when a list scrolls sideways. */}
         <span className="sticky right-0 shrink-0 bg-surface-primary">
-          <span className="flex size-7 items-center justify-center rounded-md bg-surface-secondary transition-colors group-hover/summary:bg-surface-tertiary">
-            <ChevronIcon className="size-3 fill-primary transition-transform group-open:rotate-180" />
-          </span>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            aria-label={open ? 'Collapse details' : 'Expand details'}
+            onClick={() => setOpen((prev) => !prev)}
+            className="flex size-7 cursor-pointer items-center justify-center rounded-md bg-surface-secondary transition-colors hover:bg-surface-tertiary group-hover/summary:bg-surface-tertiary"
+          >
+            <ChevronIcon
+              className={cn(
+                'size-3 fill-primary transition-transform',
+                open && 'rotate-180',
+              )}
+            />
+          </button>
         </span>
-      </summary>
-      <div className={cn('space-y-2 pb-4 text-paragraph-15', detailsClassName)}>
-        {children}
       </div>
-    </details>
+      {open && (
+        <div
+          id={panelId}
+          className={cn('space-y-2 pb-4 text-paragraph-15', detailsClassName)}
+        >
+          {children}
+        </div>
+      )}
+    </div>
   )
 }
 

@@ -25,7 +25,7 @@ export const LEVEL_2: Level = {
     },
     {
       kind: 'prose',
-      text: 'Now one chain signs a 4-bit digit `d` from `0` to `15`. To sign `d = 9`, the signer reveals position `9`, and the verifier hashes it `15 − 9 = 6` more times to check whether it lands on position `15`. leanSPHINCS signs 18-byte (144-bit) values by splitting them into **36 digits** of 4 bits each, using just **36 chains** (648 bytes per one-time signature).',
+      text: 'Now one chain signs a 4-bit digit `d` from `0` to `15`. To sign `d = 9`, the signer reveals position `9`, and the verifier hashes it `15 − 9 = 6` more times to check whether it lands on position `15`. leanSPHINCS signs 18-byte (144-bit) values by splitting them into **36 digits** of 4 bits each, using just **36 chains** (648 bytes of chain values plus the 4-byte counter, 652 bytes per one-time signature).',
     },
     { kind: 'widget', widget: 'singleChain' },
     {

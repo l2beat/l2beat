@@ -131,7 +131,7 @@ export function CounterSearch() {
         </label>
         <div className="flex gap-1.5">
           <Pill
-            selected
+            variant="primary"
             disabled={running || !!search.found}
             onClick={() => start(text)}
             className="h-9 px-3"

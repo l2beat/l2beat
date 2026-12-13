@@ -26,10 +26,4 @@ The script stops once mainnet's config schedules a gas limit that differs from `
 scripts/pq-costs/measure-signature.sh
 ```
 
-This uses the leanSPHINCS implementation EIP-8504 names, at its pinned commit. It signs with five fresh random keys and checks each signature:
-
-- that it verifies;
-- that it fails once a bit is flipped;
-- that it fails against another message.
-
-It prints the key and signature sizes. It needs Rust 1.95 or later. Run it whenever the pinned commit changes.
+This fetches `scripts/scheme.py` and `evm/gas.json` from the pinned `ethereum/lean-sphincs` commit to print the spec's signature size and cost model, then runs the repo's TypeScript leanSPHINCS test suite (which checks the official `formal/Tests/Spec.lean` KAT byte for byte, bit-flip rejection, and wrong-message rejection). Run it whenever the pinned commit changes.

@@ -140,6 +140,29 @@ describe(simulate.name, () => {
     const late: FrameSpec = { mode: 'VERIFY', target: 'sender' }
     expect(simulate([SELF_VERIFY, late]).mempool?.relayed).toEqual(false)
   })
+
+  it('rejects a canonical paymaster without a preceding secp256k1 proof frame', () => {
+    const canonicalPay: FrameSpec = {
+      mode: 'VERIFY',
+      target: 'canonicalPaymaster',
+      scope: 'payment',
+    }
+    const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
+    expect(simulate([ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(1)
+    expect(simulate([pq, ONLY_VERIFY, canonicalPay]).invalid?.frame).toEqual(2)
+    expect(
+      simulate([PROOF, ONLY_VERIFY, canonicalPay]).mempool?.relayed,
+    ).toEqual(true)
+  })
+
+  it('rejects transactions whose minimum calldata floor exceeds the transaction gas cap', () => {
+    const pq: FrameSpec = { mode: 'PROOF', target: 'leanSphincs' }
+    const valid = simulate([...Array<FrameSpec>(45).fill(pq), SELF_VERIFY])
+    expect(valid.invalid).toEqual(undefined)
+    const overCap = simulate([...Array<FrameSpec>(46).fill(pq), SELF_VERIFY])
+    expect(overCap.invalid).not.toEqual(undefined)
+    expect(overCap.invalid?.frame).toEqual(undefined)
+  })
 })
 
 describe(prefixLength.name, () => {

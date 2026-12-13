@@ -47,8 +47,15 @@ export function renderPostQuantumMarkdown(
   )
   const oldestTvs = syncedPoints.at(0)?.[1]
   const newestPoint = syncedPoints.at(-1)
+  const reviewedProjects = summary.affectedProjects + summary.migratedProjects
   const tvsSummaryLine = newestPoint
-    ? formatAggregateTvsLine(newestPoint[1], oldestTvs, newestPoint[0])
+    ? formatAggregateTvsLine(
+        newestPoint[1],
+        oldestTvs,
+        newestPoint[0],
+        summary.affectedProjectsWithTvs,
+        summary.affectedProjects,
+      )
     : undefined
 
   const lines: string[] = [
@@ -61,8 +68,8 @@ export function renderPostQuantumMarkdown(
     '### Totals',
     '',
     ...(tvsSummaryLine ? [tvsSummaryLine] : []),
-    `- Affected projects: ${summary.affectedProjects} of ${summary.trackedProjects} ETHBEAT-tracked projects`,
-    `- Migrated projects: ${summary.migratedProjects} of ${summary.affectedProjects + summary.migratedProjects}`,
+    `- Affected projects: ${summary.affectedProjects} of ${reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
+    `- Migrated projects: ${summary.migratedProjects} of ${reviewedProjects}`,
     `- Affected contracts: ${total} (a contract several projects share counts once)`,
     `- ${POST_QUANTUM_KIND_LABELS.notUpgradeable}: ${summary.contracts.notUpgradeable} (${share(summary.contracts.notUpgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.notUpgradeable}`,
     `- ${POST_QUANTUM_KIND_LABELS.upgradeable}: ${summary.contracts.upgradeable} (${share(summary.contracts.upgradeable, total)}). ${POST_QUANTUM_KIND_TOOLTIPS.upgradeable}`,
@@ -123,12 +130,18 @@ function formatAggregateTvsLine(
   latestUsd: number,
   oldestUsd: number | undefined,
   syncedUntil: number,
+  coveredProjects: number,
+  affectedProjects: number,
 ): string {
   const change =
     oldestUsd !== undefined && oldestUsd > 0
       ? `, ${formatSignedPercent(latestUsd / oldestUsd - 1)} / ${POST_QUANTUM_TVS_CHART_RANGE_ARGS[0]}`
       : ''
-  return `- Value secured (affected projects): ${formatCurrency(latestUsd, 'usd')} (shared value counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending.`
+  const scope =
+    coveredProjects < affectedProjects
+      ? `${coveredProjects} of ${affectedProjects} affected projects with tracked TVS`
+      : 'affected projects'
+  return `- Value secured (${scope}): ${formatCurrency(latestUsd, 'usd')} (L2/L3 canonical overlap counted once${change}, synced ${formatTimestamp(syncedUntil, { mode: 'datetime' })}). Not all of this value is under quantum risk. More precise estimate pending.`
 }
 
 function formatSignedPercent(ratio: number): string {

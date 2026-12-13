@@ -167,7 +167,7 @@ export function Signer() {
         </label>
         <div className="flex gap-1.5">
           <Pill
-            selected
+            variant="primary"
             disabled={!!progress}
             onClick={run}
             className="h-9 px-3"

@@ -36,7 +36,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Its security rests only on the one-wayness of an unstructured permutation, hedging against both classical mathematical shortcuts and quantum computers at once. Against a hash function, the best known quantum attack is Grover’s algorithm, which offers only a square-root speedup rather than an exponential break. leanSPHINCS truncates its internal hashes to 18 bytes (144 bits), giving 143 bits of proved single-user classical security and a comfortable post-quantum margin. The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
+      text: 'Its security rests only on the behavior of an unstructured sponge built from `Keccak-f[1600]`, hedging against both classical mathematical shortcuts and quantum computers at once. While `Keccak-f[1600]` itself is an invertible permutation, the truncated 18-byte (144-bit) Keccak-256 outputs it produces cannot be inverted in practice. Against a hash function, the best known quantum attack is Grover’s algorithm, which offers only a square-root speedup rather than an exponential break. leanSPHINCS achieves 143 bits of formally proved single-user classical security and is expected to retain a comfortable post-quantum margin (quantum security is outside the current classical proof). The main trade-off is size: a leanSPHINCS signature is 5,646 bytes, compared to 65 bytes for `secp256k1`.',
     },
     { kind: 'heading', text: 'The core idea: hashing only goes forward' },
     {
@@ -45,7 +45,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 36-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. Forging a signature on a different message would require revealing secret inputs the signer never disclosed, which means walking Keccak backward.',
+      text: 'To build a public key, the signer starts from secret random values and hashes them forward, through chains and trees, until everything compresses into a single 36-byte public key. To sign a message, the signer reveals a specific subset of the intermediate values it hashed along the way, chosen by the message itself. The verifier takes those revealed values, hashes them forward along the remaining steps, and checks whether the result lands on the public key. As long as a key stays within its signature limit (so prior signatures have not exposed enough secrets for a cover attack, explained in Level 4), forging a new signature requires finding preimages the signer never disclosed, which means inverting truncated Keccak-256.',
     },
     {
       kind: 'prose',
@@ -78,7 +78,7 @@ export const LEVEL_1: Level = {
         {
           label: 'Signatures per key',
           value: '340K / 32.6M',
-          note: 'standard users vs automated users, enforced by the signer',
+          note: 'standard users vs automated users, tracked by the signer (not enforced onchain)',
         },
         {
           label: 'Secret key',
@@ -94,7 +94,7 @@ export const LEVEL_1: Level = {
     { kind: 'heading', text: 'Where it fits in Ethereum' },
     {
       kind: 'prose',
-      text: 'In a [frame transaction](/pqai/frame-transactions) (EIP-8141), an account places its leanSPHINCS signature in a dedicated proof frame. The Ethereum client verifies the signature natively against the 36-byte public key named in the frame (padding the 32-byte signature hash with 4 zero bytes to form the 36-byte message), and the account’s smart-contract code simply checks that the verified key matches the one it stores.',
+      text: 'In a [frame transaction](/pqai/frame-transactions) (EIP-8141), an account places its leanSPHINCS signature in a dedicated proof frame. The Ethereum client verifies the signature natively against the 36-byte public key named in the frame (padding the 32-byte signature hash with 4 zero bytes to form the 36-byte message), and the account’s smart-contract code checks via `HASCLAIM` that the trusted verifier proved a claim binding the transaction’s signature hash to its stored public key.',
     },
     {
       kind: 'prose',
@@ -147,7 +147,7 @@ export const LEVEL_1: Level = {
         {
           text: 'It hashes the revealed values forward and checks that the result matches the public key',
           correct: true,
-          why: 'Every verification step is a public Keccak-256 call. Only the holder of the secret seed could have revealed intermediate inputs that hash forward to the public key.',
+          why: 'Every verification step is a public Keccak-256 call. Within the key’s signature cap, only the holder of the secret seed can reveal intermediate inputs that hash forward to the public key.',
         },
         {
           text: 'It verifies an algebraic equation on an elliptic curve, just like secp256k1',

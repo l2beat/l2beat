@@ -116,7 +116,7 @@ export const LEVEL_3: Level = {
         },
         {
           text: 'It tells the verifier to skip the top 8 levels of the top Merkle path',
-          why: 'Both standard and automated keys produce identical 5,646-byte signatures verified by the exact same height-18 verifier.',
+          why: 'Both standard and automated keys produce signatures with the exact same 5,646-byte format, verified by the same height-18 verifier.',
         },
         {
           text: 'It shrinks the bottom two layers to height 1',

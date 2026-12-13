@@ -31,9 +31,9 @@ function deriveSlot(bitIndex: number, value: Bit): Slot {
   const pkHex = toHex(pk)
   return {
     skHex,
-    skShort: skHex.slice(0, 4),
+    skShort: skHex.slice(0, 6),
     pkHex,
-    pkShort: pkHex.slice(0, 4),
+    pkShort: pkHex.slice(0, 6),
   }
 }
 
@@ -241,7 +241,7 @@ function BranchPair({ slot, revealed }: { slot: Slot; revealed: boolean }) {
   return (
     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5">
       <div
-        title={revealed ? `Secret: 0x${slot.skHex}` : 'Secret kept hidden'}
+        title={revealed ? `Secret: ${slot.skHex}` : 'Secret kept hidden'}
         className={cn(
           'flex flex-col items-center justify-center rounded-md px-1.5 py-1.5 text-center',
           revealed
@@ -271,7 +271,7 @@ function BranchPair({ slot, revealed }: { slot: Slot; revealed: boolean }) {
       </div>
 
       <div
-        title={`Public hash H(secret): 0x${slot.pkHex}`}
+        title={`Public hash H(secret): ${slot.pkHex}`}
         className={cn(
           'flex flex-col items-center justify-center rounded-md px-1.5 py-1.5 text-center text-primary',
           revealed ? 'bg-brand/15' : 'bg-surface-primary',

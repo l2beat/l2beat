@@ -7,7 +7,14 @@ import { useProgress } from './Progress'
 
 /** The levels from the surface down, with the reader's progress through them. */
 export function DepthMap({ levels }: { levels: Level[] }) {
-  const { passed, unlockedAll, setUnlockedAll, reset } = useProgress()
+  const {
+    passed,
+    hasPassed,
+    hasAnyPassed,
+    unlockedAll,
+    setUnlockedAll,
+    reset,
+  } = useProgress()
   return (
     <nav aria-label="Levels">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -25,7 +32,7 @@ export function DepthMap({ levels }: { levels: Level[] }) {
       <ol className="flex flex-col">
         {levels.map((level, i) => {
           const number = i + 1
-          const done = number <= passed
+          const done = hasPassed(number)
           const open = unlockedAll || number <= passed + 1
           return (
             <li key={level.id} className="relative flex gap-3 pb-3 last:pb-0">
@@ -72,7 +79,7 @@ export function DepthMap({ levels }: { levels: Level[] }) {
           )
         })}
       </ol>
-      {(passed > 0 || unlockedAll) && (
+      {(hasAnyPassed || unlockedAll) && (
         <p className="mt-3 text-paragraph-13 text-secondary">
           Your progress is kept in this browser.{' '}
           <button

@@ -186,7 +186,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15` (always **200 steps total** per layer since $36 \times 15 - 340 = 200$) and hashes all 36 chain ends (688 bytes, 6 permutations) under `WOTS_PK` to recover the leaf.',
+      text: 'Each chain `i` starts at secret `starts[i]` from `WOTS_PRF`. Each step hashes the current 18-byte value under `CHAIN` with `word2 = i` and `word3 = j`. The signature stores chain `i` at position $x_i$. The verifier walks each chain forward from $x_i$ to `15` (always **200 steps total** per layer since $36 \\times 15 - 340 = 200$) and hashes all 36 chain ends (688 bytes, 6 permutations) under `WOTS_PK` to recover the leaf.',
     },
     { kind: 'heading', text: 'Every input and the exact 829 permutations' },
     {
@@ -225,7 +225,7 @@ export const LEVEL_6: Level = {
           '0',
         ],
         [
-          'Top surrogates (`SURROGATE`)',
+          'Top surrogates (`SURROGATE`, standard)',
           'SHAKE256: P | ADRS | S',
           '72 / 144',
           '2',
@@ -288,7 +288,7 @@ export const LEVEL_6: Level = {
     { kind: 'widget', widget: 'permutations' },
     {
       kind: 'prose',
-      text: 'Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 `Keccak-f[1600]` permutations** (invalid signatures abort earlier). EIP-8141 prices each permutation at 25.5 gas (matching the `KECCAK256` opcode’s rate of 6 gas per 32-byte word) and rounds `829 × 25.5 = 21,139.5` up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier (`LeanSphincs.sol`) without a precompile costs at most **82,952 warm gas** across any input (+2,500 cold).',
+      text: 'Every valid signature requires exactly **812 Keccak-256 hash calls** and **829 `Keccak-f[1600]` permutations** inside leanSPHINCS itself (invalid signatures whose digits fail to sum to 340 abort earlier, while a corrupted top layer runs all 829 permutations before failing at `PK.root`). EIP-8141’s `LEANSPHINCS_VERIFIER` adds 1 permutation to hash the 36-byte public key (`keccak256(pk)`), totaling **830 permutations**. Pricing each permutation at 25.5 gas (matching the `KECCAK256` opcode’s rate of 6 gas per 32-byte word) gives `830 × 25.5 = 21,165`, which EIP-8141 rounds up to **21,200 gas** for the native verifier. Running the reference EVM inline-assembly verifier (`LeanSphincs.sol`) without a precompile costs at most **82,952 warm gas** across any input (+2,500 cold).',
     },
     { kind: 'heading', text: 'Where leanSPHINCS departs from FIPS 205' },
     {
@@ -412,7 +412,7 @@ export const LEVEL_6: Level = {
       options: [
         {
           text: 'So the verifier can read b directly from the signature',
-          why: 'The verifier never sees b. Both profiles produce identical 5,646-byte signatures.',
+          why: 'The verifier never sees b. Both profiles produce signatures with the exact same 5,646-byte format.',
         },
         {
           text: 'So standard and automated keys derived from the same seed have distinct public parameters and public keys',

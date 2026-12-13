@@ -17,6 +17,7 @@ import {
 } from '~/components/core/tooltip/Tooltip'
 import { InfoIcon } from '~/icons/Info'
 import { formatSnapshotTimestamp } from '~/utils/dates'
+import { getFullDayTotals } from '../../census/getCensus'
 import type { CensusSnapshot } from '../../census/types'
 import {
   formatCount,
@@ -71,18 +72,12 @@ export function PostQuantumActivityChart({
       ),
     [daily],
   )
-  const { fullDayTotal, fullDayWithPq } = useMemo(
-    () =>
-      daily.reduce(
-        (acc, day) => ({
-          fullDayTotal: acc.fullDayTotal + day.transactions,
-          fullDayWithPq: acc.fullDayWithPq + day.withPreQuantum,
-        }),
-        { fullDayTotal: 0, fullDayWithPq: 0 },
-      ),
-    [daily],
-  )
-  const lastDay = daily.at(-1)?.date
+  const {
+    days,
+    lastDay,
+    transactions: fullDayTotal,
+    withPreQuantum: fullDayWithPq,
+  } = useMemo(() => getFullDayTotals(census), [census])
 
   const infoText = `${
     !coverage.complete
@@ -94,7 +89,9 @@ export function PostQuantumActivityChart({
     <div className="flex flex-col gap-3">
       <ChartCardHeader
         title="Curve-verifying txs"
-        subtitle="daily share in EVM"
+        subtitle={
+          days > 0 ? `${days}-day average in EVM` : 'daily share in EVM'
+        }
         accessory={
           <Tooltip>
             <TooltipTrigger aria-label="About this chart">

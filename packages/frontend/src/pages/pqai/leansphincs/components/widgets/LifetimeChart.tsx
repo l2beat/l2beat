@@ -19,7 +19,7 @@ const PROFILE_META: Record<
   }
 > = {
   standard: {
-    label: 'Standard (340k limit)',
+    label: 'Standard (340K limit)',
     from: 13,
     to: 24,
     xTicks: [14, 16, 18, 20, 22, 24],
@@ -83,7 +83,7 @@ export function LifetimeChart() {
       title="Security against the cover attack"
       hint="Single-user security bits against the FORS cover attack as the key signs more distinct messages. Switch between the two pruning profiles or drag the slider."
     >
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap justify-center gap-1.5">
         {(['standard', 'automated'] as const).map((p) => (
           <Pill
             key={p}

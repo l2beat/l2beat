@@ -24,7 +24,7 @@ export const LEVEL_5: Level = {
     { kind: 'widget', widget: 'verifier' },
     {
       kind: 'prose',
-      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at the next layer’s codeword check rather than at the final `PK.root` comparison. Why? Because each layer’s 4-byte counter was mined specifically for the exact 18-byte hash produced by the layer below it. Altering a single bit lower down feeds a completely different 18-byte value into the next layer, whose 36 digits have only a 1-in-1,719 chance of still summing to 340 under the original counter. Only tampering with the top layer’s own chain values or Merkle path makes it all the way to the final `PK.root` check, while tampering with `PK.root` itself changes the message digest and trips the bottom layer’s codeword check.',
+      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at the next layer’s codeword check rather than at the final `PK.root` comparison. Why? Because each layer’s 4-byte counter was mined specifically for the exact 18-byte hash produced by the layer below it. Altering a single bit lower down feeds a completely different 18-byte value into the next layer, whose 36 digits have only a 1-in-1,719 chance of still summing to 340 under the original counter. Corruptions inside the top layer’s own chain values or Merkle path always make it all the way to the final `PK.root` check, while earlier corruptions almost always trip the next layer’s codeword check (and tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check).',
     },
     { kind: 'heading', text: 'Signing in your browser' },
     {
@@ -57,7 +57,7 @@ export const LEVEL_5: Level = {
         },
         {
           text: 'At the final comparison with PK.root',
-          why: 'Only changes inside the top layer’s own chain values or Merkle path reach the final root comparison. Earlier corruptions almost always trip the next layer’s codeword check.',
+          why: 'Corruptions inside the top layer’s own chain values or Merkle path always reach the final root comparison, whereas earlier corruptions almost always trip the next layer’s codeword check (only passing it by chance about once in 1,719 times).',
         },
       ],
     },

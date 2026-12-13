@@ -47,6 +47,8 @@ export interface PostQuantumMigratedEntry
 
 export interface PostQuantumSummary {
   affectedProjects: number
+  /** Affected projects that have tracked TVS on ETHBEAT (included in the TVS chart). */
+  affectedProjectsWithTvs: number
   migratedProjects: number
   /** Active projects of the kinds the dashboard covers, reviewed or not. */
   trackedProjects: number
@@ -107,6 +109,7 @@ export function getPostQuantumSummary(
 
   return {
     affectedProjects: projects.affected.length,
+    affectedProjectsWithTvs: projects.affected.filter((p) => p.hasTvs).length,
     migratedProjects: projects.migrated.length,
     trackedProjects: projects.trackedProjects,
     contracts,

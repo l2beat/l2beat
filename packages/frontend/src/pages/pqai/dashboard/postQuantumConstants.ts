@@ -19,7 +19,7 @@ export const POST_QUANTUM_MILESTONE: Milestone = {
   url: POST_QUANTUM_COUNTDOWN.url,
   linkLabel: 'Read the post',
   description:
-    'Following security advisory for non post-quantum secure cryptography, the Ethereum Foundation urges to accelerate the research and development of post-quantum protocols',
+    'Justin Drake announced an accelerated Ethereum Foundation push on post-quantum protocols, ahead of the December 6 BN254 security advisory.',
 }
 
 /** One year, matching the 365-day scan behind the activity chart beside it. */

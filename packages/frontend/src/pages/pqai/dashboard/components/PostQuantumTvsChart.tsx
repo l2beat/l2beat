@@ -39,10 +39,14 @@ const MILESTONES = [POST_QUANTUM_MILESTONE]
 export function PostQuantumTvsChart({
   range,
   rangeLabel,
+  coveredProjects,
+  affectedProjects,
 }: {
   range: ChartRange
   /** Written after the change, e.g. "1y". */
   rangeLabel: string
+  coveredProjects: number
+  affectedProjects: number
 }) {
   const trpc = useTRPC()
   const { data, isLoading } = useQuery(
@@ -57,18 +61,28 @@ export function PostQuantumTvsChart({
   const oldest = synced?.at(0)?.value
   const newest = synced?.at(-1)?.value
 
+  const subtitle =
+    coveredProjects < affectedProjects
+      ? `${coveredProjects} of ${affectedProjects} affected projects`
+      : 'affected projects'
+  const infoText = `${POST_QUANTUM_TVS_DISCLAIMER}.${
+    coveredProjects < affectedProjects
+      ? ` Covers the ${coveredProjects} of ${affectedProjects} affected projects with tracked TVS.`
+      : ''
+  } L2/L3 canonical overlap is counted once.`
+
   return (
     <div className="flex flex-col gap-3">
       <ChartCardHeader
         title="Value secured"
-        subtitle="affected projects"
+        subtitle={subtitle}
         accessory={
           <Tooltip>
             <TooltipTrigger aria-label="About this chart">
               <InfoIcon className="size-4 fill-link" />
             </TooltipTrigger>
             <TooltipContent className="max-w-[300px]">
-              {POST_QUANTUM_TVS_DISCLAIMER}
+              {infoText}
             </TooltipContent>
           </Tooltip>
         }

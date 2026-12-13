@@ -2,19 +2,31 @@ import { Callout } from '~/components/Callout'
 import { Markdown } from '~/components/markdown/Markdown'
 import { RoundedWarningIcon } from '~/icons/RoundedWarning'
 import { cn } from '~/utils/cn'
+import { getFullDayTotals } from '../census/getCensus'
 import type { CensusSnapshot } from '../census/types'
 import { BN254_WARNING, INTRO } from '../content/prose'
 import { SCOPE_DECISION_DATE } from '../content/tracker'
 import { getCosts } from '../costs/getCosts'
 import { POST_QUANTUM_ACTIVITY_ID } from '../dashboard/postQuantumConstants'
-import { formatDayMonth, formatShare, formatSpan } from '../format'
+import {
+  formatDayMonth,
+  formatEventDate,
+  formatShare,
+  formatSpan,
+} from '../format'
 import { InlineProse } from './InlineProse'
 
 export function Hero({ census }: { census: CensusSnapshot }) {
   const { transactions, coverage } = census
-  const scanned = coverage.complete
-    ? `last ${coverage.targetDays} days`
-    : `${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} scanned`
+  const fullDay = getFullDayTotals(census)
+  const useFullDays = fullDay.transactions > 0
+  const shareValue = useFullDays
+    ? formatShare(fullDay.withPreQuantum, fullDay.transactions)
+    : formatShare(transactions.withPreQuantum, transactions.total)
+  const scanned =
+    useFullDays && fullDay.firstDay && fullDay.lastDay
+      ? `${formatEventDate(fullDay.firstDay)} to ${formatEventDate(fullDay.lastDay)}`
+      : `${formatSpan(coverage.toTimestamp - coverage.fromTimestamp)} scanned`
   const signature = getCosts()[0]
 
   return (
@@ -42,7 +54,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
       />
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat
-          value={formatShare(transactions.withPreQuantum, transactions.total)}
+          value={shareValue}
           label="of transactions verify elliptic curves or RSA in the EVM"
           detail={scanned}
           href={`#${POST_QUANTUM_ACTIVITY_ID}`}
@@ -50,7 +62,7 @@ export function Hero({ census }: { census: CensusSnapshot }) {
         {signature && (
           <Stat
             value={signature.withPq}
-            label="per post-quantum signature in the leanSPHINCS draft"
+            label="per post-quantum signature in leanSPHINCS"
             detail={`up from ${signature.today} today`}
             href="#costs"
           />

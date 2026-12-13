@@ -21,7 +21,7 @@ export const INTRO = [
 ].join('\n\n')
 
 export const STATUS =
-  'Draft specification scheduled for Hegotá. Names, gas costs, and precompile addresses may still change.'
+  'Draft specification scheduled for Hegotá. Names, gas costs, and reserved verifier addresses may still change.'
 
 export const TOC: { id: string; title: string }[] = [
   { id: 'lifecycle', title: 'Lifecycle' },
@@ -117,14 +117,14 @@ export const FRAME_TX_FIELDS: FieldGroup[] = [
   },
 ]
 
-/** The fields of each frame. */
+/** The fields of each frame, in RLP order. */
 export const FRAME_FIELDS = [
   'mode',
   'flags',
   'target',
+  'limits',
   'value',
   'data',
-  'limits',
 ]
 
 export const FRAME_FIELDS_NOTE =
@@ -245,13 +245,13 @@ export interface FrameExample {
 const SIGNATURE_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'secp256k1',
-  data: '65-byte signature',
+  data: '64-byte claim + 65-byte signature',
 }
 
 const PQ_PROOF: ExampleFrame = {
   mode: 'PROOF',
   target: 'leanSphincs',
-  data: '36-byte public key + 5,646-byte signature',
+  data: '64-byte claim + 36-byte public key + 5,646-byte signature',
 }
 
 const SENDER_APPROVES: ExampleFrame = {
@@ -362,7 +362,7 @@ export const EXAMPLES: FrameExample[] = [
       },
     ],
     explanation:
-      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
+      'Validation splits into two steps: the sender approves execution in frame 1, then the sponsor inspects frame 3 to verify that it pays enough tokens and approves gas payment in frame 2. A canonical paymaster uses an owner secp256k1 proof frame with empty payment-frame data instead of custom sponsor data. Because the sender could still drain its token balance before frame 3 runs, the sponsor bears that risk.',
     mempool:
       'Relayed one pending transaction at a time per sponsor, unless the sponsor is a canonical paymaster.',
   },
@@ -440,7 +440,7 @@ export const PROTOCOL_VERIFIERS: VerifierInfo[] = [
 ]
 
 export const PROOFS_INTRO = [
-  'Instead of passing raw signature bytes into an account contract, frame transactions place every signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
+  'Instead of passing raw signature bytes into an account contract, frame transactions can place any signature or ZK proof in a dedicated **`PROOF` frame** at the start of the transaction. Proof frames are optional, since accounts can also pass proofs directly into `VERIFY` or `SENDER` frames. Each proof frame carries a 64-byte **`claim`** (`key || msg`) followed by the raw proof bytes, where a zero `msg` stands for the transaction’s **signature hash**.',
   'Clients verify every proof frame before any other frame runs, and if even one proof fails, the entire transaction is invalid. Later frames can never inspect the raw proof bytes. Instead, account and app contracts use the `HASCLAIM(verifier, key, msg)` opcode, listed in the opcodes section below, to confirm that a valid proof was supplied.',
 ].join('\n\n')
 
@@ -454,7 +454,7 @@ export const PROOF_RATIONALE: { title: string; body: string }[] = [
   },
   {
     title: 'Claim-only protocol verifiers',
-    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` and `P256VERIFY` precompile pricing evolve independently.',
+    body: 'Protocol verifiers are reserved addresses that only a `PROOF` frame can invoke, rather than normal precompiles. If contracts could call a leanSPHINCS precompile directly on calldata, those signatures could never be stripped and aggregated later. Claim-only addresses also let `ECRECOVER` precompile pricing evolve independently.',
   },
   {
     title: 'Pure verification and isolated gas',
@@ -483,9 +483,12 @@ export const PROOF_SOURCES = [
 export const GAS_RULES: { charge: string; gas: string }[] = [
   { charge: 'Every transaction', gas: '12,000' },
   { charge: 'Each frame', gas: '475' },
-  { charge: 'Each frame that sends ETH', gas: '6,000' },
+  {
+    charge: 'Each frame that sends ETH to another address',
+    gas: '6,000',
+  },
   { charge: 'Data', gas: 'EIP-7976 rates, proofs as non-zero bytes' },
-  { charge: 'Floor, paid if larger', gas: '64 per data byte' },
+  { charge: 'Floor, paid if larger', gas: '12,000 + 64 per RLP frame byte' },
 ]
 
 /** The minimal leanSPHINCS transfer from our cost scripts, term by term. */
@@ -504,7 +507,7 @@ export const GAS_SOURCES = [
 export const CHECKLIST: { title: string; body: string }[] = [
   {
     title: 'Estimate gas per frame',
-    body: 'Compute separate execution gas and state gas limits for every frame. Every limit increases the upfront deposit the payer must hold.',
+    body: 'Compute separate execution gas and state gas limits for every frame. Raising frame limits increases the upfront deposit whenever standard gas exceeds the calldata floor or changes a frame’s RLP byte length.',
   },
   {
     title: 'Read per-frame receipt statuses',
@@ -528,11 +531,11 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Queue one transaction per sender',
-    body: 'The public mempool allows only one pending frame transaction per sender at a time. Replacing it requires bumping both fee parameters by at least 10%.',
+    body: 'The public mempool allows only one pending frame transaction per sender at a time. Replacing it typically requires bumping both fee parameters by at least 10%, the conventional node-configured default.',
   },
   {
     title: 'Track leanSPHINCS signature counts',
-    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanVM enforces this limit onchain.',
+    body: 'EIP-8141 sets key limits of 340,000 distinct signatures for standard users and 32,610,000 for automated users. Neither Ethereum nor leanSPHINCS enforces this limit onchain.',
   },
 ]
 
@@ -608,7 +611,7 @@ export const MEMPOOL_BANNED = [
   'Balances, through `BALANCE` or `SELFBALANCE`',
   'Other accounts’ storage',
   'Writes, except a deploy frame installing the account',
-  '`GAS`, except right before a call',
+  '`GAS`, except right before a call or inside a `PROOF` frame',
 ]
 
 export const MEMPOOL_SOURCES = [
@@ -689,7 +692,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, a hand-tuned Yul leanSPHINCS prototype takes ~82,000, and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting contract verifiers above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
+    body: 'In our own benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas, the `ethereum/lean-sphincs` reference EVM verifier takes ~82,000 (82,952 worst case, below the cap), and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting most contract-verified schemes above the 100,000-gas public mempool cap. Nethermind proposed raising the cap to 300,000 gas after reporting 3.1 to 5.3 ms worst-case rejections in its client benchmarks, but PQ-EL Breakout #1 on December 8 kept the cap at 100,000 gas pending further benchmarks.',
     sources: [
       pr(12644),
       call('aa', 8, '00:45:47'),
@@ -717,7 +720,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
       pr(12912),
       {
         label: 'ethereum/lean-sphincs',
-        href: 'https://github.com/ethereum/lean-sphincs/tree/ed97c8c',
+        href: 'https://github.com/ethereum/lean-sphincs/tree/e03316dff00781c6e11a9ddaba15d3f6b63a87d5',
       },
       {
         label: 'leanVM bindings-v0.23.0',

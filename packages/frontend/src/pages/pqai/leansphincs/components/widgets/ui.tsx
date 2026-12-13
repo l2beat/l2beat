@@ -45,12 +45,18 @@ export function WidgetFrame({
   )
 }
 
-/** A choice among a few: brand pink when selected, as everywhere on the site. */
+/** A choice among a few or a primary action button: brand pink when selected or primary. */
 export function Pill({
   selected,
+  variant,
   className,
   ...props
-}: ComponentProps<'button'> & { selected?: boolean }) {
+}: ComponentProps<'button'> & {
+  selected?: boolean
+  /** Use `'primary'` for action buttons so they don't carry `aria-pressed`. */
+  variant?: 'primary'
+}) {
+  const highlighted = selected || variant === 'primary'
   return (
     <button
       type="button"
@@ -60,8 +66,8 @@ export function Pill({
         'h-8 rounded-md px-2.5 font-medium text-label-value-13 transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
         'disabled:cursor-not-allowed disabled:opacity-50',
-        selected
-          ? 'bg-brand text-white'
+        highlighted
+          ? 'cursor-pointer bg-brand text-white'
           : 'cursor-pointer bg-surface-primary hover:bg-surface-tertiary',
         className,
       )}

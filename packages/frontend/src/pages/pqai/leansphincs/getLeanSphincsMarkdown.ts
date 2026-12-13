@@ -96,7 +96,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
     case 'architecture':
       return block.focus === 'all'
         ? onPage(
-            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the single-call 32-byte Keccak-256 digest (from the 36-byte framed message + 18-byte randomizer R) picks a FORS instance (16 trees of 1,024 leaves, 3,168 bytes), which is signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths (heights 5, 5, and 18, totaling 504 bytes) climbing up to the 18-byte PK.root.',
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top: the single-call 32-byte Keccak-256 digest (over 132 bytes: 18-byte randomizer R, 36-byte public key, and 78-byte framed message) picks a FORS instance (16 trees of 1,024 leaves, 3,168 bytes), which is signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths (heights 5, 5, and 18, totaling 504 bytes) climbing up to the 18-byte PK.root.',
           )
         : ''
     case 'widget':
