@@ -9,7 +9,7 @@ import { call, discord, discordThread, eip, pr, type Source } from './sources'
 /** The #pq-cl thread where core developers discussed post-quantum blobs. */
 export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
-export const TRACKER_UPDATED_AT = '2026-12-12'
+export const TRACKER_UPDATED_AT = '2026-12-13'
 
 const PQAI_2_POST: Source = {
   label: 'EF PQAI #2 (Dec 8, 2026)',
@@ -75,6 +75,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       pr(12852),
       pr(12853),
       pr(12912),
+      {
+        label: 'tests-hegota-devnet@v0.1.0',
+        href: 'https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0',
+      },
       pr(12882),
       pr(12907),
       pr(12919),
@@ -276,39 +280,6 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 ]
 
 export const DECISIONS_DUE: DatedEvent[] = [
-  {
-    date: '2026-12-10',
-    title: 'Consensus Hegotá scope settled and Izar named',
-    description:
-      'ACDC #193 formally scheduled EIP-8483 and EIP-8365 alongside EIP-8015, declined FOCIL (EIP-7805), EIP-8334, EIP-8383, and EIP-8411, and named the post-Hegotá upgrade Izar. EIP-8081 updated on December 11 via PR #12908.',
-    sources: [
-      {
-        label: 'ACDC #193',
-        href: 'https://forkcast.org/calls/acdc/193/',
-      },
-      pr(12908),
-      eip(8483),
-      eip(8365),
-      eip(7805),
-    ],
-  },
-  {
-    date: '2026-12-11',
-    title: 'Parameter freeze and hegota-devnet-0 spec',
-    description:
-      'EIP-8141 merged PR #12912 freezing LEANSPHINCS_VERIFIER on 5,646-byte ethereum/lean-sphincs (removing P256_VERIFIER), leanVM shipped bindings-v0.23.0, and execution-specs tagged tests-hegota-devnet@v0.1.0.',
-    sources: [
-      pr(12912),
-      {
-        label: 'leanVM bindings-v0.23.0',
-        href: 'https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0',
-      },
-      {
-        label: 'tests-hegota-devnet@v0.1.0',
-        href: 'https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0',
-      },
-    ],
-  },
   {
     date: SCOPE_DECISION_DATE,
     title: 'Final Hegotá execution scope',
