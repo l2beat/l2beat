@@ -224,6 +224,13 @@ function appendInternalAuthorityFacts(
     entry.type === 'Contract' || entry.targetType === 'Contract'
   if (!isContract) return
 
+  if (
+    entry.proxyType === 'EIP1967 proxy' &&
+    entry.values?.['$immutable'] !== true
+  ) {
+    pushUnique(`eip1967Proxy(${selfId}).`)
+  }
+
   const formatCond = (cond: string | undefined): string => {
     const resolved = interpolateString(cond, entry)
     return resolved === undefined ? 'nil' : JSON.stringify(resolved)

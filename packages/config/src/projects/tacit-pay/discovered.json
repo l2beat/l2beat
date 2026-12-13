@@ -779,7 +779,7 @@
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x8c2ec906a8783b98c1908cf8a063dce81649771909409d33a60089ef02d9468a",
+  "permissionsConfigHash": "0x9d7ac27056521546459c060c1a110ffbbef9b4fc70f3ef4e9bab1dd8da3cbb6d",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {
       "receivedPermissions": [

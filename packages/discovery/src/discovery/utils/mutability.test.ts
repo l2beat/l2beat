@@ -1091,4 +1091,103 @@ describe('Clingo authority & mutability integration', () => {
     )
     expect(erroredRes.get(bridge)?.verdict).toEqual('unknown')
   })
+
+  it('requires both actors live and EIP1967 proxy type for proxyGeneralUpgradePair (StakeWise vaults)', async () => {
+    const eoaAdmin = addr('0xf101')
+    const eoaDao = addr('0xf102')
+    const guardedSafe = addr('0xf103')
+    const opaqueGuard = addr('0xf104')
+    const registry = addr('0xf105')
+    const liveVault = addr('0xf106')
+    const guardedVault = addr('0xf107')
+    const cloneVault = addr('0xf108')
+    const zero = addr('0x0')
+
+    const entries: EntryParameters[] = [
+      { name: 'AdminEOA', address: eoaAdmin, type: 'EOA', proxyType: 'EOA' },
+      { name: 'DaoEOA', address: eoaDao, type: 'EOA', proxyType: 'EOA' },
+      makeContract(opaqueGuard, 'OpaqueGuard', {}),
+      makeContract(
+        guardedSafe,
+        'GuardedAdminSafe',
+        {
+          $members: [eoaAdmin.toString()],
+          $threshold: 1,
+          $safeGuard: opaqueGuard.toString(),
+          $safeModuleGuard: zero.toString(),
+        },
+        { proxyType: 'gnosis safe', template: 'GnosisSafe' },
+      ),
+      makeContract(
+        registry,
+        'VaultsRegistry',
+        { owner: eoaDao.toString() },
+        { template: 'stakewise/VaultsRegistry' },
+      ),
+      makeContract(
+        liveVault,
+        'LiveVault',
+        {
+          $admin: zero.toString(),
+          $adminProvenance: 'zero',
+          $proxyShellBytecodeAddresses: [],
+          admin: eoaAdmin.toString(),
+        },
+        { proxyType: 'EIP1967 proxy', template: 'stakewise/EthVault' },
+      ),
+      makeContract(
+        guardedVault,
+        'GuardedVault',
+        {
+          $admin: zero.toString(),
+          $adminProvenance: 'zero',
+          $proxyShellBytecodeAddresses: [],
+          admin: guardedSafe.toString(),
+        },
+        { proxyType: 'EIP1967 proxy', template: 'stakewise/EthVault' },
+      ),
+      makeContract(
+        cloneVault,
+        'CloneVault',
+        {
+          admin: eoaAdmin.toString(),
+        },
+        { proxyType: 'EIP1167 proxy', template: 'stakewise/EthVault' },
+      ),
+    ]
+
+    const { root, cleanup } = createTempProject('stakewiseproj', entries, {})
+    try {
+      const configReader = new ConfigReader(root)
+      const templateService = new TemplateService(realPaths.discovery)
+      const registryDisc = new DiscoveryRegistry()
+      const disc = configReader.readDiscovery('stakewiseproj')
+      registryDisc.set('stakewiseproj', disc)
+
+      const out = await modelPermissions(
+        'stakewiseproj',
+        registryDisc,
+        configReader,
+        templateService,
+        { ...realPaths, discovery: root },
+        { debug: false },
+      )
+
+      // Both admin and registry owner live + EIP1967 proxy -> live with both actors
+      expect(out.authority?.[liveVault]?.generalUpgrade?.status).toEqual('live')
+      expect(
+        out.authority?.[liveVault]?.generalUpgrade?.actors?.sort(),
+      ).toEqual([eoaAdmin, eoaDao].sort())
+      // Guarded admin Safe -> unverified (conjunctive requirement fails closed)
+      expect(out.authority?.[guardedVault]?.generalUpgrade?.status).toEqual(
+        'unverified',
+      )
+      // EIP-1167 clone -> eip1967Proxy does not hold -> dead (no false green)
+      expect(out.authority?.[cloneVault]?.generalUpgrade?.status).toEqual(
+        'dead',
+      )
+    } finally {
+      cleanup()
+    }
+  }).timeout(15_000)
 })

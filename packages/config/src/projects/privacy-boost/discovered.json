@@ -3026,7 +3026,7 @@
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
   "usedBlockNumbers": { "base": 68480516 },
-  "permissionsConfigHash": "0xbc76d387a696b83558bf6fb288a00a9757faf3a61227575ce46689d2bb1e2afb",
+  "permissionsConfigHash": "0xc2be55475e8f4286ee90ea6919b6247e66fdb760c6301d0edb78e8cb48040447",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {
       "directlyReceivedPermissions": [

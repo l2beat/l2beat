@@ -1662,9 +1662,9 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26254744 },
-  "permissionsConfigHash": "0xce737578d1e30bfd3457745368b4acf8633321d388dfa02008e5710ad88a1fd9",
+  "permissionsConfigHash": "0xa985b9a99fce9cf75afdbfe92ed8427c8ab136c0004983917ba19ccf9dd68e15",
   "modelledAgainst": {
-    "shared-sp1": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5"
+    "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
   },
   "permissions": {
     "eth:0x33C0B99F3210a9578d81d5B13dEC03160F58ff11": {

@@ -895,7 +895,7 @@
     "base": 52500115,
     "ethereum": 26174851
   },
-  "permissionsConfigHash": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5",
+  "permissionsConfigHash": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84",
   "permissions": {
     "arb1:0xCafEf00d348Adbd57c37d1B77e0619C6244C6878": {
       "receivedPermissions": [

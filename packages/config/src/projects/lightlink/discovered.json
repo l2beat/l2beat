@@ -1135,7 +1135,7 @@
     "opstack/L1StandardBridge": "0xe12a1d11b528a86198802d42c94a6960c55724bcfaf859346be9755694a1c641"
   },
   "usedBlockNumbers": { "ethereum": 22208513 },
-  "permissionsConfigHash": "0xa08194207acfc68ae0072c444d19f60c878f96521cec147d311f1b0111da9ff2",
+  "permissionsConfigHash": "0x608b77c44c003a5e49e86a9cfb7d2c4be2b4f00e9cc869bfc0f4b4b5aeea8713",
   "permissions": {
     "eth:0x3345702FeA1669Efa1e085610A62F89d159Bc0c8": {
       "receivedPermissions": [

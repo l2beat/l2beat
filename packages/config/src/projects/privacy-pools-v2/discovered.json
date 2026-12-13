@@ -2793,7 +2793,7 @@
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26598200 },
-  "permissionsConfigHash": "0xdd65433f9ff1df1a1f7db1668571402ad8be7c601d5d787292af436d4ba91dca",
+  "permissionsConfigHash": "0xb82436fea90e6cdc6967a1572395f7691fa13632807d015038d1c3c1c4343baa",
   "permissions": {
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {
       "receivedPermissions": [

@@ -20300,7 +20300,7 @@
     "uma/OptimisticOracleV2": "0xdb25a0cd206ef5646439b0ddbabcb9a6834c1c3c0f395b01803b7e38944859dc"
   },
   "usedBlockNumbers": { "polygonpos": 91186243 },
-  "permissionsConfigHash": "0x301110ecb1eb1212c8e6193ba39ae38973eee276a0534a2c265bea3eb7834a24",
+  "permissionsConfigHash": "0x3a948e85cb9a9819103285a1355cdcda1807c83ab2dd9d9d4e29f271eab408d9",
   "permissions": {
     "matic:0x0000000000000000000000000000000000000000": {
       "receivedPermissions": [

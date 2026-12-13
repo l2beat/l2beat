@@ -972,9 +972,9 @@
     "starkex/StarkExchangeOld": "0x1349c13ead4263acc9bf71f1282c62684eebc9e54c3c2e0c9e4ce04e120b146e"
   },
   "usedBlockNumbers": { "ethereum": 21981331 },
-  "permissionsConfigHash": "0x2c6dfd5c7fb65128aaab30ceaeea94fbe88dc0b5ce7c5b62f4ea59e04f061a6b",
+  "permissionsConfigHash": "0xcab4869638bce68f4357d703706a537ecf8968932a3ca1a9d2174c09be25a3ce",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0xd002daa8eb95b035044e3d27cd4ca540bd8ba21bb96abd8e24ce6daeb0f738e8"
+    "shared-sharp-verifier": "0x4ae5b9cbd5a18d0d5403d0de2da9c2e2cd87e9cd71daf4cbe603a6809c15c364"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

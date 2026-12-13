@@ -1943,7 +1943,7 @@
     "tokens/circle/USDC": "0xc2ce8a8cab32d9d960c30279a87e8c3ed9354274306b76a5d27063e74b928ec6"
   },
   "usedBlockNumbers": { "ethereum": 26405652 },
-  "permissionsConfigHash": "0x1e177a0a6c8fb2ae2de5966741ccf26d75120fb0b9333c9f06531fa47fdaa024",
+  "permissionsConfigHash": "0x7f21ca44a48047d1d19486549a54d45bfa71ac6aaacf98cc4f7712da2033b3d6",
   "permissions": {
     "eth:0x0057f169b9E1E57dD25CAb68A23ae79C7B3F6Ba5": {
       "receivedPermissions": [

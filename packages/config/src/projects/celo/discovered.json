@@ -3664,11 +3664,11 @@
     "tokens/CELO": "0x84d206c43cf8dcc115f08a2a0487ec907ecbc3908440fbfb8e57ee0601bb3c82"
   },
   "usedBlockNumbers": { "celo": 83714238, "ethereum": 26492635 },
-  "permissionsConfigHash": "0x401dd12a0cc0420560627a84e7abeadce5a1d48ec7a21cfc22eb92e369b989e7",
+  "permissionsConfigHash": "0x99612b688f38ca9ec95c13734b5d6c76063bbc4188abc0990e3fa6dd288162f8",
   "modelledAgainst": {
-    "shared-eigenda": "0x09ea756231b6ae96684c4b6587296f0b142059390a73447c3e418479c5118fe9",
-    "shared-eigenlayer": "0xe532a70fcb646c8b3dbffd87c2a66726c33327a16a8c1588d6108477574245fe",
-    "shared-sp1": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5"
+    "shared-eigenda": "0x745ea9f16309b3ac83c9d38f6357d89ec23a721f6361d683f9cb0d773d578e46",
+    "shared-eigenlayer": "0x03df32b4b0ff4a90218e3f1a1b39f1ab998bf5a0894d49321d7dc2947ff68808",
+    "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
   },
   "permissions": {
     "celo:0x4200000000000000000000000000000000000018": {

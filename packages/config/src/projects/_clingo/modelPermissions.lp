@@ -84,7 +84,9 @@ eoaWithUpgradePermissions(Eoa) :-
 #defined safeGuardUnverified/1.
 #defined safeModuleGuardUnverified/1.
 #defined safeHasUnmodeledModule/1.
+#defined eip1967Proxy/1.
 #defined proxyGeneralUpgrade/3.
+#defined proxyGeneralUpgradePair/3.
 #defined unverifiedGeneralUpgrade/1.
 #defined fieldControl/5.
 #defined declaredFieldControl/3.
@@ -118,6 +120,17 @@ liveReaches(A, X) :-
   proxyGeneralUpgrade(R, X, nil),
   liveReaches(A, R).
 
+liveReaches(A, X) :-
+  proxyGeneralUpgradePair(R1, R2, X),
+  canActLive(R1),
+  canActLive(R2),
+  liveReaches(A, R1).
+liveReaches(A, X) :-
+  proxyGeneralUpgradePair(R1, R2, X),
+  canActLive(R1),
+  canActLive(R2),
+  liveReaches(A, R2).
+
 canActLive(X) :- liveReaches(_, X).
 
 % Positive fixpoint 2: potentially live or unverified executable authority
@@ -147,15 +160,31 @@ canActPotentially(G) :-
 canActPotentially(X) :-
   proxyGeneralUpgrade(R, X, _),
   canActPotentially(R).
+canActPotentially(X) :-
+  proxyGeneralUpgradePair(R1, R2, X),
+  canActPotentially(R1),
+  canActPotentially(R2).
 
 % Final 3-valued general upgrade status per contract
 genUpgradeLive(Target, R) :-
   proxyGeneralUpgrade(R, Target, nil),
   canActLive(R).
+genUpgradeLive(Target, R1) :-
+  proxyGeneralUpgradePair(R1, R2, Target),
+  canActLive(R1),
+  canActLive(R2).
+genUpgradeLive(Target, R2) :-
+  proxyGeneralUpgradePair(R1, R2, Target),
+  canActLive(R1),
+  canActLive(R2).
 
 genUpgradePotential(Target) :-
   proxyGeneralUpgrade(R, Target, _),
   canActPotentially(R).
+genUpgradePotential(Target) :-
+  proxyGeneralUpgradePair(R1, R2, Target),
+  canActPotentially(R1),
+  canActPotentially(R2).
 genUpgradePotential(Target) :-
   unverifiedGeneralUpgrade(Target).
 

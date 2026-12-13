@@ -3663,9 +3663,9 @@
     "liquityv2/WSTETHPriceFeed": "0x2950a7e278e191e5814c929bfcb2492613a84ec4d4a443f43e2803988e695dcd"
   },
   "usedBlockNumbers": { "ethereum": 26291966 },
-  "permissionsConfigHash": "0xf5c47cbdca59e82ddc265e53f7434aff4565da70ca06cfe51bb03a7d124e8e19",
+  "permissionsConfigHash": "0x94f82494864745e15a56724e86cbfde0c0451152923cd683def731fee132c517",
   "modelledAgainst": {
-    "chainlink": "0x2bd5bb7d3b265590e5c15f0ec83e6bb1bc04667604f510042643571ac947ae01"
+    "chainlink": "0xb4a0eec4a241fafdcad91e82c8c2d611932adca97a0f176fcecf0462211a6baf"
   },
   "permissions": {
     "eth:0x05FD2a0Ce04700375e475a12d2708F1632992D32": {

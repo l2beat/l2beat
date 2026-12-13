@@ -1700,7 +1700,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "base": 50439795 },
-  "permissionsConfigHash": "0xcb1e6f9d12dd4368fb66f8156bf041ddc077d3502d65d2d7895fd44ce61a6819",
+  "permissionsConfigHash": "0xf5689cd0836feebb18a10022c58dd1bb23c5285ebd2133dc38f9120d96969e2f",
   "permissions": {
     "base:0x2448e6487c3603860Cf48F0A82f8ab944B761e9B": {
       "receivedPermissions": [

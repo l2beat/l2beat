@@ -1998,7 +1998,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25638270, "optimism": 154863342 },
-  "permissionsConfigHash": "0x7f2ef67ccfa55409f55065d02dc88203b3d567341e3a53c01914dd8db72fd636",
+  "permissionsConfigHash": "0x47765ca1890ae50ea1bd29152dce81fa0004726468c0e053f9bc729230f52cc5",
   "permissions": {
     "eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
       "receivedPermissions": [

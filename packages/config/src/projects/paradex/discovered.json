@@ -1217,9 +1217,9 @@
     "starknet/StarknetERC20Bridge": "0x2e2541f04c46b7c8acf11507b954418d31524b2fb5f1e661281ca8efeb18f765"
   },
   "usedBlockNumbers": { "ethereum": 26549012 },
-  "permissionsConfigHash": "0x017475f055862c5b22d33813007ff7d436235c9a92341fd6e6f7495dd255c66f",
+  "permissionsConfigHash": "0xa6af55ea75b11eff5815978a41111626ec287ae9a1c0c20a2beb7d8c84b72f53",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0xd002daa8eb95b035044e3d27cd4ca540bd8ba21bb96abd8e24ce6daeb0f738e8"
+    "shared-sharp-verifier": "0x4ae5b9cbd5a18d0d5403d0de2da9c2e2cd87e9cd71daf4cbe603a6809c15c364"
   },
   "permissions": {
     "eth:0x09d1ad25B369A0C48Bdf4CaAb85aFd08a3f07044": {

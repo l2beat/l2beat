@@ -403,9 +403,9 @@
     "polygon-cdk/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 25830960 },
-  "permissionsConfigHash": "0xf759eb22f3baa4d6d344c7e2495a80658da4310ea25c19d8c6247e43b28cb567",
+  "permissionsConfigHash": "0x74aa50efa4097a110b0947c6712b2da9605888d1bdb46b42d08e715079507ba6",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x98fad0a063f726cfb1fc3a0136ab00300cc5d09aeb1082c65c09527cbcb30e1c"
+    "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

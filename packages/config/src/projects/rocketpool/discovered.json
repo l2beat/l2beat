@@ -4414,7 +4414,7 @@
     "rocketpool/RocketVault": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26479552 },
-  "permissionsConfigHash": "0xe1bb30c3310c1b90dac784260f059cfd1afb5b15123d1dd791406411662855de",
+  "permissionsConfigHash": "0x31adb9cab83643a9daa526fe11f1b02ddc39e05aa2c33748bd602965f35e094a",
   "permissions": {
     "eth:0x0cCF14983364A7735d369879603930Afe10df21e": {
       "receivedPermissions": [

@@ -410,7 +410,7 @@
     "hyperliquid/HyperliquidBridge": "0x6349c4d94e64347ff4aa348ac6cfad812936cdf0f3ba72b0e7f12d0caf1574c3"
   },
   "usedBlockNumbers": { "arbitrum": 492017408, "hyperevm": 42539214 },
-  "permissionsConfigHash": "0x30e335eb71bb65950b728f5d95cc676bd9a009dd14032640352147510ec06f76",
+  "permissionsConfigHash": "0x844c733b5697b5917849292ef51485c7a70e3af54b1ecf41c111d4427e5519c1",
   "permissions": {
     "arb1:0x263294039413B96D25E4173a5F7599F8b3801504": {
       "receivedPermissions": [

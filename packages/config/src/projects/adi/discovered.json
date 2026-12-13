@@ -3376,7 +3376,7 @@
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
   "usedBlockNumbers": { "ethereum": 26600915 },
-  "permissionsConfigHash": "0x58672a4ecd89c0b6cc59d98acb0a826dfd43ec34547c995012b778444fc38f7e",
+  "permissionsConfigHash": "0x6fb12962133976480fb235cb82912e05a30abc8e4e64e8a04671f8891da53f48",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [

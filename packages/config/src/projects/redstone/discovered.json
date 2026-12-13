@@ -1015,7 +1015,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "ethereum": 22208357 },
-  "permissionsConfigHash": "0x9c53927b7b8558a5280a66075751b938f619cf741ef66fe2fb33cbe6df7141e8",
+  "permissionsConfigHash": "0x8a7a09b0b4193b155eeca403253d2b66ce69e6fd621ed199f9c54ab704c77646",
   "permissions": {
     "eth:0x4c465E58946145bb2BFC38833154f5A3B5728CF7": {
       "receivedPermissions": [

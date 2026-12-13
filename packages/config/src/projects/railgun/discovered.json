@@ -1858,7 +1858,7 @@
     "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x816136df219b8e6a02f38b663c43aeb10ac3503bd5b48ecbbd60b6578badc35f",
+  "permissionsConfigHash": "0x3d98c77d8cb208902cf478099b68d452078a350653f65de60ab1612639b80cc0",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [

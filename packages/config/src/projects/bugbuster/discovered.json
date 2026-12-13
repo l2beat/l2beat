@@ -178,7 +178,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "optimism": 125928338 },
-  "permissionsConfigHash": "0x69c0bcbfdc883f444d057c88a225d93346f8abd3c268c1471103fae5be1d6fdc",
+  "permissionsConfigHash": "0x0aade8ba65406d89a34bf464bb29c3884378dbbe83057182a12585df5291a857",
   "mutability": {
     "oeth:0x04395d494624D2B6e30C0dfDB74498a2839f805d": {
       "verdict": "unknown",

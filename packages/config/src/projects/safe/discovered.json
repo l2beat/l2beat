@@ -1027,7 +1027,7 @@
     "safe/SimulateTxAccessor": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26283152 },
-  "permissionsConfigHash": "0x2a0584664a43b6193e7858b4550aebc16b9f09b9264cd3b511c70dd71b9633a4",
+  "permissionsConfigHash": "0x520bac16299cd170eacac64a481ea063bcda065d65b7014fcfab390b79dbcbd8",
   "mutability": {
     "eth:0x07EfA797c55B5DdE3698d876b277aBb6B893654C": {
       "verdict": "unknown",

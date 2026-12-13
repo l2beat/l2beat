@@ -2631,9 +2631,9 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 478619686 },
-  "permissionsConfigHash": "0x65eedcea64d381b8463dbffcf6ed6c5021fee35068673c9c76f0ec5eb29cb574",
+  "permissionsConfigHash": "0xaad77f4e687004131b3796ab692d7e6490513bda878a998a0352598e7f2aff09",
   "modelledAgainst": {
-    "shared-sp1": "0xa3f6146b820857774ae048e31cb8c5121dd87832d55612e2db9a1113db2871a5"
+    "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
   },
   "permissions": {
     "arb1:0x152FFeF04881BD1390D2A52009f42d56EaC7AA03": {

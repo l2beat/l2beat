@@ -2652,7 +2652,7 @@
     "starkex/FinalizableGpsFactAdapter": "0x2c4115608421d0d7aabe41291500b1f02a4d2989db1976f2c05a07b91fe4ba47"
   },
   "usedBlockNumbers": { "ethereum": 21343041 },
-  "permissionsConfigHash": "0x55133324bed8cb8a2605a5c803af794258182c7593a5619c9e7ac67326b82add",
+  "permissionsConfigHash": "0x2892a74292fabfda577cc09b8bd522b8ec4a5cc607892e735619dd2809089e46",
   "permissions": {
     "eth:0x40D6992cbd03E0DC1c2DE9606D29Cb245E737a5d": {
       "receivedPermissions": [

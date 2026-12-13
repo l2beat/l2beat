@@ -3011,7 +3011,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26348055 },
-  "permissionsConfigHash": "0x1c564aee5157e0d4308fac1ead08af632f2b05344606448b5be5fed771745998",
+  "permissionsConfigHash": "0x67ab81634eac8ce7009bbbfb0e8084949550e6a5354d61f502e08f4d95e54471",
   "permissions": {
     "eth:0x0746e7e4d15F30885616B4ac3D274393354E80c0": {
       "receivedPermissions": [
