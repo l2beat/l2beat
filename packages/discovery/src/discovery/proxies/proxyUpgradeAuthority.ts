@@ -6,7 +6,6 @@ const NON_PROXY_TYPES = new Set([
   'EIP1167 proxy',
   'EOA',
   'EIP7702 EOA',
-  'gnosis safe',
   'gnosis safe zodiac module',
 ])
 

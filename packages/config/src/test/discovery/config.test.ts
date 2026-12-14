@@ -483,12 +483,18 @@ describe('discovery config.jsonc', () => {
           ...Object.keys(ovPerm?.dependencies ?? {}),
         ])
         const mutatedKeys = new Set<string>()
-        for (const src of [tplPerm, ovPerm]) {
-          for (const fieldCfg of Object.values(src?.fields ?? {})) {
-            for (const p of fieldCfg?.permissions ?? []) {
-              for (const target of p.mutates ?? []) {
-                mutatedKeys.add(target)
-              }
+        const actorFields = new Set([
+          ...Object.keys(tplPerm?.fields ?? {}),
+          ...Object.keys(ovPerm?.fields ?? {}),
+        ])
+        for (const actorField of actorFields) {
+          const perms =
+            ovPerm?.fields?.[actorField]?.permissions ??
+            tplPerm?.fields?.[actorField]?.permissions ??
+            []
+          for (const p of perms) {
+            for (const target of p.mutates ?? []) {
+              mutatedKeys.add(target)
             }
           }
         }

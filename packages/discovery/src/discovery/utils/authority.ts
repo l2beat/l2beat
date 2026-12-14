@@ -123,7 +123,10 @@ export function deriveContractAuthority(
       live.add(key)
       addOrigin(key, entry.address)
     }
-    if (permissionsByAddress.get(key)?.canActIndependently === true) {
+    if (
+      permissionsByAddress.get(key)?.canActIndependently === true &&
+      isSafeGuardNonBlocking(entry)
+    ) {
       live.add(key)
       addOrigin(key, entry.address)
     }
@@ -277,14 +280,10 @@ export function deriveContractAuthority(
     if (proxyAuth.kind === 'verified') {
       rawUpgradeHolders.push(...proxyAuth.admins)
     } else if (proxyAuth.kind === 'unverified') {
-      // Unverified proxy admin (e.g. EIP-1967 ownerFallback / zero, Beacon, Diamond)
-      // cannot prove `none` unless overridden by a verified non-$admin upgrade declaration.
-      if (
-        explicitGeneralUpgradeFields.length === 0 ||
-        explicitGeneralUpgradeFields.some((f) => f.field === '$admin')
-      ) {
-        upgradeUnresolved = true
-      }
+      // Unverified proxy admin (e.g. EIP-1967 ownerFallback / zero, Beacon, Diamond,
+      // Safe self-upgrade) can never prove `none`. Active explicit grants still win
+      // in `summarizeAuthority`.
+      upgradeUnresolved = true
     }
 
     const matchingUpgradePerms = fromPerms.filter(({ perm }) => {
@@ -309,9 +308,10 @@ export function deriveContractAuthority(
     )
 
     // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
-    // Count `(type, role)` declarations across ALL fields on this contract so a
-    // colliding permission on another field can never be credited with mutating a dependency.
-    const roleCounts = new Map<string, number>()
+    // Track distinct actor fields per `(type, role)` so a colliding permission
+    // on another field can never be credited with mutating a dependency, while
+    // multiple permissions on the same actor field (sharing the same holder) still work.
+    const roleFields = new Map<string, Set<string>>()
     const mutatorsByField = new Map<
       string,
       { actorField: string; perm: RawPermissionConfiguration }[]
@@ -321,7 +321,12 @@ export function deriveContractAuthority(
     )) {
       for (const p of fieldCfg?.permissions ?? []) {
         const roleKey = `${p.type}|${p.role ?? '.' + actorField}`
-        roleCounts.set(roleKey, (roleCounts.get(roleKey) ?? 0) + 1)
+        let fields = roleFields.get(roleKey)
+        if (!fields) {
+          fields = new Set()
+          roleFields.set(roleKey, fields)
+        }
+        fields.add(actorField)
         for (const targetField of p.mutates ?? []) {
           let list = mutatorsByField.get(targetField)
           if (!list) {
@@ -346,11 +351,17 @@ export function deriveContractAuthority(
         rawFieldHolders.push(...toAddressArray(entry.values?.[actorField]))
 
         const expectedRole = perm.role ?? '.' + actorField
-        if ((roleCounts.get(`${perm.type}|${expectedRole}`) ?? 0) > 1) {
-          // Two permissions on this contract share the same `(type, role)`:
-          // published permissions cannot distinguish which declaration fired,
+        if ((roleFields.get(`${perm.type}|${expectedRole}`)?.size ?? 0) > 1) {
+          // Two different actor fields share the same `(type, role)`:
+          // published permissions cannot distinguish which field fired,
           // so fail closed to `unverified` instead of crediting another field.
           fieldUnresolved = true
+          continue
+        }
+
+        // A conditional mutating permission can never become unconditionally
+        // active, and must not match an unconditional sibling on the same field.
+        if (perm.condition !== undefined) {
           continue
         }
 

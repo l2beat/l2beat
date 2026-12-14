@@ -456,6 +456,90 @@ describe(deriveContractAuthority.name, () => {
     expect(auth[TARGET]?.fields?.verifier).toEqual({ status: 'unverified' })
   })
 
+  it('allows multiple interact permissions on the same actor field while failing closed on conditional mutates', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.owner' }]),
+    ]
+    const unconditionalCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                { type: 'interact', mutates: ['verifier'] },
+                { type: 'interact', description: 'withdraw fees' },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, unconditionalCfg)[TARGET]?.fields
+        ?.verifier,
+    ).toEqual({ status: 'active', actors: [EOA1] })
+
+    const conditionalCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [
+                {
+                  type: 'interact',
+                  mutates: ['verifier'],
+                  condition: 'only when paused',
+                },
+                { type: 'interact', description: 'withdraw fees' },
+              ],
+            },
+          },
+        },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, conditionalCfg)[TARGET]?.fields
+        ?.verifier,
+    ).toEqual({ status: 'unverified' })
+  })
+
+  it('does not seed a guarded Safe as live via canActIndependently and keeps unverified proxy provenance unresolved', () => {
+    const guardedSafeEntries: EntryParameters[] = [
+      proxy(TARGET, SAFE),
+      safe(SAFE, [EOA1, EOA2], 2, GUARD, [
+        { permission: 'upgrade', from: TARGET, role: 'admin' },
+      ]),
+      { type: 'Contract', address: GUARD, proxyType: 'immutable' },
+      eoa(EOA1),
+      eoa(EOA2),
+    ]
+    const guardedCfg = permsMap([[SAFE, { canActIndependently: true }]])
+    expect(
+      deriveContractAuthority(guardedSafeEntries, guardedCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+
+    const zeroProvEntries: EntryParameters[] = [
+      proxy(TARGET, ZERO, 'zero', { owner: DEAD.toString() }),
+      eoa(DEAD),
+    ]
+    const zeroProvCfg = permsMap([
+      [TARGET, { fields: { owner: { permissions: [{ type: 'upgrade' }] } } }],
+    ])
+    expect(
+      deriveContractAuthority(zeroProvEntries, zeroProvCfg)[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+  })
+
   it('derives $self field authority from contract liveness or upgradeability', () => {
     const entries: EntryParameters[] = [
       {

@@ -757,10 +757,7 @@ export function computeClusterMutability(
         const permOverride =
           config.permission.overrides?.[entry.address.toString()] ??
           ContractPermission.parse({})
-        permissionsByAddress.set(
-          key,
-          mergePermissionContract(permTemplate, permOverride),
-        )
+        const mergedPerm = mergePermissionContract(permTemplate, permOverride)
 
         const colorTemplate = templateService.loadContractTemplateColor(
           entry.template,
@@ -768,10 +765,10 @@ export function computeClusterMutability(
         const colorOverride =
           config.color.overrides?.[entry.address.toString()] ??
           ColorContract.parse({})
-        colorByAddress.set(
-          key,
-          mergeColorContract(colorTemplate, colorOverride),
-        )
+        const mergedColor = mergeColorContract(colorTemplate, colorOverride)
+
+        permissionsByAddress.set(key, mergedPerm)
+        colorByAddress.set(key, mergedColor)
       } catch {
         configErrorsByAddress.set(
           key,

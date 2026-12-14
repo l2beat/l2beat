@@ -21,15 +21,18 @@ function entry(
 }
 
 describe(getProxyAdminUpgradeAuthority.name, () => {
-  it('treats immutable, EIP1167, and gnosis safe as non-proxies', () => {
+  it('treats immutable and EIP1167 as non-proxies, and gnosis safe as unverified', () => {
     expect(isDetectedProxyType('immutable')).toEqual(false)
     expect(isDetectedProxyType('EIP1167 proxy')).toEqual(false)
-    expect(isDetectedProxyType('gnosis safe')).toEqual(false)
+    expect(isDetectedProxyType('gnosis safe')).toEqual(true)
     expect(getProxyAdminUpgradeAuthority(entry('immutable'))).toEqual({
       kind: 'none',
     })
     expect(getProxyAdminUpgradeAuthority(entry('EIP1167 proxy'))).toEqual({
       kind: 'none',
+    })
+    expect(getProxyAdminUpgradeAuthority(entry('gnosis safe'))).toEqual({
+      kind: 'unverified',
     })
   })
 
