@@ -13,7 +13,7 @@ export const COMPANIES_VARIANTS = [
     id: 'tab',
     label: 'A. Other stakers tab',
     description:
-      'A fourth view of the chart: only the other stakers, split into the companies and the rest',
+      'Other stakers split into grey companies in Staked and vs. Supply, plus a fourth view of only the other stakers, in colour',
   },
   {
     id: 'layers',

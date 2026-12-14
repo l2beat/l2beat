@@ -129,7 +129,8 @@ export function LiquidStakingTvlChart({
     if (split && effectiveScope === 'others') {
       return [...split.companies, split.rest]
     }
-    if (split && variant === 'layers' && effectiveScope !== 'liquid') {
+    // Both variants split Other stakers in Staked and vs. Supply too, in greys.
+    if (split && effectiveScope !== 'liquid') {
       return [
         ...protocolLayers,
         ...split.companies,
@@ -138,7 +139,7 @@ export function LiquidStakingTvlChart({
       ]
     }
     return [...protocolLayers, ...view.layers]
-  }, [protocolLayers, view, split, variant, effectiveScope])
+  }, [protocolLayers, view, split, effectiveScope])
   const stakedLayers = useMemo(
     () => [...protocolLayers, ...VIEWS.staked.layers],
     [protocolLayers],
