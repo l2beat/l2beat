@@ -3,6 +3,7 @@ import {
   type MergePolicy,
   mergeRecordByName,
   mergeWithPolicy,
+  overrideDefined,
   overrideScalar,
   replaceArray,
 } from './mergeUtils'
@@ -78,5 +79,15 @@ describe(mergeRecordByName.name, () => {
       b: { severity: 'HIGH', tags: [] },
       c: { tags: ['z'] },
     })
+  })
+})
+
+describe(overrideDefined.name, () => {
+  it('keeps base only when override is undefined, and accepts null and falsy overrides', () => {
+    expect(overrideDefined<unknown>('base', undefined)).toEqual('base')
+    expect(overrideDefined<unknown>('base', null)).toEqual(null)
+    expect(overrideDefined<unknown>(true, false)).toEqual(false)
+    expect(overrideDefined<unknown>(1, 0)).toEqual(0)
+    expect(overrideDefined<unknown>('base', '')).toEqual('')
   })
 })
