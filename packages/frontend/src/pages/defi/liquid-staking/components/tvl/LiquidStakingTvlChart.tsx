@@ -109,11 +109,10 @@ export function LiquidStakingTvlChart({
       variant !== 'now' && stakingCompanies
         ? getCompanyColors(
             stakingCompanies.companies,
-            protocolLayers.length,
             effectiveScope === 'others',
           )
         : undefined,
-    [variant, stakingCompanies, protocolLayers, effectiveScope],
+    [variant, stakingCompanies, effectiveScope],
   )
   const split = useMemo(
     () =>

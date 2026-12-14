@@ -13,19 +13,15 @@ const TOKENS_BY_ISSUER: Record<string, string> = {
 
 /**
  * With the protocols drawn, greys: darkest for the largest, each a step
- * lighter, all above Rest's grey. With only the other stakers drawn, colours
- * of their own: the palette's next ones after the protocols', so none
- * repeats a protocol's.
+ * lighter, all above Rest's grey. With only the other stakers drawn, the
+ * protocols' palette, from its start.
  */
 export function getCompanyColors(
   companies: StakingCompanyShare[],
-  protocolCount: number,
   colored: boolean,
 ): Record<string, string> {
   if (colored) {
-    const colors = generateAccessibleColors(
-      protocolCount + companies.length,
-    ).slice(protocolCount)
+    const colors = generateAccessibleColors(companies.length)
     return Object.fromEntries(
       companies.map((company, i) => [
         company.id,
