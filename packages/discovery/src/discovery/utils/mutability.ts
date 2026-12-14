@@ -205,7 +205,7 @@ function buildContext(
       entry.values?.['$stateless'] === true &&
       !isDetectedProxyType(entry.proxyType)
     ) {
-      // Statically verified pure/view bytecode with no state-mutating opcodes
+      // Statically verified storage-free bytecode (no storage, extcode, non-precompile call, create, or selfdestruct opcodes)
       retirementByKey.set(key, { kind: 'protocol' })
     } else {
       retirementByKey.set(key, undefined)
