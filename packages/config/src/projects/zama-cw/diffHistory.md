@@ -1,3 +1,88 @@
+Generated with discovered.json: 0x1d0f3778bd5808335981f1284e453bb348c12526
+
+# Diff at Thu, 10 Dec 2026 07:10:09 GMT:
+
+- id: 8981c8c4
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@4fc000e3d52eb449886a8e879adf49c23ee71455 block: 1796203565
+- current timestamp: 1796886520
+
+## Description
+
+Two pausers leave both the ACL and the Gateway pauser sets, the EOA 0x0270…4fDD and a 1/2 Safe, so 15 remain in each. ZamaGovMultisigA replaces two of its members and stays 9/17.
+
+## Watched changes
+
+```diff
+    EOA (eth:0x6681101780Fb503591535B36bB3F15781f01EAAF) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C","description":"pause the ACL.","role":".pausers","via":[{"address":"eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4"}]}]
+    }
+```
+
+```diff
+    contract PauserSet (eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C) [zama/ZamaPauserSet] {
+    +++ description: Maintains the pauser account set used in pause-control checks.
++++ description: Accounts that can pause the ACL, reconstructed from AddPauser and RemovePauser events.
++++ severity: HIGH
+      values.pausers.8:
+-        "eth:0x0270e7cE4DAaF4809652804D74d4f05133d74fDD"
++++ description: Accounts that can pause the ACL, reconstructed from AddPauser and RemovePauser events.
++++ severity: HIGH
+      values.pausers.9:
+-        "eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4"
+    }
+```
+
+```diff
+    EOA (eth:0xBdBA7b00A4b2dd3d3382a4217e82C5930791E2aA) {
+    +++ description: None
+      receivedPermissions:
+-        [{"permission":"interact","from":"eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C","description":"pause the ACL.","role":".pausers","via":[{"address":"eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4"}]}]
+    }
+```
+
+```diff
+    contract ZamaGovMultisigA (eth:0xE43c73aAb2b6aBBad6d0461997ce1cfea5ABe66f) [zama/Multisig] {
+    +++ description: Aragon multisig plugin for creating proposals and collecting approvals against a configurable threshold.
++++ description: Current multisig members reconstructed from MembersAdded and MembersRemoved events.
+      values.$members.10:
+-        "eth:0x8edFb885a32C72aF32943D4db13D319181d18CB8"
++++ description: Current multisig members reconstructed from MembersAdded and MembersRemoved events.
+      values.$members.11:
+-        "eth:0x705380c013c13B4ce62338ab1F012036BAC802b3"
++++ description: Current multisig members reconstructed from MembersAdded and MembersRemoved events.
+      values.$members.15:
++        "eth:0x8eE4A30A4F75484549fBf84092986173b0202a0a"
++++ description: Current multisig members reconstructed from MembersAdded and MembersRemoved events.
+      values.$members.16:
++        "eth:0x7D4627Ed0479786c606200E79d68802022E4dFfe"
+    }
+```
+
+```diff
+    contract Safe (eth:0xE53e32a669357Ab0360103d8f294812B914AF9e4) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions:
+-        [{"permission":"interact","from":"eth:0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C","description":"pause the ACL.","role":".pausers"}]
+    }
+```
+
+```diff
+    contract GatewayPauserSet (zama:0x571ecb596fCc5c840DA35CbeCA175580db50ac1b) [zama/GatewayPauserSet] {
+    +++ description: Maintains the set of accounts allowed to pause gateway contracts. The set is managed by the GatewayConfig owner.
++++ description: Accounts that can pause the gateway workflow contracts, reconstructed from AddPauser and RemovePauser events.
++++ severity: HIGH
+      values.pausers.8:
+-        "zama:0x0270e7cE4DAaF4809652804D74d4f05133d74fDD"
++++ description: Accounts that can pause the gateway workflow contracts, reconstructed from AddPauser and RemovePauser events.
++++ severity: HIGH
+      values.pausers.9:
+-        "zama:0xE53e32a669357Ab0360103d8f294812B914AF9e4"
+    }
+```
+
 Generated with discovered.json: 0x0924fb03568727f732e84566745c48a796a25322
 
 # Diff at Mon, 07 Dec 2026 10:12:27 GMT:

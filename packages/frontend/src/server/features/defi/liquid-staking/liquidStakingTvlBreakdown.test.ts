@@ -1,10 +1,12 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import {
+  computeTvlChart,
   getLatestComplete,
   getTvlChanges,
   isComplete,
   toBreakdown,
+  trimLeadingIncomplete,
 } from './liquidStakingTvlBreakdown'
 
 const day = (
@@ -150,3 +152,91 @@ describe(getTvlChanges.name, () => {
     })
   })
 })
+
+describe(computeTvlChart.name, () => {
+  const START = UnixTime.fromDate(new Date('2025-01-01T00:00:00Z'))
+  const DAY = UnixTime.DAY
+
+  it("takes each day's own stake, supply and price, leaving the days without one empty", () => {
+    const points = computeTvlChart({
+      days: [UnixTime(START), UnixTime(START + DAY)],
+      tvlByProject: new Map([
+        ['lido', [9, 10]],
+        ['rocketpool', [1, null]],
+      ]),
+      network: [networkDay(START, 31_000n)],
+      ethSupplies: new Map([[START + DAY, 120_000_000]]),
+      ethPrices: new Map([[START, 3_000]]),
+    })
+
+    expect(
+      points.map(({ timestamp, projects, staked, supply, ethPrice }) => ({
+        timestamp,
+        projects,
+        staked,
+        supply,
+        ethPrice,
+      })),
+    ).toEqual([
+      {
+        timestamp: START,
+        projects: { lido: 9, rocketpool: 1 },
+        staked: 30_000,
+        supply: null,
+        ethPrice: 3_000,
+      },
+      {
+        timestamp: UnixTime(START + DAY),
+        projects: { lido: 10, rocketpool: null },
+        staked: null,
+        supply: 120_000_000,
+        ethPrice: null,
+      },
+    ])
+  })
+})
+
+describe(trimLeadingIncomplete.name, () => {
+  const breakdownDay = (
+    timestamp: number,
+    staked: number | null,
+    projects: Record<string, number | null>,
+  ) =>
+    toBreakdown({ timestamp, projects, staked, supply: null, ethPrice: null })
+
+  it('drops leading days missing a protocol or ETH staked', () => {
+    const days = [
+      breakdownDay(1, 100, { lido: 30, etherfi: null }),
+      breakdownDay(2, null, { lido: 30, etherfi: 10 }),
+      breakdownDay(3, 100, { lido: 30, etherfi: 10 }),
+      breakdownDay(4, 105, { lido: 31, etherfi: null }),
+    ]
+
+    expect(trimLeadingIncomplete(days)).toEqual(days.slice(2))
+  })
+
+  it('keeps all days when none is complete', () => {
+    const days = [
+      breakdownDay(1, 100, { lido: 30, etherfi: null }),
+      breakdownDay(2, 105, { lido: 31, etherfi: null }),
+    ]
+
+    expect(trimLeadingIncomplete(days)).toEqual(days)
+  })
+})
+
+function networkDay(timestamp: number, balanceEth: bigint) {
+  const ETH = 10n ** 18n
+  return {
+    timestamp: UnixTime(timestamp),
+    totalBalance: balanceEth * ETH,
+    // 1,000 ETH of it waits to enter or has exited, and earns nothing.
+    activeBalance: (balanceEth - 1_000n) * ETH,
+    pendingDeposits: null,
+    withdrawals: 0n,
+    deposits: 0n,
+    builderPayments: 0n,
+    priorityFees: 0n,
+    directTransfers: 0n,
+  }
+}

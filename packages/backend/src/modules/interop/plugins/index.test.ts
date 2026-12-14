@@ -1,6 +1,6 @@
 import { Logger } from '@l2beat/backend-tools'
 import { INTEROP_ONE_SIDED_CHAINS, ProjectService } from '@l2beat/config'
-import type { HttpClient, RpcClient } from '@l2beat/shared'
+import type { HttpClient, IRpcClient } from '@l2beat/shared'
 import { assert, ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { TokenDbClient } from '@l2beat/token-backend'
 import { expect, mockObject } from 'earl'
@@ -29,7 +29,7 @@ describe('Interop Plugins', async () => {
     configs: mockObject<InteropConfigStore>(),
     httpClient: mockObject<HttpClient>(),
     logger: Logger.SILENT,
-    rpcClients: [mockObject<RpcClient>({ chain: 'ethereum' })],
+    rpcClients: [mockObject<IRpcClient>({ chain: 'ethereum' })],
     tokenDbClient: mockObject<TokenDbClient>(),
     configIntervalMs: -1,
   })

@@ -157,6 +157,20 @@ export const zkCatalogTags = [
       'Matter Labs Rust implementation of Plonk proving system, originally developed for ZKsync Lite (old ZKsync).',
   },
   {
+    id: 'Lighter_BLS12_381',
+    type: ZkCatalogTagType.Plonk,
+    name: 'Lighter BLS12-381',
+    description:
+      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum since December 2026.",
+  },
+  {
+    id: 'Lighter_BN254',
+    type: ZkCatalogTagType.Plonk,
+    name: 'Lighter BN254',
+    description:
+      "Lighter's gnark Plonk final wrap over BN254, used by Lighter on Robinhood Chain.",
+  },
+  {
     id: 'linea',
     type: ZkCatalogTagType.Plonk,
     name: 'Linea',
@@ -288,6 +302,13 @@ export const zkCatalogTags = [
     name: 'BLS12-377',
     description:
       'Pairing-friendly 377-bit prime field Weierstrass elliptic curve.',
+  },
+  {
+    id: 'BLS12-381',
+    type: ZkCatalogTagType.curve,
+    name: 'BLS12-381',
+    description:
+      'Pairing-friendly 381-bit prime field Weierstrass elliptic curve with a 255-bit scalar field. Ethereum supports its operations natively through the EIP-2537 precompiles.',
   },
   {
     id: 'Grumpkin',

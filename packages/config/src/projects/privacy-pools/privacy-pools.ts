@@ -218,7 +218,7 @@ export const privacyPools: BaseProject = {
             'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
           fix: "Start every sync at the pool's deployment block, as v1.privacypools.com does.",
           source:
-            'https://github.com/microprivacy/moneysurfer/blob/36c0e82e3a6bd5c452806f9b32786208fb8aad55/src/v1/chain.ts#L458-L495',
+            'https://github.com/microprivacy/moneysurfer/blob/32893bac45ee8fde9e8c0c2a991c1cf5043126f2/src/v1/chain.ts#L458-L495',
         },
         {
           name: 'kohaku-cli',
@@ -227,7 +227,7 @@ export const privacyPools: BaseProject = {
             'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
           fix: 'Offer the relayers v1.privacypools.com uses as a withdrawal path.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/0b5835ea05fc1c19ae676ba73502aad5cb1646c3/src/utils/plugins.ts#L251-L255',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',
         },
         {
           name: 'Ambire extension',

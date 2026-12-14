@@ -1,3 +1,34 @@
+Generated with discovered.json: 0xd43edbeaabf7b335f4524a2a735937a6ece65db9
+
+# Diff at Thu, 10 Dec 2026 16:27:03 GMT:
+
+- id: aee68504
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1795535453
+- current timestamp: 1796919961
+
+## Description
+
+No onchain change: the FastExternalBridge proxy is now reported with the FacetEtherBridgeV6Shutdown source. The implementation is unchanged.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1795535453 (main branch discovery), not current.
+
+```diff
+    contract FastExternalBridge (eth:0x0000000000000b07ED001607f5263D85bf28Ce4C) [facet/FacetEtherBridgeShutdown] {
+    +++ description: Settlement implementation of the Facet ETH fast bridge after its shutdown. Deposits are closed and, once locked, signed withdrawals are rejected too: ETH leaves the bridge only through admin-submitted payout batches, each paid at most once, to strictly increasing addresses taken from an offchain payout list. The bridge has no unlock function.
+      sourceHashes.0:
+-        "0xa37509935c83abacb0dddca1d4c9d7e5a0c6b014bae5fc0cb709a93581202cd5"
++        "0x97d9122c66a2045a07c8c163882895fb9a24992eae1d46dd20f4c59be49a275d"
+      implementationNames.eth:0x0000000000000b07ED001607f5263D85bf28Ce4C:
+-        "FacetEtherBridgeV6"
++        "FacetEtherBridgeV6Shutdown"
+    }
+```
+
 Generated with discovered.json: 0xbe9f4426b293cdce5d0d8b217b85669e7bb18a91
 
 # Diff at Mon, 07 Dec 2026 10:10:43 GMT:

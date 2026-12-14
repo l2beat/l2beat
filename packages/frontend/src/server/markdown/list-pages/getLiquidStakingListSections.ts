@@ -1,4 +1,4 @@
-import { LIQUID_STAKING_RISKS } from '~/pages/defi/liquid-staking/liquidStakingRisks'
+import { LIQUID_STAKING_RISKS } from '@l2beat/shared-pure'
 import { getLiquidStakingProjects } from '~/server/features/defi/liquid-staking/getLiquidStakingProjects'
 import {
   firstSentence,

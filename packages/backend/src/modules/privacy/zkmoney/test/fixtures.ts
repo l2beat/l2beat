@@ -1,5 +1,6 @@
 import type {
   ZkMoneyFundingParams,
+  ZkMoneyStablecoinWithdrawalRelayerParams,
   ZkMoneyWithdrawalRelayerParams,
 } from '@l2beat/config'
 import type { IRpcClient } from '@l2beat/shared'
@@ -32,6 +33,9 @@ export const MIGRATION_EXECUTOR = address(14)
 export const FEE_BENEFICIARY = address(15)
 export const ESCROW_FACTORY = address(16)
 export const ESCROW = address(17)
+export const GAS_PAIR = address(18)
+export const USDC_PSM = address(19)
+export const PSM_POCKET = address(20)
 
 export const CREDITED = 100n
 export const FUNDING_CUT = 1n
@@ -58,6 +62,17 @@ export const WITHDRAWAL_RELAYER_PARAMS: ZkMoneyWithdrawalRelayerParams = {
   executorAddress: WITHDRAWAL_EXECUTOR,
   operationExecutor: OPERATION_EXECUTOR,
 }
+
+export const STABLECOIN_RELAYER_PARAMS: ZkMoneyStablecoinWithdrawalRelayerParams =
+  {
+    ...WITHDRAWAL_RELAYER_PARAMS,
+    feeBeneficiary: FEE_BENEFICIARY,
+    gasPair: GAS_PAIR,
+    usdcPsm: USDC_PSM,
+    usdcAddress: USDC,
+    usdtPool: CURVE_3POOL,
+    usdtAddress: USDT,
+  }
 
 interface LogPosition {
   logIndex: number

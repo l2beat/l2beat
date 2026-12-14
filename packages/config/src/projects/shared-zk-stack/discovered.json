@@ -1,6 +1,6 @@
 {
   "name": "shared-zk-stack",
-  "timestamp": 1796293655,
+  "timestamp": 1796919129,
   "configHash": "0xb1f4f2d37d1f0c62c6e724c4c5d0af3a528f8f48b7eea51c1f0c8d773591c97f",
   "entries": [
     {
@@ -983,7 +983,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 297,
+        "nonce": 299,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1862,7 +1862,7 @@
         "ASSET_ROUTER": "eth:0x8829AD80E425C646DAB305381ff105169FeEcE56",
         "BASE_TOKEN_ASSET_ID": "0x05e1c3ae4b9732444ae25217ac7666e46fa365fee1768de00c9fcb65532b7609",
         "bridgedTokenBeacon": "eth:0xb3618AbcbA795588C43eA602dD0Cd6E952A85a6A",
-        "bridgedTokensCount": 463,
+        "bridgedTokensCount": 464,
         "L1_CHAIN_ID": 1,
         "L1_NULLIFIER": "eth:0xD7f9f54194C633F36CCD5F3da84ad4a1c38cB2cB",
         "l1AssetTracker": "eth:0x7fd8B995fc27aD7de97853e65B17CaCfc0a573Cc",
@@ -2972,7 +2972,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796293654,
+        "clock": 1796919126,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -3122,7 +3122,7 @@
         },
         "BURNER_ADMIN_ROLE": "0xc8d1ad9d415224b751d781cc8214ccfe7c47716e13229475443f04f1ebddadc6",
         "BURNER_ROLE": "0x3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a848",
-        "clock": 1796293654,
+        "clock": 1796919126,
         "CLOCK_MODE": "mode=timestamp",
         "decimals": 18,
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -3144,7 +3144,7 @@
         "MinterAdmin": ["zksync:0xe5d21A9179CA2E1F0F327d598D464CcF60d89c3d"],
         "name": "ZKsync",
         "symbol": "ZK",
-        "totalSupply": "15598688047056494279374824454"
+        "totalSupply": "15678688047056494279374824454"
       },
       "implementationNames": {
         "zksync:0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E": "TransparentUpgradeableProxy",
@@ -3185,7 +3185,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796293654,
+        "clock": 1796919126,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -3202,8 +3202,8 @@
         "EXTENDED_BALLOT_TYPEHASH": "0xb3b3f3b703cd84ce352197dcff232b1b5d3cfb2025ce47cf04742d0651f1af88",
         "lateQuorumVoteExtension": 259200,
         "name": "ZkProtocolGovernor",
-        "proposalCreatedCount": 21,
-        "proposalQueuedCount": 19,
+        "proposalCreatedCount": 22,
+        "proposalQueuedCount": 20,
         "proposalThreshold": "21000000000000000000000000",
         "proposalThreshold_MTokens": "21",
         "state": [],
@@ -3256,7 +3256,7 @@
           }
         },
         "BALLOT_TYPEHASH": "0x150214d74d59b7d1e90c73fc22ef3d991dd0a76b046543d4d80ab92d2a50328f",
-        "clock": 1796293654,
+        "clock": 1796919126,
         "CLOCK_MODE": "mode=timestamp",
         "COUNTING_MODE": "support=bravo&quorum=for&params=fractional",
         "currentQuorum": "630000000000000000000000000",
@@ -5586,7 +5586,7 @@
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5",
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
-  "usedBlockNumbers": { "ethereum": 26549011, "zksync2": 73196949 },
+  "usedBlockNumbers": { "ethereum": 26600915, "zksync2": 73323394 },
   "permissionsConfigHash": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {

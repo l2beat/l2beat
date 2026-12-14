@@ -28,13 +28,14 @@
         }
       }
     },
-    "eth:0x975210588389526a3A1DeF1628e7A4d7aBdFD121": {
+    // the live desert verifier, set on ZkLighter in the 2026-12-10 upgrade; update when desertVerifier changes
+    "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C": {
       "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
       "critical": true
     }
   },
   "names": {
-    "eth:0x975210588389526a3A1DeF1628e7A4d7aBdFD121": "DesertVerifier",
+    "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C": "DesertVerifier",
     "eth:0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2": "Lighter Multisig 2"
   }
 }

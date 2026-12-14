@@ -1,3 +1,32 @@
+Generated with discovered.json: 0xdc2c5aa64d27d95e3d36078719693670e8bfb9f6
+
+# Diff at Thu, 10 Dec 2026 16:13:14 GMT:
+
+- id: 5f06923e
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796293655
+- current timestamp: 1796919129
+
+## Description
+
+Created ZIP-21 proposal (https://cactushq.xyz/gov/zksync/proposal/88010197992315295892353474656197643662389773988176202380223414485558599302268?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f), which allows security council pass upgrade proposals unless vetoed by the ZK token holders.
+
+Queued ZIP-20 proposal (https://cactushq.xyz/gov/zksync/proposal/43113120140538841659965850120523408006830209294311819610092599233944565368441?govId=eip155:324:0x76705327e682F2d96943280D99464Ab61219e34f), which upgrades zk stack chains to v34 (dual proving).
+
+## Watched changes
+
+```diff
+    contract ZkProtocolGovernor (zksync:0x76705327e682F2d96943280D99464Ab61219e34f) [shared-zk-stack/ZkGovernor] {
+    +++ description: Main Governance contract allowing for token voting (simple majority) with the ZK token through delegates. This contract is used for protocol upgrade proposals (ZIPs) that start on ZKsync Era, go through Ethereum Layer 1 and can - from there - target all L1 and L2 contracts. At least 21M ZK tokens are necessary to start a proposal and a 630M quorum of voted tokens must be met to succeed.
+      values.proposalCreatedCount:
+-        21
++        22
+      values.proposalQueuedCount:
+-        19
++        20
+    }
+```
+
 Generated with discovered.json: 0xe36b3d2ec34ca65c44db1da2f58c4cba119cf99a
 
 # Diff at Mon, 07 Dec 2026 10:12:01 GMT:

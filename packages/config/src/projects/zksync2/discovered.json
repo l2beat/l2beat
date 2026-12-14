@@ -1,6 +1,6 @@
 {
   "name": "zksync2",
-  "timestamp": 1794319619,
+  "timestamp": 1796919141,
   "configHash": "0x641a05acc7d17964d8382a6c582a345b09f982d4e176784332a91a093d03b804",
   "entries": [
     {
@@ -108,7 +108,12 @@
         "revertedBlocks": [],
         "REVERTER_ROLE": "0x30085792330f3f9ee2ee216aea0321c55a0909b87c51ee9ab49d05ca4a4c2ecb",
         "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3",
-        "upgraderVTL": {},
+        "upgraderVTL": {
+          "UPGRADER_ROLE": {
+            "adminRole": "DEFAULT_ADMIN_ROLE",
+            "members": ["eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d"]
+          }
+        },
         "validatorVTL": {
           "PRECOMMITTER_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -655,7 +660,7 @@
           "eth:0x1c715018c5565eaCC758236D4A9A760162a84Cbd",
           3
         ],
-        "getFirstUnprocessedPriorityTx": 3319798,
+        "getFirstUnprocessedPriorityTx": 3321428,
         "getL2BootloaderBytecodeHash": "0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37",
         "getL2DefaultAccountBytecodeHash": "0x010005d9ae0fb8ab4bc73a1b9934c344139a2ea02894394fe79633cdd0463f29",
         "getL2EvmEmulatorBytecodeHash": "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60",
@@ -663,8 +668,8 @@
         "getL2SystemContractsUpgradeBlockNumber": 0,
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
-        "getPriorityQueueSize": 45,
-        "getPriorityTreeRoot": "0xe135f7611373e51f0ee88b58867bfb9675713f103066ed0197705ec33520d2ae",
+        "getPriorityQueueSize": 38,
+        "getPriorityTreeRoot": "0xdcbf4a4c7af25f46cf9f9d1086cde92b3b9bc4e46db025af6fa190bcb6307585",
         "getPriorityTreeStartIndex": 3270719,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 141733920768,
@@ -672,13 +677,13 @@
         "getRollupDAManager": "eth:0xc16161C7f704388285fE58db287F6216a350dAFA",
         "getSemverProtocolVersion": [0, 33, 0],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 519969,
-        "getTotalBatchesExecuted": 519920,
-        "getTotalBatchesVerified": 519967,
-        "getTotalBlocksCommitted": 519969,
-        "getTotalBlocksExecuted": 519920,
-        "getTotalBlocksVerified": 519967,
-        "getTotalPriorityTxs": 3319843,
+        "getTotalBatchesCommitted": 521416,
+        "getTotalBatchesExecuted": 521368,
+        "getTotalBatchesVerified": 521414,
+        "getTotalBlocksCommitted": 521416,
+        "getTotalBlocksExecuted": 521368,
+        "getTotalBlocksVerified": 521414,
+        "getTotalPriorityTxs": 3321466,
         "getTransactionFilterer": "eth:0x0000000000000000000000000000000000000000",
         "getVerifier": "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
         "getVerifierParams": {
@@ -2017,8 +2022,8 @@
     "shared-zk-stack/ExecutionMultisigValidatorTimelock_Trackable": "0xd384a9c9e6643cddbc13f8e706f8c2ad62ec8f9e6dbef85bcdf7eb8853fd6239",
     "shared-zk-stack/ValidatorTimelock_v31": "0xc571d18f4183eb072d6806cece41853993e1559b69d2a903b1d707b05ad8385f"
   },
-  "usedBlockNumbers": { "ethereum": 26385003, "zksync2": 72845280 },
-  "permissionsConfigHash": "0xf31bbe6d13859c7c692723819cb4f4b1af1e59baf55161e52ccc395912fdc806",
+  "usedBlockNumbers": { "ethereum": 26600916, "zksync2": 73323396 },
+  "permissionsConfigHash": "0xa1dc4dbabf1def24901a842dd47eccf5a22faf3c64c45cb6c006f3b7b12efc71",
   "modelledAgainst": {
     "shared-zk-stack": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763"
   },
@@ -2781,6 +2786,12 @@
     },
     "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d": {
       "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+          "description": "Permissioned to call `upgradeChainFromVersion()` through the ValidatorTimelock, executing the protocol upgrade (diamond cut) of the main Diamond contract that is pre-approved for its current protocol version in the ChainTypeManager.",
+          "role": ".upgraderVTL"
+        },
         {
           "permission": "interact",
           "from": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
