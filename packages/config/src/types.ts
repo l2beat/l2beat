@@ -2959,9 +2959,25 @@ export const POST_QUANTUM_PRIMITIVES = [
 ] as const
 export type PostQuantumPrimitive = (typeof POST_QUANTUM_PRIMITIVES)[number]
 
+export type PostQuantumActionKind =
+  | 'userMigration'
+  | 'protocolUpgrade'
+  | 'signerMigration'
+  | 'unknown'
+
+export interface PostQuantumMechanismRef {
+  parentAddress: ChainSpecificAddress
+  parentName: string
+  field?: string
+  actors: string[]
+}
+
 export interface ProjectPostQuantum {
   /** Empty once the project has migrated. */
   contracts: ProjectPostQuantumContract[]
+  /** True when at least one scanned contract hit `$precompilesIncomplete`
+   *  (dynamic jump tables), so zero hits cannot prove full migration. */
+  hasIncompletePrecompileScan?: boolean
   /** When the project entered the dashboard, if later than the default. */
   sinceTimestamp?: UnixTime
   /** When the last affected contract was replaced. */
@@ -2972,9 +2988,22 @@ export interface ProjectPostQuantumContract {
   address: ChainSpecificAddress
   name: string
   primitives: PostQuantumPrimitive[]
-  /** `upgradeable` is a proxy that some actor can upgrade in place. A Safe is
-   *  its own kind: its owners can always change it. */
-  kind: 'safe' | 'upgradeable' | 'notUpgradeable'
+  /** Action-oriented migration bucket derived from discovery mutability:
+   *  - `userMigration`: proven immutable against a user-retirement root
+   *  - `protocolUpgrade`: proven upgradeable in place or replaceable via parent
+   *  - `signerMigration`: permissioned Safe or direct EOA signer migration
+   *  - `unknown`: insufficient provenance or dependency coverage to prove either */
+  kind: PostQuantumActionKind
+  /** Underlying discovery mutability status for non-actor contracts. */
+  mutability?: 'upgradeable' | 'replaceable' | 'immutable' | 'unknown'
+  /** Actor kind when `kind === 'signerMigration'`. */
+  actorType?: 'safe' | 'eoa'
+  /** Upgrade or swap paths proving `protocolUpgrade`. */
+  replacedVia?: PostQuantumMechanismRef[]
+  /** Proven immutable roots blocking replacement for `userMigration`. */
+  blockedBy?: string[]
+  /** Human-readable reasons when `kind === 'unknown'`. */
+  unknownReasons?: string[]
 }
 
 // #endregion

@@ -1,4 +1,5 @@
 import type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -7,10 +8,12 @@ import type {
 import {
   attachPermissions,
   ConfigReader,
+  computeProjectMutability,
   get$Admins,
   get$Implementations,
   getDiscoveryPaths,
   getReachableEntries,
+  TemplateService,
   toAddressArray,
 } from '@l2beat/discovery'
 import type { OssificationHistory } from '@l2beat/shared'
@@ -53,6 +56,14 @@ import {
 
 const paths = getDiscoveryPaths()
 
+let sharedTemplateService: TemplateService | undefined
+function getSharedTemplateService(): TemplateService {
+  if (sharedTemplateService === undefined) {
+    sharedTemplateService = new TemplateService(paths.discovery)
+  }
+  return sharedTemplateService
+}
+
 interface ProjectDiscoveryOptions {
   reachableEntries?: {
     maxDepth?: number
@@ -71,6 +82,9 @@ export class ProjectDiscovery {
   private readonly reachableAddresses: Set<ChainSpecificAddress>
   private eoaIDMap: Record<string, string> = {}
   private permissionRegistry: PermissionRegistry
+  private mutabilityCache:
+    | Map<ChainSpecificAddress, ContractMutabilityOutput>
+    | undefined
 
   constructor(
     public readonly projectName: string,
@@ -728,6 +742,24 @@ export class ProjectDiscovery {
 
   getReachableEntries(): EntryParameters[] {
     return this.reachableEntries
+  }
+
+  /**
+   * Computes 3-valued mutability verdicts on demand from the cluster's
+   * committed `discovered.json` snapshots and template/config annotations.
+   * Result is cached per `ProjectDiscovery` instance.
+   */
+  getContractMutability(
+    templateService = getSharedTemplateService(),
+  ): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+    if (this.mutabilityCache === undefined) {
+      this.mutabilityCache = computeProjectMutability(
+        this.projectName,
+        this.configReader,
+        templateService,
+      )
+    }
+    return this.mutabilityCache
   }
 
   getPrefixedContracts(): {

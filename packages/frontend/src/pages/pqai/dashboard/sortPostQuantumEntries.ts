@@ -1,5 +1,26 @@
+import type { PostQuantumActionKind } from '@l2beat/config'
 import type { SortingState } from '@tanstack/react-table'
 import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQuantumPageData'
+
+const TIER_SORT_RANK: Record<PostQuantumActionKind, number> = {
+  userMigration: 3,
+  unknown: 2,
+  protocolUpgrade: 1,
+  signerMigration: 0,
+}
+
+function getContractsSortValue(entry: PostQuantumEntry): number {
+  const rank = TIER_SORT_RANK[entry.tier]
+  const primaryCount =
+    entry.tier === 'userMigration'
+      ? entry.userMigration.count
+      : entry.tier === 'unknown'
+        ? entry.unknown.count
+        : entry.tier === 'protocolUpgrade'
+          ? entry.protocolUpgrade.count
+          : 0
+  return rank * 1_000_000 + primaryCount
+}
 
 /** What each sortable column of the table sorts by, by column id. */
 const SORT_VALUES: Record<
@@ -9,9 +30,8 @@ const SORT_VALUES: Record<
   tvs: (entry) => entry.tvsUsd,
   // The companion column `withChangeSort` adds to `tvs`.
   tvsChange: (entry) => entry.tvsChange7d,
-  immutable: (entry) => entry.notUpgradeable.count,
-  upgradeable: (entry) => entry.upgradeable.count,
-  safes: (entry) => entry.safes.count,
+  contracts: getContractsSortValue,
+  signers: (entry) => entry.signers.count,
 }
 
 /**

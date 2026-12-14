@@ -20,14 +20,22 @@ import type { PostQuantumEntry } from '~/server/features/post-quantum/getPostQua
 import { cn } from '~/utils/cn'
 import { POST_QUANTUM_CATEGORY_LABELS } from '../postQuantumConstants'
 import { PostQuantumTable } from './PostQuantumTable'
+import {
+  type PostQuantumTierFilter,
+  PostQuantumTierTabs,
+} from './PostQuantumTables'
 
 interface Props {
   isOpen: boolean
   setIsOpen: (open: boolean) => void
   /** Unfiltered entries, used to populate filter options. */
   allEntries: PostQuantumEntry[]
-  /** Entries after applying the active table filters, sorted by `sorting`. */
+  /** Entries after Type/Cryptography filters, before tier tab filtering. */
+  baseFilteredEntries: PostQuantumEntry[]
+  /** Entries after applying all active filters and tier tab, sorted by `sorting`. */
   filteredEntries: PostQuantumEntry[]
+  activeTier: PostQuantumTierFilter
+  onActiveTierChange: (tier: PostQuantumTierFilter) => void
   sorting: SortingState
   onSortingChange: OnChangeFn<SortingState>
   onCloseAutoFocus: (event: Event) => void
@@ -37,7 +45,10 @@ export function PostQuantumProjectsDialog({
   isOpen,
   setIsOpen,
   allEntries,
+  baseFilteredEntries,
   filteredEntries,
+  activeTier,
+  onActiveTierChange,
   sorting,
   onSortingChange,
   onCloseAutoFocus,
@@ -77,6 +88,7 @@ export function PostQuantumProjectsDialog({
 
   const handleResetAll = () => {
     setQuery('')
+    onActiveTierChange('all')
     resetFilters?.()
   }
 
@@ -95,29 +107,36 @@ export function PostQuantumProjectsDialog({
   }, [filteredEntries, query])
 
   const controls = (
-    <div className="flex flex-wrap items-center gap-2">
-      <div className="relative min-w-[200px] flex-1 sm:max-w-[280px]">
-        <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-4 fill-secondary" />
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search projects..."
-          aria-label="Search affected projects"
-          className="h-8 w-full rounded-lg border border-divider bg-surface-secondary pr-8 pl-8 text-label-value-14 text-primary placeholder:text-secondary focus:border-brand focus:outline-none"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery('')}
-            aria-label="Clear search"
-            className="-translate-y-1/2 absolute top-1/2 right-2 cursor-pointer p-0.5 text-secondary hover:text-primary"
-          >
-            <CloseIcon className="size-3.5 fill-current" />
-          </button>
-        )}
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative min-w-[200px] flex-1 sm:max-w-[280px]">
+          <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-4 fill-secondary" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search projects..."
+            aria-label="Search affected projects"
+            className="h-8 w-full rounded-lg border border-divider bg-surface-secondary pr-8 pl-8 text-label-value-14 text-primary placeholder:text-secondary focus:border-brand focus:outline-none"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="-translate-y-1/2 absolute top-1/2 right-2 cursor-pointer p-0.5 text-secondary hover:text-primary"
+            >
+              <CloseIcon className="size-3.5 fill-current" />
+            </button>
+          )}
+        </div>
+        <TableFilters entries={allEntries} />
       </div>
-      <TableFilters entries={allEntries} />
+      <PostQuantumTierTabs
+        entries={baseFilteredEntries}
+        value={activeTier}
+        onValueChange={onActiveTierChange}
+      />
     </div>
   )
 
