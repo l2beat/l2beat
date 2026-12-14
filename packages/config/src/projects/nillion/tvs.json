@@ -3,7 +3,7 @@
   "projectId": "nillion",
   "tokens": [
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "nillion-ETH",
       "priceId": "ethereum",
       "symbol": "ETH",
@@ -38,7 +38,7 @@
       "isAssociated": false
     },
     {
-      "mode": "auto",
+      "mode": "custom",
       "id": "nillion-NIL",
       "priceId": "nillion",
       "symbol": "NIL",
