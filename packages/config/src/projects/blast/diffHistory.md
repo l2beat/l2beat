@@ -1,3 +1,202 @@
+Generated with discovered.json: 0x8b6f51469383ba2e0af74ce96cd89c0fd5ab7a8e
+
+# Diff at Mon, 14 Dec 2026 17:52:43 GMT:
+
+- id: a60bbb4d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1793803409
+- current timestamp: 1793803409
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1793803409 (main branch discovery), not current.
+
+```diff
+    contract DSRYieldProvider (eth:0x0733F618118bF420b6b604c969498ecf143681a8) [N/A] {
+    +++ description: Yield Provider for DAI investing DAI into the MakerDAO DSR.
+      values.$bytecodeAddresses:
++        ["eth:0x373238337Bfe1146fb49989fc222523f83081dDb","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xa230285d5683C74935aD14c446e137c8c8828438"]
+    }
+```
+
+```diff
+    contract OptimismPortal (eth:0x0Ec68c5B10F21EFFb74f2A5C61DFe6b08C0Db6Cb) [opstack/OptimismPortal] {
+    +++ description: The main entry point to deposit funds from host chain to this chain. It also allows to prove and finalize withdrawals.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x1111000000000000000000000000000000001111","eth:0x30b71034b73B30B634B2103932b6B0b4B73232b9","eth:0x6E8836F050A315611208A5CD7e228701563D09c5","eth:0xbf9ad762DBaE603BC8FC79DFD3Fb26f2b9740E87","eth:0xc207Fa4b17cA710BA53F06fEFF56ca9d315915B7"]
+    }
+```
+
+```diff
+    contract BlastExit2 (eth:0x23eA8c6ACEb5673BBd712137cE2Aa33db36CB513) [blast/BlastExit] {
+    +++ description: Merkle claim contract that pays out ETH and DAI. A user, or a redeemer approved for that user, claims once against a root of balances set by the authority.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xBd905D3d62f5D72ab18c4c2D3eDCfE549CBeA46D"]
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0x364289230b8cc7d9120eF962AF37ebCFe23cE883) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1BlastBridge (eth:0x3a05E5d33d7Ab3864D53aaEc93c8301C1Fa49115) [N/A] {
+    +++ description: Custom bridge gateway for Blast that allows the Operators to reinvest L1 tokens while they are bridged to the L2.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0d8F240C4cA40C4E4D2c8CeCAc840e8dE408Aa89","eth:0x4300000000000000000000000000000000000005"]
+    }
+```
+
+```diff
+    contract LidoYieldProvider (eth:0x4316A00D31da1313617DbB04fD92F9fF8D1aF7Db) [N/A] {
+    +++ description: Yield Provider for ETH investing ETH into stETH.
+      values.$bytecodeAddresses:
++        ["eth:0x4316A00D31da1313617DbB04fD92F9fF8D1aF7Db","eth:0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1","eth:0x98078db053902644191f93988341E31289E1C8FE","eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"]
+    }
+```
+
+```diff
+    contract BlastMultisig 1 (eth:0x4f72ee94B8ba3Be7F886565d3583A7F636c58B05) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract SystemConfig (eth:0x5531DcfF39EC1ec727C4c5D2fc49835368F805a9) [opstack/SystemConfig] {
+    +++ description: Contains configuration parameters such as the Sequencer address, gas limit on this chain and the unsafe block signer address.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x5D4472f31Bd9385709ec61305AFc749F0fA8e9d0) [opstack/L1CrossDomainMessenger] {
+    +++ description: Sends messages from host chain to this chain, and relays messages back onto host chain. In the event that a message sent from host chain to this chain is rejected for exceeding this chain's epoch gas limit, it can be resubmitted via this contract's replay function.
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000007"]
+    }
+```
+
+```diff
+    contract LaunchBridge (eth:0x5F6AE08B8AeB7078cf2F96AFb089D7c9f51DA47d) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "ownerFallback"
+      values.$bytecodeAddresses:
++        ["eth:0x0bD88b59D580549285f0A207Db5F06bf24a8e561","eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959","eth:0x373238337Bfe1146fb49989fc222523f83081dDb","eth:0x89B78CfA322F6C5dE0aBcEecab66Aee45393cC5A","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract BlastMultisig 2 (eth:0x67CA7Ca75b69711cfd48B44eC3F64E469BaF608C) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract L1StandardBridge (eth:0x697402166Fbf2F22E970df8a6486Ef171dbfc524) [opstack/L1StandardBridge] {
+    +++ description: The main entry point to deposit ERC20 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000010"]
+    }
+```
+
+```diff
+    contract OptimismMintableERC20Factory (eth:0x6B916DcCa661d23794e78509723A6f4348564847) [opstack/OptimismMintableERC20Factory] {
+    +++ description: A helper contract that generates OptimismMintableERC20 contracts on the network it's deployed to. OptimismMintableERC20 is a standard extension of the base ERC20 token contract designed to allow the L1StandardBridge contracts to mint and burn tokens. This makes it possible to use an OptimismMintableERC20 as this chain's representation of a token on the host chain, or vice-versa.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x33b29031b0b71036b4B73a1030B73210313AB937"]
+    }
+```
+
+```diff
+    contract L2OutputOracle (eth:0x826D1B0D4111Ad9146Eb8941D7Ca2B6a44215c76) [opstack/L2OutputOracle] {
+    +++ description: Contains a list of proposed state roots which Proposers assert to be a result of block execution. Currently only the PROPOSER address can submit new state roots.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ETHYieldManager (eth:0x98078db053902644191f93988341E31289E1C8FE) [N/A] {
+    +++ description: Contract managing Yield Providers for ETH.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract BlastExit (eth:0x9D31771458B421C7EA8A06CB8D12663E91617869) [blast/BlastExit] {
+    +++ description: Merkle claim contract that pays out ETH and DAI. A user, or a redeemer approved for that user, claims once against a root of balances set by the authority.
+      values.$adminProvenance:
++        "zero"
+      values.$bytecodeAddresses:
++        ["eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0xC0ed1264c60540591D3D9fe224c7b957d24F69df"]
+    }
+```
+
+```diff
+    contract USDYieldManager (eth:0xa230285d5683C74935aD14c446e137c8c8828438) [N/A] {
+    +++ description: Contract escrowing stablecoins and managing Yield Providers for stablecoins (like for example DAI).
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x0A59649758aa4d66E25f08Dd01271e891fe52199","eth:0x6B175474E89094C44Da98b954EedeAC495271d0F","eth:0x6B175474e89094C44da98b954EEdeAC495271D0e","eth:0x89B78CfA322F6C5dE0aBcEecab66Aee45393cC5A","eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48","eth:0xDAc17f958d2ee523a2206206994597C13d831eC6","eth:0xa0b86991c6218B36C1d19d4a2E9EB0Ce3606eB47","eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7","eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"]
+    }
+```
+
+```diff
+    contract L1ERC721Bridge (eth:0xa45A0c7C47DB8C6e99b2d7C4939F7f7Cf69C8975) [opstack/L1ERC721Bridge] {
+    +++ description: Used to bridge ERC-721 tokens from host chain to this chain.
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        ["eth:0x4200000000000000000000000000000000000014"]
+    }
+```
+
+```diff
+    contract AddressManager (eth:0xE064B565Cf2A312a3e66Fe4118890583727380C0) [opstack/AddressManager] {
+    +++ description: Legacy contract used to manage a mapping of string names to addresses. Modern OP stack uses a different standard proxy system instead, but this contract is still necessary for backwards compatibility with several older contracts.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x28375009a95d4b061ab5a0b3f05010c13f25b1c2
 
 # Diff at Wed, 04 Nov 2026 15:19:03 GMT:

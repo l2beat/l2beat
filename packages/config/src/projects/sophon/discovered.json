@@ -17,6 +17,7 @@
       "sinceTimestamp": 1780847111,
       "sinceBlock": 25266497,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
@@ -75,6 +76,13 @@
       "sinceTimestamp": 1729268843,
       "sinceBlock": 20993638,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111",
+          "eth:0x1111111111111111111111111111111111111111",
+          "eth:0x4a9928907Fa80dd3c0cFBd2d30BF44160F092714",
+          "eth:0xDd5CB8B9037357B4cD37391A073798f8aaB61076",
+          "eth:0xc16161C7f704388285fE58db287F6216a350dAFA"
+        ],
         "$immutable": false,
         "$implementation": [
           "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2",
@@ -522,6 +530,10 @@
       "sinceBlock": 23397515,
       "values": {
         "$admin": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213"
+        ],
         "$implementation": "eth:0x26C45Df28dABb4DC43fC980913C0501cBC3D69F2",
         "$pastUpgrades": [
           [
@@ -710,6 +722,7 @@
       "sinceTimestamp": 1729079339,
       "sinceBlock": 20977925,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xe4644b6d106A18062344c0A853666bc0B8f052d1",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
@@ -758,6 +771,7 @@
       "sinceTimestamp": 1729249919,
       "sinceBlock": 20992068,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -770,6 +784,7 @@
           "eth:0x45Bd9b1B0525C81778A0E4AE1f58eFA9e88E53f8"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x4ee440c593310d163ce5ee409e8b60941e58aa6b74d5cf7b249e342d0e5189fd",
         "getChainId": 1,
@@ -799,6 +814,12 @@
       "sinceBlock": 21395362,
       "values": {
         "$admin": "eth:0xC2a36181fB524a6bEfE639aFEd37A67e77d62cf1",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x14185D5cD8589B194e881b9BDD081C185D5cd959",
+          "eth:0x303a465B659cBB0ab36eE643eA362c509EEb5213",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+        ],
         "$implementation": "eth:0x2ccD5486Ea1b2A52dcD387c01314F6A328f66cbB",
         "$pastUpgrades": [
           [

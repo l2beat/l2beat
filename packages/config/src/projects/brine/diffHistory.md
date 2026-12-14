@@ -1,3 +1,54 @@
+Generated with discovered.json: 0xa14995db74a2ca53d4fe3682a4507742d4694020
+
+# Diff at Mon, 14 Dec 2026 17:52:44 GMT:
+
+- id: 6ca13b3a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1777891418
+- current timestamp: 1777891418
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1777891418 (main branch discovery), not current.
+
+```diff
+    contract StarkExchange (eth:0x1390f521A79BaBE99b69B37154D63D431da27A07) [starkex/StarkExchange] {
+    +++ description: Central Validium contract. Receives (verified) state roots from the Operator, allows users to consume L2 -> L1 messages and send L1 -> L2 messages. Critical configuration values for the L2's logic are defined here by various governance roles.
+      values.$bytecodeAddresses:
++        ["eth:0x105111149154d4D7D393d517d0d3d395149050D5","eth:0x11115413d4D25517d393D517D0D05390d1531151","eth:0x11115413d4d25517D25394D551919250D2515395","eth:0x115395149657D113D154d7D393d517D1561254d5","eth:0x13D491115497d493D3d517D25390d3D4949150d5","eth:0x24b7383abA1037bABa1037B3103137BAB7323997","eth:0x2e7075626C6963496E70757420646F6573206e6F","eth:0x454e5452595f414C52454144595f455849535453","eth:0x474f5645524E4f525f53454C465f52454d4f5645","eth:0x494E56414c49445f41535345545f535452494E47","eth:0x494e53554646494349454E545f42414C414e4345","eth:0x4e4F545f45524332305F41535345545f54595045","eth:0x616374696f6E2062617463682E496e76616c6964","eth:0x6d736748617368206f7574206F662072616E6765","eth:0xdF2f24751F7e84ccDCD39e7b49904FAB0Fb0f583"]
+    }
+```
+
+```diff
+    contract DACommittee (eth:0x4F8B2dd49D958b6ac3e5f4705Bf1a9aDA5Bc4446) [starkex/Committee] {
+    +++ description: Data Availability Committee (DAC) contract verifying and storing data availability claims from DAC Members (via a multisignature check). The threshold of valid signatures is 2.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract GpsFactRegistryAdapter (eth:0x5339AB7557b3152b91A57D10B0Caf5da88Db5143) [starkex/GpsFactRegistryAdapter] {
+    +++ description: Adapter between the core contract and the eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60. Stores the Cairo programHash (`16830627573509542901909952446321116535677491650708854009406762893086223513`).
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract OrderRegistry (eth:0x806d435a82B0381bD884540c2235147c13B97fe6) [starkex/OrderRegistry] {
+    +++ description: Helper contract for registering limit orders from L1.
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x63de1a9a3662161fc770d1625c28213ef3c13621
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

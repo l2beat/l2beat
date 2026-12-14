@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x69c042b2b147fb09378f8a8fa0ba488955ef0593
+
+# Diff at Mon, 14 Dec 2026 17:52:58 GMT:
+
+- id: 7b6db363
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1725019175
+- current timestamp: 1725019175
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1725019175 (main branch discovery), not current.
+
+```diff
+    contract Honeypot (eth:0x0974CC873dF893B302f6be7ecf4F9D4b1A15C366) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x33436035441927Df1a73FE3AAC5906854632e53d","eth:0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735"]
+    }
+```
+
+```diff
+    contract History (eth:0x385485FcaCD8AdB70C8A5a6B07155C907e78FAd9) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract InputBox (eth:0x59b22D57D4f067708AB0c00552767405926dc768) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ERC20Portal (eth:0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x59b22D57D4f067708AB0c00552767405926dc768"]
+    }
+```
+
+```diff
+    contract Authority (eth:0x9DB17B9426E6d3d517a969994E7ADDadbCa9C45f) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0xa2d6ac7640b9c2192ed287b9c556aea6bc72847e
 
 # Diff at Wed, 05 Nov 2025 12:46:51 GMT:

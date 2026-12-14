@@ -1,7 +1,9 @@
-import type {
+import {
+  type Bytes,
   ChainSpecificAddress,
-  Hash256,
-  UnixTime,
+  type Hash256,
+  type UnixTime,
+  unique,
 } from '@l2beat/shared-pure'
 
 import type { DiscoveryCustomType } from '../config/StructureConfig'
@@ -22,7 +24,11 @@ import {
   get$Implementations,
   get$PastUpgrades,
 } from '../utils/extractors'
-import { codeIsEOA } from './bytecode'
+import {
+  codeIsEOA,
+  extractBytecodeAddresses,
+  isStatelessBytecode,
+} from './bytecode'
 import { getPrecompileValues } from './getPrecompileValues'
 import {
   getFollowedParameters,
@@ -194,12 +200,30 @@ export class AddressAnalyzer {
       config.ignoreRelatives,
     ).map((param) => param.field)
 
-    const precompileValues = isEOA
-      ? {}
-      : await getPrecompileValues(provider, address, code, implementations)
+    const shouldScanBytecode = !isEOA && provider.chain === 'ethereum'
+    const uniqueImpls = shouldScanBytecode
+      ? unique(implementations).filter((i) => i !== address)
+      : []
+    const implCodes = shouldScanBytecode
+      ? await Promise.all(uniqueImpls.map((impl) => provider.getBytecode(impl)))
+      : []
+
+    const precompileValues = shouldScanBytecode
+      ? await getPrecompileValues(
+          provider,
+          address,
+          code,
+          implementations,
+          implCodes,
+        )
+      : {}
+    const bytecodeValues = shouldScanBytecode
+      ? getBytecodeAnalysisValues(provider.chain, code, implCodes)
+      : {}
     const mergedValues = {
       ...proxy.values,
       ...precompileValues,
+      ...bytecodeValues,
       ...values,
     }
 
@@ -262,4 +286,37 @@ export class AddressAnalyzer {
         this.templateService.getTemplateHash(now) !== used?.templateHash)
     )
   }
+}
+
+export function getBytecodeAnalysisValues(
+  chain: string,
+  code: Bytes,
+  implCodes: Bytes[],
+): Record<string, ContractValue> {
+  if (chain !== 'ethereum') {
+    return {}
+  }
+
+  const format = (addrs: string[]) =>
+    addrs.map((a) => ChainSpecificAddress.fromLong(chain, a).toString())
+
+  const result: Record<string, ContractValue> = {}
+  if (implCodes.length === 0) {
+    // Always record `$bytecodeAddresses` (including `[]`) on scanned Ethereum
+    // contracts so downstream consumers can distinguish scanned-empty from unscanned.
+    result.$bytecodeAddresses = format(extractBytecodeAddresses(code))
+    if (isStatelessBytecode(code)) {
+      result.$stateless = true
+    }
+    return result
+  }
+
+  const implAddresses = new Set<string>()
+  for (const implCode of implCodes) {
+    for (const found of extractBytecodeAddresses(implCode)) {
+      implAddresses.add(found)
+    }
+  }
+  result.$bytecodeAddresses = format([...implAddresses].sort())
+  return result
 }

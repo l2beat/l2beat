@@ -185,6 +185,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
@@ -304,6 +305,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
@@ -418,6 +420,7 @@ describe(AddressAnalyzer.name, () => {
         values: {
           $implementation: implementation.toString(),
           $admin: admin.toString(),
+          $bytecodeAddresses: [],
           owner: owner.toString(),
         },
         implementationNames: {
@@ -502,6 +505,68 @@ describe(AddressAnalyzer.name, () => {
       expect(result.type === 'Contract' && result.values.$libraries).toEqual([
         ChainSpecificAddress.fromLong('ethereum', library),
       ])
+    })
+
+    it('passes implementation bytecode into getBytecodeAnalysisValues for proxies on Ethereum', async () => {
+      const proxyAddr = ChainSpecificAddress.random()
+      const implAddr = ChainSpecificAddress.random()
+      const shellLiteral = '1111111111111111111111111111111111111111'
+      const implLiteral = '2222222222222222222222222222222222222222'
+      const shellCode = Bytes.fromHex(`0x73${shellLiteral}5060006000f3`)
+      const implCode = Bytes.fromHex(`0x73${implLiteral}5060006000f3`)
+
+      const provider = mockObject<IProvider>({
+        getBytecode: async (addr) => (addr === implAddr ? implCode : shellCode),
+        chain: 'ethereum',
+      })
+
+      const analyzer = new AddressAnalyzer(
+        mockObject<ProxyDetector>({
+          detectProxy: async () => ({
+            type: 'EIP1967 proxy',
+            values: { $implementation: implAddr.toString() },
+            deployment: undefined,
+            addresses: [proxyAddr, implAddr],
+          }),
+        }),
+        mockObject<SourceCodeService>({
+          getSources: async () => ({
+            name: 'Proxy',
+            isVerified: true,
+            abi: [],
+            abis: {},
+            sources: [],
+          }),
+        }),
+        mockObject<HandlerExecutor>({
+          execute: async () => ({
+            results: [],
+            values: {},
+            usedTypes: [],
+            errors: {},
+          }),
+        }),
+        mockObject<TemplateService>({
+          findMatchingTemplates: () => [],
+        }),
+      )
+
+      const result = await analyzer.analyze(
+        provider,
+        proxyAddr,
+        makeEntryStructureConfig({}, proxyAddr),
+      )
+
+      expect(result.type).toEqual('Contract')
+      if (result.type === 'Contract') {
+        expect(result.values.$bytecodeAddresses).toEqual([
+          ChainSpecificAddress.fromLong(
+            'ethereum',
+            `0x${implLiteral}`,
+          ).toString(),
+        ])
+        expect('$stateless' in result.values).toEqual(false)
+      }
     })
   })
 

@@ -151,6 +151,7 @@
           "arb1:0x72Ff26D9517324eEFA89A48B75c5df41132c4f54",
           "arb1:0x9395e83720bf2D8ac6435f9c520b48E289Cb8885"
         ],
+        "$safeGuard": "arb1:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x185e357963cf69402f9a4921a2354b8685eb211841dd51a3bffb313a342335ab",
         "getChainId": 42161,
@@ -312,6 +313,7 @@
           "base:0x72Ff26D9517324eEFA89A48B75c5df41132c4f54",
           "base:0x9395e83720bf2D8ac6435f9c520b48E289Cb8885"
         ],
+        "$safeGuard": "base:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x29c0e10a02cbb7ea0a33470bec57a3f470dfc0e226a22a30f58cce014ff1ac28",
         "getChainId": 8453,
@@ -339,6 +341,7 @@
       "sinceTimestamp": 1730486951,
       "sinceBlock": 21094694,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activeVerifiers": [
           {
@@ -400,6 +403,7 @@
       "sinceTimestamp": 1720099223,
       "sinceBlock": 20233410,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "activeVerifiers": [
           {
@@ -498,6 +502,7 @@
       "sinceTimestamp": 1776172379,
       "sinceBlock": 24878255,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
@@ -528,6 +533,10 @@
       "sinceTimestamp": 1776172415,
       "sinceBlock": 24878258,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4ebb326341EFa19b0361d9130cD47B26b7488dC6",
+          "eth:0x6572726f722072616E646F6D2067656e206B7a67"
+        ],
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
         "VERIFIER_HASH": "0x5a093a2fcb46394f5cadfe55c44d4d572fad9cec7aeb38026b0278322ef07fac",
@@ -553,6 +562,7 @@
       "sinceTimestamp": 1724204135,
       "sinceBlock": 20573748,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -561,6 +571,7 @@
           "eth:0x9395e83720bf2D8ac6435f9c520b48E289Cb8885"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0x9ce9716cc3ee4040796acdd48cea971343ff05b11468ce9e8d815c2ce3fc8b9e",
         "getChainId": 1,

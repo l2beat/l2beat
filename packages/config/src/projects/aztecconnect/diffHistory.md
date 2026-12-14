@@ -1,3 +1,76 @@
+Generated with discovered.json: 0x942323f072db496a7ee3df0a27c8743eda60f872
+
+# Diff at Mon, 14 Dec 2026 17:52:42 GMT:
+
+- id: 3b053db8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1729849619
+- current timestamp: 1729849619
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1729849619 (main branch discovery), not current.
+
+```diff
+    contract AztecFeeDistributor (eth:0x4cf32670a53657596E641DFCC6d40f01e4d64927) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f","eth:0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D","eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"]
+    }
+```
+
+```diff
+    contract DefiBridgeProxy (eth:0xA1BBa894a6D39D79C0D1ef9c68a2139c84B81487) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Verifier28x32 (eth:0xb7baA1420f88b7758E341c93463426A2b7651CFB) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$stateless:
++        true
+    }
+```
+
+```diff
+    contract ProxyAdmin (eth:0xC5b735d05c26579B701Be9bED253Bb588503B26B) [global/ProxyAdmin] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract Aztec Multisig (eth:0xE298a76986336686CC3566469e3520d23D1a8aaD) [GnosisSafe] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+      values.$safeGuard:
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract RollupProcessorV3 (eth:0xFF1F2B4ADb9dF6FC8eAFecDcbF96A2B351680455) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
 Generated with discovered.json: 0x997907eec16e4396c95410d2b410a9237eb77891
 
 # Diff at Fri, 16 Oct 2026 05:36:47 GMT:

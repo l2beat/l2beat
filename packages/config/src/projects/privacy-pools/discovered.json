@@ -18,8 +18,10 @@
       "sinceTimestamp": 1743265199,
       "sinceBlock": 22153709,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d": "WithdrawalVerifier"
@@ -48,6 +50,14 @@
       "sinceTimestamp": 1752503003,
       "sinceBlock": 22917987,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
         "assetConfigFromEntrypoint": {
@@ -119,6 +129,14 @@
       "sinceTimestamp": 1753975583,
       "sinceBlock": 23039970,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
         "assetConfigFromEntrypoint": {
@@ -190,6 +208,14 @@
       "sinceTimestamp": 1752848471,
       "sinceBlock": 22946646,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "assetConfigFromEntrypoint": {
@@ -267,6 +293,11 @@
       "sinceBlock": 22153713,
       "values": {
         "$admin": "eth:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
+        "$bytecodeAddresses": [
+          "eth:0x15e355024de1CDc74ADdea7EBDf98418Ba5B1a2c",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE"
+        ],
         "$implementation": "eth:0x15e355024de1CDc74ADdea7EBDf98418Ba5B1a2c",
         "$pastUpgrades": [
           [
@@ -373,6 +404,14 @@
       "sinceTimestamp": 1756377743,
       "sinceBlock": 23239091,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xDcEe70654261AF21C44c093C300eD3Bb97b78192",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xDcEe70654261AF21C44c093C300eD3Bb97b78192",
         "assetConfigFromEntrypoint": {
@@ -437,8 +476,10 @@
       "sinceTimestamp": 1743265211,
       "sinceBlock": 22153710,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"]
+        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true
       },
       "implementationNames": {
         "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6": "CommitmentVerifier"
@@ -460,6 +501,7 @@
       "sinceTimestamp": 1742919851,
       "sinceBlock": 22125088,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
@@ -469,6 +511,7 @@
           "eth:0xE8A2cC5c2349615D947b9d9fE5D7F144730cAf77"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 2,
         "domainSeparator": "0xf282a84b0bf6eade58a219ecc69f1555f4dcd5e4259840fcf40eebc823a2fc3b",
         "getChainId": 1,
@@ -509,6 +552,14 @@
       "sinceTimestamp": 1753353035,
       "sinceBlock": 22988431,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "assetConfigFromEntrypoint": {
@@ -580,6 +631,14 @@
       "sinceTimestamp": 1770806867,
       "sinceBlock": 24433029,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "assetConfigFromEntrypoint": {
@@ -651,6 +710,14 @@
       "sinceTimestamp": 1752782999,
       "sinceBlock": 22941225,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
         "assetConfigFromEntrypoint": {
@@ -722,6 +789,14 @@
       "sinceTimestamp": 1754583179,
       "sinceBlock": 23090298,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
         "assetConfigFromEntrypoint": {
@@ -793,6 +868,14 @@
       "sinceTimestamp": 1754583623,
       "sinceBlock": 23090335,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
         "assetConfigFromEntrypoint": {
@@ -864,6 +947,14 @@
       "sinceTimestamp": 1765446455,
       "sinceBlock": 23988640,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x085780639CC2cACd35E474e71f4d000e2405d8f6",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x085780639CC2cACd35E474e71f4d000e2405d8f6",
         "assetConfigFromEntrypoint": {
@@ -964,6 +1055,14 @@
       "sinceTimestamp": 1754583083,
       "sinceBlock": 23090290,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
         "assetConfigFromEntrypoint": {
@@ -1035,6 +1134,14 @@
       "sinceTimestamp": 1753352915,
       "sinceBlock": 22988421,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "assetConfigFromEntrypoint": {
@@ -1111,6 +1218,14 @@
       "sinceTimestamp": 1743265259,
       "sinceBlock": 22153714,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
         "assetConfigFromEntrypoint": {
@@ -1182,6 +1297,14 @@
       "sinceTimestamp": 1753975703,
       "sinceBlock": 23039980,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d",
+          "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
+          "eth:0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5",
+          "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
+          "eth:0xe393dd7287Db9982e6f845824854Baf8b8e823AF"
+        ],
         "$immutable": true,
         "ASSET": "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "assetConfigFromEntrypoint": {
