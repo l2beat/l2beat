@@ -66,7 +66,7 @@ export const lyra: ScalingProject = opStackL2({
       url: 'https://etherscan.io/tx/0x8184c0798cf531320db239fc93808d76968bdf824b36305d8f8a0f5f6dd13808',
       date: '2026-12-09T00:00:00Z',
       description:
-        'The OptimismPortal is replaced by a contract that sent its 29.98 ETH to a Derive address. Deposits and withdrawals are no longer possible.',
+        'The OptimismPortal is replaced by a contract that sent its 29.98 ETH to a Derive address.',
       type: 'general',
     },
     {
