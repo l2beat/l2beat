@@ -10,5 +10,11 @@
     "address": "eth:0x8153c6dce903b3A4a886399D310668FB8c97cEC6",
     "chain": "ethereum",
     "blockNumber": 26204316
+  },
+  "CrispVotingV4.sol": {
+    "hash": "0x958b1f9cb76ad5ad158862237d54c8a7594e642747f66460e84689e124b2454d",
+    "address": "eth:0x5a2C6560F9Fc908f78F39091cbcD793F797c7f3b",
+    "chain": "ethereum",
+    "blockNumber": 26529037
   }
 }

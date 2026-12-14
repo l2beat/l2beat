@@ -1,9 +1,9 @@
+import type { LiquidStakingStakedEthShare } from '@l2beat/shared-pure'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
-import type { LiquidStakingStakedEthShare } from '~/server/features/defi/liquid-staking/getLiquidStakingSummary'
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import {

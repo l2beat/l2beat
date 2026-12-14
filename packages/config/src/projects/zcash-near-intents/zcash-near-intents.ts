@@ -71,22 +71,22 @@ export const zcashNearIntents: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Vizor for Linux',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.66',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.67',
       since: '2026-11-18',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'Vizor-linux-x86_64.AppImage',
-          hash: 'a454901c5f0e565c76f274fc6f2881e732b9504d0410b368a55c0d101c9c4244',
+          hash: 'f08bef36c3dfbd1036424ce384fe707bdb38d25b59228b79ca88dad9fb93f9c1',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/c4d01dc120299d9456505c3340ee7fa9520c9285/fastlane/linux/Fastfile',
+          'https://github.com/chainapsis/vizor-wallet/blob/09ae37ae906bdac3b43d113f7ed7cdfcc4d9fcff/fastlane/linux/Fastfile',
       },
-      version: '0.0.66',
+      version: '0.0.67',
       source: {
         repository: 'https://github.com/chainapsis/vizor-wallet',
-        commit: 'c4d01dc120299d9456505c3340ee7fa9520c9285',
+        commit: '09ae37ae906bdac3b43d113f7ed7cdfcc4d9fcff',
       },
       checkedApps: [
         {
@@ -96,7 +96,7 @@ export const zcashNearIntents: BaseProject = {
             "Each sync sends the account's transparent addresses to its lightwalletd, Zodl's own by default, which can tie the payout and exit to the account.",
           fix: 'Fetch account records through private information retrieval, as Vizor does.',
           source:
-            'https://github.com/zodl-inc/slipstream/blob/80f95741896543a22262182ab37a5a05d484d2e7/core/src/engine.rs#L360-L392',
+            'https://github.com/zodl-inc/slipstream/blob/923bc7c84e4f013d2922fda603cfdad36022f677/core/src/engine.rs#L360-L392',
         },
         // Next finding once this one is fixed: Mixpanel gets the wallet address,
         // deposit tx hashes and withdrawal intent hashes, and Sentry tags each
@@ -137,7 +137,7 @@ export const zcashNearIntents: BaseProject = {
             "Pays NEAR swaps into ZEC only to a transparent address, by default the account's own, which links its swaps publicly.",
           fix: 'Pay each swap to a fresh shielded address, as Vizor does.',
           source:
-            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/be15af281efe5ab5b1c3ee38efd0814f8ec2c2da/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L754-L767',
+            'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L754-L767',
         },
         {
           name: 'Zkool',

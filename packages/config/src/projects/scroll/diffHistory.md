@@ -1,3 +1,31 @@
+Generated with discovered.json: 0x9809bc76a901afd8c24280f37693336b9bde6fca
+
+# Diff at Thu, 10 Dec 2026 16:22:14 GMT:
+
+- id: cf4d6708
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@7587c94f3de785ce237bdb563abe42cb4bb6a2da block: 1796294009
+- current timestamp: 1796919156
+
+## Description
+
+No onchain change: the source hash of the L2PauseController proxy changed after re-fetching its verified source. The code is identical.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796294009 (main branch discovery), not current.
+
+```diff
+    contract L2PauseController (scr:0xAf9a61Aa21aB4a2fdbc88e81363D2e3D359749dd) [scroll/PauseController] {
+    +++ description: None
+      sourceHashes.0:
+-        "0x36a2777510f3b20063560bdcb7f657da283bcfdc484a19b0a0f77d18f6a8b5e1"
++        "0x993403059c5620e6c91110514f9f4a2f2331c55dab587699c67c19edddab92ad"
+    }
+```
+
 Generated with discovered.json: 0xf05a61bba1fabeda8d7175bf447d7f253ec7b2b5
 
 # Diff at Mon, 07 Dec 2026 10:11:37 GMT:

@@ -1,5 +1,6 @@
 import type { ProjectDefiToken } from '@l2beat/config'
 import type { AbstractTokenRecord } from '@l2beat/database'
+import type { LiquidStakingTvl } from '@l2beat/shared-pure'
 import { hasTrackedExit } from '~/pages/defi/liquid-staking/costOfExitDescription'
 import { getInteropTokenUrl } from '~/pages/interop/utils/getInteropTokenUrl'
 import { manifest } from '~/utils/Manifest'
@@ -15,7 +16,6 @@ import {
   buildLiquidStakingSummary,
   getLiquidStakingTvl,
   type LiquidStakingSummary,
-  type LiquidStakingTvl,
 } from './getLiquidStakingSummary'
 
 export interface LiquidStakingEntry extends LiquidStakingSummary {

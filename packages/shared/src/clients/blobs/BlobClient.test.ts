@@ -1,13 +1,13 @@
 import { Logger } from '@l2beat/backend-tools'
 import { expect, mockFn, mockObject } from 'earl'
+import type { IRpcClient } from '../../clients2'
 import type { HttpClient } from '../http/HttpClient'
-import type { RpcClient } from '../rpc/RpcClient'
 import { BlobClient } from './BlobClient'
 
 describe(BlobClient.name, () => {
   describe(BlobClient.prototype.getRelevantBlobs.name, () => {
     it('should return empty blobs for type 2 transaction', async () => {
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getTransaction: mockFn().returns({
           type: '0x2',
           blockNumber: 1,
@@ -23,7 +23,7 @@ describe(BlobClient.name, () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ data: ['blob1', 'blob2'] }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getTransaction: mockFn().returns({
           type: '0x3',
           blockNumber: 1,
@@ -49,7 +49,7 @@ describe(BlobClient.name, () => {
     })
 
     it('should throw on missing blobVersionedHashes', async () => {
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getTransaction: mockFn().returns({
           type: '0x3',
           blockNumber: 1,
@@ -72,7 +72,7 @@ describe(BlobClient.name, () => {
           data: ['blob1', 'blob2'],
         }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: async () => 'root',
       })
       const client = mockClient({
@@ -104,7 +104,7 @@ describe(BlobClient.name, () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ data: ['blob'] }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: async () => 'root',
       })
       const client = mockClient({
@@ -125,7 +125,7 @@ describe(BlobClient.name, () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ data: ['blob', 'blob'] }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: async () => 'root',
       })
       const client = mockClient({ http, rpcClient })
@@ -139,7 +139,7 @@ describe(BlobClient.name, () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ data: [] }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: async () => 'root',
       })
       const client = mockClient({ http, rpcClient })
@@ -153,7 +153,7 @@ describe(BlobClient.name, () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ data: ['blob', 'blob'] }),
       })
-      const rpcClient = mockObject<RpcClient>({
+      const rpcClient = mockObject<IRpcClient>({
         getBlockParentBeaconRoot: async () => 'root',
       })
       const client = mockClient({ http, rpcClient })
@@ -208,13 +208,13 @@ describe(BlobClient.name, () => {
 function mockClient(deps: {
   http?: HttpClient
   beaconApiUrl?: string
-  rpcClient?: RpcClient
+  rpcClient?: IRpcClient
   generateId?: () => string
   timeout?: number
 }) {
   return new BlobClient({
     beaconApiUrl: deps.beaconApiUrl ?? 'BEACON_API_URL',
-    rpcClient: deps.rpcClient ?? mockObject<RpcClient>({}),
+    rpcClient: deps.rpcClient ?? mockObject<IRpcClient>({}),
     http: deps.http ?? mockObject<HttpClient>({}),
     callsPerMinute: 100_000,
     retryStrategy: 'TEST',

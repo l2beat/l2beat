@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "category": "core",
+  "description": "Completes paid name registrations called by registration addresses of allowlisted factories: checks the fee and the minimum deposit, claims the name and writes the user record. It has no owner. The NameRegistry owner allowlists the factories.",
+  "ignoreMethods": ["usedTermsNonces"],
+  "ignoreRelatives": ["FEE_TOKEN"],
+  "fields": {
+    "registryOwner": {
+      "description": "Owner of the NAME_REGISTRY, which alone can change the registration factory allowlist.",
+      "handler": {
+        "type": "call",
+        "address": "{{ NAME_REGISTRY }}",
+        "method": "function owner() view returns (address)",
+        "args": []
+      },
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "allowlist or remove registration address factories. Addresses of an allowlisted factory, with any code, can register names that the domain owner authorized."
+        }
+      ]
+    },
+    "registrationFactories": {
+      "description": "Factories whose registration addresses may register names.",
+      "severity": "HIGH",
+      "handler": {
+        "type": "event",
+        "select": "sipaFactory",
+        "add": {
+          "event": "RegistrationFactorySet",
+          "where": ["=", "#allowed", true]
+        },
+        "remove": {
+          "event": "RegistrationFactorySet",
+          "where": ["=", "#allowed", false]
+        }
+      }
+    }
+  }
+}

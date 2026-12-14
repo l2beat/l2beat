@@ -22,5 +22,11 @@
     "address": "eth:0x3dc71762063D7b87b3F79b3B98E03F0051b00A6e",
     "chain": "ethereum",
     "blockNumber": 26405958
+  },
+  "Resolver_v6_3": {
+    "hash": "0x77c6f187b8de3f578110df33b2e51b4842545dd98406d33eeb91298e19e1a31e",
+    "address": "eth:0x97b4f759E24343B208DDC0CcE11eCa4114f9D1E2",
+    "chain": "ethereum",
+    "blockNumber": 26598746
   }
 }

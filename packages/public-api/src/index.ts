@@ -20,6 +20,7 @@ import {
   CROPS_TAG_DESCRIPTION,
   describeCropsApi,
 } from './routes/crops/routes'
+import { addDefiRoutes, DEFI_TAG_DESCRIPTION } from './routes/defi/routes'
 import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
@@ -64,6 +65,7 @@ function main() {
           name: 'interop',
           description: 'Endpoints for retrieving interoperability data',
         },
+        { name: 'defi', description: DEFI_TAG_DESCRIPTION },
         { name: 'crops', description: CROPS_TAG_DESCRIPTION },
       ],
       externalDocs: {
@@ -119,6 +121,7 @@ function main() {
   addTvsRoutes(openapi, ps, db, cache)
   addActivityRoutes(openapi, ps, db, cache)
   addInteropRoutes(openapi, ps, db, cache)
+  addDefiRoutes(openapi, ps, db, cache)
   addCropsRoutes(openapi, app)
 
   app.use(notFoundHandler())

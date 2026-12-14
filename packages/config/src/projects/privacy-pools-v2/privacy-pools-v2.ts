@@ -145,7 +145,7 @@ export const privacyPoolsV2: BaseProject = {
     ),
     links: {
       websites: ['https://privacypools.com'],
-      documentation: ['https://privacy-pools-v2-docs.vercel.app'],
+      documentation: ['https://docs.privacypools.com'],
       repositories: [MONOREPO_REPOSITORY, REFERENCE_APP.source.repository],
     },
     badges: [],

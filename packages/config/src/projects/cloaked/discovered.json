@@ -1,6 +1,6 @@
 {
   "name": "cloaked",
-  "timestamp": 1796203477,
+  "timestamp": 1796886442,
   "configHash": "0x460ec0b053aebb32229bb4cc6bce10daaddbd9d44d75064d9a5ed422de419b61",
   "entries": [
     {
@@ -74,7 +74,7 @@
   "usedTemplates": {
     "cloaked/OffchainResolver": "0x8c8955e33f4e4e5947ed4b54b0ad488ade506cc3354a3ebad0c2b2b745b7ffaf"
   },
-  "usedBlockNumbers": { "ethereum": 26541517 },
+  "usedBlockNumbers": { "ethereum": 26598196 },
   "permissionsConfigHash": "0xdb3349569bba7611213f2035148d5b1b7f51ce7d1af66beaec85387f338c75ff",
   "permissions": {
     "eth:0xDFc622F06EfDD0E830d82f30679A3C9302BC7940": {

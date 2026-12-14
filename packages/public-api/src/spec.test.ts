@@ -6,6 +6,7 @@ import express from 'express'
 import { OpenApi } from './OpenApi'
 import { addActivityRoutes } from './routes/activity/routes'
 import { addCropsRoutes } from './routes/crops/routes'
+import { addDefiRoutes } from './routes/defi/routes'
 import { addInteropRoutes } from './routes/interop/routes'
 import { addProjectsRoutes } from './routes/projects/routes'
 import { addTvsRoutes } from './routes/tvs/routes'
@@ -24,6 +25,7 @@ describe('the published OpenAPI spec', () => {
   addTvsRoutes(openapi, ps, db, cache)
   addActivityRoutes(openapi, ps, db, cache)
   addInteropRoutes(openapi, ps, db, cache)
+  addDefiRoutes(openapi, ps, db, cache)
   addCropsRoutes(openapi, app)
   const spec = openapi.getOpenApiSchema()
 
