@@ -21,7 +21,12 @@ export const PostQuantum = command({
     const info = loadPostQuantumInfo(project)
     if (info === undefined) return
 
-    const kinds = ['notUpgradeable', 'upgradeable', 'safe'] as const
+    const kinds = [
+      'userMigration',
+      'protocolUpgrade',
+      'signerMigration',
+      'unknown',
+    ] as const
     for (const kind of kinds) {
       const contracts = info.contracts.filter((c) => c.kind === kind)
       console.log(`${kind} (${contracts.length})`)

@@ -37,7 +37,7 @@ describe(sortPostQuantumEntries.name, () => {
 
   it("keeps the server's order for ties", () => {
     expect(
-      slugs(sortPostQuantumEntries(entries, [{ id: 'immutable', desc: true }])),
+      slugs(sortPostQuantumEntries(entries, [{ id: 'contracts', desc: true }])),
     ).toEqual(['b', 'd', 'a', 'c'])
   })
 })
@@ -46,7 +46,7 @@ function entry(
   slug: string,
   tvsUsd: number | undefined,
   tvsChange7d: number | undefined,
-  immutable: number,
+  userMigration: number,
 ): PostQuantumEntry {
   const group = (count: number) => ({ count, names: [] })
   return {
@@ -59,9 +59,12 @@ function entry(
     tvsUsd,
     tvsChange7d,
     primitives: [],
-    notUpgradeable: group(immutable),
-    upgradeable: group(0),
-    safes: group(0),
+    tier: userMigration > 0 ? 'userMigration' : 'signerMigration',
+    hasIncompletePrecompileScan: false,
+    userMigration: group(userMigration),
+    protocolUpgrade: group(0),
+    signers: group(0),
+    unknown: group(0),
     filterable: [],
   } as unknown as PostQuantumEntry
 }

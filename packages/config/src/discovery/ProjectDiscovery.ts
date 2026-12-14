@@ -1,4 +1,5 @@
 import type {
+  ContractMutabilityOutput,
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
@@ -7,10 +8,12 @@ import type {
 import {
   attachPermissions,
   ConfigReader,
+  computeProjectMutability,
   get$Admins,
   get$Implementations,
   getDiscoveryPaths,
   getReachableEntries,
+  TemplateService,
   toAddressArray,
 } from '@l2beat/discovery'
 import type { OssificationHistory } from '@l2beat/shared'
@@ -52,6 +55,14 @@ import {
 } from './utils'
 
 const paths = getDiscoveryPaths()
+
+let sharedTemplateService: TemplateService | undefined
+function getSharedTemplateService(): TemplateService {
+  if (sharedTemplateService === undefined) {
+    sharedTemplateService = new TemplateService(paths.discovery)
+  }
+  return sharedTemplateService
+}
 
 interface ProjectDiscoveryOptions {
   reachableEntries?: {
@@ -728,6 +739,20 @@ export class ProjectDiscovery {
 
   getReachableEntries(): EntryParameters[] {
     return this.reachableEntries
+  }
+
+  /**
+   * Computes 3-valued mutability verdicts on demand from the cluster's
+   * committed `discovered.json` snapshots and template/config annotations.
+   */
+  getContractMutability(
+    templateService = getSharedTemplateService(),
+  ): Map<ChainSpecificAddress, ContractMutabilityOutput> {
+    return computeProjectMutability(
+      this.projectName,
+      this.configReader,
+      templateService,
+    )
   }
 
   getPrefixedContracts(): {

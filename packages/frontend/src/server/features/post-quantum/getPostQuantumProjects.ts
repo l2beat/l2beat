@@ -27,6 +27,7 @@ export interface PostQuantumProject
   /** Project page; absent for DeFi projects without one. */
   href?: `/${string}`
   contracts: ProjectPostQuantumContract[]
+  hasIncompletePrecompileScan?: boolean
   hasTvs: boolean
   /** Value secured, in USD; absent when we don't track it. */
   tvsUsd?: number
@@ -132,6 +133,7 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         statuses,
         ...placement,
         contracts: postQuantum.contracts,
+        hasIncompletePrecompileScan: postQuantum.hasIncompletePrecompileScan,
         hasTvs: !!project.tvsConfig,
         tvsUsd,
         tvsChange7d,
@@ -148,11 +150,24 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
       .filter((e) => e.contracts.length > 0)
       .sort((a, b) => tvsOf(b) - tvsOf(a) || a.name.localeCompare(b.name)),
     migrated: entries
-      .filter((e) => e.contracts.length === 0 && e.migratedAt !== undefined)
+      .filter(isMigratedPostQuantumProject)
       .sort((a, b) => (b.migratedAt ?? 0) - (a.migratedAt ?? 0)),
     reviewedProjects: entries.length,
     trackedProjects: placed.length,
   }
+}
+
+export function isMigratedPostQuantumProject(
+  entry: Pick<
+    PostQuantumProject,
+    'contracts' | 'migratedAt' | 'hasIncompletePrecompileScan'
+  >,
+): boolean {
+  return (
+    entry.contracts.length === 0 &&
+    entry.migratedAt !== undefined &&
+    !entry.hasIncompletePrecompileScan
+  )
 }
 
 function getPlacement(

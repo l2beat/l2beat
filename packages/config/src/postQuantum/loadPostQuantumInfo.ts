@@ -15,10 +15,19 @@ export function loadPostQuantumInfo(
 ): ProjectPostQuantum | undefined {
   const patch = readPostQuantumPatch(projectId)
   if (patch === undefined) return undefined
-  return getPostQuantumInfo(
-    new ProjectDiscovery(projectId).getReachableEntries(),
-    patch,
-  )
+  const discovery = new ProjectDiscovery(projectId)
+  let mutability:
+    | ReturnType<ProjectDiscovery['getContractMutability']>
+    | undefined
+  try {
+    mutability = discovery.getContractMutability()
+  } catch (error) {
+    console.warn(
+      `Failed to compute contract mutability for ${projectId}:`,
+      error,
+    )
+  }
+  return getPostQuantumInfo(discovery.getReachableEntries(), patch, mutability)
 }
 
 export function readPostQuantumPatch(

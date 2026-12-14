@@ -2,15 +2,40 @@ import type { ProjectPostQuantumContract } from '@l2beat/config'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { toPageData } from './getPostQuantumPageData'
-import type { PostQuantumProject } from './getPostQuantumProjects'
+import {
+  isMigratedPostQuantumProject,
+  type PostQuantumProject,
+} from './getPostQuantumProjects'
 
 describe(toPageData.name, () => {
-  it('counts a contract two projects share once', () => {
-    const shared = contract(1, 'SharedVerifier', 'notUpgradeable')
+  it('uses fail-closed tie-breaking when two projects share a contract', () => {
+    const sharedAddress = ChainSpecificAddress(`eth:0x${'1'.padStart(40, '0')}`)
     const data = toPageData({
       affected: [
-        project('a', [shared, contract(2, 'Safe A', 'safe')]),
-        project('b', [shared, contract(3, 'Bridge', 'upgradeable')]),
+        {
+          ...project('a', [
+            {
+              address: sharedAddress,
+              name: 'SharedVerifier',
+              primitives: ['BN254'],
+              kind: 'userMigration',
+            },
+            contract(2, 'Safe A', 'signerMigration'),
+          ]),
+          tvsUsd: 100,
+        },
+        {
+          ...project('b', [
+            {
+              address: sharedAddress,
+              name: 'SharedVerifier',
+              primitives: ['BN254'],
+              kind: 'protocolUpgrade',
+            },
+            contract(3, 'Bridge', 'protocolUpgrade'),
+          ]),
+          tvsUsd: 500,
+        },
       ],
       migrated: [],
       trackedProjects: 10,
@@ -22,32 +47,99 @@ describe(toPageData.name, () => {
       migratedProjects: 0,
       reviewedProjects: 2,
       trackedProjects: 10,
-      contracts: { notUpgradeable: 1, upgradeable: 1, safe: 1 },
-      projectsByPrimitive: { ECDSA: 2 },
-      projectsNeedingRedeploy: 2,
+      contracts: {
+        userMigration: 1,
+        unknown: 0,
+        protocolUpgrade: 1,
+        signerMigration: 1,
+      },
+      projectsByTier: {
+        userMigration: 1,
+        unknown: 0,
+        protocolUpgrade: 1,
+        signerMigration: 0,
+      },
+      tvsByTier: {
+        userMigration: 100,
+        unknown: 0,
+        protocolUpgrade: 500,
+        signerMigration: 0,
+      },
+      projectsByPrimitive: { BN254: 2, ECDSA: 2 },
+      projectsNeedingRedeploy: 1,
     })
   })
 
-  it('counts a project under every cryptography it relies on', () => {
-    const data = toPageData({
-      affected: [
-        project('a', [
-          contract(1, 'Verifier', 'upgradeable', ['BN254']),
-          contract(2, 'Bridge', 'upgradeable', ['ECDSA', 'BN254']),
-        ]),
-        project('b', [contract(3, 'Permit', 'notUpgradeable')]),
+  it('groups multiple contracts behind one upgrade mechanism', () => {
+    const router = ChainSpecificAddress(`eth:0x${'9'.padStart(40, '0')}`)
+    const verifiers = [1, 2, 3, 4, 5].map((n) => ({
+      ...contract(n, `Verifier${n}`, 'protocolUpgrade', ['BN254']),
+      replacedVia: [
+        {
+          parentAddress: router,
+          parentName: 'Hinkal',
+          field: 'verifiers',
+          actors: ['Hinkal Multisig'],
+        },
       ],
+    }))
+    const data = toPageData({
+      affected: [project('hinkal', verifiers)],
       migrated: [],
-      trackedProjects: 2,
+      trackedProjects: 1,
     })
 
-    expect(data.summary.projectsByPrimitive).toEqual({ BN254: 1, ECDSA: 2 })
-    expect(data.summary.projectsNeedingRedeploy).toEqual(1)
+    expect(data.entries[0]?.protocolUpgrade).toEqual({
+      count: 5,
+      mechanismCount: 1,
+      names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
+      details: ['Hinkal.verifiers (5 contracts) via Hinkal Multisig'],
+    })
+  })
+
+  it('preserves all replacement mechanisms when a contract has multiple paths', () => {
+    const routerA = ChainSpecificAddress(`eth:0x${'a'.padStart(40, '0')}`)
+    const routerB = ChainSpecificAddress(`eth:0x${'b'.padStart(40, '0')}`)
+    const data = toPageData({
+      affected: [
+        project('multi', [
+          {
+            ...contract(1, 'SharedVerifier', 'protocolUpgrade', ['BN254']),
+            replacedVia: [
+              {
+                parentAddress: routerA,
+                parentName: 'RouterA',
+                field: 'verifier',
+                actors: ['AdminA'],
+              },
+              {
+                parentAddress: routerB,
+                parentName: 'RouterB',
+                field: 'verifier',
+                actors: ['AdminB'],
+              },
+            ],
+          },
+        ]),
+      ],
+      migrated: [],
+      trackedProjects: 1,
+    })
+
+    expect(data.entries[0]?.protocolUpgrade).toEqual({
+      count: 1,
+      mechanismCount: 2,
+      names: ['SharedVerifier'],
+      details: [
+        'RouterA.verifier (SharedVerifier) via AdminA',
+        'RouterB.verifier (SharedVerifier) via AdminB',
+      ],
+    })
   })
 
   it('names the first four contracts of a kind and counts all of them', () => {
     const contracts = [1, 2, 3, 4, 5, 6].map((n) =>
-      contract(n, `Verifier${n}`, 'notUpgradeable'),
+      contract(n, `Verifier${n}`, 'userMigration'),
     )
     const data = toPageData({
       affected: [project('a', contracts)],
@@ -55,11 +147,16 @@ describe(toPageData.name, () => {
       trackedProjects: 1,
     })
 
-    expect(data.entries[0]?.notUpgradeable).toEqual({
+    expect(data.entries[0]?.userMigration).toEqual({
       count: 6,
       names: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
+      details: ['Verifier1', 'Verifier2', 'Verifier3', 'Verifier4'],
     })
-    expect(data.entries[0]?.safes).toEqual({ count: 0, names: [] })
+    expect(data.entries[0]?.signers).toEqual({
+      count: 0,
+      names: [],
+      details: [],
+    })
   })
 
   it('exposes project type and cryptography as table filters', () => {
@@ -67,7 +164,7 @@ describe(toPageData.name, () => {
       affected: [
         {
           ...project('a', [
-            contract(1, 'Pool', 'notUpgradeable', ['BN254', 'ECDSA']),
+            contract(1, 'Pool', 'userMigration', ['BN254', 'ECDSA']),
           ]),
           category: 'privacy',
         },
@@ -81,6 +178,124 @@ describe(toPageData.name, () => {
       { id: 'cryptography', value: 'BN254' },
       { id: 'cryptography', value: 'ECDSA' },
     ])
+  })
+
+  it('counts distinct addresses with matching names separately inside one upgrade mechanism', () => {
+    const router = ChainSpecificAddress(
+      'eth:0x00000000000000000000000000000000000000aa',
+    )
+    const via = [
+      {
+        parentAddress: router,
+        parentName: 'SP1Gateway',
+        field: 'routes',
+        actors: ['Multisig'],
+      },
+    ]
+    const data = toPageData({
+      affected: [
+        project('a', [
+          {
+            ...contract(1, 'SP1Verifier', 'protocolUpgrade'),
+            replacedVia: via,
+          },
+          {
+            ...contract(2, 'SP1Verifier', 'protocolUpgrade'),
+            replacedVia: via,
+          },
+          {
+            ...contract(3, 'SP1Verifier', 'protocolUpgrade'),
+            replacedVia: via,
+          },
+        ]),
+      ],
+      migrated: [],
+      trackedProjects: 1,
+    })
+
+    expect(data.entries[0]?.protocolUpgrade.count).toEqual(3)
+    expect(data.entries[0]?.protocolUpgrade.details).toEqual([
+      'SP1Gateway.routes (3 contracts) via Multisig',
+    ])
+  })
+
+  it('ranks unknown above protocolUpgrade above signerMigration on entry tier, summary, and shared contracts', () => {
+    const data = toPageData({
+      affected: [
+        {
+          ...project('mixed-unknown', [
+            contract(1, 'Router', 'protocolUpgrade'),
+            contract(2, 'OpaqueBridge', 'unknown'),
+            contract(3, 'Safe', 'signerMigration'),
+          ]),
+          tvsUsd: 100,
+        },
+        {
+          ...project('upgrade-only', [
+            contract(1, 'Router', 'unknown'),
+            contract(4, 'Proxy', 'protocolUpgrade'),
+            contract(5, 'Admin', 'signerMigration'),
+          ]),
+          tvsUsd: 200,
+        },
+        {
+          ...project('signers-only', [contract(6, 'EOA', 'signerMigration')]),
+          tvsUsd: 50,
+        },
+        {
+          ...project('protocol-only', [
+            contract(7, 'UpProxy', 'protocolUpgrade'),
+            contract(8, 'Safe2', 'signerMigration'),
+          ]),
+          tvsUsd: 75,
+        },
+      ],
+      migrated: [],
+      trackedProjects: 4,
+    })
+
+    expect(data.entries.map((e) => [e.slug, e.tier])).toEqual([
+      ['mixed-unknown', 'unknown'],
+      ['upgrade-only', 'unknown'],
+      ['signers-only', 'signerMigration'],
+      ['protocol-only', 'protocolUpgrade'],
+    ])
+    expect(data.summary.projectsByTier).toEqual({
+      userMigration: 0,
+      unknown: 2,
+      protocolUpgrade: 1,
+      signerMigration: 1,
+    })
+    expect(data.summary.tvsByTier).toEqual({
+      userMigration: 0,
+      unknown: 300,
+      protocolUpgrade: 75,
+      signerMigration: 50,
+    })
+    // Contract 1 appears as protocolUpgrade in project 1 and unknown in project 2 -> counted once as unknown.
+    expect(data.summary.contracts).toEqual({
+      userMigration: 0,
+      unknown: 2,
+      protocolUpgrade: 2,
+      signerMigration: 4,
+    })
+  })
+
+  it('does not treat a project with an incomplete precompile scan as migrated', () => {
+    expect(
+      isMigratedPostQuantumProject({
+        contracts: [],
+        migratedAt: 123,
+        hasIncompletePrecompileScan: true,
+      }),
+    ).toEqual(false)
+    expect(
+      isMigratedPostQuantumProject({
+        contracts: [],
+        migratedAt: 123,
+        hasIncompletePrecompileScan: false,
+      }),
+    ).toEqual(true)
   })
 
   it('lists migrated projects apart from affected entries', () => {

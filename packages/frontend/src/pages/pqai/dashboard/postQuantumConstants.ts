@@ -1,4 +1,8 @@
-import type { Milestone, PostQuantumPrimitive } from '@l2beat/config'
+import type {
+  Milestone,
+  PostQuantumActionKind,
+  PostQuantumPrimitive,
+} from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 
@@ -37,31 +41,63 @@ export const POST_QUANTUM_ACTIVITY_NOTE =
   'Counts transactions in which a contract calls an elliptic-curve or RSA precompile. Every transaction is also signed with secp256k1, which this does not count.'
 
 export const POST_QUANTUM_DESCRIPTION =
-  'Smart contracts whose security relies on cryptography that a quantum computer could break, the value their projects secure, and whether those contracts are immutable, upgradeable, or Safes.'
+  'Smart contracts and permissioned signers relying on cryptography a quantum computer could break, the value their projects secure, and what action migration requires.'
 
-/** Named directly by discovery's contract model without grading upgradeability
- *  as better than immutability. */
-export const POST_QUANTUM_KIND_LABELS = {
-  notUpgradeable: 'Immutable',
-  upgradeable: 'Upgradeable',
-  safe: 'Safes',
-} as const
+export const POST_QUANTUM_ACTION_ORDER: readonly PostQuantumActionKind[] = [
+  'userMigration',
+  'unknown',
+  'protocolUpgrade',
+  'signerMigration',
+] as const
+
+/** Action-oriented buckets derived from discovery mutability. */
+export const POST_QUANTUM_KIND_LABELS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'User migration',
+  unknown: 'Undetermined',
+  protocolUpgrade: 'Protocol upgrade',
+  signerMigration: 'Signers',
+}
+
+/** Project-level highest-friction remaining migration path labels. */
+export const POST_QUANTUM_TIER_LABELS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'User migration',
+  unknown: 'Undetermined',
+  protocolUpgrade: 'Protocol upgrade',
+  signerMigration: 'Signers only',
+}
 
 /** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
  *  colour blindness and without implying upgradeable is "good" or immutable "bad". */
-export const POST_QUANTUM_KIND_COLORS = {
-  notUpgradeable: 'var(--chart-stacked-purple)',
-  upgradeable: 'var(--chart-cyan)',
-  safe: 'var(--chart-ethereum)',
-} as const
+export const POST_QUANTUM_KIND_COLORS: Record<PostQuantumActionKind, string> = {
+  userMigration: 'var(--chart-stacked-purple)',
+  unknown: 'var(--secondary)',
+  protocolUpgrade: 'var(--chart-cyan)',
+  signerMigration: 'var(--chart-ethereum)',
+}
 
-export const POST_QUANTUM_KIND_TOOLTIPS = {
-  notUpgradeable:
-    'No actor holds an upgrade permission over this contract in discovery, so replacing its cryptography requires deploying new contracts and migrating.',
-  upgradeable:
-    'An actor holds an upgrade permission over this contract in discovery, so its implementation can be replaced in place.',
-  safe: 'Gnosis Safe holding permissions in the project. Safe owners can change its signer setup or modules.',
-} as const
+export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
+  {
+    userMigration:
+      'Classified as immutable behind a contract holding user funds or state. Moving off this cryptography requires deploying new contracts and users migrating.',
+    unknown:
+      'Insufficient dependency or authority coverage in discovery to determine whether replacement needs user migration or only a protocol upgrade.',
+    protocolUpgrade:
+      'Discovery shows this contract can be upgraded in place or replaced through an upstream contract swap by an active authority, without requiring users to move funds.',
+    signerMigration:
+      'Permissioned Gnosis Safes and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
+  }
+
+export const POST_QUANTUM_TIER_TOOLTIPS: Record<PostQuantumActionKind, string> =
+  {
+    userMigration:
+      'At least one affected contract is classified as immutable behind user funds or state, so users must migrate to a new deployment.',
+    unknown:
+      'At least one affected contract lacks complete dependency or authority coverage in discovery, so its migration path is not yet settled.',
+    protocolUpgrade:
+      'Discovery shows every affected non-signer contract can be upgraded in place or replaced through an upstream contract swap by an active authority, with no user fund migration required.',
+    signerMigration:
+      'No affected contracts found other than signers. Only permissioned Gnosis Safes or direct EOA signers need post-quantum signer migration.',
+  }
 
 export const POST_QUANTUM_TVS_DISCLAIMER =
   'Not all of the TVS on this chart is under quantum risk. More precise estimate pending'

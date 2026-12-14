@@ -1,3 +1,4 @@
+import { formatCurrency } from '@l2beat/shared-pure'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import {
   Tooltip,
@@ -10,24 +11,28 @@ import type {
   PostQuantumSummary,
 } from '~/server/features/post-quantum/getPostQuantumPageData'
 import { formatTimestamp } from '~/utils/dates'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
+  POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_KIND_COLORS,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
+  POST_QUANTUM_TIER_LABELS,
+  POST_QUANTUM_TIER_TOOLTIPS,
 } from '../postQuantumConstants'
 
-const KINDS = (['notUpgradeable', 'upgradeable', 'safe'] as const).map(
-  (key) => ({
-    key,
-    label: POST_QUANTUM_KIND_LABELS[key],
-    color: POST_QUANTUM_KIND_COLORS[key],
-  }),
-)
+const KINDS = POST_QUANTUM_ACTION_ORDER.map((key) => ({
+  key,
+  label: POST_QUANTUM_KIND_LABELS[key],
+  tierLabel: POST_QUANTUM_TIER_LABELS[key],
+  color: POST_QUANTUM_KIND_COLORS[key],
+}))
 
 const LABEL = 'font-semibold text-label-value-12 text-primary uppercase'
 
 /** Compact horizontal summary strip matching ETHBEAT summary pages:
- *  affected projects, migrated count, and a 100% stacked bar of affected contracts. */
+ *  affected projects, migrated count, current TVS split by highest-friction
+ *  blocker, and a 100% stacked bar of affected contracts and signers. */
 export function PostQuantumHeadline({
   summary,
   migrated,
@@ -35,11 +40,17 @@ export function PostQuantumHeadline({
   summary: PostQuantumSummary
   migrated: PostQuantumMigratedEntry[]
 }) {
-  const total =
-    summary.contracts.notUpgradeable +
-    summary.contracts.upgradeable +
-    summary.contracts.safe
-  const safeTotal = Math.max(total, 1)
+  const totalContracts = POST_QUANTUM_ACTION_ORDER.reduce(
+    (sum, k) => sum + summary.contracts[k],
+    0,
+  )
+  const safeContractsTotal = Math.max(totalContracts, 1)
+
+  const totalTvs = POST_QUANTUM_ACTION_ORDER.reduce(
+    (sum, k) => sum + summary.tvsByTier[k],
+    0,
+  )
+  const safeTvsTotal = Math.max(totalTvs, 1)
   const everAffected = summary.affectedProjects + summary.migratedProjects
 
   return (
@@ -80,7 +91,7 @@ export function PostQuantumHeadline({
               </TooltipTrigger>
               <TooltipContent className="max-w-[280px]">
                 {migrated.length === 0
-                  ? 'No project has replaced its non-post-quantum contract cryptography yet. Projects that do will appear here.'
+                  ? 'No project has replaced all of its non-post-quantum contract cryptography yet. Projects that do will appear here.'
                   : 'Projects that were tracked here and now have no affected contracts left.'}
               </TooltipContent>
             </Tooltip>
@@ -91,36 +102,50 @@ export function PostQuantumHeadline({
         <VerticalSeparator className="h-10 self-center max-lg:hidden" />
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className={LABEL}>Affected contracts</span>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className={LABEL}>Projects &amp; TVS by migration path</span>
             <span className="font-bold text-label-value-14 tabular-nums">
-              {total}
+              {summary.affectedProjects}
             </span>
+            {totalTvs > 0 && (
+              <span className="text-label-value-13 text-secondary tabular-nums">
+                {DOT_SEPARATOR}
+                {formatCurrency(totalTvs, 'usd')} project TVS sum
+              </span>
+            )}
           </div>
           <div
             className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
             role="img"
-            aria-label={`Affected contracts (${total}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
+            aria-label={`TVS by migration path: ${KINDS.map((k) => `${k.tierLabel} ${formatCurrency(summary.tvsByTier[k.key], 'usd')} across ${summary.projectsByTier[k.key]} projects`).join(', ')}`}
           >
             {KINDS.map((kind) => {
-              const count = summary.contracts[kind.key]
-              if (count === 0) return null
+              const value =
+                totalTvs > 0
+                  ? summary.tvsByTier[kind.key]
+                  : summary.projectsByTier[kind.key]
+              const denom =
+                totalTvs > 0
+                  ? safeTvsTotal
+                  : Math.max(summary.affectedProjects, 1)
+              if (value === 0) return null
               return (
                 <div
                   key={kind.key}
                   className="h-full min-w-0.5"
                   style={{
-                    width: `${(count / safeTotal) * 100}%`,
+                    width: `${(value / denom) * 100}%`,
                     background: kind.color,
                   }}
-                  title={`${kind.label}: ${count} (${formatShare(count, total)})`}
+                  title={`${kind.tierLabel}: ${formatCurrency(summary.tvsByTier[kind.key], 'usd')} (${summary.projectsByTier[kind.key]} projects)`}
                 />
               )
             })}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-label-value-13">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
             {KINDS.map((kind) => {
-              const count = summary.contracts[kind.key]
+              const projectsCount = summary.projectsByTier[kind.key]
+              const tierTvs = summary.tvsByTier[kind.key]
               return (
                 <Tooltip key={kind.key}>
                   <TooltipTrigger className="inline-flex items-center gap-1.5">
@@ -130,20 +155,91 @@ export function PostQuantumHeadline({
                       style={{ background: kind.color }}
                     />
                     <span className="underline decoration-dotted underline-offset-4">
-                      {kind.label}
+                      {kind.tierLabel}
                     </span>
-                    <span className="font-semibold tabular-nums">{count}</span>
+                    <span className="font-semibold tabular-nums">
+                      {totalTvs > 0
+                        ? formatCurrency(tierTvs, 'usd')
+                        : projectsCount}
+                    </span>
                     <span className="text-secondary tabular-nums">
-                      ({formatShare(count, total)})
+                      ({projectsCount})
                     </span>
                   </TooltipTrigger>
-                  <TooltipContent>
-                    {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
+                  <TooltipContent className="max-w-[300px]">
+                    <p>{POST_QUANTUM_TIER_TOOLTIPS[kind.key]}</p>
+                    <p className="mt-1.5 text-secondary">
+                      {projectsCount}{' '}
+                      {projectsCount === 1 ? 'project' : 'projects'}
+                      {totalTvs > 0
+                        ? `${DOT_SEPARATOR}${formatCurrency(tierTvs, 'usd')} (${formatShare(tierTvs, totalTvs)})`
+                        : ''}
+                    </p>
                   </TooltipContent>
                 </Tooltip>
               )
             })}
           </div>
+        </div>
+      </div>
+
+      <HorizontalSeparator />
+
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex items-baseline gap-2">
+          <span className={LABEL}>
+            Affected contracts &amp; signers by migration path
+          </span>
+          <span className="font-bold text-label-value-14 tabular-nums">
+            {totalContracts}
+          </span>
+        </div>
+        <div
+          className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
+          role="img"
+          aria-label={`Affected contracts and signers by migration path (${totalContracts}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
+        >
+          {KINDS.map((kind) => {
+            const count = summary.contracts[kind.key]
+            if (count === 0) return null
+            return (
+              <div
+                key={kind.key}
+                className="h-full min-w-0.5"
+                style={{
+                  width: `${(count / safeContractsTotal) * 100}%`,
+                  background: kind.color,
+                }}
+                title={`${kind.label}: ${count} (${formatShare(count, totalContracts)})`}
+              />
+            )
+          })}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-label-value-13">
+          {KINDS.map((kind) => {
+            const count = summary.contracts[kind.key]
+            return (
+              <Tooltip key={kind.key}>
+                <TooltipTrigger className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden
+                    className="size-2.5 shrink-0 rounded-[2px]"
+                    style={{ background: kind.color }}
+                  />
+                  <span className="underline decoration-dotted underline-offset-4">
+                    {kind.label}
+                  </span>
+                  <span className="font-semibold tabular-nums">{count}</span>
+                  <span className="text-secondary tabular-nums">
+                    ({formatShare(count, totalContracts)})
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px]">
+                  {POST_QUANTUM_KIND_TOOLTIPS[kind.key]}
+                </TooltipContent>
+              </Tooltip>
+            )
+          })}
         </div>
       </div>
 

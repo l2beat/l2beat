@@ -293,7 +293,7 @@ function renderGuidance(summary: PostQuantumSummary) {
     }),
     heading(4, 'If your contract can’t be upgraded'),
     bulletList([
-      `**On the dashboard:** ${formatCountOf(summary.projectsNeedingRedeploy, 'affected project')} with an immutable affected contract`,
+      `**On the dashboard:** ${formatCountOf(summary.projectsNeedingRedeploy, 'affected project')} classified as requiring user migration`,
       `**Risk:** ${IMMUTABLE_RISK}`,
       `**Today:** ${IMMUTABLE_TODAY}`,
     ]),
