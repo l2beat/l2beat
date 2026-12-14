@@ -10,6 +10,7 @@ import {
   extractBytecodeAddresses,
   isStatelessBytecode,
 } from './bytecode'
+import { hasOnlyPrecompileStaticCalls } from './precompileCalls'
 
 describe(codeIsEOA.name, () => {
   it('empty code is EOA', () => {
@@ -126,6 +127,44 @@ describe(isStatelessBytecode.name, () => {
       '0x60006000600060006000355afa5060006000f3',
     )
     expect(isStatelessBytecode(dynamicStaticCall)).toEqual(false)
+
+    // Two branches converging at a shared STATICCALL block: one pushes unnamed
+    // precompile 0x04, the other pushes an external contract address (USDT).
+    // Full stack keying must keep both branches distinct and return false.
+    const branchedExternalStaticCall = Bytes.fromHex(
+      '0x600035600b5760046024565b73dac17f958d2ee523a2206206994597c13d831ec76024565b6000600060006000845afa505060006000f3',
+    )
+    expect(isStatelessBytecode(branchedExternalStaticCall)).toEqual(false)
+  })
+
+  it('pins precompile address boundaries and fails closed when analysis is incomplete', () => {
+    const staticCallTo = (hexAddr: string) => {
+      const pushOp = (0x5f + hexAddr.length / 2).toString(16)
+      return Bytes.fromHex(
+        `0x6000600060006000${pushOp}${hexAddr}5afa5060006000f3`,
+      )
+    }
+
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('00'))).toEqual(false)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('01'))).toEqual(true)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('11'))).toEqual(true)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('12'))).toEqual(false)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('ff'))).toEqual(false)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('0100'))).toEqual(true)
+    expect(hasOnlyPrecompileStaticCalls(staticCallTo('0101'))).toEqual(false)
+
+    // Unresolved dynamic JUMP makes complete = false -> hasOnlyPrecompileStaticCalls must return false.
+    const unresolvedJump = Bytes.fromHex(
+      '0x600035565b600060006000600060065afa5060006000f3',
+    )
+    expect(hasOnlyPrecompileStaticCalls(unresolvedJump)).toEqual(false)
+
+    // Exceeding statesMax makes complete = false -> must return false.
+    const branchingPrecompile = Bytes.fromHex(
+      '0x600035600b5760006000f35b600060006000600060065afa5060006000f3',
+    )
+    expect(hasOnlyPrecompileStaticCalls(branchingPrecompile, 1)).toEqual(false)
+    expect(hasOnlyPrecompileStaticCalls(branchingPrecompile)).toEqual(true)
   })
 
   it('strips unreachable Solidity CBOR metadata suffix containing state-changing bytes', () => {
@@ -172,6 +211,20 @@ describe(getBytecodeAnalysisValues.name, () => {
       ],
       $stateless: true,
     })
+
+    // Stateful non-proxy omits $stateless entirely
+    const statefulWithAddr1 = Bytes.fromHex(`0x73${addr1}506000545060006000f3`)
+    const statefulRes = getBytecodeAnalysisValues(
+      'ethereum',
+      statefulWithAddr1,
+      [],
+    )
+    expect(statefulRes).toEqual({
+      $bytecodeAddresses: [
+        ChainSpecificAddress.fromLong('ethereum', `0x${addr1}`).toString(),
+      ],
+    })
+    expect('$stateless' in statefulRes).toEqual(false)
   })
 
   it('scans implementation code and omits $stateless for proxies', () => {

@@ -1,10 +1,10 @@
-Generated with discovered.json: 0x01c6094c9bbf98241dc7aef33252919b0c4d1538
+Generated with discovered.json: 0x76cae9517d981964391a9e565e968d56341f2dba
 
-# Diff at Mon, 14 Dec 2026 17:53:27 GMT:
+# Diff at Mon, 14 Dec 2026 23:01:33 GMT:
 
 - id: d02230a0
 - author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1796886520
+- comparing to: main@934f50394679a1b29bc972d1e45171ed2ab96d54 block: 1796886520
 - current timestamp: 1796886520
 
 ## Description
@@ -868,6 +868,70 @@ discovery. Values are for block 1796886520 (main branch discovery), not current.
     +++ description: Batches confidential deposits into, or redemptions from, an ERC-4626 vault. Users join the current batch with an encrypted amount. A dispatched batch unwraps its total publicly, routes it through the vault and wraps the result, and each user claims an encrypted share of it.
       values.$bytecodeAddresses:
 +        ["eth:0xBA4cFF6ED6F7Cb2A58776dECa4E984b498446762","eth:0xa873750ccBafD5ec7Dd13bfD5237d7129832eDD9","eth:0xbeeffABcd0dB09589Dd21854aa760C52aB4bf04F"]
+    }
+```
+
+```diff
+    contract MultichainACL (zama:0x055d9FD50a612A9027716ec8db663E7D68562468) [zama/MultichainACL] {
+    +++ description: Gateway-side ACL mirror that records coprocessor consensus for host-chain public decryption permissions, account handle allowances, and delegated user-decryption access. For Ethereum, it mirrors ACL events emitted by the L1 ACL contract registered in GatewayConfig.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract Decryption (zama:0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) [zama/Decryption_v0_6_0] {
+    +++ description: Gateway contract that orchestrates public and user decryption requests and checks committed ciphertext material. Each request pins a KMS context at request time (explicitly through extraData or the then-current context) and rejects unknown or destroyed contexts; responses must reference the pinned context. Requests recorded before v0.5.0 fall back to the context declared by each response. KMS nodes enforce host-chain ACL state offchain, and Ethereum KMSVerifier verifies public results against this contract's EIP-712 domain. v0.6.0 adds a unified user decryption request that covers direct and delegated access: the contract checks its format and no signature, and leaves the signature and ACL checks to the KMS nodes.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract KMSGeneration (zama:0x290947F9fed2d91fdB22f35E162aDfA744b7aEe3) [zama/KMSGeneration_v0_5_0] {
+    +++ description: View-only gateway contract retaining historical queries for previously generated FHE keys and CRS materials. All state-changing key-generation, CRS-generation, PRSS, and key-resharing workflows were removed in v0.5.0 after their move to Ethereum.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract SafeL2 (zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE) [GnosisSafe] {
+    +++ description: Gateway owner Safe. Its LayerZero governance module is outside the Zama Gateway protocol surface covered here.
+      values.$safeGuard:
++        "zama:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract ProtocolPayment (zama:0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) [zama/ProtocolPayment] {
+    +++ description: Gateway fee contract that charges ZAMA fees for encrypted input verification, public decryption, and user decryption requests, then forwards the collected fees to the configured fee burner sender.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract InputVerification (zama:0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287) [zama/InputVerification_v0_5_0] {
+    +++ description: Gateway contract that receives encrypted input verification requests from registered and enabled host chains, collects coprocessor responses, and emits a threshold-signed attestation once coprocessor consensus is reached. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single response finalizes verification or rejection and the attestation carries only its signature. Ethereum InputVerifier verifies attestations against this contract's EIP-712 domain.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract CiphertextCommits (zama:0xd82cF70FC102028cd01acB87D0E107780ae4F41F) [zama/CiphertextCommits_v0_5_0] {
+    +++ description: Gateway contract that stores ciphertext and SNS ciphertext digests after coprocessor consensus, allowing decryption requests to reference committed ciphertext material. Digests referencing unregistered or disabled host chains are rejected. Since v0.5.0, if GatewayConfig designates a priority coprocessor, that coprocessor's single submission commits the material on its own.
+      values.$adminProvenance:
++        "zero"
+    }
+```
+
+```diff
+    contract GatewayConfig (zama:0xDE537Be194777A56f8B19d14079E6a78249390ab) [zama/GatewayConfig_v0_7_0] {
+    +++ description: Central configuration contract for the Zama Gateway. A KMS context snapshots node transaction senders, signers, and workflow thresholds; the owner can create new contexts, retune the thresholds of any live context, and destroy non-current contexts, which immediately invalidates them for decryption. Registered host chains can be disabled, re-enabled, or removed by the owner. Since v0.7.0 the owner can designate a priority coprocessor transaction sender whose single response finalizes coprocessor consensus in InputVerification and CiphertextCommits, making the coprocessor majority threshold inert, and coprocessor set and threshold updates are applied live without pausing InputVerification.
+      values.$adminProvenance:
++        "ownerFallback"
     }
 ```
 

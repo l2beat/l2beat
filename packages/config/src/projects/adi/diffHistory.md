@@ -9,7 +9,7 @@ Generated with discovered.json: 0xe3591f21235427e2b2e2c247ee580c777c42ab0b
 
 ## Description
 
-Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks (including HypernativeGuard discovery via $safeGuard on adi and paradex).
+Started tracking the HypernativeGuard set as transaction guard on the Safe (the guard was deployed earlier and nothing changed on chain), along with backfilled Ethereum bytecode scan, EIP-1967 admin provenance, and Safe guard fields.
 
 ## Config/verification related changes
 

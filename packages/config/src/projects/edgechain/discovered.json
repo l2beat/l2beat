@@ -1001,6 +1001,7 @@
       "proxyType": "EIP1967 proxy",
       "values": {
         "$admin": "edge:0x9bf1C25C42c8Dd3d8229053df037cF2871047443",
+        "$adminProvenance": "slot",
         "$implementation": "edge:0x658379d8f3B1f89886D26F429cc16190dC937857",
         "$pastUpgrades": [
           [
@@ -1058,6 +1059,7 @@
           "edge:0xf8828200C86BC00aA05963804E44152c0e4FcB54",
           "edge:0xF5540a7AE6B1bA11d9E724be02ca58427CF21919"
         ],
+        "$safeGuard": "edge:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)"

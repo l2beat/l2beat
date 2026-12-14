@@ -1,10 +1,10 @@
-Generated with discovered.json: 0x5104cf7e21888d8bb8f7b9f3aefb611adfd3aaa2
+Generated with discovered.json: 0xe3a13d0ab5c3b30eba38d7266ad1f0c3b0bebc74
 
-# Diff at Mon, 14 Dec 2026 17:52:51 GMT:
+# Diff at Mon, 14 Dec 2026 23:01:34 GMT:
 
 - id: a0bad671
 - author: Luca Donno (<donnoh99@gmail.com>)
-- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1793982767
+- comparing to: main@934f50394679a1b29bc972d1e45171ed2ab96d54 block: 1793982767
 - current timestamp: 1793982767
 
 ## Description
@@ -102,6 +102,22 @@ discovery. Values are for block 1793982767 (main branch discovery), not current.
     +++ description: Contract that implements the main challenge protocol logic of the fraud proof system.
       values.$adminProvenance:
 +        "slot"
+    }
+```
+
+```diff
+    contract  (edge:0x5205da9C507cfb1F9d333f05b609B4E5B26B32a9) [N/A] {
+    +++ description: None
+      values.$adminProvenance:
++        "slot"
+    }
+```
+
+```diff
+    contract  (edge:0xD11411b0486B344D868752d44f5B871Dd3623d31) [N/A] {
+    +++ description: None
+      values.$safeGuard:
++        "edge:0x0000000000000000000000000000000000000000"
     }
 ```
 

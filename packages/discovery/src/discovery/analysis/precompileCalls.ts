@@ -77,6 +77,7 @@ export function hasOnlyPrecompileStaticCalls(
   const { complete, hasNonPrecompileStaticCall } = analyzePrecompileCalls(
     bytecode,
     statesMax,
+    true,
   )
   return complete && !hasNonPrecompileStaticCall
 }
@@ -84,6 +85,7 @@ export function hasOnlyPrecompileStaticCalls(
 function analyzePrecompileCalls(
   bytecode: Bytes,
   statesMax = STATES_MAX,
+  widenUnkeyed = false,
 ): PrecompileCalls & { hasNonPrecompileStaticCall: boolean } {
   const program = decode(bytecode.toBuffer())
   const calls = new Map<string, PrecompileCall>()
@@ -93,12 +95,17 @@ function analyzePrecompileCalls(
   let hasNonPrecompileStaticCall = false
 
   while (pending.length > 0) {
-    const state = pending.pop()
-    assert(state !== undefined)
-    if (state.stack.length > STACK_SIZE_MAX) {
+    const rawState = pending.pop()
+    assert(rawState !== undefined)
+    if (rawState.stack.length > STACK_SIZE_MAX) {
       continue
     }
-    const key = stateKey(program, state)
+    // When proving that every STATICCALL targets a precompile, widen every
+    // stack slot omitted from `stateKey` to `undefined` before exploring so
+    // `stateKey` is exact on the abstract state and never merges distinct
+    // non-precompile targets under a precompile-only state.
+    const state = widenUnkeyed ? widenState(program, rawState) : rawState
+    const key = stateKey(program, state, widenUnkeyed)
     if (seen.has(key)) {
       continue
     }
@@ -160,11 +167,29 @@ function isJumpTarget(program: Program, value: Value): value is bigint {
   )
 }
 
-function stateKey(program: Program, state: State): string {
+function widenState(program: Program, state: State): State {
+  return {
+    pc: state.pc,
+    stack: state.stack.map((value) =>
+      isJumpTarget(program, value) || isAnyPrecompileAddress(value)
+        ? value
+        : undefined,
+    ),
+  }
+}
+
+function stateKey(
+  program: Program,
+  state: State,
+  includeAllPrecompiles: boolean,
+): string {
   let key = `${state.pc}:${state.stack.length}`
   for (let i = 0; i < state.stack.length; i++) {
     const value = state.stack[i]
-    if (isJumpTarget(program, value) || isPrecompile(value)) {
+    const keep = includeAllPrecompiles
+      ? isJumpTarget(program, value) || isAnyPrecompileAddress(value)
+      : isJumpTarget(program, value) || isPrecompile(value)
+    if (keep && value !== undefined) {
       key += `,${i}=${value.toString(16)}`
     }
   }

@@ -9030,6 +9030,7 @@
       "sinceBlock": 1522,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0x9B5bc299FC3C7AEFb6a215C1c156D5854B53b262",
         "$pastUpgrades": [
           [
@@ -9110,6 +9111,7 @@
       "sinceBlock": 1524,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0x00546fC6d6467704B749760D9bDc1b24881cbbF9",
         "$pastUpgrades": [
           [
@@ -9349,6 +9351,7 @@
       "sinceBlock": 1525,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0x68CEb7709aC1bcD60e36c4144a243A445A2cb076",
         "$pastUpgrades": [
           [
@@ -9529,6 +9532,7 @@
           "zama:0x8edFb885a32C72aF32943D4db13D319181d18CB8",
           "zama:0x705380c013c13B4ce62338ab1F012036BAC802b3"
         ],
+        "$safeGuard": "zama:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x38459e717c19d573d66c1d202e0df8c99f7fbb3da2c5c1fb6604d96e01b74f0e",
         "getChainId": 261131,
@@ -9610,6 +9614,7 @@
       "sinceBlock": 22528,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0xEbaC23dc56b1339558cdbdf7dEf245c80d727075",
         "$pastUpgrades": [
           [
@@ -9750,6 +9755,7 @@
       "sinceBlock": 1526,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0xa9A3eA1cdD078a79bB31c3a284a4abA80bd0E8d8",
         "$pastUpgrades": [
           [
@@ -9881,6 +9887,7 @@
       "sinceBlock": 1523,
       "values": {
         "$admin": "zama:0x0000000000000000000000000000000000000000",
+        "$adminProvenance": "zero",
         "$implementation": "zama:0x81a6CBD6B1bb0296BfFd38AD8584918640F35948",
         "$pastUpgrades": [
           [
@@ -9977,6 +9984,7 @@
       "sinceBlock": 1520,
       "values": {
         "$admin": "zama:0x5f0F86BcEad6976711C9B131bCa5D30E767fe2bE",
+        "$adminProvenance": "ownerFallback",
         "$implementation": "zama:0x94209410f6CAa4A8c6Fd7ED4AB67560eD8A3002C",
         "$pastUpgrades": [
           [
