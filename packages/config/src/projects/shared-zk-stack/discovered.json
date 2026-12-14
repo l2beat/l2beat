@@ -5707,7 +5707,7 @@
     "shared-zk-stack/ChainTypeManager_v31": "0xeb707c1765ac33e7605fed599bfb01e601f8f7c6f233f50f97ddcc240cb69781",
     "shared-zk-stack/CTMDeploymentTracker": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
     "shared-zk-stack/DualVerifier": "0x9378cf0ffe4ba30c57c7c2d9c7eefefc31c62efe9c6be4c177a9fbc3fedd4970",
-    "shared-zk-stack/EmergencyUpgradeBoard": "0xb7bc9258782281d13268d35eb6ab401fe55f72e6204e936fa65692b7f1315161",
+    "shared-zk-stack/EmergencyUpgradeBoard": "0x5d993054ccbcab9d253bf3fe8b62b914fac9a92a827f135ecf53c9e88a05867d",
     "shared-zk-stack/L1AssetRouter": "0xc1bb5a7fd2afe6899ca1e9385569467241167cd21964c21604e55e2864b76ab9",
     "shared-zk-stack/L1AssetTracker": "0x2b472b10384f8534765dab6c641085e02a0a0bdcf732d5739e2220694e28077f",
     "shared-zk-stack/L1GenesisUpgrade": "0xeb9db9a349a757fe90088c401a5cf10b7da6a7dbd22abd4e0c21ad9a95292ef1",
@@ -5730,7 +5730,7 @@
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
   "usedBlockNumbers": { "ethereum": 26600915, "zksync2": 73323394 },
-  "permissionsConfigHash": "0x3fb496558cb38b611ac21921ee3033ba85c0b8722d97b61cf76cc89852c2a763",
+  "permissionsConfigHash": "0x60b779c2defc5bde5248cc61c77c0af5c8c3bf3e01ee08d509ffb9599bf46fa4",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [

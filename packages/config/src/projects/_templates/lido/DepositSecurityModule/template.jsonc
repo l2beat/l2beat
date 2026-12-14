@@ -2,6 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "Guardian-based circuit breaker for staking-module deposits. Buffered ETH can only be deposited into a module with attestations of the current deposit root and module nonce from a quorum of guardians, while any single guardian can pause all deposits or unvet node-operator signing keys. The owner configures guardians, quorum and pause parameters and resumes deposits. Version 5 only accepts ERC-1271 guardian contracts and binds every signed message to the signing guardian.",
   "category": "core",
+  "retirement": { "kind": "protocol" },
   "ignoreMethods": [
     "canDeposit",
     "getLastDepositBlock",
@@ -12,6 +13,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["getGuardians"],
           "description": "transfer ownership, configure guardians, quorum and pause parameters, and unpause staking-module deposits."
         }
       ]

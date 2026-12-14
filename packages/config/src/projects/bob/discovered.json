@@ -1,7 +1,7 @@
 {
   "name": "bob",
   "timestamp": 1795442290,
-  "configHash": "0x93ff9326b9422db9f2a5ff363a6b75b2c77272ebb2a481b11931c5ca8c2d1aa5",
+  "configHash": "0x9799af9a0b155b2ad46f24d678179122d55b16b5a89b324f5bd65dbc410befc9",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
