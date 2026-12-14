@@ -270,6 +270,61 @@ describe(getContractMutability.name, () => {
     expect(result.get(LEAF)?.verdict).toEqual('unknown')
   })
 
+  it('does not propagate immutability across a mutable field whose controller is unverified', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: ROOT,
+        name: 'Pool',
+        proxyType: 'immutable',
+        values: {
+          owner: MID.toString(),
+          verifier: LEAF.toString(),
+          $bytecodeAddresses: [],
+        },
+      },
+      {
+        type: 'Contract',
+        address: MID,
+        name: 'UnmodeledGovernance',
+        proxyType: 'immutable',
+        values: { $bytecodeAddresses: [] },
+      },
+      {
+        type: 'Contract',
+        address: LEAF,
+        name: 'Verifier',
+        proxyType: 'immutable',
+        values: { $stateless: true, $bytecodeAddresses: [] },
+      },
+    ]
+    const perms = permMap([
+      [
+        ROOT,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', mutates: ['verifier'] }],
+            },
+          },
+        },
+      ],
+    ])
+    const colors = colorMap([
+      [ROOT, { retirement: { kind: 'user', reason: 'Immutable pool' } }],
+    ])
+    const authority = deriveContractAuthority(entries, perms)
+    expect(authority[ROOT]?.fields?.verifier).toEqual({ status: 'unverified' })
+    const result = getContractMutability(entries, {
+      authority,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colors,
+    })
+    expect(result.get(ROOT)?.verdict).toEqual('immutable')
+    expect(result.get(LEAF)?.verdict).toEqual('unknown')
+  })
+
   it('blocks replaceable when a non-active contract has an unexplained bytecode literal, errored field, or missing Ethereum bytecode scan', () => {
     const baseEntries: EntryParameters[] = [
       {

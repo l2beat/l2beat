@@ -667,4 +667,176 @@ describe(deriveContractAuthority.name, () => {
       status: 'unverified',
     })
   })
+
+  it('keeps field authority unverified on unverified source or errored actor fields even with burn holders', () => {
+    const cfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', mutates: ['verifier'] }],
+            },
+          },
+        },
+      ],
+    ])
+
+    const unverifiedEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        unverified: true,
+        values: { owner: DEAD.toString() },
+      },
+      eoa(DEAD),
+    ]
+    expect(
+      deriveContractAuthority(unverifiedEntries, cfg)[TARGET]?.fields?.verifier,
+    ).toEqual({ status: 'unverified' })
+
+    const erroredEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: DEAD.toString() },
+        errors: { owner: 'RPC error' },
+      },
+      eoa(DEAD),
+    ]
+    expect(
+      deriveContractAuthority(erroredEntries, cfg)[TARGET]?.fields?.verifier,
+    ).toEqual({ status: 'unverified' })
+  })
+
+  it('rejects conditional act propagation, conditional act mutators, mismatched permission type or role, and missing $safeGuard', () => {
+    const actCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'act', mutates: ['aggregator'] }],
+            },
+          },
+        },
+      ],
+    ])
+
+    // Conditional intermediate act must not pass liveness to PROXY_ADMIN.
+    const condHopEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: PROXY_ADMIN.toString() },
+      },
+      {
+        type: 'Contract',
+        address: PROXY_ADMIN,
+        proxyType: 'immutable',
+        directlyReceivedPermissions: [
+          { permission: 'act', from: TARGET, role: '.owner' },
+        ],
+      },
+      {
+        ...eoa(EOA1),
+        directlyReceivedPermissions: [
+          {
+            permission: 'act',
+            from: PROXY_ADMIN,
+            role: '.owner',
+            condition: 'only in emergency',
+          },
+        ],
+      },
+    ]
+    expect(
+      deriveContractAuthority(condHopEntries, actCfg)[TARGET]?.fields
+        ?.aggregator,
+    ).toEqual({ status: 'unverified' })
+
+    // Conditional direct act mutator must not resolve to liveOrigins.
+    const condDirectEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: SAFE.toString() },
+      },
+      {
+        ...safe(SAFE, [EOA1], 1, ZERO),
+        directlyReceivedPermissions: [
+          {
+            permission: 'act',
+            from: TARGET,
+            role: '.owner',
+            condition: 'only after timelock vote',
+          },
+        ],
+      },
+      eoa(EOA1),
+    ]
+    expect(
+      deriveContractAuthority(condDirectEntries, actCfg)[TARGET]?.fields
+        ?.aggregator,
+    ).toEqual({ status: 'unverified' })
+
+    // Mismatched permission type or role must never credit a mutates declaration.
+    const interactCfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', mutates: ['verifier'] }],
+            },
+          },
+        },
+      ],
+    ])
+    const wrongTypeEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'upgrade', from: TARGET, role: '.owner' }]),
+    ]
+    expect(
+      deriveContractAuthority(wrongTypeEntries, interactCfg)[TARGET]?.fields
+        ?.verifier,
+    ).toEqual({ status: 'unverified' })
+
+    const wrongRoleEntries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: '.other' }]),
+    ]
+    expect(
+      deriveContractAuthority(wrongRoleEntries, interactCfg)[TARGET]?.fields
+        ?.verifier,
+    ).toEqual({ status: 'unverified' })
+
+    // Missing $safeGuard on a Safe must fail closed to unverified (never active).
+    const missingGuardEntries: EntryParameters[] = [
+      proxy(TARGET, SAFE),
+      safe(SAFE, [EOA1, EOA2], 2, undefined, [
+        { permission: 'upgrade', from: TARGET, role: 'admin' },
+      ]),
+      eoa(EOA1),
+      eoa(EOA2),
+    ]
+    expect(
+      deriveContractAuthority(missingGuardEntries, new Map())[TARGET]
+        ?.generalUpgrade,
+    ).toEqual({ status: 'unverified' })
+  })
 })
