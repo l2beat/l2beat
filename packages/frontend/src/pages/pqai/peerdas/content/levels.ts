@@ -22,7 +22,7 @@ export const LEVELS: Level[] = [
       { kind: 'heading', text: 'Why blobs use polynomials in the first place' },
       {
         kind: 'prose',
-        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw rollup data. If every node had to download every blob in every block to verify it was published, Ethereum’s data throughput would hit a hard wall. **PeerDAS** (Peer Data Availability Sampling) avoids that: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
+        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw data (most often rollup batches, though any application can post blobs). If every node had to download every blob in every block to verify it was published, Ethereum’s data throughput would hit a hard wall. **PeerDAS** (Peer Data Availability Sampling) avoids that: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
       },
       {
         kind: 'prose',
@@ -166,7 +166,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'Crucially, each tree is **blob-local** (one tree per blob) rather than covering a whole block column across multiple blobs. That means anyone holding a blob (a rollup batcher or a mempool peer) can compute its cells and 224 B authentication paths immediately, without waiting for a block builder to decide which other blobs share the block or in what order.',
+        text: 'Crucially, each tree is **blob-local** (one tree per blob) rather than covering a whole block column across multiple blobs. That means anyone holding a blob (the original sender or a mempool peer) can compute its cells and 224 B authentication paths immediately, without waiting for a block builder to decide which other blobs share the block or in what order.',
       },
       { kind: 'heading', text: 'Domain separation and bit orientation' },
       {
