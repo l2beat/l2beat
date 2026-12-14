@@ -18,7 +18,7 @@ The deployed verification-key coordinates and public inputs match the [published
 
 ### Frontend and local client
 
-The [browser frontend](https://github.com/OpenAnonymity/oa-chat/blob/8cd95d6dd37c347ee07bc3851da23bf56094b039/README.md#quick-start) and the [local API daemon](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/README.md) have public source and build instructions. Both still depend on the operator's authorization and inference services.
+The [browser frontend](https://github.com/OpenAnonymity/oa-chat/blob/601fa9a57717b412633f15a11510586fece9a567/README.md#quick-start) and the [local API daemon](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/README.md) have public source and build instructions. Both still depend on the operator's authorization and inference services.
 
 ### Verifier enclave
 

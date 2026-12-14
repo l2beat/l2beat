@@ -1,6 +1,6 @@
 {
   "name": "tacit-pay",
-  "timestamp": 1794558482,
+  "timestamp": 1796886495,
   "configHash": "0xf6dfc5b06e55f6451b4660b5e72fe564e156a535db76f16a3b1e720f23e0865d",
   "entries": [
     {
@@ -217,11 +217,11 @@
         "ASSET": "eth:0x0000000000000000000000000000000000000000",
         "ASSET_FIELD": "20910559077472597517501221369919085463831420959451892768500948119232265856393",
         "head": [
-          "0x2a19a86d5356e4a0bac831d50d532d21c360046f42479e4b4360981f835c1e91",
-          1036
+          "0x2fc10f7d83d90cd5930d1e1cd9ac6404177ce33116db3cd89bdc17781809c007",
+          4300
         ],
-        "nextIndex": 1036,
-        "root": "0x2a19a86d5356e4a0bac831d50d532d21c360046f42479e4b4360981f835c1e91",
+        "nextIndex": 4300,
+        "root": "0x2fc10f7d83d90cd5930d1e1cd9ac6404177ce33116db3cd89bdc17781809c007",
         "VERIFIER": "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153"
       },
       "implementationNames": {
@@ -248,9 +248,9 @@
         "DAO": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E",
         "decimals": 18,
         "name": "Z Shares",
-        "previousAppOwnerVotes": "1768984739737942752367609",
+        "previousAppOwnerVotes": "1705739758967531553592299",
         "symbol": "Z",
-        "totalSupply": "8792545274141212700684514",
+        "totalSupply": "9218636707833049044057604",
         "transfersLocked": false
       },
       "fieldMeta": {
@@ -760,7 +760,7 @@
     "tacit-pay/zEndpoints": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
-  "usedBlockNumbers": { "ethereum": 26404846 },
+  "usedBlockNumbers": { "ethereum": 26598201 },
   "permissionsConfigHash": "0x6b7a294843f82845c15d0af9c22ca1437718177d28b900f0b5ae6ec20c051001",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {

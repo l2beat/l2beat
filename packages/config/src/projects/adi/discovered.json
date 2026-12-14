@@ -1,6 +1,6 @@
 {
   "name": "adi",
-  "timestamp": 1796379533,
+  "timestamp": 1796919120,
   "configHash": "0x3774f1aa17c556f9511bb2239aa6e141319a80aec82d83040aa19f57d1b04a1c",
   "entries": [
     {
@@ -355,7 +355,7 @@
           "eth:0xFB630a206E6D7485cB9DFa929859E1a977F0a211",
           4
         ],
-        "getFirstUnprocessedPriorityTx": 539,
+        "getFirstUnprocessedPriorityTx": 551,
         "getL2BootloaderBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2DefaultAccountBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
         "getL2EvmEmulatorBytecodeHash": "0x0000000000000000000000000000000000000000000000000000000000000001",
@@ -364,7 +364,7 @@
         "getL2SystemContractsUpgradeTxHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "getPendingAdmin": "eth:0x0000000000000000000000000000000000000000",
         "getPriorityQueueSize": 0,
-        "getPriorityTreeRoot": "0x333a62a3a73c12896ac05296559480ad3aace51894043869d53e0c6768a1d83f",
+        "getPriorityTreeRoot": "0xbfd29b4d0dfb66a99e480b19bf05e52941c36450d97a93df55b98ffbebd73456",
         "getPriorityTreeStartIndex": 0,
         "getPriorityTxMaxGasLimit": 72000000,
         "getProtocolVersion": 133143986178,
@@ -372,13 +372,13 @@
         "getRollupDAManager": "eth:0x57B05e2394B3A12708C552A891f8b0f93645EdEA",
         "getSemverProtocolVersion": [0, 31, 2],
         "getSettlementLayer": "eth:0x0000000000000000000000000000000000000000",
-        "getTotalBatchesCommitted": 17179,
-        "getTotalBatchesExecuted": 17179,
-        "getTotalBatchesVerified": 17179,
-        "getTotalBlocksCommitted": 17179,
-        "getTotalBlocksExecuted": 17179,
-        "getTotalBlocksVerified": 17179,
-        "getTotalPriorityTxs": 539,
+        "getTotalBatchesCommitted": 17364,
+        "getTotalBatchesExecuted": 17364,
+        "getTotalBatchesVerified": 17364,
+        "getTotalBlocksCommitted": 17364,
+        "getTotalBlocksExecuted": 17364,
+        "getTotalBlocksVerified": 17364,
+        "getTotalPriorityTxs": 551,
         "getTransactionFilterer": "eth:0x0000000000000000000000000000000000000000",
         "getVerifier": "eth:0x05227Dfdd340A4B5Ea7689C15D6a44844AA22961",
         "getVerifierParams": {
@@ -716,11 +716,6 @@
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
-      "address": "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
       "name": "ChainAdminOwnable",
       "address": "eth:0x2d6E82F1f8fba89a67cc8d742B12633db4732Ca7",
       "type": "Contract",
@@ -825,35 +820,6 @@
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
       "implementationNames": {
         "eth:0x34f56Ba641aC59E897c6179ffeCAe9769fbfC90C": "ProxyAdmin"
-      }
-    },
-    {
-      "address": "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
-      "type": "EOA",
-      "sourceHashes": [
-        "0x1f44812af62d28f019e30e8eb2af596fb36c7db9d34576972c0405e110a6ef45"
-      ],
-      "proxyType": "EIP7702 EOA",
-      "values": {
-        "$implementation": "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B",
-        "delegationManager": "eth:0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
-        "DOMAIN_VERSION": "1",
-        "eip712Domain": {
-          "fields": "0x0f",
-          "name": "EIP7702StatelessDeleGator",
-          "version": "1",
-          "chainId": 1,
-          "verifyingContract": "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
-          "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
-          "extensions": []
-        },
-        "entryPoint": "eth:0x0000000071727De22E5E9d8BAf0edAc6f37da032",
-        "getDeposit": 0,
-        "getDomainHash": "0xff0ef90d99405cd840d320a84642ddf007aa9a3fb9beee8bffd76cd39679a196",
-        "getNonce": 0,
-        "NAME": "EIP7702StatelessDeleGator",
-        "PACKED_USER_OP_TYPEHASH": "0xbc37962d8bd1d319c95199bdfda6d3f92baa8903a61b32d5f4ec1f4b36a3bc18",
-        "VERSION": "1.3.0"
       }
     },
     {
@@ -1427,8 +1393,8 @@
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
           "eth:0x2e48bd8536b3756D95B44312dBD5BE0e56c29Dc9",
-          "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
-          "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
+          "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f",
+          "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
         ],
         "$precompiles": ["ecrecover"],
         "$threshold": 2,
@@ -1436,7 +1402,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 26,
+        "nonce": 28,
         "VERSION": "1.4.1"
       },
       "fieldMeta": {
@@ -1477,6 +1443,11 @@
       "implementationNames": {
         "eth:0xc880bf4D956e2c567744D9Dc874007190647099D": "L1VerifierFflonk"
       }
+    },
+    {
+      "address": "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "ServerNotifier",
@@ -1661,6 +1632,11 @@
       "category": { "name": "Shared Infrastructure", "priority": 4 }
     },
     {
+      "address": "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "L1AssetRouter",
       "address": "eth:0xf25227EFAD2046d19777A4CA540b5C016Df7fe7A",
       "type": "Contract",
@@ -1734,8 +1710,8 @@
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
           "eth:0x2e48bd8536b3756D95B44312dBD5BE0e56c29Dc9",
-          "eth:0x3740B047227a94AcB5eCeCc5b7D6148857C81ecE",
-          "eth:0x288c18627a5d15a380B5d3f8A78667D543A066A9"
+          "eth:0xC8C47E2819d7a9fc9B8Eb20E6df183978F55757f",
+          "eth:0xE67daA0Bec4bda9c34146548Ca05B57D38314dF7"
         ],
         "$precompiles": ["ecrecover"],
         "$threshold": 2,
@@ -1743,7 +1719,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 3 (67%)",
-        "nonce": 14,
+        "nonce": 16,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2493,58 +2469,6 @@
       "function transferOwnership(address newOwner)",
       "function transferTokenToNTV(address _token)",
       "function unpause()"
-    ],
-    "eth:0x63c0c19a282a1B52b07dD5a65b58948A07DAE32B": [
-      "constructor(address _delegationManager, address _entryPoint)",
-      "error ECDSAInvalidSignature()",
-      "error ECDSAInvalidSignatureLength(uint256 length)",
-      "error ECDSAInvalidSignatureS(bytes32 s)",
-      "error ExecutionFailed()",
-      "error InvalidEIP712NameLength()",
-      "error InvalidEIP712VersionLength()",
-      "error InvalidShortString()",
-      "error NotDelegationManager()",
-      "error NotEntryPoint()",
-      "error NotEntryPointOrSelf()",
-      "error NotSelf()",
-      "error StringTooLong(string str)",
-      "error UnauthorizedCallContext()",
-      "error UnsupportedCallType(bytes1 callType)",
-      "error UnsupportedExecType(bytes1 execType)",
-      "event EIP712DomainChanged()",
-      "event SentPrefund(address indexed sender, uint256 amount, bool success)",
-      "event SetDelegationManager(address indexed newDelegationManager)",
-      "event SetEntryPoint(address indexed entryPoint)",
-      "event TryExecuteUnsuccessful(uint256 batchExecutionindex, bytes result)",
-      "function DOMAIN_VERSION() view returns (string)",
-      "function NAME() view returns (string)",
-      "function PACKED_USER_OP_TYPEHASH() view returns (bytes32)",
-      "function VERSION() view returns (string)",
-      "function addDeposit() payable",
-      "function delegationManager() view returns (address)",
-      "function disableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
-      "function eip712Domain() view returns (bytes1 fields, string name, string version, uint256 chainId, address verifyingContract, bytes32 salt, uint256[] extensions)",
-      "function enableDelegation(tuple(address delegate, address delegator, bytes32 authority, tuple(address enforcer, bytes terms, bytes args)[] caveats, uint256 salt, bytes signature) _delegation)",
-      "function entryPoint() view returns (address)",
-      "function execute(tuple(address target, uint256 value, bytes callData) _execution) payable",
-      "function execute(bytes32 _mode, bytes _executionCalldata) payable",
-      "function executeFromExecutor(bytes32 _mode, bytes _executionCalldata) payable returns (bytes[] returnData_)",
-      "function getDeposit() view returns (uint256)",
-      "function getDomainHash() view returns (bytes32)",
-      "function getNonce(uint192 _key) view returns (uint256)",
-      "function getNonce() view returns (uint256)",
-      "function getPackedUserOperationHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
-      "function getPackedUserOperationTypedDataHash(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp) view returns (bytes32)",
-      "function isDelegationDisabled(bytes32 _delegationHash) view returns (bool)",
-      "function isValidSignature(bytes32 _hash, bytes _signature) view returns (bytes4 magicValue_)",
-      "function onERC1155BatchReceived(address, address, uint256[], uint256[], bytes) view returns (bytes4)",
-      "function onERC1155Received(address, address, uint256, uint256, bytes) view returns (bytes4)",
-      "function onERC721Received(address, address, uint256, bytes) view returns (bytes4)",
-      "function redeemDelegations(bytes[] _permissionContexts, bytes32[] _modes, bytes[] _executionCallDatas)",
-      "function supportsExecutionMode(bytes32 _mode) view returns (bool)",
-      "function supportsInterface(bytes4 _interfaceId) view returns (bool)",
-      "function validateUserOp(tuple(address sender, uint256 nonce, bytes initCode, bytes callData, bytes32 accountGasLimits, uint256 preVerificationGas, bytes32 gasFees, bytes paymasterAndData, bytes signature) _userOp, bytes32, uint256 _missingAccountFunds) returns (uint256 validationData_)",
-      "function withdrawDeposit(address _withdrawAddress, uint256 _withdrawAmount)"
     ],
     "eth:0x663465572E33ABEaB45f209cF08A67Df4F94F9f5": [
       "constructor()",
@@ -3382,8 +3306,8 @@
     "shared-zk-stack/ServerNotifier": "0x2d0a5ede7827c3fa5e2cb0e4568c676a952552562731371e4f9e101aebd288f2",
     "shared-zk-stack/ZKsyncOSDualVerifier": "0x23fa4aefefbbd0f5bc243242f54accd931e751e4d15c7212adbb2bf010e45ed5"
   },
-  "usedBlockNumbers": { "ethereum": 26556144 },
-  "permissionsConfigHash": "0xe6f2c6a2d91849dbb0d4ef953de23a8607d37fbc58bec2056de5b7acb3f861cc",
+  "usedBlockNumbers": { "ethereum": 26600915 },
+  "permissionsConfigHash": "0x278e6f36ade8deeada466f4fcc2d8af37818bb1f4cb10889ac4a498d8230547c",
   "permissions": {
     "eth:0x057652d63873405fcc26701fcc7fB7AA3d7df6C8": {
       "receivedPermissions": [

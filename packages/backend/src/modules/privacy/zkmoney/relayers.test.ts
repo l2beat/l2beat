@@ -1,16 +1,25 @@
 import { expect } from 'earl'
 import { ReceiptLogCache } from '../utils/ReceiptLogCache'
-import { extractZkMoneyWithdrawalRelayer } from './relayers'
+import {
+  extractZkMoneyStablecoinWithdrawalRelayer,
+  extractZkMoneyWithdrawalRelayer,
+} from './relayers'
 import {
   ALICE,
   BOB,
+  CURVE_3POOL,
   FEE_BENEFICIARY,
+  GAS_PAIR,
   mockZkMoneyRpc,
   OPERATION_EXECUTOR,
   PORTAL,
+  PSM_POCKET,
   SIPA,
+  STABLECOIN_RELAYER_PARAMS,
   transfer,
   USDC,
+  USDC_PSM,
+  USDT,
   WITHDRAWAL_EXECUTOR,
   WITHDRAWAL_RELAYER_PARAMS,
   withdrawal,
@@ -254,4 +263,113 @@ function extract(
     rpc,
     receipts: new ReceiptLogCache(rpc),
   })
+}
+
+describe(extractZkMoneyStablecoinWithdrawalRelayer.name, () => {
+  const portalEvent = withdrawal(1, { logIndex: 9 })
+
+  it('counts a forwarded tip on the DAI route', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 89n, { logIndex: 2 }),
+        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 3 }),
+        portalEvent,
+        transfer(OPERATION_EXECUTOR, BOB, 15n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual({
+      relayerAddress: BOB,
+    })
+  })
+
+  it('excludes a USDC recipient finalizing its own payout after a gas share', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, GAS_PAIR, 5n, { logIndex: 2 }),
+        transfer(WITHDRAWAL_EXECUTOR, USDC_PSM, 84n, { logIndex: 3 }),
+        transfer(PSM_POCKET, ALICE, 84n, { logIndex: 4 }, USDC),
+        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 5 }),
+        portalEvent,
+        transfer(OPERATION_EXECUTOR, ALICE, 15n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual(undefined)
+  })
+
+  it('reads the USDT recipient the executor forwards to', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, CURVE_3POOL, 89n, { logIndex: 2 }),
+        transfer(CURVE_3POOL, WITHDRAWAL_EXECUTOR, 89n, { logIndex: 3 }, USDT),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 89n, { logIndex: 4 }, USDT),
+        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 5 }),
+        portalEvent,
+        transfer(OPERATION_EXECUTOR, BOB, 15n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual({
+      relayerAddress: BOB,
+    })
+  })
+
+  it('accepts the USDC dust an untipped payout leaves in the executor', async () => {
+    const rpc = mockZkMoneyRpc({
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, USDC_PSM, 98n, { logIndex: 2 }),
+        transfer(PSM_POCKET, ALICE, 98n, { logIndex: 3 }, USDC),
+        portalEvent,
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual({
+      relayerAddress: BOB,
+    })
+  })
+
+  it('rejects transfers that do not account for the portal execution amount', async () => {
+    const rpc = mockZkMoneyRpc({
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 88n, { logIndex: 2 }),
+        transfer(WITHDRAWAL_EXECUTOR, BOB, 10n, { logIndex: 3 }),
+        portalEvent,
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual(undefined)
+  })
+
+  it('leaves a recovery through the executor unattributed', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: WITHDRAWAL_EXECUTOR,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 99n, { logIndex: 2 }),
+        portalEvent,
+      ],
+    })
+
+    expect(await extractStablecoin(portalEvent, rpc)).toEqual(undefined)
+  })
+})
+
+function extractStablecoin(
+  event: ReturnType<typeof withdrawal>,
+  rpc: ReturnType<typeof mockZkMoneyRpc>,
+) {
+  return extractZkMoneyStablecoinWithdrawalRelayer(
+    event,
+    STABLECOIN_RELAYER_PARAMS,
+    { rpc, receipts: new ReceiptLogCache(rpc) },
+  )
 }

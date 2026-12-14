@@ -25,5 +25,14 @@
     ],
     "chain": "ethereum",
     "blockNumber": 26484738
+  },
+  "Lighter_December10_2026": {
+    "hash": "0xed266f6f90c932a3ef30c02254717a0064d80c0c6c763292cde01e6e6e433b43",
+    "address": [
+      "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A",
+      "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE"
+    ],
+    "chain": "ethereum",
+    "blockNumber": 26606170
   }
 }
