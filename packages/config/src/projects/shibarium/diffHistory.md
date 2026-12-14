@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xdc076f9c86b7185671434f4ce80c443ad2c8f9e1
+Generated with discovered.json: 0xc4e4f8205a7edf22286bbcacaee668847cc71bfa
 
-# Diff at Mon, 14 Dec 2026 17:53:18 GMT:
+# Diff at Mon, 14 Dec 2026 18:06:32 GMT:
 
 - id: 5d328012
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,7 +9,7 @@ Generated with discovered.json: 0xdc076f9c86b7185671434f4ce80c443ad2c8f9e1
 
 ## Description
 
-Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
 
 ## Config/verification related changes
 
@@ -154,6 +154,14 @@ discovery. Values are for block 1782392290 (main branch discovery), not current.
 ```
 
 ```diff
+    EOA (eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96) {
+    +++ description: None
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update contract addresses in the Registry.","role":".governance","via":[{"address":"eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06"}]}
+    }
+```
+
+```diff
     contract EtherPredicate (eth:0xc3897302aB4B42931cB4857050Fa60f53B775870) [polygonposbridge/predicate] {
     +++ description: Escrow (predicate) for one token type. The RootChainManager locks deposits here and releases them on proven exits.
       values.$bytecodeAddresses:
@@ -166,6 +174,8 @@ discovery. Values are for block 1782392290 (main branch discovery), not current.
     +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
       values.$bytecodeAddresses:
 +        []
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update contract addresses in the Registry.","role":".governance"}
     }
 ```
 

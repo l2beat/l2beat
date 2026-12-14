@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xbc8cfff5752808d42d121fc46843eb315ae7c73d
+Generated with discovered.json: 0x22af3ca3907c508977591fa584f01ea8ae0f9308
 
-# Diff at Mon, 14 Dec 2026 17:53:10 GMT:
+# Diff at Mon, 14 Dec 2026 18:06:31 GMT:
 
 - id: 25283c80
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,7 +9,7 @@ Generated with discovered.json: 0xbc8cfff5752808d42d121fc46843eb315ae7c73d
 
 ## Description
 
-Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
 
 ## Config/verification related changes
 
@@ -162,6 +162,8 @@ discovery. Values are for block 1796304023 (main branch discovery), not current.
     +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
       values.$bytecodeAddresses:
 +        []
+      directlyReceivedPermissions.0:
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update contract addresses in the Registry.","role":".governance"}
     }
 ```
 
@@ -286,6 +288,8 @@ discovery. Values are for block 1796304023 (main branch discovery), not current.
 +        []
       values.$safeGuard:
 +        "eth:0x0000000000000000000000000000000000000000"
+      receivedPermissions.4:
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update contract addresses in the Registry.","role":".governance","via":[{"address":"eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48"},{"address":"eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf"}]}
     }
 ```
 

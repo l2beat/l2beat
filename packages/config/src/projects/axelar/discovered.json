@@ -1,7 +1,7 @@
 {
   "name": "axelar",
   "timestamp": 1794569221,
-  "configHash": "0xd16e4da1008523feaf7b4dc1e12ac7a678e2e25ab6f344a03f37570202dca984",
+  "configHash": "0xbeaa7ce399e4ec90f3a39b15d326e0ebe14eb9e74d7fccbe104eb563cddc5112",
   "entries": [
     {
       "address": "eth:0x027c1882B975E2cd771AE068b0389FA38B9dda73",
@@ -600,7 +600,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x1948b872eafe8d689acf750ca6091b39d59f477676be5de7cb29147c823d4e18",
+  "permissionsConfigHash": "0x28a5488bd1b5350e6bc9b64306311fba4e1cd0aa489079544287bac988aa1b89",
   "permissions": {
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
@@ -608,6 +608,15 @@
           "permission": "upgrade",
           "from": "eth:0x2d5d7d31F671F86C782533cc367F14109a082712",
           "role": "admin"
+        }
+      ]
+    },
+    "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
+      "receivedPermissions": [
+        {
+          "permission": "upgrade",
+          "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "role": ".governance"
         }
       ]
     }

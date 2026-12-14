@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x28c1a6eb3ec1fc07d7ae3d64610a49bbcbaf0895
+Generated with discovered.json: 0x0d7e4e2799a3c632597da3a652c1bea9b0e2b544
 
-# Diff at Mon, 14 Dec 2026 17:53:15 GMT:
+# Diff at Mon, 14 Dec 2026 18:06:33 GMT:
 
 - id: cf95775e
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,7 +9,7 @@ Generated with discovered.json: 0x28c1a6eb3ec1fc07d7ae3d64610a49bbcbaf0895
 
 ## Description
 
-Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
 
 ## Config/verification related changes
 
@@ -288,6 +288,8 @@ discovery. Values are for block 1796919156 (main branch discovery), not current.
     +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
       values.$bytecodeAddresses:
 +        []
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","description":"register new verifier versions.","role":".owner"}
     }
 ```
 
