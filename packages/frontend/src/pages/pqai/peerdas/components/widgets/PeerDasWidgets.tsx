@@ -650,8 +650,8 @@ export function MerklePathWidget() {
           {isSystematic ? 'Systematic half (0–63)' : 'Parity half (64–127)'}
         </span>
         {isSystematic
-          ? `Cell ${column} sits in the raw 128 KiB blob (left_root). Its level-6 sibling is right_root (the entire parity half).`
-          : `Cell ${column} sits in the Reed–Solomon extension (right_root). Its level-6 sibling is left_root (the raw 128 KiB blob).`}
+          ? `Cell ${column} sits in the raw 128 KiB blob (left_root). Its level-6 sibling is right_root, the entire parity half.`
+          : `Cell ${column} sits in the Reed–Solomon extension (right_root). Its level-6 sibling is left_root, the raw 128 KiB blob.`}
       </p>
 
       <div className="flex flex-col gap-1.5">
@@ -948,7 +948,7 @@ const BATCH_SCENARIOS = {
     ],
     batch:
       '1 LeanDA STARK over [root_1, root_2] (only 2 extended blobs proved).',
-    cl: 'bid.blob_commitments = [root_1, root_2] (2 unique CL entries, while header.blob_gas_used = 393,216 for 3 tx references).',
+    cl: 'bid.blob_commitments = [root_1, root_2]. Only 2 unique CL entries are stored, while header.blob_gas_used is 393,216 for 3 tx references.',
   },
 } as const
 

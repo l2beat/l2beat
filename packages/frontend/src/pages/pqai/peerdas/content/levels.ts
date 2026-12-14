@@ -22,7 +22,7 @@ export const LEVELS: Level[] = [
       { kind: 'heading', text: 'Why blobs use polynomials in the first place' },
       {
         kind: 'prose',
-        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw data (most often rollup batches, though any application can post blobs). Every full node downloading every byte does not scale: Ethereum’s consensus gossip caps individual messages at **10 MiB** (and EIP-7934 caps RLP execution blocks at **8 MiB** with a 2 MiB beacon-block safety margin) because larger broadcasts slow propagation and cause reorgs, while blob schedules have already grown to **14 target / 21 max blobs** (**1.75 / 2.625 MiB** per 12-second slot in BPO2) with higher targets planned. **PeerDAS** (Peer Data Availability Sampling) breaks that single-node bandwidth ceiling: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
+        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw data. Rollup batches make up most blob traffic today, though any application can post blobs. Having every full node download every byte does not scale: Ethereum’s consensus gossip caps individual messages at **10 MiB**, and EIP-7934 caps RLP execution blocks at **8 MiB** to leave a 2 MiB beacon-block safety margin, because larger broadcasts slow propagation and cause reorgs. Meanwhile, blob schedules have already grown to **14 target / 21 max blobs** per 12-second slot in BPO2, or **1.75 / 2.625 MiB**, with higher targets planned. Peer Data Availability Sampling, or **PeerDAS**, breaks that single-node bandwidth ceiling: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
       },
       {
         kind: 'prose',
@@ -30,7 +30,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: '**Polynomials are how Reed–Solomon makes “any half recovers the whole” work.** Recall basic geometry: any **2 points** uniquely determine a straight line (a degree-1 polynomial). If your raw data is 2 numbers, you draw the unique line through them and evaluate that line at **4 points** instead of 2, so *any* 2 of those 4 points recover the line and the missing numbers. Reed–Solomon scales that exact idea up: interpret the **128 KiB** blob as $k$ numbers, fit the unique polynomial of **degree $< k$** through them, and evaluate it at **$2k$ points** (**256 KiB**). Slice those 256 KiB into **128 cells of 2 KiB** (`2,048 B`): the first 64 cells (`0–63`, the **systematic** half) hold the original 128 KiB unchanged, and the last 64 cells (`64–127`, the **parity** half) hold the redundant evaluations. Any **64 of the 128 cells** recover the polynomial, and therefore all 128 cells.',
+        text: '**Polynomials are how Reed–Solomon makes “any half recovers the whole” work.** Recall basic geometry: any **2 points** uniquely determine a straight line, which is a degree-1 polynomial. If your raw data is 2 numbers, you draw the unique line through them and evaluate that line at **4 points** instead of 2, so *any* 2 of those 4 points recover the line and the missing numbers. Reed–Solomon scales that exact idea up: interpret the **128 KiB** blob as $k$ numbers, fit the unique polynomial of **degree $< k$** through them, and evaluate it at **$2k$ points**, totaling **256 KiB**. Slice those 256 KiB into **128 cells of 2 KiB** (`2,048 B`). The first 64 cells (`0–63`) form the **systematic** half and hold the original 128 KiB unchanged, while the last 64 cells (`64–127`) form the **parity** half and hold the redundant evaluations. Any **64 of the 128 cells** recover the polynomial, and therefore all 128 cells.',
       },
       { kind: 'widget', widget: 'polyErasure' },
       { kind: 'heading', text: 'The two jobs KZG secretly does at once' },
@@ -77,7 +77,7 @@ export const LEVELS: Level[] = [
           {
             label: 'Raw blob',
             value: '128 KiB',
-            note: '131,072 B of user data (systematic cells 0–63), every bit usable',
+            note: '131,072 B of user data in cells 0–63, every bit usable',
           },
           {
             label: 'Extended blob',
@@ -87,17 +87,17 @@ export const LEVELS: Level[] = [
           {
             label: 'Cell proof',
             value: '224 B',
-            note: '7 × 32 B Merkle path (vs 48 B KZG, ~11% of a 2 KiB cell)',
+            note: '7 × 32 B Merkle path, vs 48 B KZG, ~11% of a 2 KiB cell',
           },
           {
             label: 'Commitment',
             value: '32 B',
-            note: 'Keccak-256 Merkle root (down from 48 B KZG point)',
+            note: 'Keccak-256 Merkle root, down from 48 B KZG point',
           },
           {
             label: 'Versioned hash',
             value: '`0x02 || root[1:]`',
-            note: '32 B ID returned by `BLOBHASH` (replaces `0x01` KZG hash)',
+            note: '32 B ID returned by `BLOBHASH`, replacing `0x01` KZG',
           },
           {
             label: 'Max blobs / tx',
@@ -148,7 +148,7 @@ export const LEVELS: Level[] = [
             why: '224 B is 4.67× larger than a 48 B KZG proof, but it is still only ~11% overhead on a 2 KiB cell. That is a bandwidth trade-off, not a soundness break.',
           },
           {
-            text: 'Because a Merkle root only proves position binding (each cell sits at its index), not that the 128 cells lie on a degree < k polynomial and can be reconstructed from any 64.',
+            text: 'Because a Merkle root only proves position binding, meaning each cell sits at its index, not that the 128 cells lie on a degree < k polynomial and can be reconstructed from any 64.',
             correct: true,
             why: 'Without proving codeword validity, a builder can commit to 128 random cells: PeerDAS sampling passes while 64-cell reconstruction fails.',
           },
@@ -169,11 +169,11 @@ export const LEVELS: Level[] = [
       { kind: 'heading', text: 'One depth-7 Merkle tree per blob' },
       {
         kind: 'prose',
-        text: 'To handle **Job 1** (proving a 2 KiB cell belongs at column `i`), EIP-8479 builds a binary Keccak-256 Merkle tree over each extended blob’s 128 cells. Since $128 = 2^7$, the tree has depth `MERKLE_DEPTH = 7`, so authenticating any single cell takes **7 sibling hashes** (`7 × 32 B = 224 B`) plus the cell itself.',
+        text: 'To handle **Job 1**, proving that a 2 KiB cell belongs at column `i`, EIP-8479 builds a binary Keccak-256 Merkle tree over each extended blob’s 128 cells. Since $128 = 2^7$, the tree has depth `MERKLE_DEPTH = 7`, so authenticating any single cell takes **7 sibling hashes** (`7 × 32 B = 224 B`) plus the cell itself.',
       },
       {
         kind: 'prose',
-        text: 'Crucially, each tree is **blob-local** (one tree per blob) rather than covering a whole block column across multiple blobs. That means anyone holding a blob (the original sender or a mempool peer) can compute its cells and 224 B authentication paths immediately, without waiting for a block builder to decide which other blobs share the block or in what order.',
+        text: 'Crucially, each tree is **blob-local**, with one tree per blob rather than covering a whole block column across multiple blobs. That means anyone holding a blob, whether the original sender or a mempool peer, can compute its cells and 224 B authentication paths immediately, without waiting for a block builder to decide which other blobs share the block or in what order.',
       },
       { kind: 'heading', text: 'Domain separation and bit orientation' },
       {
@@ -182,13 +182,13 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'When a verifier walks a path from leaf level `0` up to level `6`, bit `j` of `column_index` (in binary, least-significant bit first) tells it whether its running hash goes on the **left** (`0`) or **right** (`1`) when hashing with sibling `j`. The final 32 B root is the `BlobCommitment`, and Ethereum’s `BLOBHASH` opcode returns a 32 B **versioned hash** formed by overwriting byte 0 with `0x02` (`0x02 || root[1:]`, keeping 248 bits of the root).',
+        text: 'When a verifier walks a path from leaf level `0` up to level `6`, bit `j` of `column_index` in binary, read least-significant bit first, tells it whether its running hash goes on the **left** (`0`) or **right** (`1`) when hashing with sibling `j`. The final 32 B root is the `BlobCommitment`, and Ethereum’s `BLOBHASH` opcode returns a 32 B **versioned hash** formed by overwriting byte 0 with `0x02` to produce `0x02 || root[1:]`, keeping 248 bits of the root.',
       },
       {
         kind: 'callout',
         tone: 'positive',
         title: 'The half-tree shortcut for ZK rollups',
-        text: 'When a ZK rollup settles on Ethereum, its proof must prove **blob equivalence**: that it actually executed the exact bytes posted in the L1 blob, not some private substitute. Normally, verifying a 256 KiB Merkle tree inside a ZK circuit means hashing all 128 cells. Look at the top of the depth-7 tree: because cells `0..63` hold the raw 128 KiB blob unchanged, they form the entire **left depth-6 subtree** (`left_root`), while parity cells `64..127` form `right_root`, and `BlobCommitment = keccak256(0x18000000 || left_root || right_root)`. Since L1’s LeanDA STARK already proved the blob is a valid rate-1/2 codeword, `left_root` uniquely fixes `right_root`. A ZK rollup circuit therefore **never needs to compute Reed–Solomon encoding or hash the 64 parity cells**. It hashes only the 64 original cells (~960 Keccak permutations instead of ~1,900), takes the 32 B `right_root` as an untrusted witness input, runs one final Keccak for `BlobCommitment`, and checks `0x02 || root[1:] == BLOBHASH(i)`.',
+        text: 'When a ZK rollup settles on Ethereum, its proof must prove **blob equivalence**: that it actually executed the exact bytes posted in the L1 blob, not some private substitute. Normally, verifying a 256 KiB Merkle tree inside a ZK circuit means hashing all 128 cells. Look at the top of the depth-7 tree: because cells `0..63` hold the raw 128 KiB blob unchanged, they form the entire **left depth-6 subtree** (`left_root`), while parity cells `64..127` form `right_root`, and `BlobCommitment = keccak256(0x18000000 || left_root || right_root)`. Since L1’s LeanDA STARK already proved the blob is a valid rate-1/2 codeword, `left_root` uniquely fixes `right_root`. A ZK rollup circuit therefore **never needs to compute Reed–Solomon encoding or hash the 64 parity cells**. It hashes only the 64 original cells, around 960 Keccak permutations instead of ~1,900, takes the 32 B `right_root` as an untrusted witness input, runs one final Keccak for `BlobCommitment`, and checks `0x02 || root[1:] == BLOBHASH(i)`.',
       },
       { kind: 'widget', widget: 'merklePath' },
       {
@@ -212,13 +212,13 @@ export const LEVELS: Level[] = [
           ],
           [
             'Usable payload / 128 KiB blob',
-            '~124–127 KiB (values must stay below BLS12-381’s prime modulus)',
-            'Full 128 KiB (`131,072 B`, every bit pattern valid)',
+            '~124–127 KiB: values must stay below BLS12-381’s prime modulus',
+            'Full 128 KiB (`131,072 B`): every bit pattern is valid',
           ],
           [
             'Onchain 1-slice opening',
-            '50,000 gas (EIP-4844 `0x0a` precompile, opens one 32 B slot)',
-            '~1,200 gas (8 Solidity `keccak256` calls, opens a full 2 KiB cell)',
+            '50,000 gas via EIP-4844 `0x0a` precompile, opening one 32 B slot',
+            '~1,200 gas via 8 Solidity `keccak256` calls, opening a full 2 KiB cell',
           ],
         ],
       },
@@ -279,7 +279,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'Why can’t a cheater pass this check? If the blob is **honest**, every $\\alpha_r = 0$, so $f(z) = 0$ for **every** $z$ (100% completeness). If the blob is **fake**, at least one $\\alpha_r \\neq 0$, so $f(z)$ is a nonzero polynomial of degree at most $k - 1$. A basic fact of algebra is that a nonzero polynomial of degree $d$ can equal zero at **at most $d$ inputs** (just like a quadratic has at most 2 roots).',
+        text: 'Why can’t a cheater pass this check? If the blob is **honest**, every $\\alpha_r = 0$, so $f(z) = 0$ for **every** $z$, giving 100% completeness. If the blob is **fake**, at least one $\\alpha_r \\neq 0$, so $f(z)$ is a nonzero polynomial of degree at most $k - 1$. A basic fact of algebra is that a nonzero polynomial of degree $d$ can equal zero at **at most $d$ inputs**, just like a quadratic has at most 2 roots.',
       },
       {
         kind: 'prose',
@@ -288,7 +288,7 @@ export const LEVELS: Level[] = [
       { kind: 'heading', text: 'What are K and GF(2^128) in EIP-8479?' },
       {
         kind: 'prose',
-        text: 'In cryptography, you cannot use ordinary infinite integers (numbers would explode in size), so Reed–Solomon operates in a **finite field**: fixed-width numbers where $+, -, \\times, \\div$ always stay within a fixed bit width. Today’s KZG blobs use BLS12-381’s ~255-bit prime field, where any 32 B chunk larger than the prime modulus is invalid (wasting ~1–4 KiB per blob and requiring expensive big-integer arithmetic inside a STARK).',
+        text: 'In cryptography, you cannot use ordinary infinite integers because numbers would explode in size. Instead, Reed–Solomon operates in a **finite field**: fixed-width numbers where $+, -, \\times, \\div$ always stay within a fixed bit width. Today’s KZG blobs use BLS12-381’s ~255-bit prime field, where any 32 B chunk larger than the prime modulus is invalid. That wastes ~1–4 KiB per blob and forces expensive big-integer arithmetic inside a STARK.',
       },
       {
         kind: 'prose',
@@ -306,13 +306,13 @@ export const LEVELS: Level[] = [
           [
             '**Symbol field `E`** (`GF(2^128)`, `FieldElement`)',
             'A **pair of 64-bit numbers from `K`** (`16 B`, 128 bits), reduced mod `Y^2 + tY + 1`. Every 16 B string is valid, with zero wasted bits.',
-            'Holds the blob’s **8,192 raw symbols** (`128 KiB / 16 B`, extended to `16,384` symbols = `256 KiB`) and the **random challenges** `z` (drawn from $2^{128}$ choices).',
+            'Holds the blob’s **8,192 raw symbols** (`128 KiB / 16 B`), extended to `16,384` symbols (`256 KiB`), and the **random challenges** `z` drawn from $2^{128}$ choices.',
           ],
         ],
       },
       {
         kind: 'prose',
-        text: 'Because the x-coordinates `0..16,383` are closed under `XOR` (XORing any two 14-bit numbers stays in `0..16,383`), the single weight vector for challenge $z$ factors into a compact 13-step product that the STARK guest evaluates in microseconds per symbol:',
+        text: 'Because the x-coordinates `0..16,383` are closed under `XOR`, meaning XORing any two 14-bit numbers stays inside `0..16,383`, the single weight vector for challenge $z$ factors into a compact 13-step product that the STARK guest evaluates in microseconds per symbol:',
       },
       {
         kind: 'prose',
@@ -332,7 +332,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'EIP-8479 fixes this by splitting the 32 B `keccak256` challenge seed into **two independent 16 B challenges $(z_0, z_1)$** and requiring **both** $f(z_0) = 0$ and $f(z_1) = 0$ separately (forbidding the guest from combining them):',
+        text: 'EIP-8479 fixes this by splitting the 32 B `keccak256` challenge seed into **two independent 16 B challenges $(z_0, z_1)$** and requiring **both** $f(z_0) = 0$ and $f(z_1) = 0$ separately, forbidding the guest from combining them:',
       },
       {
         kind: 'prose',
@@ -348,7 +348,7 @@ export const LEVELS: Level[] = [
         tone: 'warning',
         title:
           'Field alignment watch: GF(2^128) in EIP-8479 vs GF(2^192) in leanVM',
-        text: 'EIP-8479 and the `leanPCS` draft both specify `GF(2^128)` (`K[Y]/(Y^2 + tY + 1)`) with two challenges. On December 13, 2026, `leanEthereum/leanVM#1160` switched `leanVM` (and its `lean_da` crate) to the 192-bit cubic extension `K[y]/(y^3 + y + 1)` with a **single** challenge (`8,191 / 2^192 < 2^-179`) so `leanPCS` can reach 160-bit security. Because both share the exact same 64-bit base field `K = GF(2^64)`, the 256 KiB extended blob bytes are identical, and only the guest’s membership-check field differs.',
+        text: 'EIP-8479 and the `leanPCS` draft both specify `GF(2^128)` (`K[Y]/(Y^2 + tY + 1)`) with two challenges. On December 13, 2026, `leanEthereum/leanVM#1160` switched `leanVM` and its `lean_da` crate to the 192-bit cubic extension `K[y]/(y^3 + y + 1)` with a **single** challenge, giving error `8,191 / 2^192 < 2^-179` so `leanPCS` can reach 160-bit security. Because both share the exact same 64-bit base field `K = GF(2^64)`, the 256 KiB extended blob bytes are identical, and only the guest’s membership-check field differs.',
       },
       { kind: 'sources', sources: [pr(12604, 8479), LEANVM_PR_1160] },
     ],
@@ -381,7 +381,7 @@ export const LEVELS: Level[] = [
             why: 'Each check takes an inner product across all 16,384 symbols (all 128 cells).',
           },
           {
-            text: 'A single check leaves < 2^-115 cheating odds (only ~57.5 bits against quantum Grover grinding), while two independent checks square the bound to < 2^-230.',
+            text: 'A single check leaves < 2^-115 cheating odds, which drops to ~57.5 bits against quantum Grover grinding, while two independent checks square the bound to < 2^-230.',
             correct: true,
             why: 'Requiring both checks independently pushes both classical and quantum grinding far out of reach.',
           },
@@ -409,13 +409,13 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: '1. **Frame Transaction with `blob_commitments` and a dependency frame:** Instead of an EIP-4844 type-3 transaction, the sender submits an EIP-8141 frame transaction carrying up to 6 full 32 B `blob_commitments` (Merkle roots). It also includes an EIP-8288 **dependency frame**, a declaration saying *“this transaction is only valid if the block proves this external cryptographic claim.”* Each blob emits one dependency triple `(LEANDA_SCHEME = 0x12, root, vk_hash)`, where `vk_hash` is a 32 B fingerprint of the exact LeanDA verification program so a prover cannot substitute a fake program.\n2. **LeanDA Batch STARK (`run_guest`):** The **guest program** is the fixed computation proved inside the STARK. A proof producer can bundle extended blobs from **one or many transactions** into a single batch (summarized by one 32 B `blob_batch_commitment` over their roots and count). Inside the proof, `run_guest` recomputes every private 256 KiB blob’s Merkle root, verifies they match `blob_batch_commitment`, and runs both Reed–Solomon membership checks on every blob.\n3. **EIP-8288 Recursive Block Aggregate:** Rather than making every Ethereum node verify dozens of separate STARKs per block, the block builder runs a **recursive STARK** (a STARK proving that it verified all of the block’s LeanDA batch proofs alongside post-quantum account signatures like [leanSPHINCS](/pqai/leansphincs)), producing **one** proof that every node checks once.',
+        text: '1. **Frame Transaction with `blob_commitments` and a dependency frame:** Instead of an EIP-4844 type-3 transaction, the sender submits an EIP-8141 frame transaction carrying up to 6 full 32 B `blob_commitments` (Merkle roots). It also includes an EIP-8288 **dependency frame**, a declaration saying *“this transaction is only valid if the block proves this external cryptographic claim.”* Each blob emits one dependency triple `(LEANDA_SCHEME = 0x12, root, vk_hash)`, where `vk_hash` is a 32 B fingerprint of the exact LeanDA verification program so a prover cannot substitute a fake program.\n2. **LeanDA Batch STARK (`run_guest`):** The **guest program** is the fixed computation proved inside the STARK. A proof producer can bundle extended blobs from **one or many transactions** into a single batch, summarized by one 32 B `blob_batch_commitment` over their roots and count. Inside the proof, `run_guest` recomputes every private 256 KiB blob’s Merkle root, verifies they match `blob_batch_commitment`, and runs both Reed–Solomon membership checks on every blob.\n3. **EIP-8288 Recursive Block Aggregate:** Rather than making every Ethereum node verify dozens of separate STARKs per block, the block builder runs a **recursive STARK**. That proof verifies all of the block’s LeanDA batch proofs alongside post-quantum account signatures like [leanSPHINCS](/pqai/leansphincs), producing **one** proof that every node checks once.',
       },
       { kind: 'widget', widget: 'batchInspector' },
       { kind: 'heading', text: 'Domain-separation prefixes' },
       {
         kind: 'prose',
-        text: 'Every Keccak-256 hash in LeanDA prepends a unique 4-byte prefix so hashes from one step (such as challenge derivation) can never collide with or be replayed as hashes from another (such as Merkle nodes or batch commitments):',
+        text: 'Every Keccak-256 hash in LeanDA prepends a unique 4-byte prefix so hashes from one step, such as challenge derivation, can never collide with or be replayed as hashes from another, such as Merkle nodes or batch commitments:',
       },
       {
         kind: 'table',
@@ -465,7 +465,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'EIP-8479 updates Sparse Blobpool to wire protocol **`eth/76`**: signed blob-carrying frame transactions no longer travel with full blobs in `Transactions` or `PooledTransactions`. Instead, they propagate inside **`ProofWrappers`** (carrying their EIP-8288 dependency proofs), and peers fetch only their custody columns on demand via `GetCells` / `Cells` (or indexed `GetCellsIndexed`).',
+        text: 'EIP-8479 updates Sparse Blobpool to wire protocol **`eth/76`**: signed blob-carrying frame transactions no longer travel with full blobs in `Transactions` or `PooledTransactions`. Instead, they propagate inside **`ProofWrappers`** alongside their EIP-8288 dependency proofs, and peers fetch only their custody columns on demand via `GetCells`, `Cells`, or `GetCellsIndexed`.',
       },
       {
         kind: 'prose',
@@ -482,7 +482,7 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'On the Consensus Layer, EIP-8479 builds on **ePBS** (Enshrined Proposer-Builder Separation, EIP-7732, scheduled for Gloas/Heze). Under ePBS, the block builder commits to the block’s blobs inside a signed **`ExecutionPayloadBid`** and distributes 128 **`DataColumnSidecar`** messages (one per PeerDAS column), bundling column `i`’s 2 KiB cell and proof for every blob in the block (plus **`PartialDataColumnSidecar`** deltas under EIP-8136).',
+        text: 'On the Consensus Layer, EIP-8479 builds on **ePBS**, Enshrined Proposer-Builder Separation from EIP-7732, scheduled for Gloas/Heze. Under ePBS, the block builder commits to the block’s blobs inside a signed **`ExecutionPayloadBid`** and distributes 128 **`DataColumnSidecar`** messages, one per PeerDAS column. Each sidecar bundles column `i`’s 2 KiB cell and proof for every blob in the block, alongside **`PartialDataColumnSidecar`** deltas under EIP-8136.',
       },
       {
         kind: 'prose',
@@ -506,7 +506,7 @@ export const LEVELS: Level[] = [
           'Why does a consensus-layer `DataColumnSidecar` still require 224 B Merkle paths even when every blob in the block is present in the sidecar?',
         options: [
           {
-            text: 'Because a column sidecar contains only 1 cell from each blob (not ≥ 64 cells of any single blob), so the receiver cannot reconstruct a blob to recompute its Merkle root.',
+            text: 'Because a column sidecar contains only 1 cell from each blob rather than ≥ 64 cells of any single blob, the receiver cannot reconstruct a blob to recompute its Merkle root.',
             correct: true,
             why: 'Path omission requires ≥ 64 cells of the same blob, while a single PeerDAS column holds only 1 cell per blob.',
           },
@@ -534,16 +534,16 @@ export const LEVELS: Level[] = [
       },
       {
         kind: 'prose',
-        text: 'Today, Ethereum rollups solve that in two ways: either their L1 contract calls Ethereum’s **`0x0a` KZG Point Evaluation precompile** (50,000 gas, which verifies a 32 B slice or random polynomial evaluation against a `0x01` KZG versioned hash), or their L1 contract simply stores `BLOBHASH` and their offchain **zkVM prover** proves the blob commitment inside the validity proof itself.',
+        text: 'Today, Ethereum rollups solve that in two ways. Either their L1 contract calls Ethereum’s **`0x0a` KZG Point Evaluation precompile**, paying 50,000 gas to verify a 32 B slice or random polynomial evaluation against a `0x01` KZG versioned hash, or their L1 contract simply stores `BLOBHASH` and their offchain **zkVM prover** proves the blob commitment inside the validity proof itself.',
       },
       { kind: 'heading', text: 'What ETHBEAT’s project & contract data shows' },
       {
         kind: 'prose',
-        text: 'Across **87 active** (non-archived, non-upcoming) scaling projects tracked on ETHBEAT, **43** use Ethereum as their primary DA layer (36 posting compressed transaction data and 7 posting state diffs, including 3 Stage 2 and 6 Stage 1 rollups), plus **6 hybrid** alt-DA chains that still post fallback or proposal blobs to Ethereum and **35 active sovereign / unlisted** blob posters (unlisted OP Stack, Orbit, and ZKsync OS chains plus apps like Aligned, Octant, and BlobKit).',
+        text: 'Across **87 active** scaling projects tracked on ETHBEAT, excluding archived and upcoming entries, **43** use Ethereum as their primary DA layer. Of those 43, 36 post compressed transaction data and 7 post state diffs, including 3 Stage 2 and 6 Stage 1 rollups. Another **6 hybrid** alt-DA chains still post fallback or proposal blobs to Ethereum, alongside **35 active sovereign or unlisted** blob posters such as unlisted OP Stack, Orbit, and ZKsync OS chains plus apps like Aligned, Octant, and BlobKit.',
       },
       {
         kind: 'prose',
-        text: 'Bytecode and ABI discovery across all 344 tracked projects finds **46 deployed projects calling `0x0a` (`kzgPointEvaluation`)**, and nearly all of those contracts are **immutable** (cannot be upgraded in place without deploying a new contract and going through governance or Security Council timelocks). Real-world blob consumption splits into five patterns:',
+        text: 'Bytecode and ABI discovery across all 344 tracked projects finds **46 deployed projects calling `0x0a`** (`kzgPointEvaluation`). Nearly all of those contracts are **immutable**: they cannot be upgraded in place and require deploying a new contract through governance or Security Council timelocks. Real-world blob consumption splits into five patterns:',
       },
       {
         kind: 'table',
@@ -557,8 +557,8 @@ export const LEVELS: Level[] = [
         rows: [
           [
             '**1. EOA inbox + fault-proof oracle**',
-            'OP Stack (26 chains: Base, Optimism, Unichain, Ink, World Chain…) + Metis',
-            'Type-3 `transfer` to an EOA `BatchInbox` (zero L1 EVM code). Immutable `PreimageOracle` calls `0x0a` only during disputes.',
+            'OP Stack: 26 chains including Base, Optimism, Unichain, Ink, World Chain, plus Metis',
+            'Type-3 `transfer` to an EOA `BatchInbox` with no L1 EVM code. Immutable `PreimageOracle` calls `0x0a` only during disputes.',
             '**Cheaper on L1:** replace `0x0a` (50k gas) with 8 Solidity `keccak256`s (~1.2k gas) per 2 KiB cell. Requires deploying a new oracle and supporting both `0x01` and `0x02` across 7-day dispute windows.',
           ],
           [
@@ -576,13 +576,13 @@ export const LEVELS: Level[] = [
           [
             '**4. `BLOBHASH` + in-zkVM proving**',
             'Scroll (OpenVM), Taiko (SP1/RISC0/SGX), Fluent (SP1), ZKsync OS (Airbender), Mantle (OP Succinct)',
-            'L1 only pins `BLOBHASH` (or an EOA for Mantle), and the zkVM verifies KZG + SHA-256 inside the validity proof.',
-            '**Major win:** swapping BLS12-381 KZG for 64-leaf Keccak (Level 2 half-tree trick) is far faster in zkVMs. Note: Taiko also lets end users post forced-inclusion blobs directly.',
+            'L1 only pins `BLOBHASH`, or uses an EOA inbox for Mantle, and the zkVM verifies KZG + SHA-256 inside the validity proof.',
+            '**Major win:** swapping BLS12-381 KZG for 64-leaf Keccak via the Level 2 half-tree trick is far faster in zkVMs. Note: Taiko also lets end users post forced-inclusion blobs directly.',
           ],
           [
             '**5. Non-DA proposal blobs**',
             'Kailua (BOB, MegaETH, Ronin)',
-            'Posts intermediate L2 output-root proposals in Ethereum blobs (even on EigenDA chains) and calls `0x0a` in disputes.',
+            'Posts intermediate L2 output-root proposals in Ethereum blobs, even on EigenDA chains, and calls `0x0a` in disputes.',
             '**Immutable:** must redeploy `KailuaGame` to verify 2 KiB Merkle paths instead of KZG proofs.',
           ],
         ],
@@ -591,7 +591,7 @@ export const LEVELS: Level[] = [
         kind: 'callout',
         tone: 'accent',
         title: 'Two things rollups don’t lose',
-        text: 'First, keeping `GAS_PER_BLOB = 131,072` and EIP-4844/7918 `BLOBBASEFEE` (`0x4a`) accounting unchanged means L2 DA fee oracles (`L1Block`, `GasPriceOracle`, Aztec’s `getBlobBaseFee`) keep working without fee-market rewrites. Second, dropping BLS12-381’s prime modulus unlocks the full **128 KiB** (`131,072 B`) per blob, though every rollup’s derivation decoder still needs a fork upgrade.',
+        text: 'First, keeping `GAS_PER_BLOB = 131,072` and EIP-4844/7918 `BLOBBASEFEE` (`0x4a`) accounting unchanged means L2 DA fee oracles like `L1Block`, `GasPriceOracle`, and Aztec’s `getBlobBaseFee` keep working without fee-market rewrites. Second, dropping BLS12-381’s prime modulus unlocks the full **128 KiB** (`131,072 B`) per blob, though every rollup’s derivation decoder still needs a fork upgrade.',
       },
       { kind: 'heading', text: 'Open questions & draft gaps in PR #12604' },
       {

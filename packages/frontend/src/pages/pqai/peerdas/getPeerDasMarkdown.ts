@@ -32,7 +32,7 @@ function build() {
     PEERDAS_DESCRIPTION,
     INTRO,
     note(
-      `On the page, each level ends with a short check-in quiz that opens the next layer (or you can unlock all six levels at once). This version includes every level and every quiz with its answers. ${linkList([SPEC_LINK])}.`,
+      `On the page, each level ends with a short check-in quiz that opens the next layer, or you can unlock all six levels at once. This version includes every level and every quiz with its answers. ${linkList([SPEC_LINK])}.`,
     ),
     bulletList(
       LEVELS.map(
@@ -94,7 +94,7 @@ function widgetMarkdown(id: WidgetId): string {
   switch (id) {
     case 'polyErasure':
       return onPage(
-        'an interactive polynomial erasure-coding plot for both a straight line (2 raw points extended to 4) and a parabola (3 raw points extended to 6). Erasing up to half the points still pins down the unique curve via Lagrange interpolation, erasing more than half spawns conflicting ghost curves, and moving a parity point off-curve shows why codeword binding matters.',
+        'an interactive polynomial erasure-coding plot for both a straight line from 2 raw points to 4 and a parabola from 3 raw points to 6. Erasing up to half the points still pins down the unique curve via Lagrange interpolation, erasing more than half spawns conflicting ghost curves, and moving a parity point off-curve shows why codeword binding matters.',
       )
     case 'fakeBlobAttack':
       return onPage(
