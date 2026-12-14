@@ -141,6 +141,8 @@ export function deriveContractAuthority(
         continue
       }
 
+      // Check member liveness against threshold so an unguarded outer multisig
+      // (e.g. a 2-of-2 Safe) cannot bypass an unverified guard on a member Safe.
       if (!live.has(key)) {
         const msig = readMultisig(entry)
         if (msig) {
@@ -158,7 +160,6 @@ export function deriveContractAuthority(
       for (const { receiver, perm } of directByFrom.get(key) ?? []) {
         if (perm.permission !== 'act') continue
         if (perm.condition !== undefined) continue
-        if (perm.role === 'member') continue
         const origins = liveOrigins.get(receiver.toLowerCase())
         if (!origins) continue
         for (const origin of origins) {
@@ -170,64 +171,11 @@ export function deriveContractAuthority(
     }
   }
 
-  // Least fixpoint 2: actors that could potentially execute (used to distinguish
-  // `none` from `unverified`, failing safe to `unverified` on anything unproven).
-  const potential = new Set<string>(live)
-  for (const [key, entry] of byLower) {
-    if (isBurnAddress(entry.address)) continue
-    if (entry.type === 'EOA') {
-      // Non-burn EOAs including L1->L2 aliases can potentially act.
-      potential.add(key)
-      continue
-    }
-    if (entry.type !== 'Contract') continue
-    const msig = readMultisig(entry)
-    if (!msig) {
-      // Any non-burn, non-multisig contract might have an execution path.
-      potential.add(key)
-      continue
-    }
-    if (entry.proxyType === SAFE_PROXY_TYPE) {
-      if (!isSafeGuardNonBlocking(entry)) {
-        potential.add(key)
-        continue
-      }
-      const modules = toAddressArray(entry.values?.['GnosisSafe_modules'])
-      if (modules.some((m) => !isBurnAddress(m))) {
-        potential.add(key)
-        continue
-      }
-    }
-  }
-
-  let potChanged = true
-  while (potChanged) {
-    potChanged = false
-    for (const [key, entry] of byLower) {
-      if (potential.has(key) || entry.type !== 'Contract') continue
-      if (isBurnAddress(entry.address)) continue
-      const msig = readMultisig(entry)
-      if (!msig) continue
-      const potMembers = msig.members.filter((m) => {
-        if (isBurnAddress(m)) return false
-        const mKey = m.toLowerCase()
-        // Undiscovered non-burn member could be live.
-        return !byLower.has(mKey) || potential.has(mKey)
-      }).length
-      if (potMembers >= msig.threshold) {
-        potential.add(key)
-        potChanged = true
-      }
-    }
-  }
-
-  const canBeLive = (addr: ChainSpecificAddress): boolean => {
-    if (isBurnAddress(addr)) return false
-    const key = addr.toLowerCase()
-    // Undiscovered non-burn holder must resolve to unverified, never none.
-    if (!byLower.has(key)) return true
-    return potential.has(key)
-  }
+  // Any non-burn address (including undiscovered addresses, aliases, and
+  // non-independent contracts) could potentially act, so authority fails
+  // closed to `unverified` rather than `none`.
+  const canBeLive = (addr: ChainSpecificAddress): boolean =>
+    !isBurnAddress(addr)
 
   const isPermissionUnconditionallyActive = (
     item: IndexedReceivedPermission,

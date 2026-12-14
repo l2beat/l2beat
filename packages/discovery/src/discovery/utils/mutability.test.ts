@@ -79,7 +79,6 @@ describe(getContractMutability.name, () => {
           $admin: EOA.toString(),
           $adminProvenance: 'slot',
           $bytecodeAddresses: [],
-          $proxyShellBytecodeAddresses: [],
         },
       },
       {
@@ -235,7 +234,6 @@ describe(getContractMutability.name, () => {
           $adminProvenance: 'ownerFallback',
           verifier: LEAF.toString(),
           $bytecodeAddresses: [LEAF.toString()],
-          $proxyShellBytecodeAddresses: [],
         },
       },
       {
@@ -500,7 +498,7 @@ describe(getContractMutability.name, () => {
         .success,
     ).toEqual(false)
     expect(
-      RawPermissionConfiguration.safeValidate({
+      RawPermissionConfiguration.safeParse({
         type: 'interact',
         mutats: ['verifier'],
       }).success,
@@ -518,7 +516,6 @@ describe(getContractMutability.name, () => {
           $admin: EOA.toString(),
           $adminProvenance: 'slot',
           $bytecodeAddresses: [],
-          $proxyShellBytecodeAddresses: [],
         },
       },
       {
@@ -575,7 +572,6 @@ describe(getContractMutability.name, () => {
               $adminProvenance: 'slot',
               executionDelay,
               $bytecodeAddresses: [],
-              $proxyShellBytecodeAddresses: [],
             },
           },
           { type: 'EOA', address: EOA },
@@ -715,7 +711,6 @@ describe(getContractMutability.name, () => {
           $adminProvenance: 'slot',
           verifier: LEAF.toString(),
           $bytecodeAddresses: [LEAF.toString()],
-          $proxyShellBytecodeAddresses: [],
         },
       },
       {
@@ -776,7 +771,6 @@ describe(getContractMutability.name, () => {
           $admin: DEAD.toString(),
           $adminProvenance: 'slot',
           $bytecodeAddresses: [],
-          $proxyShellBytecodeAddresses: [],
         },
       },
       {

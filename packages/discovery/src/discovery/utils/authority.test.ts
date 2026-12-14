@@ -300,7 +300,7 @@ describe(deriveContractAuthority.name, () => {
     expect(auth[l2Proxy]?.generalUpgrade).toEqual({ status: 'unverified' })
   })
 
-  it('requires multisig live member count to reach threshold', () => {
+  it('requires multisig live member count to reach threshold (including nested guarded Safes)', () => {
     const entries: EntryParameters[] = [
       proxy(TARGET, SAFE),
       safe(SAFE, [EOA1, DEAD], 2, ZERO, [
@@ -310,7 +310,21 @@ describe(deriveContractAuthority.name, () => {
       eoa(DEAD),
     ]
     const auth = deriveContractAuthority(entries, new Map())
-    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'none' })
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+
+    // An unguarded 2-of-2 outer Safe must not bypass an unverified guard on a member Safe.
+    const nestedEntries: EntryParameters[] = [
+      proxy(TARGET, SAFE),
+      safe(SAFE, [EOA1, SAFE2], 2, ZERO, [
+        { permission: 'upgrade', from: TARGET, role: 'admin' },
+      ]),
+      safe(SAFE2, [EOA2], 1, GUARD),
+      { type: 'Contract', address: GUARD, proxyType: 'immutable' },
+      eoa(EOA1),
+      eoa(EOA2),
+    ]
+    const nestedAuth = deriveContractAuthority(nestedEntries, new Map())
+    expect(nestedAuth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
   })
 
   it('returns unverified when the permission itself carries a condition', () => {
