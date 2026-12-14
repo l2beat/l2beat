@@ -3817,7 +3817,7 @@
     "ethereum": 26478002,
     "optimism": 159920066
   },
-  "permissionsConfigHash": "0x804277bddb81ed011fd1fc1ea6bac8ccefca4aa75dbd9554630a6ed1306f96db",
+  "permissionsConfigHash": "0xf0710935a8e13dd0a6c609b1bd77a83d4840f916d09a520230f2c6af0b5bf70d",
   "permissions": {
     "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5": {
       "receivedPermissions": [

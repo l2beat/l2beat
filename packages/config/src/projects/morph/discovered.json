@@ -2331,7 +2331,7 @@
     "morph/ZkEvmVerifierV1": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26549891 },
-  "permissionsConfigHash": "0x658aa5e25796a294950b0322cac484bad028513a2ea0d82ad52e16d0cb78890d",
+  "permissionsConfigHash": "0xf6085286cb46c02ef37e0870eed6f99952e233957f4f720eeda409c186490db8",
   "permissions": {
     "eth:0x0092bC49078f130D27e70dBeee441E227280B97D": {
       "receivedPermissions": [

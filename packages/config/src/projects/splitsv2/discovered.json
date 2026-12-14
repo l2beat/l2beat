@@ -822,7 +822,7 @@
     "splits/SplitsWarehouse": "0x285e9eadf2f33177d8c2e21c1079b9dd2af8de104bcbf0a7f4ba1363d08de8d4"
   },
   "usedBlockNumbers": { "ethereum": 26384750 },
-  "permissionsConfigHash": "0xe27bc9699eaf4ac2adfa13bee02a2dbd48bf9c822f18107f54e73da10a173ee4",
+  "permissionsConfigHash": "0xb9a6eda7f5d3b928b2306331bdccb343516e09f2fda8cbdb62e43d1b491973fb",
   "mutability": {
     "eth:0x0285B37453F73f8dE94De0cAEf8108bC8431BE34": {
       "verdict": "immutable",

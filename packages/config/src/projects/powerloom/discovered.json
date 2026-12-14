@@ -1970,7 +1970,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 25293909 },
-  "permissionsConfigHash": "0x52064190957a46ce5abccb2606fcf0e471d19ef8e3e75c11429641b19949e780",
+  "permissionsConfigHash": "0xdfcd27a018ac9de363b41c25fd76aa3f40dcb83c48f40ea51edf8676c68ea765",
   "permissions": {
     "eth:0x17F187D978664C96ffD655996a45e085c403AD8b": {
       "receivedPermissions": [

@@ -8082,7 +8082,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26246975, "nova": 85286609 },
-  "permissionsConfigHash": "0x6291be9f7fbd64e8b320b43f8ca2f480cbc63f9816401fbd9277171ac51318c6",
+  "permissionsConfigHash": "0x55561061f144c9eab6bb52636f6a4a46b0fb7511d04ec46a3bec5a556e5763d0",
   "permissions": {
     "arb-nova:0x86a02dD71363c440b21F4c0E5B2Ad01Ffe1A7482": {
       "directlyReceivedPermissions": [

@@ -767,7 +767,7 @@
     "jovay/TEEVerifierProxy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23741202 },
-  "permissionsConfigHash": "0x1d51b486e8a05a2ab098f781c5c9b719805bda64f40324b256def9ec292bf0ba",
+  "permissionsConfigHash": "0x524f2175a57cefc68dd20f012bd1dc65510b360fa7e59403bdc235c7a67564c6",
   "permissions": {
     "eth:0x4815b8773E6686d0b6Ee16191Aef1ae6c50d6B77": {
       "receivedPermissions": [

@@ -1011,7 +1011,7 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25142734 },
-  "permissionsConfigHash": "0x9404f16bd3b199d972ea27d0bd367dc85447a71b3a61e5235305fdb8f60dd193",
+  "permissionsConfigHash": "0xb39ddf0b33fb2c07af7e36aa9d8bfc23ce00d2d6674f49a57d7fd8f6b86a679b",
   "permissions": {
     "eth:0x520d812604E7b2ce71819FDBFE9aC40E56327F8f": {
       "receivedPermissions": [

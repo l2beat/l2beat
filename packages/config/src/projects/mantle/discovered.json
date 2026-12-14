@@ -1900,9 +1900,9 @@
     "succinct/OPSuccinct/OPSuccinctL2OutputOracle_mantle": "0x9a1f78fb3786e973f0204ba0c2838e0a89a5abeba36441b67f62257a9fe0d58c"
   },
   "usedBlockNumbers": { "ethereum": 26427361, "mantle": 103349512 },
-  "permissionsConfigHash": "0x10c3a7448c149aef98b905a836256bbd5bbcfe80deebff958782ae8ef8f0fb1a",
+  "permissionsConfigHash": "0x7c103536b8987d07d35815d1f6f35c548f05582de44e62afb540579b5b7e4316",
   "modelledAgainst": {
-    "shared-sp1": "0x4f7b3deddead990fc09a93eb277b3445249c6d3ba7a4db4efdc15f8081ecf407"
+    "shared-sp1": "0x256b9c2e9abac737ba0658175ee6beb4c83b7b2d9a48200cb0875ce540506c15"
   },
   "permissions": {
     "eth:0x0cac2B1a172ac24012621101634DD5ABD6399ADd": {

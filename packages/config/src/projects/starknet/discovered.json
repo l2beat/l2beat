@@ -4817,9 +4817,9 @@
     "starknet/StarknetMultiBridge_haltable": "0xe8353adf6ac366e8437be00a65d081e1d14c386d2b59bbfc9f50dcc2d80299b9"
   },
   "usedBlockNumbers": { "ethereum": 26204307 },
-  "permissionsConfigHash": "0x214390369e829f4f703b6477d898be0eaf141e6d4377a78ecba2ccdc8bfe9a85",
+  "permissionsConfigHash": "0x78e9849b062ba3a8af693c50140ca42d93c7d55db0b4794a29f227ba427c732c",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x368c6a7e0121722c54d34abcdeb8f28bbcbe149175bcb6ae76c38e6b6c2d1c3e"
+    "shared-sharp-verifier": "0x8a8cf5104834da8956c340369ce74b2bcf6801ed5d4daf3ebdebc8adf1e159b4"
   },
   "permissions": {
     "eth:0x015277f49d5dD035A5F3Ce34aD5eBfDBaCA0C6Ec": {

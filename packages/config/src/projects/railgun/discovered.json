@@ -1855,10 +1855,10 @@
     "railgun/SweeperLegacy": "0x2eb417aa4538dd13c156beb75374c4ab97c3a0e34a2e1616eaf4d440bed50af7",
     "railgun/Treasury": "0x4221ed0e8307ee2ffd52d7bd83b3f6805d2cd431814543ed36f5dc42b7d77988",
     "railgun/VKeySetter": "0x91335987d90d44c42826772e13ce649fe7f74f91f53eb69227ef49ff63fe5d89",
-    "railgun/Voting": "0x2c9784ea79e56e7d6c04ef354eecf5dbaff706a0080648be0967770bf5fa9368"
+    "railgun/Voting": "0xd951bd25dff168ea3b0715944af749b4109a1b0268357a269c84246ccd3b7c29"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0xd8f67f5d329fdbc7b5ee2acfe68aa18c532f4034741bb0aafba7fb1772a70b1d",
+  "permissionsConfigHash": "0x2e577f0740774c612dbb5c9eed0a3a41245e3d47fae846ecb8b73acb6e66c0bc",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [

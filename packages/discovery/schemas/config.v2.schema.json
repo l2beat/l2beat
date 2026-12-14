@@ -832,7 +832,6 @@
               "required": ["text", "href"]
             }
           },
-          "canOriginate": { "const": true },
           "dependencies": {
             "type": "object",
             "propertyNames": { "type": "string" },

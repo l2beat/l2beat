@@ -186,8 +186,8 @@ function appendInternalAuthorityFacts(
     }
   }
 
-  if (contractPermission.canOriginate === true) {
-    pushUnique(`canOriginate(${selfId}).`)
+  if (contractPermission.canActIndependently === true) {
+    pushUnique(`explicitCanActIndependently(${selfId}).`)
   }
 
   if (entry.proxyType === 'gnosis safe') {

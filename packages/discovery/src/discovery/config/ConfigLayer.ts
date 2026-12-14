@@ -85,7 +85,6 @@ const fieldLayerPolicy: MergePolicy<FieldLayer> = {
 const contractLayerPolicy: MergePolicy<ContractLayer> = {
   discoverLibraries: overrideScalar,
   canActIndependently: overrideScalar,
-  canOriginate: overrideScalar,
   dependencies: mergeRecordByName(overrideDefined),
   ignoreDiscovery: overrideScalar,
   proxyType: overrideScalar,

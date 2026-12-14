@@ -43,7 +43,6 @@ export const ContractPermissionField = v.object(_ContractPermissionField)
 
 export const _ContractPermission = {
   canActIndependently: v.boolean().optional(),
-  canOriginate: v.literal(true).optional(),
   dependencies: v.record(v.string(), FieldDependency).optional(),
   fields: v.record(v.string(), ContractPermissionField).optional(),
 }

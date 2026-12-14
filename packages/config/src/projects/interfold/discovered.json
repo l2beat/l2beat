@@ -9261,7 +9261,7 @@
     "zama/Multisig": "0xfacece6ea884ad4d49a3d294d69053b6102e847852204f7f3a65f9980facf297"
   },
   "usedBlockNumbers": { "ethereum": 26598616 },
-  "permissionsConfigHash": "0xc940bcb2dbbea8f4d63f0a4c8ce5dbc6972333a12174f8843f486063f700146b",
+  "permissionsConfigHash": "0xef59d746cdb468ba319e7d607b11846da31e586319d752d4c8ea4d59475ca86e",
   "permissions": {
     "eth:0x0a3E22cb9778A10b188eC2BF149D628ab91A76a9": {
       "receivedPermissions": [

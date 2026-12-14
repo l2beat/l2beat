@@ -912,9 +912,9 @@
     "starkex/FinalizableGpsFactAdapter": "0x2c4115608421d0d7aabe41291500b1f02a4d2989db1976f2c05a07b91fe4ba47"
   },
   "usedBlockNumbers": { "ethereum": 25774399 },
-  "permissionsConfigHash": "0xaafaa5a413ba57b941f4235dbe64513a91857e1c767bea7ed1c1e5e5e56b69fd",
+  "permissionsConfigHash": "0xc8e531f998ca56736153f1a2d00f82889802b9e50f665ff3662d02fe85451d15",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0x368c6a7e0121722c54d34abcdeb8f28bbcbe149175bcb6ae76c38e6b6c2d1c3e"
+    "shared-sharp-verifier": "0x8a8cf5104834da8956c340369ce74b2bcf6801ed5d4daf3ebdebc8adf1e159b4"
   },
   "permissions": {
     "eth:0x17b287122363a0a6dBA7F185347DFcfb9816dA6e": {

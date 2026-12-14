@@ -25,7 +25,7 @@
       }
     },
     "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
-      "canOriginate": true
+      "canActIndependently": true
     },
     "eth:0x2d5d7d31F671F86C782533cc367F14109a082712": {
       "category": "non-critical"

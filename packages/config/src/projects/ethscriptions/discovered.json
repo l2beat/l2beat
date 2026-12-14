@@ -598,7 +598,7 @@
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
   "usedBlockNumbers": { "ethereum": 24333185, "ethscriptions": 6903865 },
-  "permissionsConfigHash": "0x4b70a701a49c758591d4fda7c9a3782b642792c30b9f56d6592329f77c950e78",
+  "permissionsConfigHash": "0x5eb8dffe011a19ea1665e84e63704656e2cd893dc3aa01d69c8d29f9636f7398",
   "permissions": {
     "eth:0x615452db5467849689E98a8C5C242A96cF768a94": {
       "receivedPermissions": [

@@ -1446,7 +1446,7 @@
     "layerzero/SendUln302": "0x86b01d43b83e681bc06e5ac7c94dbda3625974b05580472da383e78f0241a49e"
   },
   "usedBlockNumbers": { "ethereum": 26478001 },
-  "permissionsConfigHash": "0xd18a24b6f64cd23208f51f29a02c0631c94b077350ab84d0822d5ce58a3ad607",
+  "permissionsConfigHash": "0x85b4d60056a2699e4a7980f881947e744ca6ed4a48b8c69f5adf3087ec88a006",
   "permissions": {
     "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": {
       "receivedPermissions": [

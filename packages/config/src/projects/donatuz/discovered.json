@@ -716,7 +716,7 @@
     "opstack/SystemConfig": "0xef316e70cad418ce14ddb88a7a19b097cfba32c77a9c3a27c90e504e4500a3ba"
   },
   "usedBlockNumbers": { "base": 39295911 },
-  "permissionsConfigHash": "0xcf4b791190164e5df7d116ea543edeeac71b31e25d52cb7390ac24b6b552c833",
+  "permissionsConfigHash": "0xda730822eca26a1a4c941db7743b06653cb97412949340b24a6f6a0c665f186a",
   "permissions": {
     "base:0x7dCe2FEE5e30EFf298cD3d9B92649f00EBDfc104": {
       "receivedPermissions": [

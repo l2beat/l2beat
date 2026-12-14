@@ -1,7 +1,7 @@
 {
   "name": "axelar",
   "timestamp": 1794569221,
-  "configHash": "0xbab07f9f6577a357132c3d51c6bd38bef7babc37edd44089d21504f39f9c4762",
+  "configHash": "0xbeaa7ce399e4ec90f3a39b15d326e0ebe14eb9e74d7fccbe104eb563cddc5112",
   "entries": [
     {
       "address": "eth:0x027c1882B975E2cd771AE068b0389FA38B9dda73",
@@ -597,7 +597,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x285a51e8f70f5c66cedac04f338910c3356822dc9a63c950da0a02ba98d3e752",
+  "permissionsConfigHash": "0x262e56101c013efb06eb71448e543cc249aa46d2baf954a34d04025f747111aa",
   "permissions": {
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [

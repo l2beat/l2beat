@@ -1686,7 +1686,7 @@
     "optimism": 160643833,
     "polygonpos": 98787291
   },
-  "permissionsConfigHash": "0x6a09db983eea669c4d2fa2fb19ad541ab99675ed98813ddc0086e1ba39e58e3f",
+  "permissionsConfigHash": "0xa2c6b1160e6027600285e91ff835cbfa4c49ebbeaaf59bd8318555ccd7653fd6",
   "permissions": {
     "arb1:0x53d92eCe145696ff27A7d1F8746632C3deBB151D": {
       "receivedPermissions": [

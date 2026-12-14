@@ -5640,7 +5640,7 @@
     "uma/VotingV2": "0x8f7872c0ad9d4612ce7305fb6318475b85db06d8406d8e835e88e5afc8367f64"
   },
   "usedBlockNumbers": { "ethereum": 26405648, "optimism": 159484690 },
-  "permissionsConfigHash": "0xaf4809641968b69b996677762f728c1f66c084e424fa6a80bf45bc03e8fee15e",
+  "permissionsConfigHash": "0x050d709ce30615cda32be380a3b8834d8d602d43db20a44f43a362235bf3c48e",
   "permissions": {
     "eth:0x2bAaA41d155ad8a4126184950B31F50A1513cE25": {
       "receivedPermissions": [

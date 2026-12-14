@@ -24,7 +24,6 @@ export const permissionFieldPolicy: MergePolicy<ContractPermissionField> = {
 
 const permissionContractPolicy: MergePolicy<ContractPermission> = {
   canActIndependently: overrideScalar,
-  canOriginate: overrideScalar,
   dependencies: mergeRecordByName(overrideDefined),
   fields: mergeRecordByName<ContractPermissionField>((base, override) =>
     mergeWithPolicy(permissionFieldPolicy, base, override),

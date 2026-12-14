@@ -4724,7 +4724,7 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26478281 },
-  "permissionsConfigHash": "0xc8bdb08eb2b23321795668f4a207d382bde34c15fded194f812aefaf85d38441",
+  "permissionsConfigHash": "0x2d8988e2ceef479cce2ad0f1bcbbda7c0b54deab11a00c06ab7895175b61ac33",
   "permissions": {
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       "directlyReceivedPermissions": [

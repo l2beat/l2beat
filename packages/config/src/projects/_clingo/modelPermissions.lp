@@ -77,7 +77,7 @@ eoaWithUpgradePermissions(Eoa) :-
 #defined burnAddress/1.
 #defined eoaActive/1.
 #defined l2Alias/1.
-#defined canOriginate/1.
+#defined explicitCanActIndependently/1.
 #defined safeGuard/2.
 #defined safeGuardNonBlocking/2.
 #defined safeGuardUnverified/1.
@@ -100,7 +100,7 @@ nonMemberAct(Receiver, Giver, Cond) :-
 
 % Positive fixpoint 1: proven-active executable authority + originating actor attribution (single fixpoint)
 activeReaches(X, X) :- eoaActive(X).
-activeReaches(X, X) :- canOriginate(X).
+activeReaches(X, X) :- explicitCanActIndependently(X).
 
 activeReaches(S, S) :-
   msig(S, T),

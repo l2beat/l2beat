@@ -2889,7 +2889,7 @@
     "orbitstack/UpgradeExecutor": "0x966be81217020d6d0d621f3231401a3d45a56932437169256d01f26fda8ba301"
   },
   "usedBlockNumbers": { "ethereum": 26538050, "robinhood": 127663676 },
-  "permissionsConfigHash": "0x5ca63a904c9b25554b6f3381b0049382e00c7ad86a742bea999d8ad6c632b8b8",
+  "permissionsConfigHash": "0xde3b21a46302662559c48753446bd0d147a2cae4731ee68ed9f09cd29e777ee3",
   "permissions": {
     "eth:0x1232813BDd40aa9d53066A880dE78a4Be70B90FD": {
       "directlyReceivedPermissions": [
