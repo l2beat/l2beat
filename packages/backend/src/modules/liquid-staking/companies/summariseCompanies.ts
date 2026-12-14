@@ -3,10 +3,12 @@ import { StakalyticsDataError } from './StakalyticsClient'
 
 /**
  * Attributions read from a protocol's contracts or from a recorded decision.
- * Those by a heuristic (graffiti, fee recipients, clustering) are `inferred`
- * and left out, so each organisation's stake is a floor.
+ * Those by a heuristic (graffiti, relay registrations, exchange withdrawal
+ * addresses) are `inferred`, and summed apart so the page can mark them.
+ * Validators with no basis are not attributed to anyone.
  */
 const CONFIDENT_BASES = new Set(['derived', 'asserted'])
+const INFERRED_BASIS = 'inferred'
 /** Organisations whose validators the page reads from their own contracts. */
 const TRACED_ORGANISATIONS = new Set([
   'lido',
@@ -15,8 +17,9 @@ const TRACED_ORGANISATIONS = new Set([
   'stakewise',
 ])
 /**
- * Of all staked ETH. Smaller organisations are left out of the snapshot. The
- * page shows fewer, so it can change its own threshold without a backfill.
+ * Of all staked ETH, confident and inferred together. Smaller organisations
+ * are left out of the snapshot. The page shows fewer, so it can change its
+ * own threshold without a backfill.
  */
 export const MIN_STORED_SHARE = 0.001
 
@@ -28,7 +31,10 @@ export interface Entity {
 export interface CompaniesSummary {
   /** Effective balance of every validator in the file, in ETH. */
   totalEth: number
-  /** Of it, what passes the basis and organisation filters, in ETH. */
+  /**
+   * Of it, what is attributed with a confident basis to an organisation the
+   * page does not read itself, in ETH.
+   */
   attributedEth: number
   /** Data rows read. */
   validators: number
@@ -48,8 +54,9 @@ export async function readEntities(
 }
 
 /**
- * Sums each organisation's validators in the validators.csv file, counting
- * only confident attributions outside the protocols the page reads itself.
+ * Sums each organisation's validators in the validators.csv file, confident
+ * and inferred attributions apart, outside the protocols the page reads
+ * itself.
  */
 export async function summariseCompanies(
   lines: AsyncIterable<string>,
@@ -58,7 +65,15 @@ export async function summariseCompanies(
   let totalEth = 0
   let attributedEth = 0
   let validators = 0
-  const byOrganisation = new Map<string, { eth: number; validators: number }>()
+  const byOrganisation = new Map<
+    string,
+    {
+      eth: number
+      validators: number
+      inferredEth: number
+      inferredValidators: number
+    }
+  >()
   for await (const row of readCsv(lines, [
     'effective_balance_eth',
     'organisation',
@@ -75,30 +90,42 @@ export async function summariseCompanies(
     validators++
 
     const organisation = row.organisation
+    const confident = CONFIDENT_BASES.has(row.allocator_basis)
     if (
       !organisation ||
       TRACED_ORGANISATIONS.has(organisation) ||
-      !CONFIDENT_BASES.has(row.allocator_basis)
+      (!confident && row.allocator_basis !== INFERRED_BASIS)
     ) {
       continue
     }
-    attributedEth += eth
-    const sum = byOrganisation.get(organisation) ?? { eth: 0, validators: 0 }
-    sum.eth += eth
-    sum.validators++
+    const sum = byOrganisation.get(organisation) ?? {
+      eth: 0,
+      validators: 0,
+      inferredEth: 0,
+      inferredValidators: 0,
+    }
+    if (confident) {
+      attributedEth += eth
+      sum.eth += eth
+      sum.validators++
+    } else {
+      sum.inferredEth += eth
+      sum.inferredValidators++
+    }
     byOrganisation.set(organisation, sum)
   }
 
   const companies = [...byOrganisation]
-    .filter(([, sum]) => sum.eth >= totalEth * MIN_STORED_SHARE)
+    .filter(
+      ([, sum]) => sum.eth + sum.inferredEth >= totalEth * MIN_STORED_SHARE,
+    )
     .map(([id, sum]) => ({
       id,
       name: entities.get(id)?.name ?? id,
       kind: entities.get(id)?.kind ?? '',
-      eth: sum.eth,
-      validators: sum.validators,
+      ...sum,
     }))
-    .sort((a, b) => b.eth - a.eth)
+    .sort((a, b) => b.eth + b.inferredEth - (a.eth + a.inferredEth))
 
   return { totalEth, attributedEth, validators, companies }
 }
