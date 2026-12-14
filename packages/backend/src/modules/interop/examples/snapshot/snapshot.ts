@@ -14,7 +14,7 @@ import {
   type MulticallV3Response,
   type Receipt,
   RetryHandler,
-  RpcClientCompat,
+  RpcClient,
 } from '@l2beat/shared'
 import type { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import {
@@ -31,7 +31,7 @@ interface Dependencies extends Omit<ClientCoreDependencies, 'sourceName'> {
   inputs: ExampleInputs
 }
 
-export class RpcSnapshotClient extends RpcClientCompat {
+export class RpcSnapshotClient extends RpcClient {
   constructor(
     ethRpcClient: EthRpcClient,
     chain: string,
@@ -42,9 +42,7 @@ export class RpcSnapshotClient extends RpcClientCompat {
   }
 
   static override create(deps: Dependencies) {
-    const logger = deps.logger
-      .for(RpcClientCompat.name)
-      .tag({ source: deps.chain })
+    const logger = deps.logger.for(RpcClient.name).tag({ source: deps.chain })
     const http = new Http({
       logger,
       metricsEnabled: MetricsAggregator.metricsEnabled,

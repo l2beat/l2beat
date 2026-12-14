@@ -1,7 +1,7 @@
 {
   "name": "lighter",
-  "timestamp": 1796379566,
-  "configHash": "0xb9d6fb62fa33ae3d7d0c180d6d8c2c7f8f2f54af58e6cf54a4feb3fe26a5ab1f",
+  "timestamp": 1796982478,
+  "configHash": "0x3e8347412cefa1d4c0b40976d5c914d4b6a3092628f42da590c5480b5c4d62cd",
   "entries": [
     {
       "address": "eth:0x0bF05AA3b821Eaa341fAD0a674081A02d3dB169D",
@@ -39,7 +39,9 @@
           "NET",
           "NFLX",
           "TQQQ",
-          "NIGHT"
+          "NIGHT",
+          "EVAA",
+          "ALGO"
         ],
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
         "getTarget": "eth:0x15c3FEA3F0A18BfC308F5c9cE7996E44062aD1Bb",
@@ -103,7 +105,7 @@
       "template": "lighter/ZkLighterWithCoreMessaging",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0x1ee76354e1289060084fba1a560431820a1e56bab23959a9308ca827f21a27e8"
+        "0xed266f6f90c932a3ef30c02254717a0064d80c0c6c763292cde01e6e6e433b43"
       ],
       "proxyType": "zkLighter proxy",
       "description": "The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, keeps the priority queue (deposits are submitted here, all other L1 requests only through eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D) and controls desert mode (escape hatch). Logic is split between two contracts because of code-size limits, many operations are delegated to AdditionalZKLighter.",
@@ -132,8 +134,8 @@
       "values": {
         "$admin": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
         "$implementation": [
-          "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F",
-          "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6"
+          "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A",
+          "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE"
         ],
         "$pastUpgrades": [
           [
@@ -270,11 +272,16 @@
             "2026-11-22T16:42:59.000Z",
             "0x8a99567ce9e46ddb3b95e77b190cbddb6c6ba551dcd722c6f508e163a6b7ad6f",
             ["eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F"]
+          ],
+          [
+            "2026-12-10T23:38:23.000Z",
+            "0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b",
+            ["eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A"]
           ]
         ],
         "$precompiles": ["kzgPointEvaluation"],
-        "$upgradeCount": 27,
-        "additionalZkLighter": "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6",
+        "$upgradeCount": 28,
+        "additionalZkLighter": "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE",
         "assetConfigETH": {
           "tokenAddress": "eth:0x0000000000000000000000000000000000000000",
           "withdrawalsEnabled": 1,
@@ -291,8 +298,8 @@
           "depositCapTicks": "1152921504606846975",
           "minDepositTicks": 1000000
         },
-        "committedBatchesCount": 284394,
-        "committedPriorityRequestCount": 2006802,
+        "committedBatchesCount": 291090,
+        "committedPriorityRequestCount": 2016427,
         "coreMessaging": "eth:0x183ef7195d443a3dA7EC1d7003BaCa1ff490757D",
         "createdMarketsPostSpot": [
           "ETH/USDC",
@@ -488,18 +495,18 @@
           "META"
         ],
         "desertMode": false,
-        "desertVerifier": "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc",
-        "executedBatchesCount": 284384,
-        "executedOnChainBatchesCount": 159236,
-        "executedPriorityRequestCount": 2006788,
+        "desertVerifier": "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C",
+        "executedBatchesCount": 291081,
+        "executedOnChainBatchesCount": 160901,
+        "executedPriorityRequestCount": 2016414,
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
-        "getTarget": "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F",
+        "getTarget": "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A",
         "governance": "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1",
         "insuranceFundOperator": "eth:0x9ccE444F8c60BD570986cd7D0ED7aEc29f127310",
-        "lastAccountIndex": 774818,
-        "lastVerifiedEndBlockNumber": 414130951,
-        "lastVerifiedStateRoot": "0xbad5ab8ab1d0a209f8194d6c617f0e7a7a76b6588f1d062fe2bc6400143daefa",
-        "lastVerifiedValidiumRoot": "0x59ebfa69168632472fa96e12abed4224e4901c4dca8e5190b9a0609ecb7c3aaa",
+        "lastAccountIndex": 777608,
+        "lastVerifiedEndBlockNumber": 424846151,
+        "lastVerifiedStateRoot": "0x534891510b66b29df3d1733b9bfc2ff2afcf3d1ec2cee179ec4c31bf376db87d",
+        "lastVerifiedValidiumRoot": "0x2e3f97f9255318ef9954f87a50e17cd466522d7e4e8ba513028a48860d3460a0",
         "MAX_ACCOUNT_INDEX": 281474976710654,
         "MAX_API_KEY_INDEX": 254,
         "MAX_ASSET_INDEX": 62,
@@ -523,8 +530,8 @@
         "NATIVE_ASSET_INDEX": 1,
         "NIL_ACCOUNT_INDEX": 281474976710655,
         "NIL_PUBLIC_MARKET_INDEX": 255,
-        "openPriorityRequestCount": 20,
-        "pendingOnChainBatchesCount": 3,
+        "openPriorityRequestCount": 17,
+        "pendingOnChainBatchesCount": 1,
         "PRIORITY_EXPIRATION": 1209600,
         "registeredAssets": [
           {
@@ -580,13 +587,13 @@
             "tokenAddress": "eth:0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
           }
         ],
-        "stateRoot": "0xbad5ab8ab1d0a209f8194d6c617f0e7a7a76b6588f1d062fe2bc6400143daefa",
+        "stateRoot": "0x534891510b66b29df3d1733b9bfc2ff2afcf3d1ec2cee179ec4c31bf376db87d",
         "stateRootUpgradeVerifier": "eth:0x0000000000000000000000000000000000000000",
         "treasury": "eth:0x3dD7c834EAa70c98e1C224808a3c62163b344daE",
         "USDC_ASSET_INDEX": 3,
-        "validiumRoot": "0x59ebfa69168632472fa96e12abed4224e4901c4dca8e5190b9a0609ecb7c3aaa",
-        "verifiedBatchesCount": 284384,
-        "verifiedPriorityRequestCount": 2006788,
+        "validiumRoot": "0x2e3f97f9255318ef9954f87a50e17cd466522d7e4e8ba513028a48860d3460a0",
+        "verifiedBatchesCount": 291081,
+        "verifiedPriorityRequestCount": 2016414,
         "verifier": "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA"
       },
       "fieldMeta": {
@@ -611,8 +618,8 @@
       },
       "implementationNames": {
         "eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7": "Proxy",
-        "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F": "ZkLighter",
-        "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6": "AdditionalZkLighter"
+        "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A": "ZkLighter",
+        "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE": "AdditionalZkLighter"
       }
     },
     {
@@ -692,6 +699,27 @@
       "proxyType": "EOA"
     },
     {
+      "name": "DesertVerifier",
+      "address": "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xa62262d43c7649573031fcce5f534495423745f0841cf4d76f6d82201ebb45a6"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
+      "critical": true,
+      "deployerAddress": "eth:0xfDb36C132fA19f7774d72fA39c89272D1B954A41",
+      "sinceTimestamp": 1796942255,
+      "sinceBlock": 26602838,
+      "values": {
+        "$immutable": true,
+        "$precompiles": ["bls12G1Msm", "bls12PairingCheck", "modexp"]
+      },
+      "implementationNames": {
+        "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C": "DesertVerifier"
+      }
+    },
+    {
       "name": "Lighter Multisig",
       "address": "eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045",
       "type": "Contract",
@@ -723,7 +751,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 7 (57%)",
-        "nonce": 95,
+        "nonce": 96,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -761,7 +789,7 @@
         "securityCouncilAddress": "eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045",
         "upgradeStartTimestamp": 0,
         "upgradeStatus": 0,
-        "versionId": 82,
+        "versionId": 83,
         "zkLighterProxy": "eth:0x3B4D794a66304F130a4Db8F2551B0070dfCf5ca7"
       },
       "fieldMeta": {
@@ -814,7 +842,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 263,
+        "nonce": 267,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -987,7 +1015,7 @@
       "template": "lighter/ZkLighterVerifier",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0x0cd18461515739d79d7bca801793c519d6694792a62ab67238f8d1bb5898d7d5"
+        "0x0e5232a8d6974689bb4e9fe23cb6f91cba762417d71d887f9badd7ac59bd85b4"
       ],
       "proxyType": "UpgradeGatekeeper proxy",
       "description": "The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.",
@@ -997,7 +1025,7 @@
       "sinceBlock": 21642011,
       "values": {
         "$admin": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
-        "$implementation": "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B",
+        "$implementation": "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C",
         "$pastUpgrades": [
           [
             "2025-01-17T05:05:35.000Z",
@@ -1358,16 +1386,21 @@
             "2026-11-22T16:42:59.000Z",
             "0x8a99567ce9e46ddb3b95e77b190cbddb6c6ba551dcd722c6f508e163a6b7ad6f",
             ["eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"]
+          ],
+          [
+            "2026-12-10T23:38:23.000Z",
+            "0xbd3ea78b5526ffb7d72d251b5affb93fd938d7f60fed65caede1e5db49628d0b",
+            ["eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"]
           ]
         ],
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"],
-        "$upgradeCount": 72,
+        "$precompiles": ["bls12G1Msm", "bls12PairingCheck", "modexp"],
+        "$upgradeCount": 73,
         "getMaster": "eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67",
-        "getTarget": "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B"
+        "getTarget": "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"
       },
       "implementationNames": {
         "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA": "Proxy",
-        "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B": "ZkLighterVerifier"
+        "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C": "ZkLighterVerifier"
       }
     },
     {
@@ -1399,25 +1432,6 @@
       "address": "eth:0xEc589ee2DF6dd2E7e0873F229d18e024B97d0FA6",
       "type": "EOA",
       "proxyType": "EOA"
-    },
-    {
-      "name": "DesertVerifier",
-      "address": "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc",
-      "type": "Contract",
-      "sourceHashes": [
-        "0xd39509ac181b3f5311caf23087112be3903f0b266329b3080121113ea4540f15"
-      ],
-      "proxyType": "immutable",
-      "deployerAddress": "eth:0xfDb36C132fA19f7774d72fA39c89272D1B954A41",
-      "sinceTimestamp": 1795361951,
-      "sinceBlock": 26471608,
-      "values": {
-        "$immutable": true,
-        "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing", "modexp"]
-      },
-      "implementationNames": {
-        "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc": "DesertVerifier"
-      }
     },
     {
       "address": "eth:0xF65F409d8f3fa3635287783256394D7eB7aD7835",
@@ -1668,10 +1682,8 @@
       "function simulateAndRevert(address targetContract, bytes calldataPayload)",
       "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
-    "eth:0x701bD48e94d17f64B6C50d6aF12635be9FaB8B1B": [
-      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
-      "function initialize(bytes)",
-      "function upgrade(bytes upgradeParameters)"
+    "eth:0x8F9e35D7d6DAee0b0Abfe3d3a384f8db3071f68C": [
+      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)"
     ],
     "eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045": [
       "constructor(address _singleton)"
@@ -1702,7 +1714,22 @@
       "function versionId() view returns (uint256)",
       "function zkLighterProxy() view returns (address)"
     ],
-    "eth:0x94E1f6d3e0c6fC3966747879299A089baF76A80F": [
+    "eth:0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0x9ccE444F8c60BD570986cd7D0ED7aEc29f127310": [
+      "constructor(address _singleton)"
+    ],
+    "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgrade(bytes) pure",
+      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
+    ],
+    "eth:0xabe5F0eA56cB91a7F6E18fE6905520c7935c250A": [
       "constructor()",
       "error ZkLighter_BatchNotInOnChainQueue()",
       "error ZkLighter_CannotBeInitialisedByImpl()",
@@ -1834,13 +1861,21 @@
       "function withdrawPendingBalance(address _owner, uint16 _assetIndex, uint128 _baseAmount)",
       "function withdrawPendingBalanceLegacy(address _owner, uint128 _baseAmount)"
     ],
-    "eth:0x97A90Ec950B6BCd9B190b566525B2Bb92A2C03a2": [
-      "constructor(address _singleton)"
+    "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgrade(bytes) pure",
+      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
     ],
-    "eth:0x9ccE444F8c60BD570986cd7D0ED7aEc29f127310": [
-      "constructor(address _singleton)"
+    "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C": [
+      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
+      "function initialize(bytes)",
+      "function upgrade(bytes upgradeParameters)"
     ],
-    "eth:0xa40ecAFe53Abae5C62014F60819d6f907e58dfE6": [
+    "eth:0xEA569bD8139089F476B6eB4A78132091b46f4bAE": [
       "error AdditionalZkLighter_AccountIsNotRegistered()",
       "error AdditionalZkLighter_Error()",
       "error AdditionalZkLighter_InvalidAccountIndex()",
@@ -1919,29 +1954,6 @@
       "function validiumRoot() view returns (bytes32)",
       "function verifiedBatchesCount() view returns (uint64)",
       "function verifiedPriorityRequestCount() view returns (uint64)"
-    ],
-    "eth:0xa464DA0B43f80EE3FfC4795cbbFC78472b5c81A1": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgrade(bytes) pure",
-      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
-    ],
-    "eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgrade(bytes) pure",
-      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
-    ],
-    "eth:0xEC6B495B02F506FD3027E9235465f3d163C06FDc": [
-      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
-      "function initialize(bytes)",
-      "function upgrade(bytes upgradeParameters)"
     ]
   },
   "usedTemplates": {
@@ -1952,8 +1964,8 @@
     "lighter/ZkLighterVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "lighter/ZkLighterWithCoreMessaging": "0x557fce146526c6fd859e5d8ec58a0d624c2c2d1d2372e1d433f3d132136f6ba7"
   },
-  "usedBlockNumbers": { "ethereum": 26556147 },
-  "permissionsConfigHash": "0xf3c42b18a69388da9b5780ff6c16201c4793f85a51b8c9b0a36bfaf9ea347996",
+  "usedBlockNumbers": { "ethereum": 26606170 },
+  "permissionsConfigHash": "0xcc3d53844e8094022d219baf44f50dcd34431580e92ee7baa1b27ed012e08a13",
   "permissions": {
     "eth:0x191fF0EC830F83916A427d169a234c33e48aA79f": {
       "receivedPermissions": [

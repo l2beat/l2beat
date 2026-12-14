@@ -59,18 +59,19 @@ export const cloaked: BaseProject = {
       since: '2026-09-16',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app (app.clkd.xyz/api/version),
-      // signing vault auth.clkd.xyz/v22.
-      build: 'dpl_Ga3LL7q8rmX6p7NEF8jyPmMDHjDT',
-      checked: '2026-11-26',
+      // signing vault auth.clkd.xyz/v24.
+      build: 'dpl_8JoqXYMhYM9ZwehBGufduRMRrGg3',
+      checked: '2026-12-10',
       checkedApps: [
         {
           name: 'Cloaked browser extension',
           icon: 'cloaked',
           finding:
-            "Tells Cloaked's server each website that asks to connect, with the address it gets, and the server lists each address's websites after its first transaction.",
-          fix: 'Keep the list of connected websites on the device and leave the website out of API calls.',
-          source: 'https://clkd.xyz/docs/api-reference',
-          checked: '2026-10-27',
+            "Sends each address it connects to an app to Alchemy, under Cloaked's key and from the user's IP.",
+          fix: "Check the address only through Cloaked's own RPC proxy, which gets the same call anyway.",
+          source:
+            'https://chromewebstore.google.com/detail/cloaked-wallet/fkmajmlmeapjaocpldkbnpigplgpelpo',
+          checked: '2026-12-10',
         },
       ],
     },

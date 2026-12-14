@@ -16,5 +16,11 @@
     "address": "eth:0x3Bb4420311fe1AD580a6971B0731Cf1825b914db",
     "chain": "ethereum",
     "blockNumber": 26096867
+  },
+  "BondingRegistryV4.sol": {
+    "hash": "0x8a0ef245de3ef2cfae9a4710c97a9c4e8eaac08b5c118ca3269d7e133bb7342c",
+    "address": "eth:0x4F75D539Dd18292EDa06f56237E921C94092E193",
+    "chain": "ethereum",
+    "blockNumber": 26547835
   }
 }

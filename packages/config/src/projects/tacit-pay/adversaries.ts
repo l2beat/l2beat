@@ -93,7 +93,7 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
     chainAnalyst: {
       sentiment: 'warning',
       exposureShort:
-        'anon.wei fills every unused output with a dummy note, which other apps leave empty, so its withdrawals hide only among its own deposits and sweeps of deposit addresses, from fewer than 1,000 wallets.',
+        "anon.wei and tacit.wei fill unused outputs that Tacit's wallet library leaves empty, so their withdrawals point to their own deposits, from about 50 wallets.",
       exposureContinued: `Any amount is allowed, so an unusual amount pairs the two ends. ${S.walletFingerprint('relay')}`,
       interior: {
         ...INTERIOR,
@@ -119,8 +119,8 @@ export const tacitPayAdversaries = definePrivacyAdversaries({
         },
         {
           title:
-            'Two-output transactions: 139 of 581 withdrawals, and 109 of 653 deposits from 40 wallets. 22 sweeps of deposit addresses add 11 wallets',
-          checked: '2026-11-26',
+            'Two-output transactions: 168 of 1,003 withdrawals, and 114 of 1,067 deposits from 43 wallets. 27 sweeps of deposit addresses add 11 wallets',
+          checked: '2026-12-10',
           url: 'https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9',
         },
         {

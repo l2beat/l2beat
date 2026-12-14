@@ -1,3 +1,4 @@
+import type { LiquidStakingCostOfExitPoint } from '@l2beat/shared-pure'
 import { UnixTime } from '@l2beat/shared-pure'
 import {
   type PointerEvent,
@@ -31,7 +32,6 @@ import {
 import { TooltipRow } from '~/components/core/tooltip/TooltipParts'
 import { ScrollWithGradient } from '~/components/ScrollWithGradient'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
-import type { LiquidStakingCostOfExitPoint } from '~/server/features/defi/liquid-staking/getLiquidStakingCharts'
 import { cn } from '~/utils/cn'
 import {
   COST_OF_EXIT_BANDS,

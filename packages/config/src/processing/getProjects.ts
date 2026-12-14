@@ -32,6 +32,7 @@ import {
   type ProjectContracts,
   type ProjectCostsInfo,
   type ProjectDiscoveryInfo,
+  type ProjectLiquidStakingContracts,
   type ProjectLivenessInfo,
   type ProjectPermissions,
   type ProjectRiskView,
@@ -88,6 +89,7 @@ function buildProjects(): BaseProject[] {
     .map(withDiscoveryUpdates)
     .map(withAuditCoverage)
     .map(withGarden)
+    .map(withLiquidStakingTvlToken)
     .map(withVersions)
     .map(withPrivacyScalingProjects)
 }
@@ -109,6 +111,40 @@ function withGarden(project: BaseProject): BaseProject {
         garden: resolveGarden({ ...project, crops: project.crops }),
       }
     : project
+}
+
+/**
+ * The token each protocol's TVL counts. stETH and eETH rebase to stay at one
+ * ETH, while Lido's and ether.fi's snapshots read the rate of wstETH and
+ * weETH. The others' snapshots read the rate of the token the TVL counts.
+ */
+const LIQUID_STAKING_TVL_TOKENS: Record<
+  Exclude<ProjectLiquidStakingContracts['type'], 'rate'>,
+  { symbol: string; rebasing: boolean }
+> = {
+  lido: { symbol: 'stETH', rebasing: true },
+  etherfi: { symbol: 'eETH', rebasing: true },
+  rocketpool: { symbol: 'rETH', rebasing: false },
+  cbeth: { symbol: 'cbETH', rebasing: false },
+  wbeth: { symbol: 'wBETH', rebasing: false },
+  stakewise: { symbol: 'osETH', rebasing: false },
+  sweth: { symbol: 'swETH', rebasing: false },
+}
+
+function withLiquidStakingTvlToken(project: BaseProject): BaseProject {
+  const contracts = project.liquidStaking?.tracking?.contracts
+  if (!project.liquidStaking || !contracts) return project
+  const { symbol, rebasing } =
+    contracts.type === 'rate'
+      ? { symbol: contracts.symbol, rebasing: false }
+      : LIQUID_STAKING_TVL_TOKENS[contracts.type]
+  return {
+    ...project,
+    liquidStaking: {
+      ...project.liquidStaking,
+      tvlToken: { id: `${project.id}-${symbol}`, rebasing },
+    },
+  }
 }
 
 function withVersions(

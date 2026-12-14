@@ -11,7 +11,7 @@ import {
   type MulticallV3Client,
   type MulticallV3Response,
   type Receipt,
-  RpcClientCompat,
+  RpcClient,
 } from '@l2beat/shared'
 import { Bytes, type EthereumAddress } from '@l2beat/shared-pure'
 import {
@@ -27,16 +27,14 @@ interface Dependencies {
   logger: Logger
 }
 
-export class RpcReplay implements Omit<RpcClientCompat, 'ethRpcClient'> {
+export class RpcReplay implements Omit<RpcClient, 'ethRpcClient'> {
   chain: string
   constructor(private readonly $: Dependencies) {
     this.chain = $.chain
   }
 
   static create(deps: Dependencies) {
-    const logger = deps.logger
-      .for(RpcClientCompat.name)
-      .tag({ source: deps.chain })
+    const logger = deps.logger.for(RpcClient.name).tag({ source: deps.chain })
 
     return new RpcReplay({
       chain: deps.chain,

@@ -1,7 +1,7 @@
 import { Logger } from '@l2beat/backend-tools'
 import { Bytes, EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import type { RpcClient } from '../../clients'
+import type { IRpcClient } from '../../clients2'
 import { encodeTotalSupply, TotalSupplyProvider } from './TotalSupplyProvider'
 
 describe(TotalSupplyProvider.name, () => {
@@ -15,7 +15,7 @@ describe(TotalSupplyProvider.name, () => {
 
   describe(TotalSupplyProvider.prototype.getTotalSupplies.name, () => {
     it('uses multicall if possible', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().resolvesToOnce([
           {
@@ -35,7 +35,7 @@ describe(TotalSupplyProvider.name, () => {
       })
 
       const totalSupplyProvider = new TotalSupplyProvider(
-        [rpc, mockObject<RpcClient>({ chain: 'random' })],
+        [rpc, mockObject<IRpcClient>({ chain: 'random' })],
         Logger.SILENT,
       )
 
@@ -57,7 +57,7 @@ describe(TotalSupplyProvider.name, () => {
     })
 
     it('performs single calls if multicall not deployed', async () => {
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         call: mockFn()
           .resolvesToOnce(Bytes.fromNumber(123_456))
@@ -67,7 +67,7 @@ describe(TotalSupplyProvider.name, () => {
       })
 
       const totalSupplyProvider = new TotalSupplyProvider(
-        [rpc, mockObject<RpcClient>({ chain: 'random' })],
+        [rpc, mockObject<IRpcClient>({ chain: 'random' })],
         Logger.SILENT,
       )
 
@@ -100,7 +100,7 @@ describe(TotalSupplyProvider.name, () => {
     it('throws with the revert data in cause when a totalSupply call reverts', async () => {
       // A bare custom-error selector, as multicall returns it for a failed item
       const revertData = '0x82b42900'
-      const rpc = mockObject<RpcClient>({
+      const rpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().resolvesToOnce([
           { success: true, data: Bytes.fromNumber(123_456) },
@@ -127,7 +127,7 @@ describe(TotalSupplyProvider.name, () => {
     })
 
     it('tries next RPC client if a single call fails', async () => {
-      const failingRpc = mockObject<RpcClient>({
+      const failingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         call: mockFn()
           .resolvesToOnce(Bytes.fromNumber(123_456))
@@ -135,7 +135,7 @@ describe(TotalSupplyProvider.name, () => {
         chain: CHAIN,
       })
 
-      const workingRpc = mockObject<RpcClient>({
+      const workingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => false,
         call: mockFn()
           .resolvesToOnce(Bytes.fromNumber(123))
@@ -159,13 +159,13 @@ describe(TotalSupplyProvider.name, () => {
     })
 
     it('tries next RPC client if first one fails', async () => {
-      const failingRpc = mockObject<RpcClient>({
+      const failingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().rejectsWithOnce(new Error('Connection error')),
         chain: CHAIN,
       })
 
-      const workingRpc = mockObject<RpcClient>({
+      const workingRpc = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().resolvesToOnce([
           {
@@ -202,12 +202,12 @@ describe(TotalSupplyProvider.name, () => {
 
     it('throws error if all RPC clients fail', async () => {
       const error = new Error('All RPCs failed')
-      const rpc1 = mockObject<RpcClient>({
+      const rpc1 = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().rejectsWithOnce(error),
         chain: CHAIN,
       })
-      const rpc2 = mockObject<RpcClient>({
+      const rpc2 = mockObject<IRpcClient>({
         isMulticallDeployed: () => true,
         multicall: mockFn().rejectsWithOnce(error),
         chain: CHAIN,
@@ -225,7 +225,7 @@ describe(TotalSupplyProvider.name, () => {
 
     it('throws error if no RPC client for chain', async () => {
       const totalSupplyProvider = new TotalSupplyProvider(
-        [mockObject<RpcClient>({ chain: 'other-chain' })],
+        [mockObject<IRpcClient>({ chain: 'other-chain' })],
         Logger.SILENT,
       )
 

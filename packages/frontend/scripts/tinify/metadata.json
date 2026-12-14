@@ -1648,5 +1648,8 @@
   "static/meta-images/gas-fees/opengraph-image.png": "3f2203988358090cf86bec583dd9ebcc",
   "static/meta-images/publications/hash-based-is-not-an-assumption.png": "47f62fdbc05e5f68ba7d356a9860d08c",
   "static/meta-images/privacy/bn254-flows/opengraph-image.png": "2d72154e64b7393fe0d0c8a8b01cad7b",
-  "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02"
+  "static/meta-images/publications/bn254-flows-nav.png": "6f404698114280f21fb3ab757126fd02",
+  "static/images/architecture/sweth-deposits.png": "38bf5b5567f2bc4adb6e77a0233dc3f4",
+  "static/images/architecture/sweth-withdrawals.png": "28b07e59537cd34bc22befe077813736",
+  "static/meta-images/defi/projects/sweth/opengraph-image.png": "ffd91f90bcd2b57674dbb40d6949265f"
 }
