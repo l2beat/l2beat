@@ -2,6 +2,7 @@
 // the weekly Stakalytics history.
 import type { StakingCompanyShare } from '~/server/features/defi/liquid-staking/getStakingCompanies'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import { generateAccessibleColors } from '~/utils/generateColors'
 import type { TvlLayer } from './liquidStakingTvlLayers'
 import { PREVIEW_STAKING_COMPANIES_HISTORY as HISTORY } from './previewStakingCompaniesHistory'
 
@@ -10,10 +11,28 @@ const TOKENS_BY_ISSUER: Record<string, string> = {
   binance: 'wbeth',
 }
 
-/** Darkest for the largest, each a step lighter, all above Rest's grey. */
+/**
+ * With the protocols drawn, greys: darkest for the largest, each a step
+ * lighter, all above Rest's grey. With only the other stakers drawn, colours
+ * of their own: the palette's next ones after the protocols', so none
+ * repeats a protocol's.
+ */
 export function getCompanyColors(
   companies: StakingCompanyShare[],
+  protocolCount: number,
+  colored: boolean,
 ): Record<string, string> {
+  if (colored) {
+    const colors = generateAccessibleColors(
+      protocolCount + companies.length,
+    ).slice(protocolCount)
+    return Object.fromEntries(
+      companies.map((company, i) => [
+        company.id,
+        colors[i] ?? 'var(--secondary)',
+      ]),
+    )
+  }
   const steps = Math.max(companies.length - 1, 1)
   return Object.fromEntries(
     companies.map((company, i) => [
@@ -56,8 +75,8 @@ function companyValue(
 export function getCompanyLayers(
   companies: StakingCompanyShare[],
   othersLayer: TvlLayer,
+  colors: Record<string, string>,
 ): { companies: TvlLayer[]; rest: TvlLayer } {
-  const colors = getCompanyColors(companies)
   const companyLayers = companies.map(
     (company): TvlLayer => ({
       key: `company:${company.id}`,

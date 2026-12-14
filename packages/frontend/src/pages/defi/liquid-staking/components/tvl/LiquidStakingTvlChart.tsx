@@ -103,19 +103,28 @@ export function LiquidStakingTvlChart({
     () => getProtocolLayers(projectSeries),
     [projectSeries],
   )
-  const split = useMemo(
-    () =>
-      variant !== 'now' && stakingCompanies
-        ? getCompanyLayers(stakingCompanies.companies, OTHERS_LAYER)
-        : undefined,
-    [variant, stakingCompanies],
-  )
+  // In colour only where the protocols aren't drawn beside them.
   const companyColors = useMemo(
     () =>
       variant !== 'now' && stakingCompanies
-        ? getCompanyColors(stakingCompanies.companies)
+        ? getCompanyColors(
+            stakingCompanies.companies,
+            protocolLayers.length,
+            effectiveScope === 'others',
+          )
         : undefined,
-    [variant, stakingCompanies],
+    [variant, stakingCompanies, protocolLayers, effectiveScope],
+  )
+  const split = useMemo(
+    () =>
+      stakingCompanies && companyColors
+        ? getCompanyLayers(
+            stakingCompanies.companies,
+            OTHERS_LAYER,
+            companyColors,
+          )
+        : undefined,
+    [stakingCompanies, companyColors],
   )
   const layers = useMemo(() => {
     if (split && effectiveScope === 'others') {
