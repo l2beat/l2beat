@@ -13,7 +13,9 @@ import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import {
+  formatCompanyName,
   formatEthStaked,
+  INFERRED_STAKE_NOTE,
   STAKALYTICS_CREDIT,
   STAKALYTICS_URL,
 } from '../liquidStakingMetrics'
@@ -53,7 +55,7 @@ export function StakingCompaniesSummary({
                 />
                 <span>
                   <span className="font-medium text-primary">
-                    {company.name}
+                    {formatCompanyName(company)}
                   </span>{' '}
                   {company.token && (
                     <span className="text-primary">
@@ -84,7 +86,7 @@ export function StakingCompaniesSummary({
   )
 }
 
-/** A company's tooltip: what it is, its stake and how it is counted. */
+/** A company's tooltip: what it is and its stake. */
 export function StakingCompanyDetails({
   company,
   barShare,
@@ -96,12 +98,15 @@ export function StakingCompanyDetails({
   const bar = barShare !== undefined ? formatPercent(barShare) : undefined
   return (
     <>
-      <p className="font-medium">{company.name}</p>
+      <p className="font-medium">{formatCompanyName(company)}</p>
       <p className="text-primary first-letter:uppercase">{company.kind}</p>
       <p className="mt-1">
         {formatEthStaked(company.eth)}: {formatPercent(company.stakedEthShare)}{' '}
         of staked ETH
       </p>
+      {company.inferredEth > 0 && (
+        <p>{formatEthStaked(company.inferredEth)} of it inferred</p>
+      )}
       {company.token && (
         <p>
           {formatEthStaked(company.token.eth)} of it behind {company.token.name}
@@ -110,15 +115,14 @@ export function StakingCompanyDetails({
       {bar !== undefined && bar !== formatPercent(company.stakedEthShare) && (
         <p>Among other stakers: {bar} of staked ETH</p>
       )}
-      <p className="mt-1 text-secondary">
-        Only stake tied to it by contracts or recorded evidence counts, so this
-        is a floor.
-      </p>
     </>
   )
 }
 
-/** Where the companies come from, credited as the data's licence asks. */
+/**
+ * Where the companies come from, credited as the data's licence asks, under
+ * the note for the `*` when a company has it.
+ */
 export function StakingCompaniesCredit({
   stakingCompanies,
   className,
@@ -126,12 +130,18 @@ export function StakingCompaniesCredit({
   stakingCompanies: StakingCompanies
   className?: string
 }) {
+  const hasInferred = stakingCompanies.companies.some(
+    (company) => company.inferredEth > 0,
+  )
   return (
-    <p className={cn('text-label-value-12 text-secondary', className)}>
-      Companies:{' '}
-      <CustomLink href={STAKALYTICS_URL}>{STAKALYTICS_CREDIT}</CustomLink>, CC
-      BY 4.0, data to{' '}
-      {formatTimestamp(stakingCompanies.timestamp, { mode: 'date' })}
-    </p>
+    <div className={cn('text-label-value-12 text-secondary', className)}>
+      {hasInferred && <p>* {INFERRED_STAKE_NOTE}</p>}
+      <p>
+        Companies:{' '}
+        <CustomLink href={STAKALYTICS_URL}>{STAKALYTICS_CREDIT}</CustomLink>, CC
+        BY 4.0, data to{' '}
+        {formatTimestamp(stakingCompanies.timestamp, { mode: 'date' })}
+      </p>
+    </div>
   )
 }

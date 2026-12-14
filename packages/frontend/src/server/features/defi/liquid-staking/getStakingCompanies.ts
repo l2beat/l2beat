@@ -19,6 +19,11 @@ export interface StakingCompanyShare {
   kind: string
   /** In ETH, at the dataset's own total, its token's ETH included. */
   eth: number
+  /**
+   * Of `eth`, the part that only stake attributed by a heuristic adds, such
+   * as graffiti, relay registrations or exchange withdrawal addresses.
+   */
+  inferredEth: number
   /** Of all ETH staked on Ethereum, its token's ETH included. */
   stakedEthShare: number
   /**
@@ -100,8 +105,8 @@ export function toStakingCompanies(
       // Without the token's share, the part outside it is unknown.
       if (tokenShare === undefined) return []
       const tokenEth = tokenShare * snapshot.totalEth
-      // The token's ETH and the traced stake are both the company's: floors.
-      const eth = Math.max(company.eth, tokenEth)
+      // The token's ETH and the traced stake overlap: the larger counts.
+      const eth = Math.max(company.eth + company.inferredEth, tokenEth)
       const share = eth / snapshot.totalEth
       if (share < MIN_SHARE) return []
       return [
@@ -110,6 +115,7 @@ export function toStakingCompanies(
           name: company.name,
           kind: company.kind.replaceAll('_', ' '),
           eth,
+          inferredEth: eth - Math.max(company.eth, tokenEth),
           stakedEthShare: share,
           outsideTokenShare: (eth - tokenEth) / snapshot.totalEth,
           ...(token &&
@@ -132,12 +138,20 @@ function getMockSnapshot(): EthereumStakingCompaniesDailyRecord {
   const epochTimestamp = UnixTime(
     UnixTime.toStartOf(UnixTime.now(), 'day') - 12 * UnixTime.HOUR,
   )
-  const company = (id: string, name: string, kind: string, eth: number) => ({
+  const company = (
+    id: string,
+    name: string,
+    kind: string,
+    eth: number,
+    inferredEth = 0,
+  ) => ({
     id,
     name,
     kind,
     eth,
     validators: Math.round(eth / 32),
+    inferredEth,
+    inferredValidators: Math.round(inferredEth / 32),
   })
   return {
     timestamp: UnixTime.toStartOf(epochTimestamp, 'day'),
@@ -147,11 +161,14 @@ function getMockSnapshot(): EthereumStakingCompaniesDailyRecord {
     attributedEth: 13_000_000,
     companies: [
       company('bitmine', 'BitMine', 'treasury_company', 4_120_000),
-      company('coinbase', 'Coinbase', 'exchange', 2_980_000),
+      company('coinbase', 'Coinbase', 'exchange', 2_980_000, 660_000),
+      company('figment', 'Figment', 'staking_provider', 330_000, 1_540_000),
+      // Attributed by heuristics only, as with the real data.
+      company('kraken', 'Kraken', 'exchange', 0, 1_250_000),
       // Below its mock wBETH (1M ETH), as with the real data.
       company('binance', 'Binance', 'exchange', 760_000),
+      company('everstake', 'Everstake', 'staking_provider', 417_000, 320_000),
       company('okx', 'OKX', 'exchange', 627_000),
-      company('everstake', 'Everstake', 'staking_provider', 417_000),
       company(
         'liquid-collective',
         'Liquid Collective',

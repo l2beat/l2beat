@@ -1,15 +1,16 @@
 import type { LiquidStakingSectionProps } from '~/components/projects/sections/defi/LiquidStakingSection'
 import {
   ETH_STAKED_TITLE,
+  formatCompanyName,
   formatEthStaked,
   formatEthStakedWithUsd,
   formatLatestValue,
   formatStakedEthShare,
+  INFERRED_STAKE_NOTE,
   LIQUID_STAKING_METRICS,
   STAKALYTICS_CREDIT,
   STAKALYTICS_URL,
 } from '~/pages/defi/liquid-staking/liquidStakingMetrics'
-import { formatPercent } from '~/utils/calculatePercentageChange'
 import {
   formatUsd,
   joinBlocks,
@@ -81,11 +82,21 @@ function renderCompanies(
   stakingCompanies: LiquidStakingSectionProps['stakingCompanies'],
 ): string {
   if (!stakingCompanies) return ''
+  const hasInferred = stakingCompanies.companies.some(
+    (company) => company.inferredEth > 0,
+  )
   return [
-    `Largest companies that stake, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}. Only stake tied to them by contracts or recorded evidence counts, so each is a floor:`,
-    ...stakingCompanies.companies.map(
-      (company) =>
-        `- ${company.name} (${company.kind}): ${withRegularSpaces(formatEthStaked(company.eth))}, ${formatPercent(company.stakedEthShare)} of staked ETH${company.token ? `, ${withRegularSpaces(formatEthStaked(company.token.eth))} of it behind ${company.token.name}` : ''}`,
-    ),
+    `Largest companies that stake, from ${link(STAKALYTICS_CREDIT, STAKALYTICS_URL)} (CC BY 4.0) with data to ${formatUtcDateTime(stakingCompanies.timestamp)}${hasInferred ? ` (\\* ${INFERRED_STAKE_NOTE})` : ''}:`,
+    ...stakingCompanies.companies.map((company) => {
+      const details = [
+        withRegularSpaces(formatEthStaked(company.eth)),
+        formatStakedEthShare(company.stakedEthShare),
+        company.inferredEth > 0 &&
+          `${withRegularSpaces(formatEthStaked(company.inferredEth))} of it inferred`,
+        company.token &&
+          `${withRegularSpaces(formatEthStaked(company.token.eth))} of it behind ${company.token.name}`,
+      ].filter(Boolean)
+      return `- ${formatCompanyName(company, '\\*')} (${company.kind}): ${details.join(', ')}`
+    }),
   ].join('\n')
 }
