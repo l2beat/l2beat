@@ -17,6 +17,7 @@ import type {
 import type { CompleteTvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { formatPercent } from '~/utils/calculatePercentageChange'
 import { cn } from '~/utils/cn'
+import { formatCompanyName } from '../../liquidStakingMetrics'
 import {
   COMPANY_COLOR,
   getCompanyNote,
@@ -184,7 +185,7 @@ export function LiquidStakingTvlRail({
 
         {latest && (
           <ShareBar
-            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companySegments.length > 0 ? `, of which ${companySegments.map((company) => `${company.name} ${formatPercent(company.barShare)}${company.token ? ` outside ${company.token.name}` : ''}`).join(', ')}` : ''}`}
+            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companySegments.length > 0 ? `, of which ${companySegments.map((company) => `${formatCompanyName(company)} ${formatPercent(company.barShare)}${company.token ? ` outside ${company.token.name}` : ''}`).join(', ')}` : ''}`}
             layers={protocolLayers}
             companies={companySegments}
             colorOf={colorOf}
@@ -419,13 +420,13 @@ function fitCompanies(
   return fitted
 }
 
-/** The name, with what it is and how it is counted in a tooltip. */
+/** The name, with what it is and its stake in a tooltip. */
 function CompanyLabel({ company }: { company: StakingCompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
       <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
-        {company.name}
+        {formatCompanyName(company)}
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
       <TooltipContent className="max-w-72">

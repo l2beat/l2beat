@@ -34,6 +34,7 @@ describe(toStakingCompanies.name, () => {
           name: 'bitmine name',
           kind: 'treasury company',
           eth: 121,
+          inferredEth: 0,
           stakedEthShare: 0.121,
           outsideTokenShare: 0.121,
         },
@@ -42,6 +43,7 @@ describe(toStakingCompanies.name, () => {
           name: 'okx name',
           kind: 'exchange',
           eth: 30,
+          inferredEth: 0,
           stakedEthShare: 0.03,
           outsideTokenShare: 0.03,
         },
@@ -50,6 +52,7 @@ describe(toStakingCompanies.name, () => {
           name: 'gemini name',
           kind: 'exchange',
           eth: 5,
+          inferredEth: 0,
           stakedEthShare: 0.005,
           outsideTokenShare: 0.005,
         },
@@ -72,9 +75,34 @@ describe(toStakingCompanies.name, () => {
     expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
   })
 
-  it("keeps the ETH behind a token the page lists apart in its issuer's", () => {
+  it('counts inferred stake, apart from the stake attributed otherwise', () => {
     const result = toStakingCompanies(
-      snapshot([company('coinbase', 'exchange', 88)]),
+      snapshot([
+        company('figment', 'staking_provider', 4, 20),
+        company('kraken', 'exchange', 0, 16),
+        company('okx', 'exchange', 3, 3),
+      ]),
+      [],
+      NOW,
+    )
+
+    expect(
+      result?.companies.map(({ id, eth, inferredEth, stakedEthShare }) => ({
+        id,
+        eth,
+        inferredEth,
+        stakedEthShare,
+      })),
+    ).toEqual([
+      { id: 'figment', eth: 24, inferredEth: 20, stakedEthShare: 0.024 },
+      { id: 'kraken', eth: 16, inferredEth: 16, stakedEthShare: 0.016 },
+      { id: 'okx', eth: 6, inferredEth: 3, stakedEthShare: 0.006 },
+    ])
+  })
+
+  it("keeps the ETH behind a token the page lists apart in its issuer's, inferred only past the token", () => {
+    const result = toStakingCompanies(
+      snapshot([company('coinbase', 'exchange', 5, 83)]),
       [entry('cbeth', 'cbETH', 0.01)],
       NOW,
     )
@@ -85,6 +113,7 @@ describe(toStakingCompanies.name, () => {
         name: 'coinbase name',
         kind: 'exchange',
         eth: 88,
+        inferredEth: 78,
         stakedEthShare: 0.088,
         outsideTokenShare: 0.078,
         token: { name: 'cbETH', eth: 10, stakedEthShare: 0.01 },
@@ -94,7 +123,7 @@ describe(toStakingCompanies.name, () => {
 
   it("counts a token larger than its issuer's traced stake as all of it", () => {
     const result = toStakingCompanies(
-      snapshot([company('binance', 'exchange', 74)]),
+      snapshot([company('binance', 'exchange', 60, 14)]),
       [entry('wbeth', 'wBETH', 0.083)],
       NOW,
     )
@@ -105,6 +134,7 @@ describe(toStakingCompanies.name, () => {
         name: 'binance name',
         kind: 'exchange',
         eth: 83,
+        inferredEth: 0,
         stakedEthShare: 0.083,
         outsideTokenShare: 0,
         token: { name: 'wBETH', eth: 83, stakedEthShare: 0.083 },
@@ -196,8 +226,21 @@ function snapshot(
   }
 }
 
-function company(id: string, kind: string, eth: number): StakingCompanyRecord {
-  return { id, name: `${id} name`, kind, eth, validators: 1 }
+function company(
+  id: string,
+  kind: string,
+  eth: number,
+  inferredEth = 0,
+): StakingCompanyRecord {
+  return {
+    id,
+    name: `${id} name`,
+    kind,
+    eth,
+    validators: 1,
+    inferredEth,
+    inferredValidators: inferredEth > 0 ? 1 : 0,
+  }
 }
 
 function entry(

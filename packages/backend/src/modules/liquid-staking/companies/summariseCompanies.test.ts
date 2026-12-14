@@ -15,17 +15,17 @@ const ENTITIES = [
 ]
 
 describe(summariseCompanies.name, () => {
-  it('counts only stake attributed from contracts or recorded evidence', async () => {
+  it('sums confident and inferred stake apart, and leaves out stake without a basis', async () => {
     const summary = await summarise([
       [2048, 'bitmine', 'asserted'],
       [32, 'coinbase', 'derived'],
       [32, 'coinbase', 'inferred'],
-      [64, 'kraken', 'inferred'],
-      [32, '', ''],
+      [96, 'kraken', 'inferred'],
+      [32, 'kraken', ''],
     ])
 
     expect(summary).toEqual({
-      totalEth: 2208,
+      totalEth: 2240,
       attributedEth: 2080,
       validators: 5,
       companies: [
@@ -35,6 +35,17 @@ describe(summariseCompanies.name, () => {
           kind: 'treasury_company',
           eth: 2048,
           validators: 1,
+          inferredEth: 0,
+          inferredValidators: 0,
+        },
+        {
+          id: 'kraken',
+          name: 'Kraken',
+          kind: 'exchange',
+          eth: 0,
+          validators: 0,
+          inferredEth: 96,
+          inferredValidators: 1,
         },
         {
           id: 'coinbase',
@@ -42,6 +53,8 @@ describe(summariseCompanies.name, () => {
           kind: 'exchange',
           eth: 32,
           validators: 1,
+          inferredEth: 32,
+          inferredValidators: 1,
         },
       ],
     })
@@ -60,22 +73,31 @@ describe(summariseCompanies.name, () => {
     expect(summary.attributedEth).toEqual(32)
   })
 
-  it('stores organisations from a tenth of a percent, but counts all as attributed', async () => {
+  it('stores organisations from a tenth of a percent with inferred stake, but counts all confident stake as attributed', async () => {
     const summary = await summarise([
       [31_000, '', ''],
       [31, 'coinbase', 'asserted'],
-      [32, 'bitmine', 'asserted'],
+      [16, 'bitmine', 'asserted'],
+      [16, 'bitmine', 'inferred'],
     ])
 
     expect(summary.companies.map((company) => company.id)).toEqual(['bitmine'])
-    expect(summary.attributedEth).toEqual(63)
+    expect(summary.attributedEth).toEqual(47)
   })
 
   it('names an organisation missing from the entities by its id', async () => {
     const summary = await summarise([[32, 'newcorp', 'asserted']])
 
     expect(summary.companies).toEqual([
-      { id: 'newcorp', name: 'newcorp', kind: '', eth: 32, validators: 1 },
+      {
+        id: 'newcorp',
+        name: 'newcorp',
+        kind: '',
+        eth: 32,
+        validators: 1,
+        inferredEth: 0,
+        inferredValidators: 0,
+      },
     ])
   })
 
