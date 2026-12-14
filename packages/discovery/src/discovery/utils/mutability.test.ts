@@ -518,6 +518,75 @@ describe(getContractMutability.name, () => {
     }
   })
 
+  it('ignores Reference stubs when the target entry is loaded, and fails safe on dangling Reference stubs', () => {
+    const resolvedEntries: EntryParameters[] = [
+      {
+        type: 'Reference',
+        address: PROXY,
+        name: 'SharedProxy',
+        targetProject: 'shared',
+        targetType: 'Contract',
+      },
+      {
+        type: 'Contract',
+        address: PROXY,
+        name: 'SharedProxy',
+        proxyType: 'EIP1967 proxy',
+        values: {
+          $admin: EOA.toString(),
+          $adminProvenance: 'slot',
+          verifier: LEAF.toString(),
+          $bytecodeAddresses: [LEAF.toString()],
+          $proxyShellBytecodeAddresses: [],
+        },
+      },
+      {
+        type: 'Contract',
+        address: LEAF,
+        name: 'Verifier',
+        proxyType: 'immutable',
+        values: { $stateless: true, $bytecodeAddresses: [] },
+      },
+      {
+        type: 'EOA',
+        address: EOA,
+        receivedPermissions: [
+          { permission: 'upgrade', from: PROXY, role: 'admin' },
+        ],
+      },
+    ]
+    const perms = permMap([])
+    const auth = deriveContractAuthority(resolvedEntries, perms)
+    const ok = getContractMutability(resolvedEntries, {
+      authority: auth,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(ok.get(LEAF)?.verdict).toEqual('replaceable')
+
+    const withDangling: EntryParameters[] = [
+      ...resolvedEntries,
+      {
+        type: 'Reference',
+        address: MID,
+        name: 'UnloadedModule',
+        targetProject: 'missing',
+        targetType: 'Contract',
+      },
+    ]
+    const blocked = getContractMutability(withDangling, {
+      authority: auth,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(blocked.get(LEAF)?.verdict).toEqual('unknown')
+    expect(blocked.get(LEAF)?.reasons ?? []).toInclude(
+      'unmodeled reference UnloadedModule',
+    )
+  })
+
   it('marks a renounced burn-admin user-retirement proxy as immutable', () => {
     const entries: EntryParameters[] = [
       {

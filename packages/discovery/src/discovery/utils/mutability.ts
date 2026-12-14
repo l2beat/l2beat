@@ -147,16 +147,22 @@ function buildContext(
     list.push(reason)
   }
 
+  const resolvedAddresses = new Set<string>()
   for (const entry of entries) {
-    if (entry.type === 'Reference') {
-      addCoverageReason(
-        chainOf(entry.address.toLowerCase()),
-        `unmodeled reference ${entry.name ?? entry.address}`,
-      )
-      continue
+    if (entry.type === 'Reference') continue
+    resolvedAddresses.add(entry.address.toLowerCase())
+    if (entry.type === 'Contract') {
+      contracts.set(entry.address.toLowerCase(), entry)
     }
-    if (entry.type !== 'Contract') continue
-    contracts.set(entry.address.toLowerCase(), entry)
+  }
+
+  for (const entry of entries) {
+    if (entry.type !== 'Reference') continue
+    if (resolvedAddresses.has(entry.address.toLowerCase())) continue
+    addCoverageReason(
+      chainOf(entry.address.toLowerCase()),
+      `unmodeled reference ${entry.name ?? entry.address}`,
+    )
   }
 
   const authorityFresh =
