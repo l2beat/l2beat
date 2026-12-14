@@ -5780,7 +5780,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26430603 },
-  "permissionsConfigHash": "0xcf4ba7e2f697a716201f3cc0e613b9a85123c9237828d6e654432f61d0d43f36",
+  "permissionsConfigHash": "0x7e8736e91df119463b9e76cbd8c81b705a5304e6d187fc6929697a4f41b3c011",
   "permissions": {
     "eth:0x27a84740FdDed5B7D66d9bb6E5d1DEA6eb0C0129": {
       "directlyReceivedPermissions": [

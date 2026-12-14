@@ -22,7 +22,7 @@ export interface StructureOutput {
   usedBlockNumbers: Record<string, number>
 }
 
-export type AuthorityStatus = 'live' | 'dead' | 'unverified'
+export type AuthorityStatus = 'active' | 'none' | 'unverified'
 
 export interface AuthoritySummary {
   status: AuthorityStatus

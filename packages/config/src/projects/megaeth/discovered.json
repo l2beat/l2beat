@@ -2569,10 +2569,10 @@
     "risc0/RiscZeroVerifierRouter": "0xa11b86378f3fef09bf67f9307006c3858772d15e0c7661160a2425428ac75c3b"
   },
   "usedBlockNumbers": { "ethereum": 26492655 },
-  "permissionsConfigHash": "0x36883cc099907c332896fccfbee18cb056317aa066012abcc116fe29b9b0a031",
+  "permissionsConfigHash": "0x9528ff74d98fd343755fde0106d4c667420ba5488d34706b1ea692cf26a4c30d",
   "modelledAgainst": {
-    "shared-eigenda": "0x90e3056465411339172cb0deeba0348bcd058f0f5176b012bb3014b732ad92d4",
-    "shared-eigenlayer": "0xcf4ba7e2f697a716201f3cc0e613b9a85123c9237828d6e654432f61d0d43f36"
+    "shared-eigenda": "0x57e17ab440d5f16a409a2be8cbf0c6b921f492497c8a82f73d69afa30e13f993",
+    "shared-eigenlayer": "0x7e8736e91df119463b9e76cbd8c81b705a5304e6d187fc6929697a4f41b3c011"
   },
   "permissions": {
     "eth:0x002721B4790d97dC140a049936aA710152Ba92D5": {

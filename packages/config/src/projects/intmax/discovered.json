@@ -1702,7 +1702,7 @@
     "intmax/Withdrawal": "0x75b4c1362cc72d9da892fea60e4d80cb34235523f8074a5ba537671b9cd474c7"
   },
   "usedBlockNumbers": { "ethereum": 25796469, "scroll": 34702306 },
-  "permissionsConfigHash": "0x8acabf9795e11fbeb264cb9513721ce78aaa7bdc80e6cda7a32207de235de726",
+  "permissionsConfigHash": "0x38bdf805744ec13b0eac13723c5a8dc3ca58be8fbe76bef96c1fcc93f6b8e8af",
   "permissions": {
     "eth:0x11D58231A79D866674EaAa043Fdaeae9A3dF4c0E": {
       "directlyReceivedPermissions": [

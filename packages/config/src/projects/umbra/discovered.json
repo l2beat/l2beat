@@ -258,7 +258,7 @@
     "umbra/UmbraBatchSend": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 26598202 },
-  "permissionsConfigHash": "0x67543c74f8ca6fd8554178c6c1c1ebdc60fe2bff152d50ee286e55dd19726720",
+  "permissionsConfigHash": "0xa185ba84357b935b1246052f852353c368f7903bd3f11d00c436d47b38041836",
   "permissions": {
     "eth:0x5777Aa6F437399Af6cef2Fce0BE8D4B4eD7C7232": {
       "receivedPermissions": [

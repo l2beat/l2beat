@@ -2388,7 +2388,7 @@
     "hinkal/VerifierEVM": "0x7a3bc198c665275072df6783fc87111b9a228c8167367b8c884bd7f72acc0170"
   },
   "usedBlockNumbers": { "ethereum": 26598198 },
-  "permissionsConfigHash": "0xf313bd2a5c4cd335d8412312ad3e1574173ffa5a484ac227fc905da2b2f22d11",
+  "permissionsConfigHash": "0xe4567495ce830c41a0a5c29168b9866d85e705af70ed2e9670391b9267bca8ac",
   "permissions": {
     "eth:0x0c612040C6b4F8E560c68156D27AA12F7f76923c": {
       "receivedPermissions": [

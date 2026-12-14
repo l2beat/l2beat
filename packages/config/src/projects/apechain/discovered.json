@@ -1816,7 +1816,7 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 529270381 },
-  "permissionsConfigHash": "0x26506d84454714499fecd28126581c7b489121f8e3e0009055e7a29994abe590",
+  "permissionsConfigHash": "0x552cdd06d4b0fabec97da755b01324c98791155ebf7551f819fcc441aebe9e21",
   "permissions": {
     "arb1:0x1E5f8ff72895aEa53DD62b590dA51E92dC75b507": {
       "directlyReceivedPermissions": [

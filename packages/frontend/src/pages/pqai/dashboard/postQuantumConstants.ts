@@ -82,7 +82,7 @@ export const POST_QUANTUM_KIND_TOOLTIPS: Record<PostQuantumActionKind, string> =
     unknown:
       'Insufficient dependency or authority coverage in discovery to prove whether replacement needs user migration or only a protocol upgrade.',
     protocolUpgrade:
-      'Proven upgradeable in place or replaceable through an upstream contract swap by a live authority, without requiring users to move funds.',
+      'Proven upgradeable in place or replaceable through an upstream contract swap by an active authority, without requiring users to move funds.',
     signerMigration:
       'Permissioned Gnosis Safes, custom multisigs, and direct externally owned accounts holding project permissions. Migrating them changes who signs rather than moving user funds.',
   }

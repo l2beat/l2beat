@@ -381,7 +381,7 @@ describe('discovery config.jsonc', () => {
         `${file} hardcodes address(es): ${hardcoded.join(', ')}. Reference discovered fields instead.`,
       )
       const internal = content.match(
-        /\b(canActLive|canActPotentially|liveReaches)\s*\(/g,
+        /\b(canAct|canActPotentially|activeReaches)\s*\(/g,
       )
       assert(
         internal === null,

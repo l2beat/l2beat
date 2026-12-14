@@ -258,7 +258,7 @@ function classifyEdges(
       // (and the library is not hardcoded inside the immutable proxy shell).
       if (field === '$libraries') {
         for (const t of targets) {
-          if (callerStatus === 'live' && shellBytecodeAddrSet.has(t)) {
+          if (callerStatus === 'active' && shellBytecodeAddrSet.has(t)) {
             pushEdge({
               from: key,
               to: t,
@@ -271,17 +271,17 @@ function classifyEdges(
               from: key,
               to: t,
               field,
-              kind: callerStatus === 'live' ? 'proven_cut' : 'proven_fixed',
+              kind: callerStatus === 'active' ? 'proven_cut' : 'proven_fixed',
             })
           }
         }
         continue
       }
 
-      // Live-upgradeable callers can replace any implementation-level dependency via upgrade.
+      // Active-upgradeable callers can replace any implementation-level dependency via upgrade.
       // Targets embedded directly in the immutable proxy shell cannot be removed by an
       // implementation upgrade, so they remain uncertain.
-      if (callerStatus === 'live') {
+      if (callerStatus === 'active') {
         for (const t of targets) {
           if (shellBytecodeAddrSet.has(t)) {
             pushEdge({
@@ -322,9 +322,9 @@ function classifyEdges(
       const fieldAuth = authorityFresh ? callerAuth?.fields?.[field] : undefined
       const status = fieldAuth?.status ?? 'unverified'
       const edgeKind =
-        status === 'live'
+        status === 'active'
           ? 'proven_cut'
-          : status === 'dead'
+          : status === 'none'
             ? 'proven_fixed'
             : 'uncertain_edge'
       const reason =
@@ -347,9 +347,9 @@ function classifyEdges(
     // Conservative bytecode literal check: any in-graph contract address embedded
     // in bytecode (or proxy shell bytecode) that no declared field explained becomes
     // an uncertain inbound edge so Pass 2 cannot emit a false green.
-    // Non-live proxies must check BOTH implementation and shell bytecode literals.
+    // Non-active proxies must check BOTH implementation and shell bytecode literals.
     const literalSources: [Set<string>, string][] =
-      callerStatus === 'live'
+      callerStatus === 'active'
         ? [[shellBytecodeAddrSet, '$proxyShellBytecodeAddresses']]
         : [
             [bytecodeAddrSet, '$bytecodeAddresses'],
@@ -395,7 +395,7 @@ function solvePass1MustBlock(
   for (const [key, entry] of contracts) {
     if (
       retirementByKey.get(key)?.kind === 'user' &&
-      generalUpgradeStatus.get(key) === 'dead'
+      generalUpgradeStatus.get(key) === 'none'
     ) {
       blockedBy.set(key, new Set([entry.address]))
       queue.push(key)
@@ -406,8 +406,8 @@ function solvePass1MustBlock(
     const currentBlockers = blockedBy.get(current)
     if (!currentBlockers) continue
     for (const edge of outFixed.get(current) ?? []) {
-      // Only traverse through vertices whose general upgrade is proven dead (no false reds)
-      if (generalUpgradeStatus.get(edge.to) !== 'dead') continue
+      // Only traverse through vertices whose general upgrade is proven none (no false reds)
+      if (generalUpgradeStatus.get(edge.to) !== 'none') continue
       let targetBlockers = blockedBy.get(edge.to)
       const before = targetBlockers?.size ?? 0
       if (!targetBlockers) {
@@ -464,9 +464,9 @@ function solvePass2Replaceable(
   const replacedViaByKey = new Map<string, ReplacementStep[]>()
   const worklist: string[] = []
 
-  // Base case: live-upgradeable contracts seed R
+  // Base case: active-upgradeable contracts seed R
   for (const [key] of contracts) {
-    if (generalUpgradeStatus.get(key) === 'live') {
+    if (generalUpgradeStatus.get(key) === 'active') {
       replaceable.add(key)
       worklist.push(key)
     }
@@ -512,7 +512,7 @@ function solvePass2Replaceable(
         const parentSteps = replacedViaByKey.get(edge.from)
         if (parentSteps && parentSteps.length > 0) {
           steps.push(...parentSteps)
-        } else if (generalUpgradeStatus.get(edge.from) === 'live') {
+        } else if (generalUpgradeStatus.get(edge.from) === 'active') {
           steps.push({
             via: fromEntry.address,
             field: edge.field,
@@ -589,7 +589,7 @@ export function getContractMutability(
   const results = new Map<ChainSpecificAddress, ContractMutabilityOutput>()
   for (const [key, entry] of ctx.contracts) {
     const upgStatus = ctx.generalUpgradeStatus.get(key) ?? 'unverified'
-    if (upgStatus === 'live') {
+    if (upgStatus === 'active') {
       const actors = ctx.generalUpgradeSummary.get(key)?.actors
       results.set(entry.address, {
         verdict: 'upgradeable',

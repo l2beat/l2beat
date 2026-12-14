@@ -4031,9 +4031,9 @@
     "shared-zk-stack/ValidiumL1DAValidator": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26499017 },
-  "permissionsConfigHash": "0xb5125332fdb47a00b1ebb373a073386b21576e2158bf9477d43c5abba36eb328",
+  "permissionsConfigHash": "0x36664c04479eaad0b452aff9d3876adb4dc517e0fdace966ccb436f7c630603a",
   "modelledAgainst": {
-    "shared-zk-stack": "0xeecb5f3211c96eb7205d85bcfe6bb6143801563a557470525b95fa8b717c91e5"
+    "shared-zk-stack": "0x9e1546b99ccbea40d98c17fdd7a35ed202aeb865e35df5d7bae44eb8470639cb"
   },
   "permissions": {
     "eth:0x0516f36192d16D8EaeEED4a541810f50218E97f4": {

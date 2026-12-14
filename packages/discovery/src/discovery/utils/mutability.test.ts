@@ -269,14 +269,14 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'SP1Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'none' } },
           [B]: {
-            generalUpgrade: { status: 'dead' },
+            generalUpgrade: { status: 'none' },
             fields: {
-              activeVerifiers: { status: 'dead' },
+              activeVerifiers: { status: 'none' },
             },
           },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
@@ -299,17 +299,17 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'SP1Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
           [B]: {
-            generalUpgrade: { status: 'dead' },
+            generalUpgrade: { status: 'none' },
             fields: {
               activeVerifiers: {
-                status: 'live',
+                status: 'active',
                 actors: [D],
               },
             },
           },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
@@ -326,9 +326,9 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'PreimageOracle', {}),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
-          [B]: { generalUpgrade: { status: 'dead' } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
+          [B]: { generalUpgrade: { status: 'none' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([[B.toLowerCase(), makePerm({ oracle: 'fixed' })]]),
         colors: new Map([
@@ -347,13 +347,13 @@ describe(getContractMutability.name, () => {
         ],
         authority: {
           [A]: {
-            generalUpgrade: { status: 'dead' },
+            generalUpgrade: { status: 'none' },
             fields: {
-              verifier: { status: 'live', actors: [D] },
+              verifier: { status: 'active', actors: [D] },
             },
           },
-          [B]: { generalUpgrade: { status: 'dead' } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [B]: { generalUpgrade: { status: 'none' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([[A.toLowerCase(), makePerm({ verifier: 'owner' })]]),
         target: C,
@@ -372,9 +372,9 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'dead' } },
-          [B]: { generalUpgrade: { status: 'live', actors: [D] } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'none' } },
+          [B]: { generalUpgrade: { status: 'active', actors: [D] } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([
           [
@@ -397,8 +397,8 @@ describe(getContractMutability.name, () => {
           makeContract(B, 'Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'dead' } },
-          [B]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'none' } },
+          [B]: { generalUpgrade: { status: 'none' } },
         },
         colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: B,
@@ -417,9 +417,9 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'none' } },
           [B]: { generalUpgrade: { status: 'unverified' } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ helper: 'fixed' })],
@@ -444,8 +444,8 @@ describe(getContractMutability.name, () => {
           makeContract(B, 'ShellVerifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
-          [B]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
+          [B]: { generalUpgrade: { status: 'none' } },
         },
         target: B,
         expectedVerdict: 'unknown',
@@ -468,9 +468,9 @@ describe(getContractMutability.name, () => {
           makeContract(C, 'Verifier', { $stateless: true }),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
           [B]: { generalUpgrade: { status: 'unverified' } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         target: C,
         expectedVerdict: 'unknown',
@@ -484,7 +484,7 @@ describe(getContractMutability.name, () => {
         name: 'Stale authority cluster forces all contracts to unknown',
         entries: [makeContract(A, 'Bridge', {})],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
         },
         authorityFresh: false,
         target: A,
@@ -506,9 +506,9 @@ describe(getContractMutability.name, () => {
           ),
         ],
         authority: {
-          [A]: { generalUpgrade: { status: 'live', actors: [D] } },
-          [B]: { generalUpgrade: { status: 'dead' } },
-          [C]: { generalUpgrade: { status: 'dead' } },
+          [A]: { generalUpgrade: { status: 'active', actors: [D] } },
+          [B]: { generalUpgrade: { status: 'none' } },
+          [C]: { generalUpgrade: { status: 'none' } },
         },
         target: B,
         expectedVerdict: 'unknown',
@@ -737,7 +737,7 @@ describe('Clingo authority & mutability integration', () => {
       )
       // Scoped upgrade does not grant general bytecode upgrade (status is dead)
       expect(out.authority?.[scopedTarget]?.generalUpgrade?.status).toEqual(
-        'dead',
+        'none',
       )
       // Missing controller field -> unverified (never falsely dead)
       expect(out.authority?.[brokenRouter]?.fields?.verifier?.status).toEqual(
@@ -752,7 +752,9 @@ describe('Clingo authority & mutability integration', () => {
         out.authority?.[missingAdminWithBurnOwnerProxy]?.generalUpgrade?.status,
       ).toEqual('unverified')
       // Hyphenated chain ID (arb-nova) normalizes properly and resolves live
-      expect(out.authority?.[novaProxy]?.generalUpgrade?.status).toEqual('live')
+      expect(out.authority?.[novaProxy]?.generalUpgrade?.status).toEqual(
+        'active',
+      )
       // Mutability computed directly during modelPermissions
       expect(out.mutability?.[verifier]?.verdict).toEqual('unknown')
 
@@ -926,7 +928,9 @@ describe('Clingo authority & mutability integration', () => {
         { debug: false },
       )
 
-      expect(out.authority?.[liveProxy]?.generalUpgrade?.status).toEqual('live')
+      expect(out.authority?.[liveProxy]?.generalUpgrade?.status).toEqual(
+        'active',
+      )
       expect(out.authority?.[mismatchedProxy]?.generalUpgrade?.status).toEqual(
         'unverified',
       )
@@ -954,7 +958,7 @@ describe('Clingo authority & mutability integration', () => {
     const cleanRes = getContractMutability(
       [makeContract(bridge, 'Bridge', { $bytecodeAddresses: [] })],
       {
-        authority: { [bridge]: { generalUpgrade: { status: 'dead' } } },
+        authority: { [bridge]: { generalUpgrade: { status: 'none' } } },
         authorityFresh: true,
         permissionsByAddress: new Map(),
         colorByAddress: new Map([
@@ -977,8 +981,8 @@ describe('Clingo authority & mutability integration', () => {
       ],
       {
         authority: {
-          [bridge]: { generalUpgrade: { status: 'dead' } },
-          [caller]: { generalUpgrade: { status: 'dead' } },
+          [bridge]: { generalUpgrade: { status: 'none' } },
+          [caller]: { generalUpgrade: { status: 'none' } },
         },
         authorityFresh: true,
         permissionsByAddress: new Map([
@@ -1005,8 +1009,8 @@ describe('Clingo authority & mutability integration', () => {
       ],
       {
         authority: {
-          [bridge]: { generalUpgrade: { status: 'dead' } },
-          [caller]: { generalUpgrade: { status: 'dead' } },
+          [bridge]: { generalUpgrade: { status: 'none' } },
+          [caller]: { generalUpgrade: { status: 'none' } },
         },
         authorityFresh: true,
         permissionsByAddress: new Map(),
@@ -1028,7 +1032,7 @@ describe('Clingo authority & mutability integration', () => {
         ),
       ],
       {
-        authority: { [bridge]: { generalUpgrade: { status: 'dead' } } },
+        authority: { [bridge]: { generalUpgrade: { status: 'none' } } },
         authorityFresh: true,
         permissionsByAddress: new Map(),
         colorByAddress: new Map([
@@ -1121,7 +1125,9 @@ describe('Clingo authority & mutability integration', () => {
       )
 
       // Both admin and registry owner live + EIP1967 proxy -> live with both actors
-      expect(out.authority?.[liveVault]?.generalUpgrade?.status).toEqual('live')
+      expect(out.authority?.[liveVault]?.generalUpgrade?.status).toEqual(
+        'active',
+      )
       expect(
         out.authority?.[liveVault]?.generalUpgrade?.actors?.sort(),
       ).toEqual([eoaAdmin, eoaDao].sort())
@@ -1131,7 +1137,7 @@ describe('Clingo authority & mutability integration', () => {
       )
       // EIP-1167 clone -> eip1967Proxy does not hold -> dead (no false green)
       expect(out.authority?.[cloneVault]?.generalUpgrade?.status).toEqual(
-        'dead',
+        'none',
       )
     } finally {
       cleanup()

@@ -2236,7 +2236,7 @@
     "phylax/StateOracle_singleDAVerifier": "0xc2880dacf692aac8cb84761ab851f88c15ae036fb9d4b0c79af0a93d3f42d969"
   },
   "usedBlockNumbers": { "ethereum": 26537960 },
-  "permissionsConfigHash": "0x20824690fadaa9714c56e20e65ed1c0bba48b7febb9e4aa6cc9dc218887b5dcd",
+  "permissionsConfigHash": "0x4eec7c4f59a775baf27d383f4f0232bbd28c5857bb2fec66595d68b46d750db0",
   "permissions": {
     "eth:0x003C71246D92fae09ae3F3CAeFF234c8B8242F2E": {
       "directlyReceivedPermissions": [

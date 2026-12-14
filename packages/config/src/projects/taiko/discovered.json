@@ -6511,9 +6511,9 @@
     "taiko/ZkRequiredVerifier": "0x215cf223af5b47bf8dab2909a0722a0465a0fc6dc7d60fffd22c4ec5e9018c67"
   },
   "usedBlockNumbers": { "ethereum": 26549912, "taiko": 14830145 },
-  "permissionsConfigHash": "0x39946de1902e86977e3eda70392eefc71ddad4f8524f63514b31d6f7c2c69e24",
+  "permissionsConfigHash": "0x0ef673a02fbd19e732592c0ed766e4211ec1b4c96310b7cf605266bd5506ae77",
   "modelledAgainst": {
-    "shared-sp1": "0xd28789457eff96f05b98b56d01860270751218beeefce7bb1587093c3a33fad0"
+    "shared-sp1": "0xa70028c83d3772a99be3a47d0289c7ee38ec2445b66669052454b69e43168309"
   },
   "permissions": {
     "eth:0x0F95E6968EC1B28c794CF1aD99609431de5179c2": {

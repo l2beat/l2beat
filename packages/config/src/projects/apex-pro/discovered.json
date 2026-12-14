@@ -1283,9 +1283,9 @@
     "starkex/StarkPerpetual": "0x2c320b80005728ab66e5a80a93fb2a160ce7cd11e884bbe1e399562c8b0c52d6"
   },
   "usedBlockNumbers": { "ethereum": 24170019 },
-  "permissionsConfigHash": "0xa8bccde044095e87c3fba55c76f3fc61ba44b75984d147e85fbac7aed9cfac96",
+  "permissionsConfigHash": "0xb8b2cd404343d7d5df2247c29a94d22a0b63a1b43207a6546135440942e67fc2",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0xcefadcc75ba3cad2710c8b188dcb87dd090c205c29ea5963120001ca5dc07b09"
+    "shared-sharp-verifier": "0xfe0927e0b770ab385886dcc0395a72f74f963c921ce94c23a5c93f5253b7e996"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

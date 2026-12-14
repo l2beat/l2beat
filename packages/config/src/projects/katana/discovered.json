@@ -7044,9 +7044,9 @@
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
   "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
-  "permissionsConfigHash": "0x0966e8e8d0a4b69fa1f93d7b1b2e70dc9d38ae3963581abd4f7efa9591e7e150",
+  "permissionsConfigHash": "0xece1143815f4377238464e43880c036209cc5345c531ba72f4598fe593ba6411",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0x55aab1d2b50325386a1133eb8d958d2af656171df8aa3e4f651fb94445b54f34"
+    "shared-polygon-cdk": "0x3ca8de48a72c19b202b765a596761d0298c50fc3a6916a886a88e38878d7ea21"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

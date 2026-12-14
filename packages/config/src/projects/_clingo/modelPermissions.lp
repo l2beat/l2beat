@@ -75,7 +75,7 @@ eoaWithUpgradePermissions(Eoa) :-
 % BEGIN: Internal 3-valued executable authority layer (leaves public permissions untouched)
 
 #defined burnAddress/1.
-#defined eoaProvenLive/1.
+#defined eoaActive/1.
 #defined l2Alias/1.
 #defined canOriginate/1.
 #defined safeGuard/2.
@@ -98,42 +98,42 @@ nonMemberAct(Receiver, Giver, Cond) :-
   defaultedPermissionCondition(Receiver, "act", Giver, _, _, Role, Cond),
   Role != "member".
 
-% Positive fixpoint 1: proven-live executable authority + originating actor attribution (single fixpoint)
-liveReaches(X, X) :- eoaProvenLive(X).
-liveReaches(X, X) :- canOriginate(X).
+% Positive fixpoint 1: proven-active executable authority + originating actor attribution (single fixpoint)
+activeReaches(X, X) :- eoaActive(X).
+activeReaches(X, X) :- canOriginate(X).
 
-liveReaches(S, S) :-
+activeReaches(S, S) :-
   msig(S, T),
   T > 0,
   not safeGuardUnverified(S),
-  #count { M : member(S, M), canActLive(M) } >= T.
+  #count { M : member(S, M), canAct(M) } >= T.
 
-liveReaches(A, G) :-
+activeReaches(A, G) :-
   nonMemberAct(R, G, nil),
   not safeModuleGuardUnverified(G),
-  liveReaches(A, R).
+  activeReaches(A, R).
 
 % Unconditional general bytecode upgrade authority over a proxy lets the
 % upgrader execute arbitrary calls as that proxy (e.g. a proxy-admin proxy).
-liveReaches(A, X) :-
+activeReaches(A, X) :-
   proxyGeneralUpgrade(R, X, nil),
-  liveReaches(A, R).
+  activeReaches(A, R).
 
-liveReaches(A, X) :-
+activeReaches(A, X) :-
   proxyGeneralUpgradePair(R1, R2, X),
-  canActLive(R1),
-  canActLive(R2),
-  liveReaches(A, R1).
-liveReaches(A, X) :-
+  canAct(R1),
+  canAct(R2),
+  activeReaches(A, R1).
+activeReaches(A, X) :-
   proxyGeneralUpgradePair(R1, R2, X),
-  canActLive(R1),
-  canActLive(R2),
-  liveReaches(A, R2).
+  canAct(R1),
+  canAct(R2),
+  activeReaches(A, R2).
 
-canActLive(X) :- liveReaches(_, X).
+canAct(X) :- activeReaches(_, X).
 
-% Positive fixpoint 2: potentially live or unverified executable authority
-canActPotentially(X) :- canActLive(X).
+% Positive fixpoint 2: potentially active or unverified executable authority
+canActPotentially(X) :- canAct(X).
 canActPotentially(X) :- l2Alias(X).
 canActPotentially(X) :- unverifiedGeneralUpgrade(X).
 canActPotentially(X) :- safeGuardUnverified(X).
@@ -164,17 +164,17 @@ canActPotentially(X) :-
   canActPotentially(R2).
 
 % Final 3-valued general upgrade status per contract
-genUpgradeLive(Target, R) :-
+genUpgradeActive(Target, R) :-
   proxyGeneralUpgrade(R, Target, nil),
-  canActLive(R).
-genUpgradeLive(Target, R1) :-
+  canAct(R).
+genUpgradeActive(Target, R1) :-
   proxyGeneralUpgradePair(R1, R2, Target),
-  canActLive(R1),
-  canActLive(R2).
-genUpgradeLive(Target, R2) :-
+  canAct(R1),
+  canAct(R2).
+genUpgradeActive(Target, R2) :-
   proxyGeneralUpgradePair(R1, R2, Target),
-  canActLive(R1),
-  canActLive(R2).
+  canAct(R1),
+  canAct(R2).
 
 genUpgradePotential(Target) :-
   proxyGeneralUpgrade(R, Target, _),
@@ -186,18 +186,18 @@ genUpgradePotential(Target) :-
 genUpgradePotential(Target) :-
   unverifiedGeneralUpgrade(Target).
 
-generalUpgradeStatus(Target, live) :- genUpgradeLive(Target, _).
-generalUpgradeStatus(Target, unverified) :- genUpgradePotential(Target), not genUpgradeLive(Target, _).
-generalUpgradeStatus(Target, dead) :- addressType(Target, contract), not genUpgradePotential(Target).
+generalUpgradeStatus(Target, active) :- genUpgradeActive(Target, _).
+generalUpgradeStatus(Target, unverified) :- genUpgradePotential(Target), not genUpgradeActive(Target, _).
+generalUpgradeStatus(Target, none) :- addressType(Target, contract), not genUpgradePotential(Target).
 
 generalUpgradeActor(Target, Actor) :-
-  genUpgradeLive(Target, R),
-  liveReaches(Actor, R).
+  genUpgradeActive(Target, R),
+  activeReaches(Actor, R).
 
 % Final 3-valued field replacement authority per (Target, Field)
-fieldAuthLive(Target, Field, R) :-
+fieldAuthActive(Target, Field, R) :-
   fieldControl(R, Target, Field, nil),
-  canActLive(R).
+  canAct(R).
 
 fieldAuthPotential(Target, Field) :-
   fieldControl(R, Target, Field, _),
@@ -205,18 +205,18 @@ fieldAuthPotential(Target, Field) :-
 fieldAuthPotential(Target, Field) :-
   fieldControlUnresolved(Target, Field).
 
-fieldAuthorityStatus(Target, Field, live) :-
-  fieldAuthLive(Target, Field, _).
+fieldAuthorityStatus(Target, Field, active) :-
+  fieldAuthActive(Target, Field, _).
 fieldAuthorityStatus(Target, Field, unverified) :-
   fieldAuthPotential(Target, Field),
-  not fieldAuthLive(Target, Field, _).
-fieldAuthorityStatus(Target, Field, dead) :-
+  not fieldAuthActive(Target, Field, _).
+fieldAuthorityStatus(Target, Field, none) :-
   declaredFieldControl(Target, Field),
   not fieldAuthPotential(Target, Field).
 
 fieldAuthorityActor(Target, Field, Actor) :-
-  fieldAuthLive(Target, Field, R),
-  liveReaches(Actor, R).
+  fieldAuthActive(Target, Field, R),
+  activeReaches(Actor, R).
 
 % END: Internal authority layer
 % ------------------------------------------------------------------------------------------------

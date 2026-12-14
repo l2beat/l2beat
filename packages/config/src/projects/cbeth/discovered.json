@@ -381,7 +381,7 @@
     "shared-wrapped-tokens/ExchangeRateUpdater": "0x6c0385a2cde573ea7fa7d39dfb64644d8a553877f5abdaf55c2e0671bb5ac020"
   },
   "usedBlockNumbers": { "ethereum": 26233157 },
-  "permissionsConfigHash": "0x7791110dfd806f4b9b8ec5ae00a8409d8622fb7213b6b9e6e31fad35fb65156e",
+  "permissionsConfigHash": "0xf462c2f5d121132623763acb5c71d128925dc5b2a3d122d0aa96cb14f0ef6ffc",
   "permissions": {
     "eth:0x1812156465601d025A82e2eDC55175bd8D16Bbe6": {
       "receivedPermissions": [

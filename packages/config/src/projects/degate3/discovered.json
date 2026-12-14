@@ -653,7 +653,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 22796394 },
-  "permissionsConfigHash": "0x8d2bd5b83841c19cefa7ff4dda4114f912367b2fbc1d06ba468731edc8f10e04",
+  "permissionsConfigHash": "0x08b496c8b59b7bdd3a46fbd8eb90cb4050e0e6876eb9660bf50e17b41a3fe1cb",
   "permissions": {
     "eth:0x0D2eC0a5858730E7D49f5B4aE6f2C665e46c1d9d": {
       "receivedPermissions": [

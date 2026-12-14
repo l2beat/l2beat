@@ -679,7 +679,7 @@
     "wormhole/WormholeCore": "0xe9cd639e09731a38f64813812bd4d5dc25cd9844a52065c894c53cfa445f64da"
   },
   "usedBlockNumbers": { "ethereum": 25487847 },
-  "permissionsConfigHash": "0xa52977fcab7a2d6a2ff5b82b8deee1675e4a251becf894e188dc8647f1d4a1d1",
+  "permissionsConfigHash": "0xdbc098250578c9e548bcb3321eebe8c522a802b67d631d8db70804d5f4f14b0d",
   "permissions": {
     "eth:0x000aC0076727b35FBea2dAc28fEE5cCB0fEA768e": {
       "receivedPermissions": [

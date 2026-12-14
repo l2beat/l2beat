@@ -1272,7 +1272,7 @@
     "lighter/ZkLighterWithSpotQuoteAsset": "0x42d391212d98aa324723c3786b3559f6bd6cdaac8142294ab23776e35a0438a4"
   },
   "usedBlockNumbers": { "robinhood": 134843160 },
-  "permissionsConfigHash": "0xf3b8c3f5bac72bca9704e99eeb0cf89df2aeb657d49e61777b070fb3b2084cd7",
+  "permissionsConfigHash": "0x2aa7490488d71d28c01cd8bdb493072a302677558ed353fdd5c8ed78031ab291",
   "permissions": {
     "robinhood:0x114E0f5a71D169DdfBAef41160A0Ac789f7015cA": {
       "receivedPermissions": [

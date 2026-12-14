@@ -183,7 +183,7 @@ function appendInternalAuthorityFacts(
     if (isAlias(entry.address, allAddresses)) {
       pushUnique(`l2Alias(${selfId}).`)
     } else {
-      pushUnique(`eoaProvenLive(${selfId}).`)
+      pushUnique(`eoaActive(${selfId}).`)
     }
   }
 

@@ -2254,7 +2254,7 @@
     "privacy-pools/WithdrawalVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26598200 },
-  "permissionsConfigHash": "0xfbecbe0f75382043dc71d8f9a95adf645683fae53675bfe3e5c4c0aceb5c4e36",
+  "permissionsConfigHash": "0xb451d1d53108e849db1388d85d2278c42174340f3f7a90edb4ef359139f88925",
   "permissions": {
     "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187": {
       "receivedPermissions": [

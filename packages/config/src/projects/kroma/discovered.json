@@ -1991,9 +1991,9 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 22924020 },
-  "permissionsConfigHash": "0x906b0a8264d50e6acd89679eb6994d5f84cdda6596db9a4e958fcda9dfafa9ba",
+  "permissionsConfigHash": "0xccd5aa3da7be1547b21274ee45f068bf24688bda8fc572192751948bf26ec7a5",
   "modelledAgainst": {
-    "shared-sp1": "0xd28789457eff96f05b98b56d01860270751218beeefce7bb1587093c3a33fad0"
+    "shared-sp1": "0xa70028c83d3772a99be3a47d0289c7ee38ec2445b66669052454b69e43168309"
   },
   "permissions": {
     "eth:0x16876e5c608cec36968517A9Eb345269D308D94a": {

@@ -1002,7 +1002,7 @@
     "uniswapv4/V4FeePolicy": "0xebe90526446ca427a224bf116b8d21f9fde112f11d851b5b1392a07d35616e52"
   },
   "usedBlockNumbers": { "ethereum": 25846806 },
-  "permissionsConfigHash": "0xba9688de8e93fc8eca9ec7fb76504810521b3492c79e6a4c12fe212fae7fdcfd",
+  "permissionsConfigHash": "0x96b014982de483e27f9e458b0f4e64689d44b568fee9c398e1074219fc809da8",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [

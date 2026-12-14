@@ -1958,7 +1958,7 @@
     "succinct/SP1Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26538050 },
-  "permissionsConfigHash": "0xdb2f247722ce41c0c1468a45908fdb527caabd18c7740a533eef936687cdf62b",
+  "permissionsConfigHash": "0x0e614079a650800e07c84cdf0629b1b4e40fd26c7d0e00b473b23282555cae7e",
   "permissions": {
     "eth:0x2bf43034b9559643e986A2fE3cE015a18247b904": {
       "receivedPermissions": [
