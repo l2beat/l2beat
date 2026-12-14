@@ -3,7 +3,7 @@
   "project": "aztecnetwork",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
+    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
   },
   "reports": {
     "consensys-diligence-aztec-protocol-2019-04-08": {
@@ -6510,6 +6510,13 @@
       "date": "2026-01-22",
       "document": "aztecnetwork/reports/cantina-aztec-staker-implementation-and-tge-payload-2026-01.pdf"
     },
+    "certora-safe-1-3-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account v1.3.0 Security Assessment",
+      "auditor": "Certora",
+      "date": "2026-07-29",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Certora.pdf"
+    },
     "codehawks-zksync-era-2024-10": {
       "collections": ["zksync2"],
       "title": "ZKsync Era CodeHawks Competitive Audit Report",
@@ -6601,12 +6608,40 @@
       "date": "2026-04-06",
       "document": "aztecnetwork/reports/Cyfrin - Barretenberg Logic.pdf"
     },
+    "g0-safe-1-3-0-final": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe 1.3.0 (Final)",
+      "auditor": "G0 Group",
+      "date": "2021-05-01",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_3_0_Final.pdf"
+    },
+    "g0-safe-1-3-0-initial": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe 1.3.0 (Initial)",
+      "auditor": "G0 Group",
+      "date": "2021-04-01",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_3_0_Initial.pdf"
+    },
     "konnov-pani-governance-formal-verification-2025-09-15": {
       "collections": ["aztecnetwork"],
       "title": "Formal Verification Report: Aztec Governance Contracts",
       "auditor": "Igor Konnov, Thomas Pani (blltprf.xyz / konnov.phd)",
       "date": "2025-09-15",
       "document": "aztecnetwork/reports/Igor Konnov, Thomas Pani - Governance Formal Verification.pdf"
+    },
+    "mixbytes-lido-lend-easy-track-factories-2026-11": {
+      "collections": ["lido"],
+      "title": "Lido Lend Easy Track Factories Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2026-11-16",
+      "document": "lido/reports/mixbytes-lido-lend-easy-track-factories-2026-11.pdf"
+    },
+    "nethermind-safe-1-3-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account v1.3.0 Security Review",
+      "auditor": "Nethermind Security",
+      "date": "2026-08-17",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Nethermind.pdf"
     },
     "sentnl-barretenberg-fuzzing-2022-03-26": {
       "collections": ["aztecnetwork"],
@@ -6692,6 +6727,19 @@
       "date": "2022-08-10",
       "document": "aztecnetwork/reports/Solidified - Aztec Subsidy Contract.pdf"
     },
+    "statemind-lido-insurance-fund-2022-09": {
+      "collections": ["lido"],
+      "title": "Insurance Fund",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-insurance-fund-2022-09.pdf"
+    },
+    "trailofbits-governance-token-bridge-2023-06": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Governance Security Assessment (governance and token bridge, 2022)",
+      "auditor": "Trail of Bits",
+      "date": "2023-01-06",
+      "document": "arbitrum/reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.pdf"
+    },
     "veridise-barretenberg-bigfield-2025-09-18": {
       "collections": ["aztecnetwork"],
       "title": "Veridise Auditing Report: Barretenberg Bigfield",
@@ -6724,9 +6772,12 @@
   "collections": {
     "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
     "base": { "name": "Base Chain", "kind": "project" },
-    "zksync2": { "name": "ZKsync Era", "kind": "project" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
-    "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" }
+    "safe": { "name": "Safe", "kind": "project" },
+    "zksync2": { "name": "ZKsync Era", "kind": "project" },
+    "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
+    "lido": { "name": "Lido", "kind": "project" },
+    "arbitrum": { "name": "Arbitrum One", "kind": "project" }
   },
   "auditedFiles": {
     "00d94d8d27e9": {
@@ -6741,6 +6792,12 @@
       "path": "l1-contracts/src/core/libraries/DataStructures.sol",
       "blob": "26c92be95b8083ed79d84a0ee956bc5cc6ddce39",
       "upstream": true
+    },
+    "01c9c086491b": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/IERC165.sol",
+      "blob": "01c9c086491b6cbff41f52f7a56a9bcfb8d98f8b"
     },
     "0249cf39256c": {
       "repository": "AztecProtocol/aztec-packages",
@@ -9790,6 +9847,29 @@
         "status": "identical",
         "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      },
+      "relaxed": {
+        "name": "IERC165",
+        "kind": "interface",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "codehawks-zksync-era-2024-10",
+          "contracts__audits__2023-10-v5.0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "nethermind-safe-1-3-0",
+          "statemind-lido-insurance-fund-2022-09",
+          "trailofbits-governance-token-bridge-2023-06"
+        ],
+        "impliedBy": [
+          "codehawks-zksync-era-2024-10",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "statemind-lido-insurance-fund-2022-09"
+        ]
       }
     },
     "ba18d750e681": {

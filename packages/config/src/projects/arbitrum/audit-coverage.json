@@ -3,21 +3,28 @@
   "project": "arbitrum",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
+    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
   },
-  "discoveredAt": 1793982728,
+  "discoveredAt": 1796161680,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "arbitrum": { "name": "Arbitrum One", "kind": "project" },
     "celo": { "name": "Celo", "kind": "project" },
-    "compound": { "name": "Compound", "kind": "project" },
+    "lido": { "name": "Lido", "kind": "project" },
     "mantle": { "name": "Mantle", "kind": "project" },
     "safe": { "name": "Safe", "kind": "project" },
     "starknet": { "name": "Starknet", "kind": "project" },
     "zksync2": { "name": "ZKsync Era", "kind": "project" }
   },
   "reports": {
+    "ackee-lido-steth-on-optimism-2024-06": {
+      "collections": ["lido"],
+      "title": "Lido: stETH on Optimism Audit Summary",
+      "auditor": "Ackee Blockchain",
+      "date": "2024-06-18",
+      "document": "lido/reports/ackee-lido-steth-on-optimism-2024-06.pdf"
+    },
     "ackee-safe-1-4-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Contracts 1.4.0 Security Review",
@@ -31,6 +38,19 @@
       "auditor": "Ackee Blockchain Security",
       "date": "2025-05-28",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
+    },
+    "cantina-lido-zksync-bridge-2023-10": {
+      "collections": ["lido"],
+      "title": "zkSync Lido Bridge Security Review",
+      "auditor": "Cantina",
+      "date": "2023-10-19",
+      "document": "lido/reports/cantina-lido-zksync-bridge-2023-10.pdf"
+    },
+    "certora-lido-v3-2026-01": {
+      "collections": ["lido"],
+      "title": "Lido V3 Security Assessment Report",
+      "auditor": "Certora",
+      "document": "lido/reports/certora-lido-v3-2026-01.pdf"
     },
     "certora-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
@@ -253,6 +273,27 @@
       "date": "2020-05-04",
       "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_2_0.pdf"
     },
+    "mixbytes-lido-aave-steth-2022-02": {
+      "collections": ["lido"],
+      "title": "Lido Aave stETH Smart Contract Audit",
+      "auditor": "MixBytes",
+      "date": "2022-02-07",
+      "document": "lido/reports/mixbytes-lido-aave-steth-2022-02.pdf"
+    },
+    "mixbytes-lido-adi-2024-10": {
+      "collections": ["lido"],
+      "title": "Lido a.DI Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2024-10-14",
+      "document": "lido/reports/mixbytes-lido-adi-2024-10.pdf"
+    },
+    "mixbytes-lido-lend-easy-track-factories-2026-11": {
+      "collections": ["lido"],
+      "title": "Lido Lend Easy Track Factories Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2026-11-16",
+      "document": "lido/reports/mixbytes-lido-lend-easy-track-factories-2026-11.pdf"
+    },
     "nethermind-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.3.0 Security Review",
@@ -273,20 +314,6 @@
       "auditor": "Offbeat Security",
       "date": "2025-10-19",
       "document": "arbitrum/reports/2025_10_19_offbeat_security_governor_cancel_upgrade_review.pdf"
-    },
-    "openzeppelin-compound-mcd-dsr-integration-2020-02": {
-      "collections": ["compound"],
-      "title": "Compound Finance (MCD and DSR Integration Audit)",
-      "auditor": "OpenZeppelin",
-      "date": "2020-02-09",
-      "document": "compound/reports/openzeppelin-compound-mcd-dsr-integration-2020-02.html"
-    },
-    "openzeppelin-compound-timelock-2019-10": {
-      "collections": ["compound"],
-      "title": "Compound Finance - Timelock Audit",
-      "auditor": "OpenZeppelin",
-      "date": "2019-10-23",
-      "document": "compound/reports/OpenZeppelin - Compound Timelock Audit.html"
     },
     "openzeppelin-zksync-decentralized-governance-2024-04": {
       "collections": ["zksync2"],
@@ -323,19 +350,19 @@
       "date": "2026-05-15",
       "document": "zksync2/reports/2026_05-openzeppelin-zksync-v31-release-audit.pdf"
     },
-    "peckshield-starkex-v1-0-2020-02": {
-      "collections": ["starknet"],
-      "title": "PeckShield StarkEx v1.0 Smart Contract Audit",
-      "auditor": "PeckShield",
-      "date": "2020-02-26",
-      "document": "starknet/reports/2020_02-peckshield-starkex-v1.0-audit.pdf"
+    "oxorio-lido-governance-crosschain-bridges-2022-08": {
+      "collections": ["lido"],
+      "title": "Governance Crosschain Bridges Smart Contracts Security Audit Report",
+      "auditor": "Oxorio",
+      "date": "2022-08-15",
+      "document": "lido/reports/oxorio-lido-governance-crosschain-bridges-2022-08.pdf"
     },
-    "peckshield-starkex-v2-0-2020-10": {
-      "collections": ["starknet"],
-      "title": "PeckShield StarkEx V2 Smart Contract Audit",
-      "auditor": "PeckShield",
-      "date": "2020-10-26",
-      "document": "starknet/reports/2020_10-peckshield-starkex-v2.0-audit.pdf"
+    "oxorio-lido-l2-2022-07": {
+      "collections": ["lido"],
+      "title": "Lido L2 Smart Contracts Security Audit Report",
+      "auditor": "Oxorio",
+      "date": "2022-07-21",
+      "document": "lido/reports/oxorio-lido-l2-2022-07.pdf"
     },
     "peckshield-starkex-v3-0-2021-07": {
       "collections": ["starknet"],
@@ -343,13 +370,6 @@
       "auditor": "PeckShield",
       "date": "2021-07-02",
       "document": "starknet/reports/peckshield-starkware-starkex-v3.0-2021-07.pdf"
-    },
-    "peckshield-starkex-v4-0-2021-11": {
-      "collections": ["starknet"],
-      "title": "StarkEx v4.0 Smart Contract Audit",
-      "auditor": "PeckShield",
-      "date": "2021-11-08",
-      "document": "starknet/reports/peckshield-starkware-starkex-v4.0-2021-11.pdf"
     },
     "secure3-mantle-v1-contest-2023-07": {
       "collections": ["mantle"],
@@ -363,6 +383,18 @@
       "title": "Mantle L2 Rollup Security Assessment",
       "auditor": "Sigma Prime",
       "document": "mantle/reports/2023_07-sigmaprime-mantle-l2-rollup-security-assessment.pdf"
+    },
+    "statemind-lido-insurance-fund-2022-09": {
+      "collections": ["lido"],
+      "title": "Insurance Fund",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-insurance-fund-2022-09.pdf"
+    },
+    "statemind-lido-staking-router-v3-2026-07": {
+      "collections": ["lido"],
+      "title": "Lido Staking Router V3",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-staking-router-v3-2026-07.pdf"
     },
     "trail-of-bits-celo-l2-2024-12-19": {
       "collections": ["celo"],
@@ -401,7 +433,7 @@
     },
     "trailofbits-arbos-31-stylus-bold-prs-2024-07": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs ArbOS 31 Stylus and BoLD Pull Requests Review (June 2024)",
+      "title": "Offchain Labs ArbOS 31 Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2024-07-26",
       "document": "arbitrum/reports/2024-04-offchain-arbos-31-securityreview.pdf"
@@ -415,7 +447,7 @@
     },
     "trailofbits-arbos-50-and-51-2025-12": {
       "collections": ["arbitrum"],
-      "title": "Arbitrum ArbOS 50 and 51 Security Assessment Summary Report (2025)",
+      "title": "Offchain Labs Arbitrum ArbOS 50 and 51 (Fusaka) Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2025-12-01",
       "document": "arbitrum/reports/2025-12-offchain-arbos50-and-51-securityreview.pdf"
@@ -443,14 +475,14 @@
     },
     "trailofbits-bold-fixes-2024-12": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs BoLD Fixes Security Assessment Summary Report (December 2024)",
+      "title": "Offchain BoLD Fixes Summary Report (December 2024)",
       "auditor": "Trail of Bits",
       "date": "2024-12-26",
       "document": "arbitrum/reports/2024-12-offchain-boldfixes-securityreview.pdf"
     },
     "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs BOLD Challenge Protocol Updates Security Assessment Summary Report (April 2024)",
+      "title": "Offchain Labs BOLD and Delay Buffer Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2024-05-02",
       "document": "arbitrum/reports/2024-04-offchainbold-securityreview.pdf"
@@ -471,7 +503,7 @@
     },
     "trailofbits-custom-fee-token-2024-08": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs Custom Fee Token Security Assessment Summary Report (2023)",
+      "title": "Custom Fee Token Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2024-08-01",
       "document": "arbitrum/reports/2024-08-offchain-labs-custom-fee-token-securityreview.pdf"
@@ -520,7 +552,7 @@
     },
     "trailofbits-mint-burn-precompile-2025-06": {
       "collections": ["arbitrum"],
-      "title": "Arbitrum Mint/Burn Precompile and ERC20MigrationOutbox Security Assessment Summary Report (June 2025)",
+      "title": "Offchain Labs Arbitrum Mint/Burn Precompile Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2025-06-02",
       "document": "arbitrum/reports/2025-06-offchain-arbitrum-mint-burn-precompile-securityreview.pdf"
@@ -553,9 +585,16 @@
       "date": "2026-01-12",
       "document": "arbitrum/reports/2026-01-offchain-nitro-external-da-securityreview.pdf"
     },
+    "trailofbits-office-hours-governance-action-2024-10": {
+      "collections": ["arbitrum"],
+      "title": "Offchain Labs Office Hours Governance Action Review (2024)",
+      "auditor": "Trail of Bits",
+      "date": "2024-10-01",
+      "document": "arbitrum/reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf"
+    },
     "trailofbits-reward-distributor-fixes-2025-04": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs Reward Distributor Fixes Summary Report (April 2025)",
+      "title": "Offchain Reward Distributor Fixes Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2025-04-18",
       "document": "arbitrum/reports/2025-04-offchainlabs-reward-distributor-fixes-securityreview.pdf"
@@ -604,7 +643,7 @@
     },
     "trailofbits-stylus-2024-06": {
       "collections": ["arbitrum"],
-      "title": "Arbitrum Stylus Security Assessment (2024)",
+      "title": "Arbitrum Stylus Security Assessment",
       "auditor": "Trail of Bits",
       "date": "2024-06-10",
       "document": "arbitrum/reports/2024-05-offchain-arbitrumstylus-securityreview.pdf"
@@ -639,7 +678,7 @@
     },
     "trailofbits-upgrade-executor-2025-07": {
       "collections": ["arbitrum"],
-      "title": "Offchain Labs Upgrade Executor Summary Report (July 2025)",
+      "title": "Offchain Labs Upgrade Executor Security Assessment (Summary Report)",
       "auditor": "Trail of Bits",
       "date": "2025-07-30",
       "document": "arbitrum/reports/2025-07-offchain-upgrade-executor-securityreview.pdf"
@@ -665,33 +704,33 @@
       "date": "2024-10-13",
       "document": "zksync2/reports/2024_10-trust-security-zksync-era-contracts-audit.pdf"
     },
+    "verilog-lido-mantle-l2-erc20-token-bridge-2023-09": {
+      "collections": ["lido"],
+      "title": "Mantle L2 ERC20 Token Bridge: Security Review Report",
+      "auditor": "Verilog Solutions",
+      "date": "2023-09-28",
+      "document": "lido/reports/verilog-lido-mantle-l2-erc20-token-bridge-2023-09.pdf"
+    },
     "verilog-staked-celo-prs-72-120-2023": {
       "collections": ["celo"],
       "title": "CELO Liquid Staking (staked-celo) Report",
       "auditor": "Verilog Solutions",
       "date": "2023-03-27",
       "document": "celo/reports/Verilog - Staked Celo PRs 72-120.js"
-    },
-    "zellic-starknet-staking-v1-2024-11": {
-      "collections": ["starknet"],
-      "title": "Starknet Staking Cairo Application Security Audit",
-      "auditor": "Zellic",
-      "date": "2024-11-22",
-      "document": "starknet/reports/2024_11-zellic-starknet-staking-v1-audit.pdf"
     }
   },
   "auditedFiles": {
-    "001b4bd291f3": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6",
-      "path": "src/osp/IOneStepProver.sol",
-      "blob": "001b4bd291f399d2ab9facc92992e28ed2529144"
-    },
     "017fbbf0c760": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/base/ModuleManager.sol",
       "blob": "017fbbf0c7603c3eecf973e6e838fc208394d522"
+    },
+    "01c9c086491b": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/IERC165.sol",
+      "blob": "01c9c086491b6cbff41f52f7a56a9bcfb8d98f8b"
     },
     "02ebd6121574": {
       "repository": "OffchainLabs/token-bridge-contracts",
@@ -699,11 +738,23 @@
       "path": "contracts/tokenbridge/libraries/AddressAliasHelper.sol",
       "blob": "02ebd6121574d1191ff5ca6b50da2c11968dccc3"
     },
+    "02fe1d64ab9f": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/interfaces/IOutbox.sol",
+      "blob": "02fe1d64ab9f9f5cf9abf9e09ac9e6281e0b9778"
+    },
     "04644b620be8": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "d42f786e03058093e2658e8f93ff580fa3ba8466",
       "path": "src/rollup/IRollupCore.sol",
       "blob": "04644b620be840d1a17fb059fbd4ab45711c8f61"
+    },
+    "0520962cceb6": {
+      "repository": "ArbitrumFoundation/governance",
+      "commit": "c18de53820c505fc459f766c1b224810eaeaabc5",
+      "path": "src/ArbitrumTimelock.sol",
+      "blob": "0520962cceb6bc5e41a8cf04b9086df0e0427f40"
     },
     "075da08b8c50": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -753,12 +804,6 @@
       "path": "contracts/base/FallbackManager.sol",
       "blob": "0b275caef2fb6dd0b2a4b86d95e929c018af1b26"
     },
-    "0b6cbdc34973": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "6d415c508be94ef8391ed6525df365452466da76",
-      "path": "contracts/ownership/Ownable.sol",
-      "blob": "0b6cbdc349739e1422b349d1bbbe108566550c84"
-    },
     "0b72714bacc7": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
@@ -777,12 +822,6 @@
       "path": "contracts/tokenbridge/arbitrum/gateway/L2WethGateway.sol",
       "blob": "0d0be6ff807a93f3a5a6268f042b67e9503dc235"
     },
-    "0d85109cd37e": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
-      "path": "src/bridge/IERC20Bridge.sol",
-      "blob": "0d85109cd37e928b8e5458adcc8a4a42323c36e9"
-    },
     "0d921e4d1e72": {
       "repository": "Cyfrin/2024-10-zksync",
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
@@ -791,7 +830,7 @@
     },
     "10bfc5e90f72": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
+      "commit": "3af1a9f37670f14fa6a42c76dab0793c7f3093c9",
       "path": "src/bridge/IOwnable.sol",
       "blob": "10bfc5e90f72d3e7ce827e676e03461aced66bd8"
     },
@@ -815,7 +854,7 @@
     },
     "1182dde54611": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "6396a178e001da2b86509bb21c775488530fd541",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol",
       "blob": "1182dde54611990152a7220f739a9e765e135652"
     },
@@ -897,6 +936,18 @@
       "path": "contracts/l1/L1Escrow.sol",
       "blob": "1ced67340c2a174f9d42eaaaf28c2e4333a616e8"
     },
+    "1d0863fff6ce": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/token/ERC20/IERC20.sol",
+      "blob": "1d0863fff6ce5274bb643385f46115b8565e253b"
+    },
+    "1d3db2490fe0": {
+      "repository": "lidofinance/aave-asteth-incentives-controller",
+      "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+      "path": "contracts/dependencies/openzeppelin/Ownable.sol",
+      "blob": "1d3db2490fe0c59dd2691388632a59bb6e4ae0d7"
+    },
     "1e966b05eb5d": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "87a9c8d55c6737f711396289cedec674671f523d",
@@ -908,12 +959,6 @@
       "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
       "path": "src/state/ValueArray.sol",
       "blob": "1eb5a511731c42db32a9c018e201faf3d31b6e5e"
-    },
-    "1f87795c9823": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "7dc1aa43829d9f4afe7251ad28d96a5d0e1d48c7",
-      "path": "src/bridge/IOutbox.sol",
-      "blob": "1f87795c98239cdaf346b6f51b905c0390015f57"
     },
     "2106e59e51b9": {
       "repository": "safe-fndn/safe-smart-account",
@@ -935,7 +980,7 @@
     },
     "243abf287c2e": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6",
+      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
       "path": "src/osp/OneStepProverMath.sol",
       "blob": "243abf287c2e30de6bc802034e0cc9e8b359bfb2"
     },
@@ -999,6 +1044,12 @@
       "path": "packages/arb-bridge-eth/contracts/rollup/facets/RollupUser.sol",
       "blob": "2c3d14777ec64d7c6a8931fc48f9bd2f05464558"
     },
+    "2d319f614f63": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/L1ERC20TokenGateway.sol",
+      "blob": "2d319f614f6351be1636b77663128def54492c71"
+    },
     "2d47e515abac": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "acb2fd2703b8bda7c1dc15090d4b09052db4766f",
@@ -1011,11 +1062,11 @@
       "path": "src/bridge/IInboxBase.sol",
       "blob": "2d4d24dd91448fc4a35d7b95e4a93912e1b92dd8"
     },
-    "2d517987d5b4": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
-      "path": "contracts/utils/Context.sol",
-      "blob": "2d517987d5b49aee1a37634c95a69dae911b9d7a"
+    "2e3193143a27": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/Address.sol",
+      "blob": "2e3193143a276d8ff7d3be28d5e68a07dd1f0ab2"
     },
     "2e54da7d8ed0": {
       "repository": "Certora/openzeppelin-contracts",
@@ -1034,12 +1085,6 @@
       "commit": "ba3cfa38761266d19e1d24851a25fc18ea210431",
       "path": "contracts/common/ERC20Upgradeable.sol",
       "blob": "2f257ed0172ac99a9cf5fa2aa4f1f035c8d6f94a"
-    },
-    "306a312e8b2d": {
-      "repository": "ArbitrumFoundation/governance",
-      "commit": "cf6762d45678847cd901544f90989d852dfdd6ea",
-      "path": "src/UpgradeExecutor.sol",
-      "blob": "306a312e8b2d61e0b4b27e5bf6900613c93c3cbd"
     },
     "317e8ec1158c": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -1077,6 +1122,12 @@
       "path": "contracts/governance/extensions/GovernorPreventLateQuorum.sol",
       "blob": "34adf431e69d47431f7e92d3b2a8011e2fdb8cd6"
     },
+    "372182ec4dbe": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/interfaces/IInbox.sol",
+      "blob": "372182ec4dbe60c64036db257945907fa4d47343"
+    },
     "38134b970fca": {
       "repository": "ArbitrumFoundation/governance",
       "commit": "3e4b387dba94f6f3c7d6ae8b30f631fe0e5f3c4f",
@@ -1113,8 +1164,14 @@
       "path": "src/rollup/RollupEventInbox.sol",
       "blob": "3aaa6a58204078f0e4cb63fdb104d2797000e1fd"
     },
+    "3ab9a9d23398": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/interfaces/IInterchainTokenGateway.sol",
+      "blob": "3ab9a9d23398ac87ca9b96a3981fd857110e238b"
+    },
     "3b5c85bfc43c": {
-      "repository": "ArbitrumFoundation/governance",
+      "repository": "OffchainLabs/governance",
       "commit": "05acd8c80c4232cee70de8784754e51102d2e170",
       "path": "src/security-council-mgmt/interfaces/ISecurityCouncilManager.sol",
       "blob": "3b5c85bfc43cf84cf3a7c5466e0b29f212fd8856"
@@ -1125,23 +1182,29 @@
       "path": "contracts/tokenbridge/ethereum/ICustomToken.sol",
       "blob": "3bde9a1a77ebd2620344978adb89b17732c55de0"
     },
-    "3bf5613a6ccf": {
-      "repository": "Cyfrin/2024-10-zksync",
-      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
-      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
-      "blob": "3bf5613a6ccf0d76c8296a467dfab6be0c4e57a9"
-    },
     "3eb1056b244e": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "acb2fd2703b8bda7c1dc15090d4b09052db4766f",
       "path": "src/rollup/RollupProxy.sol",
       "blob": "3eb1056b244efd2d0644bdf819d382c5e5e2ca7b"
     },
+    "40000209ed33": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/InterchainERC20TokenGateway.sol",
+      "blob": "40000209ed337ade6220926c6d3d7ab4f91578f6"
+    },
     "404debee1dd4": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "95b6300650267bb283884c7f6d075cc698cd3402",
+      "commit": "3af1a9f37670f14fa6a42c76dab0793c7f3093c9",
       "path": "src/precompiles/ArbOwner.sol",
       "blob": "404debee1dd401f5776532855c449ce9dc61797a"
+    },
+    "413f080de56e": {
+      "repository": "lidofinance/core",
+      "commit": "22cab0f0372015f2d2fce8bede64e98beae28571",
+      "path": "contracts/openzeppelin/5.2/upgradeable/access/OwnableUpgradeable.sol",
+      "blob": "413f080de56e0dc0b93e4097396a38735c4597bb"
     },
     "435a5f9450bd": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1155,6 +1218,12 @@
       "path": "packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2CustomGateway.sol",
       "blob": "4426ebcbe5fc094010566be09eb6ffed4b49fc53"
     },
+    "446af49387e2": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/L1CrossDomainEnabled.sol",
+      "blob": "446af49387e2cdcb427df27d2d39834c5af6729b"
+    },
     "450e6a5ac417": {
       "repository": "OffchainLabs/token-bridge-contracts",
       "commit": "b30dfcda019a5756061638677dae9b28384c7275",
@@ -1167,9 +1236,15 @@
       "path": "scripts/forge-scripts/utils/EncodeL2ArbSysProposal.sol",
       "blob": "45e583af2ce3e9ca939d273c535dd5322678fb0c"
     },
+    "461479243610": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/access/IAccessControl.sol",
+      "blob": "46147924361086910c3ce418dd813e29bed0e718"
+    },
     "46c2aa6e5b9e": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "6396a178e001da2b86509bb21c775488530fd541",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/gateway/GatewayMessageHandler.sol",
       "blob": "46c2aa6e5b9ec57612751db0285f40e30881bb9d"
     },
@@ -1185,11 +1260,29 @@
       "path": "contracts/tokenbridge/ethereum/gateway/L1WethGateway.sol",
       "blob": "4808ac931dba0a07bcb9a243387a611d380558e9"
     },
+    "481bd70252ff": {
+      "repository": "lidofinance/aave-protocol-v2",
+      "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+      "path": "contracts/dependencies/openzeppelin/contracts/SafeMath.sol",
+      "blob": "481bd70252ff226b3a57cc319493dbecae391c8f"
+    },
+    "481f4f81f752": {
+      "repository": "OffchainLabs/nitro-contracts",
+      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
+      "path": "src/osp/IOneStepProver.sol",
+      "blob": "481f4f81f7520808512e64246ce06756ed0bcb78"
+    },
     "4b39c8290ebc": {
       "repository": "OffchainLabs/token-bridge-contracts",
       "commit": "b30dfcda019a5756061638677dae9b28384c7275",
       "path": "contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol",
       "blob": "4b39c8290ebc8a81f37609bde26db1e1998f9039"
+    },
+    "4b6e8a428eae": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/interfaces/IBridge.sol",
+      "blob": "4b6e8a428eaeee166d38265203da3499049523a2"
     },
     "4ba135fb8813": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -1227,11 +1320,11 @@
       "path": "src/bridge/Inbox.sol",
       "blob": "52b6deb8f2a8cb2b9afd2612403c8f7439b1ef6c"
     },
-    "5374faf519f0": {
-      "repository": "compound-finance/compound-protocol",
-      "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
-      "path": "contracts/SafeMath.sol",
-      "blob": "5374faf519f0c9a29c270399d70407dac97ad9e9"
+    "52ec31afea57": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/BridgeableTokens.sol",
+      "blob": "52ec31afea571fcbf452b7322258694a71291eb6"
     },
     "54aacdf59bff": {
       "repository": "safe-fndn/safe-smart-account",
@@ -1275,6 +1368,12 @@
       "path": "contracts/tokenbridge/libraries/IWETH9.sol",
       "blob": "57c38c4b764f30cb4cf5ffcee8f448417b1add46"
     },
+    "589e2037953f": {
+      "repository": "lidofinance/aave-asteth-incentives-controller",
+      "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+      "path": "contracts/dependencies/openzeppelin/ERC1967Upgrade.sol",
+      "blob": "589e2037953faaad470f60ea2c442d35b7439891"
+    },
     "58b985bc8dac": {
       "repository": "OffchainLabs/arbitrum-classic",
       "commit": "d730bc40932c24e239577d16b1737455ab75ee26",
@@ -1287,9 +1386,15 @@
       "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
       "blob": "5903ba1d7b2604d83e023273a135acf87fa78caa"
     },
+    "5cb750f0f574": {
+      "repository": "OffchainLabs/nitro-contracts",
+      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
+      "path": "src/osp/IOneStepProofEntry.sol",
+      "blob": "5cb750f0f574804354a2dbe93e8079785efab99d"
+    },
     "5ce518b21d9d": {
       "repository": "OffchainLabs/fund-distribution-contracts",
-      "commit": "b390734d934e6d8b05b78e5ef38739c4b8e668b6",
+      "commit": "61f4f60384e2ecba8250287dfb2778ce30bd82b0",
       "path": "src/FeeRouter/DistributionInterval.sol",
       "blob": "5ce518b21d9d4f8554ed5f87379200e103e1585b"
     },
@@ -1323,6 +1428,12 @@
       "path": "src/state/ModuleMemoryCompact.sol",
       "blob": "62715477516f752cde22044c4d4023139b84e016"
     },
+    "6390d7defe6e": {
+      "repository": "lidofinance/core",
+      "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+      "path": "contracts/openzeppelin/5.2/upgradeable/utils/ContextUpgradeable.sol",
+      "blob": "6390d7defe6e8d1663ca8c89b3b0f508ebc75583"
+    },
     "63b4f3718faf": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "d42f786e03058093e2658e8f93ff580fa3ba8466",
@@ -1355,7 +1466,7 @@
     },
     "6b26727636a5": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6",
+      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
       "path": "src/osp/OneStepProverMemory.sol",
       "blob": "6b26727636a56cd249c28552253523ffbb1ff0d3"
     },
@@ -1421,7 +1532,7 @@
     },
     "73783ea425f0": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "6396a178e001da2b86509bb21c775488530fd541",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/gateway/TokenGateway.sol",
       "blob": "73783ea425f0b7d252876210aaacecae43cf3f60"
     },
@@ -1433,9 +1544,15 @@
     },
     "77bfd9565b60": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6",
+      "commit": "acb2fd2703b8bda7c1dc15090d4b09052db4766f",
       "path": "src/osp/IOneStepProofEntry.sol",
       "blob": "77bfd9565b604742f845965b1003ab68622c820d"
+    },
+    "7968d47dce6b": {
+      "repository": "OffchainLabs/nitro-contracts",
+      "commit": "3af1a9f37670f14fa6a42c76dab0793c7f3093c9",
+      "path": "src/bridge/IERC20Bridge.sol",
+      "blob": "7968d47dce6b38ab39b5c20423651d9384211cc8"
     },
     "7a54b2511212": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -1467,12 +1584,6 @@
       "path": "contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol",
       "blob": "7c6028f8310e64b977f838f6af2286e6059596d4"
     },
-    "7c91266c8d06": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "6d415c508be94ef8391ed6525df365452466da76",
-      "path": "contracts/token/ERC20/SafeERC20.sol",
-      "blob": "7c91266c8d06f3f51c9250b57af928fd886a7f3f"
-    },
     "7cdf0b51a531": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
@@ -1491,6 +1602,12 @@
       "path": "src/bridge/IInbox.sol",
       "blob": "7d7b79668bf5f645769fd6d1f2c39771c1e2546d"
     },
+    "7ec7990e16e8": {
+      "repository": "lidofinance/lido-l2-with-steth",
+      "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+      "path": "contracts/proxy/OssifiableProxy.sol",
+      "blob": "7ec7990e16e83ca1a85e69057e147db74525e1b0"
+    },
     "7f66946479d9": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "ca822213f2275a14c26167bd387ac3522da67fe9",
@@ -1508,12 +1625,6 @@
       "commit": "acb2fd2703b8bda7c1dc15090d4b09052db4766f",
       "path": "src/challengeV2/libraries/ArrayUtilsLib.sol",
       "blob": "80ae8b26156035bd79b6d9bea2985836a40f782f"
-    },
-    "80f1be1125a5": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "2ba206505edd15ad1e177392c454e89479959ca5",
-      "path": "src/bridge/IBridge.sol",
-      "blob": "80f1be1125a5c5ac8f584efde5d66854e6245309"
     },
     "812f2df34619": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1551,11 +1662,11 @@
       "path": "contracts/GnosisSafe.sol",
       "blob": "8397eadbcf4c15a7a018586ac1f0ddbeca121899"
     },
-    "83ccb3a20251": {
-      "repository": "starkware-libs/starknet-staking",
-      "commit": "e4f75ea411d1a46abdb5127d0abcc5b3891e9300",
-      "path": "workspace/apps/staking/L1/starkware/solidity/stake/RewardSupplierExternalInterfaces.sol",
-      "blob": "83ccb3a2025161fa34545d00caccc732119efb15"
+    "83d2af131f87": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/libraries/L1OutboundDataParser.sol",
+      "blob": "83d2af131f87fc2c2c59ff3a0539280ee6fb0c55"
     },
     "84cff146431d": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -1595,7 +1706,7 @@
     },
     "88bd2de501fa": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "b30dfcda019a5756061638677dae9b28384c7275",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/gateway/ITokenGateway.sol",
       "blob": "88bd2de501fa5d5f5d13d39410d19c80de7012d8"
     },
@@ -1617,11 +1728,11 @@
       "path": "era-contracts/lib/@matterlabs/zksync-contracts/l2/system-contracts/openzeppelin/token/ERC20/utils/SafeERC20.sol",
       "blob": "8d475bd3daf8df3bf2d086ef429b5d9f9c05aeb1"
     },
-    "8f167c6d8632": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "121be5dd09caa2f7ce731f0806b0e14761023bd6",
-      "path": "contracts/proxy/utils/UUPSUpgradeable.sol",
-      "blob": "8f167c6d8632f73e49e65aaf379bd17b8ee1fc8c"
+    "8f3d41e7c94f": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/Strings.sol",
+      "blob": "8f3d41e7c94fbe8f18300f1a6400bf6c076ff6b7"
     },
     "8fe1f63db154": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1743,12 +1854,6 @@
       "path": "contracts/common/Singleton.sol",
       "blob": "9fafeba8c0589b764fe558a913411217e9420a9a"
     },
-    "9fb44081ad7b": {
-      "repository": "starkware-libs/starkex-contracts",
-      "commit": "0efa9ce324b04226de5dcd7a0139b109bca8f074",
-      "path": "scalable-dex/contracts/src/tokens/ERC20/IERC20.sol",
-      "blob": "9fb44081ad7b48d042a7087dbcc27c6b646e4043"
-    },
     "a03601aa6777": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
@@ -1816,10 +1921,16 @@
       "blob": "aa2c54197e6f585305c8dbebefc4e857ccffca2b"
     },
     "aadaf74adc78": {
-      "repository": "ArbitrumFoundation/governance",
+      "repository": "OffchainLabs/governance",
       "commit": "05acd8c80c4232cee70de8784754e51102d2e170",
       "path": "src/security-council-mgmt/interfaces/ISecurityCouncilNomineeElectionGovernor.sol",
       "blob": "aadaf74adc7805c62039ab3599c8b840d1750c83"
+    },
+    "ac5e4a1e2715": {
+      "repository": "lidofinance/aave-asteth-incentives-controller",
+      "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+      "path": "contracts/dependencies/openzeppelin/UUPSUpgradable.sol",
+      "blob": "ac5e4a1e2715f48c6bb1abb10fd23b66fe150306"
     },
     "ad42637728df": {
       "repository": "OffchainLabs/upgrade-executor",
@@ -1853,7 +1964,7 @@
     },
     "b1db8ce45ba7": {
       "repository": "ArbitrumFoundation/governance",
-      "commit": "cf6762d45678847cd901544f90989d852dfdd6ea",
+      "commit": "c18de53820c505fc459f766c1b224810eaeaabc5",
       "path": "src/L1ArbitrumMessenger.sol",
       "blob": "b1db8ce45ba7a4503cdc5f32955063a47e1be537"
     },
@@ -1875,6 +1986,12 @@
       "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol",
       "blob": "b4fd7995c6526ac24dabbb2357f298224a4fbb89"
     },
+    "b526a546daa1": {
+      "repository": "bgd-labs/solidity-utils",
+      "commit": "56720adb8b751c3742a5f9b8c5bcb8a9446ba941",
+      "path": "src/contracts/oz-common/Ownable.sol",
+      "blob": "b526a546daa121f59536dfc35a333fb3ed55022b"
+    },
     "b719bc07e9b2": {
       "repository": "zksync-association/zk-governance",
       "commit": "ecc25eb457e5c2296aa063c6c731abaa960ff0e6",
@@ -1883,7 +2000,7 @@
     },
     "ba6a9ab87058": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
+      "commit": "0b8c04e8f5f66fe6678a4f53aa15f23da417260e",
       "path": "src/libraries/DelegateCallAware.sol",
       "blob": "ba6a9ab8705837ebee8dea3f875ef144ba673a1f"
     },
@@ -1924,22 +2041,34 @@
       "blob": "c1eaf1ca9ad850114794e4dde2edc36cfbb1a6d3"
     },
     "c52959502ad9": {
-      "repository": "ArbitrumFoundation/governance",
+      "repository": "OffchainLabs/governance",
       "commit": "05acd8c80c4232cee70de8784754e51102d2e170",
       "path": "src/security-council-mgmt/interfaces/ISecurityCouncilMemberElectionGovernor.sol",
       "blob": "c52959502ad9344745f0f8edc48e6734bbf6c8ec"
     },
     "c595287872c9": {
       "repository": "ArbitrumFoundation/governance",
-      "commit": "cf6762d45678847cd901544f90989d852dfdd6ea",
+      "commit": "a2a9c8d01024a9888036eac167116a92a2d595f2",
       "path": "src/Util.sol",
       "blob": "c595287872c9502608250764ab4c2719de73b9f5"
+    },
+    "c5d8f9e36937": {
+      "repository": "OffchainLabs/nitro",
+      "commit": "cc7bd52a5ba27087a86161073f272d1f79fefa0b",
+      "path": "contracts/src/bridge/ISequencerInbox.sol",
+      "blob": "c5d8f9e3693704c0ccfaa30b8ee053e0af40beda"
     },
     "c64e628308f3": {
       "repository": "OffchainLabs/arbitrum-classic",
       "commit": "d730bc40932c24e239577d16b1737455ab75ee26",
       "path": "packages/arb-bridge-eth/contracts/challenge/IChallenge.sol",
       "blob": "c64e628308f37e3ed59b1772cfb9ab12728e6bf0"
+    },
+    "c6606f993d1a": {
+      "repository": "ArbitrumFoundation/governance",
+      "commit": "c18de53820c505fc459f766c1b224810eaeaabc5",
+      "path": "src/UpgradeExecutor.sol",
+      "blob": "c6606f993d1a585cea482c08c5f43a1f6091a8b7"
     },
     "c6ada8d393fe": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -1965,12 +2094,6 @@
       "path": "src/L1ArbitrumToken.sol",
       "blob": "c7cfe471ad22e10ac73618568ee5283052f4c90a"
     },
-    "ca09e0350541": {
-      "repository": "OpenZeppelin/openzeppelin-contracts",
-      "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
-      "path": "contracts/access/Ownable.sol",
-      "blob": "ca09e035054133545c505f7d1c4ca829f8b67df9"
-    },
     "ca992d7ddbf9": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
@@ -1991,7 +2114,7 @@
     },
     "cc146b59ffcc": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "6396a178e001da2b86509bb21c775488530fd541",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/ProxyUtil.sol",
       "blob": "cc146b59ffccc72a6a9fa35361ba967114991431"
     },
@@ -2001,15 +2124,9 @@
       "path": "src/security-council-mgmt/governors/modules/ArbitrumGovernorProposalExpirationUpgradeable.sol",
       "blob": "cca867554a8ad764e37a64bdc53b4c5efcf156c5"
     },
-    "ce283be0d930": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "3092fc0a0898af7da45c4c183db70801aa8f005a",
-      "path": "system-contracts/contracts/openzeppelin/token/ERC20/utils/SafeERC20.sol",
-      "blob": "ce283be0d9306ab0ffe9317c6dcc6e7fe4b3b4a1"
-    },
     "ce904175e0f8": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "c4ee8b8b0bb4ffe1b93069988f29f836a1ea1f0b",
+      "commit": "37826963b0eebe24850fedcb041dc6dfb31fca1a",
       "path": "src/rollup/RollupAdminLogic.sol",
       "blob": "ce904175e0f89104d3692275c599c14c62b6e7ae"
     },
@@ -2018,6 +2135,12 @@
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
       "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts-upgradeable/contracts/utils/CountersUpgradeable.sol",
       "blob": "cfe7e908bdd8a3da79bfa313d0d70d336456fbb1"
+    },
+    "d03dc5f45618": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/Context.sol",
+      "blob": "d03dc5f45618bfe61bf18dc403031285dcac5d3f"
     },
     "d048a147c7d0": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -2061,23 +2184,23 @@
       "path": "solgen/src/precompiles/ArbSys.sol",
       "blob": "d38f686478fc5f19222d88e73f9d8ee123eb5158"
     },
-    "d4edfad284d8": {
-      "repository": "gnosisguild/zodiac-core",
-      "commit": "adeb727ced3479913056fb21f113163e0344e800",
-      "path": "contracts/interfaces/IERC165.sol",
-      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
+    "d3ae5ecb109c": {
+      "repository": "lidofinance/insurance-fund",
+      "commit": "e2aadf7b548a69860a3f535faaf7170712466463",
+      "path": "contracts/dependencies/OpenZeppelin/utils/Address.sol",
+      "blob": "d3ae5ecb109cc9e2bf7449cbd8568ff38b2e9cc5"
+    },
+    "d440015fbebe": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/arbitrum/interfaces/IL1TokenGateway.sol",
+      "blob": "d440015fbebef2ccd8e4b95243b0dbdc2e38d693"
     },
     "d5d2e31153c8": {
       "repository": "OffchainLabs/token-bridge-contracts",
       "commit": "b30dfcda019a5756061638677dae9b28384c7275",
       "path": "contracts/tokenbridge/ethereum/gateway/IL1GatewayRouter.sol",
       "blob": "d5d2e31153c8ffd1b4740ea1add65002b17ffb18"
-    },
-    "d74e7ab434df": {
-      "repository": "Cyfrin/2024-10-zksync",
-      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
-      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/utils/Strings.sol",
-      "blob": "d74e7ab434dfbdb31b8ab4090113e6792094f505"
     },
     "d79e72abfcf9": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -2102,6 +2225,12 @@
       "commit": "3e4b387dba94f6f3c7d6ae8b30f631fe0e5f3c4f",
       "path": "src/security-council-mgmt/interfaces/IElectionGovernor.sol",
       "blob": "d898bcfe663d1f1bcbf426c9987bf88d48c46e1e"
+    },
+    "d8ceee4af8a7": {
+      "repository": "lidofinance/aave-asteth-incentives-controller",
+      "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+      "path": "contracts/dependencies/openzeppelin/StorageSlot.sol",
+      "blob": "d8ceee4af8a75352095b99b651601a3a5fb598ef"
     },
     "d9c9f7150ef5": {
       "repository": "OffchainLabs/arbitrum-classic",
@@ -2129,7 +2258,7 @@
     },
     "def55a015b33": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
+      "commit": "3af1a9f37670f14fa6a42c76dab0793c7f3093c9",
       "path": "src/bridge/IBridge.sol",
       "blob": "def55a015b33068ae27ae186895635f6abfa7eb3"
     },
@@ -2157,6 +2286,12 @@
       "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
       "blob": "dfda4cdff3bbc2d52955a3582445eb28f017773d"
     },
+    "e5061c94b506": {
+      "repository": "lidofinance/aave-protocol-v2",
+      "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+      "path": "contracts/dependencies/openzeppelin/contracts/Context.sol",
+      "blob": "e5061c94b506412034426c6a600efe559eda0c75"
+    },
     "e64a5154357d": {
       "repository": "OffchainLabs/token-bridge-contracts",
       "commit": "6396a178e001da2b86509bb21c775488530fd541",
@@ -2181,12 +2316,6 @@
       "path": "src/bridge/DelayBuffer.sol",
       "blob": "e7bb996d09c17d0c00cba05781b347e0cea7026a"
     },
-    "e9e71e232113": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "2ba206505edd15ad1e177392c454e89479959ca5",
-      "path": "src/bridge/IInbox.sol",
-      "blob": "e9e71e23211345c182c6b2ae9f6ec827dcb99cf3"
-    },
     "eb21260363a1": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
@@ -2207,7 +2336,7 @@
     },
     "ecdc0911c7aa": {
       "repository": "ArbitrumFoundation/governance",
-      "commit": "29358c27b0f58e26700dc99a9ae9ae8b206cdd51",
+      "commit": "c18de53820c505fc459f766c1b224810eaeaabc5",
       "path": "src/L1ArbitrumTimelock.sol",
       "blob": "ecdc0911c7aa2f8248a0ca7793fdbac21ef9609e"
     },
@@ -2249,21 +2378,21 @@
     },
     "f08c576ff554": {
       "repository": "OffchainLabs/token-bridge-contracts",
-      "commit": "9503d3c0ce2d724648602af02e8275c2e2b5959d",
+      "commit": "cdbd23820e0d746e1b505cc8a4463d282a5f36d3",
       "path": "contracts/tokenbridge/libraries/ERC20Upgradeable.sol",
       "blob": "f08c576ff554a39655fc10006625914f87c96044"
+    },
+    "f36bbbb3aa27": {
+      "repository": "OffchainLabs/nitro-contracts",
+      "commit": "7dc1aa43829d9f4afe7251ad28d96a5d0e1d48c7",
+      "path": "src/bridge/IBridge.sol",
+      "blob": "f36bbbb3aa27305cad8d353bf969ba879d06275c"
     },
     "f3b8944f25b1": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
       "path": "contracts/external/SafeMath.sol",
       "blob": "f3b8944f25b1f8efcf9bf3451dc023602f223206"
-    },
-    "f3d90b32b99f": {
-      "repository": "OffchainLabs/nitro-contracts",
-      "commit": "2ba206505edd15ad1e177392c454e89479959ca5",
-      "path": "src/bridge/ISequencerInbox.sol",
-      "blob": "f3d90b32b99f4e55671c6d2fab07a6541ccb386e"
     },
     "f452b5e34b74": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -2283,11 +2412,11 @@
       "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/IERC20Upgradeable.sol",
       "blob": "f57407b4c834acba1544e820759c327b69078ee4"
     },
-    "f773ecc6345e": {
-      "repository": "Cyfrin/2024-10-zksync",
-      "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
-      "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
-      "blob": "f773ecc6345e20735072dae5ee93b611e402f8a4"
+    "f6587ceb429a": {
+      "repository": "mantlenetworkio/lido-l2",
+      "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+      "path": "contracts/BridgingManager.sol",
+      "blob": "f6587ceb429aef7638d67aa403db11e68661676f"
     },
     "f7bf7a1af907": {
       "repository": "OffchainLabs/nitro-contracts",
@@ -2307,12 +2436,6 @@
       "path": "contracts/tokenbridge/libraries/ClonableBeaconProxy.sol",
       "blob": "fb2f8a0a0b78f6665299e26b5d3b7ba9a1ac4758"
     },
-    "fb489d21d18e": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "3092fc0a0898af7da45c4c183db70801aa8f005a",
-      "path": "system-contracts/contracts/openzeppelin/utils/Address.sol",
-      "blob": "fb489d21d18ecbcf679197febc4b2c76c7a8812f"
-    },
     "fbdd79fbd382": {
       "repository": "OffchainLabs/nitro-contracts",
       "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
@@ -2331,6 +2454,18 @@
       "path": "packages/arb-bridge-eth/contracts/bridge/interfaces/IOutbox.sol",
       "blob": "fc1af88677db37df07db2f33fb86f43ca2cc6d1d"
     },
+    "fc88a67687fb": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/token/ERC20/utils/SafeERC20.sol",
+      "blob": "fc88a67687fb0bdc926978d20b21cc45c8000668"
+    },
+    "fc9b52f1f7cf": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/ERC165.sol",
+      "blob": "fc9b52f1f7cf29f69f82188b03753f4af5fd9517"
+    },
     "fe8b846c318a": {
       "repository": "OffchainLabs/token-bridge-contracts",
       "commit": "6396a178e001da2b86509bb21c775488530fd541",
@@ -2339,7 +2474,7 @@
     },
     "fe9870bf9b84": {
       "repository": "OffchainLabs/nitro-contracts",
-      "commit": "ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6",
+      "commit": "961a498b3ae3e218535a2a9fd28c306aaa04f3ee",
       "path": "src/osp/OneStepProver0.sol",
       "blob": "fe9870bf9b84060f2d119cfb6c1a593b7c951f99"
     }
@@ -2361,37 +2496,19 @@
       "kind": "library",
       "lines": 182,
       "status": "differs",
-      "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
+      "audited": { "object": "2e3193143a27", "lines": [8, 208] },
       "reports": [
-        "code4rena-zksync-era-2023-10",
-        "code4rena-zksync-era-2024-03",
-        "code4rena-zksync-era-system-contracts-2023-03",
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2022-10-ERC4626",
-        "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-        "openzeppelin-zksync-v29-release-2025-06",
-        "trust-security-zksync-era-contracts-2024-10"
+        "mixbytes-lido-aave-steth-2022-02",
+        "mixbytes-lido-lend-easy-track-factories-2026-11"
       ],
-      "added": [
-        [19, 26],
-        [72, 72],
-        [108, 110],
-        [112, 112],
-        [132, 134],
-        [136, 136],
-        [156, 158],
-        [160, 160],
-        [162, 180]
-      ],
+      "added": [[112, 112], [136, 136], [160, 160], [162, 180]],
       "removed": [
-        [26, 28, 32],
-        [72, 77, 77],
-        [112, 120, 120],
-        [136, 145, 145],
-        [160, 169, 169],
-        [162, 171, 226]
+        [112, 117, 117],
+        [136, 144, 144],
+        [160, 170, 170],
+        [162, 172, 199]
       ],
-      "covered": 158
+      "covered": 165
     },
     "991ae179185d": {
       "name": "UpgradeableProxy",
@@ -2468,7 +2585,10 @@
       "lines": 55,
       "status": "identical",
       "audited": { "object": "88bd2de501fa", "lines": [22, 69] },
-      "reports": ["trailofbits-governance-token-bridge-2023-06"]
+      "reports": [
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-yield-bearing-bridge-2026-08"
+      ]
     },
     "d03dc957e4c8": {
       "name": "TokenGateway",
@@ -2478,7 +2598,8 @@
       "audited": { "object": "73783ea425f0", "lines": [24, 58] },
       "reports": [
         "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-token-bridge-2023-06"
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-yield-bearing-bridge-2026-08"
       ]
     },
     "311367e728d9": {
@@ -2501,7 +2622,8 @@
       "reports": [
         "consensys-arbitrum-core-token-bridge-2021-11",
         "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-token-bridge-2023-06"
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-yield-bearing-bridge-2026-08"
       ]
     },
     "7c072c14a19f": {
@@ -2513,7 +2635,8 @@
       "reports": [
         "consensys-arbitrum-core-token-bridge-2021-11",
         "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-token-bridge-2023-06"
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-yield-bearing-bridge-2026-08"
       ]
     },
     "eab4346f8973": {
@@ -2693,7 +2816,15 @@
       "name": "ContextUpgradeable",
       "kind": "abstract",
       "lines": 17,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "6390d7defe6e", "lines": [17, 33] },
+      "reports": [
+        "certora-lido-v3-2026-01",
+        "statemind-lido-staking-router-v3-2026-07"
+      ],
+      "added": [[1, 3], [5, 7], [11, 12], [15, 15]],
+      "removed": [[1, 1, 1], [5, 3, 3], [7, 5, 5], [11, 9, 9], [15, 12, 15]],
+      "covered": 8
     },
     "56a4282ecead": {
       "name": "IERC20Upgradeable",
@@ -2718,7 +2849,10 @@
       "lines": 280,
       "status": "differs",
       "audited": { "object": "f08c576ff554", "lines": [20, 375] },
-      "reports": ["trailofbits-custom-fee-token-2024-08"],
+      "reports": [
+        "trailofbits-custom-fee-token-2024-08",
+        "trailofbits-yield-bearing-bridge-2026-08"
+      ],
       "added": [
         [0, 2],
         [22, 23],
@@ -2938,22 +3072,26 @@
       "kind": "abstract",
       "lines": 9,
       "status": "identical",
-      "audited": { "object": "2d517987d5b4", "lines": [16, 24] },
+      "audited": { "object": "d03dc5f45618", "lines": [15, 23] },
       "reports": [
         "contracts__audits__2022-10-ERC4626",
-        "contracts__audits__2023-10-v5.0"
+        "contracts__audits__2023-10-v5.0",
+        "mixbytes-lido-aave-steth-2022-02",
+        "mixbytes-lido-adi-2024-10",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
+        "statemind-lido-insurance-fund-2022-09"
       ]
     },
     "9b385480472b": {
       "name": "Ownable",
       "kind": "abstract",
       "lines": 64,
-      "status": "differs",
-      "audited": { "object": "ca09e0350541", "lines": [20, 97] },
-      "reports": ["contracts__audits__2023-10-v5.0"],
-      "added": [[8, 9], [31, 31], [50, 50]],
-      "removed": [[2, 2, 11], [8, 18, 19], [31, 41, 43], [50, 62, 64]],
-      "covered": 60
+      "status": "identical",
+      "audited": { "object": "b526a546daa1", "lines": [21, 84] },
+      "reports": [
+        "mixbytes-lido-adi-2024-10",
+        "statemind-lido-insurance-fund-2022-09"
+      ]
     },
     "8324e3626c8c": {
       "name": "ArbitrumDAOConstitution",
@@ -2979,7 +3117,10 @@
       "lines": 5,
       "status": "identical",
       "audited": { "object": "c595287872c9", "lines": [10, 14] },
-      "reports": ["trailofbits-governance-token-bridge-2023-06"]
+      "reports": [
+        "trailofbits-aip-1-1-and-1-2-2023-05",
+        "trailofbits-governance-token-bridge-2023-06"
+      ]
     },
     "595c4753ae20": {
       "name": "RewardDistributor",
@@ -3018,53 +3159,17 @@
       "name": "StorageSlot",
       "kind": "library",
       "lines": 57,
-      "status": "differs",
-      "audited": { "object": "df62b8f7b8cc", "lines": [34, 138] },
-      "reports": [
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2023-05-v4.9",
-        "contracts__audits__2023-10-v5.0"
-      ],
-      "added": [],
-      "removed": [[16, 16, 23], [56, 64, 103]],
-      "covered": 57
+      "status": "identical",
+      "audited": { "object": "d8ceee4af8a7", "lines": [32, 84] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"]
     },
     "ecedf963bc64": {
       "name": "Address",
       "kind": "library",
       "lines": 214,
-      "status": "differs",
-      "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
-      "reports": [
-        "code4rena-zksync-era-2023-10",
-        "code4rena-zksync-era-2024-03",
-        "code4rena-zksync-era-system-contracts-2023-03",
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2022-10-ERC4626",
-        "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-        "openzeppelin-zksync-v29-release-2025-06",
-        "trust-security-zksync-era-contracts-2024-10"
-      ],
-      "added": [
-        [77, 77],
-        [126, 127],
-        [129, 129],
-        [153, 154],
-        [156, 156],
-        [180, 181],
-        [183, 183],
-        [200, 210]
-      ],
-      "removed": [
-        [77, 77, 77],
-        [129, 120, 120],
-        [156, 145, 145],
-        [183, 169, 169],
-        [185, 171, 194],
-        [200, 210, 210],
-        [213, 213, 226]
-      ],
-      "covered": 199
+      "status": "identical",
+      "audited": { "object": "d3ae5ecb109c", "lines": [9, 214] },
+      "reports": ["statemind-lido-insurance-fund-2022-09"]
     },
     "d60656a5ad24": {
       "name": "IERC1822Proxiable",
@@ -3078,7 +3183,12 @@
       "name": "ERC1967Upgrade",
       "kind": "abstract",
       "lines": 167,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "589e2037953f", "lines": [18, 180] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"],
+      "added": [[56, 80]],
+      "removed": [[56, 52, 81]],
+      "covered": 151
     },
     "2757cbfcdaa8": {
       "name": "ERC1967Proxy",
@@ -3264,7 +3374,12 @@
       "name": "ArbitrumTimelock",
       "kind": "contract",
       "lines": 76,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "0520962cceb6", "lines": [13, 79] },
+      "reports": [
+        "code4rena-security-council-election-system-2023-09",
+        "trailofbits-security-council-elections-2023-08"
+      ]
     },
     "67155f5698bb": {
       "name": "BeaconProxyFactory",
@@ -3488,8 +3603,11 @@
       "kind": "interface",
       "lines": 80,
       "status": "identical",
-      "audited": { "object": "f773ecc6345e", "lines": [9, 88] },
-      "reports": ["codehawks-zksync-era-2024-10"]
+      "audited": { "object": "461479243610", "lines": [8, 87] },
+      "reports": [
+        "codehawks-zksync-era-2024-10",
+        "mixbytes-lido-lend-easy-track-factories-2026-11"
+      ]
     },
     "9dd1505881b4": {
       "name": "IAccessControlEnumerable",
@@ -3502,17 +3620,28 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
-      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+      "reports": [
+        "certora-safe-1-3-0",
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0",
+        "g0-safe-1-3-0-final",
+        "g0-safe-1-3-0-initial",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
+        "nethermind-safe-1-3-0",
+        "statemind-lido-insurance-fund-2022-09",
+        "trailofbits-governance-token-bridge-2023-06"
+      ]
     },
     "571e63d071b4": {
       "name": "ERC165",
       "kind": "abstract",
       "lines": 8,
       "status": "identical",
-      "audited": { "object": "3bf5613a6ccf", "lines": [22, 29] },
+      "audited": { "object": "fc9b52f1f7cf", "lines": [21, 28] },
       "reports": [
         "codehawks-zksync-era-2024-10",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
         "trailofbits-custom-fee-token-2024-08",
         "trailofbits-governance-token-bridge-2023-06"
       ]
@@ -3522,21 +3651,11 @@
       "kind": "library",
       "lines": 67,
       "status": "differs",
-      "audited": { "object": "d74e7ab434df", "lines": [12, 87] },
-      "reports": [
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2023-05-v4.9"
-      ],
-      "added": [[1, 1], [8, 26], [33, 42], [53, 53]],
-      "removed": [
-        [1, 1, 1],
-        [26, 8, 28],
-        [28, 30, 36],
-        [42, 42, 44],
-        [53, 55, 55],
-        [66, 68, 74]
-      ],
-      "covered": 39
+      "audited": { "object": "8f3d41e7c94f", "lines": [8, 66] },
+      "reports": ["mixbytes-lido-lend-easy-track-factories-2026-11"],
+      "added": [[2, 2], [59, 65]],
+      "removed": [],
+      "covered": 63
     },
     "50b95708da61": {
       "name": "AccessControl",
@@ -3936,21 +4055,28 @@
       "kind": "abstract",
       "lines": 75,
       "status": "differs",
-      "audited": {
-        "object": "ca09e0350541",
-        "lines": [20, 97],
-        "name": "Ownable"
-      },
-      "reports": ["contracts__audits__2023-10-v5.0"],
-      "added": [[0, 0], [4, 14], [35, 35], [54, 54], [67, 73]],
-      "removed": [
-        [0, 0, 0],
-        [2, 2, 11],
-        [4, 14, 20],
-        [35, 41, 43],
-        [54, 62, 64]
+      "audited": { "object": "413f080de56e", "lines": [21, 120] },
+      "reports": ["certora-lido-v3-2026-01"],
+      "added": [
+        [1, 1],
+        [8, 9],
+        [12, 13],
+        [28, 28],
+        [35, 35],
+        [54, 54],
+        [63, 64],
+        [67, 73]
       ],
-      "covered": 65
+      "removed": [
+        [1, 1, 24],
+        [8, 31, 32],
+        [12, 35, 39],
+        [28, 54, 55],
+        [35, 62, 64],
+        [54, 83, 85],
+        [63, 94, 96]
+      ],
+      "covered": 64
     },
     "d8ccbfcd5722": {
       "name": "ElectionGovernor",
@@ -3970,6 +4096,7 @@
       "status": "identical",
       "audited": { "object": "c52959502ad9", "lines": [4, 7] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
         "trailofbits-security-council-elections-2023-08"
       ]
@@ -3981,6 +4108,7 @@
       "status": "identical",
       "audited": { "object": "aadaf74adc78", "lines": [5, 14] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
         "trailofbits-security-council-elections-2023-08"
       ]
@@ -3998,6 +4126,7 @@
       "status": "identical",
       "audited": { "object": "3b5c85bfc43c", "lines": [27, 129] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
         "trailofbits-security-council-elections-2023-08"
       ]
@@ -4018,7 +4147,8 @@
       "audited": { "object": "1182dde54611", "lines": [29, 38] },
       "reports": [
         "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-token-bridge-2023-06"
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-yield-bearing-bridge-2026-08"
       ]
     },
     "b3e50d3ad49d": {
@@ -4045,11 +4175,8 @@
       "kind": "library",
       "lines": 197,
       "status": "differs",
-      "audited": { "object": "5374faf519f0", "lines": [19, 161] },
-      "reports": [
-        "openzeppelin-compound-mcd-dsr-integration-2020-02",
-        "openzeppelin-compound-timelock-2019-10"
-      ],
+      "audited": { "object": "481bd70252ff", "lines": [17, 151] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"],
       "added": [
         [1, 56],
         [64, 64],
@@ -4062,11 +4189,11 @@
       ],
       "removed": [
         [85, 27, 27],
-        [119, 84, 84],
-        [136, 121, 121],
-        [154, 44, 46],
-        [174, 103, 106],
-        [193, 139, 139]
+        [119, 81, 81],
+        [136, 116, 116],
+        [154, 41, 43],
+        [174, 98, 101],
+        [193, 131, 131]
       ],
       "covered": 165
     },
@@ -4075,12 +4202,11 @@
       "kind": "interface",
       "lines": 70,
       "status": "identical",
-      "audited": { "object": "9fb44081ad7b", "lines": [8, 24] },
+      "audited": { "object": "1d0863fff6ce", "lines": [8, 77] },
       "reports": [
-        "peckshield-starkex-v1-0-2020-02",
-        "peckshield-starkex-v2-0-2020-10",
-        "peckshield-starkex-v3-0-2021-07",
-        "peckshield-starkex-v4-0-2021-11"
+        "consensys-arbitrum-core-token-bridge-2021-11",
+        "mixbytes-lido-aave-steth-2022-02",
+        "mixbytes-lido-lend-easy-track-factories-2026-11"
       ]
     },
     "bc4b0b976969": {
@@ -4088,17 +4214,14 @@
       "kind": "library",
       "lines": 58,
       "status": "differs",
-      "audited": { "object": "7c91266c8d06", "lines": [12, 40] },
-      "reports": ["contracts__audits__2018-10"],
-      "added": [[2, 2], [5, 5], [9, 9], [24, 27], [32, 32], [36, 37], [39, 56]],
-      "removed": [
-        [5, 4, 4],
-        [9, 8, 8],
-        [24, 15, 16],
-        [32, 21, 21],
-        [36, 25, 26]
+      "audited": { "object": "fc88a67687fb", "lines": [17, 77] },
+      "reports": [
+        "mixbytes-lido-aave-steth-2022-02",
+        "mixbytes-lido-lend-easy-track-factories-2026-11"
       ],
-      "covered": 42
+      "added": [[1, 1], [31, 31], [36, 37]],
+      "removed": [[31, 30, 30], [36, 35, 40]],
+      "covered": 54
     },
     "de29d63f0a8e": {
       "name": "IWETH9",
@@ -4129,7 +4252,9 @@
       "name": "Strings",
       "kind": "library",
       "lines": 59,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "8f3d41e7c94f", "lines": [8, 66] },
+      "reports": ["mixbytes-lido-lend-easy-track-factories-2026-11"]
     },
     "849a2d87011a": {
       "name": "AccessControl",
@@ -4305,6 +4430,7 @@
       "status": "identical",
       "audited": { "object": "cca867554a8a", "lines": [9, 55] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
         "trailofbits-security-council-update-2025-09"
       ]
@@ -4323,7 +4449,10 @@
       "lines": 3,
       "status": "identical",
       "audited": { "object": "919c55eda9e5", "lines": [9, 11] },
-      "reports": ["code4rena-security-council-election-system-2023-09"]
+      "reports": [
+        "code4rena-security-council-election-system-2023-09",
+        "trailofbits-security-council-elections-2023-08"
+      ]
     },
     "8ed5705ec2a1": {
       "name": "ReentrancyGuard",
@@ -4340,12 +4469,12 @@
       "name": "UpgradeExecutor",
       "kind": "contract",
       "lines": 48,
-      "status": "differs",
-      "audited": { "object": "306a312e8b2d", "lines": [12, 57] },
-      "reports": ["trailofbits-governance-token-bridge-2023-06"],
-      "added": [[1, 2], [40, 43]],
-      "removed": [[41, 38, 41]],
-      "covered": 44
+      "status": "identical",
+      "audited": { "object": "c6606f993d1a", "lines": [13, 59] },
+      "reports": [
+        "code4rena-security-council-election-system-2023-09",
+        "trailofbits-security-council-elections-2023-08"
+      ]
     },
     "2322711c9e5e": {
       "name": "IDelayedMessageProvider",
@@ -4354,9 +4483,7 @@
       "status": "identical",
       "audited": { "object": "a03601aa6777", "lines": [8, 15] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-2-of-2-2022-10",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -4368,9 +4495,8 @@
       "status": "identical",
       "audited": { "object": "10bfc5e90f72", "lines": [8, 10] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
+        "trailofbits-mint-burn-precompile-2025-06",
         "trailofbits-nitro-2-of-2-2022-10",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -4379,9 +4505,12 @@
       "name": "IBridge",
       "kind": "interface",
       "lines": 106,
-      "status": "identical",
-      "audited": { "object": "80f1be1125a5", "lines": [10, 98] },
-      "reports": ["trailofbits-governance-actions-2023-08"]
+      "status": "differs",
+      "audited": { "object": "f36bbbb3aa27", "lines": [10, 84] },
+      "reports": ["trailofbits-custom-fee-token-2024-08"],
+      "added": [[46, 56], [101, 104]],
+      "removed": [],
+      "covered": 100
     },
     "34322e852964": {
       "name": "IGasRefunder",
@@ -4394,7 +4523,6 @@
         "consensys-nitro-contracts-2022-06",
         "trailofbits-arbos-20-2024-02",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -4404,30 +4532,46 @@
       "kind": "interface",
       "lines": 148,
       "status": "differs",
-      "audited": { "object": "f3d90b32b99f", "lines": [13, 170] },
-      "reports": ["trailofbits-governance-actions-2023-08"],
-      "added": [[63, 66]],
-      "removed": [[58, 58, 59], [63, 65, 68], [143, 145, 152]],
-      "covered": 148
+      "audited": { "object": "c5d8f9e36937", "lines": [11, 112] },
+      "reports": ["trailofbits-nitro-2-of-2-2022-10"],
+      "added": [
+        [41, 88],
+        [93, 106],
+        [113, 114],
+        [123, 123],
+        [130, 130],
+        [143, 146]
+      ],
+      "removed": [[41, 41, 70], [123, 89, 89], [130, 96, 96]],
+      "covered": 116
     },
     "a0e2e519b033": {
       "name": "IInbox",
       "kind": "interface",
       "lines": 182,
-      "status": "identical",
-      "audited": { "object": "e9e71e232113", "lines": [12, 188] },
-      "reports": ["trailofbits-governance-actions-2023-08"]
+      "status": "differs",
+      "audited": { "object": "7d7b79668bf5", "lines": [11, 131] },
+      "reports": [
+        "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ],
+      "added": [[0, 20], [35, 51], [90, 101], [163, 170], [179, 180]],
+      "removed": [[0, 0, 0]],
+      "covered": 155
     },
     "85a73c2081c9": {
       "name": "IOutbox",
       "kind": "interface",
       "lines": 111,
-      "status": "identical",
-      "audited": { "object": "1f87795c9823", "lines": [10, 113] },
+      "status": "differs",
+      "audited": { "object": "13a391e0c5d7", "lines": [10, 123] },
       "reports": [
-        "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-actions-2023-08"
-      ]
+        "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ],
+      "added": [],
+      "removed": [[8, 5, 6], [21, 20, 21], [110, 107, 112]],
+      "covered": 111
     },
     "e8aff2b92505": {
       "name": "L1ArbitrumMessenger",
@@ -4435,7 +4579,11 @@
       "lines": 121,
       "status": "identical",
       "audited": { "object": "b1db8ce45ba7", "lines": [29, 140] },
-      "reports": ["trailofbits-governance-token-bridge-2023-06"]
+      "reports": [
+        "code4rena-security-council-election-system-2023-09",
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-security-council-elections-2023-08"
+      ]
     },
     "45d182306474": {
       "name": "IInboxSubmissionFee",
@@ -4444,8 +4592,10 @@
       "status": "identical",
       "audited": { "object": "ecdc0911c7aa", "lines": [8, 10] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
-        "trailofbits-governance-token-bridge-2023-06"
+        "trailofbits-governance-token-bridge-2023-06",
+        "trailofbits-security-council-elections-2023-08"
       ]
     },
     "4580aaec37ad": {
@@ -4454,7 +4604,11 @@
       "lines": 180,
       "status": "differs",
       "audited": { "object": "ecdc0911c7aa", "lines": [17, 184] },
-      "reports": ["trailofbits-governance-actions-2023-08"],
+      "reports": [
+        "code4rena-security-council-election-system-2023-09",
+        "trailofbits-governance-actions-2023-08",
+        "trailofbits-security-council-elections-2023-08"
+      ],
       "added": [[155, 155]],
       "removed": [[155, 147, 147]],
       "covered": 179
@@ -4989,6 +5143,7 @@
       "status": "identical",
       "audited": { "object": "575646054e05", "lines": [11, 21] },
       "reports": [
+        "code4rena-security-council-election-system-2023-09",
         "trailofbits-governance-actions-2023-08",
         "trailofbits-security-council-elections-2023-08",
         "trailofbits-security-council-update-2025-09"
@@ -5049,43 +5204,20 @@
       "name": "Context",
       "kind": "abstract",
       "lines": 10,
-      "status": "differs",
-      "audited": { "object": "2d517987d5b4", "lines": [16, 24] },
-      "reports": [
-        "contracts__audits__2022-10-ERC4626",
-        "contracts__audits__2023-10-v5.0"
-      ],
-      "added": [[1, 1], [5, 6]],
-      "removed": [[1, 1, 1], [5, 5, 5]],
-      "covered": 7
+      "status": "identical",
+      "audited": { "object": "e5061c94b506", "lines": [14, 23] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"]
     },
     "64b6456f336a": {
       "name": "Ownable",
       "kind": "abstract",
       "lines": 51,
       "status": "differs",
-      "audited": { "object": "0b6cbdc34973", "lines": [8, 72] },
-      "reports": ["contracts__audits__2018-10"],
-      "added": [
-        [0, 0],
-        [9, 11],
-        [17, 17],
-        [25, 25],
-        [30, 30],
-        [36, 36],
-        [45, 48]
-      ],
-      "removed": [
-        [0, 0, 0],
-        [10, 10, 11],
-        [17, 17, 17],
-        [25, 25, 25],
-        [28, 28, 34],
-        [36, 42, 42],
-        [45, 51, 52],
-        [50, 54, 63]
-      ],
-      "covered": 40
+      "audited": { "object": "1d3db2490fe0", "lines": [20, 76] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"],
+      "added": [[8, 11], [37, 38], [47, 48]],
+      "removed": [[8, 8, 9], [38, 35, 35], [48, 44, 44], [50, 46, 55]],
+      "covered": 43
     },
     "8a2c68e4fdf0": {
       "name": "ProxyAdmin",
@@ -5205,8 +5337,18 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
-      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+      "reports": [
+        "certora-safe-1-3-0",
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0",
+        "g0-safe-1-3-0-final",
+        "g0-safe-1-3-0-initial",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
+        "nethermind-safe-1-3-0",
+        "statemind-lido-insurance-fund-2022-09",
+        "trailofbits-governance-token-bridge-2023-06"
+      ]
     },
     "051f4e0bd8fb": {
       "name": "Guard",
@@ -5282,53 +5424,17 @@
       "name": "StorageSlot",
       "kind": "library",
       "lines": 53,
-      "status": "differs",
-      "audited": { "object": "df62b8f7b8cc", "lines": [34, 138] },
-      "reports": [
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2023-05-v4.9",
-        "contracts__audits__2023-10-v5.0"
-      ],
-      "added": [],
-      "removed": [[16, 16, 23], [52, 64, 103]],
-      "covered": 53
+      "status": "identical",
+      "audited": { "object": "d8ceee4af8a7", "lines": [32, 84] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"]
     },
     "aee6957dba32": {
       "name": "Address",
       "kind": "library",
       "lines": 214,
-      "status": "differs",
-      "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
-      "reports": [
-        "code4rena-zksync-era-2023-10",
-        "code4rena-zksync-era-2024-03",
-        "code4rena-zksync-era-system-contracts-2023-03",
-        "codehawks-zksync-era-2024-10",
-        "contracts__audits__2022-10-ERC4626",
-        "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-        "openzeppelin-zksync-v29-release-2025-06",
-        "trust-security-zksync-era-contracts-2024-10"
-      ],
-      "added": [
-        [77, 77],
-        [126, 127],
-        [129, 129],
-        [153, 154],
-        [156, 156],
-        [180, 181],
-        [183, 183],
-        [200, 210]
-      ],
-      "removed": [
-        [77, 77, 77],
-        [129, 120, 120],
-        [156, 145, 145],
-        [183, 169, 169],
-        [185, 171, 194],
-        [200, 210, 210],
-        [213, 213, 226]
-      ],
-      "covered": 199
+      "status": "identical",
+      "audited": { "object": "d3ae5ecb109c", "lines": [9, 214] },
+      "reports": ["statemind-lido-insurance-fund-2022-09"]
     },
     "b95eaa0c5979": {
       "name": "ERC1967Proxy",
@@ -5360,10 +5466,12 @@
       "audited": { "object": "ba6a9ab87058", "lines": [11, 46] },
       "reports": [
         "consensys-nitro-contracts-2022-06",
+        "trailofbits-bold-fixes-2024-12",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
-        "trailofbits-nitro-contracts-with-bold-2024-10"
+        "trailofbits-nitro-contracts-with-bold-2024-10",
+        "trailofbits-stylus-sdk-cargo-stylus-2026-04",
+        "trailofbits-timeboost-auction-contracts-2024-09"
       ]
     },
     "91c95f12e199": {
@@ -5374,8 +5482,8 @@
       "audited": { "object": "def55a015b33", "lines": [10, 110] },
       "reports": [
         "trailofbits-arbos-20-2024-02",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-mint-burn-precompile-2025-06",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -5386,7 +5494,6 @@
       "status": "identical",
       "audited": { "object": "13a391e0c5d7", "lines": [10, 123] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -5399,7 +5506,6 @@
       "audited": { "object": "1123735fe35d", "lines": [9, 53] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -5431,7 +5537,13 @@
       "name": "OssifiableProxy",
       "kind": "contract",
       "lines": 82,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "7ec7990e16e8", "lines": [12, 88] },
+      "reports": [
+        "ackee-lido-steth-on-optimism-2024-06",
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "d32b62f5fb94": {
       "name": "AccessControl",
@@ -5448,60 +5560,100 @@
       "name": "BridgingManager",
       "kind": "contract",
       "lines": 126,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "f6587ceb429a", "lines": [10, 122] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "0e08fd2e4643": {
       "name": "BridgeableTokens",
       "kind": "contract",
       "lines": 42,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "52ec31afea57", "lines": [8, 49] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "a2c6e4bde6d7": {
       "name": "IInterchainTokenGateway",
       "kind": "interface",
       "lines": 43,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "3ab9a9d23398", "lines": [8, 44] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "ca80d6bb0c28": {
       "name": "InterchainERC20TokenGateway",
       "kind": "abstract",
       "lines": 58,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "40000209ed33", "lines": [14, 58] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "881ef4d40686": {
       "name": "IInbox",
       "kind": "interface",
       "lines": 26,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "372182ec4dbe", "lines": [6, 31] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "01ec08d769d5": {
       "name": "IOutbox",
       "kind": "interface",
       "lines": 3,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "02fe1d64ab9f", "lines": [6, 8] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "73abc4c2e6a6": {
       "name": "IBridge",
       "kind": "interface",
       "lines": 3,
-      "status": "differs",
-      "audited": { "object": "83ccb3a20251", "lines": [7, 11] },
-      "reports": ["zellic-starknet-staking-v1-2024-11"],
-      "added": [[1, 1]],
-      "removed": [[1, 1, 3]],
-      "covered": 2
+      "status": "identical",
+      "audited": { "object": "4b6e8a428eae", "lines": [6, 8] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "b53303c45b4b": {
       "name": "L1CrossDomainEnabled",
       "kind": "contract",
       "lines": 92,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "446af49387e2", "lines": [13, 97] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "86eb790939fa": {
       "name": "IL1TokenGateway",
       "kind": "interface",
       "lines": 33,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "d440015fbebe", "lines": [10, 34] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "809d3ad2bcb8": {
       "name": "IERC20",
@@ -5515,8 +5667,10 @@
         "codehawks-zksync-era-2024-10",
         "contracts__audits__2022-10-ERC4626",
         "contracts__audits__2023-10-v5.0",
+        "mixbytes-lido-adi-2024-10",
         "openzeppelin-zksync-fee-model-token-bridge-2023-03",
         "openzeppelin-zksync-v29-release-2025-06",
+        "statemind-lido-insurance-fund-2022-09",
         "trust-security-zksync-era-contracts-2024-10"
       ]
     },
@@ -5524,28 +5678,35 @@
       "name": "SafeERC20",
       "kind": "library",
       "lines": 82,
-      "status": "differs",
-      "audited": { "object": "ce283be0d930", "lines": [19, 95] },
+      "status": "identical",
+      "audited": { "object": "fc88a67687fb", "lines": [17, 77] },
       "reports": [
-        "codehawks-zksync-era-2024-10",
-        "openzeppelin-zksync-v29-release-2025-06",
-        "trust-security-zksync-era-contracts-2024-10"
-      ],
-      "added": [],
-      "removed": [[63, 42, 57]],
-      "covered": 82
+        "mixbytes-lido-aave-steth-2022-02",
+        "mixbytes-lido-lend-easy-track-factories-2026-11"
+      ]
     },
     "fd2a9dce9366": {
       "name": "L1OutboundDataParser",
       "kind": "library",
       "lines": 38,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "83d2af131f87", "lines": [8, 31] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ]
     },
     "333197cb27d3": {
       "name": "L1ERC20TokenGateway",
       "kind": "contract",
       "lines": 103,
-      "status": "none"
+      "status": "identical",
+      "audited": { "object": "2d319f614f63", "lines": [18, 95] },
+      "reports": [
+        "oxorio-lido-l2-2022-07",
+        "verilog-lido-mantle-l2-erc20-token-bridge-2023-09"
+      ],
+      "findings": { "oxorio-lido-l2-2022-07": ["2.1.1"] }
     },
     "409b27d97fee": {
       "name": "IReader4844",
@@ -5639,9 +5800,10 @@
       "kind": "interface",
       "lines": 34,
       "status": "identical",
-      "audited": { "object": "0d85109cd37e", "lines": [11, 41] },
+      "audited": { "object": "7968d47dce6b", "lines": [11, 41] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-mint-burn-precompile-2025-06",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-token-bridge-creator-2024-07"
       ]
@@ -5703,14 +5865,12 @@
       "kind": "abstract",
       "lines": 9,
       "status": "identical",
-      "audited": { "object": "001b4bd291f3", "lines": [20, 28] },
+      "audited": { "object": "481f4f81f752", "lines": [19, 27] },
       "reports": [
         "consensys-nitro-contracts-2022-06",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01",
         "trailofbits-stylus-2024-06"
       ]
     },
@@ -5721,6 +5881,7 @@
       "status": "identical",
       "audited": { "object": "4f9a8492084f", "lines": [22, 72] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
@@ -5733,6 +5894,7 @@
       "status": "identical",
       "audited": { "object": "bf617400ccd4", "lines": [21, 67] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
@@ -5747,7 +5909,6 @@
       "reports": [
         "consensys-nitro-contracts-2022-06",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
@@ -5760,6 +5921,7 @@
       "status": "identical",
       "audited": { "object": "4ba135fb8813", "lines": [15, 44] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
@@ -5772,6 +5934,7 @@
       "status": "identical",
       "audited": { "object": "aa2c54197e6f", "lines": [12, 42] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -5782,7 +5945,10 @@
       "lines": 105,
       "status": "identical",
       "audited": { "object": "84cff146431d", "lines": [33, 128] },
-      "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+      "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ]
     },
     "e2e93e623751": {
       "name": "ModuleMemoryCompactLib",
@@ -5792,7 +5958,6 @@
       "audited": { "object": "62715477516f", "lines": [13, 17] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
       ]
@@ -5804,6 +5969,7 @@
       "status": "identical",
       "audited": { "object": "ebbaec33532d", "lines": [18, 34] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -5815,6 +5981,7 @@
       "status": "identical",
       "audited": { "object": "527832dfa087", "lines": [12, 185] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -5826,6 +5993,7 @@
       "status": "identical",
       "audited": { "object": "6b733e8a4c78", "lines": [15, 113] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -5844,7 +6012,10 @@
       "lines": 304,
       "status": "identical",
       "audited": { "object": "6e1108a29c75", "lines": [18, 306] },
-      "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+      "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ]
     },
     "669d13464b2d": {
       "name": "OneStepProver0",
@@ -5853,9 +6024,9 @@
       "status": "identical",
       "audited": { "object": "fe9870bf9b84", "lines": [13, 460] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01"
+        "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
     "287a3db6fbf1": {
@@ -6067,10 +6238,7 @@
       "lines": 24,
       "status": "identical",
       "audited": { "object": "5ce518b21d9d", "lines": [4, 27] },
-      "reports": [
-        "chainsecurity-fund-distribution-nova-fee-router-2024-03",
-        "trailofbits-bold-dac-rewards-updates-2024-08"
-      ]
+      "reports": ["chainsecurity-fund-distribution-nova-fee-router-2024-03"]
     },
     "5c1b98c91663": {
       "name": "IERC20Permit",
@@ -6101,8 +6269,8 @@
       "audited": { "object": "def55a015b33", "lines": [10, 110] },
       "reports": [
         "trailofbits-arbos-20-2024-02",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-mint-burn-precompile-2025-06",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -6155,8 +6323,8 @@
       "audited": { "object": "9320fe3e2bc2", "lines": [7, 29] },
       "reports": [
         "consensys-nitro-contracts-2022-06",
+        "oxorio-lido-governance-crosschain-bridges-2022-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6182,8 +6350,8 @@
       "status": "identical",
       "audited": { "object": "77bfd9565b60", "lines": [19, 30] },
       "reports": [
-        "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01"
+        "trailofbits-bold-dac-rewards-updates-2024-08",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
     "6e9cb1278816": {
@@ -6197,15 +6365,14 @@
       "kind": "library",
       "lines": 3,
       "status": "identical",
-      "audited": { "object": "77bfd9565b60", "lines": [10, 12] },
+      "audited": { "object": "5cb750f0f574", "lines": [9, 11] },
       "reports": [
         "consensys-nitro-contracts-2022-06",
         "trailofbits-arbos-30-nitro-upgrade-2024-07",
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01",
         "trailofbits-stylus-2024-06"
       ]
     },
@@ -6215,7 +6382,10 @@
       "lines": 199,
       "status": "identical",
       "audited": { "object": "eebb4bab2cfe", "lines": [14, 190] },
-      "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+      "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ]
     },
     "683e1feed34d": {
       "name": "PausableUpgradeable",
@@ -6270,8 +6440,8 @@
       "audited": { "object": "9320fe3e2bc2", "lines": [7, 29] },
       "reports": [
         "consensys-nitro-contracts-2022-06",
+        "oxorio-lido-governance-crosschain-bridges-2022-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6305,7 +6475,6 @@
       "status": "identical",
       "audited": { "object": "17960eee82d6", "lines": [11, 25] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-custom-fee-token-2024-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
@@ -6330,7 +6499,6 @@
       "audited": { "object": "7cdf0b51a531", "lines": [13, 84] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -6342,7 +6510,6 @@
       "audited": { "object": "7cdf0b51a531", "lines": [88, 136] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -6353,7 +6520,6 @@
       "status": "identical",
       "audited": { "object": "2e79f7e65067", "lines": [9, 19] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
@@ -6418,7 +6584,6 @@
       "audited": { "object": "3eb1056b244e", "lines": [11, 28] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6431,7 +6596,6 @@
       "audited": { "object": "df7f4a643981", "lines": [66, 93] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6459,7 +6623,6 @@
       "audited": { "object": "d0b0fbda931a", "lines": [17, 25] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6494,29 +6657,11 @@
       "kind": "abstract",
       "lines": 75,
       "status": "differs",
-      "audited": { "object": "8f167c6d8632", "lines": [19, 127] },
-      "reports": ["contracts__audits__2023-10-v5.0"],
-      "added": [
-        [0, 0],
-        [12, 13],
-        [22, 22],
-        [34, 35],
-        [37, 48],
-        [58, 58],
-        [60, 60]
-      ],
-      "removed": [
-        [0, 0, 0],
-        [3, 3, 22],
-        [12, 32, 37],
-        [22, 46, 49],
-        [34, 61, 62],
-        [37, 72, 73],
-        [58, 75, 75],
-        [60, 77, 77],
-        [74, 91, 107]
-      ],
-      "covered": 63
+      "audited": { "object": "ac5e4a1e2715", "lines": [20, 73] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"],
+      "added": [[0, 0], [16, 36], [47, 47], [60, 60]],
+      "removed": [[0, 0, 0], [47, 26, 26], [60, 39, 39]],
+      "covered": 65
     },
     "82720e9ec599": {
       "name": "DoubleLogicUUPSUpgradeable",
@@ -6526,7 +6671,6 @@
       "audited": { "object": "15fde42fb9b9", "lines": [13, 55] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
     },
@@ -6536,10 +6680,7 @@
       "lines": 400,
       "status": "identical",
       "audited": { "object": "ce904175e0f8", "lines": [15, 379] },
-      "reports": [
-        "trailofbits-bold-fixes-2024-12",
-        "trailofbits-custom-fee-token-exchange-rate-2025-03"
-      ]
+      "reports": ["trailofbits-bold-fixes-2024-12"]
     },
     "97d41ad62c3e": {
       "name": "UUPSNotUpgradeable",
@@ -6550,7 +6691,6 @@
       "reports": [
         "consensys-nitro-contracts-2022-06",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-1-of-2-2022-03",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6571,18 +6711,9 @@
       "name": "Ownable",
       "kind": "abstract",
       "lines": 57,
-      "status": "differs",
-      "audited": { "object": "ca09e0350541", "lines": [20, 97] },
-      "reports": ["contracts__audits__2023-10-v5.0"],
-      "added": [[8, 9], [23, 23], [43, 43]],
-      "removed": [
-        [2, 2, 11],
-        [8, 18, 19],
-        [18, 36, 44],
-        [23, 26, 26],
-        [43, 62, 64]
-      ],
-      "covered": 53
+      "status": "identical",
+      "audited": { "object": "1d3db2490fe0", "lines": [20, 76] },
+      "reports": ["mixbytes-lido-aave-steth-2022-02"]
     },
     "27397f73e94a": {
       "name": "AbsRollupEventInbox",
@@ -6620,7 +6751,31 @@
       "name": "OwnableUpgradeable",
       "kind": "abstract",
       "lines": 57,
-      "status": "none"
+      "status": "differs",
+      "audited": { "object": "413f080de56e", "lines": [21, 120] },
+      "reports": ["certora-lido-v3-2026-01"],
+      "added": [
+        [1, 1],
+        [8, 10],
+        [13, 16],
+        [23, 23],
+        [30, 30],
+        [42, 43],
+        [51, 53],
+        [55, 55]
+      ],
+      "removed": [
+        [1, 1, 24],
+        [8, 31, 32],
+        [13, 35, 39],
+        [23, 54, 55],
+        [25, 57, 65],
+        [30, 46, 46],
+        [43, 75, 75],
+        [52, 83, 86],
+        [55, 88, 98]
+      ],
+      "covered": 41
     },
     "f7afdb3ceb90": {
       "name": "OldOutbox",
@@ -6661,7 +6816,6 @@
       "audited": { "object": "0c59a0000b6a", "lines": [11, 234] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-fixes-2024-12",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
@@ -6675,7 +6829,6 @@
       "audited": { "object": "82b7f242c18c", "lines": [9, 72] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6688,7 +6841,6 @@
       "audited": { "object": "80ae8b261560", "lines": [9, 55] },
       "reports": [
         "code4rena-bold-2024-06",
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-bold-updates-staking-pool-delay-buffer-2024-05",
         "trailofbits-nitro-contracts-with-bold-2024-10"
       ]
@@ -6919,7 +7071,6 @@
       "status": "identical",
       "audited": { "object": "d048a147c7d0", "lines": [20, 54] },
       "reports": [
-        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-custom-fee-token-2024-08",
         "trailofbits-nitro-contracts-with-bold-2024-10"
@@ -6932,6 +7083,7 @@
       "status": "identical",
       "audited": { "object": "6d4fe2a4bcc6", "lines": [11, 68] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
         "trailofbits-stylus-2024-06"
@@ -6943,7 +7095,10 @@
       "lines": 606,
       "status": "identical",
       "audited": { "object": "f5405d59c4bb", "lines": [17, 592] },
-      "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+      "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
+      ]
     },
     "e96550f77085": {
       "name": "ApproveLike",
@@ -7077,9 +7232,7 @@
       "audited": { "object": "243abf287c2e", "lines": [13, 472] },
       "reports": [
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
-        "trailofbits-governance-actions-2023-08",
         "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01",
         "trailofbits-stylus-2024-06"
       ]
     },
@@ -7142,13 +7295,21 @@
       "kind": "interface",
       "lines": 65,
       "status": "differs",
-      "audited": { "object": "1f87795c9823", "lines": [10, 113] },
+      "audited": { "object": "13a391e0c5d7", "lines": [10, 123] },
       "reports": [
-        "trailofbits-custom-fee-token-2024-08",
-        "trailofbits-governance-actions-2023-08"
+        "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
+        "trailofbits-nitro-contracts-with-bold-2024-10"
       ],
       "added": [[1, 1], [16, 18], [47, 47]],
-      "removed": [[1, 1, 1], [8, 5, 15], [16, 33, 33], [47, 90, 90]],
+      "removed": [
+        [1, 1, 1],
+        [8, 5, 17],
+        [16, 37, 37],
+        [23, 20, 21],
+        [23, 23, 25],
+        [47, 94, 94],
+        [64, 107, 112]
+      ],
       "covered": 62
     },
     "6ef758d82644": {
@@ -7333,9 +7494,9 @@
       "status": "identical",
       "audited": { "object": "6b26727636a5", "lines": [13, 257] },
       "reports": [
+        "trailofbits-bold-dac-rewards-updates-2024-08",
         "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03",
         "trailofbits-nitro-contracts-with-bold-2024-10",
-        "trailofbits-nitro-external-da-2026-01",
         "trailofbits-stylus-2024-06"
       ]
     }
@@ -10489,11 +10650,19 @@
         ]
       },
       {
+        "timestamp": 1644192000,
+        "contracts": 21,
+        "withoutSource": 0,
+        "units": { "identical": 111, "differs": 59, "none": 98 },
+        "lines": { "total": 24727, "covered": 15445 },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"]
+      },
+      {
         "timestamp": 1651333828,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 103, "differs": 18, "none": 137 },
-        "lines": { "total": 24248, "covered": 9986 },
+        "units": { "identical": 112, "differs": 58, "none": 98 },
+        "lines": { "total": 24786, "covered": 15500 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10506,24 +10675,24 @@
         "timestamp": 1653436800,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 103, "differs": 18, "none": 137 },
-        "lines": { "total": 24248, "covered": 9986 },
+        "units": { "identical": 112, "differs": 58, "none": 98 },
+        "lines": { "total": 24786, "covered": 15500 },
         "reports": ["trailofbits-nitro-1-of-2-2022-03"]
       },
       {
         "timestamp": 1656028800,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 103, "differs": 18, "none": 137 },
-        "lines": { "total": 24248, "covered": 9986 },
+        "units": { "identical": 112, "differs": 58, "none": 98 },
+        "lines": { "total": 24786, "covered": 15500 },
         "reports": ["consensys-nitro-contracts-2022-06"]
       },
       {
         "timestamp": 1659978124,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 70, "differs": 48, "none": 143 },
-        "lines": { "total": 24604, "covered": 9472 },
+        "units": { "identical": 79, "differs": 88, "none": 104 },
+        "lines": { "total": 25142, "covered": 14986 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10571,8 +10740,8 @@
         "timestamp": 1661457944,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 73, "differs": 59, "none": 190 },
-        "lines": { "total": 30114, "covered": 10456 },
+        "units": { "identical": 89, "differs": 108, "none": 135 },
+        "lines": { "total": 30652, "covered": 18080 },
         "changes": [
           {
             "address": "eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD",
@@ -10625,8 +10794,8 @@
         "timestamp": 1661913086,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 55, "none": 186 },
-        "lines": { "total": 28596, "covered": 8987 },
+        "units": { "identical": 82, "differs": 103, "none": 133 },
+        "lines": { "total": 29134, "covered": 16436 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -10646,11 +10815,19 @@
         ]
       },
       {
+        "timestamp": 1661990400,
+        "contracts": 26,
+        "withoutSource": 0,
+        "units": { "identical": 87, "differs": 98, "none": 133 },
+        "lines": { "total": 29134, "covered": 16441 },
+        "reports": ["statemind-lido-insurance-fund-2022-09"]
+      },
+      {
         "timestamp": 1663124880,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 55, "none": 186 },
-        "lines": { "total": 28698, "covered": 8997 },
+        "units": { "identical": 87, "differs": 98, "none": 133 },
+        "lines": { "total": 29236, "covered": 16451 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10668,16 +10845,16 @@
         "timestamp": 1665360000,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 56, "none": 185 },
-        "lines": { "total": 28698, "covered": 9461 },
+        "units": { "identical": 87, "differs": 99, "none": 132 },
+        "lines": { "total": 29236, "covered": 16915 },
         "reports": ["trailofbits-nitro-2-of-2-2022-10"]
       },
       {
         "timestamp": 1667926079,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 56, "none": 185 },
-        "lines": { "total": 28684, "covered": 9451 },
+        "units": { "identical": 87, "differs": 99, "none": 132 },
+        "lines": { "total": 29222, "covered": 16905 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10695,16 +10872,16 @@
         "timestamp": 1668470400,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 68, "differs": 56, "none": 139 },
-        "lines": { "total": 21861, "covered": 9460 },
+        "units": { "identical": 87, "differs": 100, "none": 129 },
+        "lines": { "total": 28848, "covered": 16920 },
         "reports": ["contracts__audits__2022-10-ERC4626"]
       },
       {
         "timestamp": 1668791063,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 68, "differs": 56, "none": 139 },
-        "lines": { "total": 21865, "covered": 9460 },
+        "units": { "identical": 87, "differs": 100, "none": 129 },
+        "lines": { "total": 28852, "covered": 16920 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10717,8 +10894,8 @@
         "timestamp": 1670290625,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 56, "none": 139 },
-        "lines": { "total": 21650, "covered": 9277 },
+        "units": { "identical": 86, "differs": 100, "none": 129 },
+        "lines": { "total": 28637, "covered": 16737 },
         "changes": [
           {
             "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
@@ -10731,8 +10908,8 @@
         "timestamp": 1671119939,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 67, "differs": 56, "none": 139 },
-        "lines": { "total": 21759, "covered": 9308 },
+        "units": { "identical": 86, "differs": 100, "none": 129 },
+        "lines": { "total": 28746, "covered": 16768 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10745,16 +10922,16 @@
         "timestamp": 1672963200,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 110, "differs": 21, "none": 131 },
-        "lines": { "total": 21759, "covered": 10424 },
+        "units": { "identical": 129, "differs": 65, "none": 121 },
+        "lines": { "total": 28746, "covered": 17884 },
         "reports": ["trailofbits-governance-token-bridge-2023-06"]
       },
       {
         "timestamp": 1675998023,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 107, "differs": 24, "none": 131 },
-        "lines": { "total": 21773, "covered": 10421 },
+        "units": { "identical": 126, "differs": 68, "none": 121 },
+        "lines": { "total": 28760, "covered": 17881 },
         "changes": [
           {
             "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
@@ -10772,16 +10949,16 @@
         "timestamp": 1678320000,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 107, "differs": 58, "none": 131 },
-        "lines": { "total": 28121, "covered": 15998 },
+        "units": { "identical": 126, "differs": 68, "none": 121 },
+        "lines": { "total": 28760, "covered": 17881 },
         "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
       },
       {
         "timestamp": 1678968395,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 132, "differs": 93, "none": 229 },
-        "lines": { "total": 46583, "covered": 23227 },
+        "units": { "identical": 177, "differs": 108, "none": 197 },
+        "lines": { "total": 47485, "covered": 27858 },
         "changes": [
           {
             "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
@@ -10844,48 +11021,56 @@
         "timestamp": 1679875200,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 132, "differs": 98, "none": 226 },
-        "lines": { "total": 47303, "covered": 24676 },
+        "units": { "identical": 177, "differs": 113, "none": 194 },
+        "lines": { "total": 48205, "covered": 29307 },
         "reports": ["verilog-staked-celo-prs-72-120-2023"]
       },
       {
         "timestamp": 1679961600,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 132, "differs": 99, "none": 226 },
-        "lines": { "total": 47490, "covered": 24850 },
+        "units": { "identical": 177, "differs": 114, "none": 194 },
+        "lines": { "total": 48392, "covered": 29481 },
         "reports": ["ackee-safe-1-4-0"]
       },
       {
         "timestamp": 1683590400,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 132, "differs": 99, "none": 205 },
-        "lines": { "total": 45127, "covered": 24850 },
+        "units": { "identical": 177, "differs": 114, "none": 189 },
+        "lines": { "total": 46921, "covered": 29481 },
         "reports": ["contracts__audits__2023-05-v4.9"]
       },
       {
         "timestamp": 1688169600,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 137, "differs": 126, "none": 173 },
-        "lines": { "total": 45127, "covered": 27943 },
+        "units": { "identical": 182, "differs": 141, "none": 157 },
+        "lines": { "total": 46921, "covered": 32574 },
         "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
       },
       {
         "timestamp": 1690934400,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 138, "differs": 126, "none": 172 },
-        "lines": { "total": 45127, "covered": 27969 },
+        "units": { "identical": 183, "differs": 141, "none": 156 },
+        "lines": { "total": 46921, "covered": 32600 },
         "reports": ["trailofbits-challenge-protocol-v2-2023-08"]
+      },
+      {
+        "timestamp": 1691539200,
+        "contracts": 37,
+        "withoutSource": 0,
+        "units": { "identical": 188, "differs": 138, "none": 154 },
+        "lines": { "total": 46921, "covered": 32767 },
+        "reports": ["trailofbits-security-council-elections-2023-08"]
       },
       {
         "timestamp": 1692138730,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 147, "differs": 154, "none": 229 },
-        "lines": { "total": 60124, "covered": 33762 },
+        "units": { "identical": 214, "differs": 165, "none": 204 },
+        "lines": { "total": 62251, "covered": 39928 },
         "changes": [
           {
             "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
@@ -10923,24 +11108,24 @@
         "timestamp": 1692576000,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 153, "differs": 151, "none": 227 },
-        "lines": { "total": 60311, "covered": 34478 },
+        "units": { "identical": 217, "differs": 163, "none": 203 },
+        "lines": { "total": 62251, "covered": 40043 },
         "reports": ["trailofbits-governance-actions-2023-08"]
       },
       {
         "timestamp": 1695168000,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 156, "differs": 151, "none": 224 },
-        "lines": { "total": 60311, "covered": 34703 },
+        "units": { "identical": 219, "differs": 163, "none": 201 },
+        "lines": { "total": 62251, "covered": 40105 },
         "reports": ["code4rena-security-council-election-system-2023-09"]
       },
       {
         "timestamp": 1695256619,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 155, "differs": 152, "none": 224 },
-        "lines": { "total": 60313, "covered": 34704 },
+        "units": { "identical": 218, "differs": 164, "none": 201 },
+        "lines": { "total": 62253, "covered": 40106 },
         "changes": [
           {
             "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
@@ -10953,32 +11138,40 @@
         "timestamp": 1696291200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 155, "differs": 149, "none": 152 },
-        "lines": { "total": 56262, "covered": 34573 },
+        "units": { "identical": 218, "differs": 165, "none": 129 },
+        "lines": { "total": 58574, "covered": 40280 },
         "reports": ["contracts__audits__2023-10-v5.0"]
+      },
+      {
+        "timestamp": 1697673600,
+        "contracts": 43,
+        "withoutSource": 0,
+        "units": { "identical": 218, "differs": 170, "none": 124 },
+        "lines": { "total": 58574, "covered": 40513 },
+        "reports": ["cantina-lido-zksync-bridge-2023-10"]
       },
       {
         "timestamp": 1707782400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 155, "differs": 149, "none": 152 },
-        "lines": { "total": 56262, "covered": 34573 },
+        "units": { "identical": 218, "differs": 171, "none": 123 },
+        "lines": { "total": 58574, "covered": 40534 },
         "reports": ["trailofbits-arbos-20-2024-02"]
       },
       {
         "timestamp": 1709164800,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 155, "differs": 149, "none": 152 },
-        "lines": { "total": 56262, "covered": 34573 },
+        "units": { "identical": 218, "differs": 171, "none": 123 },
+        "lines": { "total": 58574, "covered": 40534 },
         "reports": ["code4rena-zksync-era-2023-10"]
       },
       {
         "timestamp": 1709903420,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 156, "differs": 148, "none": 152 },
-        "lines": { "total": 56283, "covered": 34611 },
+        "units": { "identical": 219, "differs": 170, "none": 123 },
+        "lines": { "total": 58595, "covered": 40572 },
         "changes": [
           {
             "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
@@ -10991,8 +11184,8 @@
         "timestamp": 1710423719,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 158, "differs": 146, "none": 153 },
-        "lines": { "total": 56622, "covered": 34946 },
+        "units": { "identical": 221, "differs": 168, "none": 124 },
+        "lines": { "total": 58934, "covered": 41025 },
         "changes": [
           {
             "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
@@ -11005,80 +11198,88 @@
         "timestamp": 1716940800,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 158, "differs": 146, "none": 153 },
-        "lines": { "total": 56622, "covered": 34946 },
+        "units": { "identical": 221, "differs": 168, "none": 124 },
+        "lines": { "total": 58934, "covered": 41025 },
         "reports": ["code4rena-zksync-era-2024-03"]
       },
       {
         "timestamp": 1722211200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 158, "differs": 146, "none": 153 },
-        "lines": { "total": 56622, "covered": 34946 },
+        "units": { "identical": 221, "differs": 168, "none": 124 },
+        "lines": { "total": 58934, "covered": 41025 },
         "reports": ["trailofbits-token-bridge-creator-2024-07"]
       },
       {
         "timestamp": 1722470400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 166, "differs": 144, "none": 147 },
-        "lines": { "total": 56622, "covered": 35306 },
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
         "reports": ["trailofbits-custom-fee-token-2024-08"]
-      },
-      {
-        "timestamp": 1722816000,
-        "contracts": 43,
-        "withoutSource": 0,
-        "units": { "identical": 166, "differs": 144, "none": 147 },
-        "lines": { "total": 56622, "covered": 35306 },
-        "reports": ["trailofbits-bold-dac-rewards-updates-2024-08"]
       },
       {
         "timestamp": 1724371200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 166, "differs": 144, "none": 147 },
-        "lines": { "total": 56622, "covered": 35306 },
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
+      },
+      {
+        "timestamp": 1727222400,
+        "contracts": 43,
+        "withoutSource": 0,
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
+        "reports": ["trailofbits-timeboost-auction-contracts-2024-09"]
       },
       {
         "timestamp": 1727913600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 166, "differs": 144, "none": 147 },
-        "lines": { "total": 56622, "covered": 35306 },
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
         "reports": ["contracts__audits__2024-10-v5.1"]
       },
       {
         "timestamp": 1728777600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 166, "differs": 144, "none": 147 },
-        "lines": { "total": 56622, "covered": 35306 },
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
         "reports": ["trust-security-zksync-era-contracts-2024-10"]
+      },
+      {
+        "timestamp": 1728864000,
+        "contracts": 43,
+        "withoutSource": 0,
+        "units": { "identical": 229, "differs": 161, "none": 123 },
+        "lines": { "total": 58934, "covered": 41114 },
+        "reports": ["mixbytes-lido-adi-2024-10"]
       },
       {
         "timestamp": 1730246400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 167, "differs": 144, "none": 146 },
-        "lines": { "total": 56622, "covered": 35314 },
+        "units": { "identical": 231, "differs": 160, "none": 122 },
+        "lines": { "total": 58934, "covered": 41138 },
         "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
       },
       {
         "timestamp": 1733097600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 179, "differs": 226, "none": 99 },
-        "lines": { "total": 60957, "covered": 47319 },
+        "units": { "identical": 243, "differs": 209, "none": 75 },
+        "lines": { "total": 61876, "covered": 51828 },
         "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1734397379,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 241, "differs": 226, "none": 99 },
-        "lines": { "total": 67559, "covered": 53921 },
+        "units": { "identical": 305, "differs": 209, "none": 75 },
+        "lines": { "total": 68478, "covered": 58430 },
         "changes": [
           {
             "address": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
@@ -11111,24 +11312,32 @@
         "timestamp": 1734566400,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 241, "differs": 229, "none": 99 },
-        "lines": { "total": 67697, "covered": 54008 },
+        "units": { "identical": 305, "differs": 212, "none": 75 },
+        "lines": { "total": 68616, "covered": 58517 },
         "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+      },
+      {
+        "timestamp": 1735171200,
+        "contracts": 48,
+        "withoutSource": 0,
+        "units": { "identical": 305, "differs": 212, "none": 75 },
+        "lines": { "total": 68616, "covered": 58517 },
+        "reports": ["trailofbits-bold-fixes-2024-12"]
       },
       {
         "timestamp": 1736812800,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 241, "differs": 229, "none": 99 },
-        "lines": { "total": 67697, "covered": 54008 },
+        "units": { "identical": 305, "differs": 212, "none": 75 },
+        "lines": { "total": 68616, "covered": 58517 },
         "reports": ["certora-safe-1-5-0"]
       },
       {
         "timestamp": 1739368811,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 287, "differs": 243, "none": 102 },
-        "lines": { "total": 76358, "covered": 61978 },
+        "units": { "identical": 361, "differs": 221, "none": 74 },
+        "lines": { "total": 77352, "covered": 67527 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -11168,19 +11377,11 @@
         ]
       },
       {
-        "timestamp": 1741737600,
-        "contracts": 50,
-        "withoutSource": 0,
-        "units": { "identical": 287, "differs": 243, "none": 102 },
-        "lines": { "total": 76358, "covered": 61978 },
-        "reports": ["trailofbits-custom-fee-token-exchange-rate-2025-03"]
-      },
-      {
         "timestamp": 1743379200,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 287, "differs": 243, "none": 102 },
-        "lines": { "total": 76358, "covered": 61978 },
+        "units": { "identical": 361, "differs": 221, "none": 74 },
+        "lines": { "total": 77352, "covered": 67527 },
         "reports": [
           "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03"
         ]
@@ -11189,24 +11390,24 @@
         "timestamp": 1743638400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 287, "differs": 243, "none": 102 },
-        "lines": { "total": 76358, "covered": 61978 },
+        "units": { "identical": 361, "differs": 221, "none": 74 },
+        "lines": { "total": 77352, "covered": 67527 },
         "reports": ["contracts__audits__2025-04-v5.3"]
       },
       {
         "timestamp": 1757894400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 289, "differs": 241, "none": 102 },
-        "lines": { "total": 76358, "covered": 62060 },
+        "units": { "identical": 363, "differs": 219, "none": 74 },
+        "lines": { "total": 77352, "covered": 67609 },
         "reports": ["trailofbits-security-council-update-2025-09"]
       },
       {
         "timestamp": 1758644207,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 291, "differs": 239, "none": 102 },
-        "lines": { "total": 76406, "covered": 62116 },
+        "units": { "identical": 363, "differs": 219, "none": 74 },
+        "lines": { "total": 77400, "covered": 67657 },
         "changes": [
           {
             "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
@@ -11221,27 +11422,35 @@
         ]
       },
       {
-        "timestamp": 1768176000,
+        "timestamp": 1760832000,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 291, "differs": 239, "none": 102 },
-        "lines": { "total": 76406, "covered": 62116 },
-        "reports": ["trailofbits-nitro-external-da-2026-01"]
+        "units": { "identical": 364, "differs": 218, "none": 74 },
+        "lines": { "total": 77400, "covered": 67665 },
+        "reports": ["offbeat-governor-cancel-upgrade-2025-10"]
+      },
+      {
+        "timestamp": 1767225600,
+        "contracts": 50,
+        "withoutSource": 0,
+        "units": { "identical": 364, "differs": 230, "none": 67 },
+        "lines": { "total": 77775, "covered": 68107 },
+        "reports": ["certora-lido-v3-2026-01"]
       },
       {
         "timestamp": 1772150400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 291, "differs": 239, "none": 102 },
-        "lines": { "total": 76406, "covered": 62116 },
+        "units": { "identical": 364, "differs": 230, "none": 67 },
+        "lines": { "total": 77775, "covered": 68107 },
         "reports": ["contracts__audits__2026-02-v5.6"]
       },
       {
         "timestamp": 1774870191,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 296, "differs": 242, "none": 104 },
-        "lines": { "total": 80016, "covered": 65386 },
+        "units": { "identical": 368, "differs": 234, "none": 69 },
+        "lines": { "total": 81385, "covered": 71369 },
         "changes": [
           {
             "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
@@ -11259,8 +11468,8 @@
         "timestamp": 1779645011,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 295, "differs": 243, "none": 104 },
-        "lines": { "total": 80024, "covered": 65389 },
+        "units": { "identical": 367, "differs": 235, "none": 69 },
+        "lines": { "total": 81393, "covered": 71372 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -11273,16 +11482,24 @@
         "timestamp": 1785974400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 295, "differs": 243, "none": 104 },
-        "lines": { "total": 80024, "covered": 65389 },
+        "units": { "identical": 367, "differs": 235, "none": 69 },
+        "lines": { "total": 81393, "covered": 71372 },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      },
+      {
+        "timestamp": 1786060800,
+        "contracts": 50,
+        "withoutSource": 0,
+        "units": { "identical": 367, "differs": 235, "none": 69 },
+        "lines": { "total": 81393, "covered": 71372 },
+        "reports": ["trailofbits-yield-bearing-bridge-2026-08"]
       },
       {
         "timestamp": 1788209529,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 296, "differs": 243, "none": 104 },
-        "lines": { "total": 80545, "covered": 65906 },
+        "units": { "identical": 368, "differs": 235, "none": 69 },
+        "lines": { "total": 81914, "covered": 71889 },
         "changes": [
           {
             "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
@@ -11300,8 +11517,8 @@
         "timestamp": 1790955047,
         "contracts": 52,
         "withoutSource": 0,
-        "units": { "identical": 310, "differs": 250, "none": 108 },
-        "lines": { "total": 84209, "covered": 69090 },
+        "units": { "identical": 383, "differs": 241, "none": 73 },
+        "lines": { "total": 85578, "covered": 75088 },
         "changes": [
           {
             "address": "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c",
@@ -11316,11 +11533,19 @@
         ]
       },
       {
-        "timestamp": 1793982728,
+        "timestamp": 1794787200,
         "contracts": 52,
         "withoutSource": 0,
-        "units": { "identical": 310, "differs": 250, "none": 108 },
-        "lines": { "total": 84209, "covered": 69090 }
+        "units": { "identical": 383, "differs": 241, "none": 73 },
+        "lines": { "total": 85578, "covered": 75136 },
+        "reports": ["mixbytes-lido-lend-easy-track-factories-2026-11"]
+      },
+      {
+        "timestamp": 1796161680,
+        "contracts": 52,
+        "withoutSource": 0,
+        "units": { "identical": 383, "differs": 241, "none": 73 },
+        "lines": { "total": 85578, "covered": 75136 }
       }
     ],
     "undatedReports": []

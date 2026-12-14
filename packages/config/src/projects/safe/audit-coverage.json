@@ -3,13 +3,14 @@
   "project": "safe",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
+    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
   },
   "discoveredAt": 1793093365,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "arbitrum": { "name": "Arbitrum One", "kind": "project" },
+    "lido": { "name": "Lido", "kind": "project" },
     "safe": { "name": "Safe", "kind": "project" },
     "zksync2": { "name": "ZKsync Era", "kind": "project" }
   },
@@ -124,6 +125,13 @@
       "date": "2020-05-04",
       "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_2_0.pdf"
     },
+    "mixbytes-lido-lend-easy-track-factories-2026-11": {
+      "collections": ["lido"],
+      "title": "Lido Lend Easy Track Factories Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2026-11-16",
+      "document": "lido/reports/mixbytes-lido-lend-easy-track-factories-2026-11.pdf"
+    },
     "nethermind-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.3.0 Security Review",
@@ -152,6 +160,12 @@
       "date": "2019-02-27",
       "document": "safe/reports/runtime-verification-safe-gnosissafe-security-audit-2019-02.pdf"
     },
+    "statemind-lido-insurance-fund-2022-09": {
+      "collections": ["lido"],
+      "title": "Insurance Fund",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-insurance-fund-2022-09.pdf"
+    },
     "trailofbits-governance-token-bridge-2023-06": {
       "collections": ["arbitrum"],
       "title": "Arbitrum Governance Security Assessment (governance and token bridge, 2022)",
@@ -166,6 +180,12 @@
       "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
       "path": "contracts/base/ModuleManager.sol",
       "blob": "017fbbf0c7603c3eecf973e6e838fc208394d522"
+    },
+    "01c9c086491b": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/IERC165.sol",
+      "blob": "01c9c086491b6cbff41f52f7a56a9bcfb8d98f8b"
     },
     "01d039367ecb": {
       "repository": "safe-fndn/safe-smart-account",
@@ -575,12 +595,6 @@
       "path": "contracts/interfaces/ISignatureValidator.sol",
       "blob": "d2cd2e5fed06065c7792f9de07d9e1c7d1fbfb17"
     },
-    "d4edfad284d8": {
-      "repository": "gnosisguild/zodiac-core",
-      "commit": "adeb727ced3479913056fb21f113163e0344e800",
-      "path": "contracts/interfaces/IERC165.sol",
-      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
-    },
     "dc1b664d41ac": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
@@ -789,8 +803,18 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
-      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+      "reports": [
+        "certora-safe-1-3-0",
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0",
+        "g0-safe-1-3-0-final",
+        "g0-safe-1-3-0-initial",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
+        "nethermind-safe-1-3-0",
+        "statemind-lido-insurance-fund-2022-09",
+        "trailofbits-governance-token-bridge-2023-06"
+      ]
     },
     "051f4e0bd8fb": {
       "name": "Guard",
@@ -1513,8 +1537,18 @@
       "kind": "interface",
       "lines": 11,
       "status": "identical",
-      "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
-      "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+      "reports": [
+        "certora-safe-1-3-0",
+        "codehawks-zksync-era-2024-10",
+        "contracts__audits__2023-10-v5.0",
+        "g0-safe-1-3-0-final",
+        "g0-safe-1-3-0-initial",
+        "mixbytes-lido-lend-easy-track-factories-2026-11",
+        "nethermind-safe-1-3-0",
+        "statemind-lido-insurance-fund-2022-09",
+        "trailofbits-governance-token-bridge-2023-06"
+      ]
     },
     "2b55700404cc": {
       "name": "DefaultCallbackHandler",
@@ -2123,6 +2157,14 @@
         ]
       },
       {
+        "timestamp": 1661990400,
+        "contracts": 4,
+        "withoutSource": 0,
+        "units": { "identical": 50, "differs": 0, "none": 0 },
+        "lines": { "total": 3242, "covered": 3242 },
+        "reports": ["statemind-lido-insurance-fund-2022-09"]
+      },
+      {
         "timestamp": 1672963200,
         "contracts": 4,
         "withoutSource": 0,
@@ -2191,14 +2233,6 @@
         "units": { "identical": 99, "differs": 1, "none": 0 },
         "lines": { "total": 6916, "covered": 6916 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
-      },
-      {
-        "timestamp": 1733097600,
-        "contracts": 8,
-        "withoutSource": 0,
-        "units": { "identical": 99, "differs": 1, "none": 0 },
-        "lines": { "total": 6916, "covered": 6916 },
-        "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1736812800,

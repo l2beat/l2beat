@@ -3,7 +3,7 @@
   "project": "tornado-cash",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "b2caa4324d0dba0a0359c047683558c5045fdbf5"
+    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
   },
   "reports": {
     "abdk-tornado-circuit-audit-2019-11-25": {
@@ -578,6 +578,13 @@
       "date": "2025-11-12",
       "document": "aztecnetwork/reports/Cantina - Rollup Contracts.pdf"
     },
+    "certora-lido-v2-2023-04": {
+      "collections": ["lido"],
+      "title": "Lido V2 Smart Contract Security Analysis Report and Formal Verification Properties",
+      "auditor": "Certora",
+      "date": "2023-04-27",
+      "document": "lido/reports/certora-lido-v2-2023-04.pdf"
+    },
     "certora-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.3.0 Security Assessment",
@@ -599,6 +606,13 @@
       "date": "2024-08-23",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Library_Contracts_Audit_Report_1_4_1.pdf"
     },
+    "chainsecurity-lido-smart-contracts-2022-08": {
+      "collections": ["lido"],
+      "title": "Code Assessment of the Lido Smart Contracts",
+      "auditor": "ChainSecurity",
+      "date": "2022-08-23",
+      "document": "lido/reports/chainsecurity-lido-smart-contracts-2022-08.pdf"
+    },
     "code4rena-ronin-katana-v3-2024-10": {
       "collections": ["roninnetwork"],
       "title": "Ronin Findings & Analysis Report (Katana V3)",
@@ -613,13 +627,6 @@
       "date": "2024-02-29",
       "document": "zksync2/reports/2023_10-code4rena-zksync-era.html"
     },
-    "code4rena-zksync-era-2024-03": {
-      "collections": ["zksync2"],
-      "title": "zkSync Era Findings & Analysis Report",
-      "auditor": "Code4rena",
-      "date": "2024-05-29",
-      "document": "zksync2/reports/2024_03-code4rena-zksync-era.html"
-    },
     "code4rena-zksync-era-system-contracts-2023-03": {
       "collections": ["zksync2"],
       "title": "zkSync Era System Contracts contest Findings & Analysis Report",
@@ -627,12 +634,12 @@
       "date": "2023-06-14",
       "document": "zksync2/reports/2023_03-code4rena-zksync-era-system-contracts.html"
     },
-    "codehawks-zksync-era-2024-10": {
-      "collections": ["zksync2"],
-      "title": "ZKsync Era CodeHawks Competitive Audit Report",
-      "auditor": "CodeHawks",
-      "date": "2024-12-02",
-      "document": "zksync2/reports/2024_10-codehawks-zksync-era.html"
+    "consensys-arbitrum-core-token-bridge-2021-11": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Smart Contracts (November 2021)",
+      "auditor": "ConsenSys Diligence",
+      "date": "2021-11-05",
+      "document": "arbitrum/reports/2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.pdf"
     },
     "contracts__audits__2018-10": {
       "collections": ["_libs/openzeppelin"],
@@ -703,6 +710,47 @@
       "date": "2022-07-29",
       "document": "celo/reports/Hacken - Celo Contracts Release 8.pdf"
     },
+    "hexens-lido-v2-2023-04": {
+      "collections": ["lido"],
+      "title": "Smart Contract Audit Report for Lido V2",
+      "auditor": "Hexens",
+      "date": "2023-04-14",
+      "document": "lido/reports/hexens-lido-v2-2023-04.pdf"
+    },
+    "mixbytes-camp-lido-v2-contest-2023-04": {
+      "collections": ["lido"],
+      "title": "Lido V2 Contest Report",
+      "auditor": "MixBytes Camp",
+      "document": "lido/reports/mixbytes-camp-lido-v2-contest-2023-04.pdf"
+    },
+    "mixbytes-lido-aave-steth-2022-02": {
+      "collections": ["lido"],
+      "title": "Lido Aave stETH Smart Contract Audit",
+      "auditor": "MixBytes",
+      "date": "2022-02-07",
+      "document": "lido/reports/mixbytes-lido-aave-steth-2022-02.pdf"
+    },
+    "mixbytes-lido-deposit-security-module-2022-02": {
+      "collections": ["lido"],
+      "title": "Lido Deposit Security Module Smart Contract Audit",
+      "auditor": "MixBytes",
+      "date": "2022-02-28",
+      "document": "lido/reports/mixbytes-lido-deposit-security-module-2022-02.pdf"
+    },
+    "mixbytes-lido-lend-easy-track-factories-2026-11": {
+      "collections": ["lido"],
+      "title": "Lido Lend Easy Track Factories Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2026-11-16",
+      "document": "lido/reports/mixbytes-lido-lend-easy-track-factories-2026-11.pdf"
+    },
+    "mixbytes-lido-protocol-2022-05": {
+      "collections": ["lido"],
+      "title": "Lido Protocol Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2022-05-24",
+      "document": "lido/reports/mixbytes-lido-protocol-2022-05.pdf"
+    },
     "nethermind-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.3.0 Security Review",
@@ -710,33 +758,12 @@
       "date": "2026-08-17",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Nethermind.pdf"
     },
-    "openzeppelin-compound-mcd-dsr-integration-2020-02": {
-      "collections": ["compound"],
-      "title": "Compound Finance (MCD and DSR Integration Audit)",
-      "auditor": "OpenZeppelin",
-      "date": "2020-02-09",
-      "document": "compound/reports/openzeppelin-compound-mcd-dsr-integration-2020-02.html"
-    },
-    "openzeppelin-compound-timelock-2019-10": {
-      "collections": ["compound"],
-      "title": "Compound Finance - Timelock Audit",
-      "auditor": "OpenZeppelin",
-      "date": "2019-10-23",
-      "document": "compound/reports/OpenZeppelin - Compound Timelock Audit.html"
-    },
-    "openzeppelin-zksync-fee-model-token-bridge-2023-03": {
-      "collections": ["zksync2"],
-      "title": "zkSync Fee Model and Token Bridge Audit",
-      "auditor": "OpenZeppelin",
-      "date": "2023-03-09",
-      "document": "zksync2/reports/2023_03-openzeppelin-zksync-fee-model-token-bridge-audit.html"
-    },
-    "openzeppelin-zksync-v29-release-2025-06": {
-      "collections": ["zksync2"],
-      "title": "ZKsync V29 Release Audit",
-      "auditor": "OpenZeppelin",
-      "date": "2025-06-26",
-      "document": "zksync2/reports/2025_06-openzeppelin-zksync-v29-release-audit.html"
+    "oxorio-lido-v2-on-chain-2023-05": {
+      "collections": ["lido"],
+      "title": "Lido V2 On-Chain Audit Report",
+      "auditor": "Oxorio",
+      "date": "2023-05-10",
+      "document": "lido/reports/oxorio-lido-v2-on-chain-2023-05.pdf"
     },
     "oxorio-privacy-pools-v1-2024-05": {
       "collections": ["privacy-pools"],
@@ -800,19 +827,18 @@
       "date": "2022-11-21",
       "document": "aztecnetwork/reports/Solidified - Aztec Liquity Trove Bridge II.pdf"
     },
+    "statemind-lido-v2-2023-04": {
+      "collections": ["lido"],
+      "title": "Lido V2",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-v2-2023-04.pdf"
+    },
     "trailofbits-uniswap-v3-core-2021-03": {
       "collections": ["uniswapv3"],
       "title": "Uniswap V3 Core Security Assessment",
       "auditor": "Trail of Bits",
       "date": "2021-03-12",
       "document": "uniswapv3/reports/audit.pdf"
-    },
-    "trust-security-zksync-era-contracts-2024-10": {
-      "collections": ["zksync2"],
-      "title": "Trust Security ZKsync Era Contracts Audit",
-      "auditor": "Trust Security",
-      "date": "2024-10-13",
-      "document": "zksync2/reports/2024_10-trust-security-zksync-era-contracts-audit.pdf"
     },
     "zeropool-tornado-anonymity-mining-2020-10-15": {
       "collections": ["tornado-cash"],
@@ -828,11 +854,12 @@
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "safe": { "name": "Safe", "kind": "project" },
     "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
+    "lido": { "name": "Lido", "kind": "project" },
     "roninnetwork": { "name": "Ronin", "kind": "project" },
     "zksync2": { "name": "ZKsync Era", "kind": "project" },
+    "arbitrum": { "name": "Arbitrum One", "kind": "project" },
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "celo": { "name": "Celo", "kind": "project" },
-    "compound": { "name": "Compound", "kind": "project" },
     "privacy-pools": { "name": "Privacy Pools", "kind": "project" },
     "starknet": { "name": "Starknet", "kind": "project" },
     "mantle": { "name": "Mantle", "kind": "project" }
@@ -904,6 +931,18 @@
       "path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
       "blob": "1a59de42c5d0983d397019c658cfc6bc55c538ad"
     },
+    "1d0863fff6ce": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/token/ERC20/IERC20.sol",
+      "blob": "1d0863fff6ce5274bb643385f46115b8565e253b"
+    },
+    "1d3db2490fe0": {
+      "repository": "lidofinance/aave-asteth-incentives-controller",
+      "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+      "path": "contracts/dependencies/openzeppelin/Ownable.sol",
+      "blob": "1d3db2490fe0c59dd2691388632a59bb6e4ae0d7"
+    },
     "2127fd7c3240": {
       "repository": "safe-fndn/safe-smart-account",
       "commit": "271921f4b37613b3d49bf33452dbcd81be219247",
@@ -921,6 +960,12 @@
       "commit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
       "path": "contracts/utils/Context.sol",
       "blob": "2d517987d5b49aee1a37634c95a69dae911b9d7a"
+    },
+    "2e3193143a27": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/Address.sol",
+      "blob": "2e3193143a276d8ff7d3be28d5e68a07dd1f0ab2"
     },
     "2eeb24b7812c": {
       "repository": "Uniswap/v3-core",
@@ -940,6 +985,18 @@
       "path": "contracts/utils/FloatMath.sol",
       "blob": "357f461a8fbe2b0813d6a6cf9042b23a532c2c5e",
       "upstream": true
+    },
+    "4573b2644790": {
+      "repository": "lidofinance/core",
+      "commit": "feafec437669a131a9e3c33ca680618d490c4fef",
+      "path": "contracts/common/lib/ECDSA.sol",
+      "blob": "4573b26447905de9e7d9619d870fa31c644ff1cb"
+    },
+    "481bd70252ff": {
+      "repository": "lidofinance/aave-protocol-v2",
+      "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+      "path": "contracts/dependencies/openzeppelin/contracts/SafeMath.sol",
+      "blob": "481bd70252ff226b3a57cc319493dbecae391c8f"
     },
     "48a5beba6436": {
       "repository": "Uniswap/v3-core",
@@ -964,12 +1021,6 @@
       "commit": "8ab7132877325e27b22053e974b3310d70b860b5",
       "path": "contracts/MerkleTreeWithHistory.sol",
       "blob": "52cd37677e2e0478e7d12c5a38dd2419cf425097"
-    },
-    "5374faf519f0": {
-      "repository": "compound-finance/compound-protocol",
-      "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
-      "path": "contracts/SafeMath.sol",
-      "blob": "5374faf519f0c9a29c270399d70407dac97ad9e9"
     },
     "553b425cb04b": {
       "repository": "peppersec/tornado-mixer",
@@ -1036,6 +1087,12 @@
       "commit": "271921f4b37613b3d49bf33452dbcd81be219247",
       "path": "contracts/base/FallbackManager.sol",
       "blob": "7fbf9162a77232328180034691e1131e7ba50be8"
+    },
+    "88605d71ed2d": {
+      "repository": "lidofinance/aave-protocol-v2",
+      "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+      "path": "contracts/dependencies/openzeppelin/contracts/Address.sol",
+      "blob": "88605d71ed2d630366b1ff514dd9cc6446c247b1"
     },
     "8c8925b9b45b": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -1169,6 +1226,12 @@
       "path": "contracts/TornadoTrees.sol",
       "blob": "e140d6f1be6c1bdfcbd343d16e8d613eb535286a"
     },
+    "e5061c94b506": {
+      "repository": "lidofinance/aave-protocol-v2",
+      "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+      "path": "contracts/dependencies/openzeppelin/contracts/Context.sol",
+      "blob": "e5061c94b506412034426c6a600efe559eda0c75"
+    },
     "e7ae54c6e765": {
       "repository": "mantlenetworkio/mantle",
       "commit": "c4a8fd856aab7fd6eedb0c8bc2a8129d252de24b",
@@ -1199,11 +1262,11 @@
       "path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
       "blob": "f7c87028768ab9490b4bc281ef0179d83a1e1252"
     },
-    "fb489d21d18e": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "3092fc0a0898af7da45c4c183db70801aa8f005a",
-      "path": "system-contracts/contracts/openzeppelin/utils/Address.sol",
-      "blob": "fb489d21d18ecbcf679197febc4b2c76c7a8812f"
+    "fc88a67687fb": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/token/ERC20/utils/SafeERC20.sol",
+      "blob": "fc88a67687fb0bdc926978d20b21cc45c8000668"
     }
   },
   "units": {
@@ -1347,11 +1410,8 @@
         "kind": "library",
         "lines": 197,
         "status": "differs",
-        "audited": { "object": "5374faf519f0", "lines": [19, 161] },
-        "reports": [
-          "openzeppelin-compound-mcd-dsr-integration-2020-02",
-          "openzeppelin-compound-timelock-2019-10"
-        ],
+        "audited": { "object": "481bd70252ff", "lines": [17, 151] },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"],
         "added": [
           [1, 56],
           [64, 64],
@@ -1364,17 +1424,14 @@
         ],
         "removed": [
           [85, 27, 27],
-          [119, 84, 84],
-          [136, 121, 121],
-          [154, 44, 46],
-          [174, 103, 106],
-          [193, 139, 139]
+          [119, 81, 81],
+          [136, 116, 116],
+          [154, 41, 43],
+          [174, 98, 101],
+          [193, 131, 131]
         ],
         "covered": 165,
-        "impliedBy": [
-          "openzeppelin-compound-mcd-dsr-integration-2020-02",
-          "openzeppelin-compound-timelock-2019-10"
-        ]
+        "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
     },
     "9f1625bb6f8b": {
@@ -1414,40 +1471,22 @@
         "kind": "library",
         "lines": 182,
         "status": "differs",
-        "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
+        "audited": { "object": "2e3193143a27", "lines": [8, 208] },
         "reports": [
-          "code4rena-zksync-era-2023-10",
-          "code4rena-zksync-era-2024-03",
-          "code4rena-zksync-era-system-contracts-2023-03",
-          "codehawks-zksync-era-2024-10",
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-          "openzeppelin-zksync-v29-release-2025-06",
-          "trust-security-zksync-era-contracts-2024-10"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ],
-        "added": [
-          [19, 26],
-          [72, 72],
-          [108, 110],
-          [112, 112],
-          [132, 134],
-          [136, 136],
-          [156, 158],
-          [160, 160],
-          [162, 180]
-        ],
+        "added": [[112, 112], [136, 136], [160, 160], [162, 180]],
         "removed": [
-          [26, 28, 32],
-          [72, 77, 77],
-          [112, 120, 120],
-          [136, 145, 145],
-          [160, 169, 169],
-          [162, 171, 226]
+          [112, 117, 117],
+          [136, 144, 144],
+          [160, 170, 170],
+          [162, 172, 199]
         ],
-        "covered": 158,
+        "covered": 165,
         "impliedBy": [
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-v29-release-2025-06"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ]
       }
     },
@@ -1463,6 +1502,22 @@
           "peckshield-starkex-v2-0-2020-10",
           "peckshield-starkex-v3-0-2021-07",
           "peckshield-starkex-v4-0-2021-11"
+        ]
+      },
+      "relaxed": {
+        "name": "IERC20",
+        "kind": "interface",
+        "lines": 70,
+        "status": "identical",
+        "audited": { "object": "1d0863fff6ce", "lines": [8, 77] },
+        "reports": [
+          "consensys-arbitrum-core-token-bridge-2021-11",
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
+        ],
+        "impliedBy": [
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ]
       }
     },
@@ -1491,6 +1546,24 @@
           [36, 25, 26]
         ],
         "covered": 42
+      },
+      "relaxed": {
+        "name": "SafeERC20",
+        "kind": "library",
+        "lines": 58,
+        "status": "differs",
+        "audited": { "object": "fc88a67687fb", "lines": [17, 77] },
+        "reports": [
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
+        ],
+        "added": [[1, 1], [31, 31], [36, 37]],
+        "removed": [[31, 30, 30], [36, 35, 40]],
+        "covered": 54,
+        "impliedBy": [
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
+        ]
       }
     },
     "bc01ee42ee1d": {
@@ -1655,6 +1728,23 @@
         "status": "none"
       }
     },
+    "f7b513d31f48": {
+      "strict": {
+        "name": "TornadoCash_eth",
+        "kind": "contract",
+        "lines": 26,
+        "status": "differs",
+        "audited": {
+          "object": "cb57817473ea",
+          "lines": [16, 40],
+          "name": "ETHMixer"
+        },
+        "reports": ["abdk-tornado-smart-contract-audit-2019-11-19"],
+        "added": [[0, 0], [6, 7]],
+        "removed": [[0, 0, 0], [6, 3, 4]],
+        "covered": 23
+      }
+    },
     "c1fb64e30b68": {
       "strict": {
         "name": "SafeMath",
@@ -1689,15 +1779,9 @@
         "kind": "library",
         "lines": 142,
         "status": "identical",
-        "audited": { "object": "5374faf519f0", "lines": [19, 161] },
-        "reports": [
-          "openzeppelin-compound-mcd-dsr-integration-2020-02",
-          "openzeppelin-compound-timelock-2019-10"
-        ],
-        "impliedBy": [
-          "openzeppelin-compound-mcd-dsr-integration-2020-02",
-          "openzeppelin-compound-timelock-2019-10"
-        ]
+        "audited": { "object": "481bd70252ff", "lines": [17, 151] },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"],
+        "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
     },
     "5ac09056a6c2": {
@@ -1726,29 +1810,17 @@
         "kind": "library",
         "lines": 134,
         "status": "differs",
-        "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
+        "audited": { "object": "2e3193143a27", "lines": [8, 208] },
         "reports": [
-          "code4rena-zksync-era-2023-10",
-          "code4rena-zksync-era-2024-03",
-          "code4rena-zksync-era-system-contracts-2023-03",
-          "codehawks-zksync-era-2024-10",
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-          "openzeppelin-zksync-v29-release-2025-06",
-          "trust-security-zksync-era-contracts-2024-10"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ],
-        "added": [[19, 26], [72, 72], [82, 82], [108, 108], [110, 132]],
-        "removed": [
-          [26, 28, 32],
-          [72, 77, 77],
-          [82, 90, 90],
-          [108, 119, 120],
-          [110, 122, 226]
-        ],
-        "covered": 112,
+        "added": [[82, 82], [108, 108], [110, 132]],
+        "removed": [[82, 85, 85], [108, 114, 117], [110, 119, 199]],
+        "covered": 116,
         "impliedBy": [
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-v29-release-2025-06"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ]
       }
     },
@@ -1808,16 +1880,10 @@
         "name": "Context",
         "kind": "abstract",
         "lines": 10,
-        "status": "differs",
-        "audited": { "object": "2d517987d5b4", "lines": [16, 24] },
-        "reports": [
-          "contracts__audits__2022-10-ERC4626",
-          "contracts__audits__2023-10-v5.0"
-        ],
-        "added": [[1, 1], [5, 6]],
-        "removed": [[1, 1, 1], [5, 5, 5]],
-        "covered": 7,
-        "impliedBy": ["contracts__audits__2022-10-ERC4626"]
+        "status": "identical",
+        "audited": { "object": "e5061c94b506", "lines": [14, 23] },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"],
+        "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
     },
     "417cfc3a9ace": {
@@ -1839,6 +1905,25 @@
           [50, 54, 63]
         ],
         "covered": 41
+      },
+      "relaxed": {
+        "name": "Ownable",
+        "kind": "contract",
+        "lines": 51,
+        "status": "differs",
+        "audited": { "object": "1d3db2490fe0", "lines": [20, 76] },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"],
+        "added": [[8, 11], [17, 17], [25, 25], [37, 38], [47, 48]],
+        "removed": [
+          [8, 8, 9],
+          [17, 15, 15],
+          [25, 23, 23],
+          [38, 35, 35],
+          [48, 44, 44],
+          [50, 46, 55]
+        ],
+        "covered": 41,
+        "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
     },
     "a7a40b94801c": {
@@ -1897,23 +1982,6 @@
         "added": [[21, 21], [37, 44], [51, 51], [70, 70]],
         "removed": [[21, 21, 21], [37, 32, 39], [51, 50, 50], [70, 69, 69]],
         "covered": 113
-      }
-    },
-    "f7b513d31f48": {
-      "strict": {
-        "name": "TornadoCash_eth",
-        "kind": "contract",
-        "lines": 26,
-        "status": "differs",
-        "audited": {
-          "object": "cb57817473ea",
-          "lines": [16, 40],
-          "name": "ETHMixer"
-        },
-        "reports": ["abdk-tornado-smart-contract-audit-2019-11-19"],
-        "added": [[0, 0], [6, 7]],
-        "removed": [[0, 0, 0], [6, 3, 4]],
-        "covered": 23
       }
     },
     "5ee6595c0908": {
@@ -1995,37 +2063,17 @@
         "kind": "library",
         "lines": 158,
         "status": "differs",
-        "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
+        "audited": { "object": "2e3193143a27", "lines": [8, 208] },
         "reports": [
-          "code4rena-zksync-era-2023-10",
-          "code4rena-zksync-era-2024-03",
-          "code4rena-zksync-era-system-contracts-2023-03",
-          "codehawks-zksync-era-2024-10",
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-          "openzeppelin-zksync-v29-release-2025-06",
-          "trust-security-zksync-era-contracts-2024-10"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ],
-        "added": [
-          [19, 26],
-          [72, 72],
-          [108, 110],
-          [112, 112],
-          [132, 134],
-          [136, 136],
-          [138, 156]
-        ],
-        "removed": [
-          [26, 28, 32],
-          [72, 77, 77],
-          [112, 120, 120],
-          [136, 145, 145],
-          [138, 147, 226]
-        ],
-        "covered": 136,
+        "added": [[112, 112], [136, 136], [138, 156]],
+        "removed": [[112, 117, 117], [136, 144, 144], [138, 146, 199]],
+        "covered": 142,
         "impliedBy": [
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-v29-release-2025-06"
+          "mixbytes-lido-aave-steth-2022-02",
+          "mixbytes-lido-lend-easy-track-factories-2026-11"
         ]
       }
     },
@@ -2319,7 +2367,21 @@
         "name": "ECDSA",
         "kind": "library",
         "lines": 81,
-        "status": "none"
+        "status": "differs",
+        "audited": { "object": "4573b2644790", "lines": [11, 61] },
+        "reports": [
+          "certora-lido-v2-2023-04",
+          "chainsecurity-lido-smart-contracts-2022-08",
+          "hexens-lido-v2-2023-04",
+          "mixbytes-camp-lido-v2-contest-2023-04",
+          "mixbytes-lido-deposit-security-module-2022-02",
+          "mixbytes-lido-protocol-2022-05",
+          "oxorio-lido-v2-on-chain-2023-05",
+          "statemind-lido-v2-2023-04"
+        ],
+        "added": [[15, 22], [30, 32], [66, 79]],
+        "removed": [[15, 41, 41], [31, 45, 46]],
+        "covered": 70
       }
     },
     "1eaae1c85021": {
@@ -3233,30 +3295,12 @@
         "kind": "library",
         "lines": 134,
         "status": "differs",
-        "audited": { "object": "fb489d21d18e", "lines": [9, 236] },
-        "reports": [
-          "code4rena-zksync-era-2023-10",
-          "code4rena-zksync-era-2024-03",
-          "code4rena-zksync-era-system-contracts-2023-03",
-          "codehawks-zksync-era-2024-10",
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-fee-model-token-bridge-2023-03",
-          "openzeppelin-zksync-v29-release-2025-06",
-          "trust-security-zksync-era-contracts-2024-10"
-        ],
-        "added": [[19, 26], [72, 72], [82, 82], [108, 108], [110, 132]],
-        "removed": [
-          [26, 28, 32],
-          [72, 77, 77],
-          [82, 90, 90],
-          [108, 119, 120],
-          [110, 122, 226]
-        ],
-        "covered": 111,
-        "impliedBy": [
-          "contracts__audits__2022-10-ERC4626",
-          "openzeppelin-zksync-v29-release-2025-06"
-        ]
+        "audited": { "object": "88605d71ed2d", "lines": [7, 61] },
+        "reports": ["mixbytes-lido-aave-steth-2022-02"],
+        "added": [[52, 132]],
+        "removed": [],
+        "covered": 105,
+        "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
     },
     "5cab4be2bd95": {
