@@ -8,6 +8,7 @@ import {
   kMul,
   kPow,
   kTrace,
+  lagrangeEvaluate,
   verifyReedSolomonRelation,
 } from './math'
 
@@ -64,5 +65,18 @@ describe('EIP-8479 Post-Quantum PeerDAS math', () => {
     expect(at64.pqProofBytes).toEqual(0)
     expect(at64.pqTotalBytes < at64.kzgTotalBytes).toEqual(true)
     expect(formatBinaryBytes(at64.dataBytes)).toEqual('128.0 KiB')
+  })
+
+  it('recovers erased points from any k surviving evaluations via Lagrange interpolation', () => {
+    // Parabola P(x) = 2 + x + 0.5*x^2 evaluated at x = 0..5
+    const all = [0, 1, 2, 3, 4, 5].map((x) => ({
+      x,
+      y: 2 + x + 0.5 * x * x,
+    }))
+    // Erase x = 0, 1, 4 (leave only 3 points: x = 2, 3, 5)
+    const kept = [all[2]!, all[3]!, all[5]!]
+    for (const pt of all) {
+      expect(Math.abs(lagrangeEvaluate(kept, pt.x) - pt.y) < 1e-9).toEqual(true)
+    }
   })
 })

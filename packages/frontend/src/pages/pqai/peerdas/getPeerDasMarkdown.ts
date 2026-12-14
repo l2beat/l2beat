@@ -92,6 +92,10 @@ const onPage = (text: string) => `*On the page:* ${text}`
 
 function widgetMarkdown(id: WidgetId): string {
   switch (id) {
+    case 'polyErasure':
+      return onPage(
+        'an interactive polynomial erasure-coding plot for both a straight line (2 raw points extended to 4) and a parabola (3 raw points extended to 6). Erasing up to half the points still pins down the unique curve via Lagrange interpolation, erasing more than half spawns conflicting ghost curves, and moving a parity point off-curve shows why codeword binding matters.',
+      )
     case 'fakeBlobAttack':
       return onPage(
         'an interactive 16-group PeerDAS column strip comparing an honest Reed–Solomon codeword with a malicious 128-cell garbage blob. Sampling columns passes Merkle verification for both, while enabling the LeanDA STARK rejects the garbage blob before block inclusion.',

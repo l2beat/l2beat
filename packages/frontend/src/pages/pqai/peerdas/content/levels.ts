@@ -32,6 +32,7 @@ export const LEVELS: Level[] = [
         kind: 'prose',
         text: '**Polynomials are how Reed–Solomon makes “any half recovers the whole” work.** Recall basic geometry: any **2 points** uniquely determine a straight line (a degree-1 polynomial). If your raw data is 2 numbers, you draw the unique line through them and evaluate that line at **4 points** instead of 2, so *any* 2 of those 4 points recover the line and the missing numbers. Reed–Solomon scales that exact idea up: interpret the **128 KiB** blob as $k$ numbers, fit the unique polynomial of **degree $< k$** through them, and evaluate it at **$2k$ points** (**256 KiB**). Slice those 256 KiB into **128 cells of 2 KiB** (`2,048 B`): the first 64 cells (`0–63`, the **systematic** half) hold the original 128 KiB unchanged, and the last 64 cells (`64–127`, the **parity** half) hold the redundant evaluations. Any **64 of the 128 cells** recover the polynomial, and therefore all 128 cells.',
       },
+      { kind: 'widget', widget: 'polyErasure' },
       { kind: 'heading', text: 'The two jobs KZG secretly does at once' },
       {
         kind: 'prose',

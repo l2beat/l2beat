@@ -1,6 +1,7 @@
 import type { Source } from '../../content/sources'
 
 export type WidgetId =
+  | 'polyErasure'
   | 'fakeBlobAttack'
   | 'merklePath'
   | 'rsPlayground'

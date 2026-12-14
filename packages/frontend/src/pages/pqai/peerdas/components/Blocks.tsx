@@ -9,10 +9,12 @@ import {
   BatchInspectorWidget,
   FakeBlobAttackWidget,
   MerklePathWidget,
+  PolynomialErasureWidget,
   RsPlaygroundWidget,
 } from './widgets/PeerDasWidgets'
 
 const WIDGETS: Record<WidgetId, () => ReactNode> = {
+  polyErasure: () => <PolynomialErasureWidget />,
   fakeBlobAttack: () => <FakeBlobAttackWidget />,
   merklePath: () => <MerklePathWidget />,
   rsPlayground: () => <RsPlaygroundWidget />,

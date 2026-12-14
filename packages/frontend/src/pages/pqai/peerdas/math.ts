@@ -276,3 +276,27 @@ export function formatBinaryBytes(bytes: number): string {
   }
   return `${sign}${abs.toLocaleString('en-US')} B`
 }
+
+/**
+ * Evaluate the unique Lagrange interpolating polynomial through `points` at `x`.
+ * Used by the Level 1 erasure-coding visualizer to show real polynomial recovery.
+ */
+export function lagrangeEvaluate(
+  points: readonly { x: number; y: number }[],
+  x: number,
+): number {
+  let total = 0
+  for (let i = 0; i < points.length; i++) {
+    const pi = points[i]
+    if (!pi) continue
+    let basis = 1
+    for (let j = 0; j < points.length; j++) {
+      if (i === j) continue
+      const pj = points[j]
+      if (!pj) continue
+      basis *= (x - pj.x) / (pi.x - pj.x)
+    }
+    total += pi.y * basis
+  }
+  return total
+}

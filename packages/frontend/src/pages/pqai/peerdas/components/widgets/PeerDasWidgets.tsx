@@ -6,7 +6,436 @@ import {
   blobpoolBandwidth,
   computePathSteps,
   formatBinaryBytes,
+  lagrangeEvaluate,
 } from '../../math'
+
+/* ============================================================================
+ * Widget 0 (Level 1): Interactive Polynomial Erasure Coding Visualizer
+ * ========================================================================== */
+
+const POLY_MODES = {
+  line: {
+    label: 'Line (2 data → 4 points)',
+    k: 2,
+    formula: 'P(x) = 5 + 3x',
+    points: [
+      { x: 0, y: 5 },
+      { x: 1, y: 8 },
+      { x: 2, y: 11 },
+      { x: 3, y: 14 },
+    ],
+    corruptY: 4,
+    defaultErased: [0, 2],
+  },
+  parabola: {
+    label: 'Parabola (3 data → 6 points)',
+    k: 3,
+    formula: 'P(x) = 13 − 6x + x²',
+    points: [
+      { x: 0, y: 13 },
+      { x: 1, y: 8 },
+      { x: 2, y: 5 },
+      { x: 3, y: 4 },
+      { x: 4, y: 5 },
+      { x: 5, y: 8 },
+    ],
+    corruptY: 16,
+    defaultErased: [0, 2, 4],
+  },
+} as const
+
+type PolyModeKey = keyof typeof POLY_MODES
+
+const SVG_W = 600
+const SVG_H = 248
+const PAD_L = 40
+const PAD_R = 24
+const PAD_T = 26
+const PAD_B = 34
+const PLOT_W = SVG_W - PAD_L - PAD_R
+const PLOT_H = SVG_H - PAD_T - PAD_B
+const Y_MAX = 18
+
+function sampleCurvePath(
+  evalFn: (x: number) => number,
+  maxX: number,
+  toSvgX: (x: number) => number,
+  toSvgY: (y: number) => number,
+): string {
+  const steps = 60
+  const cmds: string[] = []
+  for (let i = 0; i <= steps; i++) {
+    const x = (i / steps) * maxX
+    const y = Math.max(-2, Math.min(Y_MAX + 2, evalFn(x)))
+    cmds.push(
+      `${i === 0 ? 'M' : 'L'}${toSvgX(x).toFixed(1)},${toSvgY(y).toFixed(1)}`,
+    )
+  }
+  return cmds.join(' ')
+}
+
+export function PolynomialErasureWidget() {
+  const [modeKey, setModeKey] = useState<PolyModeKey>('line')
+  const [erased, setErased] = useState<number[]>([0, 2])
+  const [corrupted, setCorrupted] = useState(false)
+
+  const cfg = POLY_MODES[modeKey]
+  const total = cfg.points.length
+  const maxX = total - 1
+  const toSvgX = (x: number) => PAD_L + (x / maxX) * PLOT_W
+  const toSvgY = (y: number) => PAD_T + PLOT_H - (y / Y_MAX) * PLOT_H
+
+  const switchMode = (next: PolyModeKey) => {
+    setModeKey(next)
+    setErased([...POLY_MODES[next].defaultErased])
+    setCorrupted(false)
+  }
+
+  const togglePoint = (idx: number) => {
+    setErased((prev) =>
+      prev.includes(idx) ? prev.filter((x) => x !== idx) : [...prev, idx],
+    )
+  }
+
+  const activePoints = cfg.points.map((pt, idx) =>
+    corrupted && idx === total - 1 ? { x: pt.x, y: cfg.corruptY } : pt,
+  )
+  const kept = activePoints.filter((_, idx) => !erased.includes(idx))
+  const canRecover = kept.length >= cfg.k
+  const corruptedKept = corrupted && !erased.includes(total - 1)
+
+  // Build curves to display
+  const truePath = sampleCurvePath(
+    (x) => lagrangeEvaluate(cfg.points.slice(0, cfg.k), x),
+    maxX,
+    toSvgX,
+    toSvgY,
+  )
+
+  const recoveredPath =
+    canRecover && !corruptedKept
+      ? sampleCurvePath(
+          (x) => lagrangeEvaluate(kept.slice(0, cfg.k), x),
+          maxX,
+          toSvgX,
+          toSvgY,
+        )
+      : null
+
+  // Conflicting curve when corrupted point is included in reconstruction
+  const conflictPath =
+    canRecover && corruptedKept
+      ? sampleCurvePath(
+          (x) => lagrangeEvaluate(kept.slice(-cfg.k), x),
+          maxX,
+          toSvgX,
+          toSvgY,
+        )
+      : null
+
+  // Ghost curves fanning through the surviving points when fewer than k remain
+  const ghostPaths: string[] = []
+  if (!canRecover) {
+    const missingXs = cfg.points
+      .map((p) => p.x)
+      .filter((x) => !kept.some((kpt) => kpt.x === x))
+    const anchorOffsets = [-5, 1, 7]
+    for (const offset of anchorOffsets) {
+      const synthetic: { x: number; y: number }[] = [...kept]
+      for (let i = 0; i < cfg.k - kept.length; i++) {
+        const mx = missingXs[i]
+        if (mx === undefined) break
+        const baseY = cfg.points[mx]?.y ?? 8
+        synthetic.push({
+          x: mx,
+          y: Math.max(
+            1,
+            Math.min(Y_MAX - 1, baseY + offset * (i === 0 ? 1 : -0.6)),
+          ),
+        })
+      }
+      ghostPaths.push(
+        sampleCurvePath(
+          (x) => lagrangeEvaluate(synthetic, x),
+          maxX,
+          toSvgX,
+          toSvgY,
+        ),
+      )
+    }
+  }
+
+  const splitX = toSvgX(cfg.k - 0.5)
+
+  return (
+    <WidgetFrame
+      title="Try it: How a polynomial turns k numbers into 2k recoverable points"
+      hint="Click any point to erase or restore it. Any half of the points lock in the exact curve, while erasing more than half leaves infinitely many curves."
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        {(Object.keys(POLY_MODES) as PolyModeKey[]).map((key) => (
+          <Pill
+            key={key}
+            selected={modeKey === key}
+            onClick={() => switchMode(key)}
+          >
+            {POLY_MODES[key].label}
+          </Pill>
+        ))}
+        <Pill
+          selected={corrupted}
+          onClick={() => {
+            setCorrupted((v) => !v)
+            setErased((prev) => prev.filter((x) => x !== total - 1))
+          }}
+        >
+          Corrupt last point (off-curve)
+        </Pill>
+      </div>
+
+      <div className="rounded-md bg-surface-primary p-2 sm:p-3">
+        <svg
+          viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+          className="h-auto w-full select-none"
+          role="img"
+          aria-label="Interactive polynomial erasure coding plot"
+        >
+          {/* Horizontal grid lines & plain axis labels (DESIGN.md) */}
+          {[0, 6, 12, 18].map((yVal) => {
+            const py = toSvgY(yVal)
+            return (
+              <g key={yVal}>
+                <line
+                  x1={PAD_L}
+                  y1={py}
+                  x2={SVG_W - PAD_R}
+                  y2={py}
+                  className="stroke-divider"
+                  strokeWidth={1}
+                />
+                <text
+                  x={PAD_L - 8}
+                  y={py + 4}
+                  textAnchor="end"
+                  className="fill-secondary font-mono text-[11px]"
+                >
+                  {yVal}
+                </text>
+              </g>
+            )
+          })}
+
+          {/* Vertical divider between systematic (original) and parity (redundant) halves */}
+          <line
+            x1={splitX}
+            y1={PAD_T - 8}
+            x2={splitX}
+            y2={PAD_T + PLOT_H}
+            className="stroke-divider"
+            strokeWidth={1}
+            strokeDasharray="4 4"
+          />
+          <text
+            x={(PAD_L + splitX) / 2}
+            y={14}
+            textAnchor="middle"
+            className="fill-secondary font-semibold text-[10px] uppercase tracking-wider"
+          >
+            Systematic (raw data)
+          </text>
+          <text
+            x={(splitX + SVG_W - PAD_R) / 2}
+            y={14}
+            textAnchor="middle"
+            className="fill-secondary font-semibold text-[10px] uppercase tracking-wider"
+          >
+            Parity (extra evaluations)
+          </text>
+
+          {/* Ghost curves when fewer than k points survive */}
+          {ghostPaths.map((d, i) => (
+            <path
+              key={i}
+              d={d}
+              fill="none"
+              className="stroke-negative"
+              strokeWidth={1.75}
+              strokeOpacity={0.55}
+              strokeDasharray="5 4"
+            />
+          ))}
+
+          {/* Original true curve (faint reference when unrecoverable or conflicted) */}
+          {(conflictPath || !canRecover) && (
+            <path
+              d={truePath}
+              fill="none"
+              className="stroke-divider"
+              strokeWidth={2}
+              strokeDasharray="3 3"
+            />
+          )}
+
+          {/* Reconstructed unique curve */}
+          {recoveredPath && (
+            <path
+              d={recoveredPath}
+              fill="none"
+              className={erased.length > 0 ? 'stroke-positive' : 'stroke-brand'}
+              strokeWidth={2.5}
+            />
+          )}
+
+          {/* Conflicting curve when a corrupted point is kept */}
+          {conflictPath && (
+            <path
+              d={conflictPath}
+              fill="none"
+              className="stroke-negative"
+              strokeWidth={2.5}
+              strokeDasharray="6 4"
+            />
+          )}
+
+          {/* Points (click to erase/restore) */}
+          {activePoints.map((pt, idx) => {
+            const isErased = erased.includes(idx)
+            const isCorruptPt = corrupted && idx === total - 1
+            const cx = toSvgX(pt.x)
+            const cy = toSvgY(pt.y)
+            return (
+              <g
+                key={idx}
+                onClick={() => togglePoint(idx)}
+                className="cursor-pointer"
+              >
+                {/* Invisible hit target for easy tapping */}
+                <circle cx={cx} cy={cy} r={16} fill="transparent" />
+                {isErased ? (
+                  <>
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={7}
+                      className={cn(
+                        'fill-surface-primary',
+                        canRecover && !corruptedKept
+                          ? 'stroke-positive'
+                          : 'stroke-negative',
+                      )}
+                      strokeWidth={2}
+                      strokeDasharray="3 2"
+                    />
+                    <text
+                      x={cx}
+                      y={cy - 12}
+                      textAnchor="middle"
+                      className={cn(
+                        'font-mono font-semibold text-[11px]',
+                        canRecover && !corruptedKept
+                          ? 'fill-positive'
+                          : 'fill-negative',
+                      )}
+                    >
+                      {canRecover && !corruptedKept ? `${pt.y}` : '?'}
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={7}
+                      className={
+                        isCorruptPt
+                          ? 'fill-negative stroke-surface-primary'
+                          : idx < cfg.k
+                            ? 'fill-brand stroke-surface-primary'
+                            : 'fill-link stroke-surface-primary'
+                      }
+                      strokeWidth={2}
+                    />
+                    <text
+                      x={cx}
+                      y={cy - 12}
+                      textAnchor="middle"
+                      className="fill-primary font-mono font-semibold text-[11px]"
+                    >
+                      {pt.y}
+                    </text>
+                  </>
+                )}
+                <text
+                  x={cx}
+                  y={SVG_H - 10}
+                  textAnchor="middle"
+                  className="fill-secondary font-mono text-[11px]"
+                >
+                  x={pt.x}
+                </text>
+              </g>
+            )
+          })}
+        </svg>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5">
+        {activePoints.map((pt, idx) => {
+          const isErased = erased.includes(idx)
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => togglePoint(idx)}
+              className={cn(
+                'h-7 cursor-pointer rounded border px-2 font-mono font-semibold text-[12px] tabular-nums transition-colors',
+                isErased
+                  ? 'border-divider border-dashed bg-surface-secondary text-secondary'
+                  : 'border-divider bg-surface-primary text-primary hover:bg-surface-tertiary',
+              )}
+            >
+              x={pt.x}: {isErased ? 'erased' : pt.y}
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="rounded-md bg-surface-primary p-3 text-paragraph-13">
+        {corruptedKept ? (
+          <p>
+            <strong className="text-negative">
+              Off-curve point breaks codeword validity:
+            </strong>{' '}
+            point x={total - 1} was moved off {cfg.formula} to y={cfg.corruptY}.
+            Different subsets of {cfg.k} points now reconstruct conflicting
+            polynomials, which is why Job 2 (codeword binding) is essential.
+          </p>
+        ) : canRecover ? (
+          <p>
+            <strong className="text-positive">
+              Unique polynomial recovered ({kept.length} of {total} points
+              kept):
+            </strong>{' '}
+            Lagrange interpolation locks in {cfg.formula}
+            {erased.length > 0
+              ? ` and recovers every erased point (${erased.map((i) => `x=${i} → ${cfg.points[i]?.y}`).join(', ')}) exactly.`
+              : '. Click any point above to erase it and watch it stay pinned on the curve.'}
+          </p>
+        ) : (
+          <p>
+            <strong className="text-negative">
+              Unrecoverable ({kept.length} of {total} points kept, need at least{' '}
+              {cfg.k}):
+            </strong>{' '}
+            infinitely many degree &lt; {cfg.k} polynomials pass through the
+            remaining {kept.length === 1 ? 'point' : 'points'} (shown in dashed
+            red), so the missing values cannot be determined.
+          </p>
+        )}
+      </div>
+    </WidgetFrame>
+  )
+}
 
 /* ============================================================================
  * Widget 1: Fake Merkle Blob Attack
