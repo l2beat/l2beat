@@ -35,6 +35,7 @@ describe(toStakingCompanies.name, () => {
           kind: 'treasury company',
           eth: 121,
           stakedEthShare: 0.121,
+          outsideTokenShare: 0.121,
         },
         {
           id: 'okx',
@@ -42,6 +43,7 @@ describe(toStakingCompanies.name, () => {
           kind: 'exchange',
           eth: 30,
           stakedEthShare: 0.03,
+          outsideTokenShare: 0.03,
         },
         {
           id: 'gemini',
@@ -49,6 +51,7 @@ describe(toStakingCompanies.name, () => {
           kind: 'exchange',
           eth: 5,
           stakedEthShare: 0.005,
+          outsideTokenShare: 0.005,
         },
       ],
     })
@@ -69,7 +72,7 @@ describe(toStakingCompanies.name, () => {
     expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
   })
 
-  it("subtracts the share of a token the page lists from its issuer's", () => {
+  it("keeps the ETH behind a token the page lists apart in its issuer's", () => {
     const result = toStakingCompanies(
       snapshot([company('coinbase', 'exchange', 88)]),
       [entry('cbeth', 'cbETH', 0.01)],
@@ -81,35 +84,53 @@ describe(toStakingCompanies.name, () => {
         id: 'coinbase',
         name: 'coinbase name',
         kind: 'exchange',
-        eth: 78,
-        stakedEthShare: 0.078,
-        withoutToken: 'cbETH',
+        eth: 88,
+        stakedEthShare: 0.088,
+        outsideTokenShare: 0.078,
+        token: { name: 'cbETH', eth: 10, stakedEthShare: 0.01 },
       },
     ])
   })
 
-  it('drops an issuer whose token is larger than its attributed stake', () => {
+  it("counts a token larger than its issuer's traced stake as all of it", () => {
     const result = toStakingCompanies(
-      snapshot([
-        company('binance', 'exchange', 74),
-        company('okx', 'exchange', 18),
-      ]),
+      snapshot([company('binance', 'exchange', 74)]),
       [entry('wbeth', 'wBETH', 0.083)],
       NOW,
     )
 
-    expect(result?.companies.map((c) => c.id)).toEqual(['okx'])
+    expect(result?.companies).toEqual([
+      {
+        id: 'binance',
+        name: 'binance name',
+        kind: 'exchange',
+        eth: 83,
+        stakedEthShare: 0.083,
+        outsideTokenShare: 0,
+        token: { name: 'wBETH', eth: 83, stakedEthShare: 0.083 },
+      },
+    ])
   })
 
-  it('keeps the whole share when the token is not listed', () => {
+  it('shows an issuer whose token alone reaches half a percent', () => {
+    const result = toStakingCompanies(
+      snapshot([company('binance', 'exchange', 1)]),
+      [entry('wbeth', 'wBETH', 0.006)],
+      NOW,
+    )
+
+    expect(result?.companies.map((c) => c.id)).toEqual(['binance'])
+  })
+
+  it('keeps the whole share outside a token the page does not list', () => {
     const result = toStakingCompanies(
       snapshot([company('coinbase', 'exchange', 88)]),
       [],
       NOW,
     )
 
-    expect(result?.companies[0]?.stakedEthShare).toEqual(0.088)
-    expect(result?.companies[0]?.withoutToken).toEqual(undefined)
+    expect(result?.companies[0]?.outsideTokenShare).toEqual(0.088)
+    expect(result?.companies[0]?.token).toEqual(undefined)
   })
 
   it('leaves out the issuer when its listed token has no share', () => {

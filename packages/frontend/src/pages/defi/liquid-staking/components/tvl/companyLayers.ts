@@ -77,8 +77,9 @@ export function getCompanyLayers(
     (company): TvlLayer => ({
       key: `company:${company.id}`,
       role: 'company',
-      label: company.withoutToken
-        ? `${company.name} excl. ${company.withoutToken}`
+      // The chart stacks only its part outside the token, drawn on its own.
+      label: company.token
+        ? `${company.name} excl. ${company.token.name}`
         : company.name,
       fill: colors[company.id] ?? 'var(--secondary)',
       // A hairline between the greys, so neighbours stay apart.

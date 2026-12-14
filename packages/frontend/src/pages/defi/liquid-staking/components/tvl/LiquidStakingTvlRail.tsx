@@ -73,13 +73,10 @@ export function LiquidStakingTvlRail({
   const inChosenUnit = latest && inUnit(latest, unit)
   const protocolLayers = layers.filter((layer) => layer.role === 'protocol')
   const liquidColors = protocolLayers.slice(0, 3).map((layer) => layer.fill)
-  const companies =
-    latest && stakingCompanies
-      ? fitCompanies(
-          stakingCompanies.companies,
-          shareOf(latest.others, latest.staked) ?? 0,
-        )
-      : []
+  const companies = latest && stakingCompanies ? stakingCompanies.companies : []
+  const companySegments = latest
+    ? fitCompanies(companies, shareOf(latest.others, latest.staked) ?? 0)
+    : []
   // PREVIEW ONLY: with the companies drawn, one list, Other stakers ticking
   // the companies and the rest together.
   const othersLayer = layers.find((layer) => layer.role === 'others')
@@ -89,7 +86,7 @@ export function LiquidStakingTvlRail({
     companyColors?.[company.id] ?? COMPANY_COLOR
   const restShare = Math.max(
     (latest ? (shareOf(latest.others, latest.staked) ?? 0) : 0) -
-      companies.reduce((sum, company) => sum + company.share, 0),
+      companySegments.reduce((sum, company) => sum + company.barShare, 0),
     0,
   )
   const renderRow = (layer: TvlLayer) => (
@@ -187,9 +184,9 @@ export function LiquidStakingTvlRail({
 
         {latest && (
           <ShareBar
-            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companies.length > 0 ? `, of which ${companies.map((company) => `${company.name} ${formatPercent(company.share)}`).join(', ')}` : ''}`}
+            label={`Staked ETH breakdown: ${formatShare(latest.liquid, latest.staked)} liquid staking, ${formatShare(latest.others, latest.staked)} other stakers${companySegments.length > 0 ? `, of which ${companySegments.map((company) => `${company.name} ${formatPercent(company.barShare)}${company.token ? ` outside ${company.token.name}` : ''}`).join(', ')}` : ''}`}
             layers={protocolLayers}
-            companies={companies}
+            companies={companySegments}
             colorOf={colorOf}
             latest={latest}
             total={latest.staked}
@@ -226,11 +223,11 @@ export function LiquidStakingTvlRail({
                       label={<CompanyLabel company={company} />}
                       value={
                         inChosenUnit?.staked != null
-                          ? company.share * inChosenUnit.staked
+                          ? company.stakedEthShare * inChosenUnit.staked
                           : null
                       }
                       unit={unit}
-                      share={formatPercent(company.share)}
+                      share={formatPercent(company.stakedEthShare)}
                     />
                   ))}
                   <ShareRow
@@ -272,7 +269,7 @@ export function LiquidStakingTvlRail({
               {companies.length > 0 && (
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"
-                  aria-label="Largest companies among other stakers"
+                  aria-label="Largest staking companies"
                 >
                   {companies.map((company) => (
                     <ShareRow
@@ -283,11 +280,11 @@ export function LiquidStakingTvlRail({
                       label={<CompanyLabel company={company} />}
                       value={
                         inChosenUnit?.staked != null
-                          ? company.share * inChosenUnit.staked
+                          ? company.stakedEthShare * inChosenUnit.staked
                           : null
                       }
                       unit={unit}
-                      share={formatPercent(company.share)}
+                      share={formatPercent(company.stakedEthShare)}
                     />
                   ))}
                 </div>
@@ -327,8 +324,8 @@ function Heading({
 }
 
 /**
- * The protocols, then the companies among the other stakers, then the rest
- * of them, as shares of `total`.
+ * The protocols, then the companies' parts outside their tokens among the
+ * other stakers, then the rest of them, as shares of `total`.
  */
 function ShareBar({
   label,
@@ -341,14 +338,14 @@ function ShareBar({
   label: string
   layers: TvlLayer[]
   /** As shares of `total`. */
-  companies?: CompanyShare[]
-  colorOf?: (company: CompanyShare) => string
+  companies?: CompanySegment[]
+  colorOf?: (company: CompanySegment) => string
   latest: CompleteTvlBreakdown
   total: number
 }) {
   const othersShare = shareOf(latest.others, total)
   const companiesShare = companies.reduce(
-    (sum, company) => sum + company.share,
+    (sum, company) => sum + company.barShare,
     0,
   )
   return (
@@ -370,13 +367,16 @@ function ShareBar({
             <div
               className="h-full"
               style={{
-                width: `${company.share * 100}%`,
+                width: `${company.barShare * 100}%`,
                 backgroundColor: colorOf(company),
               }}
             />
           </TooltipTrigger>
           <TooltipContent className="max-w-72">
-            <StakingCompanyDetails company={company} share={company.share} />
+            <StakingCompanyDetails
+              company={company}
+              barShare={company.barShare}
+            />
           </TooltipContent>
         </Tooltip>
       ))}
@@ -390,32 +390,37 @@ function ShareBar({
   )
 }
 
-interface CompanyShare extends StakingCompanyShare {
-  /** Of the ETH staked, cut to the room the other stakers leave. */
-  share: number
+interface CompanySegment extends StakingCompanyShare {
+  /**
+   * Of the ETH staked, its part outside its token, cut to the room the
+   * other stakers leave.
+   */
+  barShare: number
 }
 
 /**
- * The largest first, each cut to the room still left among the other
- * stakers, as their data and ours are not read at the same moment.
+ * The largest first, each part outside its token cut to the room still left
+ * among the other stakers, as their data and ours are not read at the same
+ * moment. A token has its own segment, so none is counted twice.
  */
 function fitCompanies(
   companies: StakingCompanyShare[],
   room: number,
-): CompanyShare[] {
-  const fitted: CompanyShare[] = []
+): CompanySegment[] {
+  const fitted: CompanySegment[] = []
   let left = room
   for (const company of companies) {
     if (left <= 0) break
-    const share = Math.min(company.stakedEthShare, left)
-    fitted.push({ ...company, share })
-    left -= share
+    if (company.outsideTokenShare <= 0) continue
+    const barShare = Math.min(company.outsideTokenShare, left)
+    fitted.push({ ...company, barShare })
+    left -= barShare
   }
   return fitted
 }
 
 /** The name, with what it is and how it is counted in a tooltip. */
-function CompanyLabel({ company }: { company: CompanyShare }) {
+function CompanyLabel({ company }: { company: StakingCompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
@@ -424,7 +429,7 @@ function CompanyLabel({ company }: { company: CompanyShare }) {
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
       <TooltipContent className="max-w-72">
-        <StakingCompanyDetails company={company} share={company.share} />
+        <StakingCompanyDetails company={company} />
       </TooltipContent>
     </Tooltip>
   )
