@@ -1706,7 +1706,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "arbitrum": 420561782 },
-  "permissionsConfigHash": "0xc58d28ae2019577799b18c6ce3dbc359069d353ddc0aa2bf2d2424adfb37e326",
+  "permissionsConfigHash": "0x4fec49c5abbcf3bfc4f8c9f9ad41f4d5766b5d1004b646babd33cbd06e378623",
   "permissions": {
     "arb1:0x3fFbA7F56fd346765077678d3e5BEdDC195FC774": {
       "receivedPermissions": [

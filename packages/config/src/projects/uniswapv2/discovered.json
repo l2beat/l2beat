@@ -665,7 +665,7 @@
     "uniswapv3/Uni": "0x0552485ac57ab489375e7de7a08024b2601c9d94bf2db3e2f65878c444c1545f"
   },
   "usedBlockNumbers": { "ethereum": 26153876 },
-  "permissionsConfigHash": "0xb977a6e6cfd57a528f6eafd5062da289a961172d9a638d034989ff3825828a43",
+  "permissionsConfigHash": "0x63949fbe68854099eb420fae05820bb923ef1ec84cf0e1bd58f9c964328ffe9c",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [

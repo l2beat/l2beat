@@ -7,9 +7,6 @@
     "kind": "user",
     "reason": "Immutable Tornado Cash pool escrowing user ETH deposits."
   },
-  "dependencies": {
-    "verifier": "operator"
-  },
   "ignoreMethods": ["filledSubtrees", "roots", "zeros"],
   "fields": {
     "denomination": {
@@ -22,6 +19,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["verifier"],
           "description": "replace the withdrawal verifier."
         },
         { "type": "interact", "description": "transfer the operator role." }

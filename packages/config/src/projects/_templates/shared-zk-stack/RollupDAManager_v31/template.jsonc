@@ -4,9 +4,6 @@
   "description": "Simple registry for allowed DA configurations for the 'rollup' data availability mode (can be permanently enforced with isPermanentRollup=true). A configuration pairs an L1 DA validator, usually a contract that validates that data was made available on Ethereum, with an L2 DA commitment scheme.",
   "category": "shared",
   "ignoreRelatives": ["daPairs"],
-  "dependencies": {
-    "daPairs": "owner"
-  },
   "fields": {
     "daPairs": {
       "description": "allowed l1DAValidator and l2DACommitmentScheme pairs. Schemes: 1 EMPTY_NO_DA, 2 PUBDATA_KECCAK256, 3 BLOBS_AND_PUBDATA_KECCAK256, 4 BLOBS_ZKSYNC_OS.",
@@ -23,6 +20,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["daPairs"],
           "description": "manage allowed rollup DA configurations (allowed to be used by rollups in permanent rollup mode)."
         }
       ]

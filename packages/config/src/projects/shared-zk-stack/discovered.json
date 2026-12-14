@@ -5699,7 +5699,7 @@
     "shared-zk-stack/ZkToken": "0x22bee2bab1c58cdc909e86d516e6fbb69aa52fedff617cb6adca6c14d4dc0cd4"
   },
   "usedBlockNumbers": { "ethereum": 26600915, "zksync2": 73323394 },
-  "permissionsConfigHash": "0x9e1546b99ccbea40d98c17fdd7a35ed202aeb865e35df5d7bae44eb8470639cb",
+  "permissionsConfigHash": "0x97345f0331efbaa74676858fae5ed355bdfc50125c28eddef20e21df63227642",
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {
       "directlyReceivedPermissions": [

@@ -541,7 +541,7 @@
     "wbeth/WrapTokenV3ETH": "0x49732aee04baa0e994a33265af990039b9b2e38aeff872b635d167a9a49c1b68"
   },
   "usedBlockNumbers": { "ethereum": 26140932 },
-  "permissionsConfigHash": "0xa056e335f452ec8a96d74661e10b25436bb8a37930f3f26185a436983f94a263",
+  "permissionsConfigHash": "0xb35ae1cccb4974514b1b7c61c917857cf527e0c7d8e2075ff696c67efe43fe74",
   "permissions": {
     "eth:0x099d699C07Bbc8eE6eB5703746063E04B2aA62A7": {
       "receivedPermissions": [

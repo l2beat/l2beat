@@ -19,7 +19,6 @@ import { getDiscoveryPaths } from '../config/getDiscoveryPaths'
 import {
   ContractPermission,
   type FieldDependency,
-  normalizeFieldDependency,
 } from '../config/PermissionConfig'
 import { combinePermissionsIntoDiscovery } from '../modelling/combinePermissionsIntoDiscovery'
 import {
@@ -224,14 +223,7 @@ describe('discovery mutability helpers', () => {
     ).toEqual({ kind: 'unverified' })
   })
 
-  it('normalizes string dependency shorthands and detects duplicate JSONC keys', () => {
-    expect(normalizeFieldDependency('fixed')).toEqual({ kind: 'fixed' })
-    expect(normalizeFieldDependency('owner')).toEqual({
-      kind: 'mutable',
-      controlledBy: ['owner'],
-    })
-    expect(normalizeFieldDependency(false)).toEqual(false)
-
+  it('detects duplicate JSONC keys', () => {
     expect(
       findDuplicateJsoncKeys('{ "a": 1, "b": { "c": 2, "c": 3 } }'),
     ).toEqual(['c'])
@@ -280,7 +272,16 @@ describe(getContractMutability.name, () => {
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
-          [B.toLowerCase(), makePerm({ activeVerifiers: 'owner' })],
+          [
+            B.toLowerCase(),
+            makePerm(undefined, {
+              owner: {
+                permissions: [
+                  { type: 'interact', delay: 0, mutates: ['activeVerifiers'] },
+                ],
+              },
+            }),
+          ],
         ]),
         colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: C,
@@ -313,7 +314,16 @@ describe(getContractMutability.name, () => {
         },
         perms: new Map([
           [A.toLowerCase(), makePerm({ VERIFIER: 'fixed' })],
-          [B.toLowerCase(), makePerm({ activeVerifiers: 'owner' })],
+          [
+            B.toLowerCase(),
+            makePerm(undefined, {
+              owner: {
+                permissions: [
+                  { type: 'interact', delay: 0, mutates: ['activeVerifiers'] },
+                ],
+              },
+            }),
+          ],
         ]),
         target: C,
         expectedVerdict: 'replaceable',
@@ -355,7 +365,18 @@ describe(getContractMutability.name, () => {
           [B]: { generalUpgrade: { status: 'none' } },
           [C]: { generalUpgrade: { status: 'none' } },
         },
-        perms: new Map([[A.toLowerCase(), makePerm({ verifier: 'owner' })]]),
+        perms: new Map([
+          [
+            A.toLowerCase(),
+            makePerm(undefined, {
+              owner: {
+                permissions: [
+                  { type: 'interact', delay: 0, mutates: ['verifier'] },
+                ],
+              },
+            }),
+          ],
+        ]),
         target: C,
         expectedVerdict: 'unknown',
         check: (res) => {
@@ -594,6 +615,7 @@ describe('Clingo authority & mutability integration', () => {
     const novaAdmin = addr('0xd002', 'arb-nova')
     const missingFieldProxy = addr('0xc006')
     const missingAdminWithBurnOwnerProxy = addr('0xc007')
+    const condRouter = addr('0xc008')
 
     const zero = addr('0x0')
     const entries: EntryParameters[] = [
@@ -675,6 +697,10 @@ describe('Clingo authority & mutability integration', () => {
         { $admin: zero.toString(), owner: zero.toString() },
         { proxyType: 'Beacon proxy' },
       ),
+      makeContract(condRouter, 'ConditionalRouter', {
+        owner: eoa1.toString(),
+        verifier: verifier.toString(),
+      }),
       { type: 'EOA', address: novaAdmin, name: 'NovaAdmin' },
       { type: 'EOA', address: eoa1, name: 'SignerEOA' },
     ]
@@ -693,8 +719,10 @@ describe('Clingo authority & mutability integration', () => {
           },
         },
         [brokenRouter.toString()]: {
-          dependencies: {
-            verifier: 'missingOwnerField',
+          fields: {
+            missingOwnerField: {
+              permissions: [{ type: 'interact', mutates: ['verifier'] }],
+            },
           },
         },
         [missingFieldProxy.toString()]: {
@@ -706,6 +734,20 @@ describe('Clingo authority & mutability integration', () => {
           fields: {
             $admin: { permissions: [{ type: 'upgrade' }] },
             owner: { permissions: [{ type: 'upgrade' }] },
+          },
+        },
+        [condRouter.toString()]: {
+          fields: {
+            owner: {
+              permissions: [
+                { type: 'interact', description: 'pause' },
+                {
+                  type: 'interact',
+                  mutates: ['verifier'],
+                  condition: 'only before finalization',
+                },
+              ],
+            },
           },
         },
       },
@@ -739,8 +781,12 @@ describe('Clingo authority & mutability integration', () => {
       expect(out.authority?.[scopedTarget]?.generalUpgrade?.status).toEqual(
         'none',
       )
-      // Missing controller field -> unverified (never falsely dead)
+      // Missing controller field -> unverified (never falsely none)
       expect(out.authority?.[brokenRouter]?.fields?.verifier?.status).toEqual(
+        'unverified',
+      )
+      // Per-permission condition binds specifically to `mutates` even when actor has another unconditional permission
+      expect(out.authority?.[condRouter]?.fields?.verifier?.status).toEqual(
         'unverified',
       )
       // Missing explicit upgrade field on a proxy fails closed to unverified (never dead)

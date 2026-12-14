@@ -2023,9 +2023,9 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26484098 },
-  "permissionsConfigHash": "0x57e17ab440d5f16a409a2be8cbf0c6b921f492497c8a82f73d69afa30e13f993",
+  "permissionsConfigHash": "0xea6aa3b059b06f1ff2d20e64590dbbbd045ee3566b2097d3b3ee8f05dfe6ff3c",
   "modelledAgainst": {
-    "shared-eigenlayer": "0x7e8736e91df119463b9e76cbd8c81b705a5304e6d187fc6929697a4f41b3c011"
+    "shared-eigenlayer": "0x257e1dfd31883ebb4346e607d640d50a4ed49f55fd0c102d3ba368e706069998"
   },
   "permissions": {
     "eth:0x002721B4790d97dC140a049936aA710152Ba92D5": {

@@ -5776,7 +5776,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 23282254, "kinto": 919415 },
-  "permissionsConfigHash": "0xefc405bc5e1d5f444cd42bfffe6f23ac8ce471da5af91332e961333902a77cb3",
+  "permissionsConfigHash": "0x7fa7bc2fc862ae42a769a9ca19499397be5fcad002bf2582e6cdfee5272c46eb",
   "permissions": {
     "eth:0x08E674c4538caE03B6c05405881dDCd95DcaF5a8": {
       "receivedPermissions": [

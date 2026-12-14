@@ -612,7 +612,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25538506 },
-  "permissionsConfigHash": "0xbe6b80f738418db9dcc71612f5c88bfe79bb30c3dd216c1a66a49fe72c6f60e0",
+  "permissionsConfigHash": "0xcd8327c80fff3e8e04383dc39e3750203d8830de12b3ee5b0af4875e5261093e",
   "mutability": {
     "eth:0x32da601374b38154f05904B16F44A1911Aa6f314": {
       "verdict": "unknown",

@@ -1,7 +1,7 @@
 {
   "name": "bob",
   "timestamp": 1795442290,
-  "configHash": "0x93ff9326b9422db9f2a5ff363a6b75b2c77272ebb2a481b11931c5ca8c2d1aa5",
+  "configHash": "0x9799af9a0b155b2ad46f24d678179122d55b16b5a89b324f5bd65dbc410befc9",
   "entries": [
     {
       "address": "eth:0x000000000000000000000000000000000000dEaD",
@@ -31,6 +31,7 @@
       "sinceBlock": 25988816,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0xebC3681418136F7A9f6cB4B074B1B19fc85879e1",
         "$pastUpgrades": [
           [
@@ -55,8 +56,7 @@
         "symbol": "WETH",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
         "totalSupply": 0,
-        "version": "1.5.1",
-        "$adminProvenance": "slot"
+        "version": "1.5.1"
       },
       "implementationNames": {
         "eth:0x048D0cfF3F0729117F44da6494Dbf4d78e593D95": "Proxy",
@@ -84,6 +84,13 @@
       "sinceBlock": 19710718,
       "values": {
         "$admin": "eth:0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+          "eth:0x85008aE6198BC91aC0735CB5497CF125ddAAc528",
+          "eth:0xE3d981643b806FB8030CDB677D6E60892E547EdA",
+          "eth:0xd1559523374D93972E0F7fE1AA98642754f5c4d1"
+        ],
         "$implementation": "eth:0xB531445401926029B1647669cFAc8b4e5d8C7777",
         "$pastUpgrades": [
           [
@@ -107,14 +114,7 @@
         "proxy__getImplementation": "eth:0xB531445401926029B1647669cFAc8b4e5d8C7777",
         "proxy__getIsOssified": false,
         "WITHDRAWALS_DISABLER_ROLE": "0x94a954c0bc99227eddbc0715a62a7e1056ed8784cd719c2303b685683908857c",
-        "WITHDRAWALS_ENABLER_ROLE": "0x9ab8816a3dc0b3849ec1ac00483f6ec815b07eee2fd766a353311c823ad59d0d",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": [
-          "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
-          "eth:0x85008aE6198BC91aC0735CB5497CF125ddAAc528",
-          "eth:0xE3d981643b806FB8030CDB677D6E60892E547EdA",
-          "eth:0xd1559523374D93972E0F7fE1AA98642754f5c4d1"
-        ]
+        "WITHDRAWALS_ENABLER_ROLE": "0x9ab8816a3dc0b3849ec1ac00483f6ec815b07eee2fd766a353311c823ad59d0d"
       },
       "implementationNames": {
         "eth:0x091dF5E1284E49fA682407096aD34cfD42B95B72": "OssifiableProxy",
@@ -626,12 +626,14 @@
       "sinceTimestamp": 1751494343,
       "sinceBlock": 22834443,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9",
-        "$bytecodeAddresses": ["eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9"]
+        "verifier": "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -660,12 +662,12 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true,
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x4c2d7bb17348241967b0276818329053",
         "CONTROL_ROOT_1": "0x7645843b52b258e94f99b1cf022d2e12",
         "SELECTOR": "0x9f39696c",
-        "VERSION": "2.0.0-rc.3",
-        "$stateless": true
+        "VERSION": "2.0.0-rc.3"
       },
       "implementationNames": {
         "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97": "RiscZeroGroth16Verifier"
@@ -689,12 +691,12 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true,
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x41af18736dc9d7921c859fc95ac84da5",
         "CONTROL_ROOT_1": "0x561f8c992a424deb37ccdf4e19c0e7db",
         "SELECTOR": "0x73c457ba",
-        "VERSION": "3.0.0",
-        "$stateless": true
+        "VERSION": "3.0.0"
       },
       "implementationNames": {
         "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D": "RiscZeroGroth16Verifier"
@@ -733,6 +735,10 @@
       "sinceBlock": 19634331,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000010"
+        ],
         "$implementation": "eth:0xB37a11AadF167B2F0b8dD85372De4bC66CD4A891",
         "$pastUpgrades": [],
         "$upgradeCount": 0,
@@ -747,9 +753,7 @@
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
         "superchainConfig": "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
-        "version": "2.8.2",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": ["eth:0x4200000000000000000000000000000000000010"]
+        "version": "2.8.2"
       },
       "fieldMeta": { "paused": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -772,12 +776,14 @@
       "sinceTimestamp": 1718237459,
       "sinceBlock": 20079239,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C",
-        "$bytecodeAddresses": ["eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C"]
+        "verifier": "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -805,6 +811,9 @@
       "sinceTimestamp": 1756842743,
       "sinceBlock": 23277627,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"
+        ],
         "$immutable": true,
         "imageInfo": [
           "0x70909b25db0db00f1d4b4016aeb876f53568a3e5a8e6397cb562d79947a02cc9",
@@ -812,8 +821,7 @@
         ],
         "SELECTOR": "0x242f9d5b",
         "VERIFIER": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
-        "VERSION": "0.9.0",
-        "$bytecodeAddresses": ["eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"]
+        "VERSION": "0.9.0"
       },
       "implementationNames": {
         "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85": "RiscZeroSetVerifier"
@@ -835,12 +843,12 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true,
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x61ee75ec4d335b47328b123e27894388",
         "CONTROL_ROOT_1": "0x60ee46c7447efe2120331cd433cb779b",
         "SELECTOR": "0xf536085a",
-        "VERSION": "2.0.3",
-        "$stateless": true
+        "VERSION": "2.0.3"
       },
       "implementationNames": {
         "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF": "RiscZeroGroth16Verifier"
@@ -863,6 +871,7 @@
       "sinceBlock": 19634334,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0xaAbEA75Da509fA518Fd8a91Eae4BE5813B829b12",
         "$pastUpgrades": [
           [
@@ -916,8 +925,7 @@
         "BRIDGE": "eth:0x3F6cE1b36e5120BBc59D0cFe8A5aC8b6464ac1f7",
         "proxyAdmin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
-        "version": "1.11.0",
-        "$adminProvenance": "slot"
+        "version": "1.11.0"
       },
       "implementationNames": {
         "eth:0x5557408ab14013ce9Dbb300dE0D87D386BB09cb6": "Proxy",
@@ -940,6 +948,10 @@
       "sinceBlock": 19634335,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000014"
+        ],
         "$implementation": "eth:0x9F164f1d02A81e06D639E55F65a87f0070E3Cb2e",
         "$pastUpgrades": [
           [
@@ -1014,9 +1026,7 @@
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
         "superchainConfig": "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
-        "version": "2.9.1",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": ["eth:0x4200000000000000000000000000000000000014"]
+        "version": "2.9.1"
       },
       "implementationNames": {
         "eth:0x5fF93263D5181b2A826f8c51d54BC0da2d20D50a": "Proxy",
@@ -1143,12 +1153,14 @@
       "sinceTimestamp": 1742812715,
       "sinceBlock": 22116218,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97",
-        "$bytecodeAddresses": ["eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97"]
+        "verifier": "eth:0x20ff7C2Cf391a5F096A2Cc181cb41916680f8E97"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1217,12 +1229,14 @@
       "sinceTimestamp": 1756842755,
       "sinceBlock": 23277628,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85",
-        "$bytecodeAddresses": ["eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85"]
+        "verifier": "eth:0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1253,6 +1267,10 @@
       "sinceBlock": 19634327,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x1111000000000000000000000000000000001111"
+        ],
         "$implementation": "eth:0x1FeD97C63C44f0cC6F861a9Ba2E8AedFE466485c",
         "$pastUpgrades": [
           [
@@ -1348,9 +1366,7 @@
         "respectedGameTypeUpdatedAt": 1768920023,
         "superchainConfig": "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
-        "version": "5.6.1",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": ["eth:0x1111000000000000000000000000000000001111"]
+        "version": "5.6.1"
       },
       "fieldMeta": {
         "anchorStateRegistry": { "severity": "HIGH" },
@@ -1443,6 +1459,7 @@
       "sinceBlock": 22933164,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0x72B971717E088B59F26d4236BE222ADB6ACD393b",
         "$pastUpgrades": [
           [
@@ -1525,8 +1542,7 @@
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
         "version": "1.6.1",
         "vmFromDGF": "eth:0xb6B6342ff75b4213cBF101c135f1fC33695acc13",
-        "wethFromDGF": "eth:0x048D0cfF3F0729117F44da6494Dbf4d78e593D95",
-        "$adminProvenance": "slot"
+        "wethFromDGF": "eth:0x048D0cfF3F0729117F44da6494Dbf4d78e593D95"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1588,6 +1604,12 @@
       "sinceTimestamp": 1777898303,
       "sinceBlock": 25021679,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E",
+          "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
+          "eth:0x9937033Cc967eED9d753e31c77D2F146d002ae53",
+          "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d"
+        ],
         "$immutable": true,
         "anchorStateRegistry": "eth:0xcA11bde05977b3631167028862bE2a173976CA11",
         "blobsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -1640,13 +1662,7 @@
         "vanguardAdvantage": 2592000,
         "vanguardAdvantageFmt": "1mo",
         "version": "1.2.0",
-        "wasRespectedGameTypeWhenCreated": false,
-        "$bytecodeAddresses": [
-          "eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E",
-          "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
-          "eth:0x9937033Cc967eED9d753e31c77D2F146d002ae53",
-          "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d"
-        ]
+        "wasRespectedGameTypeWhenCreated": false
       },
       "fieldMeta": {
         "vanguardAdvantage": { "severity": "HIGH" },
@@ -1675,12 +1691,14 @@
       "sinceTimestamp": 1755283787,
       "sinceBlock": 23148335,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D",
-        "$bytecodeAddresses": ["eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D"]
+        "verifier": "eth:0x2a098988600d87650Fb061FfAff08B97149Fa84D"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -1713,6 +1731,10 @@
       "sinceBlock": 25021678,
       "values": {
         "$admin": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
+        "$adminProvenance": "slot",
+        "$bytecodeAddresses": [
+          "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"
+        ],
         "$implementation": "eth:0xC9934Db60031aDd319d008f8d643E3b723f28e43",
         "$pastUpgrades": [
           [
@@ -1732,9 +1754,7 @@
         "PERMIT_DURATION": 1,
         "RISC_ZERO_VERIFIER": "eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
         "ROLLUP_CONFIG_HASH": "0x56ed6a78ed98a992a16a46513ee4ee496a86302a96d0f2bcee133c21351cd681",
-        "version": "1.2.0",
-        "$adminProvenance": "slot",
-        "$bytecodeAddresses": ["eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319"]
+        "version": "1.2.0"
       },
       "fieldMeta": { "$admin": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -1784,6 +1804,7 @@
       "sinceBlock": 19634330,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0x42Ad0173051225Ac784100e9acD43349707F4db9",
         "$pastUpgrades": [
           [
@@ -1923,8 +1944,7 @@
         "UNSAFE_BLOCK_SIGNER_SLOT": "0x65a7ed542fb37fe237fdfbdd70b31598523fe5b32879e307bae27a0bd9581c08",
         "unsafeBlockSigner": "eth:0xB18AD28cB78fD2eAfAc6941c24c5135515B796f0",
         "version": "3.14.2",
-        "VERSION": 0,
-        "$adminProvenance": "slot"
+        "VERSION": 0
       },
       "fieldMeta": {
         "batcherHash": { "severity": "LOW" },
@@ -1966,12 +1986,12 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true,
         "BN254_CONTROL_ID": "0x04446e66d300eb7fb45c9726bb53c793dda407a62e9601618bb43c5c14657ac0",
         "CONTROL_ROOT_0": "0x1b0da5b86dcff31a0242380356bf52ce",
         "CONTROL_ROOT_1": "0x29155a2c00cffdc6221a4fa325c13575",
         "SELECTOR": "0xbb001d44",
-        "VERSION": "2.2.0",
-        "$stateless": true
+        "VERSION": "2.2.0"
       },
       "implementationNames": {
         "eth:0xafB31f5b70623CDF4b20Ada3f7230916A5A79df9": "RiscZeroGroth16Verifier"
@@ -1998,12 +2018,14 @@
       "sinceTimestamp": 1788946907,
       "sinceBlock": 25938986,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x70A3e3112467E177585eF070B63521c9368F9aA1"
+        ],
         "$immutable": true,
+        "$stateless": true,
         "oracle": "eth:0x70A3e3112467E177585eF070B63521c9368F9aA1",
         "stateVersion": 8,
-        "version": "1.10.1",
-        "$stateless": true,
-        "$bytecodeAddresses": ["eth:0x70A3e3112467E177585eF070B63521c9368F9aA1"]
+        "version": "1.10.1"
       },
       "implementationNames": {
         "eth:0xb6B6342ff75b4213cBF101c135f1fC33695acc13": "MIPS64"
@@ -2035,15 +2057,15 @@
           "eth:0xA0737fea60F0601A192E3d2c98865A883ab0bda2"
         ],
         "$precompiles": ["ecrecover"],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
+        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 4,
         "domainSeparator": "0xd13aae4320fc999ac2fee9682e98cbad2d45dbfd6a0c461b85455b30b3980418",
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
         "nonce": 52,
-        "VERSION": "1.3.0",
-        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
-        "$safeModuleGuard": "eth:0x0000000000000000000000000000000000000000"
+        "VERSION": "1.3.0"
       },
       "implementationNames": {
         "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E": "GnosisSafeProxy",
@@ -2068,6 +2090,7 @@
       "sinceBlock": 24276646,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0x5020964201C4d65555f33FD9Bc281443d65f4C09",
         "$pastUpgrades": [
           [
@@ -2118,8 +2141,7 @@
         "retirementTimestamp": 1768920023,
         "superchainConfig": "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
-        "version": "3.9.0",
-        "$adminProvenance": "slot"
+        "version": "3.9.0"
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -2162,6 +2184,12 @@
       "sinceTimestamp": 1777898303,
       "sinceBlock": 25021679,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E",
+          "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
+          "eth:0x9937033Cc967eED9d753e31c77D2F146d002ae53",
+          "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d"
+        ],
         "$immutable": true,
         "$precompiles": ["kzgPointEvaluation", "modexp"],
         "anchorStateRegistry": "eth:0xcA11bde05977b3631167028862bE2a173976CA11",
@@ -2207,13 +2235,7 @@
         "status": 0,
         "validChildSignature": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "version": "1.2.0",
-        "wasRespectedGameTypeWhenCreated": false,
-        "$bytecodeAddresses": [
-          "eth:0x8AdeE124447435fE03e3CD24dF3f4cAE32E65a3E",
-          "eth:0x96123dbFC3253185B594c6a7472EE5A21E9B1079",
-          "eth:0x9937033Cc967eED9d753e31c77D2F146d002ae53",
-          "eth:0xa23bf38299bbCbAA01b9ea8a1d3412D9f405b97d"
-        ]
+        "wasRespectedGameTypeWhenCreated": false
       },
       "implementationNames": {
         "eth:0xD37b0BEdD9094988a31dBbB6BF77dC97269E742b": "KailuaGame"
@@ -2233,12 +2255,14 @@
       "sinceTimestamp": 1747973063,
       "sinceBlock": 22543064,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF"
+        ],
         "$immutable": true,
         "owner": "eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412",
         "paused": true,
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
-        "verifier": "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF",
-        "$bytecodeAddresses": ["eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF"]
+        "verifier": "eth:0x54aCE3ED46529B4d4F3770C8Bad5dDC48717B9bF"
       },
       "fieldMeta": {
         "owner": { "severity": "MEDIUM" },
@@ -2269,6 +2293,9 @@
       "sinceBlock": 19634332,
       "values": {
         "$admin": "eth:0x0d9f416260598313Be6FDf6B010f2FbC34957Cd0",
+        "$bytecodeAddresses": [
+          "eth:0x4200000000000000000000000000000000000007"
+        ],
         "$immutable": false,
         "$implementation": "eth:0x59D497530b00062f40950ba8EaB88868bf7F86f0",
         "$pastUpgrades": [
@@ -2363,8 +2390,7 @@
         "superchainConfig": "eth:0xE925205ad05D8d612Ac205C4941CCd61Fc965C46",
         "systemConfig": "eth:0xACB886b75D76d1c8d9248cFdDfA09b70C71c5393",
         "TX_BASE_GAS": 21000,
-        "version": "2.11.1",
-        "$bytecodeAddresses": ["eth:0x4200000000000000000000000000000000000007"]
+        "version": "2.11.1"
       },
       "fieldMeta": { "paused": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -2390,6 +2416,7 @@
       "sinceBlock": 22932910,
       "values": {
         "$admin": "eth:0xa70ddfb3e00fCFD083E64B200FE867104f703E1c",
+        "$adminProvenance": "slot",
         "$implementation": "eth:0xE4F9779ab53070a55db24dFAeFf9AF147c6ED550",
         "$pastUpgrades": [
           [
@@ -2426,8 +2453,7 @@
         "pauseExpiryFmt": "3mo 1d",
         "proxyAdmin": "eth:0xa70ddfb3e00fCFD083E64B200FE867104f703E1c",
         "proxyAdminOwner": "eth:0xC91482A96e9c2A104d9298D1980eCCf8C4dc764E",
-        "version": "2.4.2",
-        "$adminProvenance": "slot"
+        "version": "2.4.2"
       },
       "fieldMeta": {
         "paused": { "severity": "MEDIUM" },
@@ -2489,11 +2515,11 @@
       "values": {
         "$immutable": true,
         "$precompiles": ["bn254Add", "bn254Mul", "bn254Pairing"],
+        "$stateless": true,
         "BN254_CONTROL_ID": "0x0eb6febcf06c5df079111be116f79bd8c7e85dc9448776ef9a59aaf2624ab551",
         "CONTROL_ROOT_0": "0x0e8ed4340930069162f5fbc957a016a5",
         "CONTROL_ROOT_1": "0x2e7edecb6fd9ca4733501ee430425d77",
-        "SELECTOR": "0x310fe598",
-        "$stateless": true
+        "SELECTOR": "0x310fe598"
       },
       "implementationNames": {
         "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C": "RiscZeroGroth16Verifier"
@@ -3921,7 +3947,7 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26478280 },
-  "permissionsConfigHash": "0xd4afb24d43be306df6c06b4f7107928e7f2dc14ae0149c4654d0afeeaffd9924",
+  "permissionsConfigHash": "0xb1a748d1f070c1dbfd00d4904b459e39d238bbc149d11d8ef0b1276e7e999c15",
   "permissions": {
     "eth:0x08F9F14fF43E112B18c96f0986F28Cb1878f1D11": {
       "receivedPermissions": [

@@ -926,7 +926,7 @@
     "transporter/RBACTimelock": "0x7e2aacb693365ed1a6996fe36a483ba61e87663e13acf6dcac56f4ecd50cc9e2"
   },
   "usedBlockNumbers": { "base": 65568271 },
-  "permissionsConfigHash": "0x8e3f09fb74b6998fba6af3a4082f7caf7aa95ae0dcc251bb5708bf65d4f410ce",
+  "permissionsConfigHash": "0x77112def36f4304d4fbbc4545c32e6e717fe5f6f0220f24b064a9f5b2ff8983f",
   "permissions": {
     "base:0x1B23E9D34076EAe4C414b95Fc44728ee3F18E992": {
       "receivedPermissions": [

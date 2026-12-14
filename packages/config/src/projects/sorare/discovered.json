@@ -850,9 +850,9 @@
     "starkex/StarkExchange_Frozen": "0x0136ed1863558a0fd0cd5283912fcd12ca49a1e78ee7595141def29b8e331ac1"
   },
   "usedBlockNumbers": { "ethereum": 25249836 },
-  "permissionsConfigHash": "0x3809336e704c246bf3b76f97f116f11eaad62dcc1ce85bfa3a68bac7689b7475",
+  "permissionsConfigHash": "0x75efb361cac9e6119bf52570fa542d5f52b0a2a71a894f5002d00fb3b0e00a02",
   "modelledAgainst": {
-    "shared-sharp-verifier": "0xfe0927e0b770ab385886dcc0395a72f74f963c921ce94c23a5c93f5253b7e996"
+    "shared-sharp-verifier": "0x368c6a7e0121722c54d34abcdeb8f28bbcbe149175bcb6ae76c38e6b6c2d1c3e"
   },
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

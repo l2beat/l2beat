@@ -2957,7 +2957,7 @@
     "ethereum": 26606165,
     "mantle": 104426047
   },
-  "permissionsConfigHash": "0xaed05ae363a4da2afb5299ec147a57af7bbf07eb0b05a2725c5ea3120ad90930",
+  "permissionsConfigHash": "0xf96901f2399a19e1e50b65ff203a0782353255c65e04d98edf1d906058d48bd4",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
       "receivedPermissions": [

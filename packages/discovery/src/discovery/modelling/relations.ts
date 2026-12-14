@@ -1,8 +1,7 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import {
-  type ContractPermission,
-  normalizeFieldDependency,
-  type RawPermissionConfiguration,
+import type {
+  ContractPermission,
+  RawPermissionConfiguration,
 } from '../config/PermissionConfig'
 import type { ContractValue, StructureEntry } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
@@ -308,56 +307,61 @@ function appendInternalAuthorityFacts(
     }
   }
 
-  // Internal field replacement control facts
-  for (const [field, rawDep] of Object.entries(
-    contractPermission.dependencies ?? {},
+  // Internal field replacement control facts:
+  // 1. Permissions declaring `mutates: [...]` directly bind actor, condition, and target fields.
+  for (const [actorField, fieldConfig] of Object.entries(
+    contractPermission.fields ?? {},
   )) {
-    const dep = normalizeFieldDependency(rawDep)
-    if (!dep || dep.kind !== 'mutable') continue
-
-    pushUnique(`declaredFieldControl(${selfId},${JSON.stringify(field)}).`)
-    let anyResolvedOrBurn = false
-    for (const ctrlField of dep.controlledBy) {
-      if (ctrlField === '$self') {
+    for (const perm of fieldConfig?.permissions ?? []) {
+      const targets = perm.mutates ?? []
+      if (targets.length === 0) continue
+      const cond = formatCond(perm.condition)
+      const rawVal = entry.values?.[actorField]
+      for (const targetField of targets) {
         pushUnique(
-          `fieldControl(${selfId},${selfId},${JSON.stringify(field)},nil).`,
+          `declaredFieldControl(${selfId},${JSON.stringify(targetField)}).`,
         )
-        anyResolvedOrBurn = true
-        continue
-      }
-      const ctrlPerms =
-        contractPermission.fields?.[ctrlField]?.permissions ?? []
-      const allConditional =
-        ctrlPerms.length > 0 &&
-        ctrlPerms.every((p) => p.condition !== undefined)
-      const cond = allConditional ? formatCond(ctrlPerms[0]?.condition) : 'nil'
-      const rawVal = entry.values?.[ctrlField]
-      if (rawVal === undefined) {
-        pushUnique(
-          `fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`,
-        )
-        continue
-      }
-      const holders = toAddressArray(rawVal)
-      for (const holder of holders) {
-        const holderId = resolveId(holder)
-        if (holderId !== undefined) {
+        if (rawVal === undefined) {
           pushUnique(
-            `fieldControl(${holderId},${selfId},${JSON.stringify(field)},${cond}).`,
+            `fieldControlUnresolved(${selfId},${JSON.stringify(targetField)}).`,
           )
-          anyResolvedOrBurn = true
-        } else if (isBurnAddress(holder)) {
-          anyResolvedOrBurn = true
-        } else {
+          continue
+        }
+        const holders = toAddressArray(rawVal)
+        let anyResolvedOrBurn = false
+        for (const holder of holders) {
+          const holderId = resolveId(holder)
+          if (holderId !== undefined) {
+            pushUnique(
+              `fieldControl(${holderId},${selfId},${JSON.stringify(targetField)},${cond}).`,
+            )
+            anyResolvedOrBurn = true
+          } else if (isBurnAddress(holder)) {
+            anyResolvedOrBurn = true
+          } else {
+            pushUnique(
+              `fieldControlUnresolved(${selfId},${JSON.stringify(targetField)}).`,
+            )
+          }
+        }
+        if (!anyResolvedOrBurn) {
           pushUnique(
-            `fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`,
+            `fieldControlUnresolved(${selfId},${JSON.stringify(targetField)}).`,
           )
         }
       }
     }
-    if (!anyResolvedOrBurn && dep.controlledBy.length > 0) {
-      pushUnique(`fieldControlUnresolved(${selfId},${JSON.stringify(field)}).`)
-    }
+  }
+
+  // 2. Self-mutated fields (`dependencies[field] = "$self"`, e.g. GnosisSafe modules).
+  for (const [field, dep] of Object.entries(
+    contractPermission.dependencies ?? {},
+  )) {
+    if (dep !== '$self') continue
+    pushUnique(`declaredFieldControl(${selfId},${JSON.stringify(field)}).`)
+    pushUnique(
+      `fieldControl(${selfId},${selfId},${JSON.stringify(field)},nil).`,
+    )
   }
 }
 

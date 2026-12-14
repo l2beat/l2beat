@@ -4,9 +4,6 @@
   "description": "USD price oracle used by CCIP OnRamps and CommitStores to value gas and tokens for fee calculation. Maintains a set of fee tokens, a set of authorized price updaters, and per-token / per-destination-chain prices written by the updaters and consumed by OnRamps for fee quoting and CommitStores for piggybacked price updates.",
   "category": "core",
   "ignoreRelatives": ["getFeeTokens", "owner"],
-  "dependencies": {
-    "getPriceUpdaters": "owner"
-  },
   "fields": {
     "getStalenessThreshold": {
       "description": "Maximum age, in seconds, of a token or gas price before it is rejected as stale by getValidatedTokenPrice / getValidatedTokenAndGasPrices."
@@ -39,6 +36,7 @@
         },
         {
           "type": "interact",
+          "mutates": ["getPriceUpdaters"],
           "description": "add or remove price updater accounts."
         },
         {

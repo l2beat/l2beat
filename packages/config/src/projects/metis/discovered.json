@@ -2583,7 +2583,7 @@
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
   "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x66515d0e39439f14aa9320cbfddcb24cf98d6c481bd8e9863bd9394a36e155de",
+  "permissionsConfigHash": "0xb0d311778b52def5ad2d350565ed67bb8819ca6e988f689ce794cfc0331816ab",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [

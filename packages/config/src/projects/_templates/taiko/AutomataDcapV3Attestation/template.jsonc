@@ -1,9 +1,6 @@
 {
   "critical": true,
   "description": "Contract managing SGX DCAP attestation policy, trusted measurements, and certificate revocation data.",
-  "dependencies": {
-    "sigVerifyLib": "owner"
-  },
   "fields": {
     "$admin": { "severity": "MEDIUM" },
     "paused": { "severity": "MEDIUM" },
@@ -52,6 +49,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["sigVerifyLib"],
           "description": "manage trusted SGX measurements, revoked certificate serial numbers, TCB info, QE identity, and local report checks."
         }
       ]

@@ -1085,7 +1085,7 @@
     "uniswapv3/V3OpenFeeAdapter": "0xfacd2e561908ae18410c983606de37bd3a1f12dd9b911f25debdeedb42b3ad6b"
   },
   "usedBlockNumbers": { "ethereum": 25770096 },
-  "permissionsConfigHash": "0xec3430480901ef04037b8e6055b2a13f78703c389a7fb5a09058b4de68bb6671",
+  "permissionsConfigHash": "0x8d496e87b2418130270abdf3792bd825ab3489209e86d06d4babef48aac87436",
   "permissions": {
     "eth:0x1a9C8182C09F50C8318d769245beA52c32BE35BC": {
       "directlyReceivedPermissions": [

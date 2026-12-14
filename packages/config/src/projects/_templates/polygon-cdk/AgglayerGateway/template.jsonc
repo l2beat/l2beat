@@ -6,7 +6,6 @@
   // default aggchain vkeys) that define valid state transitions for aggchains.
   "critical": true,
   "dependencies": {
-    "routes": "freezePpRouteAC",
     "allRoutes": false
   },
   "fields": {
@@ -65,6 +64,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["routes"],
           "description": "freeze routes from proof selector to verifier / pessimisticVkey for pessimistic proofs."
         }
       ]

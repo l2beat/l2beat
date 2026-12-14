@@ -1026,7 +1026,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26405657 },
-  "permissionsConfigHash": "0x46b9191e8cf1fa7fea52df9d094d30cc1218563eb4ad02ceb36ee4aca06f4989",
+  "permissionsConfigHash": "0xd228520b11e4efaa023bb3f5cc179e01d059f1e37563d97becf50f86a756e20f",
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {
       "directlyReceivedPermissions": [

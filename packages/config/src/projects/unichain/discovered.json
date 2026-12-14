@@ -4980,7 +4980,7 @@
     "unichain/L1Splitter": "0xc171f8ca7ded1583edc3a75a29a12914a22b690399b62cb108620e69141252ff"
   },
   "usedBlockNumbers": { "ethereum": 26441088, "unichain": 64246266 },
-  "permissionsConfigHash": "0xe69251f1f17e567e4a2a896d3d1a99a2ad0b96aa7f6b686c84e37910c5050c4f",
+  "permissionsConfigHash": "0xe69a5557e6fb815398803cc901c218221e1d5d2906fa8fcf291bf0e4726e0902",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [

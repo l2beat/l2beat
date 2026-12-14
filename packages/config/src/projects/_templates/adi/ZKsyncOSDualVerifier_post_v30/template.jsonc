@@ -1,19 +1,25 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "A router contract for verifiers. Routes verification requests to THE PLONK VERIFIER ONLY depending on the supplied proof version.",
-  "dependencies": {
-    "fflonkVerifier0": "ctmOwner",
-    "plonkVerifier0": "ctmOwner",
-    "fflonkVerifier1": "ctmOwner",
-    "plonkVerifier1": "ctmOwner"
-  },
   "fields": {
     "verificationKeyHash": {
       "description": "Verification key hash for the PLONK verifier ONLY (backwards compatibility)."
     },
     "ctmOwner": {
       "description": "Contract owner that can add and remove verifiers.",
-      "severity": "HIGH"
+      "severity": "HIGH",
+      "permissions": [
+        {
+          "type": "interact",
+          "mutates": [
+            "fflonkVerifier0",
+            "plonkVerifier0",
+            "fflonkVerifier1",
+            "plonkVerifier1"
+          ],
+          "description": "add and remove verifiers."
+        }
+      ]
     },
     "fflonkVerifier0": {
       "description": "Fflonk verifier with version 0. Verifiers are read from mapping so they are not displayed in an array.",

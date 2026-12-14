@@ -2276,7 +2276,7 @@
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
   "usedBlockNumbers": { "ethereum": 26598575 },
-  "permissionsConfigHash": "0x0ca37a51e8091071b63142cb243b8fb36bf2419c7222fe6ca08961f15513239f",
+  "permissionsConfigHash": "0x278b776918199be21677134eba0dd9e6509ea17020d63b33f676ce9f5e950a2f",
   "permissions": {
     "eth:0x05406F53174EC1bFE5C94aF253CdD62A4adF2F29": {
       "receivedPermissions": [

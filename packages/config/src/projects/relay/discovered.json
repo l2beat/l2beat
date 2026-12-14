@@ -242,7 +242,7 @@
     "relay/RelayRouterV3": "0x049fbaf102429afdd380204496e7d58fc9629baef7742f72b31a8d94b111a21c"
   },
   "usedBlockNumbers": { "base": 49962920 },
-  "permissionsConfigHash": "0xd62ca8259c4b31c1b60706dc3ca4b04571f57d3d91d5356d71a2463e66fe3b2c",
+  "permissionsConfigHash": "0x5c6a33424debaa6d6a6920874acd81e2b28e68072db342b7c965a48492b8ea22",
   "permissions": {
     "base:0x463cB782c8dd0a1887b77336DfF74D60F006F56E": {
       "receivedPermissions": [

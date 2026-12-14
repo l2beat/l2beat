@@ -5,9 +5,6 @@
   "category": "core",
   "ignoreRelatives": ["owner", "getFeeTokens"],
   "ignoreMethods": ["getAllDestChainConfigs", "getAllTokenTransferFeeConfigs"],
-  "dependencies": {
-    "getAllAuthorizedCallers": "owner"
-  },
   "types": {
     "CCIPChainFamily": {
       "typeCaster": "Mapping",
@@ -120,6 +117,7 @@
         },
         {
           "type": "interact",
+          "mutates": ["getAllAuthorizedCallers"],
           "description": "add or remove addresses in the authorized whitelist that can update prices."
         },
         {

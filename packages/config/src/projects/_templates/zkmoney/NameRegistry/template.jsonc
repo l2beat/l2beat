@@ -7,11 +7,6 @@
     "kind": "user",
     "reason": "Immutable zk.money name registry holding user name ownership."
   },
-  "dependencies": {
-    "registrationController": "owner",
-    "accountMetadataRegistry": "owner",
-    "resolver": "owner"
-  },
   "ignoreMethods": ["usedDomainOwnerNonces"],
   "fields": {
     "owner": {
@@ -19,6 +14,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["registrationController","accountMetadataRegistry","resolver"],
           "description": "replace the RegistrationController, the AccountMetadataRegistry and the resolver, and change the domainOwner. A new RegistrationController can reassign names and rewrite any user record, and a new AccountMetadataRegistry or resolver decides where future payments to zk.money names resolve to."
         }
       ]

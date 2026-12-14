@@ -15,38 +15,12 @@ export const Permission = v.enum(BasePermissionEntries)
 export type UpgradeScope = v.infer<typeof UpgradeScope>
 export const UpgradeScope = v.literal('scoped')
 
-export type NormalizedFieldDependency =
-  | false
-  | { kind: 'fixed' }
-  | {
-      kind: 'mutable'
-      controlledBy: string[]
-    }
-
 export type FieldDependency = v.infer<typeof FieldDependency>
 export const FieldDependency = v.union([
   v.literal(false),
-  v.string(),
-  v.strictObject({
-    kind: v.literal('fixed'),
-  }),
-  v.strictObject({
-    kind: v.literal('mutable'),
-    controlledBy: v.array(v.string()),
-  }),
+  v.literal('fixed'),
+  v.literal('$self'),
 ])
-
-export function normalizeFieldDependency(
-  dep: FieldDependency | undefined,
-): NormalizedFieldDependency | undefined {
-  if (dep === undefined) return undefined
-  if (dep === false) return false
-  if (typeof dep === 'string') {
-    if (dep === 'fixed') return { kind: 'fixed' }
-    return { kind: 'mutable', controlledBy: [dep] }
-  }
-  return dep
-}
 
 export type RawPermissionConfiguration = v.infer<
   typeof RawPermissionConfiguration
@@ -58,6 +32,7 @@ export const RawPermissionConfiguration = v.object({
   condition: v.string().optional(),
   role: v.string().optional(),
   scope: UpgradeScope.optional(),
+  mutates: v.array(v.string()).optional(),
 })
 
 export type ContractPermissionField = v.infer<typeof ContractPermissionField>

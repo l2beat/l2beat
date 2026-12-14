@@ -222,7 +222,7 @@
     "zkapi/ZkApiVault": "0x4ab3118d4ca7d02cf2582aa2e1615065159a6d2ac8823750cd1531a45348fcf8"
   },
   "usedBlockNumbers": { "ethereum": 26598205 },
-  "permissionsConfigHash": "0x05b9570f6ca693d4bea03cf283c38cce6646ede0f957a06d6638d63385972115",
+  "permissionsConfigHash": "0xcf3544a33f8614847763dc2b51e4e062000f8690cc17803d0cdfd82e66889894",
   "permissions": {
     "eth:0x83f7eA47811A288f2052Bc31aaAE0803c761D156": {
       "receivedPermissions": [

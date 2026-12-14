@@ -8039,7 +8039,7 @@
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
   "usedBlockNumbers": { "ethereum": 26600918, "scroll": 36546452 },
-  "permissionsConfigHash": "0x9f42483ddbaf2ddc575c534c02cf6bb26195190501d22069bc5d7fe467485e85",
+  "permissionsConfigHash": "0x4f5ddeea94f8831c07e80bd611fb038d594b1bbc36e6e7bb7baab63db0ded427",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [
@@ -8272,6 +8272,12 @@
         {
           "permission": "act",
           "from": "eth:0xEB803eb3F501998126bf37bB823646Ed3D59d072",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F",
+          "description": "register new verifier versions.",
           "role": ".owner"
         },
         {

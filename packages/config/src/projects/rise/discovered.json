@@ -2059,11 +2059,11 @@
     "succinct/OPSuccinct/OPSuccinctFaultDisputeGame": "0x941ed16f5158ec2fcfd64540f5eff08a11a298d3514f88b190f9902846dbf225"
   },
   "usedBlockNumbers": { "ethereum": 26357021 },
-  "permissionsConfigHash": "0xcb3e107488784414c322daaa9e720d95d8ec56068e881ac4b76ad1b17977177c",
+  "permissionsConfigHash": "0xf9c9d9c54fc6c0233cedb9b73c1f4ddbf297d7972701896857c75336789af4a1",
   "modelledAgainst": {
-    "shared-eigenda": "0x57e17ab440d5f16a409a2be8cbf0c6b921f492497c8a82f73d69afa30e13f993",
-    "shared-eigenlayer": "0x7e8736e91df119463b9e76cbd8c81b705a5304e6d187fc6929697a4f41b3c011",
-    "shared-sp1": "0xa70028c83d3772a99be3a47d0289c7ee38ec2445b66669052454b69e43168309"
+    "shared-eigenda": "0xea6aa3b059b06f1ff2d20e64590dbbbd045ee3566b2097d3b3ee8f05dfe6ff3c",
+    "shared-eigenlayer": "0x257e1dfd31883ebb4346e607d640d50a4ed49f55fd0c102d3ba368e706069998",
+    "shared-sp1": "0x4f7b3deddead990fc09a93eb277b3445249c6d3ba7a4db4efdc15f8081ecf407"
   },
   "permissions": {
     "eth:0x002721B4790d97dC140a049936aA710152Ba92D5": {

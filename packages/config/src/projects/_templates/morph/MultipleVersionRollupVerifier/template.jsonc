@@ -4,9 +4,6 @@
   // Verifier registry: decides which zk verifier validates each batch during challenges.
   "critical": true,
   "ignoreMethods": ["getVerifier", "legacyVerifiersLength"],
-  "dependencies": {
-    "latestVerifier": "owner"
-  },
   "fields": {
     "verifierVersions": {
       "handler": {
@@ -30,6 +27,7 @@
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["latestVerifier"],
           "description": "register new verifiers to be used starting from a given L2 batch index."
         }
       ]

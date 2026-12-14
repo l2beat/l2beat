@@ -4551,7 +4551,7 @@
     "tornado-cash/WithdrawVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26598201 },
-  "permissionsConfigHash": "0x8f49e92bcf9c9dbdab1b2c25f0064d6b243e86aec24223a29e9aef0104d756a5",
+  "permissionsConfigHash": "0xbf0b57d4f2e01d97bc7c38cdba324b5dee1b8c2849faca0782f549bedd92e414",
   "permissions": {
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {
       "receivedPermissions": [

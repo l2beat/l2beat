@@ -1,9 +1,8 @@
 import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 import type { ColorContract, RetirementScope } from '../config/ColorConfig'
-import {
-  type ContractPermission,
-  type NormalizedFieldDependency,
-  normalizeFieldDependency,
+import type {
+  ContractPermission,
+  FieldDependency,
 } from '../config/PermissionConfig'
 import type {
   AuthorityStatus,
@@ -90,14 +89,32 @@ function extractAddressesDeep(value: ContractValue | undefined): string[] {
   return result
 }
 
-function getNormalizedDep(
+function getFieldDep(
   perm: ContractPermission | undefined,
   field: string,
-): NormalizedFieldDependency | undefined {
+): FieldDependency | undefined {
   if (perm?.dependencies && field in perm.dependencies) {
-    return normalizeFieldDependency(perm.dependencies[field])
+    return perm.dependencies[field]
   }
   return undefined
+}
+
+function getMutatedFields(perm: ContractPermission | undefined): Set<string> {
+  const result = new Set<string>()
+  if (!perm) return result
+  for (const fieldConfig of Object.values(perm.fields ?? {})) {
+    for (const p of fieldConfig?.permissions ?? []) {
+      for (const target of p.mutates ?? []) {
+        result.add(target)
+      }
+    }
+  }
+  for (const [field, dep] of Object.entries(perm.dependencies ?? {})) {
+    if (dep === '$self') {
+      result.add(field)
+    }
+  }
+  return result
 }
 
 function hasFieldPermissions(
@@ -201,6 +218,7 @@ function classifyEdges(
 
   for (const [key, entry] of contracts) {
     const perm = options.permissionsByAddress.get(key)
+    const mutatedFields = getMutatedFields(perm)
     const callerStatus = generalUpgradeStatus.get(key) ?? 'unverified'
     const callerAuth = authorityByLower.get(key)
     const callerLabel = labelOf(contracts, key)
@@ -208,7 +226,7 @@ function classifyEdges(
 
     // Errored fields fail closed for the chain unless explicitly excluded as non-dependencies
     for (const erroredField of Object.keys(entry.errors ?? {})) {
-      if (getNormalizedDep(perm, erroredField) === false) continue
+      if (getFieldDep(perm, erroredField) === false) continue
       addCoverageReason(
         callerChain,
         `errored discovery field ${callerLabel}.${erroredField}`,
@@ -234,7 +252,8 @@ function classifyEdges(
     for (const [field, value] of Object.entries(entry.values ?? {})) {
       if (field.startsWith('$') && field !== '$libraries') continue
 
-      const dep = getNormalizedDep(perm, field)
+      const dep = getFieldDep(perm, field)
+      const isMutable = mutatedFields.has(field)
       const targets = extractAddressesDeep(value).filter(
         (t) => t !== key && contracts.has(t),
       )
@@ -245,8 +264,8 @@ function classifyEdges(
       }
 
       // Permission-bearing fields (e.g. owner, guardian, admin) are authority pointers,
-      // not runtime code dependencies, unless explicitly typed in `dependencies`.
-      if (dep === undefined && hasFieldPermissions(perm, field)) {
+      // not runtime code dependencies, unless explicitly typed in `dependencies` or mutated.
+      if (dep === undefined && !isMutable && hasFieldPermissions(perm, field)) {
         for (const t of targets) explainedTargets.add(t)
         continue
       }
@@ -298,7 +317,14 @@ function classifyEdges(
         continue
       }
 
-      if (dep === undefined) {
+      if (dep === 'fixed') {
+        for (const t of targets) {
+          pushEdge({ from: key, to: t, field, kind: 'proven_fixed' })
+        }
+        continue
+      }
+
+      if (!isMutable) {
         for (const t of targets) {
           pushEdge({
             from: key,
@@ -307,13 +333,6 @@ function classifyEdges(
             kind: 'uncertain_edge',
             reason: `untyped field ${callerLabel}.${field}`,
           })
-        }
-        continue
-      }
-
-      if (dep.kind === 'fixed') {
-        for (const t of targets) {
-          pushEdge({ from: key, to: t, field, kind: 'proven_fixed' })
         }
         continue
       }

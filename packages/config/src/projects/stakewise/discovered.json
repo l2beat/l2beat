@@ -4881,7 +4881,7 @@
     "stakewise/VaultsRegistry": "0x0dc5166eb04e9bd6c2575f359c35d5f5c75e4c33510f55c7361d7dc23a75e74a"
   },
   "usedBlockNumbers": { "ethereum": 26348814 },
-  "permissionsConfigHash": "0xa76480131e613d5054fd6db9ba1713a21cd47e81fcb439786aac5e1bb62498be",
+  "permissionsConfigHash": "0x21ce264469f4a7afd79fef0d9a8ea881bb31a841cdda4104262dc1262ce1b16b",
   "permissions": {
     "eth:0x0a95D62429399b08841f5dCDC5579Ca8f7794E96": {
       "receivedPermissions": [

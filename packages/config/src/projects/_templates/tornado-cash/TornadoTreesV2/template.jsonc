@@ -3,9 +3,6 @@
   "displayName": "TornadoTreesV2",
   "description": "Anonymity Mining - Upgradeable batch-based Tornado Trees contract that reuses legacy tree state, queues new leaves from the newer proxy, and accepts batched root updates proven by a verifier.",
   "category": "bridge-external",
-  "dependencies": {
-    "treeUpdateVerifier": "governance"
-  },
   "ignoreMethods": [
     "deposits",
     "withdrawals",
@@ -43,6 +40,7 @@
         },
         {
           "type": "interact",
+          "mutates": ["treeUpdateVerifier"],
           "description": "replace the verifier used for batched tree updates."
         }
       ]

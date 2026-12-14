@@ -8,10 +8,16 @@
   ],
   "ignoreInWatchMode": ["tokensMapped"],
   "category": "core",
-  "dependencies": {
-    "getSlashingManagerAddress": "governance"
-  },
   "fields": {
+    "governance": {
+      "permissions": [
+        {
+          "type": "interact",
+          "mutates": ["getSlashingManagerAddress"],
+          "description": "update contract addresses in the Registry."
+        }
+      ]
+    },
     "tokensMapped": {
       "handler": {
         "type": "event",

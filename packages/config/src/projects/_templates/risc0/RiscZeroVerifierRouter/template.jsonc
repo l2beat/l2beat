@@ -1,22 +1,13 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "description": "A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner ({{owner}}).",
-  "dependencies": {
-    "verifier_310fe598": "owner",
-    "verifier_9f39696c": "owner",
-    "verifier_f536085a": "owner",
-    "verifier_bb001d44": "owner",
-    "verifier_73c457ba": "owner",
-    "verifier_242f9d5b": "owner",
-    "verifier_8b38038c": "owner",
-    "verifier_e71e6620": "owner"
-  },
   "fields": {
     "owner": {
       "severity": "MEDIUM",
       "permissions": [
         {
           "type": "interact",
+          "mutates": ["verifier_310fe598","verifier_9f39696c","verifier_f536085a","verifier_bb001d44","verifier_73c457ba","verifier_242f9d5b","verifier_8b38038c","verifier_e71e6620"],
           "description": "add/remove verifiers and the selectors they are mapped to."
         }
       ]

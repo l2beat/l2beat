@@ -715,7 +715,11 @@
                       "description": { "type": "string" },
                       "condition": { "type": "string" },
                       "role": { "type": "string" },
-                      "scope": { "const": "scoped" }
+                      "scope": { "const": "scoped" },
+                      "mutates": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                      }
                     },
                     "required": ["type"]
                   }
@@ -835,25 +839,8 @@
             "additionalProperties": {
               "anyOf": [
                 { "const": false },
-                { "type": "string" },
-                {
-                  "type": "object",
-                  "properties": { "kind": { "const": "fixed" } },
-                  "additionalProperties": false,
-                  "required": ["kind"]
-                },
-                {
-                  "type": "object",
-                  "properties": {
-                    "kind": { "const": "mutable" },
-                    "controlledBy": {
-                      "type": "array",
-                      "items": { "type": "string" }
-                    }
-                  },
-                  "additionalProperties": false,
-                  "required": ["kind", "controlledBy"]
-                }
+                { "const": "fixed" },
+                { "const": "$self" }
               ]
             }
           }

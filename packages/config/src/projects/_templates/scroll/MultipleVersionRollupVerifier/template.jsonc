@@ -5,11 +5,19 @@
   "category": "core",
   "ignoreMethods": ["getVerifier"],
   "dependencies": {
-    "latestVerifier": "owner",
     "legacyVerifiersLength": false
   },
   "fields": {
-    "owner": { "severity": "MEDIUM" },
+    "owner": {
+      "severity": "MEDIUM",
+      "permissions": [
+        {
+          "type": "interact",
+          "mutates": ["latestVerifier"],
+          "description": "register new verifier versions."
+        }
+      ]
+    },
     "verifierVersions": {
       "handler": {
         "type": "event",

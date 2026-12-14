@@ -1688,9 +1688,9 @@
     "aztecnetwork/ValidatorOperationsExtLib": "0x85a15d05fdc1ce926a97e31cd9f09ae813b449a9982a9e5a8d7bf37cc56a95f5"
   },
   "usedBlockNumbers": { "ethereum": 26478004 },
-  "permissionsConfigHash": "0x5015ebfbd505803aae943ca2b14dfb7a7e28b861478dfea3222fbba2679d92d8",
+  "permissionsConfigHash": "0xe82af0b41dae27ad65f1021eda3e105676ac07f0adcccab05a85c7fe2d2971c4",
   "modelledAgainst": {
-    "shared-aztec": "0x46b9191e8cf1fa7fea52df9d094d30cc1218563eb4ad02ceb36ee4aca06f4989"
+    "shared-aztec": "0xd228520b11e4efaa023bb3f5cc179e01d059f1e37563d97becf50f86a756e20f"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {

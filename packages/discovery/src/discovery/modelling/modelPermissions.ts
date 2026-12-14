@@ -566,6 +566,16 @@ export function fingerprintMutabilityInputs(
       sortedDeps[key] = mergedPerm.dependencies?.[key]
     }
 
+    const sortedMutates: Record<string, string[]> = {}
+    for (const actorField of Object.keys(mergedPerm.fields ?? {}).sort()) {
+      const targets = (mergedPerm.fields?.[actorField]?.permissions ?? [])
+        .flatMap((p) => p.mutates ?? [])
+        .sort()
+      if (targets.length > 0) {
+        sortedMutates[actorField] = targets
+      }
+    }
+
     const sortedErrors: Record<string, string> = {}
     for (const key of Object.keys(entry.errors ?? {}).sort()) {
       const err = entry.errors?.[key]
@@ -577,6 +587,7 @@ export function fingerprintMutabilityInputs(
       proxyType: entry.proxyType,
       retirement: color.retirement,
       dependencies: sortedDeps,
+      mutates: sortedMutates,
       errors: sortedErrors,
       values: sortedValues,
     })
