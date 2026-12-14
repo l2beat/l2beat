@@ -28,6 +28,10 @@ export function overrideScalar<T extends Scalar>(base: T, override: T): T {
   return override ?? base
 }
 
+export function overrideDefined<T>(base: T, override: T): T {
+  return override !== undefined ? override : base
+}
+
 export function replaceArray<T extends unknown[] | undefined>(
   base: T,
   override: T,

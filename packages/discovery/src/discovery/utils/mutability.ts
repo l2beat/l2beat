@@ -34,6 +34,7 @@ export interface MutabilityOptions {
   authorityFresh?: boolean
   permissionsByAddress: Map<string, ContractPermission>
   colorByAddress: Map<string, ColorContract>
+  configErrorsByAddress?: Map<string, string>
 }
 
 interface ClassifiedEdge {
@@ -54,6 +55,7 @@ interface GraphContext {
   authorityByLower: Map<string, ContractAuthority>
   authorityFresh: boolean
   coverageReasonsByChain: Map<string, string[]>
+  configErrorsByKey: Map<string, string>
 }
 
 const ETH_ADDR_RE = /^[a-z0-9-]+:0x[0-9a-fA-F]{40}$/
@@ -177,10 +179,17 @@ function buildContext(
   const generalUpgradeStatus = new Map<string, AuthorityStatus>()
   const generalUpgradeSummary = new Map<string, AuthoritySummary>()
   const retirementByKey = new Map<string, RetirementScope | undefined>()
+  const configErrorsByKey = new Map<string, string>(
+    options.configErrorsByAddress ?? [],
+  )
 
   for (const [key, entry] of contracts) {
     const summary = authorityByLower.get(key)?.generalUpgrade
-    if (!authorityFresh || summary === undefined) {
+    if (
+      !authorityFresh ||
+      summary === undefined ||
+      configErrorsByKey.has(key)
+    ) {
       generalUpgradeStatus.set(key, 'unverified')
     } else {
       generalUpgradeStatus.set(key, summary.status)
@@ -188,13 +197,15 @@ function buildContext(
     }
 
     const explicitRetirement = options.colorByAddress.get(key)?.retirement
-    if (explicitRetirement !== undefined) {
+    if (configErrorsByKey.has(key) || entry.unverified === true) {
+      retirementByKey.set(key, undefined)
+    } else if (explicitRetirement !== undefined) {
       retirementByKey.set(key, explicitRetirement)
     } else if (
       entry.values?.['$stateless'] === true &&
       !isDetectedProxyType(entry.proxyType)
     ) {
-      // Cryptographically verified pure/view bytecode with no state-mutating opcodes
+      // Statically verified pure/view bytecode with no state-mutating opcodes
       retirementByKey.set(key, { kind: 'protocol' })
     } else {
       retirementByKey.set(key, undefined)
@@ -209,6 +220,7 @@ function buildContext(
     authorityByLower,
     authorityFresh,
     coverageReasonsByChain,
+    configErrorsByKey,
   }
 }
 
@@ -246,13 +258,17 @@ function classifyEdges(
       )
     }
 
+    // Ethereum contracts always record `$bytecodeAddresses` (including `[]`)
+    // when scanned. Treat an absent key on Ethereum as unscanned coverage.
+    if (
+      callerChain === 'eth' &&
+      !Array.isArray(entry.values?.['$bytecodeAddresses'])
+    ) {
+      addCoverageReason(callerChain, `unscanned bytecode on ${callerLabel}`)
+    }
+
     const bytecodeAddrSet = new Set(
       toAddressArray(entry.values?.['$bytecodeAddresses']).map((a) =>
-        a.toLowerCase(),
-      ),
-    )
-    const shellBytecodeAddrSet = new Set(
-      toAddressArray(entry.values?.['$proxyShellBytecodeAddresses']).map((a) =>
         a.toLowerCase(),
       ),
     )
@@ -286,46 +302,23 @@ function classifyEdges(
       if (targets.length === 0) continue
       for (const t of targets) explainedTargets.add(t)
 
-      // `$libraries` are hardcoded into deployed bytecode -> cut only if caller itself upgrades
-      // (and the library is not hardcoded inside the immutable proxy shell).
+      // `$libraries` are hardcoded into deployed bytecode -> cut only if caller itself upgrades.
       if (field === '$libraries') {
         for (const t of targets) {
-          if (callerStatus === 'active' && shellBytecodeAddrSet.has(t)) {
-            pushEdge({
-              from: key,
-              to: t,
-              field,
-              kind: 'uncertain_edge',
-              reason: `hardcoded bytecode reference in ${callerLabel}`,
-            })
-          } else {
-            pushEdge({
-              from: key,
-              to: t,
-              field,
-              kind: callerStatus === 'active' ? 'proven_cut' : 'proven_fixed',
-            })
-          }
+          pushEdge({
+            from: key,
+            to: t,
+            field,
+            kind: callerStatus === 'active' ? 'proven_cut' : 'proven_fixed',
+          })
         }
         continue
       }
 
       // Active-upgradeable callers can replace any implementation-level dependency via upgrade.
-      // Targets embedded directly in the immutable proxy shell cannot be removed by an
-      // implementation upgrade, so they remain uncertain.
       if (callerStatus === 'active') {
         for (const t of targets) {
-          if (shellBytecodeAddrSet.has(t)) {
-            pushEdge({
-              from: key,
-              to: t,
-              field,
-              kind: 'uncertain_edge',
-              reason: `hardcoded bytecode reference in ${callerLabel}`,
-            })
-          } else {
-            pushEdge({ from: key, to: t, field, kind: 'proven_cut' })
-          }
+          pushEdge({ from: key, to: t, field, kind: 'proven_cut' })
         }
         continue
       }
@@ -377,24 +370,16 @@ function classifyEdges(
     }
 
     // Conservative bytecode literal check: any in-graph contract address embedded
-    // in bytecode (or proxy shell bytecode) that no declared field explained becomes
+    // in bytecode of a non-active caller that no declared field explained becomes
     // an uncertain inbound edge so Pass 2 cannot emit a false green.
-    // Non-active proxies must check BOTH implementation and shell bytecode literals.
-    const literalSources: [Set<string>, string][] =
-      callerStatus === 'active'
-        ? [[shellBytecodeAddrSet, '$proxyShellBytecodeAddresses']]
-        : [
-            [bytecodeAddrSet, '$bytecodeAddresses'],
-            [shellBytecodeAddrSet, '$proxyShellBytecodeAddresses'],
-          ]
-    for (const [literalSet, fieldName] of literalSources) {
-      for (const literal of literalSet) {
+    if (callerStatus !== 'active') {
+      for (const literal of bytecodeAddrSet) {
         if (literal === key || !contracts.has(literal)) continue
         if (explainedTargets.has(literal)) continue
         pushEdge({
           from: key,
           to: literal,
-          field: fieldName,
+          field: '$bytecodeAddresses',
           kind: 'uncertain_edge',
           reason: `hardcoded bytecode reference in ${callerLabel}`,
         })
@@ -506,6 +491,8 @@ function solvePass2Replaceable(
 
   const tryAdmit = (key: string): boolean => {
     if (replaceable.has(key) || blockedBy.has(key)) return false
+    const entry = contracts.get(key)
+    if (entry?.unverified === true) return false
     const chainReasons = coverageReasonsByChain.get(chainOf(key)) ?? []
     if (chainReasons.length > 0) return false
     const ret = retirementByKey.get(key)
@@ -513,7 +500,7 @@ function solvePass2Replaceable(
       return false
     }
     const incoming = inEdges.get(key) ?? []
-    const allowStandalone = ret.standalone === true
+    const allowStandalone = ret.standalone === true && ctx.authorityFresh
     if (incoming.length === 0 && !allowStandalone) return false
 
     const steps: ReplacementStep[] = []
@@ -650,6 +637,13 @@ export function getContractMutability(
 
     // Collect concise reasons for `unknown`
     const reasons: string[] = []
+    const cfgErr = ctx.configErrorsByKey.get(key)
+    if (cfgErr !== undefined) {
+      reasons.push(cfgErr)
+    }
+    if (entry.unverified === true) {
+      reasons.push('unverified source')
+    }
     if (!ctx.authorityFresh) {
       reasons.push('authority needs remodel')
     }
@@ -725,35 +719,65 @@ export function computeClusterMutability(
 
   const permissionsByAddress = new Map<string, ContractPermission>()
   const colorByAddress = new Map<string, ColorContract>()
+  const configErrorsByAddress = new Map<string, string>()
   const allEntries: EntryParameters[] = []
+  const seenConcrete = new Set<string>()
 
   for (const discovery of cloned) {
-    const config = configReader.readConfig(discovery.name)
+    let config: ReturnType<ConfigReader['readConfig']> | undefined
+    try {
+      config = configReader.readConfig(discovery.name)
+    } catch {
+      config = undefined
+    }
     for (const entry of discovery.entries) {
-      allEntries.push(entry)
-      if (entry.type === 'Reference') continue
+      if (entry.type === 'Reference') {
+        allEntries.push(entry)
+        continue
+      }
       const key = entry.address.toLowerCase()
-      if (permissionsByAddress.has(key)) continue
+      // Use the first concrete entry consistently for entry data, config, and authority.
+      if (seenConcrete.has(key)) continue
+      seenConcrete.add(key)
+      allEntries.push(entry)
 
-      const permTemplate =
-        entry.template !== undefined
-          ? templateService.loadContractPermissionTemplate(entry.template)
-          : ContractPermission.parse({})
-      const permOverride =
-        config.permission.overrides?.[entry.address.toString()] ??
-        ContractPermission.parse({})
-      permissionsByAddress.set(
-        key,
-        mergePermissionContract(permTemplate, permOverride),
-      )
+      if (config === undefined) {
+        configErrorsByAddress.set(
+          key,
+          `failed to load config for ${discovery.name}`,
+        )
+        continue
+      }
 
-      const colorTemplate = templateService.loadContractTemplateColor(
-        entry.template,
-      )
-      const colorOverride =
-        config.color.overrides?.[entry.address.toString()] ??
-        ColorContract.parse({})
-      colorByAddress.set(key, mergeColorContract(colorTemplate, colorOverride))
+      try {
+        const permTemplate =
+          entry.template !== undefined
+            ? templateService.loadContractPermissionTemplate(entry.template)
+            : ContractPermission.parse({})
+        const permOverride =
+          config.permission.overrides?.[entry.address.toString()] ??
+          ContractPermission.parse({})
+        permissionsByAddress.set(
+          key,
+          mergePermissionContract(permTemplate, permOverride),
+        )
+
+        const colorTemplate = templateService.loadContractTemplateColor(
+          entry.template,
+        )
+        const colorOverride =
+          config.color.overrides?.[entry.address.toString()] ??
+          ColorContract.parse({})
+        colorByAddress.set(
+          key,
+          mergeColorContract(colorTemplate, colorOverride),
+        )
+      } catch {
+        configErrorsByAddress.set(
+          key,
+          `failed to load template config for ${entry.template ?? entry.name ?? entry.address}`,
+        )
+      }
     }
   }
 
@@ -763,6 +787,7 @@ export function computeClusterMutability(
     authorityFresh,
     permissionsByAddress,
     colorByAddress,
+    configErrorsByAddress,
   })
 }
 

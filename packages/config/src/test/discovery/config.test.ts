@@ -6,6 +6,7 @@ import {
   getHashToBeMatched,
   loadDiscoveriesForModelling,
   makeEntryStructureConfig,
+  readJsonc,
   TemplateService,
 } from '@l2beat/discovery'
 import { assert, ChainSpecificAddress, unique } from '@l2beat/shared-pure'
@@ -399,6 +400,122 @@ describe('discovery config.jsonc', () => {
     ).toEqual([])
   })
 
+  it('mutability annotations have no misspelled keys and reference existing fields', () => {
+    const NEW_CONTRACT_KEYS = [
+      'retirement',
+      'dependencies',
+      'nonBlockingSafeGuardFor',
+    ]
+    const KNOWN_CONTRACT_KEYS = new Set([
+      '$schema',
+      '//',
+      'schema',
+      'name',
+      'displayName',
+      'categories',
+      'category',
+      'critical',
+      'description',
+      'references',
+      'fields',
+      'manualSourcePaths',
+      'discoverLibraries',
+      'canActIndependently',
+      'ignoreDiscovery',
+      'proxyType',
+      'ignoreInWatchMode',
+      'ignoreMethods',
+      'ignoreRelatives',
+      'methods',
+      'types',
+      ...NEW_CONTRACT_KEYS,
+    ])
+
+    const checkContractKeys = (obj: Record<string, unknown>, label: string) => {
+      for (const key of Object.keys(obj)) {
+        if (KNOWN_CONTRACT_KEYS.has(key)) continue
+        for (const target of NEW_CONTRACT_KEYS) {
+          if (
+            key.toLowerCase() === target.toLowerCase() ||
+            editDistance(key.toLowerCase(), target.toLowerCase()) <= 2
+          ) {
+            assert(
+              false,
+              `${label} has likely typo "${key}" (did you mean "${target}"?)`,
+            )
+          }
+        }
+      }
+    }
+
+    const files = collectFiles(
+      paths.discovery,
+      (name) => name === 'template.jsonc' || name === 'config.jsonc',
+      ['.flat'],
+    )
+    for (const file of files) {
+      const parsed = readJsonc(file) as unknown as Record<string, unknown>
+      if (file.endsWith('template.jsonc')) {
+        checkContractKeys(parsed, file)
+      } else {
+        const overrides = parsed.overrides as
+          | Record<string, Record<string, unknown>>
+          | undefined
+        for (const [addr, ov] of Object.entries(overrides ?? {})) {
+          if (ov && typeof ov === 'object') {
+            checkContractKeys(ov, `${file} [${addr}]`)
+          }
+        }
+      }
+    }
+
+    for (const c of configs) {
+      const discovery = discoveryOf(c.name)
+      for (const entry of discovery.entries) {
+        if (entry.type !== 'Contract') continue
+        const tplPerm =
+          entry.template !== undefined
+            ? templateService.loadContractPermissionTemplate(entry.template)
+            : undefined
+        const ovPerm = c.permission.overrides?.[entry.address.toString()]
+        const depKeys = new Set([
+          ...Object.keys(tplPerm?.dependencies ?? {}),
+          ...Object.keys(ovPerm?.dependencies ?? {}),
+        ])
+        const mutatedKeys = new Set<string>()
+        for (const src of [tplPerm, ovPerm]) {
+          for (const fieldCfg of Object.values(src?.fields ?? {})) {
+            for (const p of fieldCfg?.permissions ?? []) {
+              for (const target of p.mutates ?? []) {
+                mutatedKeys.add(target)
+              }
+            }
+          }
+        }
+        if (depKeys.size === 0 && mutatedKeys.size === 0) continue
+
+        const tplStruct =
+          entry.template !== undefined
+            ? templateService.loadContractTemplate(entry.template)
+            : undefined
+        const knownFields = new Set([
+          ...Object.keys(entry.values ?? {}),
+          ...Object.keys(entry.errors ?? {}),
+          ...Object.keys(tplStruct?.fields ?? {}),
+          ...Object.keys(
+            c.structure.overrides?.[entry.address.toString()]?.fields ?? {},
+          ),
+        ])
+        for (const f of [...depKeys, ...mutatedKeys]) {
+          assert(
+            knownFields.has(f),
+            `${c.name} ${entry.name ?? entry.address} (${entry.template ?? 'no template'}): mutability annotation references unknown field "${f}"`,
+          )
+        }
+      }
+    }
+  })
+
   it('model-permissions is up to date', () => {
     for (const c of configs) {
       const discoveries = loadDiscoveriesForModelling(c.name, configReader)
@@ -482,6 +599,21 @@ function stripClingoComments(source: string): string {
     }
   }
   return out
+}
+
+function editDistance(a: string, b: string): number {
+  const dp: number[] = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    let prev = dp[0]!
+    dp[0] = i
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j]!
+      dp[j] =
+        a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j]!, dp[j - 1]!)
+      prev = tmp
+    }
+  }
+  return dp[b.length]!
 }
 
 function collectFiles(

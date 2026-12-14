@@ -669,9 +669,9 @@
                 "description": { "type": "string" },
                 "condition": { "type": "string" },
                 "role": { "type": "string" },
-                "scope": { "enum": ["scoped"] },
                 "mutates": { "type": "array", "items": { "type": "string" } }
               },
+              "additionalProperties": false,
               "required": ["type"]
             }
           }
@@ -749,13 +749,27 @@
       ]
     },
     "retirement": {
-      "type": "object",
-      "properties": {
-        "kind": { "enum": ["protocol", "user"] },
-        "standalone": { "type": "boolean" },
-        "reason": { "type": "string" }
-      },
-      "required": ["kind"]
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "user" },
+            "reason": { "type": "string" }
+          },
+          "additionalProperties": false,
+          "required": ["kind", "reason"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "protocol" },
+            "standalone": { "type": "boolean" },
+            "reason": { "type": "string" }
+          },
+          "additionalProperties": false,
+          "required": ["kind"]
+        }
+      ]
     },
     "description": { "type": "string" },
     "references": {

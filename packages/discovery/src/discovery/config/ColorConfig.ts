@@ -50,11 +50,17 @@ export type CriticalFlag = v.infer<typeof CriticalFlag>
 export const CriticalFlag = v.union([v.literal(true), CriticalWindow])
 
 export type RetirementScope = v.infer<typeof RetirementScope>
-export const RetirementScope = v.object({
-  kind: v.enum(['protocol', 'user']),
-  standalone: v.boolean().optional(),
-  reason: v.string().optional(),
-})
+export const RetirementScope = v.union([
+  v.strictObject({
+    kind: v.literal('user'),
+    reason: v.string(),
+  }),
+  v.strictObject({
+    kind: v.literal('protocol'),
+    standalone: v.boolean().optional(),
+    reason: v.string().optional(),
+  }),
+])
 
 export const _ColorContract = {
   displayName: v.string().optional(),

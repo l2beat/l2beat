@@ -14,13 +14,13 @@ const NON_PROXY_TYPES = new Set([
  * Proxy detectors whose `$admin` is read directly from a dedicated proxy-admin
  * storage or governance slot rather than an `owner()` heuristic fallback.
  *
- * `Beacon proxy` is deliberately excluded because `detectBeaconProxy` falls
- * back to `beacon.owner()` and substitutes `0x0` when the call reverts.
+ * `Beacon proxy`, `Railgun proxy`, `ZkLink proxy`, and `new Arbitrum proxy`
+ * are excluded because their detectors can fall back to `owner()` / `getOwner()`
+ * or drop EIP-1967 admin-slot provenance.
  */
 const VERIFIED_ADMIN_SLOT_PROXIES = new Set([
   'resolved delegate proxy',
   'Arbitrum proxy',
-  'new Arbitrum proxy',
   'ZeppelinOS proxy',
   'Polygon proxy',
   'Polygon Extension proxy',
@@ -29,8 +29,6 @@ const VERIFIED_ADMIN_SLOT_PROXIES = new Set([
   'StarkWare diamond',
   'UpgradeGatekeeper proxy',
   'zkLighter proxy',
-  'ZkLink proxy',
-  'Railgun proxy',
   'LightLink proxy',
 ])
 

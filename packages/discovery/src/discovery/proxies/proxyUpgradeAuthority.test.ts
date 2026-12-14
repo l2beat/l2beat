@@ -79,21 +79,25 @@ describe(getProxyAdminUpgradeAuthority.name, () => {
     ).toEqual({ kind: 'none' })
   })
 
-  it('returns verified for verified admin-slot proxy types and unverified for Beacon/Diamond', () => {
+  it('returns verified for verified admin-slot proxy types and unverified for fallback or diamond proxies', () => {
     expect(
       getProxyAdminUpgradeAuthority(
         entry('Arbitrum proxy', { $admin: ADMIN.toString() }),
       ),
     ).toEqual({ kind: 'verified', admins: [ADMIN] })
 
-    expect(
-      getProxyAdminUpgradeAuthority(
-        entry('Beacon proxy', { $admin: ADMIN.toString() }),
-      ),
-    ).toEqual({ kind: 'unverified' })
-
-    expect(getProxyAdminUpgradeAuthority(entry('EIP2535 diamond', {}))).toEqual(
-      { kind: 'unverified' },
-    )
+    for (const unverifiedType of [
+      'Beacon proxy',
+      'EIP2535 diamond proxy',
+      'Railgun proxy',
+      'ZkLink proxy',
+      'new Arbitrum proxy',
+    ]) {
+      expect(
+        getProxyAdminUpgradeAuthority(
+          entry(unverifiedType, { $admin: ADMIN.toString() }),
+        ),
+      ).toEqual({ kind: 'unverified' })
+    }
   })
 })

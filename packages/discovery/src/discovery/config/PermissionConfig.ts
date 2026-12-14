@@ -12,9 +12,6 @@ export const BasePermissionEntries = [
 export type Permission = v.infer<typeof Permission>
 export const Permission = v.enum(BasePermissionEntries)
 
-export type UpgradeScope = v.infer<typeof UpgradeScope>
-export const UpgradeScope = v.enum(['scoped'])
-
 export type FieldDependency = v.infer<typeof FieldDependency>
 export const FieldDependency = v.union([
   v.literal('fixed'),
@@ -25,13 +22,12 @@ export const FieldDependency = v.union([
 export type RawPermissionConfiguration = v.infer<
   typeof RawPermissionConfiguration
 >
-export const RawPermissionConfiguration = v.object({
+export const RawPermissionConfiguration = v.strictObject({
   type: Permission,
   delay: v.union([v.number(), v.string()]).default(0),
   description: v.string().optional(),
   condition: v.string().optional(),
   role: v.string().optional(),
-  scope: UpgradeScope.optional(),
   mutates: v.array(v.string()).optional(),
 })
 

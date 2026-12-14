@@ -4,9 +4,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { TemplateService } from '../analysis/TemplateService'
-import { ColorContract } from '../config/ColorConfig'
+import { ColorContract, RetirementScope } from '../config/ColorConfig'
 import { ConfigReader } from '../config/ConfigReader'
-import { ContractPermission } from '../config/PermissionConfig'
+import {
+  ContractPermission,
+  RawPermissionConfiguration,
+} from '../config/PermissionConfig'
 import {
   generateClingoForDiscoveries,
   generatePermissionConfigHash,
@@ -269,19 +272,26 @@ describe(getContractMutability.name, () => {
     expect(result.get(LEAF)?.verdict).toEqual('unknown')
   })
 
-  it('prevents an implementation upgrade from clearing a verifier hardcoded in the proxy shell', () => {
-    const entries: EntryParameters[] = [
+  it('blocks replaceable when a non-active contract has an unexplained bytecode literal, errored field, or missing Ethereum bytecode scan', () => {
+    const baseEntries: EntryParameters[] = [
       {
         type: 'Contract',
-        address: PROXY,
-        name: 'ShellProxy',
-        proxyType: 'EIP1967 proxy',
+        address: ROOT,
+        name: 'Router',
+        proxyType: 'immutable',
         values: {
-          $admin: EOA.toString(),
-          $adminProvenance: 'slot',
+          owner: EOA.toString(),
           verifier: LEAF.toString(),
-          $bytecodeAddresses: [],
-          $proxyShellBytecodeAddresses: [LEAF.toString()],
+          $bytecodeAddresses: [LEAF.toString()],
+        },
+      },
+      {
+        type: 'Contract',
+        address: MID,
+        name: 'HiddenCaller',
+        proxyType: 'immutable',
+        values: {
+          $bytecodeAddresses: [LEAF.toString()],
         },
       },
       {
@@ -295,23 +305,110 @@ describe(getContractMutability.name, () => {
         type: 'EOA',
         address: EOA,
         receivedPermissions: [
-          { permission: 'upgrade', from: PROXY, role: 'admin' },
+          { permission: 'interact', from: ROOT, role: '.owner' },
         ],
       },
     ]
-    const perms = permMap([])
-    const authority = deriveContractAuthority(entries, perms)
-    const result = getContractMutability(entries, {
-      authority,
+    const perms = permMap([
+      [
+        ROOT,
+        {
+          fields: {
+            owner: {
+              permissions: [{ type: 'interact', mutates: ['verifier'] }],
+            },
+          },
+        },
+      ],
+    ])
+    const auth = deriveContractAuthority(baseEntries, perms)
+    const withHidden = getContractMutability(baseEntries, {
+      authority: auth,
       authorityFresh: true,
       permissionsByAddress: perms,
       colorByAddress: colorMap([]),
     })
-    expect(result.get(PROXY)?.verdict).toEqual('upgradeable')
-    expect(result.get(LEAF)?.verdict).toEqual('unknown')
+    expect(withHidden.get(LEAF)?.verdict).toEqual('unknown')
+    expect(withHidden.get(LEAF)?.reasons ?? []).toInclude(
+      'hardcoded bytecode reference in HiddenCaller',
+    )
+
+    // Without the hidden literal, an errored field on MID still blocks replaceable
+    const withError: EntryParameters[] = baseEntries.map((e) =>
+      e.address === MID
+        ? {
+            ...e,
+            values: { $bytecodeAddresses: [] },
+            errors: { getter: 'revert' },
+          }
+        : e,
+    )
+    const errRes = getContractMutability(withError, {
+      authority: auth,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(errRes.get(LEAF)?.verdict).toEqual('unknown')
+    expect(errRes.get(LEAF)?.reasons ?? []).toInclude(
+      'errored discovery field HiddenCaller.getter',
+    )
+
+    // Missing $bytecodeAddresses on an Ethereum contract fails closed as unscanned
+    const withUnscanned: EntryParameters[] = baseEntries.map((e) =>
+      e.address === MID ? { ...e, values: {} } : e,
+    )
+    const unscannedRes = getContractMutability(withUnscanned, {
+      authority: auth,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(unscannedRes.get(LEAF)?.verdict).toEqual('unknown')
+    expect(unscannedRes.get(LEAF)?.reasons ?? []).toInclude(
+      'unscanned bytecode on HiddenCaller',
+    )
   })
 
-  it('marks a standalone protocol-retirement contract replaceable with no upstream callers', () => {
+  it('refuses confident immutable or replaceable verdicts for unverified contracts', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: ROOT,
+        name: 'UnverifiedPool',
+        proxyType: 'immutable',
+        unverified: true,
+        values: { $stateless: true, $bytecodeAddresses: [] },
+      },
+    ]
+    const perms = permMap([])
+    const colors = colorMap([
+      [ROOT, { retirement: { kind: 'user', reason: 'Pool' } }],
+    ])
+    const authority = deriveContractAuthority(entries, perms)
+    const res = getContractMutability(entries, {
+      authority,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colors,
+    })
+    expect(res.get(ROOT)?.verdict).toEqual('unknown')
+    expect(res.get(ROOT)?.reasons ?? []).toInclude('unverified source')
+
+    // Even with standalone: true, unverified source stays unknown
+    const standaloneColors = colorMap([
+      [ROOT, { retirement: { kind: 'protocol', standalone: true } }],
+    ])
+    const res2 = getContractMutability(entries, {
+      authority,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: standaloneColors,
+    })
+    expect(res2.get(ROOT)?.verdict).toEqual('unknown')
+  })
+
+  it('marks a standalone protocol-retirement contract replaceable only when authorityFresh is true', () => {
     const entries: EntryParameters[] = [
       {
         type: 'Contract',
@@ -335,13 +432,79 @@ describe(getContractMutability.name, () => {
       ],
     ])
     const authority = deriveContractAuthority(entries, perms)
-    const result = getContractMutability(entries, {
+    const fresh = getContractMutability(entries, {
       authority,
       authorityFresh: true,
       permissionsByAddress: perms,
       colorByAddress: colors,
     })
-    expect(result.get(ROOT)).toEqual({ verdict: 'replaceable' })
+    expect(fresh.get(ROOT)).toEqual({ verdict: 'replaceable' })
+
+    const stale = getContractMutability(entries, {
+      authority,
+      authorityFresh: false,
+      permissionsByAddress: perms,
+      colorByAddress: colors,
+    })
+    expect(stale.get(ROOT)?.verdict).toEqual('unknown')
+    expect(stale.get(ROOT)?.reasons ?? []).toInclude('authority needs remodel')
+  })
+
+  it('requires $stateless: true or explicit retirement scope for replaceable verdicts', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: PROXY,
+        name: 'Caller',
+        proxyType: 'EIP1967 proxy',
+        values: {
+          $admin: EOA.toString(),
+          $adminProvenance: 'slot',
+          verifier: LEAF.toString(),
+          $bytecodeAddresses: [LEAF.toString()],
+        },
+      },
+      {
+        type: 'Contract',
+        address: LEAF,
+        name: 'StatefulTarget',
+        proxyType: 'immutable',
+        values: { $bytecodeAddresses: [] },
+      },
+      {
+        type: 'EOA',
+        address: EOA,
+        receivedPermissions: [
+          { permission: 'upgrade', from: PROXY, role: 'admin' },
+        ],
+      },
+    ]
+    const perms = permMap([])
+    const authority = deriveContractAuthority(entries, perms)
+    const res = getContractMutability(entries, {
+      authority,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(res.get(LEAF)?.verdict).toEqual('unknown')
+    expect(res.get(LEAF)?.reasons ?? []).toInclude('missing retirement scope')
+  })
+
+  it('rejects schema typos inside retirement and permissions and requires reason on user retirement', () => {
+    expect(RetirementScope.safeValidate({ kind: 'user' }).success).toEqual(
+      false,
+    )
+    expect(
+      RetirementScope.safeValidate({ kind: 'protocol', standlone: true })
+        .success,
+    ).toEqual(false)
+    expect(
+      RawPermissionConfiguration.safeValidate({
+        type: 'interact',
+        mutats: ['verifier'],
+      }).success,
+    ).toEqual(false)
   })
 
   it('fails safe to unknown when authorityFresh is false (stale modelledAgainst)', () => {
@@ -430,11 +593,13 @@ describe(getContractMutability.name, () => {
         },
       })
 
-      const writeDiscoveries = (executionDelay: number, modHash: Hash256) => {
+      const writeSharedMod = (executionDelay: number, modHash: Hash256) => {
         const mod = makeModDiscovery(executionDelay)
         mod.permissionsConfigHash = modHash
         writeFileSync(join(modDir, 'discovered.json'), JSON.stringify(mod))
+      }
 
+      const writeConsumerApp = (modHash: Hash256) => {
         const app: DiscoveryOutput = {
           name: 'consumer-app',
           timestamp: 1,
@@ -475,13 +640,14 @@ describe(getContractMutability.name, () => {
       const ts = new TemplateService(dir)
 
       // Compute baseline shared-mod permissionsConfigHash with executionDelay = 0
-      writeDiscoveries(0, Hash256.ZERO)
+      writeSharedMod(0, Hash256.ZERO)
       const baseDiscoveries = loadDiscoveriesForModelling('shared-mod', cr)
       const baseClingo = generateClingoForDiscoveries(baseDiscoveries, cr, ts)
       const baseHash = generatePermissionConfigHash(
         baseClingo.clingoByProject['shared-mod']!,
       )
-      writeDiscoveries(0, baseHash)
+      writeSharedMod(0, baseHash)
+      writeConsumerApp(baseHash)
 
       const verdictBefore = computeProjectMutability('consumer-app', cr, ts)
       expect(verdictBefore.get(PROXY)).toEqual({
@@ -489,8 +655,8 @@ describe(getContractMutability.name, () => {
         actors: [EOA],
       })
 
-      // Mutate executionDelay 0 -> 1 in shared-mod on disk (without touching consumer-app)
-      writeDiscoveries(1, baseHash)
+      // Mutate executionDelay 0 -> 1 in shared-mod on disk without touching consumer-app
+      writeSharedMod(1, baseHash)
       const afterDiscoveries = loadDiscoveriesForModelling('shared-mod', cr)
       const afterClingo = generateClingoForDiscoveries(afterDiscoveries, cr, ts)
       const afterHash = generatePermissionConfigHash(
@@ -505,12 +671,24 @@ describe(getContractMutability.name, () => {
         actors: [EOA],
       })
 
-      // Conversely, if shared-mod's permissionsConfigHash actually moves, consumer fails safe
+      // Conversely, if shared-mod's permissionsConfigHash actually moves, or own hash is missing, consumer fails safe
       const stale = cr.readDiscoveryWithReferences('consumer-app')
       stale[1]!.permissionsConfigHash = Hash256.random()
       const staleVerdicts = computeClusterMutability(stale, cr, ts)
       expect(staleVerdicts.get(PROXY)?.verdict).toEqual('unknown')
       expect(staleVerdicts.get(PROXY)?.reasons ?? []).toInclude(
+        'authority needs remodel',
+      )
+
+      const missingOwnHash = cr.readDiscoveryWithReferences('consumer-app')
+      missingOwnHash[0]!.permissionsConfigHash = undefined
+      const missingOwnVerdicts = computeClusterMutability(
+        missingOwnHash,
+        cr,
+        ts,
+      )
+      expect(missingOwnVerdicts.get(PROXY)?.verdict).toEqual('unknown')
+      expect(missingOwnVerdicts.get(PROXY)?.reasons ?? []).toInclude(
         'authority needs remodel',
       )
     } finally {

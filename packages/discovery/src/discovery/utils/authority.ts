@@ -16,7 +16,6 @@ import type {
 } from '../output/types'
 import { getProxyAdminUpgradeAuthority } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
-import { interpolateString } from './interpolateString'
 
 interface IndexedReceivedPermission {
   receiver: ChainSpecificAddress
@@ -78,7 +77,12 @@ export function deriveContractAuthority(
     if (entry.proxyType !== SAFE_PROXY_TYPE) return true
     const rawGuard = entry.values?.['$safeGuard']
     if (typeof rawGuard !== 'string') return false
-    const guardAddr = ChainSpecificAddress(rawGuard)
+    let guardAddr: ChainSpecificAddress
+    try {
+      guardAddr = ChainSpecificAddress(rawGuard)
+    } catch {
+      return false
+    }
     if (isZeroAddress(guardAddr)) return true
 
     const guardKey = guardAddr.toLowerCase()
@@ -295,24 +299,24 @@ export function deriveContractAuthority(
     const fromPerms = receivedByFrom.get(key) ?? []
 
     // 1. General upgrade authority
-    const scopedUpgradeRoles = new Set<string>()
     const explicitGeneralUpgradeFields: {
       field: string
       perm: RawPermissionConfiguration
     }[] = []
+    const explicitNonAdminUpgradeRoles = new Set<string>()
     for (const [field, fieldCfg] of Object.entries(permConfig?.fields ?? {})) {
       for (const p of fieldCfg?.permissions ?? []) {
         if (p.type !== 'upgrade') continue
-        if (p.scope === 'scoped') {
-          scopedUpgradeRoles.add(p.role ?? '.' + field)
-        } else {
-          explicitGeneralUpgradeFields.push({ field, perm: p })
+        explicitGeneralUpgradeFields.push({ field, perm: p })
+        if (field !== '$admin') {
+          explicitNonAdminUpgradeRoles.add(p.role ?? '.' + field)
         }
       }
     }
 
     const proxyAuth = getProxyAdminUpgradeAuthority(entry)
-    let upgradeUnresolved = false
+    // Unverified source code can never prove `none` (an undetected upgrade path may exist).
+    let upgradeUnresolved = entry.unverified === true
     const rawUpgradeHolders: ChainSpecificAddress[] = []
 
     for (const { field } of explicitGeneralUpgradeFields) {
@@ -337,14 +341,13 @@ export function deriveContractAuthority(
 
     const matchingUpgradePerms = fromPerms.filter(({ perm }) => {
       if (perm.permission !== 'upgrade') return false
-      if (perm.role !== undefined && scopedUpgradeRoles.has(perm.role)) {
-        return false
-      }
       // Do not trust `$admin`-backed upgrade permissions when proxy admin
-      // provenance is unverified (e.g. `ownerFallback`, `zero`, `Beacon proxy`).
+      // provenance is unverified (e.g. `ownerFallback`, `zero`, `Beacon proxy`),
+      // unless a non-`$admin` field explicitly declared that role.
       if (
         proxyAuth.kind !== 'verified' &&
-        (perm.role === 'admin' || perm.role === '.$admin')
+        (perm.role === 'admin' || perm.role === '.$admin') &&
+        !explicitNonAdminUpgradeRoles.has(perm.role)
       ) {
         return false
       }
@@ -358,6 +361,9 @@ export function deriveContractAuthority(
     )
 
     // 2. Field mutation authority (from `permissions[].mutates` and `dependencies[f] === '$self'`)
+    // Count `(type, role)` declarations across ALL fields on this contract so a
+    // colliding permission on another field can never be credited with mutating a dependency.
+    const roleCounts = new Map<string, number>()
     const mutatorsByField = new Map<
       string,
       { actorField: string; perm: RawPermissionConfiguration }[]
@@ -366,6 +372,8 @@ export function deriveContractAuthority(
       permConfig?.fields ?? {},
     )) {
       for (const p of fieldCfg?.permissions ?? []) {
+        const roleKey = `${p.type}|${p.role ?? '.' + actorField}`
+        roleCounts.set(roleKey, (roleCounts.get(roleKey) ?? 0) + 1)
         for (const targetField of p.mutates ?? []) {
           let list = mutatorsByField.get(targetField)
           if (!list) {
@@ -379,7 +387,7 @@ export function deriveContractAuthority(
 
     const fieldAuthorities: Record<string, AuthoritySummary> = {}
     for (const [targetField, mutators] of mutatorsByField) {
-      let fieldUnresolved = false
+      let fieldUnresolved = entry.unverified === true
       const rawFieldHolders: ChainSpecificAddress[] = []
       const matched: IndexedReceivedPermission[] = []
 
@@ -390,31 +398,19 @@ export function deriveContractAuthority(
         rawFieldHolders.push(...toAddressArray(entry.values?.[actorField]))
 
         const expectedRole = perm.role ?? '.' + actorField
-        const siblings = (
-          permConfig?.fields?.[actorField]?.permissions ?? []
-        ).filter(
-          (p) =>
-            p.type === perm.type &&
-            (p.role ?? '.' + actorField) === expectedRole,
-        )
-        const expectedDesc =
-          siblings.length > 1
-            ? interpolateString(perm.description, entry)
-            : undefined
-        const expectedCond =
-          siblings.length > 1
-            ? interpolateString(perm.condition, entry)
-            : undefined
+        if ((roleCounts.get(`${perm.type}|${expectedRole}`) ?? 0) > 1) {
+          // Two permissions on this contract share the same `(type, role)`:
+          // published permissions cannot distinguish which declaration fired,
+          // so fail closed to `unverified` instead of crediting another field.
+          fieldUnresolved = true
+          continue
+        }
 
         const candidates =
           perm.type === 'act' ? (directByFrom.get(key) ?? []) : fromPerms
         for (const item of candidates) {
           if (item.perm.permission !== perm.type) continue
           if (item.perm.role !== expectedRole) continue
-          if (siblings.length > 1) {
-            if (item.perm.description !== expectedDesc) continue
-            if (item.perm.condition !== expectedCond) continue
-          }
           if (perm.type === 'act') {
             const origins =
               item.perm.condition === undefined

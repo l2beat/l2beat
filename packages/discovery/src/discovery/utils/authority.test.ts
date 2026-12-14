@@ -260,36 +260,215 @@ describe(deriveContractAuthority.name, () => {
     expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'none' })
   })
 
-  it('excludes scope: "scoped" upgrade permissions from general upgrade authority', () => {
+  it('returns unverified (never none) for contracts with unverified source', () => {
     const entries: EntryParameters[] = [
       {
         type: 'Contract',
         address: TARGET,
         proxyType: 'immutable',
-        values: { paramAdmin: EOA1.toString() },
+        unverified: true,
       },
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('does not treat an L1->L2 aliased EOA as live', () => {
+    const l1 = ChainSpecificAddress(
+      'eth:0x0000000000000000000000000000000000000101',
+    )
+    const aliased = ChainSpecificAddress(
+      'base:0x1111000000000000000000000000000000001212',
+    )
+    const l2Proxy = ChainSpecificAddress(
+      'base:0x0000000000000000000000000000000000000401',
+    )
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: l2Proxy,
+        proxyType: 'EIP1967 proxy',
+        values: {
+          $admin: aliased.toString(),
+          $adminProvenance: 'slot',
+        },
+      },
+      { type: 'Contract', address: l1, proxyType: 'immutable' },
+      eoa(aliased, [{ permission: 'upgrade', from: l2Proxy, role: 'admin' }]),
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[l2Proxy]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('requires multisig live member count to reach threshold', () => {
+    const entries: EntryParameters[] = [
+      proxy(TARGET, SAFE),
+      safe(SAFE, [EOA1, DEAD], 2, ZERO, [
+        { permission: 'upgrade', from: TARGET, role: 'admin' },
+      ]),
+      eoa(EOA1),
+      eoa(DEAD),
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'none' })
+  })
+
+  it('returns unverified when the permission itself carries a condition', () => {
+    const entries: EntryParameters[] = [
+      proxy(TARGET, EOA1),
       eoa(EOA1, [
         {
           permission: 'upgrade',
           from: TARGET,
-          role: '.paramAdmin',
+          role: 'admin',
+          condition: 'only after governance vote',
         },
       ]),
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('returns unverified when a raw non-burn contract holder has no published receiver', () => {
+    const entries: EntryParameters[] = [
+      proxy(TARGET, PROXY_ADMIN),
+      { type: 'Contract', address: PROXY_ADMIN, proxyType: 'immutable' },
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('handles malformed $safeGuard values without throwing and fails closed to unverified', () => {
+    const entries: EntryParameters[] = [
+      proxy(TARGET, SAFE),
+      {
+        type: 'Contract',
+        address: SAFE,
+        proxyType: 'gnosis safe',
+        values: {
+          $members: [EOA1.toString()],
+          $threshold: 1,
+          $safeGuard: 'not-a-valid-address',
+        },
+        receivedPermissions: [
+          { permission: 'upgrade', from: TARGET, role: 'admin' },
+        ],
+      },
+      eoa(EOA1),
+    ]
+    const auth = deriveContractAuthority(entries, new Map())
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('returns unverified when an explicit upgrade field has a discovery error', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        errors: { owner: 'RPC error' },
+      },
+    ]
+    const cfg = permsMap([
+      [TARGET, { fields: { owner: { permissions: [{ type: 'upgrade' }] } } }],
+    ])
+    const auth = deriveContractAuthority(entries, cfg)
+    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
+  })
+
+  it('preserves explicit non-$admin upgrade declarations named role: "admin" on immutable contracts', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: { owner: EOA1.toString() },
+      },
+      eoa(EOA1, [{ permission: 'upgrade', from: TARGET, role: 'admin' }]),
     ]
     const cfg = permsMap([
       [
         TARGET,
         {
           fields: {
-            paramAdmin: {
-              permissions: [{ type: 'upgrade', scope: 'scoped' }],
+            owner: { permissions: [{ type: 'upgrade', role: 'admin' }] },
+          },
+        },
+      ],
+    ])
+    const auth = deriveContractAuthority(entries, cfg)
+    expect(auth[TARGET]?.generalUpgrade).toEqual({
+      status: 'active',
+      actors: [EOA1],
+    })
+  })
+
+  it('fails closed to unverified when another field collides on the same (type, role) as a mutates permission', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+        values: {
+          verifierAdmin: DEAD.toString(),
+          pauseAdmin: EOA1.toString(),
+        },
+      },
+      eoa(DEAD),
+      eoa(EOA1, [{ permission: 'interact', from: TARGET, role: 'operator' }]),
+    ]
+    const cfg = permsMap([
+      [
+        TARGET,
+        {
+          fields: {
+            verifierAdmin: {
+              permissions: [
+                {
+                  type: 'interact',
+                  role: 'operator',
+                  mutates: ['verifier'],
+                },
+              ],
+            },
+            pauseAdmin: {
+              permissions: [{ type: 'interact', role: 'operator' }],
             },
           },
         },
       ],
     ])
     const auth = deriveContractAuthority(entries, cfg)
-    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'none' })
+    expect(auth[TARGET]?.fields?.verifier).toEqual({ status: 'unverified' })
+  })
+
+  it('derives $self field authority from contract liveness or upgradeability', () => {
+    const entries: EntryParameters[] = [
+      {
+        type: 'Contract',
+        address: TARGET,
+        proxyType: 'immutable',
+      },
+    ]
+    const liveCfg = permsMap([
+      [
+        TARGET,
+        { canActIndependently: true, dependencies: { verifier: '$self' } },
+      ],
+    ])
+    expect(
+      deriveContractAuthority(entries, liveCfg)[TARGET]?.fields?.verifier,
+    ).toEqual({
+      status: 'active',
+      actors: [TARGET],
+    })
+
+    const unverifiedCfg = permsMap([
+      [TARGET, { dependencies: { verifier: '$self' } }],
+    ])
+    expect(
+      deriveContractAuthority(entries, unverifiedCfg)[TARGET]?.fields?.verifier,
+    ).toEqual({ status: 'unverified' })
   })
 
   it('does not trust an unverified EIP-1967 ownerFallback $admin as active general upgrade', () => {
