@@ -300,11 +300,11 @@ function classifyEdges(
       }
 
       if (targets.length === 0) continue
-      for (const t of targets) explainedTargets.add(t)
 
       // `$libraries` are hardcoded into deployed bytecode -> cut only if caller itself upgrades.
       if (field === '$libraries') {
         for (const t of targets) {
+          explainedTargets.add(t)
           pushEdge({
             from: key,
             to: t,
@@ -325,6 +325,7 @@ function classifyEdges(
 
       if (dep === 'fixed') {
         for (const t of targets) {
+          explainedTargets.add(t)
           pushEdge({ from: key, to: t, field, kind: 'proven_fixed' })
         }
         continue
@@ -332,6 +333,7 @@ function classifyEdges(
 
       if (!isMutable) {
         for (const t of targets) {
+          explainedTargets.add(t)
           pushEdge({
             from: key,
             to: t,
@@ -343,7 +345,8 @@ function classifyEdges(
         continue
       }
 
-      // Mutable field dependency
+      // Mutable field dependency. Do not add `proven_cut` targets to `explainedTargets`:
+      // overwriting a writable storage field does not remove a hardcoded bytecode literal.
       const fieldAuth = authorityFresh ? callerAuth?.fields?.[field] : undefined
       const status = fieldAuth?.status ?? 'unverified'
       const edgeKind =
@@ -357,6 +360,9 @@ function classifyEdges(
           ? `unverified controller on ${callerLabel}.${field}`
           : undefined
       for (const t of targets) {
+        if (edgeKind !== 'proven_cut') {
+          explainedTargets.add(t)
+        }
         pushEdge({
           from: key,
           to: t,

@@ -113,7 +113,7 @@ describe(getContractMutability.name, () => {
         values: {
           owner: EOA.toString(),
           verifier: LEAF.toString(),
-          $bytecodeAddresses: [LEAF.toString()],
+          $bytecodeAddresses: [],
         },
       },
       {
@@ -280,7 +280,7 @@ describe(getContractMutability.name, () => {
         values: {
           owner: EOA.toString(),
           verifier: LEAF.toString(),
-          $bytecodeAddresses: [LEAF.toString()],
+          $bytecodeAddresses: [],
         },
       },
       {
@@ -329,6 +329,33 @@ describe(getContractMutability.name, () => {
     expect(withHidden.get(LEAF)?.verdict).toEqual('unknown')
     expect(withHidden.get(LEAF)?.reasons ?? []).toInclude(
       'hardcoded bytecode reference in HiddenCaller',
+    )
+
+    // Even when a writable field also points to LEAF, a hardcoded bytecode literal
+    // on the same non-active caller must still block replaceable.
+    const withBothWritableAndLiteral: EntryParameters[] = baseEntries.map(
+      (e) =>
+        e.address === ROOT
+          ? {
+              ...e,
+              values: {
+                ...e.values,
+                $bytecodeAddresses: [LEAF.toString()],
+              },
+            }
+          : e.address === MID
+            ? { ...e, values: { $bytecodeAddresses: [] } }
+            : e,
+    )
+    const bothRes = getContractMutability(withBothWritableAndLiteral, {
+      authority: auth,
+      authorityFresh: true,
+      permissionsByAddress: perms,
+      colorByAddress: colorMap([]),
+    })
+    expect(bothRes.get(LEAF)?.verdict).toEqual('unknown')
+    expect(bothRes.get(LEAF)?.reasons ?? []).toInclude(
+      'hardcoded bytecode reference in Router',
     )
 
     // Without the hidden literal, an errored field on MID still blocks replaceable
