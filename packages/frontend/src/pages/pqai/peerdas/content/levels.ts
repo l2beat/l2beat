@@ -22,7 +22,7 @@ export const LEVELS: Level[] = [
       { kind: 'heading', text: 'Why blobs use polynomials in the first place' },
       {
         kind: 'prose',
-        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw data (most often rollup batches, though any application can post blobs). If every node had to download every blob in every block to verify it was published, Ethereum’s data throughput would hit a hard wall. **PeerDAS** (Peer Data Availability Sampling) avoids that: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
+        text: 'A blob posted to Ethereum contains **128 KiB** (`131,072 B`) of raw data (most often rollup batches, though any application can post blobs). Every full node downloading every byte does not scale: Ethereum’s consensus gossip caps individual messages at **10 MiB** (and EIP-7934 caps RLP execution blocks at **8 MiB** with a 2 MiB beacon-block safety margin) because larger broadcasts slow propagation and cause reorgs, while blob schedules have already grown to **14 target / 21 max blobs** (**1.75 / 2.625 MiB** per 12-second slot in BPO2) with higher targets planned. **PeerDAS** (Peer Data Availability Sampling) breaks that single-node bandwidth ceiling: each node only downloads and stores a small slice of each blob, then samples a few random slices to be confident the full data is out there.',
       },
       {
         kind: 'prose',
@@ -109,7 +109,14 @@ export const LEVELS: Level[] = [
       { kind: 'widget', widget: 'fakeBlobAttack' },
       {
         kind: 'sources',
-        sources: [pr(12604, 8479), eip(4844), eip(7594), EIP_8479_DISCUSSION],
+        sources: [
+          pr(12604, 8479),
+          eip(4844),
+          eip(7594),
+          eip(7892),
+          eip(7934),
+          EIP_8479_DISCUSSION,
+        ],
       },
     ],
     quiz: [
