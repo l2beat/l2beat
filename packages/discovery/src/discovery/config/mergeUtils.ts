@@ -14,7 +14,10 @@ export function mergeWithPolicy<T extends object>(
   assert(Object.keys(override).every((key) => key in policy))
   const result = {} as T
   for (const key of Object.keys(policy) as (keyof T)[]) {
-    result[key] = policy[key](base[key], override[key])
+    const merged = policy[key](base[key], override[key])
+    if (merged !== undefined) {
+      result[key] = merged
+    }
   }
   return result
 }

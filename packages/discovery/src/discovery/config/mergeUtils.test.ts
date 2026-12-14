@@ -14,7 +14,7 @@ describe(mergeWithPolicy.name, () => {
     tags: replaceArray,
   }
 
-  it('applies the per-key policy and produces every key of the policy', () => {
+  it('applies the per-key policy to defined merged values', () => {
     const result = mergeWithPolicy(
       samplePolicy,
       { name: 'base', tags: ['a', 'b'] },
@@ -22,6 +22,13 @@ describe(mergeWithPolicy.name, () => {
     )
 
     expect(result).toEqual({ name: 'base', tags: ['c'] })
+  })
+
+  it('omits keys whose merged value is undefined', () => {
+    const result = mergeWithPolicy(samplePolicy, { tags: ['a'] }, { tags: [] })
+
+    expect('name' in result).toEqual(false)
+    expect(Object.keys(result)).toEqual(['tags'])
   })
 
   it('refuses inputs carrying a key the policy does not name', () => {
