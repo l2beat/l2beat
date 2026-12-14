@@ -113,7 +113,7 @@ export function renderPostQuantumMarkdown(
     '- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication):',
     ...tierLines,
     `- Migrated projects: ${summary.migratedProjects} of ${everAffected}`,
-    `- Affected contracts and signers: ${totalContracts} (shared contracts take their highest-friction classification across projects)`,
+    `- Affected contracts and signers by migration path: ${totalContracts} (shared contracts take their highest-friction classification across projects)`,
     ...contractLines,
     '',
     `Projects are listed by value secured (TVS), highest first. ${POST_QUANTUM_PROJECT_TVS_DISCLAIMER}. A project appears here only after its contracts were reviewed.`,

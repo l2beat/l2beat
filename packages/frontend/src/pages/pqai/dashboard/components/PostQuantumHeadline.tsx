@@ -187,7 +187,9 @@ export function PostQuantumHeadline({
 
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-baseline gap-2">
-          <span className={LABEL}>Affected contracts &amp; signers</span>
+          <span className={LABEL}>
+            Affected contracts &amp; signers by migration path
+          </span>
           <span className="font-bold text-label-value-14 tabular-nums">
             {totalContracts}
           </span>
@@ -195,7 +197,7 @@ export function PostQuantumHeadline({
         <div
           className="flex h-2.5 w-full gap-px overflow-hidden rounded-sm bg-surface-secondary"
           role="img"
-          aria-label={`Affected contracts and signers (${totalContracts}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
+          aria-label={`Affected contracts and signers by migration path (${totalContracts}): ${KINDS.map((k) => `${k.label} ${summary.contracts[k.key]}`).join(', ')}`}
         >
           {KINDS.map((kind) => {
             const count = summary.contracts[kind.key]
