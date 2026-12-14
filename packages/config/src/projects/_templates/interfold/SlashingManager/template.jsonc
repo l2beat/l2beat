@@ -5,7 +5,7 @@
   "description": "Policy and evidence router for ciphernode penalties, appeals and bans. Slashing is effective only for reasons with an enabled policy and through a manager authorized by the BondingRegistry.",
   "retirement": {
     "kind": "protocol",
-    "reason": "Open slash proposals settle before BondingRegistry switches slashingManager."
+    "reason": "Old slashing manager remains authorized on BondingRegistry and cannot be revoked while it has open proposals."
   },
   "ignoreMethods": [
     "accusationSubmissionDeadline",

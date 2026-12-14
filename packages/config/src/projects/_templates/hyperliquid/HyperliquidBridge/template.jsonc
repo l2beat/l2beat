@@ -5,7 +5,7 @@
   "retirement": {
     "kind": "protocol",
     "standalone": true,
-    "reason": "Immutable validator-custodied USDC escrow. Two-thirds of hot validator power can unilaterally withdraw all USDC to a new bridge contract after the 200-second dispute period, and lockers can pause the old bridge."
+    "reason": "Immutable validator-custodied USDC escrow. Two-thirds of hot validator power can initiate withdrawing all USDC to a new bridge contract, a finalizer executes after the 200-second dispute period (unless invalidated by the cold validator set), and lockers can pause the old bridge."
   },
   "ignoreRelatives": ["usdcToken"],
   "fields": {

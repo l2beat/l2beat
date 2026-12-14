@@ -1,6 +1,6 @@
 Generated with discovered.json: 0x9e785d0c043fc0855a958ef7beb19db803565fe2
 
-# Diff at Mon, 14 Dec 2026 18:04:23 GMT:
+# Diff at Mon, 14 Dec 2026 17:52:56 GMT:
 
 - id: 5a9965d1
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -9,7 +9,7 @@ Generated with discovered.json: 0x9e785d0c043fc0855a958ef7beb19db803565fe2
 
 ## Description
 
-Add explicit canActIndependently: true on governance templates (zero published permission changes).
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
 
 ## Config/verification related changes
 
