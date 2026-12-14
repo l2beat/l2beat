@@ -1,3 +1,38 @@
+Generated with discovered.json: 0x46d1738103d0d04bc7e153857cc3c35dda83ff87
+
+# Diff at Mon, 14 Dec 2026 23:36:45 GMT:
+
+- id: 4b7c684a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1782392290
+- current timestamp: 1782392290
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1782392290 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96) {
+    +++ description: None
+      receivedPermissions.13:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance","via":[{"address":"eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06"}]}
+    }
+```
+
+```diff
+    contract Governance (eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06) [polygonposbridge/Governance] {
+    +++ description: Simple contract that allows the owner to call an `update` function on arbitrary contracts.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance"}
+    }
+```
+
 Generated with discovered.json: 0xdc076f9c86b7185671434f4ce80c443ad2c8f9e1
 
 # Diff at Mon, 14 Dec 2026 17:53:18 GMT:

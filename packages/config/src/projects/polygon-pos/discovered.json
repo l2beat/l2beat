@@ -5764,7 +5764,7 @@
     "polygonposbridge/MintBurnPredicate": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "polygonposbridge/predicate": "0x15319e6e8947d37c32a6ecf4e3356cfe7300b2e28d7a48036dabb989f6d98ca7",
     "polygonposbridge/PredicateBurnOnly": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
-    "polygonposbridge/Registry": "0x153babaec9d06d0263f00b77d5d0270b5b20922d4895e1889e72f6100fea5a28",
+    "polygonposbridge/Registry": "0xb5df785fdc1fc0c3162ea5a9b033f438641bce0565e55d3e95b6cb94b408a3c0",
     "polygonposbridge/RootChain": "0xab76db8d5d7d0f47b2c3e57017bf4ec89eed1681bbe979c63bee501fc0b3f246",
     "polygonposbridge/RootChainManagerMigrator": "0xa79cf42afed56cc8c0ce3f6a877bf493c0a8770fe46471fe80785f1fa2548e86",
     "polygonposbridge/StakingInfo": "0x829f5c8f53e24e460b0c9e3d62696df2e750bdef5977d52d9d9085c223fdb77b",
@@ -5774,7 +5774,7 @@
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
   "usedBlockNumbers": { "ethereum": 26549874 },
-  "permissionsConfigHash": "0x0c071ad59b4645b8491ad84f035ceaa7c2944e811ce669862c230250fecd5773",
+  "permissionsConfigHash": "0xce8b3b8bda03e2655c42e3848b50915b1ac1cf6f67085665e49051ff20086ae6",
   "permissions": {
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [
@@ -5814,6 +5814,12 @@
     },
     "eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48": {
       "directlyReceivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).",
+          "role": ".governance"
+        },
         {
           "permission": "interact",
           "from": "eth:0x938529C189525e9a03c66C417D337BE9B5762bA4",
@@ -6008,6 +6014,16 @@
           "from": "eth:0x2d641867411650cd05dB93B59964536b1ED5b1B7",
           "description": "move any tokens to or from the escrow.",
           "role": ".managersAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).",
+          "role": ".governance",
+          "via": [
+            { "address": "eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48" },
+            { "address": "eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf" }
+          ]
         },
         {
           "permission": "interact",

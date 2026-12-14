@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x765339e3318d1454e704dbdb6d4d6913ea2aac65
+
+# Diff at Mon, 14 Dec 2026 23:36:45 GMT:
+
+- id: 867edba1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1796919156
+- current timestamp: 1796919156
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919156 (main branch discovery), not current.
+
+```diff
+    contract ScrollOwner (eth:0x798576400F7D662961BA15C6b3F3d813447a26a6) [scroll/ScrollOwner] {
+    +++ description: Owner of all contracts in the system. It implements an extension of AccessControl that manages roles and functions allowed to be called by each role.
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F","description":"set or replace the verifier of any version.","role":".owner"}
+    }
+```
+
 Generated with discovered.json: 0x28c1a6eb3ec1fc07d7ae3d64610a49bbcbaf0895
 
 # Diff at Mon, 14 Dec 2026 17:53:15 GMT:

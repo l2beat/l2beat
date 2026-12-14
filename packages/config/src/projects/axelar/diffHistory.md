@@ -1,3 +1,30 @@
+Generated with discovered.json: 0x778176d29341a8e95a97ad321bc536c7d2d65966
+
+# Diff at Mon, 14 Dec 2026 23:36:43 GMT:
+
+- id: ce160201
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@fb8312e76045c0ba2ae86b5df4bc2093a3d83b89 block: 1794569221
+- current timestamp: 1794569221
+
+## Description
+
+Add missing verified upgrade and verifier-update permissions on axelar, polygon-pos, shibarium, and scroll.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794569221 (main branch discovery), not current.
+
+```diff
+    contract AxelarServiceGovernance (eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525) [N/A] {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","description":"upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.","role":".governance"}]
+    }
+```
+
 Generated with discovered.json: 0x5cff60c395065cf8457a4f62deb966937b95515d
 
 # Diff at Mon, 14 Dec 2026 17:52:42 GMT:
