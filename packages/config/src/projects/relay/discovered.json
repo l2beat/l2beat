@@ -242,7 +242,7 @@
     "relay/RelayRouterV3": "0x049fbaf102429afdd380204496e7d58fc9629baef7742f72b31a8d94b111a21c"
   },
   "usedBlockNumbers": { "base": 49962920 },
-  "permissionsConfigHash": "0xbeede593c8c3b7ca52a793f99a0b0510e89466ff734ca1a42804cbf2283cd206",
+  "permissionsConfigHash": "0x480b256dde26ae665c282e4dec94de565d121ebed160b2547905c789b285af17",
   "permissions": {
     "base:0x463cB782c8dd0a1887b77336DfF74D60F006F56E": {
       "receivedPermissions": [
@@ -287,8 +287,7 @@
   },
   "mutability": {
     "base:0x4cD00E387622C35bDDB9b4c962C136462338BC31": {
-      "verdict": "immutable",
-      "blockedBy": ["base:0x4cD00E387622C35bDDB9b4c962C136462338BC31"]
+      "verdict": "replaceable"
     }
   }
 }

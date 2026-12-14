@@ -2044,7 +2044,7 @@
   "usedBlockNumbers": { "ethereum": 26600916, "zksync2": 73323396 },
   "permissionsConfigHash": "0x791567384767016ae8357dcda2ac40e93cfd99b0da49cd73c07247255fe20550",
   "modelledAgainst": {
-    "shared-zk-stack": "0xcbf3538ea70e4c969fc5ea4e5f4b00bf068322b11eb1db9d5ad7499020cc0863"
+    "shared-zk-stack": "0xc5695abd865acfd9902e3c0957c72c3286b7bf225ad379bde62dabf5f81501d9"
   },
   "permissions": {
     "eth:0x0D8d1be440f997bDB9CA44C0140fD12551f99BBB": {
@@ -3040,8 +3040,21 @@
       ]
     },
     "eth:0x29D2e773A31C07D375c50F0110422832bd044d08": {
-      "verdict": "unknown",
-      "reasons": ["missing retirement scope", "no modeled caller path"]
+      "verdict": "replaceable",
+      "replacedVia": [
+        {
+          "via": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "field": "emergencyUpgradeBoard",
+          "operation": "upgrade",
+          "actors": ["eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1"]
+        },
+        {
+          "via": "eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3",
+          "field": "securityCouncil",
+          "operation": "upgrade",
+          "actors": ["eth:0x3DBD9c38cc4A0D380fE9E32ACE0D2b147aD29FF1"]
+        }
+      ]
     },
     "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776": {
       "verdict": "upgradeable",

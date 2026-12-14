@@ -2997,7 +2997,7 @@ export interface ProjectPostQuantumContract {
   /** Underlying discovery mutability status for non-actor contracts. */
   mutability?: 'upgradeable' | 'replaceable' | 'immutable' | 'unknown'
   /** Actor kind when `kind === 'signerMigration'`. */
-  actorType?: 'safe' | 'multisig' | 'eoa'
+  actorType?: 'safe' | 'eoa'
   /** Upgrade or swap paths proving `protocolUpgrade`. */
   replacedVia?: PostQuantumMechanismRef[]
   /** Proven immutable roots blocking replacement for `userMigration`. */

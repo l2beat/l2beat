@@ -5,7 +5,6 @@ import {
   isBurnAddress,
 } from '@l2beat/discovery'
 import { ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
-import { isMultisigLike } from '../discovery/utils'
 import type {
   PostQuantumMechanismRef,
   PostQuantumPrimitive,
@@ -133,23 +132,6 @@ export function getPostQuantumInfo(
         primitives,
         kind: 'signerMigration',
         actorType: 'safe',
-      })
-      continue
-    }
-
-    // Permissioned custom ECDSA multisigs (e.g. NXV, SecurityCouncil, OneSigMultisig)
-    // require signer rotation / migration rather than contract-code migration.
-    if (
-      isMultisigLike(entry) &&
-      holdsPermission(entry) &&
-      primitives.every((p) => p === 'ECDSA')
-    ) {
-      result.push({
-        address: entry.address,
-        name,
-        primitives,
-        kind: 'signerMigration',
-        actorType: 'multisig',
       })
       continue
     }

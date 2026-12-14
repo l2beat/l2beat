@@ -30,7 +30,7 @@
       "permissions": [
         {
           "type": "interact",
-          "mutates": ["arbitrumOffRamps","getOffRamps","onRamps"],
+          "mutates": ["arbitrumOffRamps", "getOffRamps", "onRamps"],
           "description": "add, remove, or replace OnRamps and OffRamps used by the Router."
         },
         {

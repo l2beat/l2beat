@@ -6,7 +6,8 @@
   "ignoreRelatives": ["ZKSYNC_ERA"],
   "canActIndependently": false,
   "dependencies": {
-    "emergencyUpgradeBoard": "$self"
+    "emergencyUpgradeBoard": "$self",
+    "securityCouncil": "$self"
   },
   "fields": {
     "emergencyUpgradeBoard": {

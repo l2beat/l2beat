@@ -188,7 +188,7 @@ describe(getPostQuantumInfo.name, () => {
     })
   })
 
-  it('lists Safes, permissioned custom multisigs, and direct non-member EOAs as signerMigration', () => {
+  it('lists Safes and direct non-member EOAs as signerMigration, while custom multisigs use mutability', () => {
     const safe = {
       ...contract(SAFE, 'Multisig', ['ecrecover']),
       proxyType: 'gnosis safe',
@@ -263,8 +263,9 @@ describe(getPostQuantumInfo.name, () => {
         address: MULTISIG,
         name: 'SecurityCouncil',
         primitives: ['ECDSA'],
-        kind: 'signerMigration',
-        actorType: 'multisig',
+        kind: 'unknown',
+        mutability: 'unknown',
+        unknownReasons: ['mutability not loaded'],
       },
       {
         address: ADMIN,

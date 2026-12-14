@@ -176,7 +176,6 @@ export function renderPostQuantumMarkdown(
 function formatProvenance(contract: ProjectPostQuantumContract): string {
   if (contract.kind === 'signerMigration') {
     if (contract.actorType === 'eoa') return 'Direct permissioned EOA'
-    if (contract.actorType === 'multisig') return 'Permissioned multisig'
     return 'Permissioned Gnosis Safe'
   }
   if (contract.kind === 'userMigration') {

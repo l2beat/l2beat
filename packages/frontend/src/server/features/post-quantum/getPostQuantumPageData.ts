@@ -318,12 +318,7 @@ function toSignerGroup(
     count: ofKind.length,
     names: ofKind.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => c.name),
     details: ofKind.slice(0, POST_QUANTUM_NAMES_SHOWN).map((c) => {
-      const label =
-        c.actorType === 'eoa'
-          ? 'EOA'
-          : c.actorType === 'multisig'
-            ? 'Multisig'
-            : 'Safe'
+      const label = c.actorType === 'eoa' ? 'EOA' : 'Safe'
       return `${c.name} (${label})`
     }),
   }
