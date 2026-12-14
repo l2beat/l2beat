@@ -7,6 +7,7 @@ import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
 import { ProjectChartTimeRange } from '~/components/core/chart/ChartTimeRange'
 import { useChartQuery } from '~/components/core/chart/useChartQuery'
 import { getChartTimeRangeFromData } from '~/components/core/chart/utils/getChartTimeRangeFromData'
+import { WarningBar } from '~/components/WarningBar'
 import { PrivacyApprovedListChart } from '~/pages/privacy/project/components/PrivacyApprovedListChart'
 import { PrivacyApprovedListRemovals } from '~/pages/privacy/project/components/PrivacyApprovedListRemovals'
 import { PrivacyFlowsChartRangeControls } from '~/pages/privacy/project/components/PrivacyFlowsChartRangeControls'
@@ -63,18 +64,22 @@ export function PrivacyApprovedListSection({
       ) : (
         <>
           {warnings.map((warning) => (
-            <div
+            <WarningBar
               key={warning}
-              className="mb-4 rounded bg-surface-secondary px-4 py-3 font-medium text-negative text-paragraph-15"
-            >
-              {warning}
-            </div>
+              color="red"
+              text={warning}
+              ignoreMarkdown
+              className="mb-4"
+            />
           ))}
           <PrivacyApprovedListStatsRow stats={stats} isLoading={isLoading} />
 
-          <h3 className="mt-8 mb-4 font-bold text-heading-20">
+          <h3 className="mt-8 mb-2 font-bold text-heading-20">
             {copy.chartTitle}
           </h3>
+          <p className="mb-4 text-paragraph-15 text-secondary">
+            {copy.chartDescription}
+          </p>
           <ChartControlsWrapper className="mb-4">
             <ProjectChartTimeRange
               isPlaceholderData={isPlaceholderData}
@@ -98,13 +103,22 @@ export function PrivacyApprovedListSection({
             {copy.removalsDescription}
           </p>
           {data !== undefined && data.removals.length === 0 ? (
-            <p className="text-paragraph-15">{copy.noRemovals}</p>
+            <div className="rounded bg-surface-secondary px-4 py-3 text-paragraph-15 text-secondary">
+              {copy.noRemovals}
+            </div>
           ) : (
             <PrivacyApprovedListRemovals removals={data?.removals ?? []} />
           )}
 
           <p className="mt-4 text-paragraph-14 text-secondary">
             {copy.sourceNote}
+            {stats !== undefined && (
+              <>
+                {' '}
+                Last list posted{' '}
+                {formatTimestamp(stats.lastUpdate, { mode: 'datetime' })}.
+              </>
+            )}
             {data?.syncedUntil !== undefined && (
               <>
                 {' '}
@@ -128,32 +142,38 @@ function PrivacyApprovedListStatsRow({
 }) {
   const compared = stats?.compared
   return (
-    <ChartStats className="lg:grid-cols-2">
+    <ChartStats className="max-md:gap-y-4 lg:grid-cols-2">
       <ChartStatsItem
+        className={STACKED_ITEM}
         label={copy.stats.removed.label}
         tooltip={copy.stats.removed.tooltip}
         isLoading={isLoading}
       >
         {stats && (
-          <StatValue>
-            {formatNumberWithCommas(stats.removed)} /{' '}
-            <span className={cn(stats.stillOff > 0 && 'text-negative')}>
-              {formatNumberWithCommas(stats.stillOff)}
-            </span>
+          <>
+            {formatNumberWithCommas(stats.removed)}
             <StatNote>
-              in {formatNumberWithCommas(stats.removalUpdates)} of{' '}
+              <span
+                className={cn(
+                  stats.stillOff > 0 && 'font-medium text-negative',
+                )}
+              >
+                {formatNumberWithCommas(stats.stillOff)} still off
+              </span>{' '}
+              · in {formatNumberWithCommas(stats.removalUpdates)} of{' '}
               {formatNumberWithCommas(stats.updates)} updates
             </StatNote>
-          </StatValue>
+          </>
         )}
       </ChartStatsItem>
       <ChartStatsItem
+        className={STACKED_ITEM}
         label={copy.stats.decoys.label}
         tooltip={copy.stats.decoys.tooltip}
         isLoading={isLoading}
       >
         {compared && (
-          <StatValue>
+          <>
             {/* Rounded down, as the share is a lower bound. */}
             {compared.decoyShare === undefined
               ? '—'
@@ -162,10 +182,11 @@ function PrivacyApprovedListStatsRow({
               {formatNumberWithCommas(compared.entries)} entries,{' '}
               {formatNumberWithCommas(compared.deposits)} deposits
             </StatNote>
-          </StatValue>
+          </>
         )}
       </ChartStatsItem>
       <ChartStatsItem
+        className={STACKED_ITEM}
         label={copy.stats.singleDeposit.label}
         tooltip={copy.stats.singleDeposit.tooltip}
         isLoading={isLoading}
@@ -173,34 +194,26 @@ function PrivacyApprovedListStatsRow({
         {compared && `${Math.round(compared.singleDepositShare * 100)}%`}
       </ChartStatsItem>
       <ChartStatsItem
+        className={STACKED_ITEM}
         label={copy.stats.depositToUpdate.label}
         tooltip={copy.stats.depositToUpdate.tooltip}
         isLoading={isLoading}
       >
-        {stats && (
-          <StatValue>
-            {compared?.medianDepositToUpdateSeconds === undefined
-              ? '—'
-              : formatSeconds(compared.medianDepositToUpdateSeconds)}
-            <StatNote>
-              last update{' '}
-              {formatTimestamp(stats.lastUpdate, { mode: 'datetime' })}
-            </StatNote>
-          </StatValue>
-        )}
+        {stats &&
+          (compared?.medianDepositToUpdateSeconds === undefined
+            ? '—'
+            : formatSeconds(compared.medianDepositToUpdateSeconds))}
       </ChartStatsItem>
     </ChartStats>
   )
 }
 
-/** A value with notes under it. On phones a stat is one row, with the value at its right end. */
-function StatValue({ children }: { children: React.ReactNode }) {
-  return <span className="block max-md:text-right">{children}</span>
-}
+/** Below md each row's value runs to several lines, so the label sits on its first line. */
+const STACKED_ITEM = 'max-md:items-start max-md:gap-4 max-md:text-right'
 
 function StatNote({ children }: { children: React.ReactNode }) {
   return (
-    <span className="block font-normal text-label-value-13">{children}</span>
+    <span className="block font-normal text-secondary text-xs">{children}</span>
   )
 }
 

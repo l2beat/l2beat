@@ -183,6 +183,8 @@ export const APPROVED_LIST_COPY = {
   indexingNote:
     'The published lists are still being indexed. The section fills once the first one is read.',
   chartTitle: 'List entries and deposits',
+  chartDescription:
+    'The gap between the two lines is the fewest decoys the list can hold. The range changes the chart only, not the figures above.',
   removalsTitle: 'Removals',
   removalsDescription:
     'A deposit whose label is removed cannot be spent privately.',
@@ -191,14 +193,14 @@ export const APPROVED_LIST_COPY = {
     'Public data does not show whether a removed entry belongs to a deposit or is a decoy.',
   stats: {
     removed: {
-      label: 'Entries removed / still off',
+      label: 'Entries removed',
       tooltip:
-        'An update usually removes an entry to ban a deposit and its descendants from the anonymous pool.',
+        'An update usually removes an entry to ban a deposit and its descendants from the anonymous pool. Still off: removed entries that no later update has listed again.',
     },
     decoys: {
-      label: 'Decoys, at least',
+      label: 'Minimum decoys',
       tooltip:
-        'Decoys make it harder to link a deposit to its label / entry in the list.',
+        'Decoys make it harder to link a deposit to its label / entry in the list. Entries beyond the deposits made must be decoys, so the share is at least this.',
     },
     singleDeposit: {
       label: 'Updates after one deposit',
@@ -206,9 +208,9 @@ export const APPROVED_LIST_COPY = {
         'Recipients see the label of the sender. If a list update is posted after a single deposit, the recipient can link the label to the deposit more easily.',
     },
     depositToUpdate: {
-      label: 'Deposit to next update',
+      label: 'Median deposit to next update',
       tooltip:
-        'Updates that closely follow each deposit make a label easier to tie to its deposit.',
+        'The median time from a deposit to the next list update. Updates that closely follow each deposit make a label easier to tie to its deposit.',
     },
   },
 } as const

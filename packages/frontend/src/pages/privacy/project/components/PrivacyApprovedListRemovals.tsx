@@ -1,5 +1,6 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
 import { CustomLink } from '~/components/link/CustomLink'
+import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
   TableBody,
@@ -30,6 +31,7 @@ export function PrivacyApprovedListRemovals({
           <TableHead align="right">Still off</TableHead>
           <TableHead align="right">Transaction</TableHead>
         </TableHeaderRow>
+        <BasicTableHeaderDividerRow />
       </TableHeader>
       <TableBody>
         {removals.map((removal) => (
@@ -45,8 +47,16 @@ function RemovalRow({ removal }: { removal: Removal }) {
   return (
     <TableRow highlightId={undefined} className="*:h-10 md:*:h-10">
       <TableCell className="tabular-nums">
-        <time dateTime={new Date(removal.timestamp * 1000).toISOString()}>
-          {formatTimestamp(removal.timestamp, { mode: 'datetime' })}
+        {/* Date over time on phones, so the counts beside it stay in view. */}
+        <time
+          dateTime={new Date(removal.timestamp * 1000).toISOString()}
+          className="flex whitespace-nowrap max-md:flex-col md:gap-1"
+        >
+          <span>
+            {formatTimestamp(removal.timestamp)}
+            <span className="max-md:hidden">,</span>
+          </span>
+          <span>{formatTimestamp(removal.timestamp, { mode: 'time' })}</span>
         </time>
       </TableCell>
       <TableCell align="right" className="font-medium tabular-nums">

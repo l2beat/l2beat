@@ -93,7 +93,8 @@ export function PrivacyApprovedListChart({
   const marked = visibleKeys.includes('entries')
     ? (chartData ?? []).filter((row) => row.removed > 0 || row.unreadable > 0)
     : []
-  const hasUnreadable = chartData?.some((row) => row.unreadable > 0) ?? false
+  const hasRemoved = marked.some((row) => row.removed > 0)
+  const hasUnreadable = marked.some((row) => row.unreadable > 0)
 
   return (
     <ChartContainer
@@ -106,18 +107,22 @@ export function PrivacyApprovedListChart({
       interactiveLegend={interactiveLegend}
       legend
       legendSecondary={
-        <span className="inline-flex items-center gap-x-3 gap-y-1.5 font-medium text-2xs text-primary leading-none max-md:flex-col">
-          <span className="inline-flex items-center gap-1.5">
-            <RemovedMarker />
-            Entries removed in the period
-          </span>
-          {hasUnreadable && (
-            <span className="inline-flex items-center gap-1.5">
-              <UnreadableMarker />
-              List not readable
-            </span>
-          )}
-        </span>
+        hasRemoved || hasUnreadable ? (
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-medium text-2xs text-primary leading-none">
+            {hasRemoved && (
+              <span className="inline-flex items-center gap-1.5">
+                <RemovedMarker />
+                Entries removed
+              </span>
+            )}
+            {hasUnreadable && (
+              <span className="inline-flex items-center gap-1.5">
+                <UnreadableMarker />
+                List not readable
+              </span>
+            )}
+          </div>
+        ) : undefined
       }
     >
       <TimeSeriesChart
