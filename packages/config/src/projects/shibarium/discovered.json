@@ -1,7 +1,7 @@
 {
   "name": "shibarium",
   "timestamp": 1782392290,
-  "configHash": "0x09fde1bf36f952e1f141a2e11ab00b23123ef3104dffe6d1de04f33f316d6e36",
+  "configHash": "0x52eafc58b8097e0917e01e2affe95e86b373ec85e36e7292517ce20b889196be",
   "entries": [
     {
       "name": "ERC1155Predicate",
@@ -1918,7 +1918,7 @@
     "shibarium/WithdrawManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25394788 },
-  "permissionsConfigHash": "0x618739fb1c3011c90224934134a77417981211ffe0e5583f041157b970a3919f",
+  "permissionsConfigHash": "0xedbef922e320b7e8fa6e8994a0891169385a51e1db9384fb3f854e37a7f5c262",
   "permissions": {
     "eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82": {
       "receivedPermissions": [
@@ -2068,7 +2068,7 @@
         {
           "permission": "interact",
           "from": "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB",
-          "description": "update contract addresses in the Registry.",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).",
           "role": ".governance",
           "via": [
             { "address": "eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06" }
@@ -2150,7 +2150,7 @@
         {
           "permission": "interact",
           "from": "eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB",
-          "description": "update contract addresses in the Registry.",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).",
           "role": ".governance"
         }
       ]

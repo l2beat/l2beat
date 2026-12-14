@@ -600,7 +600,7 @@
   },
   "usedTemplates": {},
   "usedBlockNumbers": { "ethereum": 26405737 },
-  "permissionsConfigHash": "0x28a5488bd1b5350e6bc9b64306311fba4e1cd0aa489079544287bac988aa1b89",
+  "permissionsConfigHash": "0xd6b3d6fb10392a35392e5412ce1ef9e03766d06d71c8c616ef86a1d0c760c400",
   "permissions": {
     "eth:0x72164D4448fe6cfA472946feDC71e83b4628B1aF": {
       "receivedPermissions": [
@@ -616,6 +616,7 @@
         {
           "permission": "upgrade",
           "from": "eth:0x4F4495243837681061C4743b74B3eEdf548D56A5",
+          "description": "upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.",
           "role": ".governance"
         }
       ]

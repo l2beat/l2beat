@@ -14,7 +14,7 @@
         {
           "type": "interact",
           "mutates": ["latestVerifier"],
-          "description": "register new verifier versions."
+          "description": "set or replace the verifier of any version."
         }
       ]
     },

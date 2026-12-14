@@ -20,10 +20,16 @@
       },
       "fields": {
         "governance": {
-          "permissions": [{ "type": "upgrade" }]
+          "permissions": [
+            {
+              "type": "upgrade",
+              "description": "upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance."
+            }
+          ]
         }
       }
     },
+    // AxelarServiceGovernance executes proposals approved by Axelar's validator-governed chain.
     "eth:0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525": {
       "canActIndependently": true
     },

@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x22af3ca3907c508977591fa584f01ea8ae0f9308
+Generated with discovered.json: 0xdb81dafc1683009000a621ce83becfd9d2ab8a6f
 
-# Diff at Mon, 14 Dec 2026 18:06:31 GMT:
+# Diff at Mon, 14 Dec 2026 22:50:39 GMT:
 
 - id: 25283c80
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -163,7 +163,7 @@ discovery. Values are for block 1796304023 (main branch discovery), not current.
       values.$bytecodeAddresses:
 +        []
       directlyReceivedPermissions.0:
-+        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update contract addresses in the Registry.","role":".governance"}
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).","role":".governance"}
     }
 ```
 
@@ -289,7 +289,7 @@ discovery. Values are for block 1796304023 (main branch discovery), not current.
       values.$safeGuard:
 +        "eth:0x0000000000000000000000000000000000000000"
       receivedPermissions.4:
-+        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update contract addresses in the Registry.","role":".governance","via":[{"address":"eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48"},{"address":"eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf"}]}
++        {"permission":"interact","from":"eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).","role":".governance","via":[{"address":"eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48"},{"address":"eth:0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf"}]}
     }
 ```
 

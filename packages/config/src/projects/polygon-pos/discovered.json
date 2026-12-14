@@ -5774,7 +5774,7 @@
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
   "usedBlockNumbers": { "ethereum": 26549874 },
-  "permissionsConfigHash": "0x6f7284f65ef7aa1d1acd8caab453f58ab8532f2c19f9713c5d28b760a5de784b",
+  "permissionsConfigHash": "0xce8b3b8bda03e2655c42e3848b50915b1ac1cf6f67085665e49051ff20086ae6",
   "permissions": {
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [
@@ -5817,7 +5817,7 @@
         {
           "permission": "interact",
           "from": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
-          "description": "update contract addresses in the Registry.",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).",
           "role": ".governance"
         },
         {
@@ -6018,7 +6018,7 @@
         {
           "permission": "interact",
           "from": "eth:0x33a02E6cC863D393d6Bf231B697b82F6e499cA71",
-          "description": "update contract addresses in the Registry.",
+          "description": "update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager).",
           "role": ".governance",
           "via": [
             { "address": "eth:0x6e7a5820baD6cebA8Ef5ea69c0C92EbbDAc9CE48" },

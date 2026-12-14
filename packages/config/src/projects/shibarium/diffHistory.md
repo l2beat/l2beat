@@ -1,6 +1,6 @@
-Generated with discovered.json: 0xc4e4f8205a7edf22286bbcacaee668847cc71bfa
+Generated with discovered.json: 0x46d1738103d0d04bc7e153857cc3c35dda83ff87
 
-# Diff at Mon, 14 Dec 2026 18:06:32 GMT:
+# Diff at Mon, 14 Dec 2026 22:51:00 GMT:
 
 - id: 5d328012
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -157,7 +157,7 @@ discovery. Values are for block 1782392290 (main branch discovery), not current.
     EOA (eth:0xBab4F3e701F6d2e009Af3C7f1eF2e7dD68225E96) {
     +++ description: None
       receivedPermissions.13:
-+        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update contract addresses in the Registry.","role":".governance","via":[{"address":"eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06"}]}
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance","via":[{"address":"eth:0xC476E20c2F7FA3B35aC242aBE71B59e902242f06"}]}
     }
 ```
 
@@ -175,7 +175,7 @@ discovery. Values are for block 1782392290 (main branch discovery), not current.
       values.$bytecodeAddresses:
 +        []
       directlyReceivedPermissions.1:
-+        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update contract addresses in the Registry.","role":".governance"}
++        {"permission":"interact","from":"eth:0xF486e3B6A432Bdd6EDaAe85a565CD7682A7862BB","description":"update any address in the Registry's contract map, add or remove exit predicates, and map tokens (a registered predicate can move tokens out of the DepositManager, and the registered slashing manager can move staked tokens out of the StakeManager).","role":".governance"}
     }
 ```
 

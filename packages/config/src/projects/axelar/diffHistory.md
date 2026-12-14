@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x2386a65189085399768fbcd9e6c561762c4b7e22
+Generated with discovered.json: 0x778176d29341a8e95a97ad321bc536c7d2d65966
 
-# Diff at Mon, 14 Dec 2026 18:06:31 GMT:
+# Diff at Mon, 14 Dec 2026 22:50:38 GMT:
 
 - id: d5645e3d
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -49,7 +49,7 @@ discovery. Values are for block 1794569221 (main branch discovery), not current.
       values.$bytecodeAddresses:
 +        ["eth:0x4F4495243837681061C4743b74B3eEdf548D56A5"]
       receivedPermissions:
-+        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","role":".governance"}]
++        [{"permission":"upgrade","from":"eth:0x4F4495243837681061C4743b74B3eEdf548D56A5","description":"upgrade the Gateway via a 3-day timelock (minimumTimeLockDelay = 259200) or immediately via executeOperatorProposal by the operator EOA once approved by Axelar governance.","role":".governance"}]
     }
 ```
 
