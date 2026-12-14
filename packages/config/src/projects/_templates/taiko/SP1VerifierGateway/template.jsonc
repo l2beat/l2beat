@@ -3,7 +3,7 @@
   "displayName": "SP1VerifierGateway",
   "description": "Entry contract to verify batches using SP1.",
   "ignoreMethods": ["proxiableUUID"],
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "sp1RemoteVerifier": { "kind": "fixed", "selectorPinned": false }
   },

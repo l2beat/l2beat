@@ -3,5 +3,5 @@
   "displayName": "DecryptionAggregatorVerifier",
   "category": "core",
   "description": "Immutable generated Honk verifier for the BFV threshold-decryption aggregation circuit.",
-  "retirement": { "kind": "immediate" }
+  "retirement": { "kind": "protocol" }
 }

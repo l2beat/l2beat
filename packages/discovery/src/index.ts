@@ -130,7 +130,6 @@ export type {
   ReceivedPermission,
   ReplacementStep,
   ResolvedPermissionPath,
-  SettlementConstraint,
 } from './discovery/output/types'
 export {
   parsePastUpgrades,

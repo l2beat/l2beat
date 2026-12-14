@@ -752,8 +752,9 @@
         {
           "type": "object",
           "properties": {
-            "kind": { "const": "immediate" },
-            "reason": { "type": "string" }
+            "kind": { "const": "protocol" },
+            "reason": { "type": "string" },
+            "standalone": { "type": "boolean" }
           },
           "additionalProperties": false,
           "required": ["kind"]
@@ -761,19 +762,7 @@
         {
           "type": "object",
           "properties": {
-            "kind": { "const": "settle" },
-            "reason": { "type": "string" },
-            "bound": { "type": "string" },
-            "trigger": { "type": "string" },
-            "standalone": { "type": "boolean" }
-          },
-          "additionalProperties": false,
-          "required": ["kind", "reason", "bound", "trigger"]
-        },
-        {
-          "type": "object",
-          "properties": {
-            "kind": { "const": "migrate" },
+            "kind": { "const": "user" },
             "reason": { "type": "string" }
           },
           "additionalProperties": false,

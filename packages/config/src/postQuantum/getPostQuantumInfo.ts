@@ -270,9 +270,6 @@ function classifyNonActorContract(
       ...(step.operation !== 'upgrade' ? { field: step.field } : {}),
       actors: (step.actors ?? []).map(resolveName),
     }))
-    const settlements = (mutability.settlements ?? []).map((s) =>
-      s.trigger ? `${s.bound} (${s.trigger})` : s.bound,
-    )
     return {
       address: entry.address,
       name,
@@ -280,7 +277,6 @@ function classifyNonActorContract(
       kind: 'protocolUpgrade',
       mutability: 'replaceable',
       replacedVia,
-      ...(settlements.length > 0 ? { settlements } : {}),
     }
   }
 

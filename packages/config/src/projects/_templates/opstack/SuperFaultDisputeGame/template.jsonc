@@ -4,9 +4,7 @@
   "critical": true,
   "description": "Logic of the permissionless dispute game introduced in Upgrade 20. It proves a super root, a state commitment addressed by an L2 timestamp rather than by a block number. The format carries per-chain roots for a future interop set; today each game commits only to its own chain. When a state root is proposed, a game contract is cloned from this implementation; anyone posting the bond can challenge it.",
   "retirement": {
-    "kind": "settle",
-    "bound": "dispute game duration",
-    "trigger": "game resolution",
+    "kind": "protocol",
     "reason": "In-flight super fault dispute games settle on their deployment-time implementation."
   },
   // Clones-with-immutable-args: these read the clone's appended args, so they

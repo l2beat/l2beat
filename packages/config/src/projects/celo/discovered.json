@@ -3664,7 +3664,7 @@
     "tokens/CELO": "0x84d206c43cf8dcc115f08a2a0487ec907ecbc3908440fbfb8e57ee0601bb3c82"
   },
   "usedBlockNumbers": { "celo": 83714238, "ethereum": 26492635 },
-  "permissionsConfigHash": "0x99612b688f38ca9ec95c13734b5d6c76063bbc4188abc0990e3fa6dd288162f8",
+  "permissionsConfigHash": "0xc1b88628a22b725f73be4c9e4dfd34dfe6346ca704b7c5df3d16bf32c26fef10",
   "modelledAgainst": {
     "shared-eigenda": "0x745ea9f16309b3ac83c9d38f6357d89ec23a721f6361d683f9cb0d773d578e46",
     "shared-eigenlayer": "0x03df32b4b0ff4a90218e3f1a1b39f1ab998bf5a0894d49321d7dc2947ff68808",
@@ -6250,9 +6250,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4092A77bAF58fef0309452cEaCb09221e556E112"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x178eeeA9E0928dA2153A1d7951FBe30CF8371b8A": {
@@ -6279,10 +6276,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4092A77bAF58fef0309452cEaCb09221e556E112"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" },
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x218B5eC7482e072F6D47feb0463B3297eFb4bA56": {
@@ -6480,9 +6473,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4092A77bAF58fef0309452cEaCb09221e556E112"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x6f0E4f1EB98A52EfaCF7BE11d48B9d9d6510A906": {
@@ -6749,9 +6739,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4092A77bAF58fef0309452cEaCb09221e556E112"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0xaCB55C530Acdb2849e6d4f36992Cd8c9D50ED8F7": {

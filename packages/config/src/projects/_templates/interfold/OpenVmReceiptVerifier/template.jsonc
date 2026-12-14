@@ -3,7 +3,7 @@
   "displayName": "OpenVmReceiptVerifier",
   "category": "core",
   "description": "Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.",
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "verifier": "fixed"
   },

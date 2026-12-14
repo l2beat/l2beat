@@ -258,7 +258,6 @@ function toProtocolUpgradeGroup(
       label: string
       contracts: string[]
       actors: Set<string>
-      settlements: Set<string>
     }
   >()
   for (const c of ofKind) {
@@ -279,7 +278,6 @@ function toProtocolUpgradeGroup(
           label,
           contracts: [],
           actors: new Set(),
-          settlements: new Set(),
         }
         groups.set(key, entry)
       }
@@ -287,7 +285,6 @@ function toProtocolUpgradeGroup(
         entry.contracts.push(c.name)
       }
       for (const actor of via?.actors ?? []) entry.actors.add(actor)
-      for (const s of c.settlements ?? []) entry.settlements.add(s)
     }
   }
 
@@ -302,12 +299,8 @@ function toProtocolUpgradeGroup(
         : g.contracts.join(', ')
     const actorList = [...g.actors].slice(0, 2)
     const actorPart = actorList.length > 0 ? ` via ${actorList.join(', ')}` : ''
-    const settlePart =
-      g.settlements.size > 0
-        ? ` (settle: ${[...g.settlements].join(', ')})`
-        : ''
     const targetPart = g.label === targetSummary ? '' : ` (${targetSummary})`
-    return `${g.label}${targetPart}${actorPart}${settlePart}`
+    return `${g.label}${targetPart}${actorPart}`
   })
 
   return {

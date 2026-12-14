@@ -992,9 +992,9 @@
     "shared-zk-stack/ValidatorTimelock": "0xc605499cf1c033abb2a1ee7a146ab364bfcbc9722b13bea57f2def8905bb409f"
   },
   "usedBlockNumbers": { "ethereum": 26334852 },
-  "permissionsConfigHash": "0xc1b71ed69aa10968f8ba49ad9e3889488b09053c7f97716eb2596cd5a3bc85f1",
+  "permissionsConfigHash": "0xd51ab2543a21b9951764d2706439bd0d4dcbbd88787cec947c01d47229e4362c",
   "modelledAgainst": {
-    "shared-zk-stack": "0xa893798b189766f02cea0d9462c3807e243800e454b8eff7fcf35ae70743f8c9"
+    "shared-zk-stack": "0x12ffc8b07fcdda9e18ec3a94456f0453ee8716471343bfcd25d3cbc8e4a87fab"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {

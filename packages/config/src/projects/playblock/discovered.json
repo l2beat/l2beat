@@ -1487,7 +1487,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "nova": 85261407 },
-  "permissionsConfigHash": "0x5fe16518beda0d6f73005e8681c43d162a29580ed901cdfdd0fa7c36058f7ff8",
+  "permissionsConfigHash": "0x5b8d6ef6e6c66c8565737564f03709aceb4b238eeaeead1196f99c56094de53d",
   "permissions": {
     "arb-nova:0x04b47Ba4A06bc88279BaCd4af2185090e2FF3F57": {
       "receivedPermissions": [

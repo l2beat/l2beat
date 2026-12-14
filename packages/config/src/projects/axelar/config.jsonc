@@ -32,7 +32,7 @@
     },
     "eth:0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0": {
       "retirement": {
-        "kind": "immediate",
+        "kind": "protocol",
         "reason": "Signature verification module storing only weighted validator epoch hashes, with no user funds or persistent user state."
       },
       "ignoreMethods": ["hashForEpoch"],

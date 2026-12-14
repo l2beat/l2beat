@@ -83,7 +83,7 @@
     },
     "eth:0xA6a02d654c9a941EB95e8A925655903aD77BBe6B": {
       "description": "Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.",
-      "retirement": { "kind": "immediate" },
+      "retirement": { "kind": "protocol" },
       "fields": {
         "signers": {
           "severity": "HIGH",
@@ -132,7 +132,7 @@
     "eth:0xf95f0359704A66DB38d159e5A99721F069f30D9c": {
       "description": "Liquidity reserve of the Butter Bridge, running unverified code.",
       "retirement": {
-        "kind": "migrate",
+        "kind": "user",
         "reason": "Immutable liquidity reserve contract holding bridged user funds."
       },
       "fields": {
@@ -238,7 +238,7 @@
     },
     "base:0xC1eFc08ab7481a9303D1670e8f955ABb38Cd69D4": {
       "description": "Verifier of inbound Butter Bridge messages from the MAP relay chain, running unverified code. Its getters name a signer set and a quorum.",
-      "retirement": { "kind": "immediate" },
+      "retirement": { "kind": "protocol" },
       "fields": {
         "signers": {
           "severity": "HIGH",
@@ -287,7 +287,7 @@
     "base:0xf95f0359704A66DB38d159e5A99721F069f30D9c": {
       "description": "Liquidity reserve of the Butter Bridge, running unverified code.",
       "retirement": {
-        "kind": "migrate",
+        "kind": "user",
         "reason": "Immutable liquidity reserve contract holding bridged user funds."
       },
       "fields": {

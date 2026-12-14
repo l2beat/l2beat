@@ -188,29 +188,23 @@ function formatProvenance(contract: ProjectPostQuantumContract): string {
   }
   if (contract.kind === 'protocolUpgrade') {
     const vias = contract.replacedVia ?? []
-    const mechanisms =
-      vias.length > 0
-        ? vias
-            .slice(0, 3)
-            .map((via) => {
-              const step = via.field
-                ? `Replaced via ${via.parentName}.${via.field}`
-                : `Upgraded via ${via.parentName}`
-              const actors =
-                via.actors.length > 0
-                  ? ` (${via.actors.slice(0, 2).join(', ')})`
-                  : ''
-              return `${step}${actors}`
-            })
-            .join(', ') + (vias.length > 3 ? ` +${vias.length - 3} more` : '')
-        : contract.mutability === 'replaceable'
-          ? 'Protocol cutover'
-          : 'Upgradeable'
-    const settle =
-      contract.settlements && contract.settlements.length > 0
-        ? `, settle: ${contract.settlements.join(', ')}`
-        : ''
-    return `${mechanisms}${settle}`
+    return vias.length > 0
+      ? vias
+          .slice(0, 3)
+          .map((via) => {
+            const step = via.field
+              ? `Replaced via ${via.parentName}.${via.field}`
+              : `Upgraded via ${via.parentName}`
+            const actors =
+              via.actors.length > 0
+                ? ` (${via.actors.slice(0, 2).join(', ')})`
+                : ''
+            return `${step}${actors}`
+          })
+          .join(', ') + (vias.length > 3 ? ` +${vias.length - 3} more` : '')
+      : contract.mutability === 'replaceable'
+        ? 'Protocol cutover'
+        : 'Upgradeable'
   }
   const reasons = contract.unknownReasons ?? []
   return reasons.length > 0

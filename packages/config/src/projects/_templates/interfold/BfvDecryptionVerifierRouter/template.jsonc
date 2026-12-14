@@ -3,7 +3,7 @@
   "displayName": "BfvDecryptionVerifierRouter",
   "category": "core",
   "description": "Immutable router for BFV threshold-decryption proofs. It forwards each proof to the per-committee-size BfvDecryptionVerifier whose public-input length and circuit verification-key hashes match, so committees of every supported size share one verifier entry point.",
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "routes": "fixed",
     "routeAt": "fixed"

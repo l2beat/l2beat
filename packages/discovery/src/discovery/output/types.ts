@@ -73,17 +73,11 @@ export type MutabilityReason =
   | { kind: 'proxyShellPrecompile' }
   | { kind: 'missingMutabilityAnalysis' }
 
-export interface SettlementConstraint {
-  bound: string
-  trigger?: string
-}
-
 export interface ContractMutabilityOutput {
   verdict: MutabilityVerdict
   actors?: ChainSpecificAddress[]
   replacedVia?: ReplacementStep[]
   blockedBy?: ChainSpecificAddress[]
-  settlements?: SettlementConstraint[]
   reasons?: MutabilityReason[]
 }
 

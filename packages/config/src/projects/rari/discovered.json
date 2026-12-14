@@ -2241,7 +2241,7 @@
     "succinct/SP1Blobstream": "0x3660212a9fcb00242154458e4a67cfeada6645ad8cefe00e557c1f624ac8ec71"
   },
   "usedBlockNumbers": { "arbitrum": 478620683 },
-  "permissionsConfigHash": "0xf431357a3ef6db0d881f3d312314d1e665300f5b6dac5f96360018bcb3024c39",
+  "permissionsConfigHash": "0x367254018830be032e5670bc5029d57eb00dbcb52ad0ee7d58380944c3c8a525",
   "modelledAgainst": {
     "shared-sp1": "0x30b15b1c4bb159dfc26dc850f2832b2dff4398f1b3541f9d16059c52e1f6ea84"
   },

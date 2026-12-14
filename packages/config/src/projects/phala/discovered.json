@@ -2231,7 +2231,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26501028 },
-  "permissionsConfigHash": "0x0e54642e6e62977743d020f616da843883c35f7463f34a57d1f8d6a622416b91",
+  "permissionsConfigHash": "0xdbd784e8fd59b30d9ef93f4f281b5f0565fccc6b4dbdb7db0fc6f0b3aa6af70c",
   "permissions": {
     "eth:0x198A8e0c220f29d8aF956e4c8A9E8b552096Ab2E": {
       "directlyReceivedPermissions": [
@@ -2453,9 +2453,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" }
       ]
     },
     "eth:0x2157F4d5934c4b12193C4983E99b9D6418798a2E": {
@@ -2525,9 +2522,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x4a4962275DF8C60a80d3a25faEc5AA7De116A746"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0xeBf5859b7646ca9cf8A981613569bF28394F2571": {

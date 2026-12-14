@@ -2583,7 +2583,7 @@
     "opstack/Layer2/L2StandardBridge": "0x424b2343f5b2cefc1794c1fb948f48409ba0376f49d8694d66914f6127164b5b"
   },
   "usedBlockNumbers": { "ethereum": 24183445, "metis": 21929673 },
-  "permissionsConfigHash": "0x6c39f115f7c97f889db5a6f6a6e7dbe56637d95c02a50fec6514385598a50e78",
+  "permissionsConfigHash": "0x5379dbda74597f847d7b5bd2c455d28d6e301d75254d18642f75232a31b4ce41",
   "permissions": {
     "eth:0x48fE1f85ff8Ad9D088863A42Af54d06a1328cF21": {
       "receivedPermissions": [
@@ -2787,9 +2787,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b": {
@@ -2853,10 +2850,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" },
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x7f6B0b7589febc40419a8646EFf9801b87397063": {
@@ -2951,9 +2944,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xbf1752DE62d825aF0634F514226F881a449874b6"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0xAd07701EE9348d2B9e7De061883C10574c543279": {

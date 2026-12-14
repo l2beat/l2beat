@@ -1878,9 +1878,9 @@
     "zkmoney/ZkMoneyPortal": "0x4849cf15f068d591a1aa63a22d45dab667cc83726b39e596ca465b8c122c6383"
   },
   "usedBlockNumbers": { "ethereum": 26405656 },
-  "permissionsConfigHash": "0xc04afe9d99b50e06badaf0fd8a308163f84f475db8ce144139fe509ac72422ba",
+  "permissionsConfigHash": "0x69dbb4261e749b29ef84cc312b178563e873baa8e8ac724a5fe3e8159d45bfa6",
   "modelledAgainst": {
-    "shared-aztec": "0xd231df1a5b217862ff22df549c02ce5dd32aff3b92fad891264f2e403baa88f1"
+    "shared-aztec": "0x0e420c3b8e39f6d1a37ced45cb92778a184848cb55388ee548037e5d6bc6bae0"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {

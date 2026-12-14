@@ -7044,7 +7044,7 @@
     "polygon-cdk/MigrationManager": "0xf0db03721cc15af078d6a93a1b8d8f8e438c2611fdb2fb5c22d599e6c939a384"
   },
   "usedBlockNumbers": { "ethereum": 26549863, "katana": 49561080 },
-  "permissionsConfigHash": "0x7035948cf1084c70718d3ef5538a33ea435030261d0e313d8c26b21723cdb3e6",
+  "permissionsConfigHash": "0xc669115e860154873162af74189e783b3af58420cb04fef94e668fc91a6a0973",
   "modelledAgainst": {
     "shared-polygon-cdk": "0x3f574baeece62aa402403f219599b7347af9113dcbfde25816c91e92f4b60225"
   },
@@ -8206,9 +8206,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" }
       ]
     },
     "eth:0x2008A6Ba8CAF85AaFAe7880664Dfe681D533ac2E": {
@@ -8440,9 +8437,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xd0673F989bc3BA9314d0AAF28BfC84e99B7898CC"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0xf4F2f5F6bAdBE05433C4604320ecC56BbECBC04E": {

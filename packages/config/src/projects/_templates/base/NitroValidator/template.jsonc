@@ -3,7 +3,7 @@
   "displayName": "NitroValidator",
   "critical": true,
   "description": "Onchain validator of AWS Nitro Enclave attestation documents.",
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "certManager": "fixed",
     "p384Verifier": "fixed"

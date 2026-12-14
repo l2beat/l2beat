@@ -3,10 +3,8 @@
   // HyperliquidBridge
   "description": "Single contract containing the logic for the Hyperliquid bridge. It manages deposits, withdrawals, the hot and cold validator sets, as well as the lockers, finalizers, and all the permissioned functions. The current locker threshold is {{lockerThreshold}} and the minimum validator threshold is 2/3*{{totalValidatorPower}}.",
   "retirement": {
-    "kind": "settle",
+    "kind": "protocol",
     "standalone": true,
-    "bound": "200s dispute period",
-    "trigger": "2/3 hot validators sweep USDC via batchedRequestWithdrawals and batchedFinalizeWithdrawals, lockers pause via voteEmergencyLock",
     "reason": "Immutable validator-custodied USDC escrow. Two-thirds of hot validator power can unilaterally withdraw all USDC to a new bridge contract after the 200-second dispute period, and lockers can pause the old bridge."
   },
   "ignoreRelatives": ["usdcToken"],

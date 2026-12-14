@@ -3,7 +3,7 @@
   "critical": true,
   "description": "Collects one signed slashing ballot from the designated proposer in each slot. After the execution delay, anyone can tally the ballots per validator and penalty level, deploy the resulting payload, and ask the Slasher to execute it before the round expires.",
   "retirement": {
-    "kind": "migrate",
+    "kind": "user",
     "reason": "Immutable Aztec slashing proposer contract verifying validator ECDSA ballots."
   },
   "ignoreMethods": ["getRound"],

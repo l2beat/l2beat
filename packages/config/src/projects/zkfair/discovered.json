@@ -1200,7 +1200,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 26174823 },
-  "permissionsConfigHash": "0xfd8170a03ab35e3aac5f1b30ea9c0fef7eee3e9139ec630500cbecf200bc3d22",
+  "permissionsConfigHash": "0x33ea4dd67a3738f88af212a772e293f7a97a09342976530eb66708e7c7b652db",
   "permissions": {
     "eth:0x52882c7564fAca480549145fAc4d0b09eD0D9c17": {
       "directlyReceivedPermissions": [

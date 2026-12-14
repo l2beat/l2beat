@@ -44,21 +44,13 @@ import { getContractMutability } from './mutability'
 const addr = (hex: string, chain = 'eth') =>
   ChainSpecificAddress.from(chain, hex)
 
-const RETIRE_MIGRATE: RetirementScope = {
-  kind: 'migrate',
+const RETIRE_USER: RetirementScope = {
+  kind: 'user',
   reason: 'Holds user custody',
 }
-const RETIRE_SETTLE: RetirementScope = {
-  kind: 'settle',
+const RETIRE_PROTOCOL: RetirementScope = {
+  kind: 'protocol',
   reason: 'Existing games resolve on their own',
-  bound: 'max game clock duration',
-  trigger: 'game resolution',
-}
-const RETIRE_SETTLE_B: RetirementScope = {
-  kind: 'settle',
-  reason: 'Oracle proposals hold bonds',
-  bound: 'challengePeriod',
-  trigger: 'proposal finalization',
 }
 
 function makeContract(
@@ -300,7 +292,7 @@ describe(getContractMutability.name, () => {
             }),
           ],
         ]),
-        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_MIGRATE)]]),
+        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: C,
         expectedVerdict: 'immutable',
         check: (res) => {
@@ -348,7 +340,7 @@ describe(getContractMutability.name, () => {
         expectedVerdict: 'replaceable',
       },
       {
-        name: 'Preserves all independent settlement constraints along fixed chains',
+        name: 'Propagates replaceability through fixed chains of protocol-retirable contracts',
         entries: [
           makeContract(A, 'DisputeGameFactory', { gameImpls: [B.toString()] }),
           makeContract(B, 'FaultDisputeGame', { oracle: C.toString() }),
@@ -361,17 +353,11 @@ describe(getContractMutability.name, () => {
         },
         perms: new Map([[B.toLowerCase(), makePerm({ oracle: 'fixed' })]]),
         colors: new Map([
-          [B.toLowerCase(), makeColor(RETIRE_SETTLE)],
-          [C.toLowerCase(), makeColor(RETIRE_SETTLE_B)],
+          [B.toLowerCase(), makeColor(RETIRE_PROTOCOL)],
+          [C.toLowerCase(), makeColor(RETIRE_PROTOCOL)],
         ]),
         target: C,
         expectedVerdict: 'replaceable',
-        check: (res) => {
-          expect(res.get(C)?.settlements).toEqual([
-            { bound: 'challengePeriod', trigger: 'proposal finalization' },
-            { bound: 'max game clock duration', trigger: 'game resolution' },
-          ])
-        },
       },
       {
         name: 'Untyped reference vetoes Pass 2 replaceability (no false green)',
@@ -437,7 +423,7 @@ describe(getContractMutability.name, () => {
           [A]: { generalUpgrade: { status: 'dead' } },
           [B]: { generalUpgrade: { status: 'dead' } },
         },
-        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_MIGRATE)]]),
+        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: B,
         expectedVerdict: 'unknown',
         check: (res) => {
@@ -464,7 +450,7 @@ describe(getContractMutability.name, () => {
           [A.toLowerCase(), makePerm({ helper: 'fixed' })],
           [B.toLowerCase(), makePerm({ verifier: 'fixed' })],
         ]),
-        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_MIGRATE)]]),
+        colors: new Map([[A.toLowerCase(), makeColor(RETIRE_USER)]]),
         target: C,
         expectedVerdict: 'unknown',
       },
@@ -986,18 +972,16 @@ describe('Clingo authority & mutability integration', () => {
     }
   }).timeout(15_000)
 
-  it('admits standalone settle contracts when unreferenced and coverage is complete, while staying fail-closed on immutable callers, bytecode literals, or errored fields', () => {
+  it('admits standalone protocol-retirable contracts when unreferenced and coverage is complete, while staying fail-closed on immutable callers, bytecode literals, or errored fields', () => {
     const bridge = addr('0xf001')
     const caller = addr('0xf002')
-    const settleStandalone = {
-      kind: 'settle' as const,
+    const protocolStandalone = {
+      kind: 'protocol' as const,
       standalone: true,
-      bound: '200s dispute period',
-      trigger: 'validators sweep funds and pause bridge',
       reason: 'Validator-custodied escrow with sweep and pause.',
     }
 
-    // 1. Standalone with clean coverage -> replaceable with settlements
+    // 1. Standalone with clean coverage -> replaceable
     const cleanRes = getContractMutability(
       [makeContract(bridge, 'Bridge', { $bytecodeAddresses: [] })],
       {
@@ -1005,21 +989,15 @@ describe('Clingo authority & mutability integration', () => {
         authorityFresh: true,
         permissionsByAddress: new Map(),
         colorByAddress: new Map([
-          [bridge.toLowerCase(), makeColor(settleStandalone)],
+          [bridge.toLowerCase(), makeColor(protocolStandalone)],
         ]),
       },
     )
     expect(cleanRes.get(bridge)).toEqual({
       verdict: 'replaceable',
-      settlements: [
-        {
-          bound: '200s dispute period',
-          trigger: 'validators sweep funds and pause bridge',
-        },
-      ],
     })
 
-    // 2. Standalone with an immutable migrate caller -> still immutable (no false green)
+    // 2. Standalone with an immutable user-retirement caller -> still immutable (no false green)
     const blockedRes = getContractMutability(
       [
         makeContract(bridge, 'Bridge', { $bytecodeAddresses: [] }),
@@ -1038,10 +1016,10 @@ describe('Clingo authority & mutability integration', () => {
           [caller.toLowerCase(), makePerm({ bridge: 'fixed' })],
         ]),
         colorByAddress: new Map([
-          [bridge.toLowerCase(), makeColor(settleStandalone)],
+          [bridge.toLowerCase(), makeColor(protocolStandalone)],
           [
             caller.toLowerCase(),
-            makeColor({ kind: 'migrate', reason: 'Immutable root.' }),
+            makeColor({ kind: 'user', reason: 'Immutable root.' }),
           ],
         ]),
       },
@@ -1064,7 +1042,7 @@ describe('Clingo authority & mutability integration', () => {
         authorityFresh: true,
         permissionsByAddress: new Map(),
         colorByAddress: new Map([
-          [bridge.toLowerCase(), makeColor(settleStandalone)],
+          [bridge.toLowerCase(), makeColor(protocolStandalone)],
         ]),
       },
     )
@@ -1085,7 +1063,7 @@ describe('Clingo authority & mutability integration', () => {
         authorityFresh: true,
         permissionsByAddress: new Map(),
         colorByAddress: new Map([
-          [bridge.toLowerCase(), makeColor(settleStandalone)],
+          [bridge.toLowerCase(), makeColor(protocolStandalone)],
         ]),
       },
     )

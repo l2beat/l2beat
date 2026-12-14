@@ -8039,7 +8039,7 @@
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
   "usedBlockNumbers": { "ethereum": 26600918, "scroll": 36546452 },
-  "permissionsConfigHash": "0x8099cae1ee916ab5dbd655feb3dd5e0666e9eb7905f7882a1cce075e336ccf5c",
+  "permissionsConfigHash": "0x0024260ed9e6a9977724982597c8aeff7bbeb3ca5f75dcce4e7b88237200ff3f",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [

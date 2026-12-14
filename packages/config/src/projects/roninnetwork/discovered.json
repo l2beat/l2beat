@@ -4724,7 +4724,7 @@
     "taiko/RiscZeroGroth16VerifierLegacy": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 26478281 },
-  "permissionsConfigHash": "0xd106de40d1d40b1f5076786d1d1c7b5572eddcfd86556b46f8f2c65500cc9d84",
+  "permissionsConfigHash": "0x42e1498f75af1734ae8926ef0bc711c0105e5e9d2029fbbd7b53e1f36a0ffcdc",
   "permissions": {
     "eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711": {
       "directlyReceivedPermissions": [
@@ -5100,9 +5100,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" }
       ]
     },
     "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698": {
@@ -5140,9 +5137,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x2Cf3CFb17774Ce0CFa34bB3f3761904e7fc3FaDB": {
@@ -5383,9 +5377,6 @@
           "operation": "upgrade",
           "actors": ["eth:0xE9Ad9723C24d946958f9FD3Bc861BbF983525607"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0xf70aBAb028Eb6F4100A24B203E113D94E87DE93C": {

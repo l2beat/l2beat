@@ -3,7 +3,7 @@
   "description": "Part of CCTP",
   "category": "non-critical",
   "retirement": {
-    "kind": "migrate",
+    "kind": "user",
     "reason": "Immutable CCTP v1 message transmitter verifying ECDSA attester signatures."
   },
   "ignoreInWatchMode": ["nextAvailableNonce"],

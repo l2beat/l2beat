@@ -52,18 +52,12 @@ export const CriticalFlag = v.union([v.literal(true), CriticalWindow])
 export type RetirementScope = v.infer<typeof RetirementScope>
 export const RetirementScope = v.union([
   v.strictObject({
-    kind: v.literal('immediate'),
+    kind: v.literal('protocol'),
     reason: v.string().optional(),
-  }),
-  v.strictObject({
-    kind: v.literal('settle'),
-    reason: v.string(),
-    bound: v.string(),
-    trigger: v.string(),
     standalone: v.boolean().optional(),
   }),
   v.strictObject({
-    kind: v.literal('migrate'),
+    kind: v.literal('user'),
     reason: v.string(),
   }),
   v.strictObject({

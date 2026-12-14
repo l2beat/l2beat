@@ -5211,7 +5211,7 @@
     "succinct/SP1VerifierGateway": "0x9dd3e588fb5bceb40abbb60a0e68e868c7e81a6959705eb6f5f2c53651d5e85c"
   },
   "usedBlockNumbers": { "base": 53820716, "ethereum": 26354682 },
-  "permissionsConfigHash": "0x3b4a53c657f666d62c5617f27387b489dc944731eae5f29fb7aee4a8b1421c3e",
+  "permissionsConfigHash": "0x57c6e45cf83e56dd79ce61563ced200cb523164d8ea3b17ab39d38160334bbcc",
   "permissions": {
     "base:0x4200000000000000000000000000000000000018": {
       "directlyReceivedPermissions": [
@@ -6012,9 +6012,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "SLOW_FINALIZATION_DELAY", "trigger": "game resolution" }
       ]
     },
     "eth:0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA": {
@@ -6036,9 +6033,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" }
       ]
     },
     "eth:0x20AcF55A3DCfe07fC4cecaCFa1628F788EC8A4Dd": {
@@ -6084,9 +6078,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x608d94945A64503E642E6370Ec598e519a2C1E53": {
@@ -6123,9 +6114,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x7227d8C477CD0A9EC1446A19b1FCf940Ba3Fba17": {
@@ -6213,9 +6201,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "SLOW_FINALIZATION_DELAY", "trigger": "game resolution" }
       ]
     },
     "eth:0xb535ff7F118260a952CE65e7fF41B1743De8EE6c": {
@@ -6231,9 +6216,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c"]
         }
-      ],
-      "settlements": [
-        { "bound": "SLOW_FINALIZATION_DELAY", "trigger": "game resolution" }
       ]
     },
     "eth:0xc3c6dDDAc8829b233Dc6536Ec024775a57b0AF2A": {

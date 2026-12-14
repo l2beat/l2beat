@@ -3,5 +3,5 @@
   "critical": true,
   "category": "shared",
   "description": "Contract that verifies the data availability of ethereum calldata and blobs. Can be used by ZK stack rollups as the L1 part of a DAValidator pair.",
-  "retirement": { "kind": "immediate" }
+  "retirement": { "kind": "protocol" }
 }

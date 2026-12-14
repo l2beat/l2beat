@@ -4,7 +4,7 @@
   "critical": true,
   "category": "core",
   "retirement": {
-    "kind": "migrate",
+    "kind": "user",
     "reason": "Immutable Tornado Cash pool escrowing user cToken deposits."
   },
   "dependencies": {

@@ -2992,7 +2992,7 @@ export interface ProjectPostQuantumContract {
   name: string
   primitives: PostQuantumPrimitive[]
   /** Action-oriented migration bucket derived from discovery mutability:
-   *  - `userMigration`: proven immutable against a migrate root
+   *  - `userMigration`: proven immutable against a user-retirement root
    *  - `protocolUpgrade`: proven upgradeable in place or replaceable via parent
    *  - `signerMigration`: permissioned Safe or direct EOA signer migration
    *  - `unknown`: insufficient provenance or dependency coverage to prove either */
@@ -3003,8 +3003,6 @@ export interface ProjectPostQuantumContract {
   actorType?: 'safe' | 'multisig' | 'eoa'
   /** Upgrade or swap paths proving `protocolUpgrade`. */
   replacedVia?: PostQuantumMechanismRef[]
-  /** Settlement windows that must elapse before retirement completes. */
-  settlements?: string[]
   /** Proven immutable roots blocking replacement for `userMigration`. */
   blockedBy?: string[]
   /** Structured reasons when `kind === 'unknown'`. */

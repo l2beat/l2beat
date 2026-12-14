@@ -1416,7 +1416,7 @@
     "orbitstack/ValidatorUtils": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
   "usedBlockNumbers": { "ethereum": 24281989 },
-  "permissionsConfigHash": "0xee34e595af9a3e63a894145aca7abd6e22a6b7485a6757da483390e44574089d",
+  "permissionsConfigHash": "0x31f708cff72aedb63e2e4f5868c0666ffbb020e4a0be031602cfff1239ec691e",
   "permissions": {
     "eth:0x101d02006885979D2F32284c5847dF8616C24436": {
       "receivedPermissions": [

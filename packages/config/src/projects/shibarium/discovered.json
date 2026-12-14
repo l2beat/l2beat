@@ -1881,7 +1881,7 @@
     "shibarium/WithdrawManager": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
   "usedBlockNumbers": { "ethereum": 25394788 },
-  "permissionsConfigHash": "0x795e61019ba48744169a01a8555833abd02f064ae3468ab3aa234aed79de9c9a",
+  "permissionsConfigHash": "0xa018075429a3b1061f8cecd51ed5a37302de0fa8519f5e166e54ebc966287f18",
   "permissions": {
     "eth:0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82": {
       "receivedPermissions": [

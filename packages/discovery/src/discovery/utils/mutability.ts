@@ -15,7 +15,6 @@ import type {
   EntryParameters,
   MutabilityReason,
   ReplacementStep,
-  SettlementConstraint,
 } from '../output/types'
 import { isDetectedProxyType } from '../proxies/proxyUpgradeAuthority'
 import { toAddressArray } from './extractors'
@@ -169,7 +168,7 @@ function buildContext(
       !isDetectedProxyType(entry.proxyType)
     ) {
       // Cryptographically verified pure/view bytecode with no state-mutating opcodes
-      retirementByKey.set(key, { kind: 'immediate' })
+      retirementByKey.set(key, { kind: 'protocol' })
     } else {
       retirementByKey.set(key, undefined)
     }
@@ -504,7 +503,7 @@ function solvePass1MustBlock(
 
   for (const [key, entry] of contracts) {
     if (
-      retirementByKey.get(key)?.kind === 'migrate' &&
+      retirementByKey.get(key)?.kind === 'user' &&
       generalUpgradeStatus.get(key) === 'dead'
     ) {
       blockedBy.set(key, new Set([entry.address]))
@@ -537,7 +536,6 @@ function solvePass1MustBlock(
 interface ReplaceableState {
   replaceable: Set<string>
   replacedViaByKey: Map<string, ReplacementStep[]>
-  settlementsByKey: Map<string, SettlementConstraint[]>
 }
 
 function solvePass2Replaceable(
@@ -573,7 +571,6 @@ function solvePass2Replaceable(
 
   const replaceable = new Set<string>()
   const replacedViaByKey = new Map<string, ReplacementStep[]>()
-  const settlementsByKey = new Map<string, SettlementConstraint[]>()
   const worklist: string[] = []
 
   // Base case: live-upgradeable contracts seed R
@@ -589,19 +586,14 @@ function solvePass2Replaceable(
     const chainReasons = coverageReasonsByChain.get(chainOf(key)) ?? []
     if (chainReasons.length > 0) return false
     const ret = retirementByKey.get(key)
-    if (
-      ret === undefined ||
-      (ret.kind !== 'immediate' && ret.kind !== 'settle')
-    ) {
+    if (ret?.kind !== 'protocol') {
       return false
     }
     const incoming = inEdges.get(key) ?? []
-    const allowStandalone = ret.kind === 'settle' && ret.standalone === true
+    const allowStandalone = ret.standalone === true
     if (incoming.length === 0 && !allowStandalone) return false
 
     const steps: ReplacementStep[] = []
-    const settlements: SettlementConstraint[] =
-      ret.kind === 'settle' ? [{ bound: ret.bound, trigger: ret.trigger }] : []
 
     for (const edge of incoming) {
       if (edge.kind === 'uncertain_edge') return false
@@ -637,19 +629,11 @@ function solvePass2Replaceable(
             actors: generalUpgradeSummary.get(edge.from)?.actors,
           })
         }
-        const parentSettlements = settlementsByKey.get(edge.from)
-        if (parentSettlements) {
-          settlements.push(...parentSettlements)
-        }
       }
     }
 
     replaceable.add(key)
     replacedViaByKey.set(key, dedupeSteps(steps))
-    const uniqueSettlements = dedupeSettlements(settlements)
-    if (uniqueSettlements.length > 0) {
-      settlementsByKey.set(key, uniqueSettlements)
-    }
     return true
   }
 
@@ -669,21 +653,7 @@ function solvePass2Replaceable(
     }
   }
 
-  return { replaceable, replacedViaByKey, settlementsByKey }
-}
-
-function dedupeSettlements(
-  settlements: SettlementConstraint[],
-): SettlementConstraint[] {
-  const seen = new Set<string>()
-  const result: SettlementConstraint[] = []
-  for (const s of settlements) {
-    const id = `${s.bound}|${s.trigger ?? ''}`
-    if (seen.has(id)) continue
-    seen.add(id)
-    result.push(s)
-  }
-  return result
+  return { replaceable, replacedViaByKey }
 }
 
 function dedupeSteps(steps: ReplacementStep[]): ReplacementStep[] {
@@ -717,8 +687,11 @@ export function getContractMutability(
   const ctx = buildContext(entries, options)
   const edges = classifyEdges(ctx, options)
   const blockedBy = solvePass1MustBlock(ctx, edges)
-  const { replaceable, replacedViaByKey, settlementsByKey } =
-    solvePass2Replaceable(ctx, edges, blockedBy)
+  const { replaceable, replacedViaByKey } = solvePass2Replaceable(
+    ctx,
+    edges,
+    blockedBy,
+  )
 
   const inEdges = new Map<string, ClassifiedEdge[]>()
   for (const edge of edges) {
@@ -753,11 +726,9 @@ export function getContractMutability(
 
     if (replaceable.has(key)) {
       const steps = replacedViaByKey.get(key)
-      const settlements = settlementsByKey.get(key)
       results.set(entry.address, {
         verdict: 'replaceable',
         ...(steps && steps.length > 0 ? { replacedVia: steps } : {}),
-        ...(settlements && settlements.length > 0 ? { settlements } : {}),
       })
       continue
     }

@@ -1769,7 +1769,7 @@
     "opstack/SystemConfig": "0x534cbad0c51bbafe28f1405cd3df299854b9abf992ee04254a7ba483646a50e7"
   },
   "usedBlockNumbers": { "ethereum": 26291399 },
-  "permissionsConfigHash": "0x0cc3661724594cc9580c7e815520a1e9010c0b4550050dc67837a7b45542ebdd",
+  "permissionsConfigHash": "0xc4fc6bc4e117b2578c3d7cf912cf4ffd6d8320510ea43655907bac9bf0523848",
   "permissions": {
     "eth:0x0390F00fD57E771Afa19630B4ad8CE68ddA73506": {
       "directlyReceivedPermissions": [
@@ -2033,9 +2033,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x568440132075d4E1c3E42111EF561636f4956eAd"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x7b806b8A81Ba1D4d2Df62180147e40F32f1eeb49": {

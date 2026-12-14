@@ -234,7 +234,7 @@
     "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": {
       // plonk verifier used by the active v10 ZkEvmVerifierPostFeynman (OpenVM v2.0.0, proof verification path)
       "critical": { "sinceTimestamp": 1790041547 },
-      "retirement": { "kind": "immediate" },
+      "retirement": { "kind": "protocol" },
       "manualSourcePaths": {
         "eth:0x0d2A59fd7060460F07c30C2817b4E79576da01C6": "https://l2beat.com/zk-catalog/openvmprover#verifiers"
       }

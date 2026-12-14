@@ -2,7 +2,7 @@
   "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
   "category": "core",
   "description": "Completes paid name registrations called by registration addresses of allowlisted factories: checks the fee and the minimum deposit, claims the name and writes the user record. It has no owner. The NameRegistry owner allowlists the factories.",
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "NAME_REGISTRY": false
   },

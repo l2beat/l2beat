@@ -4980,7 +4980,7 @@
     "unichain/L1Splitter": "0xc171f8ca7ded1583edc3a75a29a12914a22b690399b62cb108620e69141252ff"
   },
   "usedBlockNumbers": { "ethereum": 26441088, "unichain": 64246266 },
-  "permissionsConfigHash": "0xf504414fdd9b01728067f4b183835a1af7042ad8f9090db48253f137c55c6fdd",
+  "permissionsConfigHash": "0x610bf10d90f7036dba8938972a54b34d51b3b4c3dc7bf735edb7b7cccf875b05",
   "permissions": {
     "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748": {
       "directlyReceivedPermissions": [
@@ -5634,9 +5634,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0": {
@@ -5648,9 +5645,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" }
       ]
     },
     "eth:0x24424336F04440b1c28685a38303aC33C9D14a25": {
@@ -5685,9 +5679,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A": {

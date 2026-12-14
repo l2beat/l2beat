@@ -410,7 +410,7 @@
     "hyperliquid/HyperliquidBridge": "0x6349c4d94e64347ff4aa348ac6cfad812936cdf0f3ba72b0e7f12d0caf1574c3"
   },
   "usedBlockNumbers": { "arbitrum": 492017408, "hyperevm": 42539214 },
-  "permissionsConfigHash": "0x844c733b5697b5917849292ef51485c7a70e3af54b1ecf41c111d4427e5519c1",
+  "permissionsConfigHash": "0xda729e9d4f93c82a7468d53258978b44d498ca61cf95e6c7e15da02f9f570cd7",
   "permissions": {
     "arb1:0x263294039413B96D25E4173a5F7599F8b3801504": {
       "receivedPermissions": [
@@ -569,13 +569,7 @@
   },
   "mutability": {
     "arb1:0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7": {
-      "verdict": "replaceable",
-      "settlements": [
-        {
-          "bound": "200s dispute period",
-          "trigger": "2/3 hot validators sweep USDC via batchedRequestWithdrawals and batchedFinalizeWithdrawals, lockers pause via voteEmergencyLock"
-        }
-      ]
+      "verdict": "replaceable"
     },
     "hyperevm:0x3333333333333333333333333333333333333333": {
       "verdict": "unknown",

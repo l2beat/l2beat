@@ -4,7 +4,7 @@
   "description": "Immutable ENS CCIP-Read resolver used by Cloaked. Every query redirects to a configurable API gateway and accepts the returned ENS record if it is unexpired and signed by the configurable signer. It does not verify that a returned payment address was derived for the named recipient.",
   "category": "core",
   "retirement": {
-    "kind": "migrate",
+    "kind": "user",
     "reason": "Immutable ENS CCIP-Read resolver bound directly by user ENS names."
   },
   "fields": {

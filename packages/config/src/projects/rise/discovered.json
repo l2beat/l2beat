@@ -2059,7 +2059,7 @@
     "succinct/OPSuccinct/OPSuccinctFaultDisputeGame": "0x941ed16f5158ec2fcfd64540f5eff08a11a298d3514f88b190f9902846dbf225"
   },
   "usedBlockNumbers": { "ethereum": 26357021 },
-  "permissionsConfigHash": "0x65cc3dc08173b4f3095b6c562f42c50c18a1bdd4e424c9eaa6e0f3571cbb5bae",
+  "permissionsConfigHash": "0x1a911504034bc2ecac120d0f79148053968c736fcd2db5a175cc2a9b79289f84",
   "modelledAgainst": {
     "shared-eigenda": "0x745ea9f16309b3ac83c9d38f6357d89ec23a721f6361d683f9cb0d773d578e46",
     "shared-eigenlayer": "0x03df32b4b0ff4a90218e3f1a1b39f1ab998bf5a0894d49321d7dc2947ff68808",
@@ -4299,10 +4299,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x9196464e3F828A50233C20732fa6898F4317002c"]
         }
-      ],
-      "settlements": [
-        { "bound": "challengePeriod", "trigger": "proposal finalization" },
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x218B5eC7482e072F6D47feb0463B3297eFb4bA56": {
@@ -4330,9 +4326,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x9196464e3F828A50233C20732fa6898F4317002c"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x338477FfaF63c04AC06048787f910671eC914B34": {
@@ -4477,9 +4470,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x9196464e3F828A50233C20732fa6898F4317002c"]
         }
-      ],
-      "settlements": [
-        { "bound": "maxGameDuration", "trigger": "game resolution" }
       ]
     },
     "eth:0x6A4139810986CF13408330e14C4ac9Daf0511aA3": {
@@ -4637,9 +4627,6 @@
           "operation": "upgrade",
           "actors": ["eth:0x9196464e3F828A50233C20732fa6898F4317002c"]
         }
-      ],
-      "settlements": [
-        { "bound": "dispute game duration", "trigger": "game resolution" }
       ]
     },
     "eth:0xC06Fd4F821eaC1fF1ae8067b36342899b57BAa2d": {

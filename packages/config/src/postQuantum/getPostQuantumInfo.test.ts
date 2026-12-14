@@ -66,12 +66,6 @@ describe(getPostQuantumInfo.name, () => {
               actors: [SAFE],
             },
           ],
-          settlements: [
-            {
-              bound: '7d challenge period',
-              trigger: 'game resolution',
-            },
-          ],
         },
       ],
     ])
@@ -125,7 +119,6 @@ describe(getPostQuantumInfo.name, () => {
             actors: ['GovSafe'],
           },
         ],
-        settlements: ['7d challenge period (game resolution)'],
       },
     ])
   })

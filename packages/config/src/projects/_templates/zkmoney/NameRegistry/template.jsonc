@@ -4,7 +4,7 @@
   "category": "core",
   "description": "Registry of zk.money names. It points to the RegistrationController and the AccountMetadataRegistry, which together decide where payments to a zk.money name resolve to.",
   "retirement": {
-    "kind": "migrate",
+    "kind": "user",
     "reason": "Immutable zk.money name registry holding user name ownership."
   },
   "dependencies": {

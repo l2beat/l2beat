@@ -3,7 +3,7 @@
   "displayName": "OpenVmBfvCiphertextVerifier",
   "category": "core",
   "description": "Ciphertext-output verifier for BFV E3s. It accepts an OpenVM proof for the immutable guest image ID against the E3-specific journal constructed by Interfold.",
-  "retirement": { "kind": "immediate" },
+  "retirement": { "kind": "protocol" },
   "dependencies": {
     "openVmVerifier": "fixed"
   },

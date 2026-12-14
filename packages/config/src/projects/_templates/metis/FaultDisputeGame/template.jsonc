@@ -3,9 +3,7 @@
   "name": "FaultDisputeGame",
   "description": "Contract for handling fault disputes (should games be created). Successfully disputed batches are marked as disputed to the StateCommitmentChain.",
   "retirement": {
-    "kind": "settle",
-    "bound": "dispute game duration",
-    "trigger": "game resolution",
+    "kind": "protocol",
     "reason": "In-flight dispute games run against their deployment-time VM until resolved."
   },
   "dependencies": {
