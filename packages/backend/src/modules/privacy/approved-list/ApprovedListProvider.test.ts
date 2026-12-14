@@ -3,7 +3,6 @@ import type { HttpClient } from '@l2beat/shared'
 import { expect, mockFn, mockObject } from 'earl'
 import { ApprovedListProvider } from './ApprovedListProvider'
 import {
-  type CarFile,
   chunkedCarFile,
   directoryCar,
   rawCarFile,
@@ -11,12 +10,9 @@ import {
 } from './test/car'
 
 const GATEWAYS = ['https://one.example/ipfs/', 'https://two.example/ipfs/']
-describe(ApprovedListProvider.name, () => {
-  let FILE: CarFile
-  before(async () => {
-    FILE = await chunkedCarFile(['[["1",', '"2"]]'])
-  })
+const FILE = chunkedCarFile(['[["1",', '"2"]]'])
 
+describe(ApprovedListProvider.name, () => {
   it('returns the file the first gateway serves', async () => {
     const { provider, fetchRaw } = setup(() => new Response(FILE.car))
 
@@ -43,7 +39,7 @@ describe(ApprovedListProvider.name, () => {
   })
 
   it('does not take a file that is not the one the CID names', async () => {
-    const other = await rawCarFile('[["9"]]')
+    const other = rawCarFile('[["9"]]')
     const { provider, fetchRaw } = setup((url) =>
       url.startsWith(GATEWAYS[0] as string)
         ? new Response(other.car)
@@ -109,7 +105,7 @@ describe(ApprovedListProvider.name, () => {
   })
 
   it('tells a CID that names no file, without asking another gateway', async () => {
-    const directory = await directoryCar()
+    const directory = directoryCar()
     const { provider, fetchRaw } = setup(() => new Response(directory.car))
 
     expect(await provider.fetch(directory.cid)).toEqual('not-a-file')
@@ -119,7 +115,7 @@ describe(ApprovedListProvider.name, () => {
   it('takes a file over the size limit as missing', async () => {
     // Three links to one chunk: a response under the limit for a file over it.
     const maxFileBytes = 2_000
-    const large = await repeatedCarFile('', 'x'.repeat(1_000), 3)
+    const large = repeatedCarFile('', 'x'.repeat(1_000), 3)
     const { provider } = setup(() => new Response(large.car), { maxFileBytes })
 
     expect(large.car.length < maxFileBytes).toEqual(true)
@@ -142,6 +138,13 @@ describe(ApprovedListProvider.name, () => {
 
     expect(await provider.fetch(FILE.cid)).toEqual('missing')
     expect(cancelled).toEqual(2)
+  })
+
+  it('does not ask a gateway for what is not a CID', async () => {
+    const { provider, fetchRaw } = setup(() => new Response(FILE.car))
+
+    expect(await provider.fetch('../../etc/passwd')).toEqual('missing')
+    expect(fetchRaw).not.toHaveBeenCalled()
   })
 })
 

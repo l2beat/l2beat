@@ -1,6 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { HttpClient } from '@l2beat/shared'
-import { readCarFile } from './ipfsCar'
+import { parseCid, readCarFile } from './ipfsCar'
 
 /** Public gateways that serve content as a CAR, tried in this order. */
 export const IPFS_GATEWAYS = [
@@ -63,6 +63,8 @@ export class ApprovedListProvider {
    * as a missing file.
    */
   async fetch(cid: string): Promise<ApprovedListFile> {
+    if (!parseCid(cid)) return 'missing'
+
     let gateways = this.gateways
     for (const delayMs of this.roundDelaysMs) {
       if (delayMs > 0) {
@@ -108,11 +110,7 @@ export class ApprovedListProvider {
         }
         chunks.push(chunk)
       }
-      const file = await readCarFile(
-        Buffer.concat(chunks),
-        cid,
-        this.maxFileBytes,
-      )
+      const file = readCarFile(Buffer.concat(chunks), cid, this.maxFileBytes)
       return file === 'too-large' ? 'missing' : file
     } catch (error) {
       this.logger.info('Gateway did not serve the list', {
