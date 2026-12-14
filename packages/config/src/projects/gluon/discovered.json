@@ -14,6 +14,7 @@
       "sinceTimestamp": 1573695223,
       "sinceBlock": 8929713,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "currentGblockNumber": 46358,
         "currentLogic": "eth:0x2D627FF93d32f5FEBb04d68409A889895B4aef2D",
@@ -37,6 +38,7 @@
       "sinceTimestamp": 1573694818,
       "sinceBlock": 8929683,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "currentLogic": "eth:0x385827aC8d1AC7B2960D4aBc303c843D9f87Bb0C",
         "gluon": "eth:0x75ACe7a086eA0FB1a79e43Cc6331Ad053d8C67cB",
@@ -57,6 +59,11 @@
       "sinceTimestamp": 1609784209,
       "sinceBlock": 11589589,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x657175656E6365696e76616c69642073656e6465",
+          "eth:0x746F55696e7436345F6f75744f66426F756e6473",
+          "eth:0x746f55696e7433325f6F75744F66426f756E6473"
+        ],
         "$immutable": true,
         "abandonPoint": 40320,
         "canSubmit": true,
@@ -93,6 +100,9 @@
       "sinceTimestamp": 1573694866,
       "sinceBlock": 8929689,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x656E6465723B206d757374206265207570677261"
+        ],
         "$immutable": true,
         "currentLogic": "eth:0x385827aC8d1AC7B2960D4aBc303c843D9f87Bb0C",
         "data": "eth:0x0fC25C7931679B838209c484d49Df0Cb9E633C41",
@@ -123,6 +133,7 @@
       "sinceTimestamp": 1598562243,
       "sinceBlock": 10744938,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "currentGblockNumber": 3272,
         "currentLogic": "eth:0xDfBFe895e07e5115773Cb9631CB2148114589caC",
@@ -152,6 +163,10 @@
       "sinceTimestamp": 1573694037,
       "sinceBlock": 8929632,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x206e6F74207965742070726F766973696f6E6564",
+          "eth:0x75636365737366756c207472616e736665726E6F"
+        ],
         "$immutable": true,
         "getOwners": [
           "eth:0x4D2130d9D20428Dc249a1e938A0bcEA4b5B9ac1A",
@@ -179,6 +194,7 @@
       "sinceTimestamp": 1550106622,
       "sinceBlock": 7217381,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getOwners": [
           "eth:0x4D2130d9D20428Dc249a1e938A0bcEA4b5B9ac1A",
@@ -203,6 +219,9 @@
       "sinceTimestamp": 1612360715,
       "sinceBlock": 11783715,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x7420626520617070206f776e657263616e206F6E"
+        ],
         "$immutable": true,
         "activationInterval": 11520,
         "currentIntervalIndex": 25,
@@ -246,6 +265,7 @@
       "sinceTimestamp": 1573695152,
       "sinceBlock": 8929704,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "currentLogic": "eth:0x84e34fD82FC368F1a072075114AdC4b552a7a1F4",
         "gluon": "eth:0x75ACe7a086eA0FB1a79e43Cc6331Ad053d8C67cB",
@@ -271,6 +291,7 @@
       "sinceTimestamp": 1604952423,
       "sinceBlock": 11225379,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getOwners": [
           "eth:0x4D2130d9D20428Dc249a1e938A0bcEA4b5B9ac1A",
@@ -305,6 +326,9 @@
       "sinceTimestamp": 1604952429,
       "sinceBlock": 11225380,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x657175656E6365696e76616c69642073656e6465"
+        ],
         "$immutable": true,
         "abandonPoint": 40320,
         "canSubmit": true,

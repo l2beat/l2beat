@@ -14,6 +14,9 @@
       "sinceTimestamp": 1693304819,
       "sinceBlock": 18019675,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x9C8f884B15a1fcd5B4bcEb8647DC2D15165906c7"
+        ],
         "$immutable": true,
         "blockSubmitters": ["eth:0x4e3FE240B50A445fc6137a6363aC3593Af173b8a"],
         "open": false,
@@ -46,6 +49,9 @@
       "sinceTimestamp": 1693304687,
       "sinceBlock": 18019664,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x53C8395465A84955c95159814461466053DedEDE"
+        ],
         "$immutable": true,
         "blockVerifierAddress": "eth:0x707B12e8921b442D4015eb03c86E66F3b8042Dd2",
         "forcedWithdrawalFee": "10000000000000000",
@@ -77,6 +83,7 @@
       "sinceTimestamp": 1693304675,
       "sinceBlock": 18019663,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "owner": "eth:0xacD3A62F3eED1BfE4fF0eC8240d645c1F5477F82",
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000"
@@ -97,6 +104,7 @@
       "sinceTimestamp": 1614841682,
       "sinceBlock": 11970338,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getOwners": [
           "eth:0xf5020ADf433645c451A4809eac0d6F680709f11B",
@@ -133,6 +141,13 @@
       "sinceTimestamp": 1693304795,
       "sinceBlock": 18019673,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x00e6E9b711E53149D49D43d0EC16Bf18a1EDC569",
+          "eth:0x1fCA54B4Bd42Db7afd1b23Bc8A823Afc11701533",
+          "eth:0x5e7858588C52E42c08a933d5C85A8e9c9A040B9e",
+          "eth:0x8c43b69036C1B21378DfC5660d6B8785B2bfF58A",
+          "eth:0xf614aeCEf0209Fb1A2751c6A5cddE4BD7853F396"
+        ],
         "$immutable": true,
         "allowOnchainTransferFrom": false,
         "domainSeparator": "0xe28bada2629b92fae534318e0ab97ecdfab14b258848e76b6e6282f6fbbdb0dd",
@@ -240,6 +255,7 @@
       "sinceTimestamp": 1693304807,
       "sinceBlock": 18019674,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "exchange": "eth:0x9C8f884B15a1fcd5B4bcEb8647DC2D15165906c7",
         "owner": "eth:0xacD3A62F3eED1BfE4fF0eC8240d645c1F5477F82",

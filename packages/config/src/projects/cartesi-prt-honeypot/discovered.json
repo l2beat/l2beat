@@ -15,7 +15,13 @@
       "description": "Represents the entry point and highest level of a dispute in PRT. Disagreeing validators join this tournament to resolve conflicts over the entire computation trace through a bisection game.",
       "sinceTimestamp": 1749508187,
       "sinceBlock": 22670003,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x09114973AE4bf3Af3896E4e541082C73f224F8Aa": "TopTournament"
       }
@@ -32,7 +38,13 @@
       "description": "Referees the dispute over a single contested Cartesi machine step as the final stage of arbitration in a dispute. It calls the CartesiStateTransition contract to get a definitive on-chain ruling and identify the winner.",
       "sinceTimestamp": 1749508139,
       "sinceBlock": 22669999,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x18256941eC7B661F9F46C228b74e775b581e63f8": "BottomTournament"
       }
@@ -49,6 +61,9 @@
       "sinceTimestamp": 1749508235,
       "sinceBlock": 22670007,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xe49E4CB0Ab5c0E5792E762807329B420Cc4FF1AE"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0xe49E4CB0Ab5c0E5792E762807329B420Cc4FF1AE"
@@ -72,6 +87,7 @@
       "sinceTimestamp": 1749510467,
       "sinceBlock": 22670193,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
         "getDataAvailability": "0xb12c9ede000000000000000000000000c70074bdd26d8cf983ca6a5b89b8db52d5850051",
         "getDeploymentBlockNumber": 22670193,
@@ -97,6 +113,9 @@
       "sinceTimestamp": 1749508199,
       "sinceBlock": 22670004,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18256941eC7B661F9F46C228b74e775b581e63f8"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x18256941eC7B661F9F46C228b74e775b581e63f8"
@@ -126,6 +145,7 @@
       "sinceTimestamp": 1634112168,
       "sinceBlock": 13408863,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": false,
         "$implementation": "eth:0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
         "$members": [
@@ -136,6 +156,7 @@
           "eth:0xccD54bae0DfadA083F590f9aA16285f3eE4b5325",
           "eth:0xC826D6061b5C62237932c834B60a5eFf04D80F30"
         ],
+        "$safeGuard": "eth:0x0000000000000000000000000000000000000000",
         "$threshold": 3,
         "domainSeparator": "0x5da08fdea0dbcc8c2e5ff2167841877be4e4105aceec36114c391bed58448056",
         "getChainId": 1,
@@ -163,6 +184,12 @@
       "sinceTimestamp": 1749510479,
       "sinceBlock": 22670194,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x486569676874206f7574206F6620626f756E6473",
+          "eth:0x4c1E74EF88a75C24e49eddD9f70D82A94D19251c",
+          "eth:0xA31C2aCfF3464658866960c0fBD3d798310272D7",
+          "eth:0xc70074BDD26d8cF983Ca6A5b89b8db52D5850051"
+        ],
         "$immutable": true,
         "canSettle": {
           "isFinished": false,
@@ -196,6 +223,9 @@
       "sinceTimestamp": 1749508247,
       "sinceBlock": 22670008,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x09114973AE4bf3Af3896E4e541082C73f224F8Aa"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "impl": "eth:0x09114973AE4bf3Af3896E4e541082C73f224F8Aa"
@@ -218,7 +248,13 @@
       "description": "Onchain verifier that can execute a single, disputed instruction of the Cartesi machine. It is the ultimate arbiter that BottomTournament calls to determine which party's claimed state transition is correct.",
       "sinceTimestamp": 1749508211,
       "sinceBlock": 22670005,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x1Fb102235a5DF9267E6B274Aaa6Bb4206cb6323C",
+          "eth:0xe9C4d0966a4A8e0cE6aAAB9D609d15c3964F1B45"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0x772732EFbDE6559B2960327276ed33d707fF057f": "CartesiStateTransition"
       }
@@ -236,6 +272,13 @@
       "sinceTimestamp": 1749508271,
       "sinceBlock": 22670010,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0x2B3272E7Bcf06d36b9A902dfc0dD0d9384F2A4c4",
+          "eth:0x4C7ab101e9B114A253475485b301E0D0c9e20647",
+          "eth:0x71C6A5fF7f4f31451CcB5bE312Fa1C5F2a060d5c",
+          "eth:0x772732EFbDE6559B2960327276ed33d707fF057f",
+          "eth:0xcC0a49320891Bf35bca834aF1045ab89Ecd44c0c"
+        ],
         "$immutable": true,
         "constructorArgs": {
           "_topFactory": "eth:0x71C6A5fF7f4f31451CcB5bE312Fa1C5F2a060d5c",
@@ -266,7 +309,11 @@
       "description": "Serves as both the canonical log for arbitrary dApp inputs and a portal for depositing assets (one possible type of input). It ensures data availability and that all off-chain participants process the same inputs in the same order.",
       "sinceTimestamp": 1748610851,
       "sinceBlock": 22595776,
-      "values": { "$immutable": true, "getDeploymentBlockNumber": 22595776 },
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "getDeploymentBlockNumber": 22595776
+      },
       "implementationNames": {
         "eth:0xc70074BDD26d8cF983Ca6A5b89b8db52D5850051": "InputBox"
       },
@@ -285,6 +332,9 @@
       "sinceTimestamp": 1748610923,
       "sinceBlock": 22595782,
       "values": {
+        "$bytecodeAddresses": [
+          "eth:0xc70074BDD26d8cF983Ca6A5b89b8db52D5850051"
+        ],
         "$immutable": true,
         "getInputBox": "eth:0xc70074BDD26d8cF983Ca6A5b89b8db52D5850051"
       },
@@ -310,7 +360,9 @@
       "sinceTimestamp": 1749508259,
       "sinceBlock": 22670009,
       "values": {
+        "$bytecodeAddresses": [],
         "$immutable": true,
+        "$stateless": true,
         "minChallengePeriodBlocks": 50700,
         "topTournamentParameters": {
           "levels": 3,
@@ -351,7 +403,13 @@
       "description": "Handles the intermediate stages of a dispute following the TopTournament targeting a more granular bisection game.",
       "sinceTimestamp": 1749508163,
       "sinceBlock": 22670001,
-      "values": { "$immutable": true },
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x18Db1bd8dac81A5Cc81A5b9A5D1A585B1a5e9959",
+          "eth:0x1B585D18Da08191BD95CC81B9bDD08195E1A5CDd"
+        ],
+        "$immutable": true
+      },
       "implementationNames": {
         "eth:0xe49E4CB0Ab5c0E5792E762807329B420Cc4FF1AE": "MiddleTournament"
       }

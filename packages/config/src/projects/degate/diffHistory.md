@@ -1,3 +1,78 @@
+Generated with discovered.json: 0xd9eb726b8550c20bfb4bdd050ff869f1baab14b5
+
+# Diff at Mon, 14 Dec 2026 17:52:48 GMT:
+
+- id: d50e54bd
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@882089cd21ff9bc915712572293af67a716cacbf block: 1704441323
+- current timestamp: 1704441323
+
+## Description
+
+Backfill Ethereum bytecode scan values ($bytecodeAddresses, $stateless), EIP-1967 $adminProvenance, and Gnosis Safe $safeGuard at committed blocks.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1704441323 (main branch discovery), not current.
+
+```diff
+    contract BlockVerifier (eth:0x1c602313cDDC68C5789aCb7df0C92a93B0E04C9e) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LoopringOwner (eth:0x2028834B2c0A36A918c10937EeA71BE4f932da52) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract LoopringV3 (eth:0x4d707cae77c5E82a00BF9572A55d3ef3a4e0c458) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x53C8395465A84955c95159814461466053DedEDE"]
+    }
+```
+
+```diff
+    contract LoopringIOExchangeOwner (eth:0x6B937A5920726e70c5bF1d4d4E18EEeEd46FaE83) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0xe63602a9B3DFE983187525AC985Fec4F57B24eD5"]
+    }
+```
+
+```diff
+    contract FeeVault (eth:0x7B0d44D5b2eF3A8B168FAfdcc321FAb0D9d5d08C) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract DefaultDepositContract (eth:0x814d0c1903D69EB1c7ceB8F5190B20A06892d1dA) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        []
+    }
+```
+
+```diff
+    contract ExchangeV3 (eth:0xe63602a9B3DFE983187525AC985Fec4F57B24eD5) [N/A] {
+    +++ description: None
+      values.$bytecodeAddresses:
++        ["eth:0x2375BBB012C378a0df56da7B947067a76372Ec0A","eth:0x52C0Bc9fa4481CA8d43a74B4Add792B2E15367C8","eth:0x615B953baD4Cc5E1232976Cd0205Fa53D279b3De","eth:0x6a4690aE65D020A61c99449a11bc02934f081b97","eth:0xF9c1F624B13ffd90aF9Da0f83d233808cAcab937"]
+    }
+```
+
 Generated with discovered.json: 0x23d4fd54f71c0832fdb8de4bebf02f76a49b5b09
 
 # Diff at Wed, 05 Nov 2025 12:46:36 GMT:
